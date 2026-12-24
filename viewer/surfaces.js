@@ -1,6 +1,7 @@
 // A local contact-shadow texture built once per block. The map is sampled
 // in world space, independently of the repeating material UVs.
 import * as T from "three";
+import { sidewalk } from "../journey/central/sidewalk.mjs";
 import { grainMaps } from "./grain.js";
 
 export function streetMaterials(source, pixels) {
@@ -17,7 +18,7 @@ export function streetMaterials(source, pixels) {
       key === "grass"
         ? original.mat.clone()
         : new T.MeshStandardMaterial({
-            map: original.mat.map,
+            map: key === "walk" ? sidewalk(T, { size: 256, anisotropy: 4 }) : original.mat.map,
             side: T.DoubleSide,
             vertexColors: true,
             ...grainMaps(key === "walk"),

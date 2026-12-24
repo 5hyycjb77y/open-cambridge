@@ -1017,6 +1017,10 @@ function error(e) {
 let home;
 async function start() {
   setup();
+  // Start the default block's mesh requests alongside city data. loadBlock
+  // shares the in-flight tile promises and retries any failed requests.
+  const opening = location.hash.slice(1).split("~")[0];
+  if (!opening || opening === "F_766939_2960510") void ensureTiles(5899, -2469);
   ({ P, B, water, streets } = await readCity());
   // Pilot meshes carry an ID only. A reused ID cannot identify a single
   // footprint. The city meshes use their exact source row instead.
