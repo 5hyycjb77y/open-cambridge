@@ -1,3 +1,4 @@
+import { addLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
 import { reflectSky } from "./window-sky.js";
 import { recordsFor } from "./walk-records.js";
 import { setWallFinish, trialTextures } from "./oc-materials.js";
@@ -189,7 +190,7 @@ async function loadBlock(force = false) {
     }
   }
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
-  houses(h, group, pilot, groundMats, state.plain, streets, x, y);
+  houses(h, addLandmarks(h, group, state.plain), pilot, groundMats, state.plain, streets, x, y);
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
     const maxTrees = innerWidth < 650 ? 50 : 85;
@@ -598,6 +599,12 @@ async function jump(i, initial = false, targetRow) {
     state.range = 159;
     focusB = [-3889, -406];
   }
+  if (state.roof && target && !state.plain && landmarkFor(target)) {
+    const yard = target[4] === 7428;
+    state.yaw = yard ? -2.65 : 2.63;
+    state.angle = (yard ? 32 : 40) * rad;
+    state.range = yard ? 375 : 447;
+  }
   if (dist > 470) {
     state.roof = true;
     focusB = [p[3], p[4]];
@@ -637,6 +644,14 @@ async function reportEvidence(panel, b, p) {
     source.title = "Source checked " + e.checked;
   }
   if (unavailable.length) append("small", "Unavailable here · " + unavailable.join(" and "));
+  const campus = !state.plain && landmarkFor(b);
+  if (campus) {
+    const source = append("a", campus.id === "668-32" ? "MIT Capital Projects ↗" : "Harvard University Archives ↗");
+    source.href = campus.id === "668-32" ? "https://capitalprojects.mit.edu/node/34"
+      : "https://hollisarchives.lib.harvard.edu/catalog/hua22016";
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+  }
   if (!panel.childElementCount && !b[9]?.source) {
     append("small", "This footprint still needs a building-specific source.");
   }
@@ -655,14 +670,15 @@ function describe(b) {
   const pilot = ids.has(b[0]),
     matched = !!model && hasModel(b[4]);
   const line = (a, v) => "<dt>" + a + "</dt><dd>" + clean(v) + "</dd>";
-  const info = pilot
+  const landmark = !state.plain && landmarkFor(b);
+  const info = landmark ? "Campus illustration" : pilot
     ? "Pilot illustration"
     : matched
       ? "City 3D model"
       : b[1]
         ? "Footprint volume"
         : "Height unknown";
-  const notes = pilot
+  const notes = landmark ? "Illustrative architecture. Choose Geometry for the city model." : pilot
     ? "Custom facade study from Walk Cambridge. Check Geometry for the city record."
     : matched
       ? "The model and footprint can differ in date and shape."
@@ -671,10 +687,14 @@ function describe(b) {
     '<div class="caption">' +
     info +
     "</div><h2>" +
-    clean(site) +
+    clean(landmark ? landmark.title : site) +
     "</h2>" +
+    (landmark ? '<p class="campusLinks"><a href="' + landmark.url + '">Explore ' + landmark.place +
+      ' in 3D →</a>' + (landmark.id === "668-32" ?
+      ' <a href="campus/?site=mit&view=tunnels">See the tunnels →</a>' : '') + '</p>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
+    (landmark ? line("Parcel address",site) : "") +
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=
@@ -757,7 +777,7 @@ function pick(x, y) {
     const d = hit.object.userData,
       b = d.bldgID
         ? byId.get(d.bldgID)
-        : byRow.get(d.instances?.[hit.instanceId] ?? d.rows?.[hit.faceIndex]);
+        : byRow.get(d.landmarkRow ?? d.instances?.[hit.instanceId] ?? d.rows?.[hit.faceIndex]);
     if (b) {
       describe(b);
       return;
@@ -814,6 +834,14 @@ function controls() {
               "</small></button>",
           )
           .join("");
+    const campus = landmarks.filter(l => !query || (query.length >= 3 && l.search.split(" ").some(name => name.startsWith(query))));
+    const tunnels = !query || (query.length >= 3 && ["tunnels", "mittunnels", "statatunnels", "mit", "stata"].some(name => name.startsWith(query)));
+    if (campus.length || tunnels) {
+      const link = (url, name, label) => '<button data-campus="' + url + '">' + name + '<small>' + label + '</small></button>';
+      const items = campus.map(l => link(l.url,l.title,l.place)).join("") +
+        (tunnels ? link("campus/?site=mit&view=tunnels","MIT tunnels","Cutaway") : "");
+      list.innerHTML = (query ? "" : "<span>Explore a campus</span>") + items + (hits.length ? list.innerHTML : "");
+    }
     fitSearch();
   }
   function fitSearch() {
@@ -858,7 +886,8 @@ function controls() {
     const btn = e.target.closest("button");
     if (btn) {
       q.blur();
-      jump(+btn.dataset.id).catch(error);
+      if (btn.dataset.campus) location.assign(btn.dataset.campus);
+      else jump(+btn.dataset.id).catch(error);
     }
   };
   document.addEventListener("pointerdown", (e) => {
@@ -963,6 +992,7 @@ function controls() {
     showMode();
     setWalk(false);
     await loadBlock(true);
+    if (chosen && landmarkFor(chosen)) describe(chosen);
     trees.visible = !state.roof;
   }
   for (const name of ["textures", "grade"]) {

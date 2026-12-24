@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#173d3c" />
+    <link rel="icon" href="data:," />
+    <title>Campus views · Open Cambridge</title>
+    <link rel="stylesheet" href="campus.css?v=f80f9e7b1b3a" />
+  </head>
+  <body>
+    <canvas
+      tabindex="0"
+      id="scene"
+      aria-label="3D campus view. Drag or use the arrow keys to orbit. Use plus and minus to zoom."
+    ></canvas>
+    <div id="labels" hidden></div>
+    <header>
+      <a id="home" class="panel" href="../" aria-label="Back to Open Cambridge">
+        <svg viewBox="0 0 40 44" width="29" aria-hidden="true">
+          <path fill="#0f5352" d="M1 12 18 3v17L1 29zM1 31l17-9 17 9-17 10z" />
+          <path fill="#df6c39" d="M20 3l17 9v17l-17-9z" /></svg
+        ><span>Open Cambridge</span>
+      </a>
+      <nav id="places" class="panel" aria-label="Choose campus">
+        <a href="?site=harvard" id="harvard">Harvard Yard</a><a href="?site=mit" id="mit">MIT Stata</a>
+      </nav>
+      <div id="tools" class="panel">
+        <button
+          id="share"
+          title="Copy link to this camera position"
+          aria-label="Copy link to this camera position"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 15l6-6M13 6l2-2a4.3 4.3 0 0 1 6 6l-4 4a4.3 4.3 0 0 1-6 0M11 18l-2 2a4.3 4.3 0 0 1-6-6l4-4a4.3 4.3 0 0 1 6 0"
+            /></svg
+          ><span>Share</span>
+        </button>
+        <button id="about" aria-label="Sources and controls" title="Sources and controls">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v6M12 7v.3" stroke-width="2.3" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div id="toolbar" class="panel">
+      <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+      <button id="reset" title="Reset camera" aria-label="Reset camera">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3.5 10a8.5 8.5 0 1 1 1 7" /></svg>
+      </button>
+      <button id="hide" title="Toggle controls (H)" aria-label="Toggle controls">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />
+        </svg>
+      </button>
+    </div>
+    <div id="options" class="panel">
+      <label id="sun"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.4" fill="#ffda79" />
+          <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+        </svg>
+        <select id="light" aria-label="Lighting">
+          <option value="day">Daylight</option>
+          <option value="golden">Golden hour</option>
+          <option value="springAfterRain">Spring mist</option>
+        </select>
+      </label>
+      <label id="ghost" hidden
+        >Stata shell
+        <input id="opacity" type="range" aria-label="Stata shell opacity" min="0" max="100" value="32"
+      /></label>
+    </div>
+    <footer>
+      <div id="caption">
+        <div id="where"></div>
+        <h1 id="title"></h1>
+        <div id="hint"></div>
+      </div>
+      <nav id="views" class="panel" aria-label="Viewpoints"></nav>
+      <a id="city" class="panel" href="../walk.html">City walk ↗</a>
+    </footer>
+    <div id="notice" role="status" hidden></div>
+    <dialog id="guide">
+      <form method="dialog"><button aria-label="Close" title="Close">×</button></form>
+      <h2 id="heading"></h2>
+      <div id="evidence"></div>
+      <h3>Explore in 3D</h3>
+      <p>
+        Drag to orbit. Scroll or pinch to zoom. Pan with a right drag or two fingers. Use the arrow keys to
+        orbit, + and − to zoom, R to reset or H to hide the controls. Share copies your camera position.
+      </p>
+      <p>
+        City walk opens the same footprint in the citywide viewer. Choose Geometry there to see the dated
+        municipal model.
+      </p>
+      <a id="baseline">Check the footprint and dates ↗</a>
+      <a
+        href="https://github.com/burhanazeem/open-cambridge/tree/main/viewer/campus"
+        target="_blank"
+        rel="noopener"
+        >Model notes and credits ↗</a
+      >
+    </dialog>
+    <div id="cover">
+      <div><strong id="loading">Loading campus…</strong><a href="../">Open Cambridge</a></div>
+    </div>
+    <script src="campus.js?v=81e45a52131b" defer></script>
+  </body>
+</html>
