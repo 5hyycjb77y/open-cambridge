@@ -85,6 +85,7 @@ const looks = {
 };
 
 export function lightName(value) {
+  if (value == null) return "springAfterRain";
   return Object.hasOwn(looks, value) ? value : "day";
 }
 
@@ -140,7 +141,7 @@ export function createLighting(sun, fill, dome, fog, background) {
   return {
     set(name, plain, compact = false) {
       look = looks[plain ? "day" : lightName(name)];
-      // Only the two new looks have a simplified phone sky and unshadowed fill.
+      // Keep the sky on phones while saving the cost of a shadow pass.
       const mobile = compact ? look.mobile : undefined;
       if (mobile) background?.setHex(mobile.background);
       else background?.copy(defaultBackground);
@@ -151,7 +152,7 @@ export function createLighting(sun, fill, dome, fog, background) {
       fill.groundColor.setHex(look.ground);
       fill.intensity = mobile?.fill ?? look.fill;
       fog.color.setHex(look.haze);
-      dome.visible = !plain && !mobile;
+      dome.visible = !plain;
       dome.material = look === looks.day ? daylight : tinted;
       if (look !== looks.day) {
         const u = tinted.uniforms;

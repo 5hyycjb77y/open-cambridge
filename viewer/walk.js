@@ -71,7 +71,7 @@ let state = {
   range: 225,
   angle: 38 * rad,
   plain: false,
-  grade: new URLSearchParams(location.search).get("grade") === "film",
+  grade: (new URLSearchParams(location.search).get("grade") ?? "film") === "film",
   textures: trialTextures(location.search),
   textured: new URLSearchParams(location.search).get("surfaces") !== "basic",
   light: lightName(new URLSearchParams(location.search).get("light")),
@@ -930,8 +930,8 @@ function controls() {
     $(name).onchange = (e) => {
       state[name] = e.target.checked;
       const url = new URL(location.href);
-      if (state[name]) url.searchParams.set(name, name === "textures" ? "1" : "film");
-      else url.searchParams.delete(name);
+      if (state[name]) url.searchParams.delete(name);
+      else url.searchParams.set(name, name === "textures" ? "0" : "off");
       history.replaceState(null, "", url);
       showFinishes();
     };
@@ -948,7 +948,7 @@ function controls() {
     setWalk(false);
     state.light = lightName(e.target.value);
     const url = new URL(location.href);
-    if (state.light === "day") url.searchParams.delete("light");
+    if (state.light === "springAfterRain") url.searchParams.delete("light");
     else url.searchParams.set("light", state.light);
     history.replaceState(null, "", url);
     applyLighting();

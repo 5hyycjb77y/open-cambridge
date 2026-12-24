@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import { RepeatWrapping, SRGBColorSpace } from "three";
 import { brickPixels, boardPixels, trialTextures, setWallFinish } from "./oc-materials.js";
 
-test("the facade trial requires an explicit flag, independent of lighting and pavement", () => {
-  for (const search of ["", "?textures=0", "?textures=yes", "?surfaces=basic", "?light=rain"]) {
+test("wall finishes default on independently of lighting and pavement", () => {
+  for (const search of ["", "?surfaces=basic", "?light=rain"]) assert.equal(trialTextures(search), true);
+  for (const search of ["?textures=0", "?textures=yes"]) {
     assert.equal(trialTextures(search), false);
   }
   assert.equal(trialTextures("?surfaces=basic&textures=1&light=rain"), true);
@@ -78,9 +79,9 @@ async function sample(search) {
   }
 }
 
-test("the same shared materials and map settings are used, with only two opt-in albedos changed", async () => {
-  const standard = await sample("");
-  const off = await sample("?textures=0");
+test("the same shared materials and map settings are used, with only two illustrated albedos changed", async () => {
+  const standard = await sample("?textures=0");
+  const defaults = await sample("");
   const on = await sample("?textures=1");
   assert.deepEqual(Object.keys(standard), Object.keys(on));
   for (const key of Object.keys(standard)) {
@@ -95,14 +96,14 @@ test("the same shared materials and map settings are used, with only two opt-in 
     assert.equal(trial.wrapT, RepeatWrapping);
     assert.equal(trial.colorSpace, SRGBColorSpace);
     for (const k of ["width", "height"]) assert.equal(trial.image[k], base.image[k]);
-    assert.deepEqual(base.image.data, off[key].mat.map.image.data);
+    assert.deepEqual(trial.image.data, defaults[key].mat.map.image.data);
     if (key === "brick" || key === "boards") assert.notDeepEqual(base.image.data, trial.image.data);
     else assert.deepEqual(base.image.data, trial.image.data);
   }
 });
 
 test("turning off the detail restores the same original pixel values and textures", async () => {
-  const old = await sample(""), mats = await sample("?textures=1");
+  const old = await sample("?textures=0"), mats = await sample("?textures=1");
   const map = mats.brick.mat.map, version = map.version;
   setWallFinish(mats, true);
   assert.equal(map.version, version);

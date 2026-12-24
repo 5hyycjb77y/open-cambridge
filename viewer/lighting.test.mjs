@@ -14,7 +14,8 @@ function setup() {
 }
 
 test("Unrecognized lighting links open in daylight", () => {
-  for (const key of [null, "", "constructor", "__proto__", "eclipse"]) {
+  assert.equal(lightName(null), "springAfterRain");
+  for (const key of ["day", "", "constructor", "__proto__", "eclipse"]) {
     assert.equal(lightName(key), "day");
   }
 });
@@ -95,7 +96,7 @@ test("The new skies reset foliage, mobile shading and rain uniforms when switche
     assert.equal(dome.material.uniforms.dusk.value, 1);
     assert.equal(lighting.set(name, false, true), false);
     assert.equal(sun.castShadow, false);
-    assert.equal(dome.visible, false);
+    assert.equal(dome.visible, true);
     assert.equal(background.getHex(), flat);
     assert.equal(sun.intensity, strength);
     assert.equal(fill.intensity, ambient);

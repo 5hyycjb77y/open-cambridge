@@ -2,7 +2,7 @@
 // Work in the existing sRGB canvases. Courses fit a full wall repeat, which the viewer
 // stretches to the actual story height. Coloring stays independent of all city records.
 export function trialTextures(search) {
-  return new URLSearchParams(search).get("textures") === "1";
+  return (new URLSearchParams(search).get("textures") ?? "1") === "1";
 }
 
 function generator(seed) {
