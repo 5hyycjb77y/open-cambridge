@@ -175,6 +175,21 @@
         color: var(--quiet);
         margin: 7px 0;
       }
+      #transitKey {
+        width: 100%;
+        margin: 10px 0 2px;
+        background: #edf3ee;
+        border-radius: 10px;
+        padding: 11px 12px;
+      }
+      #transitKey p, #transitKey a, #transitKey button { font-size: 12px; }
+      #transitKey button { padding: 5px 9px; }
+      #transitKey .line { flex-wrap: wrap; gap: 5px; }
+      #transitKey strong { font: 21px/1.1 Georgia, serif; }
+      #transitKey .subway { color: #124866; }
+      #transitKey .shelter { color: #994506; }
+      #transitKey .rail { border-bottom: 3px dashed #c52e3e; display: inline-block; width: 18px; vertical-align: middle; }
+      #transitKey #transitDetail { color: var(--ink); font-weight: 550; }
       #siteEvent h3 {
         font: 23px/1.15 Georgia, serif;
         margin: 9px 0 5px;
@@ -301,6 +316,7 @@
         left: 16px;
         background: var(--yellow);
       }
+      #transitTag { left: 10px; color: #124866; }
       #right {
         right: 16px;
       }
@@ -620,6 +636,23 @@
           <label><input type="checkbox" id="lots" checked />FY2027 parcels</label>
           <label><input type="checkbox" id="age" />3D model dates</label>
           <label><input type="checkbox" id="air" checked />City imagery</label>
+          <label><input type="checkbox" id="transit" />Central Square transit</label>
+          <p id="transitError" role="alert" hidden>Transit layer unavailable. Select it again to retry.</p>
+          <div id="transitKey" hidden>
+            <div class="line">
+              <strong>Central Square</strong>
+              <div>
+                <button type="button" id="transitHome">Fit</button>
+                <button type="button" id="transitNext">Next →</button>
+              </div>
+            </div>
+            <p><b class="subway">● 6 subway structures</b> · <b class="shelter">■ 6 bus shelters</b></p>
+            <p>Cambridge mapped these from April 2018 imagery. Some may have changed since then.</p>
+            <p><span class="rail"></span> Red Line, approximate · MassGIS 2025<br />
+              Solid green follows the Mass Ave centerline.</p>
+            <p id="transitDetail" aria-live="polite">Loading outlines…</p>
+            <a href="data/central-transit.json" target="_blank" rel="noopener">Coordinates and sources ↗</a>
+          </div>
           <div id="colorKey" hidden></div>
           <div id="guide" hidden></div>
           <button id="review" hidden style="margin: 8px 0 0; width: 100%; font-size: 12px">
@@ -655,6 +688,7 @@
         ></canvas>
         <div class="tag card" id="left" hidden></div>
         <div class="tag card" id="right"></div>
+        <div class="tag card" id="transitTag" hidden>2018 · Transit</div>
         <button
           id="splitter"
           role="slider"
@@ -718,6 +752,6 @@
       </p>
       <form method="dialog"><button class="primary">Close</button></form>
     </dialog>
-    <script src="viewer/baseline.js" defer></script>
+    <script src="viewer/baseline.js?v=20261224t" defer></script>
   </body>
 </html>

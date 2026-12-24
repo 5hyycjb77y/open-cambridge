@@ -69,6 +69,15 @@
       "kind": "geometry", "status": "planned", "optional": true, "depends": [], "files": [],
       "vertical": "Ground surface with a source, acquisition date, units and named vertical datum"
     },
+    "central-transit": {
+      "kind": "geometry", "status": "published", "optional": true, "depends": [],
+      "files": ["data/central-transit.json"],
+      "sources": ["TRANS_Centerlines", "TRANS_Intersections", "TRANS_SubwayHeadhouses",
+                  "TRANS_BusShelters", "MassGIS MBTA_ARC"],
+      "scope": "Massachusetts Avenue from Pearl Street to Bigelow Street. Includes generalized Red Line context.",
+      "coordinates": "Local easting and northing in US survey feet rounded to 0.1 foot",
+      "vertical": "City TOP_GL is height above ground. Underground alignment has no surveyed depth."
+    },
     "transit-infrastructure": {
       "kind": "geometry", "status": "planned", "optional": true, "depends": [], "files": [],
       "scope": "Track, tunnel, portal, bridge and station geometry with separately sourced vertical profiles"

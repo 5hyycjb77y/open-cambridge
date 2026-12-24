@@ -35,9 +35,9 @@ def output(file, rows):
 
 def sources():
     table = []
-    def add(name, when, meaning, url, scope='city', digest=''):
+    def add(name, when, meaning, url, scope='city', digest='', checked=EDITION):
         table.append(dict(layer=name, date=when, date_type=meaning, coverage=scope,
-                          checked=EDITION, source=url, selected_members_sha256=digest))
+                          checked=checked, source=url, selected_members_sha256=digest))
     for name, when, page in [
         ('Assessing parcels FY2027', '2026-09-29', 'assessing/fy2027/assessing_parcelsfy2027'),
         ('CDD land use FY2027', '2026-07-28', 'cdd/cdd_landusefy2027'),
@@ -60,6 +60,20 @@ def sources():
         ident = {1916:'Bromley_1916',2023:'Bluesky_2023'}.get(year,'Cambridge_'+str(year))
         add(ident, str(year), 'atlas publication' if year==1916 else 'city service year label',
             ARCGIS + ident + '/MapServer', 'city, live request')
+    # The citywide street export above already records TRANS_Centerlines.
+    # The corridor snapshot keeps hashes of full responses, not selected ZIP members.
+    corridor = json.loads((DATA / 'central-transit.json').read_text(encoding='utf-8'))
+    for key in ('Intersections', 'Subway_Headhouses', 'Bus_Shelters', 'rail_context'):
+        source = corridor['sources'][key]
+        if 'aerial_capture' in source:
+            stamp = ' and '.join(source['aerial_capture'])
+            kind = 'basemap flights'
+        elif 'edition' in source:
+            stamp, kind = source['edition'], 'layer edition'
+        else:
+            stamp, kind = source['dictionary_modified'], 'layer revision'
+        add(source['layer'], stamp, kind, source['dictionary'],
+            'Central Square corridor', checked=corridor['checked'])
     output('source-dates.csv',table)
 
 

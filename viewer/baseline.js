@@ -130,6 +130,44 @@ function placeRaster(asset) {
   const [l, s, r, n] = asset.view;
   ctx.drawImage(asset.img, W / 2 + (l - x) * z, H / 2 - (n - y) * z, (r - l) * z, (n - s) * z);
 }
+let transitLayer, transitLoading, transitKey;
+function inspectTransit(key, moveCamera = true) {
+  const f = transitLayer.byKey(key);
+  transitKey = f?.key;
+  $("transitDetail").textContent = transitLayer.details(transitKey);
+  if (!moveCamera) return;
+  select(-1, null);
+  $("where").value = "custom";
+  if (f) {
+    const width = Math.max(120, W / 3.7);
+    if (compare && split > 0.68) splitTo(0.5);
+    move(f.center[0] - (compare ? split * width / 2 : 0), f.center[1], width);
+  } else move(2062, -4403, Math.max(1450, (1190 * W) / H));
+  if (innerWidth <= 730) $("transitKey").scrollIntoView({block: "nearest"});
+}
+async function enableTransit(key, moveCamera = true) {
+  $("transitKey").hidden = !$("transit").checked;
+  $("transitTag").hidden = !$("transit").checked || compare;
+  transitKey = undefined;
+  if ($("transit").checked) {
+    $("transitNext").disabled = $("transitHome").disabled = true;
+    try {
+      transitLoading ??= import("./central-transit.js").then(m => m.centralTransit());
+      transitLayer = await transitLoading;
+    } catch {
+      transitLoading = undefined;
+      $("transit").checked = false;
+      $("transitKey").hidden = true;
+      $("transitError").hidden = false;
+    }
+    if ($("transit").checked) {
+      $("transitError").hidden = true;
+      $("transitNext").disabled = $("transitHome").disabled = false;
+      inspectTransit(key, moveCamera);
+    }
+  }
+  show();
+}
 function draw() {
   frame = 0;
   if (!zoomReady) return;
@@ -149,6 +187,7 @@ function draw() {
   }
   if (P[selected]) paths(P[selected][8], "#ffb73c39", "#ffb533", 3.4);
   if (foot) paths(foot[3], "#fff6", "#fffbef", 2.15);
+  if ($("transit").checked) transitLayer?.draw(ctx, W, H, x, y, z, transitKey);
   if (compare) {
     ctx.save();
     ctx.beginPath();
@@ -186,6 +225,7 @@ function share() {
     qs.set("year", $("year").value);
     qs.set("split", Math.round(split * 100));
   }
+  if ($("transit").checked) qs.set("transit", transitKey || "1");
   if (P[selected]) qs.set("lot", P[selected][2]);
   if (foot) qs.set("row", foot[4]);
   if ($("age").checked) qs.set("dates", "1");
@@ -417,6 +457,14 @@ function pick(a, b) {
     note("Select a lot on the 2026 side.");
     return;
   }
+  if ($("transit").checked && transitLayer) {
+    const key = transitLayer.hit(a, b);
+    if (key) {
+      inspectTransit(key);
+      return;
+    }
+    inspectTransit(undefined, false);
+  }
   const e = x + (a - W / 2) / z,
     n = y - (b - H / 2) / z,
     pt = [e, n, e, n];
@@ -446,6 +494,7 @@ function splitTo(v) {
 }
 function show() {
   for (const k of ["year", "splitter", "left"]) $(k).hidden = !compare;
+  $("transitTag").hidden = !$("transit").checked || compare;
   $("compare").setAttribute("aria-pressed", compare);
   $("now").setAttribute("aria-pressed", !compare);
   $("colorKey").hidden = !$("age").checked;
@@ -481,6 +530,9 @@ function bind() {
   $("colorKey").innerHTML = bands
     .map(([c, t]) => '<span><i class="chip" style="background:' + c + '"></i>' + t + "</span>")
     .join("");
+  $("transit").onchange = () => enableTransit();
+  $("transitNext").onclick = () => inspectTransit(transitLayer.next(transitKey));
+  $("transitHome").onclick = () => inspectTransit();
   $("where").onchange = () => place($("where").value);
   $("year").onchange = show;
   for (const k of ["age", "lots", "air"]) $(k).onchange = show;
@@ -666,6 +718,10 @@ async function init() {
       B.find((b) => b[4] === +params.get("row") && b[5].some((q) => q[0] === i)),
     );
   else place(Object.hasOwn(plan, params.get("place")) ? params.get("place") : "central");
+  if (params.has("transit")) {
+    $("transit").checked = true;
+    enableTransit(params.get("transit"), i < 0 && !params.has("x") && !params.has("place"));
+  }
   show();
   loadEvents().catch(e => console.warn("Site history unavailable", e.message));
 }

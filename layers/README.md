@@ -1,12 +1,20 @@
 # How the layers fit together
 
-Start with a place and a date. A resident looking at Harvard Square should be able to hide a train, a proposed bus route, or the evening light and still inspect the same dated map. The [layer catalog](catalog.json) records what each part depends on. It is an index for contributors. Opening the existing site makes no new transit requests.
+Start with a place and a date. A resident looking at Harvard Square should be able to hide a train, a proposed bus route, or the evening light and still inspect the same dated map. The [layer catalog](catalog.json) records what each part depends on. It is an index for contributors. The Central Square overlay uses a local snapshot. It works without contacting a live transit service.
 
 - **Published** entries point to current files. The [source register](../data/source-dates.csv) and [model dates](../data/building-dates.csv) describe their evidence. Dates vary within the 2026 map.
 - **Probe** means an offline experiment. The MBTA reader below keeps a separate station and stop graph.
-- **Planned** entries are design notes. Track and tunnel geometry, terrain, timetables, live positions and vehicle playback are future work.
+- **Planned** entries are design notes. Surveyed tracks and tunnels, terrain, timetables, live positions and vehicle playback are future work.
 
 [Use the city in another engine](SCENES.md). The optional scene exporter links each 3D volume to its footprint and parcel overlaps. The walk, a planning study and a game can each use a different rendering of the same records.
+
+## Central Square at street level
+
+[Inspect the corridor](../baseline.html#transit=1&air=0&lots=0) along Massachusetts Avenue from Pearl Street to Bigelow Street. Six road segments link seven intersections. Use the City node numbers to trace the route. The City left the direction code blank on `Massach_Ave_18`, between Essex Street and the Prospect Street junction.
+
+The City mapped [six subway headhouses](https://www.cambridgema.gov/GIS/gisdatadictionary/Trans/TRANS_SubwayHeadhouses) and [six nearby bus shelters](https://www.cambridgema.gov/GIS/gisdatadictionary/Trans/TRANS_BusShelters) in this selection. Its basemap used aerial photography from April 12 and 22, 2018. Later layer edits give no capture date for each structure. Verify present conditions before modeling a roof or placing a doorway. Only two shelters have a City stop ID. The [MassGIS Red Line](https://www.mass.gov/info-details/massgis-data-mbta-rapid-transit) gives approximate underground alignment from the November 2025 edition. Depth and individual track positions remain unknown.
+
+The [corridor geometry](../data/central-transit.json) is independent of the station graph. It includes each source URL, snapshot digest and date meaning. Each coordinate holds local east and north in US survey feet rounded to one decimal place. To recover EPSG:2249 coordinates, add 761000 to east and 2963000 to north. For an update, transform City longitude and latitude with longitude first, subtract that origin once, then round. Heights use the City's `TOP_GL` in feet above local ground. Areas use the unrounded rings in EPSG:26986. Check geometry and location before carrying an object ID between snapshots.
 
 ## A real test at Harvard
 
@@ -26,11 +34,11 @@ The Cambridge selection returned six parent stations, 32 entrances and 259 bus b
 
 ## Reproduce the check
 
-Run from the repository root with Python 3.13. The tests use invented examples and need no downloads or extra packages.
+Run from the repository root with Python 3.13. The tests use the local corridor snapshot and synthetic schedule examples. They need no downloads or extra packages.
 
 ```sh
 python3 layers/check.py
-python3 -m unittest layers.test_layers
+python3 -m unittest layers.test_layers layers.test_central
 ```
 
 For a real feed, use the [MBTA schedule ZIP](https://cdn.mbta.com/MBTA_GTFS.zip) or consult the [archive index](https://cdn.mbta.com/archive/archived_feeds.txt). Keep inputs and generated records outside the repository. The reader prints a summary by default. The second command prints a graph for local inspection.

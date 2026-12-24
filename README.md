@@ -8,7 +8,7 @@ Open Cambridge starts with a dated map of Cambridge, Massachusetts. Search 12,92
 
 [Explore the layers at 112 Berkshire Street](https://burhanazeem.github.io/open-cambridge/#lots). The same address connects an assessing parcel, a dated building model, mapped street features, an illustrated facade and an evening walk. See [how the layers fit together](DESIGN.md#one-block-at-a-time).
 
-[How the layers fit together](layers/README.md) uses Harvard Station to show how future subway and bus data can connect to the map. The station reader runs locally. Transit routes and live vehicles are planned.
+[Follow the Red Line under Central Square](https://burhanazeem.github.io/open-cambridge/baseline.html#transit=1&air=0&lots=0). Select a subway structure or bus shelter on Mass Ave, then turn on 2026 imagery to check what changed since the 2018 survey imagery. The underground line shows an approximate alignment. [How the layers fit together](layers/README.md) also covers station levels at Harvard. Timetables and live vehicles remain future work.
 
 ## Build with the map
 

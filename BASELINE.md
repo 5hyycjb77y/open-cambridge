@@ -31,6 +31,7 @@ Search by address or map–lot. Select a lot to see two area measures and open t
 | [Building footprints](buildings.md) | October 28, 2026 revision | 18,234 displayed features, including accessory structures and fringe coverage outside Cambridge. |
 | [Matched models](walk/tiles/models.csv) | Individual source dates from 2010 to 2023 | 13,567 matches. Of those, 11,706 have 2010 source dates. The other 4,667 footprint features have no matched model. |
 | [Roads, sidewalks and trees](STREETS.md) | Separate revisions by layer | Road surfaces, walkways, markings and mapped tree points. The road graph is a visual guide. |
+| [Central Square transit](https://burhanazeem.github.io/open-cambridge/baseline.html#transit=1&air=0&lots=0) | April 2018 aerial photography and November 2025 rail edition | The City mapped six subway entrance structures and six bus shelters along Mass Ave. Select a symbol to see its footprint and height above local ground. MassGIS provides the approximate underground alignment. [See dates and limits](layers/README.md#central-square-at-street-level). |
 | [Hampshire fixtures](walk/FURNITURE.md) | 2020–26 revisions | A small corridor extract. The absence of a record elsewhere tells us nothing about the presence of the object. |
 | [Exterior records](walk/FACADES.md) and [mapped porches and stairs](walk/PORCHES.md) | Fiscal year and layer revisions | Building-specific evidence and spatial matches inform illustrations. [Coverage](COVERAGE.md) reports generated detail separately. |
 
