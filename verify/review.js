@@ -24,6 +24,25 @@ function matches(r,key){
   return r.flags.includes(key);
 }
 function url(r){return "https://burhanazeem.github.io/open-cambridge/baseline.html#lot="+encodeURIComponent(r.parcel)+"&row="+r.row+"&dates=1";}
+// Opening an issue draft is a separate, explicit action from local research.
+function correction(r){
+  const form = new URL("https://github.com/burhanazeem/open-cambridge/issues/new");
+  form.searchParams.set("title", "[Evidence] Footprint " + r.row + " · " + r.building);
+  form.searchParams.set("body", [
+    "Footprint row " + r.row + " · City ID " + r.building + " · primary parcel " + (r.parcel || "unknown"),
+    "Building dates CSV SHA-256 " + digest,
+    "https://burhanazeem.github.io/open-cambridge/verify/?q=%23" + r.row,
+    "",
+    "**What should change?**",
+    "",
+    "**Dated public source and page or feature**",
+    "",
+    "**Uncertainty**",
+    "",
+    "<!-- This report will be public. Omit owner names, contact information and private records. -->"
+  ].join("\n"));
+  return form.href;
+}
 function brief(r){
   $("title").textContent=(r.address||"Footprint")+" · row "+r.row;
   $("text").value=[
@@ -67,7 +86,7 @@ function paint(){
     for(const [name,source,checked] of r.sources){
       const a=link((name==="Assessment"?"Assessor card":"Source")+" ↗",source);a.title=name+" · checked "+checked;go.append(a);
     }
-    const task=make("button","Get prompt");task.onclick=()=>brief(r);go.append(task);
+    const task=make("button","Get prompt");task.onclick=()=>brief(r);go.append(task,link("Suggest a correction ↗",correction(r)));
     card.append(info,facts,go);$("results").append(card);
   }
   const params=new URLSearchParams();if(q)params.set("q",$("q").value.trim());if(filter!=="all")params.set("filter",filter);

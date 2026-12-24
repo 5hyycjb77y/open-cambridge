@@ -5,6 +5,9 @@ root=Path(__file__).parent.resolve()
 viewer=root/'viewer'
 output=root/'walk'
 def main():
+    if not (root / "atlas.b64").is_file():
+        raise SystemExit("Missing atlas.b64. Follow README.md → Rebuild the snapshot. "
+                         "Run build.py, buildings.py and atlas.py before street_build.py.")
     atlas=json.loads(gzip.decompress(base64.b64decode((root/'atlas.b64').read_bytes())))
     models={int(r['row']):[r['date'],round(float(r['iou'])*100,1),r['method'],r['tile'],float(r['peak_above_ground_ft'])] for r in csv.DictReader((output/'tiles/models.csv').open())}
     facades=json.loads((output/'tiles/facades.json').read_text()) if (output/'tiles/facades.json').is_file() else {}

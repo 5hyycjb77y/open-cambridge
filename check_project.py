@@ -1,0 +1,43 @@
+"""Check the shipped project from a fresh checkout. Never rewrite release files."""
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+
+
+def run(*argv):
+    print("+", *argv, flush=True)
+    subprocess.run(argv, cwd=ROOT, check=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--viewer", action="store_true", help="Also check the Node viewers and coverage CSVs")
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("Use Python without -O so validation assertions are enabled.")
+    python = sys.executable
+    for folder in (".", "layers", "examples/amendment-bridge"):
+        run(python, "-m", "unittest", "discover", "-s", folder, "-q")
+    run(python, "layers/check.py")
+    run(python, "baseline.py", "--check")
+    run(python, "verify/build.py", "--check")
+    run(python, "check_tasks.py")
+    run(python, "check_review.py", "CAM-01", "examples/112-berkshire-area.json")
+    if args.viewer:
+        for script in ("examples/berkshire/block.js", "verify/review.js"):
+            run("node", "--check", script)
+        tests = sorted(p.relative_to(ROOT) for folder in ("viewer", "journey/central")
+                       for p in (ROOT / folder).glob("*.test.mjs"))
+        run("node", "--test", *map(str, tests), "viewer/test-streetlinks.mjs")
+        run("node", "viewer/coverage.cjs", "--check")
+    print("Open Cambridge checks passed.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as exc:
+        sys.exit(exc.returncode)

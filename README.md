@@ -2,7 +2,29 @@
 
 **Independent working snapshot • Cambridge, Massachusetts • 23 December 2026**
 
-[Street scenes in 1916](https://burhanazeem.github.io/open-cambridge/journey.html) · [2026 map and lots](https://burhanazeem.github.io/open-cambridge/baseline.html) · [264 Main in 3D](https://burhanazeem.github.io/open-cambridge/journey/hammett/) · [Historical sources](journey/README.md) · [Walk down Berkshire Street](https://burhanazeem.github.io/open-cambridge/walk.html) · [Explore the 3D atlas](https://burhanazeem.github.io/open-cambridge/Cambridge.html) · [Copy the contributor prompt](https://burhanazeem.github.io/open-cambridge/) · [Review queue](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aparcel-review) · [Download the data](data/cambridge-parcels-fy2027.csv)
+Explore the city, check a public record or build an application on the same dated map. Open Cambridge is an independent volunteer project.
+
+| I want to | Start here |
+| --- | --- |
+| Walk around | [Berkshire Street](https://burhanazeem.github.io/open-cambridge/walk.html) · [Central Square in 1916 and today](https://burhanazeem.github.io/open-cambridge/journey/central/?split=50) |
+| Inspect data | [Map and lots](https://burhanazeem.github.io/open-cambridge/baseline.html) · [3D atlas](https://burhanazeem.github.io/open-cambridge/Cambridge.html) · [Parcel CSV](data/cambridge-parcels-fy2027.csv) |
+| Help check one fact | [Find a building](https://burhanazeem.github.io/open-cambridge/verify/) · [One parcel with Codex](START.md) · [Manual review](CONTRIBUTING.md#review-a-parcel) |
+| Build something | [Starter guide](BUILD.md) · [Interactive sample block](https://burhanazeem.github.io/open-cambridge/examples/berkshire/) · [Layer catalog](layers/catalog.json) |
+| Give feedback | [Report a problem, propose a change or share your project](https://github.com/burhanazeem/open-cambridge/issues/new/choose) |
+
+## Try it locally
+
+Run these commands in a fresh checkout with Python 3.13. The example and the checks use only the standard library. No accounts or package installation required.
+
+```sh
+python3 check_project.py
+python3 -m layers.records --row 6156
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+[Open the local block](http://127.0.0.1:8000/examples/berkshire/) or [explore the local site](http://127.0.0.1:8000/). Stop the server with Ctrl+C. The block runs locally. Some map layers on the larger site use external services.
+
+## Inside the snapshot
 
 Open Cambridge starts with a dated map of Cambridge, Massachusetts. Search 12,920 parcel polygons, explore 18,234 footprint features, or compare the 2026 city imagery with the 1916 Bromley atlas and five earlier aerial layers. [Read the date guide](BASELINE.md) and [check a possible date conflict](https://burhanazeem.github.io/open-cambridge/baseline.html#lot=F_768934_2957450&row=17471&dates=1). The volunteer pilot has 20 questions about land area, footprints and district boundaries.
 
@@ -87,7 +109,7 @@ The first funding decision should follow this pilot. Track reviewer time and acc
 
 ## Rebuild the snapshot
 
-The following build uses the supplied sources and writes the generated data and viewer. Run in an unpacked copy. Python 3.13 and Node 20 were used for testing. Python and npm package installation require internet access. The finished atlas works offline.
+To regenerate the main atlas and walk, use the following sequence. It writes generated files, including the intermediate atlas.b64 and buildings.json that a fresh checkout lacks. Run in an unpacked copy. Python 3.13 and Node 20 were used for testing. Python and npm package installation require internet access. The finished atlas works offline.
 
 ```sh
 python3 -m venv .venv
@@ -100,21 +122,16 @@ python3 atlas.py
 python3 check_streets.py
 python3 walk/check_meshes.py
 python3 street_build.py
-python3 baseline.py --check
 python3 walk/check_facades.py
 python3 walk/check_porches.py
-node --test viewer/*.test.mjs viewer/test-streetlinks.mjs
-node viewer/coverage.cjs --check
-python3 check_review.py CAM-01 examples/112-berkshire-area.json
-python3 -m unittest -q
-python3 check_tasks.py
+python3 check_project.py --viewer
 ```
 
 Run `python3 atlas.py --ui-only` after changing the viewer if the intermediate atlas and pilot files exist. The 20 task files in this snapshot were downloaded from the viewer. Refresh those files explicitly if the underlying data or prompts change. Several counts and example locations in the viewer refer to this specific release.
 
 To run the street viewer locally, serve the project root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [walk.html](http://127.0.0.1:8000/walk.html). It requires HTTP, WebGL 2 and support for gzip via DecompressionStream. The atlas HTML remains self-contained. Its Street view and Rooftops links use the public site when opened from a local file.
 
-After editing the street viewer run `python3 street_build.py`. The command combines the generated atlas with the included model registry and exterior hints, then bundles the browser code. Separate [street](STREETS.md) and [3D](walk/MESHES.md) instructions cover source refreshes. The demo study in [pilot.js](viewer/pilot.js) is a curated input. Its 123 detailed models and remaining simplified forms can differ from the city mesh layer. Four pilot outlines omit interior rings. Only the source layers enter parcel calculations.
+After the first full build, edit the street viewer and run `python3 street_build.py`. The command combines the generated atlas with the included model registry and exterior hints, then bundles the browser code. Separate [street](STREETS.md) and [3D](walk/MESHES.md) instructions cover source refreshes. The demo study in [pilot.js](viewer/pilot.js) is a curated input. Its 123 detailed models and remaining simplified forms can differ from the city mesh layer. Four pilot outlines omit interior rings. Only the source layers enter parcel calculations.
 
 ## How the drawing works
 

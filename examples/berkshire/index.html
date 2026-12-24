@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berkshire Street · Open Cambridge starter</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{max-width:1140px;margin:auto;padding:0 5%;background:#fffffa;color:#183f43;font:16px/1.5 system-ui,sans-serif}
+a{color:#075f5f;font-weight:600;text-underline-offset:.2em}
+a:hover{color:#9c411c}
+header,footer,nav{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
+header,footer{justify-content:space-between;padding:20px 0;border-bottom:1px solid #bfceca}
+header a:first-child{font:25px Georgia,serif;text-decoration:none;letter-spacing:-.8px}
+main{display:grid;grid-template-columns:1.35fr 1fr;gap:5%;align-items:center;padding:36px 0}
+figure{margin:0}
+svg{background:#e5ebe4;display:block;width:100%;border:1px solid #becfc5;border-radius:4px}
+path{fill-rule:evenodd}
+.lot{fill:#fbf8ed;stroke:#adc1bc;stroke-width:.4}
+.lot.active{fill:#ffe1a3;stroke:#9f521d;stroke-width:.8}
+.building{fill:#54807d;stroke:#163e43;stroke-width:.4;cursor:pointer}
+.building:hover,.building.active{fill:#d6511e;stroke:#722e17;stroke-width:.9}
+figcaption,footer,small{font-size:14px;color:#466466}
+figcaption{display:flex;justify-content:space-between;margin-top:9px;gap:10px}
+h1{font:normal clamp(37px,4.3vw,56px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:9px 0}
+p{margin:12px 0}
+.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#a84623;font-weight:700}
+select{width:100%;background:white;padding:10px 8px;font:inherit;color:inherit;border:1px solid #71918f;border-radius:5px;margin-top:6px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:16px 0}
+dt{color:#466466}
+dd{margin:0;text-align:right;font-weight:600}
+footer{border-top:1px solid #bfceca;border-bottom:0}
+[hidden]{display:none}
+@media(max-width:780px){body{max-width:600px}main{display:flex;flex-direction:column;gap:18px;padding:20px 0}figure,section{width:100%}header{padding:14px 0;font-size:14px}header a:first-child{font-size:21px}svg{max-height:52vh}h1{font-size:37px}}
+</style>
+</head>
+<body>
+<header><a href="../../">Open Cambridge</a><a href="https://github.com/burhanazeem/open-cambridge/tree/main/examples/berkshire">View source ↗</a></header>
+<main>
+<figure>
+<svg id="map" viewBox="-166 -150 310 300" role="img" aria-label="North-up footprint map. The selected structure is orange and matching parcels are gold. Use the footprint menu for keyboard selection."></svg>
+<figcaption><span id="count">Loading the block…</span><span>North ↑</span></figcaption>
+</figure>
+<section>
+<div class="eyebrow">Developer example &nbsp; / &nbsp; 01</div>
+<h1>Berkshire Street</h1>
+<p>Pick a building to see where its footprint crosses a parcel line. This example runs on a single <a href="7_3.json">JSON file</a>.</p>
+<noscript>Turn on JavaScript or open the JSON file directly.</noscript>
+<div id="controls" hidden>
+<label for="rows">Footprint and City ID</label>
+<select id="rows"></select>
+<div aria-live="polite">
+<dl>
+<dt>Mapped peak</dt><dd id="height"></dd>
+<dt>Layer revision</dt><dd id="date"></dd>
+<dt>Parcel overlaps</dt><dd id="lots"></dd>
+</dl>
+<p id="note"></p>
+</div>
+<nav><a id="atlas">Inspect on map →</a><a id="walk">Street view →</a><a id="sources">Check sources →</a></nav>
+</div>
+<p><small>Gold indicates overlapping assessment parcels. Overlaps do not establish legal lot boundaries. The map shows portions of parcels and includes outbuildings.</small></p>
+</section>
+</main>
+<footer>
+<nav><a href="7_3.glb" download>Download 3D block ↓</a><a href="index.json">Source dates</a></nav>
+<nav><a href="https://github.com/burhanazeem/open-cambridge/blob/main/BUILD.md">Build your own</a>
+<a href="https://github.com/burhanazeem/open-cambridge/issues/new/choose">Suggest a change ↗</a></nav>
+</footer>
+<script src="block.js" defer></script>
+</body>
+</html>
