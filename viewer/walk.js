@@ -1,3 +1,4 @@
+import { setWallFinish, trialTextures } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
 import { afterRain } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
@@ -69,6 +70,8 @@ let state = {
   range: 225,
   angle: 38 * rad,
   plain: false,
+  grade: new URLSearchParams(location.search).get("grade") === "film",
+  textures: trialTextures(location.search),
   textured: new URLSearchParams(location.search).get("surfaces") !== "basic",
   light: lightName(new URLSearchParams(location.search).get("light")),
   auto: false,
@@ -504,7 +507,17 @@ function applyLighting() {
   renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700);
   renderer.shadowMap.needsUpdate = true;
 }
+function showFinishes() {
+  for (const name of ["textures", "grade"]) {
+    $(name).checked = state[name];
+    $(name).disabled = state.plain;
+  }
+  canvas.classList.toggle("film", state.grade && !state.plain);
+  setWallFinish(mats, state.textures && !state.plain);
+  dirty = true;
+}
 function showMode() {
+  showFinishes();
   $("roof").classList.toggle("on", state.roof);
   $("street").classList.toggle("on", !state.roof);
   applyLighting();
@@ -867,6 +880,16 @@ function controls() {
     setWalk(false);
     await loadBlock(true);
     trees.visible = !state.roof;
+  }
+  for (const name of ["textures", "grade"]) {
+    $(name).onchange = (e) => {
+      state[name] = e.target.checked;
+      const url = new URL(location.href);
+      if (state[name]) url.searchParams.set(name, name === "textures" ? "1" : "film");
+      else url.searchParams.delete(name);
+      history.replaceState(null, "", url);
+      showFinishes();
+    };
   }
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;

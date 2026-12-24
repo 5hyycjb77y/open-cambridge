@@ -7,10 +7,10 @@ const places={
     title:'Central Square',
     alt:'A brick church and a hardware store with striped awnings face an intersection shared by a streetcar, an automobile and a horse.',
     summary:'Look past the open streetcar to the horse and wagon. Across the tracks, striped awnings shade the windows of Central Square Hardware.',
-    known:'A street photograph dated around 1915 sets the viewpoint. The church spire, the hardware store and the open streetcar all appear in it. A separate view from above, dated 1916, shows how the streets met beside the church.',
-    limits:'The square may have changed between exposures. The paint, lettering, car number, clothing, faces and light are interpretations. The photographs cannot establish how much parking there was on a typical day.',
-    links:[['Street photograph · about 1915, page 56',river+'#page=56'],['View from above · 1916, page 22',river+'#page=22']],
-    marks:[[.39,.53,'The church','The rose window sits beside the tall spire. In the 1916 view from above, the church fills the narrow end of the block.'],[.27,.713,'An open car','The photograph shows passengers on open benches. The car number and the shade of red are illustrative.'],[.8,.65,'The hardware store','The striped awnings hang below the long shop sign. Look up to see the dormers set into the sloping roof.']]
+    known:'A street photograph from about 1915 shows the open streetcar, spire and striped awnings. The 1916 Cambridge Directory lists Central Square Hardware Co. at 670–676 Massachusetts Avenue. A 1916 view from above shows how the streets met beside the church.',
+    limits:'The colors, lettering, car number and people are reconstructed. A single view cannot tell us which vehicles were parked or how much curb space drivers usually occupied.',
+    links:[['Street photograph · about 1915, page 56',river+'#page=56'],['View from above · 1916, page 22',river+'#page=22'],['Cambridge Directory · 1916, page 414','https://ldsgenealogy.com/MA/books/The-Cambridge-Directory-1916-part-38.htm']],
+    marks:[[.39,.53,'The church','The rose window sits beside the tall spire. In the 1916 view from above, the church fills the narrow end of the block.'],[.27,.713,'An open car','The photograph shows passengers on open benches. The car number and the shade of red are illustrative.'],[.8,.65,'The hardware store','Look for the long sign above the striped awnings. The 1916 directory lists the shop at 670–676 Massachusetts Avenue.']]
   },
   harvard:{
     title:'Harvard Square',

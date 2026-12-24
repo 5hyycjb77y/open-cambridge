@@ -439,6 +439,10 @@
         padding: 24px;
         background: var(--paper);
       }
+      #guide label { display: block; margin: 8px 0; }
+      #guide input { accent-color: #075b59; }
+      #guide p { line-height: 1.5; }
+      #scene.film { filter: url("#filmCurve"); }
       dialog::backdrop {
         background: #182f36a8;
       }
@@ -635,6 +639,23 @@
     </style>
   </head>
   <body>
+    <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+      <defs>
+        <filter id="filmCurve" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="linearRGB">
+          <feColorMatrix type="matrix" values="
+            1.03937 -0.03576 -0.00361 0 0
+            -0.01063 1.01424 -0.00361 0 0
+            -0.01063 -0.03576 1.04639 0 0
+            0 0 0 1 0" />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0 0.0529 0.1188 0.18858 0.2596 0.33053 0.40058 0.46924 0.53621 0.6013 0.66439 0.72543 0.7844 0.8413 0.89617 0.94905 1" />
+            <feFuncG type="table" tableValues="0 0.0529 0.1188 0.18858 0.2596 0.33053 0.40058 0.46924 0.53621 0.6013 0.66439 0.72543 0.7844 0.8413 0.89617 0.94905 1" />
+            <feFuncB type="table" tableValues="0 0.0529 0.1188 0.18858 0.2596 0.33053 0.40058 0.46924 0.53621 0.6013 0.66439 0.72543 0.7844 0.8413 0.89617 0.94905 1" />
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
     <canvas
       id="scene"
       tabindex="0"
@@ -674,7 +695,7 @@
         <div class="card" id="style">
           <button id="art" class="on">Illustrated</button><button id="raw" title="Plain geometry without fog, trees or decorative building details">Geometry</button>
         </div>
-        <button id="help" aria-label="How to explore the city">?</button>
+        <button id="help" title="View settings and controls" aria-label="View settings and controls">?</button>
       </div>
     </header>
     <aside id="detail" class="card" hidden>
@@ -716,6 +737,9 @@
     <div id="notice" hidden></div>
     <dialog id="guide">
       <h2>Exploring Cambridge</h2>
+      <label><input id="grade" type="checkbox" /> <b>Film contrast</b></label>
+      <label><input id="textures" type="checkbox" /> <b>Brick and clapboard detail</b></label>
+      <p>Film contrast deepens shadows and lifts the midtones. Close-up brick and painted boards use illustrative colors. Switch to Geometry to hide both effects.</p>
       <label><input id="surfaces" type="checkbox" checked /> <b>Detailed street surfaces</b></label>
       <p>In Illustrated mode, add pavement texture and soft shadows near curbs and buildings.
         Turn this off for a lighter view.</p>
@@ -766,6 +790,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=c450bb5b4a"></script>
+    <script defer src="walk/app.js?v=450beeabb2"></script>
   </body>
 </html>
