@@ -6,11 +6,12 @@ import json
 from pathlib import Path
 import struct
 import numpy as np
+from check_facades import verify
 
 ROOT = Path(__file__).resolve().parent
 
 
-def audit(buildings, folder):
+def audit(buildings, folder, attributes=None):
     if not __debug__:
         raise RuntimeError('Run the checker without Python optimization so assertions are enabled.')
     pins = json.loads((ROOT/'mesh_sources.json').read_text())
@@ -60,15 +61,7 @@ def audit(buildings, folder):
     assert rows == set(register)
     assert len(rows) == index['stats']['matched']
     assert vertices == index['stats']['vertices'] and faces == index['stats']['triangles']
-    hints = json.loads((folder/'facades.json').read_text())
-    for row,values in hints.items():
-        assert features[int(row)][2]=='BLDG' and len(values)==4
-        mat, style, stories, year = values
-        assert mat in {None,'brick','shingle','clapboard','siding','stucco','concrete','glass','metal','stone'}
-        assert stories is None or 0 < stories <= 50
-        assert year is None or 1600 <= year <= 2026
-    assert len(hints) == 7160 and sum(int(k) in rows for k in hints) == 6929
-    assert [sum(item[i] is not None for item in hints.values()) for i in range(4)] == [7114,7151,7160,7154]
+    hints = verify(attributes or folder, features, rows)
     print('Tiles', len(index['tiles']), 'models',len(rows),'vertices',vertices,'triangles',faces)
     print('Sloped upward facets on',nonflat,'models. Tiny or degenerate triangles',degenerate)
     print('Median IoU',np.median([float(r['iou']) for r in models]))
@@ -80,5 +73,6 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--buildings',type=Path,default=ROOT.parent/'buildings.json')
     ap.add_argument('--tiles',type=Path,default=ROOT/'tiles')
+    ap.add_argument('--attributes',type=Path,help='Alternate folder for facade files')
     args=ap.parse_args()
-    audit(args.buildings,args.tiles)
+    audit(args.buildings,args.tiles,args.attributes)

@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Hampshire &amp; Prospect · Open Cambridge</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        --pine: #075653;
+        --ink: #183e3f;
+        --muted: #536867;
+        --rust: #b14725;
+        --line: #d8ded8;
+        --cream: #fffef8;
+        --warm: #ffda80;
+        --shade: 0 4px 21px #132b3230, 0 1px 3px #132b321c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.4 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background: #dde5df;
+        height: 100dvh;
+        overflow: hidden;
+      }
+      button,
+      a,
+      select,
+      input {
+        font: inherit;
+        cursor: pointer;
+        touch-action: manipulation;
+        color: inherit;
+      }
+      button,
+      select,
+      a {
+        text-decoration: none;
+        font-weight: 600;
+      }
+      button,
+      select {
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        padding: 10px 13px;
+      }
+      button:hover,
+      a:hover {
+        background: #e3eae3;
+      }
+      button[aria-pressed="true"] {
+        color: white;
+        background: var(--pine);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #e4883b;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: none;
+        outline: 0;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      .card,
+      dialog {
+        background: var(--cream);
+        box-shadow: var(--shade);
+        border-radius: 15px;
+        border: 0;
+      }
+      .card {
+        position: fixed;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      header {
+        left: 18px;
+        top: 18px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 13px 17px;
+      }
+      #mark {
+        display: flex;
+        padding: 5px 10px 5px 0;
+        border-right: 1px solid var(--line);
+      }
+      .tiny {
+        letter-spacing: 1.6px;
+        font-size: 10px;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--rust);
+      }
+      h1 {
+        font:
+          26px/1.05 Georgia,
+          serif;
+        letter-spacing: -0.8px;
+        margin-top: 3px;
+      }
+      nav {
+        padding: 5px;
+        left: 18px;
+        top: 106px;
+        display: flex;
+        gap: 2px;
+      }
+      nav button {
+        font-size: 13px;
+      }
+      #tray {
+        top: 18px;
+        right: 18px;
+        width: 323px;
+        padding: 17px 19px 16px;
+        max-height: calc(100dvh - 66px);
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      #tray h2 {
+        font:
+          26px/1.2 Georgia,
+          serif;
+        letter-spacing: -0.6px;
+      }
+      #tray .tiny {
+        margin-top: 2px;
+      }
+      #fold {
+        padding: 2px 7px;
+        font-size: 19px;
+      }
+      #range {
+        width: 100%;
+        font-size: 14px;
+        text-align: left;
+        background: #e8eeea;
+        padding: 10px;
+        margin: 15px 0 9px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        text-align: right;
+        padding: 6px 0;
+      }
+      td {
+        border-bottom: 1px solid #e3e7df;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      th {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      td:last-child {
+        font-weight: 680;
+        color: var(--pine);
+      }
+      td i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        background: #41667f;
+        margin-right: 7px;
+      }
+      #smallprint,
+      .help {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.44;
+      }
+      #fact {
+        margin-top: 9px;
+        padding: 8px 10px;
+        border-left: 3px solid var(--pine);
+        font-size: 13px;
+        background: #eff4ec;
+      }
+      #smallprint {
+        margin-top: 7px;
+      }
+      #tools {
+        margin-top: 11px;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      #tools b {
+        font-size: 15px;
+      }
+      #reset {
+        font-size: 12px;
+        color: var(--pine);
+        padding: 4px;
+        text-decoration: underline;
+      }
+      #tray label {
+        display: block;
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 570;
+      }
+      output {
+        float: right;
+        font-variant-numeric: tabular-nums;
+        color: var(--pine);
+      }
+      input[type="range"] {
+        accent-color: var(--pine);
+        width: 100%;
+        height: 15px;
+        margin: 4px 0 0;
+      }
+      #bottom {
+        margin: 16px 0 0;
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        font-size: 12px;
+      }
+      #bottom button,
+      #bottom a {
+        background: #e6eeea;
+        border-radius: 8px;
+        text-align: center;
+        padding: 9px 8px;
+        text-decoration: none;
+        flex: 1;
+      }
+      #player {
+        bottom: 42px;
+        left: 18px;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 6px 9px 6px 6px;
+      }
+      #play {
+        min-width: 82px;
+        color: #1a3937;
+        background: var(--warm);
+      }
+      #speed {
+        padding: 9px 4px;
+      }
+      #signal {
+        border-left: 1px solid var(--line);
+        padding: 1px 9px 1px 13px;
+        min-width: 155px;
+      }
+      #phase {
+        font-size: 13px;
+        font-weight: 650;
+      }
+      #signal small {
+        display: block;
+        font-size: 10px;
+        color: var(--muted);
+      }
+      #notes {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: space-between;
+        color: white;
+        background: #0c302ddd;
+        align-items: center;
+        font-size: 11px;
+        gap: 10px;
+        padding: 6px 18px;
+      }
+      #notes a {
+        color: #fff;
+        text-decoration: underline;
+      }
+      #notes a:hover {
+        background: none;
+      }
+      dialog {
+        padding: 22px;
+        max-height: 90dvh;
+        width: min(490px, 94vw);
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      dialog h2 {
+        font:
+          28px Georgia,
+          serif;
+        margin: 2px 0 12px;
+      }
+      dialog p {
+        margin: 10px 0;
+      }
+      dialog a,
+      #loading a {
+        color: var(--pine);
+        text-decoration: underline;
+      }
+      dialog::backdrop {
+        background: #18373875;
+      }
+      #info {
+        bottom: 111px;
+        left: 18px;
+        padding: 14px 19px;
+        width: 290px;
+      }
+      #info .close {
+        float: right;
+        padding: 2px 6px;
+      }
+      #info h2 {
+        font:
+          23px Georgia,
+          serif;
+        margin: 6px 0;
+      }
+      #info a {
+        display: inline-block;
+        margin-right: 13px;
+        color: var(--pine);
+        font-size: 13px;
+        text-decoration: underline;
+        margin-top: 8px;
+      }
+      #loading {
+        position: fixed;
+        inset: 0;
+        background: #f5f5eb;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        z-index: 10;
+        padding: 20px;
+      }
+      #loading h2 {
+        font:
+          32px Georgia,
+          serif;
+        margin-bottom: 12px;
+      }
+      #turns {
+        font-size: 12px;
+      }
+      summary {
+        font-size: 13px;
+        cursor: pointer;
+        margin: 11px 0 4px;
+        color: var(--pine);
+        font-weight: 640;
+      }
+      #turns table {
+        font-size: 12px;
+      }
+      #tray .ban {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--pine);
+        cursor: pointer;
+      }
+      #noLeft,
+      #design {
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        accent-color: var(--pine);
+        cursor: pointer;
+      }
+      #affected,
+      #designNote {
+        font-size: 12px;
+        color: #923517;
+        padding-top: 5px;
+      }
+      #park {
+        padding: 8px 9px;
+        width: 100%;
+        font-size: 13px;
+        border: 1px solid #b5c8c0;
+        margin-top: 9px;
+      }
+      #camHint {
+        position: fixed;
+        bottom: 51px;
+        right: 24px;
+        font-size: 12px;
+        color: white;
+        text-shadow: 0 1px 3px #183738;
+        pointer-events: none;
+      }
+      @media (max-width: 780px) {
+        header {
+          top: 10px;
+          left: 10px;
+          right: 10px;
+          padding: 11px 13px;
+          gap: 9px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+        .tiny {
+          font-size: 9px;
+        }
+        nav {
+          top: 87px;
+          left: 10px;
+        }
+        nav button {
+          font-size: 12px;
+          padding: 8px 11px;
+        }
+        #tray {
+          top: auto;
+          left: 10px;
+          right: 10px;
+          bottom: 35px;
+          width: auto;
+          padding: 12px 15px;
+          max-height: 65dvh;
+          z-index: 4;
+        }
+        #tray h2 {
+          font-size: 21px;
+        }
+        #fold {
+          font-size: 14px;
+          background: #e2ebe5;
+          padding: 6px 9px;
+        }
+        #player {
+          bottom: 112px;
+          left: 10px;
+          right: 10px;
+          font-size: 12px;
+          padding: 4px;
+        }
+        #signal {
+          min-width: 0;
+          flex: 1;
+          padding: 2px 6px;
+        }
+        #phase {
+          font-size: 11px;
+        }
+        #play {
+          min-width: 70px;
+          padding: 10px 9px;
+        }
+        #info {
+          bottom: 175px;
+          left: 10px;
+          width: calc(100% - 20px);
+        }
+        #notes {
+          padding: 6px 10px;
+          font-size: 10px;
+          justify-content: center;
+        }
+        #notes span:last-child,
+        #camHint {
+          display: none;
+        }
+        #mark svg {
+          width: 27px;
+        }
+        #tray label {
+          margin-top: 8px;
+        }
+      }
+      @media (max-height: 490px) and (min-width: 781px) {
+        #tray {
+          width: 275px;
+        }
+        #camHint {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="view"
+      tabindex="0"
+      aria-label="Interactive intersection model. Use drag to orbit, scroll to zoom, or click a building to inspect its records."
+    ></canvas>
+    <header class="card">
+      <a id="mark" href="./" aria-label="Open Cambridge home"
+        ><svg width="34" height="38" viewBox="0 0 40 44">
+          <path fill="#0f5352" d="M1 12 18 3v17L1 29zM1 31l17-9 17 9-17 10z" />
+          <path fill="#df6c39" d="M20 3l17 9v17l-17-9z" /></svg
+      ></a>
+      <div>
+        <div class="tiny">Open Cambridge &nbsp; / &nbsp; Street study 01</div>
+        <h1>Hampshire &amp; Prospect</h1>
+      </div>
+    </header>
+    <nav class="card" aria-label="Camera">
+      <button id="aerial" aria-pressed="true">Aerial</button><button id="curb">Curbside</button
+      ><button id="plan">Plan</button
+      ><button id="reverse" title="View from opposite side" aria-label="Reverse angle">↶</button>
+    </nav>
+    <div id="camHint">Drag to look · Scroll to zoom · Select a building</div>
+    <section id="player" class="card">
+      <button id="play">Ⅱ Pause</button
+      ><select id="speed" aria-label="Playback speed">
+        <option value="1">1×</option>
+        <option value="2">2×</option>
+        <option value="5">5×</option>
+        <option value="10">10×</option>
+      </select>
+      <div id="signal">
+        <div id="phase"></div>
+        <small>Illustrative signal cycle</small>
+      </div>
+      <button id="resetTime" aria-label="Restart playback" title="Restart playback">↺</button>
+    </section>
+    <section id="info" class="card" hidden>
+      <button class="close" aria-label="Close building details">×</button>
+      <div id="building"></div>
+    </section>
+    <aside id="tray" class="card">
+      <div class="row">
+        <div>
+          <h2>Traffic patterns</h2>
+          <div class="tiny">Counts from April 26, 2023</div>
+        </div>
+        <button
+          id="fold"
+          aria-expanded="true"
+          aria-controls="body"
+          title="Show or hide traffic controls"
+        >
+          −
+        </button>
+      </div>
+      <div id="body">
+        <select id="range" aria-label="Count period on April 26 2023">
+          <option value="07:00">7–8 am</option>
+          <option value="08:00" selected>8–9 am</option>
+          <option value="16:00">4–5 pm</option>
+          <option value="17:00">5–6 pm</option>
+          <option value="07:00,120">Full morning · 7–9 am</option>
+          <option value="16:00,120">Full evening · 4–6 pm</option>
+        </select>
+        <table>
+          <thead>
+            <tr>
+              <th>Movement</th>
+              <th>Counted</th>
+              <th>What if</th>
+            </tr>
+          </thead>
+          <tbody id="totals"></tbody>
+        </table>
+        <p id="fact"></p>
+        <p id="smallprint">
+          Counts predate the bike lane redesign and 2026 turn ban. The drawing uses later street
+          geometry.
+        </p>
+        <details id="turns">
+          <summary>Motor vehicles by approach</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>From</th>
+                <th>Left</th>
+                <th>Straight</th>
+                <th>Right</th>
+              </tr>
+            </thead>
+            <tbody id="legs"></tbody>
+          </table>
+          <div class="help">Scenario movements, excluding U-turns.</div>
+        </details>
+        <div id="tools">
+          <div class="row"><b>What if?</b><button id="reset">Reset</button></div>
+          <label for="shift">Switch cars to bikes <output id="nShift">0%</output></label>
+          <input type="range" min="0" max="50" step="5" value="0" id="shift" />
+          <label for="traffic">Motor vehicle demand <output id="nTraffic">0%</output></label>
+          <input type="range" min="-50" max="50" step="5" value="0" id="traffic" />
+          <label for="turn">Change car turns <output id="nTurn">0%</output></label>
+          <input type="range" min="-50" max="50" step="5" value="0" id="turn" />
+          <label class="ban"
+            ><input id="noLeft" type="checkbox" />Apply 2026 southbound left turn ban</label
+          >
+          <p id="affected" role="status" hidden></p>
+          <label class="ban"><input type="checkbox" id="design" />Show 2026 design markings</label>
+          <p id="designNote" hidden>Approximate plan overlay. Playback still uses the old paths.</p>
+          <button id="park" aria-pressed="false">Try a curbside parklet</button>
+        </div>
+        <div class="row" id="bottom">
+          <button id="how">Data &amp; limits</button
+          ><a href="walk.html#F_764504_2961058">Walk the block ↗</a>
+        </div>
+      </div>
+    </aside>
+    <footer id="notes">
+      <span>Illustrative movement · No delay or safety forecast</span
+      ><span
+        >Cambridge GIS &nbsp; / &nbsp;
+        <a href="https://github.com/burhanazeem/open-cambridge/blob/main/walk/STREETS-PILOT.md"
+          >Sources &amp; methods ↗</a
+        ></span
+      >
+    </footer>
+    <dialog id="about">
+      <div class="tiny">Street study 01</div>
+      <h2>What the model can tell you</h2>
+      <p>
+        The totals come from the
+        <a
+          href="https://www.cambridgema.gov/-/media/files/traffic/2023/hampshirest/counts/hampshirestreetcountsapril2023.pdf"
+          target="_blank"
+          rel="noopener"
+          >observed turning and crossing counts</a
+        >
+        from one Wednesday, before the
+        <a
+          href="https://www.cambridgema.gov/streetsandtransportation/projectsandprograms/hampshirestreetsafetyimprovementproject"
+          target="_blank"
+          rel="noopener"
+          >Hampshire Street redesign</a
+        >. One person can account for more than one counted movement. Buses are included in motor
+        vehicles.
+      </p>
+      <p>
+        <b>What if</b> scales all motor traffic first. Each eligible car trip switched adds one bicycle
+        trip following the same turn. Changing car turns moves demand between left and right turns as a
+        group and straight trips. The left-to-right split stays fixed. Totals are rounded.
+      </p>
+      <p>
+        The
+        <a
+          href="https://www.cambridgema.gov/departments/transportation/news/2026/11/prospectstreetandhampshirestreetturnrestriction"
+          target="_blank"
+          rel="noopener"
+          >November 2026 restriction</a
+        >
+        removes the left onto Hampshire from southbound Prospect. The switch sets those motor movements
+        aside after the other changes. Bike and pedestrian counts stay in place. A lower local count
+        tells us nothing about total trips across Cambridge. We have no measured diversion or new signal
+        plan in this scene.
+      </p>
+      <p>
+        The
+        <a
+          href="https://www.cambridgema.gov/-/media/files/traffic/2026projects/intersectionsafetyprogram/hampshireatprospect/202606hampshire_prospectrollplan.pdf#page=2"
+          target="_blank"
+          rel="noopener"
+          >2026 plan overlay</a
+        >
+        draws selected markings, posts, dividers and a sign. It does not change paths, signals or
+        movements. Use both checkboxes to also remove southbound left turns.
+      </p>
+      <p>
+        Playback spreads counts within their 15-minute intervals. Sequences, speeds, lane paths and the
+        102-second signal cycle are illustrative. Queues, gaps and conflicts are uncalibrated. This
+        cannot predict delay, diversion, emissions or crashes.
+      </p>
+      <p>
+        Try converting about 40 feet of curb parking west of Prospect to a small seating area. It
+        changes only the drawing. Access, drainage, visibility and clearance need field and engineering
+        review.
+      </p>
+      <p>
+        Mapped buildings, markings and street fixtures come from different years. Some buildings have
+        changed. Aerial and curbside views add illustrative details. Click a building for its parcel.
+      </p>
+      <form method="dialog"><button aria-pressed="true">Close</button></form>
+    </dialog>
+    <div id="loading">
+      <h2>Hampshire &amp; Prospect</h2>
+      <p id="message">Loading buildings and intersection counts…</p>
+      <a href="./">Open Cambridge</a>
+    </div>
+    <script src="walk/traffic.js?v=0da61993e0" defer></script>
+  </body>
+</html>

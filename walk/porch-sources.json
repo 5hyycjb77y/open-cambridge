@@ -1,0 +1,122 @@
+{
+  "publisher": "City of Cambridge, Massachusetts GIS",
+  "sources": [
+    {
+      "layer": "BASEMAP_Buildings",
+      "rows": 18236,
+      "metadata": "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_buildings",
+      "download": "https://gis.cambridgema.gov/download/shp/BASEMAP_Buildings.shp.zip",
+      "last_modified": "2026-10-28",
+      "sha256_selected_members": "eda4cc484d1bf1695363c5d62d50713c3adcac7eac0a06eebfe199ce532db07a"
+    },
+    {
+      "layer": "BASEMAP_Porches",
+      "rows": 4838,
+      "metadata": "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_porches",
+      "download": "https://gis.cambridgema.gov/download/shp/BASEMAP_Porches.shp.zip",
+      "last_modified": "2020-04-15",
+      "sha256_selected_members": "0b312f4e83f187368b645a8291fd0e0983ad522a5693624e2dcb18e073717fc9"
+    },
+    {
+      "layer": "BASEMAP_Decks",
+      "rows": 6611,
+      "metadata": "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_decks",
+      "download": "https://gis.cambridgema.gov/download/shp/BASEMAP_Decks.shp.zip",
+      "last_modified": "2020-04-15",
+      "sha256_selected_members": "14e0a703eafbc78b4508d8c4a13c32e81729e692625755b869330f7e11eca6da"
+    },
+    {
+      "layer": "BASEMAP_Stairs",
+      "rows": 18411,
+      "metadata": "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_stairs",
+      "download": "https://gis.cambridgema.gov/download/shp/BASEMAP_Stairs.shp.zip",
+      "last_modified": "2020-04-15",
+      "sha256_selected_members": "9f0e117fdd23babec817610bef414ca2771e783de1ccbb9a0945af9c0290b9a6"
+    },
+    {
+      "layer": "BASEMAP_MiscStructures",
+      "rows": 637,
+      "metadata": "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_miscstructures",
+      "download": "https://gis.cambridgema.gov/download/shp/BASEMAP_MiscStructures.shp.zip",
+      "last_modified": "2020-04-15",
+      "sha256_selected_members": "22d9599a0d7730594bc30394d6d46320e210dcef3abb8b7d5c31c8e1ac8ee3d5"
+    },
+    {
+      "layer": "BASEMAP_Walls",
+      "rows": 7624,
+      "metadata": "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_walls",
+      "download": "https://gis.cambridgema.gov/download/shp/BASEMAP_Walls.shp.zip",
+      "last_modified": "2020-04-15",
+      "sha256_selected_members": "6840fa57f0d959fa6b7a9bdc1bb8879e0ce5b6b4f3f47962a8bc3ef8f13562a2"
+    },
+    {
+      "layer": "BASEMAP_Fences",
+      "rows": 23153,
+      "metadata": "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_fences",
+      "download": "https://gis.cambridgema.gov/download/shp/BASEMAP_Fences.shp.zip",
+      "last_modified": "2020-04-15",
+      "sha256_selected_members": "f142ab2e4860cdcddb3ba3a340ae494a51572c02d1210fee64303c2127cba8cb"
+    }
+  ],
+  "license": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "source_digest": "SHA-256 over uncompressed cpg, dbf, prj, shp and shx, in order",
+  "crs": "EPSG:2249",
+  "origin_feet": [
+    761000,
+    2963000
+  ],
+  "xy_units_per_us_survey_foot": 10,
+  "buildings": 10521,
+  "matches": {
+    "porches": {
+      "direct": 4611,
+      "small": 65,
+      "detached": 88,
+      "ambiguous": 48,
+      "interior_overlap": 27,
+      "parts": 4839,
+      "buildings": 3411
+    },
+    "decks": {
+      "direct": 6176,
+      "detached": 222,
+      "interior_overlap": 91,
+      "ambiguous": 109,
+      "complex": 9,
+      "small": 26,
+      "parts": 6633,
+      "buildings": 4541
+    },
+    "steps": {
+      "detached": 1959,
+      "direct": 12675,
+      "distant": 134,
+      "via_platform": 3171,
+      "small": 296,
+      "ambiguous": 102,
+      "interior_overlap": 83,
+      "complex": 3,
+      "parts": 18423,
+      "buildings": 8994
+    }
+  },
+  "context": {
+    "walls": 7586,
+    "fences": 23141,
+    "structures": 638
+  },
+  "outputs": {
+    "porches.json.gz": {
+      "sha256_uncompressed": "7395166c801dd75b0f0ad3dcc1aa9a436d5b4eadf63613168f9e342db239843a",
+      "bytes_gzip": 764361
+    },
+    "porch-matches.csv.gz": {
+      "sha256_uncompressed": "1f39ba37caab8455b0097db9a3fc7ba28b3ae4da378b2f2c389f3cfc7ac6c15a",
+      "bytes_gzip": 297815
+    },
+    "ancillaries.json.gz": {
+      "sha256_uncompressed": "7deaa20827afe655348c453507db504c4ba786338d0c7cc22d7e9e1d1dd40962",
+      "bytes_gzip": 868375
+    }
+  }
+}

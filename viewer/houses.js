@@ -2,7 +2,8 @@
 // Decorative siding and glazing are intentionally separate from the city geometry.
 import * as T from "three";
 import { facadeCanvas, FACADE_KINDS } from "./facades.js";
-import { addEntry } from "./entry.js";
+import { relief, frontageStyle } from "./frontage.js";
+import { addEntry, planEntry } from "./entry.js";
 import earcut from "earcut";
 import manifest from "../walk/tiles/index.json";
 const tiles = new Map(),
@@ -133,6 +134,7 @@ export function houses(group, near, skip, mats, plain, streets, x, y) {
     if (!groups.has(mat)) groups.set(mat, new Batch(mat));
     return groups.get(mat);
   }
+  const decoration = relief(group, mats);
   for (const b of near) {
     const row = b[4],
       official = models.get(row);
@@ -166,13 +168,37 @@ export function houses(group, near, skip, mats, plain, streets, x, y) {
             : h > 38 && row % 3
               ? "brick"
               : "wood";
+    if (FACADE_KINDS.includes(b[9]?.material)) key = b[9].material;
     const aux = b[2] !== "BLDG" || h < 7;
+    const distance = Math.hypot(
+      Math.max(b.box[0] - x, x - b.box[2], 0),
+      Math.max(b.box[1] - y, y - b.box[3], 0),
+    );
+    b.detailed =
+      !plain &&
+      !aux &&
+      distance < 210 &&
+      h < 93 &&
+      Math.max(b.box[2] - b.box[0], b.box[3] - b.box[1]) <= 175 &&
+      key !== "glass";
+    const style = frontageStyle(b, key);
+    b.entryHint = { trim: style.trim, door: style.accent, ...b[9] };
     let wall = plain ? neutral : wallMaterial(key, row % 4, aux);
+    const wood = key === "wood",
+      brick = key === "brick";
+    const body = b.detailed
+      ? wood
+        ? mats.boards.mat
+        : brick
+          ? mats.brick.mat
+          : wallMaterial(key, row % 4, true)
+      : null;
+    const baseTint = wood || b[9]?.wall ? new T.Color(style.wall) : new T.Color(0xfefefe);
     const roof = plain ? neutral : mats.shingle.mat;
     const levels =
       rec?.[2] && rec[2] > 0
         ? Math.max(1, Math.floor(rec[2]))
-        : Math.max(1, Math.round((h - (h < 50 ? 5 : 0)) / (h > 52 ? 12 : 10)));
+        : b[8]?.[2] || Math.max(1, Math.round((h - (h < 50 ? 5 : 0)) / (h > 52 ? 12 : 10)));
     const normals = new Map(),
       faces = [];
     for (let i = 0; i < f.length; i += 3) {
@@ -254,7 +280,13 @@ export function houses(group, near, skip, mats, plain, streets, x, y) {
         count = Math.max(1, Math.round(w / (modern ? 6.4 : 8.3)));
       const blank = w < 4.5 || reg.hi - reg.lo < 6 || reg.lo > 4;
       function paint(tri, noWindows) {
-        const material = plain ? neutral : noWindows ? wallMaterial(key, row % 4, true) : wall;
+        const material = b.detailed
+          ? body
+          : plain
+            ? neutral
+            : noWindows
+              ? wallMaterial(key, row % 4, true)
+              : wall;
         const uv = tri.map(([x, y, z]) => [
           ((x * reg.ny - y * reg.nx - reg.min) * count) / Math.max(w, 0.01),
           (z - 0.52) / reg.band,
@@ -264,6 +296,7 @@ export function houses(group, near, skip, mats, plain, streets, x, y) {
           row,
           tri.map((p) => {
             const l = 0.78 + limit(p[2] / 15, 0, 1) * 0.22;
+            if (b.detailed) return [baseTint.r * l, baseTint.g * l, baseTint.b * l];
             return plain
               ? official
                 ? [l * 0.66, l * 0.8, l * 0.85]
@@ -290,13 +323,12 @@ export function houses(group, near, skip, mats, plain, streets, x, y) {
         for (let j = 2; j < poly.length; j++) paint([poly[0], poly[j - 1], poly[j]], top);
       }
     }
-    if (
-      !plain &&
-      !aux &&
-      b.residential &&
-      Math.hypot((b.box[0] + b.box[2]) / 2 - x, (b.box[1] + b.box[3]) / 2 - y) < 250
-    )
-      addEntry({ row, faces, b, group, streets });
+    const site =
+      !plain && !aux && b.residential && distance < 250 ? planEntry({ row, faces, b, streets }) : null;
+    if (site) addEntry({ row, faces, b, group, streets, site });
+    b.shop = null;
+    b.windows = b.detailed ? decoration.building(b, faces, levels, site, style, distance, streets) : 0;
   }
+  decoration.flush();
   for (const pair of groups.values()) pair.finish(group);
 }

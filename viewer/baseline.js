@@ -1,0 +1,627 @@
+// North-up State Plane Massachusetts Mainland, US survey feet. All overlays
+// share one transform. Reuse the last exact map extent while a new one loads.
+const $ = (id) => document.getElementById(id),
+  canvas = $("map"),
+  ctx = canvas.getContext("2d");
+const plan = {
+  city: [-430, -20, 27000],
+  central: [2255, -4595, 1420],
+  harvard: [-1860, -1570, 1370],
+  kendall: [7080, -5620, 1670],
+  inman: [3531.8, -2085.4, 1030],
+  brattle: [-3880, -434, 810],
+  berkshire: [5942, -2470, 920],
+  porter: [-2060, 3710, 1650],
+};
+const bands = [
+  ["#b57248", "2010"],
+  ["#b9a4d8", "2014–17"],
+  ["#37bda8", "2018"],
+  ["#5496e6", "2020–23"],
+  ["#9b9d96", "No 3D match"],
+  ["#f03758", "Review date"],
+];
+const norm = (s) =>
+  String(s || "")
+    .toLowerCase()
+    .replace(/street\b/g, "st")
+    .replace(/avenue\b/g, "ave")
+    .replace(/massachusetts\b/g, "mass")
+    .replace(/road\b/g, "rd")
+    .replace(/[^a-z0-9]/g, "");
+const box = (polys) => {
+  let l = Infinity,
+    r = -Infinity,
+    s = Infinity,
+    n = -Infinity;
+  for (const poly of polys) {
+    const a = poly[0];
+    for (let i = 0; i < a.length; i += 2) {
+      l = Math.min(l, a[i]);
+      r = Math.max(r, a[i]);
+      s = Math.min(s, a[i + 1]);
+      n = Math.max(n, a[i + 1]);
+    }
+  }
+  return [l / 10, s / 10, r / 10, n / 10];
+};
+const bound = (v, a, b) => Math.max(a, Math.min(b, v)),
+  format = (n) => Number(n).toLocaleString("en-US", { maximumFractionDigits: 1 });
+let W,
+  H,
+  x,
+  y,
+  z,
+  split = 0.5,
+  compare = false,
+  selected = -1,
+  foot = null,
+  seq = 0,
+  timeout,
+  frame,
+  P = [],
+  B = [],
+  water = [],
+  zoomReady = false;
+let conflicts = [],
+  reviewIndex = -1;
+const layers = {},
+  flight = Object.create(null),
+  params = new URLSearchParams(location.hash.slice(1));
+const service = "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/";
+function band(b) {
+  const year = Number(b[6]?.[0]?.slice(0, 4));
+  if (!year) return 4;
+  return Math.max(Number(b[7]?.[3] || 0), Number(b[9]?.completed || 0)) > year
+    ? 5
+    : year <= 2010
+      ? 0
+      : year < 2018
+        ? 1
+        : year === 2018
+          ? 2
+          : 3;
+}
+const bounds = () => [x - W / 2 / z, y - H / 2 / z, x + W / 2 / z, y + H / 2 / z];
+function visible(b, view) {
+  return b[0] <= view[2] && b[1] <= view[3] && b[2] >= view[0] && b[3] >= view[1];
+}
+function path(polys) {
+  ctx.beginPath();
+  for (const poly of polys)
+    for (const ring of poly) {
+      for (let i = 0; i < ring.length; i += 2) {
+        const u = W / 2 + (ring[i] / 10 - x) * z,
+          v = H / 2 - (ring[i + 1] / 10 - y) * z;
+        if (!i) ctx.moveTo(u, v);
+        else ctx.lineTo(u, v);
+      }
+      ctx.closePath();
+    }
+}
+const paths = (polys, fill, stroke, width = 1) => {
+  path(polys);
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill("evenodd");
+  }
+  if (stroke) {
+    ctx.lineWidth = width;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  }
+};
+function base(view) {
+  ctx.fillStyle = "#dce5dc";
+  ctx.fillRect(0, 0, W, H);
+  for (const poly of water) if (visible(poly.box, view)) paths([poly], "#96c8d1");
+  for (const p of P)
+    if (visible(p.box, view))
+      paths(
+        p[8],
+        /Open Space|Park/.test(p[7]) ? "#a6c799" : "#faf7ea",
+        z > 0.11 ? "#a8bbad" : null,
+        0.75,
+      );
+  for (const b of B)
+    if (visible(b.box, view)) paths(b[3], "#c4c2b6", z > 0.28 ? "#918977" : null, 0.72);
+}
+function placeRaster(asset) {
+  const [l, s, r, n] = asset.view;
+  ctx.drawImage(asset.img, W / 2 + (l - x) * z, H / 2 - (n - y) * z, (r - l) * z, (n - s) * z);
+}
+function draw() {
+  frame = 0;
+  if (!zoomReady) return;
+  const view = bounds(),
+    aerial = $("air").checked && layers[2026],
+    age = $("age").checked;
+  if (!aerial || !layers[2026].view.every((a, i) => Math.abs(a - view[i]) < 0.002)) base(view);
+  if (aerial) placeRaster(aerial);
+  if (age)
+    for (const b of B)
+      if (visible(b.box, view))
+        paths(b[3], bands[band(b)][0] + "df", z > 0.16 ? "#293e4699" : null, 0.65);
+  if ($("lots").checked && z > 0.06) {
+    for (const p of P)
+      if (visible(p.box, view))
+        paths(p[8], null, aerial ? "#fff2b5de" : "#417679ad", z > 0.43 ? 1.28 : 0.79);
+  }
+  if (P[selected]) paths(P[selected][8], "#ffb73c39", "#ffb533", 3.4);
+  if (foot) paths(foot[3], "#fff6", "#fffbef", 2.15);
+  if (compare) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W * split, H);
+    ctx.clip();
+    ctx.fillStyle = "#eee9d9";
+    ctx.fillRect(0, 0, W, H);
+    const historic = layers[$("year").value];
+    if (historic) placeRaster(historic);
+    ctx.restore();
+  }
+  const scale =
+    [10, 25, 50, 100, 200, 500, 1000, 2000, 5000]
+      .filter((d) => d * z < Math.min(W * 0.25, 137))
+      .at(-1) || 10;
+  const bottom = H - 46;
+  ctx.lineCap = "butt";
+  ctx.fillStyle = "#fffdf4eb";
+  ctx.fillRect(10, bottom - 21, scale * z + 20, 34);
+  ctx.fillStyle = "#173a3c";
+  ctx.font = "600 11px system-ui";
+  ctx.fillText(format(scale) + " ft", 19, bottom - 4);
+  ctx.fillRect(19, bottom, scale * z, 3);
+}
+function paint() {
+  if (!frame) frame = requestAnimationFrame(draw);
+}
+function note(msg) {
+  $("banner").hidden = !msg;
+  $("banner").textContent = msg || "";
+}
+function share() {
+  const qs = new URLSearchParams({ x: x.toFixed(1), y: y.toFixed(1), w: Math.round(W / z) });
+  if (compare) {
+    qs.set("year", $("year").value);
+    qs.set("split", Math.round(split * 100));
+  }
+  if (P[selected]) qs.set("lot", P[selected][2]);
+  if (foot) qs.set("row", foot[4]);
+  if ($("age").checked) qs.set("dates", "1");
+  if (!$("lots").checked) qs.set("lots", "0");
+  if (!$("air").checked) qs.set("air", "0");
+  history.replaceState(null, "", "#" + qs);
+}
+async function refresh(n) {
+  share();
+  const years = [...($("air").checked ? ["2026"] : []), ...(compare ? [$("year").value] : [])];
+  if (!years.length) {
+    note("");
+    paint();
+    return;
+  }
+  const view = bounds(),
+    bbox = view.map((v, i) => +(v + (i % 2 ? 2963000 : 761000)).toFixed(4)).join(",");
+  const ratio = Math.min(devicePixelRatio || 1, 1.55, 2280 / W, 1960 / H);
+  const dims = [Math.round(W * ratio), Math.round(H * ratio)].join(",");
+  note("Loading city imagery…");
+  const failures = [];
+  await Promise.all(
+    years.map(async (year) => {
+      const name =
+        year === "1916" ? "Bromley_1916" : year === "2023" ? "Bluesky_2023" : "Cambridge_" + year;
+      const url =
+        service +
+        name +
+        "/MapServer/export?bbox=" +
+        bbox +
+        "&bboxSR=2249&imageSR=2249&size=" +
+        dims +
+        "&format=jpg&f=image";
+      if (layers[year]?.url === url) return;
+      const img = new Image();
+      img.referrerPolicy = "no-referrer";
+      img.alt = "City layer " + year;
+      flight[year] = img;
+      try {
+        img.src = url;
+        await img.decode();
+        if (n !== seq) return;
+        if (!img.naturalWidth || img.naturalWidth !== Math.round(W * ratio))
+          throw new Error("No image");
+        layers[year] = { view, img, url };
+      } catch (e) {
+        if (n === seq) {
+          failures.push(year);
+          delete layers[year];
+        }
+      } finally {
+        if (flight[year] === img) delete flight[year];
+      }
+      paint();
+    }),
+  );
+  if (n !== seq) return;
+  $("right").innerHTML =
+    $("air").checked && layers[2026]
+      ? "<strong>2026</strong> City imagery"
+      : "<strong>2026</strong> Vector map";
+  note(failures.length ? failures.join(" and ") + " imagery unavailable. Move the map to retry." : "");
+  paint();
+}
+function changed(delay = 290) {
+  x = bound(x, -13600, 12700);
+  y = bound(y, -9350, 9580);
+  z = bound(z, Math.min(W / 27000, H / 19600), 4.3);
+  paint();
+  clearTimeout(timeout);
+  const n = ++seq;
+  timeout = setTimeout(() => refresh(n), delay);
+}
+function resize() {
+  const last = W;
+  W = canvas.clientWidth;
+  H = canvas.clientHeight;
+  const r = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(r * W);
+  canvas.height = Math.round(r * H);
+  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+  if (zoomReady) {
+    z *= W / last;
+    changed();
+  }
+}
+function move(u, v, width) {
+  x = u;
+  y = v;
+  z = W / width;
+  changed(25);
+}
+function place(id) {
+  const [u, v, w] = plan[id];
+  $("where").value = id;
+  select(-1, null);
+  move(u, v, id === "city" ? Math.max(w, (19600 * W) / H) : w * Math.min(1, Math.max(0.62, W / 860)));
+}
+function zoom(f, a = W / 2, b = H / 2) {
+  const old = z;
+  z = bound(z * f, Math.min(W / 27000, H / 19600), 4.3);
+  x += (a - W / 2) * (1 / old - 1 / z);
+  y -= (b - H / 2) * (1 / old - 1 / z);
+  $("where").value = "custom";
+  changed();
+}
+function select(i, b) {
+  selected = i;
+  foot = b;
+  const p = P[i],
+    r = $("record"),
+    links = $("jump");
+  r.replaceChildren();
+  links.replaceChildren();
+  $("clear").hidden = !p && !b;
+  const row = (k, v) => {
+    let el = document.createElement("div");
+    el.className = "pair";
+    el.append(k);
+    const val = document.createElement("b");
+    val.textContent = v;
+    el.append(val);
+    r.append(el);
+  };
+  const link = (t, h) => {
+    const a = document.createElement("a");
+    a.href = h;
+    a.textContent = t;
+    links.append(a);
+  };
+  if (!p && !b) {
+    $("sub").textContent = "City inventory";
+    $("parcel").textContent = "12,920 parcel polygons";
+    row("Footprint features", format(B.length));
+    row("Matched 3D records", "13,567");
+    row("From 2010", "11,706");
+    $("explain").textContent =
+      "The current lots were published for FY2027. Older 3D models can disagree with the 2026 footprint layer. Turn on model dates to see where.";
+    return;
+  }
+  $("sub").textContent = p ? "Map–lot · " + p[1] : "No parcel match";
+  $("parcel").textContent = p?.[0] || b?.[9]?.name || p?.[2] || "Unlabeled footprint";
+  if (p) {
+    row("Mapped area", format(p.area) + " ft²");
+    row("City land area", p[5] ? format(p[5]) + " ft²" : "Unknown");
+    row("Parcel layer", "Sep 2026");
+    row("Base districts", p[6].split("|").join(" · ") || "Unknown");
+  }
+  if (b) {
+    row("Building", b[0] || "Row " + b[4]);
+    row("Footprint layer", "Oct 2026");
+    row("3D source", b[6]?.[0] || "No match");
+    if (b[7]?.[3]) row("Assessor year built", b[7][3]);
+    if (b[9]?.feature) row("Record", b[9].name);
+    if (b[9]?.completed) row("Project completed", b[9].completed);
+    if (b[9]?.reviewed) row("Source checked", b[9].reviewed);
+    if (b[6]) row("Shape overlap", b[6][1] + "%");
+  }
+  $("explain").textContent =
+    b && band(b) === 5
+      ? "Review needed. The construction or completion year is later than the 3D source. Check the imagery before reusing this shape."
+      : b?.[9]?.feature ||
+        "Layer dates describe revisions. Actual survey dates may differ. Parcel areas use the mapped polygon and the city land use record.";
+  if (p) {
+    link("3D parcel →", "Cambridge.html#" + p[2]);
+    link("Street view →", "walk.html#" + p[2]);
+  }
+  if (/^https:\/\//.test(b?.[9]?.source || "")) link("Exterior source ↗", b[9].source);
+}
+function focus(i, b) {
+  const p = P[i];
+  if (!p) return;
+  select(i, b || p.main);
+  $("where").value = "custom";
+  const [l, s, r, n] = b?.box || p.box;
+  move((l + r) / 2, (s + n) / 2, Math.max(380, (r - l) * 1.7, (((n - s) * W) / H) * 1.6));
+  $("search").value = "";
+  $("suggest").hidden = true;
+}
+function pick(a, b) {
+  if (compare && a < W * split) {
+    note("Select a lot on the 2026 side.");
+    return;
+  }
+  const e = x + (a - W / 2) / z,
+    n = y - (b - H / 2) / z,
+    pt = [e, n, e, n];
+  if (z < 0.079) {
+    zoom(3.5, a, b);
+    return;
+  }
+  const hit = (items, id) =>
+    items.findIndex((t) => {
+      if (!visible(t.box, pt)) return false;
+      path(t[id]);
+      return ctx.isPointInPath((a * canvas.width) / W, (b * canvas.height) / H, "evenodd");
+    });
+  const i = hit(P, 8),
+    j = hit(B, 3);
+  select(i >= 0 ? i : (B[j]?.[5]?.[0]?.[0] ?? -1), B[j] || P[i]?.main);
+  if (innerWidth <= 730 && selected >= 0) $("side").scrollTop = $("side").scrollHeight;
+  note("");
+  share();
+  paint();
+}
+function splitTo(v) {
+  split = bound(v, 0.04, 0.96);
+  $("splitter").style.left = split * 100 + "%";
+  $("splitter").setAttribute("aria-valuenow", Math.round(split * 100));
+  paint();
+}
+function show() {
+  for (const k of ["year", "splitter", "left"]) $(k).hidden = !compare;
+  $("compare").setAttribute("aria-pressed", compare);
+  $("now").setAttribute("aria-pressed", !compare);
+  $("colorKey").hidden = !$("age").checked;
+  $("review").hidden = !$("age").checked || !conflicts.length;
+  $("guide").hidden = !$("age").checked;
+  $("guide").textContent =
+    "Colors show the date of the matched 3D source. Pink marks a later construction or completion year.";
+  $("left").innerHTML =
+    "<strong>" + $("year").value + "</strong> " + ($("year").value === "1916" ? "Bromley" : "Aerial");
+  $("credit").textContent =
+    "City of Cambridge GIS" +
+    (compare && $("year").value === "1916" ? " · Bromley / Harvard Map Collection" : "") +
+    (compare ? " · Modern lots on right" : " · FY2027 parcels");
+  $("instructions").textContent = compare
+    ? "Slide the divider. Select a modern parcel on the right. Historic map alignment is approximate."
+    : "Click a lot for records. Drag to pan and scroll to zoom. At city scale, zoom in to see boundaries.";
+  $("right").innerHTML = $("air").checked
+    ? "<strong>2026</strong> City imagery"
+    : "<strong>2026</strong> Vector map";
+  changed(15);
+}
+function bind() {
+  $("review").textContent = "Inspect " + conflicts.length + " date conflicts →";
+  $("review").onclick = () => {
+    reviewIndex = (reviewIndex + 1) % conflicts.length;
+    const b = conflicts[reviewIndex];
+    compare = false;
+    focus(b[5][0][0], b);
+    show();
+    $("review").textContent = "Next conflict · " + (reviewIndex + 1) + " of " + conflicts.length + " →";
+  };
+  $("sources").onclick = () => $("about").showModal();
+  $("colorKey").innerHTML = bands
+    .map(([c, t]) => '<span><i class="chip" style="background:' + c + '"></i>' + t + "</span>")
+    .join("");
+  $("where").onchange = () => place($("where").value);
+  $("year").onchange = show;
+  for (const k of ["age", "lots", "air"]) $(k).onchange = show;
+  $("now").onclick = () => {
+    compare = false;
+    show();
+  };
+  $("compare").onclick = () => {
+    compare = true;
+    show();
+  };
+  $("clear").onclick = () => {
+    select(-1, null);
+    share();
+    paint();
+  };
+  $("plus").onclick = () => zoom(1.6);
+  $("minus").onclick = () => zoom(1 / 1.6);
+  $("all").onclick = () => place("city");
+  const divider = $("splitter");
+  divider.onpointerdown = (e) => divider.setPointerCapture(e.pointerId);
+  divider.onpointermove = (e) => {
+    if (divider.hasPointerCapture(e.pointerId))
+      splitTo((e.clientX - canvas.getBoundingClientRect().left) / W);
+  };
+  divider.onpointerup = () => share();
+  divider.onkeydown = (e) => {
+    if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
+      e.preventDefault();
+      splitTo(
+        e.key === "Home"
+          ? 0.04
+          : e.key === "End"
+            ? 0.96
+            : split + (e.key === "ArrowLeft" ? -0.05 : 0.05),
+      );
+      share();
+    }
+  };
+  canvas.onwheel = (e) => {
+    e.preventDefault();
+    zoom(Math.exp(-e.deltaY * 0.0018), e.offsetX, e.offsetY);
+  };
+  const points = new Map();
+  let drag;
+  canvas.onpointerdown = (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    points.set(e.pointerId, e);
+    drag = points.size === 1 ? [e.offsetX, e.offsetY] : null;
+  };
+  canvas.onpointermove = (e) => {
+    const old = points.get(e.pointerId);
+    if (!old) return;
+    if (points.size === 2) {
+      const q = [...points.values()].find((a) => a.pointerId !== e.pointerId);
+      const r = (v) => Math.hypot(q.offsetX - v.offsetX, q.offsetY - v.offsetY);
+      if (r(old) > 4) zoom(r(e) / r(old), (q.offsetX + e.offsetX) / 2, (q.offsetY + e.offsetY) / 2);
+    } else {
+      x -= (e.offsetX - old.offsetX) / z;
+      y += (e.offsetY - old.offsetY) / z;
+      $("where").value = "custom";
+      changed();
+    }
+    points.set(e.pointerId, e);
+  };
+  canvas.onpointerup = (e) => {
+    if (drag && Math.hypot(e.offsetX - drag[0], e.offsetY - drag[1]) < 5) pick(e.offsetX, e.offsetY);
+    points.delete(e.pointerId);
+    drag = null;
+  };
+  canvas.onpointercancel = () => {
+    points.clear();
+    drag = null;
+  };
+  canvas.onkeydown = (e) => {
+    if (e.key === "+" || e.key === "=") zoom(1.6);
+    if (e.key === "-") zoom(1 / 1.6);
+    if (e.key.startsWith("Arrow")) {
+      e.preventDefault();
+      x += (({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0) * 100) / z;
+      y += (({ ArrowUp: 1, ArrowDown: -1 }[e.key] || 0) * 100) / z;
+      changed();
+    }
+  };
+  const q = $("search"),
+    list = $("suggest");
+  q.oninput = () => {
+    list.replaceChildren();
+    const s = norm(q.value);
+    if (!s) {
+      list.hidden = true;
+      return;
+    }
+    const rank = [];
+    P.forEach((p, i) => {
+      const a = p.terms;
+      if (a.some((t) => t.includes(s)))
+        rank.push([a.includes(s) ? 0 : a.some((t) => t.startsWith(s)) ? 1 : 2, i]);
+    });
+    rank.sort((a, b) => a[0] - b[0]);
+    for (const [, i] of rank.slice(0, 10)) {
+      const p = P[i],
+        b = document.createElement("button");
+      b.textContent = (p[0] || p[2]) + " · " + p[1];
+      const landmark = p.landmarks?.find((t) =>
+        [t[9].name, t[9].address].some((v) => norm(v).includes(s)),
+      );
+      if (landmark) b.textContent = landmark[9].name + " · " + (landmark[9].address || p[0]);
+      b.onclick = () => focus(i, landmark);
+      list.append(b);
+    }
+    if (!rank.length) list.textContent = "No matching parcel";
+    list.hidden = false;
+  };
+  q.onkeydown = (e) => {
+    if (e.key === "Enter") list.querySelector("button")?.click();
+    if (e.key === "Escape") list.hidden = true;
+  };
+  document.addEventListener("pointerdown", (e) => {
+    if (!e.target.closest("#searchBox")) list.hidden = true;
+  });
+  new ResizeObserver(resize).observe($("stage"));
+}
+async function init() {
+  const res = await fetch("walk/sites.dat?v=20261223c");
+  if (!res.ok) throw Error("Could not load parcels");
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  const data =
+    bytes[0] === 31
+      ? await new Response(
+          new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
+        ).json()
+      : JSON.parse(new TextDecoder().decode(bytes));
+  P = data.P;
+  B = data.B;
+  water = data.water;
+  for (const poly of water) poly.box = box([poly]);
+  for (const p of P) {
+    p.box = box(p[8]);
+    p.terms = [p[0], p[1], p[2]].map(norm);
+    p.area = p[9];
+  }
+  for (const b of B) {
+    b.box = box(b[3]);
+    const p = P[b[5][0]?.[0]];
+    if (!p) continue;
+    if (b[9]?.name) {
+      p.terms.push(norm(b[9].name));
+      if (b[9]?.address) p.terms.push(norm(b[9].address));
+      (p.landmarks ??= []).push(b);
+    }
+    const score = (b[2] === "BLDG" ? 1e8 : 0) + (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]);
+    if (!p.main || score > p.score) {
+      p.main = b;
+      p.score = score;
+    }
+  }
+  conflicts = B.filter((b) => band(b) === 5 && b[5]?.length).sort(
+    (a, b) => (b[9]?.completed || 0) - (a[9]?.completed || 0) || a[4] - b[4],
+  );
+  resize();
+  bind();
+  zoomReady = true;
+  if ([...$("year").options].some((o) => o.value === params.get("year"))) {
+    compare = true;
+    $("year").value = params.get("year");
+  }
+  $("lots").checked = params.get("lots") !== "0";
+  $("air").checked = params.get("air") !== "0";
+  $("age").checked = params.get("dates") === "1";
+  splitTo(+params.get("split") / 100 || 0.5);
+  const i = P.findIndex((p) => p[2] === params.get("lot"));
+  if (
+    ["x", "y", "w"].every((k) => params.has(k) && Number.isFinite(+params.get(k))) &&
+    +params.get("w") > 0
+  ) {
+    $("where").value = "custom";
+    select(i, B.find((b) => b[4] === +params.get("row") && b[5].some((q) => q[0] === i)) || P[i]?.main);
+    move(+params.get("x"), +params.get("y"), +params.get("w"));
+  } else if (i >= 0)
+    focus(
+      i,
+      B.find((b) => b[4] === +params.get("row") && b[5].some((q) => q[0] === i)),
+    );
+  else place(Object.hasOwn(plan, params.get("place")) ? params.get("place") : "central");
+  show();
+}
+init().catch((e) => {
+  console.error(e);
+  note("The map could not start. " + e.message);
+});

@@ -89,7 +89,12 @@ footer{align-items:start;flex-direction:column;gap:12px}
 }
 @media(max-width:1190px){.actions{display:grid;grid-template-columns:1fr 1fr}#copy{grid-column:span 2}}
 @media(max-width:374px){.action{width:100%}.stats div{padding-inline:8px}nav{font-size:12px}.brand{font-size:20px}}
-</style>
+ .study{display:grid;grid-template-columns:1.18fr 1fr;gap:clamp(25px,5vw,70px);align-items:center;margin-top:35px;padding-bottom:35px;border-bottom:1px solid var(--rule)}
+.study-shot{display:block;background:var(--tint) url("walk/traffic.jpg") center/cover;aspect-ratio:1.588;border:1px solid var(--rule);border-radius:13px}
+.study .description{color:var(--muted);margin:14px 0 18px;max-width:49ch}
+.study .choices{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}
+@media(max-width:780px){.study{grid-template-columns:1fr;gap:18px}.study .choices{gap:12px}}
+.actions{display:grid;grid-template-columns:1fr 1fr}#copy{grid-column:auto;order:4;background:var(--paper);color:var(--teal)}#copy:hover{background:var(--tint)}.actions .action{padding:12px 6px}.actions .current{background:var(--teal);color:white} @media(max-width:500px){.actions .action{font-size:12px}.actions svg{display:none}}</style>
 </head>
 <body>
 <div class="page">
@@ -103,12 +108,13 @@ footer{align-items:start;flex-direction:column;gap:12px}
 <main>
 <section class="hero" aria-labelledby="title">
 <div>
-<p class="eyebrow">Cambridge, Massachusetts &nbsp; / &nbsp; FY2027</p>
-<h1 id="title">Check a parcel in Cambridge.</h1>
-<p class="lead">Walk down a street in 3D, inspect a parcel or help check one detail about a building or zoning boundary.</p>
+<p class="eyebrow">Cambridge, Massachusetts &nbsp; / &nbsp; 2026 baseline</p>
+<h1 id="title">Explore Cambridge in 3D.</h1>
+<p class="lead">Explore the city’s 2026 map, check lot lines and walk down a street. Slide <a href="baseline.html#place=kendall&amp;year=1916">Kendall Square back to 1916</a>.</p>
 <div class="actions">
+<a href="baseline.html" class="action current">2026 map &amp; lots →</a>
 <button class="action" type="button" id="copy" aria-describedby="scope" aria-controls="prompt"><svg width="17" height="18" viewBox="0 0 17 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.25" y="5.25" width="10.5" height="11.5" rx="2"/><path d="M11 3V2.5A1.25 1.25 0 0 0 9.75 1.25H2.5A1.25 1.25 0 0 0 1.25 2.5V11A1.25 1.25 0 0 0 2.5 12.25H3"/></svg>Copy Codex prompt</button>
-<a class="action secondary" href="Cambridge.html">Atlas <span aria-hidden="true">→</span></a>
+<a class="action secondary" href="Cambridge.html">3D atlas <span aria-hidden="true">→</span></a>
 <a class="action walklink" href="walk.html">Street view <span aria-hidden="true">→</span></a>
 </div>
 <p class="explain" id="scope">Paste the prompt into your own Codex account. If signed in to GitHub, Codex can publicly claim one task and submit one proposed review under your name. If signed out, it saves a local draft. A person checks the evidence.</p>
@@ -128,8 +134,14 @@ footer{align-items:start;flex-direction:column;gap:12px}
 <dl class="stats" aria-label="Snapshot coverage">
 <div><dt>Parcel polygons</dt><dd>12,920</dd></div>
 <div><dt>Mapped footprints</dt><dd>18,234</dd></div>
-<div><dt>Pilot review tasks</dt><dd>20</dd></div>
+<div><dt>Dated 3D shapes</dt><dd>13,567</dd></div>
 </dl>
+<section class="study" aria-labelledby="intersection">
+<a class="study-shot" href="streets.html" aria-label="Open the 3D intersection at Hampshire and Prospect streets"></a>
+<div><p class="eyebrow">Street study 01 &nbsp; / &nbsp; Inman Square</p><h2 id="intersection">Hampshire &amp; Prospect</h2>
+<p class="description">Watch a morning commute from the curb. Compare the city’s April 2023 counts with a different mix of cars and bikes, or see which trips the 2026 turn restriction affects. The movement is illustrative.</p>
+<div class="choices"><a class="action" href="streets.html">Explore the intersection →</a><a href="streets.html#view=plan&amp;design=1&amp;noLeft=1">See the 2026 design</a></div></div>
+</section>
 <section class="example" aria-labelledby="example">
 <div><p class="eyebrow">A question from the pilot</p><h2 id="example">How big is this lot?</h2></div>
 <p>At <a href="Cambridge.html#F_766939_2960510~area">112 Berkshire St</a>, the city’s land use table lists 7,472 square feet. The mapped parcel measures about 7,317 square feet. A dated deed or recorded plan could help explain the difference. <a href="walk.html#F_766939_2960510~roof">View the lot from above →</a></p>

@@ -1,3 +1,5 @@
+import { streetscape } from "./intersection.js";
+import { readCity } from "./context.js";
 import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
@@ -31,26 +33,6 @@ const norm = (s) =>
     .replace(/massachusetts\b/g, "mass")
     .replace(/[^a-z0-9]/g, "");
 const near = (b, x, y, r) => x + r >= b[0] && x - r <= b[2] && y + r >= b[1] && y - r <= b[3];
-function bounds(polys) {
-  const b = [Infinity, Infinity, -Infinity, -Infinity];
-  for (let poly of polys) {
-    const r = poly[0];
-    for (let i = 0; i < r.length; i += 2) {
-      b[0] = Math.min(b[0], r[i] / 10);
-      b[1] = Math.min(b[1], r[i + 1] / 10);
-      b[2] = Math.max(b[2], r[i] / 10);
-      b[3] = Math.max(b[3], r[i + 1] / 10);
-    }
-  }
-  return b;
-}
-async function jsonGz(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw Error("Missing map data. Check your connection and reload.");
-  const bytes = new Uint8Array(await res.arrayBuffer());
-  if (bytes[0] !== 31) return JSON.parse(new TextDecoder().decode(bytes));
-  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
-}
 const city = new T.Scene(),
   cam = new T.PerspectiveCamera(61, 1, 0.35, 1450),
   clock = new T.Clock(false),
@@ -122,7 +104,7 @@ function setup() {
   });
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.normalBias = 0.08;
-  sun.shadow.bias = -0.0002;
+  sun.shadow.bias = -0.00046;
   mats = materials();
   for (const v of Object.values(mats)) v.mat.userData.shared = true;
   function size() {
@@ -140,6 +122,7 @@ function dispose(group) {
   city.remove(group);
   let materials = new Set();
   group.traverse((o) => {
+    if (o.isInstancedMesh) o.dispose();
     o.geometry?.dispose();
     if (o.material && !o.material.userData.shared) materials.add(o.material);
   });
@@ -176,6 +159,7 @@ async function loadBlock(force = false) {
     t = new T.Group();
   const group = B.filter((b) => near(b.box, x, y, 760));
   drawGround(g, streets, water, x, y, mats);
+  if (!state.plain) streetscape(g, streets, x, y, mats);
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485);
   houses(h, group, pilot, mats, state.plain, streets, x, y);
   if (!state.plain) {
@@ -373,11 +357,11 @@ function draw() {
       -pivot[1] + dy * hor,
     );
     cam.lookAt(pivot[0], 15, -pivot[1]);
-    city.fog.density = 0.00194;
+    city.fog.density = state.plain ? 0 : 0.00194;
   } else {
     cam.position.set(s.x, 5.75, -s.y);
     cam.lookAt(s.x + dx, 5.75 + Math.tan(state.tilt), -s.y - dy);
-    city.fog.density = 0.0037;
+    city.fog.density = state.plain ? 0 : 0.0037;
   }
   skybox.position.copy(cam.position);
   const [cx, cy] = blockCenter(s);
@@ -492,6 +476,10 @@ function targetPos(x, y, name) {
 function showMode() {
   $("roof").classList.toggle("on", state.roof);
   $("street").classList.toggle("on", !state.roof);
+  skybox.visible = !state.plain;
+  renderer.shadowMap.enabled = !state.plain;
+  renderer.shadowMap.needsUpdate = true;
+  sun.intensity = state.plain ? 1.65 : 2.52;
   $("raw").classList.toggle("on", state.plain);
   $("art").classList.toggle("on", !state.plain);
 }
@@ -528,6 +516,12 @@ async function jump(i, initial = false) {
   const dist = Math.hypot(x - s.x, y - s.y);
   state.tilt = clamp(Math.atan2((target?.[1] || 30) * 0.42 - 5, dist), 0.04, 0.42);
   state.range = clamp(Math.max(p.box[2] - p.box[0], p.box[3] - p.box[1]) * 1.33, 155, 425);
+  if (state.roof && target?.[4] === 8639 && !state.plain) {
+    state.yaw = 0.322;
+    state.angle = 17 * rad;
+    state.range = 159;
+    focusB = [-3889, -406];
+  }
   if (dist > 470) {
     state.roof = true;
     focusB = [p[3], p[4]];
@@ -586,12 +580,33 @@ function describe(b) {
       line("Shape overlap", fmt(model[1]) + "%");
   if (material?.[0]) html += line("Wall type hint", material[0]);
   if (material?.[3]) html += line("Year built", String(material[3]));
+  if (material?.[1]) html += line("Assessor style", material[1]);
+  if (material?.[2]) html += line("Reported stories", material[2]);
+  if (b[8]?.[0] || b[8]?.[1]) html += line("Roof record", b[8].slice(0, 2).filter(Boolean).join(" · "));
+  const extras = b.entryFeatures;
+  if (extras)
+    html += line(
+      "Mapped nearby",
+      ["porches", "steps", "decks"]
+        .filter((k) => extras[k]?.length)
+        .map((k) => (k === "porches" ? "porch" : k))
+        .join(", "),
+    );
+  if (!state.plain && !pilot && b.windows) html += line("Window layout", "Illustrative");
+  if (b[9]?.completed) html += line("Project completion", String(b[9].completed));
+  if (b[9]?.reviewed) html += line("Source checked", b[9].reviewed);
+  if (b[9]?.name) html += line("Building", b[9].name);
+  if (b[9]?.feature) html += line("Exterior record", b[9].feature);
+
   const flags = [];
   if (p && b[5][0][1] < 90)
     flags.push("Showing the largest parcel overlap (" + fmt(b[5][0][1]) + "%).");
   if (matched && b[1] && Math.abs(b[1] - model[4]) >= 5)
     flags.push("The two peak estimates differ by " + fmt(Math.abs(b[1] - model[4])) + " ft.");
-  if (matched && material?.[3] && Number(material[3]) > Number(model[0]?.slice(0, 4)))
+  if (
+    matched &&
+    Math.max(Number(material?.[3] || 0), b[9]?.completed || 0) > Number(model[0]?.slice(0, 4))
+  )
     flags.push("The building record is newer than this 3D model.");
   html +=
     "</dl>" +
@@ -599,9 +614,18 @@ function describe(b) {
     "<p><small>" +
     notes +
     ' Heights are approximate.</small></p><div id="refs">';
+  if (/^https:\/\/[^\s"<>]+$/.test(b[9]?.source || ""))
+    html +=
+      '<a href="' + clean(b[9].source) + '" target="_blank" rel="noopener">Exterior source ↗</a>';
   if (p) {
     html += '<a href="Cambridge.html#' + p[2] + '">Parcel details →</a>';
     $("atlas").href = "Cambridge.html#" + p[2];
+    html +=
+      '<a href="baseline.html#lot=' +
+      encodeURIComponent(p[2]) +
+      "&amp;row=" +
+      b[4] +
+      '&amp;dates=1">Check dates ↗</a>';
     selected = b[5][0][0];
     updateLink();
   } else {
@@ -619,7 +643,9 @@ function pick(x, y) {
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
   for (let hit of ray.intersectObject(solids, true)) {
     const d = hit.object.userData,
-      b = d.bldgID ? byId.get(d.bldgID) : byRow.get(d.rows?.[hit.faceIndex]);
+      b = d.bldgID
+        ? byId.get(d.bldgID)
+        : byRow.get(d.instances?.[hit.instanceId] ?? d.rows?.[hit.faceIndex]);
     if (b) {
       describe(b);
       return;
@@ -838,27 +864,9 @@ function error(e) {
 let home;
 async function start() {
   setup();
-  const [network, data] = await Promise.all([jsonGz("walk/streets.json.gz"), jsonGz("walk/sites.dat")]);
-  streets = network;
-  ({ P, B, water } = data);
+  ({ P, B, water, streets } = await readCity());
   byId = new Map(B.map((b) => [b[0], b]));
   byRow = new Map(B.map((b) => [b[4], b]));
-  for (const p of P) p.box = bounds(p[8]);
-  for (const b of B) {
-    b.box = bounds(b[3]);
-    const p = P[b[5][0]?.[0]];
-    const score = (b[2] === "BLDG" ? 1e7 : 0) + (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]);
-    if (p && (!p.main || score > p.score)) {
-      p.main = b;
-      p.score = score;
-    }
-  }
-  for (const b of B) {
-    const p = P[b[5][0]?.[0]];
-    b.residential = p?.[7] === "Residential" && p.main === b && b[5][0][1] >= 85;
-    b.address = p?.[0];
-  }
-  for (const r of streets.paths) r.box = bounds([[r[1]]]);
   nav = createNavigator(streets.paths);
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
   $("loading").textContent = "Matching roof geometry to building footprints…";

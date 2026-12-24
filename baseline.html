@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fffdf6" />
+    <title>Open Cambridge · 2026 lots and earlier maps</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        --ink: #163e40;
+        --pine: #075b59;
+        --line: #d2ddd7;
+        --sand: #fffef8;
+        --quiet: #526763;
+        --copper: #a13d26;
+        --yellow: #ffda83;
+        --shadow: 0 2px 9px #19333427;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--sand);
+        color: var(--ink);
+        font:
+          14px/1.45 system-ui,
+          -apple-system,
+          sans-serif;
+        display: flex;
+        height: 100dvh;
+        flex-direction: column;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      a {
+        color: var(--pine);
+        font-weight: 620;
+        text-underline-offset: 3px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        background: var(--sand);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 12px;
+        min-width: 0;
+      }
+      button,
+      select {
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        background: #eef1e8;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #e59637;
+      }
+      button[aria-pressed="true"],
+      .primary {
+        background: var(--pine);
+        color: white;
+        border-color: var(--pine);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header,
+      .line,
+      nav,
+      .actions,
+      .switches {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header {
+        padding: 14px 22px;
+        border-bottom: 1px solid var(--line);
+        gap: 26px;
+      }
+      h1 {
+        font:
+          29px/1 Georgia,
+          serif;
+        letter-spacing: -1px;
+        white-space: nowrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      nav {
+        margin-left: auto;
+        font-size: 13px;
+        gap: 20px;
+      }
+      nav a {
+        text-decoration: none;
+      }
+      #searchBox {
+        position: relative;
+        flex: 1;
+        max-width: 415px;
+      }
+      #search {
+        width: 100%;
+        background: #f1f4ef;
+      }
+      #suggest {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: max(100%, 290px);
+        max-height: 45vh;
+        overflow: auto;
+        background: var(--sand);
+        box-shadow: var(--shadow);
+        z-index: 6;
+        border-radius: 10px;
+      }
+      #suggest button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: 0;
+        font-size: 13px;
+      }
+      #suggest small {
+        float: right;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 310px 1fr;
+        min-height: 0;
+        flex: 1;
+      }
+      aside {
+        overflow: auto;
+        scrollbar-width: thin;
+        padding: 20px;
+        border-right: 1px solid var(--line);
+      }
+      .kicker {
+        font-size: 10px;
+        letter-spacing: 1.65px;
+        text-transform: uppercase;
+        color: var(--copper);
+        font-weight: 750;
+      }
+      h2 {
+        font:
+          30px/1.09 Georgia,
+          serif;
+        letter-spacing: -0.6px;
+        margin: 6px 0 12px;
+      }
+      aside p {
+        font-size: 13px;
+        color: var(--quiet);
+        margin: 7px 0;
+      }
+      section + section {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        margin-top: 17px;
+      }
+      .line {
+        justify-content: space-between;
+      }
+      #where,
+      #year {
+        width: 100%;
+        margin-top: 9px;
+      }
+      input[type="checkbox"] {
+        accent-color: var(--pine);
+        width: 17px;
+        height: 17px;
+        margin: 0;
+      }
+      label:not([for]) {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 10px 0;
+        font-weight: 560;
+      }
+      #guide {
+        font-size: 12px;
+        color: var(--quiet);
+      }
+      #colorKey {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+        font-size: 12px;
+        margin: 9px 0;
+      }
+      .chip {
+        display: inline-block;
+        height: 10px;
+        width: 10px;
+        border-radius: 2px;
+        margin-right: 7px;
+      }
+      #parcel {
+        font:
+          24px/1.14 Georgia,
+          serif;
+        margin-top: 5px;
+      }
+      #record {
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      .pair {
+        display: flex;
+        justify-content: space-between;
+        gap: 5px;
+        padding: 5px 0;
+        border-bottom: 1px solid #e5e9e1;
+      }
+      .pair b {
+        text-align: right;
+        font-weight: 620;
+      }
+      #jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 13px;
+        margin-top: 12px;
+      }
+      #jump:empty {
+        display: none;
+      }
+      #stage {
+        position: relative;
+        min-height: 0;
+        min-width: 0;
+        background: #dedfd4;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+        outline: 0;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      .card {
+        position: absolute;
+        background: var(--sand);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        font-size: 13px;
+      }
+      .tag {
+        pointer-events: none;
+        padding: 8px 13px;
+        font-weight: 660;
+        top: 16px;
+      }
+      .tag strong {
+        font:
+          24px Georgia,
+          serif;
+        vertical-align: middle;
+        margin-right: 6px;
+      }
+      #left {
+        left: 16px;
+        background: var(--yellow);
+      }
+      #right {
+        right: 16px;
+      }
+      #zoom {
+        display: flex;
+        flex-direction: column;
+        right: 16px;
+        bottom: 57px;
+      }
+      #zoom button {
+        font-size: 19px;
+        width: 43px;
+        height: 43px;
+        border: 0;
+        padding: 0;
+      }
+      #zoom #all {
+        font-size: 13px;
+      }
+      #splitter {
+        position: absolute;
+        inset: 0 auto 0 50%;
+        width: 40px;
+        transform: translateX(-50%);
+        cursor: ew-resize;
+        touch-action: none;
+        border: 0;
+        padding: 0;
+        background: none;
+        border-radius: 0;
+      }
+      #splitter:before {
+        content: "";
+        position: absolute;
+        width: 3px;
+        inset: 0 auto 0 calc(50% - 1.5px);
+        background: var(--sand);
+        box-shadow: 0 0 5px #1238;
+      }
+      #knob {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: var(--sand);
+        color: var(--pine);
+        border-radius: 50%;
+        box-shadow: var(--shadow);
+        width: 44px;
+        line-height: 44px;
+        font-size: 20px;
+      }
+      #banner {
+        left: 50%;
+        top: 75px;
+        transform: translateX(-50%);
+        padding: 7px 12px;
+        pointer-events: none;
+        max-width: 90%;
+        text-align: center;
+      }
+      #credits {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: #092f30df;
+        padding: 6px 13px;
+        font-size: 11px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      #credits a {
+        color: inherit;
+      }
+      .actions {
+        gap: 6px;
+      }
+      .actions button {
+        font-size: 13px;
+        flex: 1;
+      }
+      .wide {
+        white-space: nowrap;
+      }
+      #mobile {
+        display: none;
+      }
+      dialog {
+        padding: 23px;
+        border-radius: 16px;
+        border: 0;
+        background: var(--sand);
+        color: var(--ink);
+        max-width: min(94vw, 540px);
+        max-height: 88dvh;
+      }
+      dialog::backdrop {
+        background: #17363888;
+      }
+      dialog p {
+        margin: 12px 0;
+      }
+      @media (max-width: 960px) {
+        nav .wide {
+          display: none;
+        }
+        main {
+          grid-template-columns: 270px 1fr;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        aside {
+          padding: 16px;
+        }
+        header {
+          padding: 11px 14px;
+          gap: 13px;
+        }
+      }
+      @media (max-width: 730px) {
+        header {
+          flex-wrap: wrap;
+          padding: 9px 12px;
+          gap: 8px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+        .brand svg {
+          height: 27px;
+          width: 25px;
+        }
+        nav {
+          gap: 9px;
+          font-size: 12px;
+        }
+        nav button {
+          font-size: 12px;
+          padding: 5px 8px;
+        }
+        #searchBox {
+          order: 3;
+          flex: 0 0 100%;
+          max-width: none;
+        }
+        #search {
+          font-size: 16px;
+          padding: 7px 10px;
+        }
+        main {
+          display: flex;
+          flex-direction: column-reverse;
+        }
+        aside {
+          max-height: 37dvh;
+          border: 0;
+          border-top: 1px solid var(--line);
+          padding: 10px 14px 24px;
+        }
+        #stage {
+          flex: 1;
+        }
+        aside .kicker {
+          font-size: 9px;
+        }
+        h2 {
+          font-size: 22px;
+        }
+        #title,
+        #instructions {
+          display: none;
+        }
+        #tools {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 7px;
+        }
+        #tools .actions {
+          grid-column: 1/-1;
+        }
+        #where,
+        #year {
+          margin: 0;
+          font-size: 12px;
+          padding: 8px 5px;
+        }
+        #year[hidden] + #where {
+          grid-column: 1/-1;
+        }
+        #credits {
+          font-size: 9px;
+          padding: 4px 6px;
+        }
+        #credits span:last-child {
+          display: none;
+        }
+        .tag {
+          top: 9px;
+          padding: 6px 8px;
+          font-size: 11px;
+        }
+        .tag strong {
+          font-size: 18px;
+        }
+        #left {
+          left: 8px;
+        }
+        #right {
+          right: 8px;
+        }
+        #zoom {
+          right: 9px;
+          bottom: 28px;
+        }
+        #zoom button {
+          height: 35px;
+          width: 35px;
+        }
+        section + section {
+          padding-top: 9px;
+          margin-top: 10px;
+        }
+        #layers {
+          display: flex;
+          gap: 0 14px;
+          flex-wrap: wrap;
+          font-size: 12px;
+        }
+        label:not([for]) {
+          margin: 3px 0;
+        }
+        #colorKey {
+          width: 100%;
+          margin: 5px 0;
+        }
+        #parcel {
+          font-size: 20px;
+        }
+        .pair {
+          padding: 3px 0;
+        }
+        #banner {
+          top: 54px;
+          width: max-content;
+        }
+        #intro {
+          order: 3;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><svg width="31" height="35" viewBox="0 0 40 44">
+          <path fill="#0f5352" d="M1 12 18 3v17L1 29zM1 31l17-9 17 9-17 10z" />
+          <path fill="#df6c39" d="M20 3l17 9v17l-17-9z" />
+        </svg>
+        <h1>Open Cambridge</h1></a
+      >
+      <div id="searchBox">
+        <input
+          type="search"
+          id="search"
+          aria-label="Search Cambridge addresses or map–lot numbers"
+          placeholder="Search address or map–lot"
+          autocomplete="off"
+        />
+        <div id="suggest" hidden></div>
+      </div>
+      <nav>
+        <a href="Cambridge.html">3D atlas</a><a class="wide" href="walk.html">Street view</a
+        ><button id="sources">Sources</button>
+      </nav>
+    </header>
+    <main>
+      <aside id="side">
+        <section id="intro">
+          <div id="title">
+            <div class="kicker">Geographic baseline</div>
+            <h2>Cambridge in 2026</h2>
+          </div>
+          <div id="tools">
+            <div class="actions">
+              <button id="now" aria-pressed="true">2026 map</button
+              ><button id="compare" aria-pressed="false">Compare years</button>
+            </div>
+            <select id="year" aria-label="Comparison year" hidden>
+              <option value="1916">1916 · Bromley atlas</option>
+              <option value="1947">1947 · Aerial</option>
+              <option value="1978">1978 · Aerial</option>
+              <option value="2010">2010 · Aerial</option>
+              <option value="2018">2018 · Aerial</option>
+              <option value="2023">2023 · Aerial</option>
+            </select>
+            <select id="where" aria-label="Go to a Cambridge place">
+              <option value="city">Whole city</option>
+              <option value="central">Central Square</option>
+              <option value="kendall">Kendall Square</option>
+              <option value="harvard">Harvard Square</option>
+              <option value="inman">Hampshire &amp; Prospect</option>
+              <option value="porter">Porter Square</option>
+              <option value="brattle">Longfellow House</option>
+              <option value="berkshire">Berkshire Street</option>
+              <option value="custom" disabled>Custom view</option>
+            </select>
+          </div>
+          <p id="instructions">
+            Choose a place, then click a lot to see its records. Drag to pan and scroll to zoom.
+          </p>
+        </section>
+        <section id="layers">
+          <label><input type="checkbox" id="lots" checked />FY2027 parcels</label>
+          <label><input type="checkbox" id="age" />3D model dates</label>
+          <label><input type="checkbox" id="air" checked />City imagery</label>
+          <div id="colorKey" hidden></div>
+          <div id="guide" hidden></div>
+          <button id="review" hidden style="margin: 8px 0 0; width: 100%; font-size: 12px">
+            Inspect date conflicts →
+          </button>
+        </section>
+        <section id="panel">
+          <div class="line">
+            <div class="kicker" id="sub">City inventory</div>
+            <button id="clear" style="padding: 2px 7px" aria-label="Clear selection" hidden>×</button>
+          </div>
+          <div id="parcel">12,920 parcel polygons</div>
+          <div id="record"></div>
+          <p id="explain">
+            Mapped boundaries come from the city’s September 2026 release. Building shapes and imagery
+            have separate dates.
+          </p>
+          <div id="jump"></div>
+        </section>
+      </aside>
+      <div id="stage">
+        <canvas
+          tabindex="0"
+          id="map"
+          aria-label="Map of Cambridge parcels. Use arrow keys to pan and plus or minus to zoom."
+        ></canvas>
+        <div class="tag card" id="left" hidden></div>
+        <div class="tag card" id="right"></div>
+        <button
+          id="splitter"
+          role="slider"
+          aria-label="Reveal earlier map"
+          aria-valuenow="50"
+          aria-valuemin="4"
+          aria-valuemax="96"
+          hidden
+        >
+          <span id="knob">‹ ›</span>
+        </button>
+        <div id="zoom" class="card">
+          <button id="plus" aria-label="Zoom in">+</button
+          ><button id="minus" aria-label="Zoom out">−</button><button id="all">City</button>
+        </div>
+        <div id="banner" role="status" class="card">Loading parcel records…</div>
+        <div id="credits">
+          <span id="credit">City of Cambridge GIS</span
+          ><span
+            >North up &nbsp; · &nbsp;
+            <a href="https://github.com/burhanazeem/open-cambridge/blob/main/BASELINE.md"
+              >Dates and methods ↗</a
+            ></span
+          >
+        </div>
+      </div>
+    </main>
+    <dialog id="about">
+      <div class="kicker">Independent map · December 23, 2026</div>
+      <h2>What each date means</h2>
+      <p>
+        The right side uses the City of Cambridge’s
+        <a href="https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer"
+          >Cambridge 2026 map service</a
+        >. The service names the year. We could not verify a precise flight date. Turning off imagery
+        shows the project’s vector map.
+      </p>
+      <p>
+        The
+        <a
+          href="https://www.cambridgema.gov/gis/gisdatadictionary/images/historical_cambridge_maps/bromley1916"
+          >1916 Bromley survey atlas</a
+        >
+        comes from the Harvard Map Collection via Cambridge GIS. Later years are
+        <a href="https://gisserver.cambridgema.gov/arcgis/rest/services/Images">city image layers</a>.
+        Old maps can be misaligned. A drawn curb, empty street or parked car cannot establish parking
+        regulations or typical use.
+      </p>
+      <p>
+        The right side alone shows the modern parcel boundaries, revised September 29, 2026. The
+        footprint layer was revised October 28, 2026. These revision dates do not establish when each
+        feature was surveyed. Click a building to check the imagery date of its linked 3D model. The
+        model can be older than the building shown here.
+      </p>
+      <p>
+        Imagery loads directly from Cambridge GIS for the visible map extent. Search happens on this
+        device.
+        <a href="https://github.com/burhanazeem/open-cambridge/blob/main/BASELINE.md"
+          >Review layer dates and limits ↗</a
+        >
+      </p>
+      <form method="dialog"><button class="primary">Close</button></form>
+    </dialog>
+    <script src="viewer/baseline.js" defer></script>
+  </body>
+</html>

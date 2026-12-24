@@ -657,6 +657,10 @@ function details() {
     taskIndex !== -1
       ? "Pilot task " + (taskIndex + 1) + " of 20"
       : "Contribute a correction";
+  if (p)
+    html += '<p class="note"><a href="baseline.html#lot=' + encodeURIComponent(p[16])
+      + (b ? '&amp;row=' + b[4] : '') + '">2026 imagery &amp; earlier maps →</a></p>';
+  else html+='<p class="note"><a href="baseline.html#dates=1">Explore the dates of the 3D models →</a></p>';
   $("details").innerHTML = html;
   $("review").hidden = !p;
 }

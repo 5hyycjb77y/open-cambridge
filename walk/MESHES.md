@@ -16,20 +16,7 @@ Each row of [tiles/models.csv](tiles/models.csv) records the city source row, mo
 
 ## Exterior hints
 
-The [FY2027 parcel download](https://www.cambridgema.gov/gis/gisdatadictionary/assessing/fy2027/assessing_parcelsfy2027) includes the City's assessing table. The [Cambridge property dataset](https://data.cambridgema.gov/Assessing/Cambridge-Property-Database-FY2016-FY2027/eey2-rv59) is released under [PDDL 1.0](https://opendatacommons.org/licenses/pddl/1.0/). The conversion reads the unmodified City ZIP in memory. Only the assessment year, GIS ID, building sequence, style, stories, wall type and year built enter the conversion. The checksum covers these selected columns. Do not distribute the original ZIP with this project.
-
-There were 30,255 assessment rows on 12,831 distinct GIS IDs. Only 9,783 IDs appeared once. Eligible parcels must have a unique map-lot reference in the atlas, a unique land-use join and one assessment row with building sequence 1. Vacant land, public open space and transportation uses are excluded. A parcel must intersect exactly one BLDG footprint by at least ten square feet and at least 5% of that footprint. The selected footprint must have at least 150 square feet and 90% on this parcel and less than 5% on any other. This deliberately omits ambiguous shared sites and most condominiums. The result is a parcel-based inference about a building.
-
-[tiles/facades.json](tiles/facades.json) maps the same one-based source row string to an array with four entries in this order.
-
-| Value | Interpretation |
-| --- | --- |
-| Material family | A broad visual grouping of the assessor's wall type. For example, brick includes veneer and glass includes the metal-and-glass category. |
-| Style | Assessor's category, which sometimes describes use instead of architectural form. |
-| Stories | Assessor's value, including fractional stories. It may differ from the number of visible window rows. |
-| Year | Assessor's year built if between 1600 and 2026. It can be approximate. |
-
-There are 7,160 hints, 6,929 of which match an accepted mesh. The file has 7,114 usable wall groups, 7,151 styles, 7,160 story values and 7,154 years. Missing values are JSON nulls. The hints do not specify paint, window geometry, exact door placement or current facade condition. Any rendering of those features is illustrative.
+The [exterior evidence notes](FACADES.md) explain the linkage to the City’s assessment, address and parcel data. The [attribute table](tiles/facades.json) contains at least one field for 9,576 buildings. Of these, 9,260 have a corresponding 3D mesh. Some entries contain only the year built. [Supporting data](tiles/facade-evidence.json) supplies roof form, covering and, for a subset of condominium buildings, documented residential levels. Building heights and roof geometry come from the 3D model where available. The records do not establish paint color, exact window placement or current facade condition.
 
 ## Reproduction and format
 
@@ -44,7 +31,7 @@ python3 walk/make_facades.py
 python3 walk/check_meshes.py
 ```
 
-The mesh builder downloads any missing City OBJ archives into the ignored `vendor/mesh-cache/` directory. Use `--cache PATH` to choose a different location. The facade builder downloads the original assessment archive anew on each run and reads it in memory. Both builders write to `walk/tiles/` by default. The scripts stop when the relevant City data or locally generated inputs no longer match the snapshot.
+The mesh builder downloads any missing City OBJ archives into the ignored `vendor/mesh-cache/` directory. Use `--cache PATH` to choose a different location. The facade builder reads the assessment and address archives in memory on each run. Both builders write to `walk/tiles/` by default. The scripts stop when the relevant City data or locally generated inputs no longer match the snapshot.
 
 The conversion reads the exact snapshot of `buildings.json` recorded in `mesh_sources.json`. It checks each municipal archive and both parcel CSVs before reuse. The downloadable tile set is 24,257,648 bytes and contains 760,499 vertices and 1,242,877 triangles. Each little-endian binary starts with a uint32 model count followed by the following fields for each model.
 

@@ -2,9 +2,9 @@
 
 **Independent working snapshot • Cambridge, Massachusetts • 23 December 2026**
 
-[Walk down Berkshire Street](https://burhanazeem.github.io/open-cambridge/walk.html) · [Explore the 3D atlas](https://burhanazeem.github.io/open-cambridge/Cambridge.html) · [Copy the contributor prompt](https://burhanazeem.github.io/open-cambridge/) · [Review queue](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aparcel-review) · [Download the data](data/cambridge-parcels-fy2027.csv)
+[2026 map and lots](https://burhanazeem.github.io/open-cambridge/baseline.html) · [Compare 1916](https://burhanazeem.github.io/open-cambridge/baseline.html#place=kendall&year=1916) · [Walk down Berkshire Street](https://burhanazeem.github.io/open-cambridge/walk.html) · [Explore the 3D atlas](https://burhanazeem.github.io/open-cambridge/Cambridge.html) · [Copy the contributor prompt](https://burhanazeem.github.io/open-cambridge/) · [Review queue](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aparcel-review) · [Download the data](data/cambridge-parcels-fy2027.csv)
 
-Open Cambridge is a citywide model for checking parcel records and studying zoning proposals. Our first public project is to verify 20 questions about land area, footprints and district boundaries.
+Open Cambridge starts with a dated map of Cambridge, Massachusetts. Search 12,920 parcel polygons, explore 18,234 footprint features, or compare the 2026 city imagery with the 1916 Bromley atlas and five earlier aerial layers. [Read the date guide](BASELINE.md) and [check a possible date conflict](https://burhanazeem.github.io/open-cambridge/baseline.html#lot=F_768934_2957450&row=17471&dates=1). The volunteer pilot has 20 questions about land area, footprints and district boundaries.
 
 ## Contribute with Codex
 
@@ -18,6 +18,10 @@ Do one Open Cambridge parcel review. Read https://raw.githubusercontent.com/burh
 
 [![Open Cambridge citywide atlas](preview.png)](https://burhanazeem.github.io/open-cambridge/Cambridge.html)
 
+## Try the street study
+
+[Hampshire and Prospect](https://burhanazeem.github.io/open-cambridge/streets.html) combines mapped street features with counts from April 26, 2023. [Compare the 2026 design](https://burhanazeem.github.io/open-cambridge/streets.html#view=plan&design=1&noLeft=1) and inspect which historical movements it affects. [Assumptions, sources and limitations](walk/STREETS-PILOT.md) explain the illustrative playback.
+
 ## Walk the city
 
 [![Eye-level view along Berkshire Street](walk/preview.jpg)](https://burhanazeem.github.io/open-cambridge/walk.html)
@@ -27,7 +31,7 @@ Start on [Berkshire Street](https://burhanazeem.github.io/open-cambridge/walk.ht
 - **Walk** follows the mapped street centerline. Drag to look around, press **Turn** for a junction, use the arrow keys or tap the little map to move. The search box accepts an address, map–lot or location ID. **Street photo** opens a nearby Google Maps panorama in a separate tab. Its position and date may differ.
 - **Rooftops** lets you orbit the selected building. The orange outline marks its assessing parcel. Select a building to see the largest parcel overlap and compare heights, model vintage and footprint agreement. Select **Parcel details** for the full crosswalk. A shared site can have multiple buildings or parcels.
 - **Geometry** distinguishes municipal roof and wall models in gray-blue from simple footprint volumes in sand. [See the local geometry](https://burhanazeem.github.io/open-cambridge/walk.html#F_766939_2960510~roof~geometry). We matched 13,567 of 18,234 mapped features, including 12,523 of 14,206 main building features. Of the matched shapes, 11,706 date to 2010. Ground is level. The model cannot establish existing conditions or legal heights.
-- **Illustrated** includes 304 building studies from the Walk Cambridge demo along Berkshire, Oxford, Linnaean and Cambridge streets. Elsewhere it decorates city shapes with procedural finishes. There are 7,160 inferred exterior records. Windows, entrances, colors, tree shapes and shadows are illustrative. Even on the pilot streets, use Geometry to check the underlying municipal match.
+- **Illustrated** includes 304 building studies from the Walk Cambridge demo along Berkshire, Oxford, Linnaean and Cambridge streets. Elsewhere it decorates city shapes with procedural finishes. There are 9,576 links to at least one [assessor exterior or date field](walk/FACADES.md). The [street coverage report](COVERAGE.md) separates the original studies from 13,060 other buildings with generated window details. The Geometry setting turns off decorative detail, shadows and atmospheric haze. Windows, entrances, colors, tree shapes and shadows are illustrative. Even on the pilot streets, use Geometry to check the underlying municipal match.
 
 Read [how we matched the city's 3D models](walk/MESHES.md) and [where street features come from](STREETS.md). For example, at 112 Berkshire the footprint record reports 40.9 ft and the 2010 model peaks at 35 ft. The viewer flags gaps of at least 5 ft. Verify a discrepancy with a dated plan or field observation before relying on it.
 
@@ -68,7 +72,11 @@ python3 atlas.py
 python3 check_streets.py
 python3 walk/check_meshes.py
 python3 street_build.py
-node --test viewer/navigation.test.mjs viewer/test-streetlinks.mjs
+python3 baseline.py --check
+python3 walk/check_facades.py
+python3 walk/check_porches.py
+node --test viewer/*.test.mjs viewer/test-streetlinks.mjs
+node viewer/coverage.cjs --check
 python3 check_review.py CAM-01 examples/112-berkshire-area.json
 python3 -m unittest -q
 python3 check_tasks.py
@@ -88,4 +96,4 @@ Calculations use the full original geometries in EPSG 2249. The overview atlas d
 
 See [parcel metadata](PARCELS.md) and [building metadata](buildings.md). Additional Cambridge GIS layers include [street centerlines](https://www.cambridgema.gov/gis/gisdatadictionary/trans/trans_centerlines) dated October 29, 2026, and [water bodies](https://www.cambridgema.gov/gis/gisdatadictionary/hydro/hydro_waterbodies) dated July 27, 2021. The viewer uses street label points on named lines over 75 feet long and excludes wetland polygons from open water. The build omits an empty centerline. The seven original atlas layers carry the [Open Data Commons PDDL 1.0](https://opendatacommons.org/licenses/pddl/1.0/). This is an independent analysis. No City endorsement is implied. No owner data is necessary to use the atlas.
 
-The [MIT license](LICENSE) applies to original project code. The bundled Earcut library carries the [ISC license](viewer/EARCUT-LICENSE). Three.js uses the [MIT license](viewer/THREE-LICENSE). The street navigation and facade texture modules were developed with Claude Duet. Source data retain their own terms. The [City of Cambridge GIS 3D collection](https://www.cambridgema.gov/gis/3d/3ddata) includes work by CyberCity 3D and Harvard Planning. See the [individual model credits](walk/tiles/models.csv) and [reuse notes](walk/MESHES.md). Check reuse rights separately before adding photos, survey scans or detailed 3D assets.
+The [MIT license](LICENSE) applies to original project code. The bundled Earcut library carries the [ISC license](viewer/EARCUT-LICENSE). Three.js uses the [MIT license](viewer/THREE-LICENSE). The street navigation, facade texture, window, cornice and storefront modules were developed with Claude Duet. Source data retain their own terms. The [City of Cambridge GIS 3D collection](https://www.cambridgema.gov/gis/3d/3ddata) includes work by CyberCity 3D and Harvard Planning. See the [individual model credits](walk/tiles/models.csv) and [reuse notes](walk/MESHES.md). Check reuse rights separately before adding photos, survey scans or detailed 3D assets.
