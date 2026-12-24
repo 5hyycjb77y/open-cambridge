@@ -1,3 +1,4 @@
+import {shareLink,withoutPose,deliverLink,announce,MESSAGES} from './share.mjs'
 import curbData from './curbs.json'
 import {curbFaces} from './curb.mjs'
 import {contact} from './contact.mjs'
@@ -188,7 +189,8 @@ function build(era){
 }
 build('now');build('then')
 const ctrl=createViewController({era:'then',startT:4/7.75,segment:{a:{east:-4,north:-16.5},b:{east:3.75,north:-16.5}}})
-ctrl.attach(canvas,window)
+canvas.addEventListener('pointerdown',()=>canvas.focus({preventScroll:true}))
+ctrl.attach(canvas,canvas)
 let dirty=true,current,comparing=false
 for(const k in worlds){
  const fog=scene.fog.clone()
@@ -230,7 +232,7 @@ function refresh(){
 }
 ctrl.onChange(refresh)
 // T switches era like the era buttons do, so it also leaves the split. Same guards as the controller.
-addEventListener('keydown',e=>{if(comparing&&e.code==='KeyT'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.target.closest?.('input,textarea,select,[contenteditable]'))setSplit(false)})
+canvas.addEventListener('keydown',e=>{if(comparing&&e.code==='KeyT'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.target.closest?.('input,textarea,select,[contenteditable]'))setSplit(false)})
 for(const k in worlds)el(k).onclick=()=>{if(comparing)setSplit(false);ctrl.setEra(k)}
 el('reset').onclick=()=>{const era=ctrl.getEra();ctrl.reset();ctrl.setEra(era)}
 el('tower').onclick=()=>{if(comparing)setSplit(false);ctrl.stopCircle();ctrl.setPose({t:0,era:'then',heading:229,pitch:15})}
@@ -241,8 +243,33 @@ for(const [id,step] of [['left',-1],['right',1]])el(id).onclick=()=>{
  ctrl.stopCircle()
  ctrl.setPose({t:p.t+step*side/ctrl.segmentLength})
 }
-el('clean').onclick=()=>el('clean').textContent=document.body.classList.toggle('clean')?'Show':'Hide'
-el('share').onclick=async()=>{const link=new URL(location.href);if(comparing)link.searchParams.set("split",el("slide").value);else link.searchParams.delete("split");const url=ctrl.toShareURL(link.href);history.replaceState(null,'',url);try{await navigator.clipboard.writeText(url);el('share').textContent='Copied'}catch{prompt('Copy link',url)}setTimeout(()=>el('share').textContent='Share',2000)}
+el('clean').onclick=()=>{
+ const clean=document.body.classList.toggle('clean')
+ el('clean').textContent=clean?'Show':'Hide'
+ el('clean').setAttribute('aria-pressed',clean)
+}
+const currentLink=()=>shareLink(location.href,{comparing,split:el('slide').value,toShareURL:ctrl.toShareURL})
+let noticeTimer
+function notice(key){
+ clearTimeout(noticeTimer)
+ announce(el('status'),MESSAGES[key])
+ noticeTimer=setTimeout(()=>announce(el('status'),''),2400)
+}
+ctrl.onChange((pose,reason)=>{
+ if(reason!=='reset')return
+ queueMicrotask(()=>{
+  const url=currentLink()
+  history.replaceState(null,'',ctrl.getEra()==='then'?withoutPose(url):url)
+  notice('reset')
+ })
+})
+el('share').onclick=async()=>{
+ const url=currentLink()
+ history.replaceState(null,'',url)
+ const result=await deliverLink(url,{nav:navigator,coarse:matchMedia('(pointer: coarse)').matches})
+ if(result==='manual')prompt('Copy link',url)
+ notice(result)
+}
 function resize(){renderer.setPixelRatio(splitPixelRatio(devicePixelRatio,Math.min(innerWidth,innerHeight),comparing));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true}
 addEventListener('resize',resize);resize();ctrl.applyShareURL(location.href);refresh()
 addEventListener('hashchange',()=>{ctrl.stopCircle();ctrl.applyShareURL(location.href)})
