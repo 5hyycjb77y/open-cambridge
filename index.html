@@ -92,14 +92,13 @@ nav .wide{display:none}
 footer{align-items:start;flex-direction:column;gap:12px}
 .eyebrow{font-size:10px;letter-spacing:.12em}
 }
-@media(max-width:1190px){.actions{display:grid;grid-template-columns:1fr 1fr}#copy{grid-column:span 2}}
 @media(max-width:374px){.action{width:100%}.stats div{padding-inline:8px}nav{font-size:12px}.brand{font-size:20px}}
  .study{display:grid;grid-template-columns:1.18fr 1fr;gap:clamp(25px,5vw,70px);align-items:center;margin-top:35px;padding-bottom:35px;border-bottom:1px solid var(--rule)}
 .study-shot{display:block;background:var(--tint) url("walk/traffic.jpg") center/cover;aspect-ratio:1.588;border:1px solid var(--rule);border-radius:13px}
 .study .description{color:var(--muted);margin:14px 0 18px;max-width:49ch}
 .study .choices{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}
 @media(max-width:780px){.study{grid-template-columns:1fr;gap:18px}.study .choices{gap:12px}}
-.actions{display:grid;grid-template-columns:1fr 1fr}#copy{grid-column:auto;order:4;background:var(--paper);color:var(--teal)}#copy:hover{background:var(--tint)}.actions .action{padding:12px 6px}.actions .current{background:var(--teal);color:white} @media(max-width:500px){.actions .action{font-size:12px}.actions svg{display:none}}
+.actions{display:grid;grid-template-columns:1fr 1fr}#copy{margin-top:10px}.actions .action{padding:12px 6px}.actions .current{background:var(--teal);color:white} @media(max-width:500px){.actions .action{font-size:12px}.actions svg{display:none}}
 #layers{min-width:0;scroll-margin-top:24px}
 #layers .preview{aspect-ratio:1.6;position:relative}
 #layers img{height:100%;object-fit:cover}
@@ -158,18 +157,22 @@ footer{align-items:start;flex-direction:column;gap:12px}
 <p class="lead"><a href="journey/central/">Walk Central Square then and now</a>, <a href="journey.html">step into Cambridge in 1916</a> or <a href="journey/hammett/">turn the corner at a Kendall Square factory</a>.</p>
 <div class="actions">
 <a href="baseline.html" class="action current">2026 map &amp; lots →</a>
-<button class="action" type="button" id="copy" aria-describedby="scope" aria-controls="prompt"><svg width="17" height="18" viewBox="0 0 17 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.25" y="5.25" width="10.5" height="11.5" rx="2"/><path d="M11 3V2.5A1.25 1.25 0 0 0 9.75 1.25H2.5A1.25 1.25 0 0 0 1.25 2.5V11A1.25 1.25 0 0 0 2.5 12.25H3"/></svg>Copy Codex prompt</button>
 <a class="action secondary" href="Cambridge.html">3D atlas <span aria-hidden="true">→</span></a>
 <a class="action walklink" href="walk.html">Street view <span aria-hidden="true">→</span></a>
+<a class="action secondary" href="https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Astarter">Starter tasks ↗</a>
 </div>
-<p class="explain" id="scope">Paste the prompt into your own Codex account. If signed in to GitHub, Codex can publicly claim one task and submit one proposed review under your name. If signed out, it saves a local draft. A person checks the evidence.</p>
+<p class="explain" id="scope">Know this block? Help us get the buildings, storefronts and streets right. <a href="https://github.com/burhanazeem/open-cambridge/blob/main/evidence/README.md">Share a dated photo or source</a>. <a href="https://github.com/burhanazeem/open-cambridge/issues">Search GitHub issues and post your plans</a> so others can join in.</p>
 <p id="status" role="status" aria-live="polite"></p>
 <div class="copyline">
+<a href="https://discord.gg/WgdGwAdEnG">Join Discord ↗</a>
+<a href="https://github.com/burhanazeem/open-cambridge/discussions">Discuss ideas ↗</a>
 <a href="examples/berkshire/">Build with a sample block →</a>
 <a href="verify/">Check a building ↗</a>
-<a href="https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aparcel-review">Browse the review queue ↗</a>
-<details id="full"><summary>Read the prompt</summary>
-<textarea id="prompt" readonly rows="8" spellcheck="false" aria-label="Codex prompt for one parcel review">Do one Open Cambridge parcel review. Read https://raw.githubusercontent.com/burhanazeem/open-cambridge/main/START.md and work in a fresh folder using public records only. If I’m signed in to GitHub, I authorize one public claim and one cited review or release on that project under my account. Otherwise save a local draft. No paid extras, private data, or other posts. Stop after one task and show me the result.</textarea>
+<a href="https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aparcel-review">Parcel reviews ↗</a>
+<details id="full"><summary>Optional prompt for a parcel review</summary>
+<p class="explain" id="draft-info">Use any assistant to draft one finding. Check the source yourself before you share it. <a href="https://github.com/burhanazeem/open-cambridge/blob/main/START.md">Parcel instructions ↗</a></p>
+<textarea id="prompt" readonly rows="8" spellcheck="false" aria-label="Prompt for a local parcel review draft">Prepare a local draft for one Open Cambridge parcel review. Follow https://raw.githubusercontent.com/burhanazeem/open-cambridge/main/START.md in draft mode. Use only public records and a fresh folder. Show the issue link, your finding, the dated source and page or feature, and any uncertainty. Do not post, claim a task, use paid services or include private data. Stop after one draft.</textarea>
+<button class="action secondary" type="button" id="copy" aria-describedby="draft-info" aria-controls="prompt"><svg width="17" height="18" viewBox="0 0 17 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.25" y="5.25" width="10.5" height="11.5" rx="2"/><path d="M11 3V2.5A1.25 1.25 0 0 0 9.75 1.25H2.5A1.25 1.25 0 0 0 1.25 2.5V11A1.25 1.25 0 0 0 2.5 12.25H3"/></svg>Copy prompt</button>
 </details>
 </div>
 </div>
@@ -212,8 +215,8 @@ footer{align-items:start;flex-direction:column;gap:12px}
 <p>At <a href="Cambridge.html#F_766939_2960510~area">112 Berkshire St</a>, the city’s land use table lists 7,472 square feet. The mapped parcel measures about 7,317 square feet. A dated deed or recorded plan could help explain the difference. <a href="walk.html#F_766939_2960510~roof">View the lot from above →</a></p>
 </section>
 <section class="vision" aria-labelledby="vision">
-<div><p class="eyebrow">Where this goes</p><h2 id="vision">What could change on your block?</h2></div>
-<p>We want people to be able to try a zoning amendment, compare potential homes and tax revenue, then walk the street they’ve imagined. The first step is a reliable map. Every lot, footprint and roof model needs a source and a date. <a href="baseline.html#place=city&amp;dates=1&amp;air=0">See where the models are older</a> or <a href="https://github.com/burhanazeem/open-cambridge/blob/main/CONTRIBUTING.md">help check a record</a>. For a game or simulation, <a href="examples/berkshire/7_3.glb" download>download a 3D block</a> or <a href="https://github.com/burhanazeem/open-cambridge/blob/main/layers/SCENES.md">build with the full map</a>.</p>
+<div><p class="eyebrow">Where this goes</p><h2 id="vision">Build Cambridge, block by block.</h2></div>
+<p>We’re recreating Cambridge one building and street at a time. Every detail should lead back to a dated source or be marked as an illustration. We want to trace Harvard’s history, follow the T and bus routes, and check how zoning applies to each lot. <a href="baseline.html#place=city&amp;dates=1&amp;air=0">See where the models are older</a> or <a href="https://github.com/burhanazeem/open-cambridge/blob/main/CONTRIBUTING.md">help check a record</a>. For a game or simulation, <a href="examples/berkshire/7_3.glb" download>download a 3D block</a> or <a href="https://github.com/burhanazeem/open-cambridge/blob/main/layers/SCENES.md">build with the full map</a>.</p>
 </section>
 </main>
 <footer>
@@ -270,7 +273,7 @@ const statusText=document.getElementById('status');
 copy.addEventListener('click',async()=>{
   try{
     await navigator.clipboard.writeText(promptText.value);
-    statusText.textContent='Prompt copied. Paste it into Codex to start one review.';
+    statusText.textContent='Prompt copied. Paste it into your assistant to start a local draft.';
   }catch{
     document.getElementById('full').open=true;
     promptText.focus();

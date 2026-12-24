@@ -19,8 +19,9 @@ def main():
     if not __debug__:
         parser.error("Use Python without -O so validation assertions are enabled.")
     python = sys.executable
-    for folder in (".", "layers", "examples/amendment-bridge"):
+    for folder in (".", "layers", "examples/amendment-bridge", "evidence"):
         run(python, "-m", "unittest", "discover", "-s", folder, "-q")
+    run(python, "evidence/check.py")
     run(python, "layers/check.py")
     run(python, "baseline.py", "--check")
     run(python, "verify/build.py", "--check")

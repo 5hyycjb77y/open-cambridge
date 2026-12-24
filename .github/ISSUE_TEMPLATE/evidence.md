@@ -1,17 +1,18 @@
 ---
-name: Correct a place
-about: Report one changed feature, a wrong match or two disagreeing records.
+name: Share a source, photo or correction
+about: Help someone check one detail on the map or in a historical scene.
 title: "[Evidence] "
+labels: evidence
 ---
 
-**Place and snapshot**
-Include a map link or a footprint row and the release it came from. For an existing CAM task, use that issue instead.
+**Where and when?**
+A map link, street corner or route and date are enough. For a footprint, include the snapshot and row if known. Use the existing issue for a CAM parcel review.
 
-**What did you find?**
-Describe one field, the current value and the evidence for a different value.
+**What did you notice?**
+Describe one detail and what remains uncertain. If this is a memory, say so.
 
-**Dated public source**
-Link to the exact page, plan or feature. Distinguish when it was observed from when it was published.
+**Where can someone check it?**
+Link the public source and point to a page, feature, sign or other visible detail. Give the observation date separately from the publication date if they differ.
 
-**What is still unknown?**
-Include uncertainty about matching, dates or measurements. Omit personal details and private documents.
+**For your own photo**
+Read the [photo guide](https://github.com/burhanazeem/open-cambridge/blob/main/evidence/README.md) before sharing. Remove private details and metadata. A public link is enough. Include the view direction, capture date, edits and preferred credit. Hosting a reusable copy is optional.

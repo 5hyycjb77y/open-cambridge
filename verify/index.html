@@ -32,8 +32,8 @@ dialog::backdrop{background:#0b332f95}textarea{width:100%;height:42vh;font-size:
 <main>
 <div class="eyebrow">Cambridge, Massachusetts · 2026 snapshot</div>
 <h1>Check a building</h1>
-<p>Try a street, a building, or a feature like “gambrel roof”. Open the footprint on the map, then copy a prompt to check one fact in your own Codex. Each draft stays private until you decide to share it.</p>
-<p>Suggest a correction opens a draft on GitHub. Submitting it creates a public issue for review. Leave out personal details.</p>
+<p>Search for a street, an address or a feature like “gambrel roof”. Open the map and check one detail against a dated source. You can also use <b>Get prompt</b> to draft a finding with an assistant.</p>
+<p><a href="https://github.com/burhanazeem/open-cambridge/issues">Check existing work</a> by address or row. <b>Suggest a correction</b> opens a draft on GitHub. Submitting it creates a public issue. Leave out personal details.</p>
 <div id="totals" aria-label="Citywide totals and filters"></div>
 <p>Counts cover city records marked BLDG, including the map fringe. A source note may confirm a single event or feature. It does not certify the entire building.</p>
 <div class="line"><input type="search" placeholder="Street, lot, material, ID or #row" id="q" aria-label="Search street, address, lot, building ID or #row">
@@ -41,6 +41,6 @@ dialog::backdrop{background:#0b332f95}textarea{width:100%;height:42vh;font-size:
 <div id="count" role="status">Loading city records…</div>
 <div id="results"></div>
 <footer><button id="prev">← Previous</button><a href="buildings.json" download>Download index</a><button id="next">Next →</button></footer>
-<dialog id="prompt"><h2 id="title"></h2><p>Paste into Codex to prepare one source-backed review.</p><textarea id="text" readonly aria-label="Review prompt"></textarea>
+<dialog id="prompt"><h2 id="title"></h2><p>Paste into your assistant for a draft. Open the source and check the finding before sharing it.</p><textarea id="text" readonly aria-label="Review prompt"></textarea>
 <footer><button id="copy" class="primary">Copy prompt</button><button id="close">Close</button></footer></dialog>
 </main></body></html>

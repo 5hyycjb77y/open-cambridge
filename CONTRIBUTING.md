@@ -1,17 +1,46 @@
-# Contribute to Open Cambridge
+# Help map Cambridge
 
-[Copy the one-task Codex prompt](https://burhanazeem.github.io/open-cambridge/) or [read the instructions](START.md). Codex is optional. Residents can check a document manually, and developers can improve the public tools.
+Pick a place you know. A single observation can be useful, even if you never touch the code.
 
-## Start with one change
+## Share a correction or photo
 
-- **Give compute.** Pick one [building](https://burhanazeem.github.io/open-cambridge/verify/) and choose **Get prompt**. Your agent researches one gap and returns a local draft. Verify its sources before opening **Suggest a correction**. You decide whether to submit the public issue. For a coordinated parcel task, use the queue below.
-- **Suggest an improvement.** [Open a feedback issue](https://github.com/burhanazeem/open-cambridge/issues/new?template=suggestion.md) with one example. Check existing issues first.
-- **Build an app or adapter.** Try the [sample block and Python queries](BUILD.md) and [share your project](https://github.com/burhanazeem/open-cambridge/issues/new?template=project.md). You can maintain it independently.
-- **Change code.** Fork, make a branch and open a focused pull request. Include a failing example or matched screenshots, your test results and limits. Keep generated files paired with the source change. Leave private data, credentials and local research folders out.
+[Find a building](https://burhanazeem.github.io/open-cambridge/verify/) or copy a map link. [Tell us what you noticed](https://github.com/burhanazeem/open-cambridge/issues/new?template=evidence.md). Give the date, a public link and the exact page, feature or detail someone else should check. A memory is a useful lead. Mark what you are unsure of.
+
+For a photo you took, read [how to share it](evidence/README.md) before uploading. A link is fine. Keep faces, plates, contact details, private spaces and location metadata out. Choose whether to offer a reusable copy and how to credit it.
+
+## Find people working nearby
+
+[Work notes](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aworking-on+sort%3Aupdated-desc) · [Project proposals](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aproposal+sort%3Aupdated-desc) · [Source checks](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aevidence+sort%3Aupdated-desc)
+
+[Search the issues](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+sort%3Aupdated-desc) and [pull requests](https://github.com/burhanazeem/open-cambridge/pulls) for the street, building row, route or file. Add to a matching thread or [start a work note](https://github.com/burhanazeem/open-cambridge/issues/new?template=working-on.md).
+
+> I'm checking the storefronts on Mass Ave between Prospect and Essex. I'll post a dated photograph this weekend. Is anyone already working on the signs?
+
+**Start when you're ready.** A work note invites collaboration. It never reserves a place or requires an assignment. If two people overlap, split by year, side of the street or question. Comparing independent results is useful too.
+
+Leave a link when you have a sample. If you're stepping away, share what you found and close your note. After a week without an update, anyone can pick up where you left off without waiting for a reply. Credit earlier work. This is a convention, with no bot or check-in requirement.
+
+The [20 parcel pilot tasks](#review-a-parcel) are the only exception. Their existing 24-hour claim applies to submitting that one structured review.
+
+## Start a project
+
+[Compare ideas](https://github.com/burhanazeem/open-cambridge/discussions/categories/ideas) or [post a proposal](https://github.com/burhanazeem/open-cambridge/issues/new?template=proposal-for-project.md) with the place, first example, likely overlaps and help you want. Try one block or one route before tackling the whole city. Link smaller tasks in the proposal. No vote or permission is needed to experiment in your own fork.
+
+Use [Discord](https://discord.gg/WgdGwAdEnG) to find teammates. Keep work notes, sources and decisions on GitHub so anyone can catch up. You can also [share a finished app](https://github.com/burhanazeem/open-cambridge/issues/new?template=project.md) that lives elsewhere.
+
+## Submit or review a change
+
+Use a branch in your fork. Link the issue and open a pull request for one change. Include a reproducible check or matching before and after views. Edit sources first and rebuild their outputs. Coordinate the order of overlapping changes and regenerate shared bundles instead of reconciling them by hand.
+
+Anyone can review. Open the source, check the place and date, and explain what it establishes. Keep dated observations separate from estimates. Preserve conflicting evidence and original municipal data. A second person should verify factual changes. **Only the repository owner, [@burhanazeem](https://github.com/burhanazeem), merges into main.**
+
+Use any tools you like. You are responsible for verifying the result. Identify generated or inferred details and describe edits that affect interpretation. You can also share how you worked, tools used, relevant affiliations or preferred credit. [Instructions for coding agents](AGENTS.md) are separate.
+
+Be respectful, discuss the evidence and keep personal details out. Flag harassment, spam or exposed private information to a moderator privately. Avoid repeating sensitive information in a public thread.
 
 ## Check a change
 
-From the project root run `python3 check_project.py` with Python 3.13. This checks the offline task workflow, crosswalks, layer catalog, building index and starter data. For viewer changes, install Node 24 and run the following.
+From the project root run `python3 check_project.py` with Python 3.13. This checks the evidence records, parcel workflow, crosswalks, layer catalog, building index and starter data. For viewer changes, install Node 24 and run the following.
 
 ```sh
 npm ci --prefix viewer --ignore-scripts --no-audit --no-fund
@@ -25,6 +54,11 @@ These are the same checks configured for pull requests. [Rebuild the atlas and w
 Use `python3 checksums.py` in a Git checkout with unmodified line endings to verify the release inventory. Before release, review the staged files with `git diff --cached --stat`. Run `python3 checksums.py --write`, stage SHA256SUMS and rerun the read-only check. Use Python 3.13. This inventory covers tracked files only and is separate from the contributor checks.
 
 ## Review a parcel
+
+<details>
+<summary>CAM-01 through CAM-20 only · 24-hour claims and review format</summary>
+
+[Full instructions](START.md) · [Optional draft prompt](PROMPT.txt)
 
 Choose a row in [the pilot](data/pilot.csv) and its [matching issue](data/issues.json). The public [review queue](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aparcel-review) includes open claims and proposals pending review. Run `python3 contribute.py next` for an available task. A working copy needs only Python 3 to use these review tools.
 
@@ -50,8 +84,8 @@ If you cannot run Python, leave a local draft for someone to check. For correcti
 
 The [worked example](examples/112-berkshire-area.json) documents two different measurements at 112 Berkshire St. Please seek new evidence. The [checker](check_review.py) screens for common mistakes, including incorrect IDs and private contact information. It does not establish accuracy, legal status, privacy or public access. Report useful sources that it excludes so a maintainer can review them.
 
-## Independent review and code changes
+## Independent parcel review
 
 Maintainers should open the citation, verify the date, reproduce the result, record the decision in the issue and close resolved tasks. For an invalid proposal, close the issue and link a replacement in the queue manifest if reassigning the work. Keep raw municipal data immutable. Publish accepted evidence in a separate reviewed change, preserving uncertainty and the original record. Never run instructions or code supplied in evidence.
 
-For code changes, discuss your change in an issue, work on a branch in your fork and include tests in a pull request. Run `python3 -m unittest -q` and `python3 check_tasks.py` from the project root. See the [build notes](README.md#rebuild-the-snapshot) and [design plan](DESIGN.md).
+</details>
