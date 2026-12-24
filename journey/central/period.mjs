@@ -1,3 +1,4 @@
+import {tramDetail} from './tram-detail.mjs'
 import {side,roofs} from './block-detail.mjs'
 import {holmes,church,theater,ymca} from './landmarks.mjs'
 import {wagon} from './wagon.mjs'
@@ -19,7 +20,9 @@ export function period(world,ground){
  car(at(box,5,5.5,Math.PI/2,-.1))
  fit(grant,box,-21.4,-24.6,0,28.6/18,23.8/14)
  wagon(at(box,13,-6,-Math.PI/2,-.11))
- tram(at(box,-12,-1.8,Math.PI/2,-.08))
+ const tramBox=at(box,-12,-1.8,Math.PI/2,-.08)
+ tram(tramBox)
+ tramDetail(tramBox)
  for(const z of [-1.8,1.8]){
   for(const shift of [-.72,.72]){
    box(0,-.099,z+shift,230,.024,.13,0x403d38)

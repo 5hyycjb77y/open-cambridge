@@ -1,3 +1,5 @@
+import {skyReflect} from './glass.mjs'
+import {frontage,facesWalk} from './frontage.mjs'
 import {drawSplit,splitPixelRatio} from './split.mjs'
 import {brick,granite} from './masonry.mjs'
 import solids from './solids.json'
@@ -5,6 +7,7 @@ import {bands,curtain,dowseNow} from './walls.mjs'
 import {sidewalk} from './sidewalk.mjs'
 import {retail} from './retail.mjs'
 import {pavement} from './paving.mjs'
+import {weatherAsphalt,paintMap,deviceTier} from './weathering.mjs'
 import {trees,addSky} from './environment.mjs'
 import * as T from '../../viewer/node_modules/three/build/three.module.js'
 import data from './modern.json'
@@ -29,6 +32,7 @@ renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 renderer.shadowMap.autoUpdate=false
 const material=new T.MeshLambertMaterial(),unit=new T.BoxGeometry(),worlds={}
+const tier=deviceTier()
 function build(era){
  const g=worlds[era]=new T.Group(),boxes=[]
  scene.add(g)
@@ -46,12 +50,14 @@ function build(era){
  }
  const street=new T.Mesh(unit,pavement(T,era,{size:512}))
  street.scale.set(400,.2,400);street.position.y=-.21;street.receiveShadow=true;g.add(street)
+ if(era==='now')weatherAsphalt(T,street.material,{tier})
  if(era==='then')period(box,ground)
  else{
   // DBH in inches, estimated crown radius converted from feet to metres.
-  trees(T,g,data.trees.map(([x,z,d])=>[x,z,.3048*Math.min(17.5,Math.max(7.4,5+.53*(d||14)))]),{sun:[-44,58,36]})
+  trees(T,g,data.trees.map(([x,z,d])=>[x,z,.3048*Math.min(17.5,Math.max(7.4,5+.53*(d||14)))]),{sun:[-44,58,36],lite:innerWidth<700})
   for(const p of data.walks)ground(p,0,0xfff6ec,concrete)
-  for(const p of data.markings)ground(p,-.097,0xf1e9d5)
+  const paint=paintMap(T,{tier})
+  for(const p of data.markings)ground(p,-.097,0xf1e9d5,paint)
   for(const [id,row,h,k,rings] of data.buildings){
    const solid=solids[row]
    // Separate illustrative massing for the three-storey bank and frame building.
@@ -86,6 +92,8 @@ function build(era){
     box(x+dx/2,top-.23,z+dz/2,len,.4,.42,0xe0d4be,yaw)
     const floors=Math.max(1,Math.round(height/3.65))
     const store=base<.3&&len>=5&&height>=6&&Math.hypot((x+u)/2,(z+v)/2-16)<53&&['584-4','596-1','592-8','608-2'].includes(id)
+    const front=!store&&base<.3&&len>=4&&height>=4.5&&Math.hypot((x+u)/2,(z+v)/2-16)<53&&facesWalk(x,z,u,v,data.walks)
+    if(front)frontage(faceBox,len,height,row+i)
     if(store){
      const bays=Math.ceil(len/9),angle=yaw,c=Math.cos(angle),s=Math.sin(angle)
      for(let k=0;k<bays;k++){
@@ -93,7 +101,7 @@ function build(era){
       retail((a,b,d,w,h,l,color,q=0)=>box(x+t*dx+c*a+s*(d+.45),b,z+t*dz-s*a+c*(d+.45),w,h,l,color,angle+q),len/bays,row+i+k)
      }
     }
-    for(let j=0;j<n;j++)for(let f=store?1:0;f<floors;f++){
+    for(let j=0;j<n;j++)for(let f=store||front?1:0;f<floors;f++){
      const a=(j+.5)/n,b=x+dx*a,c=z+dz*a,y=base+(f+.53)*height/floors,w=len/n*.68
      box(b,y,c,w,2.2,.14,0xebe4d6,yaw)
      box(b,y,c,w-.16,2,.18,[0x496370,0x40565b,0x587684][(j+f+row)%3],yaw)
@@ -120,7 +128,7 @@ function build(era){
  for(const group of [other,panes,walls,curbs]){
  if(!group.length)continue
  const glass=group===panes
- let finish=glass?new T.MeshLambertMaterial({transparent:true,opacity:.32,depthWrite:false}):material
+ let finish=glass?skyReflect(T,new T.MeshLambertMaterial({transparent:true,opacity:.32,depthWrite:false})):material
  if(group===walls){
   finish=new T.MeshLambertMaterial({map:brick(T,{size:576})})
   finish.onBeforeCompile=shader=>{
@@ -155,6 +163,8 @@ for(const k in worlds){
 }
 function setSplit(on){
  comparing=on
+ // Turning the split off also clears it from the address, so a reload does not bring it back.
+ if(!on&&new URL(location.href).searchParams.has('split')){const u=new URL(location.href);u.searchParams.delete('split');history.replaceState(null,'',u)}
  el('divide').hidden=!on
  el('split').setAttribute('aria-pressed',on)
  current=null
@@ -188,6 +198,8 @@ function refresh(){
  dirty=true
 }
 ctrl.onChange(refresh)
+// T switches era like the era buttons do, so it also leaves the split. Same guards as the controller.
+addEventListener('keydown',e=>{if(comparing&&e.code==='KeyT'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.target.closest?.('input,textarea,select,[contenteditable]'))setSplit(false)})
 for(const k in worlds)el(k).onclick=()=>{if(comparing)setSplit(false);ctrl.setEra(k)}
 el('reset').onclick=()=>{const era=ctrl.getEra();ctrl.reset();ctrl.setEra(era)}
 el('tower').onclick=()=>{if(comparing)setSplit(false);ctrl.stopCircle();ctrl.setPose({t:0,era:'then',heading:229,pitch:15})}
@@ -200,7 +212,7 @@ for(const [id,step] of [['left',-.1],['right',.1]])el(id).onclick=()=>{
 }
 el('clean').onclick=()=>el('clean').textContent=document.body.classList.toggle('clean')?'Show':'Hide'
 el('share').onclick=async()=>{const link=new URL(location.href);if(comparing)link.searchParams.set("split",el("slide").value);else link.searchParams.delete("split");const url=ctrl.toShareURL(link.href);history.replaceState(null,'',url);try{await navigator.clipboard.writeText(url);el('share').textContent='Copied'}catch{prompt('Copy link',url)}setTimeout(()=>el('share').textContent='Share',2000)}
-function resize(){renderer.setPixelRatio(splitPixelRatio(devicePixelRatio,innerWidth,comparing));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true}
+function resize(){renderer.setPixelRatio(splitPixelRatio(devicePixelRatio,Math.min(innerWidth,innerHeight),comparing));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true}
 addEventListener('resize',resize);resize();ctrl.applyShareURL(location.href);refresh()
 addEventListener('hashchange',()=>{ctrl.stopCircle();ctrl.applyShareURL(location.href)})
 const cut=new URL(location.href).searchParams.get('split')

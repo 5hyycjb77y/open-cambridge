@@ -127,39 +127,88 @@ function bands(vertices, indices, options) {
 }
 
 function curtain(box, width, height, seed) {
-  // 1960s stick-built glass and metal curtain wall module. Local frame:
-  // x centred on 0 across width, y from 0 to height, outward +Z. Metres.
-  var FLOOR = 4.1;   // interpretation: city roofline 53.25 m / 13 stories
+  // OC182 replacement. 1960s stick-built glass and metal curtain wall.
+  // Frame unchanged: x centred on 0 across width (left to right seen from outside),
+  // y from 0 (face base) to height, outward +Z, metres. Every box keeps z >= 0 so
+  // nothing sits inside the building mesh behind the face plane.
+  // Depth order, front to back: fins and covers, rails and sills, glass (0x9fb8c0,
+  // drawn transparent by view.mjs), blinds, dark interior backing at the wall plane.
+  // All sizes and colors are interpretation, not survey.
+  var FLOOR = 4.1;    // interpretation: city roofline 53.25 m / 13 stories
   var MODULE = 1.524; // interpretation: 5 ft mullion module, typical for the era
-  var nF = Math.max(1, Math.round(height / FLOOR)), fh = height / nF;
-  var nB = Math.max(1, Math.round(width / MODULE)), bw = width / nB;
+  var W = width, H = height;
+  var nF = Math.max(1, Math.round(H / FLOOR)), fh = H / nF;
+  var nB = Math.max(1, Math.round(W / MODULE)), bw = W / nB;
   var s = (seed >>> 0) || 1;
   function rnd() { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
-  var METAL = 0x8c9196, DARK = 0x3a3f44, GLASS = 0x5f7a86, SPANDREL = 0x2f3a40, BLIND = 0xd8d2c4;
-  var finW = 0.05, finD = 0.16, spH = Math.min(1.0, fh * 0.28), railH = 0.06;
-  for (var f = 0; f < nF; f++) {
-    var y0 = f * fh;
-    for (var b = 0; b < nB; b++) {
-      var x0 = -width / 2 + b * bw, xc = x0 + bw / 2;
-      var gw = bw - finW;
-      // 1 fin (mullion) at left edge of bay, full floor height, projecting outward
-      box(x0 + finW / 2, y0 + fh / 2, finD / 2, finW, fh, finD, METAL, 0);
-      // 2 spandrel panel (opaque, dark) across slab zone
-      box(xc + finW / 2, y0 + spH / 2, 0.015, gw, spH, 0.03, SPANDREL, 0);
-      // 3 sill rail between spandrel and vision glass
-      box(xc + finW / 2, y0 + spH + railH / 2, 0.03, gw, railH, 0.06, DARK, 0);
-      // 4 vision glass
-      var gh = fh - spH - 2 * railH;
-      box(xc + finW / 2, y0 + spH + railH + gh / 2, 0.01, gw, gh, 0.02, GLASS, 0);
-      // 5 head rail at top of floor
-      box(xc + finW / 2, y0 + fh - railH / 2, 0.03, gw, railH, 0.06, DARK, 0);
-      // 6 interior blind, lowered a random fraction (subtle), behind glass
-      var frac = 0.15 + 0.7 * rnd();
-      var bh = gh * frac;
-      box(xc + finW / 2, y0 + fh - railH - bh / 2, -0.05, gw * 0.96, bh, 0.01, BLIND, 0);
+  function B(x, y, z, w, h, d, c) { box(x, y, z, w, h, d, c, 0); }
+  var GLASS = 0x9fb8c0, METAL = 0xa7acb0, COVER = 0x7d8388, RAIL = 0x4a5157, SPANDREL = 0x33424a;
+  var ROOMS = [0x1c2226, 0x222a2f, 0x2a3136];            // interior backing tones, varied by floor
+  var BLINDS = [0xd8d2c4, 0xcbc5b7, 0xe4dfd3, 0xbfb9ab];
+  var STONE = 0x9a958d, SOFFIT = 0xd9d6d0;
+  var zBack = 0.01, zBlind = 0.06, zGlass = 0.13, zRail = 0.19, zFin = 0.17;
+  var finW = 0.07, finD = 0.34, coverW = 0.22, coverD = 0.46, railH = 0.07, sillD = 0.30;
+
+  // ---- Ground storey: piers, plinth, set-back glass and a canopy band (interpretation) ----
+  var g0 = nF > 1 ? fh : 0;
+  if (g0) {
+    var step = Math.max(2, Math.min(4, Math.round(5 / bw)));  // pier every 2-4 modules
+    var nP = Math.max(1, Math.floor(nB / step));
+    var pw = W / nP, door = Math.floor(nP / 2);
+    B(0, 0.15, 0.06, W, 0.3, 0.12, STONE);                      // low stone plinth
+    B(0, g0 / 2 + 0.15, zBack, W, g0 - 0.3, 0.02, ROOMS[0]);    // dark lobby behind the glass
+    for (var p = 0; p <= nP; p++) {
+      var px = Math.min(W / 2 - 0.25, Math.max(-W / 2 + 0.25, -W / 2 + p * pw));
+      B(px, g0 / 2, 0.24, 0.5, g0, 0.48, STONE);               // pier, 0.48 m relief
     }
-    // 7 closing fin on the right edge (counted with the last bay)
-    box(width / 2 - finW / 2, y0 + fh / 2, finD / 2, finW, fh, finD, METAL, 0);
+    for (var q = 0; q < nP; q++) {
+      var cx = -W / 2 + pw * (q + 0.5), gw = pw - 0.5;
+      if (q === door) {
+        var dw = Math.min(2.0, gw - 0.4), dh = 2.4;
+        B(cx, (dh + g0 - 0.9) / 2 + 0.15, zGlass, gw, g0 - 0.9 - dh - 0.3, 0.02, GLASS);   // transom
+        for (var sx = -1; sx <= 1; sx += 2) {
+          B(cx + sx * dw / 4, dh / 2 + 0.05, zGlass - 0.05, dw / 2 - 0.06, dh - 0.1, 0.02, GLASS);
+          B(cx + sx * (dw / 2), dh / 2, zGlass, 0.06, dh, 0.08, RAIL);
+          B(cx + sx * (gw / 2 + dw / 2) / 2, (g0 - 0.9) / 2 + 0.15, zGlass, (gw - dw) / 2, g0 - 1.2, 0.02, GLASS);
+        }
+        B(cx, dh + 0.03, zGlass, gw, 0.06, 0.08, RAIL);
+        B(cx, 0.32, 0.3, dw + 0.4, 0.04, 0.6, STONE);           // threshold step
+      } else {
+        B(cx, (g0 - 0.9) / 2 + 0.3, zGlass, gw, g0 - 1.2, 0.02, GLASS);
+        B(cx, 0.55, zGlass + 0.02, gw, 0.5, 0.06, RAIL);        // low bulkhead
+        for (var m = 1; m < 3; m++) B(cx - gw / 2 + gw * m / 3, (g0 - 0.9) / 2 + 0.3, zGlass + 0.02, 0.05, g0 - 1.2, 0.06, RAIL);
+      }
+    }
+    B(0, g0 - 0.45, 0.35, W, 0.6, 0.7, SPANDREL);               // canopy band, plain, no lettering
+    B(0, g0 - 0.77, 0.36, W - 0.1, 0.04, 0.66, SOFFIT);         // lit soffit
+  }
+
+  // ---- Typical floors ----
+  var spH = Math.min(1.0, fh * 0.26);
+  for (var f = g0 ? 1 : 0; f < nF; f++) {
+    var y0 = f * fh, gy0 = y0 + spH + railH, gh = fh - spH - 2 * railH;
+    B(0, gy0 + gh / 2, zBack, W, gh, 0.02, ROOMS[(f + (seed >>> 0)) % 3]);  // interior backing
+    B(0, y0 + spH / 2, 0.06, W, spH, 0.12, SPANDREL);                        // spandrel across the slab
+    B(0, gy0 - railH / 2, sillD / 2, W, railH, sillD, RAIL);                   // sill rail, 0 to 0.30 m out
+    B(0, y0 + fh - railH / 2, zRail - 0.06, W, railH, 0.14, RAIL);            // head rail
+    B(0, gy0 + gh / 2, zGlass, W, gh, 0.02, GLASS);                           // vision glass, one pane per floor
+    // Blinds come in runs of 2-6 bays with one setting: up, part down, or fully down.
+    var b = 0;
+    while (b < nB) {
+      var run = Math.min(nB - b, 2 + Math.floor(rnd() * 5)), r = rnd();
+      var frac = r < 0.25 ? 0 : r < 0.8 ? 0.2 + 0.55 * rnd() : 0.96;
+      if (frac > 0) {
+        var bh = gh * frac, rx = -W / 2 + bw * (b + run / 2);
+        B(rx, gy0 + gh - bh / 2, zBlind, bw * run - 0.04, bh, 0.02, BLINDS[Math.floor(rnd() * BLINDS.length)]);
+      }
+      b += run;
+    }
+    // Mullion fins every module; deeper column covers every fourth line.
+    for (var k = 0; k <= nB; k++) {
+      var fx = Math.min(W / 2 - coverW / 2, Math.max(-W / 2 + coverW / 2, -W / 2 + k * bw));
+      if (k % 4 === 0 || k === nB) B(fx, y0 + fh / 2, coverD / 2, coverW, fh, coverD, COVER);
+      else B(fx, y0 + fh / 2, zFin, finW, fh, finD, METAL);
+    }
   }
 }
 function dowseNow(box, width, height) {

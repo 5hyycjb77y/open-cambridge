@@ -1,18 +1,21 @@
-// trees(T, group, points, options?) - modern urban street trees for three.js.
+// trees(T, group, points, options?) - modern urban street trees for three.js (drop-in replacement).
 // T: the THREE namespace. points: [[x, z, crownRadius], ...] in metres. Y up, ground y = 0.
-// All trees are merged into 3 meshes (trunks, crowns, contact shadows) = 3 draw calls.
-// No imports, no external assets. Checked against three.js r188.
+// Trunk bases stay exactly on (x, 0, z) and contact shadows are unchanged from the previous
+// version. Adds irregular forked branching, leaf masses on the branch tips, sunlit crown rims
+// and darker undersides. Still 3 meshes = 3 draw calls. options.lite lowers detail for phones.
 function trees(T, group, points, options) {
-  var o = Object.assign({ sun: [0.45, 1.0, 0.3], seed: 1, leaf: 0x4f7a3a, bark: 0x5a4a3c, shadowOpacity: 0.45 }, options || {});
+  var o = Object.assign({ sun: [0.45, 1.0, 0.3], seed: 1, leaf: 0x4f7a3a, bark: 0x5a4a3c, shadowOpacity: 0.45, lite: false, debug: false }, options || {});
   var sun = new T.Vector3(o.sun[0], o.sun[1], o.sun[2]).normalize();
   var leafBase = new T.Color(o.leaf), barkBase = new T.Color(o.bark);
+  var SIDES = o.lite ? 5 : 6, DETAIL = o.lite ? 1 : 2;
 
   function rng(a) { var s = a >>> 0; return function () { s = (s + 0x6d2b79f5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function hash3(x, y, z) { var h = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453; return h - Math.floor(h); }
 
   var tp = [], tn = [], tc = [], cp = [], cn = [], cc = [], sp = [], su = [];
-  var m = new T.Matrix4(), q = new T.Quaternion(), v = new T.Vector3(), nrm = new T.Vector3(), nm = new T.Matrix3();
-  var up = new T.Vector3(0, 1, 0);
+  var m = new T.Matrix4(), q = new T.Quaternion(), v = new T.Vector3(), nrm = new T.Vector3();
+  var up = new T.Vector3(0, 1, 0), one = new T.Vector3(1, 1, 1);
+  var debugLimbs = o.debug ? [] : null;
 
   function pushGeom(geo, mat, P, N, C, colorFn) {
     var g = geo.index ? geo.toNonIndexed() : geo;
@@ -26,64 +29,90 @@ function trees(T, group, points, options) {
     if (g !== geo) g.dispose(); geo.dispose();
   }
 
-  function limb(x0, y0, z0, x1, y1, z1, r0, r1, colorFn) {
-    var a = new T.Vector3(x0, y0, z0), b = new T.Vector3(x1, y1, z1), dir = b.clone().sub(a), len = dir.length();
-    var geo = new T.CylinderGeometry(r1, r0, len, 6, 1, true);
+  function limb(a, b, r0, r1, colorFn, tree, parent) {
+    var dir = b.clone().sub(a), len = dir.length();
+    var geo = new T.CylinderGeometry(r1, r0, len, SIDES, 1, true);
     q.setFromUnitVectors(up, dir.normalize());
-    m.compose(a.clone().add(b).multiplyScalar(0.5), q, new T.Vector3(1, 1, 1));
+    m.compose(a.clone().add(b).multiplyScalar(0.5), q, one);
     pushGeom(geo, m, tp, tn, tc, colorFn);
+    if (debugLimbs) debugLimbs.push({ tree: tree, a: a.clone(), b: b.clone(), r0: r0, r1: r1, parent: parent });
+    return debugLimbs ? debugLimbs.length - 1 : -1;
+  }
+  // a limb with one bend: returns the end point; children start on its second segment
+  function bent(a, dirAz, dirEl, len, r0, r1, rnd, colorFn, tree, parent) {
+    var mid = new T.Vector3(Math.cos(dirAz) * Math.cos(dirEl), Math.sin(dirEl), Math.sin(dirAz) * Math.cos(dirEl)).multiplyScalar(len * 0.5).add(a);
+    var az2 = dirAz + (rnd() - 0.5) * 0.9, el2 = Math.min(1.35, dirEl + (rnd() - 0.3) * 0.5);
+    var end = new T.Vector3(Math.cos(az2) * Math.cos(el2), Math.sin(el2), Math.sin(az2) * Math.cos(el2)).multiplyScalar(len * 0.5).add(mid);
+    var rm = (r0 + r1) / 2;
+    var id1 = limb(a, mid, r0, rm, colorFn, tree, parent);
+    var id2 = limb(mid, end, rm, r1, colorFn, tree, id1);
+    return { mid: mid, end: end, id: id2, rm: rm };
   }
 
   for (var i = 0; i < points.length; i++) {
     var px = +points[i][0], pz = +points[i][1], R = Math.max(0.5, +points[i][2] || 2);
     var r = rng((o.seed * 2654435761) ^ Math.imul(i + 1, 40503) ^ Math.floor(px * 73 + pz * 151));
-    var trunkH = 1.8 + R * (0.55 + r() * 0.3);           // clear stem under the crown
+    var trunkH = 1.8 + R * (0.55 + r() * 0.3);
     var trunkR = 0.08 + R * 0.035;
     var lean = r() * Math.PI * 2, leanAmt = R * (0.06 + r() * 0.12);
-    var topX = px + Math.cos(lean) * leanAmt, topZ = pz + Math.sin(lean) * leanAmt;
+    var top = new T.Vector3(px + Math.cos(lean) * leanAmt, trunkH, pz + Math.sin(lean) * leanAmt);
     var bark = barkBase.clone().offsetHSL(0, 0, (r() - 0.5) * 0.06);
-    var barkFn = function (bc) { return function (p, n, c) { var s = 0.75 + 0.25 * Math.max(n.dot(sun), 0); c.copy(bc).multiplyScalar(s); }; }(bark);
-    var tilt = Math.atan2(leanAmt, trunkH);              // lift the base so the tilted ring does not sink below y = 0
-    limb(px, trunkR * Math.sin(tilt), pz, topX, trunkH, topZ, trunkR, trunkR * 0.8, barkFn);
+    var barkFn = (function (bc) { return function (p, n, c) { var s = 0.62 + 0.38 * Math.max(n.dot(sun), 0) - 0.1 * Math.max(-n.y, 0); c.copy(bc).multiplyScalar(s); }; })(bark);
+    var tilt = Math.atan2(leanAmt, trunkH);
+    var trunkId = limb(new T.Vector3(px, trunkR * Math.sin(tilt), pz), top, trunkR, trunkR * 0.8, barkFn, i, -1);
 
-    // crown centre is offset asymmetrically from the trunk top
-    var cx = topX + (r() - 0.5) * R * 0.35, cz = topZ + (r() - 0.5) * R * 0.35, cy = trunkH + R * (0.55 + r() * 0.2);
+    // irregular forks: 2-4 scaffold limbs leave the upper trunk at uneven heights and angles,
+    // each with 1-2 bent secondary branches; leaf masses sit on the branch tips
     var leaf = leafBase.clone().offsetHSL((r() - 0.5) * 0.04, (r() - 0.5) * 0.1, (r() - 0.5) * 0.06);
-    var blobs = 4 + Math.floor(r() * 3);                 // 4-6 layered leaf masses
-    for (var k = 0; k < blobs; k++) {
-      var ang = r() * Math.PI * 2, tier = k / (blobs - 1);  // lower tiers wider, upper tiers smaller
-      var off = R * (0.2 + r() * 0.35) * (1 - 0.4 * tier);
-      var bx = cx + Math.cos(ang) * off, bz = cz + Math.sin(ang) * off;
-      var by = cy + (tier - 0.45) * R * 0.7 + (r() - 0.5) * 0.3;
-      var br = R * (0.48 + r() * 0.2) * (1 - 0.3 * tier);
-      var sy = 0.7 + r() * 0.2;
-      // branch from trunk top toward each lower blob
-      if (k < 3) limb(topX, trunkH * (0.85 + 0.1 * k), topZ, bx * 0.7 + topX * 0.3, by - br * 0.3, bz * 0.7 + topZ * 0.3, trunkR * 0.55, trunkR * 0.25, barkFn);
-      var geo = new T.IcosahedronGeometry(1, 2);
+    var cx = top.x, cy = trunkH + R * 0.62, cz = top.z;
+    var tips = [];
+    var scaffolds = 2 + Math.floor(r() * (o.lite ? 2 : 3));
+    var az0 = r() * Math.PI * 2;
+    for (var s = 0; s < scaffolds; s++) {
+      var t = 0.78 + r() * 0.22;                                // start on the trunk's upper fifth
+      var start = new T.Vector3(px, 0, pz).lerp(top, t);
+      var az = az0 + (s / scaffolds) * Math.PI * 2 + (r() - 0.5) * 1.1;
+      var sc = bent(start, az, 0.55 + r() * 0.5, R * (0.45 + r() * 0.3), trunkR * (0.5 + r() * 0.15), trunkR * 0.3, r, barkFn, i, trunkId);
+      tips.push([sc.end, 0.42 + r() * 0.12, DETAIL]);
+      var subs = 1 + (o.lite ? 0 : Math.floor(r() * 2));
+      for (var u = 0; u < subs; u++) {
+        var st = sc.mid.clone().lerp(sc.end, 0.3 + r() * 0.5);  // on the scaffold's second segment
+        var sb = bent(st, az + (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.6), 0.35 + r() * 0.6, R * (0.3 + r() * 0.25), trunkR * 0.26, trunkR * 0.12, r, barkFn, i, sc.id);
+        tips.push([sb.end, 0.32 + r() * 0.12, Math.max(1, DETAIL - 1)]);   // smaller masses, coarser mesh
+      }
+    }
+    cy = 0; for (var k0 = 0; k0 < tips.length; k0++) cy += tips[k0][0].y; cy = cy / tips.length + R * 0.1;
+    cx = 0; cz = 0; for (var k1 = 0; k1 < tips.length; k1++) { cx += tips[k1][0].x; cz += tips[k1][0].z; } cx /= tips.length; cz /= tips.length;
+    // one crown cap mass over the centre so the top is closed
+    tips.push([new T.Vector3(cx, cy + R * 0.32, cz), 0.5, DETAIL]);
+
+    for (var k = 0; k < tips.length; k++) {
+      var tip = tips[k][0], br = R * tips[k][1], sy = 0.68 + r() * 0.2;
+      var geo = new T.IcosahedronGeometry(1, tips[k][2]);
       var pa = geo.attributes.position, j0 = 1000 * i + 17 * k;
-      for (var j = 0; j < pa.count; j++) {         // leafy lumps: displace along normal
+      for (var j = 0; j < pa.count; j++) {
         v.fromBufferAttribute(pa, j);
-        var d = 0.82 + 0.36 * hash3(Math.round(v.x * 50) + j0, Math.round(v.y * 50), Math.round(v.z * 50));
+        var d = 0.8 + 0.4 * hash3(Math.round(v.x * 50) + j0, Math.round(v.y * 50), Math.round(v.z * 50));
         pa.setXYZ(j, v.x * d, v.y * d * sy, v.z * d);
       }
-      m.compose(new T.Vector3(bx, by, bz), q.setFromAxisAngle(up, r() * Math.PI), new T.Vector3(br, br, br));
+      m.compose(tip.clone().add(new T.Vector3(0, br * 0.25, 0)), q.setFromAxisAngle(up, r() * Math.PI), new T.Vector3(br, br, br));
       (function (CX, CY, CZ, RR, LC) {
         pushGeom(geo, m, cp, cn, cc, function (p, n, c) {
-          // dark centre: shade by distance from the whole crown centre; light sun-facing edges
-          var dx = p.x - CX, dy = (p.y - CY) * 1.3, dz = p.z - CZ;
-          var rad = Math.min(Math.sqrt(dx * dx + dy * dy + dz * dz) / RR, 1.2);
-          var outward = Math.max(0, Math.min(1, (rad - 0.35) / 0.75));
-          var rl = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;   // blend radial direction with facet normal
-          var lx = 0.65 * dx / rl + 0.35 * n.x, ly = 0.65 * dy / rl + 0.35 * n.y, lz = 0.65 * dz / rl + 0.35 * n.z;
+          var dx = p.x - CX, dy = (p.y - CY) * 1.25, dz = p.z - CZ;
+          var rl = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+          var rim = Math.max(0, Math.min(1, (rl / RR - 0.35) / 0.75));       // 0 core .. 1 outer shell
+          var lx = 0.6 * dx / rl + 0.4 * n.x, ly = 0.6 * dy / rl + 0.4 * n.y, lz = 0.6 * dz / rl + 0.4 * n.z;
           var ll = Math.sqrt(lx * lx + ly * ly + lz * lz) || 1;
           var lit = Math.max((lx * sun.x + ly * sun.y + lz * sun.z) / ll, 0);
-          var s = 0.42 + 0.38 * outward + 0.45 * lit * outward;
-          c.copy(LC).multiplyScalar(s);
-          c.offsetHSL(0.015 * lit * outward, 0, 0);   // slightly warmer, lighter sun edge
+          var below = Math.max(0, Math.min(1, -(p.y - CY) / (RR * 0.8)));    // 0 at crown middle .. 1 at its base
+          var under = Math.max(0, -ly / ll) * (0.5 + 0.5 * below);            // downward-facing, low surfaces
+          var sh = (0.4 + 0.34 * rim + 0.5 * lit * rim) * (1 - 0.45 * under);
+          c.copy(LC).multiplyScalar(sh);
+          c.offsetHSL(0.02 * lit * rim, 0, 0.03 * lit * rim * rim);          // warm, light sun rim
         });
       })(cx, cy, cz, R, leaf);
     }
-    // contact shadow quad, nudged away from the sun
+    // contact shadow quad, unchanged from the previous version
     var sr = R * 1.15, sx = px - sun.x / sun.y * 0.25 * R, sz = pz - sun.z / sun.y * 0.25 * R;
     var y0 = 0.012;
     sp.push(sx - sr, y0, sz - sr, sx - sr, y0, sz + sr, sx + sr, y0, sz + sr, sx - sr, y0, sz - sr, sx + sr, y0, sz + sr, sx + sr, y0, sz - sr);
@@ -102,7 +131,6 @@ function trees(T, group, points, options) {
   var crowns = mesh(cp, cn, cc, new T.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
   trunks.castShadow = crowns.castShadow = true;
 
-  // radial gradient texture for contact shadows, generated in code
   var S = 64, data = new Uint8Array(S * S * 4);
   for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) {
     var dd = Math.hypot((x + 0.5) / S - 0.5, (y + 0.5) / S - 0.5) * 2, a = Math.max(0, 1 - dd); a = a * a * (3 - 2 * a);
@@ -117,7 +145,7 @@ function trees(T, group, points, options) {
   shadows.renderOrder = -1; group.add(shadows);
 
   return {
-    trunks: trunks, crowns: crowns, shadows: shadows, count: points.length, drawCalls: 3,
+    trunks: trunks, crowns: crowns, shadows: shadows, count: points.length, drawCalls: 3, limbs: debugLimbs,
     dispose: function () {
       [trunks, crowns, shadows].forEach(function (x) { group.remove(x); x.geometry.dispose(); x.material.dispose(); });
       tex.dispose();

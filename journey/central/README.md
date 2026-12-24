@@ -22,3 +22,9 @@ The [City of Cambridge Bromley 1916 map service](https://gisserver.cambridgema.g
 In the southwest view, the theater tip lies near (415, 462), the church tower near (550, 510), and the Central Building corner near (767, 269). These readings constrain where the landmarks sit, including the long view down River Street. The atlas labels the theater Olympia. The standing models simplify irregular walls into rectangles and wedges. The storefronts along the intervening blocks represent the period and do not claim exact shop occupancy. Atlas registration error, changes in curbs, and uncertain heights limit direct comparison. No atlas pixels are bundled.
 
 Use Split to compare the two eras through the same camera. Drag the divider or use arrow keys on the slider. Share preserves its position with ?split=50 (18–82 percent). The two passes use separate fog and shadow state. Narrow screens cap split resolution at one device pixel per CSS pixel.
+
+Modern street detail is interpretive. frontage.mjs adds recessed doors and display bays to eligible faces near mapped sidewalks. Their positions and contents are illustrative. glass.mjs approximates sky reflections. weathering.mjs adds surface variation without changing the mapped markings.
+
+The open trolley carries illustrative seat backs and controller fittings. Its sides stay open. Modern crown shapes and branching are procedural, with a lighter version on narrow screens. Both use the same inventory locations and trunk-based radius estimate.
+
+At 675 Massachusetts Avenue (584-4, row 14508), the curtain wall follows the modeled footprint. Mullion spacing, projecting sills, window shades and ground-level piers are illustrative. The building at 678 across the avenue is a separate footprint (592-8, row 14433).
