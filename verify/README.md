@@ -25,8 +25,15 @@ for values in index['rows']:
         print(b['row'], b['address'], b['model_date'], b['flags'])
 ```
 
-- `sources` lists the title or event category, URL and date checked for an individual observation in [exterior notes](../walk/tiles/observations.json) or [site history](../data/site-history.json). Source-note counts include each footprint once. The assessment and bulk GIS attributes are separate.
+- `sources` lists the title or event category, URL and date checked for an individual observation in [exterior notes](../walk/tiles/observations.json), [site history](../data/site-history.json) or [individually checked assessor cards](../data/assessment-notes.json). Source-note counts include each footprint once. Bulk GIS attributes alone do not contribute to this count.
 - `flags` includes the [model date checks](../BASELINE.md). The 2010 label describes imagery, not the age of the building. The [method](../walk/MESHES.md) distinguishes ID plus shape matches from spatial matches. Wall families are [assessment hints](../walk/FACADES.md). Unknowns are not visual guesses.
 - `demo` links matched records in the [amendment prototype](../examples/amendment-bridge/README.md). Some links open an entire street. The example covers several feature types. Only its BLDG matches appear here. The [1916 reconstruction](../journey/README.md) is a separate historical application. Neither contributes simulated values to the present-day database.
 
 The [original parcel review pilot](../START.md) has its own claim process. Building checks do not create reservations or post to GitHub.
+
+
+## Read the evidence
+
+The optional top-level `notes` object in `buildings.json` maps a footprint row to its detailed site history and assessor descriptions. An entry with `roll` describes a fiscal assessment record. For example, an FY2027 card checked in December 2026 can describe the roof and list a construction year. It has no inspection date unless the source gives one. Fractional story counts are assessment categories. Use measured elevations for heights. Entries with `event_date` distinguish permit issuance, project status and completion. The date checked always refers to the citation.
+
+[Browse assessor profiles](https://burhanazeem.github.io/open-cambridge/verify/?filter=profiles) · [Find permit evidence](https://burhanazeem.github.io/open-cambridge/verify/?filter=permits) · [Search for gambrel roofs](https://burhanazeem.github.io/open-cambridge/verify/?q=gambrel%20roof)

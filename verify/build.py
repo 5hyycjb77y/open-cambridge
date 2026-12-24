@@ -25,16 +25,26 @@ def build():
     models = 'walk/tiles/models.csv'
     notes = 'walk/tiles/observations.json'
     events = 'data/site-history.json'
+    profiles = 'data/assessment-notes.json'
     d=read_csv(details,'building_row')
     t=read_csv(dates,'building_row')
     m=read_csv(models,'row')
     obs=json.loads((ROOT / notes).read_text())
     verified={}
-    for e in json.loads((ROOT / events).read_text()):
+    notes_by_row={}
+    event_rows=json.loads((ROOT/events).read_text())
+    profile_rows=json.loads((ROOT/profiles).read_text())
+    for e in event_rows + profile_rows:
         i=e['row']
         if (e['parcel'],e['address'],e['building']) != (d[i]['loc_id'],d[i]['address'],d[i]['building_id']):
             raise ValueError(f"Recheck historic claim for {i}")
+        date=e['roll'] if e['kind']=='Assessment' else e['event_date']
+        if not date or not e['source'].startswith('https://') or not e['checked']:
+            raise ValueError(f"Incomplete source at {i}")
+        if e['kind']=='Assessment' and ('event_date' in e or not date.startswith('FY')):
+            raise ValueError(f"Assessment date incorrectly labeled at {i}")
         verified.setdefault(i,[]).append([e['kind'],e['source'],e['checked']])
+        notes_by_row.setdefault(i,[]).append({k:v for k,v in e.items() if k not in ('parcel','address','building','row')})
     for key, note in obs.items():
         verified.setdefault(int(key),[]).append([note['name'],note['source'],note['reviewed']])
     bridge = 'examples/amendment-bridge/matches.csv'
@@ -46,7 +56,7 @@ def build():
             if i in demo or (rec['building_id'],rec['loc_id'],rec['map_lot'])!=(t[i]['building_id'],t[i]['primary_loc_id'],t[i]['map_lot']):
                 raise ValueError(f"Recheck demo link at {i}")
             demo[i]=rec['demo_url']
-    inputs={path:sha(path) for path in [details,dates,models,notes,events,bridge]}
+    inputs={path:sha(path) for path in [details,dates,models,notes,events,profiles,bridge]}
     cols=['row','building','street','address','parcel','map_lot','model_date','method','wall','flags','sources','demo']
     rows=[]
     for i,r in t.items():
@@ -66,7 +76,7 @@ def build():
         rows.append([i,a['building_id'],a['street'],a['address'],a['loc_id'],r['map_lot'],a['mesh_date'],
                      m.get(i,{}).get('method',''),a['wall_family'],sorted(flags),verified.get(i,[]),demo.get(i,'')])
     if len(rows)!=sum(a['feature_type']=='BLDG' for a in d.values()):raise ValueError("Missing footprint")
-    return dict(columns=cols,inputs=inputs,rows=rows)
+    return dict(columns=cols,inputs=inputs,rows=rows,notes=notes_by_row)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

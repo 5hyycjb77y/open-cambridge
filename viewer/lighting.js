@@ -3,6 +3,36 @@
 import * as T from "three";
 
 const looks = {
+  springAfterRain: {
+    offset: [205, 150, 90],
+    sun: 0xfff3e4,
+    strength: 2.3,
+    sky: 0xe6f0fa,
+    ground: 0xc8ccbd,
+    fill: 1.8,
+    haze: 0xe2eaee,
+    density: 0.00115,
+    foliage: 0xeef6e0,
+    high: 0x9dbfe3,
+    low: 0xeef0ea,
+    halo: 0xfff2da,
+    mobile: { background: 0xc9dbeb, strength: 1.55, fill: 1.95 },
+  },
+  blueHourEmber: {
+    offset: [-330, 36, 55],
+    sun: 0xffb37c,
+    strength: 0.52,
+    sky: 0x6d84b6,
+    ground: 0x42424e,
+    fill: 1.36,
+    haze: 0x5c6b8d,
+    density: 0.00139,
+    foliage: 0xb8c3ce,
+    high: 0x1e3465,
+    low: 0xc68c74,
+    halo: 0xffbd88,
+    mobile: { background: 0x4a5578, strength: 0.36, fill: 1.48 },
+  },
   rain: {
     offset: [-248, 70, 130],
     sun: 0x879dcc,
@@ -102,21 +132,26 @@ function skyMaterial(texture) {
   });
 }
 
-export function createLighting(sun, fill, dome, fog) {
+export function createLighting(sun, fill, dome, fog, background) {
+  const defaultBackground = background?.clone();
   const daylight = dome.material;
   const tinted = skyMaterial(daylight.map);
   let look = looks.day;
   return {
-    set(name, plain) {
+    set(name, plain, compact = false) {
       look = looks[plain ? "day" : lightName(name)];
-      sun.castShadow = !plain;
+      // Only the two new looks have a simplified phone sky and unshadowed fill.
+      const mobile = compact ? look.mobile : undefined;
+      if (mobile) background?.setHex(mobile.background);
+      else background?.copy(defaultBackground);
+      sun.castShadow = !plain && !mobile;
       sun.color.setHex(look.sun);
-      sun.intensity = plain ? 1.65 : look.strength;
+      sun.intensity = plain ? 1.65 : (mobile?.strength ?? look.strength);
       fill.color.setHex(look.sky);
       fill.groundColor.setHex(look.ground);
-      fill.intensity = look.fill;
+      fill.intensity = mobile?.fill ?? look.fill;
       fog.color.setHex(look.haze);
-      dome.visible = !plain;
+      dome.visible = !plain && !mobile;
       dome.material = look === looks.day ? daylight : tinted;
       if (look !== looks.day) {
         const u = tinted.uniforms;
@@ -124,6 +159,11 @@ export function createLighting(sun, fill, dome, fog) {
         u.towardSun.value.fromArray(look.offset).normalize();
         for (const key of ["high", "low", "halo"]) u[key].value.setHex(look[key]);
       }
+      return sun.castShadow;
+    },
+    setFog(plain, roof) {
+      // FogExp2 density is per foot. Keep the original camera defaults for older looks.
+      fog.density = plain ? 0 : (look.density ?? (roof ? 0.00194 : 0.0037));
     },
     tintTrees(group) {
       // The canopy cards carry their own shading in the vertex colors.

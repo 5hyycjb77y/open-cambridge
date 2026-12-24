@@ -100,7 +100,7 @@ function setup() {
   const sun = new T.DirectionalLight();
   const fill = new T.HemisphereLight();
   city.add(sun, sun.target, fill);
-  lighting = createLighting(sun, fill, skybox, city.fog);
+  lighting = createLighting(sun, fill, skybox, city.fog, city.background);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048);
   Object.assign(sun.shadow.camera, {
@@ -121,6 +121,7 @@ function setup() {
     cam.aspect = innerWidth / innerHeight;
     cam.fov = innerWidth < 640 ? 73 : 66;
     cam.updateProjectionMatrix();
+    applyLighting();
     dirty = true;
   }
   size();
@@ -374,12 +375,11 @@ function draw() {
       -pivot[1] + dy * hor,
     );
     cam.lookAt(pivot[0], 15, -pivot[1]);
-    city.fog.density = state.plain ? 0 : 0.00194;
   } else {
     cam.position.set(s.x, 5.75, -s.y);
     cam.lookAt(s.x + dx, 5.75 + Math.tan(state.tilt), -s.y - dy);
-    city.fog.density = state.plain ? 0 : 0.0037;
   }
+  lighting.setFog(state.plain, state.roof);
   skybox.position.copy(cam.position);
   const [cx, cy] = blockCenter(s);
   if (Math.hypot(cx - shadowCenter[0], cy - shadowCenter[1]) > 86) {
@@ -500,16 +500,18 @@ function targetPos(x, y, name) {
   }
   return winner && winner.dist < Math.max(250, defaultPos.dist * 2) ? winner : defaultPos;
 }
+function applyLighting() {
+  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700);
+  renderer.shadowMap.needsUpdate = true;
+}
 function showMode() {
   $("roof").classList.toggle("on", state.roof);
   $("street").classList.toggle("on", !state.roof);
-  lighting.set(state.light, state.plain);
+  applyLighting();
   $("light").value = state.light;
   $("lightPicker").hidden = state.plain;
   $("surfaces").checked = state.textured;
   $("surfaces").disabled = state.plain;
-  renderer.shadowMap.enabled = !state.plain;
-  renderer.shadowMap.needsUpdate = true;
   $("raw").classList.toggle("on", state.plain);
   $("art").classList.toggle("on", !state.plain);
 }
@@ -881,7 +883,7 @@ function controls() {
     if (state.light === "day") url.searchParams.delete("light");
     else url.searchParams.set("light", state.light);
     history.replaceState(null, "", url);
-    lighting.set(state.light, state.plain);
+    applyLighting();
     lighting.tintTrees(trees);
     shadowAt(...shadowCenter);
     dirty = true;

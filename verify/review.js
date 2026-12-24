@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 const choices={
   all:"Building footprints",from_2010:"2010 model imagery",no_model:"No matched 3D model",notes:"Individual source notes",
+  profiles:"Assessor profiles",permits:"Permit records",events:"Dated site history",
   later_date:"Later construction year",partial_match:"Primary lot under 85%",multiple_parcels:"Overlaps several lots",
   peak_gap_5ft:"Height gap of 5 ft or more",no_parcel:"No parcel match",no_wall:"Wall material unknown",
   spatial_only:"Shape-only model match",unnumbered:"No numbered address",demo:"In the amendment demo",unreviewed:"No individual source note"
@@ -16,6 +17,9 @@ function matches(r,key){
   if(key==="all")return true;
   if(key==="notes")return !!r.sources.length;
   if(key==="unreviewed")return !r.sources.length;
+  if(key==="profiles")return r.notes.some(e=>e.roll);
+  if(key==="permits")return r.notes.some(e=>e.kind.startsWith("Permit"));
+  if(key==="events")return r.notes.some(e=>e.event_date);
   if(key==="demo")return !!r.demo;
   return r.flags.includes(key);
 }
@@ -49,10 +53,16 @@ function paint(){
     const flags=r.flags.filter(k=>choices[k]&&k!=="from_2010"&&k!=="no_model"&&k!=="no_wall");
     facts.append(make("div",r.model_date?"Model source · "+r.model_date:"No matched 3D model"),make("small","Wall record · "+(r.wall||"unknown")));
     if(flags.length)facts.append(make("div",flags.map(k=>choices[k]).join(" · "),"flags"));
+    for(const note of r.notes){
+      const block=make("div","","evidence");
+      const label=note.roll?"Assessor · "+note.roll+" roll":note.kind+" · "+note.event_date;
+      block.append(make("b",label),make("div",note.description),make("small",note.qualification));
+      facts.append(block);
+    }
     if(r.parcel)go.append(link("Map ↗",url(r)));
     if(r.demo)go.append(link("Amendment demo ↗",r.demo));
     for(const [name,source,checked] of r.sources){
-      const a=link("Source ↗",source);a.title=name+" · checked "+checked;go.append(a);
+      const a=link((name==="Assessment"?"Assessor card":"Source")+" ↗",source);a.title=name+" · checked "+checked;go.append(a);
     }
     const task=make("button","Get prompt");task.onclick=()=>brief(r);go.append(task);
     card.append(info,facts,go);$("results").append(card);
@@ -67,7 +77,8 @@ async function start(){
   const data=await res.json();digest=data.inputs["data/building-dates.csv"];
   rows=data.rows.map(vals=>{
     const r=Object.fromEntries(data.columns.map((c,i)=>[c,vals[i]]));
-    r.terms=[r.address,r.street,r.parcel,r.building,r.map_lot].join(" ").toLowerCase();return r;
+    r.notes=data.notes?.[r.row]||[];
+    r.terms=[r.address,r.street,r.parcel,r.building,r.map_lot,...r.notes.map(e=>e.description)].join(" ").toLowerCase();return r;
   });
   rows.sort((a,b)=>Number(b.flags.includes("later_date"))-Number(a.flags.includes("later_date"))||
     Number(!a.address)-Number(!b.address)||a.street.localeCompare(b.street)||parseInt(a.address)-parseInt(b.address)||a.row-b.row);

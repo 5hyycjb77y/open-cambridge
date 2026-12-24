@@ -20,7 +20,7 @@ button,input,select,textarea{font:inherit;color:inherit;background:white;border:
 strong{font:34px Georgia;margin-bottom:5px;font-variant-numeric:tabular-nums}
 #q{flex:1;min-width:210px}select{min-width:210px}#count{margin:18px 0 8px;font-size:14px;color:#516865}
 section{display:grid;grid-template-columns:1.1fr 1.22fr 1fr;gap:20px;padding:18px 0;border-top:1px solid #cdd6cf;align-items:center}h2{font:22px Georgia;margin:0 0 6px}small{display:block;margin-top:4px;color:#50605d;font-size:13px}
-.flags{color:#92442e;font-size:14px}.go{gap:9px 14px;font-size:13px;justify-content:flex-end}.go button{font-size:13px;font-weight:640}
+.evidence{margin-top:10px;padding-left:12px;border-left:3px solid #88ab97;font-size:14px}.evidence b{display:block;margin-bottom:4px;font-size:13px}.flags{color:#92442e;font-size:14px}.go{gap:9px 14px;font-size:13px;justify-content:flex-end}.go button{font-size:13px;font-weight:640}
 footer{justify-content:space-between;margin:12px 0 32px}dialog{border:none;background:#faf8f1;border-radius:12px;padding:24px;width:min(94%,620px);color:#123d37}
 dialog::backdrop{background:#0b332f95}textarea{width:100%;height:42vh;font-size:14px;resize:vertical}.primary:hover{background:#1b6963}
 @media(max-width:780px){section{grid-template-columns:1fr;gap:10px}.go{justify-content:flex-start}#totals{grid-template-columns:repeat(2,1fr)}.line>*{flex:1 1 100%}nav{font-size:13px}header{gap:7px}select{width:100%}#totals button{padding:12px}.eyebrow{margin-top:21px}}
@@ -32,10 +32,10 @@ dialog::backdrop{background:#0b332f95}textarea{width:100%;height:42vh;font-size:
 <main>
 <div class="eyebrow">Cambridge, Massachusetts · 2026 snapshot</div>
 <h1>Check a building</h1>
-<p>Choose a street or a building. Open the footprint on the map, then copy a prompt to check one fact in your own Codex. Each draft stays private until you decide to share it.</p>
+<p>Try a street, a building, or a feature like “gambrel roof”. Open the footprint on the map, then copy a prompt to check one fact in your own Codex. Each draft stays private until you decide to share it.</p>
 <div id="totals" aria-label="Citywide totals and filters"></div>
 <p>Counts cover city records marked BLDG, including the map fringe. A source note may confirm a single event or feature. It does not certify the entire building.</p>
-<div class="line"><input type="search" placeholder="Street, address, lot, ID or #row" id="q" aria-label="Search street, address, lot, building ID or #row">
+<div class="line"><input type="search" placeholder="Street, lot, material, ID or #row" id="q" aria-label="Search street, address, lot, building ID or #row">
 <select id="filter" aria-label="Choose a review topic"></select><button id="reset">Clear</button></div>
 <div id="count" role="status">Loading city records…</div>
 <div id="results"></div>
