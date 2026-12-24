@@ -6,6 +6,8 @@ Start with a place and a date. A resident looking at Harvard Square should be ab
 - **Probe** means an offline experiment. The MBTA reader below keeps a separate station and stop graph.
 - **Planned** entries are design notes. Track and tunnel geometry, terrain, timetables, live positions and vehicle playback are future work.
 
+[Use the city in another engine](SCENES.md). The optional scene exporter links each 3D volume to its footprint and parcel overlaps. The walk, a planning study and a game can each use a different rendering of the same records.
+
 ## A real test at Harvard
 
 The MBTA schedule feed checked on December 23, 2026 Eastern was Winter 2027 version D, stamped December 22. Its stated coverage ran from December 15, 2026 through April 3, 2027. That interval describes the feed. It cannot date a tunnel survey or establish that a particular trip ran.

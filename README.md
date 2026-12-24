@@ -10,6 +10,10 @@ Open Cambridge starts with a dated map of Cambridge, Massachusetts. Search 12,92
 
 [How the layers fit together](layers/README.md) uses Harvard Station to show how future subway and bus data can connect to the map. The station reader runs locally. Transit routes and live vehicles are planned.
 
+## Build with the map
+
+[Download a 3D block](https://burhanazeem.github.io/open-cambridge/examples/berkshire/7_3.glb) or [export any neighborhood for a game or simulation](layers/SCENES.md). The exporter makes 256 m tiles in metres with individual building volumes, parcel links, street surfaces and source dates. A small Three.js example loads nearby tiles as the camera moves. The detailed walk and the civic map work independently of this export.
+
 ## Contribute with Codex
 
 Copy the text below into a fresh Codex chat. Use your own account. A signed-in contributor can leave a public claim and a proposed finding. Without GitHub access, Codex can prepare a local draft. A person checks the evidence before the map changes.

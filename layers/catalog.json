@@ -40,6 +40,14 @@
         "ENVIRONMENTAL_StreetTrees", "INFRA_StreetLights"],
       "coordinates": "Local easting and northing in tenths of a US survey foot"
     },
+    "scene-export": {
+      "kind": "presentation", "status": "published", "optional": true,
+      "depends": ["overlaps", "streets"],
+      "files": ["layers/scene.py", "layers/glb.py", "layers/tiles.mjs", "layers/SCENES.md",
+                "viewer/load-city.mjs", "data/building-dates.csv", "examples/berkshire/index.json",
+                "examples/berkshire/7_3.glb", "examples/berkshire/7_3.json"],
+      "scope": "Metre-scale glTF cells with simple footprint volumes and parcel links for external engines"
+    },
     "counts": {
       "kind": "observation", "status": "published", "depends": [],
       "files": ["walk/counts.json", "walk/COUNTS.md"],
