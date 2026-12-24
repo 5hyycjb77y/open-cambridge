@@ -10,6 +10,8 @@ Open Cambridge starts with a dated map of Cambridge, Massachusetts. Search 12,92
 
 [Follow the Red Line under Central Square](https://burhanazeem.github.io/open-cambridge/baseline.html#transit=1&air=0&lots=0). Select a subway structure or bus shelter on Mass Ave, then turn on 2026 imagery to check what changed since the 2018 survey imagery. The underground line shows an approximate alignment. [How the layers fit together](layers/README.md) also covers station levels at Harvard. Timetables and live vehicles remain future work.
 
+[See which buildings have sources](https://burhanazeem.github.io/open-cambridge/baseline.html#evidence=1&place=city&air=0&lots=0). Select a dot for an assessment profile, a square for dated history or a diamond for an exterior observation. Choose **Check this building** to investigate the same footprint with your own Codex.
+
 ## Build with the map
 
 [Find a building to check](https://burhanazeem.github.io/open-cambridge/verify/) and copy a research prompt for that footprint. The [review index](verify/README.md) links the city records to dated sources and flags missing models. Two examples show different uses for this foundation. The [amendment demo bridge](examples/amendment-bridge/README.md) connects an existing street study to individual footprints. The [1916 street scenes](journey/README.md) reconstruct views from period sources and include a separate 3D building study. Neither application changes the city records.

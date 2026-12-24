@@ -190,6 +190,23 @@
       #transitKey .shelter { color: #994506; }
       #transitKey .rail { border-bottom: 3px dashed #c52e3e; display: inline-block; width: 18px; vertical-align: middle; }
       #transitKey #transitDetail { color: var(--ink); font-weight: 550; }
+      #evidenceKey {
+        margin: 8px 0;
+        width: 100%;
+        font-size: 12px;
+        background: #f2f2e8;
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      #evidenceKey .line { gap: 6px; flex-wrap: wrap; }
+      #evidenceKey button { padding: 5px 8px; }
+      #evidenceKey p { font-size: 12px; }
+      #evidenceLegend { display: grid; gap: 3px; margin: 8px 0; }
+      #evidenceLegend b { font-size: 14px; margin-right: 6px; }
+      #evidenceDetail h3 { font: 21px/1.13 Georgia, serif; margin: 10px 0 4px; }
+      #evidenceDetail p:first-of-type { color: var(--ink); }
+      #evidenceDetail small { color: var(--copper); font-size: 12px; }
+      #evidenceDetail a { display: inline-block; margin: 5px 10px 0 0; }
       #siteEvent h3 {
         font: 23px/1.15 Georgia, serif;
         margin: 9px 0 5px;
@@ -636,6 +653,17 @@
           <label><input type="checkbox" id="lots" checked />FY2027 parcels</label>
           <label><input type="checkbox" id="age" />3D model dates</label>
           <label><input type="checkbox" id="air" checked />City imagery</label>
+          <label><input type="checkbox" id="evidence" />Building sources</label>
+          <div id="evidenceKey" hidden>
+            <div class="line">
+              <strong id="evidenceCount">Building sources</strong>
+              <button id="evidenceAll" type="button">All</button>
+              <button id="evidenceNext" type="button" disabled>Next →</button>
+            </div>
+            <div id="evidenceLegend"></div>
+            <p id="evidenceGaps" hidden></p>
+            <div id="evidenceDetail" aria-live="polite"></div>
+          </div>
           <label><input type="checkbox" id="transit" />Central Square transit</label>
           <p id="transitError" role="alert" hidden>Transit layer unavailable. Select it again to retry.</p>
           <div id="transitKey" hidden>
@@ -752,6 +780,6 @@
       </p>
       <form method="dialog"><button class="primary">Close</button></form>
     </dialog>
-    <script src="viewer/baseline.js?v=20261224t" defer></script>
+    <script src="viewer/baseline.js?v=20261224e" defer></script>
   </body>
 </html>

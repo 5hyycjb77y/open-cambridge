@@ -4,6 +4,12 @@
 
 Start with the lots. The **December 23, 2026** release combines the City’s FY2027 assessing map, land use records, October footprint layer and a city image service labeled 2026. The year on a map service, the revision date of a dataset, a construction year and the date of a 3D model mean different things. A 2026 map can still contain geometry derived from a 2010 photograph.
 
+## Building sources
+
+[Open the citywide evidence map](https://burhanazeem.github.io/open-cambridge/baseline.html#evidence=1&place=city&air=0&lots=0). Select a marker to zoom to its footprint, read the evidence and open the original source. **Next** visits each documented building in footprint row order. **All** returns to the city. Use **Check this building** to get a research prompt for the selected row, including footprints without a marker.
+
+Dots represent FY2027 assessor profiles. The roll year identifies the assessment cycle. Squares show dated events, including permits and proposals with their status. Diamonds mark exterior observations. A marker is a navigation aid inside the building outline. It gives no door location. The evidence applies only to the details described in the note.
+
 ## What changed here?
 
 [Explore dated changes on the map](https://burhanazeem.github.io/open-cambridge/baseline.html#lot=F_767676_2958560&row=17973&dates=1). Choose **Next** in the sidebar to visit the other buildings. Compare the dates of a conversion, completion or move with the dates of the building and its 3D model. A company moving into a building only establishes occupancy by that point. A new floor plan may leave the roof unchanged.

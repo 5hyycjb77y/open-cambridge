@@ -187,6 +187,7 @@ function draw() {
   }
   if (P[selected]) paths(P[selected][8], "#ffb73c39", "#ffb533", 3.4);
   if (foot) paths(foot[3], "#fff6", "#fffbef", 2.15);
+  if ($("evidence").checked) drawEvidence(view);
   if ($("transit").checked) transitLayer?.draw(ctx, W, H, x, y, z, transitKey);
   if (compare) {
     ctx.save();
@@ -225,6 +226,7 @@ function share() {
     qs.set("year", $("year").value);
     qs.set("split", Math.round(split * 100));
   }
+  if ($("evidence").checked) qs.set("evidence", "1");
   if ($("transit").checked) qs.set("transit", transitKey || "1");
   if (P[selected]) qs.set("lot", P[selected][2]);
   if (foot) qs.set("row", foot[4]);
@@ -333,7 +335,169 @@ function zoom(f, a = W / 2, b = H / 2) {
   changed();
 }
 // These observations are independent of height, area, model age and the conflict list.
-const siteEvents = new Map();
+const siteEvents = new Map(), assessments = new Map(), observations = new Map();
+const evidenceTypes = [
+  [assessments, "#1e6385", "●", "assessment profiles"],
+  [siteEvents, "#b64c23", "■", "dated site records"],
+  [observations, "#654492", "◆", "exterior observations"],
+];
+let evidenceRows = [];
+// Put the navigation marker inside a filled span of the footprint. Even/odd
+// crossings exclude courtyard holes. This point never enters the survey data.
+const anchors = new WeakMap();
+function evidenceAnchor(b) {
+  if (anchors.has(b)) return anchors.get(b);
+  const [l, s, r, n] = b.box;
+  let best = -Infinity, point;
+  for (const t of [0.5, 0.375, 0.625, 0.25, 0.75, 0.125, 0.875]) {
+    const north = s + (n - s) * t, cuts = [];
+    for (const poly of b[3]) for (const ring of poly) {
+      for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
+        const u = ring[i + 1], v = ring[j + 1];
+        if ((u > north * 10) === (v > north * 10)) continue;
+        cuts.push((ring[i] + (ring[j] - ring[i]) * (10 * north - u) / (v - u)) / 10);
+      }
+    }
+    cuts.sort((a, b) => a - b);
+    for (let i = 1; i < cuts.length; i += 2) {
+      const span = cuts[i] - cuts[i - 1], score = span * (1 - Math.abs(t - 0.5));
+      if (span > 0 && score > best) {
+        point = [(cuts[i] + cuts[i - 1]) / 2, north];
+        best = score;
+      }
+    }
+  }
+  anchors.set(b, point || [(l + r) / 2, (s + n) / 2]);
+  return anchors.get(b);
+}
+function evidencePoint(b) {
+  const [east, north] = evidenceAnchor(b);
+  return [W / 2 + (east - x) * z, H / 2 - (north - y) * z];
+}
+function drawEvidence(view) {
+  ctx.save();
+  const r = bound(3 + z * 18, 3.2, 7);
+  for (const [records, ink, symbol] of evidenceTypes) {
+    for (const b of records.keys()) {
+      if (!visible(b.box, view)) continue;
+      const [u, v] = evidencePoint(b);
+      if (z > 0.19) paths(b[3], ink + "46", ink, b === foot ? 3 : 1.4);
+      ctx.save();
+      ctx.translate(u, v);
+      ctx.beginPath();
+      if (symbol === "●") ctx.arc(0, 0, r, 0, Math.PI * 2);
+      else {
+        if (symbol === "◆") ctx.rotate(Math.PI / 4);
+        ctx.rect(-r, -r, r * 2, r * 2);
+      }
+      ctx.fillStyle = ink;
+      ctx.strokeStyle = "#fffef8";
+      ctx.lineWidth = r > 5 ? 2 : 1.2;
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+function evidenceHit(u, v) {
+  let nearest, distance = 12;
+  for (const b of evidenceRows) {
+    const [a, c] = evidencePoint(b);
+    if (compare && a < W * split) continue;
+    const d = Math.hypot(a - u, c - v);
+    if (d <= distance) {
+      nearest = b;
+      distance = d;
+    }
+  }
+  return nearest;
+}
+function evidenceFocus(b) {
+  if (!b) return;
+  if (compare) { compare = false; show(); }
+  if (transitKey) inspectTransit(undefined, false);
+  focus(b[5][0][0], b);
+  $("evidenceKey").scrollIntoView({ block: "start" });
+}
+function evidenceCard(b) {
+  const enabled = $("evidence").checked;
+  $("evidenceKey").hidden = !enabled;
+  $("evidenceLegend").hidden = !!b && evidenceRows.includes(b);
+  $("changes").hidden = enabled || !siteEvents.size;
+  if (!enabled) return;
+  const box = $("evidenceDetail"), index = evidenceRows.indexOf(b);
+  $("evidenceCount").textContent = index < 0 ? evidenceRows.length + " buildings"
+    : (index + 1) + " of " + evidenceRows.length;
+  box.replaceChildren();
+  const item = (tag, text) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    box.append(el);
+    return el;
+  };
+  const link = (text, href) => {
+    const a = item("a", text);
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  };
+  if (index < 0) {
+    item("p", b ? "This footprint has no individual note yet." :
+      "Select a marker to inspect the source. Each record covers part of a building’s history or appearance.");
+  } else {
+    const profile = assessments.get(b), event = siteEvents.get(b), obs = observations.get(b);
+    item("h3", event?.address || profile?.address || obs?.name);
+    for (const e of [event, profile].filter(Boolean)) {
+      item("small", e.kind + " · " + (e.roll || e.event_date));
+      item("p", e.description);
+      item("p", e.qualification);
+      link(e.publisher + " ↗", e.source);
+    }
+    if (obs) {
+      item("small", "Exterior · source reviewed " + obs.reviewed);
+      item("p", obs.feature);
+      link("Exterior source ↗", obs.source);
+    }
+  }
+  if (b?.[2] === "BLDG") link("Check this building →", "verify/?q=%23" + b[4]);
+  else link("Explore the index →", "verify/");
+}
+function refreshEvidence() {
+  const legend = $("evidenceLegend");
+  legend.replaceChildren();
+  const rows = new Set();
+  for (const [records, ink, symbol, name] of evidenceTypes) {
+    for (const b of records.keys()) rows.add(b);
+    const el = document.createElement("span"), icon = document.createElement("b");
+    icon.style.color = ink;
+    icon.textContent = symbol;
+    el.append(icon, records.size + " " + name);
+    legend.append(el);
+  }
+  evidenceRows = [...rows].sort((a,b) => a[4] - b[4]);
+  $("evidenceNext").disabled = !evidenceRows.length;
+  evidenceCard(foot);
+  paint();
+}
+function evidenceUnavailable(name) {
+  $("evidenceGaps").hidden = false;
+  $("evidenceGaps").append(name + " unavailable. Counts show loaded records only. ");
+}
+async function loadAssessments() {
+  const res = await fetch("data/assessment-notes.json");
+  if (!res.ok) throw Error("Assessments " + res.status);
+  const shapes = new Map(B.map(b => [b[4], b]));
+  for (const e of await res.json()) {
+    const b = shapes.get(e.row), p = P[b?.[5]?.[0]?.[0]];
+    if (!p || b[0] !== e.building || p[2] !== e.parcel || p[0] !== e.address ||
+        !/^https:\/\//.test(e.source) || !/^FY[0-9]{4}$/.test(e.roll) ||
+        e.kind !== "Assessment" || e.event_date || assessments.has(b)) continue;
+    assessments.set(b, e);
+  }
+  refreshEvidence();
+  if ($("evidence").checked && assessments.has(foot)) $("evidenceKey").scrollIntoView({ block: "start" });
+}
 function siteCard(b) {
   const box = $("siteEvent"), e = siteEvents.get(b);
   box.replaceChildren();
@@ -368,7 +532,7 @@ async function loadEvents() {
     siteEvents.set(b, { ...e, index: siteEvents.size });
   }
   if (!siteEvents.size) return;
-  $("changes").hidden = false;
+  refreshEvidence();
   $("nextChange").onclick = () => {
     const next = ((siteEvents.get(foot)?.index ?? -1) + 1) % siteEvents.size;
     const b = [...siteEvents.keys()][next];
@@ -376,10 +540,11 @@ async function loadEvents() {
     $("changes").scrollIntoView({ block: "start" });
   };
   siteCard(foot);
-  if (siteEvents.has(foot)) $("changes").scrollIntoView({ block: "start" });
+  if (siteEvents.has(foot)) ($("evidence").checked ? $("evidenceKey") : $("changes")).scrollIntoView({ block: "start" });
 }
 function select(i, b) {
   siteCard(b);
+  evidenceCard(b);
   selected = i;
   foot = b;
   const p = P[i],
@@ -465,6 +630,10 @@ function pick(a, b) {
     }
     inspectTransit(undefined, false);
   }
+  if ($("evidence").checked) {
+    const marker = evidenceHit(a, b);
+    if (marker) return evidenceFocus(marker);
+  }
   const e = x + (a - W / 2) / z,
     n = y - (b - H / 2) / z,
     pt = [e, n, e, n];
@@ -481,7 +650,10 @@ function pick(a, b) {
   const i = hit(P, 8),
     j = hit(B, 3);
   select(i >= 0 ? i : (B[j]?.[5]?.[0]?.[0] ?? -1), B[j] || P[i]?.main);
-  if (innerWidth <= 730 && selected >= 0) $("side").scrollTop = $("side").scrollHeight;
+  if (innerWidth <= 730 && selected >= 0) {
+    if ($("evidence").checked) $("evidenceKey").scrollIntoView({ block: "start" });
+    else $("side").scrollTop = $("side").scrollHeight;
+  }
   note("");
   share();
   paint();
@@ -530,6 +702,15 @@ function bind() {
   $("colorKey").innerHTML = bands
     .map(([c, t]) => '<span><i class="chip" style="background:' + c + '"></i>' + t + "</span>")
     .join("");
+  $("evidence").onchange = () => {
+    evidenceCard(foot);
+    show();
+  };
+  $("evidenceAll").onclick = () => {
+    place("city");
+    $("evidenceKey").scrollIntoView({ block: "nearest" });
+  };
+  $("evidenceNext").onclick = () => evidenceFocus(evidenceRows[(evidenceRows.indexOf(foot) + 1) % evidenceRows.length]);
   $("transit").onchange = () => enableTransit();
   $("transitNext").onclick = () => inspectTransit(transitLayer.next(transitKey));
   $("transitHome").onclick = () => inspectTransit();
@@ -703,6 +884,9 @@ async function init() {
   $("lots").checked = params.get("lots") !== "0";
   $("air").checked = params.get("air") !== "0";
   $("age").checked = params.get("dates") === "1";
+  $("evidence").checked = params.get("evidence") === "1";
+  for (const b of B) if (b[9]?.source?.startsWith("https://") && b[5]?.length) observations.set(b, b[9]);
+  refreshEvidence();
   splitTo(+params.get("split") / 100 || 0.5);
   const i = P.findIndex((p) => p[2] === params.get("lot"));
   if (
@@ -723,7 +907,9 @@ async function init() {
     enableTransit(params.get("transit"), i < 0 && !params.has("x") && !params.has("place"));
   }
   show();
-  loadEvents().catch(e => console.warn("Site history unavailable", e.message));
+  if (!$("air").checked && !compare) note("");
+  loadEvents().catch(() => evidenceUnavailable("Site history"));
+  loadAssessments().catch(() => evidenceUnavailable("Assessment profiles"));
 }
 init().catch((e) => {
   console.error(e);
