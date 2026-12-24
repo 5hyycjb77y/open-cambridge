@@ -1,3 +1,4 @@
+import { reflectSky } from "./window-sky.js";
 import { recordsFor } from "./walk-records.js";
 import { setWallFinish, trialTextures } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
@@ -178,8 +179,17 @@ async function loadBlock(force = false) {
   drawGround(g, streets, water, x, y, groundMats);
   if (detail) surfaces.bake(g, group, x, y);
   if (!state.plain) streetscape(g, streets, x, y, mats);
-  const pilot = state.plain ? new Set() : addPilot(h, x, y, 485);
-  houses(h, group, pilot, mats, state.plain, streets, x, y);
+  const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
+  if (finishGlass) {
+    if (!surfaces.mats.glass.mat.userData.reflective) {
+      const glass = mats.glass.mat.clone();
+      glass.userData.shared = glass.userData.reflective = true;
+      finishGlass(glass);
+      surfaces.mats.glass = { ...mats.glass, mat: glass };
+    }
+  }
+  const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
+  houses(h, group, pilot, groundMats, state.plain, streets, x, y);
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
     const maxTrees = innerWidth < 650 ? 50 : 85;
@@ -804,17 +814,44 @@ function controls() {
               "</small></button>",
           )
           .join("");
+    fitSearch();
   }
+  function fitSearch() {
+    const v = window.visualViewport;
+    if (!v || !list.firstChild) return;
+    const room = v.offsetTop + v.height - list.getBoundingClientRect().top - 12;
+    list.style.maxHeight = Math.max(48, Math.min(innerHeight * 0.52, room)) + "px";
+  }
+  window.visualViewport?.addEventListener("resize", fitSearch);
+  window.visualViewport?.addEventListener("scroll", fitSearch);
   q.onfocus = () => {
     setWalk(false);
     results();
   };
   q.oninput = results;
   q.onkeydown = (e) => {
+    if (e.isComposing) return;
+    if (e.key === "ArrowDown" && list.querySelector("button")) {
+      e.preventDefault();
+      list.querySelector("button").focus();
+    }
     if (e.key === "Enter") list.querySelector("button")?.click();
     if (e.key === "Escape") {
       list.replaceChildren();
       q.blur();
+    }
+  };
+  list.onkeydown = (e) => {
+    const all = [...list.querySelectorAll("button")];
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const to = all.indexOf(e.target) + (e.key === "ArrowDown" ? 1 : -1);
+      if (to < 0) q.focus();
+      else all[Math.min(to, all.length - 1)]?.focus();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      q.focus();
+      list.replaceChildren();
     }
   };
   list.onclick = (e) => {
@@ -866,6 +903,7 @@ function controls() {
     if (
       e.target === $("light") ||
       e.target === q ||
+      list.contains(e.target) ||
       e.metaKey ||
       e.ctrlKey ||
       e.altKey ||

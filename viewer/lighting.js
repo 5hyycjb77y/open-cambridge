@@ -148,6 +148,7 @@ export function createLighting(sun, fill, dome, fog, background) {
   const tinted = skyMaterial(daylight.map);
   let look = looks.day;
   return {
+    windowSky: tinted.uniforms,
     set(name, plain, compact = false) {
       look = looks[plain ? "day" : lightName(name)];
       // Keep the sky on phones while saving the cost of a shadow pass.
@@ -163,12 +164,12 @@ export function createLighting(sun, fill, dome, fog, background) {
       fog.color.setHex(look.haze);
       dome.visible = !plain;
       dome.material = look === looks.day ? daylight : tinted;
-      if (look !== looks.day) {
+      {
         const u = tinted.uniforms;
         u.lite.value = compact;
         u.dusk.value = name === "rain" ? 1 : 0;
         u.towardSun.value.fromArray(look.offset).normalize();
-        for (const key of ["high", "low", "halo"]) u[key].value.setHex(look[key]);
+        for (const key of ["high", "low", "halo"]) u[key].value.setHex(look[key] ?? (key === "high" ? 0x86b8e2 : look.haze));
       }
       return sun.castShadow;
     },

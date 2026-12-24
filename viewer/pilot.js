@@ -77,7 +77,7 @@ function tint(value,f){return col(value).clone().multiplyScalar(f)}
  * Returns the exact City building IDs included, for excluding duplicate context geometry.
  * Each mesh carries userData.bldgID and materials are shared within a single invocation.
  */
-export function addPilot(scene,x,y,radius=450){
+export function addPilot(scene,x,y,radius=450,finishGlass){
  const drawn=new Set();
  const selected=sites.filter(b=>{
    const [l,f,r,d]=b.limit;
@@ -87,6 +87,7 @@ export function addPilot(scene,x,y,radius=450){
  if(!selected.length)return drawn;
  seed=7809;
  const mats=materials(),bins=new Map();
+ finishGlass?.(mats.glass.mat);
  let ox=0,oz=0,a=0,cs=1,sn=0;
  function origin(x=0,z=0,ang=0){ox=x;oz=z;a=ang;cs=cos(a);sn=sin(a)}
  function point(x,y,z){return [ox+cs*x+sn*z,y,oz-sn*x+cs*z]}
