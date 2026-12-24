@@ -175,6 +175,14 @@
         color: var(--quiet);
         margin: 7px 0;
       }
+      #siteEvent h3 {
+        font: 23px/1.15 Georgia, serif;
+        margin: 9px 0 5px;
+      }
+      #siteEvent p:first-of-type { color: var(--ink); }
+      #siteEvent a { font-size: 12px; }
+      #siteEvent .when { color: var(--copper); font-size: 12px; font-weight: 650; }
+      #changes .line { flex-wrap: wrap; gap: 5px; }
       section + section {
         border-top: 1px solid var(--line);
         padding-top: 16px;
@@ -617,6 +625,13 @@
           <button id="review" hidden style="margin: 8px 0 0; width: 100%; font-size: 12px">
             Inspect date conflicts →
           </button>
+        </section>
+        <section id="changes" hidden>
+          <div class="line">
+            <span class="kicker">What changed here?</span>
+            <button type="button" id="nextChange" style="font-size:12px;padding:6px 8px">Explore →</button>
+          </div>
+          <div id="siteEvent" aria-live="polite"></div>
         </section>
         <section id="panel">
           <div class="line">

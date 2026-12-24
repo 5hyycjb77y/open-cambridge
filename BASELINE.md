@@ -4,6 +4,12 @@
 
 Start with the lots. The **December 23, 2026** release combines the City’s FY2027 assessing map, land use records, October footprint layer and a city image service labeled 2026. The year on a map service, the revision date of a dataset, a construction year and the date of a 3D model mean different things. A 2026 map can still contain geometry derived from a 2010 photograph.
 
+## What changed here?
+
+[Explore eight sites on the map](https://burhanazeem.github.io/open-cambridge/baseline.html#lot=F_767676_2958560&row=17973&dates=1). Choose **Next** in the sidebar to visit the other buildings. Compare the dates of a conversion, completion or move with the dates of the building and its 3D model. A company moving into a building only establishes occupancy by that point. A new floor plan may leave the roof unchanged.
+
+[Download the observations](data/site-history.json). Each entry includes the observation type and date, a public source, the review date and a limitation. To add a site, confirm its address, source row, building ID and primary lot in the current snapshot, then check the original evidence and add one record. The map checks all four keys before displaying a note. These observations stay separate from the geometry and date-conflict calculation.
+
 ## Five places to inspect
 
 | Place | What to look for |

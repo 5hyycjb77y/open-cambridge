@@ -292,7 +292,54 @@ function zoom(f, a = W / 2, b = H / 2) {
   $("where").value = "custom";
   changed();
 }
+// These observations are independent of height, area, model age and the conflict list.
+const siteEvents = new Map();
+function siteCard(b) {
+  const box = $("siteEvent"), e = siteEvents.get(b);
+  box.replaceChildren();
+  $("nextChange").textContent = e
+    ? "Next · " + (e.index + 1) + " of " + siteEvents.size + " →"
+    : "Explore " + siteEvents.size + " sites →";
+  if (!e) return;
+  const item = (tag, text) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    box.append(el);
+    return el;
+  };
+  item("h3", e.address);
+  item("div", e.kind + " · " + e.event_date).className = "when";
+  item("p", e.description);
+  item("p", e.qualification);
+  const a = item("a", e.publisher + " ↗");
+  a.href = e.source;
+  a.title = "Source checked " + e.checked;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+}
+async function loadEvents() {
+  const res = await fetch("data/site-history.json");
+  if (!res.ok) throw Error("Site history " + res.status);
+  const events = await res.json(), shapes = new Map(B.map(b => [b[4], b]));
+  for (const e of events) {
+    const b = shapes.get(e.row), p = P[b?.[5]?.[0]?.[0]];
+    if (!p || b[0] !== e.building || p[2] !== e.parcel || p[0] !== e.address ||
+        !/^https:\/\//.test(e.source) || siteEvents.has(b)) continue;
+    siteEvents.set(b, { ...e, index: siteEvents.size });
+  }
+  if (!siteEvents.size) return;
+  $("changes").hidden = false;
+  $("nextChange").onclick = () => {
+    const next = ((siteEvents.get(foot)?.index ?? -1) + 1) % siteEvents.size;
+    const b = [...siteEvents.keys()][next];
+    focus(b[5][0][0], b);
+    $("changes").scrollIntoView({ block: "start" });
+  };
+  siteCard(foot);
+  if (siteEvents.has(foot)) $("changes").scrollIntoView({ block: "start" });
+}
 function select(i, b) {
+  siteCard(b);
   selected = i;
   foot = b;
   const p = P[i],
@@ -620,6 +667,7 @@ async function init() {
     );
   else place(Object.hasOwn(plan, params.get("place")) ? params.get("place") : "central");
   show();
+  loadEvents().catch(e => console.warn("Site history unavailable", e.message));
 }
 init().catch((e) => {
   console.error(e);
