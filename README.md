@@ -8,6 +8,8 @@ Open Cambridge starts with a dated map of Cambridge, Massachusetts. Search 12,92
 
 [Explore the layers at 112 Berkshire Street](https://burhanazeem.github.io/open-cambridge/#lots). The same address connects an assessing parcel, a dated building model, mapped street features, an illustrated facade and an evening walk. See [how the layers fit together](DESIGN.md#one-block-at-a-time).
 
+[How the layers fit together](layers/README.md) uses Harvard Station to show how future subway and bus data can connect to the map. The station reader runs locally. Transit routes and live vehicles are planned.
+
 ## Contribute with Codex
 
 Copy the text below into a fresh Codex chat. Use your own account. A signed-in contributor can leave a public claim and a proposed finding. Without GitHub access, Codex can prepare a local draft. A person checks the evidence before the map changes.

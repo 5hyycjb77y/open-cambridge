@@ -30,6 +30,8 @@ Track accepted reviews, corrections, reviewer minutes and hosting costs by task 
 
 ## One block at a time
 
+The [layer catalog](layers/catalog.json) separates geometry, observations, service, scenarios and presentation. The [Harvard Station example](layers/README.md) shows why elevation, route shape, service and actual movement need separate evidence.
+
 A person should be able to walk up to a house, pick it, find the dated model and check the outline of the lot underneath. The [Berkshire Street preview](https://burhanazeem.github.io/open-cambridge/#lots) follows one location, `F_766939_2960510`. The views share a place but draw on different evidence.
 
 | Layer | What a contributor can check | What stays separate |

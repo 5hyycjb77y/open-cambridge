@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "source_register": "data/source-dates.csv",
+  "city_grid": {
+    "crs": "EPSG:2249",
+    "unit": "US survey foot",
+    "origin_east_north": [761000, 2963000],
+    "scene_axes": ["east", "up", "south"],
+    "ground": "The walk uses a level plane. Its surface has no measured elevation."
+  },
+  "layers": {
+    "lots": {
+      "kind": "geometry", "status": "published", "depends": [],
+      "files": ["walk/sites.dat", "data/cambridge-parcels-fy2027.csv", "PARCELS.md"],
+      "sources": ["Assessing parcels FY2027", "CDD land use FY2027"],
+      "key": "parcel_globalid within the parcel snapshot"
+    },
+    "footprints": {
+      "kind": "geometry", "status": "published", "depends": [],
+      "files": ["walk/sites.dat", "buildings.md"],
+      "sources": ["BASEMAP_Buildings"],
+      "key": "source_row within the footprint snapshot"
+    },
+    "overlaps": {
+      "kind": "geometry", "status": "published", "depends": ["lots", "footprints"],
+      "files": ["data/building-parcel-overlaps.csv", "buildings.md"],
+      "key": "source_row and parcel_globalid within the paired snapshots"
+    },
+    "buildings": {
+      "kind": "geometry", "status": "published", "depends": ["footprints"],
+      "files": ["walk/tiles/index.json", "walk/tiles/models.csv", "walk/MESHES.md"],
+      "sources": ["Municipal 3D models"],
+      "vertical": "Tile elevations in NAVD88 feet. Catalog ground and height above ground are separate fields."
+    },
+    "streets": {
+      "kind": "geometry", "status": "published", "depends": [],
+      "files": ["walk/streets.json.gz", "walk/street-sources.json", "STREETS.md"],
+      "sources": ["HYDRO_WaterBodies", "TRANS_Centerlines", "BASEMAP_Roads", "BASEMAP_Sidewalks", "BASEMAP_ParkingLots",
+        "BASEMAP_Driveways", "BASEMAP_PublicFootpaths", "BASEMAP_Curbs", "TRAFFIC_PavementMarkings",
+        "ENVIRONMENTAL_StreetTrees", "INFRA_StreetLights"],
+      "coordinates": "Local easting and northing in tenths of a US survey foot"
+    },
+    "counts": {
+      "kind": "observation", "status": "published", "depends": [],
+      "files": ["walk/counts.json", "walk/COUNTS.md"],
+      "scope": "Hampshire at Prospect, selected intervals on 2023-04-26 in America/New_York"
+    },
+    "scenario": {
+      "kind": "scenario", "status": "published", "depends": ["streets", "counts"],
+      "files": ["viewer/scenario.mjs", "walk/STREETS-PILOT.md", "streets.html"]
+    },
+    "walk": {
+      "kind": "presentation", "status": "published", "depends": ["overlaps", "buildings", "streets"],
+      "files": ["walk.html", "viewer/walk.js", "walk/FACADES.md"]
+    },
+    "atmosphere": {
+      "kind": "presentation", "status": "published", "depends": ["walk"],
+      "files": ["viewer/lighting.js", "viewer/rain.js"]
+    },
+    "terrain": {
+      "kind": "geometry", "status": "planned", "optional": true, "depends": [], "files": [],
+      "vertical": "Ground surface with a source, acquisition date, units and named vertical datum"
+    },
+    "transit-infrastructure": {
+      "kind": "geometry", "status": "planned", "optional": true, "depends": [], "files": [],
+      "scope": "Track, tunnel, portal, bridge and station geometry with separately sourced vertical profiles"
+    },
+    "mbta-stations": {
+      "kind": "geometry", "status": "probe", "optional": true, "depends": [],
+      "files": ["layers/mbta.py"],
+      "coordinates": "GTFS stop_lat and stop_lon in WGS84 degrees",
+      "vertical": "Station-relative level index only. Physical elevation unknown."
+    },
+    "scheduled-service": {
+      "kind": "service", "status": "planned", "optional": true,
+      "depends": ["mbta-stations"], "files": [],
+      "time": "Agency service date, service calendar and scheduled times"
+    },
+    "vehicle-positions": {
+      "kind": "observation", "status": "planned", "optional": true,
+      "depends": [], "files": [],
+      "time": "Vehicle measurement time, feed generation time and retrieval time kept separately"
+    },
+    "vehicle-playback": {
+      "kind": "presentation", "status": "planned", "optional": true,
+      "depends": ["scheduled-service", "vehicle-positions"], "files": [],
+      "scope": "Show the provenance of observed, predicted and interpolated motion"
+    }
+  }
+}
