@@ -4,6 +4,8 @@ import {canopies} from './canopies.mjs'
 import {people} from './people.mjs'
 import {makeWorld} from '../journey/central/world.mjs'
 import {details,weather} from './evening.mjs'
+import {oldSquare} from './then/walk.mjs'
+import {touring} from './then/touring.mjs'
 import {traffic} from './traffic.mjs'
 export async function central(T,renderer,historic){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,16/9,.075,420)
@@ -20,6 +22,7 @@ export async function central(T,renderer,historic){
  const env=await new T.TextureLoader().loadAsync(globalThis.OC_ASSETS?.sky || './stata/sky.jpg')
  env.mapping=T.EquirectangularReflectionMapping;env.colorSpace=T.SRGBColorSpace
  scene.environment=env;scene.environmentIntensity=1.85
+ if(historic)scene.environmentRotation.y=2.69
  if(!historic){
    scene.background=env;scene.backgroundRotation.y=2.75;scene.environmentRotation.y=2.75
    scene.backgroundIntensity=1.35
@@ -40,7 +43,15 @@ export async function central(T,renderer,historic){
  scene.add(crowd,vehicles)
  let walk,drive,walking,driving
  async function populate(wantPeople,wantCars){
-   if(historic)return
+   if(historic){
+     if(wantPeople&&!walking)walking=people(T,crowd,{cast:oldSquare,period:true}).then(fn=>{walk=fn})
+     if(wantCars&&!driving){
+       touring(T,vehicles)
+       driving=true
+     }
+     if(wantPeople)await walking
+     return
+   }
    if(wantPeople&&!walking)walking=people(T,crowd).then(fn=>{walk=fn})
    if(wantCars&&!driving)driving=traffic(T,vehicles).then(fn=>{drive=fn})
    await Promise.all([wantPeople&&walking,wantCars&&driving])
@@ -49,9 +60,9 @@ export async function central(T,renderer,historic){
    if(vehicles.visible)drive?.(t)
    if(crowd.visible)walk?.(t)
    const x=historic?-3.85+6.6*t:6.85+7.92*t
-   const y=historic?1.24+1.37*t:1.63+1.06*t
-   camera.position.set(x,y,historic?18.15-2.6*t:18-2.55*t)
-   camera.lookAt(historic?-3.9:2.5+t*3.36+t*t*9.4,historic?3.7+1.7*t:4.2+.46*t,-14.6)
+   const y=historic?1.35+.68*t:1.63+1.06*t
+   camera.position.set(x,y,historic?18.15-1.64*t:18-2.55*t)
+   camera.lookAt(historic?-3.9:2.5+t*3.36+t*t*9.4,historic?3.7+.63*t:4.2+.46*t,-14.6)
  }
  frame(0)
  return {scene,camera,frame,crowd,vehicles,surface,populate}

@@ -6,6 +6,11 @@ repo=d.parent
 def data(p,kind):
     return 'data:'+kind+';base64,'+base64.b64encode((d/p).read_bytes()).decode()
 assets={'sky':data('stata/sky.jpg','image/jpeg')}
+for folder in ['stata','harvard','hampshire','.']:
+    for file in sorted((d/folder).iterdir()):
+        if file.suffix in ('.jpg','.webp'):
+            assets[file.stem]=data(file,'image/jpeg' if file.suffix=='.jpg' else 'image/webp')
+assets['harvard-archive']=data('../journey/harvard-archive.jpg','image/jpeg')
 for photo in sorted((d/'photos').glob('*.webp')):
     assets[photo.stem]=data(photo,'image/webp')
 for car in ['evsedan24','suv90','fastback24']:
@@ -19,6 +24,6 @@ if sys.argv[1]=='--site':
     (d/'index.html').write_text(template)
 else:
     html=template.replace('<script src="./player.js"></script>','<!--\n'+license+'\n-->\n<script>globalThis.OC_ASSETS='+json.dumps(assets)+';'+js+'</script>')
-    html=html.replace('src="./poster.jpg"','src="'+data('poster.jpg','image/jpeg')+'"')
     html=html.replace('href="../','href="https://burhanazeem.github.io/open-cambridge/')
+    html=html.replace('href="./watch.mp4"','href="https://burhanazeem.github.io/open-cambridge/tour/watch.mp4"').replace('▶ Watch film · 48 s','▶ Watch film online · 48 s')
     Path(sys.argv[1]).write_text(html)

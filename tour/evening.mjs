@@ -1,3 +1,4 @@
+import {prepareStreet,returnWalk} from './then/street.mjs'
 import * as T from '../viewer/node_modules/three/build/three.module.js'
 import {Reflector} from '../viewer/node_modules/three/examples/jsm/objects/Reflector.js'
 const noise=`
@@ -26,6 +27,15 @@ export function weather(scene,road,modern=false){
    .replace('1.3,.43,.19','1.03,.42,.22').replace('.21,.22,.42','.072,.154,.315')
    .replace('.87,.34,.26','.76,.31,.19').replace('1.55;', '1.82;')
  }
+ if(!modern){
+   sky.material.fragmentShader=sky.material.fragmentShader.replace('-.69,.23,-1.', '-.73,.155,-1.')
+     .replace('1.3,.43,.19','1.75,.61,.216')
+     .replace('.21,.22,.42','.165,.198,.39')
+     .replace('gl_FragColor=vec4(c,1.);',`
+       c+=vec3(1.,.43,.125)*.57*exp(-l*7.);
+       c+=vec3(2.4,1.18,.34)*(1.-smoothstep(.015,.018,l));
+       gl_FragColor=vec4(c,1.);`)
+ }
  scene.add(sky)
  const size=innerWidth<700?512:(innerWidth>1900?1920:1248)
  const wet=new Reflector(new T.PlaneGeometry(360,360),{textureWidth:size,textureHeight:Math.floor(size*.66),multisample:0})
@@ -53,6 +63,7 @@ function texture(w,h,paint){
 }
 export function details(g,boxes){
  const glow=texture(128,128,c=>{let a=c.createRadialGradient(64,64,0,64,64,64);for(const [t,v] of [[0,1],[.09,.61],[.24,.22],[.5,.055],[1,0]])a.addColorStop(t,'rgba(255,180,83,'+v+')');c.fillStyle=a;c.fillRect(0,0,128,128)})
+ prepareStreet(T,g,boxes,glow)
  const halo=new T.SpriteMaterial({map:glow,transparent:true,depthWrite:false,blending:T.AdditiveBlending})
  const bulb=new T.SphereGeometry(1,16,12),light=new T.MeshBasicMaterial({color:new T.Color(5,2.6,.83)})
  function lamp(parent,x,y,z,r,s){
@@ -60,6 +71,7 @@ export function details(g,boxes){
  let a=new T.Sprite(halo);a.scale.set(s,s,1);a.position.copy(b.position);parent.add(a)
  }
  const local=new T.Group();local.rotation.y=-.68;g.add(local)
+ returnWalk(T,local)
  const quad=new T.PlaneGeometry()
  function panel(parent,x,y,z,w,h,map,angle=0){
  let mesh=new T.Mesh(quad,new T.MeshBasicMaterial({map}));mesh.scale.set(w,h,1);mesh.position.set(x,y,z);mesh.rotation.y=angle;parent.add(mesh);return mesh
@@ -105,18 +117,13 @@ export function details(g,boxes){
  let index=0
  for(let b of boxes){
  let [x,y,z,w,h,d,col,rot]=b
- if(col===0xf1eee4&&w>d&&Math.hypot(x,z)<52)lamp(g,x,y,z,w*.5,w*6)
  if(col===0x1e2a33||col==='#2b3440'||(col===0x334550&&Math.hypot(x,z)<58)){
  let a=rot+(w<d?Math.PI/2:0),off=Math.min(w,d)/2+.018
  panel(g,x+Math.sin(a)*off,y,z+Math.cos(a)*off,Math.max(w,d),h,panes[(index++*37+Math.floor(y*3))%8],a)
  }
  }
- for(let side of [-1,1]){
- lamp(local,6.73,.85,5.5+side*.40,.084,1.35)
- lamp(local,5.82,.89,5.5+side*.51,.041,.53)
- }
  function pool(x,y,z,power,r){const f=new T.PointLight(0xffab57,power,r,1.7);f.position.set(x,y,z);local.add(f)}
- pool(7.36,.82,5.5,3,5);pool(-1,3.26,11.3,29,10);pool(-5.08,1.57,-1.8,6,6)
+ pool(-1,3.26,11.3,29,10);pool(-5.08,1.57,-1.8,6,6)
  pool(-9,2.2,-11.3,15,8)
  for(let i=0;i<9;i++)lamp(local,-16.65+i*1.16,3.06,-.65,.076,.92)
  lamp(local,-5.64,1.39,-1.8,.18,2.6)

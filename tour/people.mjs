@@ -1,14 +1,15 @@
 // Original, illustrative pedestrian animation for Central Square. All lengths in metres.
 // Coordinates below use the same Mass Ave frame as the cars. They are independent
 // of the city data. No third party character meshes, animations or textures.
+import {wardrobe,outfit} from './then/walk.mjs'
 import { tailoring, portraitDetail } from './people/tailoring.mjs'
-import { cast } from './people/cast.mjs'
+import { cast as centralCast } from './people/cast.mjs'
 
-export async function people(T, container) {
+export async function people(T, container,{cast=centralCast,yaw=-.68,period=false}={}) {
   const tau = Math.PI * 2
   const street = new T.Group()
-  street.name = 'Central Square • pedestrians'
-  street.rotation.y = -.68
+  street.name = 'Pedestrians'
+  street.rotation.y = yaw
   container.add(street)
   const rigs = new T.Group(), batches = new Map(), actions = []
   // Each profile is an elliptic cross-section [height, half width, half depth, forward offset].
@@ -32,6 +33,7 @@ export async function people(T, container) {
     return geo
   }
   const detail=tailoring(T,loft)
+  const garments=period?wardrobe(loft):null
   const shadeColor=(color,a)=>new T.Color(color).multiplyScalar(a).getHex()
   const oval=new T.SphereGeometry(1,10,7)
   const head=loft([[-.114,.024,.025,.036],[-.098,.055,.071,.021],[-.052,.077,.093,.009],[.015,.082,.101],[.079,.076,.087],[.108,.056,.058],[.126,.001,.001]])
@@ -71,7 +73,7 @@ export async function people(T, container) {
   const skins=[0xb57650,0xe2ae87,0x754128,0xc48a60,0xe5b494,0x925434,0x542c20]
   const hairs=[0x241712,0x31201a,0x161213,0x9d6736,0xc1aaa0,0x35251e,0x17151a]
   const pants=[0x202a36,0x374961,0x373234,0x22222a,0x856c4c,0x203548,0x443c39]
-  cast.forEach(([x,z,dx,dz,h,coat,style,yaw=0],i)=>{
+  cast.forEach(([x,z,dx,dz,h,coat,style,yaw=0,level=0],i)=>{
     const root=joint(rigs,x,0,z)
     const distance=Math.hypot(dx,dz)
     root.rotation.y=distance?Math.atan2(dx,dz):yaw
@@ -81,7 +83,7 @@ export async function people(T, container) {
     const near=i<5
     const hair=near?[0x211514,0x693d29,0x3a251c,0x201418,0x413731][i]:hairs[(i*3)%7]
     const skin=near?[0x91553c,0xd09b73,0xb67c53,0xe1a67f,0x9a5436][i]:skins[(i*5)%7]
-    const leg=near?[0x212b3d,0x393435,0x4e4339,0x1b2637,0x23262f][i]:pants[(i*4)%7]
+    const leg=period ? (i%2?0x352f2a:0x29282b) : near?[0x212b3d,0x393435,0x4e4339,0x1b2637,0x23262f][i]:pants[(i*4)%7]
     const width=[1,.88,1.1,.96,1.03,.91][i%6], slim=width<1
     const long=style.includes('l'),quilted=style.includes('p')
     const puff=quilted?1.055:1
@@ -93,7 +95,7 @@ export async function people(T, container) {
     const jacket=piece(torso,top,coat,0,.004,0,width*puff,1,puff)
     ball(torso,skin,0,.573,.012,.054,.113,.057)
     ball(torso,coat,0,.54,-.048,.121,.064,.104)
-    piece(torso,cube,style.includes('l')?0x2b2824:0xb8ae9f,0,.28,.142*puff,.009,.483,.009)
+    if(!period)piece(torso,cube,style.includes('l')?0x2b2824:0xb8ae9f,0,.28,.142*puff,.009,.483,.009)
     if(near){
       // Lapels, inset pockets, collar and conspicuous changes of value at seams.
       const wool=long?0x3b2922:quilted?0x172531:0x2a2c30
@@ -109,7 +111,7 @@ export async function people(T, container) {
         }
       }
       if(long)ball(torso,shade(.62),0,.175,0,.155,.023,.134)
-      if(i===3){
+      if(i===3&&!period){
         const strap=piece(torso,cube,0x453027,.004,.262,.146,.029,.712,.018)
         strap.rotation.z=.485
         ball(torso,0x563021,.18,-.043,.028,.067,.123,.152)
@@ -162,6 +164,7 @@ export async function people(T, container) {
         if(style.includes('l'))ball(neck,hair,side*.074,-.041,-.036,.031,.155,.073)
       }
     }
+    const skirt=period?outfit({style,i,neck,torso,pelvis,ball,piece,joint,cube,garments,coat}):null
     const contact=piece(root,ground,0xffffff,0,.008,0,.94,1,1.27)
     const limbs=[-1,1].map(side=>{
       const hip=joint(pelvis,side*(distance ? .082 : .089)*width,0,0)
@@ -170,11 +173,11 @@ export async function people(T, container) {
       ankle.rotation.order='XZY'
       piece(hip,near?detail.upper:thigh,leg,0,0,0,width,1,slim ? .91 : 1)
       piece(knee,near?detail.lower:shin,leg,0,0,0,width,1,width)
-      piece(ankle,detail.boot,near?[0x45312a,0x422721,0x38231a,0xe1d8c4,0x1e2023][i]:sneakers[i%5])
-      piece(ankle,detail.sole,slim&&i!==3?0x1b1716:0xbbb4a3)
+      piece(ankle,detail.boot,period?0x2c211b:near?[0x45312a,0x422721,0x38231a,0xe1d8c4,0x1e2023][i]:sneakers[i%5])
+      piece(ankle,detail.sole,period?0x151419:slim&&i!==3?0x1b1716:0xbbb4a3)
       if(near){
         ankle.rotation.y=side*(distance ? .052 : .181)
-        const lace=i===0||i===3?0xf4ede0:0x1c1816
+        const lace=!period&&(i===0||i===3)?0xf4ede0:0x1c1816
         for(let k=0;k<4;k++){
           const l=piece(ankle,cube,lace,0,.013-.012*k,.067+.017*k,.067,.005,.008)
           l.rotation.y=k%2 ? .19 : -.19
@@ -214,7 +217,7 @@ export async function people(T, container) {
     const cycles=distance/(scale*(1.205+.041*(i%4)))
     const stride=distance?distance/(scale*cycles):0
     actions.push(t=>{
-      root.position.set(x+dx*t,0,z+dz*t)
+      root.position.set(x+dx*t,level,z+dz*t)
       const u=phase+cycles*t, a=u*tau,b=t*7+phase*10
       const swing=Math.cos(a),walk=distance>0
       const lift=walk ? .053*Math.sin(a)**2 : .004*Math.sin(b)
@@ -237,6 +240,10 @@ export async function people(T, container) {
         neck.rotation.z-=.077*Math.cos(b)
       }else if(i<2){
         neck.rotation.y+=(i===0?1:-1)*.42*answer
+      }
+      if(skirt){
+        skirt.rotation.x=walk ? .044*Math.sin(a) : 0
+        skirt.rotation.y=walk ? .088*Math.cos(a) : 0
       }
       if(long)jacket.rotation.y=.047*Math.sin(a+.4)
       contact.position.x=pelvis.position.x
@@ -270,7 +277,7 @@ export async function people(T, container) {
           elbow.rotation.x=(raised?-2.08:-1.33)+.103*Math.sin(b*1.27)+answer*(raised ? .22 : -.145)
           drink.rotation.x=-shoulder.rotation.x-elbow.rotation.x
           drink.rotation.z=-shoulder.rotation.z
-        }else if(i===2){
+        }else if(i===2&&!period){
           // Rest the free hand in a pocket.
           shoulder.rotation.z=side*.21
           shoulder.rotation.x=.32+.022*Math.sin(b)

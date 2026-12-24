@@ -30,7 +30,7 @@ def main():
     if args.viewer:
         for script in ("examples/berkshire/block.js", "verify/review.js"):
             run("node", "--check", script)
-        tests = sorted(p.relative_to(ROOT) for folder in ("viewer", "journey/central", "tour", "tour/people")
+        tests = sorted(p.relative_to(ROOT) for folder in ("viewer", "journey/central", "tour", "tour/people", "tour/then", "tour/stata")
                        for p in (ROOT / folder).glob("*.test.mjs"))
         run("node", "--test", *map(str, tests), "viewer/test-streetlinks.mjs")
         run("node", "viewer/coverage.cjs", "--check")

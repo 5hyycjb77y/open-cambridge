@@ -105,7 +105,7 @@ function finish(T,model,suv,env,tires){
   return model
 }
 
-export async function traffic(T,scene){
+export async function traffic(T,scene,options={}){
   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   const env=probe(T),tires=tread(T)
   const types=await Promise.all(['evsedan24','suv90','fastback24'].map(async (name,i)=>{
@@ -118,8 +118,8 @@ export async function traffic(T,scene){
     return {model:finish(T,model,suv,env,tires), shadow:roadLight(T,suv), radius:suv?.36975:.40449}
   }))
   const avenue=new T.Group()
-  avenue.name='Mass Ave traffic'
-  avenue.rotation.y=-.68
+  avenue.name=options.name??'Mass Ave traffic'
+  avenue.rotation.y=options.yaw??-.68
   scene.add(avenue)
   const quad=new T.PlaneGeometry()
   const glow=mask(T,(x,y)=>{
@@ -135,7 +135,7 @@ export async function traffic(T,scene){
   }))
   // Type, paint, initial station, lane centre and signed travel over six seconds.
   // A silver fastback and a teal EV lead, with a utility in the other lane.
-  const entries=[
+  const entries=options.entries??[
     [2,0x697f90, 3.4, 2.32,34],
     [0,0x113843,-12.8,2.23,33.6],
     [1,0x354e41,-31.4,2.35,35.5],
@@ -154,11 +154,11 @@ export async function traffic(T,scene){
         o.material.color.set(color)
       }
     })
-    vehicle.add(driver(T,type,index))
+    if(travel)vehicle.add(driver(T,type,index))
     vehicle.name=['Electric sedan ','Utility ','Fastback '][type]+station
-    vehicle.rotation.y=-Math.sign(travel)*Math.PI/2
+    vehicle.rotation.y=-Math.sign(travel||1)*Math.PI/2
     // Tire tread extends 5 mm below the source model's nominal ground.
-    vehicle.position.set(station,-.105,lane)
+    vehicle.position.set(station,options.height??-.105,lane)
     avenue.add(vehicle)
     function onRoad(material,z,w,length){
       const m=new T.Mesh(quad,material)
@@ -169,8 +169,8 @@ export async function traffic(T,scene){
       vehicle.add(m)
     }
     onRoad(shadow,0,3.4,6.2)
-    onRoad(wash,-3.64,3.5,5.45)
-    for(const side of [-1,1]){
+    if(travel)onRoad(wash,-3.64,3.5,5.45)
+    if(travel)for(const side of [-1,1]){
       const halo=new T.Sprite(haloes[type===1?1:0])
       halo.scale.set(1.25,.95,1)
       halo.position.set(side*(type===1?.585:.55),type===1?1.025:.8,type===1?-2.21:-2.01)
