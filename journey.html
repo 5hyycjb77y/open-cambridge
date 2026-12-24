@@ -3,80 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3eb">
+  <title>Cambridge in 1916 · Open Cambridge</title>
+  <meta name="description" content="Stand in Central Square, see Harvard Square’s original subway entrance and turn the corner at a Kendall Square factory. Three street-level reconstructions with period sources.">
+  <meta property="og:title" content="Cambridge in 1916 · Three street scenes">
+  <meta property="og:image" content="https://burhanazeem.github.io/open-cambridge/journey/central-1916.webp">
+  <meta property="og:image:alt" content="An AI reconstruction of Central Square based on a street photograph from around 1915.">
+  <meta name="theme-color" content="#f8f5ed">
   <meta name="referrer" content="no-referrer">
-  <title>Cambridge, 110 years apart · Open Cambridge</title>
-  <meta name="description" content="Slide from a 1916 atlas to a modern aerial view, catch an outdated roof model, then walk down Berkshire Street after rain.">
-  <meta property="og:title" content="Cambridge, 110 years apart · Open Cambridge">
-  <meta property="og:image" content="https://burhanazeem.github.io/open-cambridge/walk/layers-rain.jpg">
-  <meta property="og:image:alt" content="An illustrated evening on Berkshire Street in Cambridge, Massachusetts.">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="journey/style.css">
-  <script defer src="journey/data.js"></script>
-  <script defer src="journey/viewer.js"></script>
+  <link rel="stylesheet" href="journey/streets.css">
+  <script defer src="journey/streets.js"></script>
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html"><b>Open Cambridge</b></a>
-    <a href="baseline.html">2026 map &amp; lots →</a>
+    <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><path fill="#09685f" d="M2 9 16 2v14L2 23z"/><path fill="#d7793b" d="M19 2 33 9v14l-14-7z"/><path fill="#163f40" d="m3 26 14.5-7L32 26l-14.5 8z"/></svg>Open Cambridge</a>
+    <a class="model" href="journey/hammett/" id="model"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5.5 10 1l8 4.5v9L10 19l-8-4.5zM2 5.5l8 4.4 8-4.4M10 10v9"/></svg> <span class="wide">Explore </span>264 Main in 3D</a>
+    <button id="sources" aria-haspopup="dialog">Sources <span aria-hidden="true">↗</span></button>
   </header>
   <main>
-    <section id="intro">
-      <img id="cover" src="walk/layers-rain.jpg" alt="" fetchpriority="high">
-      <div>
-        <div class="eye">Massachusetts &nbsp; · &nbsp; 1916 — 2026</div>
-        <h1 tabindex="-1">Cambridge,<br><em>110 years apart.</em></h1>
-        <p>Trace the old streets across a modern aerial view. Then follow one lot from a line on a map to a walk in the rain.</p>
-        <div id="choices">
-          <a class="solid" id="begin" href="#kendall">Start in Kendall Square &nbsp; →</a>
-          <a href="#evening">Skip to street level</a>
-        </div>
-        <noscript>Enable JavaScript to compare layers or <a href="walk.html?light=rain#F_766939_2960510">open the walk</a>.</noscript>
+    <section id="plate" aria-label="Interactive street scene" tabindex="0" aria-describedby="help">
+      <div id="art">
+        <img id="scene" src="journey/central-1916.webp" alt="An open trolley and an early automobile at the crossing in Central Square." draggable="false" fetchpriority="high">
       </div>
-      <small>Berkshire Street &nbsp; / &nbsp; Illustrated view</small>
+      <div id="markers" hidden></div>
+      <div id="label">1916 <i></i> AI reconstruction</div>
+      <div id="tools">
+        <button aria-label="Zoom out" title="Zoom out (−)" id="minus">−</button><button id="fit" aria-label="Fit entire scene" title="Fit scene (0)">Fit</button><button aria-label="Zoom in" title="Zoom in (+)" id="plus">+</button>
+        <button id="expand" aria-pressed="false" aria-label="Expand scene" title="Expand (F)"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M7 2H2v5M13 2h5v5M2 13v5h5M18 13v5h-5"/></svg></button>
+      </div>
+      <button id="details" aria-pressed="false">Show details</button>
+      <div id="tip" hidden><button id="dismiss" aria-label="Close detail">×</button><b id="tipName"></b><p id="tipText"></p></div>
     </section>
-    <section id="story" hidden>
-      <nav aria-label="Chapters"></nav>
-      <div id="chapter">
-        <article>
-          <div class="title">
-            <div class="eye" id="kicker"></div>
-            <h2 tabindex="-1" id="heading"></h2>
-          </div>
-          <p id="body"></p>
-          <div class="links">
-            <a class="solid" id="action" target="_blank" rel="noopener"></a>
-            <a id="extra" target="_blank" rel="noopener"></a>
-          </div>
-          <aside class="note">
-            <p id="note"></p>
-            <a id="source" target="_blank" rel="noopener"></a>
-            <a id="second" target="_blank" rel="noopener"></a>
-          </aside>
-        </article>
-        <figure>
-          <div id="stage" class="picture">
-            <img id="right" alt="">
-            <img id="left" class="left" alt="">
-            <span id="leftTag" class="label"></span>
-            <span id="rightTag" class="label"></span>
-            <div id="pin" hidden><span></span></div>
-            <div id="divider" aria-hidden="true"></div>
-            <input type="range" min="0" max="100" value="50" id="slider" aria-label="Reveal the left view" aria-describedby="caption">
-          </div>
-          <figcaption aria-live="polite" id="caption"></figcaption>
-        </figure>
-      </div>
-      <div class="bar">
-        <button id="back">← Back</button>
-        <button class="solid" id="next"></button>
-      </div>
-    </section>
+    <div id="caption">
+      <article aria-live="polite">
+        <div id="overline">Cambridge, Massachusetts · 1916</div>
+        <h1 id="place">Central Square</h1>
+        <p id="description">An open streetcar, a horse and an automobile share the crossing in front of Central Square Hardware.</p>
+      </article>
+      <nav aria-label="Choose a street scene">
+        <a href="#central" aria-current="page"><img src="journey/central-1916.webp" alt="">Central</a>
+        <a href="#harvard"><img src="journey/harvard-1916.webp" alt="">Harvard</a>
+        <a href="#kendall"><img src="journey/kendall-1916.webp" alt="">Kendall</a>
+      </nav>
+    </div>
   </main>
-  <footer>
-    <span>Independent map · December 2026 &nbsp; / &nbsp; Each layer has its own date.</span>
-    <a href="https://github.com/burhanazeem/open-cambridge/blob/main/BASELINE.md" target="_blank" rel="noopener">Sources &amp; dates ↗</a>
-  </footer>
+  <span class="sr" id="help">Use plus and minus to zoom, drag to move, and zero to fit. Left and right change scenes. F expands the view.</span>
+  <dialog id="notes" aria-labelledby="evidence">
+    <form method="dialog"><button aria-label="Close sources" autofocus>×</button></form>
+    <div class="eyebrow">How we reconstructed the street</div>
+    <h2 id="evidence"></h2>
+    <p id="known"></p>
+    <h3>Where the evidence ends</h3>
+    <p id="limits"></p>
+    <div id="links"></div>
+    <p class="foot">The color views were generated with AI. They illustrate a period rather than a particular instant. The geometry in the 2026 map is independent of these pictures.</p>
+  </dialog>
 </body>
 </html>

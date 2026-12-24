@@ -1,6 +1,18 @@
-# Cambridge, 110 years apart
+# Cambridge at street level in 1916
 
-Open [journey.html](../journey.html) from the project root in a browser. The five chapters connect two historic atlas comparisons, a building whose source model predates redevelopment, a parcel-area discrepancy and an illustrated street walk. A chapter link uses its key, such as `journey.html#thorndike`. The slider supports touch, mouse and keyboard arrows.
+[Enter the street scenes](../journey.html). Each opens with a full-color AI reconstruction. Use **Show details** for evidence at specific points, **Fit** for the full image, and **Sources** for original material. The three static views support pan and zoom. [264 Main](hammett/README.md) has a separate interactive model of its street elevations. The two illustrations of that building share historical evidence, but neither was derived by surveying the other.
+
+## Evidence for each scene
+
+- **[Central Square](../journey.html#central)** follows the perspective of a [street photograph dated about 1915](https://www.cambridgema.gov/CDD/Projects/Transportation/~/media/590E86942F144DF4927C4B3B2AABD6AD.ashx#page=56). Check the spire, streetcar, corner building and striped awnings against that view. [The view from above in 1916](https://www.cambridgema.gov/CDD/Projects/Transportation/~/media/590E86942F144DF4927C4B3B2AABD6AD.ashx#page=22) establishes the block arrangement. The City reproduced both in the February 26, 2019 River Street working group presentation.
+- **[Harvard Square](../journey.html#harvard)** follows the [Detroit Publishing Company photograph](https://commons.wikimedia.org/wiki/File:Entrance_to_subway,_Harvard_Square,_Cambridge,_Mass.jpg) of the original subway entrance. The [Cambridge Historical Commission study, page 10](https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/l121_kiosk_final_report_113017.pdf#page=10) dates the picture to 1912 and describes the sightlines. The monochrome image shown under Sources is the [Library of Congress reference image](https://tile.loc.gov/storage-services/service/pnp/det/4a20000/4a24000/4a24400/4a24400v.jpg), LC-DIG-det-4a24400, Detroit Publishing Company Collection, no known restrictions.
+- **[Kendall Square](../journey.html#kendall)** uses the [architect’s view in the Cambridge Chronicle of May 13, 1916](https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/landmark_reports/l_kendall_prelimreport.pdf#page=15). The study describes the factory on pages 15–16. The [atlas](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bromley_1916/MapServer/export?bbox=767650,2957100,768650,2957700&bboxSR=2249&imageSR=2249&size=1150,690&format=jpg&f=image) places Hammett at the corner of Main and Hayward. The drawing establishes the design. It cannot establish all the as-built details or the appearance of traffic that day.
+
+The three color images are interpretive studies created with the built-in image generation tool. Clothing, people, exact positions, lettering, wire connections, minor architectural details, materials, shadows and colors should not be used as measured observations. No artwork changes the parcel inventory or the modern 3D data. Image coordinates in `streets.js` are fractions of an illustration and cannot be used as geographic coordinates.
+
+## Research comparisons
+
+Open [comparisons.html](../comparisons.html) from the project root in a browser. The five chapters connect two historic atlas comparisons, a building whose source model predates redevelopment, a parcel-area discrepancy and an illustrated street walk. A chapter link uses its key, such as `journey.html#thorndike`. The slider supports touch, mouse and keyboard arrows.
 
 ## Update a chapter
 
