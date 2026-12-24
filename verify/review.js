@@ -59,7 +59,10 @@ function paint(){
       block.append(make("b",label),make("div",note.description),make("small",note.qualification));
       facts.append(block);
     }
-    if(r.parcel)go.append(link("Map ↗",url(r)));
+    if(r.parcel){
+      go.append(link("Map ↗",url(r)));
+      go.append(link("Street view ↗","../walk.html#"+encodeURIComponent(r.parcel)+"~row-"+r.row));
+    }
     if(r.demo)go.append(link("Amendment demo ↗",r.demo));
     for(const [name,source,checked] of r.sources){
       const a=link((name==="Assessment"?"Assessor card":"Source")+" ↗",source);a.title=name+" · checked "+checked;go.append(a);

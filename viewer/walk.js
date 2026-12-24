@@ -1,3 +1,4 @@
+import { recordsFor } from "./walk-records.js";
 import { setWallFinish, trialTextures } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
 import { afterRain } from "./rain.js";
@@ -431,7 +432,7 @@ function step(feet) {
     let change = ang(next.dx, next.dy) - ang(prev.dx, prev.dy);
     state.yaw += Math.atan2(Math.sin(change), Math.cos(change));
   }
-  $("detail").hidden = true;
+  closeDetails();
   if (Math.hypot(next.x - anchor[0], next.y - anchor[1]) > 155) loadBlock().catch(error);
   dirty = true;
 }
@@ -452,12 +453,19 @@ function frame() {
   if (dirty) draw();
   requestAnimationFrame(frame);
 }
+function closeDetails() {
+  $("detail").hidden = true;
+  if (!chosen) return;
+  chosen = null;
+  updateLink();
+}
 function updateLink() {
   if (P[selected])
     history.replaceState(
       null,
       "",
-      "#" + P[selected][2] + (state.roof ? "~roof" : "") + (state.plain ? "~geometry" : ""),
+      "#" + P[selected][2] + (state.roof ? "~roof" : "") + (state.plain ? "~geometry" : "") +
+        (chosen?.[2] === "BLDG" && chosen[5][0]?.[0] === selected ? "~row-" + chosen[4] : ""),
     );
 }
 function changeView(roof) {
@@ -528,7 +536,7 @@ function showMode() {
   $("raw").classList.toggle("on", state.plain);
   $("art").classList.toggle("on", !state.plain);
 }
-async function jump(i, initial = false) {
+async function jump(i, initial = false, targetRow) {
   setWalk(false);
   $("detail").hidden = $("turns").hidden = true;
   $("search").value = "";
@@ -538,7 +546,7 @@ async function jump(i, initial = false) {
   chosen = null;
   let x = p[3],
     y = p[4];
-  let target = p.main;
+  const target = targetRow || p.main;
   if (target) {
     x = (target.box[0] + target.box[2]) / 2;
     y = (target.box[1] + target.box[3]) / 2;
@@ -594,7 +602,39 @@ async function jump(i, initial = false) {
     notice((p[0] || p[1]) + " · " + (state.roof ? "Roof view" : "From " + s.name), 2300);
   dirty = true;
 }
+// Every selection gets its own destination node. A slow fetch for a previous
+// building cannot overwrite the current card, including after loading a block.
+async function reportEvidence(panel, b, p) {
+  const { events, profiles, unavailable } = await recordsFor(b, p);
+  if (!panel.isConnected || chosen !== b) return;
+  const append = (tag, text) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    panel.append(el);
+    return el;
+  };
+  panel.replaceChildren();
+  for (const e of [...events, ...profiles]) {
+    const label = e.roll ? "Assessment · " + e.roll + " roll" : e.kind + " · " + e.event_date;
+    append("strong", label);
+    append("p", e.description);
+    append("small", e.qualification);
+    const source = append("a", e.publisher + " ↗");
+    source.href = e.source;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.title = "Source checked " + e.checked;
+  }
+  if (unavailable.length) append("small", "Unavailable here · " + unavailable.join(" and "));
+  if (!panel.childElementCount && !b[9]?.source) {
+    append("small", "This footprint still needs a building-specific source.");
+  }
+  const review = append("a", "Check this building →");
+  review.href = "verify/?q=%23" + b[4];
+  review.className = "reviewRow";
+}
 function describe(b) {
+  const changedBuilding = chosen !== b;
   chosen = b;
   setWalk(false);
   const p = P[b[5][0]?.[0]],
@@ -621,7 +661,9 @@ function describe(b) {
     info +
     "</div><h2>" +
     clean(site) +
-    "</h2><dl>" +
+    "</h2>" +
+    (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
+    "<dl>" +
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=
@@ -636,7 +678,7 @@ function describe(b) {
       line("Model peak", fmt(model[4]) + " ft") +
       line("Shape overlap", fmt(model[1]) + "%");
   if (material?.[0]) html += line("Wall type hint", material[0]);
-  if (material?.[3]) html += line("Year built", String(material[3]));
+  if (material?.[3]) html += line("Assessor year built", String(material[3]));
   if (material?.[1]) html += line("Assessor style", material[1]);
   if (material?.[2]) html += line("Reported stories", material[2]);
   if (b[8]?.[0] || b[8]?.[1]) html += line("Roof record", b[8].slice(0, 2).filter(Boolean).join(" · "));
@@ -693,6 +735,8 @@ function describe(b) {
     '<a href="https://www.cambridgema.gov/gis/3d/3ddata" target="_blank" rel="noopener">City GIS ↗</a></div>';
   $("parcel").innerHTML = html;
   $("detail").hidden = false;
+  if (changedBuilding) $("detail").scrollTop = 0;
+  if ($("walkEvidence")) reportEvidence($("walkEvidence"), b, p);
   focusB = [(b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2];
   dirty = true;
 }
@@ -708,7 +752,7 @@ function pick(x, y) {
       return;
     }
   }
-  $("detail").hidden = true;
+  closeDetails();
 }
 function controls() {
   const q = $("search"),
@@ -828,7 +872,8 @@ function controls() {
     )
       return;
     if (e.key === "Escape") {
-      $("turns").hidden = $("detail").hidden = true;
+      $("turns").hidden = true;
+      closeDetails();
       setWalk(false);
     }
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "a", "s", "w", "d"].includes(key(e))) {
@@ -847,7 +892,7 @@ function controls() {
     setWalk(false);
     pointer = null;
   });
-  $("close").onclick = () => ($("detail").hidden = true);
+  $("close").onclick = closeDetails;
   $("help").onclick = () => {
     setWalk(false);
     $("guide").showModal();
@@ -936,7 +981,7 @@ function controls() {
         el.hidden = true;
         pos = nav.advance(item.pos, 12);
         turnToPath();
-        $("detail").hidden = true;
+        closeDetails();
         loadBlock(true).catch(error);
       };
       el.append(b);
@@ -951,7 +996,7 @@ function controls() {
     pos = nav.nearest(x, y, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });
     setWalk(false);
     turnToPath();
-    $("detail").hidden = true;
+    closeDetails();
     loadBlock(true).catch(error);
   };
 }
@@ -964,17 +1009,28 @@ let home;
 async function start() {
   setup();
   ({ P, B, water, streets } = await readCity());
-  byId = new Map(B.map((b) => [b[0], b]));
+  // Pilot meshes carry an ID only. A reused ID cannot identify a single
+  // footprint. The city meshes use their exact source row instead.
+  byId = new Map();
+  for (const b of B) byId.set(b[0], byId.has(b[0]) ? null : b);
   byRow = new Map(B.map((b) => [b[4], b]));
   nav = createNavigator(streets.paths);
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
   $("loading").textContent = "Matching roof geometry to building footprints…";
   async function locate() {
-    const [loc, ...modes] = location.hash.slice(1).split("~");
+    const requestedHash = location.hash;
+    const [loc, ...modes] = requestedHash.slice(1).split("~");
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
     const index = P.findIndex((p) => p[2] === loc);
-    await jump(index >= 0 ? index : home, true);
+    const token = modes.find(mode => /^row-[1-9][0-9]*$/.test(mode));
+    const candidate = token && byRow.get(Number(token.slice(4)));
+    const target = index >= 0 && candidate?.[2] === "BLDG" && candidate[5][0]?.[0] === index
+      ? candidate : undefined;
+    await jump(index >= 0 ? index : home, true, target);
+    if (location.hash !== requestedHash) return;
+    if (target && selected === index) describe(target);
+    else if (token) notice("This footprint could not be matched to the selected lot.");
   }
   await locate();
   controls();

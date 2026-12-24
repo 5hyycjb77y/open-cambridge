@@ -11,6 +11,10 @@ The index lists every city footprint classified as BLDG in the bundled snapshot.
 3. For a confirmed dated event, use [site-history.json](../data/site-history.json) as the entry template. Use one entry per row. When a row already has an entry, propose a correction with the previous source and explain the difference. Keep completion, renovation, tenancy and permit dates separate. Give a precise link, a short original description, the section or page and a limitation. Omit residents and owner details.
 4. To propose a public change, edit a fork, run `python3 verify/build.py` then `python3 verify/build.py --check` from its root. Check the building on the [map](../baseline.html) and the index using a local HTTP server. Open a pull request with your evidence. The maintainer verifies the source, reviews the join, updates release checksums and publishes. If the identity is unclear, leave the factual layers untouched and describe what would resolve it.
 
+## Link to a building in the street view
+
+Use the primary lot and source row together, as in [35 Harvey Street](../walk.html#F_755715_2970068~row-13583). The format is `walk.html#<primary-lot>~row-<row>`. The walk checks that the building belongs to that lot. A dated record or assessment profile must also agree on the building ID and address before it appears on the card. Recheck these keys when replacing a snapshot.
+
 ## Build an application
 
 [buildings.json](buildings.json) contains `columns`, `rows` and SHA-256 checksums of the input files. Use the column names, then join by row **within the same snapshot** and confirm the building ID and parcel. The same ID can represent multiple shapes. Missing values stay empty. The following standard-library example lists Cambridgepark Drive records.

@@ -242,6 +242,31 @@
         letter-spacing: -0.5px;
         margin: 6px 0 12px;
       }
+      #walkEvidence {
+        padding: 11px 12px;
+        margin: 0 0 14px;
+        background: #e9f1ea;
+        border-radius: 10px;
+        font-size: 13px;
+        line-height: 1.42;
+        overflow-wrap: anywhere;
+      }
+      #walkEvidence:empty { display: none; }
+      #walkEvidence strong { color: #754417; }
+      #walkEvidence p { margin: 5px 0; }
+      #walkEvidence small { display: block; }
+      #walkEvidence a {
+        display: block;
+        white-space: normal;
+        font-size: 12px;
+        color: var(--pine);
+        margin: 7px 0 0;
+        padding: 0;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      #walkEvidence .reviewRow { text-decoration: none; }
+      #walkEvidence .reviewRow:first-child { margin-top: 0; }
       #detail #close {
         position: absolute;
         top: 9px;
@@ -747,6 +772,8 @@
         Use the search box to find a parcel. Drag to look around. Walk follows the mapped street line.
         The + and − buttons step 28 feet. Use the arrow keys or W and S to move. Use Turn to choose the
         next connecting road. Click the neighborhood map to change streets.
+        Select a building to read its sources and copy the page address to share that footprint.
+        Check this building opens the research index for the same row.
       </p>
       <p>
         Rooftops lifts the camera and outlines the selected assessing parcel in orange. Drag to orbit,
@@ -790,6 +817,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=450beeabb2"></script>
+    <script defer src="walk/app.js?v=d095ff0eb3"></script>
   </body>
 </html>

@@ -460,7 +460,11 @@ function evidenceCard(b) {
       link("Exterior source ↗", obs.source);
     }
   }
-  if (b?.[2] === "BLDG") link("Check this building →", "verify/?q=%23" + b[4]);
+  if (b?.[2] === "BLDG") {
+    const lot = P[b[5][0]?.[0]];
+    if (lot) link("Street view →", "walk.html#" + lot[2] + "~row-" + b[4]);
+    link("Check this building →", "verify/?q=%23" + b[4]);
+  }
   else link("Explore the index →", "verify/");
 }
 function refreshEvidence() {
@@ -603,7 +607,8 @@ function select(i, b) {
         "Layer dates describe revisions. Actual survey dates may differ. Parcel areas use the mapped polygon and the city land use record.";
   if (p) {
     link("3D parcel →", "Cambridge.html#" + p[2]);
-    link("Street view →", "walk.html#" + p[2]);
+    const exact = b?.[2] === "BLDG" && b[5][0]?.[0] === i;
+    link("Street view →", "walk.html#" + p[2] + (exact ? "~row-" + b[4] : ""));
   }
   if (/^https:\/\//.test(b?.[9]?.source || "")) link("Exterior source ↗", b[9].source);
 }

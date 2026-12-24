@@ -12,6 +12,8 @@ Open Cambridge starts with a dated map of Cambridge, Massachusetts. Search 12,92
 
 [See which buildings have sources](https://burhanazeem.github.io/open-cambridge/baseline.html#evidence=1&place=city&air=0&lots=0). Select a dot for an assessment profile, a square for dated history or a diamond for an exterior observation. Choose **Check this building** to investigate the same footprint with your own Codex.
 
+[Walk to 35 Harvey Street](https://burhanazeem.github.io/open-cambridge/walk.html?textures=1&grade=film&light=golden#F_755715_2970068~row-13583). The city recorded a renovation in 2024. Open the source in the building card to see what changed since the city made the 2010 model. The facade in the walk is an illustration.
+
 ## Build with the map
 
 [Find a building to check](https://burhanazeem.github.io/open-cambridge/verify/) and copy a research prompt for that footprint. The [review index](verify/README.md) links the city records to dated sources and flags missing models. Two examples show different uses for this foundation. The [amendment demo bridge](examples/amendment-bridge/README.md) connects an existing street study to individual footprints. The [1916 street scenes](journey/README.md) reconstruct views from period sources and include a separate 3D building study. Neither application changes the city records.
