@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffffa">
-<meta name="description" content="Explore Cambridge, Massachusetts in a 3D parcel atlas. Join a volunteer pilot to check one public record with Codex or by hand.">
-<title>Open Cambridge · Parcel atlas and volunteer reviews</title>
+<meta name="description" content="Explore Cambridge, Massachusetts from the lot map to an evening walk. Check the source dates and help improve the city model one address at a time.">
+<title>Open Cambridge · From lot lines to streetlights</title>
+<meta property="og:title" content="Open Cambridge · From lot lines to streetlights">
+<meta property="og:description" content="See one Cambridge block in five layers, explore the 2026 map and help improve the open city model.">
+<meta property="og:image" content="https://burhanazeem.github.io/open-cambridge/walk/layers-rain.jpg">
+<meta property="og:image:alt" content="An illustrated evening walk down Berkshire Street in Cambridge, Massachusetts.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <style>
 :root{--ink:#183f43;--muted:#466466;--teal:#0b5d5d;--rust:#a84623;--rule:#c5d2ce;--paper:#fffffa;--tint:#edf3ee}
@@ -94,7 +99,47 @@ footer{align-items:start;flex-direction:column;gap:12px}
 .study .description{color:var(--muted);margin:14px 0 18px;max-width:49ch}
 .study .choices{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}
 @media(max-width:780px){.study{grid-template-columns:1fr;gap:18px}.study .choices{gap:12px}}
-.actions{display:grid;grid-template-columns:1fr 1fr}#copy{grid-column:auto;order:4;background:var(--paper);color:var(--teal)}#copy:hover{background:var(--tint)}.actions .action{padding:12px 6px}.actions .current{background:var(--teal);color:white} @media(max-width:500px){.actions .action{font-size:12px}.actions svg{display:none}}</style>
+.actions{display:grid;grid-template-columns:1fr 1fr}#copy{grid-column:auto;order:4;background:var(--paper);color:var(--teal)}#copy:hover{background:var(--tint)}.actions .action{padding:12px 6px}.actions .current{background:var(--teal);color:white} @media(max-width:500px){.actions .action{font-size:12px}.actions svg{display:none}}
+#layers{min-width:0;scroll-margin-top:24px}
+#layers .preview{aspect-ratio:1.6;position:relative}
+#layers img{height:100%;object-fit:cover}
+#layers .tabs{display:flex;justify-content:space-between;gap:3px;border-bottom:1px solid var(--rule);margin-bottom:14px}
+#layers button{color:var(--muted);flex:1 0 auto;cursor:pointer;min-height:47px;border:0;border-bottom:3px solid transparent;background:none;padding:6px 2px 9px;font:600 clamp(12px,1.05vw,15px)/1.15 system-ui,sans-serif}
+#layers button[aria-pressed=true]{border-color:var(--rust);color:var(--rust)}
+#layers button:hover{background:#143f3c08}
+#layers figcaption{display:grid;grid-template-columns:1fr max-content;align-items:baseline;column-gap:14px;row-gap:4px;margin-top:15px;line-height:1.42}
+#layers strong{color:var(--ink);font-size:15px}
+#layer-note{grid-column:1/-1;min-height:3em;font-size:14px}
+#layer-go{font-size:14px;text-align:right}
+#layers .label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;margin-bottom:2px}
+#layers .label span{color:var(--muted);font-variant-numeric:tabular-nums}
+#layers .label b{font-weight:600}
+.vision{border-top:1px solid var(--rule);padding:32px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:32px;align-items:start}
+.vision p:last-child{color:var(--muted);max-width:67ch}
+@media(max-width:850px){
+  .vision{grid-template-columns:1fr;gap:12px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  #intro{display:contents}
+  #intro h1{margin:0}
+  .hero{gap:14px}
+  #layers{order:1}
+  #intro :is(.actions,.explain,#status,.copyline){order:2;margin-block:0}
+  #status:empty{display:none}
+  .hero .actions{margin-top:6px}
+  #layer-note{min-height:0}
+}
+@media(max-width:520px){
+  #layers button{font-size:11px;min-height:44px}
+  #layers figcaption{column-gap:6px}
+  #layers strong,#layer-go,#layer-note{font-size:13px}
+  #layers .label{font-size:11px;margin-top:4px}
+}
+@media(max-width:370px){
+  #layers button{font-size:10px}
+  #layers figcaption{grid-template-columns:1fr}
+  #layer-go{text-align:left}
+}
+</style>
 </head>
 <body>
 <div class="page">
@@ -107,10 +152,10 @@ footer{align-items:start;flex-direction:column;gap:12px}
 </header>
 <main>
 <section class="hero" aria-labelledby="title">
-<div>
+<div id="intro">
 <p class="eyebrow">Cambridge, Massachusetts &nbsp; / &nbsp; 2026 baseline</p>
-<h1 id="title">Explore Cambridge in 3D.</h1>
-<p class="lead">Explore the city’s 2026 map, check lot lines and walk down a street. Slide <a href="baseline.html#place=kendall&amp;year=1916">Kendall Square back to 1916</a>.</p>
+<h1 id="title">From lot lines to streetlights.</h1>
+<p class="lead">Explore a block in five layers. Check a lot on the 2026 map, walk down Berkshire Street after rain, or see <a href="baseline.html#place=kendall&amp;year=1916">Kendall Square in 1916</a>.</p>
 <div class="actions">
 <a href="baseline.html" class="action current">2026 map &amp; lots →</a>
 <button class="action" type="button" id="copy" aria-describedby="scope" aria-controls="prompt"><svg width="17" height="18" viewBox="0 0 17 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.25" y="5.25" width="10.5" height="11.5" rx="2"/><path d="M11 3V2.5A1.25 1.25 0 0 0 9.75 1.25H2.5A1.25 1.25 0 0 0 1.25 2.5V11A1.25 1.25 0 0 0 2.5 12.25H3"/></svg>Copy Codex prompt</button>
@@ -126,9 +171,21 @@ footer{align-items:start;flex-direction:column;gap:12px}
 </details>
 </div>
 </div>
-<figure>
-<a class="preview" href="walk.html"><img src="walk/preview.jpg" alt="Walk past the illustrated triple-deckers on Berkshire Street in the 3D viewer"></a>
-<figcaption><span>Berkshire Street &nbsp;·&nbsp; Illustrated</span><a href="walk.html#F_766939_2960510~roof~geometry">See city geometry ↗</a></figcaption>
+<figure id="layers" aria-label="Five views of 112 Berkshire Street">
+<div class="label"><b>112 Berkshire Street</b><span id="position">05 / 05</span></div>
+<div class="tabs" role="group" aria-label="Choose a layer">
+<button type="button" data-layer="lots" aria-pressed="false">Lot lines</button>
+<button type="button" data-layer="buildings" aria-pressed="false">Buildings</button>
+<button type="button" data-layer="streets" aria-pressed="false">Streets</button>
+<button type="button" data-layer="street-view" aria-pressed="false">Street view</button>
+<button type="button" data-layer="rain" aria-pressed="true">After rain</button>
+</div>
+<a class="preview" href="walk.html?light=rain#F_766939_2960510"><img id="layer-image" width="1296" height="810" src="walk/layers-rain.jpg" alt="Berkshire Street after rain with illustrated windows reflected in the road"></a>
+<figcaption aria-live="polite" aria-atomic="true">
+<strong id="layer-title">An evening walk</strong>
+<a id="layer-go" href="walk.html?light=rain#F_766939_2960510">Walk after rain →</a>
+<span id="layer-note">The city mapped the streetlights. The lit windows, weather and reflections are illustrative. Press Walk to tuck the menus away.</span>
+</figcaption>
 </figure>
 </section>
 <dl class="stats" aria-label="Snapshot coverage">
@@ -146,6 +203,10 @@ footer{align-items:start;flex-direction:column;gap:12px}
 <div><p class="eyebrow">A question from the pilot</p><h2 id="example">How big is this lot?</h2></div>
 <p>At <a href="Cambridge.html#F_766939_2960510~area">112 Berkshire St</a>, the city’s land use table lists 7,472 square feet. The mapped parcel measures about 7,317 square feet. A dated deed or recorded plan could help explain the difference. <a href="walk.html#F_766939_2960510~roof">View the lot from above →</a></p>
 </section>
+<section class="vision" aria-labelledby="vision">
+<div><p class="eyebrow">Where this goes</p><h2 id="vision">What could change on your block?</h2></div>
+<p>We want people to be able to try a zoning amendment, compare potential homes and tax revenue, then walk the street they’ve imagined. The first step is a reliable map. Every lot, footprint and roof model needs a source and a date. <a href="baseline.html#place=city&amp;dates=1&amp;air=0">See where the models are older</a> or <a href="https://github.com/burhanazeem/open-cambridge/blob/main/CONTRIBUTING.md">help check a record</a>.</p>
+</section>
 </main>
 <footer>
 <p>Unofficial volunteer project using City of Cambridge GIS data. Check official records for legal boundaries and zoning decisions.</p>
@@ -153,6 +214,48 @@ footer{align-items:start;flex-direction:column;gap:12px}
 </footer>
 </div>
 <script>
+const layers = {
+  lots: ["lots.svg", "Map–lot 37-48", "Inspect this lot", "baseline.html#lot=F_766939_2960510&air=0",
+    "The orange parcel comes from the FY2027 assessing map, revised September 2026. Compare the mapped area with the city’s land use record.",
+    "Lot boundaries around 112 Berkshire Street with parcel 37-48 marked in orange"],
+  buildings: ["model.jpg", "The roof above the lot", "Orbit in 3D", "walk.html#F_766939_2960510~roof~geometry",
+    "The city’s model here dates to April 2010. Gray-blue shows matched city shapes. Sand marks simple volumes based on footprints.",
+    "The selected parcel beneath the city roof model, with neighboring buildings"],
+  streets: ["streets.svg", "Where the curb meets the lot", "See the 2026 map", "baseline.html#lot=F_766939_2960510",
+    "The same lots with buildings, sidewalks, trees and road markings. The curb layer was revised in August 2025 and the tree layer in November 2026.",
+    "Building footprints, mapped street tree locations, sidewalks and curbs over the same parcel boundaries"],
+  "street-view": ["day.jpg", "At eye level", "Walk the block", "walk.html#F_766939_2960510",
+    "Look for the porch steps and bay windows. These facades are illustrated. Choose Geometry in the walk to check the underlying shapes.",
+    "Illustrated bay windows and porches along Berkshire Street in daylight"],
+  rain: ["rain.jpg", "An evening walk", "Walk after rain", "walk.html?light=rain#F_766939_2960510",
+    "The city mapped the streetlights. The lit windows, weather and reflections are illustrative. Press Walk to tuck the menus away.",
+    "Berkshire Street after rain with illustrated windows reflected in the road"]
+};
+const options = [...document.querySelectorAll("[data-layer]")];
+function viewLayer(key){
+  if (!Object.hasOwn(layers,key)) return;
+  const [file,title,label,href,note,alt]=layers[key];
+  const image=document.getElementById("layer-image");
+  image.src="walk/layers-"+file;
+  image.alt=alt;
+  image.parentElement.href=href;
+  const go=document.getElementById("layer-go");
+  go.href=href;
+  go.textContent=label+" →";
+  document.getElementById("layer-title").textContent=title;
+  document.getElementById("layer-note").textContent=note;
+  options.forEach((button,i)=>{
+    const active=button.dataset.layer===key;
+    button.setAttribute("aria-pressed",String(active));
+    if(active) document.getElementById("position").textContent="0"+(i+1)+" / 05";
+  });
+}
+options.forEach(button=>button.onclick=()=>{
+  viewLayer(button.dataset.layer);
+  history.replaceState(null,"","#"+button.dataset.layer);
+});
+viewLayer(location.hash.slice(1));
+addEventListener("hashchange",()=>viewLayer(location.hash.slice(1)||"rain"));
 const copy=document.getElementById('copy');
 const promptText=document.getElementById('prompt');
 const statusText=document.getElementById('status');

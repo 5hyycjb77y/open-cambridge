@@ -129,7 +129,7 @@ export function addPilot(scene,x,y,radius=450){
    let g=new T.BufferGeometry();
    for(let [k,att,n] of [['position',b.pos,3],['color',b.col,3],['uv',b.uv,2]])g.setAttribute(k,new T.Float32BufferAttribute(att,n));
    g.setIndex(b.ind);g.computeVertexNormals();g.computeBoundingSphere();
-   const mesh=new T.Mesh(g,b.mat);mesh.receiveShadow=true;mesh.castShadow=(b.mat===mats.solid.mat||b.mat===mats.boards.mat||b.mat===mats.brick.mat||b.mat===mats.tan.mat||b.mat===mats.shingle.mat);mesh.userData.bldgID=id;mesh.name='Pilot '+id;scene.add(mesh)
+   const mesh=new T.Mesh(g,b.mat);mesh.receiveShadow=true;mesh.castShadow=(b.mat===mats.solid.mat||b.mat===mats.boards.mat||b.mat===mats.brick.mat||b.mat===mats.tan.mat||b.mat===mats.shingle.mat);mesh.userData.bldgID=id;mesh.userData.pilotGlass=b.mat===mats.glass.mat;mesh.name='Pilot '+id;scene.add(mesh)
   }bins.clear()
  }
  function topSurface(rings,y,c,k='solid',sign=1){

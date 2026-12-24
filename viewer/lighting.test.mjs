@@ -38,12 +38,14 @@ test("The sky follows the sun when the scene moves between blocks", () => {
 test("Geometry ignores the light preset and restores the original neutral view", () => {
   const { sun, fill, dome, fog, lighting } = setup();
   const material = dome.material;
-  for (const name of ["morning", "golden", "day"]) {
+  for (const name of ["morning", "golden", "rain", "day"]) {
     lighting.set(name, false);
     assert.ok(dome.visible);
+    assert.ok(sun.castShadow);
     lighting.set(name, true);
     lighting.aim(0, 0);
     assert.equal(dome.visible, false);
+    assert.equal(sun.castShadow, false);
     assert.equal(dome.material, material);
     assert.equal(sun.intensity, 1.65);
     assert.deepEqual(sun.position.toArray(), [119, 228, 145]);

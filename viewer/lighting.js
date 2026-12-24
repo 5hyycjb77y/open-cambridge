@@ -3,6 +3,19 @@
 import * as T from "three";
 
 const looks = {
+  rain: {
+    offset: [-248, 70, 130],
+    sun: 0x879dcc,
+    strength: 0.63,
+    sky: 0x91a7e4,
+    ground: 0x9385a6,
+    fill: 0.91,
+    haze: 0x70769b,
+    foliage: 0x626e96,
+    high: 0x10254c,
+    low: 0x8f87a0,
+    halo: 0x542821,
+  },
   morning: {
     offset: [251, 120, 78],
     sun: 0xffdea9,
@@ -52,6 +65,7 @@ function skyMaterial(texture) {
     uniforms: {
       clouds: { value: texture },
       towardSun: { value: new T.Vector3() },
+      dusk: { value: 0 },
       high: { value: new T.Color() },
       low: { value: new T.Color() },
       halo: { value: new T.Color() },
@@ -70,17 +84,18 @@ function skyMaterial(texture) {
       varying vec3 ray;
       varying vec2 cloudUV;
       uniform sampler2D clouds;
+      uniform float dusk;
       uniform vec3 towardSun, high, low, halo;
       void main(){
         vec3 dir = normalize(ray);
         float h = max(dir.y, 0.);
         float proximity = max(dot(dir, towardSun), 0.);
-        vec3 sky = mix(high, low, exp(-4.3 * h));
+        vec3 sky = mix(high, low, exp(-(4.3 + dusk*3.8) * h));
         vec3 cloud = texture2D(clouds, cloudUV).rgb;
         float wisps = smoothstep(.22, .95, cloud.r) * smoothstep(.10, .48, h);
-        sky = mix(sky, mix(low, vec3(1.), .38), wisps * .85);
+        sky = mix(sky, mix(low, vec3(1.), .38), wisps * mix(.85,.085,dusk));
         sky += halo * (.64 * pow(proximity, 4.) + 1.2 * pow(proximity, 90.));
-        sky += vec3(1., .9, .63) * smoothstep(.99990, .99997, proximity);
+        sky += (1.-dusk)*vec3(1., .9, .63) * smoothstep(.99990, .99997, proximity);
         gl_FragColor = vec4(sky, 1.);
         #include <colorspace_fragment>
       }`,
@@ -94,6 +109,7 @@ export function createLighting(sun, fill, dome, fog) {
   return {
     set(name, plain) {
       look = looks[plain ? "day" : lightName(name)];
+      sun.castShadow = !plain;
       sun.color.setHex(look.sun);
       sun.intensity = plain ? 1.65 : look.strength;
       fill.color.setHex(look.sky);
@@ -104,6 +120,7 @@ export function createLighting(sun, fill, dome, fog) {
       dome.material = look === looks.day ? daylight : tinted;
       if (look !== looks.day) {
         const u = tinted.uniforms;
+        u.dusk.value = name === "rain" ? 1 : 0;
         u.towardSun.value.fromArray(look.offset).normalize();
         for (const key of ["high", "low", "halo"]) u[key].value.setHex(look[key]);
       }

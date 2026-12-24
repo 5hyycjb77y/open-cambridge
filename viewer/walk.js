@@ -1,3 +1,4 @@
+import { afterRain } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
 import { streetscape } from "./intersection.js";
 import { readCity } from "./context.js";
@@ -40,6 +41,7 @@ const city = new T.Scene(),
   ray = new T.Raycaster();
 let renderer,
   lighting,
+  evening,
   skybox,
   mats,
   nav,
@@ -176,6 +178,8 @@ async function loadBlock(force = false) {
     flora.finish();
     lighting.tintTrees(t);
   }
+  evening?.dispose();
+  evening = null;
   dispose(ground);
   dispose(solids);
   dispose(trees);
@@ -273,7 +277,9 @@ function updateHUD(s) {
     : "Drag to look · ↑ ↓ Move · Select a building for details";
   $("foot").textContent = state.plain
     ? "City mesh in gray-blue · Footprint volume in sand"
-    : "City GIS · Illustrated facades and trees";
+    : state.light === "rain"
+      ? "Illustrated rain and lighting"
+      : "City GIS · Illustrated facades and trees";
 }
 let mark,
   marked = -1;
@@ -372,6 +378,13 @@ function draw() {
     shadowAt(cx, cy);
     shadowCenter = [cx, cy];
   }
+  if (!state.plain && state.light === "rain") {
+    evening ??= afterRain(city, renderer, ground, solids, mats, skybox);
+    evening.beforeDraw(cam);
+  } else if (evening) {
+    evening.dispose();
+    evening = null;
+  }
   renderer.render(city, cam);
   if (!state.auto || !lastUI || performance.now() - lastUI > 140) {
     updateHUD(s);
@@ -381,6 +394,7 @@ function draw() {
 }
 function setWalk(run) {
   state.auto = run;
+  document.body.classList.toggle("strolling", run && state.light === "rain" && !state.plain);
   $("walk").classList.toggle("on", run);
   $("walk").textContent = run ? "Ⅱ  Pause" : "▶  Walk";
   dirty = true;
@@ -422,7 +436,8 @@ function frame() {
   }
   const drive =
     held.has("ArrowUp") || held.has("w") ? 1 : held.has("ArrowDown") || held.has("s") ? -1 : 0;
-  if (drive || state.auto) step(dt * (drive ? 19 * drive : 10));
+  if (drive || state.auto)
+    step(dt * (drive ? 19 * drive : state.light === "rain" && !state.plain ? 5.1 : 10));
   if (dirty) draw();
   requestAnimationFrame(frame);
 }
@@ -520,7 +535,19 @@ async function jump(i, initial = false) {
   if (i === home) state.yaw -= innerWidth < 640 ? 0.35 : 0.48;
   const dist = Math.hypot(x - s.x, y - s.y);
   state.tilt = clamp(Math.atan2((target?.[1] || 30) * 0.42 - 5, dist), 0.04, 0.42);
+  if (i === home && state.light === "rain" && !state.plain && !state.roof) {
+    // Frame the pavement as well as the roofs in the evening opening view.
+    state.yaw -= innerWidth < 640 ? 0.42 : 0.14;
+    state.tilt = 0.102;
+  }
   state.range = clamp(Math.max(p.box[2] - p.box[0], p.box[3] - p.box[1]) * 1.33, 155, 425);
+  if (state.roof && state.plain && i === home) {
+    // Align the first rooftop view with the north-up parcel previews.
+    state.angle = 64 * rad;
+    state.range = 220;
+    state.yaw = 0;
+    focusB = [p[3], p[4]];
+  }
   if (state.roof && target?.[4] === 8639 && !state.plain) {
     state.yaw = 0.322;
     state.angle = 17 * rad;
@@ -746,8 +773,10 @@ function controls() {
     dirty = true;
   };
   canvas.onpointerup = (e) => {
-    if (pointer && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5)
+    if (pointer && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
+      setWalk(false);
       pick(e.clientX, e.clientY);
+    }
     pointer = null;
   };
   canvas.onpointercancel = () => (pointer = null);
@@ -828,6 +857,7 @@ function controls() {
     trees.visible = !state.roof;
   }
   $("light").onchange = (e) => {
+    setWalk(false);
     state.light = lightName(e.target.value);
     const url = new URL(location.href);
     if (state.light === "day") url.searchParams.delete("light");

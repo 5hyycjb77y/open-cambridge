@@ -614,6 +614,18 @@
           padding: 7px;
         }
       }
+      .strolling :is(header, #map, #junction, #detail, #nav #steps, #nav button:not(#walk)) {
+        visibility: hidden;
+      }
+      .strolling #nav .card {
+        background: transparent;
+        box-shadow: none;
+      }
+      .strolling #nav #walk {
+        background: #0d242b99;
+        color: white;
+        box-shadow: inset 0 0 0 1px #ffffff55;
+      }
       .caution {
         color: #803b1c;
         font-size: 12px;
@@ -654,6 +666,7 @@
             <option value="morning">Morning</option>
             <option value="day" selected>Daylight</option>
             <option value="golden">Golden hour</option>
+            <option value="rain">After rain</option>
           </select>
         </label>
         <div class="card" id="style">
@@ -714,7 +727,10 @@
       <p>
         <b>Illustrated</b> adds approximate windows, entries, wall finishes and trees. Four pilot
         streets include hand-tuned facades. Use the sun menu to compare morning, daylight and
-        golden hour from the same spot. These light settings are illustrative. Do not use them to
+        golden hour from the same spot. <b>After rain</b> adds wet pavement and evening reflections.
+        Choose Walk to hide the menus while you stroll. Pause to restore them.
+        Lit windows and weather are invented. Streetlights use mapped pole locations and approximate
+        fixtures. These light settings are illustrative. Do not use them to
         measure shade at a specific date or time. <b>Geometry</b> shows
         matched city models in gray-blue and simplified footprint volumes in sand.
       </p>
@@ -744,6 +760,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=f76c8b6242"></script>
+    <script defer src="walk/app.js?v=47270b1516"></script>
   </body>
 </html>

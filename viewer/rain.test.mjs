@@ -1,0 +1,73 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as T from "three";
+import { afterRain, paneLevel, reflectCamera } from "./rain.js";
+
+test("Mirror camera leaves street points on the same pixel column and flips their rows", () => {
+  const cam = new T.PerspectiveCamera(65, 1.6, 0.35, 1450);
+  const mirror = new T.PerspectiveCamera();
+  cam.position.set(5855, 5.75, 2447);
+  cam.lookAt(5860, 8, 2437);
+  cam.updateMatrixWorld();
+  reflectCamera(cam, mirror, new T.Vector3());
+  mirror.updateMatrixWorld();
+  const point = new T.Vector3(5880, 0, 2375);
+  const a = point.clone().project(cam);
+  const b = point.clone().project(mirror);
+  assert.ok(Math.abs(a.x - b.x) < 1e-9);
+  assert.ok(Math.abs(a.y + b.y) < 1e-9);
+  assert.equal(mirror.position.y, -cam.position.y);
+});
+
+test("Window light is stable at a given location regardless of tile order", () => {
+  const samples = Array.from({ length: 30 }, (_, i) => [5855 + i * 4.5, 10, 2447]);
+  const levels = samples.map((p) => paneLevel(...p));
+  assert.ok(levels.includes(0) && levels.some((n) => n > 0));
+  assert.deepEqual(
+    levels,
+    samples
+      .reverse()
+      .map((p) => paneLevel(...p))
+      .reverse(),
+  );
+});
+
+test("An evening pass restores the main view and releases its extra lights and materials", () => {
+  const city = new T.Scene(),
+    ground = new T.Group(),
+    buildings = new T.Group();
+  const dome = new T.Object3D(),
+    cam = new T.PerspectiveCamera();
+  const source = new T.MeshLambertMaterial();
+  const mesh = new T.Mesh(new T.PlaneGeometry(), source);
+  ground.add(mesh);
+  ground.userData.lampHeads = Array.from({ length: 9 }, (_, i) => new T.Vector3(i * 20, 23, 0));
+  let target;
+  const renderer = {
+    getDrawingBufferSize: (size) => size.set(3000, 2000),
+    setRenderTarget: (value) => {
+      target = value;
+    },
+    render: () => {
+      assert.equal(mesh.visible, false);
+      assert.equal(target.width, 760);
+      throw new Error("test interruption");
+    },
+  };
+  const effect = afterRain(
+    city,
+    renderer,
+    ground,
+    buildings,
+    { walk: { mat: source }, pave: { mat: null } },
+    dome,
+  );
+  assert.notEqual(mesh.material, source);
+  assert.equal(city.children.filter((c) => c.isPointLight).length, 4);
+  assert.throws(() => effect.beforeDraw(cam), /test interruption/);
+  assert.equal(mesh.visible, true);
+  assert.equal(target, null);
+  effect.dispose();
+  assert.equal(city.children.length, 0);
+  assert.equal(mesh.material, source);
+});

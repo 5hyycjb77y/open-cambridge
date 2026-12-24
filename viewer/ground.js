@@ -266,6 +266,7 @@ function streetLight(batch, x, y, segments, close) {
     ],
     lens,
   );
+  return new T.Vector3(x + u * 6.3, 22.82, -y - v * 6.3);
 }
 
 export function drawGround(group, streets, water, x, y, mats) {
@@ -308,11 +309,13 @@ export function drawGround(group, streets, water, x, y, mats) {
       if (dx || dy) segments.push([p[i] * 0.1, p[i + 1] * 0.1, dx, dy, dx * dx + dy * dy]);
     }
   });
+  const heads = (group.userData.lampHeads = []);
   for (const [p, q] of streets.lights || []) {
     const dx = p * 0.1 - x,
       dy = q * 0.1 - y,
       d2 = dx * dx + dy * dy;
-    if (d2 < radius * radius) streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220);
+    if (d2 < radius * radius)
+      heads.push(streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220));
   }
   grass.mount(group, "Ground and verges");
   road.mount(group, "Roads, parking and driveways");

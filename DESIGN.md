@@ -27,3 +27,20 @@ Track accepted reviews, corrections, reviewer minutes and hosting costs by task 
 1. **Audit two blocks.** Select 20 varied sites including a split district and a building spanning parcels. Publish a reviewed record or explicit unknown for each. Rebuild the same records on a second machine.
 2. **Release one comparison.** Run the tested rule on eligible pilot sites. Publish a downloadable comparison, exclusions and worked examples. Resolve differences between manual and automated checks before expanding coverage.
 3. **Verify the [street viewer](https://burhanazeem.github.io/open-cambridge/walk.html).** Check one block against dated sources. Preserve the separation between [visual tiles](walk/MESHES.md) and the calculations. Link each building to its [footprint evidence](buildings.md), label approximate heights and preserve a keyboard-accessible table. Study [CityGML](https://www.ogc.org/standards/citygml/) for object structure and the [3DCityDB](https://github.com/3dcitydb/3dcitydb-web-map) and [3DBAG](https://3dbag.nl/en/viewer) viewers for navigation. Verify that changing visual detail leaves every calculation unchanged. Expand one neighborhood at a time as review capacity allows.
+
+## One block at a time
+
+A person should be able to walk up to a house, pick it, find the dated model and check the outline of the lot underneath. The [Berkshire Street preview](https://burhanazeem.github.io/open-cambridge/#lots) follows one location, `F_766939_2960510`. The views share a place but draw on different evidence.
+
+| Layer | What a contributor can check | What stays separate |
+| --- | --- | --- |
+| Land | FY2027 parcel 37-48 and its area in the September 2026 revision | Recorded boundaries, development sites and zoning lots need independent evidence. |
+| Buildings | Compare the April 2010 roof model with the October 2026 footprint layer and a dated observation. | Preserve both dates and every candidate parcel overlap. |
+| Streets | Check curb lines, walks, markings, trees and light poles against the [individual layer revisions](data/source-dates.csv). | Counts or turning rules belong to a specified location and period. |
+| Studies | At [Hampshire and Prospect](walk/STREETS-PILOT.md), compare the April 2023 measurements with a proposed change in demand or design. | A study has a place, observation period, assumptions and scenario ID. Keep it out of the geographic baseline. |
+| Street view | Compare a roof profile, bay window, entry or shopfront with a dated source. | Keep decorative details switchable. A new finish does not change a building's measured height. |
+| Atmosphere | Check whether lights line up with lamp heads and wet surfaces reflect the scene as the camera moves. | Light, weather and window illumination have no bearing on use, occupancy or solar access. |
+
+The next geographic improvements should be possible to inspect at three distances. Verify the roof and lot alignment from above. At the curb, check the order and spacing of entrances, street trees and setbacks. At a doorway, look for stairs, reveals and trim. For each correction, include its location, source, observation date or date type, and uncertainty. Keep a visual interpretation in the illustrated view if the source cannot support a measured change.
+
+Run `python3 layer_maps.py` to rebuild the two north-up previews from the bundled data. The three other homepage images are renders of the walk at the same address. The evening pass in [rain.js](viewer/rain.js) mirrors the camera across level ground. Its extra render target is limited to 760 pixels on the long side, and at most four nearby lamps illuminate geometry. Preview maps use symbolic circles for trees. [Source dates](BASELINE.md) and the plain Geometry view are the reference for interpreting these illustrations.
