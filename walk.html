@@ -176,6 +176,45 @@
         gap: 9px;
         align-items: center;
       }
+      #lightPicker {
+        position: relative;
+        color: var(--ink);
+        height: 42px;
+        padding: 0;
+        border-radius: 21px;
+      }
+      #lightPicker svg {
+        width: 20px;
+        height: 20px;
+        position: absolute;
+        left: 11px;
+        pointer-events: none;
+      }
+      #light {
+        cursor: pointer;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-weight: 600;
+        padding: 0 8px 0 36px;
+        height: 100%;
+        border: none;
+        border-radius: inherit;
+      }
+      #light:focus-visible {
+        outline: 3px solid #ec862c;
+      }
+      @media (max-width: 1080px) {
+        #light {
+          width: 42px;
+          appearance: none;
+          padding: 0;
+          color: transparent;
+        }
+        #light option {
+          color: var(--ink);
+        }
+      }
       #help {
         border-radius: 50%;
         height: 40px;
@@ -464,7 +503,7 @@
           gap: 8px;
         }
         #searchbox {
-          width: calc(100% - 50px);
+          width: calc(100% - 100px);
           height: 43px;
         }
         #search {
@@ -542,6 +581,12 @@
           border-radius: 13px;
         }
       }
+      @media (max-width: 370px) {
+        #style button,
+        #level button {
+          padding-inline: 5px;
+        }
+      }
       @media (max-height: 530px) {
         #detail {
           max-height: calc(100dvh - 130px);
@@ -600,6 +645,17 @@
         <button id="street" class="on">Street</button><button id="roof">Rooftops</button>
       </div>
       <div id="toolbar">
+        <label class="card" id="lightPicker" title="Illustrated light only. Shadows are approximate.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" fill="#ffcf66"/>
+            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/>
+          </svg>
+          <select id="light" aria-label="Illustrative sunlight">
+            <option value="morning">Morning</option>
+            <option value="day" selected>Daylight</option>
+            <option value="golden">Golden hour</option>
+          </select>
+        </label>
         <div class="card" id="style">
           <button id="art" class="on">Illustrated</button><button id="raw" title="Plain geometry without fog, trees or decorative building details">Geometry</button>
         </div>
@@ -657,7 +713,9 @@
       </p>
       <p>
         <b>Illustrated</b> adds approximate windows, entries, wall finishes and trees. Four pilot
-        streets include hand-tuned facades. These are visual approximations. <b>Geometry</b> shows
+        streets include hand-tuned facades. Use the sun menu to compare morning, daylight and
+        golden hour from the same spot. These light settings are illustrative. Do not use them to
+        measure shade at a specific date or time. <b>Geometry</b> shows
         matched city models in gray-blue and simplified footprint volumes in sand.
       </p>
       <p>
@@ -686,6 +744,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=57ad9d6fac"></script>
+    <script defer src="walk/app.js?v=f76c8b6242"></script>
   </body>
 </html>

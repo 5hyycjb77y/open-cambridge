@@ -1,3 +1,4 @@
+import { createLighting, lightName } from "./lighting.js";
 import { streetscape } from "./intersection.js";
 import { readCity } from "./context.js";
 import * as T from "three";
@@ -38,7 +39,7 @@ const city = new T.Scene(),
   clock = new T.Clock(false),
   ray = new T.Raycaster();
 let renderer,
-  sun,
+  lighting,
   skybox,
   mats,
   nav,
@@ -63,6 +64,7 @@ let state = {
   range: 225,
   angle: 38 * rad,
   plain: false,
+  light: lightName(new URLSearchParams(location.search).get("light")),
   auto: false,
 };
 let anchor = [Infinity, Infinity],
@@ -89,9 +91,10 @@ function setup() {
   city.fog = new T.FogExp2("#e7e8dc", 0.0039);
   skybox = sky(city);
   skybox.scale.setScalar(1.32);
-  sun = new T.DirectionalLight(0xfff1dc, 2.52);
-  city.add(sun, sun.target);
-  city.add(new T.HemisphereLight(0xf6fbff, 0xeadac8, 1.63));
+  const sun = new T.DirectionalLight();
+  const fill = new T.HemisphereLight();
+  city.add(sun, sun.target, fill);
+  lighting = createLighting(sun, fill, skybox, city.fog);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048);
   Object.assign(sun.shadow.camera, {
@@ -138,8 +141,7 @@ function notice(s, lasting = 3800) {
   statusTimer = setTimeout(() => ($("notice").hidden = true), lasting);
 }
 function shadowAt(x, y) {
-  sun.target.position.set(x, 10, -y);
-  sun.position.set(x + 119, 228, -y + 145);
+  lighting.aim(x, y);
   renderer.shadowMap.needsUpdate = true;
 }
 let shadowCenter = [Infinity, Infinity];
@@ -163,7 +165,7 @@ async function loadBlock(force = false) {
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485);
   houses(h, group, pilot, mats, state.plain, streets, x, y);
   if (!state.plain) {
-    const flora = greenery(T, t, 0);
+    const flora = greenery(T, t, 0, { castShadows: true });
     const maxTrees = innerWidth < 650 ? 50 : 85;
     const points = streets.trees.filter(
       (p) => Math.abs(p[0] - 10 * x) < 3300 && Math.abs(p[1] - 10 * y) < 3300,
@@ -172,6 +174,7 @@ async function loadBlock(force = false) {
     points.sort((a, b) => distance(a) - distance(b));
     for (const p of points.slice(0, maxTrees)) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
     flora.finish();
+    lighting.tintTrees(t);
   }
   dispose(ground);
   dispose(solids);
@@ -438,6 +441,7 @@ function changeView(roof) {
   $("street").classList.toggle("on", !roof);
   $("roof").classList.toggle("on", roof);
   trees.visible = !roof;
+  renderer.shadowMap.needsUpdate = true;
   const [x, y] = blockCenter(at());
   if (Math.hypot(x - anchor[0], y - anchor[1]) > 155) loadBlock(true).catch(error);
   updateLink();
@@ -476,10 +480,11 @@ function targetPos(x, y, name) {
 function showMode() {
   $("roof").classList.toggle("on", state.roof);
   $("street").classList.toggle("on", !state.roof);
-  skybox.visible = !state.plain;
+  lighting.set(state.light, state.plain);
+  $("light").value = state.light;
+  $("lightPicker").hidden = state.plain;
   renderer.shadowMap.enabled = !state.plain;
   renderer.shadowMap.needsUpdate = true;
-  sun.intensity = state.plain ? 1.65 : 2.52;
   $("raw").classList.toggle("on", state.plain);
   $("art").classList.toggle("on", !state.plain);
 }
@@ -664,6 +669,8 @@ function controls() {
     if (!query) {
       const presets = [
         "112 Berkshire St",
+        "561 Cambridge St",
+        "105 Brattle St",
         "66 Oxford St",
         "Linnaean St",
         "Cambridge St",
@@ -757,7 +764,15 @@ function controls() {
   );
   const key = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   addEventListener("keydown", (e) => {
-    if (e.target === q || e.metaKey || e.ctrlKey || e.altKey || $("guide").open) return;
+    if (
+      e.target === $("light") ||
+      e.target === q ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.altKey ||
+      $("guide").open
+    )
+      return;
     if (e.key === "Escape") {
       $("turns").hidden = $("detail").hidden = true;
       setWalk(false);
@@ -812,6 +827,17 @@ function controls() {
     await loadBlock(true);
     trees.visible = !state.roof;
   }
+  $("light").onchange = (e) => {
+    state.light = lightName(e.target.value);
+    const url = new URL(location.href);
+    if (state.light === "day") url.searchParams.delete("light");
+    else url.searchParams.set("light", state.light);
+    history.replaceState(null, "", url);
+    lighting.set(state.light, state.plain);
+    lighting.tintTrees(trees);
+    shadowAt(...shadowCenter);
+    dirty = true;
+  };
   $("art").onclick = () => style(false).catch(error);
   $("raw").onclick = () => style(true).catch(error);
   $("nextTurn").onclick = () => {

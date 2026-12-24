@@ -201,7 +201,7 @@ function shade(T) {
 
 // All streetscape objects share three batches. With a numeric curb coordinate
 // ground shade is split into correctly elevated sidewalk and asphalt patches.
-export function greenery(T, scene, curb = 0) {
+export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
   const pt = (x, y, z) => new T.Vector3(x, y, z);
   const batch = () => ({ pos: [], col: [], uv: [], ix: [] });
   const wood = batch(),
@@ -216,6 +216,8 @@ export function greenery(T, scene, curb = 0) {
   };
   const quad = (b, i, j, k, l) => b.ix.push(i, j, k, i, k, l);
   function shadePatch(x, z, w, h, alpha, soft = false) {
+    // The walk uses its cached directional shadow map instead of painted shade.
+    if (castShadows) return;
     const lo = x - w / 2,
       hi = x + w / 2;
     function strip(a, b, y) {
@@ -526,6 +528,7 @@ export function greenery(T, scene, curb = 0) {
       g.setIndex(b.ix);
       const m = new T.MeshBasicMaterial({ map, vertexColors: true, ...params });
       const mesh = new T.Mesh(g, m);
+      mesh.castShadow = castShadows;
       mesh.name = name;
       scene.add(mesh);
       b.ix.length = b.uv.length = b.col.length = b.pos.length = 0;
