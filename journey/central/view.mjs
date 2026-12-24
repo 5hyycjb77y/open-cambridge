@@ -1,12 +1,17 @@
+import curbData from './curbs.json'
+import {curbFaces} from './curb.mjs'
 import {contact} from './contact.mjs'
 import {skyReflect} from './glass.mjs'
 import {frontage,facesWalk} from './frontage.mjs'
 import {drawSplit,splitPixelRatio} from './split.mjs'
 import {brick,granite} from './masonry.mjs'
+import {slate,TILE_METRES} from './slate.mjs'
+import {CHURCH_ROOF} from './landmarks.mjs'
 import solids from './solids.json'
 import {bands,curtain,dowseNow} from './walls.mjs'
 import {sidewalk} from './sidewalk.mjs'
 import {retail} from './retail.mjs'
+import {placeLamps} from './streetlamp.mjs'
 import {pavement} from './paving.mjs'
 import {weatherAsphalt,paintMap,deviceTier} from './weathering.mjs'
 import {trees,addSky} from './environment.mjs'
@@ -14,6 +19,7 @@ import * as T from '../../viewer/node_modules/three/build/three.module.js'
 import data from './modern.json'
 import {createViewController} from './controller.mjs'
 import {period} from './period.mjs'
+import {badge} from './photo-badge.mjs'
 const el=id=>document.getElementById(id),canvas=document.querySelector('canvas')
 const renderer=new T.WebGLRenderer({canvas,antialias:true})
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
@@ -68,6 +74,7 @@ function build(era){
   // DBH in inches, estimated crown radius converted from feet to metres.
   trees(T,g,data.trees.map(([x,z,d])=>[x,z,.3048*Math.min(17.5,Math.max(7.4,5+.53*(d||14)))]),{sun:[-44,58,36],lite:innerWidth<700})
   for(const p of data.walks)ground(p,0,0xfff6ec,concrete)
+  curbFaces(box,curbData)
   const paint=paintMap(T,{tier})
   for(const p of data.markings)ground(p,-.097,0xf1e9d5,paint)
   for(const [id,row,h,k,rings] of data.buildings){
@@ -121,23 +128,26 @@ function build(era){
     }
    }
   }
-  for(const [x,z] of data.lights){box(x,3,z,.14,6,.14,0x434745);box(x,6,z,.55,.35,.55,0xfff0cf)}
+  // OC199: illustrative LED cobrahead lamps at the City streetlight points (see streetlamp.mjs).
+  placeLamps(box,data.lights,data.markings,{lite:innerWidth<700})
  }
  // One indexed geometry per surface style instead of one draw per marking.
  for(const {shapes,color,y,map} of surfaces.values()){
   const mesh=new T.Mesh(new T.ShapeGeometry(shapes),new T.MeshLambertMaterial({color,map}))
   mesh.rotation.x=-Math.PI/2;mesh.position.y=y;mesh.receiveShadow=true;g.add(mesh)
  }
- const panes=[],walls=[],curbs=[],other=[]
+ const panes=[],walls=[],curbs=[],slates=[],other=[]
+ const roofKeys=new Set([CHURCH_ROOF.grey,CHURCH_ROOF.red])
  const masonry=new Set([0x8b3a2b,0x8a3b2a,0x74301f,'#9a5a3c','#8e4b34',0x904f3b,0xab7050,0xbf9d75,0x985744])
  for(const item of boxes){
   const key=item[6]
   if(key===0x9fb8c0)panes.push(item)
   else if(era==='then'&&masonry.has(key)&&item[4]>1)walls.push(item)
   else if(era==='then'&&key===0x999083)curbs.push(item)
+  else if(era==='then'&&roofKeys.has(key))slates.push(item)
   else other.push(item)
  }
- for(const group of [other,panes,walls,curbs]){
+ for(const group of [other,panes,walls,curbs,slates]){
  if(!group.length)continue
  const glass=group===panes
  let finish=glass?skyReflect(T,new T.MeshLambertMaterial({transparent:true,opacity:.32,depthWrite:false})):material
@@ -151,6 +161,18 @@ function build(era){
     vMapUv=uv*metres/3.2;
    `)
   }
+ }else if(group===slates){
+  // OC201: 2.0 x 2.2 m slate tile in world metres; phones get the 80 px tile.
+  finish=new T.MeshLambertMaterial({map:slate(T,{size:tier==='phone'?80:160,anisotropy:4})})
+  finish.onBeforeCompile=shader=>{
+   shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`
+    #include <uv_vertex>
+    vec3 sideLength=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+    vec2 metres=abs(normal.y)>.5 ? sideLength.xz : vec2(abs(normal.x)>.5 ? sideLength.z : sideLength.x,sideLength.y);
+    vMapUv=uv*metres/vec2(${TILE_METRES.u.toFixed(4)},${TILE_METRES.v.toFixed(4)});
+   `)
+  }
+  finish.customProgramCacheKey=()=>'oc201-slate'
  }else if(group===curbs){
   const map=granite(T,{width:256,anisotropy:4})
   map.repeat.x=3.32
@@ -165,7 +187,7 @@ function build(era){
  }
 }
 build('now');build('then')
-const ctrl=createViewController({era:'then',startT:.4,segment:{a:{east:-4,north:-16.5},b:{east:6,north:-16.5}}})
+const ctrl=createViewController({era:'then',startT:4/7.75,segment:{a:{east:-4,north:-16.5},b:{east:3.75,north:-16.5}}})
 ctrl.attach(canvas,window)
 let dirty=true,current,comparing=false
 for(const k in worlds){
@@ -198,13 +220,10 @@ function refresh(){
   for(const key in worlds){worlds[key].visible=key===current;el(key).setAttribute('aria-pressed',!comparing&&key===current)}
   renderer.shadowMap.needsUpdate=true
  }
- const south=p.heading>90&&p.heading<270
- const ref=south?'6':'8'
- if(el('photo').dataset.ref!==ref){
-  el('photo').dataset.ref=ref
-  el('photo').href='https://historycambridge.org/Central-Square/Central%20Square%20'+ref+'.html'
-  el('photo').title=south?'Historical photograph facing south':'Circa 1910 postcard facing north'
- }
+ // OC194: the link names the photo's date and direction and how far the view is turned from it.
+ const b=badge(p.heading)
+ if(el('photo').dataset.ref!==b.ref)el('photo').dataset.ref=b.ref,el('photo').href=b.href
+ if(el('angle').textContent!==b.short)el('angle').textContent=b.short,el('photo').setAttribute('aria-label',b.label),el('photo').title=b.label
  el('bearing').textContent=Math.round(p.heading)%360+'° · '+p.east.toFixed(1)+' m'
  el('turn').textContent=ctrl.isCircling()?'Stop':'360°'
  dirty=true
@@ -216,11 +235,11 @@ for(const k in worlds)el(k).onclick=()=>{if(comparing)setSplit(false);ctrl.setEr
 el('reset').onclick=()=>{const era=ctrl.getEra();ctrl.reset();ctrl.setEra(era)}
 el('tower').onclick=()=>{if(comparing)setSplit(false);ctrl.stopCircle();ctrl.setPose({t:0,era:'then',heading:229,pitch:15})}
 el('turn').onclick=()=>ctrl.isCircling()?ctrl.stopCircle():ctrl.startCircle()
-for(const [id,step] of [['left',-.1],['right',.1]])el(id).onclick=()=>{
+for(const [id,step] of [['left',-1],['right',1]])el(id).onclick=()=>{
  const p=ctrl.getPose()
  const side=p.heading>90&&p.heading<270?-1:1
  ctrl.stopCircle()
- ctrl.setPose({t:p.t+step*side})
+ ctrl.setPose({t:p.t+step*side/ctrl.segmentLength})
 }
 el('clean').onclick=()=>el('clean').textContent=document.body.classList.toggle('clean')?'Show':'Hide'
 el('share').onclick=async()=>{const link=new URL(location.href);if(comparing)link.searchParams.set("split",el("slide").value);else link.searchParams.delete("split");const url=ctrl.toShareURL(link.href);history.replaceState(null,'',url);try{await navigator.clipboard.writeText(url);el('share').textContent='Copied'}catch{prompt('Copy link',url)}setTimeout(()=>el('share').textContent='Share',2000)}

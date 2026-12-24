@@ -1,6 +1,6 @@
 # Central Square at street level
 
-The two scenes share a ten-metre path along the south sidewalk. The starting point faces grid north. We chose this junction because the [Cambridge Historical Commission postcard reproduced by History Cambridge](https://historycambridge.org/Central-Square/Central%20Square%208.html) identifies both corners of Prospect Street. The postcard dates to about 1910 and looks from River Street, so its perspective and date differ from the model. Follow the link to inspect the original. We do not distribute the photograph.
+The two scenes share a 7.75-metre path along the south sidewalk, from 4 m west to 3.75 m east of the starting point. The 1916 sidewalk runs about 39 degrees off grid east, so a longer eastward path would step off its curb, and the modern path ends before the streetlight near 4.2 m east. path.test.mjs checks both eras. The starting point faces grid north. We chose this junction because the [Cambridge Historical Commission postcard reproduced by History Cambridge](https://historycambridge.org/Central-Square/Central%20Square%208.html) identifies both corners of Prospect Street. The postcard dates to about 1910 and looks from River Street, so its perspective and date differ from the model. Follow the link to inspect the original. We do not distribute the photograph.
 
 ## What the model shows
 
@@ -30,3 +30,11 @@ The open trolley carries illustrative seat backs and controller fittings. Its si
 At 675 Massachusetts Avenue (584-4, row 14508), the curtain wall follows the modeled footprint. Mullion spacing, projecting sills, window shades and ground-level piers are illustrative. The building at 678 across the avenue is a separate footprint (592-8, row 14433).
 
 The touring car uses [1916 Model T specifications](https://fordmodelt.net/1916.htm) as a dimensional reference. The car, rail grooves, joints and surface wear illustrate the period. Their exact placement and appearance are unverified.
+
+## Slate roof texture
+
+`slate.mjs` adds a small procedural slate map to the 1916 First Baptist Church roof. The [National Register nomination](https://npgallery.nps.gov/GetAsset/ff089391-640e-49a2-9eab-141ed3841885), prepared February 13, 1975, describes grey slate with bands of red slate. The existing roof colours already show those bands. The map adds courses, staggered joints and slight per-slate tone. [Preservation Brief 29](https://www.nps.gov/orgs/1739/upload/preservation-brief-29-slate-roofs.pdf) (1993) gives the laying rule: horizontal courses from the eaves, staggered joints, and exposure equal to slate length minus headlap, halved. We assume 20 by 10 inch slates with a 3 inch headlap, inside the range the brief lists. That gives 8.5 inch courses. The actual slate size on this roof is unknown.
+
+The tile is 160 pixels square, or 80 on phones, and covers 2.03 by 2.16 m of roof. Only the nave and ell roof steps and the three portico roofs use it. The spire, cupola and clock gables stay untextured. [SAH Archipedia](https://archipediavm.upress.virginia.edu/buildings/MA-01-CS16) describes the steeple as copper-clad, and its 1916 covering is unverified. The stepped roof means the courses read on the step risers. On the flat treads they are not aligned to the eaves. Run `node --test slate.test.mjs` from this folder.
+
+The modern curb faces follow 35 lines from the city’s BASEMAP_Curbs layer in [the street extract](../../walk/streets.json.gz) at revision 97dbf90. Lines were clipped within three metres of the modeled walks and simplified to two centimetres. Width (15 cm) and rise (11 cm) illustrate the edge of the flat sidewalk. The model does not establish accessible routes or ramp slopes. Historical chimney caps and pots are illustrative.

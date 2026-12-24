@@ -82,6 +82,11 @@ export function holmes(box) {
   return n;
 }
 
+// OC201: roof surfaces that carry the slate texture in view.mjs. NRHP nomination (1975): grey slate with
+// bands of red slate. Keys differ from SLATE / SLATE_RED by one unit in the last channel so the spire,
+// cupola and clock gables (covering unverified; SAH Archipedia describes a copper-clad steeple) stay untextured.
+export const CHURCH_ROOF = { grey: 0x5a6065, red: 0x7a3a33 };
+
 export function church(box) {
   // First Baptist Church, 5 Magazine St, Cambridge MA, circa 1916 (built 1881).
   // Local metres. Footprint centred on origin. Ground y=0. Front (north) = +Z. East = -X, west = +X.
@@ -132,7 +137,7 @@ export function church(box) {
       b((x0 + x1) / 2, eave + hh * (i + 0.5), cz, x1 - x0, hh, dd, colorFn(i));
     }
   }
-  var slateBands = function (i) { return (i % 4 === 2) ? SLATE_RED : SLATE; };
+  var slateBands = function (i) { return (i % 4 === 2) ? CHURCH_ROOF.red : CHURCH_ROOF.grey; };
   gableNS(NCX, NZ0, NZ1, NW + 0.6, NAVE_EAVE, 10, 12, slateBands);
   gableEW((EZ0 + EZ1) / 2, EX0, EX1, ED + 0.6, ELL_EAVE, 7, 10, slateBands);
 
@@ -202,7 +207,7 @@ export function church(box) {
   var PW = 6, PD = 2.5, PH = 6.5, PZ = NZ1 + PD / 2;
   b(NCX, PH / 2, PZ, PW, PH, PD, BRICK);
   for (var p = 0; p < 5; p++) {
-    b(NCX, PH + 0.5 * (p + 0.5), PZ, PW * (1 - p / 5) + 0.2, 0.5, PD + 0.2, SLATE);
+    b(NCX, PH + 0.5 * (p + 0.5), PZ, PW * (1 - p / 5) + 0.2, 0.5, PD + 0.2, CHURCH_ROOF.grey);
   }
   b(NCX, PH + 2.8, NZ1 + PD - 0.1, 0.4, 0.8, 0.4, FIN);
   b(NCX, 1.2 + 1.6, NZ1 + PD + 0.06, 2.2, 3.2, 0.2, DOOR);          // double door
@@ -229,9 +234,9 @@ export function church(box) {
     lancet('N', NX1 + 3 + e2 * 4.5, EZ1, 2.5, 1.2, 4.2);
   }
   b(NX1 + 9, 2.5, EZ1 + 1, 4, 5, 2, BRICK);        // ell north portico
-  b(NX1 + 9, 5.4, EZ1 + 1, 4.4, 0.8, 2.4, SLATE);
+  b(NX1 + 9, 5.4, EZ1 + 1, 4.4, 0.8, 2.4, CHURCH_ROOF.grey);
   b(ECX, 2.5, EZ0 - 1 + 0.0, 4, 5, 2, BRICK);      // ell south portico (projects to z=-25? see bounds)
-  b(ECX, 5.4, EZ0 - 1, 4.4, 0.8, 2.4, SLATE);
+  b(ECX, 5.4, EZ0 - 1, 4.4, 0.8, 2.4, CHURCH_ROOF.grey);
   // Ell cupola near west end (NRHP: small narrow spired cupola)
   b(EX1 - 4, ELL_EAVE + 7.6, (EZ0 + EZ1) / 2, 1.6, 2.2, 1.6, SLATE);
   b(EX1 - 4, ELL_EAVE + 9.4, (EZ0 + EZ1) / 2, 1.0, 1.4, 1.0, SLATE);

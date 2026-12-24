@@ -98,6 +98,8 @@ export function createViewController(options = {}) {
     return { x: x / pointers.size, y: y / pointers.size };
   }
   function onPointerDown(e) {
+    // Only the main mouse button drags; right and middle clicks keep their browser meaning.
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     userInput();
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     lastMid = midpoint();
@@ -119,9 +121,29 @@ export function createViewController(options = {}) {
       walk(-ddy * o.touchWalkMPerPx, ddx * o.touchWalkMPerPx, 'touch-walk');
     }
   }
-  function onPointerUp(e) {
-    pointers.delete(e.pointerId);
+  // Ends one pointer on pointerup, pointercancel or lostpointercapture. A pointer whose capture
+  // was taken away (system gesture, element removed, capture released) may never send pointerup,
+  // so it must not stay in the map: a stale entry turns later one-finger drags into walks.
+  function onPointerEnd(e) {
+    if (!pointers.delete(e.pointerId)) return;
+    if (e.type !== 'lostpointercapture' && el && el.hasPointerCapture && el.releasePointerCapture) {
+      try { if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId); } catch (_) {}
+    }
+    // Rebase on the fingers still down, so going from two fingers to one does not jump the view.
     lastMid = pointers.size ? midpoint() : null;
+  }
+  function clearPointers() {
+    if (el && el.hasPointerCapture && el.releasePointerCapture) {
+      for (const id of pointers.keys()) {
+        try { if (el.hasPointerCapture(id)) el.releasePointerCapture(id); } catch (_) {}
+      }
+    }
+    pointers.clear();
+    lastMid = null;
+  }
+  function onVisibility() {
+    const d = el && el.ownerDocument;
+    if (d && d.visibilityState === 'hidden') clearPointers();
   }
   function isTyping(e) {
     const t = e.target;
@@ -144,7 +166,7 @@ export function createViewController(options = {}) {
     }
   }
   function onKeyUp(e) { held.delete(e.code); }
-  function onBlur() { held.clear(); pointers.clear(); lastMid = null; }
+  function onBlur() { held.clear(); clearPointers(); }
 
   const api = {
     getPose() {
@@ -228,8 +250,12 @@ export function createViewController(options = {}) {
       if (el.style) el.style.touchAction = 'none';
       el.addEventListener('pointerdown', onPointerDown);
       el.addEventListener('pointermove', onPointerMove);
-      el.addEventListener('pointerup', onPointerUp);
-      el.addEventListener('pointercancel', onPointerUp);
+      el.addEventListener('pointerup', onPointerEnd);
+      el.addEventListener('pointercancel', onPointerEnd);
+      el.addEventListener('lostpointercapture', onPointerEnd);
+      if (el.ownerDocument && el.ownerDocument.addEventListener) {
+        el.ownerDocument.addEventListener('visibilitychange', onVisibility);
+      }
       keyEl.addEventListener('keydown', onKeyDown);
       keyEl.addEventListener('keyup', onKeyUp);
       keyEl.addEventListener('blur', onBlur);
@@ -238,8 +264,13 @@ export function createViewController(options = {}) {
       if (el) {
         el.removeEventListener('pointerdown', onPointerDown);
         el.removeEventListener('pointermove', onPointerMove);
-        el.removeEventListener('pointerup', onPointerUp);
-        el.removeEventListener('pointercancel', onPointerUp);
+        el.removeEventListener('pointerup', onPointerEnd);
+        el.removeEventListener('pointercancel', onPointerEnd);
+        el.removeEventListener('lostpointercapture', onPointerEnd);
+        if (el.ownerDocument && el.ownerDocument.removeEventListener) {
+          el.ownerDocument.removeEventListener('visibilitychange', onVisibility);
+        }
+        clearPointers();
       }
       if (keyEl) {
         keyEl.removeEventListener('keydown', onKeyDown);

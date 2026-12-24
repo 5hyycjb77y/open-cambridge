@@ -135,6 +135,28 @@ export function side(box, width, height, seed) {
   return n;
 }
 
+// OC215 bounded chimney top: shaft, one corbel course, stone or concrete cap, and per pot a mortar
+// flaunching pad, a terra-cotta pot and a rim band. Every box stays within the shaft plan plus
+// CHIMNEY_OVERHANG on each side and below h + CHIMNEY_TOP_ABOVE_SHAFT. Pots sit 0.4 m apart along the
+// chimney depth when there are two. Sources (see README): USDA Farmers' Bulletin 1230 (1921) caps brick
+// chimneys with stone, concrete or cast iron; SPAB Technical Advice Note on flues and chimneys describes
+// flaunching around pot bases. The corbel course, rim band and all dimensions are interpretive.
+export const CHIMNEY_OVERHANG = 0.06, CHIMNEY_TOP_ABOVE_SHAFT = 0.55;
+export function chimneyBoxes(pots) { return 3 + 3 * Math.max(1, Math.min(2, pots | 0)); }
+export function chimneyTop(b, cx, cz, w, d, h, pots, brickColor, capColor) {
+  pots = Math.max(1, Math.min(2, pots | 0));
+  var POT = 0x8a5a40, MORTAR = 0x9c958a;
+  b(cx, h / 2, cz, w, h, d, brickColor);                                       // shaft
+  b(cx, h - 0.2, cz, w + 0.08, 0.075, d + 0.08, brickColor);                   // corbel course, one brick high
+  b(cx, h + 0.05, cz, w + 2 * CHIMNEY_OVERHANG, 0.1, d + 2 * CHIMNEY_OVERHANG, capColor); // cap
+  for (var p = 0; p < pots; p++) {
+    var pz = cz + (pots === 1 ? 0 : (p ? 0.2 : -0.2));
+    b(cx, h + 0.13, pz, 0.32, 0.06, 0.32, MORTAR);                             // flaunching pad
+    b(cx, h + 0.1 + 0.2, pz, 0.22, 0.4, 0.22, POT);                            // pot, 0.4 m
+    b(cx, h + 0.1 + 0.425, pz, 0.26, 0.05, 0.26, POT);                         // rim band
+  }
+}
+
 // roofs(box, width, depth, seed): flat roof kit for a c. 1916 commercial block.
 // Local frame: roof deck centre at the origin, Y up, metres; the parapet runs along the
 // footprint edges x = +/-width/2, z = +/-depth/2. width and depth are clamped to 15..30 m.
@@ -216,17 +238,16 @@ export function roofs(box, width, depth, seed) {
   var bh = place(1.3, 1.5, null, null);
   if (bh) { var bht = 2.4 + rnd() * 0.3; b(bh[0], bht / 2, bh[1], 2.4, bht, 2.8, brick); b(bh[0], bht + 0.05, bh[1], 2.6, 0.1, 3.0, iron); }
 
-  // chimneys along the side (party) walls
+  // chimneys along the side (party) walls; the reservation includes the cap overhang (CHIMNEY_OVERHANG)
   var nc = 1 + Math.floor(rnd() * 2);
   for (var k = 0; k < nc; k++) {
     var cwid = 0.6 + rnd() * 0.3, cdep = 0.9 + rnd() * 0.5, chh = 1.3 + rnd() * 1.0;
     var cs = rnd() < 0.5 ? -1 : 1;
-    var cp = place(cwid / 2, cdep / 2, cs * (x1 - cwid / 2), (rnd() - 0.5) * (z1 - z0) * 0.7);
+    var cp = place(cwid / 2 + CHIMNEY_OVERHANG, cdep / 2 + CHIMNEY_OVERHANG, cs * (x1 - cwid / 2 - CHIMNEY_OVERHANG), (rnd() - 0.5) * (z1 - z0) * 0.7);
     if (!cp) continue;
-    b(cp[0], chh / 2, cp[1], cwid, chh, cdep, brick);
-    b(cp[0], chh + 0.05, cp[1], cwid + 0.12, 0.1, cdep + 0.12, coping);    // stone cap
     var pots = 1 + Math.floor(rnd() * 2);
-    for (var p = 0; p < pots; p++) b(cp[0], chh + 0.3, cp[1] + (pots === 1 ? 0 : (p ? 0.2 : -0.2)), 0.22, 0.4, 0.22, 0x8a5a40);
+    if (n + chimneyBoxes(pots) > 100) continue;                             // never emit a partial chimney
+    chimneyTop(b, cp[0], cp[1], cwid, cdep, chh, pots, brick, coping);
   }
 
   // cast-iron soil and ventilation stacks with caps; count grows with roof area
