@@ -1,0 +1,880 @@
+import * as T from "three";
+import earcut from "earcut";
+import { createNavigator } from "./navigation.mjs";
+import { drawGround } from "./ground.js";
+import { materials, sky, clamp } from "./finishes.js";
+import { houses, ensureTiles, hasModel } from "./houses.js";
+import { greenery } from "./green.js";
+import { addPilot } from "./pilot.js";
+import { streetViewURL, gridHeading } from "./streetlinks.mjs";
+const $ = (id) => document.getElementById(id),
+  canvas = $("scene"),
+  mini = $("mini"),
+  ctx = mini.getContext("2d");
+const pi = Math.PI,
+  rad = pi / 180,
+  ang = (x, y) => Math.atan2(x, y);
+const clean = (t) =>
+  String(t || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("|", ", ");
+const fmt = (x) => Number(x).toLocaleString("en-US", { maximumFractionDigits: 1 });
+const norm = (s) =>
+  s
+    .toLowerCase()
+    .replace(/street\b/g, "st")
+    .replace(/avenue\b/g, "ave")
+    .replace(/road\b/g, "rd")
+    .replace(/massachusetts\b/g, "mass")
+    .replace(/[^a-z0-9]/g, "");
+const near = (b, x, y, r) => x + r >= b[0] && x - r <= b[2] && y + r >= b[1] && y - r <= b[3];
+function bounds(polys) {
+  const b = [Infinity, Infinity, -Infinity, -Infinity];
+  for (let poly of polys) {
+    const r = poly[0];
+    for (let i = 0; i < r.length; i += 2) {
+      b[0] = Math.min(b[0], r[i] / 10);
+      b[1] = Math.min(b[1], r[i + 1] / 10);
+      b[2] = Math.max(b[2], r[i] / 10);
+      b[3] = Math.max(b[3], r[i + 1] / 10);
+    }
+  }
+  return b;
+}
+async function jsonGz(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw Error("Missing map data. Check your connection and reload.");
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  if (bytes[0] !== 31) return JSON.parse(new TextDecoder().decode(bytes));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+}
+const city = new T.Scene(),
+  cam = new T.PerspectiveCamera(61, 1, 0.35, 1450),
+  clock = new T.Clock(false),
+  ray = new T.Raycaster();
+let renderer,
+  sun,
+  skybox,
+  mats,
+  nav,
+  streets,
+  water,
+  P,
+  B,
+  byId,
+  byRow,
+  pos,
+  ground,
+  solids,
+  trees,
+  ids = new Set(),
+  selected = -1,
+  chosen = null,
+  focusB = null;
+let state = {
+  yaw: 0,
+  tilt: 11 * rad,
+  roof: false,
+  range: 225,
+  angle: 38 * rad,
+  plain: false,
+  auto: false,
+};
+let anchor = [Infinity, Infinity],
+  stamp = 0,
+  building = false,
+  dirty = true,
+  lastDraw = 0,
+  held = new Set(),
+  mapRoads = [],
+  mapShapes = [],
+  mapLots = [],
+  statusTimer,
+  lastStreet = "",
+  lastUI = 0,
+  shownMap;
+const at = () => nav.sample(pos);
+function setup() {
+  renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.45 : 1.55));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  city.background = new T.Color("#cfe6ee");
+  city.fog = new T.FogExp2("#e7e8dc", 0.0039);
+  skybox = sky(city);
+  skybox.scale.setScalar(1.32);
+  sun = new T.DirectionalLight(0xfff1dc, 2.52);
+  city.add(sun, sun.target);
+  city.add(new T.HemisphereLight(0xf6fbff, 0xeadac8, 1.63));
+  sun.castShadow = true;
+  sun.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, {
+    left: -165,
+    right: 165,
+    bottom: -155,
+    top: 155,
+    near: 1,
+    far: 650,
+  });
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.normalBias = 0.08;
+  sun.shadow.bias = -0.0002;
+  mats = materials();
+  for (const v of Object.values(mats)) v.mat.userData.shared = true;
+  function size() {
+    renderer.setSize(innerWidth, innerHeight, false);
+    cam.aspect = innerWidth / innerHeight;
+    cam.fov = innerWidth < 640 ? 73 : 66;
+    cam.updateProjectionMatrix();
+    dirty = true;
+  }
+  size();
+  addEventListener("resize", size);
+}
+function dispose(group) {
+  if (!group) return;
+  city.remove(group);
+  let materials = new Set();
+  group.traverse((o) => {
+    o.geometry?.dispose();
+    if (o.material && !o.material.userData.shared) materials.add(o.material);
+  });
+  for (let m of materials) {
+    m.map?.dispose();
+    m.dispose();
+  }
+}
+function notice(s, lasting = 3800) {
+  clearTimeout(statusTimer);
+  $("notice").textContent = s;
+  $("notice").hidden = false;
+  statusTimer = setTimeout(() => ($("notice").hidden = true), lasting);
+}
+function shadowAt(x, y) {
+  sun.target.position.set(x, 10, -y);
+  sun.position.set(x + 119, 228, -y + 145);
+  renderer.shadowMap.needsUpdate = true;
+}
+let shadowCenter = [Infinity, Infinity];
+function blockCenter(s) {
+  return state.roof && focusB ? focusB : [s.x, s.y];
+}
+async function loadBlock(force = false) {
+  const s = at(),
+    [x, y] = blockCenter(s);
+  if (!force && (building || Math.hypot(x - anchor[0], y - anchor[1]) < 155)) return;
+  const seq = ++stamp;
+  building = true;
+  const missing = await ensureTiles(x, y);
+  if (seq !== stamp) return;
+  const g = new T.Group(),
+    h = new T.Group(),
+    t = new T.Group();
+  const group = B.filter((b) => near(b.box, x, y, 760));
+  drawGround(g, streets, water, x, y, mats);
+  const pilot = state.plain ? new Set() : addPilot(h, x, y, 485);
+  houses(h, group, pilot, mats, state.plain, streets, x, y);
+  if (!state.plain) {
+    const flora = greenery(T, t, 0);
+    const maxTrees = innerWidth < 650 ? 50 : 85;
+    const points = streets.trees.filter(
+      (p) => Math.abs(p[0] - 10 * x) < 3300 && Math.abs(p[1] - 10 * y) < 3300,
+    );
+    const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
+    points.sort((a, b) => distance(a) - distance(b));
+    for (const p of points.slice(0, maxTrees)) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
+    flora.finish();
+  }
+  dispose(ground);
+  dispose(solids);
+  dispose(trees);
+  ground = g;
+  solids = h;
+  trees = t;
+  trees.visible = !state.roof;
+  ids = pilot;
+  city.add(g, h, t);
+  anchor = [x, y];
+  building = false;
+  shadowAt(x, y);
+  shadowCenter = [x, y];
+  mapRoads = streets.paths.filter((r) => near(r.box, x, y, 555));
+  mapShapes = group.filter((b) => near(b.box, x, y, 555));
+  mapLots = P.filter((p) => near(p.box, x, y, 555));
+  dirty = true;
+  lastUI = 0;
+  if (missing) notice("Some city models could not load. Showing footprint volumes here.");
+  if (!$("detail").hidden && chosen) describe(chosen);
+}
+function updateMap(s) {
+  const size = 344,
+    center = 172,
+    k = 0.49;
+  ctx.clearRect(0, 0, size, size);
+  ctx.fillStyle = "#f9f7ee";
+  ctx.fillRect(0, 0, size, size);
+  ctx.save();
+  ctx.translate(center - k * s.x, center + k * s.y);
+  ctx.scale(k / 10, -k / 10);
+  function path(r, close) {
+    ctx.moveTo(r[0], r[1]);
+    for (let i = 2; i < r.length; i += 2) ctx.lineTo(r[i], r[i + 1]);
+    if (close) ctx.closePath();
+  }
+  ctx.fillStyle = "#dfe5d7";
+  ctx.strokeStyle = "#bccbbd";
+  ctx.lineWidth = 10;
+  for (const p of mapLots) {
+    ctx.beginPath();
+    for (const poly of p[8]) for (const r of poly) path(r, true);
+    ctx.fillStyle = P[selected] === p ? "#ffcf86" : "#dfe5d7";
+    ctx.fill("evenodd");
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  for (const p of mapShapes) for (const poly of p[3]) for (const r of poly) path(r, true);
+  ctx.fillStyle = "#9faeac";
+  ctx.fill("evenodd");
+  ctx.beginPath();
+  for (const p of mapRoads) path(p[1], false);
+  ctx.strokeStyle = "#fffef7";
+  ctx.lineWidth = 152;
+  ctx.stroke();
+  ctx.restore();
+  ctx.save();
+  ctx.translate(center, center);
+  ctx.rotate(state.yaw);
+  ctx.fillStyle = "#e35527";
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(0, -22);
+  ctx.lineTo(15, 15);
+  ctx.lineTo(0, 9);
+  ctx.lineTo(-15, 15);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = "#164746";
+  ctx.font = "700 23px system-ui";
+  ctx.textAlign = "center";
+  ctx.fillText("N", 172, 36);
+  shownMap = s;
+}
+function updateHUD(s) {
+  updateMap(s);
+  if (s.name !== lastStreet) {
+    lastStreet = s.name;
+    $("search").placeholder = s.name ? "⌕  " + s.name : "Find a parcel";
+    $("search").title = s.name;
+    $("turns").hidden = true;
+  }
+  $("photos").href = streetViewURL(
+    s.x,
+    s.y,
+    gridHeading(s.x, s.y, Math.sin(state.yaw), Math.cos(state.yaw)),
+    Math.round(state.tilt / rad),
+    84,
+  );
+  $("steps").textContent = state.roof
+    ? "Drag to orbit · Scroll to zoom · Selected parcel in orange"
+    : "Drag to look · ↑ ↓ Move · Select a building for details";
+  $("foot").textContent = state.plain
+    ? "City mesh in gray-blue · Footprint volume in sand"
+    : "City GIS · Illustrated facades and trees";
+}
+let mark,
+  marked = -1;
+function parcelOverlay() {
+  if (marked !== selected) {
+    dispose(mark);
+    mark = new T.Group();
+    city.add(mark);
+    marked = selected;
+    const verts = [],
+      outline = [];
+    for (const polygon of P[selected]?.[8] || []) {
+      const flat = [],
+        holes = [];
+      for (const r of polygon) {
+        if (flat.length) holes.push(flat.length / 2);
+        for (let i = 0; i < r.length; i += 2) {
+          flat.push(r[i], r[i + 1]);
+          const j = (i + 2) % r.length;
+          const a = r[i] / 10,
+            b = r[i + 1] / 10,
+            c = r[j] / 10,
+            d = r[j + 1] / 10;
+          const w = 0.67 / Math.max(0.01, Math.hypot(c - a, d - b)),
+            u = (d - b) * w,
+            v = (a - c) * w;
+          outline.push(
+            a - u,
+            0.83,
+            -b + v,
+            a + u,
+            0.83,
+            -b - v,
+            c + u,
+            0.83,
+            -d - v,
+            c + u,
+            0.83,
+            -d - v,
+            c - u,
+            0.83,
+            -d + v,
+            a - u,
+            0.83,
+            -b + v,
+          );
+        }
+      }
+      for (const j of earcut(flat, holes)) verts.push(flat[j * 2] / 10, 0.75, -flat[j * 2 + 1] / 10);
+    }
+    for (const [points, opacity] of [
+      [verts, 0.25],
+      [outline, 1],
+    ]) {
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.Float32BufferAttribute(points, 3));
+      mark.add(
+        new T.Mesh(
+          g,
+          new T.MeshBasicMaterial({
+            color: 0xff872e,
+            side: T.DoubleSide,
+            transparent: true,
+            opacity,
+            depthWrite: false,
+          }),
+        ),
+      );
+    }
+  }
+  mark.visible = state.roof;
+}
+function draw() {
+  parcelOverlay();
+  const s = at(),
+    dx = Math.sin(state.yaw),
+    dy = Math.cos(state.yaw);
+  if (state.roof) {
+    const pivot = focusB || [s.x, s.y],
+      hor = state.range * Math.cos(state.angle);
+    cam.position.set(
+      pivot[0] - dx * hor,
+      state.range * Math.sin(state.angle) + 15,
+      -pivot[1] + dy * hor,
+    );
+    cam.lookAt(pivot[0], 15, -pivot[1]);
+    city.fog.density = 0.00194;
+  } else {
+    cam.position.set(s.x, 5.75, -s.y);
+    cam.lookAt(s.x + dx, 5.75 + Math.tan(state.tilt), -s.y - dy);
+    city.fog.density = 0.0037;
+  }
+  skybox.position.copy(cam.position);
+  const [cx, cy] = blockCenter(s);
+  if (Math.hypot(cx - shadowCenter[0], cy - shadowCenter[1]) > 86) {
+    shadowAt(cx, cy);
+    shadowCenter = [cx, cy];
+  }
+  renderer.render(city, cam);
+  if (!state.auto || !lastUI || performance.now() - lastUI > 140) {
+    updateHUD(s);
+    lastUI = performance.now();
+  }
+  dirty = false;
+}
+function setWalk(run) {
+  state.auto = run;
+  $("walk").classList.toggle("on", run);
+  $("walk").textContent = run ? "Ⅱ  Pause" : "▶  Walk";
+  dirty = true;
+}
+function turnToPath() {
+  let s = at();
+  state.yaw = ang(s.dx, s.dy);
+  state.tilt = 5 * rad;
+  focusB = null;
+  dirty = true;
+}
+function step(feet) {
+  const prev = at();
+  pos = nav.advance(pos, feet);
+  const next = at();
+  focusB = null;
+  if (Math.hypot(next.x - prev.x, next.y - prev.y) < 0.0001) {
+    setWalk(false);
+    if (!held.size) notice("End of this route. Reverse direction or select a nearby street.");
+    return;
+  }
+  if (next.name !== prev.name || next.dx !== prev.dx || next.dy !== prev.dy) {
+    let change = ang(next.dx, next.dy) - ang(prev.dx, prev.dy);
+    state.yaw += Math.atan2(Math.sin(change), Math.cos(change));
+  }
+  $("detail").hidden = true;
+  if (Math.hypot(next.x - anchor[0], next.y - anchor[1]) > 155) loadBlock().catch(error);
+  dirty = true;
+}
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.093);
+  if (held.has("ArrowLeft") || held.has("a")) {
+    state.yaw -= 1.25 * dt;
+    dirty = true;
+  }
+  if (held.has("ArrowRight") || held.has("d")) {
+    state.yaw += 1.25 * dt;
+    dirty = true;
+  }
+  const drive =
+    held.has("ArrowUp") || held.has("w") ? 1 : held.has("ArrowDown") || held.has("s") ? -1 : 0;
+  if (drive || state.auto) step(dt * (drive ? 19 * drive : 10));
+  if (dirty) draw();
+  requestAnimationFrame(frame);
+}
+function updateLink() {
+  if (P[selected])
+    history.replaceState(
+      null,
+      "",
+      "#" + P[selected][2] + (state.roof ? "~roof" : "") + (state.plain ? "~geometry" : ""),
+    );
+}
+function changeView(roof) {
+  if (state.roof === roof) return;
+  state.roof = roof;
+  setWalk(false);
+  $("street").classList.toggle("on", !roof);
+  $("roof").classList.toggle("on", roof);
+  trees.visible = !roof;
+  const [x, y] = blockCenter(at());
+  if (Math.hypot(x - anchor[0], y - anchor[1]) > 155) loadBlock(true).catch(error);
+  updateLink();
+  if (!roof && focusB) {
+    const s = at();
+    state.yaw = ang(focusB[0] - s.x, focusB[1] - s.y);
+  }
+  dirty = true;
+}
+function targetPos(x, y, name) {
+  const defaultPos = nav.nearest(x, y);
+  if (!name) return defaultPos;
+  const n = norm(name.replace(/^[0-9.]+[a-zA-Z]?(?:-[0-9]+[a-zA-Z]?)?\s+/, ""));
+  if (!n || n === norm(streets.paths[defaultPos.i][0])) return defaultPos;
+  let winner = null;
+  for (let i = 0; i < streets.paths.length; i++) {
+    const r = streets.paths[i];
+    if (norm(r[0]) !== n) continue;
+    const a = r[1];
+    let d = 0;
+    for (let j = 2; j < a.length; j += 2) {
+      let u = a[j - 2] / 10,
+        v = a[j - 1] / 10,
+        dx = a[j] / 10 - u,
+        dy = a[j + 1] / 10 - v,
+        ll = dx * dx + dy * dy;
+      if (!ll) continue;
+      const f = clamp(((x - u) * dx + (y - v) * dy) / ll, 0, 1),
+        dist = Math.hypot(x - u - f * dx, y - v - f * dy);
+      if (!winner || dist < winner.dist) winner = { i, d: d + f * Math.sqrt(ll), dir: 1, dist };
+      d += Math.sqrt(ll);
+    }
+  }
+  return winner && winner.dist < Math.max(250, defaultPos.dist * 2) ? winner : defaultPos;
+}
+function showMode() {
+  $("roof").classList.toggle("on", state.roof);
+  $("street").classList.toggle("on", !state.roof);
+  $("raw").classList.toggle("on", state.plain);
+  $("art").classList.toggle("on", !state.plain);
+}
+async function jump(i, initial = false) {
+  setWalk(false);
+  $("detail").hidden = $("turns").hidden = true;
+  $("search").value = "";
+  $("results").replaceChildren();
+  const p = P[i];
+  selected = i;
+  chosen = null;
+  let x = p[3],
+    y = p[4];
+  let target = p.main;
+  if (target) {
+    x = (target.box[0] + target.box[2]) / 2;
+    y = (target.box[1] + target.box[3]) / 2;
+  }
+  focusB = [x, y];
+  pos = targetPos(x, y, p[0]);
+  if (i === home) {
+    pos = nav.advance(nav.nearest(5855, -2447, { dx: 1, dy: 1 }), -30);
+    x = 5899;
+    y = -2469;
+  } else {
+    let q = at();
+    if (q.dx * (y - q.y) - q.dy * (x - q.x) > 0) pos.dir *= -1;
+    const pos2 = nav.advance(pos, -Math.min(48, Math.max(18, pos.dist * 0.61)));
+    if (nav.sample(pos2).name === q.name) pos = pos2;
+  }
+  const s = at();
+  state.yaw = ang(x - s.x, y - s.y);
+  if (i === home) state.yaw -= innerWidth < 640 ? 0.35 : 0.48;
+  const dist = Math.hypot(x - s.x, y - s.y);
+  state.tilt = clamp(Math.atan2((target?.[1] || 30) * 0.42 - 5, dist), 0.04, 0.42);
+  state.range = clamp(Math.max(p.box[2] - p.box[0], p.box[3] - p.box[1]) * 1.33, 155, 425);
+  if (dist > 470) {
+    state.roof = true;
+    focusB = [p[3], p[4]];
+    notice("Large site. The closest mapped street may be outside this view.");
+  }
+  $("atlas").href = "Cambridge.html#" + p[2];
+  showMode();
+  if (!initial) updateLink();
+  await loadBlock(true);
+  if (selected !== i || !trees) return;
+  trees.visible = !state.roof;
+  if (!initial && dist <= 470)
+    notice((p[0] || p[1]) + " · " + (state.roof ? "Roof view" : "From " + s.name), 2300);
+  dirty = true;
+}
+function describe(b) {
+  chosen = b;
+  setWalk(false);
+  const p = P[b[5][0]?.[0]],
+    site = p?.[0] || "Structure " + b[0],
+    model = b[6],
+    material = b[7];
+  const pilot = ids.has(b[0]),
+    matched = !!model && hasModel(b[4]);
+  const line = (a, v) => "<dt>" + a + "</dt><dd>" + clean(v) + "</dd>";
+  const info = pilot
+    ? "Pilot illustration"
+    : matched
+      ? "City 3D model"
+      : b[1]
+        ? "Footprint volume"
+        : "Height unknown";
+  const notes = pilot
+    ? "Custom facade study from Walk Cambridge. Check Geometry for the city record."
+    : matched
+      ? "The model and footprint can differ in date and shape."
+      : "A registered city mesh is unavailable here.";
+  let html =
+    '<div class="caption">' +
+    info +
+    "</div><h2>" +
+    clean(site) +
+    "</h2><dl>" +
+    line("Building ID", b[0] || "Unknown");
+  if (p)
+    html +=
+      line("Map–lot", p[1]) +
+      line("Land area", p[5] ? fmt(p[5]) + " ft²" : "Unknown") +
+      line("Base districts", p[6] || "None");
+  if (b[1]) html += line("Footprint peak", fmt(b[1]) + " ft");
+  if (matched)
+    html +=
+      line("City model date", model[0] || "Unknown") +
+      line("Matched by", model[2].toLowerCase().includes("id") ? "ID and shape" : "Shape only") +
+      line("Model peak", fmt(model[4]) + " ft") +
+      line("Shape overlap", fmt(model[1]) + "%");
+  if (material?.[0]) html += line("Wall type hint", material[0]);
+  if (material?.[3]) html += line("Year built", String(material[3]));
+  const flags = [];
+  if (p && b[5][0][1] < 90)
+    flags.push("Showing the largest parcel overlap (" + fmt(b[5][0][1]) + "%).");
+  if (matched && b[1] && Math.abs(b[1] - model[4]) >= 5)
+    flags.push("The two peak estimates differ by " + fmt(Math.abs(b[1] - model[4])) + " ft.");
+  if (matched && material?.[3] && Number(material[3]) > Number(model[0]?.slice(0, 4)))
+    flags.push("The building record is newer than this 3D model.");
+  html +=
+    "</dl>" +
+    (flags.length ? '<p class="caution">' + flags.join(" ") + "</p>" : "") +
+    "<p><small>" +
+    notes +
+    ' Heights are approximate.</small></p><div id="refs">';
+  if (p) {
+    html += '<a href="Cambridge.html#' + p[2] + '">Parcel details →</a>';
+    $("atlas").href = "Cambridge.html#" + p[2];
+    selected = b[5][0][0];
+    updateLink();
+  } else {
+    selected = -1;
+    $("atlas").href = "Cambridge.html";
+  }
+  html +=
+    '<a href="https://www.cambridgema.gov/gis/3d/3ddata" target="_blank" rel="noopener">City GIS ↗</a></div>';
+  $("parcel").innerHTML = html;
+  $("detail").hidden = false;
+  focusB = [(b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2];
+  dirty = true;
+}
+function pick(x, y) {
+  ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
+  for (let hit of ray.intersectObject(solids, true)) {
+    const d = hit.object.userData,
+      b = d.bldgID ? byId.get(d.bldgID) : byRow.get(d.rows?.[hit.faceIndex]);
+    if (b) {
+      describe(b);
+      return;
+    }
+  }
+  $("detail").hidden = true;
+}
+function controls() {
+  const q = $("search"),
+    list = $("results");
+  const keys = P.map((p) => [norm(p[0]), norm(p[1]), norm(p[2])]);
+  function results() {
+    const query = norm(q.value);
+    list.replaceChildren();
+    let hits = [];
+    if (!query) {
+      const presets = [
+        "112 Berkshire St",
+        "66 Oxford St",
+        "Linnaean St",
+        "Cambridge St",
+        "1 Harvard Sq",
+        "350 Main St",
+        "727 Memorial Dr",
+      ];
+      hits = presets
+        .map((s) => P.findIndex((p) => p[0] === s || p[0].endsWith(" " + s)))
+        .filter((i) => i !== -1);
+    } else {
+      const rank = (a) =>
+        a.includes(query) ? 0 : a.some((x) => x.startsWith(query)) ? 1 : a[0].includes(query) ? 2 : 3;
+      hits = keys
+        .map((a, i) => [rank(a), i])
+        .filter((a) => a[0] < 3)
+        .sort((a, b) => a[0] - b[0] || P[a[1]][0].localeCompare(P[b[1]][0], "en", { numeric: true }))
+        .slice(0, 30)
+        .map((a) => a[1]);
+    }
+    if (!hits.length) list.innerHTML = "<span>Try another street or map–lot.</span>";
+    else
+      list.innerHTML =
+        (!query ? "<span>Explore a street</span>" : "") +
+        hits
+          .map(
+            (i) =>
+              '<button data-id="' +
+              i +
+              '">' +
+              clean(P[i][0] || P[i][2]) +
+              "<small>" +
+              clean(P[i][1]) +
+              "</small></button>",
+          )
+          .join("");
+  }
+  q.onfocus = () => {
+    setWalk(false);
+    results();
+  };
+  q.oninput = results;
+  q.onkeydown = (e) => {
+    if (e.key === "Enter") list.querySelector("button")?.click();
+    if (e.key === "Escape") {
+      list.replaceChildren();
+      q.blur();
+    }
+  };
+  list.onclick = (e) => {
+    const btn = e.target.closest("button");
+    if (btn) {
+      q.blur();
+      jump(+btn.dataset.id).catch(error);
+    }
+  };
+  document.addEventListener("pointerdown", (e) => {
+    if (!e.target.closest("#searchbox")) list.replaceChildren();
+    if (!e.target.closest("#junction")) $("turns").hidden = true;
+  });
+  let pointer;
+  canvas.onpointerdown = (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    pointer = [e.clientX, e.clientY, state.yaw, state.roof ? state.angle : state.tilt];
+  };
+  canvas.onpointermove = (e) => {
+    if (!pointer) return;
+    const dx = e.clientX - pointer[0],
+      dy = e.clientY - pointer[1];
+    state.yaw = pointer[2] - dx * 0.005;
+    if (state.roof) state.angle = clamp(pointer[3] + dy * 0.004, 16 * rad, 84 * rad);
+    else state.tilt = clamp(pointer[3] + dy * 0.004, -1.05, 1.32);
+    dirty = true;
+  };
+  canvas.onpointerup = (e) => {
+    if (pointer && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5)
+      pick(e.clientX, e.clientY);
+    pointer = null;
+  };
+  canvas.onpointercancel = () => (pointer = null);
+  canvas.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      setWalk(false);
+      if (state.roof) state.range = clamp(state.range * Math.exp(e.deltaY * 0.002), 80, 480);
+      else step(clamp(-e.deltaY * 0.065, -24, 24));
+      dirty = true;
+    },
+    { passive: false },
+  );
+  const key = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
+  addEventListener("keydown", (e) => {
+    if (e.target === q || e.metaKey || e.ctrlKey || e.altKey || $("guide").open) return;
+    if (e.key === "Escape") {
+      $("turns").hidden = $("detail").hidden = true;
+      setWalk(false);
+    }
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "a", "s", "w", "d"].includes(key(e))) {
+      e.preventDefault();
+      setWalk(false);
+      held.add(key(e));
+    }
+    if (e.key === " " && e.target === canvas) {
+      e.preventDefault();
+      if (!e.repeat) $("walk").click();
+    }
+  });
+  addEventListener("keyup", (e) => held.delete(key(e)));
+  addEventListener("blur", () => {
+    held.clear();
+    setWalk(false);
+    pointer = null;
+  });
+  $("close").onclick = () => ($("detail").hidden = true);
+  $("help").onclick = () => {
+    setWalk(false);
+    $("guide").showModal();
+  };
+  $("walk").onclick = () => {
+    if (state.roof) changeView(false);
+    if (!state.auto && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
+    setWalk(!state.auto);
+  };
+  $("prev").onclick = () => {
+    setWalk(false);
+    step(-28);
+  };
+  $("next").onclick = () => {
+    setWalk(false);
+    step(28);
+  };
+  $("reverse").onclick = () => {
+    pos.dir *= -1;
+    turnToPath();
+  };
+  $("center").onclick = () => turnToPath();
+  $("street").onclick = () => changeView(false);
+  $("roof").onclick = () => changeView(true);
+  async function style(value) {
+    if (value === state.plain) return;
+    state.plain = value;
+    updateLink();
+    showMode();
+    setWalk(false);
+    await loadBlock(true);
+    trees.visible = !state.roof;
+  }
+  $("art").onclick = () => style(false).catch(error);
+  $("raw").onclick = () => style(true).catch(error);
+  $("nextTurn").onclick = () => {
+    setWalk(false);
+    const el = $("turns");
+    if (!el.hidden) {
+      el.hidden = true;
+      return;
+    }
+    const options = nav.turns(pos);
+    if (!options.length) {
+      notice("No turn within 600 ft. Try reversing direction.");
+      return;
+    }
+    el.innerHTML =
+      '<span class="caption" style="padding:4px 8px">Junction · ' +
+      Math.round(options[0].distance) +
+      " ft</span>";
+    options.forEach((item) => {
+      const b = document.createElement("button");
+      b.textContent = (item.angle < -22 ? "↰ " : item.angle > 22 ? "↱ " : "↑ ") + item.name;
+      b.onclick = () => {
+        el.hidden = true;
+        pos = nav.advance(item.pos, 12);
+        turnToPath();
+        $("detail").hidden = true;
+        loadBlock(true).catch(error);
+      };
+      el.append(b);
+    });
+    el.hidden = false;
+  };
+  mini.onclick = (e) => {
+    if (!shownMap) return;
+    const b = mini.getBoundingClientRect(),
+      x = shownMap.x + (((e.clientX - b.left) / b.width - 0.5) * 344) / 0.49,
+      y = shownMap.y - (((e.clientY - b.top) / b.height - 0.5) * 344) / 0.49;
+    pos = nav.nearest(x, y, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });
+    setWalk(false);
+    turnToPath();
+    $("detail").hidden = true;
+    loadBlock(true).catch(error);
+  };
+}
+function error(e) {
+  console.error(e);
+  $("cover").hidden = false;
+  $("loading").textContent = "The 3D view could not load. " + e.message;
+}
+let home;
+async function start() {
+  setup();
+  const [network, data] = await Promise.all([jsonGz("walk/streets.json.gz"), jsonGz("walk/sites.dat")]);
+  streets = network;
+  ({ P, B, water } = data);
+  byId = new Map(B.map((b) => [b[0], b]));
+  byRow = new Map(B.map((b) => [b[4], b]));
+  for (const p of P) p.box = bounds(p[8]);
+  for (const b of B) {
+    b.box = bounds(b[3]);
+    const p = P[b[5][0]?.[0]];
+    const score = (b[2] === "BLDG" ? 1e7 : 0) + (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]);
+    if (p && (!p.main || score > p.score)) {
+      p.main = b;
+      p.score = score;
+    }
+  }
+  for (const b of B) {
+    const p = P[b[5][0]?.[0]];
+    b.residential = p?.[7] === "Residential" && p.main === b && b[5][0][1] >= 85;
+    b.address = p?.[0];
+  }
+  for (const r of streets.paths) r.box = bounds([[r[1]]]);
+  nav = createNavigator(streets.paths);
+  home = P.findIndex((p) => p[2] === "F_766939_2960510");
+  $("loading").textContent = "Matching roof geometry to building footprints…";
+  async function locate() {
+    const [loc, ...modes] = location.hash.slice(1).split("~");
+    state.plain = modes.includes("geometry");
+    state.roof = modes.includes("roof");
+    const index = P.findIndex((p) => p[2] === loc);
+    await jump(index >= 0 ? index : home, true);
+  }
+  await locate();
+  controls();
+  addEventListener("hashchange", () => locate().catch(error));
+  renderer.compile(city, cam);
+  clock.start();
+  frame();
+  $("cover").hidden = true;
+}
+start().catch(error);

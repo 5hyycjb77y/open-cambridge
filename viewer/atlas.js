@@ -532,6 +532,10 @@ const row = (label, value) =>
 function details() {
   const p = P[current],
     b = B[foot];
+  const walk = location.protocol === "file:" ? "https://burhanazeem.github.io/open-cambridge/walk.html" : "walk.html";
+  const loc = p?.[16] || "F_766939_2960510";
+  $("street-start").href = walk + "#" + loc;
+  $("roof-start").href = walk + "#" + loc + "~roof";
   let html = "";
   if (p) {
     const notes = p[9]

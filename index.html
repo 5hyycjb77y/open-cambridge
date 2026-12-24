@@ -31,7 +31,7 @@ h1{font-size:clamp(51px,5.1vw,74px);line-height:1.015;letter-spacing:-.052em;mar
 .lead{font-size:clamp(17px,1.35vw,19px);line-height:1.48;max-width:44ch;color:var(--muted)}
 .actions{margin:26px 0 20px;flex-wrap:wrap;gap:11px}
 .action{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:650 15px/1.25 system-ui,sans-serif;text-decoration:none;padding:15px 20px;border:1px solid var(--teal);background:var(--teal);border-radius:8px;color:white;cursor:pointer;min-height:50px}
-.action:hover{background:#084947;color:white}
+.actions .action{padding-inline:13px;gap:6px}.walklink{background:#ffda79;color:#173936;border-color:#f2ce73}.action:hover{background:#084947;color:white}
 .secondary{background:transparent;color:var(--teal);border-color:#96b1ab}
 .secondary:hover{background:var(--tint);color:var(--ink)}
 .explain{font-size:14px;color:var(--muted);max-width:56ch}
@@ -87,6 +87,7 @@ nav .wide{display:none}
 footer{align-items:start;flex-direction:column;gap:12px}
 .eyebrow{font-size:10px;letter-spacing:.12em}
 }
+@media(max-width:1190px){.actions{display:grid;grid-template-columns:1fr 1fr}#copy{grid-column:span 2}}
 @media(max-width:374px){.action{width:100%}.stats div{padding-inline:8px}nav{font-size:12px}.brand{font-size:20px}}
 </style>
 </head>
@@ -104,10 +105,11 @@ footer{align-items:start;flex-direction:column;gap:12px}
 <div>
 <p class="eyebrow">Cambridge, Massachusetts &nbsp; / &nbsp; FY2027</p>
 <h1 id="title">Check a parcel in Cambridge.</h1>
-<p class="lead">Explore the city in 3D or help verify one detail about a lot, building or zoning boundary using public records.</p>
+<p class="lead">Walk down a street in 3D, inspect a parcel or help check one detail about a building or zoning boundary.</p>
 <div class="actions">
 <button class="action" type="button" id="copy" aria-describedby="scope" aria-controls="prompt"><svg width="17" height="18" viewBox="0 0 17 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.25" y="5.25" width="10.5" height="11.5" rx="2"/><path d="M11 3V2.5A1.25 1.25 0 0 0 9.75 1.25H2.5A1.25 1.25 0 0 0 1.25 2.5V11A1.25 1.25 0 0 0 2.5 12.25H3"/></svg>Copy Codex prompt</button>
-<a class="action secondary" href="Cambridge.html">Open atlas <span aria-hidden="true">→</span></a>
+<a class="action secondary" href="Cambridge.html">Atlas <span aria-hidden="true">→</span></a>
+<a class="action walklink" href="walk.html">Street view <span aria-hidden="true">→</span></a>
 </div>
 <p class="explain" id="scope">Paste the prompt into your own Codex account. If signed in to GitHub, Codex can publicly claim one task and submit one proposed review under your name. If signed out, it saves a local draft. A person checks the evidence.</p>
 <p id="status" role="status" aria-live="polite"></p>
@@ -119,8 +121,8 @@ footer{align-items:start;flex-direction:column;gap:12px}
 </div>
 </div>
 <figure>
-<a class="preview" href="Cambridge.html"><img src="preview.png" alt="Open the interactive Cambridge atlas with building footprints and parcel boundaries"></a>
-<figcaption><span>Parcel atlas &nbsp;·&nbsp; 23 December 2026</span><a href="preview.png">Full-size preview ↗</a></figcaption>
+<a class="preview" href="walk.html"><img src="walk/preview.jpg" alt="Walk past the illustrated triple-deckers on Berkshire Street in the 3D viewer"></a>
+<figcaption><span>Berkshire Street &nbsp;·&nbsp; Illustrated</span><a href="walk.html#F_766939_2960510~roof~geometry">See city geometry ↗</a></figcaption>
 </figure>
 </section>
 <dl class="stats" aria-label="Snapshot coverage">
@@ -130,7 +132,7 @@ footer{align-items:start;flex-direction:column;gap:12px}
 </dl>
 <section class="example" aria-labelledby="example">
 <div><p class="eyebrow">A question from the pilot</p><h2 id="example">How big is this lot?</h2></div>
-<p>At <a href="Cambridge.html#F_766939_2960510~area">112 Berkshire St</a>, the city’s land use table lists 7,472 square feet. The mapped parcel measures about 7,317 square feet. A dated deed or recorded plan could help explain the difference.</p>
+<p>At <a href="Cambridge.html#F_766939_2960510~area">112 Berkshire St</a>, the city’s land use table lists 7,472 square feet. The mapped parcel measures about 7,317 square feet. A dated deed or recorded plan could help explain the difference. <a href="walk.html#F_766939_2960510~roof">View the lot from above →</a></p>
 </section>
 </main>
 <footer>

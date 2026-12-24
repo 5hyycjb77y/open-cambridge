@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Street view • Open Cambridge</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #123e3c;
+        --pine: #075852;
+        --paper: #fffefa;
+        --edge: #d4ded6;
+        --shade: 0 2px 15px #0a23283b, 0 1px 3px #142c2114;
+        --warm: #ffda79;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font:
+          14px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: #e7eff1;
+        overflow: hidden;
+        height: 100dvh;
+      }
+      button,
+      input,
+      a,
+      summary {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a {
+        cursor: pointer;
+        touch-action: manipulation;
+        text-decoration: none;
+        font-weight: 600;
+        border: none;
+        background: none;
+        white-space: nowrap;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 13px;
+        border-radius: 10px;
+      }
+      button:hover,
+      a:hover {
+        background: #e3ede9;
+      }
+      button.on,
+      .pine {
+        background: var(--pine);
+        color: white;
+      }
+      button.on:hover,
+      .pine:hover {
+        background: #084742;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #ec862c;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      #scene {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+        outline: none;
+        display: block;
+      }
+      #scene:active {
+        cursor: grabbing;
+      }
+      #backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(0deg, #071f3252, transparent 20%, transparent 88%, #0f294526);
+      }
+      .card {
+        background: var(--paper);
+        box-shadow: var(--shade);
+        padding: 5px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+      header {
+        position: fixed;
+        left: 20px;
+        right: 20px;
+        top: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        pointer-events: none;
+        z-index: 6;
+      }
+      header > * {
+        pointer-events: auto;
+      }
+      #searchbox {
+        width: min(340px, 33vw);
+        position: relative;
+      }
+      #searchbox a {
+        border-right: 1px solid var(--edge);
+        border-radius: 9px 0 0 9px;
+        padding: 10px;
+      }
+      #search {
+        min-width: 0;
+        flex: 1;
+        padding: 10px 6px 10px 10px;
+        border: 0;
+        background: none;
+        font-size: 15px;
+        font-weight: 650;
+      }
+      #results {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(100% + 8px);
+        background: var(--paper);
+        box-shadow: var(--shade);
+        border-radius: 12px;
+        max-height: 52vh;
+        overflow: auto;
+      }
+      #results:empty {
+        display: none;
+      }
+      #results button {
+        border-bottom: 1px solid #e1e9e4;
+        width: 100%;
+        justify-content: space-between;
+        text-align: left;
+        white-space: normal;
+      }
+      #results span {
+        display: block;
+        padding: 11px 14px 5px;
+        color: #62817a;
+        font-weight: 600;
+      }
+      #level {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      #level svg,
+      #style svg {
+        width: 18px;
+        height: 18px;
+      }
+      #toolbar {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      #help {
+        border-radius: 50%;
+        height: 40px;
+        width: 40px;
+        padding: 0;
+        background: var(--paper);
+        box-shadow: var(--shade);
+        font-size: 17px;
+      }
+      #detail {
+        position: fixed;
+        left: 20px;
+        top: 84px;
+        max-height: calc(100dvh - 275px);
+        width: 310px;
+        padding: 17px 18px 14px;
+        overflow: auto;
+        display: block;
+        z-index: 3;
+      }
+      #detail h2 {
+        font:
+          normal 26px/1.1 Georgia,
+          serif;
+        letter-spacing: -0.5px;
+        margin: 6px 0 12px;
+      }
+      #detail #close {
+        position: absolute;
+        top: 9px;
+        right: 10px;
+        padding: 3px 9px;
+        font-size: 20px;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        font-size: 13px;
+        gap: 7px 10px;
+        margin: 0;
+      }
+      dt {
+        color: #4c6c65;
+      }
+      dd {
+        margin: 0;
+        text-align: right;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      #refs {
+        margin-top: 14px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      #refs a {
+        font-size: 12px;
+        padding: 8px;
+        background: #e3efea;
+      }
+      #refs a:hover {
+        background: #c6dcd5;
+      }
+      small {
+        font-size: 12px;
+        color: #526f67;
+      }
+      p {
+        margin: 10px 0 0;
+      }
+      .caption {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1.45px;
+        color: #8a4813;
+        font-weight: 700;
+      }
+      #map {
+        position: fixed;
+        left: 21px;
+        bottom: 36px;
+        display: block;
+        padding: 3px;
+        border-radius: 50%;
+        width: 155px;
+        height: 155px;
+        cursor: crosshair;
+        overflow: hidden;
+      }
+      #mini {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        display: block;
+      }
+      #nav {
+        position: fixed;
+        left: 50%;
+        bottom: 34px;
+        transform: translateX(-50%);
+        text-align: center;
+        display: grid;
+        justify-items: center;
+        gap: 9px;
+      }
+      #nav .card {
+        justify-content: center;
+      }
+      #nav button {
+        min-width: 42px;
+        font-size: 17px;
+        padding: 10px 12px;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #nav #walk {
+        background: var(--warm);
+        border-radius: 11px;
+        min-width: 94px;
+        font-size: 15px;
+        padding: 10px 17px;
+        color: #25342d;
+      }
+      #nav #walk.on {
+        background: #d4e9da;
+      }
+      #nav #steps {
+        color: white;
+        font-size: 12px;
+        text-shadow:
+          0 1px 5px #061311,
+          0 0 8px #061311;
+        font-weight: 600;
+      }
+      #junction {
+        position: fixed;
+        bottom: 37px;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        gap: 7px;
+        max-width: 30vw;
+      }
+      #turns {
+        display: block;
+        max-height: 230px;
+        overflow: auto;
+        min-width: 165px;
+        font-size: 13px;
+      }
+      #turns button {
+        display: flex;
+        justify-content: flex-start;
+        max-width: 100%;
+        white-space: normal;
+        width: 100%;
+        text-align: left;
+      }
+      #photos {
+        font-size: 13px;
+        border-left: 1px solid var(--edge);
+        border-radius: 0 9px 9px 0;
+      }
+      footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        pointer-events: none;
+        background: #102e33ae;
+        color: #fffef1;
+        font-size: 11px;
+        padding: 4px 18px;
+        display: flex;
+        justify-content: space-between;
+      }
+      #notice {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 85px;
+        padding: 7px 13px;
+        border-radius: 10px;
+        box-shadow: var(--shade);
+        background: var(--paper);
+        text-align: center;
+        font-size: 13px;
+        max-width: 85vw;
+      }
+      #cover {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        z-index: 30;
+        background: #f9f8ef;
+        text-align: center;
+        padding: 20px;
+      }
+      #cover strong {
+        font:
+          34px Georgia,
+          serif;
+        letter-spacing: -1px;
+      }
+      #cover a {
+        font-size: 13px;
+        text-decoration: underline;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      dialog {
+        border: none;
+        border-radius: 16px;
+        width: min(450px, 94vw);
+        box-shadow: var(--shade);
+        color: var(--ink);
+        padding: 24px;
+        background: var(--paper);
+      }
+      dialog::backdrop {
+        background: #182f36a8;
+      }
+      dialog h2 {
+        font:
+          30px Georgia,
+          serif;
+        margin: 0 0 12px;
+      }
+      dialog a {
+        padding: 0;
+        text-decoration: underline;
+      }
+      dialog button {
+        margin-top: 16px;
+      }
+      @media (max-width: 1050px) {
+        header {
+          top: 10px;
+          left: 10px;
+          right: 10px;
+        }
+        #searchbox {
+          width: 29vw;
+        }
+        #style button {
+          font-size: 12px;
+          padding: 10px;
+        }
+        #map {
+          width: 125px;
+          height: 125px;
+          left: 12px;
+        }
+        #detail {
+          left: 10px;
+          top: 68px;
+        }
+        #junction {
+          right: 10px;
+        }
+        #nav button {
+          min-width: 37px;
+          padding: 8px;
+        }
+        #nav #steps {
+          font-size: 11px;
+        }
+        #toolbar {
+          gap: 4px;
+        }
+        #nextTurn {
+          font-size: 12px;
+        }
+        #level button {
+          padding: 9px 11px;
+        }
+      }
+      @media (max-width: 790px) {
+        header {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        #searchbox {
+          width: calc(100% - 50px);
+          height: 43px;
+        }
+        #search {
+          font-size: 16px;
+        }
+        #level {
+          position: static;
+          transform: none;
+          order: 3;
+        }
+        #toolbar {
+          display: contents;
+        }
+        #style {
+          order: 4;
+        }
+        #style button,
+        #level button {
+          font-size: 12px;
+          padding: 8px 10px;
+          gap: 4px;
+        }
+        #detail {
+          top: 111px;
+          left: 10px;
+          width: min(315px, calc(100% - 20px));
+          max-height: calc(100dvh - 195px);
+          z-index: 5;
+        }
+        #notice {
+          top: 116px;
+        }
+        #nav {
+          bottom: 29px;
+        }
+        #nav #steps,
+        .minor {
+          display: none;
+        }
+        #map {
+          left: 11px;
+          bottom: 95px;
+          width: 104px;
+          height: 104px;
+        }
+        #junction {
+          bottom: 95px;
+          right: 10px;
+          max-width: 62vw;
+        }
+        #turns {
+          max-height: 150px;
+        }
+        #junction button,
+        #photos {
+          padding: 8px;
+          font-size: 12px;
+        }
+        #nav button {
+          padding: 7px 13px;
+        }
+        #nav #walk {
+          padding: 9px 14px;
+          font-size: 14px;
+        }
+        footer {
+          font-size: 10px;
+          padding: 4px 9px;
+        }
+        #foot {
+          margin: auto;
+        }
+        .card {
+          padding: 4px;
+          border-radius: 13px;
+        }
+      }
+      @media (max-height: 530px) {
+        #detail {
+          max-height: calc(100dvh - 130px);
+        }
+        #nav #steps {
+          display: none;
+        }
+        #map {
+          width: 84px;
+          height: 84px;
+          bottom: 33px;
+        }
+        #turns {
+          max-height: 101px;
+        }
+        #junction {
+          bottom: 35px;
+        }
+        #nav {
+          bottom: 30px;
+        }
+        #junction .card button,
+        #photos {
+          font-size: 11px;
+          padding: 7px;
+        }
+      }
+      .caution {
+        color: #803b1c;
+        font-size: 12px;
+        border-left: 3px solid #e59652;
+        padding-left: 9px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="scene"
+      tabindex="0"
+      aria-label="Three-dimensional Cambridge. Drag to look around. Use W and S to move along a street. Click a building to inspect its sources."
+    ></canvas>
+    <div id="backdrop"></div>
+    <header>
+      <div class="card" id="searchbox">
+        <a id="atlas" href="Cambridge.html" title="Open the parcel atlas">← Atlas</a
+        ><input
+          id="search"
+          type="search"
+          placeholder="Search an address"
+          aria-label="Find a street or parcel"
+          autocomplete="off"
+        />
+        <div id="results"></div>
+      </div>
+      <div class="card" id="level">
+        <button id="street" class="on">Street</button><button id="roof">Rooftops</button>
+      </div>
+      <div id="toolbar">
+        <div class="card" id="style">
+          <button id="art" class="on">Illustrated</button><button id="raw">Geometry</button>
+        </div>
+        <button id="help" aria-label="How to explore the city">?</button>
+      </div>
+    </header>
+    <aside id="detail" class="card" hidden>
+      <button id="close" aria-label="Close details">×</button>
+      <div id="parcel"></div>
+    </aside>
+    <div id="map" class="card" title="Click the map to move to a nearby street">
+      <canvas id="mini" width="344" height="344" aria-label="Neighborhood map"></canvas>
+    </div>
+    <div id="nav">
+      <div id="steps">Drag to look · ↑ ↓ Move · Select a building for details</div>
+      <div class="card">
+        <button id="reverse" title="Reverse direction" aria-label="Reverse direction">↶</button
+        ><button id="prev" title="Step back" aria-label="Step back">−</button>
+        <button id="walk">▶ &nbsp; Walk</button
+        ><button id="next" title="Step ahead" aria-label="Step ahead">+</button
+        ><button id="center" title="Look ahead" aria-label="Look ahead">◎</button>
+      </div>
+    </div>
+    <div id="junction">
+      <div id="turns" class="card" hidden></div>
+      <div class="card">
+        <button id="nextTurn">Turn</button
+        ><a
+          id="photos"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Nearby street photography on Google Maps"
+          >Street photo ↗</a
+        >
+      </div>
+    </div>
+    <footer>
+      <span class="minor">Open Cambridge &nbsp; / &nbsp; Independent study</span
+      ><span id="foot">City of Cambridge GIS · Model view</span
+      ><span class="minor">Source models 2010–2023 · Ground leveled</span>
+    </footer>
+    <div id="notice" hidden></div>
+    <dialog id="guide">
+      <h2>Exploring Cambridge</h2>
+      <p>
+        Use the search box to find a parcel. Drag to look around. Walk follows the mapped street line.
+        The + and − buttons step 28 feet. Use the arrow keys or W and S to move. Use Turn to choose the
+        next connecting road. Click the neighborhood map to change streets.
+      </p>
+      <p>
+        Rooftops lifts the camera and outlines the selected assessing parcel in orange. Drag to orbit,
+        then scroll to adjust the distance. Select any building to see its source, footprint and parcel
+        link.
+      </p>
+      <p>
+        <b>Illustrated</b> adds approximate windows, entries, wall finishes and trees. Four pilot
+        streets include hand-tuned facades. These are visual approximations. <b>Geometry</b> shows
+        matched city models in gray-blue and simplified footprint volumes in sand.
+      </p>
+      <p>
+        Heights are shown over flat ground. Source dates vary. Centerlines can pass through medians or
+        cross bridges. This model is for planning comparisons. It cannot verify a property line, legal
+        height or accessible walking route.
+      </p>
+      <p>
+        <b>Street photo</b> opens the nearest available Google Maps panorama in a separate tab. Its date
+        and position may differ.
+        <a
+          href="https://github.com/burhanazeem/open-cambridge/blob/main/walk/MESHES.md"
+          target="_blank"
+          rel="noopener"
+          >Sources and credits ↗</a
+        >
+      </p>
+      <form method="dialog"><button class="pine">Got it</button></form>
+    </dialog>
+    <div id="cover">
+      <section>
+        <strong>Open Cambridge</strong>
+        <p id="loading">Preparing the street network…</p>
+        <a href="Cambridge.html">Back to the atlas</a>
+      </section>
+    </div>
+    <script defer src="walk/app.js?v=f83a10d898"></script>
+  </body>
+</html>

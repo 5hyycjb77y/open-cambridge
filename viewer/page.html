@@ -26,12 +26,15 @@ a{color:var(--blue);text-underline-offset:2px}summary{font-size:13px;color:var(-
 @media(max-width:830px){body{grid-template-columns:305px auto}aside{padding:15px}#levels{top:63px}#bar .tip{display:none}#layers,#levels{font-size:12px}}
 @media(max-width:660px){body{display:flex;flex-direction:column}aside{order:2;flex:1;padding:12px 16px 30px;border-top:1px solid var(--rule)}header{display:none}#view{height:46vh;height:46dvh}#layers{top:8px;left:8px}#levels{top:8px;right:8px}#layers button,#levels button,#layers select{padding:8px 6px}#legend{font-size:10px;padding:5px;left:8px;bottom:33px;gap:6px;max-width:calc(100% - 65px)}#nav{right:8px;bottom:33px}#nav button{font-size:16px;width:34px;padding:4px}#bar{font-size:10px;padding:5px 8px}.next{margin-bottom:6px}#list{max-height:32vh}section{margin-top:7px;padding-top:10px}h2{font-size:24px}}
 @media(max-width:360px){#levels{top:47px}#nav button{font-size:13px}}
+.visit a{flex:1;text-align:center;text-decoration:none;padding:9px 6px;font-size:13px;font-weight:600;border-radius:7px;background:#dfefe7}
+.visit a:first-child{background:var(--blue);color:white}.visit a:hover{background:#123e3c;color:white}
 </style></head>
 <body><aside>
 <header><svg width="39" height="43" viewBox="0 0 40 44" aria-hidden="true"><path fill="#0f5352" d="M1 12 18 3v17L1 29zM1 31l17-9 17 9-17 10z"/><path fill="#df6c39" d="M20 3l17 9v17l-17-9z"/></svg>
 <div><h1 style="font-size:26px">Open Cambridge</h1><span class="caps">Parcel atlas &nbsp; / &nbsp; Massachusetts</span></div></header>
 <div id="place"><input type="search" autocomplete="off" id="q" aria-label="Find a Cambridge parcel" placeholder="Search address or map–lot"><div id="list"></div></div>
 <div class="next"><button id="all">Whole city</button><button id="home">Berkshire St</button><button id="sample">Next task →</button></div>
+<div class="next visit"><a id="street-start" href="walk.html">Street view →</a><a id="roof-start" href="walk.html#F_766939_2960510~roof">Rooftops →</a></div>
 <div id="details"></div>
 <section id="review"><span class="caps" id="reviewID">Contribute a correction</span>
 <select id="field" aria-label="Choose review type"><option value="area">Check a land area</option><option value="boundary">Check a zoning boundary</option><option value="building">Check a building footprint</option><option value="overlay">Check an overlay</option><option value="other">Report another issue</option></select>
