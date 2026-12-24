@@ -5,6 +5,7 @@ import * as T from "three";
 import { detailBay, belt } from "./details.js";
 import { storefront } from "./shop.js";
 import { streetDirection, wallSupports, shopClearance } from "./entry.js";
+import { deepBay, entryReveal, depthLimits } from "./depth.js";
 
 // A parcel use alone does not identify a shop. Require a matching assessment
 // category, a clear parcel association, and a plausible wall on the named street.
@@ -110,7 +111,10 @@ function finish(mat) {
   }
   return surfaces.get(mat);
 }
-export function relief(group, mats) {
+export function relief(group, mats, opts = {}) {
+  // Near-wall depth (heads, sills, entrance reveals). Mobile limits follow walk.js's 700 px rule.
+  const lim = depthLimits(opts.mobile ?? (globalThis.innerWidth ?? 1024) < 700);
+  let entries = 0;
   const blocks = [],
     glass = [],
     footings = [];
@@ -264,6 +268,11 @@ export function relief(group, mats) {
           continue;
         }
       }
+      if (site && r === site.reg && near && dist < lim.entryFt && entries < lim.maxEntries) {
+        mid = site.center;
+        bottom = 0;
+        if (entryReveal(site, box, style.trim, lim)) entries++;
+      }
       const p = {
         ...style,
         front,
@@ -328,7 +337,9 @@ export function relief(group, mats) {
             )
               continue;
             p.seed = (style.seed + level * 109 + i * 31) >>> 0;
-            detailBay(p, box, pane);
+            const deep = p.quality && dist < lim.bayFt ? deepBay(box, pane, lim) : null;
+            detailBay(p, deep ? deep.box : box, deep ? deep.pane : pane);
+            deep?.flush();
             placed++;
           }
         }

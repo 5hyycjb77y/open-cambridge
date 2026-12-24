@@ -1,10 +1,12 @@
+import {streetTrack} from './track.mjs'
+import {car} from './motorcar.mjs'
 import {tramDetail} from './tram-detail.mjs'
 import {side,roofs} from './block-detail.mjs'
 import {holmes,church,theater,ymca} from './landmarks.mjs'
 import {wagon} from './wagon.mjs'
 // Interpretive street scene. Rotated local X follows Mass Ave toward Boston.
 // Relative placements and architectural detail are estimates, never GIS inputs.
-import {dowse,car,grant,tram,shop,furniture,pole} from './props.mjs'
+import {dowse,grant,tram,shop,furniture,pole} from './props.mjs'
 function at(box,x,z,a,y=0){
  const c=Math.cos(a),s=Math.sin(a)
  return (u,v,w,b,h,d,color,r=0)=>box(x+c*u+s*w,y+v,z-s*u+c*w,b,h,d,color,r+a)
@@ -30,6 +32,7 @@ export function period(world,ground){
   }
   box(0,5.6,z,212,.025,.026,0x423a31)
  }
+ streetTrack(box)
  for(let i=-4;i<=4;i++){
   const x=i*23+17
   box(x,5.67,0,.026,.026,23,0x4e483a)

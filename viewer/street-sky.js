@@ -39,4 +39,24 @@ vec3 streetSkyLite(vec3 dir,vec3 sunDir,vec3 high,vec3 low){
  col=mix(col,vec3(1.0),cov);
  return max(col,vec3(0.0));
 }
+// Dome-only depth and misty halo (OC188). streetSky and streetSkyLite above are unchanged,
+// so window reflections keep their look. Same cloud field and projection as streetSky.
+float oc_cloudDensity(vec2 uv){return oc_noise(uv*1.3)*0.55+oc_noise(uv*2.9+vec2(17.0,3.0))*0.30+oc_noise(uv*6.1+vec2(-5.0,11.0))*0.15;}
+vec3 streetSkyDepth(vec3 dir,vec3 sunDir,vec3 high,vec3 low,vec3 halo,float mist,bool lite){
+ vec3 col=lite?streetSkyLite(dir,sunDir,high,low):streetSky(dir,sunDir,high,low);
+ dir=normalize(dir);sunDir=normalize(sunDir);
+ float h=dir.y;float g=max(dot(dir,sunDir),0.0);
+ if(!lite){
+  vec2 uv=clamp(dir.xz/(max(h,0.0)+0.18),vec2(-40.0),vec2(40.0));
+  float n=oc_cloudDensity(uv);
+  vec2 toSun=sunDir.xz/max(length(sunDir.xz),1e-3);
+  float shade=clamp((oc_cloudDensity(uv+toSun*0.22)-n)*4.0,-1.0,1.0);
+  float cov=smoothstep(0.52,0.78,n)*smoothstep(0.02,0.12,h)*(1.0-exp(-abs(h)*9.0)*0.6);
+  col*=1.0-cov*(0.10*smoothstep(0.55,0.9,n)+0.14*max(shade,0.0));
+  col+=low*cov*0.18*max(-shade,0.0)*(0.5+0.5*g);
+ }
+ float lobe=pow(g,mix(48.0,10.0,mist))*0.30+pow(g,3.0)*0.10;
+ col+=halo*mist*lobe*mix(0.2,1.0,smoothstep(0.0,0.10,h));
+ return max(col,vec3(0.0));
+}
 `;

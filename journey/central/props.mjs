@@ -87,115 +87,158 @@ function pole(box, x, z, yaw) {
     }
   }
 }
-// Period shopfront kit (Central Square, c. 1916). Plain JS, no imports, no text.
-// shop(box, width, seed): local frame, centre x=0, ground y=0, wall plane z=0, facade faces +Z.
-// box(x, y, z, w, h, d, hex, yaw): centre in metres, Y up, numeric hex colour, yaw in radians.
-// Returns the number of boxes emitted.
-function shop(box, width, seed) {
+// OC189 drop-in for shop() in journey/central/props.mjs. Period shopfront kit (Central Square,
+// c. 1916). Plain JS, no imports, no text, no tenant names.
+// shop(box, width, seed, lite): same frame as before: centre x=0, ground y=0, wall plane z=0,
+// facade faces +Z. box(x, y, z, w, h, d, hex, yaw). Returns the number of boxes emitted.
+// Envelope kept inside the old one: |x| <= W/2, 0 <= y <= 3.8, -1.7 <= z <= 1.65.
+// Glass is 0x9fb8c0 so view.mjs draws it transparent. Budget: at most 110 boxes, or 64 with lite.
+// All layouts, colours and goods are illustrative; they do not record real shops.
+function shop(box, width, seed, lite) {
   var W = Math.min(9, Math.max(4, Number(width) || 4));
-  var H = 3.8, half = W / 2;
-  // mulberry32 seeded RNG, deterministic for a given seed
+  var H = 3.8, half = W / 2, CAP = lite ? 64 : 110;
   var s = (Math.floor(Number(seed) || 0) ^ 0x9e3779b9) >>> 0;
   function rnd() { s = (s + 0x6d2b79f5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
   function pick(a) { return a[Math.floor(rnd() * a.length) % a.length]; }
   var n = 0;
-  function b(x, y, z, w, h, d, c, yaw) { n++; box(x, y, z, w, h, d, c, yaw || 0); }
+  function b(x, y, z, w, h, d, c, yaw) { if (n >= CAP) return; n++; box(x, y, z, w, h, d, c, yaw || 0); }
+  function room() { return CAP - n; }
 
-  var frame = pick([0x1f3a2e, 0x2a2a2a, 0x3b2418, 0x23324a, 0x4a1f1f]);   // painted iron / wood
-  var metal = pick([0x8c6a2f, 0x5b5b5b, 0x3a3a3a]);                        // brass, galvanized, black iron
-  var canvasA = pick([0x1d5a3a, 0x7a1f1f, 0x1f3f6e, 0x6b4a1f]);
-  var canvasB = 0xe8e0c8;                                                  // off-white stripe
-  var glass = 0x9fb8c0, prism = 0xc8d8d0, dark = 0x141414, sill = 0x6e6a60;
+  var frame = pick([0x1f3a2e, 0x2a2a2a, 0x3b2418, 0x23324a, 0x4a1f1f]);
+  var metal = pick([0x8c6a2f, 0x5b5b5b, 0x3a3a3a]);
+  var canvasA = pick([0x1d5a3a, 0x7a1f1f, 0x1f3f6e, 0x6b4a1f]), canvasB = 0xe8e0c8;
+  var GLASS = 0x9fb8c0, prism = 0xc8d8d0, sill = 0x6e6a60;
+  var back = pick([0x2a211b, 0x1c2023, 0x3a2a22]);            // back partition, wood or paint
+  var drape = pick([0x5a1e22, 0x24344a, 0x3e3a26, 0x6a5a44]);   // display curtain
+  var shelfC = pick([0x6a4c30, 0x8a7a64, 0x3a3a3a]);
+  var goodsC = [0x8a2b2b, 0x2b5a8a, 0xc9b27a, 0x3d6b3d, 0xd9d2c0, 0x6b3d6b, 0xb07a3a, 0x5a5a5a];
 
-  var pier = 0.28, pierD = 0.34;
-  var bulkTop = 0.55, glassTop = 2.62, transTop = 3.22;
-  var recessD = 0.8 + rnd() * 0.4;            // 0.8 to 1.2 m deep entry
-  var doorW = 0.95, entryW = 1.6;
+  var pier = 0.28, pierD = 0.34, bulkTop = 0.55 + rnd() * 0.15, glassTop = 2.62, transTop = 3.22;
+  var recessD = 0.8 + rnd() * 0.4, caseD = Math.min(1.15, recessD + 0.05);
+  var pair = W >= 6.5 && rnd() < 0.5, doorW = pair ? 1.3 : 0.95, entryW = doorW + 0.6 + rnd() * 0.2;
   var inner = W - 2 * pier;
-  var slot = pick([-1, 0, 0, 1]);             // entry left, centre or right
-  var ex = slot * (inner / 2 - entryW / 2);   // entry centre x
-  var eL = ex - entryW / 2, eR = ex + entryW / 2;
+  var slot = pick([-1, 0, 0, 1]);
+  var ex = slot * (inner / 2 - entryW / 2), eL = ex - entryW / 2, eR = ex + entryW / 2;
 
-  // 1-4: cast-iron piers with metal caps
+  // Piers, caps, blank sign band and cornice.
   b(-half + pier / 2, H / 2 - 0.15, 0, pier, H - 0.3, pierD, frame);
   b(half - pier / 2, H / 2 - 0.15, 0, pier, H - 0.3, pierD, frame);
   b(-half + pier / 2, H - 0.36, 0.02, pier, 0.12, pierD + 0.04, metal);
   b(half - pier / 2, H - 0.36, 0.02, pier, 0.12, pierD + 0.04, metal);
-  // 5-6: sign band (blank, no text) and sheet-metal cornice
   b(0, (transTop + H - 0.22) / 2, 0.02, W, H - 0.22 - transTop, 0.12, frame);
   b(0, H - 0.11, 0.06, W, 0.22, 0.28, metal);
-  // 7: dark shop interior behind the glazing
-  b(0, 1.6, -recessD - 0.3, inner, 3.0, 0.4, dark);
+  // Shop interior seen past the displays: floor and a dim back room.
+  b(0, 0.02, -1.35, inner, 0.04, 0.7, 0x4a3c30);
+  b(0, 1.6, -1.6, inner, 3.0, 0.2, 0x141414);
 
-  // display bays: either side of the entry
+  // Recessed entry: two-tone tiled floor, splayed glazed returns, soffit, door(s), transoms.
+  b(ex, 0.03, -recessD / 2, entryW, 0.06, recessD, 0x7d7a72);
+  b(ex, 0.065, -recessD / 2, entryW * 0.6, 0.01, recessD * 0.6, pick([0xd8d0c0, 0x2e2e2e, 0x8a3a2a]));
+  var ang = Math.atan2((entryW - doorW) / 2, recessD), sideLen = Math.hypot((entryW - doorW) / 2, recessD);
+  for (var sd = -1; sd <= 1; sd += 2) {
+    var sx = ex + sd * (entryW + doorW) / 4;
+    b(sx, bulkTop / 2, -recessD / 2, 0.1, bulkTop, sideLen, frame, sd * ang);
+    b(sx, (bulkTop + glassTop) / 2, -recessD / 2, 0.02, glassTop - bulkTop, sideLen, GLASS, sd * ang);
+  }
+  b(ex, glassTop + 0.01, -recessD / 2, entryW - 0.05, 0.03, recessD - 0.05, 0xd8cdb8);   // soffit
+  var leaves = pair ? 2 : 1, lw = doorW / leaves;
+  for (var l = 0; l < leaves; l++) {
+    var lx = ex - doorW / 2 + lw * (l + 0.5);
+    b(lx, 1.1, -recessD, lw - 0.02, 2.2, 0.06, frame);
+    b(lx, 1.38, -recessD + 0.035, lw - 0.2, 1.15, 0.01, GLASS);
+    b(lx, 0.45, -recessD + 0.035, lw - 0.2, 0.4, 0.012, metal);      // lower panel
+    b(lx + (leaves === 2 ? (l ? -1 : 1) : (slot >= 0 ? -1 : 1)) * (lw / 2 - 0.12), 1.0, -recessD + 0.07, 0.04, 0.22, 0.04, metal);
+  }
+  b(ex, (2.2 + transTop) / 2, -recessD, doorW, transTop - 2.25, 0.03, pick([prism, GLASS]));
+  b(ex, (glassTop + transTop) / 2, 0.02, entryW, transTop - glassTop - 0.04, 0.012, prism);
+  b(ex, glassTop, 0.03, entryW, 0.05, 0.08, metal);
+
+  // Awning: striped, plain, or rolled up (varied fittings, no lettering).
+  var kind = pick(['striped', 'striped', 'plain', 'rolled']);
+  var aTop = transTop + 0.12, aW = W - 0.1;
+  b(0, aTop + 0.06, 0.1, aW, 0.12, 0.16, metal);
+  if (kind === 'rolled') b(0, aTop - 0.06, 0.22, aW, 0.14, 0.14, canvasA);
+  else {
+  var proj = 1.2 + rnd() * 0.4, aDrop = 0.45, tiers = lite ? 2 : 3;
+  var stripeW = 0.5 + rnd() * 0.2, stripes = Math.floor(aW / stripeW); stripeW = aW / stripes;
+  var plain = kind === 'plain' || !!lite;
+  for (var ti = 0; ti < tiers; ti++) {
+    var z0 = 0.18 + (proj - 0.18) * ti / tiers, z1 = 0.18 + (proj - 0.18) * (ti + 1) / tiers, ty = aTop - aDrop * (ti + 0.5) / tiers;
+    b(0, ty, (z0 + z1) / 2, aW, 0.02, z1 - z0, plain ? canvasA : canvasB);
+    if (!plain && room() > stripes / 2 + 6) for (var k2 = 0; k2 < stripes; k2 += 2) b(-aW / 2 + stripeW * (k2 + 0.5), ty + 0.006, (z0 + z1) / 2, stripeW, 0.02, z1 - z0 + 0.004, canvasA);
+  }
+  var valH = 0.25 + rnd() * 0.1;
+  b(0, aTop - aDrop - valH / 2, proj - 0.025, aW, valH, 0.02, plain ? canvasA : canvasB);
+  b(0, aTop - aDrop, proj - 0.02, aW, 0.03, 0.03, metal);
+  b(-aW / 2 + 0.03, aTop - aDrop / 2, proj / 2 + 0.09, 0.03, 0.03, proj - 0.18, metal);
+  b(aW / 2 - 0.03, aTop - aDrop / 2, proj / 2 + 0.09, 0.03, 0.03, proj - 0.18, metal);
+  }
+
   var bays = [];
   if (eL - (-half + pier) > 0.6) bays.push([-half + pier, eL]);
   if ((half - pier) - eR > 0.6) bays.push([eR, half - pier]);
+  var style = pick(['tiers', 'shelves', 'stands']);
   for (var i = 0; i < bays.length; i++) {
     var x0 = bays[i][0], x1 = bays[i][1], bw = x1 - x0, cx = (x0 + x1) / 2;
-    b(cx, bulkTop / 2, 0.04, bw, bulkTop, 0.12, frame);                         // panelled bulkhead
-    b(cx, bulkTop / 2, 0.105, bw - 0.24, bulkTop - 0.2, 0.01, metal);          // kick plate
-    b(cx, bulkTop + 0.03, 0.08, bw, 0.06, 0.2, sill);                          // sill
-    b(cx, (bulkTop + glassTop) / 2 + 0.03, 0.02, bw, glassTop - bulkTop - 0.06, 0.012, glass);
+    // Front layer: bulkhead, panel, sill, plate glass, prism transom, transom bar, mullions.
+    b(cx, bulkTop / 2, 0.04, bw, bulkTop, 0.12, frame);
+    b(cx, bulkTop / 2, 0.105, bw - 0.24, bulkTop - 0.2, 0.01, metal);
+    b(cx, bulkTop + 0.03, 0.08, bw, 0.06, 0.2, sill);
+    b(cx, (bulkTop + glassTop) / 2 + 0.03, 0.02, bw, glassTop - bulkTop - 0.06, 0.012, GLASS);
     b(cx, (glassTop + transTop) / 2, 0.02, bw, transTop - glassTop - 0.04, 0.012, prism);
-    b(cx, glassTop, 0.03, bw, 0.05, 0.08, metal);                              // transom bar
-    var mull = Math.max(2, 1 + Math.floor(bw / 1.6));                          // vertical metal mullions, at least one per bay
-    for (var m = 1; m < mull; m++) {
-      var mx = x0 + (bw * m) / mull;
-      b(mx, (bulkTop + transTop) / 2, 0.035, 0.05, transTop - bulkTop, 0.06, metal);
-    }
-    // display platform and goods behind the glass
-    b(cx, bulkTop - 0.02, -0.35, bw - 0.1, 0.08, 0.6, 0x5a4632);
-    var goods = 2 + Math.floor(rnd() * 3);
-    for (var g = 0; g < goods; g++) {
-      var gw = 0.2 + rnd() * 0.3, gh = 0.15 + rnd() * 0.7, gd = 0.15 + rnd() * 0.25;
-      var gx = x0 + 0.1 + gw / 2 + rnd() * Math.max(0, bw - 0.2 - gw);
-      var gz = -0.12 - gd / 2 - rnd() * 0.25;
-      b(gx, bulkTop + 0.02 + gh / 2, gz, gw, gh, gd,
-        pick([0x8a2b2b, 0x2b5a8a, 0xc9b27a, 0x3d6b3d, 0xd9d2c0, 0x6b3d6b]), (rnd() - 0.5) * 0.6);
+    b(cx, glassTop, 0.03, bw, 0.05, 0.08, metal);
+    var mull = Math.max(2, 1 + Math.floor(bw / 1.8));
+    for (var m = 1; m < mull; m++) b(x0 + bw * m / mull, (bulkTop + transTop) / 2, 0.035, 0.05, transTop - bulkTop, 0.06, metal);
+    // Display case: floor, side wall at the entry, ceiling with a light rail, back partition.
+    b(cx, bulkTop - 0.02, -caseD / 2, bw - 0.04, 0.06, caseD - 0.04, 0x5a4632);
+    b(cx, glassTop - 0.03, -caseD / 2, bw - 0.04, 0.04, caseD - 0.04, 0xd8cdb8);
+    b(cx, glassTop - 0.09, -0.12, bw - 0.3, 0.04, 0.04, 0xfff0cf);
+    var openSide = Math.abs(x0 - eR) < 1e-6 ? x0 : x1;
+    b(openSide, (bulkTop + glassTop) / 2, -caseD / 2, 0.04, glassTop - bulkTop, caseD - 0.04, back);
+    var dr = rnd() < 0.5;
+    b(cx, (bulkTop + glassTop) / 2, -caseD + 0.03, bw - 0.04, glassTop - bulkTop, 0.04, dr ? drape : back);
+    if (dr && !lite) for (var p = 0; p < 3; p++) b(x0 + bw * (p + 0.5) / 3, (bulkTop + glassTop) / 2, -caseD + 0.08, 0.06, glassTop - bulkTop - 0.1, 0.04, drape); // folds
+    // Middle and front layers vary by style; each stops when the budget for this bay runs out.
+    var bayCap = n + Math.floor((room() - (bays.length - i - 1) * 24) / (bays.length - i));
+    if (style === 'tiers') {
+      for (var t = 0; t < 3 && n < bayCap; t++) {
+        var tz = -0.25 - t * (caseD - 0.35) / 3, th = 0.12 + t * 0.22;
+        b(cx, bulkTop + th / 2, tz, bw - 0.2, th, 0.24, shelfC);
+        goods(x0 + 0.15, x1 - 0.15, bulkTop + th, tz, 0.18, 2 + Math.floor(rnd() * 3), bayCap);
+      }
+    } else if (style === 'shelves') {
+      for (var k = 0; k < 3 && n < bayCap; k++) {
+        var sy = bulkTop + 0.45 + k * 0.55, sz = -caseD + 0.25;
+        b(cx, sy, sz, bw - 0.2, 0.03, 0.3, shelfC);
+        goods(x0 + 0.15, x1 - 0.15, sy + 0.015, sz, 0.2, 2 + Math.floor(rnd() * 3), bayCap);
+      }
+      if (n < bayCap) goods(x0 + 0.2, x1 - 0.2, bulkTop + 0.01, -0.3, 0.2, 2, bayCap);
+    } else {
+      var ns = Math.max(1, Math.min(3, Math.floor(bw / 0.9)));
+      for (var q = 0; q < ns && n < bayCap; q++) {
+        var qx = x0 + bw * (q + 0.5) / ns, qh = 0.5 + rnd() * 0.8, qz = -0.35 - rnd() * (caseD - 0.6);
+        b(qx, bulkTop + 0.02, qz, 0.34, 0.04, 0.34, metal);            // stand foot
+        b(qx, bulkTop + qh / 2, qz, 0.04, qh, 0.04, metal);            // stem
+        b(qx, bulkTop + qh, qz, 0.32, 0.03, 0.32, shelfC);             // top
+        goods(qx - 0.12, qx + 0.12, bulkTop + qh + 0.015, qz, 0.1, 1, bayCap);
+      }
+      // Hanging rod with goods on hooks.
+      if (n + 4 < bayCap) {
+        var ry = glassTop - 0.35, rz = -caseD / 2;
+        b(cx, ry, rz, bw - 0.3, 0.025, 0.025, metal);
+        for (var h = 0; h < 3; h++) b(x0 + 0.3 + (bw - 0.6) * (h + 0.5) / 3, ry - 0.22, rz, 0.16, 0.38, 0.05, pick(goodsC));
+      }
     }
   }
 
-  // recessed entry: floor, splayed glazed returns, door, transom
-  b(ex, 0.03, -recessD / 2, entryW, 0.06, recessD, 0x7d7a72);                  // tiled vestibule floor
-  var ang = Math.atan2((entryW - doorW) / 2, recessD);
-  var sideLen = Math.hypot((entryW - doorW) / 2, recessD);
-  for (var sd = -1; sd <= 1; sd += 2) {
-    var sx = ex + sd * (entryW + doorW) / 4;
-    b(sx, bulkTop / 2, -recessD / 2, 0.1, bulkTop, sideLen, frame, sd * ang);  // return bulkhead
-    b(sx, (bulkTop + glassTop) / 2, -recessD / 2, 0.02, glassTop - bulkTop, sideLen, glass, sd * ang);
-  }
-  b(ex, 1.1, -recessD, doorW, 2.2, 0.06, frame);                               // door leaf
-  b(ex, 1.35, -recessD + 0.035, doorW - 0.24, 1.2, 0.01, glass);               // door glass
-  b(ex, 0.2, -recessD + 0.035, doorW - 0.1, 0.25, 0.01, metal);                // kick plate
-  b(ex + (slot >= 0 ? -1 : 1) * 0.36, 1.0, -recessD + 0.07, 0.04, 0.22, 0.04, metal); // handle
-  b(ex, (2.2 + transTop) / 2, -recessD, doorW, transTop - 2.25, 0.03, prism);  // door transom
-  b(ex, (glassTop + transTop) / 2, 0.02, entryW, transTop - glassTop - 0.04, 0.012, prism); // entry head transom
-  b(ex, glassTop, 0.03, entryW, 0.05, 0.08, metal);
-
-  // projecting striped canvas awning, stepped to suggest a slope (boxes only yaw)
-  var proj = 1.2 + rnd() * 0.4;              // 1.2 to 1.6 m projection
-  var aTop = transTop + 0.12, aDrop = 0.45, aW = W - 0.1;
-  b(0, aTop + 0.06, 0.1, aW, 0.12, 0.16, metal);                               // roller box
-  var tiers = 3, stripeW = 0.5 + rnd() * 0.2;
-  var stripes = Math.floor(aW / stripeW);
-  stripeW = aW / stripes;
-  for (var t = 0; t < tiers; t++) {
-    var z0 = 0.18 + (proj - 0.18) * t / tiers, z1 = 0.18 + (proj - 0.18) * (t + 1) / tiers;
-    var ty = aTop - aDrop * (t + 0.5) / tiers;
-    b(0, ty, (z0 + z1) / 2, aW, 0.02, z1 - z0, canvasB);
-    for (var k = 0; k < stripes; k += 2) {
-      b(-aW / 2 + stripeW * (k + 0.5), ty + 0.006, (z0 + z1) / 2, stripeW, 0.02, z1 - z0 + 0.004, canvasA);
+  function goods(a0, a1, y, z, spread, count, limit) {
+    for (var g = 0; g < count && n < limit; g++) {
+      var gw = 0.12 + rnd() * 0.22, gh = 0.1 + rnd() * 0.4, gd = 0.1 + rnd() * 0.15;
+      var gx = a0 + gw / 2 + rnd() * Math.max(0, a1 - a0 - gw);
+      b(gx, y + gh / 2, z + (rnd() - 0.5) * spread * 0.5, gw, gh, gd, pick(goodsC), (rnd() - 0.5) * 0.5);
     }
   }
-  var valH = 0.25 + rnd() * 0.1;               // front valance
-  b(0, aTop - aDrop - valH / 2, proj - 0.025, aW, valH, 0.02, canvasB);
-  for (var v = 0; v < stripes; v += 2) {
-    b(-aW / 2 + stripeW * (v + 0.5), aTop - aDrop - valH / 2, proj - 0.014, stripeW, valH, 0.02, canvasA);
-  }
-  b(0, aTop - aDrop, proj - 0.02, aW, 0.03, 0.03, metal);                      // front bar
-  b(-aW / 2 + 0.03, aTop - aDrop / 2, proj / 2 + 0.09, 0.03, 0.03, proj - 0.18, metal); // side arms
-  b(aW / 2 - 0.03, aTop - aDrop / 2, proj / 2 + 0.09, 0.03, 0.03, proj - 0.18, metal);
+
   return n;
 }
 function grant(box) {

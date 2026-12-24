@@ -17,6 +17,7 @@ const looks = {
     high: 0x9dbfe3,
     low: 0xeef0ea,
     halo: 0xfff2da,
+    mist: 0.8,
     mobile: { background: 0xc9dbeb, strength: 1.55, fill: 1.95 },
   },
   blueHourEmber: {
@@ -32,6 +33,7 @@ const looks = {
     high: 0x1e3465,
     low: 0xc68c74,
     halo: 0xffbd88,
+    mist: 0.55,
     mobile: { background: 0x4a5578, strength: 0.36, fill: 1.48 },
   },
   rain: {
@@ -99,6 +101,7 @@ function skyMaterial(texture) {
       towardSun: { value: new T.Vector3() },
       dusk: { value: 0 },
       lite: { value: false },
+      mist: { value: 0 },
       high: { value: new T.Color() },
       low: { value: new T.Color() },
       halo: { value: new T.Color() },
@@ -117,7 +120,7 @@ function skyMaterial(texture) {
       varying vec3 ray;
       varying vec2 cloudUV;
       uniform sampler2D clouds;
-      uniform float dusk;
+      uniform float dusk, mist;
       uniform bool lite;
       ${streetSkyGLSL}
       uniform vec3 towardSun, high, low, halo;
@@ -130,8 +133,7 @@ function skyMaterial(texture) {
         float wisps = smoothstep(.22, .95, cloud.r) * smoothstep(.10, .48, h);
         sky = mix(sky, mix(low, vec3(1.), .38), wisps * mix(.85,.085,dusk));
         if (dusk < .5) {
-          vec3 layers = lite ? streetSkyLite(dir,towardSun,high,low)
-                             : streetSky(dir,towardSun,high,low);
+          vec3 layers = streetSkyDepth(dir,towardSun,high,low,halo,mist,lite);
           sky = mix(sky, layers, .84);
         }
         sky += halo * (.64 * pow(proximity, 4.) + 1.2 * pow(proximity, 90.));
@@ -168,6 +170,7 @@ export function createLighting(sun, fill, dome, fog, background) {
         const u = tinted.uniforms;
         u.lite.value = compact;
         u.dusk.value = name === "rain" ? 1 : 0;
+        u.mist.value = look.mist ?? 0;
         u.towardSun.value.fromArray(look.offset).normalize();
         for (const key of ["high", "low", "halo"]) u[key].value.setHex(look[key] ?? (key === "high" ? 0x86b8e2 : look.haze));
       }

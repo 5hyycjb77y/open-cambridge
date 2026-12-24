@@ -1,3 +1,4 @@
+import {contact} from './contact.mjs'
 import {skyReflect} from './glass.mjs'
 import {frontage,facesWalk} from './frontage.mjs'
 import {drawSplit,splitPixelRatio} from './split.mjs'
@@ -51,7 +52,18 @@ function build(era){
  const street=new T.Mesh(unit,pavement(T,era,{size:512}))
  street.scale.set(400,.2,400);street.position.y=-.21;street.receiveShadow=true;g.add(street)
  if(era==='now')weatherAsphalt(T,street.material,{tier})
- if(era==='then')period(box,ground)
+ if(era==='then'){
+  period(box,ground)
+  // Match the Mass Ave frame and placements in period.mjs.
+  const patches=[],c=Math.cos(-.68),s=Math.sin(-.68)
+  const shadow=(x,z,w,d,alpha)=>patches.push([c*x+s*z,-.11,-s*x+c*z,w,d,-.68,alpha])
+  shadow(5,5.5,5,2.55,.63)
+  for(const x of [1.278,-1.262])for(const z of [-.711,.711])shadow(5+x,5.5+z,.78,.42,.8)
+  shadow(-12,-1.8,16,3.6,.58)
+  shadow(14,-6,4.5,2.65,.58)
+  shadow(11,-6,3.1,1.5,.35)
+  contact(T,g,patches,{mobile:innerWidth<700})
+ }
  else{
   // DBH in inches, estimated crown radius converted from feet to metres.
   trees(T,g,data.trees.map(([x,z,d])=>[x,z,.3048*Math.min(17.5,Math.max(7.4,5+.53*(d||14)))]),{sun:[-44,58,36],lite:innerWidth<700})

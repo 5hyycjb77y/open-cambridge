@@ -28,3 +28,5 @@ Modern street detail is interpretive. frontage.mjs adds recessed doors and displ
 The open trolley carries illustrative seat backs and controller fittings. Its sides stay open. Modern crown shapes and branching are procedural, with a lighter version on narrow screens. Both use the same inventory locations and trunk-based radius estimate.
 
 At 675 Massachusetts Avenue (584-4, row 14508), the curtain wall follows the modeled footprint. Mullion spacing, projecting sills, window shades and ground-level piers are illustrative. The building at 678 across the avenue is a separate footprint (592-8, row 14433).
+
+The touring car uses [1916 Model T specifications](https://fordmodelt.net/1916.htm) as a dimensional reference. The car, rail grooves, joints and surface wear illustrate the period. Their exact placement and appearance are unverified.

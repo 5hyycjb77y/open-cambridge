@@ -1055,10 +1055,12 @@ function error(e) {
 let home;
 async function start() {
   setup();
-  // Start the default block's mesh requests alongside city data. loadBlock
+  // Start the opening block's mesh requests alongside city data, for any parcel link.
+  // A parcel id is its point in state-plane feet, F_<x + 761000>_<y + 2963000> in
+  // walk coordinates (median offset exactly that across all 12,920 parcels). loadBlock
   // shares the in-flight tile promises and retries any failed requests.
-  const opening = location.hash.slice(1).split("~")[0];
-  if (!opening || opening === "F_766939_2960510") void ensureTiles(5899, -2469);
+  const opening = /^F_(\d{6})_(\d{7})$/.exec(location.hash.slice(1).split("~")[0] || "F_766939_2960510");
+  if (opening) void ensureTiles(+opening[1] - 761000, +opening[2] - 2963000);
   ({ P, B, water, streets } = await readCity());
   // Pilot meshes carry an ID only. A reused ID cannot identify a single
   // footprint. The city meshes use their exact source row instead.
