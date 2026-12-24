@@ -189,5 +189,5 @@ export async function create(T,renderer) {
     camera.lookAt(-15+5*t,16.9+.6*t,-11);
   }
   frame(0);
-  return {scene,camera,frame,crowd};
+  return {scene,camera,frame,crowd,dispose:()=>probeMap.dispose()};
 }

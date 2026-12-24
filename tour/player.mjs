@@ -3,6 +3,8 @@ import {routes,routeFor} from './routes.mjs'
 import {create as then} from './then.mjs'
 import {create as now} from './now.mjs'
 import {create as harvard} from './harvard.mjs'
+import {create as empty} from './empty.mjs'
+import {create as study} from './study.mjs'
 import {create as tunnel} from './tunnel.mjs'
 import {create as stata} from './stata.mjs'
 import {create as hampshire} from './hampshire.mjs'
@@ -16,7 +18,12 @@ const view=el('scene'),status=el('status'),play=el('play'),timeline=el('time'),c
 const quality=el('quality'),people=el('people'),cars=el('cars')
 const capturing=new URLSearchParams(location.search).has('capture')
 const route=routeFor(new URLSearchParams(location.search).get('scene'))
-const create={then,now,harvard,tunnel,stata,hampshire,deck,station}[route.id]
+const create={then,now,harvard,empty,tunnel,stata,study,hampshire,deck,station}[route.id]
+const lengthMs=route.seconds*1000
+timeline.max=lengthMs
+const onFoot={now:'central',then:'then',harvard:'harvard',empty:'harvard',tunnel:'harvard',stata:'mit',study:'mit',hampshire:'hampshire',deck:'alewife',station:'alewife'}
+el('onFoot').hash='place='+onFoot[route.id]
+if(route.id==='empty')people.parentNode.hidden=true
 const key='oc.central.display.v2'
 const heading=route.title+' · '+route.description
 document.title=heading+' · Open Cambridge'
@@ -38,7 +45,7 @@ for (const {id,label,title,description} of routes){
 const next=routes[(routes.indexOf(route)+1)%routes.length]
 const action=el('next')
 link(action,next.id)
-action.textContent=({then:'See today',now:'Harvard Square',harvard:'Tunnel concept',tunnel:'MIT Stata Center',stata:'Hampshire Street',hampshire:'Alewife rail cap',deck:'Add a station',station:'Central in 1916'})[route.id]+' →'
+action.textContent=({then:'See today',now:'Harvard Square',harvard:'Under Eliot Street',empty:'See the concept',tunnel:'MIT Stata Center',stata:'Student view',study:'Hampshire Street',hampshire:'Alewife rail cap',deck:'Add a station',station:'Central in 1916'})[route.id]+' →'
 if(!route.traffic)cars.parentNode.hidden=true
 else el('traffic').textContent=route.traffic
 if(globalThis.OC_ASSETS)T.DefaultLoadingManager.setURLModifier(url=>{
@@ -68,8 +75,8 @@ async function start(){
   time=T.MathUtils.clamp(t,0,1);frame(time)
   camera.rotateY(yaw);camera.rotateX(pitch);camera.zoom=dist;camera.updateProjectionMatrix()
   draw(presets[tier].post)
-  timeline.value=Math.round(time*6000)
-  counter.textContent=(time*6).toFixed(1)+' / 6.0 s'
+  timeline.value=Math.round(time*lengthMs)
+  counter.textContent=(time*route.seconds).toFixed(1)+' / '+route.seconds.toFixed(1)+' s'
  }
  function fit(){
   const w=Math.max(1,view.clientWidth),h=Math.max(1,view.clientHeight)
@@ -99,7 +106,7 @@ async function start(){
  function tick(t){
    if(!running)return
    const delta=last?Math.max(0,t-last):0;last=t
-   render(time+delta/6000)
+   render(time+delta/lengthMs)
    if(delta&&quality.value==='auto'){
      const next=sample(tier,delta)
      if(next!==tier){tier=next;apply()}
@@ -127,7 +134,7 @@ async function start(){
   prefs={};quality.value='auto';tier=initial();sample=sampler();save();apply()
  }
  play.onclick=toggle
- timeline.oninput=()=>{render(+timeline.value/6000);stop()}
+ timeline.oninput=()=>{render(+timeline.value/lengthMs);stop()}
  el('reset').onclick=reset
  view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
  view.onpointermove=e=>{

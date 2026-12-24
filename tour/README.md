@@ -1,17 +1,22 @@
 # Open Cambridge on camera
 
-[Watch the 48-second film](https://burhanazeem.github.io/open-cambridge/tour/watch.mp4) or [move the camera](https://burhanazeem.github.io/open-cambridge/tour/). Seven scenes use eight six-second shots. The Harvard chapter pairs a street-level view with a concept below ground. All camera studies are separate from the underlying city records.
+[Watch the 68-second film](https://burhanazeem.github.io/open-cambridge/tour/watch.mp4), [explore ten interactive cameras](https://burhanazeem.github.io/open-cambridge/tour/) or [walk between places](../walk/PLACES.md). The film combines the camera studies with three animated maps. All reconstructions and future concepts remain separate from the city records.
 
-| Time | Interactive camera | Source and scope |
+| Film time | Interactive camera | Source and scope |
 | --- | --- | --- |
-| 0s | [Central Square in 1916](https://burhanazeem.github.io/open-cambridge/tour/?scene=then) | [Historical study](../journey/central/README.md). The streetcar, touring car, shop signs, lighting and clothes are interpretive. Motorcar hides the parked car, leaving the streetcar in place. |
-| 6s | [Central Square today](https://burhanazeem.github.io/open-cambridge/tour/?scene=now) | [Photographed storefronts](photos/README.md) at Massachusetts Avenue and Prospect Street. |
-| 12s | [Harvard Square](https://burhanazeem.github.io/open-cambridge/tour/?scene=harvard) | [Restored kiosk](harvard/README.md) drawn from public reference material. |
-| 18s | [Under Eliot Street](https://burhanazeem.github.io/open-cambridge/tour/?scene=tunnel) | An imagined reuse of the former subway tunnel, described below. |
-| 24s | [Stata Center](https://burhanazeem.github.io/open-cambridge/tour/?scene=stata) | [MIT courtyard](stata/README.md) with a municipal building model, illustrated rooms and static reflections on steel. |
-| 30s | [Hampshire Street](https://burhanazeem.github.io/open-cambridge/tour/?scene=hampshire) | [Protected bike lane](hampshire/README.md) near Oleana. Traffic controls bikes and cars. |
-| 36s | [Alewife crossing](https://burhanazeem.github.io/open-cambridge/tour/?scene=deck) | [Park concept](alewife/README.md) connecting the Quad and the Triangle. |
-| 42s | [Alewife station](https://burhanazeem.github.io/open-cambridge/tour/?scene=station) | [Commuter rail concept](alewife/README.md) on the Fitchburg Line. |
+| 0:00 | [Central Square today](https://burhanazeem.github.io/open-cambridge/tour/?scene=now) → [1916](https://burhanazeem.github.io/open-cambridge/tour/?scene=then) | A sliding divider compares the intersection from a shared camera. [Modern storefronts](photos/README.md) use photographs. The [historical streetcar, car, signs and people](../journey/central/README.md) are interpretive. |
+| 0:09 | [Harvard Square](https://burhanazeem.github.io/open-cambridge/tour/?scene=harvard) | [Restored kiosk](harvard/README.md) viewed from the Coop side toward Harvard Yard. |
+| 0:15 | Eliot Street map | Approximate extent of the unused section, based on the public proposal below. |
+| 0:21 | [Empty tunnel](https://burhanazeem.github.io/open-cambridge/tour/?scene=empty) | [Reconstruction from public descriptions and photographs](empty/README.md). |
+| 0:26 | [Gallery](https://burhanazeem.github.io/open-cambridge/tour/?scene=tunnel) | A possible gallery and performance space in the same hall. |
+| 0:32 | MIT map → [Stata Center](https://burhanazeem.github.io/open-cambridge/tour/?scene=stata) | The map locates Building 32 on Vassar Street. The tour also offers a separate [courtyard camera](stata/README.md). |
+| 0:36 | [Student view](https://burhanazeem.github.io/open-cambridge/tour/?scene=study) | [An imagined student](study/README.md) studies the municipal building model. |
+| 0:44 | [Hampshire Street](https://burhanazeem.github.io/open-cambridge/tour/?scene=hampshire) | [Protected bike lane](hampshire/README.md) near Oleana. |
+| 0:50 | Alewife map | The Fitchburg Line runs between the Quad and Triangle. |
+| 0:56 | [Alewife crossing](https://burhanazeem.github.io/open-cambridge/tour/?scene=deck) | [Park concept](alewife/README.md) bridging the tracks. |
+| 1:02 | [Alewife station](https://burhanazeem.github.io/open-cambridge/tour/?scene=station) | A possible [commuter rail stop](alewife/README.md) distinct from the existing Red Line station. |
+
+Map backgrounds use the [project’s Cambridge GIS data](../README.md). Street labels, highlights and zooms are editorial. The film omits detail outside the area in view.
 
 ## Under Harvard Square
 

@@ -25,5 +25,5 @@ if sys.argv[1]=='--site':
 else:
     html=template.replace('<script src="./player.js"></script>','<!--\n'+license+'\n-->\n<script>globalThis.OC_ASSETS='+json.dumps(assets)+';'+js+'</script>')
     html=html.replace('href="../','href="https://burhanazeem.github.io/open-cambridge/')
-    html=html.replace('href="./watch.mp4"','href="https://burhanazeem.github.io/open-cambridge/tour/watch.mp4"').replace('▶ Watch film · 48 s','▶ Watch film online · 48 s')
+    html=html.replace('href="./watch.mp4"','href="https://burhanazeem.github.io/open-cambridge/tour/watch.mp4"').replace('▶ Watch film · 68 s','▶ Watch film online · 68 s')
     Path(sys.argv[1]).write_text(html)

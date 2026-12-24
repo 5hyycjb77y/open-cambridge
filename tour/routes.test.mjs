@@ -4,9 +4,9 @@ import {readFileSync,statSync} from 'node:fs'
 import {routes,routeFor} from './routes.mjs'
 
 const file=path=>new URL(path,import.meta.url)
-test('the eight cameras keep their URLs, fallbacks and evidence labels',()=>{
+test('the ten cameras keep their URLs, fallbacks and evidence labels',()=>{
  const player=readFileSync(file('./player.mjs'),'utf8')
- assert.deepEqual(routes.map(r=>r.id),['then','now','harvard','tunnel','stata','hampshire','deck','station'])
+ assert.deepEqual(routes.map(r=>r.id),['then','now','harvard','empty','tunnel','stata','study','hampshire','deck','station'])
  for(const route of routes){
   const {id}=route
   assert.equal(routeFor(id),route)

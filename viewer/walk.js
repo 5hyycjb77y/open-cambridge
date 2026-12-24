@@ -1,3 +1,5 @@
+import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
+import { placeView } from "./place-view.js";
 import { addLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
 import { reflectSky } from "./window-sky.js";
 import { recordsFor } from "./walk-records.js";
@@ -10,6 +12,7 @@ import { readCity } from "./context.js";
 import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
+import { faster, followTurn, readPace, turnLabel, walkRate } from "./walking.mjs";
 import { drawGround } from "./ground.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { houses, ensureTiles, hasModel } from "./houses.js";
@@ -73,7 +76,7 @@ let state = {
   range: 225,
   angle: 38 * rad,
   plain: false,
-  slowWalk: new URLSearchParams(location.search).get("pace") === "stroll",
+  pace: readPace(new URLSearchParams(location.search).get("pace")),
   grade: (new URLSearchParams(location.search).get("grade") ?? "film") === "film",
   textures: trialTextures(location.search),
   textured: new URLSearchParams(location.search).get("surfaces") !== "basic",
@@ -128,7 +131,7 @@ function setup() {
     cam.aspect = innerWidth / innerHeight;
     cam.fov = innerWidth < 640 ? 73 : 66;
     cam.updateProjectionMatrix();
-    applyLighting();
+    if(localView)localView.fit();else applyLighting();
     dirty = true;
   }
   size();
@@ -280,16 +283,23 @@ function updateMap(s) {
   ctx.font = "700 23px system-ui";
   ctx.textAlign = "center";
   ctx.fillText("N", 172, 36);
+  for(const site of places){
+    const x=center+k*(site.origin[0]-s.x),y=center-k*(site.origin[1]-s.y);
+    if(Math.hypot(x-center,y-center)<28||Math.hypot(x-center,y-center)>152)continue;
+    ctx.fillStyle="#075852";ctx.strokeStyle="white";ctx.lineWidth=4;
+    ctx.beginPath();ctx.arc(x,y,12,0,2*Math.PI);ctx.fill();ctx.stroke();
+  }
   shownMap = s;
 }
 function updateHUD(s) {
+  syncPlaces(s);
   updateMap(s);
   if (s.name !== lastStreet) {
     lastStreet = s.name;
     $("search").placeholder = s.name ? "⌕  " + s.name : "Find a parcel";
     $("search").title = s.name;
-    $("turns").hidden = true;
   }
+  if (pendingTurn) $("direction").textContent = turnLabel(pendingTurn) + " · " + Math.ceil(pendingTurn.distance) + " ft";
   $("photos").href = streetViewURL(
     s.x,
     s.y,
@@ -297,6 +307,11 @@ function updateHUD(s) {
     Math.round(state.tilt / rad),
     84,
   );
+  if(localView){
+    $("steps").textContent="Drag to look · Walk to explore · Turn for nearby streets";
+    $("foot").textContent=localView.place.title+" · "+(localView.place.id==="alewife"?"Illustrative proposal":"Illustrated walk");
+    return;
+  }
   $("steps").textContent = state.roof
     ? "Drag to orbit · Scroll to zoom · Selected parcel in orange"
     : "Drag to look · ↑ ↓ Move · Select a building for details";
@@ -375,9 +390,137 @@ function parcelOverlay() {
       );
     }
   }
-  mark.visible = state.roof;
+  if(mark)mark.visible = state.roof;
 }
+// A short local walk is connected to a street, never part of the street graph.
+let localView=null,placeBusy=false,nearby=null;
+const placeHash=p=>"#place="+placeKey(p);
+function syncPlaces(s){
+  const p=localView?.place;
+  const next=p||nearbyPlace(s);
+  if(nearby===next)return;
+  nearby=next;
+  for(const btn of $("places").children){
+    btn.setAttribute("aria-pressed",String(btn.dataset.id===next?.id));
+  }
+  $("placeBar").hidden=!next||!!p;
+  if(next&&!p){
+    $("vicinity").textContent=next.title;
+    $("openSpot").textContent=next.id==="alewife"?"View potential →":next.hint+" →";
+  }
+}
+function restoreCity(){
+  renderer.shadowMap.autoUpdate=false;
+  renderer.toneMapping=T.NoToneMapping;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.45:1.55));
+  renderer.setSize(innerWidth,innerHeight,false);
+  delete document.body.dataset.place;
+  $("localBar").hidden=true;
+  $("placeSettings").open=false;
+  lastStreet="";lastUI=0;nearby=null;
+  showMode();
+}
+function releasePlace(update=true){
+  if(!localView)return;
+  const site=localView.place;
+  localView.dispose();
+  localView=null;
+  restoreCity();
+  turnToPath();
+  if(update&&location.hash.startsWith("#place="))history.replaceState(null,"","#street="+site.id);
+  dirty=true;
+}
+function facePlace(){
+  const view=localView.sample();
+  state.yaw=view.yaw+(localView.dir<0?Math.PI:0);
+  state.tilt=clamp(view.tilt,-.5,.62);
+  dirty=true;
+}
+function localStep(feet){
+  if(!localView)return false;
+  const old=localView.sample();
+  localView.d+=localView.dir*feet;
+  if(localView.d<0||localView.d>localView.path.length){
+    releasePlace();
+    notice("Continuing on "+at().name,1700);
+    return false;
+  }
+  const next=localView.sample();
+  state.yaw+=Math.atan2(Math.sin(next.yaw-old.yaw),Math.cos(next.yaw-old.yaw));
+  state.tilt=clamp(state.tilt+next.tilt-old.tilt,-1.05,1.32);
+  dirty=true;
+  return true;
+}
+async function goPlace(place,onStreet=false,initial=false){
+  if(placeBusy)return;
+  setWalk(false);held.clear();clearTurn();
+  const same=localView?.place.id===place.id;
+  const resume=!onStreet&&nearby?.id===place.id&&!state.roof?pos:null;
+  const match=same&&place.id==="central"
+    ? {distance:localView.d,dir:localView.dir,yaw:state.yaw,tilt:state.tilt}
+    : null;
+  const hash=onStreet?"#street="+place.id:placeHash(place);
+  releasePlace(false);
+  placeBusy=true;
+  $("placeSettings").open=false;
+  $("search").blur();$("search").value="";$("results").replaceChildren();
+  $("detail").hidden=true;$("notice").hidden=true;
+  $("cover").hidden=false;$("loading").textContent="Opening "+place.title+"…";
+  state.roof=false;state.plain=false;selected=-1;focusB=null;chosen=null;
+  pos=resume||streetEntry(nav,place);
+  $("atlas").href="Cambridge.html";
+  turnToPath();
+  if(place.id==="alewife"&&!place.model&&!onStreet){
+    const s=at();
+    state.yaw=ang(place.origin[0]-s.x,place.origin[1]-s.y);
+  }
+  showMode();
+  if(!initial&&location.hash!==hash) history.pushState(null,"",hash);
+  try{
+    await loadBlock(true);
+    if(place.model&&!onStreet){
+      try{
+        localView=await placeView(renderer,place,()=>{dirty=true});
+        document.body.dataset.place=place.model;
+        $("localBar").hidden=false;
+        $("localName").textContent=place.title;
+        const alt=({now:"then",then:"central",deck:"station",station:"deck"})[place.model];
+        $("alternate").hidden=!alt;
+        $("alternate").textContent=({then:"1916",central:"Today",station:"Add station",deck:"Park only"})[alt]||"";
+        $("alternate").onclick=()=>goPlace(placeFor(alt)).catch(error);
+        $("placeTrafficName").textContent=place.id==="alewife"?"Train":place.model==="then"?"Motorcar":"Traffic";
+        canvas.classList.remove("film");
+        await localView.start();
+        if(match){
+          localView.d=match.distance;localView.dir=match.dir;
+          state.yaw=match.yaw;state.tilt=match.tilt;
+        }else facePlace();
+      }catch(e){
+        console.warn("Detailed view unavailable",e);
+        localView?.dispose();localView=null;
+        restoreCity();
+        turnToPath();
+        notice("The detailed view could not load. You can still walk the city streets.");
+      }
+    }
+    nearby=null;lastUI=0;dirty=true;
+    draw();
+  }finally{
+    placeBusy=false;
+    $("cover").hidden=true;
+    clock.getDelta();
+  }
+}
+
 function draw() {
+  if(localView){
+    localView.render(state);
+    if(!lastUI||performance.now()-lastUI>120){
+      updateHUD(localView.sample());lastUI=performance.now();
+    }
+    dirty=false;
+    return;
+  }
   parcelOverlay();
   const s = at(),
     dx = Math.sin(state.yaw),
@@ -416,7 +559,18 @@ function draw() {
   }
   dirty = false;
 }
+let pendingTurn = null;
+function closeTurnMenu() {
+  $("turns").hidden = true;
+  $("nextTurn").setAttribute("aria-expanded", "false");
+  $("turnPlan").hidden = !pendingTurn;
+}
+function clearTurn() {
+  pendingTurn = null;
+  closeTurnMenu();
+}
 function setWalk(run) {
+  if (run) closeTurnMenu();
   state.auto = run;
   document.body.classList.toggle("strolling", run && state.light === "rain" && !state.plain);
   $("walk").classList.toggle("on", run);
@@ -424,6 +578,7 @@ function setWalk(run) {
   dirty = true;
 }
 function turnToPath() {
+  if(localView)return facePlace();
   let s = at();
   state.yaw = ang(s.dx, s.dy);
   state.tilt = 5 * rad;
@@ -431,8 +586,15 @@ function turnToPath() {
   dirty = true;
 }
 function step(feet) {
+  if(placeBusy||localStep(feet))return;
+  if (!$("turns").hidden) closeTurnMenu();
   const prev = at();
-  pos = nav.advance(pos, feet);
+  if (pendingTurn) {
+    const result = followTurn(nav, pos, feet, pendingTurn);
+    pos = result.pos;
+    pendingTurn = result.turn;
+    if (!pendingTurn) clearTurn();
+  } else pos = nav.advance(pos, feet);
   const next = at();
   focusB = null;
   if (Math.hypot(next.x - prev.x, next.y - prev.y) < 0.0001) {
@@ -450,6 +612,8 @@ function step(feet) {
 }
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
+  if(placeBusy){requestAnimationFrame(frame);return}
+  if(localView?.animate(dt))dirty=true;
   if (held.has("ArrowLeft") || held.has("a")) {
     state.yaw -= 1.25 * dt;
     dirty = true;
@@ -461,7 +625,7 @@ function frame() {
   const drive =
     held.has("ArrowUp") || held.has("w") ? 1 : held.has("ArrowDown") || held.has("s") ? -1 : 0;
   if (drive || state.auto)
-    step(dt * (state.slowWalk ? 4.2 * (drive || 1) : drive ? 19 * drive : state.light === "rain" && !state.plain ? 5.1 : 10));
+    step(dt * walkRate(state, drive));
   if (dirty) draw();
   requestAnimationFrame(frame);
 }
@@ -549,8 +713,10 @@ function showMode() {
   $("art").classList.toggle("on", !state.plain);
 }
 async function jump(i, initial = false, targetRow) {
+  releasePlace(false);
   setWalk(false);
-  $("detail").hidden = $("turns").hidden = true;
+  clearTurn();
+  $("detail").hidden = true;
   $("search").value = "";
   $("results").replaceChildren();
   const p = P[i];
@@ -772,6 +938,10 @@ function describe(b) {
   dirty = true;
 }
 function pick(x, y) {
+  if(localView){
+    notice("Choose City streets to select buildings and inspect parcels.",2100);
+    return;
+  }
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
   for (let hit of ray.intersectObject(solids, true)) {
     const d = hit.object.userData,
@@ -788,6 +958,18 @@ function pick(x, y) {
 function controls() {
   const q = $("search"),
     list = $("results");
+  for(const place of places){
+    const button=document.createElement("button");
+    button.textContent=place.label;button.dataset.id=place.id;
+    button.title=place.title+" · "+place.hint;
+    button.onclick=()=>goPlace(place).catch(error);
+    button.setAttribute("aria-pressed",String(nearby?.id===place.id));
+    $("places").append(button);
+  }
+  $("openSpot").onclick=()=>{
+    if(nearby)goPlace(nearby.id==="alewife"?placeFor("deck"):nearby).catch(error);
+  };
+  $("backToCity").onclick=()=>{setWalk(false);releasePlace()};
   const keys = P.map((p) => [norm(p[0]), norm(p[1]), norm(p[2])]);
   function results() {
     const query = norm(q.value);
@@ -842,6 +1024,11 @@ function controls() {
         (tunnels ? link("campus/?site=mit&view=tunnels","MIT tunnels","Cutaway") : "");
       list.innerHTML = (query ? "" : "<span>Explore a campus</span>") + items + (hits.length ? list.innerHTML : "");
     }
+    const matches=matchPlaces(query);
+    if(matches.length){
+      const items=matches.map(p=>'<button data-place="'+p.id+'">'+p.title+'<small>'+p.hint+'</small></button>').join("");
+      list.innerHTML='<span>Walk here</span>'+items+(hits.length||campus.length||tunnels?list.innerHTML:"");
+    }
     fitSearch();
   }
   function fitSearch() {
@@ -886,13 +1073,15 @@ function controls() {
     const btn = e.target.closest("button");
     if (btn) {
       q.blur();
-      if (btn.dataset.campus) location.assign(btn.dataset.campus);
+      if (btn.dataset.place)goPlace(placeFor(btn.dataset.place)).catch(error);
+      else if (btn.dataset.campus) location.assign(btn.dataset.campus);
       else jump(+btn.dataset.id).catch(error);
     }
   };
   document.addEventListener("pointerdown", (e) => {
+    if (!e.target.closest("#placeSettings"))$("placeSettings").open=false;
     if (!e.target.closest("#searchbox")) list.replaceChildren();
-    if (!e.target.closest("#junction")) $("turns").hidden = true;
+    if (!e.target.closest("#junction")) closeTurnMenu();
   });
   let pointer;
   canvas.onpointerdown = (e) => {
@@ -930,6 +1119,7 @@ function controls() {
   const key = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   addEventListener("keydown", (e) => {
     if (
+      $("placeSettings").contains(e.target) ||
       e.target === $("light") ||
       e.target === q ||
       list.contains(e.target) ||
@@ -940,7 +1130,7 @@ function controls() {
     )
       return;
     if (e.key === "Escape") {
-      $("turns").hidden = true;
+      closeTurnMenu();
       closeDetails();
       setWalk(false);
     }
@@ -967,7 +1157,7 @@ function controls() {
   };
   $("walk").onclick = () => {
     if (state.roof) changeView(false);
-    if (!state.auto && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
+    if (!localView && !state.auto && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
     setWalk(!state.auto);
   };
   $("prev").onclick = () => {
@@ -979,6 +1169,8 @@ function controls() {
     step(28);
   };
   $("reverse").onclick = () => {
+    clearTurn();
+    if(localView)localView.dir*=-1;
     pos.dir *= -1;
     turnToPath();
   };
@@ -1005,14 +1197,25 @@ function controls() {
       showFinishes();
     };
   }
-  $("slowWalk").checked = state.slowWalk;
-  $("slowWalk").onchange = (event) => {
-    state.slowWalk = event.target.checked;
+  function showPace() {
+    const pace = state.pace;
+    const speed = pace === "stroll" ? "Stroll" : pace + "×";
+    const action = pace === 4 ? "Reset" : "Faster";
+    $("slowWalk").checked = pace === "stroll";
+    $("faster").textContent = action + " · " + speed;
+    $("faster").title = (pace === 4 ? "Reset speed" : "Walk faster") + " · " + faster(pace) + "×";
+  }
+  function setPace(pace) {
+    state.pace = pace;
+    showPace();
     const url = new URL(location.href);
-    if (state.slowWalk) url.searchParams.set("pace", "stroll");
-    else url.searchParams.delete("pace");
+    if (pace === 1) url.searchParams.delete("pace");
+    else url.searchParams.set("pace", pace);
     history.replaceState(null, "", url);
-  };
+  }
+  showPace();
+  $("faster").onclick = () => setPace(faster(state.pace));
+  $("slowWalk").onchange = (event) => setPace(event.target.checked ? "stroll" : 1);
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
     const url = new URL(location.href);
@@ -1036,40 +1239,73 @@ function controls() {
   $("art").onclick = () => style(false).catch(error);
   $("raw").onclick = () => style(true).catch(error);
   $("nextTurn").onclick = () => {
+    if (!$("turns").hidden) return closeTurnMenu();
     setWalk(false);
+    held.clear();
+    releasePlace();
+    if (state.roof) changeView(false);
+    closeDetails();
+    const junctions = nav.junctions(pos);
     const el = $("turns");
-    if (!el.hidden) {
-      el.hidden = true;
-      return;
-    }
-    const options = nav.turns(pos);
-    if (!options.length) {
-      notice("No turn within 600 ft. Try reversing direction.");
-      return;
-    }
-    el.innerHTML =
-      '<span class="caption" style="padding:4px 8px">Junction · ' +
-      Math.round(options[0].distance) +
-      " ft</span>";
-    options.forEach((item) => {
-      const b = document.createElement("button");
-      b.textContent = (item.angle < -22 ? "↰ " : item.angle > 22 ? "↱ " : "↑ ") + item.name;
-      b.onclick = () => {
-        el.hidden = true;
-        pos = nav.advance(item.pos, 12);
-        turnToPath();
-        closeDetails();
-        loadBlock(true).catch(error);
-      };
-      el.append(b);
-    });
+    $("turnPlan").hidden = true;
+    $("nextTurn").setAttribute("aria-expanded", "true");
     el.hidden = false;
+    function menu(index) {
+      const options = junctions[index];
+      const head = document.createElement("div");
+      head.className = "turnHeading";
+      head.textContent = options ? "Junction · " + Math.ceil(options[0].distance) + " ft ahead" : "No junction ahead within a mile";
+      el.replaceChildren(head);
+      function button(label, click, holder = el) {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.onclick = click;
+        holder.append(b);
+      }
+      for (const item of options ?? []) {
+        button(turnLabel(item), () => {
+          pendingTurn = item;
+          turnToPath();
+          lastUI = 0;
+          setWalk(true);
+          $("nextTurn").focus();
+        });
+      }
+      if (junctions.length > 1) {
+        const browse = document.createElement("div");
+        browse.className = "browseTurns";
+        if (index) button("‹ Earlier", () => menu(index - 1), browse);
+        if (index < junctions.length - 1) button("Next junction ›", () => menu(index + 1), browse);
+        el.append(browse);
+      }
+      if (!options) button("↶ Turn around", () => $("reverse").click());
+      el.scrollTop = 0;
+      el.querySelector("button").focus({ preventScroll: true });
+    }
+    menu(0);
+  };
+  $("cancelTurn").onclick = clearTurn;
+  $("goNow").onclick = () => {
+    if (!pendingTurn) return;
+    // Jump to the chosen street's entry node. Let Walk continue from there.
+    pos = pendingTurn.pos;
+    clearTurn();
+    turnToPath();
+    closeDetails();
+    loadBlock(true).catch(error);
   };
   mini.onclick = (e) => {
     if (!shownMap) return;
+    clearTurn();
     const b = mini.getBoundingClientRect(),
       x = shownMap.x + (((e.clientX - b.left) / b.width - 0.5) * 344) / 0.49,
       y = shownMap.y - (((e.clientY - b.top) / b.height - 0.5) * 344) / 0.49;
+    for(const site of places){
+      if(Math.hypot(site.origin[0]-x,site.origin[1]-y)<37){
+        goPlace(site).catch(error);return;
+      }
+    }
+    releasePlace();
     pos = nav.nearest(x, y, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });
     setWalk(false);
     turnToPath();
@@ -1103,6 +1339,9 @@ async function start() {
   async function locate() {
     const requestedHash = location.hash;
     const [loc, ...modes] = requestedHash.slice(1).split("~");
+    const place=/^(place|street)=([a-z]+)$/.exec(loc);
+    if(place&&placeFor(place[2]))return goPlace(placeFor(place[2]),place[1]==="street",true);
+    releasePlace(false);
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
     const index = P.findIndex((p) => p[2] === loc);
@@ -1118,7 +1357,7 @@ async function start() {
   await locate();
   controls();
   addEventListener("hashchange", () => locate().catch(error));
-  renderer.compile(city, cam);
+  if(!localView)renderer.compile(city, cam);
   clock.start();
   frame();
   $("cover").hidden = true;

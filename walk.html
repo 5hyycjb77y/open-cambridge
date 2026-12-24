@@ -369,6 +369,14 @@
       #nav #walk.on {
         background: #d4e9da;
       }
+      #nav #faster {
+        padding: 10px;
+        min-width: 100px;
+        font-size: 14px;
+        color: var(--pine);
+        background: #edf5f0;
+      }
+      #nav #faster:hover { background: #d4e9da; }
       #nav #steps {
         color: white;
         font-size: 12px;
@@ -385,14 +393,48 @@
         flex-direction: column;
         align-items: end;
         gap: 7px;
-        max-width: 30vw;
+        max-width: min(255px, 30vw);
+      }
+      #nextTurn {
+        color: var(--paper);
+        background: var(--pine);
+        min-width: 76px;
+      }
+      #nextTurn:hover,
+      #nextTurn[aria-expanded="true"] { background: #073e3b; }
+      #turns, #turnPlan {
+        width: min(250px, 100%);
+        font-size: 13px;
+      }
+      #turnPlan { display: grid; grid-template-columns: auto auto; }
+      #turnPlan #direction {
+        grid-column: 1 / -1;
+        font-weight: 600;
+        padding: 5px 9px;
+        overflow-wrap: anywhere;
       }
       #turns {
         display: block;
-        max-height: 230px;
+        max-height: min(320px, 55dvh);
         overflow: auto;
-        min-width: 165px;
-        font-size: 13px;
+        overscroll-behavior: contain;
+      }
+      .turnHeading {
+        padding: 6px 9px;
+        font-weight: 600;
+        color: #52716b;
+        border-bottom: 1px solid var(--edge);
+      }
+      #turns .browseTurns {
+        border-top: 1px solid var(--edge);
+        display: flex;
+      }
+      #turns .browseTurns button {
+        flex: 1 1 auto;
+        width: auto;
+        padding-inline: 6px;
+        font-size: 12px;
+        justify-content: center;
       }
       #turns button {
         display: flex;
@@ -520,7 +562,8 @@
         #toolbar {
           gap: 4px;
         }
-        #nextTurn {
+        #junction button, #photos {
+          padding-inline: 9px;
           font-size: 12px;
         }
         #level button {
@@ -582,10 +625,10 @@
         #junction {
           bottom: 95px;
           right: 10px;
-          max-width: 62vw;
+          max-width: min(250px, calc(100vw - 132px));
         }
         #turns {
-          max-height: 150px;
+          max-height: min(290px, 46dvh);
         }
         #junction button,
         #photos {
@@ -593,7 +636,12 @@
           font-size: 12px;
         }
         #nav button {
-          padding: 7px 13px;
+          padding: 8px;
+        }
+        #nav #faster {
+          min-width: 92px;
+          font-size: 13px;
+          padding: 10px 7px;
         }
         #nav #walk {
           padding: 9px 14px;
@@ -612,6 +660,9 @@
         }
       }
       @media (max-width: 370px) {
+        #nav button { min-width: 31px; padding-inline: 4px; }
+        #nav #walk { min-width: 76px; padding-inline: 7px; }
+        #nav #faster { min-width: 80px; font-size: 12px; padding-inline: 5px; }
         #style button,
         #level button {
           padding-inline: 5px;
@@ -630,7 +681,7 @@
           bottom: 33px;
         }
         #turns {
-          max-height: 101px;
+          max-height: min(205px, calc(100dvh - 192px));
         }
         #junction {
           bottom: 35px;
@@ -644,23 +695,88 @@
           padding: 7px;
         }
       }
-      .strolling :is(header, #map, #junction, #detail, #nav #steps, #nav button:not(#walk)) {
-        visibility: hidden;
+      @media (max-width: 790px) and (max-height: 530px) {
+        #junction { bottom: 85px; }
+        #turns { max-height: min(190px, calc(100dvh - 250px)); }
       }
-      .strolling #nav .card {
-        background: transparent;
-        box-shadow: none;
+      @media (max-width: 600px) and (max-height: 530px) {
+        #map { bottom: 84px; }
       }
-      .strolling #nav #walk {
-        background: #0d242b99;
-        color: white;
-        box-shadow: inset 0 0 0 1px #ffffff55;
-      }
+      .strolling :is(header, #map, #detail, #nav #steps) { visibility: hidden; }
+      .strolling :is(#photos, #prev, #next, #center, #reverse) { display: none; }
       .caution {
         color: #803b1c;
         font-size: 12px;
         border-left: 3px solid #e59652;
         padding-left: 9px;
+      }
+      #places,#placeBar,#localBar {
+        position:fixed;left:50%;transform:translateX(-50%);
+        display:flex;align-items:center;justify-content:center;white-space:nowrap;
+      }
+      #places {
+        top:81px;z-index:2;gap:2px;background:#103633ed;box-shadow:var(--shade);
+        padding:4px;border-radius:22px;color:white;
+      }
+      #places button {font-size:13px;border-radius:18px;padding:8px 15px}
+      #places button:hover {background:#32665f}
+      #places button[aria-pressed="true"]{background:var(--warm);color:#193d39}
+      #localBar {top:18px;z-index:4}
+      #localName {padding:0 12px;font-size:14px}
+      #placeBar {top:131px;z-index:2}
+      #vicinity {padding:0 11px;font-weight:650}
+      #openSpot {color:#163f3b;background:var(--warm)}
+      #placeSettings {position:relative}
+      #placeSettings summary {
+        background:var(--paper);padding:10px 13px;cursor:pointer;
+        border-radius:13px;font-weight:600;box-shadow:var(--shade);
+      }
+      #placeOptions {position:absolute;right:0;top:calc(100% + 9px);
+        display:grid;padding:14px;gap:12px;min-width:206px;box-shadow:var(--shade)}
+      #placeOptions select {margin-left:8px;font:inherit;color:inherit}
+      #placeOptions input {accent-color:var(--pine)}
+      #placeOptions button {background:#e1eeea;padding:8px}
+      body:has(#turns:not([hidden])) #notice {display:none}
+      #notice {top:auto;bottom:156px;pointer-events:none}
+      body:not([data-place]) #placeSettings,
+      [data-place] :is(#level,#lightPicker,#style,#photos),
+      body:has(#detail:not([hidden])) :is(#places,#placeBar),
+      body:has(#results:not(:empty)) :is(#places,#placeBar,#localBar),
+      .strolling #places {display:none}
+      @media(min-width:791px) and (max-width:1190px) {
+        #localName {display:none}
+        #localBar {top:10px;left:51%}
+      }
+      @media(max-width:790px) {
+        #localBar{top:76px}
+        [data-place] #places {top:135px}
+        #places {top:75px}
+        #placeBar {top:125px}
+      }
+      @media(max-width:790px) {
+        #places {top:111px;padding:3px;gap:0}
+        #places button {font-size:12px;min-height:34px;padding:6px clamp(5px,1.85vw,14px)}
+        #placeBar {top:158px}
+        #placeBar button,#localBar button,#vicinity {padding:8px;font-size:12px}
+        [data-place] #searchbox {width:calc(100% - 135px)}
+        #placeSettings summary {font-size:12px;padding:12px 8px}
+        #localBar {top:62px}
+        #localName {font-size:13px;padding:0 7px}
+        [data-place] #places {top:111px}
+        #notice{bottom:215px;top:auto;font-size:12px}
+      }
+      @media(max-width:360px) {
+        #places button {padding-inline:4px;font-size:11px}
+        #placeBar button,#localBar button,#vicinity,#localName {padding:7px 5px;font-size:11px}
+      }
+      @media(min-width:791px) and (max-width:1050px) {
+        #places {top:68px}
+        #placeBar {top:115px}
+      }
+      @media(max-height:535px) {
+        #places,#placeBar,[data-place] #places {top:auto;bottom:auto}
+        #places,[data-place] #places {display:none}
+        #placeBar {top:110px}
       }
     </style>
   </head>
@@ -695,7 +811,7 @@
           id="search"
           type="search"
           placeholder="Search an address"
-          aria-label="Find a street or parcel"
+          aria-label="Find a place, street or parcel"
           autocomplete="off"
         />
         <div id="results"></div>
@@ -721,9 +837,30 @@
         <div class="card" id="style">
           <button id="art" class="on">Illustrated</button><button id="raw" title="Plain geometry without fog, trees or decorative building details">Geometry</button>
         </div>
+        <details id="placeSettings">
+          <summary>Display</summary>
+          <div id="placeOptions" class="card">
+            <label>Quality <select id="placeQuality">
+              <option value="auto">Auto</option><option value="2">High</option>
+              <option value="1">Balanced</option><option value="0">Light</option>
+            </select></label>
+            <label><input type="checkbox" id="placePeople"> People</label>
+            <label><input type="checkbox" id="placeTraffic"> <span id="placeTrafficName">Traffic</span></label>
+            <button id="resetPlace">Restore automatic</button>
+          </div>
+        </details>
         <button id="help" title="View settings and controls" aria-label="View settings and controls">?</button>
       </div>
     </header>
+    <nav id="places" aria-label="Walk to a place"></nav>
+    <div id="placeBar" class="card" hidden>
+      <span id="vicinity"></span><button id="openSpot">View potential →</button>
+    </div>
+    <div id="localBar" class="card" hidden>
+      <strong id="localName"></strong>
+      <button class="pine" id="alternate" hidden></button>
+      <button id="backToCity">City streets →</button>
+    </div>
     <aside id="detail" class="card" hidden>
       <button id="close" aria-label="Close details">×</button>
       <div id="parcel"></div>
@@ -739,12 +876,18 @@
         <button id="walk">▶ &nbsp; Walk</button
         ><button id="next" title="Step ahead" aria-label="Step ahead">+</button
         ><button id="center" title="Look ahead" aria-label="Look ahead">◎</button>
+        <button id="faster">Faster · 1×</button>
       </div>
     </div>
     <div id="junction">
-      <div id="turns" class="card" hidden></div>
+      <div id="turns" class="card" role="group" aria-label="Choose a road" hidden></div>
+      <div id="turnPlan" class="card" hidden>
+        <span id="direction"></span>
+        <button id="goNow" class="pine" title="Skip ahead to this junction">Go now</button>
+        <button id="cancelTurn">Cancel</button>
+      </div>
       <div class="card">
-        <button id="nextTurn">Turn</button
+        <button id="nextTurn" aria-expanded="false" aria-controls="turns"><span aria-hidden="true">↱</span> Turn</button
         ><a
           id="photos"
           href="#"
@@ -763,9 +906,11 @@
     <div id="notice" hidden></div>
     <dialog id="guide">
       <h2>Exploring Cambridge</h2>
-      <p><a href="tour/">Explore the camera routes →</a> Visit Central Square, Harvard Square, MIT and Hampshire Street. Try a proposed park over the tracks at Alewife.</p>
+      <p>Pick a place to walk through its detailed surroundings. Turn or City streets returns you to the mapped road nearby. Short plaza paths and street activity are illustrative. In Alewife, choose View potential to explore two design ideas.</p>
+      <p><a href="tour/">Camera tours and source credits →</a> The Harvard tunnel concept is available separately.</p>
       <label><input id="slowWalk" type="checkbox" /> <b>Stroll at walking pace</b></label>
-      <p>Slow down Walk and keyboard movement to about 3 mph. The + and − buttons still step 28 feet.</p>
+      <p>Stroll slows Walk and keyboard movement to about 3 mph. Use Faster to increase speed
+        from 1× to 2× and 4×. Reset returns to 1×.</p>
       <label><input id="grade" type="checkbox" checked /> <b>Film contrast</b></label>
       <label><input id="textures" type="checkbox" checked /> <b>Brick and clapboard detail</b></label>
       <p>Film contrast deepens shadows and lifts the midtones. Close-up brick and painted boards use illustrative colors. Switch to Geometry to hide both effects.</p>
@@ -774,8 +919,10 @@
         Turn this off for a lighter view.</p>
       <p>
         Use the search box to find a parcel. Drag to look around. Walk follows the mapped street line.
-        The + and − buttons step 28 feet. Use the arrow keys or W and S to move. Use Turn to choose the
-        next connecting road. Click the neighborhood map to change streets.
+        The + and − buttons step 28 feet. Use the arrow keys or W and S to move.
+        Turn pauses the walk and shows roads at upcoming junctions. Choose a road to walk
+        there and turn automatically, or select Go now to skip ahead. Click the neighborhood
+        map to change streets.
         Select a building to read its sources and copy the page address to share that footprint.
         Check this building opens the research index for the same row.
       </p>
@@ -789,7 +936,7 @@
         streets include hand-tuned facades. Use the sun menu to compare the same view under different
         skies. <b>Spring mist</b> brings soft light after a shower. <b>Blue hour</b> pairs a warm horizon
         with cool shadows. <b>After rain</b> adds wet pavement and evening reflections.
-        Choose Walk to hide the menus while you stroll. Pause to restore them.
+        In After rain, Walk hides the top menus. Turn and speed controls stay available.
         Lit windows and weather are invented. Streetlights use mapped pole locations and approximate
         fixtures. These light settings are illustrative. Do not use them to
         measure shade at a specific date or time. <b>Geometry</b> shows
@@ -822,6 +969,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=4431ee9d0e"></script>
+    <script defer src="walk/app.js?v=9ac87f4c77"></script>
   </body>
 </html>

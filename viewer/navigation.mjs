@@ -331,31 +331,37 @@ export function createNavigator(paths, options = {}) {
     }
   }
 
-  function turns(pos, opt = {}) {
+  // Look past intermediate junctions along the same path that advance() would
+  // follow. Never treat a geometric crossing as a connected road.
+  function junctions(pos, { maxAhead = 5280, limit = 3 } = {}) {
     let { i, d, dir } = norm(pos);
-    if (!(LEN[i] > 0)) return [];
-    const maxAhead = opt.maxAhead ?? 600;
-    let dist = 0;
-    for (let hops = 0; hops < maxHops; hops++) {
-      dist += dir > 0 ? LEN[i] - d : d;
-      if (dist > maxAhead) return [];
-      const choices = options_(i, dir > 0 ? 1 : 0);
-      if (choices.length === 0) return [];
+    const result = [], visited = new Set();
+    if (!(LEN[i] > 0)) return result;
+    let distance = 0;
+    for (let hops = 0; hops < maxHops && result.length < limit; hops++) {
+      distance += dir > 0 ? LEN[i] - d : d;
+      const end = dir > 0 ? 1 : 0;
+      if (distance > maxAhead || visited.has(2 * i + end)) break;
+      visited.add(2 * i + end);
+      const choices = options_(i, end);
+      if (!choices.length) break;
       if (choices.length > 1) {
-        return choices
-          .sort((a, b) => a.angle - b.angle)
-          .map((o) => ({
-            pos: { i: o.i, d: o.d, dir: o.dir },
-            name: NAME[o.i],
-            angle: Math.round(o.angle * 10) / 10 + 0,
-            major: !!MAJOR[o.i],
-            distance: dist,
-          }));
+        result.push(choices.slice().sort((a, b) => a.angle - b.angle).map((o) => ({
+          pos: { i: o.i, d: o.d, dir: o.dir },
+          name: NAME[o.i],
+          angle: Math.round(o.angle * 10) / 10 + 0,
+          major: !!MAJOR[o.i],
+          distance,
+        })));
       }
-      ({ i, d, dir } = choices[0]); // pass-through node: keep looking ahead
+      ({ i, d, dir } = choices.length === 1 ? choices[0] : pick(i, end));
     }
-    return [];
+    return result;
   }
 
-  return { nearest, sample, advance, turns };
+  function turns(pos, { maxAhead = 600 } = {}) {
+    return junctions(pos, { maxAhead, limit: 1 })[0] ?? [];
+  }
+
+  return { nearest, sample, advance, turns, junctions };
 }
