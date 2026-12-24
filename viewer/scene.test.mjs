@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { Group, Raycaster, Triangle, Vector3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { cityPoint, gridPoint, nearby, tileStream } from "../layers/tiles.mjs";
-import { loadCity } from "./load-city.mjs";
+import { buildingAt, loadCity } from "./load-city.mjs";
 
 test("Berkshire block loads offline and a roof hit resolves to footprint 6156", async () => {
   const bytes = await readFile(new URL("../examples/berkshire/7_3.glb", import.meta.url));
@@ -121,4 +121,40 @@ test("the Three.js adapter positions a tile, reuses it, then unloads it", async 
   assert.equal(world.children[0], object);
   await city.update([0, 20, 0], 35);
   assert.equal(world.children.length, 0);
+});
+
+test("static batches preserve every building hit, parcel link and review flag", async () => {
+  const url = new URL("../examples/berkshire/index.json", import.meta.url);
+  async function read(path) {
+    const b = await readFile(path);
+    return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+  }
+  const individual = new Group(), batched = new Group();
+  const a = await loadCity(individual, url, { read });
+  const b = await loadCity(batched, url, { read, batchBuildings: true });
+  for (const city of [a, b]) await city.update([1792, 30, 768], 25);
+  for (const group of [individual, batched]) group.updateMatrixWorld(true);
+  const source = individual.children[0].children.filter(o => o.userData.source_row);
+  const merged = batched.children[0].children.filter(o => o.userData.buildingRanges);
+  assert.equal(source.length, 126);
+  assert.equal(merged.length, 2);
+  assert.equal(buildingAt({ object: batched.getObjectByName("roads"), faceIndex: 0 }), null);
+  assert.equal(buildingAt(undefined), null);
+  const ray = new Raycaster();
+  for (const obj of source) {
+    // Pick the centroid of the first roof triangle on every exported solid.
+    const pos = obj.geometry.attributes.position;
+    const triangle = new Triangle(...[0, 1, 2].map(i => new Vector3().fromBufferAttribute(pos, i)));
+    const origin = obj.localToWorld(triangle.getMidpoint(new Vector3()));
+    origin.y += 1;
+    ray.set(origin, new Vector3(0, -1, 0));
+    const expected = ray.intersectObject(obj)[0];
+    assert.equal(buildingAt(expected).source_row, obj.userData.source_row);
+    const actual = ray.intersectObjects(merged).find(hit =>
+      buildingAt(hit)?.source_row === obj.userData.source_row);
+    assert.deepEqual(buildingAt(actual), buildingAt(expected));
+    assert.ok(actual.point.distanceTo(expected.point) < 1e-6);
+  }
+  a.clear();
+  b.clear();
 });

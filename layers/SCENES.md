@@ -33,6 +33,27 @@ await city.update(here, 125, ahead);
 
 A single GLB is centered locally. For multiple files add each tile's `offset_m` once. The adapter already does this. Cells are spaced 256 m apart. Each whole building belongs to the cell containing its footprint centroid. This leaves overhangs and avoids duplicate hits. Load using `bounds_m` in the index, which includes mesh overhangs. A standalone cell can have buildings projecting past its edges or missing neighbors. Parcel and street surfaces are clipped to the cell. Merge parcel fragments by their global ID.
 
+## Rendering and editing
+
+For a moving camera, turn on static batching. Three.js [merges geometry](https://threejs.org/docs/pages/module-BufferGeometryUtils.html) within each tile by shared material. For a click or collision query, pass the actual ray hit to `buildingAt`. It uses the hit triangle to find the original footprint record in either mode. Surface hits return null.
+
+```js
+import { loadCity, buildingAt } from "./viewer/load-city.mjs";
+
+const city = await loadCity(scene, new URL("./city/index.json", location.href),
+  { batchBuildings: true });
+await city.update([1792, 30, 768], 125);
+scene.updateMatrixWorld(true);
+// After setting a Three.js Raycaster from the camera and pointer
+const [hit] = raycaster.intersectObject(scene, true);
+const record = buildingAt(hit);
+if (record) console.log(record.source_row, record.overlaps, record.review_flags);
+```
+
+The Berkshire sample used 133 draw calls with individual objects and 9 with batching in one overhead WebGL test. Both views drew 7,516 triangles and matched across all 720 × 600 pixels. Draw calls measure submissions to the renderer. Actual frame time depends on the device, view and lighting. The option affects the external loader only. It leaves the GLBs and the illustrated walk unchanged.
+
+For an editor that needs to hide or move one building, keep the default individual meshes. [Blender's glTF importer](https://github.com/KhronosGroup/glTF-Blender-IO) can also be used to author details offline. Import the tile as a scale and position reference. Export a new detail separately, keep the tile offset, footprint row and source digest alongside it, and include the observation date and asset license. Check its alignment and cost in the browser. Keep the original collision volume and geographic records independent of art changes.
+
 ## Read the data
 
 - **Position.** The shared origin is 761000 ft east and 2963000 ft north in EPSG:2249. One US survey foot is 1200/3937 m. X points east, Y up, Z south. Use `cityPoint` and `gridPoint` for conversion. Y measures height above the display plane. A future terrain layer needs its own vertical datum.
