@@ -47,6 +47,6 @@ The name on each signal arm runs parallel to its street at node 782. The blade a
 
 ## Credits
 
-Open Cambridge shares the rendered film and poster images under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [adapted photo credits](photos/README.md), [plaza textures](harvard/README.md) and [sky and brick textures](stata/README.md). The project code retains its own license. The film was assembled in FilmCraft at 30 fps with location labels on a separate track. The 3D views run independently from the movie. The portable HTML embeds its interactive assets and links to the online film.
+Open Cambridge shares the rendered film, the [comparison frame](compare.jpg) and the poster images under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [adapted photo credits](photos/README.md), [plaza textures](harvard/README.md) and [sky and brick textures](stata/README.md). The project code retains its own license. The film was assembled in FilmCraft at 30 fps with location labels on a separate track. The 3D views run independently from the movie. The portable HTML embeds its interactive assets and links to the online film.
 
 The [Industrial Sunset pure sky](https://polyhaven.com/a/industrial_sunset_puresky) reflection map in `stata/sky.jpg` is by Sergej Majboroda and Jarod Guest, Poly Haven CC0. The [vehicle meshes](traffic/README.md) are CC0. The build includes notices for Three.js, Earcut and meshoptimizer. The project license and the [source data documentation](../README.md) continue to apply.
