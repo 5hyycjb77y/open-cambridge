@@ -1,0 +1,32 @@
+# Check a building
+
+[Search the footprint index](https://burhanazeem.github.io/open-cambridge/verify/) · [Check Cambridgepark Drive](https://burhanazeem.github.io/open-cambridge/verify/?q=Cambridgepark%20Dr) · [See the amendment demo matches](https://burhanazeem.github.io/open-cambridge/verify/?filter=demo)
+
+The index lists every city footprint classified as BLDG in the bundled snapshot. This includes a fringe beyond Cambridge. A footprint may be one part of a complex. The city also maps other features such as outbuildings, which remain available in the [complete date table](../data/building-dates.csv). A missing model, older source, difference in peak heights or partial lot overlap is a reason to check. None establishes that a structure is wrong.
+
+## Make a contribution
+
+1. Search by street, parcel, building identifier or `#` followed by a row number. Choose **Map** and compare the highlighted feature with [every lot it intersects](../data/building-parcel-overlaps.csv). A street address can cover several structures. A row is specific to this release.
+2. Choose **Get prompt** and paste into your own Codex, or check the same source by hand. Keep any draft local until you decide to share it. A review of one exterior detail does not establish the building’s height, year or dimensions.
+3. For a confirmed dated event, use [site-history.json](../data/site-history.json) as the entry template. Use one entry per row. When a row already has an entry, propose a correction with the previous source and explain the difference. Keep completion, renovation, tenancy and permit dates separate. Give a precise link, a short original description, the section or page and a limitation. Omit residents and owner details.
+4. To propose a public change, edit a fork, run `python3 verify/build.py` then `python3 verify/build.py --check` from its root. Check the building on the [map](../baseline.html) and the index using a local HTTP server. Open a pull request with your evidence. The maintainer verifies the source, reviews the join, updates release checksums and publishes. If the identity is unclear, leave the factual layers untouched and describe what would resolve it.
+
+## Build an application
+
+[buildings.json](buildings.json) contains `columns`, `rows` and SHA-256 checksums of the input files. Use the column names, then join by row **within the same snapshot** and confirm the building ID and parcel. The same ID can represent multiple shapes. Missing values stay empty. The following standard-library example lists Cambridgepark Drive records.
+
+```python
+import json
+from pathlib import Path
+index = json.loads(Path('verify/buildings.json').read_text())
+for values in index['rows']:
+    b = dict(zip(index['columns'], values))
+    if b['street'] == 'Cambridgepark Dr':
+        print(b['row'], b['address'], b['model_date'], b['flags'])
+```
+
+- `sources` lists the title or event category, URL and date checked for an individual observation in [exterior notes](../walk/tiles/observations.json) or [site history](../data/site-history.json). Source-note counts include each footprint once. The assessment and bulk GIS attributes are separate.
+- `flags` includes the [model date checks](../BASELINE.md). The 2010 label describes imagery, not the age of the building. The [method](../walk/MESHES.md) distinguishes ID plus shape matches from spatial matches. Wall families are [assessment hints](../walk/FACADES.md). Unknowns are not visual guesses.
+- `demo` links matched records in the [amendment prototype](../examples/amendment-bridge/README.md). Some links open an entire street. The example covers several feature types. Only its BLDG matches appear here. The [1916 reconstruction](../journey/README.md) is a separate historical application. Neither contributes simulated values to the present-day database.
+
+The [original parcel review pilot](../START.md) has its own claim process. Building checks do not create reservations or post to GitHub.

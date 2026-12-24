@@ -1,0 +1,90 @@
+"use strict";
+const $=id=>document.getElementById(id);
+const choices={
+  all:"Building footprints",from_2010:"2010 model imagery",no_model:"No matched 3D model",notes:"Individual source notes",
+  later_date:"Later construction year",partial_match:"Primary lot under 85%",multiple_parcels:"Overlaps several lots",
+  peak_gap_5ft:"Height gap of 5 ft or more",no_parcel:"No parcel match",no_wall:"Wall material unknown",
+  spatial_only:"Shape-only model match",unnumbered:"No numbered address",demo:"In the amendment demo",unreviewed:"No individual source note"
+};
+const size=20;
+let page=0, rows=[], selected=[], digest='';
+function make(tag,text,cls){
+  const n=document.createElement(tag);n.textContent=text;
+  if(cls)n.className=cls;return n;
+}
+function matches(r,key){
+  if(key==="all")return true;
+  if(key==="notes")return !!r.sources.length;
+  if(key==="unreviewed")return !r.sources.length;
+  if(key==="demo")return !!r.demo;
+  return r.flags.includes(key);
+}
+function url(r){return "https://burhanazeem.github.io/open-cambridge/baseline.html#lot="+encodeURIComponent(r.parcel)+"&row="+r.row+"&dates=1";}
+function brief(r){
+  $("title").textContent=(r.address||"Footprint")+" · row "+r.row;
+  $("text").value=[
+    "Prepare one private, public-source building review for Open Cambridge, Massachusetts. Do not post, contact anyone, pay, or modify the repository.",
+    "Open https://github.com/burhanazeem/open-cambridge/blob/main/verify/README.md. Check the snapshot of data/building-dates.csv (SHA-256 "+digest+"). Confirm source row "+r.row+", building ID "+r.building+", address label "+(r.address||"unknown")+", primary lot "+(r.map_lot||"unknown")+", parcel "+(r.parcel||"unknown")+". Stop and flag any changed identity.",
+    r.parcel?"Inspect "+url(r):"Check the mapped fringe and parcel coverage before assigning any address.",
+    "Existing 3D source date: "+(r.model_date||"no match")+". Review flags: "+(r.flags.join(", ")||"none")+". Check all positive overlaps in data/building-parcel-overlaps.csv and inspect any prior observations.",
+    "Research one important gap in this exact structure's location, massing, roof, exterior or date. Prioritize a dated City record, institutional project record or as-built drawing. Keep permits, proposals, construction and occupancy distinct. Do not infer actual dimensions from an illustration. Do not include personal details.",
+    "Return a local JSON draft with row, building, parcel, address, event_date, kind, description, qualification, publisher, source and checked date. Include the exact page or section. If there is no reliable match, give the uncertainty and next check instead of a claim."
+  ].join("\n\n");
+  $("copy").textContent="Copy prompt";$("prompt").showModal();
+}
+function link(title,href){
+  const a=make("a",title);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a;
+}
+function paint(){
+  const filter=$("filter").value,q=$("q").value.trim().toLowerCase(),needle=q.replace(/\s+/g," ");
+  selected=rows.filter(r=>matches(r,filter)&&(q.startsWith("#")?String(r.row)===q.slice(1):r.terms.includes(needle)));
+  const offset=page*size;
+  $("count").textContent=selected.length?(offset+1)+"–"+Math.min(offset+size,selected.length)+" of "+selected.length.toLocaleString("en-US")+" footprints":"No matching buildings. Try a street name or clear the filter.";
+  $("prev").disabled=!page;$("next").disabled=offset+size>=selected.length;
+  for(const b of $("totals").children)b.setAttribute("aria-pressed",b.dataset.key===filter);
+  $("results").replaceChildren();
+  for(const r of selected.slice(offset,offset+size)){
+    const card=make("section",""),info=make("div",""),facts=make("div",""),go=make("div","","go");
+    info.append(make("h2",r.address||"Unlabeled footprint"),make("small","#"+r.row+" · ID "+r.building+" · "+(r.map_lot?"Lot "+r.map_lot:"No primary lot")));
+    const flags=r.flags.filter(k=>choices[k]&&k!=="from_2010"&&k!=="no_model"&&k!=="no_wall");
+    facts.append(make("div",r.model_date?"Model source · "+r.model_date:"No matched 3D model"),make("small","Wall record · "+(r.wall||"unknown")));
+    if(flags.length)facts.append(make("div",flags.map(k=>choices[k]).join(" · "),"flags"));
+    if(r.parcel)go.append(link("Map ↗",url(r)));
+    if(r.demo)go.append(link("Amendment demo ↗",r.demo));
+    for(const [name,source,checked] of r.sources){
+      const a=link("Source ↗",source);a.title=name+" · checked "+checked;go.append(a);
+    }
+    const task=make("button","Get prompt");task.onclick=()=>brief(r);go.append(task);
+    card.append(info,facts,go);$("results").append(card);
+  }
+  const params=new URLSearchParams();if(q)params.set("q",$("q").value.trim());if(filter!=="all")params.set("filter",filter);
+  history.replaceState(null,"",location.pathname+(params.size?"?"+params:""));
+}
+function update(){page=0;paint()}
+async function start(){
+  const res=await fetch("buildings.json");
+  if(!res.ok)throw Error("Review index missing");
+  const data=await res.json();digest=data.inputs["data/building-dates.csv"];
+  rows=data.rows.map(vals=>{
+    const r=Object.fromEntries(data.columns.map((c,i)=>[c,vals[i]]));
+    r.terms=[r.address,r.street,r.parcel,r.building,r.map_lot].join(" ").toLowerCase();return r;
+  });
+  rows.sort((a,b)=>Number(b.flags.includes("later_date"))-Number(a.flags.includes("later_date"))||
+    Number(!a.address)-Number(!b.address)||a.street.localeCompare(b.street)||parseInt(a.address)-parseInt(b.address)||a.row-b.row);
+  for(const [k,name] of Object.entries(choices))$("filter").append(new Option(name,k));
+  for(const k of ["all","from_2010","no_model","notes"]){
+    const button=make("button","");button.dataset.key=k;
+    button.append(make("strong",rows.filter(r=>matches(r,k)).length.toLocaleString("en-US")),choices[k]);
+    button.onclick=()=>{$("filter").value=k;update()};$("totals").append(button);
+  }
+  const params=new URLSearchParams(location.search);$("q").value=params.get("q")||"";
+  if(Object.hasOwn(choices,params.get("filter")))$("filter").value=params.get("filter");
+  $("reset").onclick=()=>{$("q").value="";$("filter").value="all";update()};
+  $("prev").onclick=()=>{if(page>0){page--;paint();$("q").scrollIntoView({block:"center"})}};
+  $("next").onclick=()=>{if((page+1)*size<selected.length){page++;paint();$("q").scrollIntoView({block:"center"})}};
+  $("q").oninput=$("filter").onchange=update;
+  $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("text").value);$("copy").textContent="Copied"}catch{$("text").focus();$("text").select();$("copy").textContent="Selected for copying"}};
+  $("close").onclick=()=>$("prompt").close();
+  paint();
+}
+start().catch(e=>{$("count").textContent="Couldn’t open the building index. Reload or download the index below.";console.error(e)});

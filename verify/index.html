@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Building review · Open Cambridge</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#163c3a;font:15px/1.5 system-ui,-apple-system,sans-serif}
+main,header{width:min(1160px,92%);margin:auto}
+header,nav,.line,footer,.go{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid #ccd8cd;justify-content:space-between}
+a{color:#09645d;font-weight:600;text-underline-offset:3px}header a{text-decoration:none}
+header>a{font: bold 25px Georgia;letter-spacing:-1px}h1{font:normal clamp(36px,5vw,63px)/1.05 Georgia;letter-spacing:-2px;margin:8px 0 13px}
+.eyebrow{margin-top:30px;font-size:11px;letter-spacing:2px;font-weight:750;color:#974229;text-transform:uppercase}
+p{max-width:760px;color:#465e5c;margin:7px 0 15px;text-wrap:pretty}
+button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #c1d1c9;border-radius:7px;padding:10px 13px;min-width:0;max-width:100%}button,select{cursor:pointer}button:hover{background:#e5eee6}button:disabled{opacity:.47;cursor:default}
+#totals{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:24px 0}#totals button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;font-size:13px;padding:15px;background:transparent}#totals button[aria-pressed=true],.primary{color:white;background:#105750;border-color:#105750}
+strong{font:34px Georgia;margin-bottom:5px;font-variant-numeric:tabular-nums}
+#q{flex:1;min-width:210px}select{min-width:210px}#count{margin:18px 0 8px;font-size:14px;color:#516865}
+section{display:grid;grid-template-columns:1.1fr 1.22fr 1fr;gap:20px;padding:18px 0;border-top:1px solid #cdd6cf;align-items:center}h2{font:22px Georgia;margin:0 0 6px}small{display:block;margin-top:4px;color:#50605d;font-size:13px}
+.flags{color:#92442e;font-size:14px}.go{gap:9px 14px;font-size:13px;justify-content:flex-end}.go button{font-size:13px;font-weight:640}
+footer{justify-content:space-between;margin:12px 0 32px}dialog{border:none;background:#faf8f1;border-radius:12px;padding:24px;width:min(94%,620px);color:#123d37}
+dialog::backdrop{background:#0b332f95}textarea{width:100%;height:42vh;font-size:14px;resize:vertical}.primary:hover{background:#1b6963}
+@media(max-width:780px){section{grid-template-columns:1fr;gap:10px}.go{justify-content:flex-start}#totals{grid-template-columns:repeat(2,1fr)}.line>*{flex:1 1 100%}nav{font-size:13px}header{gap:7px}select{width:100%}#totals button{padding:12px}.eyebrow{margin-top:21px}}
+</style>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header><a href="../">Open Cambridge</a><nav><a href="../baseline.html">Map</a><a href="../journey.html">1916</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/verify/README.md">Method ↗</a></nav></header>
+<main>
+<div class="eyebrow">Cambridge, Massachusetts · 2026 snapshot</div>
+<h1>Check a building</h1>
+<p>Choose a street or a building. Open the footprint on the map, then copy a prompt to check one fact in your own Codex. Each draft stays private until you decide to share it.</p>
+<div id="totals" aria-label="Citywide totals and filters"></div>
+<p>Counts cover city records marked BLDG, including the map fringe. A source note may confirm a single event or feature. It does not certify the entire building.</p>
+<div class="line"><input type="search" placeholder="Street, address, lot, ID or #row" id="q" aria-label="Search street, address, lot, building ID or #row">
+<select id="filter" aria-label="Choose a review topic"></select><button id="reset">Clear</button></div>
+<div id="count" role="status">Loading city records…</div>
+<div id="results"></div>
+<footer><button id="prev">← Previous</button><a href="buildings.json" download>Download index</a><button id="next">Next →</button></footer>
+<dialog id="prompt"><h2 id="title"></h2><p>Paste into Codex to prepare one source-backed review.</p><textarea id="text" readonly aria-label="Review prompt"></textarea>
+<footer><button id="copy" class="primary">Copy prompt</button><button id="close">Close</button></footer></dialog>
+</main></body></html>

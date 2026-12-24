@@ -12,6 +12,8 @@ Open Cambridge starts with a dated map of Cambridge, Massachusetts. Search 12,92
 
 ## Build with the map
 
+[Find a building to check](https://burhanazeem.github.io/open-cambridge/verify/) and copy a research prompt for that footprint. The [review index](verify/README.md) links the city records to dated sources and flags missing models. Two examples show different uses for this foundation. The [amendment demo bridge](examples/amendment-bridge/README.md) connects an existing street study to individual footprints. The [1916 street scenes](journey/README.md) reconstruct views from period sources and include a separate 3D building study. Neither application changes the city records.
+
 [Download a 3D block](https://burhanazeem.github.io/open-cambridge/examples/berkshire/7_3.glb) or [export any neighborhood for a game or simulation](layers/SCENES.md). The exporter makes 256 m tiles in metres with individual building volumes, parcel links, street surfaces and source dates. A small Three.js example loads nearby tiles as the camera moves. The detailed walk and the civic map work independently of this export.
 
 ## Contribute with Codex
