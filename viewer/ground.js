@@ -298,7 +298,11 @@ export function drawGround(group, streets, water, x, y, mats) {
   surface(streets.walks, walk, 0.39);
   surface(streets.islands, walk, 0.4);
   surface(streets.markings, solid, 0.025, new T.Color(0xeee9d9));
-  nearby(streets.curbs, "line", x, y, radius, (line) => curb(solid, line));
+  const localCurbs = (group.userData.localCurbs = []);
+  nearby(streets.curbs, "line", x, y, radius, (line) => {
+    curb(solid, line);
+    localCurbs.push(line);
+  });
 
   const segments = [];
   nearby(streets.paths, "road", x, y, radius + 120, (row) => {

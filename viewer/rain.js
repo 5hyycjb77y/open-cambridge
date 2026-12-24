@@ -16,6 +16,11 @@ export function reflectCamera(source, mirror, direction) {
 
 function wetMaterial(source, target, size, pavement) {
   const material = source.clone();
+  // Smooth wet patches catch grazing light. Leave the simpler fallback unchanged.
+  if (material.isMeshStandardMaterial) {
+    material.roughness = pavement ? 0.77 : 0.61;
+    material.normalScale.setScalar(pavement ? 0.82 : 0.63);
+  }
   material.customProgramCacheKey = () => "wet-" + pavement;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.reflection = { value: target.texture };
@@ -48,6 +53,11 @@ function wetMaterial(source, target, size, pavement) {
         + .22*(texture2D(reflection,uv+blur).rgb+texture2D(reflection,uv-blur).rgb)
         + .08*(texture2D(reflection,uv+2.*blur).rgb+texture2D(reflection,uv-2.*blur).rgb);
       float grazing = 1. - abs(dot(normal,normalize(vViewPosition)));
+      #ifdef USE_ROUGHNESSMAP
+        // Suppress distant sparkle from the high frequency pavement normals.
+        grazing = mix(1.-abs(dot(nonPerturbedNormal,normalize(vViewPosition))),grazing,.28);
+        pool *= clamp(1.32 - roughnessFactor*.66, .7,1.);
+      #endif
       float sheen = (.22 + .78*grazing) * (.16 + .59*pool) * ${pavement ? ".64" : "1."};
       outgoingLight = outgoingLight * (.78-.36*pool) + reflected * sheen;
       #include <opaque_fragment>

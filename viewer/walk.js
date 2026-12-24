@@ -1,3 +1,4 @@
+import { streetMaterials } from "./surfaces.js";
 import { afterRain } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
 import { streetscape } from "./intersection.js";
@@ -44,6 +45,8 @@ let renderer,
   evening,
   skybox,
   mats,
+  surfaces,
+  groundMats,
   nav,
   streets,
   water,
@@ -66,6 +69,7 @@ let state = {
   range: 225,
   angle: 38 * rad,
   plain: false,
+  textured: new URLSearchParams(location.search).get("surfaces") !== "basic",
   light: lightName(new URLSearchParams(location.search).get("light")),
   auto: false,
 };
@@ -162,7 +166,11 @@ async function loadBlock(force = false) {
     h = new T.Group(),
     t = new T.Group();
   const group = B.filter((b) => near(b.box, x, y, 760));
-  drawGround(g, streets, water, x, y, mats);
+  const detail = !state.plain && state.textured;
+  if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
+  groundMats = detail ? surfaces.mats : mats;
+  drawGround(g, streets, water, x, y, groundMats);
+  if (detail) surfaces.bake(g, group, x, y);
   if (!state.plain) streetscape(g, streets, x, y, mats);
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485);
   houses(h, group, pilot, mats, state.plain, streets, x, y);
@@ -379,7 +387,7 @@ function draw() {
     shadowCenter = [cx, cy];
   }
   if (!state.plain && state.light === "rain") {
-    evening ??= afterRain(city, renderer, ground, solids, mats, skybox);
+    evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox);
     evening.beforeDraw(cam);
   } else if (evening) {
     evening.dispose();
@@ -498,6 +506,8 @@ function showMode() {
   lighting.set(state.light, state.plain);
   $("light").value = state.light;
   $("lightPicker").hidden = state.plain;
+  $("surfaces").checked = state.textured;
+  $("surfaces").disabled = state.plain;
   renderer.shadowMap.enabled = !state.plain;
   renderer.shadowMap.needsUpdate = true;
   $("raw").classList.toggle("on", state.plain);
@@ -856,6 +866,14 @@ function controls() {
     await loadBlock(true);
     trees.visible = !state.roof;
   }
+  $("surfaces").onchange = (e) => {
+    state.textured = e.target.checked;
+    const url = new URL(location.href);
+    if (state.textured) url.searchParams.delete("surfaces");
+    else url.searchParams.set("surfaces", "basic");
+    history.replaceState(null, "", url);
+    loadBlock(true).catch(error);
+  };
   $("light").onchange = (e) => {
     setWalk(false);
     state.light = lightName(e.target.value);
