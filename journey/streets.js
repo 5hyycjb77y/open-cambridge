@@ -14,12 +14,13 @@ const places={
   },
   harvard:{
     title:'Harvard Square',
-    alt:'The low, curved brick subway entrance, two streetcars and a web of overhead wires in Harvard Square.',
-    summary:'The subway entrance stood between two sets of streetcar tracks. Its curved brick wall hid approaching traffic from people crossing the square.',
-    known:'A Detroit Publishing Company photograph shows the entrances between columns, the lamps along the parapet and the tracks on the approach. The Cambridge Historical Commission dates this view to 1912 and describes why the entrance made crossing difficult.',
-    limits:'This is a reconstruction for 1916 from an earlier view. The station was still there, but the vehicles, pedestrians, wire junctions, colors and shop details are approximate.',
-    links:[['Original photograph · Detroit Publishing Co., Library of Congress','https://commons.wikimedia.org/wiki/File:Entrance_to_subway,_Harvard_Square,_Cambridge,_Mass.jpg'],['Cambridge Historical Commission · page 10',kiosk+'#page=10']],
-    marks:[[.2,.57,'Subway entrance','The rounded brick building above the station filled much more of the square than a stair opening alone.'],[.53,.32,'Overhead wires','Look at the intersections where cross wires hold the trolley wire up. The reference preserves this web, though individual fittings vary in the reconstruction.'],[.735,.71,'Surface cars','Streetcars still ran across the square after the subway opened. Here the tracks bend around the entrance.']]
+    alt:'A small sign between the columns of the curved brick subway entrance directs riders to Boston trains and suburban streetcars. Two streetcars approach under a web of wires.',
+    summary:'Streetcars passed on both sides of the subway entrance. The curved brick wall hid approaching traffic from people crossing the square.',
+    known:'The Cambridge Historical Commission dates this view to 1912. The photo shows a small sign between the columns, lamps along the roof and tracks curving around the entrance.',
+    limits:'The photo catalog gives a wider range of about 1912–1920. The sign lettering, colors, vehicles and people are interpretations for 1916.',
+    later:'The copper-roofed kiosk replaced the brick entrance in January 1928. It reopened as a visitor and cultural space on May 30, 2025. The City still listed work on the plaza for December 2026.',
+    links:[['Original photograph · Detroit Publishing Co., Library of Congress','https://commons.wikimedia.org/wiki/File:Entrance_to_subway,_Harvard_Square,_Cambridge,_Mass.jpg'],['Original entrance · City study, page 10',kiosk+'#page=10'],['Kiosk replacement · City study, pages 11–14',kiosk+'#page=11'],['Kiosk reopening · May 2025','https://cambridgekiosk.org/events/cambridge-kiosk-opening-celebration/'],['Plaza construction · City updates','https://www.cambridgema.gov/departments/publicworks/cityprojects/2021/harvardsquarekioskandplaza']],
+    marks:[[.185,.55,'Subway entrance','A photo the City dates to 1912 shows a sign between the columns for Boston trains and suburban streetcars. See the original under Sources.'],[.53,.32,'Overhead wires','Look at the intersections where cross wires hold the trolley wire up. The reference preserves this web, though individual fittings vary in the reconstruction.'],[.735,.71,'Surface cars','Streetcars still ran across the square after the subway opened. Here the tracks bend around the entrance.']]
   },
   kendall:{
     title:'Kendall Square',
@@ -41,8 +42,11 @@ function draw(){
   const iw=scene.naturalWidth*base*zoom, ih=scene.naturalHeight*base*zoom;
   tx=clamp(tx,Math.max(0,(iw-w)/2));ty=clamp(ty,Math.max(0,(ih-h)/2));
   const x=(w-iw)/2+tx,y=(h-ih)/2+ty;
-  scene.style.width=iw+'px';scene.style.height=ih+'px';
-  scene.style.transform='translate('+x+'px,'+y+'px)';
+  // Keep the editable sign in the same coordinate system as the street image.
+  for (const layer of [scene,$('directionSign')]) {
+    layer.style.width=iw+'px';layer.style.height=ih+'px';
+    layer.style.transform='translate('+x+'px,'+y+'px)';
+  }
   plate.style.cursor=iw>w+.1||ih>h+.1?'grab':'zoom-in';
   [...$('markers').children].forEach((b,i)=>{
     const [u,v]=places[key].marks[i];
@@ -51,6 +55,7 @@ function draw(){
 }
 function layout(){
   if(!scene.naturalWidth)return;
+  $('directionSign').style.display=key==='harvard'?'block':'none';
   w=plate.clientWidth;h=plate.clientHeight;
   base=Math.min(w/scene.naturalWidth,h/scene.naturalHeight);
   // On a phone open close enough to see the people. Fit restores the full frame.
@@ -80,6 +85,8 @@ function load(){
   document.title=s.title+' in 1916 · Open Cambridge';
   $('place').textContent=s.title;$('description').textContent=s.summary;
   $('evidence').textContent=s.title;$('known').textContent=s.known;$('limits').textContent=s.limits;
+  $('later').hidden=!s.later;$('laterText').textContent=s.later||'';
+  $('directionSign').style.display='none';
   $('scene').alt=s.alt;
   scene.onload=layout;
   const file='journey/'+key+'-1916.webp';

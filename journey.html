@@ -24,6 +24,19 @@
     <section id="plate" aria-label="Interactive street scene" tabindex="0" aria-describedby="help">
       <div id="art">
         <img id="scene" src="journey/central-1916.webp" alt="An open trolley and an early automobile at the crossing in Central Square." draggable="false" fetchpriority="high">
+        <svg id="directionSign" viewBox="0 0 1536 1024" aria-hidden="true" style="display:none">
+          <g transform="translate(123 636) rotate(-.45)">
+            <path d="M6 -13V1 M91 -13V1" stroke="#40392d" stroke-width="1.5"/>
+            <rect x="1" y="2" width="98" height="37" fill="#110f0b" opacity=".55"/>
+            <rect width="98" height="36" fill="#e2d8bf" stroke="#312d25" stroke-width="2"/>
+            <rect x="2" y="2" width="94" height="32" fill="none" stroke="#87775e" stroke-width=".6"/>
+            <g font-family="Arial, sans-serif" font-weight="700" font-size="9" fill="#28251f">
+              <text x="7" y="12" textLength="84" lengthAdjust="spacingAndGlyphs">TRAINS <tspan font-size="7">TO</tspan> BOSTON</text>
+              <text x="7" y="22" textLength="84" lengthAdjust="spacingAndGlyphs">SURFACE CARS <tspan font-size="7">FOR</tspan></text>
+              <text x="7" y="32" textLength="84" lengthAdjust="spacingAndGlyphs">SUBURBAN POINTS</text>
+            </g>
+          </g>
+        </svg>
       </div>
       <div id="markers" hidden></div>
       <div id="label">1916 <i></i> AI reconstruction</div>
@@ -55,6 +68,10 @@
     <p id="known"></p>
     <h3>Where the evidence ends</h3>
     <p id="limits"></p>
+    <section id="later" hidden>
+      <h3>What changed later</h3>
+      <p id="laterText"></p>
+    </section>
     <div id="links"></div>
     <p class="foot">The color views were generated with AI. They illustrate a period rather than a particular instant. The geometry in the 2026 map is independent of these pictures.</p>
   </dialog>
