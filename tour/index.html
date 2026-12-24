@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101918">
+<link rel="icon" href="data:,">
+<title>Central Square at dusk · Open Cambridge</title>
+<meta name="description" content="Move through Central Square at Massachusetts Avenue and Prospect Street. Explore Cambridge's 3D model with photographed facades and optional street activity.">
+<style>
+:root{color-scheme:dark;--gold:#ffda99;--ink:#faf6ec;--note:#b4c6c1;--line:#425451}
+*{box-sizing:border-box}
+body{margin:0;background:#101918;color:var(--ink);font:14px/1.45 system-ui,-apple-system,sans-serif}
+a{color:var(--gold);text-underline-offset:3px}
+main{max-width:2050px;margin:auto}
+header,.brand,.settings,nav,footer,.clock,label{display:flex;gap:15px;align-items:center}
+header,nav,footer{justify-content:space-between;padding:0 clamp(14px,2.6vw,52px)}
+header{height:74px}
+header a{text-decoration:none}
+header h1{font:normal clamp(24px,2.6vw,34px) Georgia,serif;margin:0}
+.brand{color:var(--note);gap:8px}
+.brand svg{width:23px;height:26px}
+header .brand:after{content:'';display:inline-block;height:25px;width:1px;background:var(--line);margin:0 3px 0 10px}
+header div{display:flex;gap:14px;align-items:center}
+#stage{position:relative;isolation:isolate;background:#151b1f}
+canvas,#poster{display:block;width:100%;height:clamp(260px,min(calc(100svh - 196px),61vw),1100px);cursor:grab;touch-action:none;object-fit:cover}
+canvas:active{cursor:grabbing}
+[hidden]{display:none!important}
+#status{position:absolute;inset:46% auto auto 50%;transform:translate(-50%,-50%);background:#12201feb;color:white;padding:12px 20px;border-radius:12px;pointer-events:none;text-align:center}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+nav{padding-block:14px;gap:32px;border-bottom:1px solid var(--line)}
+.clock{flex:1;min-width:0}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#192624;border:1px solid var(--line);padding:8px 14px;border-radius:8px;white-space:nowrap;min-height:39px}
+button:hover,select:hover{border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+input{accent-color:var(--gold);cursor:pointer;margin:0}
+input[type=range]{flex:1;min-width:40px;height:28px}
+input[type=checkbox]{width:17px;height:17px}
+label{gap:7px;min-height:39px;cursor:pointer}
+#play{background:var(--gold);color:#18231e;min-width:80px;font-weight:650;border:none}
+#quality{width:146px}
+output{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+footer{padding-block:13px;color:var(--note);gap:6px;font-size:13px;flex-wrap:wrap}
+p{margin:0}
+details{padding:0 clamp(14px,2.6vw,52px) 25px;color:var(--note);max-width:990px}
+details p{margin:13px 0}summary{cursor:pointer;color:var(--gold)}
+#notice:empty{display:none}
+@media(max-width:960px){nav{flex-direction:column;align-items:stretch;gap:8px}.settings{justify-content:space-between}.settings label:last-child{margin-left:auto}canvas,#poster{height:clamp(270px,min(calc(100svh - 240px),68vw),700px)}}
+@media(max-width:620px){header{height:67px}header div{gap:6px}header .brand span,header .brand:after{display:none}header a{font-size:12px}.settings,.clock{gap:10px}#quality{width:135px}label,button,select{font-size:13px}label{gap:4px}canvas,#poster{height:clamp(290px,49svh,530px)}#play{min-width:66px}button,select{padding-inline:8px}.settings label:last-child span{display:none}output{font-size:11px}}
+@media(max-width:380px){.settings,.clock{gap:6px}#quality{width:112px;padding:5px}header h1{font-size:20px}header div{gap:4px}header a{font-size:11px}}
+.capture canvas{position:fixed;inset:0;width:100vw;height:100vh}
+.capture :is(header,fieldset,footer,details){display:none}
+</style>
+<main>
+<header>
+<div><a class="brand" href="../" aria-label="Open Cambridge home"><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#8ecbc0" d="M1 12 18 3v17L1 29zM1 31l17-9 17 9-17 10z"/><path fill="#ffcf86" d="M20 3l17 9v17l-17-9z"/></svg><span>Open Cambridge</span></a>
+<h1>Central Square</h1></div><a href="../journey/central/">Compare with 1916 →</a>
+</header>
+<div id="stage">
+<canvas id="scene" aria-label="Interactive view of Mass Ave and Prospect Street"></canvas>
+<img id="poster" alt="Central Square at dusk, looking across Mass Ave toward Prospect Street" src="./poster.jpg" hidden>
+<p id="status" role="status">Loading Central Square…</p>
+</div>
+<fieldset id="controls" disabled aria-label="Playback and graphics">
+<nav aria-label="View controls">
+<div class="clock">
+<button id="play">Play</button><input id="time" type="range" min="0" max="6000" value="0" step="1" aria-label="Camera time"><output id="counter">0.0 / 6.0 s</output>
+<button id="reset">Reset view</button>
+</div>
+<div class="settings">
+<label><input type="checkbox" id="people" checked>People</label>
+<label><input type="checkbox" id="cars" checked>Cars</label>
+<label><span>Quality</span><select id="quality" aria-label="Graphics quality">
+<option value="auto">Auto</option><option value="2">High</option><option value="1">Balanced</option><option value="0">Light</option>
+</select></label>
+</div>
+</nav>
+</fieldset>
+<footer><p>Drag to look around. Scroll to zoom. Press space to pause.</p><p id="notice" role="status"></p><p>Massachusetts Avenue at Prospect Street · Contemporary reconstruction</p></footer>
+<details><summary>Graphics, sources and photo credits</summary>
+<p>Auto adjusts to playback performance. High uses the sharpest reflections and depth shading available. Balanced reduces resolution and effects. Light skips reflections and starts with people and cars off. Your explicit choices take priority and are saved in this browser.</p>
+<button id="defaults">Restore automatic settings</button>
+<p>The <a href="https://github.com/burhanazeem/open-cambridge/tree/main/journey/central">Cambridge model</a> supplies footprints, road directions, sidewalk shapes, tree locations and the tower solid. The camera, weather, interiors, people, traffic and signal phases are illustrative. Detail is concentrated along the six-second route.</p>
+<p>We cropped, straightened and relit portions of these photographs for the 3D surfaces. The patches retain the licenses below. The rendered scene is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:675massave.jpg">675 Mass Ave</a> by Cindah, 2006, public domain.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:MBTA_route_70_bus_at_Central_Square,_September_2025.jpg">Tower bays</a> and <a href="https://commons.wikimedia.org/wiki/File:MBTA_route_91_bus_at_Central_Square,_October_2026.jpg">Leader Bank</a> by Pi.1415926535, 2025 and 2026, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:MBTA_route_91_bus_crossing_Massachusetts_Avenue_in_Central_Square_November_2026.jpg">Dunkin’, Central Square Florist and Eastern Bank</a> and <a href="https://commons.wikimedia.org/wiki/File:MBTA_route_91_bus_at_Massachusetts_Avenue_intersection_November_2026.jpg">corner window</a> by 4300streetcar, November 2026, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Savings_Bank_Building,_689_Mass_Ave,_Cambridge,_Massachusetts.jpg">Savings Bank Building</a> by Beyond My Ken, 2017, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+</ul>
+<p><a href="https://github.com/mcfletch/blender-vehicles">Vehicle meshes by Mike C. Fletcher</a> and <a href="https://polyhaven.com/a/industrial_sunset_puresky">sky reflections by Sergej Majboroda and Jarod Guest</a> are CC0. Built with Three.js and <a href="https://github.com/burhanazeem/open-cambridge/tree/main/tour">Open Cambridge</a>.</p></details>
+</main>
+<script>if(new URLSearchParams(location.search).has('capture'))document.body.className='capture'</script>
+<script src="./player.js"></script>
+</html>

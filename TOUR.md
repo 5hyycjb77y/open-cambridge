@@ -2,6 +2,10 @@
 
 [Back to the project](README.md) · [Open the map](https://burhanazeem.github.io/open-cambridge/)
 
+## Central Square at dusk
+
+[Look down Mass Ave](https://burhanazeem.github.io/open-cambridge/tour/), then drag toward the shops on Prospect Street. Pause to inspect the bank, street signs and shop windows. People and Cars switch the illustrative activity on or off. Quality starts on Auto. The [camera study](tour/README.md) explains the street model and the [photograph inventory](tour/photos/README.md) gives dates and credits.
+
 ## Inside the snapshot
 
 Open Cambridge starts with a dated map of Cambridge, Massachusetts. Search 12,920 parcel polygons, explore 18,234 footprint features, or compare the 2026 city imagery with the 1916 Bromley atlas and five earlier aerial layers. [Read the date guide](BASELINE.md) and [check a possible date conflict](https://burhanazeem.github.io/open-cambridge/baseline.html#lot=F_768934_2957450&row=17471&dates=1). The volunteer pilot has 20 questions about land area, footprints and district boundaries.
