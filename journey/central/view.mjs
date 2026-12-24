@@ -1,3 +1,4 @@
+import {brick,granite} from './masonry.mjs'
 import solids from './solids.json'
 import {bands,curtain,dowseNow} from './walls.mjs'
 import {sidewalk} from './sidewalk.mjs'
@@ -99,11 +100,35 @@ function build(era){
   }
   for(const [x,z] of data.lights){box(x,3,z,.14,6,.14,0x434745);box(x,6,z,.55,.35,.55,0xfff0cf)}
  }
- const panes=boxes.filter(b=>b[6]===0x9fb8c0)
- for(const group of [boxes.filter(b=>b[6]!==0x9fb8c0),panes]){
+ const panes=[],walls=[],curbs=[],other=[]
+ const masonry=new Set([0x8b3a2b,0x8a3b2a,0x74301f,'#9a5a3c','#8e4b34',0x904f3b,0xab7050,0xbf9d75,0x985744])
+ for(const item of boxes){
+  const key=item[6]
+  if(key===0x9fb8c0)panes.push(item)
+  else if(era==='then'&&masonry.has(key)&&item[4]>1)walls.push(item)
+  else if(era==='then'&&key===0x999083)curbs.push(item)
+  else other.push(item)
+ }
+ for(const group of [other,panes,walls,curbs]){
  if(!group.length)continue
  const glass=group===panes
- const batch=new T.InstancedMesh(unit,glass?new T.MeshLambertMaterial({transparent:true,opacity:.32,depthWrite:false}):material,group.length),o=new T.Object3D()
+ let finish=glass?new T.MeshLambertMaterial({transparent:true,opacity:.32,depthWrite:false}):material
+ if(group===walls){
+  finish=new T.MeshLambertMaterial({map:brick(T,{size:576})})
+  finish.onBeforeCompile=shader=>{
+   shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`
+    #include <uv_vertex>
+    vec3 sideLength=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+    vec2 metres=abs(normal.y)>.5 ? sideLength.xz : vec2(abs(normal.x)>.5 ? sideLength.z : sideLength.x,sideLength.y);
+    vMapUv=uv*metres/3.2;
+   `)
+  }
+ }else if(group===curbs){
+  const map=granite(T,{width:256,anisotropy:4})
+  map.repeat.x=3.32
+  finish=new T.MeshLambertMaterial({map})
+ }
+ const batch=new T.InstancedMesh(unit,finish,group.length),o=new T.Object3D()
  group.forEach(([x,y,z,w,h,d,color,yaw],i)=>{
   o.position.set(x,y,z);o.rotation.y=yaw;o.scale.set(w,h,d);o.updateMatrix()
   batch.setMatrixAt(i,o.matrix);batch.setColorAt(i,new T.Color(color))
@@ -119,6 +144,7 @@ function refresh(){
  const p=ctrl.getPose()
  if(current!==p.era){
   current=p.era
+  scene.fog.density=current==="then"?.0065:.009
   for(const key in worlds){worlds[key].visible=key===current;el(key).setAttribute('aria-pressed',key===current)}
   renderer.shadowMap.needsUpdate=true
  }
@@ -136,7 +162,7 @@ function refresh(){
 ctrl.onChange(refresh)
 for(const k in worlds)el(k).onclick=()=>ctrl.setEra(k)
 el('reset').onclick=()=>{const era=ctrl.getEra();ctrl.reset();ctrl.setEra(era)}
-el('tower').onclick=()=>{ctrl.stopCircle();ctrl.setPose({t:0,era:'then',heading:243,pitch:44})}
+el('tower').onclick=()=>{ctrl.stopCircle();ctrl.setPose({t:0,era:'then',heading:229,pitch:15})}
 el('turn').onclick=()=>ctrl.isCircling()?ctrl.stopCircle():ctrl.startCircle()
 for(const [id,step] of [['left',-.1],['right',.1]])el(id).onclick=()=>{
  const p=ctrl.getPose()

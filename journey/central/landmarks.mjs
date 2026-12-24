@@ -381,3 +381,63 @@ export function theater(box) {
   b(0, H / 2, zb + 0.15, BW, H, 0.3, WALL);
   return n;
 }
+export function ymca(box) {
+  // "Central Building", Central Square, Cambridge - SCHEMATIC GUESS, c.1916.
+  // EVERY DIMENSION, STOREY COUNT, BAY COUNT, MATERIAL AND DETAIL IS A GUESS.
+  // Metres; footprint centred; ground Y=0; street facade outward +Z; visible side on -X.
+  var W = 18.0, D = 24.0;                    // guess: facade width, depth
+  var G = 4.2, U = 3.6, NU = 3;              // guess: storefront storey + 3 upper storeys
+  var H = G + NU * U;                        // 15.0 to top of wall below cornice
+  var BRICK = '#8e4b34', STONE = '#b9ad94', GRAN = '#7d7b76', GLASS = '#222a33', CORN = '#5e3a2a', ROOF = '#3f3f3d', SIGN = '#2f3a31', DOOR = '#4a3122';
+  var n = 0;
+  function b(x, y, z, w, h, d, c) { box(x, y, z, w, h, d, c, 0); n++; }
+  var hx = W / 2, hz = D / 2;
+  b(0, H / 2, 0, W, H, D, BRICK);                                  // main mass
+  b(0, H + 0.1, 0, W - 0.4, 0.2, D - 0.4, ROOF);                     // flat roof (guess)
+  // generic face helpers: front (+Z) uses x as along-coordinate; side (-X) uses z
+  function F(a, y, o, w, h, d, c) { b(a, y, hz + (o < 0 && y < H ? .23 + o : o), w, h, d, c); }       // o = outward offset of centre
+  function S(a, y, o, w, h, d, c) { b(-hx - (o < 0 && y < H ? .23 + o : o), y, a, d, h, w, c); }       // w along wall, d outward
+  var faces = [{P: F, L: W, nb: 5}, {P: S, L: D, nb: 7}];
+  for (var fi = 0; fi < 2; fi++) {
+    var P = faces[fi].P, L = faces[fi].L, nb = faces[fi].nb, bay = L / nb;
+    // ground storey: granite piers + recessed shop glass (front) / windows (side)
+    for (var k = 0; k <= nb; k++) P(-L / 2 + k * bay, G / 2, 0.1, 0.6, G, 0.2, GRAN);
+    for (k = 0; k < nb; k++) {
+      var a = -L / 2 + (k + 0.5) * bay, gw = bay - 0.8;
+      if (fi === 0 && k === 2) {                                   // centre entrance (guess)
+        P(a, 1.4, 0.01, 1.6, 2.8, 0.02, DOOR);
+        P(a, 3.4, -0.15, gw, 1.0, 0.04, GLASS);
+        continue;
+      }
+      P(a, 0.35, 0.06, gw, 0.7, 0.12, GRAN);                     // stall riser
+      P(a, 2.1, -0.2, gw, 2.8, 0.04, GLASS);                     // display glass, 0.2 m recess
+      P(a, 3.7, -0.12, gw, 0.6, 0.04, GLASS);                    // transom
+      P(a, 3.4, 0.03, gw, 0.08, 0.1, STONE);
+    }
+    P(0, G - 0.25, 0.12, L, 0.5, 0.24, SIGN);                    // sign band / storefront cornice
+    P(0, G + 0.08, 0.15, L + 0.1, 0.16, 0.3, STONE);             // belt course
+    // upper windows, recessed 0.18 m, stone sills and lintels
+    for (var f = 0; f < NU; f++) {
+      var y0 = G + f * U + 0.9, wh = 2.0 - f * 0.15, ww = 1.1;
+      if (f > 0) P(0, G + f * U + 0.05, 0.05, L, 0.12, 0.1, STONE); // sill course
+      for (k = 0; k < nb; k++) {
+        a = -L / 2 + (k + 0.5) * bay;
+        P(a, y0 + wh / 2, -0.18, ww, wh, 0.04, GLASS);
+        P(a, y0 + wh / 2, -0.1, 0.06, wh, 0.06, STONE);           // mullion (guess: 2-pane)
+        P(a, y0 + wh + 0.15, 0.06, ww + 0.4, 0.3, 0.12, STONE);   // lintel
+        P(a, y0 - 0.06, 0.08, ww + 0.3, 0.12, 0.16, STONE);       // sill
+      }
+      // brick pilasters between bays on upper floors
+      for (k = 0; k <= nb; k++) P(-L / 2 + k * bay, G + f * U + U / 2, 0.06, 0.5, U, 0.12, BRICK);
+    }
+    // corbelled cornice and parapet
+    P(0, H - 0.6, 0.08, L, 0.3, 0.16, STONE);
+    for (k = 0; k < nb * 4; k++) P(-L / 2 + (k + 0.5) * (L / (nb * 4)), H - 0.25, 0.14, 0.2, 0.3, 0.28, CORN); // corbels
+    P(0, H + 0.1, 0.3, L + 0.6, 0.3, 0.6, CORN);                 // cornice cap
+    P(0, H + 0.55, -0.1, L, 0.6, 0.25, BRICK);                   // parapet
+    P(0, H + 0.9, -0.1, L + 0.1, 0.1, 0.35, STONE);              // coping
+  }
+  // nameplate panel centred on parapet (guess; no lettering)
+  F(0, H + 0.6, 0.06, 4.0, 0.5, 0.06, STONE);
+  return n;
+}
