@@ -26,3 +26,8 @@ test('Era and share preserve the eye, reset returns to the sidewalk',()=>{
  c.setPose({t:8});assert.equal(c.getPose().east,6)
  c.reset();assert.equal(c.getPose().east,0)
 })
+test('Rejected empty share fields do not move the camera',()=>{
+ const c=createViewController(options),initial=c.getPose()
+ assert.equal(c.applyShareURL('https://example.org/#oc=,,,,now'),false)
+ assert.deepEqual(c.getPose(),initial)
+})

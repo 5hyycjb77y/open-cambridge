@@ -116,7 +116,7 @@ export function createViewController(options = {}) {
       // Drag the scene: moving the pointer right turns the view left.
       look(-ddx * k, ddy * k, 'drag');
     } else if (pointers.size === 2) {
-      walk(-ddy * o.touchWalkMPerPx, 0, 'touch-walk');
+      walk(-ddy * o.touchWalkMPerPx, ddx * o.touchWalkMPerPx, 'touch-walk');
     }
   }
   function onPointerUp(e) {
@@ -135,9 +135,11 @@ export function createViewController(options = {}) {
       userInput();
       held.add(e.code);
       if (e.preventDefault) e.preventDefault();
-    } else if (e.code === 'KeyR') {
+    } else if (e.code === 'KeyR' && !e.repeat) {
+      const era = s.era;
       api.reset();
-    } else if (e.code === 'KeyT') {
+      api.setEra(era);
+    } else if (e.code === 'KeyT' && !e.repeat) {
       api.toggleEra();
     }
   }
@@ -261,6 +263,7 @@ export function parseShareURL(href, hashKey = DEFAULTS.hashKey) {
   if (!raw) return null;
   const parts = raw.split(',');
   if (parts.length !== 5) return null;
+  if (parts.slice(0, 4).some(p => !p.trim())) return null;
   const [east, north, heading, pitch] = parts.slice(0, 4).map(Number);
   const era = parts[4];
   if (![east, north, heading, pitch].every(Number.isFinite) || !ERAS.includes(era)) return null;

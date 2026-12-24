@@ -1,3 +1,5 @@
+import solids from './solids.json'
+import {bands,curtain,dowseNow} from './walls.mjs'
 import {sidewalk} from './sidewalk.mjs'
 import {retail} from './retail.mjs'
 import {pavement} from './paving.mjs'
@@ -47,27 +49,48 @@ function build(era){
   for(const p of data.walks)ground(p,0,0xfff6ec,concrete)
   for(const p of data.markings)ground(p,-.097,0xf1e9d5)
   for(const [id,row,h,k,rings] of data.buildings){
-   const height=h||9, shape=new T.Shape(rings[0].map(([x,z])=>new T.Vector2(x,-z)))
-   for(const hole of rings.slice(1))shape.holes.push(new T.Path(hole.map(([x,z])=>new T.Vector2(x,-z))))
-   const mesh=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false}),new T.MeshLambertMaterial({color:[0xaf725d,0xb59479,0xc7c2ae,0x957060][row%4]}))
-   mesh.rotation.x=-Math.PI/2;mesh.castShadow=mesh.receiveShadow=true;g.add(mesh)
+   const solid=solids[row]
+   // Separate illustrative massing for the three-storey bank and frame building.
+   // The source footprints share unusually tall maximums with neighboring roofs.
+   const fallbackHeight=({17034:13,16877:11.5})[row]||h||9
    const r=rings[0]
-   const winding=Math.sign(r.reduce((area,[x,z],j)=>area+x*r[(j+1)%r.length][1]-z*r[(j+1)%r.length][0],0))
-   for(let i=0;i<r.length;i++){
-    const [x,z]=r[i],[u,v]=r[(i+1)%r.length],dx=u-x,dz=v-z,len=Math.hypot(dx,dz),n=Math.floor(len/2.8),yaw=Math.atan2(-dz,dx)
-    if(len<2.8)continue
-    box(x+dx/2,height-.23,z+dz/2,len,.4,.42,0xe0d4be,yaw)
+   let geometry,faces
+   if(solid){
+    const {vertices,indices}=solid
+    const indexed=new T.BufferGeometry()
+    indexed.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+    indexed.setIndex(indices)
+    geometry=indexed.toNonIndexed()
+    geometry.computeVertexNormals()
+    faces=bands(vertices,indices)
+   }else{
+    const shape=new T.Shape(r.map(([x,z])=>new T.Vector2(x,-z)))
+    for(const hole of rings.slice(1))shape.holes.push(new T.Path(hole.map(([x,z])=>new T.Vector2(x,-z))))
+    geometry=new T.ExtrudeGeometry(shape,{depth:fallbackHeight,bevelEnabled:false}).rotateX(-Math.PI/2)
+    const winding=Math.sign(r.reduce((area,[x,z],j)=>area+x*r[(j+1)%r.length][1]-z*r[(j+1)%r.length][0],0))
+    faces=r.map((v,i)=>{const w=r[(i+1)%r.length];return winding>0?[...w,...v,0,fallbackHeight]:[...v,...w,0,fallbackHeight]})
+   }
+   const color=({14508:0x586168,17034:0xccc4ae,16877:0xc7bca8})[row]||[0xaf725d,0xb59479,0xc7c2ae,0x957060][row%4]
+   const mesh=new T.Mesh(geometry,new T.MeshLambertMaterial({color,side:T.DoubleSide}))
+   mesh.castShadow=mesh.receiveShadow=true;g.add(mesh)
+   for(const [i,face] of faces.entries()){
+    const [x,z,u,v,base,top]=face,dx=u-x,dz=v-z,len=Math.hypot(dx,dz),n=Math.floor(len/2.8),yaw=Math.atan2(-dz,dx),height=top-base
+    if(height<2.75||len<2.8)continue
+    const faceBox=(a,b,d,w,h,l,color,q=0)=>box((x+u)/2+Math.cos(yaw)*a+Math.sin(yaw)*(d+.04),base+b,(z+v)/2-Math.sin(yaw)*a+Math.cos(yaw)*(d+.04),w,h,l,color,yaw+q)
+    if(row===14508&&height>8){curtain(faceBox,len,height,row+i);continue}
+    if(row===16877&&len>17&&Math.abs(dx)>Math.abs(dz)&&z+v>-5){dowseNow(faceBox,len,height);continue}
+    box(x+dx/2,top-.23,z+dz/2,len,.4,.42,0xe0d4be,yaw)
     const floors=Math.max(1,Math.round(height/3.65))
-    const store=len>=5&&height>=6&&Math.hypot((x+u)/2,(z+v)/2-16)<53&&['584-4','596-1','592-8','608-2'].includes(id)
+    const store=base<.3&&len>=5&&height>=6&&Math.hypot((x+u)/2,(z+v)/2-16)<53&&['584-4','596-1','592-8','608-2'].includes(id)
     if(store){
-     const bays=Math.ceil(len/9),angle=yaw+(winding>0?Math.PI:0),c=Math.cos(angle),s=Math.sin(angle)
+     const bays=Math.ceil(len/9),angle=yaw,c=Math.cos(angle),s=Math.sin(angle)
      for(let k=0;k<bays;k++){
       const t=(k+.5)/bays
       retail((a,b,d,w,h,l,color,q=0)=>box(x+t*dx+c*a+s*(d+.45),b,z+t*dz-s*a+c*(d+.45),w,h,l,color,angle+q),len/bays,row+i+k)
      }
     }
     for(let j=0;j<n;j++)for(let f=store?1:0;f<floors;f++){
-     const a=(j+.5)/n,b=x+dx*a,c=z+dz*a,y=(f+.53)*height/floors,w=len/n*.68
+     const a=(j+.5)/n,b=x+dx*a,c=z+dz*a,y=base+(f+.53)*height/floors,w=len/n*.68
      box(b,y,c,w,2.2,.14,0xebe4d6,yaw)
      box(b,y,c,w-.16,2,.18,[0x496370,0x40565b,0x587684][(j+f+row)%3],yaw)
      box(b,y,c,.07,2,.23,0xb0abab,yaw)
@@ -115,10 +138,16 @@ for(const k in worlds)el(k).onclick=()=>ctrl.setEra(k)
 el('reset').onclick=()=>{const era=ctrl.getEra();ctrl.reset();ctrl.setEra(era)}
 el('tower').onclick=()=>{ctrl.stopCircle();ctrl.setPose({t:0,era:'then',heading:243,pitch:44})}
 el('turn').onclick=()=>ctrl.isCircling()?ctrl.stopCircle():ctrl.startCircle()
-for(const [id,step] of [['left',-.1],['right',.1]])el(id).onclick=()=>ctrl.setPose({t:ctrl.getPose().t+step})
+for(const [id,step] of [['left',-.1],['right',.1]])el(id).onclick=()=>{
+ const p=ctrl.getPose()
+ const side=p.heading>90&&p.heading<270?-1:1
+ ctrl.stopCircle()
+ ctrl.setPose({t:p.t+step*side})
+}
 el('clean').onclick=()=>el('clean').textContent=document.body.classList.toggle('clean')?'Show':'Hide'
 el('share').onclick=async()=>{const url=ctrl.toShareURL(location.href);history.replaceState(null,'',url);try{await navigator.clipboard.writeText(url);el('share').textContent='Copied'}catch{prompt('Copy link',url)}setTimeout(()=>el('share').textContent='Share',2000)}
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true}
 addEventListener('resize',resize);resize();ctrl.applyShareURL(location.href);refresh()
+addEventListener('hashchange',()=>{ctrl.stopCircle();ctrl.applyShareURL(location.href)})
 let prev=0
 renderer.setAnimationLoop(t=>{ctrl.update((t-prev)/1000);prev=t;if(dirty){ctrl.applyToCamera(camera);renderer.render(scene,camera);dirty=false}})

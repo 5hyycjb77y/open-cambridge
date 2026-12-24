@@ -38,3 +38,28 @@ print([(z,[x for x in range(-6,7) if walk(x,z)]) for z in [15,16,16.5,17,18,19]]
 assert walk(0,16.5)
 (here/'modern.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
 print({k:len(v) for k,v in data.items() if isinstance(v,list)})
+# As in viewer/houses.js, flatten the city ground while preserving roof steps.
+import struct
+wanted = {b[1] for b in data['buildings']}
+meshes = {}
+for tile in sorted((root/'walk/tiles').glob('*.bin')):
+    buf = tile.read_bytes()
+    pos = 4
+    for _ in range(struct.unpack_from('<I',buf)[0]):
+        row, floor, n, m = struct.unpack_from('<IfII',buf,pos)
+        pos += 16
+        if row in wanted:
+            xyz = struct.unpack_from(f'<{3*n}f',buf,pos)
+            indices = struct.unpack_from(f'<{3*m}I',buf,pos+12*n)
+            assert max(indices) < n and row not in meshes
+            low = min(xyz[2::3])
+            base = low if low > floor+.5 else floor
+            coords = []
+            for east,north,z in zip(xyz[::3],xyz[1::3],xyz[2::3]):
+                coords.extend([round((east-node[0]/10)*ft,3),
+                               round(max(-.15,z-base)*ft,3),
+                               round((node[1]/10-north)*ft,3)])
+            meshes[row] = dict(tile=tile.name, vertices=coords, indices=indices)
+        pos += 12*(n+m)
+    assert pos == len(buf)
+(here/'solids.json').write_text(json.dumps(meshes,separators=(',',':'))+'\n')
