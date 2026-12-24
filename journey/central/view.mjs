@@ -1,3 +1,4 @@
+import {drawSplit,splitPixelRatio} from './split.mjs'
 import {brick,granite} from './masonry.mjs'
 import solids from './solids.json'
 import {bands,curtain,dowseNow} from './walls.mjs'
@@ -34,12 +35,14 @@ function build(era){
  const box=(x,y,z,w,h,d,color,yaw=0)=>boxes.push([x,y,z,w,h,d,color,yaw])
  const concrete=era==='now'?sidewalk(T,{size:256,anisotropy:4}):null
  if(concrete)concrete.repeat.set(.5,.5)
+ const surfaces=new Map()
  const ground=(rings,y,color,map=null)=>{
   const path=r=>r.map(([x,z])=>new T.Vector2(x,-z))
   const shape=new T.Shape(path(rings[0]))
   for(const hole of rings.slice(1))shape.holes.push(new T.Path(path(hole)))
-  const mesh=new T.Mesh(new T.ShapeGeometry(shape),new T.MeshLambertMaterial({color,map}))
-  mesh.rotation.x=-Math.PI/2;mesh.position.y=y;mesh.receiveShadow=true;g.add(mesh)
+  const key=[y,color,map?.uuid].join(':')
+  if(!surfaces.has(key))surfaces.set(key,{shapes:[],color,y,map})
+  surfaces.get(key).shapes.push(shape)
  }
  const street=new T.Mesh(unit,pavement(T,era,{size:512}))
  street.scale.set(400,.2,400);street.position.y=-.21;street.receiveShadow=true;g.add(street)
@@ -100,6 +103,11 @@ function build(era){
   }
   for(const [x,z] of data.lights){box(x,3,z,.14,6,.14,0x434745);box(x,6,z,.55,.35,.55,0xfff0cf)}
  }
+ // One indexed geometry per surface style instead of one draw per marking.
+ for(const {shapes,color,y,map} of surfaces.values()){
+  const mesh=new T.Mesh(new T.ShapeGeometry(shapes),new T.MeshLambertMaterial({color,map}))
+  mesh.rotation.x=-Math.PI/2;mesh.position.y=y;mesh.receiveShadow=true;g.add(mesh)
+ }
  const panes=[],walls=[],curbs=[],other=[]
  const masonry=new Set([0x8b3a2b,0x8a3b2a,0x74301f,'#9a5a3c','#8e4b34',0x904f3b,0xab7050,0xbf9d75,0x985744])
  for(const item of boxes){
@@ -139,13 +147,33 @@ function build(era){
 build('now');build('then')
 const ctrl=createViewController({era:'then',startT:.4,segment:{a:{east:-4,north:-16.5},b:{east:6,north:-16.5}}})
 ctrl.attach(canvas,window)
-let dirty=true,current
+let dirty=true,current,comparing=false
+for(const k in worlds){
+ const fog=scene.fog.clone()
+ fog.density=k==='then'?.0065:.009
+ worlds[k].userData.fog=fog
+}
+function setSplit(on){
+ comparing=on
+ el('divide').hidden=!on
+ el('split').setAttribute('aria-pressed',on)
+ current=null
+ resize()
+ refresh()
+}
+el('slide').oninput=()=>{
+ el('divide').style.setProperty('--cut',el('slide').value+'%')
+ dirty=true
+}
+el('slide').oninput()
+el('slide').onkeydown=e=>e.stopPropagation()
+el('split').onclick=()=>setSplit(!comparing)
 function refresh(){
  const p=ctrl.getPose()
  if(current!==p.era){
   current=p.era
   scene.fog.density=current==="then"?.0065:.009
-  for(const key in worlds){worlds[key].visible=key===current;el(key).setAttribute('aria-pressed',key===current)}
+  for(const key in worlds){worlds[key].visible=key===current;el(key).setAttribute('aria-pressed',!comparing&&key===current)}
   renderer.shadowMap.needsUpdate=true
  }
  const south=p.heading>90&&p.heading<270
@@ -160,9 +188,9 @@ function refresh(){
  dirty=true
 }
 ctrl.onChange(refresh)
-for(const k in worlds)el(k).onclick=()=>ctrl.setEra(k)
+for(const k in worlds)el(k).onclick=()=>{if(comparing)setSplit(false);ctrl.setEra(k)}
 el('reset').onclick=()=>{const era=ctrl.getEra();ctrl.reset();ctrl.setEra(era)}
-el('tower').onclick=()=>{ctrl.stopCircle();ctrl.setPose({t:0,era:'then',heading:229,pitch:15})}
+el('tower').onclick=()=>{if(comparing)setSplit(false);ctrl.stopCircle();ctrl.setPose({t:0,era:'then',heading:229,pitch:15})}
 el('turn').onclick=()=>ctrl.isCircling()?ctrl.stopCircle():ctrl.startCircle()
 for(const [id,step] of [['left',-.1],['right',.1]])el(id).onclick=()=>{
  const p=ctrl.getPose()
@@ -171,9 +199,11 @@ for(const [id,step] of [['left',-.1],['right',.1]])el(id).onclick=()=>{
  ctrl.setPose({t:p.t+step*side})
 }
 el('clean').onclick=()=>el('clean').textContent=document.body.classList.toggle('clean')?'Show':'Hide'
-el('share').onclick=async()=>{const url=ctrl.toShareURL(location.href);history.replaceState(null,'',url);try{await navigator.clipboard.writeText(url);el('share').textContent='Copied'}catch{prompt('Copy link',url)}setTimeout(()=>el('share').textContent='Share',2000)}
-function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true}
+el('share').onclick=async()=>{const link=new URL(location.href);if(comparing)link.searchParams.set("split",el("slide").value);else link.searchParams.delete("split");const url=ctrl.toShareURL(link.href);history.replaceState(null,'',url);try{await navigator.clipboard.writeText(url);el('share').textContent='Copied'}catch{prompt('Copy link',url)}setTimeout(()=>el('share').textContent='Share',2000)}
+function resize(){renderer.setPixelRatio(splitPixelRatio(devicePixelRatio,innerWidth,comparing));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true}
 addEventListener('resize',resize);resize();ctrl.applyShareURL(location.href);refresh()
 addEventListener('hashchange',()=>{ctrl.stopCircle();ctrl.applyShareURL(location.href)})
+const cut=new URL(location.href).searchParams.get('split')
+if(cut){el('slide').value=cut;el('slide').oninput();setSplit(true)}
 let prev=0
-renderer.setAnimationLoop(t=>{ctrl.update((t-prev)/1000);prev=t;if(dirty){ctrl.applyToCamera(camera);renderer.render(scene,camera);dirty=false}})
+renderer.setAnimationLoop(t=>{ctrl.update((t-prev)/1000);prev=t;if(dirty){ctrl.applyToCamera(camera);if(comparing)drawSplit(renderer,scene,camera,worlds,el("slide").value/100);else renderer.render(scene,camera);dirty=false}})

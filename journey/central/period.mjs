@@ -1,3 +1,4 @@
+import {side,roofs} from './block-detail.mjs'
 import {holmes,church,theater,ymca} from './landmarks.mjs'
 import {wagon} from './wagon.mjs'
 // Interpretive street scene. Rotated local X follows Mass Ave toward Boston.
@@ -51,6 +52,8 @@ export function period(world,ground){
    }
    for(const j of [-3,3])shop(at(a,j,.01,.02,0),5.94,k+j+10)
    a(3,h+1,-4,1.2,2,.86,0x8a4e39)
+   if(x===start)side(at(a,-6.20,-7,-Math.PI/2),14,h,k)
+   if(x+12>=end-.01)side(at(a,6.20,-7,Math.PI/2),14,h,k+37)
   }
  }
  // Local X runs along Mass Ave. Z points toward the southern side of the square.
@@ -60,6 +63,9 @@ export function period(world,ground){
  frontage(at(box,7.4,-25.9,-Math.PI/2),-84,0,5)
  fit(holmes,box,45.1,28.4,Math.PI,.76,1.08)
  frontage(at(box,0,18.7,Math.PI),-114.2,-54.2,2)
+ // Illustrative details only. Keep roof props inside the host footprints.
+ roofs(at(box,45.1,28.4,Math.PI,12.2),17,18,11)
+ roofs(at(box,-21.4,-24.6,0,16.1),27,22,24)
  fit(ymca,box,-25.7,32.8,Math.PI,15/18,1)
  frontage(at(box,0,20.8,Math.PI),33.2,117.2,3)
  // Place the steeple across the square, behind the River and Magazine junction.
