@@ -1,0 +1,42 @@
+export const streetSkyGLSL = `
+// streetSky: shared daylight sky + window reflection lookup. Linear RGB in/out. Y up, world space.
+float oc_hash(vec2 p){vec3 q=fract(vec3(p.xyx)*0.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float oc_noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);vec2 u=f*f*(3.0-2.0*f);
+ float a=oc_hash(i),b=oc_hash(i+vec2(1.0,0.0)),c=oc_hash(i+vec2(0.0,1.0)),d=oc_hash(i+vec2(1.0,1.0));
+ return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}
+float oc_lum(vec3 c){return dot(c,vec3(0.2126,0.7152,0.0722));}
+vec3 streetSky(vec3 dir,vec3 sunDir,vec3 high,vec3 low){
+ dir=normalize(dir);sunDir=normalize(sunDir);
+ float h=dir.y;float g=max(dot(dir,sunDir),0.0);float sunUp=clamp(sunDir.y,0.0,1.0);
+ vec3 col=mix(low,high,pow(clamp(h,0.0,1.0),0.45));
+ col=mix(col,low*0.55,(1.0-smoothstep(-0.25,0.0,h)));
+ float haze=exp(-abs(h)*9.0);
+ vec3 hazeCol=mix(low,vec3(oc_lum(low)),0.35)*1.08;
+ col=mix(col,hazeCol,haze*0.55);
+ col+=low*(pow(g,8.0)*0.35+pow(g,64.0)*0.8)*(0.4+0.6*sunUp);
+ vec2 uv=clamp(dir.xz/(max(h,0.0)+0.18),vec2(-40.0),vec2(40.0));
+ float n=oc_noise(uv*1.3)*0.55+oc_noise(uv*2.9+vec2(17.0,3.0))*0.30+oc_noise(uv*6.1+vec2(-5.0,11.0))*0.15;
+ float c1=smoothstep(0.52,0.78,n);
+ float c2=smoothstep(0.60,0.85,oc_noise(uv*0.6+vec2(41.0,-9.0)))*0.5;
+ float cov=clamp(c1+c2*(1.0-c1),0.0,1.0)*smoothstep(0.02,0.12,h)*(1.0-haze*0.6);
+ float lm=max(max(low.r,low.g),low.b);
+ vec3 cloudLit=mix(low,vec3(lm),0.6)*1.05*(0.75+0.25*sunUp)+low*pow(g,4.0)*0.32;
+ vec3 cloudShade=mix(low,high,0.3)*0.7;
+ col=mix(col,mix(cloudShade,cloudLit,smoothstep(0.55,0.85,n)),cov*0.85);
+ return max(col,vec3(0.0));
+}
+// Mobile fallback: gradient, haze, sun rim, one broad cloud layer (one noise call).
+vec3 streetSkyLite(vec3 dir,vec3 sunDir,vec3 high,vec3 low){
+ dir=normalize(dir);sunDir=normalize(sunDir);
+ float h=dir.y;float g=max(dot(dir,sunDir),0.0);float sunUp=clamp(sunDir.y,0.0,1.0);
+ vec3 col=mix(low,high,sqrt(clamp(h,0.0,1.0)));
+ col=mix(col,low*0.55,(1.0-smoothstep(-0.25,0.0,h)));
+ float haze=exp(-abs(h)*9.0);
+ col=mix(col,low*1.05,haze*0.5);
+ col+=low*pow(g,8.0)*0.35*(0.4+0.6*sunUp);
+ vec2 uv=clamp(dir.xz/(max(h,0.0)+0.18),vec2(-12.0),vec2(12.0));
+ float cov=smoothstep(0.55,0.8,oc_noise(uv*1.1))*smoothstep(0.02,0.12,h)*0.6;
+ col=mix(col,vec3(1.0),cov);
+ return max(col,vec3(0.0));
+}
+`;

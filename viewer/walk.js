@@ -71,6 +71,7 @@ let state = {
   range: 225,
   angle: 38 * rad,
   plain: false,
+  slowWalk: new URLSearchParams(location.search).get("pace") === "stroll",
   grade: (new URLSearchParams(location.search).get("grade") ?? "film") === "film",
   textures: trialTextures(location.search),
   textured: new URLSearchParams(location.search).get("surfaces") !== "basic",
@@ -449,7 +450,7 @@ function frame() {
   const drive =
     held.has("ArrowUp") || held.has("w") ? 1 : held.has("ArrowDown") || held.has("s") ? -1 : 0;
   if (drive || state.auto)
-    step(dt * (drive ? 19 * drive : state.light === "rain" && !state.plain ? 5.1 : 10));
+    step(dt * (state.slowWalk ? 4.2 * (drive || 1) : drive ? 19 * drive : state.light === "rain" && !state.plain ? 5.1 : 10));
   if (dirty) draw();
   requestAnimationFrame(frame);
 }
@@ -936,6 +937,14 @@ function controls() {
       showFinishes();
     };
   }
+  $("slowWalk").checked = state.slowWalk;
+  $("slowWalk").onchange = (event) => {
+    state.slowWalk = event.target.checked;
+    const url = new URL(location.href);
+    if (state.slowWalk) url.searchParams.set("pace", "stroll");
+    else url.searchParams.delete("pace");
+    history.replaceState(null, "", url);
+  };
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
     const url = new URL(location.href);

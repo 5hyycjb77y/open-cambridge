@@ -1,5 +1,6 @@
 // Art direction for Illustrated mode. Offsets use local feet (east, up, south).
 // These are visual comparisons, with no implied date or solar calculation.
+import { streetSkyGLSL } from "./street-sky.js";
 import * as T from "three";
 
 const looks = {
@@ -97,6 +98,7 @@ function skyMaterial(texture) {
       clouds: { value: texture },
       towardSun: { value: new T.Vector3() },
       dusk: { value: 0 },
+      lite: { value: false },
       high: { value: new T.Color() },
       low: { value: new T.Color() },
       halo: { value: new T.Color() },
@@ -116,6 +118,8 @@ function skyMaterial(texture) {
       varying vec2 cloudUV;
       uniform sampler2D clouds;
       uniform float dusk;
+      uniform bool lite;
+      ${streetSkyGLSL}
       uniform vec3 towardSun, high, low, halo;
       void main(){
         vec3 dir = normalize(ray);
@@ -125,6 +129,11 @@ function skyMaterial(texture) {
         vec3 cloud = texture2D(clouds, cloudUV).rgb;
         float wisps = smoothstep(.22, .95, cloud.r) * smoothstep(.10, .48, h);
         sky = mix(sky, mix(low, vec3(1.), .38), wisps * mix(.85,.085,dusk));
+        if (dusk < .5) {
+          vec3 layers = lite ? streetSkyLite(dir,towardSun,high,low)
+                             : streetSky(dir,towardSun,high,low);
+          sky = mix(sky, layers, .84);
+        }
         sky += halo * (.64 * pow(proximity, 4.) + 1.2 * pow(proximity, 90.));
         sky += (1.-dusk)*vec3(1., .9, .63) * smoothstep(.99990, .99997, proximity);
         gl_FragColor = vec4(sky, 1.);
@@ -156,6 +165,7 @@ export function createLighting(sun, fill, dome, fog, background) {
       dome.material = look === looks.day ? daylight : tinted;
       if (look !== looks.day) {
         const u = tinted.uniforms;
+        u.lite.value = compact;
         u.dusk.value = name === "rain" ? 1 : 0;
         u.towardSun.value.fromArray(look.offset).normalize();
         for (const key of ["high", "low", "halo"]) u[key].value.setHex(look[key]);
@@ -168,7 +178,10 @@ export function createLighting(sun, fill, dome, fog, background) {
     },
     tintTrees(group) {
       // The canopy cards carry their own shading in the vertex colors.
-      for (const mesh of group.children) mesh.material.color.setHex(look.foliage);
+      for (const mesh of group.children) {
+        mesh.material.color.setHex(look.foliage);
+        mesh.material.userData?.crownSun?.fromArray(look.offset).normalize();
+      }
     },
     aim(x, y) {
       sun.target.position.set(x, 10, -y);

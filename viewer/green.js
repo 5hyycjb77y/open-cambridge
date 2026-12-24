@@ -234,6 +234,9 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
     } else strip(lo, hi, 0.033);
   }
   // Axes are intentionally oblique so crown texture remains visible from below.
+  // Signed position within the tree, independent of sprite orientation.
+  const crownVectors = [];
+  let crown;
   function card(c, w, h, az, tilt, roll, tone, variant, palette) {
     const a = pt(Math.cos(az), 0, -Math.sin(az));
     const b = pt(Math.sin(az) * Math.sin(tilt), Math.cos(tilt), Math.cos(az) * Math.sin(tilt));
@@ -250,6 +253,8 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
         .addScaledVector(up, v - 0.5);
       if (v === 0.5)
         p.addScaledVector(side.clone().cross(up).normalize(), w * (0.14 + 0.05 * Math.cos(az)));
+      if (crown) crownVectors.push((p.x-crown.x)/crown.r, (p.y-crown.y)/crown.r, (p.z-crown.z)/crown.r);
+      else crownVectors.push(0,0,0);
       const l = tone * (0.68 + v * 0.54);
       return vert(
         leaves,
@@ -314,6 +319,7 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
     const center = bottom + size * 0.94;
     const sx = (r() - 0.5) * 2.6,
       sz = (r() - 0.5) * 2.6;
+    crown = {x:x+sx, y:center, z:z+sz, r:size};
     const p0 = pt(x, 0, z);
     const palette = [
       [1.12, 1, 0.81],
@@ -460,6 +466,7 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
         palette,
       );
     }
+    crown = null;
     const reach = center * (0.3 + r() * 0.12);
     shadePatch(x - reach, z - reach * 0.59, size * 2.96, size * 2.74, 0.4);
     shadePatch(x - reach * 0.8, z - reach * 0.67, size * 2.2, size * 2.2, 0.16);
@@ -527,6 +534,27 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       } else g.setAttribute("color", new T.Float32BufferAttribute(b.col, 3));
       g.setIndex(b.ix);
       const m = new T.MeshBasicMaterial({ map, vertexColors: true, ...params });
+      if (b === leaves) {
+        g.setAttribute("crownOffset", new T.Float32BufferAttribute(crownVectors, 3));
+        const light = new T.Vector3(205,150,90).normalize();
+        m.userData.crownSun = light;
+        m.onBeforeCompile = (shader) => {
+          shader.uniforms.crownSun = {value:light};
+          shader.vertexShader = "attribute vec3 crownOffset; uniform vec3 crownSun;\n" +
+            shader.vertexShader.replace("#include <color_vertex>", `
+              #include <color_vertex>
+              float radius = length(crownOffset);
+              if (radius > .001) {
+                vec3 outward = crownOffset / radius;
+                float edge = smoothstep(.24,1.05,radius);
+                float sunward = max(dot(outward,crownSun),0.);
+                vec3 sight = normalize(cameraPosition - (modelMatrix * vec4(position,1.)).xyz);
+                float scatter = pow(max(dot(-sight,crownSun),0.),3.);
+                vColor.rgb *= vec3(.59 + edge * (.30 + sunward * .51))
+                  + vec3(.52,.42,.12) * edge * (scatter + .23 * sunward);
+              }`);
+        };
+      }
       const mesh = new T.Mesh(g, m);
       mesh.castShadow = castShadows;
       mesh.name = name;
