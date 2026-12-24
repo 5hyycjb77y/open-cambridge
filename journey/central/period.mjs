@@ -1,4 +1,4 @@
-import {holmes} from './landmarks.mjs'
+import {holmes,church,theater} from './landmarks.mjs'
 import {wagon} from './wagon.mjs'
 // Interpretive street scene. Rotated local X follows Mass Ave toward Boston.
 // Relative placements and architectural detail are estimates, never GIS inputs.
@@ -52,20 +52,21 @@ export function period(world){
  frontage(at(box,0,-13,0),21,105,5)
  holmes(at(box,19,29,Math.PI))
  frontage(at(box,0,20,Math.PI),-103,-31,2)
- frontage(at(box,0,17,Math.PI),22,106,3)
+ frontage(at(box,0,17,Math.PI),55,115,3)
  frontage(at(box,-9,-27,Math.PI/2),0,84,3)
  frontage(at(box,9,-27,-Math.PI/2),-84,0,5)
  // Distant illustrative blocks frame the southern approaches.
- frontage(at(box,-8,54,0),-24,24,4)
+ church(at(box,-19,62,Math.PI))
+ theater(at(box,-40,35,Math.PI-.5))
  frontage(at(box,7,38,-Math.PI/2),0,60,1)
- frontage(at(box,-22,31,Math.PI/2),-60,0,3)
+ frontage(at(box,-55,31,Math.PI/2),-60,0,3)
  for(let i=0;i<48;i++){
   const angle=i*Math.PI/24,h=10+(i*17)%19
   box(Math.sin(angle)*132,h/2,Math.cos(angle)*132,19,h,12,0x937d69,angle)
  }
  for(const side of [-1,1])for(let i=-27;i<27;i++){
   const x=4*i+2
-  if(side<0?Math.abs(x)<9:x<6&&x>-22)continue
+  if(side<0?Math.abs(x)<9:x<6&&x>-54)continue
   box(x,-.058,side*(side>0?15.1:11.9),3.984,.116,side>0?9.8:3.4,0xb6ab98)
   box(x,-.045,side*10.19,3.98,.128,.27,0x999083)
  }

@@ -1,3 +1,5 @@
+import {sidewalk} from './sidewalk.mjs'
+import {retail} from './retail.mjs'
 import {pavement} from './paving.mjs'
 import {trees,addSky} from './environment.mjs'
 import * as T from '../../viewer/node_modules/three/build/three.module.js'
@@ -27,11 +29,13 @@ function build(era){
  const g=worlds[era]=new T.Group(),boxes=[]
  scene.add(g)
  const box=(x,y,z,w,h,d,color,yaw=0)=>boxes.push([x,y,z,w,h,d,color,yaw])
- const ground=(rings,y,color)=>{
+ const concrete=era==='now'?sidewalk(T,{size:256,anisotropy:4}):null
+ if(concrete)concrete.repeat.set(.5,.5)
+ const ground=(rings,y,color,map=null)=>{
   const path=r=>r.map(([x,z])=>new T.Vector2(x,-z))
   const shape=new T.Shape(path(rings[0]))
   for(const hole of rings.slice(1))shape.holes.push(new T.Path(path(hole)))
-  const mesh=new T.Mesh(new T.ShapeGeometry(shape),new T.MeshLambertMaterial({color}))
+  const mesh=new T.Mesh(new T.ShapeGeometry(shape),new T.MeshLambertMaterial({color,map}))
   mesh.rotation.x=-Math.PI/2;mesh.position.y=y;mesh.receiveShadow=true;g.add(mesh)
  }
  const street=new T.Mesh(unit,pavement(T,era,{size:512}))
@@ -40,7 +44,7 @@ function build(era){
  else{
   // DBH in inches, estimated crown radius converted from feet to metres.
   trees(T,g,data.trees.map(([x,z,d])=>[x,z,.3048*Math.min(17.5,Math.max(7.4,5+.53*(d||14)))]),{sun:[-44,58,36]})
-  for(const p of data.walks)ground(p,0,0xc4bbae)
+  for(const p of data.walks)ground(p,0,0xfff6ec,concrete)
   for(const p of data.markings)ground(p,-.097,0xf1e9d5)
   for(const [id,row,h,k,rings] of data.buildings){
    const height=h||9, shape=new T.Shape(rings[0].map(([x,z])=>new T.Vector2(x,-z)))
@@ -48,12 +52,21 @@ function build(era){
    const mesh=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false}),new T.MeshLambertMaterial({color:[0xaf725d,0xb59479,0xc7c2ae,0x957060][row%4]}))
    mesh.rotation.x=-Math.PI/2;mesh.castShadow=mesh.receiveShadow=true;g.add(mesh)
    const r=rings[0]
+   const winding=Math.sign(r.reduce((area,[x,z],j)=>area+x*r[(j+1)%r.length][1]-z*r[(j+1)%r.length][0],0))
    for(let i=0;i<r.length;i++){
     const [x,z]=r[i],[u,v]=r[(i+1)%r.length],dx=u-x,dz=v-z,len=Math.hypot(dx,dz),n=Math.floor(len/2.8),yaw=Math.atan2(-dz,dx)
     if(len<2.8)continue
     box(x+dx/2,height-.23,z+dz/2,len,.4,.42,0xe0d4be,yaw)
     const floors=Math.max(1,Math.round(height/3.65))
-    for(let j=0;j<n;j++)for(let f=0;f<floors;f++){
+    const store=len>=5&&height>=6&&Math.hypot((x+u)/2,(z+v)/2-16)<53&&['584-4','596-1','592-8','608-2'].includes(id)
+    if(store){
+     const bays=Math.ceil(len/9),angle=yaw+(winding>0?Math.PI:0),c=Math.cos(angle),s=Math.sin(angle)
+     for(let k=0;k<bays;k++){
+      const t=(k+.5)/bays
+      retail((a,b,d,w,h,l,color,q=0)=>box(x+t*dx+c*a+s*(d+.45),b,z+t*dz-s*a+c*(d+.45),w,h,l,color,angle+q),len/bays,row+i+k)
+     }
+    }
+    for(let j=0;j<n;j++)for(let f=store?1:0;f<floors;f++){
      const a=(j+.5)/n,b=x+dx*a,c=z+dz*a,y=(f+.53)*height/floors,w=len/n*.68
      box(b,y,c,w,2.2,.14,0xebe4d6,yaw)
      box(b,y,c,w-.16,2,.18,[0x496370,0x40565b,0x587684][(j+f+row)%3],yaw)
@@ -100,6 +113,7 @@ function refresh(){
 ctrl.onChange(refresh)
 for(const k in worlds)el(k).onclick=()=>ctrl.setEra(k)
 el('reset').onclick=()=>{const era=ctrl.getEra();ctrl.reset();ctrl.setEra(era)}
+el('tower').onclick=()=>{ctrl.stopCircle();ctrl.setPose({t:0,era:'then',heading:243,pitch:44})}
 el('turn').onclick=()=>ctrl.isCircling()?ctrl.stopCircle():ctrl.startCircle()
 for(const [id,step] of [['left',-.1],['right',.1]])el(id).onclick=()=>ctrl.setPose({t:ctrl.getPose().t+step})
 el('clean').onclick=()=>el('clean').textContent=document.body.classList.toggle('clean')?'Show':'Hide'
