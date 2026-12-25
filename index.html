@@ -2,303 +2,135 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fffffa">
-<meta name="description" content="Explore Cambridge, Massachusetts from the lot map to an evening walk. Check the source dates and help improve the city model one address at a time.">
-<title>Open Cambridge · From lot lines to streetlights</title>
-<meta property="og:title" content="Open Cambridge · From lot lines to streetlights">
-<meta property="og:description" content="See one Cambridge block in five layers, explore the 2026 map and help improve the open city model.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Cambridge · Explore Cambridge in 3D</title>
+<meta name="description" content="Walk around Cambridge, explore the city in 3D and help recreate a block you know.">
+<meta name="theme-color" content="#fff6da">
+<meta property="og:title" content="Open Cambridge">
 <meta property="og:image" content="https://burhanazeem.github.io/open-cambridge/walk/layers-rain.jpg">
-<meta property="og:image:alt" content="An illustrated evening walk down Berkshire Street in Cambridge, Massachusetts.">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:,">
-<style>
-:root{--ink:#183f43;--muted:#466466;--teal:#0b5d5d;--rust:#a84623;--rule:#c5d2ce;--paper:#fffffa;--tint:#edf3ee}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.54 system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,p,figure,dl,dd{margin:0}
-a{color:var(--teal);font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}
-a:hover{color:var(--rust)}
-a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus{outline:3px solid #d35326;outline-offset:4px}
-.page{width:min(1260px,91%);margin:auto}
-header,footer,nav,.brand,.actions,figcaption,.copyline{display:flex;align-items:center;gap:20px}
-header,footer,figcaption{justify-content:space-between}
-header{padding:23px 0;border-bottom:1px solid var(--rule)}
-.brand{font:normal clamp(23px,2.35vw,32px)/1.08 Georgia,serif;letter-spacing:-1.1px;gap:10px;white-space:nowrap}
-.brand svg{width:35px;height:auto}
-nav{font-size:14px;gap:28px}
-nav a{text-decoration:none}
-nav a:hover{text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.22fr);align-items:center;gap:clamp(28px,5.2vw,78px);padding:clamp(36px,5vw,78px) 0}
-.eyebrow{font-size:11px;letter-spacing:.155em;font-weight:700;text-transform:uppercase;color:var(--rust)}
-h1,h2,dd{font-family:Georgia,serif;font-weight:normal}
-h1{font-size:clamp(51px,5.1vw,74px);line-height:1.015;letter-spacing:-.052em;margin:16px 0 19px;text-wrap:balance}
-.lead{font-size:clamp(17px,1.35vw,19px);line-height:1.48;max-width:44ch;color:var(--muted)}
-.actions{margin:26px 0 20px;flex-wrap:wrap;gap:11px}
-.action{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:650 15px/1.25 system-ui,sans-serif;text-decoration:none;padding:15px 20px;border:1px solid var(--teal);background:var(--teal);border-radius:8px;color:white;cursor:pointer;min-height:50px}
-.actions .action{padding-inline:13px;gap:6px}.walklink{background:#ffda79;color:#173936;border-color:#f2ce73}.action:hover{background:#084947;color:white}
-.secondary{background:transparent;color:var(--teal);border-color:#96b1ab}
-.secondary:hover{background:var(--tint);color:var(--ink)}
-.explain{font-size:14px;color:var(--muted);max-width:56ch}
-.copyline{margin-top:12px;flex-wrap:wrap;gap:8px 20px;font-size:14px}
-details{width:100%}
-summary{cursor:pointer;font-weight:600;color:var(--teal);width:fit-content;padding:3px 0}
-summary:hover{color:var(--rust)}
-textarea{display:block;width:100%;margin-top:10px;padding:15px;border:1px solid #8da9a3;border-radius:6px;background:#f4f6f0;color:var(--ink);resize:vertical;font:14px/1.5 ui-monospace,monospace}
-#status:not(:empty){display:block;background:var(--tint);color:var(--ink);padding:10px 13px;border-left:3px solid var(--teal);margin-top:11px;font-size:14px;font-weight:600}
-.preview{display:block;background:#eaece6;border:1px solid #afc4bd;border-radius:12px;overflow:hidden;box-shadow:0 8px 18px #173b3b0d}
-.preview img{display:block;width:100%;height:auto}
-figcaption{margin-top:12px;color:var(--muted);font-size:13px;gap:10px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:25px 0;border-block:1px solid var(--rule)}
-.stats div{display:flex;align-items:center;gap:18px;padding-inline:clamp(15px,3vw,46px)}
-.stats div+div{border-left:1px solid var(--rule)}
-.stats div:first-child{padding-left:0}
-.stats div:last-child{padding-right:0}
-.stats dt{font-size:15px;color:var(--muted)}
-.stats dd{order:-1;font-size:clamp(34px,3.2vw,45px);line-height:1.15;letter-spacing:-.035em;font-variant-numeric:lining-nums}
-.example{display:grid;grid-template-columns:1fr 1.55fr;gap:24px;padding:42px 0}
-h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.035em;line-height:1.15;margin-top:7px}
-.example p:last-child{max-width:65ch;color:var(--muted)}
-footer{border-top:1px solid var(--rule);padding:20px 0 30px;color:var(--muted);font-size:13px}
-footer p{max-width:77ch}
-footer a{flex-shrink:0}
-@media(max-width:1060px){
-.hero{grid-template-columns:1fr 1.1fr;gap:28px}
-.action{padding-inline:14px;font-size:14px}
-.stats div{gap:12px;padding-inline:20px}
-.stats dt{font-size:14px}
-}
-@media(max-width:850px){
-.page{max-width:685px}
-.hero{grid-template-columns:1fr;gap:28px;padding:34px 0 28px}
-h1{font-size:clamp(43px,7.7vw,56px)}
-.lead,.explain{max-width:60ch}
-.stats div{flex-direction:column;align-items:start;gap:5px}
-.stats dd{font-size:34px}
-.example{grid-template-columns:1fr;gap:12px;padding:30px 0}
-}
-@media(max-width:590px){
-header{padding:17px 0;gap:10px}
-.brand{font-size:22px;gap:7px;letter-spacing:-.85px}
-.brand svg{width:27px}
-nav{font-size:13px}
-nav .wide{display:none}
-.actions{margin:20px 0 16px;gap:9px}
-.action{font-size:14px;min-height:46px;padding:13px 12px;gap:7px}
-.stats{padding-block:18px}
-.stats div{padding-inline:12px}
-.stats dt{font-size:12px;line-height:1.35}
-.stats dd{font-size:clamp(24px,6.7vw,32px)}
-footer{align-items:start;flex-direction:column;gap:12px}
-.eyebrow{font-size:10px;letter-spacing:.12em}
-}
-@media(max-width:374px){.action{width:100%}.stats div{padding-inline:8px}nav{font-size:12px}.brand{font-size:20px}}
- .study{display:grid;grid-template-columns:1.18fr 1fr;gap:clamp(25px,5vw,70px);align-items:center;margin-top:35px;padding-bottom:35px;border-bottom:1px solid var(--rule)}
-.study-shot{display:block;background:var(--tint) url("walk/traffic.jpg") center/cover;aspect-ratio:1.588;border:1px solid var(--rule);border-radius:13px}
-.study .description{color:var(--muted);margin:14px 0 18px;max-width:49ch}
-.study .choices{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}
-@media(max-width:780px){.study{grid-template-columns:1fr;gap:18px}.study .choices{gap:12px}}
-.actions{display:grid;grid-template-columns:1fr 1fr}#copy{margin-top:10px}.actions .action{padding:12px 6px}.actions .current{background:var(--teal);color:white} @media(max-width:500px){.actions .action{font-size:12px}.actions svg{display:none}}
-#layers{min-width:0;scroll-margin-top:24px}
-#layers .preview{aspect-ratio:1.6;position:relative}
-#layers img{height:100%;object-fit:cover}
-#layers .tabs{display:flex;justify-content:space-between;gap:3px;border-bottom:1px solid var(--rule);margin-bottom:14px}
-#layers button{color:var(--muted);flex:1 0 auto;cursor:pointer;min-height:47px;border:0;border-bottom:3px solid transparent;background:none;padding:6px 2px 9px;font:600 clamp(12px,1.05vw,15px)/1.15 system-ui,sans-serif}
-#layers button[aria-pressed=true]{border-color:var(--rust);color:var(--rust)}
-#layers button:hover{background:#143f3c08}
-#layers figcaption{display:grid;grid-template-columns:1fr max-content;align-items:baseline;column-gap:14px;row-gap:4px;margin-top:15px;line-height:1.42}
-#layers strong{color:var(--ink);font-size:15px}
-#layer-note{grid-column:1/-1;min-height:3em;font-size:14px}
-#layer-go{font-size:14px;text-align:right}
-#layers .label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;margin-bottom:2px}
-#layers .label span{color:var(--muted);font-variant-numeric:tabular-nums}
-#layers .label b{font-weight:600}
-.vision{border-top:1px solid var(--rule);padding:32px 0;display:grid;grid-template-columns:1fr 1.5fr;gap:32px;align-items:start}
-.vision p:last-child{color:var(--muted);max-width:67ch}
-@media(max-width:850px){
-  .vision{grid-template-columns:1fr;gap:12px}
-  .hero{grid-template-columns:minmax(0,1fr)}
-  #intro{display:contents}
-  #intro h1{margin:0}
-  .hero{gap:14px}
-  #layers{order:1}
-  #intro :is(.actions,.explain,#status,.copyline){order:2;margin-block:0}
-  #status:empty{display:none}
-  .hero .actions{margin-top:6px}
-  #layer-note{min-height:0}
-}
-@media(max-width:520px){
-  #layers button{font-size:11px;min-height:44px}
-  #layers figcaption{column-gap:6px}
-  #layers strong,#layer-go,#layer-note{font-size:13px}
-  #layers .label{font-size:11px;margin-top:4px}
-}
-@media(max-width:370px){
-  #layers button{font-size:10px}
-  #layers figcaption{grid-template-columns:1fr}
-  #layer-go{text-align:left}
-}
-</style>
+<meta property="og:description" content="Walk Cambridge and help us recreate it.">
+<link rel="icon" href="home/block.svg">
+<link rel="stylesheet" href="home/style.css">
+<script defer src="home/home.js"></script>
 </head>
 <body>
-<div class="page">
-<header>
-<div class="brand"><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#0f5352" d="M1 12 18 3v17L1 29zM1 31l17-9 17 9-17 10z"/><path fill="#df6c39" d="M20 3l17 9v17l-17-9z"/></svg>Open Cambridge</div>
-<nav aria-label="Project links">
-<a class="wide" href="data/cambridge-parcels-fy2027.csv" download>Parcel data ↓</a>
-<a href="https://github.com/burhanazeem/open-cambridge"><span class="wide">Project on </span>GitHub ↗</a>
-</nav>
+<header class="wrap">
+<a class="brand" href="./"><img width="58" height="58" src="home/block.svg" alt="">Open Cambridge</a>
+<nav><a href="#build">Help build it</a><a href="https://github.com/burhanazeem/open-cambridge"><span>Project on </span>GitHub ↗</a><a class="discord" href="https://discord.gg/WgdGwAdEnG">Join Discord ↗</a></nav>
 </header>
 <main>
-<section class="hero" aria-labelledby="title">
-<div id="intro">
-<p class="eyebrow">Cambridge, Massachusetts &nbsp; / &nbsp; 2026 baseline</p>
-<h1 id="title">From lot lines to streetlights.</h1>
-<p class="lead"><a href="tour/watch.mp4">Watch the 68-second film</a> or <a href="tour/">take the 3D tour</a>. Start a walk in <a href="walk.html#place=central">Central Square</a>, <a href="walk.html#place=harvard">Harvard Square</a>, the <a href="walk.html#place=mit">MIT Stata Center courtyard</a> or on <a href="walk.html#place=hampshire">Hampshire Street</a>. Explore what could change under <a href="tour/?scene=empty">Eliot Street</a> and over the tracks at <a href="walk.html#place=alewife">Alewife</a>.</p>
+<section class="opening" aria-labelledby="title">
+<div class="titlecard">
+<div class="hand">Introducing</div>
+<h1 id="title">Open Cambridge</h1>
+<p>We’re recreating Cambridge in ridiculous detail,<br> right down to the <span class="marked">power lines</span>.<a href="#build" aria-label="Help us build it">*</a></p>
+<a class="hand help" href="#build">* With your help.</a>
 <div class="actions">
-<a href="baseline.html" class="action current">2026 map &amp; lots →</a>
-<a class="action secondary" href="Cambridge.html">3D atlas <span aria-hidden="true">→</span></a>
-<a class="action walklink" href="walk.html">Street view <span aria-hidden="true">→</span></a>
-<a class="action secondary" href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" title="Compare four streets under the December 2026 zoning proposal in Walk Cambridge">Amendment viewer <span aria-hidden="true">↗</span></a>
-</div>
-<p class="explain" id="scope">Know this block? Help us get the buildings, storefronts and streets right. <a href="https://github.com/burhanazeem/open-cambridge/blob/main/evidence/README.md">Share a dated photo or source</a>. <a href="https://github.com/burhanazeem/open-cambridge/issues">Search GitHub issues and post your plans</a> so others can join in.</p>
-<p id="status" role="status" aria-live="polite"></p>
-<div class="copyline">
-<a href="https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Astarter">Starter tasks ↗</a>
-<a href="https://discord.gg/WgdGwAdEnG">Join Discord ↗</a>
-<a href="https://github.com/burhanazeem/open-cambridge/discussions">Discuss ideas ↗</a>
-<a href="examples/berkshire/">Build with a sample block →</a>
-<a href="verify/">Check a building ↗</a>
-<a href="https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aparcel-review">Parcel reviews ↗</a>
-<details id="full"><summary>Optional prompt for a parcel review</summary>
-<p class="explain" id="draft-info">Use any assistant to draft one finding. Check the source yourself before you share it. <a href="https://github.com/burhanazeem/open-cambridge/blob/main/START.md">Parcel instructions ↗</a></p>
-<textarea id="prompt" readonly rows="8" spellcheck="false" aria-label="Prompt for a local parcel review draft">Prepare a local draft for one Open Cambridge parcel review. Follow https://raw.githubusercontent.com/burhanazeem/open-cambridge/main/START.md in draft mode. Use only public records and a fresh folder. Show the issue link, your finding, the dated source and page or feature, and any uncertainty. Do not post, claim a task, use paid services or include private data. Stop after one draft.</textarea>
-<button class="action secondary" type="button" id="copy" aria-describedby="draft-info" aria-controls="prompt"><svg width="17" height="18" viewBox="0 0 17 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.25" y="5.25" width="10.5" height="11.5" rx="2"/><path d="M11 3V2.5A1.25 1.25 0 0 0 9.75 1.25H2.5A1.25 1.25 0 0 0 1.25 2.5V11A1.25 1.25 0 0 0 2.5 12.25H3"/></svg>Copy prompt</button>
-</details>
+<a class="go" href="Cambridge.html">Explore the 3D atlas →</a>
+<a id="play" href="tour/watch.mp4" aria-controls="film"><i aria-hidden="true"></i>Watch the film <small>1:08</small></a>
 </div>
 </div>
-<figure id="layers" aria-label="Five views of 112 Berkshire Street">
-<div class="label"><b>112 Berkshire Street</b><span id="position">05 / 05</span></div>
-<div class="tabs" role="group" aria-label="Choose a layer">
-<button type="button" data-layer="lots" aria-pressed="false">Lot lines</button>
-<button type="button" data-layer="buildings" aria-pressed="false">Buildings</button>
-<button type="button" data-layer="streets" aria-pressed="false">Streets</button>
-<button type="button" data-layer="street-view" aria-pressed="false">Street view</button>
-<button type="button" data-layer="rain" aria-pressed="true">After rain</button>
+<a class="skyline" href="Cambridge.html"><img width="2688" height="1512" fetchpriority="high" src="home/reveal.jpg" alt="The whole city of Cambridge in 3D, from Fresh Pond to the Charles River"><strong>Explore Cambridge in 3D ↗</strong></a>
+</section>
+
+<section class="hero wrap">
+<div class="intro">
+<h2>Walk Cambridge</h2>
+<p>Take a stroll around Cambridge. Start in <a href="walk.html#place=central">Central Square</a> or <a href="walk.html#place=harvard">Harvard Square</a>, or find your favorite block.</p>
+<div class="links"><a href="tour/">Watch selected walks →</a></div>
 </div>
-<a class="preview" href="walk.html?light=rain#F_766939_2960510"><img id="layer-image" width="1296" height="810" src="walk/layers-rain.jpg" alt="Berkshire Street after rain with illustrated windows reflected in the road"></a>
-<figcaption aria-live="polite" aria-atomic="true">
-<strong id="layer-title">An evening walk</strong>
-<a id="layer-go" href="walk.html?light=rain#F_766939_2960510">Walk after rain →</a>
-<span id="layer-note">The city mapped the streetlights. The lit windows, weather and reflections are illustrative. Press Walk to tuck the menus away.</span>
-</figcaption>
-</figure>
+<div id="layers">
+<div class="tabs" role="group" aria-label="Explore Cambridge">
+<button data-view="street-view" aria-pressed="true">Street view</button>
+<button data-view="buildings" aria-pressed="false">3D atlas</button>
+<button data-view="lots" aria-pressed="false">Lot map</button>
+</div>
+<div class="scene" id="scene">
+<img id="base" width="1296" height="810" src="walk/layers-day.jpg" alt="A Cambridge street lined with bay windows and trees">
+<div id="light">
+<img id="evening" width="1296" height="810" src="walk/layers-rain.jpg" alt="">
+<span class="time start">Day</span><span class="time end">Dusk</span>
+<div class="divider"><span>↔</span></div>
+<input type="range" id="reveal" min="0" max="100" value="48" aria-label="Drag to compare daylight and dusk">
+</div>
+</div>
+<div class="caption">
+<p id="note" aria-live="polite">Drag to see the street at dusk. We’re still adding details across the city.</p>
+<a class="go" id="jump" href="walk.html">Walk Cambridge →</a>
+</div>
+<noscript><a href="Cambridge.html">3D atlas</a> · <a href="baseline.html">2026 lot map</a></noscript>
+</div>
 </section>
-<dl class="stats" aria-label="Snapshot coverage">
-<div><dt>Parcel polygons</dt><dd>12,920</dd></div>
-<div><dt>Mapped footprints</dt><dd>18,234</dd></div>
-<div><dt>Dated 3D shapes</dt><dd>13,567</dd></div>
-</dl>
-<section class="study" aria-labelledby="amendment">
-<video class="study-shot" style="width:100%;aspect-ratio:16/9;background:var(--tint)" controls playsinline preload="none" poster="walk/berkshire/poster.jpg" aria-label="Model walk from 50–52 Berkshire Street to St. Anthony of Padua at four times speed" aria-describedby="berkshire-route">
-<source src="walk/berkshire/walk.mp4" type="video/mp4">
-<a href="walk/berkshire/walk.mp4">Watch the silent 36-second walk</a>
-</video>
-<div><p class="eyebrow">Berkshire Street &nbsp; / &nbsp; 36 seconds at 4×</p><h2 id="amendment">One street, two ways to explore</h2>
-<p class="description" id="berkshire-route">Start at 50–52 Berkshire Street, turn right onto Cambridge Street and look toward St. Anthony of Padua at Cardinal Medeiros Avenue. The silent model walk adds <a href="https://github.com/burhanazeem/open-cambridge/tree/main/walk/berkshire">illustrated church details</a>.</p>
-<p class="description">Could you build the same house under the December 2026 zoning proposal? See preliminary estimates in the separate <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare">four-street amendment viewer ↗</a>.</p>
-<div class="choices"><a class="action" href="walk.html?pace=4#F_766674_2959955">Start at 50 Berkshire →</a><a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#berkshire/487-15">Compare zoning for this house ↗</a></div></div>
+<section class="foundation" id="build">
+<div class="wrap">
+<div><h2>Help us build Cambridge, block by block.</h2>
+<h3>What we’ve mapped so far</h3>
+<ul>
+<li><b>Buildings in 3D.</b> We’ve matched 88% of buildings to City models. The colors are a first guess.</li>
+<li><b>Even the trees.</b> We’ve mapped 31,355 street trees. Can you find yours?</li>
+<li><b>Streets.</b> See the sidewalks, bike lanes and traffic at Hampshire and Prospect.</li>
+<li><b>Landmarks.</b> <a href="campus/?site=harvard">Widener Library</a>, MIT’s <a href="campus/?site=mit">Stata Center</a> and the <a href="tour/?scene=harvard">Harvard Square kiosk</a>.</li>
+<li><b>Then and now.</b> Historic maps, street scenes and the <a href="journey/hammett/">Kendall Square factory</a>.</li>
+</ul>
+<a class="go" href="https://discord.gg/WgdGwAdEnG">Join Discord and help build it ↗</a></div>
+<div><h3>Where we need your help</h3>
+<ul>
+<li><b>Check a building.</b> Does the height look right? Are the windows and doors in the right places?</li>
+<li><b>Get the colors right.</b> Share a dated photo of the siding, brickwork or storefront.</li>
+<li><b>Check a street.</b> Spot a missing tree, bike lane or crosswalk? Tell us where.</li>
+<li><b>Power, water and sewers.</b> We haven’t mapped these networks yet. Help us find public records.</li>
+</ul>
+<div class="links"><a class="go" href="verify/">Check a building →</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/evidence/README.md">Share a photo ↗</a></div>
+<details id="full"><summary>Draft a correction with an AI assistant</summary>
+<p>Copy this prompt and add the address and your source. Review the draft before sharing it.</p>
+<textarea id="prompt" aria-label="Correction prompt" readonly>Help me write a short correction for Open Cambridge. Ask which address I checked, what the model shows and what I saw instead. Ask for a dated photo or public record. Then draft a note with the address, the proposed change and the source. Flag anything we still need to check. Don’t guess or submit it for me.</textarea>
+<button class="go" id="copy">Copy prompt</button><p role="status" id="status"></p></details>
+</div>
+</div>
 </section>
-<section class="study" aria-labelledby="central">
-<a class="study-shot" style="background-image:url('tour/compare.jpg');aspect-ratio:16/9" href="journey/central/?split=50" aria-label="Compare Central Square in 1916 and today"></a>
-<div><p class="eyebrow">Massachusetts Avenue &amp; Prospect Street</p><h2 id="central">Central Square, then and now</h2>
-<p class="description">Slide between a reconstruction of 1916 and the modern intersection. Follow the streetcar tracks or look up to see how the skyline changed.</p>
-<div class="choices"><a class="action" href="journey/central/">Compare the two views →</a><a href="journey.html">Cambridge in 1916</a><a href="journey/hammett/">Kendall Square factory</a></div></div>
+<div class="movie" id="movie">
+<a href="tour/watch.mp4" id="poster" aria-label="Play the Open Cambridge film">
+<img src="home/block-film.jpg" width="1920" height="1080" loading="lazy" alt="A Cambridge block in cutaway, from the power lines above the roofs to the water and sewer mains below the street.">
+</a>
+<video id="film" controls playsinline preload="none" hidden aria-label="Open Cambridge tour" src="tour/watch.mp4"></video>
+</div>
+<div class="projects wrap">
+<section>
+<img src="tour/compare.jpg" loading="lazy" alt="Central Square in 1916 and today, side by side">
+<div><h2>Central Square, then and now</h2>
+<p>Slide between 1916 and today. Follow the streetcar tracks and see what’s changed along Mass Ave.</p>
+<div class="links"><a class="go" href="journey/central/?split=50">Compare the two views →</a><a href="journey.html">1916 street scenes</a><a href="journey/hammett/">Kendall Square factory</a></div></div>
 </section>
-<section class="study" aria-labelledby="campus">
-<a class="study-shot" style="background-image:url('campus/court.jpg')" href="campus/?site=mit" aria-label="Explore the Stata Center courtyard in 3D"></a>
-<div><p class="eyebrow">Campus architecture &nbsp; / &nbsp; 3D</p><h2 id="campus">Harvard Yard &amp; MIT</h2>
-<p class="description">Stand at the foot of Widener Library’s steps, orbit the Stata Center or fade its towers to see the pedestrian tunnels below.</p>
-<div class="choices"><a class="action" href="campus/?site=harvard">Harvard Yard →</a><a href="campus/?site=mit">Stata Center →</a><a href="campus/?site=mit&amp;view=tunnels">MIT tunnels →</a></div></div>
+<section>
+<img src="home/kendall.jpg" loading="lazy" alt="Kendall Square with the 1916 street map on the left and 2026 aerial photo on the right">
+<div><h2>Guided comparisons</h2>
+<p>Slide 1916 over 2026. Find the site of Kendall’s clock tower, then follow Brattle Street into Harvard Square.</p>
+<a class="go" href="comparisons.html">Compare the maps →</a></div>
 </section>
-<section class="study" aria-labelledby="intersection">
-<a class="study-shot" href="streets.html" aria-label="Open the 3D intersection at Hampshire and Prospect streets"></a>
-<div><p class="eyebrow">Street study 01 &nbsp; / &nbsp; Inman Square</p><h2 id="intersection">Hampshire &amp; Prospect</h2>
-<p class="description">Watch a morning commute from the curb. Compare the city’s April 2023 counts with a different mix of cars and bikes, or see which trips the 2026 turn restriction affects. The movement is illustrative.</p>
-<div class="choices"><a class="action" href="streets.html">Explore the intersection →</a><a href="streets.html#view=plan&amp;design=1&amp;noLeft=1">See the 2026 design</a></div></div>
+<section>
+<img src="campus/court.jpg" loading="lazy" alt="The Stata Center courtyard at MIT">
+<div><h2>Harvard Yard &amp; MIT</h2>
+<p>Climb the steps of Widener Library, circle the Stata Center or peek inside MIT’s tunnels.</p>
+<div class="links"><a class="go" href="campus/?site=harvard">Explore Harvard Yard →</a><a href="campus/?site=mit">Stata Center</a><a href="campus/?site=mit&amp;view=tunnels">MIT tunnels</a></div></div>
 </section>
-<section class="example" aria-labelledby="example">
-<div><p class="eyebrow">A question from the pilot</p><h2 id="example">How big is this lot?</h2></div>
-<p>At <a href="Cambridge.html#F_766939_2960510~area">112 Berkshire St</a>, the city’s land use table lists 7,472 square feet. The mapped parcel measures about 7,317 square feet. A dated deed or recorded plan could help explain the difference. <a href="walk.html#F_766939_2960510~roof">View the lot from above →</a></p>
+<section>
+<img src="tour/poster-hampshire.jpg" loading="lazy" alt="The bike lane on Hampshire Street">
+<div><h2>Play with traffic on Hampshire Street</h2>
+<p>What happens at Prospect Street if more people bike? Change the mix of cars and bikes or try outdoor dining at the curb.</p>
+<div class="links"><a class="go" href="streets.html">Try the intersection →</a><a href="streets.html#view=plan&amp;design=1&amp;noLeft=1">See the 2026 design</a></div></div>
 </section>
-<section class="vision" aria-labelledby="vision">
-<div><p class="eyebrow">Where this goes</p><h2 id="vision">Build Cambridge, block by block.</h2></div>
-<p>We’re recreating Cambridge one building and street at a time. Every detail should lead back to a dated source or be marked as an illustration. We want to trace Harvard’s history, follow the T and bus routes, and check how zoning applies to each lot. <a href="baseline.html#place=city&amp;dates=1&amp;air=0">See where the models are older</a> or <a href="https://github.com/burhanazeem/open-cambridge/blob/main/CONTRIBUTING.md">help check a record</a>. For a game or simulation, <a href="examples/berkshire/7_3.glb" download>download a 3D block</a> or <a href="https://github.com/burhanazeem/open-cambridge/blob/main/layers/SCENES.md">build with the full map</a>.</p>
+<section>
+<img src="home/lots.svg" loading="lazy" alt="A block of Cambridge lots, sidewalks and buildings">
+<div><h2>Could you build it today?</h2>
+<p>Explore four streets in the amendment viewer. See how the December 2026 zoning proposal could change what fits on each lot.</p>
+<a class="go" href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare">Compare zoning rules ↗</a></div>
 </section>
+</div>
+<section class="next"><div class="wrap">
+<h2>What would <span>you add?</span></h2>
+<p>We’re recreating Cambridge one building and street at a time. Every detail should lead back to a dated source or be marked as an illustration. Help trace Harvard’s history, map a bus route or check the zoning on your block.</p>
+<div class="links"><a href="https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Astarter">Find a starter task ↗</a><a href="examples/berkshire/">Build with a sample block →</a><a href="https://github.com/burhanazeem/open-cambridge/discussions">Discuss ideas ↗</a><a href="https://discord.gg/WgdGwAdEnG">Join Discord ↗</a></div>
+</div></section>
 </main>
-<footer>
-<p>Unofficial volunteer project using City of Cambridge GIS data. Check official records for legal boundaries and zoning decisions.</p>
-<a href="data/cambridge-parcels-fy2027.csv" download>Download parcel CSV ↓</a>
-</footer>
-</div>
-<script>
-const layers = {
-  lots: ["lots.svg", "Map–lot 37-48", "Inspect this lot", "baseline.html#lot=F_766939_2960510&air=0",
-    "The orange parcel comes from the FY2027 assessing map, revised September 2026. Compare the mapped area with the city’s land use record.",
-    "Lot boundaries around 112 Berkshire Street with parcel 37-48 marked in orange"],
-  buildings: ["model.jpg", "The roof above the lot", "Orbit in 3D", "walk.html#F_766939_2960510~roof~geometry",
-    "The city’s model here dates to April 2010. Gray-blue shows matched city shapes. Sand marks simple volumes based on footprints.",
-    "The selected parcel beneath the city roof model, with neighboring buildings"],
-  streets: ["streets.svg", "Where the curb meets the lot", "See the 2026 map", "baseline.html#lot=F_766939_2960510",
-    "The same lots with buildings, sidewalks, trees and road markings. The curb layer was revised in August 2025 and the tree layer in November 2026.",
-    "Building footprints, mapped street tree locations, sidewalks and curbs over the same parcel boundaries"],
-  "street-view": ["day.jpg", "At eye level", "Walk the block", "walk.html#F_766939_2960510",
-    "Look for the porch steps and bay windows. These facades are illustrated. Choose Geometry in the walk to check the underlying shapes.",
-    "Illustrated bay windows and porches along Berkshire Street in daylight"],
-  rain: ["rain.jpg", "An evening walk", "Walk after rain", "walk.html?light=rain#F_766939_2960510",
-    "The city mapped the streetlights. The lit windows, weather and reflections are illustrative. Press Walk to tuck the menus away.",
-    "Berkshire Street after rain with illustrated windows reflected in the road"]
-};
-const options = [...document.querySelectorAll("[data-layer]")];
-function viewLayer(key){
-  if (!Object.hasOwn(layers,key)) return;
-  const [file,title,label,href,note,alt]=layers[key];
-  const image=document.getElementById("layer-image");
-  image.src="walk/layers-"+file;
-  image.alt=alt;
-  image.parentElement.href=href;
-  const go=document.getElementById("layer-go");
-  go.href=href;
-  go.textContent=label+" →";
-  document.getElementById("layer-title").textContent=title;
-  document.getElementById("layer-note").textContent=note;
-  options.forEach((button,i)=>{
-    const active=button.dataset.layer===key;
-    button.setAttribute("aria-pressed",String(active));
-    if(active) document.getElementById("position").textContent="0"+(i+1)+" / 05";
-  });
-}
-options.forEach(button=>button.onclick=()=>{
-  viewLayer(button.dataset.layer);
-  history.replaceState(null,"","#"+button.dataset.layer);
-});
-viewLayer(location.hash.slice(1));
-addEventListener("hashchange",()=>viewLayer(location.hash.slice(1)||"rain"));
-const copy=document.getElementById('copy');
-const promptText=document.getElementById('prompt');
-const statusText=document.getElementById('status');
-copy.addEventListener('click',async()=>{
-  try{
-    await navigator.clipboard.writeText(promptText.value);
-    statusText.textContent='Prompt copied. Paste it into your assistant to start a local draft.';
-  }catch{
-    document.getElementById('full').open=true;
-    promptText.focus();
-    promptText.select();
-    promptText.setSelectionRange(0,promptText.value.length);
-    statusText.textContent='Prompt selected. Use Copy on your device, or press Ctrl+C or ⌘C.';
-  }
-});
-</script>
-</body>
-</html>
+<footer class="wrap">Cambridge Vice Mayor Burhan Azeem</footer>
+</body></html>

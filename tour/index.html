@@ -2,107 +2,103 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101918">
+<meta name="theme-color" content="#fcf4e5">
 <link rel="icon" href="data:,">
-<title>Seven views of Cambridge · Open Cambridge</title>
-<meta name="description" content="Move through Central and Harvard squares, MIT and Hampshire Street. Explore concepts for the Harvard tunnel and Alewife rail corridor.">
+<title>Cambridge in clips · Open Cambridge</title>
+<meta name="description" content="Watch a short clip of Cambridge, then explore the neighborhood on foot.">
 <style>
-:root{color-scheme:dark;--gold:#ffda99;--ink:#faf6ec;--note:#b4c6c1;--line:#425451}
+@font-face{font-family:Instrument;src:url(../home/fonts/InstrumentSans-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Instrument;src:url(../home/fonts/InstrumentSansCaption-SemiBold.ttf);font-weight:600 800;font-display:swap}
+@font-face{font-family:Barlow;src:url(../home/fonts/BarlowCondensed-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--ink:#263752;--teal:#176e7b;--cream:#fcf4e5;--sun:#f6d691;--line:#26375236}
 *{box-sizing:border-box}
-body{margin:0;background:#101918;color:var(--ink);font:14px/1.45 system-ui,-apple-system,sans-serif}
-a{color:var(--gold);text-underline-offset:3px}
-main{max-width:2050px;margin:auto}
-header,.brand,.settings,nav,footer,.clock,label{display:flex;gap:15px;align-items:center}
-header,nav,footer{justify-content:space-between;padding:0 clamp(14px,2.6vw,52px)}
-header{height:74px}
-header a{text-decoration:none}
-header h1{font:normal clamp(24px,2.6vw,34px) Georgia,serif;margin:0}
-.brand{color:var(--note);gap:8px}
-.brand svg{width:23px;height:26px}
-header .brand:after{content:'';display:inline-block;height:25px;width:1px;background:var(--line);margin:0 3px 0 10px}
-header div{display:flex;gap:14px;align-items:center}
-#stage{position:relative;isolation:isolate;background:#151b1f}
-canvas,#poster{display:block;width:100%;height:clamp(260px,min(calc(100svh - 248px),61vw),1100px);cursor:grab;touch-action:none;object-fit:cover}
-canvas:active{cursor:grabbing}
 [hidden]{display:none!important}
-#status{position:absolute;inset:46% auto auto 50%;transform:translate(-50%,-50%);background:#12201feb;color:white;padding:12px 20px;border-radius:12px;pointer-events:none;text-align:center}
-fieldset{margin:0;padding:0;border:0;min-width:0}
-nav{padding-block:14px;gap:32px;border-bottom:1px solid var(--line)}
-.clock{flex:1;min-width:0}
-button,select{font:inherit;color:inherit;cursor:pointer;background:#192624;border:1px solid var(--line);padding:8px 14px;border-radius:8px;white-space:nowrap;min-height:39px}
-button:hover,select:hover{border-color:var(--gold)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-input{accent-color:var(--gold);cursor:pointer;margin:0}
-input[type=range]{flex:1;min-width:40px;height:28px}
-input[type=checkbox]{width:17px;height:17px}
-label{gap:7px;min-height:39px;cursor:pointer}
-#play{background:var(--gold);color:#18231e;min-width:80px;font-weight:650;border:none}
-#quality{width:146px}
-output{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
-footer{padding-block:13px;color:var(--note);gap:6px;font-size:13px;flex-wrap:wrap}
+body{margin:0;color:var(--ink);background:var(--cream);font:500 17px/1.45 Instrument,Arial,sans-serif}
+main{width:min(93%,1550px);margin:auto;padding:20px 0}
+a,button,summary,select{font:600 1em Instrument,Arial,sans-serif;color:var(--teal);cursor:pointer;text-underline-offset:3px}
+header,.bar,fieldset,.clock,footer{display:flex;align-items:center;gap:20px}
+header,.bar,footer{justify-content:space-between}
+header{padding-bottom:13px;border-bottom:1px solid var(--line)}
+header a,#onFoot{text-decoration:none}
+header a:hover,summary:hover{color:var(--ink)}
+header a:hover{text-decoration:underline}
+select,button{border:1px solid var(--line);padding:10px 15px;border-radius:8px;background:transparent;color:var(--ink)}
+select{max-width:100%;width:174px}
+button:hover,select:hover{border-color:var(--teal)}
+h1{font:600 clamp(36px,3.6vw,58px)/1.06 Barlow,Arial,sans-serif;letter-spacing:-.015em;margin:18px 0}
 p{margin:0}
-details{padding:0 clamp(14px,2.6vw,52px) 25px;color:var(--note);max-width:990px}
-details p{margin:13px 0}summary{cursor:pointer;color:var(--gold)}
-#notice:empty{display:none}
-@media(max-width:960px){nav{flex-direction:column;align-items:stretch;gap:8px}.settings{justify-content:space-between}.settings label:last-child{margin-left:auto}canvas,#poster{height:clamp(270px,min(calc(100svh - 290px),68vw),700px)}}
-@media(max-width:620px){header{height:67px}header div{gap:6px}header .brand span,header .brand:after{display:none}header a{font-size:12px}.settings,.clock{gap:10px}#quality{width:135px}label,button,select{font-size:13px}label{gap:4px}canvas,#poster{height:clamp(290px,49svh,530px)}#play{min-width:66px}button,select{padding-inline:8px}.settings label:last-child span{display:none}output{font-size:11px}}
-@media(max-width:380px){.settings,.clock{gap:6px}#quality{width:112px;padding:5px}header h1{font-size:20px}header div{gap:4px}header a{font-size:11px}}
-#chapters{display:grid;grid-template-columns:repeat(10,1fr);padding:0 clamp(14px,2.6vw,52px) 12px;gap:5px}
-#chapters a{color:var(--note);text-decoration:none;border-radius:6px;padding:8px 1px;text-align:center;background:#1c2b29;font-size:14px}
-#chapters a[aria-current]{background:#ece6d6;color:#13231f;font-weight:600}
-#chapters a:hover{box-shadow:inset 0 0 0 1px var(--gold)}
-#caption{color:var(--gold)}
-#film{text-decoration:none;border:1px solid #50615e;padding:6px 12px;border-radius:6px;font-weight:600}
-#film:hover{background:#263935}
-@media(max-width:720px){#caption{order:-1;flex:1 1 100%}#film+P{font-size:12px}}
-@media(max-width:850px){#chapters{grid-template-columns:repeat(5,1fr)}#chapters a{font-size:13px;padding:7px 0}header h1{font-size:clamp(17px,4.7vw,24px)}header{gap:5px}#next{text-align:right;max-width:34%}}
-@media(max-width:400px){#chapters a{font-size:11px}}
-.capture #chapters{display:none}
-.capture canvas{position:fixed;inset:0;width:100vw;height:100vh}
-.capture :is(header,fieldset,footer,details){display:none}
+#stage{position:relative;background:var(--ink);overflow:hidden;border-radius:13px}
+canvas,#poster{display:block;width:100%;height:clamp(260px,min(100svh - 390px,56vw),870px);object-fit:cover;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:8px;text-align:center;pointer-events:none}
+fieldset{border:0;min-width:0;margin:0;padding:13px 0 17px}
+.clock{flex:1;min-width:0}
+input{accent-color:var(--teal);cursor:pointer;flex:1;min-width:40px;height:32px;margin:0}
+output{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#play{width:91px;background:var(--ink);color:var(--cream)}
+#play:hover,#onFoot:hover{background:var(--teal);color:white}
+footer{border-top:1px solid var(--line);padding:17px 0 10px}
+#onFoot{display:block;text-align:center;background:var(--sun);padding:14px 32px;font-size:22px;border-radius:9px;color:var(--ink);min-width:240px}
+details{font-size:16px;max-width:920px;padding-bottom:20px}
+summary{width:fit-content;padding:7px 0}
+h2{font-size:18px;margin:18px 0 5px}
+li{margin-bottom:5px}
+ul{padding-left:20px;margin:5px 0 14px}
+details p{margin:7px 0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:680px){
+ main{padding:12px 0;width:92%}body{font-size:16px}header{font-size:15px;gap:5px}select{width:145px;padding:10px 5px}
+ h1{font-size:35px;margin:15px 0}canvas,#poster{height:clamp(230px,46svh,95vw)}
+ fieldset,.clock{gap:10px}button{font-size:15px;padding:10px 8px}#play{width:72px}output{display:none}
+ footer{flex-direction:column;align-items:stretch;gap:12px;padding:15px 0 5px}#onFoot{width:100%}
+}
+.capture main{padding:0;width:100%}
+.capture #stage{border-radius:0}
+.capture canvas{width:100vw;height:100vh}
+.capture :is(header,h1,fieldset,footer,details,#notice){display:none}
 </style>
 <main>
 <header>
-<div><a class="brand" href="../" aria-label="Open Cambridge home"><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#8ecbc0" d="M1 12 18 3v17L1 29zM1 31l17-9 17 9-17 10z"/><path fill="#ffcf86" d="M20 3l17 9v17l-17-9z"/></svg><span>Open Cambridge</span></a>
-<h1 id="title">Central Square</h1></div><a id="next" href="?scene=harvard">Harvard Square →</a>
+<a href="../walk.html">← Walk Cambridge</a>
+<select id="clips" aria-label="Choose a clip"><option value="" disabled selected>Choose a clip</option></select>
 </header>
-<div id="chapters" role="navigation" aria-label="Camera routes"></div>
+<h1 id="title">Central Square today</h1>
 <div id="stage">
-<canvas id="scene" aria-label="Interactive view of Mass Ave and Prospect Street"></canvas>
-<img id="poster" alt="Central Square at dusk, looking across Mass Ave toward Prospect Street" hidden>
-<p id="status" role="status">Loading Central Square…</p>
+<canvas id="scene" aria-label="Central Square today"></canvas>
+<img id="poster" alt="" hidden>
+<p id="status" role="status">Loading clip…</p>
 </div>
-<fieldset id="controls" disabled aria-label="Playback and graphics">
-<nav aria-label="View controls">
-<div class="clock">
-<button id="play">Play</button><input id="time" type="range" min="0" max="6000" value="0" step="1" aria-label="Camera time"><output id="counter">0.0 / 6.0 s</output>
+<fieldset id="controls" disabled aria-label="Playback">
+<button id="play">Play</button>
+<div class="clock"><input id="time" type="range" min="0" max="6000" value="0" step="1" aria-label="Clip position"><output id="counter" aria-live="off"></output></div>
 <button id="reset">Reset view</button>
-</div>
-<div class="settings">
-<label><input type="checkbox" id="people" checked>People</label>
-<label><input type="checkbox" id="cars" checked><span id="traffic">Cars</span></label>
-<label><span>Quality</span><select id="quality" aria-label="Graphics quality">
-<option value="auto">Auto</option><option value="2">High</option><option value="1">Balanced</option><option value="0">Light</option>
-</select></label>
-</div>
-</nav>
 </fieldset>
-<footer><a id="film" href="./watch.mp4">▶ Watch film · 68 s</a><a id="onFoot" href="../walk.html">Walk here →</a><p>Drag to look around. Scroll to zoom. Press space to pause.</p><p id="notice" role="status"></p><p id="caption"></p></footer>
-<details><summary>Graphics, sources and photo credits</summary>
-<p>Auto adjusts to playback performance. High uses the sharpest reflections and depth shading available. Balanced reduces resolution and effects. Light skips reflections and starts with people and vehicles off. Your explicit choices take priority and are saved in this browser.</p>
-<button id="defaults">Restore automatic settings</button>
-<p>The empty hall is a reconstruction based on <a href="https://harvardsquare.com/media_room/inside-the-hidden-tunnel-under-harvard-square-that-could-be-the-regions-coolest-music-venue/">public photographs</a>. The gallery under Eliot Street is an original design inspired by the <a href="https://media.wbur.org/wp/2025/05/Harvard-Square-Tunnel-Proposal_Update_v11.12.24-WITHOUT-PLACER-AI-Data.pdf#page=3">public proposal</a>. Both Alewife views are speculative. The <a href="https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp410/sp410_decision_20261109.pdf#page=41">City decision</a> describes a crossing. A broad park and new commuter rail platforms are imagined here. The existing Red Line station is separate.</p>
-<p><a href="?scene=harvard">Return to Harvard Square</a> · <a href="../journey/central/">Compare Central in 1916 and today</a> · <a href="https://github.com/burhanazeem/open-cambridge/tree/main/tour">Read the source notes for each view</a></p>
-<p>In modern Central Square, the <a href="https://github.com/burhanazeem/open-cambridge/tree/main/journey/central">Cambridge model</a> supplies footprints, road directions, sidewalk shapes, tree locations and the tower solid. The camera, weather, interiors, people, traffic and signal phases are illustrative. Detail is concentrated along each short route. The surrounding city is simplified.</p>
-<p>We cropped, straightened and relit portions of these photographs for the 3D surfaces. The patches retain the licenses below. The rendered scene is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+<p id="notice" role="status"></p>
+<footer><p id="invitation">Watch a few highlights, then explore Central Square at your own pace.</p>
+<a id="onFoot" href="../walk.html">Walk here →</a></footer>
+<details><summary>Sources</summary>
+<h2>Under Eliot Street</h2>
+<ul>
+<li><a href="https://cambridgema.granicus.com/player/clip/1072">Cambridge City Council, September 15, 2025</a> · Discussion of a feasibility study for the former Harvard Square subway tunnel.</li>
+<li><a href="https://harvardsquare.com/media_room/inside-the-hidden-tunnel-under-harvard-square-that-could-be-the-regions-coolest-music-venue/">David L. Ryan’s photographs of the tunnel</a> for The Boston Globe.</li>
+<li>The gallery displays a <a href="https://www.loc.gov/pictures/resource/det.4a24400/">Detroit Publishing Company photograph</a> from the Library of Congress.</li>
+</ul>
+<h2>Alewife</h2>
+<p>Cambridge has discussed a bridge across the tracks and a commuter rail stop at Alewife for years.</p>
+<ul>
+<li><a href="https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/amendments/2023/aodq/zngamend_aodq_ordcommpresentation_20230719.pdf#page=35">Ordinance Committee, July 2023</a> · Connecting the Quad and Triangle.</li>
+<li><a href="https://www.cambridgema.gov/-/media/files/cdd/transportation/transitcommittee/2026/02feb/2025_02_05_tacslides_a_ncbeb.pdf#page=5">Transit Advisory Committee, February 2026</a> · Alewife commuter rail study.</li>
+</ul>
+<h2>Central Square photographs</h2>
+<p>Adapted for the 3D scene · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
 <ul>
 <li><a href="https://commons.wikimedia.org/wiki/File:675massave.jpg">675 Mass Ave</a> by Cindah, 2006, public domain.</li>
 <li><a href="https://commons.wikimedia.org/wiki/File:MBTA_route_70_bus_at_Central_Square,_September_2025.jpg">Tower bays</a> and <a href="https://commons.wikimedia.org/wiki/File:MBTA_route_91_bus_at_Central_Square,_October_2026.jpg">Leader Bank</a> by Pi.1415926535, 2025 and 2026, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
 <li><a href="https://commons.wikimedia.org/wiki/File:MBTA_route_91_bus_crossing_Massachusetts_Avenue_in_Central_Square_November_2026.jpg">Dunkin’, Central Square Florist and Eastern Bank</a> and <a href="https://commons.wikimedia.org/wiki/File:MBTA_route_91_bus_at_Massachusetts_Avenue_intersection_November_2026.jpg">corner window</a> by 4300streetcar, November 2026, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
 <li><a href="https://commons.wikimedia.org/wiki/File:Savings_Bank_Building,_689_Mass_Ave,_Cambridge,_Massachusetts.jpg">Savings Bank Building</a> by Beyond My Ken, 2017, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
 </ul>
-<p>The tunnel displays a <a href="https://www.loc.gov/pictures/resource/det.4a24400/">Detroit Publishing Company photograph</a> from the Library of Congress. Photographic materials from Poly Haven include <a href="https://polyhaven.com/a/red_bricks_04">Red Bricks 04</a> and <a href="https://polyhaven.com/a/red_brick">Red Brick</a> by Rob Tuytel, and <a href="https://polyhaven.com/a/herringbone_brick_03">Herringbone Brick 03</a> by Charlotte Baglioni, all CC0.</p>
-<p><a href="https://github.com/mcfletch/blender-vehicles">Vehicle meshes by Mike C. Fletcher</a> and <a href="https://polyhaven.com/a/industrial_sunset_puresky">sky reflections by Sergej Majboroda and Jarod Guest</a> are CC0. Built with Three.js and <a href="https://github.com/burhanazeem/open-cambridge/tree/main/tour">Open Cambridge</a>.</p></details>
+<h2>Materials and models</h2><p>Photographic materials from Poly Haven include <a href="https://polyhaven.com/a/red_bricks_04">Red Bricks 04</a> and <a href="https://polyhaven.com/a/red_brick">Red Brick</a> by Rob Tuytel, and <a href="https://polyhaven.com/a/herringbone_brick_03">Herringbone Brick 03</a> by Charlotte Baglioni, all CC0.</p>
+<p><a href="https://github.com/mcfletch/blender-vehicles">Vehicle meshes by Mike C. Fletcher</a> and <a href="https://polyhaven.com/a/industrial_sunset_puresky">sky reflections by Sergej Majboroda and Jarod Guest</a> are CC0. Built with Three.js and <a href="https://github.com/burhanazeem/open-cambridge/">Open Cambridge</a>.</p></details>
 </main>
 <script>if(new URLSearchParams(location.search).has('capture'))document.body.className='capture'</script>
 <script src="./player.js"></script>

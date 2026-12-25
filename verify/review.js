@@ -1,11 +1,11 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const choices={
-  all:"Building footprints",from_2010:"2010 model imagery",no_model:"No matched 3D model",notes:"Individual source notes",
+  all:"Building footprints",from_2010:"2010 model imagery",no_model:"No matching 3D model",notes:"With source notes",
   profiles:"Assessor profiles",permits:"Permit records",events:"Dated site history",
-  later_date:"Later construction year",partial_match:"Primary lot under 85%",multiple_parcels:"Overlaps several lots",
+  later_date:"Later construction year",partial_match:"Under 85% on the main lot",multiple_parcels:"Overlaps several lots",
   peak_gap_5ft:"Height gap of 5 ft or more",no_parcel:"No parcel match",no_wall:"Wall material unknown",
-  spatial_only:"Shape-only model match",unnumbered:"No numbered address",demo:"In the amendment demo",unreviewed:"No individual source note"
+  spatial_only:"Shape-only model match",unnumbered:"No numbered address",demo:"In the amendment viewer",unreviewed:"Missing source notes"
 };
 const size=20;
 let page=0, rows=[], selected=[], digest='';
@@ -70,7 +70,7 @@ function paint(){
     const card=make("section",""),info=make("div",""),facts=make("div",""),go=make("div","","go");
     info.append(make("h2",r.address||"Unlabeled footprint"),make("small","#"+r.row+" · ID "+r.building+" · "+(r.map_lot?"Lot "+r.map_lot:"No primary lot")));
     const flags=r.flags.filter(k=>choices[k]&&k!=="from_2010"&&k!=="no_model"&&k!=="no_wall");
-    facts.append(make("div",r.model_date?"Model source · "+r.model_date:"No matched 3D model"),make("small","Wall record · "+(r.wall||"unknown")));
+    facts.append(make("div",r.model_date?"Model date · "+r.model_date:"No matching 3D model"),make("small","Wall record · "+(r.wall||"unknown")));
     if(flags.length)facts.append(make("div",flags.map(k=>choices[k]).join(" · "),"flags"));
     for(const note of r.notes){
       const block=make("div","","evidence");
@@ -82,11 +82,11 @@ function paint(){
       go.append(link("Map ↗",url(r)));
       go.append(link("Street view ↗","../walk.html#"+encodeURIComponent(r.parcel)+"~row-"+r.row));
     }
-    if(r.demo)go.append(link("Amendment demo ↗",r.demo));
+    if(r.demo)go.append(link("Zoning amendments ↗",r.demo));
     for(const [name,source,checked] of r.sources){
       const a=link((name==="Assessment"?"Assessor card":"Source")+" ↗",source);a.title=name+" · checked "+checked;go.append(a);
     }
-    const task=make("button","Get prompt");task.onclick=()=>brief(r);go.append(task,link("Suggest a correction ↗",correction(r)));
+    const task=make("button","Research help");task.onclick=()=>brief(r);go.append(task,link("Suggest a correction ↗",correction(r)));
     card.append(info,facts,go);$("results").append(card);
   }
   const params=new URLSearchParams();if(q)params.set("q",$("q").value.trim());if(filter!=="all")params.set("filter",filter);
@@ -116,8 +116,8 @@ async function start(){
   $("prev").onclick=()=>{if(page>0){page--;paint();$("q").scrollIntoView({block:"center"})}};
   $("next").onclick=()=>{if((page+1)*size<selected.length){page++;paint();$("q").scrollIntoView({block:"center"})}};
   $("q").oninput=$("filter").onchange=update;
-  $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("text").value);$("copy").textContent="Copied"}catch{$("text").focus();$("text").select();$("copy").textContent="Selected for copying"}};
+  $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("text").value);$("copy").textContent="✓ Copied"}catch{$("text").focus();$("text").select();$("copy").textContent="Selected for copying"}};
   $("close").onclick=()=>$("prompt").close();
   paint();
 }
-start().catch(e=>{$("count").textContent="Couldn’t open the building index. Reload or download the index below.";console.error(e)});
+start().catch(e=>{$("count").textContent="Couldn’t open the building index. Try reloading the page.";console.error(e)});

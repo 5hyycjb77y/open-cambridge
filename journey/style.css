@@ -109,3 +109,20 @@ h1:focus,h2:focus{outline:none}
   header b{font-size:14px}
   nav button{font-size:12px}
 }
+
+@font-face{font-family:Instrument;src:url(../home/fonts/InstrumentSans-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Instrument;src:url(../home/fonts/InstrumentSansCaption-SemiBold.ttf);font-weight:600 900;font-display:swap}
+@font-face{font-family:Barlow;src:url(../home/fonts/BarlowCondensed-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--ink:#263752;--cream:#fcf4e5;--teal:#176e7b;--mint:#b4d3c8;--sun:#f6d691;--line:#26375238}
+body{font:500 16px/1.5 Instrument,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:8px;font:600 26px/1 Barlow,sans-serif}
+h1,.title h2{font-family:Barlow,sans-serif;font-weight:600;letter-spacing:-.018em}
+h1 em{font-weight:600;font-style:normal;color:var(--sun)}
+#intro{min-height:calc(100svh - 81px)}
+#intro .solid{background:var(--sun);color:var(--ink)}
+.solid{background:var(--teal);color:white}
+nav button{font-family:Instrument,sans-serif;color:var(--ink)}
+nav button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+summary{cursor:pointer;color:var(--teal)}
+figcaption:empty{display:none}
+@media(max-width:600px){nav{grid-template-columns:repeat(2,1fr)}.brand{font-size:20px;gap:4px}.brand img{width:32px;height:32px}header{font-size:12px;gap:4px}#intro{min-height:calc(100svh - 63px)}}

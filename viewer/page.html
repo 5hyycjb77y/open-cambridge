@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>Open Cambridge • Parcel atlas</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Cambridge • 3D Atlas</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--ink:#183f43;--quiet:#526c6e;--rule:#d5ddda;--white:#fffffa;--blue:#0b5d5d;--accent:#d35326}*{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--white);font:14px/1.43 system-ui,sans-serif;display:grid;grid-template-columns:354px auto;height:100vh;height:100dvh;overflow:hidden}
@@ -28,32 +28,48 @@ a{color:var(--blue);text-underline-offset:2px}summary{font-size:13px;color:var(-
 @media(max-width:360px){#levels{top:47px}#nav button{font-size:13px}}
 .visit a{flex:1;text-align:center;text-decoration:none;padding:9px 6px;font-size:13px;font-weight:600;border-radius:7px;background:#dfefe7}
 .visit a:first-child{background:var(--blue);color:white}.visit a:hover{background:#123e3c;color:white}
+@font-face{font-family:Instrument;src:url(home/fonts/InstrumentSans-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Instrument;src:url(home/fonts/InstrumentSansCaption-SemiBold.ttf);font-weight:600 900;font-display:swap}
+@font-face{font-family:Barlow;src:url(home/fonts/BarlowCondensed-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--ink:#263752;--cream:#fcf4e5;--teal:#176e7b;--mint:#b4d3c8;--sun:#f6d691;--line:#26375238}
+body{background:#fcf4e5;color:#263752;font-family:Instrument,Arial,sans-serif}
+h1,h2,.value,#totals strong,header>a:first-child{font-family:Barlow,Arial,sans-serif;font-weight:600;letter-spacing:-.015em}
+header>a:first-child{display:flex;align-items:center;gap:8px;font-size:26px}
+button,input,select,textarea,.caps,.kicker{font-family:Instrument,Arial,sans-serif}
+.kicker,.caps,.caps.tag,a{color:#176e7b}
+.kicker,.caps{font-size:12px;text-transform:none;letter-spacing:.02em}
+button.primary,#job{background:#176e7b;color:white}
+dialog{background:#fcf4e5}
 </style></head>
 <body><aside>
-<header><svg width="39" height="43" viewBox="0 0 40 44" aria-hidden="true"><path fill="#0f5352" d="M1 12 18 3v17L1 29zM1 31l17-9 17 9-17 10z"/><path fill="#df6c39" d="M20 3l17 9v17l-17-9z"/></svg>
-<div><h1 style="font-size:26px">Open Cambridge</h1><span class="caps">Parcel atlas &nbsp; / &nbsp; Massachusetts</span></div></header>
+<header><a href="index.html"><img width="37" height="37" src="home/block.svg" alt="">Open Cambridge</a></header>
 <div id="place"><input type="search" autocomplete="off" id="q" aria-label="Find a Cambridge parcel" placeholder="Search address or map–lot"><div id="list"></div></div>
-<div class="next"><button id="all">Whole city</button><button id="home">Berkshire St</button><button id="sample">Next task →</button></div>
+<div class="next"><button id="all">Whole city</button><button id="home">Berkshire St</button><button id="sample">Next lot →</button></div>
 <div class="next visit"><a id="street-start" href="walk.html">Street view →</a><a id="roof-start" href="walk.html#F_766939_2960510~roof">Rooftops →</a></div>
 <div id="details"></div>
 <section id="review"><span class="caps" id="reviewID">Contribute a correction</span>
-<select id="field" aria-label="Choose review type"><option value="area">Check a land area</option><option value="boundary">Check a zoning boundary</option><option value="building">Check a building footprint</option><option value="overlay">Check an overlay</option><option value="other">Report another issue</option></select>
-<button id="job">Download review task ↓</button>
-<p class="note">Check one parcel yourself or with a coding agent. Includes sources and a response template. The atlas uploads nothing.</p></section>
+<select id="field" aria-label="Choose review type"><option value="area">Check the lot area</option><option value="boundary">Check a zoning boundary</option><option value="building">Check a building footprint</option><option value="overlay">Check an overlay</option><option value="other">Report another issue</option></select>
+<button id="job">Review this lot</button>
+<p class="note">Choose one detail to check against a public record.</p></section>
 <div class="row" style="margin-top:12px"><select style="font-size:12px;width:58%" id="pilotList" aria-label="Choose a pilot task"></select><button id="issue" style="font-size:12px">Next flag →</button></div>
-<p class="note"><a href="https://github.com/burhanazeem/open-cambridge/blob/main/CONTRIBUTING.md" rel="noopener" target="_blank">How to contribute ↗</a> &nbsp; · &nbsp; <a href="https://github.com/burhanazeem/open-cambridge" rel="noopener" target="_blank">Source code ↗</a></p><details id="meta"><summary>Sources and limitations</summary>
-<div class="note"><p>Independent study, 23 Dec 2026. These are assessing polygons. One may cover part or all of a zoning lot. GIS area comes from projected geometry. Recorded land area comes from a unique map–lot match in the city’s FY2027 land-use table. Blank values remain unknown.</p>
-<p>Flat tops use the highest mapped point above grade on a common ground plane. Missing heights stay flat. Footprints include outbuildings, minor structures and a fringe beyond Cambridge. Overlap is a spatial clue only.</p>
+<p class="note"><a href="https://github.com/burhanazeem/open-cambridge/blob/main/CONTRIBUTING.md" rel="noopener" target="_blank">How to contribute ↗</a> &nbsp; · &nbsp; <a href="https://github.com/burhanazeem/open-cambridge" rel="noopener" target="_blank">Source code ↗</a></p><details id="meta"><summary>Sources</summary>
+<div class="note"><p>A tax parcel can cover all or part of a zoning lot. We compare the mapped area with the FY2027 land record.</p>
+<p>The 3D view uses the highest mapped point of each building. Buildings without heights appear flat.</p>
 <p>Districts and overlays show positive-area GIS intersections, including slivers. Check the <a target="_blank" rel="noopener" href="https://www.cambridgema.gov/cdd/zoninganddevelopment/zoning/ordinance">ordinance</a>, dated amendments, deeds and plans before relying on a result.</p>
 <p id="sources"></p></div></details>
-<div class="note">Independent public data study · 23 Dec 2026</div>
+
 </aside>
+<dialog id="brief" aria-labelledby="checkTitle" style="width:min(92vw,560px);border:0;border-radius:12px;padding:24px;color:var(--ink)">
+<h2 id="checkTitle"></h2><p id="question"></p>
+<details><summary>Research instructions and sources</summary><textarea id="taskText" readonly aria-label="Research instructions" style="width:100%;height:32vh;margin-top:12px"></textarea></details>
+<div class="row"><button id="copyTask">Copy instructions</button><button id="closeTask">Close</button></div>
+</dialog>
 <main id="view"><canvas id="map" aria-label="Cambridge buildings and mapped parcel boundaries" tabindex="0"></canvas><canvas id="labels"></canvas>
 <div class="float" id="layers"><select id="mode" aria-label="Map colors"><option value="city">Buildings</option><option value="area">Land area</option><option value="zones">Base zones</option><option value="flags">Review</option></select><button class="on" id="tilt">3D</button><button id="flat">2D</button></div>
 <div class="float" id="levels"><button id="links" class="on">Streets</button><button id="fit">Recenter</button></div>
 <div class="float" id="nav"><button id="north" aria-label="North up"><span style="display:block;font-size:13px">▲<br>N</span></button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="ccw" aria-label="Turn left">↶</button><button id="cw" aria-label="Turn right">↷</button><button id="angle" aria-label="Change pitch">45°</button></div>
 <div class="float" id="legend"></div>
-<div id="bar"><span><i id="scale"></i><span id="dist"></span></span><span class="tip">Drag to pan · Scroll to zoom · Shift + drag to orbit</span><span>Cambridge GIS · FY2027 parcels</span></div>
+<div id="bar"><span><i id="scale"></i><span id="dist"></span></span><span>Cambridge GIS · FY2027 parcels</span></div>
 <div id="loading">Preparing the Cambridge map…</div></main>
 <!-- earcut triangulation library
 @@LICENSE@@

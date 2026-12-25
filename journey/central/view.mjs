@@ -1,4 +1,4 @@
-import {shareLink,withoutPose,deliverLink,announce,MESSAGES} from './share.mjs'
+import {shareLink,withoutPose,announce,MESSAGES} from './share.mjs'
 import {drawSplit,splitPixelRatio} from './split.mjs'
 import {addSky} from './environment.mjs'
 import {createViewController} from './controller.mjs'
@@ -61,8 +61,7 @@ function refresh(){
  // OC194: the link names the photo's date and direction and how far the view is turned from it.
  const b=badge(p.heading)
  if(el('photo').dataset.ref!==b.ref)el('photo').dataset.ref=b.ref,el('photo').href=b.href
- if(el('angle').textContent!==b.short)el('angle').textContent=b.short,el('photo').setAttribute('aria-label',b.label),el('photo').title=b.label
- el('bearing').textContent=Math.round(p.heading)%360+'° · '+p.east.toFixed(1)+' m'
+ el('photo').setAttribute('aria-label',b.label)
  el('turn').textContent=ctrl.isCircling()?'Stop':'360°'
  dirty=true
 }
@@ -99,13 +98,6 @@ ctrl.onChange((pose,reason)=>{
   notice('reset')
  })
 })
-el('share').onclick=async()=>{
- const url=currentLink()
- history.replaceState(null,'',url)
- const result=await deliverLink(url,{nav:navigator,coarse:matchMedia('(pointer: coarse)').matches})
- if(result==='manual')prompt('Copy link',url)
- notice(result)
-}
 function resize(){renderer.setPixelRatio(splitPixelRatio(devicePixelRatio,Math.min(innerWidth,innerHeight),comparing));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true}
 addEventListener('resize',resize);resize();ctrl.applyShareURL(location.href);refresh()
 addEventListener('hashchange',()=>{ctrl.stopCircle();ctrl.applyShareURL(location.href)})

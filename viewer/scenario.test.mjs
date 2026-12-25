@@ -113,3 +113,20 @@ test("November 2026 southbound left restriction isolates affected trips without 
   }
   assert.throws(() => compare(data, "08:00", 60, { noLeft: "0" }), RangeError);
 });
+
+import { peopleRows } from "./scenario.mjs";
+test("people estimates count buses once and follow scenario changes", () => {
+  for (const start of ["07:00","08:00","16:00","17:00"]) {
+    for (const minutes of [60, ...(start === "07:00" || start === "16:00" ? [120] : [])]) {
+      for (const options of [{}, {shiftPct:30,motorPct:15,turnPct:-20,noLeft:true}]) {
+        const {base, scenario} = compare(data,start,minutes,options);
+        const [cars,bus,bikes,walk] = peopleRows(base,scenario);
+        assert.equal(cars.counted + bus.counted,base.totals.motor);
+        assert.equal(cars.people,Math.round(scenario.totals.motor - scenario.totals.buses));
+        assert.equal(bus.people,Math.round(scenario.totals.buses)*(start < "12:00"?12:16));
+        assert.equal(bikes.people,Math.round(scenario.totals.bikes));
+        assert.equal(walk.people,base.totals.peds);
+      }
+    }
+  }
+});

@@ -12,8 +12,7 @@ const journey = {
         -5620,
         1670
       ],
-      "body": "Find the orange dot on Main Street. Slide the 1916 atlas across the aerial view. The clock tower on this block was still nine years away when Bromley published the map.",
-      "note": "The dot marks the modern 238 Main parcel. The first section of the building dates to 1917 and the clock tower to 1925. MIT joined the building to a 12-story addition in a project completed in 2021.",
+      "body": "The clock tower at 238 Main Street went up in 1925, nine years after this map was drawn.",
       "evidence": "City historical study",
       "source": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/landmark_reports/l_kendall_prelimreport.pdf#page=12",
       "target": "baseline.html#place=kendall&year=1916",
@@ -40,8 +39,7 @@ const journey = {
         -1570,
         1370
       ],
-      "body": "Trace Brattle Street into the square. Pick a corner on the 1916 map, then uncover the same patch of ground in the aerial view.",
-      "note": "The Harvard Map Collection aligned the scans to modern coordinates in 2007. Small offsets along a wall can come from the way the old sheets fit together.",
+      "body": "Trace Brattle Street into the square.",
       "source": "https://www.cambridgema.gov/gis/gisdatadictionary/images/historical_cambridge_maps/bromley1916",
       "evidence": "Bromley map notes",
       "target": "baseline.html#place=harvard&year=1916",
@@ -60,8 +58,7 @@ const journey = {
         -2990,
         1300
       ],
-      "body": "Find the former courthouse on the block marked in orange. Compare its roof in the two aerial views, then look at the year on the 3D model.",
-      "note": "The city’s model uses 2010 imagery. By the end of 2024, the city listed the redevelopment as complete, with offices, research space and 48 homes. The older roof shape still needs review.",
+      "body": "The former courthouse now includes 48 homes. The 3D model still shows the roof from 2010, before redevelopment.",
       "source": "https://www.cambridgema.gov/-/media/files/cdd/factsandmaps/developmentlogs/developmentlog2024q4.pdf#page=51",
       "evidence": "City development log, p. 51",
       "target": "baseline.html#lot=F_769766_2959852&row=15199&dates=1",
@@ -79,41 +76,20 @@ const journey = {
       "key": "berkshire",
       "label": "The lot",
       "heading": "A single lot, up close",
-      "kicker": "112 Berkshire St   /   Parcel 37-48",
+      "kicker": "Cambridge lot",
       "left": "lots",
       "right": "streets",
       "labels": [
-        "Lot lines",
+        "Lot map",
         "Street detail"
       ],
-      "body": "Follow the orange property line. As you slide, the curb, walks, driveways and street trees appear around it. The building and its lot stay put.",
-      "note": "The parcel outline measures about 7,317 square feet. The FY2027 land use record lists 7,472. A deed or survey could help explain the difference.",
+      "body": "The orange line marks the lot. Slide to see where its driveways cross the sidewalk.",
       "source": "https://github.com/burhanazeem/open-cambridge/blob/main/examples/112-berkshire-area.json",
       "evidence": "Compare area records",
       "target": "baseline.html#lot=F_766939_2960510&row=6156&dates=1",
       "action": "Inspect the parcel",
       "extra": "walk.html#F_766939_2960510~roof~geometry",
       "extraLabel": "See the roof"
-    },
-    {
-      "key": "evening",
-      "label": "Street level",
-      "heading": "When the lamps come on",
-      "kicker": "112 Berkshire St   /   Illustrated walk",
-      "left": "day",
-      "right": "rain",
-      "labels": [
-        "Daylight",
-        "After rain"
-      ],
-      "body": "Step down to the street. Watch the lamps and pavement change in the same view, then enter the walk and follow the street around the corner.",
-      "note": "The city mapped the lamps and modeled this roof from 2010 imagery. The light, rain, windows and finishes are illustrative. Choose Geometry in the walk to see the underlying model.",
-      "source": "https://github.com/burhanazeem/open-cambridge/blob/main/walk/MESHES.md",
-      "evidence": "Check model dates",
-      "target": "walk.html?light=rain#F_766939_2960510",
-      "action": "Walk down the street",
-      "extra": "walk.html#F_766939_2960510~geometry",
-      "extraLabel": "Open Geometry"
     }
   ],
   "images": {

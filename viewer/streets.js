@@ -8,7 +8,7 @@ import { greenery } from "./green.js";
 import { streetscape, atH } from "./intersection.js";
 import { createActor, poseActor, disposeActor } from "./vehicles.js";
 import { createPlayback, southboundLeftPath } from "./playback.mjs";
-import { compare } from "./scenario.mjs";
+import { compare, peopleRows } from "./scenario.mjs";
 import counts from "../walk/counts.json";
 
 const $ = (id) => document.getElementById(id);
@@ -47,13 +47,6 @@ const fleet = new Map(),
   pool = [],
   fmt = (v) => Math.round(v).toLocaleString("en-US"),
   portable = () => innerWidth <= 780;
-const modes = [
-  ["motor", "Motor vehicles", "#43677d"],
-  ["bikes", "Bikes", "#008670"],
-  ["peds", "Pedestrians", "#c77832"],
-  ["buses", "Buses included", "#785d91"],
-];
-
 function update() {
   const [start, len] = $("range").value.split(",");
   const changes = {
@@ -79,19 +72,10 @@ function update() {
     $("n" + id[0].toUpperCase() + id.slice(1)).textContent =
       (n > 0 && id !== "shift" ? "+" : "") + n + "%";
   }
-  $("totals").innerHTML = modes
-    .map(
-      ([k, name, c]) =>
-        '<tr><td><i style="background:' +
-        c +
-        '"></i>' +
-        name +
-        "</td><td>" +
-        fmt(base.totals[k]) +
-        "</td><td>" +
-        fmt(scenario.totals[k]) +
-        "</td></tr>",
-    )
+  $("totals").innerHTML = peopleRows(base, scenario)
+    .map(({name, color, counted, whatIf, people}) =>
+      `<tr><td><i style="background:${color}"></i>${name}</td><td>${fmt(counted)}</td>` +
+      `<td>${fmt(whatIf)}</td><td>${fmt(people)}</td></tr>`)
     .join("");
   $("legs").innerHTML = ["N", "S", "E", "W"]
     .map(
@@ -103,16 +87,6 @@ function update() {
         "</tr>",
     )
     .join("");
-  const eastbound = Number(start.slice(0, 2)) < 12;
-  const approach = base.legs[eastbound ? "W" : "E"];
-  $("fact").textContent =
-    "On Hampshire, " +
-    fmt(approach.bikes[1]) +
-    " bikes and " +
-    fmt(approach.motor[1]) +
-    " motor vehicles went straight through " +
-    (eastbound ? "eastbound" : "westbound") +
-    ".";
   simulation = createPlayback(scenario, { speed: +$("speed").value });
   // Keep a meaningful, populated view at the start of each comparison.
   simulation.advance(6 / Number($("speed").value));
@@ -256,7 +230,7 @@ function layout() {
   camera.setViewOffset(
     innerWidth,
     innerHeight,
-    !portable() && !$("body").hidden ? 151 : 0,
+    !portable() && !$("body").hidden ? 171 : 0,
     portable() ? 0.038 * innerHeight : 0,
     innerWidth,
     innerHeight,
@@ -426,13 +400,7 @@ function pick(e) {
       panel.append(z);
       return z;
     }
-    item("div", "Assessing parcel · " + p[1]).className = "tiny";
-    item("h2", p[0] || p[2]);
-    item(
-      "p",
-      (p[5] ? fmt(p[5]) + " ft² land · " : "") +
-        (b[6] ? "City model " + b[6][0].slice(0, 4) : "Simplified mass"),
-    ).className = "help";
+    item("h2", p[0] || "Address unavailable");
     item("a", "Parcel atlas →", "Cambridge.html#" + p[2]);
     item("a", "Street view →", "walk.html#" + p[2]);
     $("info").hidden = false;

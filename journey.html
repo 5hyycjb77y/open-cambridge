@@ -16,12 +16,12 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><path fill="#09685f" d="M2 9 16 2v14L2 23z"/><path fill="#d7793b" d="M19 2 33 9v14l-14-7z"/><path fill="#163f40" d="m3 26 14.5-7L32 26l-14.5 8z"/></svg>Open Cambridge</a>
-    <a class="model" href="journey/hammett/" id="model"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5.5 10 1l8 4.5v9L10 19l-8-4.5zM2 5.5l8 4.4 8-4.4M10 10v9"/></svg> <span class="wide">Explore </span>264 Main in 3D</a>
-    <button id="sources" aria-haspopup="dialog">Sources <span aria-hidden="true">↗</span></button>
+    <a class="brand" href="index.html"><img src="home/block.svg" alt="" width="42" height="42">Open Cambridge</a>
+    <nav aria-label="Street scenes"><a href="#central">Central</a><a href="#harvard">Harvard</a><a href="#kendall">Kendall</a></nav>
+    <button id="expand" aria-controls="notes" aria-expanded="true">Full view</button>
   </header>
   <main>
-    <section id="plate" aria-label="Interactive street scene" tabindex="0" aria-describedby="help">
+    <section id="plate" tabindex="0" aria-label="Street comparison" aria-describedby="help">
       <div id="art">
         <img id="scene" src="journey/central-1916.webp" alt="An open trolley and an early automobile at the crossing in Central Square." draggable="false" fetchpriority="high">
         <svg id="directionSign" viewBox="0 0 1536 1024" aria-hidden="true" style="display:none">
@@ -38,42 +38,24 @@
           </g>
         </svg>
       </div>
-      <div id="markers" hidden></div>
-      <div id="label">1916 <i></i> AI reconstruction</div>
+
+      <div id="cut"><div id="frame"><img id="archive" alt=""></div></div>
+      <div id="line"><span>‹　›</span></div>
+      <input id="slider" type="range" min="0" max="100" value="40" aria-label="Reveal the original">
+      <div id="original"></div><div id="label">1916 · AI reconstruction</div>
       <div id="tools">
-        <button aria-label="Zoom out" title="Zoom out (−)" id="minus">−</button><button id="fit" aria-label="Fit entire scene" title="Fit scene (0)">Fit</button><button aria-label="Zoom in" title="Zoom in (+)" id="plus">+</button>
-        <button id="expand" aria-pressed="false" aria-label="Expand scene" title="Expand (F)"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M7 2H2v5M13 2h5v5M2 13v5h5M18 13v5h-5"/></svg></button>
+        <button aria-label="Zoom out" id="minus">−</button><button id="fit">Fit</button><button aria-label="Zoom in" id="plus">+</button>
       </div>
-      <button id="details" aria-pressed="false">Show details</button>
-      <div id="tip" hidden><button id="dismiss" aria-label="Close detail">×</button><b id="tipName"></b><p id="tipText"></p></div>
     </section>
-    <div id="caption">
-      <article aria-live="polite">
-        <div id="overline">Cambridge, Massachusetts · 1916</div>
-        <h1 id="place">Central Square</h1>
-        <p id="description">An open streetcar, a horse and an automobile share the crossing in front of Central Square Hardware.</p>
-      </article>
-      <nav aria-label="Choose a street scene">
-        <a href="#central" aria-current="page"><img src="journey/central-1916.webp" alt="">Central</a>
-        <a href="#harvard"><img src="journey/harvard-1916.webp" alt="">Harvard</a>
-        <a href="#kendall"><img src="journey/kendall-1916.webp" alt="">Kendall</a>
-      </nav>
-    </div>
+    <aside id="notes">
+      <h1 id="place"></h1>
+      <h2>How we reconstructed the street</h2>
+      <p id="known"></p>
+      <a id="map" target="_blank" rel="noopener"><img id="atlas" alt="">Open the 1916 Bromley map ↗</a>
+      <div id="links"></div>
+      <a id="model" href="journey/hammett/">Explore 264 Main in 3D →</a>
+    </aside>
   </main>
-  <span class="sr" id="help">Use plus and minus to zoom, drag to move, and zero to fit. Left and right change scenes. F expands the view.</span>
-  <dialog id="notes" aria-labelledby="evidence">
-    <form method="dialog"><button aria-label="Close sources" autofocus>×</button></form>
-    <div class="eyebrow">How we reconstructed the street</div>
-    <h2 id="evidence"></h2>
-    <p id="known"></p>
-    <h3>Where the evidence ends</h3>
-    <p id="limits"></p>
-    <section id="later" hidden>
-      <h3>What changed later</h3>
-      <p id="laterText"></p>
-    </section>
-    <div id="links"></div>
-    <p class="foot">The color views were generated with AI. They illustrate a period rather than a particular instant. The geometry in the 2026 map is independent of these pictures.</p>
-  </dialog>
+  <span class="sr" id="help">Drag the divider to compare. Use plus and minus to zoom, drag to move, and zero to fit. F toggles full view.</span>
 </body>
 </html>

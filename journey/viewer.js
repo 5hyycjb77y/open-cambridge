@@ -13,8 +13,6 @@ const buttons = stops.map((stop, i) => {
   document.querySelector("nav").append(button);
   return button;
 });
-el("back").onclick = () => go(index - 1);
-el("next").onclick = () => go(index + 1);
 
 function drag() {
   const v = el("slider").valueAsNumber;
@@ -58,7 +56,8 @@ async function display() {
     return;
   }
   buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
-  for (const key of ["kicker", "heading", "body", "note"]) el(key).textContent = s[key];
+  for (const key of ["heading", "body"]) el(key).textContent = s[key];
+  document.querySelector(".note").open = false;
   el("heading").focus({ preventScroll: true });
   for (const [key, url, label] of [
     ["source", s.source, s.evidence], ["action", s.target, s.action],
@@ -75,40 +74,33 @@ async function display() {
     el("pin").style.top = s.pinXY[1] + "%";
     el("pin").firstElementChild.textContent = s.pinTitle;
   }
-  el("next").textContent = index + 1 === stops.length ? "Return to cover ↺" : "Next · " + stops[index + 1].label + " →";
   const labels = s.labels || [String(s.year), "2026"];
   el("leftTag").textContent = labels[0];
   el("rightTag").textContent = labels[1];
   el("slider").value = 50;
   el("slider").setAttribute("aria-label", "Compare " + labels[0] + " and " + labels[1]);
   el("left").alt = s.kicker + " · " + labels[0];
-  const dragHint = "Drag or use the arrow keys. ";
   if (s.bbox) {
     pair(false);
     el("right").alt = s.kicker + " · Modern parcel and footprint map";
     el("right").src = images[s.key];
-    el("caption").textContent = "Modern parcel and footprint map · Loading layers from Cambridge GIS…";
+    el("caption").textContent = "Loading maps…";
     try {
       const [left, right] = await Promise.all([imagery(s, s.year), imagery(s, 2026)]);
       if (run !== version) return;
       el("left").src = left;
       el("right").src = right;
-      const sources = s.year === 1916
-        ? "1916 Bromley atlas · Harvard Map Collection / 2026 aerial · Cambridge GIS."
-        : "2010 and 2026 aerials · Cambridge GIS.";
-      el("caption").textContent = dragHint + sources + " Alignment is approximate.";
+      el("caption").textContent = "";
     } catch {
       if (run === version) {
-        el("caption").textContent = "Modern parcel and footprint map · Cambridge GIS. The aerial comparison is unavailable. Continue to the lot and street views to compare the local layers.";
+        el("caption").textContent = "Aerials unavailable. Showing the current lot map.";
       }
       return;
     }
   } else {
     el("left").src = images[s.left];
     el("right").src = images[s.right];
-    el("caption").textContent = dragHint + (s.key === "evening"
-      ? "Both illustrations use the same camera. City of Cambridge GIS · CyberCity 3D."
-      : "City of Cambridge GIS · FY2027 parcels, 2025 curbs and 2026 sidewalk and tree records.");
+    el("caption").textContent = "";
   }
   el("right").alt = s.kicker + " · " + labels[1];
   pair(true);

@@ -7,13 +7,13 @@
     <link rel="icon" href="data:," />
     <style>
       :root {
-        --pine: #075653;
-        --ink: #183e3f;
-        --muted: #536867;
-        --rust: #b14725;
+        --pine: #176e7b;
+        --ink: #263752;
+        --muted: #526678;
+        --rust: #874f61;
         --line: #d8ded8;
-        --cream: #fffef8;
-        --warm: #ffda80;
+        --cream: #fcf4e5;
+        --warm: #f6d691;
         --shade: 0 4px 21px #132b3230, 0 1px 3px #132b321c;
       }
       * {
@@ -109,18 +109,6 @@
         gap: 13px;
         padding: 13px 17px;
       }
-      #mark {
-        display: flex;
-        padding: 5px 10px 5px 0;
-        border-right: 1px solid var(--line);
-      }
-      .tiny {
-        letter-spacing: 1.6px;
-        font-size: 10px;
-        text-transform: uppercase;
-        font-weight: 700;
-        color: var(--rust);
-      }
       h1 {
         font:
           26px/1.05 Georgia,
@@ -153,9 +141,6 @@
           serif;
         letter-spacing: -0.6px;
       }
-      #tray .tiny {
-        margin-top: 2px;
-      }
       #fold {
         padding: 2px 7px;
         font-size: 19px;
@@ -164,7 +149,7 @@
         width: 100%;
         font-size: 14px;
         text-align: left;
-        background: #e8eeea;
+        background: #dfe9db;
         padding: 10px;
         margin: 15px 0 9px;
       }
@@ -208,13 +193,6 @@
         color: var(--muted);
         line-height: 1.44;
       }
-      #fact {
-        margin-top: 9px;
-        padding: 8px 10px;
-        border-left: 3px solid var(--pine);
-        font-size: 13px;
-        background: #eff4ec;
-      }
       #smallprint {
         margin-top: 7px;
       }
@@ -257,7 +235,7 @@
       }
       #bottom button,
       #bottom a {
-        background: #e6eeea;
+        background: #dfe9db;
         border-radius: 8px;
         text-align: center;
         padding: 9px 8px;
@@ -274,7 +252,7 @@
       }
       #play {
         min-width: 82px;
-        color: #1a3937;
+        color: #263752;
         background: var(--warm);
       }
       #speed {
@@ -288,32 +266,6 @@
       #phase {
         font-size: 13px;
         font-weight: 650;
-      }
-      #signal small {
-        display: block;
-        font-size: 10px;
-        color: var(--muted);
-      }
-      #notes {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        display: flex;
-        justify-content: space-between;
-        color: white;
-        background: #0c302ddd;
-        align-items: center;
-        font-size: 11px;
-        gap: 10px;
-        padding: 6px 18px;
-      }
-      #notes a {
-        color: #fff;
-        text-decoration: underline;
-      }
-      #notes a:hover {
-        background: none;
       }
       dialog {
         padding: 22px;
@@ -421,15 +373,6 @@
         border: 1px solid #b5c8c0;
         margin-top: 9px;
       }
-      #camHint {
-        position: fixed;
-        bottom: 51px;
-        right: 24px;
-        font-size: 12px;
-        color: white;
-        text-shadow: 0 1px 3px #183738;
-        pointer-events: none;
-      }
       @media (max-width: 780px) {
         header {
           top: 10px;
@@ -441,10 +384,7 @@
         h1 {
           font-size: 22px;
         }
-        .tiny {
-          font-size: 9px;
-        }
-        nav {
+          nav {
           top: 87px;
           left: 10px;
         }
@@ -494,18 +434,6 @@
           left: 10px;
           width: calc(100% - 20px);
         }
-        #notes {
-          padding: 6px 10px;
-          font-size: 10px;
-          justify-content: center;
-        }
-        #notes span:last-child,
-        #camHint {
-          display: none;
-        }
-        #mark svg {
-          width: 27px;
-        }
         #tray label {
           margin-top: 8px;
         }
@@ -514,9 +442,39 @@
         #tray {
           width: 275px;
         }
-        #camHint {
-          display: none;
         }
+      @font-face{font-family:Instrument;src:url(home/fonts/InstrumentSans-Medium.ttf);font-weight:500;font-display:swap}
+      @font-face{font-family:Instrument;src:url(home/fonts/InstrumentSansCaption-SemiBold.ttf);font-weight:600 900;font-display:swap}
+      @font-face{font-family:Barlow;src:url(home/fonts/BarlowCondensed-SemiBold.ttf);font-weight:600;font-display:swap}
+      body{font:500 14px/1.4 Instrument,Arial,sans-serif}
+      h1,#tray h2,dialog h2,#info h2,#loading h2{font:600 30px/1.06 Barlow,Arial,sans-serif;margin:0;letter-spacing:-.3px}
+      nav{top:86px}
+      #tray{width:356px;max-height:calc(100dvh - 36px)}
+      #player{bottom:18px}
+      #info{bottom:90px}
+      #info h2{font-size:25px}
+      #info a{margin-right:10px}
+      .studyDate{color:var(--muted);font-size:13px;margin-top:3px}
+      #basis,#smallprint{margin-top:9px}
+      #range{margin-top:10px}
+      #totals td:last-child{color:var(--pine);font-weight:700}
+      th{font-size:12px}
+      #about{width:min(600px,94vw)}
+      #about p{font-size:15px}
+      @media(max-width:780px){
+        h1,#tray h2{font-size:24px}
+        nav{top:69px}
+        #tray{width:auto;bottom:12px;max-height:65dvh}
+        #player{bottom:105px}
+        #info{bottom:166px}
+        #body table{font-size:13px}
+      }
+      @media(max-width:365px){
+        #tray{padding:10px}
+        th{font-size:10px}
+        #body table{font-size:12px}
+        td i{margin-right:4px;width:6px;height:6px}
+        #bottom a,#bottom button{font-size:12px}
       }
     </style>
   </head>
@@ -527,22 +485,13 @@
       aria-label="Interactive intersection model. Use drag to orbit, scroll to zoom, or click a building to inspect its records."
     ></canvas>
     <header class="card">
-      <a id="mark" href="./" aria-label="Open Cambridge home"
-        ><svg width="34" height="38" viewBox="0 0 40 44">
-          <path fill="#0f5352" d="M1 12 18 3v17L1 29zM1 31l17-9 17 9-17 10z" />
-          <path fill="#df6c39" d="M20 3l17 9v17l-17-9z" /></svg
-      ></a>
-      <div>
-        <div class="tiny">Open Cambridge &nbsp; / &nbsp; Street study 01</div>
-        <h1>Hampshire &amp; Prospect</h1>
-      </div>
+      <h1><a href="walk.html#place=hampshire" aria-label="Walk Hampshire Street">Hampshire &amp; Prospect</a></h1>
     </header>
     <nav class="card" aria-label="Camera">
       <button id="aerial" aria-pressed="true">Aerial</button><button id="curb">Curbside</button
       ><button id="plan">Plan</button
       ><button id="reverse" title="View from opposite side" aria-label="Reverse angle">↶</button>
     </nav>
-    <div id="camHint">Drag to look · Scroll to zoom · Select a building</div>
     <section id="player" class="card">
       <button id="play">Ⅱ Pause</button
       ><select id="speed" aria-label="Playback speed">
@@ -553,7 +502,7 @@
       </select>
       <div id="signal">
         <div id="phase"></div>
-        <small>Illustrative signal cycle</small>
+
       </div>
       <button id="resetTime" aria-label="Restart playback" title="Restart playback">↺</button>
     </section>
@@ -565,7 +514,7 @@
       <div class="row">
         <div>
           <h2>Traffic patterns</h2>
-          <div class="tiny">Counts from April 26, 2023</div>
+          <div class="studyDate">April 2023 study*</div>
         </div>
         <button
           id="fold"
@@ -577,7 +526,7 @@
         </button>
       </div>
       <div id="body">
-        <select id="range" aria-label="Count period on April 26 2023">
+        <select id="range" aria-label="Count period in April 2023">
           <option value="07:00">7–8 am</option>
           <option value="08:00" selected>8–9 am</option>
           <option value="16:00">4–5 pm</option>
@@ -591,15 +540,12 @@
               <th>Movement</th>
               <th>Counted</th>
               <th>What if</th>
+              <th>Est. people</th>
             </tr>
           </thead>
           <tbody id="totals"></tbody>
         </table>
-        <p id="fact"></p>
-        <p id="smallprint">
-          Counts predate the bike lane redesign and 2026 turn ban. The drawing uses later street
-          geometry.
-        </p>
+        <p class="help" id="basis">People estimated for the “What if” scenario.</p>
         <details id="turns">
           <summary>Motor vehicles by approach</summary>
           <table>
@@ -635,19 +581,10 @@
           <button id="how">Data &amp; limits</button
           ><a href="walk.html#F_764504_2961058">Walk the block ↗</a>
         </div>
+        <p id="smallprint">* Counts predate the bike lane redesign and the 2026 turn ban.</p>
       </div>
     </aside>
-    <footer id="notes">
-      <span>Illustrative movement · No delay or safety forecast</span
-      ><span
-        >Cambridge GIS &nbsp; / &nbsp;
-        <a href="https://github.com/burhanazeem/open-cambridge/blob/main/walk/STREETS-PILOT.md"
-          >Sources &amp; methods ↗</a
-        ></span
-      >
-    </footer>
     <dialog id="about">
-      <div class="tiny">Street study 01</div>
       <h2>What the model can tell you</h2>
       <p>
         The totals come from the
@@ -663,8 +600,19 @@
           target="_blank"
           rel="noopener"
           >Hampshire Street redesign</a
-        >. One person can account for more than one counted movement. Buses are included in motor
-        vehicles.
+        >. One person can account for more than one counted movement. The table separates buses from other motor vehicles. The approach totals include buses.
+      </p>
+      <p>
+        <b>Estimated people.</b> The study counted movements, not passengers. We assume one
+        person per bike, pedestrian crossing, car or truck. The
+        <a href="https://www.fhwa.dot.gov/policyinformation/2022Summary_of_Travel_Trends_Report.pdf#page=48" target="_blank" rel="noopener">2022 national travel survey</a>
+        averaged 1.08 people per vehicle mile on work trips. Shared rides can raise the actual count.
+      </p>
+      <p>
+        For each bus we add a driver and roughly 11 passengers in the morning or 15 in the evening.
+        These are rounded medians of <a href="https://www.arcgis.com/home/item.html?id=8daf4a33925a4df59183f860826d29ee" target="_blank" rel="noopener">MBTA trip averages</a>
+        on routes 83 and 91 near the intersection, using weekday trips starting from 7–9 am or 4–6 pm in fall 2023.
+        Other buses may carry different loads.
       </p>
       <p>
         <b>What if</b> scales all motor traffic first. Each eligible car trip switched adds one bicycle
@@ -707,7 +655,7 @@
       </p>
       <p>
         Mapped buildings, markings and street fixtures come from different years. Some buildings have
-        changed. Aerial and curbside views add illustrative details. Click a building for its parcel.
+        changed. Aerial and curbside views add illustrative details. Select a building for its address. <a href="https://github.com/burhanazeem/open-cambridge/blob/main/walk/STREETS-PILOT.md">Sources and methods ↗</a>
       </p>
       <form method="dialog"><button aria-pressed="true">Close</button></form>
     </dialog>
@@ -716,6 +664,6 @@
       <p id="message">Loading buildings and intersection counts…</p>
       <a href="./">Open Cambridge</a>
     </div>
-    <script src="walk/traffic.js?v=708845291c" defer></script>
+    <script src="walk/traffic.js?v=1e18e4d8b1" defer></script>
   </body>
 </html>

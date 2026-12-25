@@ -279,14 +279,14 @@ function updateMap(s) {
   ctx.stroke();
   ctx.fill();
   ctx.restore();
-  ctx.fillStyle = "#164746";
+  ctx.fillStyle = "#263752";
   ctx.font = "700 23px system-ui";
   ctx.textAlign = "center";
   ctx.fillText("N", 172, 36);
   for(const site of places){
     const x=center+k*(site.origin[0]-s.x),y=center-k*(site.origin[1]-s.y);
     if(Math.hypot(x-center,y-center)<28||Math.hypot(x-center,y-center)>152)continue;
-    ctx.fillStyle="#075852";ctx.strokeStyle="white";ctx.lineWidth=4;
+    ctx.fillStyle="#176e7b";ctx.strokeStyle="white";ctx.lineWidth=4;
     ctx.beginPath();ctx.arc(x,y,12,0,2*Math.PI);ctx.fill();ctx.stroke();
   }
   shownMap = s;
@@ -296,7 +296,7 @@ function updateHUD(s) {
   updateMap(s);
   if (s.name !== lastStreet) {
     lastStreet = s.name;
-    $("search").placeholder = s.name ? "⌕  " + s.name : "Find a parcel";
+    $("search").placeholder = localView ? "Find a place" : s.name ? s.name : "Find a parcel";
     $("search").title = s.name;
   }
   if (pendingTurn) $("direction").textContent = turnLabel(pendingTurn) + " · " + Math.ceil(pendingTurn.distance) + " ft";
@@ -307,19 +307,6 @@ function updateHUD(s) {
     Math.round(state.tilt / rad),
     84,
   );
-  if(localView){
-    $("steps").textContent="Drag to look · Walk to explore · Turn for nearby streets";
-    $("foot").textContent=localView.place.title+" · "+(localView.place.id==="alewife"?"Illustrative proposal":"Illustrated walk");
-    return;
-  }
-  $("steps").textContent = state.roof
-    ? "Drag to orbit · Scroll to zoom · Selected parcel in orange"
-    : "Drag to look · ↑ ↓ Move · Select a building for details";
-  $("foot").textContent = state.plain
-    ? "City mesh in gray-blue · Footprint volume in sand"
-    : state.light === "rain"
-      ? "Illustrated rain and lighting"
-      : "City GIS · Illustrated facades and trees";
 }
 let mark,
   marked = -1;
@@ -406,7 +393,7 @@ function syncPlaces(s){
   $("placeBar").hidden=!next||!!p;
   if(next&&!p){
     $("vicinity").textContent=next.title;
-    $("openSpot").textContent=next.id==="alewife"?"View potential →":next.hint+" →";
+    $("openSpot").textContent=next.id==="alewife"?"Explore the park →":next.hint+" →";
   }
 }
 function restoreCity(){
@@ -837,22 +824,13 @@ function describe(b) {
     matched = !!model && hasModel(b[4]);
   const line = (a, v) => "<dt>" + a + "</dt><dd>" + clean(v) + "</dd>";
   const landmark = !state.plain && landmarkFor(b);
-  const info = landmark ? "Campus illustration" : pilot
-    ? "Pilot illustration"
-    : matched
-      ? "City 3D model"
-      : b[1]
-        ? "Footprint volume"
-        : "Height unknown";
   const notes = landmark ? "Illustrative architecture. Choose Geometry for the city model." : pilot
     ? "Custom facade study from Walk Cambridge. Check Geometry for the city record."
     : matched
-      ? "The model and footprint can differ in date and shape."
+      ? ""
       : "A registered city mesh is unavailable here.";
   let html =
-    '<div class="caption">' +
-    info +
-    "</div><h2>" +
+    "<h2>" +
     clean(landmark ? landmark.title : site) +
     "</h2>" +
     (landmark ? '<p class="campusLinks"><a href="' + landmark.url + '">Explore ' + landmark.place +
@@ -907,9 +885,8 @@ function describe(b) {
   html +=
     "</dl>" +
     (flags.length ? '<p class="caution">' + flags.join(" ") + "</p>" : "") +
-    "<p><small>" +
-    notes +
-    ' Heights are approximate.</small></p><div id="refs">';
+    (notes ? "<p><small>" + notes + "</small></p>" : "") +
+    '<div id="refs">';
   if (/^https:\/\/[^\s"<>]+$/.test(b[9]?.source || ""))
     html +=
       '<a href="' + clean(b[9].source) + '" target="_blank" rel="noopener">Exterior source ↗</a>';
@@ -960,9 +937,9 @@ function controls() {
     list = $("results");
   for(const place of places){
     const button=document.createElement("button");
-    button.textContent=place.label;button.dataset.id=place.id;
+    button.textContent=place.title;button.dataset.id=place.id;
     button.title=place.title+" · "+place.hint;
-    button.onclick=()=>goPlace(place).catch(error);
+    button.onclick=()=>{ $("views").open=false; $("views").querySelector("summary").focus(); goPlace(place).catch(error); };
     button.setAttribute("aria-pressed",String(nearby?.id===place.id));
     $("places").append(button);
   }
@@ -1079,6 +1056,7 @@ function controls() {
     }
   };
   document.addEventListener("pointerdown", (e) => {
+    if (!e.target.closest("#views")) $("views").open=false;
     if (!e.target.closest("#placeSettings"))$("placeSettings").open=false;
     if (!e.target.closest("#searchbox")) list.replaceChildren();
     if (!e.target.closest("#junction")) closeTurnMenu();
@@ -1118,15 +1096,24 @@ function controls() {
   );
   const key = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      for (const menu of [$("views"), $("placeSettings")]) {
+        if (menu.open) {
+          menu.open=false;
+          menu.querySelector("summary").focus();
+          return;
+        }
+      }
+    }
     if (
+      $("views").contains(e.target) ||
       $("placeSettings").contains(e.target) ||
       e.target === $("light") ||
       e.target === q ||
       list.contains(e.target) ||
       e.metaKey ||
       e.ctrlKey ||
-      e.altKey ||
-      $("guide").open
+      e.altKey
     )
       return;
     if (e.key === "Escape") {
@@ -1151,10 +1138,25 @@ function controls() {
     pointer = null;
   });
   $("close").onclick = closeDetails;
-  $("help").onclick = () => {
-    setWalk(false);
-    $("guide").showModal();
-  };
+  for (const menu of [$("views"), $("placeSettings")]) {
+    menu.addEventListener("toggle", () => {
+      if (!menu.open) return;
+      setWalk(false);
+      closeTurnMenu();
+      list.replaceChildren();
+      (menu.id === "views" ? $("placeSettings") : $("views")).open=false;
+    });
+    menu.addEventListener("focusout", e => {
+      if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open=false;
+    });
+  }
+  const compact = matchMedia("(max-width: 790px)");
+  function fitDisplay(){
+    if (compact.matches) $("citySettings").prepend($("style"));
+    else $("toolbar").insertBefore($("style"), $("placeSettings"));
+  }
+  compact.addEventListener("change", fitDisplay);
+  fitDisplay();
   $("walk").onclick = () => {
     if (state.roof) changeView(false);
     if (!localView && !state.auto && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();

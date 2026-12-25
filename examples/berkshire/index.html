@@ -33,22 +33,34 @@ dd{margin:0;text-align:right;font-weight:600}
 footer{border-top:1px solid #bfceca;border-bottom:0}
 [hidden]{display:none}
 @media(max-width:780px){body{max-width:600px}main{display:flex;flex-direction:column;gap:18px;padding:20px 0}figure,section{width:100%}header{padding:14px 0;font-size:14px}header a:first-child{font-size:21px}svg{max-height:52vh}h1{font-size:37px}}
+@font-face{font-family:Instrument;src:url(../../home/fonts/InstrumentSans-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Instrument;src:url(../../home/fonts/InstrumentSansCaption-SemiBold.ttf);font-weight:600 900;font-display:swap}
+@font-face{font-family:Barlow;src:url(../../home/fonts/BarlowCondensed-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--ink:#263752;--cream:#fcf4e5;--teal:#176e7b;--mint:#b4d3c8;--sun:#f6d691;--line:#26375238}
+body{background:#fcf4e5;color:#263752;font-family:Instrument,Arial,sans-serif}
+h1,h2,.value,#totals strong,header>a:first-child{font-family:Barlow,Arial,sans-serif;font-weight:600;letter-spacing:-.015em}
+header>a:first-child{display:flex;align-items:center;gap:8px;font-size:26px}
+button,input,select,textarea,.caps,.kicker{font-family:Instrument,Arial,sans-serif}
+.kicker,.caps,.caps.tag,a{color:#176e7b}
+.kicker,.caps{font-size:12px;text-transform:none;letter-spacing:.02em}
+button.primary,#job{background:#176e7b;color:white}
+dialog{background:#fcf4e5}
 </style>
 </head>
 <body>
-<header><a href="../../">Open Cambridge</a><a href="https://github.com/burhanazeem/open-cambridge/tree/main/examples/berkshire">View source ↗</a></header>
+<header><a href="../../"><img width="37" height="37" src="../../home/block.svg" alt="">Open Cambridge</a><a href="https://github.com/burhanazeem/open-cambridge/tree/main/examples/berkshire">View source ↗</a></header>
 <main>
 <figure>
 <svg id="map" viewBox="-166 -150 310 300" role="img" aria-label="North-up footprint map. The selected structure is orange and matching parcels are gold. Use the footprint menu for keyboard selection."></svg>
 <figcaption><span id="count">Loading the block…</span><span>North ↑</span></figcaption>
 </figure>
 <section>
-<div class="eyebrow">Developer example &nbsp; / &nbsp; 01</div>
+
 <h1>Berkshire Street</h1>
-<p>Pick a building to see where its footprint crosses a parcel line. This example runs on a single <a href="7_3.json">JSON file</a>.</p>
+<p>Pick a building to see which lots it crosses.</p>
 <noscript>Turn on JavaScript or open the JSON file directly.</noscript>
 <div id="controls" hidden>
-<label for="rows">Footprint and City ID</label>
+<label for="rows">Choose a building</label>
 <select id="rows"></select>
 <div aria-live="polite">
 <dl>
@@ -64,7 +76,7 @@ footer{border-top:1px solid #bfceca;border-bottom:0}
 </section>
 </main>
 <footer>
-<nav><a href="7_3.glb" download>Download 3D block ↓</a><a href="index.json">Source dates</a></nav>
+<nav><a href="7_3.glb" download>3D model ↓</a><a href="index.json">Source dates</a></nav>
 <nav><a href="https://github.com/burhanazeem/open-cambridge/blob/main/BUILD.md">Build your own</a>
 <a href="https://github.com/burhanazeem/open-cambridge/issues/new/choose">Suggest a change ↗</a></nav>
 </footer>

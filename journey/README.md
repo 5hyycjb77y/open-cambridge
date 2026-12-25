@@ -1,6 +1,6 @@
 # Cambridge at street level in 1916
 
-[Enter the street scenes](../journey.html). Each opens with a full-color AI reconstruction. Use **Show details** for evidence at specific points, **Fit** for the full image, and **Sources** for original material. The three static views support pan and zoom. [264 Main](hammett/README.md) has a separate interactive model of its street elevations. The two illustrations of that building share historical evidence, but neither was derived by surveying the other.
+[Enter the street scenes](../journey.html). Drag the divider to compare the AI reconstruction with the original photograph or architectural drawing. The adjacent panel links to the 1916 Bromley map and sources. **Full view** hides the panel and **Fit** resets zoom. The overlay aligns landmarks approximately. Central and Kendall use image crops from the city documents linked below (pages 56 and 15 respectively). The three static views support pan and zoom. [264 Main](hammett/README.md) has a separate interactive model of its street elevations. The two illustrations of that building share historical evidence, but neither was derived by surveying the other.
 
 ## Evidence for each scene
 

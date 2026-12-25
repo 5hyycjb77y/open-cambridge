@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Street view • Open Cambridge</title>
+    <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
     <style>
       * {
         box-sizing: border-box;
       }
       :root {
-        --ink: #123e3c;
-        --pine: #075852;
-        --paper: #fffefa;
+        --ink: #263752;
+        --pine: #176e7b;
+        --paper: #fcf4e5;
         --edge: #d4ded6;
         --shade: 0 2px 15px #0a23283b, 0 1px 3px #142c2114;
-        --warm: #ffda79;
+        --warm: #f6d691;
       }
       body {
         margin: 0;
@@ -54,7 +54,7 @@
       }
       button:hover,
       a:hover {
-        background: #e3ede9;
+        background: #dceae3;
       }
       button.on,
       .pine {
@@ -63,12 +63,12 @@
       }
       button.on:hover,
       .pine:hover {
-        background: #084742;
+        background: #263752;
       }
       button:focus-visible,
       a:focus-visible,
       input:focus-visible {
-        outline: 3px solid #ec862c;
+        outline: 3px solid #176e7b;
       }
       button:active {
         transform: translateY(1px);
@@ -203,7 +203,7 @@
         border-radius: inherit;
       }
       #light:focus-visible {
-        outline: 3px solid #ec862c;
+        outline: 3px solid #176e7b;
       }
       @media (max-width: 1080px) {
         #light {
@@ -215,15 +215,6 @@
         #light option {
           color: var(--ink);
         }
-      }
-      #help {
-        border-radius: 50%;
-        height: 40px;
-        width: 40px;
-        padding: 0;
-        background: var(--paper);
-        box-shadow: var(--shade);
-        font-size: 17px;
       }
       #detail {
         position: fixed;
@@ -312,13 +303,6 @@
       p {
         margin: 10px 0 0;
       }
-      .caption {
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: 1.45px;
-        color: #8a4813;
-        font-weight: 700;
-      }
       #map {
         position: fixed;
         left: 21px;
@@ -364,27 +348,19 @@
         min-width: 94px;
         font-size: 15px;
         padding: 10px 17px;
-        color: #25342d;
+        color: #263752;
       }
       #nav #walk.on {
-        background: #d4e9da;
+        background: #b4d3c8;
       }
       #nav #faster {
         padding: 10px;
         min-width: 100px;
         font-size: 14px;
         color: var(--pine);
-        background: #edf5f0;
+        background: #dfe9db;
       }
-      #nav #faster:hover { background: #d4e9da; }
-      #nav #steps {
-        color: white;
-        font-size: 12px;
-        text-shadow:
-          0 1px 5px #061311,
-          0 0 8px #061311;
-        font-weight: 600;
-      }
+      #nav #faster:hover { background: #b4d3c8; }
       #junction {
         position: fixed;
         bottom: 37px;
@@ -401,7 +377,7 @@
         min-width: 76px;
       }
       #nextTurn:hover,
-      #nextTurn[aria-expanded="true"] { background: #073e3b; }
+      #nextTurn[aria-expanded="true"] { background: #263752; }
       #turns, #turnPlan {
         width: min(250px, 100%);
         font-size: 13px;
@@ -449,19 +425,6 @@
         border-left: 1px solid var(--edge);
         border-radius: 0 9px 9px 0;
       }
-      footer {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        pointer-events: none;
-        background: #102e33ae;
-        color: #fffef1;
-        font-size: 11px;
-        padding: 4px 18px;
-        display: flex;
-        justify-content: space-between;
-      }
       #notice {
         position: fixed;
         left: 50%;
@@ -481,7 +444,7 @@
         display: grid;
         place-items: center;
         z-index: 30;
-        background: #f9f8ef;
+        background: #fcf4e5;
         text-align: center;
         padding: 20px;
       }
@@ -497,35 +460,6 @@
       }
       [hidden] {
         display: none !important;
-      }
-      dialog {
-        border: none;
-        border-radius: 16px;
-        width: min(450px, 94vw);
-        box-shadow: var(--shade);
-        color: var(--ink);
-        padding: 24px;
-        background: var(--paper);
-      }
-      #guide label { display: block; margin: 8px 0; }
-      #guide input { accent-color: #075b59; }
-      #guide p { line-height: 1.5; }
-      #scene.film { filter: url("#filmCurve"); }
-      dialog::backdrop {
-        background: #182f36a8;
-      }
-      dialog h2 {
-        font:
-          30px Georgia,
-          serif;
-        margin: 0 0 12px;
-      }
-      dialog a {
-        padding: 0;
-        text-decoration: underline;
-      }
-      dialog button {
-        margin-top: 16px;
       }
       @media (max-width: 1050px) {
         header {
@@ -556,9 +490,7 @@
           min-width: 37px;
           padding: 8px;
         }
-        #nav #steps {
-          font-size: 11px;
-        }
+
         #toolbar {
           gap: 4px;
         }
@@ -612,10 +544,7 @@
         #nav {
           bottom: 29px;
         }
-        #nav #steps,
-        .minor {
-          display: none;
-        }
+
         #map {
           left: 11px;
           bottom: 95px;
@@ -647,13 +576,6 @@
           padding: 9px 14px;
           font-size: 14px;
         }
-        footer {
-          font-size: 10px;
-          padding: 4px 9px;
-        }
-        #foot {
-          margin: auto;
-        }
         .card {
           padding: 4px;
           border-radius: 13px;
@@ -672,9 +594,7 @@
         #detail {
           max-height: calc(100dvh - 130px);
         }
-        #nav #steps {
-          display: none;
-        }
+
         #map {
           width: 84px;
           height: 84px;
@@ -702,7 +622,7 @@
       @media (max-width: 600px) and (max-height: 530px) {
         #map { bottom: 84px; }
       }
-      .strolling :is(header, #map, #detail, #nav #steps) { visibility: hidden; }
+      .strolling :is(header, #map, #detail) { visibility: hidden; }
       .strolling :is(#photos, #prev, #next, #center, #reverse) { display: none; }
       .caution {
         color: #803b1c;
@@ -710,73 +630,140 @@
         border-left: 3px solid #e59652;
         padding-left: 9px;
       }
-      #places,#placeBar,#localBar {
-        position:fixed;left:50%;transform:translateX(-50%);
-        display:flex;align-items:center;justify-content:center;white-space:nowrap;
+      @font-face{font-family:Instrument;src:url(home/fonts/InstrumentSans-Medium.ttf);font-weight:500;font-display:swap}
+      @font-face{font-family:Instrument;src:url(home/fonts/InstrumentSansCaption-SemiBold.ttf);font-weight:600 900;font-display:swap}
+      @font-face{font-family:Barlow;src:url(home/fonts/BarlowCondensed-SemiBold.ttf);font-weight:600;font-display:swap}
+      body {font:500 14px/1.4 Instrument,Arial,sans-serif}
+      #detail h2,#cover strong {font:600 30px/1.08 Barlow,Arial,sans-serif}
+      #detail h2 {padding-right:26px}
+      #walkEvidence strong,.caution {color:var(--ink)}
+      .caution {border-color:var(--pine)}
+      header {justify-content:flex-start;align-items:center;gap:10px}
+      #searchbox {width:clamp(215px,24vw,340px)}
+      #search::placeholder {color:#526678;opacity:1}
+      #level {position:static;transform:none;margin-left:auto}
+      #toolbar {margin-left:0}
+      [data-place] #toolbar {margin-left:auto}
+      #lightPicker {height:50px;border-radius:14px}
+      #lightPicker:after,summary:after {
+        content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;
+        transform:translateY(-2px) rotate(45deg);pointer-events:none
       }
-      #places {
-        top:81px;z-index:2;gap:2px;background:#103633ed;box-shadow:var(--shade);
-        padding:4px;border-radius:22px;color:white;
+      #lightPicker:after {position:absolute;right:15px}
+      #light {appearance:none;color:var(--ink);width:151px;padding:0 26px 0 38px}
+      details {position:relative}
+      summary {cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+        background:var(--paper);box-shadow:var(--shade);list-style:none;
+        font-weight:600;padding:0 16px;border-radius:14px;height:50px}
+      summary::-webkit-details-marker {display:none}
+      summary:focus-visible {outline:3px solid var(--warm)}
+      details[open] summary:after {transform:translateY(2px) rotate(225deg)}
+      #views summary,details[open] summary {background:var(--ink);color:var(--paper)}
+      #views summary:hover,summary:hover {background:var(--pine);color:white}
+      #destinations,#placeOptions {position:absolute;top:calc(100% + 8px);display:grid;gap:0;
+        width:268px;padding:8px;max-height:calc(100dvh - 94px);overflow:auto;overscroll-behavior:contain}
+      #destinations {left:0}
+      #places button,#destinations a {width:100%;justify-content:space-between;text-align:left;padding:12px}
+      #places button[aria-pressed=true] {background:#b4d3c8}
+      #places button[aria-pressed=true]:after {content:"✓"}
+      #destinations a {color:var(--pine);white-space:normal}
+      #trafficGame {margin-top:6px;border-top:1px solid var(--edge);border-radius:0 0 9px 9px}
+      #placeOptions {right:0;padding:16px}
+      #placeOptions,#citySettings,#sceneSettings {gap:13px}
+      #citySettings,#sceneSettings {display:grid}
+      #placeOptions label {display:flex;align-items:center;gap:8px;cursor:pointer}
+      #placeOptions select {font:inherit;color:inherit;padding:6px;border-radius:6px;background:var(--paper)}
+      #placeOptions input {margin:0;accent-color:var(--pine);width:17px;height:17px}
+      #resetPlace {background:#dfe9db}
+      #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
+      #localName,#vicinity {padding:0 12px;font-weight:600}
+      #openSpot {background:var(--warm)}
+      [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings),
+      body:not([data-place]) #sceneSettings,
+      body:has(#detail:not([hidden])) #placeBar,
+      body:has(#results:not(:empty)) :is(#placeBar,#localBar),
+      body:has(#turns:not([hidden])) #notice,.strolling :is(#localBar,#placeBar) {display:none}
+      #notice {top:auto;bottom:155px;pointer-events:none}
+      #nav,#junction,#map {bottom:20px}
+      @media(min-width:1200px){
+        #localBar{top:18px;left:62%}
       }
-      #places button {font-size:13px;border-radius:18px;padding:8px 15px}
-      #places button:hover {background:#32665f}
-      #places button[aria-pressed="true"]{background:var(--warm);color:#193d39}
-      #localBar {top:18px;z-index:4}
-      #localName {padding:0 12px;font-size:14px}
-      #placeBar {top:131px;z-index:2}
-      #vicinity {padding:0 11px;font-weight:650}
-      #openSpot {color:#163f3b;background:var(--warm)}
-      #placeSettings {position:relative}
-      #placeSettings summary {
-        background:var(--paper);padding:10px 13px;cursor:pointer;
-        border-radius:13px;font-weight:600;box-shadow:var(--shade);
+      @media(min-width:791px) and (max-width:1120px){
+        header {left:12px;right:12px;gap:7px}
+        #toolbar {gap:6px}
+        #searchbox {width:clamp(190px,22vw,245px)}
+        header button,#style button,#level button,summary {font-size:13px;padding-inline:9px}
+        #light {width:139px;padding-left:32px;font-size:13px}
+        #lightPicker svg {left:8px}
+        #lightPicker:after {right:11px}
       }
-      #placeOptions {position:absolute;right:0;top:calc(100% + 9px);
-        display:grid;padding:14px;gap:12px;min-width:206px;box-shadow:var(--shade)}
-      #placeOptions select {margin-left:8px;font:inherit;color:inherit}
-      #placeOptions input {accent-color:var(--pine)}
-      #placeOptions button {background:#e1eeea;padding:8px}
-      body:has(#turns:not([hidden])) #notice {display:none}
-      #notice {top:auto;bottom:156px;pointer-events:none}
-      body:not([data-place]) #placeSettings,
-      [data-place] :is(#level,#lightPicker,#style,#photos),
-      body:has(#detail:not([hidden])) :is(#places,#placeBar),
-      body:has(#results:not(:empty)) :is(#places,#placeBar,#localBar),
-      .strolling #places {display:none}
-      @media(min-width:791px) and (max-width:1190px) {
-        #localName {display:none}
-        #localBar {top:10px;left:51%}
+      @media(min-width:791px) and (max-width:1000px){
+        #style {position:absolute;right:0;top:60px}
+        #junction {bottom:88px}
       }
-      @media(max-width:790px) {
-        #localBar{top:76px}
-        [data-place] #places {top:135px}
-        #places {top:75px}
-        #placeBar {top:125px}
+      @media(max-width:790px){
+        header {gap:7px;justify-content:space-between}
+        #toolbar {display:contents}
+        #searchbox,[data-place] #searchbox {flex:1;width:auto;min-width:0;height:43px}
+        #searchbox a {padding:7px;font-size:13px}
+        #search {padding:7px}
+        summary {font-size:13px;height:43px;padding:0 10px;gap:7px}
+        #views summary svg {width:17px}
+        #views,#placeSettings {position:static}
+        #destinations,#placeOptions,#results {position:fixed;top:61px;right:10px;left:auto;z-index:9;max-height:calc(100dvh - 80px)}
+        #results {left:10px;max-height:55dvh}
+        #level {order:3;margin-left:0}
+        #lightPicker {order:4;height:42px}
+        #light {font-size:13px;width:147px;padding-left:34px}
+        #lightPicker svg {left:9px}
+        #style {background:#dfe9db;box-shadow:none}
+        #style button {flex:1}
+        #placeBar {top:113px}
+        #localBar {top:63px}
+        #localName,#vicinity {font-size:13px;padding:0 6px}
+        #localBar button,#placeBar button {font-size:12px;padding:9px 7px}
+        #map,#junction {bottom:83px}
+        #nav {bottom:14px}
+        #notice {bottom:200px}
+        #detail {max-height:calc(100dvh - 202px)}
       }
-      @media(max-width:790px) {
-        #places {top:111px;padding:3px;gap:0}
-        #places button {font-size:12px;min-height:34px;padding:6px clamp(5px,1.85vw,14px)}
-        #placeBar {top:158px}
-        #placeBar button,#localBar button,#vicinity {padding:8px;font-size:12px}
-        [data-place] #searchbox {width:calc(100% - 135px)}
-        #placeSettings summary {font-size:12px;padding:12px 8px}
-        #localBar {top:62px}
-        #localName {font-size:13px;padding:0 7px}
-        [data-place] #places {top:111px}
-        #notice{bottom:215px;top:auto;font-size:12px}
+      @media(max-width:390px){
+        #views summary svg {display:none}
+        #level button {padding-inline:7px}
+        #light {width:147px}
+        #nav button {min-width:30px;padding-inline:5px}
+        #nav #walk {min-width:72px;padding-inline:7px}
+        #nav #faster {min-width:74px;padding-inline:5px}
+        #junction button,#photos {padding-inline:6px}
       }
-      @media(max-width:360px) {
-        #places button {padding-inline:4px;font-size:11px}
-        #placeBar button,#localBar button,#vicinity,#localName {padding:7px 5px;font-size:11px}
+      @media(max-width:350px){
+        #views summary,#placeSettings summary {padding:0 7px;font-size:12px}
+        #localName {max-width:112px}
+        #map {width:83px;height:83px}
+        #junction {max-width:calc(100vw - 110px)}
       }
-      @media(min-width:791px) and (max-width:1050px) {
-        #places {top:68px}
-        #placeBar {top:115px}
+      @media(max-width:350px){
+        #views summary:after,#placeSettings summary:after{display:none}
+        #views summary svg{display:block;width:14px}
       }
-      @media(max-height:535px) {
-        #places,#placeBar,[data-place] #places {top:auto;bottom:auto}
-        #places,[data-place] #places {display:none}
-        #placeBar {top:110px}
+      #scene.film { filter: url("#filmCurve"); }
+      @media(max-width:790px){
+        header {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+        #searchbox,[data-place] #searchbox {width:100%;grid-column:1;grid-row:1}
+        #views {grid-column:2;grid-row:1}
+        #placeSettings {grid-column:3;grid-row:1}
+        #level {grid-column:1/3;grid-row:2;justify-self:start}
+        #lightPicker {grid-column:2/4;grid-row:2;justify-self:end}
+        #localBar,#placeBar {width:max-content;max-width:calc(100% - 20px)}
+        #localBar button,#placeBar button {flex-shrink:0}
+        #searchbox:has(#results:not(:empty)) {position:fixed;left:10px;right:10px;top:10px;width:auto;z-index:10}
+      }
+      @media(max-width:370px){
+        #searchbox a{padding-inline:3px;font-size:12px}
+        #search{padding:4px}
+        #search::placeholder {font-size:12px}
+        #search:not(:focus)::-webkit-search-cancel-button {display:none}
+        #level button {padding-inline:6px}
       }
     </style>
   </head>
@@ -816,13 +803,21 @@
         />
         <div id="results"></div>
       </div>
+      <details id="views">
+        <summary><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Views</summary>
+        <nav id="destinations" class="card" aria-label="Walk Cambridge destinations">
+          <div id="places"></div>
+          <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
+          <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
+        </nav>
+      </details>
       <div class="card" id="level">
         <button id="street" class="on">Street</button><button id="roof">Rooftops</button>
       </div>
       <div id="toolbar">
         <label class="card" id="lightPicker" title="Illustrated light only. Shadows are approximate.">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5" fill="#ffcf66"/>
+            <circle cx="12" cy="12" r="5" fill="#f6d691"/>
             <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/>
           </svg>
           <select id="light" aria-label="Illustrative sunlight">
@@ -840,6 +835,13 @@
         <details id="placeSettings">
           <summary>Display</summary>
           <div id="placeOptions" class="card">
+            <label><input id="slowWalk" type="checkbox"> Stroll at walking pace</label>
+            <div id="citySettings">
+              <label><input id="grade" type="checkbox" checked> Film contrast</label>
+              <label><input id="textures" type="checkbox" checked> Brick and clapboard detail</label>
+              <label><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
+            </div>
+            <div id="sceneSettings">
             <label>Quality <select id="placeQuality">
               <option value="auto">Auto</option><option value="2">High</option>
               <option value="1">Balanced</option><option value="0">Light</option>
@@ -847,12 +849,12 @@
             <label><input type="checkbox" id="placePeople"> People</label>
             <label><input type="checkbox" id="placeTraffic"> <span id="placeTrafficName">Traffic</span></label>
             <button id="resetPlace">Restore automatic</button>
+            </div>
           </div>
         </details>
-        <button id="help" title="View settings and controls" aria-label="View settings and controls">?</button>
       </div>
     </header>
-    <nav id="places" aria-label="Walk to a place"></nav>
+
     <div id="placeBar" class="card" hidden>
       <span id="vicinity"></span><button id="openSpot">View potential →</button>
     </div>
@@ -869,7 +871,6 @@
       <canvas id="mini" width="344" height="344" aria-label="Neighborhood map"></canvas>
     </div>
     <div id="nav">
-      <div id="steps">Drag to look · ↑ ↓ Move · Select a building for details</div>
       <div class="card">
         <button id="reverse" title="Reverse direction" aria-label="Reverse direction">↶</button
         ><button id="prev" title="Step back" aria-label="Step back">−</button>
@@ -898,73 +899,10 @@
         >
       </div>
     </div>
-    <footer>
-      <span class="minor">Open Cambridge &nbsp; / &nbsp; Independent study</span
-      ><span id="foot">City of Cambridge GIS · Model view</span
-      ><span class="minor">Source models 2010–2023 · Ground leveled</span>
-    </footer>
     <div id="notice" hidden></div>
-    <dialog id="guide">
-      <h2>Exploring Cambridge</h2>
-      <p>Pick a place to walk through its detailed surroundings. Turn or City streets returns you to the mapped road nearby. Short plaza paths and street activity are illustrative. In Alewife, choose View potential to explore two design ideas.</p>
-      <p><a href="tour/">Camera tours and source credits →</a> The Harvard tunnel concept is available separately.</p>
-      <label><input id="slowWalk" type="checkbox" /> <b>Stroll at walking pace</b></label>
-      <p>Stroll slows Walk and keyboard movement to about 3 mph. Use Faster to increase speed
-        from 1× to 2× and 4×. Reset returns to 1×.</p>
-      <label><input id="grade" type="checkbox" checked /> <b>Film contrast</b></label>
-      <label><input id="textures" type="checkbox" checked /> <b>Brick and clapboard detail</b></label>
-      <p>Film contrast deepens shadows and lifts the midtones. Close-up brick and painted boards use illustrative colors. Switch to Geometry to hide both effects.</p>
-      <label><input id="surfaces" type="checkbox" checked /> <b>Detailed street surfaces</b></label>
-      <p>In Illustrated mode, add pavement texture and soft shadows near curbs and buildings.
-        Turn this off for a lighter view.</p>
-      <p>
-        Use the search box to find a parcel. Drag to look around. Walk follows the mapped street line.
-        The + and − buttons step 28 feet. Use the arrow keys or W and S to move.
-        Turn pauses the walk and shows roads at upcoming junctions. Choose a road to walk
-        there and turn automatically, or select Go now to skip ahead. Click the neighborhood
-        map to change streets.
-        Select a building to read its sources and copy the page address to share that footprint.
-        Check this building opens the research index for the same row.
-      </p>
-      <p>
-        Rooftops lifts the camera and outlines the selected assessing parcel in orange. Drag to orbit,
-        then scroll to adjust the distance. Select any building to see its source, footprint and parcel
-        link.
-      </p>
-      <p>
-        <b>Illustrated</b> adds approximate windows, entries, wall finishes and trees. Four pilot
-        streets include hand-tuned facades. Use the sun menu to compare the same view under different
-        skies. <b>Spring mist</b> brings soft light after a shower. <b>Blue hour</b> pairs a warm horizon
-        with cool shadows. <b>After rain</b> adds wet pavement and evening reflections.
-        In After rain, Walk hides the top menus. Turn and speed controls stay available.
-        Lit windows and weather are invented. Streetlights use mapped pole locations and approximate
-        fixtures. These light settings are illustrative. Do not use them to
-        measure shade at a specific date or time. <b>Geometry</b> shows
-        matched city models in gray-blue and simplified footprint volumes in sand.
-      </p>
-      <p>
-        Heights are shown over flat ground. Source dates vary. Centerlines can pass through medians or
-        cross bridges. This model is for planning comparisons. It cannot verify a property line, legal
-        height or accessible walking route.
-      </p>
-      <p>
-        <b>Street photo</b> opens the nearest available Google Maps panorama in a separate tab. Its date
-        and position may differ.
-        <a
-          href="https://github.com/burhanazeem/open-cambridge/blob/main/walk/MESHES.md"
-          target="_blank"
-          rel="noopener"
-          >Sources and credits ↗</a
-        >
-      </p>
-      <p>Campus views · <a href="campus/?site=harvard">Harvard Yard</a> · <a href="campus/?site=mit">MIT Stata</a> · <a href="campus/?site=mit&amp;view=tunnels">Pedestrian tunnels</a></p>
-      <p><a href="baseline.html">Inspect parcels and compare map dates →</a></p>
-<p><a href="streets.html">Explore traffic at Hampshire and Prospect →</a></p>
-      <form method="dialog"><button class="pine">Got it</button></form>
-    </dialog>
     <div id="cover">
       <section>
-        <strong>Open Cambridge</strong>
+        <strong>Walk Cambridge</strong>
         <p id="loading">Preparing the street network…</p>
         <a href="Cambridge.html">Back to the atlas</a>
       </section>

@@ -54,8 +54,8 @@ let width,
   pending = false;
 const legend = {
   city: [
-    ["f4f1de", "Footprint"],
-    ["adcba1", "Open space"],
+    ["ff8b46", "Illustrative colors"],
+    ["88d67e", "Open space"],
     ["cecbc4", "No height"],
   ],
   area: [
@@ -85,12 +85,12 @@ function color(s) {
   const z = s[7].split("|")[0];
   if (mode === "city")
     return /Open Space|Park/.test(s[5])
-      ? "adcba1"
+      ? "88d67e"
       : /Education/.test(s[5])
-        ? "ded8c5"
+        ? "ffe9b9"
         : /Office|Commercial|Industrial/.test(s[5])
-          ? "d0dadd"
-          : "dcded1";
+          ? "faecd5"
+          : "fae4bd";
   const val = s[3],
     split = s[9].includes("multiple_base_zones");
   const bucket =
@@ -172,13 +172,19 @@ function program() {
 }
 let U, colors, shadows, roofs;
 import pilot from "../pilot.json";
+const roofPalette = ["ff644c","ff8b46","ffb23e","df613d","ffce79","e5534c","f5856e","fe8c40","e67557","e57c42","ffd857","fffab3"];
+const upper = ["a6ddfa","ff644c","fffab6","4b9edc","ff9600","73d9c6","fdf9e8"];
+function buildingColor(b) {
+  const colors = b[1] > 62 || b[3][0]?.[0]?.length >= 76 ? upper : roofPalette;
+  return colors[(b[4]*73857 + (b[4]%11)*37)%colors.length];
+}
 function palette() {
   const put = (id, hex) => {
     let c = parseInt(hex, 16);
     colors.set([c >> 16, (c >> 8) & 255, c & 255, 255], 4 * id);
   };
   put(0, "e9eeeb");
-  put(1, "9dcdd5");
+  put(1, "4cbdfa");
   put(2, "afbdb2");
   P.forEach((s, i) => put(i + 3, i === current ? "ffb36c" : color(s)));
   B.forEach((b, i) => {
@@ -191,7 +197,9 @@ function palette() {
           ? "f68c50"
           : !b[1]
             ? "cecbc4"
-            : b[2] === "OUTBLDG"
+            : mode === "city"
+              ? buildingColor(b)
+              : b[2] === "OUTBLDG"
               ? "dfded2"
               : "f7f4e6",
     );
@@ -560,12 +568,12 @@ function details() {
       "</small>" +
       '<div class="cols"><div><small>City land area · ft²</small><span class="value">' +
       (a ? fmt(p[3]) : "Unknown") +
-      '</span></div><div><small>GIS polygon · ft²</small><span class="value">' +
+      '</span></div><div><small>Mapped area · ft²</small><span class="value">' +
       fmt(p[4]) +
       "</span></div></div>" +
-      '<p class="note">FY2027 assessing parcel. Confirm zoning lot boundaries and area with plans or deeds.</p></section>' +
+      '<p class="note">Check zoning lot boundaries against a plan or deed.</p></section>' +
       "<section>" +
-      row("Base district contacts", p[7] || "Unknown") +
+      row("Base districts", p[7] || "Unknown") +
       row("Largest share", p[7].split("|")[0] + " · " + fmt(p[14]) + "%") +
       row("Mapped overlays", p[8] || "None found") +
       (p[15] ? row("PUD fields", p[15]) : "") +
@@ -574,7 +582,7 @@ function details() {
         : "") +
       "</section>";
     html +=
-      '<section><div class="caps">Intersecting footprints &nbsp; ' +
+      '<section><div class="caps">Buildings on this lot &nbsp; ' +
       related.length +
       "</div>" +
       '<div id="hits">' +
@@ -593,7 +601,7 @@ function details() {
         )
         .join("") +
       "</div>" +
-      '<div class="note key">Shown when at least 5% of the footprint overlaps this polygon.</div></section>';
+      '<div class="note key">At least 5% of each footprint falls on this lot.</div></section>';
     $("field").value =
       !a || p[9].includes("area_diff")
         ? "area"
@@ -606,13 +614,13 @@ function details() {
               : "area";
   } else if (!b) {
     html =
-      '<section><div class="caps tag">Citywide inventory</div><h2>Explore Cambridge</h2><div class="cols"><div><span class="value">12,920</span><small>Parcel polygons</small></div><div><span class="value">18,234</span><small>Footprints in layer</small></div></div><p>Search for a street or click the city to zoom in. Try 2D for lot boundaries. Choose Next task to review one of 20 sites.</p></section>' +
+      '<section><h2>3D Atlas</h2><div class="cols"><div><span class="value">12,920</span><small>Lots</small></div><div><span class="value">18,234</span><small>Building footprints</small></div></div><p>Switch to 2D to see lot boundaries.</p></section>' +
       "<section>" +
       row("With recorded area", "12,758") +
       row("Area difference over 5%", "2,193") +
-      row("Multiple districts*", "935") +
-      row("Overlay contacts", "1,807") +
-      '<p class="note">Flags can overlap. Building data includes a fringe outside the city.</p></section>';
+      row("Multiple districts", "935") +
+      row("Lots touching overlays", "1,807") +
+      '<p class="note">A lot can count in more than one group.</p></section>';
   }
   if (b) {
     html +=
@@ -644,9 +652,9 @@ function details() {
         : "<p>This feature has no polygon match.</p>") +
       "</section>";
   }
-  if (mode === "flags" || mode === "zones" || !p)
+  if (mode === "flags" || mode === "zones" )
     html +=
-      '<p class="note">* Split means at least two codes each cover 1 ft² or 0.1% of the parcel, whichever is larger. This is a review filter. Colors group district prefixes and show one flag at a time.</p>';
+      '<p class="note">Split means at least two codes each cover 1 ft² or 0.1% of the parcel, whichever is larger. This is a review filter. Colors group district prefixes and show one flag at a time.</p>';
   const taskIndex = pilot.findIndex(([i]) => i === current);
   if (current === -1 && !b) idx = -1;
   if (taskIndex !== -1) {
@@ -655,8 +663,8 @@ function details() {
   }
   $("reviewID").textContent =
     taskIndex !== -1
-      ? "Pilot task " + (taskIndex + 1) + " of 20"
-      : "Contribute a correction";
+      ? "Lot check " + (taskIndex + 1) + " of 20"
+      : "Know this lot?";
   if (p)
     html += '<p class="note"><a href="baseline.html#lot=' + encodeURIComponent(p[16])
       + (b ? '&amp;row=' + b[4] : '') + '">2026 imagery &amp; earlier maps →</a></p>';
@@ -783,8 +791,8 @@ function task() {
     p[2] + "  ·  map–lot " + p[1] + "  ·  " + p[16],
     "CDD area in square feet = " + (p[3] > 0 ? p[3] : "unknown"),
     "GIS area in square feet = " + p[4],
-    "Base district contacts = " + p[7],
-    "Overlay contacts = " + (p[8] || "none detected"),
+    "Base districts = " + p[7],
+    "Lots touching overlays = " + (p[8] || "none detected"),
     "PUD fields = " + (p[15] || "none"),
     "Flags = " + (p[9] || "none"),
     "Footprints with 5% or greater overlap",
@@ -812,11 +820,12 @@ function task() {
     "",
     JSON.stringify(template, null, 2),
   ].join("\n");
-  let link = document.createElement("a");
-  link.download = "Cambridge-" + p[16] + "-" + kind + ".md";
-  link.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 3000);
+  $("checkTitle").textContent = p[1] || "Check this lot";
+  $("question").textContent = tasks[kind];
+  $("taskText").value = text;
+  $("copyTask").textContent = "Copy instructions";
+  $("brief").querySelector("details").open = false;
+  $("brief").showModal();
 }
 function controls() {
   $("sources").innerHTML =
@@ -833,6 +842,17 @@ function controls() {
       )
       .join(" · ");
   $("job").onclick = task;
+  $("closeTask").onclick = () => $("brief").close();
+  $("copyTask").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($("taskText").value);
+      $("copyTask").textContent = "✓ Copied";
+    } catch {
+      $("brief").querySelector("details").open = true;
+      $("taskText").select();
+      $("copyTask").textContent = "Select Copy to finish";
+    }
+  };
   $("mode").onchange = (e) => {
     mode = e.target.value;
     palette();
@@ -852,7 +872,7 @@ function controls() {
     select(pilot[idx][0], -1, true);
   };
   $("pilotList").innerHTML =
-    '<option value="">All 20 review tasks</option>' +
+    '<option value="">20 lots to check</option>' +
     pilot
       .map(
         ([i, f], n) =>
@@ -1076,6 +1096,15 @@ async function start() {
   legendUpdate();
   const visit = () => {
     const [loc, kind] = location.hash.substring(1).split("~");
+    if (loc === "harvard" || loc === "central") {
+      select(-1);
+      [x, y] = loc === "harvard" ? [-1860, -1570] : [2255, -4595];
+      turn = -28;
+      tilt = 49;
+      k = Math.min(width / 2100, height / 1350);
+      render();
+      return;
+    }
     let i = P.findIndex((r) => r[16] === loc);
     select(i, -1, true);
     if (["area", "building", "boundary", "overlay", "other"].includes(kind))

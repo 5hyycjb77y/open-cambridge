@@ -99,3 +99,18 @@ export function compare(data, start = "08:00", minutes = 60, options = {}) {
     delta: bundle(modified.map((x, j) => difference(x, rows[j]))),
   };
 }
+
+// Use disjoint modes. The raw motor total already includes buses.
+// See walk/COUNTS.md for the source stops and the two occupancy proxies.
+export function peopleRows(base, scenario) {
+  const busOccupants = (Number(base.start.slice(0, 2)) < 12 ? 11 : 15) + 1;
+  return [
+    ["Cars & trucks", "#43677d", t => t.motor - t.buses, 1],
+    ["Buses", "#874f61", t => t.buses, busOccupants],
+    ["Bikes", "#176e7b", t => t.bikes, 1],
+    ["Pedestrians", "#be7145", t => t.peds, 1],
+  ].map(([name, color, count, occupancy]) => {
+    const whatIf = Math.round(count(scenario.totals));
+    return { name, color, counted: count(base.totals), whatIf, people: whatIf * occupancy };
+  });
+}

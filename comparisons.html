@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#f6f3eb">
   <meta name="referrer" content="no-referrer">
   <title>Cambridge, 110 years apart · Open Cambridge</title>
-  <meta name="description" content="Slide from a 1916 atlas to a modern aerial view, catch an outdated roof model, then walk down Berkshire Street after rain.">
+  <meta name="description" content="Compare old maps and recent aerial photographs of Cambridge.">
   <meta property="og:title" content="Cambridge, 110 years apart · Open Cambridge">
   <meta property="og:image" content="https://burhanazeem.github.io/open-cambridge/walk/layers-rain.jpg">
-  <meta property="og:image:alt" content="An illustrated evening on Berkshire Street in Cambridge, Massachusetts.">
+  <meta property="og:image:alt" content="An evening in Cambridge.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="journey/style.css">
@@ -18,30 +18,25 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html"><b>Open Cambridge</b></a>
-    <a href="baseline.html">2026 map &amp; lots →</a>
+    <a class="brand" href="index.html"><img width="44" height="44" src="home/block.svg" alt="">Open Cambridge</a>
+    <a href="https://github.com/burhanazeem/open-cambridge/blob/main/BASELINE.md" target="_blank" rel="noopener">Dates &amp; sources ↗</a>
   </header>
   <main>
     <section id="intro">
       <img id="cover" src="walk/layers-rain.jpg" alt="" fetchpriority="high">
       <div>
-        <div class="eye">Massachusetts &nbsp; · &nbsp; 1916 — 2026</div>
         <h1 tabindex="-1">Cambridge,<br><em>110 years apart.</em></h1>
-        <p>Trace the old streets across a modern aerial view. Then follow one lot from a line on a map to a walk in the rain.</p>
         <div id="choices">
           <a class="solid" id="begin" href="#kendall">Start in Kendall Square &nbsp; →</a>
-          <a href="#evening">Skip to street level</a>
         </div>
-        <noscript>Enable JavaScript to compare layers or <a href="walk.html?light=rain#F_766939_2960510">open the walk</a>.</noscript>
+        <noscript>Enable JavaScript to compare maps.</noscript>
       </div>
-      <small>Berkshire Street &nbsp; / &nbsp; Illustrated view</small>
     </section>
     <section id="story" hidden>
       <nav aria-label="Chapters"></nav>
       <div id="chapter">
         <article>
           <div class="title">
-            <div class="eye" id="kicker"></div>
             <h2 tabindex="-1" id="heading"></h2>
           </div>
           <p id="body"></p>
@@ -49,11 +44,10 @@
             <a class="solid" id="action" target="_blank" rel="noopener"></a>
             <a id="extra" target="_blank" rel="noopener"></a>
           </div>
-          <aside class="note">
-            <p id="note"></p>
+          <details class="note"><summary>Sources</summary>
             <a id="source" target="_blank" rel="noopener"></a>
             <a id="second" target="_blank" rel="noopener"></a>
-          </aside>
+          </details>
         </article>
         <figure>
           <div id="stage" class="picture">
@@ -68,15 +62,7 @@
           <figcaption aria-live="polite" id="caption"></figcaption>
         </figure>
       </div>
-      <div class="bar">
-        <button id="back">← Back</button>
-        <button class="solid" id="next"></button>
-      </div>
     </section>
   </main>
-  <footer>
-    <span>Independent map · December 2026 &nbsp; / &nbsp; Each layer has its own date.</span>
-    <a href="https://github.com/burhanazeem/open-cambridge/blob/main/BASELINE.md" target="_blank" rel="noopener">Sources &amp; dates ↗</a>
-  </footer>
 </body>
 </html>

@@ -17,26 +17,12 @@
     <div id="labels" hidden></div>
     <header>
       <a id="home" class="panel" href="../" aria-label="Back to Open Cambridge">
-        <svg viewBox="0 0 40 44" width="29" aria-hidden="true">
-          <path fill="#0f5352" d="M1 12 18 3v17L1 29zM1 31l17-9 17 9-17 10z" />
-          <path fill="#df6c39" d="M20 3l17 9v17l-17-9z" /></svg
-        ><span>Open Cambridge</span>
+        <img src="../home/block.svg" alt="" width="30" height="30"><span>Open Cambridge</span>
       </a>
       <nav id="places" class="panel" aria-label="Choose campus">
         <a href="?site=harvard" id="harvard">Harvard Yard</a><a href="?site=mit" id="mit">MIT Stata</a>
       </nav>
       <div id="tools" class="panel">
-        <button
-          id="share"
-          title="Copy link to this camera position"
-          aria-label="Copy link to this camera position"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M9 15l6-6M13 6l2-2a4.3 4.3 0 0 1 6 6l-4 4a4.3 4.3 0 0 1-6 0M11 18l-2 2a4.3 4.3 0 0 1-6-6l4-4a4.3 4.3 0 0 1 6 0"
-            /></svg
-          ><span>Share</span>
-        </button>
         <button id="about" aria-label="Sources and controls" title="Sources and controls">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
@@ -88,11 +74,6 @@
       <form method="dialog"><button aria-label="Close" title="Close">×</button></form>
       <h2 id="heading"></h2>
       <div id="evidence"></div>
-      <h3>Explore in 3D</h3>
-      <p>
-        Drag to orbit. Scroll or pinch to zoom. Pan with a right drag or two fingers. Use the arrow keys to
-        orbit, + and − to zoom, R to reset or H to hide the controls. Share copies your camera position.
-      </p>
       <p>
         City walk opens the same footprint in the citywide viewer. Choose Geometry there to see the dated
         municipal model.
@@ -108,6 +89,6 @@
     <div id="cover">
       <div><strong id="loading">Loading campus…</strong><a href="../">Open Cambridge</a></div>
     </div>
-    <script src="campus.js?v=81e45a52131b" defer></script>
+    <script src="campus.js?v=a0b4892f5fea" defer></script>
   </body>
 </html>

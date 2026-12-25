@@ -466,7 +466,7 @@
         h1 {
           font-size: 23px;
         }
-        .brand svg {
+        .brand img {
           height: 27px;
           width: 25px;
         }
@@ -506,8 +506,7 @@
         h2 {
           font-size: 22px;
         }
-        #title,
-        #instructions {
+        #title {
           display: none;
         }
         #tools {
@@ -587,15 +586,24 @@
           order: 3;
         }
       }
-    </style>
+    @font-face{font-family:Instrument;src:url(home/fonts/InstrumentSans-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Instrument;src:url(home/fonts/InstrumentSansCaption-SemiBold.ttf);font-weight:600 900;font-display:swap}
+@font-face{font-family:Barlow;src:url(home/fonts/BarlowCondensed-SemiBold.ttf);font-weight:600;font-display:swap}
+:root{--ink:#263752;--cream:#fcf4e5;--teal:#176e7b;--mint:#b4d3c8;--sun:#f6d691;--line:#26375238}
+body{background:#fcf4e5;color:#263752;font-family:Instrument,Arial,sans-serif}
+h1,h2,.value,#totals strong,header>a:first-child{font-family:Barlow,Arial,sans-serif;font-weight:600;letter-spacing:-.015em}
+header>a:first-child{display:flex;align-items:center;gap:8px;font-size:26px}
+button,input,select,textarea,.caps,.kicker{font-family:Instrument,Arial,sans-serif}
+.kicker,.caps,.caps.tag,a{color:#176e7b}
+.kicker,.caps{font-size:12px;text-transform:none;letter-spacing:.02em}
+button.primary,#job{background:#176e7b;color:white}
+dialog{background:#fcf4e5}
+</style>
   </head>
   <body>
     <header>
       <a class="brand" href="./"
-        ><svg width="31" height="35" viewBox="0 0 40 44">
-          <path fill="#0f5352" d="M1 12 18 3v17L1 29zM1 31l17-9 17 9-17 10z" />
-          <path fill="#df6c39" d="M20 3l17 9v17l-17-9z" />
-        </svg>
+        ><img width="37" height="37" src="home/block.svg" alt="">
         <h1>Open Cambridge</h1></a
       >
       <div id="searchBox">
@@ -617,7 +625,6 @@
       <aside id="side">
         <section id="intro">
           <div id="title">
-            <div class="kicker">Geographic baseline</div>
             <h2>Cambridge in 2026</h2>
           </div>
           <div id="tools">
@@ -645,9 +652,6 @@
               <option value="custom" disabled>Custom view</option>
             </select>
           </div>
-          <p id="instructions">
-            Choose a place, then click a lot to see its records. Drag to pan and scroll to zoom.
-          </p>
         </section>
         <section id="layers">
           <label><input type="checkbox" id="lots" checked />FY2027 parcels</label>
@@ -697,7 +701,7 @@
         </section>
         <section id="panel">
           <div class="line">
-            <div class="kicker" id="sub">City inventory</div>
+            <div class="kicker" id="sub">Citywide totals</div>
             <button id="clear" style="padding: 2px 7px" aria-label="Clear selection" hidden>×</button>
           </div>
           <div id="parcel">12,920 parcel polygons</div>
@@ -746,13 +750,12 @@
       </div>
     </main>
     <dialog id="about">
-      <div class="kicker">Independent map · December 23, 2026</div>
       <h2>What each date means</h2>
       <p>
         The right side uses the City of Cambridge’s
         <a href="https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer"
           >Cambridge 2026 map service</a
-        >. The service names the year. We could not verify a precise flight date. Turning off imagery
+        >. Turning off imagery
         shows the project’s vector map.
       </p>
       <p>
@@ -763,24 +766,16 @@
         >
         comes from the Harvard Map Collection via Cambridge GIS. Later years are
         <a href="https://gisserver.cambridgema.gov/arcgis/rest/services/Images">city image layers</a>.
-        Old maps can be misaligned. A drawn curb, empty street or parked car cannot establish parking
-        regulations or typical use.
+        Old maps can be misaligned.
       </p>
       <p>
-        The right side alone shows the modern parcel boundaries, revised September 29, 2026. The
-        footprint layer was revised October 28, 2026. These revision dates do not establish when each
-        feature was surveyed. Click a building to check the imagery date of its linked 3D model. The
-        model can be older than the building shown here.
-      </p>
-      <p>
-        Imagery loads directly from Cambridge GIS for the visible map extent. Search happens on this
-        device.
+        Imagery loads directly from Cambridge GIS for the visible map extent.
         <a href="https://github.com/burhanazeem/open-cambridge/blob/main/BASELINE.md"
           >Review layer dates and limits ↗</a
         >
       </p>
       <form method="dialog"><button class="primary">Close</button></form>
     </dialog>
-    <script src="viewer/baseline.js?v=20261224w" defer></script>
+    <script src="viewer/baseline.js?v=20261225a" defer></script>
   </body>
 </html>

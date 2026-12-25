@@ -444,7 +444,7 @@ function evidenceCard(b) {
   };
   if (index < 0) {
     item("p", b ? "This footprint has no individual note yet." :
-      "Select a marker to inspect the source. Each record covers part of a building’s history or appearance.");
+      "Each marker links to a building record.");
   } else {
     const profile = assessments.get(b), event = siteEvents.get(b), obs = observations.get(b);
     item("h3", event?.address || profile?.address || obs?.name);
@@ -685,9 +685,6 @@ function show() {
     "City of Cambridge GIS" +
     (compare && $("year").value === "1916" ? " · Bromley / Harvard Map Collection" : "") +
     (compare ? " · Modern lots on right" : " · FY2027 parcels");
-  $("instructions").textContent = compare
-    ? "Slide the divider. Select a modern parcel on the right. Historic map alignment is approximate."
-    : "Click a lot for records. Drag to pan and scroll to zoom. At city scale, zoom in to see boundaries.";
   $("right").innerHTML = $("air").checked
     ? "<strong>2026</strong> City imagery"
     : "<strong>2026</strong> Vector map";

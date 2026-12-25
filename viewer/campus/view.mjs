@@ -311,7 +311,7 @@ async function start() {
         : "MIT · Building 32";
     $("hint").textContent = dark
       ? "MIT map, 2023 · Depth illustrated"
-      : "Drag to orbit · Scroll or pinch to zoom";
+      : "";
     document.title = $("title").textContent + " · Open Cambridge";
     for (const button of $("views").children)
       button.setAttribute("aria-pressed", String(button.dataset.name === view));
@@ -347,16 +347,6 @@ async function start() {
     section.setGhost(+$("opacity").value);
     history.replaceState(null, "", url());
     invalidate();
-  };
-  $("share").onclick = async () => {
-    const link = url(true);
-    history.replaceState(null, "", link);
-    try {
-      await navigator.clipboard.writeText(link.href);
-      notice("View link copied");
-    } catch {
-      notice("Copy this view from the address bar");
-    }
   };
   controls.addEventListener("change", () => {
     const floor = tunnel() ? -3.45 : 1.1;
