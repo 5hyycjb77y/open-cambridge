@@ -1,6 +1,6 @@
 # Open Cambridge
 
-A film by Burhan Azeem, Cambridge Vice Mayor. This 84-second website edition uses the V18 narration and English captions. The film is separate from the software’s MIT license. Personal footage and third-party marks are excluded from that license.
+A film by Burhan Azeem, Cambridge Vice Mayor. This 84-second website edition includes the full V18 mix with narration, music and English captions. The film is separate from the software’s MIT license. Personal footage and third-party marks are excluded from that license.
 
 ## Credits
 
