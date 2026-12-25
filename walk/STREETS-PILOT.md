@@ -37,9 +37,9 @@ With multiple sliders active, the calculation first scales all motor demand, inc
 
 **Buses are already included in motor vehicles.** The approach table omits two afternoon U-turns that the totals include. Bike counts include crosswalk cycling. Pedestrian counts record crossings, so one person can contribute twice. The report gives no passenger counts. The one-for-one switch is a scenario assumption.
 
-## Try a parklet
+## Try outdoor dining
 
-[See the parklet](https://burhanazeem.github.io/open-cambridge/streets.html#park=1&view=aerial) on Hampshire west of Prospect. The switch replaces two illustrated parked cars with a roughly 39-by-7-foot deck, benches and planters. **Restore curb parking** reverses it. The toggle changes the drawing alone. It leaves the movement counts and lane paths unchanged.
+[See the outdoor dining idea](https://burhanazeem.github.io/open-cambridge/streets.html#park=1&view=aerial) on Hampshire west of Prospect. The switch replaces two illustrated parked cars with a roughly 39-by-7-foot deck with three café tables, six chairs, two parasols and planters. **Restore curb parking** reverses it. The toggle changes the drawing alone. It leaves the movement counts and lane paths unchanged.
 
 The sketch does not establish the parking supply or site feasibility. A field review would need to check loading and parking rules, accessible access across the bike lane, sight lines, drainage, utilities and clearances.
 

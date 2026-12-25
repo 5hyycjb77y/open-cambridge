@@ -156,12 +156,19 @@ function placeParklet() {
   const [px, py] = atH(start, -10.2);
   g.position.set(px, 0, -py);
   g.rotation.y = Math.atan2(-0.739, 0.674);
-  const make = (s, t, z, w, h, d, c) => {
-    const m = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshLambertMaterial({ color: c }));
-    m.castShadow = m.receiveShadow = true;
-    m.position.set(s, z, -t);
-    g.add(m);
-  };
+  // Group the deck and café furniture by shape to keep draw calls low on phones.
+  const boxes = [], rounds = [];
+  const make = (...part) => boxes.push(part);
+  const round = (s, t, z, diameter, h, color) => rounds.push([s, t, z, diameter, h, diameter, color]);
+  function batch(geometry, parts) {
+    const mesh = new T.InstancedMesh(geometry, new T.MeshLambertMaterial(), parts.length);
+    parts.forEach(([s, t, z, w, h, d, color], i) => {
+      mesh.setMatrixAt(i, new T.Matrix4().makeScale(w, h, d).setPosition(s, z, -t));
+      mesh.setColorAt(i, new T.Color(color));
+    });
+    mesh.castShadow = mesh.receiveShadow = true;
+    g.add(mesh);
+  }
   make(0, 0, 0.31, 39, 0.52, 6.8, 0x72594c);
   for (let i = -19; i <= 19; i++) make(i, 0, 0.59, 0.97, 0.09, 6.6, 0xc59d72);
   for (let i = -18; i <= 18; i += 3) make(i, 3, 1.96, 0.16, 2.9, 0.17, 0x233934);
@@ -183,13 +190,44 @@ function placeParklet() {
       g.add(leaf);
     }
   }
+  // A pair of chairs faces each café table. Leave the middle table open to the sky.
+  const frame = 0x21454a, teal = 0x137676, cream = 0xffefc9;
   for (const pos of [-11, 0, 11]) {
-    for (let i = -1; i <= 1; i++) {
-      make(pos, 1.2 + 0.47 * i, 2.18, 6.15, 0.19, 0.425, 0xa36c47);
-      make(pos, 2, 2.7 + i * 0.38, 6.15, 0.32, 0.17, 0xab6f4b);
+    round(pos, 0, 0.72, 1.52, 0.17, frame);
+    round(pos, 0, 1.92, 0.2, 2.28, frame);
+    round(pos, 0, 3.1, 2.85, 0.16, 0xab673e);
+    round(pos, 0, 3.2, 2.76, 0.05, cream);
+    for (const side of [-1, 1]) {
+      const seat = pos + side * 2.18;
+      make(seat, 0, 2.14, 1.42, 0.15, 1.56, teal);
+      for (const t of [-0.65, 0.65]) {
+        make(seat - side * 0.59, t, 1.37, 0.1, 1.48, 0.1, frame);
+        make(seat + side * 0.61, t, 2.01, 0.1, 2.76, 0.1, frame);
+      }
+      for (const z of [2.88, 3.29]) make(seat + side * 0.61, 0, z, 0.14, 0.31, 1.56, teal);
+      round(pos + side * 0.87, 0, 3.26, 0.75, 0.07, 0xffffff);
     }
-    for (let t of [-2, 2]) make(pos + t, 1.2, 1.45, 0.19, 1.58, 1.5, 0x324744);
+    if (!pos) {
+      round(pos, 0, 3.47, 0.46, 0.5, 0xb75230);
+      round(pos, 0, 3.82, 0.63, 0.33, 0x597e3f);
+      continue;
+    }
+    round(pos, 0, 6.18, 0.14, 6.0, frame);
+    // Each open cone has one triangle per panel, with the hem inside the deck edge.
+    const canopy = new T.ConeGeometry(2.92, 1.38, 12, 1, true).toNonIndexed();
+    const colors = [];
+    for (let panel = 0; panel < 12; panel++) {
+      const tint = new T.Color(panel % 2 ? cream : 0xdd5534);
+      for (let i = 0; i < 3; i++) colors.push(tint.r, tint.g, tint.b);
+    }
+    canopy.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+    const shade = new T.Mesh(canopy, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
+    shade.position.set(pos, 8.34, 0);
+    shade.castShadow = shade.receiveShadow = true;
+    g.add(shade);
   }
+  batch(new T.BoxGeometry(), boxes);
+  batch(new T.CylinderGeometry(0.5, 0.5, 1, 20), rounds);
   city.add(g);
   g.visible = false;
   return g;
@@ -199,7 +237,7 @@ function setParking(value, move = true) {
   lot.visible = !value;
   proposal.visible = value;
   $("park").setAttribute("aria-pressed", value);
-  $("park").textContent = value ? "Restore curb parking" : "Try a curbside parklet";
+  $("park").textContent = value ? "Restore curb parking" : "Try outdoor dining";
   if (move) {
     focus = -191;
     mode = "aerial";
