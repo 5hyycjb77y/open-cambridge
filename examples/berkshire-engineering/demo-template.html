@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Civic / Engineering Exchange</title>
+<style>
+:root{color-scheme:dark;--bg:#0c171b;--card:#15262a;--ink:#f4f5e9;--secondary:#b4c8c4;--edge:#364c4b;--accent:#7fe1c0;--red:#ff9c77;--yellow:#f7d886}*{box-sizing:border-box}body{font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:22px;max-width:1440px;margin:auto}header{border-bottom:1px solid var(--edge);padding:8px 0 22px;margin-bottom:20px}h1{font:clamp(30px,6vw,52px)/1.08 Georgia,serif;letter-spacing:-1px;margin:12px 0}h2{font:25px Georgia,serif;margin:5px 0}small,.muted{color:var(--secondary)}.eyebrow{font:12px monospace;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.card{border:1px solid var(--edge);border-radius:14px;background:var(--card);padding:18px;min-width:0}.summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.badge{background:#263e3b;border:1px solid #4c655f;color:var(--accent);border-radius:20px;padding:5px 11px;font-size:12px;font-weight:700}.warning{border-color:#a27449;color:var(--yellow);background:#3b3326}.danger{border-color:#aa5c46;color:var(--red);background:#422b23}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}button{background:#213735;border:1px solid #55716d;color:var(--ink);padding:10px 13px;border-radius:8px;font:inherit;cursor:pointer}button:hover,button:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}button[aria-pressed=true]{background:#34574d;border-color:#7fe1c0;color:#e2fff1}.plan{width:100%;height:auto;aspect-ratio:1.2;background:#101d20;border-radius:10px;border:1px solid var(--edge)}svg .lot{fill:none;stroke:#526461;stroke-width:.5}svg .building{fill:#415c56;stroke:#9bbab0;stroke-width:.45;fill-rule:evenodd}svg .unknown{fill:#3e3930;stroke:#d3ac70;stroke-dasharray:1 1}svg .hit{fill:#a85030;stroke:#ffc2a4;stroke-width:1.1}svg .route{stroke:#c0fcf0;stroke-width:1.2;stroke-dasharray:2 1;fill:none}svg .envelope{fill:#7fe1c03b;stroke:#7fe1c0;stroke-width:.7}svg .blocked{fill:#ff9c7733;stroke:#ff9c77;stroke-width:.8}.large{font:32px Georgia,serif;margin:10px 0 2px}.fact{border-top:1px solid var(--edge);padding:12px 0}.fact b{display:block;margin-bottom:4px}.row{display:flex;justify-content:space-between;gap:10px;align-items:start}.hash{font:11px monospace;overflow-wrap:anywhere;color:#a3c3b8;word-break:break-all}.foot{border-top:1px solid var(--edge);padding-top:16px;margin-top:18px}.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin:8px 0;color:var(--secondary)}.legend span::before{content:"■";color:#9bbab0;margin-right:5px}.legend .red::before{color:var(--red)}.legend .unknown::before{color:var(--yellow)}.legend .route::before{color:var(--accent)}.split{display:flex;gap:8px;flex-wrap:wrap}.split button{font-size:13px}a{color:var(--accent)}[hidden]{display:none!important}@media(max-width:800px){.grid{grid-template-columns:1fr}body{padding:12px}.card{padding:12px}.large{font-size:26px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+button:disabled{opacity:.5;cursor:not-allowed;background:#182328;border-color:#4a5153;color:#abb3b4}button:disabled:hover{outline:none}svg .cell{fill:none;stroke:#f3d58a;stroke-width:.8;stroke-dasharray:5 2;pointer-events:none}svg .building{cursor:pointer}svg .selected-row{stroke:#fff1a7;stroke-width:1.6;paint-order:stroke fill;filter:drop-shadow(0 0 1px #000)}.legend .parcel::before{color:#526461}.legend .cell-key::before{color:#f3d58a}.row-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.row-tools input{min-width:100px;flex:1;padding:10px;border:1px solid #55716d;background:#101d20;color:var(--ink);border-radius:6px;font:inherit}.record-list{max-height:240px;overflow:auto;display:grid;gap:5px;padding:4px;margin:8px 0}.record-list button{text-align:left;min-height:44px;display:flex;justify-content:space-between;gap:8px}.record-list button[aria-current=true]{outline:2px solid #f3d58a;border-color:#f3d58a}.row-detail{min-height:65px;padding:10px;background:#101d20;border-radius:8px;border:1px solid var(--edge);overflow-wrap:anywhere}.record-list .detail-muted{color:var(--secondary);font-size:13px}.map-actions{display:flex;gap:8px;margin:8px 0}.map-actions button{font-size:13px}.map-actions button:disabled{opacity:.5}.hint{font-size:13px;color:var(--secondary)}
+</style></head><body><header><div class="eyebrow">Open civic context · external engineering evidence</div><h1>One place. Two kinds of evidence.</h1><p>Cambridge supplies dated public mapping. Mutiny supplies a scoped external calculation. Neither turns an illustrative model into a survey or an engineering approval.</p><div class="summary"><span class="badge">Public Berkshire tile 7/3</span><span class="badge" id="map-count">Checking footprint source</span><span class="badge warning">Synthetic route · no field approval</span></div></header>
+<main class="grid"><section class="card"><div class="eyebrow">01 / Cambridge context</div><h2>Mapped plan</h2><div class="tabs" id="scenarios" role="group" aria-label="Select a replay scenario"></div>
+<div class="map-actions"><button id="whole-map" type="button">Whole sample tile</button><button id="route-map" type="button">Show receipt area</button></div>
+<svg id="plan" class="plan" viewBox="-165 -165 330 330" role="img" aria-labelledby="map-label map-desc"><title id="map-label">Berkshire sample tile</title><desc id="map-desc">Use the footprint buttons below for keyboard or touch selection. The dashed gold line is the nominal tile boundary.</desc><g id="plan-drawing"></g></svg>
+<div class="legend"><span>Mapped footprint</span><span class="red">Reported obstacle</span><span class="unknown">No mapped height</span><span class="route">Route envelope</span><span class="parcel">Assessing parcel fragments (not legal boundaries)</span><span class="cell-key">Nominal 256 m tile boundary</span></div>
+<p id="map-status" class="muted" role="status">Checking exact pinned source bytes before displaying map geometry.</p><p class="muted">The sample includes overhangs. When verified, all 128 centroid-owned footprint records are available in the list; the map may show a zoomed subset. Neighboring tiles are not included; absence of an overlap does not establish full coverage. The synthetic cart uses east/north millimetres; the map uses east/south metres.</p>
+<div class="fact"><b>Inspect public footprint records</b><div class="row-tools"><label for="row-search" class="hint">Find row or building ID</label><input id="row-search" type="search" placeholder="e.g. 617" autocomplete="off" aria-controls="footprints"></div><div id="row-detail" class="row-detail" aria-live="polite">Select a mapped footprint to inspect its source row, mapped peak and flags.</div><div id="footprints" class="record-list" aria-label="Public mapped footprint records"></div><p class="hint" id="row-count" role="status"></p></div>
+<div class="fact"><b>Context packet</b><small>EPSG:2249 · US survey feet, explicit conversion · 256 m cell · all footprint rows pinned · no surveyed ground.</small><div class="split" style="margin-top:10px"><button id="request">Download context request</button><button id="result">Download engineering receipt</button><button id="evidence">Download evidence</button><button id="stale">Simulate new source revision</button></div></div></section>
+<section class="card"><div class="eyebrow">02 / Mutiny engineering receipt</div><h2>Result, not a new civic observation</h2><div id="binding" class="badge">Awaiting receipt status</div><div id="main-result" class="large" aria-live="polite"></div><div id="why" class="muted"></div>
+<div class="fact"><div class="row"><b>Plan screen</b><span id="plan-result"></span></div><small id="plan-facts"></small></div>
+<div class="fact"><div class="row"><b>Terrain / grade</b><span class="badge warning">NOT EVALUATED</span></div><small>No registered ground surface. The sample does not include neighboring-tile or all surface obstructions. No conflict among loaded footprints is not a certified clear route.</small></div>
+<div class="fact"><b>Issuer and authority</b><small>External report · software revision <span id="commit"></span>. Synthetic external example, not a saved project's authenticated engineering decision. Binding is the generator's recorded verification, never issuer authentication.</small></div>
+<div class="fact"><b>Exact return bytes</b><div id="sha" class="hash"></div></div>
+<div class="fact"><b>Publication boundary</b><small>Local receipt only. Accepting it does not edit the Cambridge map, create a permit, certify a site, or publish private project geometry. A new source or model revision requires a fresh reviewed result.</small></div></section></main>
+<footer class="foot"><small>Public GIS source: City of Cambridge, <a href="https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_buildings" target="_blank" rel="noopener noreferrer">buildings metadata</a> (PDDL 1.0); <a href="https://github.com/burhanazeem/open-cambridge/tree/7ff3d5c29a4c5c631052b34a9d89adfedd5b3f28" target="_blank" rel="noopener noreferrer">pinned Open Cambridge source</a> (MIT code). Independent demo only. The revision toggle is illustrative; actual byte and scope verification is in the portable CLI. No data sent automatically.</small></footer>
+<script id="payload" type="application/json">__DATA__</script><script>
+"use strict";
+const D=JSON.parse(document.getElementById("payload").textContent), $=id=>document.getElementById(id), svg=$("plan"), ns=svg.namespaceURI;
+// This is an offline viewer of generator-recorded checks, not an authentication UI.
+// No live verification or network request is implied by a rendered badge.
+let selected=null, stale=false, activeRow=null, mapMode='receipt';
+const verifiedBytes=new Map();
+let verifiedSource=null;
+const hex=bytes=>[...new Uint8Array(bytes)].map(v=>v.toString(16).padStart(2,'0')).join('');
+async function checkBytes(key){
+ try{
+  const r=D.results?.[key],text=D.result_texts?.[key], evidence=D.evidence_texts?.[key]??D.evidence_text;
+  const sum=async x=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)));
+  const valid=typeof text==='string'&&typeof evidence==='string'&&typeof D.request_text==='string'&&await sum(text)===D.receipt_hashes?.[key]&&await sum(evidence)===r?.artifact?.sha256&&await sum(D.request_text)===r?.request_sha256;
+  verifiedBytes.set(key,valid);
+ }catch{verifiedBytes.set(key,false)}
+}
+const drawing=$("plan-drawing"), records=new Map();
+const labels={blocked:"A · Obstruction",clear:"B · Shift route",unknownHeight:"C · Missing height"};
+const areaText=v=>v<0.001?(v*1e6).toPrecision(3)+" mm²":v.toPrecision(4)+" m²";
+const add=(tag,attrs)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);drawing.append(el);return el};
+const path=parts=>parts.flatMap(p=>p.map(r=>"M"+r.map(([x,z])=>x+","+z).join("L")+"Z")).join(" ");
+function stable(x){return x===null||typeof x!=="object"?JSON.stringify(x):Array.isArray(x)?'['+x.map(stable).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}'}
+// This example is pegged to the documented Berkshire release. The known pin
+// is not derived from any untrusted embedded structure.
+const SOURCE_PIN={revision:"7ff3d5c29a4c5c631052b34a9d89adfedd5b3f28",index:"3a2d7903c3d1d3d9c0a55bb41f0553544f93eaf5ccdf1b9bd65cd9e2cce0fd1b",tile:"630d77842d9e75dca25c65fe2d1e9f880e762d90eff224508e8d2fdb6f8b7540"};
+async function checkSource(){
+  try{
+    const req=JSON.parse(D.request_text),t=JSON.parse(D.tile_text),i=JSON.parse(D.index_text);
+    const sum=async x=>hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(x)));
+    const equal=(a,b)=>stable(a)===stable(b);
+    if(!equal(req,D.request)||!equal(t,D.tile)||req.source.revision!==SOURCE_PIN.revision||
+      req.source.tile_sha256!==SOURCE_PIN.tile||req.source.index_sha256!==SOURCE_PIN.index||
+      await sum(D.tile_text)!==SOURCE_PIN.tile||await sum(D.index_text)!==SOURCE_PIN.index)throw Error("Source bytes or parsed structures differ");
+    const rowIds=t.buildings.map(b=>b.source_row).sort((a,b)=>a-b);
+    const missing=t.buildings.filter(b=>b.height_m===null).map(b=>b.source_row).sort((a,b)=>a-b);
+    const item=i.tiles.filter(x=>equal(x.tile,t.tile));
+    const layer=i.sources.filter(x=>x.layer===req.source.source_layer);
+    if(item.length!==1||layer.length!==1||!equal(req.source.tile,t.tile)||
+      item[0].json.sha256!==SOURCE_PIN.tile||!equal(item[0].offset_m,t.offset_m)||
+      item[0].footprints!==rowIds.length||new Set(rowIds).size!==rowIds.length||
+      !equal(req.scope.footprint_rows,rowIds)||!equal(req.scope.unknown_height_rows,missing)||
+      i.schema_version!==1||i.cell_size_m!==256||i.crs!==t.crs||req.frame.crs!==t.crs||
+      !equal(i.axes,t.axes)||!equal(t.axes,["east","up","south"])||
+      !equal(req.frame.tile_offset_m,t.offset_m)||!equal(req.frame.tile_origin_ft,t.origin_ft)||
+      !equal(req.frame.atlas_origin_ft,i.origin_ft)||req.frame.vertical_datum!==null||
+      req.frame.display_ground_only!==true||req.frame.metres_per_foot!=="1200/3937"||
+      req.source.layer_revision!==layer[0].date||req.source.source_members_sha256!==layer[0].selected_members_sha256||
+      req.source.source_url!==layer[0].source||req.source.checked!==layer[0].checked)throw Error("Source/request frame or scope differs");
+    // Keep rendering from the verified original bytes rather than trusting an
+    // unverified object that happens to carry the same row label.
+    for(const b of t.buildings)records.set(b.source_row,b);
+    verifiedSource=t;
+  }catch{verifiedSource=false;records.clear()}
+}
+function receipt(){
+  if(verifiedSource===null)return {reason:"CHECKING · pinned map source bytes"};
+  if(!verifiedSource)return {reason:"UNVERIFIED · pinned map source bytes or geometry differ"};
+  if(stale)return {reason:"STALE · simulated source revision differs"};
+  const r=D.results?.[selected], c=D.checks?.[selected], p=r?.checks?.plan;
+  // Neutral contract: explicit display permission AND verified projection AND
+  // same reported status. All other states are unverified, even a known digest.
+  if(c?.display_results!==true||c?.projection_verified!==true||c?.receipt_pin_matched!==true||c?.evidence_pin_matched!==true||c?.issuer_authentication!=='not_established'||
+     c?.binding!=="current_source_and_projected_evidence_bytes"||
+     c?.overall!==r?.overall||!["blocked_in_mapped_plan","not_proven"].includes(r?.overall))
+     return {reason:c?.display_results===false&&D.withheld_reasons?.[selected]?"WITHHELD · "+String(D.withheld_reasons[selected]).slice(0,140):"UNVERIFIED · receipt withheld"};
+  if(verifiedBytes.get(selected)!==true)return {reason:verifiedBytes.has(selected)?"UNVERIFIED · embedded byte digest mismatch":"CHECKING · embedded byte digests"};
+  const text=D.result_texts?.[selected], evidence=D.evidence_texts?.[selected]??D.evidence_text;
+  try{
+    if(typeof text!=="string"||stable(JSON.parse(text))!==stable(r)||typeof evidence!=="string"||
+       typeof D.request_text!=="string"||!/^([0-9a-f]{64})$/.test(D.receipt_hashes?.[selected]??""))
+      return {reason:"UNVERIFIED · receipt payload differs"};
+  }catch{return {reason:"UNVERIFIED · receipt payload invalid"}}
+  if(!p||!Array.isArray(p.obstacle_rows)||!p.obstacle_rows.every(row=>records.has(row))||
+     new Set(p.obstacle_rows).size!==p.obstacle_rows.length||
+     !Array.isArray(p.intersection_m2)||p.intersection_m2.length!==p.obstacle_rows.length||
+     !p.intersection_m2.every((pair,i)=>Array.isArray(pair)&&pair[0]===p.obstacle_rows[i]&&Number.isFinite(pair[1])&&pair[1]>0)||
+     !Array.isArray(p.swept_rectangle_mm)||p.swept_rectangle_mm.length!==4||!p.swept_rectangle_mm.every(Number.isFinite)||
+     !Array.isArray(p.line_mm)||p.line_mm.length!==2||!p.line_mm.every(q=>Array.isArray(q)&&q.length===2&&q.every(Number.isFinite))||
+     !Number.isInteger(p.station_count)||p.station_count<1||
+     (p.obstacle_rows.length>0)!==(r.overall==="blocked_in_mapped_plan"))
+    return {reason:"UNVERIFIED · inconsistent receipt fields"};
+  return {r,p,text,evidence,ok:true};
+}
+function detail(){
+  const b=records.get(activeRow);
+  if(!verifiedSource){$("row-detail").textContent=verifiedSource===null?"Checking public source bytes…":"Map source unverified; footprint inspection withheld.";return;}
+  $("row-detail").textContent=b?
+    "Source row "+b.source_row+" · "+b.building_id+" · "+b.kind+" · "+(b.height_m===null?"mapped height unavailable":b.height_m.toFixed(3)+" m mapped peak above level display")+
+    " · layer revision "+b.layer_revision+" · flags "+(b.review_flags?.join(", ")||"none")+" · assessing overlaps "+(b.overlaps?.length??0)+" (not ownership).":
+    "Select a mapped footprint to inspect its source row, mapped peak and flags.";
+}
+function focusRow(row,fromMap=false){
+  if(!records.has(row))return;
+  activeRow=row;mapMode="row";detail();draw(receipt());syncRowButtons();
+  if(fromMap){
+    $("row-search").value="";listRows();
+    const button=$("footprints").querySelector('[data-row="'+row+'"]');
+    button?.focus();button?.scrollIntoView?.({block:"nearest"});
+  }
+}
+function rowView(b){
+  const v=b.parts.flat(2);const xs=v.map(p=>p[0]), zs=v.map(p=>p[1]);
+  const loX=Math.min(...xs),hiX=Math.max(...xs),loZ=Math.min(...zs),hiZ=Math.max(...zs);
+  const extent=Math.max(hiX-loX,hiZ-loZ,10)+12;
+  return [(loX+hiX-extent)/2,(loZ+hiZ-extent)/2,extent,extent].join(" ");
+}
+function draw(c){
+  const p=c.p,hit=new Set(c.ok?p.obstacle_rows:[]);
+  drawing.replaceChildren();
+  if(!verifiedSource){svg.setAttribute("viewBox","-165 -165 330 330");return}
+  if(mapMode==="row"&&records.has(activeRow))svg.setAttribute("viewBox",rowView(records.get(activeRow)));
+  else if(mapMode==="receipt"&&c.ok){
+    const [xmin,ymin,xmax,ymax]=p.swept_rectangle_mm,extent=selected==="unknownHeight"?104:88;
+    svg.setAttribute("viewBox",[(xmin+xmax)/2000-extent/2,-(ymin+ymax)/2000-extent*.4,extent,extent*.8].join(" "));
+  }else svg.setAttribute("viewBox","-165 -165 330 330");
+  for(const lot of Object.values(verifiedSource.lots))add("path",{d:path(lot.parts),class:"lot","aria-hidden":"true"});
+  for(const b of verifiedSource.buildings){
+    const elem=add("path",{d:path(b.parts),class:"building"+(b.height_m===null?" unknown":"")+
+      (hit.has(b.source_row)?" hit":"")+(activeRow===b.source_row?" selected-row":""),"data-row":String(b.source_row)});
+    elem.addEventListener("click",()=>focusRow(b.source_row,true));
+  }
+  add("rect",{x:-128,y:-128,width:256,height:256,class:"cell","aria-hidden":"true"});
+  if(c.ok){
+    const [xmin,ymin,xmax,ymax]=p.swept_rectangle_mm,xy=p.line_mm.map(([e,n])=>[e/1000,-n/1000]);
+    add("rect",{x:xmin/1000,y:-ymax/1000,width:(xmax-xmin)/1000,height:(ymax-ymin)/1000,class:"envelope"+(hit.size?" blocked":""),"pointer-events":"none"});
+    add("path",{d:"M"+xy.map(q=>q.join(",")).join("L"),class:"route","pointer-events":"none"});
+  }
+}
+function syncRowButtons(){
+ for(const b of $("footprints").querySelectorAll("button"))b.setAttribute("aria-current",String(Number(b.dataset.row)===activeRow));
+}
+function listRows(){
+ const q=$("row-search").value.trim().toLowerCase(),matches=[...records.values()].filter(b=>(b.source_row+" "+b.building_id).toLowerCase().includes(q));
+ $("footprints").replaceChildren();
+ for(const b of matches){
+   const button=document.createElement("button");button.type="button";button.dataset.row=String(b.source_row);
+   const label=document.createElement("span");label.textContent="Row "+b.source_row+" · "+b.building_id;button.append(label);
+   const meta=document.createElement("span");meta.className="detail-muted";meta.textContent=b.height_m===null?"No height":b.kind;button.append(meta);
+   button.onclick=()=>focusRow(b.source_row);$("footprints").append(button);
+ }
+ syncRowButtons();$("row-count").textContent=matches.length+" of "+records.size+" source records shown in list.";
+}
+function render(){
+ const c=receipt(),p=c.p,r=c.r,hit=new Set(c.ok?p.obstacle_rows:[]);
+ draw(c);detail();syncRowButtons();
+ for(const b of $("scenarios").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.case===selected));
+ const binding=$("binding");
+ binding.textContent=c.ok?"Recorded source/evidence projection matched at generation":c.reason;
+ binding.className="badge "+(c.ok?"warning":"danger");
+ $("main-result").textContent=!c.ok?"Receipt withheld":hit.size?"Blocked among loaded footprints":"Route not proven";
+ $("main-result").style.color=!c.ok||hit.size?"var(--red)":"var(--yellow)";
+ $("why").textContent=!c.ok?"No prior result labels unverified or changed context. Public footprint records remain available.":"Recorded match to a scoped external calculation. Cambridge does not run the solver or authenticate the issuer.";
+ $("plan-result").textContent=!c.ok?"WITHHELD":hit.size?"MAPPED CONFLICT":"NO CONFLICT AMONG LOADED FOOTPRINTS";
+ $("plan-facts").textContent=!c.ok?"Re-export context and obtain a newly verified receipt.":p.station_count+" sampled poses · "+(hit.size?p.intersection_m2.map(([row,v])=>"row "+row+": "+areaText(v)).join(" · "):"No overlap reported in this loaded sample; neighboring overhangs and other obstructions remain unassessed.");
+ $("commit").textContent=c.ok?r.producer.software_revision.slice(0,8):"withheld";
+ $("sha").textContent=c.ok?D.receipt_hashes[selected]:"Not displayed for an unverified receipt";
+ for(const id of ["result","request","evidence","route-map"])$(id).disabled=!c.ok;
+ $("whole-map").disabled=!verifiedSource;$("row-search").disabled=!verifiedSource;
+ $("map-count").textContent=verifiedSource?records.size+" footprint records in sample":"Map geometry withheld";
+ $("map-status").textContent=verifiedSource?(stale?"Original pinned tile remains historical context; simulated current source differs.":"Pinned public tile geometry and index bytes matched."):verifiedSource===null?"Checking exact pinned source bytes before displaying map geometry.":"Unverified source or map geometry mismatch; public map and row inspection withheld.";
+ $("stale").textContent=stale?"Restore original pinned context":"Simulate new source revision";
+}
+function download(name,body){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([body],{type:"application/json"}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),0);}
+const keys=Object.keys(D.results??{});
+for(const key of keys){
+ const b=document.createElement("button");b.type="button";b.dataset.case=key;b.textContent=labels[key]??D.scenario_labels?.[key]??key;
+ b.onclick=()=>{selected=key;mapMode="receipt";render()};$("scenarios").append(b);
+}
+selected=keys[0]??null;
+$("stale").onclick=()=>{stale=!stale;mapMode="receipt";render()};
+$("whole-map").onclick=()=>{mapMode="whole";draw(receipt())};
+$("route-map").onclick=()=>{if(receipt().ok){mapMode="receipt";draw(receipt())}};
+$("row-search").oninput=listRows;
+$("request").onclick=()=>{if(receipt().ok)download("civic-context-request.json",D.request_text)};
+$("result").onclick=()=>{const c=receipt();if(c.ok)download("engineering-"+selected+".json",c.text)};
+$("evidence").onclick=()=>{const c=receipt();if(c.ok)download("native-engineering-evidence.json",c.evidence)};
+listRows();render();
+Promise.all([checkSource(),...keys.map(checkBytes)]).then(()=>{listRows();render();document.documentElement.dataset.digestCheckComplete="true"});
+</script></body></html>
