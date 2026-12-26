@@ -80,7 +80,7 @@ export function treeIndex(points, data) {
   }
   return index;
 }
-export function treeCard(data, i) {
+export function treeCard(data, i, shape) {
   const [, , diameter, key, id, row] = data.records[i];
   const [group, name, latin] = data.names[key];
   const title = name || group || latin || "Species unrecorded";
@@ -90,7 +90,9 @@ export function treeCard(data, i) {
       latin === title ? null : latin,
       diameter > 0 ? "Trunk diameter · " + diameter + " in" : null,
       "Cambridge GIS · " + (id ? "Tree " + id : "Row " + row) + " · " + data.date,
-      "Illustrated shape and height",
+      !shape ? "Illustrated shape and height"
+        : shape.length < 17 ? "Height estimated · branches illustrated"
+        : `About ${shape[1]} ft tall · USGS lidar, spring 2021 · branches illustrated`,
     ].filter(Boolean),
   };
 }

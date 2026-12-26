@@ -1,0 +1,154 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { crowd, fillProfile, growTree, habitFor, habits, treeSize } from "./tree-growth.mjs";
+import { gunzipSync } from "node:zlib";
+import { Vector3 } from "three";
+import { generateTrees } from "./green.js";
+import { treeCard } from "./tree-records.mjs";
+import { shapeSize, treeBuffers, treeShapes } from "./tree-mesh.mjs";
+
+const pilot = JSON.parse(readFileSync(new URL("../tree-models/pilot.json", import.meta.url)));
+const oak = pilot.trees.find((t) => t.row === 1061);
+
+const packed = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name, import.meta.url))));
+
+test("species map to a known habit, with a fallback for blank names", () => {
+  assert.equal(habitFor("Ulmus americana"), "Ulmus");
+  assert.equal(habitFor("Quercus palustris"), "Quercus palustris");
+  assert.equal(habitFor("Quercus rubra"), "Quercus");
+  assert.equal(habitFor("Celtis occidentalis"), "spreading");
+  assert.equal(habitFor("Metasequoia glyptostroboides"), "Redwood");
+  assert.equal(habitFor(""), "rounded");
+  for (const t of pilot.trees) assert.ok(habits[habitFor(t.name[2])]);
+});
+
+test("a record always grows the same connected tree", () => {
+  const size = treeSize(oak, pilot.curves);
+  const a = growTree(size, "Quercus palustris", oak.row), b = growTree(size, "Quercus palustris", oak.row);
+  assert.deepEqual(a, b);
+  assert.notDeepEqual(a.x, growTree(size, "Quercus palustris", oak.row + 1).x);
+  for (let i = 1; i < a.x.length; i++) assert.ok(a.parent[i] >= 0 && a.parent[i] < i);
+});
+
+test("shade-intolerant trees shed more of their interior", () => {
+  const size = treeSize(oak, pilot.curves);
+  const lost = (shade) => [1, 2, 3, 4].reduce((s, seed) => s + growTree(size, { ...habits.rounded, shade }, seed).shed, 0);
+  assert.ok(lost(1.5) > 2 * lost(4.5));
+  // What is left still forms one connected tree.
+  const g = growTree(size, "Gleditsia", 7);
+  assert.ok(g.shed > 0 && g.heir.every((h, i) => h < 0 || g.parent[h] === i));
+});
+
+test("rubbing removes some crossing branches without opening the crown", () => {
+  const grown = pilot.trees.filter((t) => t.source === "lidar").map((t) => growTree(treeSize(t, pilot.curves), habitFor(t.name[2]), t.row));
+  const share = grown.map((g) => g.rubbed / (g.shed + g.tips.length));
+  assert.ok(share.filter((v) => v > 0).length > grown.length / 2);
+  assert.ok(share.reduce((a, b) => a + b) / share.length < 0.15);
+  for (const g of grown) assert.ok(g.rubbed <= g.shed && g.tips.length > 20);
+});
+
+test("a thinly sampled slice takes its width from its neighbors", () => {
+  assert.deepEqual(fillProfile([0, 1, 0, 0.5, 0, 0]), [0, 1, 0.75, 0.5, 0, 0]);
+});
+
+test("a neighbor limits a crown and thins the side facing it", () => {
+  const open = treeSize({ ...oak, near: undefined }, pilot.curves), round = { ...open, spread: Array(8).fill(25) };
+  const cut = crowd(round, [20, ...Array(7).fill(99), ...Array(8).fill(0)]);
+  assert.deepEqual(cut.spread, [10, 25, 25, 25, 25, 25, 25, 25]);
+  // Tall trees on the east side only. Sector 0 points east, along +x.
+  const shaded = crowd(round, [...Array(8).fill(99), 70, 70, 0, 0, 0, 0, 0, 70]);
+  const east = (size) => [1, 2, 3, 4, 5, 6].reduce((s, seed) => {
+    const g = growTree(size, "Acer", seed);
+    return s + g.tips.filter((i) => g.x[i] > 8).length;
+  }, 0);
+  assert.ok(east(shaded) < 0.92 * east(round));
+});
+
+test("every neighbor limit is usable and respected", () => {
+  const inventory = packed("tree-inventory.json.gz"), { rows, near } = packed("tree-shapes.json.gz");
+  assert.ok(Object.keys(near).length > 10000);
+  for (const [i, v] of Object.entries(near)) {
+    assert.equal(v.length, 16, `record ${i}`);
+    const size = shapeSize(rows[i], inventory.records[i][5], v);
+    assert.ok(v.every((n) => Number.isInteger(n) && n >= 0) && size.spread.every((r, k) => r <= v[k] / 2 && r > 0), `record ${i}`);
+  }
+});
+
+test("limbs never thicken away from the trunk, and the trunk matches its record", () => {
+  const g = growTree(treeSize(oak, pilot.curves), "Quercus palustris", oak.row);
+  for (let i = 1; i < g.x.length; i++) assert.ok(g.r[i] <= g.r[g.parent[i]] + 1e-6);
+  let chest = 0;
+  while (g.y[chest] < 4.5) chest = g.heir[chest];
+  assert.ok(Math.abs(g.r[chest] * 24 - oak.dbh) < oak.dbh * 0.03);
+});
+
+test("grown crowns stay inside the measured size", () => {
+  for (const t of pilot.trees.filter((t) => t.source === "lidar")) {
+    const size = treeSize(t, pilot.curves), g = growTree(size, habitFor(t.name[2]), t.row);
+    const widest = Math.max(...size.spread);
+    assert.ok(Math.max(...g.y) < size.height * 1.08 + 1, `row ${t.row} too tall`);
+    assert.ok(Math.max(...g.x.map((x, i) => Math.hypot(x, g.z[i]))) < widest * 1.15 + 1, `row ${t.row} too wide`);
+  }
+});
+
+test("estimates use the fitted curves, including trees without a diameter", () => {
+  const size = treeSize({ dbh: 0, source: "estimate" }, pilot.curves);
+  assert.ok(size.height > 4 && size.height < 20);
+  assert.ok(treeSize({ dbh: 20 }, pilot.curves).height > size.height);
+});
+
+test("buffers are finite and every index is in range", () => {
+  const items = pilot.trees.slice(0, 40).map((t) => ({
+    x: 0, z: 0, seed: t.row, scientific: t.name[2], size: treeSize(t, pilot.curves), habit: habitFor(t.name[2]),
+  }));
+  const { wood, leaves } = treeBuffers(items);
+  for (const b of [wood, leaves]) {
+    const count = b.pos.length / 3;
+    assert.equal(b.uv.length, count * 2);
+    assert.equal(b.col.length, count * 3);
+    assert.ok(b.ix.every((i) => i < count));
+    for (const key of ["pos", "uv", "col"]) assert.ok(b[key].every(Number.isFinite));
+  }
+  assert.equal(leaves.leafTone.length, leaves.pos.length / 3);
+});
+
+test("every inventory record has a usable shape", () => {
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const find = treeShapes(inventory, shapes);
+  assert.equal(shapes.rows.length, inventory.records.length);
+  shapes.rows.forEach((row, i) => {
+    assert.ok(row.length === 3 || row.length === 17, `record ${i}`);
+    assert.ok(row.every((v) => Number.isInteger(v) && v >= 0), `record ${i}`);
+    const size = shapeSize(row);
+    assert.ok(size.dbh > 0 && size.height > size.base && size.height < 135, `record ${i}`);
+    assert.ok(Math.max(...size.spread) > 0.5 && Math.max(...size.spread) < 75, `record ${i}`);
+  });
+  assert.equal(find(5).seed, inventory.records[5][5]);
+  // A stale or missing file falls back to the simpler trees.
+  assert.equal(treeShapes(inventory, null)(5), undefined);
+  assert.equal(treeShapes(inventory, { ...shapes, sha256: "old" })(5), undefined);
+});
+
+test("Walk draws less of a tree with distance and keeps its record selectable", () => {
+  const row = [337, 63, 18, 56, 56, 50, 50, 52, 54, 56, 58, 20, 18, 16, 14, 13, 12];
+  const shape = { row, seed: 1061, scientific: "Quercus palustris" };
+  const draw = (far, level) => generateTrees({ Vector3 }, [[100, -50, 33.7, far, "spreading", 9, shape, level]], 0, true);
+  const triangles = (b) => (b.wood.ix.length + b.leaves.ix.length) / 3;
+  const near = draw(false, 0), across = draw(false, 1), far = draw(true);
+  assert.ok(triangles(near) > 2 * triangles(across) && triangles(across) > 5 * triangles(far));
+  assert.ok(triangles(far) < 120);
+  for (const b of [near, across, far]) {
+    assert.deepEqual([...b.leaves.ranges], [0, b.leaves.ix.length / 3, 9]);
+    assert.equal(b.leaves.crownOffset.length, b.leaves.pos.length);
+    const ys = b.leaves.pos.filter((_, i) => i % 3 === 1);
+    assert.ok(Math.max(...ys) > 52 && Math.max(...ys) < 72);
+  }
+});
+
+test("the tree card says which heights were measured", () => {
+  const data = { date: "2026-11-30", names: [["Oak", "Pin oak", "Quercus palustris"]], records: [[0, 0, 33.7, 0, "7", 1061]] };
+  assert.match(treeCard(data, 0, Array(17).fill(63)).lines.at(-1), /63 ft.*2021/);
+  assert.match(treeCard(data, 0, [25, 9, 4]).lines.at(-1), /estimated/);
+  assert.equal(treeCard(data, 0).lines.at(-1), "Illustrated shape and height");
+});

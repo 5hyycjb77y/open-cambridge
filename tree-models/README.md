@@ -1,0 +1,104 @@
+# Street tree models
+
+[Walk](../walk.html) grows a separate crown for each of the 31,432 trees in the City street tree inventory. Height and spread come from 2021 lidar where a crown can be matched to the trunk, and from trunk diameter otherwise.
+
+| Size comes from | Trees |
+| --- | --- |
+| Lidar, matched to a recorded trunk diameter | 10,920 |
+| Lidar, with the trunk diameter inferred from the crown | 757 |
+| Curve for the species, genus or whole city, from trunk diameter | 15,029 |
+| Assumed 2.5 inch trunk, because none is recorded and no crown could be matched | 4,726 |
+
+`walk/tree-shapes.json.gz` holds the sizes in inventory order. [city-fit.json](city-fit.json) holds the counts and all 46 curves. Without the sizes file, Walk falls back to its earlier generic trees. The driving views still use those.
+
+[Compare before and after](https://burhanazeem.github.io/open-cambridge/tree-models/) in an 800 × 800 ft pilot area of 205 trees, EPSG:2249 box 761800 2956600 to 762600 2957400. The details below describe that pilot unless they say otherwise.
+
+## Where each part comes from
+
+| Part | Source |
+| --- | --- |
+| Position, species, trunk diameter | City of Cambridge street tree inventory, November 30, 2026, through [walk/tree-inventory.json.gz](../walk/tree-inventory.json.gz) |
+| Height, crown base, reach in eight directions, width at six heights | USGS lidar flown March 20 to April 24, 2021, for the 119 trees marked `lidar` in [pilot.json](pilot.json) |
+| Size of the other 86 trees | Estimated from trunk diameter, using curves fitted to measured trees in this same area |
+| Limb count, limb angles and how high the trunk continues, by genus | Tuned to 443 laser-scanned street trees in Munich where the genus was scanned. Otherwise from published descriptions of the tree's form |
+| Which inner branches are missing | Self-pruning, from published shade tolerance and from branches rubbing |
+| Individual branches | Grown by an algorithm. They are not a survey of the real limbs |
+| Bark, leaves and autumn color | Illustration. Autumn color follows what is usual for the species |
+
+## How a tree is grown
+
+1. **Fill.** Twig ends are scattered through the measured crown.
+2. **Branch.** They are grouped into main limbs. The lowest limb starts at the height scanned for its genus. In the scans that height rises only with about the square root of tree height, because a limb stays where it formed. Each limb leaves the trunk at the angle for its genus, heads for the middle of its group and divides until it reaches every twig end.
+3. **Shed for shade.** Every twig shades a widening patch below it. A side branch is dropped when it gathers too little light per twig, in three rounds, because each loss lets light through. Species that tolerate less shade shed more.
+4. **Shed for rubbing.** Where two branches cross and touch, the one gathering less light is dropped, if it carries under 6% of the crown. A limb that has lost most of its twigs goes too. Larger crossing limbs stay, because losing one would leave a hole that the lidar does not show.
+5. **Make room for neighbors.** Crowns that would overlap stop at a shared boundary with a one-foot gap. An estimated crown gives way to a lidar one. A touching neighbor also darkens the side facing it, so lower branches there are shed first. This affects 12,195 trees. [neighbors.py](neighbors.py) works it out for the whole city in advance, so a tree looks the same from every block.
+6. **Thicken.** Limb thickness follows the pipe model, scaled to the recorded trunk. Shed branches still count, because the trunk grew while it carried them.
+
+| Step | Source |
+| --- | --- |
+| Filling an envelope with points, pipe model | Runions, Lane and Prusinkiewicz, [Modeling Trees with a Space Colonization Algorithm](https://algorithmicbotany.org/papers/colonization.egwnp2007.pdf), 2007. Their growth step was tried and dropped. At this level of detail it gave thin, level sticks on a bare pole |
+| Shedding by light, shade passed down through a grid | Pałubicki and others, [Self-organizing tree models for image synthesis](https://algorithmicbotany.org/papers/selforg.sig2009.small.pdf), 2009 |
+| Shade tolerance by species | Niinemets and Valladares, [Tolerance to shade, drought, and waterlogging](https://doi.org/10.6084/m9.figshare.3565671), 2006, CC0 table of 806 species |
+| Tolerant species keep branches in deeper shade | Kothari and others, [Functional Ecology](https://doi.org/10.1111/1365-2435.70116), 2025 |
+| Branch angles and counts | Yazdi and others, [TreeML-Data](https://doi.org/10.1038/s41597-023-02873-x), 2024, CC0 |
+
+[branching.py](branching.py) measures the scanned trees and writes [branching.json](branching.json). The same code measured the grown trees while their settings were tuned. Median limb angles from vertical, in degrees:
+
+| Species | Scans | Leaving the trunk, scanned | grown | Whole limb, scanned | grown |
+| --- | --- | --- | --- | --- | --- |
+| Norway maple | 30 | 47 | 44 | 49 | 44 |
+| Littleleaf linden | 30 | 57 | 54 | 69 | 58 |
+| London plane | 30 | 51 | 45 | 50 | 46 |
+| Ash | 30 | 44 | 43 | 38 | 43 |
+| Horse chestnut | 30 | 39 | 38 | 38 | 43 |
+| Black locust | 40 | 45 | 42 | 58 | 40 |
+| Hornbeam | 30 | 48 | 45 | 41 | 47 |
+| Cherry | 30 | 57 | 48 | 57 | 48 |
+
+Black locust, linden and cherry limbs grow steeper than the scans, probably because their measured crowns in Cambridge leave less room for level limbs.
+
+The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, sweetgums or conifers. Those forms lean on general descriptions, such as a pin oak's straight leader and drooping lower limbs or an elm's vase shape. The table in [tree-growth.mjs](../viewer/tree-growth.mjs) gives the number of scans behind each genus.
+
+## Limits
+
+- The diameters are from the 2026 inventory and the lidar is from 2021. Trees have grown, been pruned, been planted or been removed in between.
+- The scan was made before leaves came out. Thin outer twigs can be missed, so crowns may be slightly small.
+- The Munich trees are mostly European species and were pruned by another city. A Cambridge red maple uses the scans of Norway and sycamore maples.
+- Scanned models exaggerate the thickness of small branches, so the share of wood in the trunk was matched only loosely.
+- The ranking of shade tolerance is published. The light level at which a branch drops, and the size limit for rubbing, are our choices.
+- Neighbors include only trees in the City street tree inventory. Yard and park trees outside it still limit lidar crowns, but not estimated ones.
+- City crews also prune for clearance, wires and safety. That is only included where it shows in the lidar crown.
+- When at most 15% of a crown's returns lie above a clear gap of 5 ft or more, they are ignored. They are probably a wire or a neighbor's branch.
+- Touching crowns are divided by a watershed, with treetops away from any inventory trunk treated as unlisted yard trees. The division between two touching crowns is a guess.
+- A tree is estimated when its trunk is under 3 inches, it has fewer than 25 returns, or its size is far from the diameter curve. An unusual but real tree can be rejected this way.
+- In the pilot, rows 886, 4613 and 22377 grow noticeably shorter than their measured height. Their measured crowns have a thin top that is probably a neighbor's branch.
+- The pilot uses one curve for all species. The city file uses a species or genus curve where at least 60 trees support one.
+- In the city file, a crown must also be roughly centered on its trunk and have returns on at least five of eight sides. A side reaching over 1.6 times the median is shortened, because the split probably leaked into a neighbor.
+- The 4,726 trees with an assumed trunk include some that are probably large. Many had canopy overhead that could not be tied to one trunk.
+- Estimated trees get a random uneven outline, so a row of young trees does not look identical.
+
+Across the 119 measured trees, the median height difference from the lidar is 9.3 ft for the earlier Walk trees and 2.2 ft for the grown trees, including their leaves. The grown trees are fitted to that lidar, so this checks the fit and is not independent evidence. Nobody has compared them with photographs or a field measurement.
+
+## Rebuild the city
+
+```sh
+python3 -m pip install -r requirements.txt laspy lazrs pyproj scipy scikit-image
+python3 tree-models/city.py measure   # resumable, downloads the public lidar tiles
+python3 tree-models/city.py pack      # writes walk/tree-shapes.json.gz and city-fit.json
+python3 street_build.py               # needs atlas.b64, see the main README
+```
+
+Walk draws full branching for the nearest 20 trees (8 on phones), a lighter version of the same skeletons for the next group, and a few large sprays inside the same outline in the distance.
+
+## Rebuild the pilot
+
+```sh
+python3 -m pip install -r requirements.txt laspy lazrs pyproj scipy scikit-image
+python3 tree-models/measure.py 761800 2956600 762600 2957400 \
+  --out tree-models/pilot.json --points tree-models/pilot-points.bin
+npm ci --prefix viewer --ignore-scripts --no-audit --no-fund
+(cd viewer && npx esbuild tree-pilot.mjs --bundle --minify --format=iife --outfile=../tree-models/pilot.js)
+node --test viewer/tree-growth.test.mjs
+```
+
+The lidar tiles are public and are cached in `tree-models/work/`, which Git ignores. `pilot-points.bin` holds a third of the vegetation returns, for the **Lidar returns** checkbox.
