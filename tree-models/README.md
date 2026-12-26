@@ -27,12 +27,12 @@
 
 ## How a tree is grown
 
-1. **Fill.** Twig ends are scattered through the measured crown.
-2. **Branch.** They are grouped into main limbs. The lowest limb starts at the height scanned for its genus. In the scans that height rises only with about the square root of tree height, because a limb stays where it formed. Each limb leaves the trunk at the angle for its genus, heads for the middle of its group and divides until it reaches every twig end.
+1. **Limbs, in order of age.** An old tree was once a young one, so it is grown from small to large. A limb forms as the treetop passes that height. Low limbs are therefore the oldest and longest, and high ones are young and steep. Each leaves the trunk at the angle for its genus and bends out toward the edge of the measured crown. The lowest starts at the height scanned for its genus. In the scans that height rises only with about the square root of tree height, because a limb stays where it formed.
+2. **Twigs, oldest first.** Twig ends are scattered through the crown. Each is dated by when the young crown, the same shape but smaller, first reached it. It joins wood that already existed and was close enough to have grown there in time. Branches therefore run outward and cannot creep around the surface.
 3. **Shed for shade.** Every twig shades a widening patch below it. A side branch is dropped when it gathers too little light per twig, in three rounds, because each loss lets light through. Species that tolerate less shade shed more.
 4. **Shed for rubbing.** Where two branches cross and touch, the one gathering less light is dropped, if it carries under 6% of the crown. A limb that has lost most of its twigs goes too. Larger crossing limbs stay, because losing one would leave a hole that the lidar does not show.
 5. **Make room for neighbors.** Crowns that would overlap stop at a shared boundary with a one-foot gap. An estimated crown gives way to a lidar one. A touching neighbor also darkens the side facing it, so lower branches there are shed first. This affects 12,195 trees. [neighbors.py](neighbors.py) works it out for the whole city in advance, so a tree looks the same from every block.
-6. **Thicken.** Limb thickness follows the pipe model, scaled to the recorded trunk. Shed branches still count, because the trunk grew while it carried them.
+6. **Thicken.** Limb thickness follows the pipe model, scaled to the recorded trunk. Shed branches still count for part, because the trunk grew while it carried them.
 
 | Step | Source |
 | --- | --- |
@@ -46,16 +46,16 @@
 
 | Species | Scans | Leaving the trunk, scanned | grown | Whole limb, scanned | grown |
 | --- | --- | --- | --- | --- | --- |
-| Norway maple | 30 | 47 | 44 | 49 | 44 |
-| Littleleaf linden | 30 | 57 | 54 | 69 | 58 |
-| London plane | 30 | 51 | 45 | 50 | 46 |
-| Ash | 30 | 44 | 43 | 38 | 43 |
-| Horse chestnut | 30 | 39 | 38 | 38 | 43 |
-| Black locust | 40 | 45 | 42 | 58 | 40 |
-| Hornbeam | 30 | 48 | 45 | 41 | 47 |
-| Cherry | 30 | 57 | 48 | 57 | 48 |
+| Norway maple | 30 | 47 | 47 | 49 | 38 |
+| Littleleaf linden | 30 | 57 | 59 | 69 | 48 |
+| London plane | 30 | 51 | 49 | 50 | 39 |
+| Ash | 30 | 44 | 41 | 38 | 37 |
+| Horse chestnut | 30 | 39 | 44 | 38 | 39 |
+| Black locust | 40 | 45 | 49 | 58 | 37 |
+| Hornbeam | 30 | 48 | 45 | 41 | 42 |
+| Cherry | 30 | 57 | 53 | 57 | 38 |
 
-Black locust, linden and cherry limbs grow steeper than the scans, probably because their measured crowns in Cambridge leave less room for level limbs.
+Limbs leave the trunk at close to the scanned angle, but most then climb more steeply than in the scans. Black locust and linden are furthest off, by about 20 degrees.
 
 The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, sweetgums or conifers. Those forms lean on general descriptions, such as a pin oak's straight leader and drooping lower limbs or an elm's vase shape. The table in [tree-growth.mjs](../viewer/tree-growth.mjs) gives the number of scans behind each genus.
 
@@ -71,13 +71,13 @@ The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, swee
 - When at most 15% of a crown's returns lie above a clear gap of 5 ft or more, they are ignored. They are probably a wire or a neighbor's branch.
 - Touching crowns are divided by a watershed, with treetops away from any inventory trunk treated as unlisted yard trees. The division between two touching crowns is a guess.
 - A tree is estimated when its trunk is under 3 inches, it has fewer than 25 returns, or its size is far from the diameter curve. An unusual but real tree can be rejected this way.
-- In the pilot, rows 886, 4613 and 22377 grow noticeably shorter than their measured height. Their measured crowns have a thin top that is probably a neighbor's branch.
+- In the pilot, row 22377 grows noticeably shorter than its measured height. Its measured crown has a thin top that is probably a neighbor's branch.
 - The pilot uses one curve for all species. The city file uses a species or genus curve where at least 60 trees support one.
 - In the city file, a crown must also be roughly centered on its trunk and have returns on at least five of eight sides. A side reaching over 1.6 times the median is shortened, because the split probably leaked into a neighbor.
 - The 4,726 trees with an assumed trunk include some that are probably large. Many had canopy overhead that could not be tied to one trunk.
 - Estimated trees get a random uneven outline, so a row of young trees does not look identical.
 
-Across the 119 measured trees, the median height difference from the lidar is 9.3 ft for the earlier Walk trees and 2.2 ft for the grown trees, including their leaves. The grown trees are fitted to that lidar, so this checks the fit and is not independent evidence. Nobody has compared them with photographs or a field measurement.
+Across the 119 measured trees, the median height difference from the lidar is 9.3 ft for the earlier Walk trees and 2.0 ft for the grown trees, including their leaves. The grown trees are fitted to that lidar, so this checks the fit and is not independent evidence. Nobody has compared them with photographs or a field measurement.
 
 ## Rebuild the city
 

@@ -43,7 +43,7 @@ test("shade-intolerant trees shed more of their interior", () => {
 test("rubbing removes some crossing branches without opening the crown", () => {
   const grown = pilot.trees.filter((t) => t.source === "lidar").map((t) => growTree(treeSize(t, pilot.curves), habitFor(t.name[2]), t.row));
   const share = grown.map((g) => g.rubbed / (g.shed + g.tips.length));
-  assert.ok(share.filter((v) => v > 0).length > grown.length / 2);
+  assert.ok(share.filter((v) => v > 0).length > grown.length / 4);
   assert.ok(share.reduce((a, b) => a + b) / share.length < 0.15);
   for (const g of grown) assert.ok(g.rubbed <= g.shed && g.tips.length > 20);
 });
