@@ -1,7 +1,7 @@
 """Guard against treating historical inventory fields as current observations."""
 import unittest
 
-from layers.street_grid import fixture_info
+from layers.grid_fixtures import fixture_info
 
 
 class GridFixtureTests(unittest.TestCase):

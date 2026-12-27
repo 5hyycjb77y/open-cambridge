@@ -19,7 +19,7 @@ from shapely.geometry import shape
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
-from layers.street_grid import fixture_info
+from layers.grid_fixtures import fixture_info
 
 TABLE = HERE / "shelter-review.csv"
 LIGHTS = HERE / "light-review.csv"
