@@ -6,7 +6,7 @@
 
 Records stay in the order of walk/tree-inventory.json.gz. See README.md for the limits.
 """
-import collections, gzip, json, sys
+import collections, gzip, hashlib, json, sys
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
@@ -14,8 +14,19 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TILE = 1200
-OUT = HERE / "work/city"
-INVENTORY = json.load(gzip.open(ROOT / "walk/tree-inventory.json.gz"))
+INVENTORY = json.loads(gzip.decompress((ROOT / "walk/tree-inventory.json.gz").read_bytes()))
+
+
+def cache_for(inventory):
+    # A tile depends on nearby trunks too. A reordered inventory, changed
+    # margin or different crown algorithm must invalidate the measurements.
+    key = hashlib.sha256(json.dumps(inventory, separators=(",", ":")).encode())
+    key.update(str(TILE).encode())
+    key.update((HERE / "measure.py").read_bytes())
+    return HERE / "work/city" / key.hexdigest()
+
+
+OUT = cache_for(INVENTORY)
 
 
 def tiles():
@@ -59,12 +70,21 @@ def robust(x, y):
     return float(a), float(b), float(s)
 
 
+def measurements(out, inventory):
+    trees = sorted((t for f in out.glob("*.json") for t in json.loads(f.read_text())), key=lambda t: t["i"])
+    records = inventory["records"]
+    if [t["i"] for t in trees] != list(range(len(records))):
+        raise SystemExit(f"Expected one measurement per tree, got {len(trees)} for {len(records)}. Run measure again.")
+    for t, (x, y, dbh, *_) in zip(trees, records):
+        if (t["e"], t["n"], t["dbh"]) != (761000 + x / 10, 2963000 + y / 10, dbh):
+            raise SystemExit(f"Stale measurement for tree index {t['i']}. Remove {out} and run measure again.")
+    return trees
+
+
 def pack():
     from neighbors import crowding
 
-    trees = sorted((t for f in OUT.glob("*.json") for t in json.loads(f.read_text())), key=lambda t: t["i"])
-    if [t["i"] for t in trees] != list(range(len(INVENTORY["records"]))):
-        raise SystemExit(f"Only {len(trees)} of {len(INVENTORY['records'])} trees are measured. Run measure again.")
+    trees = measurements(OUT, INVENTORY)
     for t in trees:
         name = INVENTORY["names"][INVENTORY["records"][t["i"]][3]][2]
         t["species"], t["genus"] = name, name.split(" ")[0]

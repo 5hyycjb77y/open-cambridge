@@ -220,3 +220,14 @@ test("every branch starts inside the wood it grows from", () => {
     }
   }
 });
+
+test("the tree card uses the same filtered crown height as the mesh", () => {
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const i = inventory.records.findIndex(r => r[4] === "9935");
+  const { row, seed, near } = treeShapes(inventory, shapes)(i);
+  assert.equal(Math.round(shapeSize(row, seed, near).height), 13);
+  assert.match(treeCard(inventory, i, row).lines.at(-1), /13 ft.*filtered USGS lidar/);
+  assert.equal(row[1], 28, "the original lidar return is still in the data");
+  addExtraTrees(inventory.records.map(r => r.slice(0, 3)), inventory, shapes, extraTrees.trees);
+  assert.equal(new Set(inventory.records.map(r => r[5])).size, inventory.records.length);
+});

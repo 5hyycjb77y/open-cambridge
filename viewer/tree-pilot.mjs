@@ -1,4 +1,4 @@
-// Pilot page: current Walk trees beside trees grown from the inventory and lidar.
+// Pilot page: earlier Walk trees beside trees grown from the inventory and lidar.
 // Both halves use green.js materials. See tree-models/README.md to rebuild.
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -15,7 +15,7 @@ async function main() {
     fetch("pilot-points.bin").then((r) => r.arrayBuffer()),
   ]);
   const [e0, n0, e1, n1] = data.box, E = (e0 + e1) / 2, N = (n0 + n1) / 2;
-  // Resolve today's crown form through the same lookup that Walk uses.
+  // Resolve the earlier crown form through the same lookup that Walk uses.
   const spots = data.trees.map((t) => [Math.round(t.e * 10), Math.round(t.n * 10), t.dbh]);
   const forms = treeIndex(spots, { names: data.trees.map((t) => t.name), records: spots.map((p, i) => [...p, i, "", i]) });
   const items = data.trees.map((t, i) => ({
@@ -60,6 +60,7 @@ async function main() {
     for (const { group } of [before, after]) {
       for (const m of [...group.children]) {
         m.geometry.dispose();
+        if (m.material !== dots) m.material.dispose(); // Leaf and bark textures stay shared.
         group.remove(m);
       }
       group.add(returns(row));
@@ -105,12 +106,15 @@ async function main() {
       fill([item], t.row);
       orbit.target.set(item.x, h * 0.5, item.z);
       camera.position.set(item.x + far * 0.6, h * 0.42, item.z + far * 1.75);
-      $("fact").textContent = `${t.name[1] || t.name[0] || "Species not recorded"} · inventory row ${t.row} · trunk ${t.dbh || "not recorded"} in · ${h.toFixed(0)} ft tall, ${t.source === "lidar" ? "measured from 2021 lidar" : "estimated from trunk diameter"}`;
+      const trunk = t.dbh > 0 ? `${t.dbh} in` : "unrecorded";
+      const source = t.source === "lidar" ? "from 2021 lidar"
+        : t.dbh > 0 ? "estimated from trunk diameter" : "estimated using an assumed 2 in trunk";
+      $("fact").textContent = `${t.name[1] || t.name[0] || "Species not recorded"} · inventory row ${t.row} · trunk ${trunk} · ${h.toFixed(0)} ft tall, ${source}`;
     } else {
       fill(items, 0);
       orbit.target.set(20, 15, 20);
       camera.position.set(-90, 170, 420);
-      $("fact").textContent = `${items.length} trees · ${items.filter((i) => i.t.source === "lidar").length} measured from lidar, the rest estimated from trunk diameter`;
+      $("fact").textContent = `${items.length} trees · ${items.filter((i) => i.t.source === "lidar").length} from lidar, the rest estimated`;
     }
     orbit.update();
     show();

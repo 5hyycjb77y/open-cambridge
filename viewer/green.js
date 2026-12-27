@@ -358,13 +358,14 @@ function treeGeometry(T, curb, castShadows) {
     const firstWood = wood.ix.length / 3, firstLeaf = leaves.ix.length / 3;
     leaves.off = crownVectors;
     leaves.tone = autumnColors;
-    addTree(wood, leaves, toItem(x, z, shape), level);
+    const item = toItem(x, z, shape);
+    addTree(wood, leaves, item, level);
     if (record >= 0) {
       (wood.ranges ??= []).push(firstWood, wood.ix.length / 3, record);
       (leaves.ranges ??= []).push(firstLeaf, leaves.ix.length / 3, record);
     }
     if (level === 2) return;
-    const [height, reach] = shape.row.length < 17 ? [shape.row[1], shape.row[2] / 2] : [shape.row[1], Math.max(...shape.row.slice(3, 11)) / 2];
+    const height = item.size.height, reach = Math.max(...item.size.spread);
     shadePatch(x - height * 0.2, z - height * 0.12, reach * 2.2, reach * 2, 0.4);
   }
   function tree(x, z, dbh = 14, distant = false, form = "", record = -1, shape = null, level = 0) {

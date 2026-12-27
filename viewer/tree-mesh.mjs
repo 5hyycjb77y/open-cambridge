@@ -28,7 +28,7 @@ function alone(row, seed) {
 
 // Match shapes to inventory records. Any mismatch falls back to the old trees.
 export function treeShapes(inventory, data) {
-  if (!inventory?.records || !data?.rows || data.sha256 !== inventory.sha256 || data.rows.length !== inventory.records.length)
+  if (!inventory?.sha256 || !inventory.records || !data?.rows || data.sha256 !== inventory.sha256 || data.rows.length !== inventory.records.length)
     return () => undefined;
   return (i) => {
     const record = inventory.records[i], row = data.rows[i];

@@ -77,7 +77,7 @@ The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, swee
 - Neighbors include only trees in the City street tree inventory. Yard and park trees outside it, including those in `extra-trees.json`, still limit lidar crowns, but not estimated ones.
 - City crews also prune for clearance, wires and safety. That is only included where it shows in the lidar crown.
 - Each of the six measured widths rests on few returns, so they are smoothed for drawing. A slice pinched between two wider ones is widened, which can hide a real gap in a crown. The stored measurements are not changed.
-- Lidar meets treetops first. Where the top two or more of the six slices are empty, the recorded height probably came from a wire or another stray return. Those 309 trees are drawn only as tall as the crown that was seen. The stored height is not changed.
+- Lidar meets treetops first. Where the top two or more of the six slices are empty, the recorded height probably came from a wire or another stray return. For those 309 trees the drawing and the tree card use the height of the crown that was seen. The original lidar height stays in the data file.
 - When at most 15% of a crown's returns lie above a clear gap of 5 ft or more, they are ignored. They are probably a wire or a neighbor's branch.
 - Touching crowns are divided by a watershed, with treetops away from any inventory trunk treated as unlisted yard trees. The division between two touching crowns is a guess.
 - A tree is estimated when its trunk is under 3 inches, it has fewer than 25 returns, or its size is far from the diameter curve. An unusual but real tree can be rejected this way.
@@ -97,6 +97,8 @@ python3 tree-models/city.py measure   # resumable, downloads the public lidar ti
 python3 tree-models/city.py pack      # writes walk/tree-shapes.json.gz and city-fit.json
 python3 street_build.py               # needs atlas.b64, see the main README
 ```
+
+The measurement cache depends on the ordered inventory, tile size and measurement code. Run `measure` after changing any of them. Packing checks each cached trunk position and diameter before attaching a shape to its City record. Test these checks offline with `python3 -m unittest discover -s tree-models`.
 
 Walk draws full branching for the nearest 20 trees (8 on phones), a lighter version of the same skeletons for the next group, and a few large sprays inside the same outline in the distance.
 

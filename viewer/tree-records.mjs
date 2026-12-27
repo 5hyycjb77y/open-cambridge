@@ -1,3 +1,5 @@
+import { shapeSize } from "./tree-mesh.mjs";
+
 // Illustrative habits. Width and height scale above the trunk, taper is
 // positive for vase shapes and negative for conical crowns. Colors are relative.
 const forms = {
@@ -83,17 +85,24 @@ export function treeIndex(points, data) {
 // Add sourced trees that the City inventory leaves out, in memory only. Each goes at
 // the end of all three lists, so inventory rows keep their numbers.
 export function addExtraTrees(points, inventory, shapes, extra) {
-  if (inventory?.records?.length !== points.length || shapes?.rows?.length !== points.length || shapes.sha256 !== inventory.sha256) return;
+  if (!inventory?.sha256 || inventory.records?.length !== points.length || shapes?.rows?.length !== points.length || shapes.sha256 !== inventory.sha256) return;
   for (const t of extra) {
     const x = Math.round((t.e - 761000) * 10), y = Math.round((t.n - 2963000) * 10), i = points.length;
     points.push([x, y, t.dbh]);
     inventory.names.push(t.name);
-    inventory.records.push([x, y, t.dbh, inventory.names.length - 1, "", i, t]);
+    // City source rows are positive. A separate seed keeps the extra
+    // tree out of the inventory's skeleton cache even when its size agrees.
+    inventory.records.push([x, y, t.dbh, inventory.names.length - 1, "", -1 - i, t]);
     shapes.rows.push(t.row);
   }
 }
 export function treeCard(data, i, shape) {
   const [, , diameter, key, id, row, extra] = data.records[i];
+  // Use the crown after filtering stray returns, just as the mesh does.
+  const height = shape?.length === 17 ? shapeSize(shape, row).height : null;
+  const note = !shape ? "Illustrated shape and height"
+    : height === null ? "Height estimated · branches illustrated"
+    : `About ${Math.round(height)} ft tall · ${height < shape[1] ? "filtered " : ""}USGS lidar, spring 2021 · branches illustrated`;
   if (extra)
     return {
       title: extra.title,
@@ -101,7 +110,7 @@ export function treeCard(data, i, shape) {
         `${extra.name[1]} · ${extra.name[2]}`,
         `Trunk diameter · ${diameter} in, ${extra.dbh_date}`,
         `${extra.note} · ${extra.credit}`,
-        `About ${shape[1]} ft tall · USGS lidar, spring 2021 · branches illustrated`,
+        note,
       ],
     };
   const [group, name, latin] = data.names[key];
@@ -112,9 +121,7 @@ export function treeCard(data, i, shape) {
       latin === title ? null : latin,
       diameter > 0 ? "Trunk diameter · " + diameter + " in" : null,
       "Cambridge GIS · " + (id ? "Tree " + id : "Row " + row) + " · " + data.date,
-      !shape ? "Illustrated shape and height"
-        : shape.length < 17 ? "Height estimated · branches illustrated"
-        : `About ${shape[1]} ft tall · USGS lidar, spring 2021 · branches illustrated`,
+      note,
     ].filter(Boolean),
   };
 }
