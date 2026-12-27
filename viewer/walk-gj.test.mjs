@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { offsetLine } from "./walk-gj.js";
+import { onRailBridge, seatTrack, track } from "./bu-bridge.mjs";
 import { stopTimes, positionAt, tripsAt, trainsAt } from "./gj-sim.js";
 
 const data = JSON.parse(readFileSync(new URL("../data/grand-junction-proposal.json", import.meta.url)));
@@ -66,4 +68,18 @@ test("trains are in service only during the plan's hours", () => {
   const p = plan("cra-core");
   assert.equal(trainsAt(p, stationsFor(p), data.length_ft, 3 * 60).length, 0);
   assert.ok(trainsAt(p, stationsFor(p), data.length_ft, 8 * 60 + 8).length > 0);
+});
+
+test("the actual proposal line fits each BU railway bay in one- and two-track views", () => {
+  const [a, b] = track.slice(6, 8);
+  const dx = b[0] - a[0], dy = b[1] - a[1], length = Math.hypot(dx, dy);
+  for (const [side, bay] of [[0, 0], [7, 0], [-7, 1]]) {
+    const line = side ? offsetLine(data.line, side) : data.line;
+    const points = seatTrack(line, bay).filter(p => onRailBridge(...p));
+    assert.ok(points.length > 40);
+    for (const [x, y] of points) {
+      const across = ((y - a[1]) * dx - (x - a[0]) * dy) / length;
+      assert.ok(Math.abs(across - bay * 17) < 0.5, `bay ${bay} at ${across} ft`);
+    }
+  }
 });

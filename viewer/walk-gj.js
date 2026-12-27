@@ -371,10 +371,16 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
     const parts = [], two = p.tracks === 2, half = two ? 7 : 0;
     const lift = (z) => (d) => z + grade(d);
     // The northbound track takes the rail bridge's downstream bay, the southbound one its upstream bay.
-    const seated = (side) => seatTrack(side ? offsetLine(line, side) : line, side < 0 ? 1 : 0);
+    // Level mode omits the lower BU crossing. Keep both tracks centered
+    // over the schematic deck in that view.
+    const raised = !!terrain()?.enabled;
+    const seated = (side) => {
+      const parallel = side ? offsetLine(line, side) : line;
+      return raised ? seatTrack(parallel, side < 0 ? 1 : 0) : parallel;
+    };
     // Ballast and the side path stop at the rail bridge, which has an open deck.
     const open = [];
-    for (let d = 0; d <= L; d += 5) if (terrain()?.enabled && onRailBridge(...along(line, cum, d))) open.push(d);
+    for (let d = 0; d <= L; d += 5) if (raised && onRailBridge(...along(line, cum, d))) open.push(d);
     const beds = open.length ? [[0, open[0]], [open.at(-1), L]] : [[0, L]];
     for (const [a, b] of beds) parts.push(ribbon(line, cum, a, b, -half - 6.5, half + 6.5, lift(0.68), C.ballast));
     if (p.path) {
@@ -417,7 +423,9 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
     // piers. Its form is illustrative, not the real bridge's design.
     const bridge = [];
     for (const [a0, b0] of spans) {
-      const a = a0 - 12, b = b0 + 12, w = half + 6.5;
+      // When the detailed bank is hidden but relief stays on, the two
+      // tracks still follow the real bays, up to 15 ft off the centerline.
+      const a = a0 - 12, b = b0 + 12, w = raised ? (two ? 22 : 9.5) : half + 6.5;
       bridge.push(ribbon(line, cum, a, b, -w, w, lift(0.66), "#4b4640"));
       for (const s of [w - 0.4, -w + 0.4]) {
         const side = offsetLine(line, s);
