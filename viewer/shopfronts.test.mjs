@@ -346,6 +346,38 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("1030 Cambridge turns at the clipped corner and shares a door line across the 1034 and 1036 wings", () => {
+  const { frames, s } = cases.get(6996);
+  assert.equal(survey[6996][2].length, 2);
+  for (const mode of [close, { fine: false, mobile: true, dist: 347 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const high = walls.find((q) => Math.abs(q.drawn.w - 24.85) < 0.02);
+    const returnWall = walls.find((q) => Math.abs(q.drawn.w - 1.635) < 0.02);
+    const corner = walls.find((q) => Math.abs(q.drawn.w - 13.85) < 0.02);
+    const doors = (q) => q.panes.filter((a) => a[5] === 3);
+    assert.equal(doors(corner).length, 2);
+    const columbia = walls.find((q) => Math.abs(q.drawn.w - 79.88) < 0.02);
+    assert.equal(doors(columbia)[0][0], 39.09);
+    assert.ok(columbia.boxes.some(([x, y, , w, h]) => x === 37.59 && w > 14 && Math.abs(y + h - 25.02) < 0.01));
+    assert.equal(walls.find((q) => Math.abs(q.drawn.w - 35.72) < 0.02).panes.length, 5);
+    assert.equal(walls.filter((q) => q.drawn.recess).length, 4);
+    assert.ok(returnWall.drawn.recess && !returnWall.panes.length);
+    for (const y of [15.01, 25.05, 34.98]) {
+      const panes = high.panes.filter((a) => a[1] === y);
+      assert.equal(panes.length, 6);
+      assert.equal(panes.filter((a) => Math.abs(a[7]) > 0.4).length, 4);
+    }
+    const front = walls[0].drawn;
+    const plane = (q) => {
+      const { X, Y, u, v } = q.drawn;
+      assert.equal(doors(q).length, 1);
+      const [[x, , z]] = doors(q);
+      return (X + u * x + v * z - front.X) * front.v - (Y + v * x - u * z - front.Y) * front.u;
+    };
+    assert.ok(plane(walls[0]) < -1 && Math.abs(plane(walls[0]) - plane(high)) < 0.05);
+  }
+});
+
 test("966 Cambridge keeps the street corner clear and the garage on the side wing", () => {
   const { frames, s } = cases.get(6909);
   assert.equal(survey[6909][2].length, 1);
