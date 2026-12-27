@@ -85,6 +85,7 @@ import { treeIndex, treeCard, treeHit } from "./tree-records.mjs";
 import { generateTreeSteps, greenery } from "./green.js";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
+import { buBridge, nearBridge, overBridge } from "./bu-bridge.mjs";
 import { riverPark, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
@@ -745,7 +746,8 @@ async function loadBlock(force = false) {
 // completed station on Main Street, respecting both visibility controls.
 const carleton = new Map((typeof OC_CARLETON === "undefined" ? [] : OC_CARLETON).map(b => [b[0], b]));
 async function buildBlock(seq, x, y, force) {
-  const bank = !state.plain && state.memorial && nearMemorial(x, y);
+  const bank = !state.plain && state.memorial && (nearMemorial(x, y) || nearBridge(x, y));
+  terrain.raised = bank;
   const station = !bank && !state.plain && state.districts && state.memorial &&
     byRow.has(17920) && near(byRow.get(17920).box, x, y, 750);
   const [missing, records] = await Promise.all([
@@ -1029,8 +1031,12 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // worker job. A newer camera can supersede this block while it waits.
   if (bank && !river) {
     river = riverPark(city, true);
-    drapeDetails(river, terrain);
+    drapeDetails(river, terrain.land ?? terrain);
   }
+  // Omit the steelwork until the crossing could enter the 2,200 ft
+  // view. Include a block of slack, then reuse it across block swaps.
+  if (bank && nearBridge(x, y, 2600) && !river.getObjectByName("BU Bridge"))
+    buBridge(river, terrain);
   if (river) river.visible = bank;
   lighting.corridor(!state.plain);
   bankRows = nextBankRows;
@@ -3909,7 +3915,7 @@ async function start() {
   const measured = await elevation;
   if (measured) {
     try {
-      terrain = createTerrain(measured, water);
+      terrain = overBridge(createTerrain(measured, water));
     } catch (e) {
       console.warn("Invalid elevation grid. Showing level ground.", e);
     }

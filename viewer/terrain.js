@@ -345,7 +345,11 @@ export function* drapeGroundSteps(group, terrain, x, y) {
     yield;
     if (mesh.isInstancedMesh) drapeDetails(mesh, terrain);
     else if (mesh.name === "Street lights") yield* liftVertices(mesh, terrain);
-    else mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, [x, y]);
+    else {
+      // Lawns and the river stay below a raised bridge. Its pavement does not.
+      const low = mesh.name === "Ground and verges" || mesh.name === "Charles River";
+      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, (low && terrain.land) || terrain, [x, y]);
+    }
   }
   for (const head of group.userData.lampHeads || []) head.y += terrain.elevationAt(head.x, -head.z);
 }
@@ -445,8 +449,10 @@ export function leanMatrix(m, terrain, at = 0) {
 
 // Fences, walls, signals, benches and painted lanes from intersection.js.
 export function drapeProps(group, terrain, from = 0) {
-  if (!terrain.enabled) return;
+  if (!terrain.enabled && !terrain.raised) return;
   for (const mesh of group.children.slice(from)) {
+    const fence = mesh.name === "Mapped fences, hedges and walls";
+    if (!terrain.enabled && !fence) continue;
     if (!mesh.isInstancedMesh) {
       mesh.position.y += terrain.elevationAt(mesh.position.x, -mesh.position.z);
       continue;
@@ -470,7 +476,8 @@ export function drapeProps(group, terrain, from = 0) {
       for (let k = 0; k < n; k++) {
         const piece = m.slice(), s = (k + 0.5) / n - 0.5;
         for (let h = 0; h < 3; h++) piece[12 + h] = center[h] + axis[h] * s;
-        leanMatrix(piece, terrain);
+        if (fence && terrain.covers?.(piece[12], -piece[14])) continue;
+        if (terrain.enabled) leanMatrix(piece, terrain);
         matrices.push(...piece);
         if (tint) colors.push(tint[3 * i], tint[3 * i + 1], tint[3 * i + 2]);
       }
