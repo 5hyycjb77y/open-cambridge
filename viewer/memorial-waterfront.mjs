@@ -67,7 +67,8 @@ const crossings = [
 const raised = [
   ...crossings
     .filter(({ name }) => name !== "Eliot")
-    .map(({ start, axis, width, spans }) => ({
+    .map(({ name, start, axis, width, spans }) => ({
+      name,
       start,
       axis,
       width,
@@ -83,7 +84,7 @@ const raised = [
 // raised bridge footprints. Clip crossing triangles to the four edges
 // so triangles shared with the approach or its curb survive.
 // No terrain, water or source planimetry changes.
-export function clipFlatDecks({ p, c, uv, ix, kind }) {
+export function clipFlatDecks({ p, c, uv, ix, kind }, decks) {
   if (kind !== 0) return;
   for (const {
     start: [x, y],
@@ -91,8 +92,9 @@ export function clipFlatDecks({ p, c, uv, ix, kind }) {
     width,
     section: [a, b],
     clipBank,
-  } of raised) {
-    const w = width / 2 + 4,
+  } of decks ? raised.filter(({ name }) => decks.includes(name)) : raised) {
+    // The raised decks reach past the course's simpler widths.
+    const w = width / 2 + (decks ? 14 : 4),
       pad = w + 14;
     const xmin = x + Math.min(a * u, b * u) - pad,
       xmax = x + Math.max(a * u, b * u) + pad,
@@ -624,7 +626,7 @@ function distantHaze(material, deck = false) {
   };
 }
 
-function* distantShore(scene) {
+function* distantShore(scene, open) {
   const bank = [...shores.east.slice(0, -1), ...shores.bank];
   const rand = rng(28454),
     map = yield* foliage();
@@ -640,7 +642,7 @@ function* distantShore(scene) {
       l = Math.hypot(a - x, b - y),
       u = (a - x) / l,
       v = (b - y) / l;
-    const landing = inLanding((x + a) / 2, (y + b) / 2, l / 2 + 10);
+    const landing = inLanding((x + a) / 2, (y + b) / 2, l / 2 + 10) || open?.((x + a) / 2, (y + b) / 2, l / 2);
     const lip = landing ? -0.15 : 1.1;
     // Overhanging shrubs meet an uneven band of dark wet earth.
     const p = (r, h) => [x + v * r, y - u * r, h];
@@ -681,6 +683,9 @@ function* distantShore(scene) {
           foot = inset < 0 ? -9.7 : -1;
         // A second bough at an angle prevents the high crowns turning
         // into single vertical strokes around the next bend.
+        // Draw nothing on open ground, after the same random steps, so the rest
+        // of the bank keeps its planting.
+        if (open?.(px, py, w * 0.9)) continue;
         for (let k = 0; k < (inset > 5 ? 2 : 1); k++) {
           const dx = w * Math.cos(t + k * 1.49);
           const dy = w * Math.sin(t + k * 1.49);
@@ -825,17 +830,17 @@ export function addWaterfront(...args) {
   return finishNow(addWaterfrontSteps(...args));
 }
 
-export function* addWaterfrontSteps(scene, route, { flat = false } = {}) {
+export function* addWaterfrontSteps(scene, route, { flat = false, boathouses = false, clearing } = {}) {
   if (!flat) harvardSpan(scene);
   if (!flat) eliotClock(scene);
   if (!flat) for (const crossing of crossings) bridge(scene, crossing);
   waterHorizon(scene);
   yield;
-  yield* distantShore(scene);
+  yield* distantShore(scene, clearing);
   yield* nearShore(scene);
   yield;
-  launches(scene, true);
-  launches(scene, false);
+  launches(scene, true, boathouses);
+  launches(scene, false, boathouses);
 }
 
 // Low, patchy growth along the Cambridge edge. Keep a clear apron at
@@ -1010,20 +1015,22 @@ function* nearShore(scene) {
 
 // Both boathouse envelopes remain the city meshes. These faces and the
 // two launches use the direction of their corresponding waterside walls.
-function launches(scene, weld) {
+// When Walk draws the two clubhouses, keep just their landings and slips here.
+function launches(scene, weld, landingOnly = false) {
   const { box, face, finish } = weld
     ? builder(scene, "Weld boat bays and slips", [-2711.3, -3171.5], [0.9877, 0.1564])
     : builder(scene, "Cambridge Boat Club launch", [-5887.6, -2114.5], [0.12, 0.99277]);
   const chalk = 0xf3efe2,
     shadow = 0x302d30,
-    timber = 0xb8a995;
+    timber = landingOnly ? (weld ? 0x9a988f : 0xa5a39a) : 0xb8a995,
+    seam = landingOnly ? (weld ? 0x7f7d75 : 0x8d8b83) : 0xa29480;
   const ramp = (x, w, z, h, b, k) => {
     const pt = (f, d) => [x + (f * w) / 2, z + (b - z) * d, h + (k - h) * d];
     const n = Math.ceil(Math.abs(z - b) / 1.03);
     for (let j = 0; j < n; j++) {
       const a = j / n,
         b = (j + 1) / n;
-      face(pt(-1, a), pt(1, a), pt(1, b), pt(-1, b), j % 4 === 0 ? 0xa29480 : timber);
+      face(pt(-1, a), pt(1, a), pt(1, b), pt(-1, b), j % 4 === 0 ? seam : timber);
     }
     for (const f of [-1, 1]) {
       const [i, u, v] = pt(f, 0),
@@ -1035,13 +1042,19 @@ function launches(scene, weld) {
   };
   if (weld) {
     for (const sign of [-1, 1]) {
-      ramp(sign * 48, 60, -1, 1.1, -53, -3.28);
-      box(sign * 48, 0, -4.7, 62, 5, 18.4, 0xcfb488);
-      for (const x of [18, 35, 78])
+      if (landingOnly) {
+        // A level deck at the door sills, then the slip down to the float.
+        ramp(sign * 48, 60, 3, 7.4, -13, 7.4);
+        ramp(sign * 48, 60, -13, 7.4, -53, -3.28);
+      } else {
+        ramp(sign * 48, 60, -1, 1.1, -53, -3.28);
+        box(sign * 48, 0, -4.7, 62, 5, 18.4, 0xcfb488);
+      }
+      if (!landingOnly) for (const x of [18, 35, 78])
         for (let j = 0; j < 8; j++) box(x * sign, -2.58, j * 1.7, 2 + (j % 2) * 1.4, 0.6, 1.59, 0x985939);
     }
-    box(0, 3, -4.7, 36, 11, 19.5, 0xcda980);
-    for (let j = -4; j <= 4; j++) {
+    if (!landingOnly) box(0, 3, -4.7, 36, 11, 19.5, 0xcda980);
+    if (!landingOnly) for (let j = -4; j <= 4; j++) {
       const x = j * 16.9,
         mid = Math.abs(j) <= 1,
         z = mid ? -2.83 : -2.84;
@@ -1059,11 +1072,17 @@ function launches(scene, weld) {
       }
       box(x, z - 0.31, 12.03, 1, 0.64, 1.62, chalk);
     }
-    box(0, -0.6, -3.84, 36, 5, 6.45, 0xb8976e);
-    box(0, -0.6, 2.59, 37, 5.2, 0.37, limestone);
-    box(0, -3.54, 13.22, 46, 5, 0.64, shadow);
-    box(0, -5.8, 16.87, 46, 0.41, 0.36, shadow);
-    for (let j = -22; j <= 22; j++) box(j, -5.8, 13.82, 0.17, 0.27, 3.12, shadow);
+    box(0, -0.6, -3.84, 36, landingOnly ? 12 : 5, landingOnly ? 10.8 : 6.45, 0xb8976e);
+    box(0, -0.6, landingOnly ? 6.96 : 2.59, 37, landingOnly ? 12.2 : 5.2, 0.37, limestone);
+    if (!landingOnly) {
+      box(0, -3.54, 13.22, 46, 5, 0.64, shadow);
+      box(0, -5.8, 16.87, 46, 0.41, 0.36, shadow);
+      for (let j = -22; j <= 22; j++) box(j, -5.8, 13.82, 0.17, 0.27, 3.12, shadow);
+    }
+  } else if (landingOnly) {
+    // A concrete apron slopes from the north boat door to the float.
+    ramp(40, 26, -6, 5, -20, 3.7);
+    ramp(40, 26, -20, 3.7, -33, -3.12);
   } else {
     box(0, -7, -1, 104, 6, 13, 0xd4d1c8);
     for (let j = -3; j <= 3; j++) {

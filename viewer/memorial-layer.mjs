@@ -24,15 +24,15 @@ export function riverPark(scene, flat = false) {
 
 // Walk builds a private bank over several frames. The time trial and
 // circuit still use the same geometry in the synchronous entry point.
-export function* riverParkSteps(bank, flat) {
+export function* riverParkSteps(bank, flat, decks, { boathouses, clearing } = {}) {
   bank.name = "Cambridge waterfront";
-  bank.userData.autumn = (yield* addParkSteps(bank, route)).userData.autumn;
+  bank.userData.autumn = (yield* addParkSteps(bank, route, decks)).userData.autumn;
   yield;
-  yield* addPathsSteps(bank, route, undefined, flat);
+  yield* addPathsSteps(bank, route, undefined, flat, decks);
   yield;
   addRiver(bank, route);
   yield;
-  yield* addWaterfrontSteps(bank, route, { flat });
+  yield* addWaterfrontSteps(bank, route, { flat, boathouses, clearing });
   yield;
   yield* addBeachSteps(bank);
 }

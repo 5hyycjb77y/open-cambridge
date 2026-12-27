@@ -409,7 +409,7 @@ export function* drapeGroundSteps(group, terrain, x, y) {
     else if (mesh.name === "Street lights") yield* liftVertices(mesh, terrain);
     else {
       // Lawns and the river stay below a raised bridge. Its pavement does not.
-      const low = mesh.name === "Ground and verges" || mesh.name === "Charles River";
+      const low = ["Ground and verges", "Charles River", "Paths below bridges"].includes(mesh.name);
       mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, (low && terrain.land) || terrain, [x, y]);
     }
   }

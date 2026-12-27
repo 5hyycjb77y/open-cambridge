@@ -390,7 +390,13 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   surface(streets.roads, road, 0);
   surface(streets.drives, road, 0.33);
   surface(streets.parking, road, 0.34);
-  surface(streets.footpaths, walk, 0.365);
+  // A path that runs under a raised bridge stays with the bank below it.
+  const lower = new Batch(mats.walk);
+  lower.alignSlabs = walk.alignSlabs;
+  if (walk.types) lower.types = [];
+  nearby(streets.footpaths, "poly", x, y, radius, (poly) =>
+    (streets.passesBelow?.(poly) ? lower : walk).plane(poly, 0.365, white));
+  lower.mount(group, "Paths below bridges");
   yield;
   // Separate survey polygons can leave fractions of an inch between
   // adjoining sidewalk edges. A recessed dark bedding strip keeps the

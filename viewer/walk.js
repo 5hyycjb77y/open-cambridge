@@ -13,7 +13,7 @@ import { nearBrook } from "./avenue-brook.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
 import { boathouseGrove } from "./district-riverside.mjs";
 import { addDecks } from "./neighborhoods/decks.mjs";
-import { residentialFronts } from "./homes/index.mjs";
+import { houseOpenings, residentialFronts } from "./homes/index.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
@@ -21,7 +21,7 @@ import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { stationWork, districtStudy, districtSites, districtLayer, districtHeight } from "./districts.mjs";
 import { studyFor, illustrationHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
-import { matchBridges, namesBridge } from "./bridge-search.mjs";
+import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
 import { bridgeBackdrop } from "./avenue-bridge.mjs";
@@ -90,6 +90,7 @@ import { longyWall } from "./longy-wall.mjs";
 import { concordHiker, nearHiker } from "./concord-hiker.mjs";
 import { downeySquare } from "./downey-square.mjs";
 import { cambridgeCommon, nearCircle } from "./cambridge-common.mjs";
+import { jfkPark, nearPark } from "./jfk-park.mjs";
 import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
@@ -104,6 +105,12 @@ import { treeShapes } from "./tree-mesh.mjs";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { buBridge, nearBridge, overBridge, shareRailway } from "./bu-bridge.mjs";
+import { eliot, eliotBridge, eliotUnderpass } from "./eliot-bridge.mjs";
+import { weeks, weeksBridge } from "./weeks-bridge.mjs";
+import { western, westernBridge } from "./western-bridge.mjs";
+import { riverStreet, riverStreetBridge } from "./river-street-bridge.mjs";
+import { anderson, andersonBridge } from "./anderson-bridge.mjs";
+import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverParkSteps, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
@@ -1149,10 +1156,20 @@ function inlandCourt(x, y) {
   return !state.plain && state.memorial && (focusB === domeStop.focus || hackMorning()) &&
     Math.hypot(x - domeStop.focus[0], y - domeStop.focus[1]) < 700 && !nearMemorial(x, y, 960);
 }
+const riverCrossings = [
+  [eliot, eliotBridge],
+  [weeks, weeksBridge],
+  [western, westernBridge],
+  [riverStreet, riverStreetBridge],
+  [anderson, andersonBridge],
+];
 async function buildBlock(seq, x, y, force) {
-  const bank = !state.plain && state.memorial && (nearMemorial(x, y, 960) || nearBridge(x, y, 960));
+  const bank = !state.plain && state.memorial && (nearMemorial(x, y, 960) || nearBridge(x, y, 960) ||
+    nearNewell(x, y, 960) || riverCrossings.some(([span]) => span.near(x, y, 960)));
   const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial);
-  if (changed && river) {
+  // Walk uses the district facades instead of the park's simplified boat bays.
+  // Rebuild the cached landings when the user switches those facades on or off.
+  if (river && (changed || river.userData.boathouses !== state.districts)) {
     dispose(river);
     river = null;
   }
@@ -1242,6 +1259,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   if (frontages) {
     frontages.hiker = nearHiker(x, y);
     frontages.common = nearCircle(x, y);
+    frontages.park = nearPark(x, y);
   }
   yield;
   const points = state.plain ? [] : blockTrees(x, y);
@@ -1310,7 +1328,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
   yield;
-  const openings = gateOpenings(frontages, gates);
+  const showHomes = !state.plain && new URLSearchParams(location.search).get("homes") !== "0";
+  const districtGates = gateOpenings(frontages, gates);
+  const openings = showHomes ? houseOpenings(group, P, hasModel, frontages, districtGates) : districtGates;
   const railing = basin && matchingRailings(local.perimeters);
   if (!state.plain) streetscape(g, local, x, y, fixtures,
     (...run) => (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
@@ -1392,6 +1412,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     longyWall(g, x, y, terrain);
     downeySquare(g, x, y, terrain);
     cambridgeCommon(g, x, y, terrain);
+    jfkPark(g, x, y, terrain);
   }
   if (deck) riverWall(g, x, y, terrain, basin);
   if (basin) {
@@ -1423,7 +1444,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   });
   yield;
   const appearances = new Map();
-  const homes = !state.plain && new URLSearchParams(location.search).get("homes") !== "0"
+  const homes = showHomes
     ? residentialFronts(h, nextMats, streets, walkDetail, P, g, x, y,
         (view,e,n)=>riseAt?.(byRow.get(view[4]),e,n) ?? 0,group) : null;
   yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, walkDetail, appearances, distantSites, homes);
@@ -1487,7 +1508,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // vegetation, terrain and texture work over the same cancellable slices.
   if (bank && !river) {
     const shore = stage.river = new T.Group();
-    yield* riverParkSteps(shore, true);
+    shore.userData.boathouses = state.districts;
+    const decks = terrain.enabled && terrain.raised ? terrain.decks : [];
+    yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: newellGround });
     yield* drapeDetailsSteps(shore, terrain.land ?? terrain);
     streetShadows(shore);
     if (!force) {
@@ -1563,6 +1586,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // view. Include a block of slack, then reuse it across block swaps.
   if (bank && nearBridge(x, y, 2600) && !river.getObjectByName("BU Bridge"))
     buBridge(river, terrain);
+  if (bank && terrain.enabled && terrain.raised) for (const [span, draw] of riverCrossings) {
+    if (span.near(x, y, 2200) && !river.getObjectByName(span.name)) draw(river, terrain);
+  }
+  if (bank && nearNewell(x, y, 2600) && !river.getObjectByName(newell)) newellBoathouse(river, terrain.land ?? terrain);
   if (river) river.visible = bank;
   syncRailBridge();
   lighting.corridor(!state.plain);
@@ -3451,7 +3478,10 @@ async function goPoint(x, y, { address = "", building, riverbend = false, stop, 
   await loadBlock(true);
   if (focusB !== target || !trees) return;
   trees.visible = !state.roof;
-  if (!riverbend && !stop && !transitStop) notice((address || "Map location") + " · City map point, no lot", 2300);
+  if (!riverbend && !stop && !transitStop) {
+    const named = !address && bridgeAt([x, y]);
+    notice(named ? named.title + " · " + named.hint : (address || "Map location") + " · City map point, no lot", 2300);
+  }
   dirty = true;
 }
 async function jump(i, initial = false, targetRow, address) {
@@ -3644,13 +3674,19 @@ async function reportEvidence(panel, b, p) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
+  if (drawing?.lower) {
+    const link = append("a", "USGS 2021 laser survey ↗");
+    link.href = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
   if (drawing?.roof?.banks > drawing?.roof?.recent) {
     const link = append("a", "City solar outlines ↗");
     link.href = "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_rooftopsolarpanels";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
-  if (drawing?.roof?.recent || drawing?.aerial) {
+  if (drawing?.roof?.recent || drawing?.roof?.lights || drawing?.aerial) {
     const link = append("a", "City aerial survey ↗");
     link.href = "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer";
     link.target = "_blank";
@@ -3836,9 +3872,11 @@ function describe(b) {
       " roof follows the assessor category. Its slopes and orientation are estimates.");
     if (joinery.wing) flags.push("Exterior details are illustrative. This secondary structure has no separate dwelling or entrance assigned here.");
     else if (!joinery.source) flags.push("Windows, woodwork and exterior colors are illustrative. Parcel use may cover multiple buildings.");
+    if (joinery.lower) flags.push("The illustration lowers the upper roof by " +
+      joinery.lower.toFixed(1) + " ft to fit the 2021 laser survey. Geometry keeps the City roof.");
     if (joinery.aerial) flags.push("Roof colors are estimated from City aerial photographs.");
-    if (joinery.roof?.recent) flags.push((joinery.roof.lights ? "Solar rows and roof lights" : "Solar rows") +
-      " follow the 2026 City aerial. Mounts and panel divisions are estimates.");
+    if (joinery.roof?.recent) flags.push("Solar rows follow the 2026 City aerial. Mounts and panel divisions are estimates.");
+    if (joinery.roof?.lights) flags.push("Roof lights follow the 2023 and 2026 City aerials. Their profiles are estimated.");
     if (joinery.roof?.banks > joinery.roof?.recent) flags.push("Solar panels follow 2018 City outlines. Mounts and panel divisions are estimates.");
     if (joinery.roof?.stacks) flags.push("Raised roof details follow 2021 laser returns. Their function is unknown.");
   }
@@ -4148,7 +4186,7 @@ function controls(locate) {
     }
     if (matches.length || spans.length) {
       const places = matches.map(p => '<button data-place="'+p.id+'">'+p.title+'<small>'+p.hint+'</small></button>').join("");
-      const bridges = spans.map(b => '<button data-stop="'+b.stop+'">'+b.title+'<small>'+b.hint+'</small></button>').join("");
+      const bridges = spans.map(b => '<button data-stop="'+bridgeLink(b)+'">'+b.title+'<small>'+b.hint+'</small></button>').join("");
       const other = hits.length || campus.length || inside || tunnels ? list.innerHTML : "";
       const first = namesBridge(query) || !other;
       const items = places + (first ? bridges : "");
@@ -4206,7 +4244,7 @@ function controls(locate) {
       if (btn.dataset.stop) {
         q.value = "";
         list.replaceChildren();
-        visitStop("#massave=" + btn.dataset.stop);
+        visitStop("#" + btn.dataset.stop);
       } else if (btn.dataset.place)goPlace(placeFor(btn.dataset.place)).catch(error);
       else if (btn.dataset.campus) location.assign(btn.dataset.campus);
       else {
@@ -4971,6 +5009,8 @@ async function start() {
   if (measured) {
     try {
       terrain = overBridge(createTerrain(measured, water));
+      streets.passesBelow = eliotUnderpass;
+      for (const [span] of riverCrossings) terrain = span.over(terrain);
     } catch (e) {
       console.warn("Invalid elevation grid. Showing level ground.", e);
     }

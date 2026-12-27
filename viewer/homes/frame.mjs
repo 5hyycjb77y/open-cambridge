@@ -111,7 +111,7 @@ export function openWalls(faces, cuts, shared = []) {
 
 // A recessed threshold seen at a tight street edge. Slice only the
 // nominated display plane, retaining both piers and its lintel.
-export function recess(faces, frame, left, right, height, depth) {
+export function recess(faces, frame, left, right, height, depth, floor=0) {
   const shell = [];
   for (const face of faces) {
     if (face[2] !== frame.reg) {
@@ -126,22 +126,22 @@ export function recess(faces, frame, left, right, height, depth) {
       clip(tri,p=>local(frame,p[0],p[1])[0]-right,shell);
     }
   }
-  backing(shell,frame,left,right,-depth,0,height);
+  backing(shell,frame,left,right,-depth,floor,height);
   return shell;
 }
 
 // Cut through the display wall all the way to the crown. Restore the
 // two spandrels with the original wall UVs. The stone voussoirs hide
 // the chord edges (largest error under 0.02 feet for a 3-foot radius).
-export function roundRecess(faces, f, x, radius, spring, depth) {
-  const top=spring+radius;
-  const shell=recess(faces,f,x-radius,x+radius,top,depth);
+export function roundRecess(faces, f, x, radius, spring, depth, rise=radius, floor=0) {
+  const top=spring+rise;
+  const shell=recess(faces,f,x-radius,x+radius,top,depth,floor);
   const at = (u,h) => [...point(f,u),h];
   for (let j=0; j<16; j++) {
     const a=j*Math.PI/16, b=(j+1)*Math.PI/16;
     const l=x-radius*Math.cos(a), r=x-radius*Math.cos(b);
     const L=f.start-l*f.sign, R=f.start-r*f.sign;
-    const bottom=at(l,spring+radius*Math.sin(a)), end=at(r,spring+radius*Math.sin(b));
+    const bottom=at(l,spring+rise*Math.sin(a)), end=at(r,spring+rise*Math.sin(b));
     if (j!==7) shell.push([[bottom,end,at(r,top)],[L,R,R],f.reg]);
     if (j!==8) shell.push([[bottom,at(r,top),at(l,top)],[L,R,L],f.reg]);
   }

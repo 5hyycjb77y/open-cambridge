@@ -69,11 +69,11 @@ export function neighbors(buildings, models, riseAt) {
       grid.get(key).push(b);
     });
   }
-  return b=>{
+  return (b,reach=26)=>{
     const [w,s,e,n]=b.box, found=new Set(), nearby=[];
-    bins(b.box,26,key=>{
+    bins(b.box,reach,key=>{
       for (const t of grid.get(key) ?? []) {
-        if (t[4]===b[4] || found.has(t) || !boxHit(t.box,w-26,s-26,e+26,n+26)) continue;
+        if (t[4]===b[4] || found.has(t) || !boxHit(t.box,w-reach,s-reach,e+reach,n+reach)) continue;
         found.add(t);
         nearby.push({b:t,box:t.box});
       }

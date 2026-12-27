@@ -3,19 +3,26 @@ import test from "node:test";
 import { Group, Matrix4, MeshBasicMaterial, Vector3 } from "three";
 import { houseBatch } from "./homes/batch.mjs";
 import { exteriorSource } from "./homes/evidence.mjs";
+import { insideRing } from "./entry.js";
+import { screenLines } from "./homes/dana.mjs";
 import { roofFinishes } from "./homes/finishes.mjs";
+import { seatedRoof } from "./homes/roof-levels.mjs";
+import { roofDetails } from "./homes/roofs.mjs";
+import levels from "./homes/roof-levels.json" with { type:"json" };
 import { local, point, roundRecess, planes, supported } from "./homes/frame.mjs";
 import { flight } from "./homes/grade.mjs";
 import { sameHouse, links } from "./homes/identity.mjs";
 import { depthUnder } from "./homes/neighbors.mjs";
-import { crosses } from "./homes/paths.mjs";
-import { fenceClearance } from "./homes/streets.mjs";
+import { approach, crosses, paths } from "./homes/paths.mjs";
+import { visibleRuns } from "./perimeters.js";
+import { fenceClearance, perimeterRadius } from "./homes/streets.mjs";
 import { onBow } from "./homes/terrace.mjs";
 import rows from "./homes/rows.json" with { type:"json" };
 import { localCity, savedModelRows } from "./homes/select.mjs";
 import { inspect, models } from "./homes/check.mjs";
-import { drawStudy, match } from "./homes/index.mjs";
+import { drawStudy, houseOpenings, match } from "./homes/index.mjs";
 import { dimensions, wallPlanes } from "./building-geometry.mjs";
+import { residentialRoofs } from "./residential-roofs.mjs";
 import { frontageStyle } from "./frontage.js";
 import reserved from "./homes/reserved.json" with { type:"json" };
 import sources from "./homes/evidence/sources.json" with { type:"json" };
@@ -50,10 +57,76 @@ test("A duplicate City ID cannot carry an elevation to a different lot or mesh",
   assert.ok(!sameHouse(b,lots,saved));
 });
 
+test("Seated upper roofs retain their triangles, pitch, footprint and source tile",async()=>{
+  const {B,P}=await localCity();
+  const byRow=new Map(B.map(b=>[b[4],b]));
+  const wanted=new Set(Object.keys(levels).map(Number));
+  const shapes=new Map(models(wanted));
+  assert.equal(shapes.size,wanted.size);
+  for (const [row,source] of shapes) {
+    const {cut,base,lower,hood,checked,before,after}=levels[row];
+    const b=byRow.get(row), original=source.vertices.slice();
+    const model=seatedRoof(b,P,source,()=>-1.966);
+    assert.ok(model && checked>=60 && before-after>=.75 && after<=.66);
+    assert.equal(model.index,source.index);
+    assert.equal(dimensions(model).base,base);
+    const finish=roofFinishes(b,[1,1,1],model);
+    if (row===11232) {
+      assert.ok(finish.pitched[0]>finish.pitched[2]*2 && finish.flat[2]>finish.pitched[2]*2);
+      assert.ok(finish.cover?.map.generateMipmaps);
+      assert.equal(finish.cover,roofFinishes(b,[1,1,1],model).cover);
+      assert.equal(roofFinishes(b,[1,1,1]).cover,undefined);
+      const parts=houseBatch();
+      assert.equal(roofDetails(b,parts,true,model).lights,5);
+      assert.equal(parts.trim.filter(t=>t[9]===0x52646c && Math.abs(t[10])===.4).length,4);
+    } else assert.equal(finish?.cover,undefined);
+    if (row===14285) {
+      const parts=houseBatch();
+      assert.ok(!roofDetails(b,parts,true,source));
+      assert.equal(roofDetails(b,parts,true,model).stacks,1);
+      const [body,cap,,left,right]=parts.trim;
+      near(body[3]-body[7]/2,31.8-model.lower);
+      near(cap[3]+cap[7]/2,34.89-model.lower);
+      assert.ok(left[10]>.5 && right[10]<-.5);
+      for (const skirt of [left,right]) {
+        const peak=skirt[3]-skirt[7]/2+.092+Math.abs(skirt[10])*skirt[6]/2;
+        near(peak,33.6-model.lower);
+      }
+    }
+    let count=0;
+    for (let k=0;k<original.length;k+=3) {
+      for (const i of [k,k+1]) assert.equal(model.vertices[i],original[i]);
+      const z=original[k+2], upper=z>=base+cut;
+      const porch=hood && !upper && z>=base+hood.source-.02;
+      near(model.vertices[k+2],z-(upper ? lower : porch ? hood.source-hood.top : 0));
+      if (upper) count++;
+    }
+    assert.ok(count>0 && count<original.length/3);
+    const moved=original.slice(); moved[1]+=.21;
+    const index=source.index.slice(); index[1]=index[0];
+    assert.ok(!seatedRoof(b,P,{...source,vertices:moved}));
+    assert.ok(!seatedRoof(b,P,{...source,index}));
+    assert.ok(!seatedRoof(b,P,{...source,floor:base+.12}));
+    assert.ok(!seatedRoof({...b,5:[]},P,source));
+    if (match(b,P).spec) {
+      assert.ok(match(b,P,true).spec.adjusted);
+      assert.equal(match(b,P,false),undefined);
+    }
+    if (hood) {
+      const flat=seatedRoof(b,P,source,()=>0);
+      const i=original.findIndex((z,k)=>k%3===2 && Math.abs(z-base-hood.source)<.01);
+      assert.ok(i>=0 && flat.vertices[i]-base>8.4);
+      assert.ok(Math.abs(model.vertices[i]-base-hood.top)<.01);
+    }
+    assert.deepEqual(source.vertices,original);
+  }
+});
+
 test("Photo studies retain their wall supports, thresholds and separate flights",async()=>{
   const {B,P,streets}=await localCity();
   const wanted=new Set([5955,5995,14050,14435,5493,5608,7403,7523,7642,
-    5369,5403,8890,9733,11269,11318,5668,6225,6532,11876,12396]);
+    5369,5403,8890,9733,11269,11318,5668,6225,6532,11876,12396,
+    5960,8259,10160,15473,12225,12236,14145,8400,6543]);
   const solids=new Map(models(wanted));
   assert.equal(solids.size,wanted.size);
   const lots=new Map(B.map(b=>[b[4],b]));
@@ -61,24 +134,187 @@ test("Photo studies retain their wall supports, thresholds and separate flights"
   // rear building and retain that building's automatic treatment.
   assert.deepEqual(match(lots.get(5955),P).spec.addresses,[31381]);
   assert.ok(!match(lots.get(15880),P)?.spec);
-  for (const [row,model] of solids) {
+  for (const [row,source] of solids) {
     const b=lots.get(row), {spec,paint}=match(b,P);
-    const {faces}=wallPlanes(model,dimensions(model),b[7]?.[2],b[8]?.[2],null,()=>{});
-    const original=structuredClone(faces);
+    const model=seatedRoof(b,P,source)??source;
+    const panels=[];
+    const {faces}=wallPlanes(model,dimensions(model),b[7]?.[2],b[8]?.[2],null,pts=>panels.push(pts));
+    const original=structuredClone(faces), roof=structuredClone(panels);
     const style=frontageStyle(b,"wood",paint);
     let output;
-    function draw(s,success,building=b) {
+    function draw(s,success,building=b,triangles=panels) {
       const batch=houseBatch();
       batch.at(17,f).box(1,1,1,1,1,1,0x987653);
-      const made=drawStudy(building,faces,style,s,batch,streets);
+      const made=drawStudy(building,faces,style,s,batch,streets,true,undefined,triangles);
       output=batch;
       assert.equal(!!made,success,"elevation "+row);
       assert.deepEqual(faces,original,"Changed original triangles "+row);
+      assert.deepEqual(panels,roof,"Changed original roof "+row);
       if (!made) assert.deepEqual([batch.trim.length,batch.lamps.length,batch.panes.length,
         batch.footings.length,batch.trim[0][0]],[1,0,0,0,17],"Partial detail "+row);
       return made;
     }
     const made=draw(spec,true);
+    if (row===6543) {
+      assert.equal(made.entrances.length,0);
+      const {frame}=made, {perimeters}=streets;
+      assert.equal(screenLines(frame,perimeters)?.length,2);
+      assert.ok(!screenLines({...frame,X:frame.X+1},perimeters));
+      for (const id of [3234,3292]) {
+        const fences=perimeters.fences.filter(([key])=>key!==id);
+        assert.ok(!screenLines(frame,{...perimeters,fences}));
+      }
+      const screens=output.trim.filter(t=>t[9]===0xc8ae91);
+      assert.equal(screens.length,8);
+      const arch=output.trim.filter(t=>t.turn && t[8]===.427);
+      assert.equal(arch.length,24);
+      const [X,Y]=point(frame,37.17,4.26);
+      const gate={...frame,X,Y};
+      const hedge=[...visibleRuns(perimeters,X,Y,25)].find(a=>a[4]===20214);
+      const pad=perimeterRadius(...hedge.slice(4,7));
+      assert.ok(!crosses(gate,hedge[7],2.16+pad,-.34-pad,.34+pad));
+      const drive=streets.drives.find(([ring])=>insideRing(ring,...point(frame,47,5).map(v=>10*v)));
+      assert.ok(drive);
+      const lot=P[b[5][0][0]][8];
+      for (const [,X,Y,,u,v,w] of [...screens,[,gate.X,gate.Y,,gate.u,gate.v,3.77]]) {
+        const center={X,Y,u,v}, half=w/2+.28;
+        const meets=poly=>poly.some(r=>crosses(center,r,half,-.32,.32,0,true));
+        assert.ok(lot.some(poly=>insideRing(poly[0],X*10,Y*10) && !meets(poly)));
+        assert.ok(!insideRing(drive[0],X*10,Y*10) && !meets(drive));
+      }
+      for (const bad of [{axis:2},{belt:10},{columns:[4,13,20,22]},{project:1.5}])
+        draw({...spec,dana:{...spec.dana,...bad}},false);
+      const detail=houseBatch();
+      assert.ok(!roofDetails(b,detail,true,source));
+      assert.ok(!roofDetails(b,detail,true,{...model,lower:model.lower+.15}));
+      assert.equal(detail.trim.length,0);
+      assert.equal(roofDetails(b,detail,true,model).lights,5);
+      const curbs=detail.trim.filter(t=>t[9]===0x665f56);
+      assert.equal(curbs.length,5);
+      // Each corner of the sloped flashing should straddle the actual
+      // illustrated surface, including the light on the opposite pitch.
+      for (const [,X,Y,h,u,v,w,H,d,,a,c] of curbs) {
+        const faces=panels.map(t=>t.map(([x,y,z])=>[...local({X,Y,u,v},x,y),z]));
+        for (const dx of [-w/2,w/2]) for (const dz of [-d/2,d/2]) {
+          const hit=z=>faces.some(t=>depthUnder(t,dx-.001,dx+.001,z,dz-.001,dz+.001)<dz+.001);
+          const center=h+a*dx+c*dz;
+          assert.ok(hit(center-H/2) && !hit(center+H/2));
+        }
+      }
+    }
+    if (spec.balconies) {
+      // The pier and wall material uses true scale even on the short
+      // returns and keeps the gap on the lobby axis open.
+      assert.equal(made.boundary.courses.length,14*8);
+      for (const [tri,uv] of made.boundary.courses) {
+        for (let i=0;i<3;i++) {
+          const j=(i+1)%3;
+          near(Math.hypot(...tri[i].map((x,k)=>x-tri[j][k])),
+            8*Math.hypot(...uv[i].map((x,k)=>x-uv[j][k])));
+        }
+      }
+      const {height,deck}=spec.balconies, {plates}=made;
+      const level=panels.filter(t=>t.every(p=>Math.abs(p[2]-height)<.027));
+      assert.deepEqual([panels.length,level.length,plates.size],[73,17,12]);
+      for (const [tri,lower] of plates) {
+        assert.ok(level.includes(tri));
+        assert.deepEqual(lower,tri.map(([x,y])=>[x,y,deck]));
+      }
+      // Three balcony fronts and their returns lose the old coping.
+      // The five neighbouring roof triangles at this level retain it.
+      const trim=p=>residentialRoofs(new Group()).building({...b,homeDetail:true},
+        model,dimensions(model),47,style,p);
+      const all=trim();
+      assert.equal(all.coping,50);
+      assert.deepEqual(trim(plates),{...all,coping:41});
+      const first=plates.keys().next().value;
+      for (const input of [null,[...panels,first],panels.filter(p=>p!==first),
+        panels.map(p=>p===first ? [[p[0][0]+.07,...p[0].slice(1)],p[1],p[2]] : p)])
+        draw(spec,false,b,input);
+      draw(spec,true,b,panels.slice().reverse());
+      draw({...spec,balconies:{height,deck:deck-.45}},false);
+    }
+    if (spec.bolton) {
+      assert.equal(made.apron.length,4);
+      assert.equal(made.caps.length,14);
+      const {axis,inside,court,turn}=spec.bolton;
+      const removed=new Set(turn.map(([i])=>planes(faces)[i].reg));
+      assert.ok(made.shell.filter(t=>removed.has(t[2])).every(([pts])=>
+        pts.every(p=>p[2]>spec.bolton.tower-2.43)));
+      for (const point of made.caps.flat()) assert.ok(point.every(Number.isFinite));
+      const at=([,x,y])=>local(made.frame,x,y);
+      // No horizontal trim may run across the stair light in the
+      // centre of the court, even on the wall between storeys.
+      const lights=output.panes.filter(p=>Math.abs(at(p)[1]-.171)<.005 &&
+        Math.abs(at(p)[0]-made.frame.width/2)<.02);
+      assert.equal(lights.length,3);
+      for (const p of lights) for (const t of output.trim) {
+        const [x,d]=at(t);
+        if (d+t[8]/2<.172 || t[6]<made.frame.width/2 || Math.abs(x-at(p)[0])>.08) continue;
+        assert.ok(Math.abs(t[3]-p[3])>=(t[7]+p[7])/2-.002,"Blocked court light "+row);
+      }
+      for (const bad of [{axis:axis+1},{court:[court[1],court[0]]},
+        {inside:[[0,0],...inside.slice(1)]},{turn:[turn[1],...turn.slice(1)]}])
+        draw({...spec,bolton:{...spec.bolton,...bad}},false);
+    }
+    if (row===8400) {
+      const {frame,walk,stair}=made;
+      const {x,run,width}=walk;
+      const lines=[...visibleRuns(streets.perimeters,frame.X,frame.Y,90)];
+      const path=(barriers,edge=spec.garden.edge,next)=>approach(streets,P[b[5][0][0]],barriers,
+        made.shell,frame,x,run,width,next,{...walk,garden:{edge}});
+      const pts=path(lines);
+      const offsets=pts.map(p=>local(frame,...p));
+      const floor=paths(streets,P,new Group(),{w:5,h:5,mat:new MeshBasicMaterial()},frame.X,frame.Y,180);
+      floor.add(b,made.shell,null,made);
+      const {pavingType,position}=floor.finish().geometry.attributes;
+      assert.equal(pavingType.count,position.count);
+      assert.deepEqual(Array.from(pavingType.array),[2,1,2,1,2].flatMap(key=>[key,key,key,key]));
+      for (const i of [10468,10469]) assert.ok(lines.some(a=>a[4]===i));
+      assert.ok(offsets[2][1]>49 && offsets[2][1]<51 && offsets[3][1]<offsets[2][1]);
+      const at=(x,z)=>point(frame,x,z).map(v=>Math.round(v*10));
+      const fence=[...at(0,43),...at(22,43)];
+      assert.ok(!path([...lines,[frame.X+28,frame.X+51,frame.Y-5,frame.Y+24,-1,"FENCE",0,fence]]));
+      assert.ok(!path(lines,[1,2,3,4]));
+      assert.ok(!path(lines,undefined,{hit:(_f,_l,_r,_h,_d,end)=>end>48}));
+      assert.ok(Math.abs(stair.x-spec.arch.x)+stair.width/2<4.32-.77);
+      assert.equal(output.trim.filter(t=>t.shaft && t[7]>3).length,2);
+      for (const bad of [{x:2},{rise:6.25},{depth:9},{radius:4}])
+        draw({...spec,arch:{...spec.arch,...bad}},false);
+    }
+    if (row===8259) {
+      assert.equal(made.caps.length,4);
+      assert.equal(output.trim.filter(t=>t.round).length,4);
+      assert.equal(output.panes.filter(t=>t.round).length,0);
+      for (const bad of [{hoodRise:.4},{ridge:9},{ridge:0}])
+        draw({...spec,entry:{...spec.entry,...bad}},false);
+    }
+    if (row===9733) assert.equal(made.caps.length,3);
+    if (row===5960) {
+      assert.ok(!made.entrances.length && made.walk.width>8);
+      for (const bad of [{hood:[24,25,23]},{x:27},{rails:[11,10,23,35]}])
+        draw({...spec,lobby:{...spec.lobby,...bad}},false);
+    }
+    if (row===10160) assert.equal(made.entrances.length,0);
+    if (row===15473) {
+      for (const bad of [{depth:4.72},{left:14},{right:7}])
+        draw({...spec,unionHouse:{...spec.unionHouse,...bad}},false);
+      const path=[32988,-48827,32918,-48923,32845,-48863,32536,-48619,31913,-48143];
+      const fallback=()=>null;
+      const gate=(group,loaded=true,owner)=>houseOpenings(group,P,()=>loaded,owner,fallback);
+      for (const other of [gate([]),gate([b],false),gate([b],true,new Set([row])),
+        gate([Object.assign(Object.create(b),{0:"another building"})])])
+        assert.equal(other,fallback);
+      const split=gate([b]), pieces=split(13908,"FENCE",path);
+      assert.deepEqual(pieces,made.walk.gate(13908,"FENCE",path));
+      assert.deepEqual(pieces[0].slice(0,-2),path.slice(0,-2));
+      assert.deepEqual(pieces[1].slice(2),path.slice(-2));
+      const gap=Math.hypot(pieces[1][0]-pieces[0].at(-2),pieces[1][1]-pieces[0].at(-1))/10;
+      assert.ok(gap>made.walk.width && gap<8.6);
+      assert.equal(split(13908,"WALL",path),null);
+      assert.equal(split(13908,"FENCE",[32989,...path.slice(1)]),null);
+      assert.equal(split(13907,"FENCE",path),null);
+    }
     if (spec.entry?.underHood) {
       const ids=spec.entry.underHood, [front,l,r]=ids, walls=planes(faces);
       for (const i of ids) {

@@ -131,3 +131,16 @@ test("Grasses and shrubs clear the entire painted width of the bike path", () =>
   }
   assert.ok(count > 1000);
 });
+
+test("only the illustrated boathouses in Walk replace the park boat bays", () => {
+  const counts = (flat, boathouses) => {
+    const scene = new T.Scene();
+    addWaterfront(scene, [], { flat, boathouses });
+    return ["Weld boat bays and slips", "Cambridge Boat Club launch"]
+      .map(name => scene.getObjectByName(name).geometry.attributes.position.count);
+  };
+  const full = counts(false), landing = counts(true, true);
+  assert.deepEqual(counts(true), full, "Circuit keeps the full bays on a flat route");
+  assert.deepEqual(counts(true, false), full, "Walk with the district layer off");
+  for (let i = 0; i < full.length; i++) assert.ok(landing[i] > 0 && landing[i] < full[i]);
+});
