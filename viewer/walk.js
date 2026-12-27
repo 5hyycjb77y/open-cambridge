@@ -3783,8 +3783,10 @@ function describe(b) {
       ? "The illustrated wing rises to about " + fmt(exterior.peak) +
         " ft using 2021 laser measurements. No City model is matched here. " : "") +
     (exterior.sourcePeak != null && exterior.peak
-      ? "An illustrated upper volume reaches " + fmt(exterior.peak) +
-        " ft above grade. The City model shows an earlier construction stage. " : "") +
+      ? exterior.shapeNote
+        ? "The illustrated peak is " + fmt(exterior.peak) + " ft above grade. "
+        : "An illustrated upper volume reaches " + fmt(exterior.peak) +
+          " ft above grade. The City model shows an earlier construction stage. " : "") +
     (exterior.shapeNote ? clean(exterior.shapeNote) + " " : "") +
     (exterior.terrace ? "Entrance terrace and stair levels are illustrated. " : "") +
     (exterior.supported ? "The deck keeps its clearance above the City model’s ground level. " : "") +

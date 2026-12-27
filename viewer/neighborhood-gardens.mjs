@@ -2,6 +2,19 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Fresh Pond clubhouse. The high canopy follows the course edge.
+  [9904, {
+    trees: [
+      [-11138.4, 1105.1, 27], [-11142.9, 1124.3, 26], [-11127.4, 1137.2, 16],
+      [-11136.1, 1163, 19], [-11110.3, 1155, 14], [-11089.8, 1157, 20],
+      [-11067.3, 1155.3, 21], [-11048.6, 1151.6, 18], [-11030.1, 1157.4, 16],
+      [-11011.3, 1140, 22],
+    ],
+    shrubs: [
+      [-11096.7, 1097.8, 4.8, 2.8], [-11093.7, 1096.9, 4.3, 2.77],
+      [-11089.7, 1095.7, 5.7, 2.89], [-11087.8, 1095.7, 3.31, 2.81],
+    ],
+  }],
   // Huron Avenue. Narrow foundation plantings at the Russell entrance.
   [9703, {
     trees: [[-11341, 889.9, 2.6]],

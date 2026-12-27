@@ -33,9 +33,16 @@ export const racks = [
   [5832, 2310, 2275.1, -2745.2, 118, 1],
 ];
 
-// Racks on school and library property include private approaches.
+// Racks on civic property include school, recreation and library approaches.
 // They use the same City source as the sidewalk racks above.
 export const schoolRacks = [
+  // The six clubhouse stands run across the short end of the lot.
+  [9904, 2230, -11061.2, 1075.2, 17, 0],
+  [9904, 2231, -11057.9, 1074.0, 17, -1],
+  [9904, 2232, -11055.1, 1073.1, 17, 0],
+  [9904, 2233, -11052.2, 1072.1, 17, 0],
+  [9904, 2235, -11049.3, 1071.0, 17, 1],
+  [9904, 2234, -11046.4, 1069.7, 17, 0],
   [9703, 1309, -11259.5, 898.9, 105, 1],
   [9703, 1310, -11258.6, 901.6, 105, 0],
   // Spring St has repeated addresses in each group. One stand at each point.

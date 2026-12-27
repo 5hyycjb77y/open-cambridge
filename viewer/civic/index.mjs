@@ -28,6 +28,7 @@ import { highSchool } from "./essex-high.mjs";
 import { middleSchool } from "./essex-middle.mjs";
 import { annunciation } from "./annunciation.mjs";
 import { russell } from "./russell.mjs";
+import { freshPond } from "./fresh-pond.mjs";
 
 const schedule = {
   3438: plaza,
@@ -42,6 +43,7 @@ const schedule = {
   8998: haggerty,
   9581: lexington,
   9703: russell,
+  9904: freshPond,
   12741: reservoir,
   14241: paul,
   14321: tabernacle,

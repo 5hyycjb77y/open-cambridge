@@ -102,4 +102,9 @@ export const sources = {
     "https://www.nitscheng.com/project/west-cambridge-youth-center/",
     "680 Huron Ave",
   ],
+  9904: [
+    "Clubhouse · City of Cambridge, p. 19",
+    "https://www.cambridgema.gov/-/media/files/cpa/projectsrecommendations/fy26cpaprojectrecommendationsbook.pdf#page=23",
+    "691 Huron Ave",
+  ],
 };

@@ -844,3 +844,30 @@ test("Huron glazing stays over the folded stair, and the three panel banks follo
     assert.ok(Math.abs(area - 830.05) < 0.03);
   }
 });
+
+test("the clubhouse uses the walk, the roof ridge and cupola from its own solid on the large park parcel", () => {
+  const { study, b, model, display } = rows.get(9904);
+  const size = dimensions(model);
+  assert.equal(b[0], "236-1");
+  assert.equal(study.address, "691 Huron Ave");
+  const affected = Array.from(model.vertices.keys()).filter((i) => display.vertices[i] !== model.vertices[i]);
+  assert.equal(affected.length, 75);
+  assert.ok(affected.every((i) => i % 3 === 2));
+  const altered = { ...model, vertices: model.vertices.slice() };
+  altered.vertices[affected[0]] = size.base + 7;
+  assert.equal(study.displayShape(altered, size), altered);
+  assert.equal(schoolRacks.filter((r) => r[0] === 9904).length, 6);
+  for (const mobile of [true, false]) {
+    const log = trace(9904, 46, mobile);
+    const entry = log.find((w) => w.f.front);
+    assert.ok(Math.abs(entry.f.h - 10.77) < 0.01);
+    assert.equal(entry.glass.filter((a) => a[5] === 3).length, 1);
+    assert.equal(entry.glass.filter((a) => a[5] === 1).length, 4);
+    assert.equal(entry.column.filter((a) => a[5] === 0x4c7267).length, 4);
+    assert.equal(entry.box.filter((a) => a[6] === 0x949e98).length, 44);
+    assert.equal(entry.box.filter((a) => a[6] === 0xdcd6c9).length, 2);
+    const wings = log.filter(({ f }) => f.bearing > 196 && f.bearing < 198 && f.w > 21 && f.w < 23);
+    assert.deepEqual(wings.map((w) => w.glass.length).sort(), [2, 4]);
+    assert.ok(wings.every((w) => w.form.some((a) => a[0].length === 17 && a[2] === 0x334746)));
+  }
+});
