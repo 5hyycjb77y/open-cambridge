@@ -6,14 +6,15 @@
 
 - **Road:** the City's street snapshot gives the alignment, pavement, sidewalks and lane lines. Its polygons end about 508 feet from the Memorial Drive end. The drawing continues the same cross-section to a stone wall at the last street node.
 - **Track:** the centerline is [MassGIS Trains](https://www.mass.gov/info-details/massgis-data-trains), Grand Junction, read December 26, 2026. It puts the track under the Boston end of the arch.
-- **Ground:** the elevation data is bare earth, so it leaves the bridge out and drops to the river. The road is lifted from that surface. Lawns, banks and water are not.
+- The bare earth data drops to river level. In terrain mode the roadway now follows [USGS deck returns from March 20, 2021](../docs/audit/bridges.md), rising to about 41 ft relative to NAVD88. The drawn cutoff at station 700 extends past the route. It does not locate the far abutment. Lawns, banks and water retain separate elevations.
+- The [City’s October 2006 study](../evidence/records/grand-junction-spans.json) records six railroad spans and the original two-track design. Its [section 1 photograph](https://www.cambridgema.gov/-/media/files/cdd/transportation/projects/grandjunction/historical_documents/grand_junction_report_2006.pdf#page=38) shows the crossing below the road.
 
 ## What is estimated from photographs
 
 The photographs were taken on foot on December 26, 2026 by mterwiesch. Phone positions drifted by hundreds of feet on the bridge, so they were not used to place anything.
 
-- Road height, arch height, tower positions, panel count and every steel size. None is a survey, a clearance or an engineering record.
-- The rail bridge's height, its six spans and the spacing of its piers.
+- Arch height, tower positions, panel count and every steel size. None is a survey, a clearance or an engineering record.
+- The rail bridge’s height and pier spacing. Visible parts of the lower deck in the 2021 scan disagree with the illustrated grade. Treat this lower crossing as schematic. The upper bridge obscures part of it.
 - The two rail bays: one still has a track. The upstream bay has open floor framing.
 - A green steel stair down each side of the Boston approach. Both tops are photographed. The number of steps, the landings and the foot are estimates. Walk does not climb them.
 - Rivet rows on the arch plates. Their pattern is simplified and is not a count.
@@ -39,7 +40,7 @@ Panel colors and their order follow the photographs span by span on both outer s
 
 ## State arms and name tablet
 
-The downstream tower at the Boston end carries the bronze arms of Massachusetts and the 1949 tablet that names the bridge. Both are redrawn from one photograph, and their sizes are estimates. The tablet's words are transcribed. The university seal is only a plain round boss. At least two of the other towers carry an emblem that is too far away to read in the photographs. All three repeat the stone shape with a plain shield.
+The [archival account and photographs](../evidence/records/bu-bridge-naming.json) distinguish the opening as Cottage Farm Bridge in 1928 from the naming ceremony in May 1949. The downstream tower at the Boston end carries the bronze arms of Massachusetts and the 1949 tablet that names the bridge. Both are redrawn from one photograph, and their sizes are estimates. The tablet's words are transcribed. The university seal is only a plain round boss. At least two of the other towers carry an emblem that is too far away to read in the photographs. All three repeat the stone shape with a plain shield.
 
 ## Where the railway goes
 
@@ -49,8 +50,8 @@ The Grand Junction line passes under the Boston end of the arch, crosses the riv
 
 The roads under the Boston approach, the detail of the university seal, and the mural on a building beyond the Boston end.
 
-[An open proposal by another contributor](https://github.com/burhanazeem/open-cambridge/pull/113) draws the whole Grand Junction line with trains as a separate view. If both are merged, one of the two rail bridges should be switched off in that view.
+The [Grand Junction scenario](../grand-junction/) was added in [#113](https://github.com/burhanazeem/open-cambridge/pull/113). Walk uses `shareRailway` to hide the ordinary track while the scenario supplies its own. Passenger service is hypothetical.
 
 ## Check it
 
-Run `node --test viewer/bu-bridge.test.mjs` from the repository root. To compare by eye, open Walk at BU Bridge, stand on the downstream sidewalk near the Boston towers and look down toward Cambridge.
+Run `node --test viewer/bu-bridge.test.mjs viewer/bridge-profiles.test.mjs` from the repository root. To compare by eye, open Walk at BU Bridge, stand on the downstream sidewalk near the Boston towers and look down toward Cambridge.

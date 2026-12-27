@@ -4,7 +4,7 @@
 
 ## What the public records describe
 
-[Condition 10 of the SP410 decision, pages 41–42](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp410/sp410_decision_20261109.pdf#page=41) describes a public bicycle and pedestrian bridge across the tracks, subject to MBTA approval, with provision for a station connection. The [Fitchburg Line ridership study presentation](https://www.cambridgema.gov/-/media/files/cdd/transportation/transitcommittee/2026/02feb/2025_02_05_tacslides_a_ncbeb.pdf#page=5) supplies context for studying a stop. These records do not establish approval of the park, rail cap or station pictured here.
+The Planning Board [decided PB-410 on September 15, 2026 and filed it on November 9](../../evidence/records/alewife-bridge-decision.json). [Condition 10, pages 41–42](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp410/sp410_decision_20261109.pdf#page=41) authorizes a public bicycle and pedestrian bridge across the tracks, subject to MBTA approval. A revised design may incorporate a station if it provides an equivalent crossing. The [February 5, 2026 study map](https://www.cambridgema.gov/-/media/files/cdd/transportation/transitcommittee/2026/02feb/2025_02_05_tacslides_a_ncbeb.pdf#page=5) distinguishes a potential station zone from the Red Line station. The study addressed ridership. It left costs, feasibility and service changes open. These records do not establish approval of the park, rail cap or station pictured here.
 
 ## What the model uses
 

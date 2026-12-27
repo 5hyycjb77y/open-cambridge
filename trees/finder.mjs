@@ -1,6 +1,6 @@
 import {
   records, palette, display, category, others, byLabel, nearStreet, nearestStreet,
-  streetSearch, readHash, hashFor, reach, treeCircle, radius, recordsAt, shareURL
+  streetSearch, readHash, hashFor, reach, treeCircle, radius, recordsAt, shareURL, treeTitle, nameNote, aerialURL, treeHistory
 } from "./records.mjs";
 import {createMap} from "./map.mjs";
 
@@ -173,14 +173,19 @@ function finder(data) {
   const state = () => ({street,label,selected,date:data.date});
 
   function detail(tree) {
-    $("treeName").textContent = display(tree.name);
+    $("treeName").textContent = treeTitle(tree);
+    $("names").textContent = nameNote(tree);
+    $("names").hidden = !$("names").textContent;
+    $("history").textContent = treeHistory(tree);
+    $("earlier").href = aerialURL(tree, 2021);
+    $("aerial").href = aerialURL(tree);
     $("drawing").replaceChildren(leaf(tree.name));
     const nearest = nearestStreet(data.streets,tree);
     const near = nearest.distance<180 ? "Near "+nearest.name :
       "About "+number(Math.round(nearest.distance/10)*10)+" ft from "+nearest.name;
     $("near").textContent = near;
     const n = data.labels.get(tree.name);
-    $("fact").textContent = !tree.name ? "The City left the name blank for this record." :
+    $("fact").textContent = !tree.name ? "The short label is blank in the City file." :
       n===1 ? "The only tree record with this label on the map." :
       "One of "+number(n)+" tree records labeled “"+tree.name+"” on the map.";
     if (results===data.trees && n>1) {
@@ -188,7 +193,7 @@ function finder(data) {
       const within = "within "+radius+" ft";
       $("fact").textContent = total===1 ? "No other tree records "+within+"." :
         "Of "+count(total)+" "+within+", "+number(same)+" "+
-        (same===1 ? "has " : "have ")+(tree.name ? "this label." : "no label.");
+        (same===1 ? "has " : "have ")+(tree.name ? "this short label." : "no short label.");
     }
     const group = recordsAt(results,tree);
     $("shared").hidden = group.length===1;
@@ -200,13 +205,13 @@ function finder(data) {
     rows.onchange = null;
     if (group.length>1) {
       $("sharedCount").textContent = group.length+" records at this point";
-      rows.append(...group.map(t=>new Option("Row "+t.row+" · "+display(t.name)+wireNote(t),t.row)));
+      rows.append(...group.map(t=>new Option("Row "+t.row+" · "+treeTitle(t)+wireNote(t),t.row)));
       rows.value = String(tree.row);
       rows.onchange = () => select(group[rows.selectedIndex]);
     }
     $("walk").href="../walk.html#point="+Math.round(tree.x)+","+Math.round(tree.y);
     $("share").textContent="Copy link";
-    $("status").textContent=display(tree.name)+". "+near+". Row "+tree.row+"."+
+    $("status").textContent=treeTitle(tree)+". "+nameNote(tree)+". "+near+". "+treeHistory(tree)+" Row "+tree.row+"."+
       (group.length>1 ? " "+$("sharedCount").textContent+"." : "");
   }
   function show({street:name,label:type,selected:tree}, save = true) {

@@ -4,6 +4,8 @@ Cambridge published **321,390 motor vehicle movements and 5,541 bicycle movement
 
 [Site index with City IDs and coordinates](../walk/traffic/index.json) · [Central Square CSV](../sources/Central-Square-turns-2026-12-16.csv) · [Other 18 intersections, compressed CSV](../sources/Cambridge-turns-2026-12-16.csv.gz) · [All registered sensor locations, CSV](../sources/Miovision-intersections-2026-12-25.csv)
 
+[View all 1,824 quarter hours and the December 27 source check](audit/mobility.md#traffic-replay)
+
 ## Comparing intersections
 
 [Serve the checkout locally](../README.md#try-it-locally) and open [the replay](http://127.0.0.1:8000/central-traffic.html). Select the intersection name to see the map and list. On a phone, use the list. Sort by daily total, bicycles or name. Locations with gaps have an asterisk. A change of location keeps the playback time, speed and camera preset and clears the direction filter. Pause to capture a link to the current view.

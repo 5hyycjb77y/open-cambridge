@@ -108,7 +108,11 @@ export function createTerrain(data, water = []) {
       g.cols * g.rows * fine * fine > 4e6 || !Array.isArray(data.values) || data.values.length !== g.rows ||
       data.values.some(row => !Array.isArray(row) || row.length !== g.cols || !row.every(Number.isFinite)))
     throw Error("Invalid terrain grid");
-  const cols = (g.cols - 1) * fine + 1, rows = (g.rows - 1) * fine + 1, { west, north } = g;
+  // The last 120 ft of the illustrated Boston approach extend past the
+  // southern edge of the DEM. Keep the same clamped ground there, but give
+  // the street lattice room to taper back to it instead of ending on a step.
+  const padding = water.length ? 8 : 0;
+  const cols = (g.cols - 1) * fine + 1, rows = (g.rows - 1) * fine + 1 + padding, { west, north } = g;
   const z = new Float32Array(cols * rows);
   for (let j = 0; j < rows; j++)
     for (let i = 0; i < cols; i++) z[j * cols + i] = sampleGrid(data, west + i * LATTICE, north - j * LATTICE);

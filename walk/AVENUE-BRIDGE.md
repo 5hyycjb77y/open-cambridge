@@ -41,7 +41,9 @@ December 26, 2026 photographs by mterwiesch, taken from the river path west of t
 - Gaps between piers that alternate between wide and narrow.
 - A river wall with a granite edge below the green railing, a small foot under each railing panel, and a green slatted bench on a pad with a granite border.
 
-The deck height of about 10.4 ft above the river, its 3.5 ft crown, the 105 ft and 76 ft gaps, girder depths, the number of girders, the wall's block pattern and the bench's position are estimates from these views. They are not survey or engineering measurements.
+In terrain mode the road follows [USGS observations on March 20, 2021](../docs/audit/bridges.md). The highest fitted station is about 24 ft relative to NAVD88. The profile continues to station 2100, beyond the last walk node. The drawing then blends into the edge of the terrain. Its water level is illustrative, so the elevation cannot give clearance.
+
+The [original bridge opened on September 1, 1891](../evidence/records/harvard-bridge-opening.json). The [historical engineering record](https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1200/ma1293/data/ma1293data.pdf#page=5) describes piers spaced 75 to 105 ft apart before reconstruction. The drawing’s 105 ft and 76 ft gaps remain approximate. Girder depths and counts, the wall pattern and the bench position are visual estimates.
 
 The Charles Circuit and the level street setting have no measured ground. There the river is only 4.5 ft below the road, so the girders reach the water and the piers are hidden.
 
@@ -49,6 +51,6 @@ Photograph records: [piers](../evidence/records/harvard-bridge-piers.json), [ben
 
 ## Limits and checks
 
-The earlier references were checked December 25, 2026. The later photo records give their own observation and review dates. The geometry of the water surface comes from the existing City hydrography triangles. A shader places the ripple pattern visually below the eye. It does not measure river level, and the clearance under the deck is an estimate. The slight rise near the far edge keeps the drawing clear of the land mask. Lamps, shadows, walkers, cyclists, vehicles, greenery and signal states are illustrative. The study contains no downloaded photographs. The credited photographs above are kept as evidence and are not used as textures.
+The earlier references were checked December 25, 2026. The later photo records give their own observation and review dates. The geometry of the water surface comes from the existing City hydrography triangles. A shader places the ripple pattern visually below the eye. It does not measure river level, and the clearance under the deck is an estimate. Lamps, shadows, walkers, cyclists, vehicles, greenery and signal states are illustrative. The credited photographs document the scene. The renderer does not use them as textures.
 
-Run `node --test viewer/avenue-bridge.test.mjs viewer/harvard-deck.test.mjs` and `python3 evidence/check.py` from the repository root. To compare visually, look south toward Boston from the middle of the crossing. Turn to face Cambridge, then compare the west sidewalk at the Memorial Drive end with the 364.4 mark and the plaque. Switch to Geometry to inspect the original flat surface data.
+Run `node --test viewer/avenue-bridge.test.mjs viewer/harvard-deck.test.mjs viewer/bridge-profiles.test.mjs` and `python3 evidence/check.py` from the repository root. To compare visually, look south toward Boston from the middle of the crossing. Turn to face Cambridge, then compare the west sidewalk at the Memorial Drive end with the 364.4 mark and the plaque. Switch to Geometry to inspect the original flat surface data.

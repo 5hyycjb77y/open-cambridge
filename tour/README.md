@@ -20,7 +20,9 @@ Map backgrounds use the [project’s Cambridge GIS data](../README.md). Street l
 
 ## Under Harvard Square
 
-The public [Harvard Square Business Association proposal](https://media.wbur.org/wp/2025/05/Harvard-Square-Tunnel-Proposal_Update_v11.12.24-WITHOUT-PLACER-AI-Data.pdf#page=3) and [WBUR interview](https://www.wbur.org/news/2025/05/28/harvard-square-abandoned-mbta-tunnel-red-line-entertainment-venue-newsletter) inform the location, approximate floor area and vaulted headroom. The camera interprets these as a straight hall roughly 105 by 11.5 metres with a 6.7 metre crown. The transition from the kiosk is a chapter link. It implies no physical entrance there.
+The [November 2024 proposal and plan](https://media.wbur.org/wp/2025/05/Harvard-Square-Tunnel-Proposal_Update_v11.12.24-WITHOUT-PLACER-AI-Data.pdf#page=3) give about 13,000 square feet for the site, which includes space the MBTA uses. [WBUR’s May 2025 interview](https://www.wbur.org/news/2025/05/28/harvard-square-abandoned-mbta-tunnel-red-line-entertainment-venue-newsletter) includes a 2021 interior photograph. Cambridge City Council [discussed a feasibility study](https://cambridgema.granicus.com/player/clip/1072) on September 15, 2025, around 2:52:30 in the recording. Those records establish neither a finished venue nor public access.
+
+The two shots meet at the same camera position. The [empty shell](empty/README.md) runs 91 metres, close to the published estimate of 300 feet. The [gallery design](tunnel.mjs) extends the hall to 105 metres. Both use a constant 11.5 metre span and a 6.7 metre crown. These are illustrative dimensions. The transition from the kiosk is a chapter link. It implies no physical entrance there.
 
 Eliot Hall is a fictional name. The brick finish, light sculpture, artwork, stage and layout are an original concept. The gallery displays the [Detroit Publishing Company photograph](https://www.loc.gov/pictures/resource/det.4a24400/) from the Library of Congress, LC-DIG-det-4a24400, no known restrictions. See the [historical notes](../journey/README.md) for its date.
 

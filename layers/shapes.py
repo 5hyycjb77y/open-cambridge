@@ -258,10 +258,10 @@ def build(path, boundary, day=None, checked=None):
         "boundary": {"url": BOUNDARY_URL, "publisher": "City of Cambridge GIS", "license": "PDDL 1.0",
                      "commit": BOUNDARY_COMMIT[0], "commit_date": BOUNDARY_COMMIT[1],
                      "sha256": boundary_digest, "margin_ft": MARGIN_FT},
-        "meaning": ("GTFS service shapes in use on service_date, clipped to the City boundary plus margin_ft, with "
-                    "the stations on them. A shape is a drawing aid, not a surveyed track centerline. The Red Line "
-                    "runs underground through Cambridge; data/rail-depth.json estimates where and how deep. No trips "
-                    "or times are kept."),
+        "meaning": ("GTFS shapes scheduled on service_date and stations inside Cambridge. Shapes run from the first "
+                    "to the last vertex within the city or its margin_ft buffer, with one extra vertex at each end "
+                    "if available. Intervening stretches outside the buffer remain. Paths are schematic. Most of "
+                    "the Cambridge Red Line is underground. See data/rail-depth.json for estimates. No trip times."),
         "routes": [{"id": r, "name": routes[r]["route_long_name"], "color": "#" + routes[r]["route_color"],
                     "type": int(routes[r]["route_type"])} for r in route_order],
         "shapes": shapes,

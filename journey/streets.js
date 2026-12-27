@@ -7,12 +7,12 @@ const places={
     title:'Central Square',
     alt:'A brick church and a hardware store with striped awnings face an intersection shared by a streetcar, an automobile and a horse.',
     known:'The 1916 Bromley map shows how the streets meet at the church. A photo from around 1915 shows the streetcar and striped awnings. The city directory places Central Square Hardware at 670–676 Massachusetts Avenue.',
-    links:[['Street photograph · about 1915, page 56',river+'#page=56'],['View from above · 1916, page 22',river+'#page=22'],['Cambridge Directory · 1916, page 414','https://ldsgenealogy.com/MA/books/The-Cambridge-Directory-1916-part-38.htm']],
+    links:[['Street photograph · about 1915, page 56',river+'#page=56'],['View from above · 1916, page 22',river+'#page=22'],['Cambridge Directory · 1916, page 414','https://archive.org/details/cambridgedirecto1916unse/page/n424'],['Hardware store ad · 1916, page 1206','https://archive.org/details/cambridgedirecto1916unse/page/n1154']],
   },
   harvard:{
     title:'Harvard Square',
     alt:'A small sign between the columns of the curved brick subway entrance directs riders to Boston trains and suburban streetcars. Two streetcars approach under a web of wires.',
-    known:'The 1916 Bromley map shows the square around the subway entrance. The Historical Commission dates the photo to 1912. Look for the lamps along the roof and the curve of the tracks.',
+    known:'The Historical Commission dates this photo to 1912. The original brick entrance still stood in 1916. The copper-roofed kiosk replaced it in 1928. Look for the curve of the streetcar tracks.',
     links:[['Original photograph · Detroit Publishing Co., Library of Congress','https://commons.wikimedia.org/wiki/File:Entrance_to_subway,_Harvard_Square,_Cambridge,_Mass.jpg'],['Original entrance · City study, page 10',kiosk+'#page=10'],['Kiosk replacement · City study, pages 11–14',kiosk+'#page=11'],['Kiosk reopening · May 2025','https://cambridgekiosk.org/events/cambridge-kiosk-opening-celebration/'],['Plaza construction · City updates','https://www.cambridgema.gov/departments/publicworks/cityprojects/2021/harvardsquarekioskandplaza']],
   },
   kendall:{

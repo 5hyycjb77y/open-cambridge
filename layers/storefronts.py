@@ -65,7 +65,10 @@ NOT_PUBLIC = re.compile(
     r"eurest|aramark|sodexo(magic)?|compass group|flik|fooda|employee|google|takeda|novartis|moderna|"
     r"sanofi|amgen|astra ?zeneca|biogen|merck|bright horizons|apartments|porcellian|owl club|signet society|"
     r"delta kappa)\b|^cha\b|"
-    r"\bschoolhouse\b", re.I)
+    r"\bschoolhouse\b|"
+    # Provider-specific checks and dates in docs/audit/README.md. Keep these
+    # exact so that a shop with a similar name still gets its own review.
+    r"^(y2y harvard square|neville center|harvard faculty club|samberg conference center)$", re.I)
 JUNK_NAME = re.compile(r"^\s*(n/?a|none|same|institution/cafeteria|[\d/.-]+)?\s*$", re.I)
 # City land use for care homes and boarding houses, whose dining rooms serve residents.
 RESIDENT_ONLY = "Boarding House/Assisted Living"
@@ -579,10 +582,14 @@ def build(food, trucks, osm, boundary, checked, city=None):
     listings = read(osm) if osm else None
     counts = Counter(excluded_not_public=0, excluded_no_location=0)
     found = osm_places(listings or {})
-    places = build_places(read(food), found, city, ring, since, counts)
+    # Apply the upper bound before choosing the latest renewal. A later
+    # filing must not hide an older permit in a historical snapshot.
+    def issued(path):
+        return [r for r in read(path) if r.get("issue_date", "")[:10] <= checked]
+    places = build_places(issued(food), found, city, ring, since, counts)
     counts.update(excluded_osm_food_unmatched=0, excluded_osm_bare_name=0, excluded_osm_duplicate=0)
     shops = build_listings(found, places, city, ring, counts)
-    vans = build_trucks(read(trucks), city, ring, since)
+    vans = build_trucks(issued(trucks), city, ring, since)
     counts.update(places=len(places), matched_lot=sum(p["lot"] is not None for p in places),
                   matched_building=sum(p["row"] is not None for p in places),
                   matched_osm=sum(p["osm"] is not None for p in places),

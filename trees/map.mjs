@@ -1,4 +1,4 @@
-import {bounds, display, palette, radius, chooseAt} from "./records.mjs";
+import {bounds, treeTitle, palette, radius, chooseAt} from "./records.mjs";
 
 // Place labels follow grid/atlas.js. They are orientation aids, not boundaries.
 const places = [
@@ -239,7 +239,7 @@ export function createMap(data, select) {
       const x=X(selected.x), y=Y(selected.y);
       dot(x,y,18,paper,dark,2.5);
       dot(x,y,11,palette.get(selected.group),dark,1.4);
-      label(display(selected.name),x,y-34,16);
+      label(treeTitle(selected),x,y-34,16);
     }
     if (hover) dot(X(hover.x),Y(hover.y),11,null,dark,2);
 
@@ -296,7 +296,7 @@ export function createMap(data, select) {
       const tip = $("hover");
       tip.hidden = !tree;
       if (tree) {
-        tip.textContent = display(tree.name);
+        tip.textContent = treeTitle(tree);
         tip.style.left = Math.min(e.clientX+14,w-tip.offsetWidth-8)+"px";
         tip.style.top = (e.clientY-34)+"px";
       }

@@ -45,11 +45,11 @@
 <section class="text" id="method">
 <h2>How it works</h2>
 <div class="columns">
-<div><h3>Count the cars</h3><p>We use average City sensor counts by quarter hour at 19 intersections in fall 2026. We model weekdays, Saturdays and Sundays separately.</p></div>
+<div><h3>Count the vehicles</h3><p>We use <a href="https://data.cambridgema.gov/d/jwtp-n65u">City sensor counts</a> at 19 intersections from September 8 through December 18, 2026. The model averages reported quarter hours separately for weekdays, Saturdays and Sundays. The <a href="https://github.com/burhanazeem/open-cambridge/blob/main/docs/audit/mobility.md#typical-traffic">source check</a> lists missing intervals and how we estimated Cambridge time.</p></div>
 <div><h3>Fill in the streets between</h3><p>We fit street volumes to the sensor data, older City counts and turning counts. Even at sensors, the map shows estimates. <span id="accuracy"></span></p></div>
-<div><h3>Give every car a trip</h3><p>Each car drives a whole route on real streets and one-way rules. It starts and ends at a simulated curb space based on <a href="../parking/">Jason Furman's parking study</a>, a lot or driveway, or where a street leaves the map. <span id="trips"></span></p></div>
+<div><h3>Give every car a trip</h3><p>Each car follows a route on mapped streets, using the one-way directions in the street data. It starts and ends at a simulated curb space based on <a href="../parking/">Jason Furman's parking study</a>, a lot or driveway, or where a street leaves the map. <span id="trips"></span></p></div>
 <div><h3>Give every car its details</h3><p id="fleet"></p></div>
-<div><h3>Simulate crashes</h3><p id="records"></p></div>
+<div><h3>Simulate crashes</h3><p><a href="https://data.cambridgema.gov/d/gb5w-yva3">City police reports</a> include crashes involving bicycles or pedestrians. <span id="records"></span></p></div>
 <div><h3>What the colors mean</h3><p>Colors compare the estimated cars per hour with a rough guess at what the street can carry. They are not measured speeds. The model omits traffic signals.</p></div>
 <div><h3>What is made up</h3><p>Individual cars, their routes and every crash shown are simulated. No real crash is replayed. Car details are drawn from totals, so no car here stands for a real vehicle or person.</p></div>
 </div>

@@ -15,16 +15,25 @@ const data = JSON.parse(read("data/terrain.json"));
 const city = createTerrain(data, water);
 const level = (t, d) => city.elevationAt(...place(t, d));
 
-test("Massachusetts Avenue runs level from Memorial Drive onto the bridge", () => {
+test("Massachusetts Avenue climbs from Memorial Drive onto the 2021 measured deck", () => {
   const heights = [];
   for (let t = -200; t <= 60; t += 5)
     for (const d of [-30, -10, 0, 10, 30]) heights.push(level(t, d));
-  assert(Math.max(...heights) - Math.min(...heights) < 1.6);
+  // The old level-approach assumption misses the measured rise. Test each
+  // side of the road, the measured levels and the grade change separately.
+  const rise = Math.max(...heights) - Math.min(...heights);
+  assert(rise > 5 && rise < 6.5);
+  for (const d of [-30, 0, 30]) {
+    assert(Math.abs(level(-100,d) - 13.1) < 0.25);
+    assert(Math.abs(level(0,d) - 15.0) < 0.2);
+    assert(Math.abs(level(50,d) - 15.8) < 0.15);
+  }
   for (let t = -200; t < 60; t += 5) assert(Math.abs(level(t + 5, 0) - level(t, 0)) < 0.15, "bump at " + t);
 });
 
 test("the crossing has no steps as far as the Back Bay", () => {
-  for (let t = -190; t < 2400; t += 5) assert(Math.abs(level(t + 5, 2) - level(t, 2)) < 0.4, "step at " + t);
+  for (const d of [-30, 2, 30]) for (let t = -190; t < 2400; t += 5)
+    assert(Math.abs(level(t + 5, d) - level(t, d)) < 0.4, "step at " + t + ", offset " + d);
 });
 
 test("the river stays level under the deck and beyond the wall", () => {

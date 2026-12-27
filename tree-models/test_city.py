@@ -11,6 +11,8 @@ class MeasurementCache(unittest.TestCase):
     def test_same_length_reorder_invalidates_cached_tiles(self):
         records = [[10, 20, 5, 0, "a", 1], [-30, -40, 12.5, 0, "b", 2]]
         inventory = dict(records=records, sha256="source")
+        dated = dict(inventory, sites={"1": {"planted": "2025-01-01"}})
+        self.assertEqual(city.cache_for(inventory), city.cache_for(dated))
         other = dict(inventory, records=records[::-1])
         self.assertNotEqual(city.cache_for(inventory), city.cache_for(other))
         with tempfile.TemporaryDirectory() as d:

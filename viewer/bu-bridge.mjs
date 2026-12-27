@@ -1,9 +1,10 @@
 // Boston University Bridge and the Grand Junction rail bridge below it.
 // Station s runs in feet from the Memorial Drive end toward Boston, and o is
 // the offset toward the downstream (Boston University Boathouse) side.
-// Alignment is measured. Heights and steel sections are estimates by eye from
-// photographs. See walk/BU-BRIDGE.md.
+// Road heights follow USGS lidar. Steel sections and the lower crossing
+// remain photographic estimates. See walk/BU-BRIDGE.md.
 import * as T from "three";
+import { roadHeight } from "./bridge-profiles.mjs";
 import { graffiti } from "./bu-graffiti.mjs";
 import { bronze, towerFronts } from "./bu-tablet.mjs";
 
@@ -28,16 +29,9 @@ export function station(x, y) {
 export function place(s, o) {
   return [origin[0] + U[0] * s + E[0] * o, origin[1] + U[1] * s + E[1] * o];
 }
-// The bare-earth survey leaves bridges out. Ease the road from the measured
-// ground at Memorial Drive up to an estimated crown over the channel.
-export function deckLevel(s) {
-  if (s <= crown) {
-    const t = Math.max(0, Math.min(1, (s - START) / (crown - START)));
-    return 19.2 + 13.8 * (0.5 - 0.5 * Math.cos(Math.PI * t));
-  }
-  return 33 - 3 * ((s - crown) / (END - crown)) ** 2;
-}
-const onDeck = (s, o) => s >= START && s <= END && Math.abs(o) <= HALF;
+// The ground raster omits this deck. Use the separately classified returns.
+export const deckLevel = (s) => roadHeight("bu", s);
+const onDeck = (s, o) => s >= START - 1e-8 && s <= END + 1e-8 && Math.abs(o) <= HALF;
 // Earth fill beside the two approaches, so the road does not float.
 function fill(s, o) {
   const side = Math.max(0, Math.abs(o) - 32) * 0.55;
@@ -66,6 +60,12 @@ export function overBridge(terrain) {
     const h = ground(x, y);
     if (!top.enabled || !top.raised || !near(x, y)) return h;
     const [s, o] = station(x, y);
+    // Join the coarse ground before the rendered pavement begins.
+    if (s < START && s > -125 && Math.abs(o) <= HALF) {
+      const u = (s + 125) / (START + 125);
+      const ground = terrain.elevationAt(x, y);
+      return Math.max(h, ground + (deckLevel(s) - ground) * u * u * (3 - 2 * u));
+    }
     return onDeck(s, o) ? Math.max(h, deckLevel(s)) : h;
   };
   top.slopeAt = (x, y, target = [0, 0]) => {

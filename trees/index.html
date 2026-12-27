@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fff6da">
-  <title>Street trees · Open Cambridge</title>
+  <title>Tree finder · Open Cambridge</title>
   <meta name="description" content="Find the trees on your Cambridge street. Explore the City’s tree inventory by name, from maple to ginkgo, and open a nearby street in 3D.">
   <link rel="icon" href="../home/block.svg">
   <link rel="stylesheet" href="style.css">
@@ -46,7 +46,7 @@
     <section id="panel" aria-label="Find a tree">
       <div id="filters">
         <div class="intro">
-          <h1>Street trees</h1>
+          <h1>Tree finder</h1>
           <div class="summary"><p id="total" aria-live="polite">Loading the tree inventory…</p><button id="reset" hidden>Reset</button></div>
         </div>
         <form id="search" role="search" autocomplete="off">
@@ -74,12 +74,15 @@
             </div>
             <button id="close" aria-label="Close tree details">×</button>
           </div>
+          <p id="names"></p>
+          <p id="history"></p>
           <p id="fact"></p>
           <p id="identifier"></p>
           <div id="shared" hidden>
             <label id="sharedCount" for="atPoint"></label>
             <select id="atPoint"></select>
           </div>
+          <p id="photos">City aerials · <a id="earlier" target="_blank" rel="noreferrer">2021 ↗</a> · <a id="aerial" target="_blank" rel="noreferrer">2026 ↗</a></p>
           <div class="links">
             <a id="walk" href="../walk.html">Walk nearby in 3D →</a>
             <button id="share">Copy link</button>
@@ -106,7 +109,10 @@
     <h2 id="sourceTitle">Reading the map</h2>
     <p>Each dot marks a row in the City’s street tree inventory. The street atlas includes 31,355 tree records inside the mapped boundary. Walk uses all 31,432 tree records in the original file. Neither gives a count of every tree in Cambridge.</p>
     <div id="key" role="group" aria-label="Map colors"></div>
-    <p>The colors group the City’s short names. Some are broad, like “Oak.” The City left 6,172 names blank. Colors and leaf drawings are illustrations. At 28 points, several rows share a location. Use the row list or tap that point again to switch between records that match your filters.</p>
+    <p>Colors and filters use the City’s short labels. Of 6,172 rows without one, 6,076 still have a common or scientific name in the same file. The details show those names. “Check names” marks an unusual pairing with a genus. It may reflect a broad label or a recording error. No species was independently identified.</p>
+    <p>The City inventory includes park, school and cemetery trees. Planting and removal dates describe the site. A removal flag does not establish that a tree was removed. The tree’s condition today is unknown.</p>
+    <p>Walk uses estimated heights. A 2021 laser scan can show a previous tree or a neighboring crown. When a planting record is later than the survey, Walk sets aside that match. <a href="../docs/audit/streets.md#tree-heights-and-planting-dates">See the checks</a>.</p>
+    <p>Leaf drawings are illustrations. At 28 points, several rows share a location. Tap a point again or use the row list to switch records. Both aerials show the same 160-foot square. The years label City imagery layers. Exact flight dates are unknown.</p>
     <p>Street searches include points within 100 feet of the mapped centerline. A tree can turn up on two streets at a corner. With filters off, the dashed circle covers a 250-foot radius. The count includes the selected record and every other row in that circle, even at shared locations. Nearby streets are estimated. The 3D walk opens on a nearby street, and its tree shapes are illustrative.</p>
     <h3>City of Cambridge GIS</h3>
     <ul id="references"></ul>

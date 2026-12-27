@@ -140,6 +140,22 @@ class Parking(unittest.TestCase):
         total = lambda study: sum(int(r["spaces"]) + int(r["loading_or_taxi"] or 0) for r in rows if r["study"] == study)
         self.assertEqual((total("pearl"), total("garden")), (1348, 717))
 
+    def test_study_benchmarks_and_linked_pages(self):
+        studies = self.summary["studies"]
+        for study in studies:
+            self.assertRegex(study["source"], r"^https://www\.cambridgema\.gov/.+#page=\d+$")
+            self.assertEqual(study["miss_percent"], round(100 * (study["central"] / study["compared"] - 1), 1))
+        # VHB Attachment B pages 23–32. Count each row once, regardless
+        # of how many occupancy intervals or survey days it includes.
+        totals = [24, 26, 20, 10, 17, 15, 22, 29, 21, 29]
+        loading_only = [7, 0, 5, 2, 0, 2, 2, 4, 4, 0]
+        east = next(s for s in studies if s["id"] == "east-cambridge-st")
+        self.assertEqual(east["published"], sum(totals) - 14)
+        self.assertEqual(east["compared"], sum(totals) - 14 - sum(loading_only))
+        self.assertEqual(east["first_pass_miss_percent"], 8.7)
+        self.assertEqual(east["miss_percent"], 3.5)
+        self.assertEqual(self.summary["all_studies_miss_percent"], -3.0)
+
     def test_projection(self):
         x, y = build.forward(-71.11, 42.37)          # checked against PROJ
         self.assertAlmostEqual(x, 761556.312, 2)

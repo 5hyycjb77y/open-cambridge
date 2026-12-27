@@ -1,4 +1,5 @@
-"""Tests use invented records and no network connection. Run from the repo root."""
+"""Offline tests use fixtures and the published profiles. Run from the repo root."""
+from hashlib import sha256
 import json
 from pathlib import Path
 import struct
@@ -72,12 +73,60 @@ class UndergroundTests(unittest.TestCase):
                 z.writestr(name + ".txt", text)
         self.schedule = folder / "schedule.json"
         self.schedule.write_text(json.dumps({
-            "feed": {"url": "test", "feed_version": "test"},
+            "feed": {"url": "test", "feed_version": "test", "sha256": sha256(self.feed.read_bytes()).hexdigest()},
             "routes": [{"id": "Red"}],
             "shapes": [{"id": "s1", "route": "Red", "direction": 0, "line": [[x, 0] for x in range(0, 3001, 250)]}]}))
 
     def tearDown(self):
         self.tmp.cleanup()
+
+    def test_disagreeing_feed_digests_are_rejected(self):
+        schedule = json.loads(self.schedule.read_text())
+        schedule["feed"]["sha256"] = "0" * 64
+        self.schedule.write_text(json.dumps(schedule))
+        with self.assertRaisesRegex(ValueError, "same MBTA feed"):
+            underground.build(self.feed, self.massgis, self.schedule)
+
+    def test_ambiguous_grade_is_kept_without_a_vertical_estimate(self):
+        shp, dbf = shapefile([("RED", 3, [(0, 0), (3000, 0)])])
+        with ZipFile(self.massgis, "w") as z:
+            z.writestr("MBTA_ARC.shp", shp)
+            z.writestr("MBTA_ARC.dbf", dbf)
+        shape = underground.build(self.feed, self.massgis, self.schedule)["shapes"][0]
+        self.assertEqual(set(shape["grade"]), {3})
+        self.assertEqual(set(shape["height_ft"]), {None})
+        self.assertEqual(set(shape["depth_ft"]), {None})
+
+    def test_possible_tunnel_continuation_does_not_create_a_portal(self):
+        shp, dbf = shapefile([("RED", 7, [(0, 0), (2000, 0)]), ("RED", 3, [(2000, 0), (3000, 0)])])
+        with ZipFile(self.massgis, "w") as z:
+            z.writestr("MBTA_ARC.shp", shp)
+            z.writestr("MBTA_ARC.dbf", dbf)
+        shape = underground.build(self.feed, self.massgis, self.schedule)["shapes"][0]
+        self.assertEqual(shape["grade"][7], 7)
+        self.assertEqual(shape["depth_ft"][7], shape["depth_ft"][6])
+        self.assertEqual(shape["grade"][-1], 3)
+        self.assertIsNone(shape["depth_ft"][-1])
+
+    def test_published_profiles_join_service_vertices_and_preserve_unknowns(self):
+        base = Path(__file__).resolve().parents[1] / "data"
+        depth = json.loads((base / "rail-depth.json").read_text())
+        service = json.loads((base / "service-shapes.json").read_text())
+        self.assertEqual(depth["sources"]["feed"]["sha256"], service["feed"]["sha256"])
+        self.assertEqual(len(depth["shapes"]), len(service["shapes"]))
+        for profile, shape in zip(depth["shapes"], service["shapes"]):
+            with self.subTest(shape=shape["id"]):
+                self.assertEqual((profile["id"], profile["route"]), (shape["id"], shape["route"]))
+                if shape["route"] not in underground.LINE_OF:
+                    self.assertIsNone(profile["grade"])
+                    continue
+                n = len(shape["line"])
+                for field in ("grade", "depth_ft", "height_ft"):
+                    self.assertEqual(len(profile[field]), n)
+                for code, depth_ft, height_ft in zip(profile["grade"], profile["depth_ft"], profile["height_ft"]):
+                    if code in (None, 3):
+                        self.assertIsNone(depth_ft)
+                        self.assertIsNone(height_ft)
 
     def test_shapefile_reader(self):
         arcs = underground.read_arcs(self.massgis)

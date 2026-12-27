@@ -125,12 +125,16 @@ test("five stories include the selected building or unique parcel address and re
   const nearby = view => stories(notes, view, city.locate);
   const atHarvard = nearby(preset(1));
   assert.equal(atHarvard.length, 5);
-  assert.equal(atHarvard[0].record.address, "42 Brattle St");
-  assert.equal(distance(atHarvard[0].feet), "About 750 ft from the print center");
-  assert.equal(when(atHarvard[0].record.event_date), "October 21, 1988");
+  // Brattle Hall is closer than the separate survey of its neighbor.
+  assert.equal(atHarvard[0].record.address, "40 Brattle St");
+  assert.equal(distance(atHarvard[0].feet), "About 700 ft from the print center");
+  assert.equal(when(atHarvard[0].record.event_date), "1907");
+  assert.equal(atHarvard[1].record.address, "42 Brattle St");
+  assert.equal(distance(atHarvard[1].feet), "About 750 ft from the print center");
+  assert.equal(when(atHarvard[1].record.event_date), "October 21, 1988");
   assert.equal(when("Summer 2026"), "Summer 2026");
   assert.equal(when("2014"), "2014");
-  for (const address of ["42 Brattle St", "41 Harvey St", "54 Brattle St"]) {
+  for (const address of ["40 Brattle St", "42 Brattle St", "41 Harvey St", "54 Brattle St"]) {
     const result = nearby(city.find(address)[0]);
     assert.equal(result[0].record.address, address);
     assert.equal(new Set(result.map(s => s.place.row)).size, 5);
