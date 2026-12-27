@@ -103,10 +103,11 @@ export function parkTraffic(group, limit) {
   group.add(...parked);
 }
 // The walk follows street centerlines, so a vehicle steps aside when the viewer reaches it.
-export function yieldTraffic(viewer, group) {
+// Simulated traffic replaces these staged vehicles.
+export function yieldTraffic(viewer, group, replaced = false) {
   const parked = parkedByBlock.get(group);
   if (!parked) return;
-  for (const o of parked) o.visible = !viewer || Math.hypot(o.position.x - viewer.x, o.position.z + viewer.y) > (o.userData.kind === "bus" ? 40 : 26);
+  for (const o of parked) o.visible = !replaced && (!viewer || Math.hypot(o.position.x - viewer.x, o.position.z + viewer.y) > (o.userData.kind === "bus" ? 40 : 26));
 }
 
 // Lehman Hall's Massachusetts Avenue front: white pilasters under a brick pediment. It hangs on the
