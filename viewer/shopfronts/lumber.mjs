@@ -1,12 +1,13 @@
-// 125 Fawcett St. Two building IDs on one lot. The red office and the
+// 125 Fawcett St. Three building IDs on one lot. The red office and the
 // long, open loading frame are part of 69-5. The staggered rows of roof
 // lights belong to the separate, double-gabled building 69-4.
 import { rail } from "../district-stonework.mjs";
 import { ground } from "../neighborhood-east-joinery.mjs";
 import { pivot } from "../neighborhood-joinery.mjs";
 import { arcade } from "./arcade.mjs";
+import { alewife, yardPaint } from "./fawcett-paint.mjs";
 import { band, facing, letters, light } from "./joinery.mjs";
-import { charcoal, flashing, lamp, roofAt, roofLight, steel, zinc } from "./shed-parts.mjs";
+import { charcoal, flashing, lamp, roofAt, roofLight, shutter, steel, zinc } from "./shed-parts.mjs";
 
 const metal = { kind: "metal", minW: 1.4, minH: 5, seams: true, tone: 0xe1e0da };
 export const lumber = {
@@ -15,6 +16,7 @@ export const lumber = {
     roof: 0x42454a, floors: 2, openRoof: loadingPanels, paint: timber,
   },
   12729: { ...metal, bearing: 9, roof: 0xb9bcb9, floors: 1, paint: twins },
+  15587: { ...metal, bearing: 6, tone: 0xdddcd2, roof: 0xeeeada, floors: 1, paint: unit },
 };
 
 const barn = 0x973937,
@@ -75,8 +77,42 @@ function cap(f, p, path, trim) {
     rail(p, ...path[i - 1], ...path[i], 0.11, 0.4, 0.45, trim);
 }
 
+// The small flat top at 131 is independent of the larger building.
+// Its three raised caps show in both overheads. No storefront inferred.
+function unit(f, p) {
+  band(f, p, f.h - 0.42, 0.51, 0.34, white);
+  band(f, p, 0, 1.13, 0.23, steel);
+  for (const x of [0.12, f.w - 0.12]) p.box(x, 0.48, 0.07, 0.29, f.h - 0.65, 0.23, zinc);
+  if (f.front) {
+    for (const x of [8.62,19.61,30.45]) {
+      p.column(x, f.h - 0.1, -6.63, 1.22, 0.48, steel);
+      p.column(x, f.h + 0.34, -6.63, 1.58, 0.21, white);
+    }
+    if (f.fine) for (let x = 5; x < f.w - 3; x += 5)
+      p.box(x, 1.08, 0.064, 0.12, 10.31, 0.12, zinc);
+  } else if (facing(f,276)) {
+    p.box(4.91, 2.34, 0.51, 3.73, 4.18, 1.25, zinc);
+    if (f.fine) for (let i = 0; i < 10; i++) p.box(4.91, 2.75 + 0.32 * i, 1.16, 3.29, 0.14, 0.14, steel);
+  }
+  return true;
+}
+
 function twins(f, p) {
   if (f.front) {
+    alewife(f, p);
+    // Open in the 2023 view. Closed white doors in the 2026 street
+    // photograph. Preserve the jamb spacing and the smaller door.
+    for (const [x, w] of [[32.67,15.96],[91.66,18.18]])
+      shutter(f, p, x, w, ground(f,x), 16.13, 0xe0e3de, 0x687b79);
+    const bottom = ground(f, 74.09);
+    p.box(74.09,bottom - 0.22,0.13,3.69,7.79,0.29,0x548a81);
+    p.box(74.09,bottom,0.28,3.35,7.37,0.09,0x88b7ab);
+    p.box(75.28,bottom + 3.11,0.41,0.18,0.41,0.2,charcoal);
+    if (f.fine) {
+      p.column(111.33,0,1.38,0.39,3.81,0xe6ae47);
+      lamp(f,p,35.23,17.85);
+      lamp(f,p,98.26,17.85);
+    }
     cap(f, p, [[0,20.27],[30.7,32.2],[60.98,20.05],[91.35,29.12],[f.w,18.7]], steel);
     // Do not continue a facade across the valley. In the south the
     // western shed projects a further 22.8 feet into the yard.
@@ -95,8 +131,18 @@ function twins(f, p) {
   } else if (facing(f, 189)) {
     const west = f.h < 19;
     cap(f, p, west ? [[0,18.7],[30.93,29.12],[f.w,20.05]] : [[0,20.05],[30.28,32.2],[f.w,20.27]], steel);
-  } else flashing(f, p, steel);
-  band(f, p, 0, 1.17, 0.18, 0x928b7b);
+  } else if (facing(f, 99) && f.w > 100) {
+    yardPaint(f, p);
+    flashing(f, p, steel);
+    shutter(f, p, 17.56, 15.24, ground(f,17.56), 16.17, 0xe0e3de, 0x687b79);
+  } else {
+    flashing(f, p, steel);
+    if (facing(f, 279)) {
+      f.tone = 0xaecec0;
+      light(f,p,6.18,9.32,3.19,3.01,{kind:4,frame:0x618981,cols:5,rows:5,bar:0.067});
+    }
+  }
+  if (!f.front && !facing(f,99)) band(f, p, 0, 0.83, 0.18, 0x928b7b);
   return true;
 }
 
@@ -177,7 +223,8 @@ function office(f, p) {
     return;
   }
   if (f.base) {
-    if (f.X < -9440) sash(f, p, 5.49, 2.55);
+    band(f, p, f.h - 0.37, 0.42, 0.53, trim);
+    if (f.X < -9440) sash(f, p, 7.47, 1.75);
     return;
   }
   if (f.h < 11) return hood(f, p);
@@ -186,13 +233,16 @@ function office(f, p) {
   else {
     band(f, p, f.h - 0.37, 0.42, 0.53, trim);
     if (facing(f, 186)) {
-      const xs = f.w > 20 ? [18.09] : f.w > 10 ? [3.57,11.49] : [4.59];
+      // At the two hoods a slight change in depth moves a window a
+      // long way along the wall in the oblique photograph. Keep each
+      // complete sill inside its own strip of original wall.
+      const xs = f.w > 20 ? [18.28] : f.w > 10 ? [5.48,11.77] : [5.01];
       for (const x of xs) {
-        sash(f, p, x, 4.44);
-        sash(f, p, x, 14.65);
+        sash(f, p, x, f.w > 20 ? 4.59 : 4.14);
+        sash(f, p, x, f.w > 20 ? 14.65 : 14.15);
       }
       if (f.w > 20) {
-        sash(f, p, 9.13, 10.02, 2.33);
+        sash(f, p, 9.54, 10.02, 2.33);
         lamp(f, p, 8.62, 19.21);
       } else if (f.w > 10) lamp(f, p, 0.78, 18.99);
     }
@@ -224,8 +274,8 @@ function dock(f, p) {
         p.box(u, floor + j * 2.45 + 2.11, -10.86, 2.46, 0.21, 6.74, steel);
       }
     }
-    p.box(16.68, 0.13, 0.09, 3.41, 7.49, 0.31, 0x88857c);
-    p.box(17.96, 3.55, 0.33, 0.15, 0.48, 0.25, charcoal);
+    p.box(18.02, floor, 0.09, 3.41, 7.49, 0.31, 0x88857c);
+    p.box(19.31, floor + 3.12, 0.33, 0.15, 0.48, 0.25, charcoal);
   }
   cap(f, p, [[0,20.45],[30.86,33.65],[48.39,26.1]], steel);
 }

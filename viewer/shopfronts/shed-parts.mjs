@@ -8,6 +8,13 @@ export const oxide = 0x7f3632,
   zinc = 0xb8bcb6,
   charcoal = 0x323539;
 
+// A short surface on sloping ground. Retain the grade at each corner.
+// Loose objects skip the foundation skirt used at the foot of a wall.
+export function surface(f, p, path, color, height = 0.41) {
+  const draw = p.object ?? p.form;
+  draw(path.map(([x,d]) => [x,(f.rise?.(x,d) ?? 0) + height,d]),0,color,"plan");
+}
+
 export function flashing(f, p, trim, peak, apex) {
   const { w, h } = f;
   if (peak) {

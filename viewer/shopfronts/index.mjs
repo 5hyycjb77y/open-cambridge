@@ -26,6 +26,9 @@ import { stockyard } from "./stockyard.mjs";
 import { mill } from "./mill.mjs";
 import { fawcett } from "./fawcett.mjs";
 import { lumber } from "./lumber.mjs";
+import { smith } from "./smith.mjs";
+import { brickworks } from "./brickworks.mjs";
+import { solarYard } from "./fawcett-solar.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -56,4 +59,7 @@ export const studies = studiesFor(
   mill,
   fawcett,
   lumber,
+  smith,
+  brickworks,
+  solarYard,
 );

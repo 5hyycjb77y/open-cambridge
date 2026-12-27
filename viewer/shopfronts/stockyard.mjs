@@ -2,9 +2,10 @@
 // street photo looks up the *east* face of the narrow, single-pitch shed.
 // Do not repeat its open racks on the gabled shed across the drive.
 import { rail } from "../district-stonework.mjs";
+import { pivot } from "../neighborhood-joinery.mjs";
 import { arcade } from "./arcade.mjs";
 import { band, facing, letters } from "./joinery.mjs";
-import { charcoal, flashing, lamp, oxide, roofAt, roofLight, steel, zinc } from "./shed-parts.mjs";
+import { charcoal, flashing, lamp, oxide, roofAt, roofLight, shutter, steel, surface, zinc } from "./shed-parts.mjs";
 
 const shed = { minW: 2.2, minH: 5, kind: "metal", floors: 1 };
 export const stockyard = {
@@ -140,8 +141,53 @@ function rearShop(f, p) {
   return true;
 }
 
+// Across the drive, the scan returns step back about 1.4 ft between
+// six distinct piers. The two oblique views on A-003 show four wide
+// bays and one narrower opening at the south end. Their widths and
+// spacing differ from those of the opposite shed.
+function west(f,p) {
+  const top = 16.23;
+  const runs = [];
+  let prev = -Infinity;
+  for (const [a,b,open] of [[1.27,21.13,false],[22.91,43.22,false],[46.51,66.57,true],
+    [70.14,90.31,false],[92.06,106.21,true]]) {
+    const depth = open ? 13.85 : 1.68, w = b-a, x = (a+b)/2;
+    runs.push([prev,a,0],[a,b,depth]);
+    prev = b;
+    const floor = Math.max(0.43,(f.rise?.(x,0) ?? 0) + 0.415);
+    for (const u of [a,b]) {
+      p.box(u,-0.12,-depth/2,0.19,top + 0.12,depth + 0.12,0x5c5852);
+      p.box(u,-0.16,0.087,0.22,top + 0.17,0.22,oxide);
+    }
+    p.box(x,top - 0.18,-depth/2,w,0.22,depth + 0.07,charcoal);
+    p.box(x,top,0.11,w + 0.21,0.28,0.31,oxide);
+    surface(f,p,[[a,0.2],[b,0.2],[b,-depth],[a,-depth]],0x7b736b);
+    if (!open) {
+      shutter(f,pivot(p,0,-depth,0),x,w - 0.26,floor,top - 0.13,0xd7d7cf,zinc);
+      continue;
+    }
+    p.box(x,0,-depth + 0.14,w,top,0.25,0x292a28);
+    // Reusable stacks sit on rails. Leave an aisle at the smaller door.
+    const n = w > 16 ? 4 : 2;
+    for (let j = 0; j < n; j++) {
+      const y = floor + j * 3.03;
+      p.box(x,y,-8.42,w - 0.27,0.31,8.27,steel);
+      bundle(f,p,j + n,x - 0.28,y + 0.31,-4.74,w - 1.52 - j*0.3,2.41,6.89);
+    }
+    for (const u of [a + 0.64,b - 0.64]) p.box(u,floor,-4.88,0.23,n * 3.03,0.27,0x994835);
+    if (f.fine) for (const d of [1.03,5.39,9.48]) p.box(x,top - 0.51,-d,w,0.34,0.29,steel);
+  }
+  runs.push([prev,Infinity,0]);
+  f.recess = arcade(f,top,runs);
+  for (const x of [0.62,45.1,91.14]) lamp(f,p,x,17.97);
+}
+
 function storage(f, p) {
   flashing(f, p, oxide, f.w < 50 ? 21.37 : 0, 22.41);
+  if (facing(f,280) && f.w > 100) {
+    west(f,p);
+    return true;
+  }
   band(f, p, 0, 1.09, 0.15, 0x969088);
   if (f.w > 100) {
     band(f, p, f.h - 0.48, 0.43, 0.54, zinc);

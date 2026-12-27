@@ -5,8 +5,9 @@ import { rail } from "../district-stonework.mjs";
 import { door, ground } from "../neighborhood-east-joinery.mjs";
 import { pivot } from "../neighborhood-joinery.mjs";
 import { arcade } from "./arcade.mjs";
+import { cambridge } from "./fawcett-paint.mjs";
 import { band, entrance, facing, letters, light } from "./joinery.mjs";
-import { charcoal, flashing, lamp, roofAt, roofLight, shutter, steel, zinc } from "./shed-parts.mjs";
+import { charcoal, flashing, lamp, roofAt, roofLight, shutter, steel, surface, zinc } from "./shed-parts.mjs";
 
 const metal = { kind: "metal", minW: 2.2, minH: 5, seams: true };
 export const fawcett = {
@@ -72,6 +73,7 @@ function longShop(f, p) {
   p.box(83.92, y, 0.24, 3.6, 6.71, 0.13, 0x827d74);
   p.box(83.92, y + 6.92, 0.43, 4.15, 0.19, 1.12, steel);
   lamp(f, p, 85.13, 8.06);
+  cambridge(f, p);
   if (f.fine) {
     p.box(82.41, y + 2.87, 0.42, 0.15, 0.59, 0.19, charcoal);
     p.box(58.64, 9.06, 0.119, 39.12, 0.078, 0.12, zinc);
@@ -130,6 +132,44 @@ function factoryRoof(f, p) {
   }
 }
 
+// The corner screen wraps the end of the light metal siding and projects
+// above the eave. The views on A-003 and in the 2026 filing agree on the
+// profile and color. Stop just short of the first window on both walls.
+function corner(f,p) {
+  const paint = 0xe8ce93;
+  p.box(1.21,0,0.31,2.91,12.07,0.64,paint);
+  p.box(-0.19,0,-2.88,0.43,12.07,6.31,0xf2e7c8);
+  p.box(1.18,11.89,-2.65,3.25,0.25,6.73,0xd9d5c7);
+  p.box(2.61,11.83,-2.68,0.18,0.21,6.34,0xe1d9bd);
+  if (f.fine) {
+    for (const x of [-0.19,0.38,0.95,1.52,2.09,2.66])
+      p.box(x,0.21,0.67,0.083,11.68,0.17,0xf4dfae);
+    for (let i = 0; i < 10; i++)
+      p.box(-0.43,0.21,-i*0.62,0.09,11.66,0.065,0xdfd0ac);
+  }
+  // The narrow gravel beds end on opposite sides of the entry walk.
+  for (const [a,b] of [[3.65,14.8],[27.59,86.48]]) {
+    const d = x => 2.85 - x*0.012;
+    surface(f,p,[[a,0],[b,0],[b,d(b)],[a,d(a)]],0x8c7461);
+    const y = u => ground(f,u,d(u));
+    const points = [[a,y(a),d(a)],[b,y(b),d(b)]];
+    p.form([...points,[b,y(b)+0.28,d(b)],[a,y(a)+0.28,d(a)]],0,0x9e978e);
+    surface(f,p,[[a,d(a)],[b,d(b)],[b,d(b) - 0.27],[a,d(a) - 0.27]],0xbdb7aa,0.68);
+  }
+}
+
+function sideEntry(f,p) {
+  const x = 9.71, w = 14, d = 2.61;
+  p.box(x,8.67,d/2,w,1.18,d,red);
+  p.form([[x-w/2,10.53,0],[x+w/2,10.53,0],[x+w/2,9.8,d],[x-w/2,9.8,d]],0,0xb54435,"plan");
+  for (const u of [x-w/2,x+w/2])
+    p.form([[u,9.81,0],[u,10.53,0],[u,9.81,d]],0,red,"side");
+  p.box(x,8.54,d,w + 0.13,0.16,0.22,0x773329);
+  p.box(9.27,8.5,1.42,3.16,0.19,0.62,0xe4dcb9);
+  p.apron([[6.42,0],[12.51,0],[12.51,4.41],[6.42,4.41]],0xbdb7aa);
+  entrance(f,p,9.27,3.22,8.13,steel);
+}
+
 function front(f, p) {
   const a = 15.55,
     b = 27.1,
@@ -147,7 +187,9 @@ function front(f, p) {
   door(f, inset, 21.19, 5.98, top - y - 0.37, sash, 0.21, y);
   for (const x of [16.94,25.6]) light(f, inset, x, y + 0.28, 2.17, top - y - 0.57, { z: 0.34, frame: sash });
   inset.box(25.56, 5.28, 0.39, 1.93, 1.46, 0.13, 0xd5d6cf);
-  letters(f, inset, 25.56, 5.77, 0.47, 1.32, 0.66, "160", charcoal);
+  // 160 is the lot label. The City address point on 48-16 is 180.
+  letters(f, inset, 25.56, 5.77, 0.47, 1.32, 0.66, "180", charcoal);
+  corner(f,p);
   pale(f, p, 0, a, 0, 9.69);
   pale(f, p, a, b, top, 9.69);
   pale(f, p, b, f.w, 0, 9.69);
@@ -190,7 +232,7 @@ function factory(f, p) {
     } else if (f.w > 41) {
       f.tone = 0xe1e1dc;
       for (const x of [4.15,14.29,22.62,28.93,35.67,44.29]) divided(f, p, x, 3.41, x < 19 ? 4.59 : 3.35, x < 19 ? 4.21 : 5.27);
-    } else entrance(f, p, 9.27, 3.22, 8.13, steel);
+    } else sideEntry(f,p);
   } else if (facing(f, 100)) {
     f.tone = 0x989e9b;
     band(f, p, f.h - 0.24, 0.29, 0.41, steel);
