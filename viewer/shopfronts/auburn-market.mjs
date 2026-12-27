@@ -163,7 +163,7 @@ function approach(f, p, depth) {
   const draw = p.object ?? p.form;
   const left = -21.98,
     right = f.w + 21.5,
-    end = 16.56;
+    end = 17.7;
   const apron = 0xc6bdae;
   p.box(f.w / 2, landing - 3.86, -depth / 2, f.w, 3.86, depth, apron);
   p.apron([
@@ -216,6 +216,7 @@ function grocery(f, p) {
   inner.box(f.w / 2, 35.48, 0.25, f.w + 0.1, 0.85, 0.44, cream);
   inner.box(f.w / 2, 36.33, 0.27, f.w + 0.1, 0.25, 0.67, zinc);
   approach(f, p, depth);
+  if (f.dist < 310) crossing(f, p, 5.46, 17.89, 33.16, 10);
   door(f, inner, x, 6.21, 6.22, iron, 0.174, landing + 0.12);
   inner.box(x, landing + 3.34, 0.352, 6.18, 0.27, 0.073, zinc);
   inner.box(x, entry - 0.21, 0.194, 6.5, 0.22, 0.43, zinc);
@@ -265,9 +266,9 @@ function east(f, p) {
     }
 }
 
-// Follow the four painted crossings in the 2026 aerial. Break the
+// Follow the painted crossings in the 2023 and 2026 aerials. Break the
 // long edges into strips so the walk grade can vary across each bay.
-function crossing(f, p, x) {
+function crossing(f, p, x, start = 2, length = 20, bars = 6) {
   const mark = (a, b, c, d) =>
     surface(
       f,
@@ -281,9 +282,10 @@ function crossing(f, p, x) {
       chalk,
       0.435,
     );
-  for (const a of [-4.39, 3.66]) for (const d of [2, 7, 12, 17]) mark(a, a + 0.73, d, d + 5);
-  for (let i = 0; i < 6; i++) {
-    const d = 2.26 + 3.14 * i;
+  const end = start + length;
+  for (const a of [-4.39, 3.66]) for (let d = start; d < end; d += 5) mark(a, a + 0.73, d, Math.min(d + 5, end));
+  for (let i = 0; i < bars; i++) {
+    const d = start + 0.26 + ((length - 4) * i) / (bars - 1);
     surface(
       f,
       p,

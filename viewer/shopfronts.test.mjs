@@ -363,6 +363,15 @@ test("699 Mt Auburn opens both canopies, with doors only behind the short one", 
     const doors = walls.flatMap((q) => q.panes).filter((a) => a[5] === 3);
     assert.equal(doors.length, 2);
     assert.deepEqual(doors, entry.panes.slice(0, 2));
+    if (mode.fine) {
+      const lines = entry.forms.filter(([points]) => points.every(([, , z]) => z > 17.8));
+      assert.equal(lines.length, 24);
+      for (const [points] of lines)
+        for (const [x, y, d] of points) {
+          const lift = y - entry.drawn.rise(x, d);
+          assert.ok(lift > 0.43 && lift < 0.44);
+        }
+    }
     const ends = walls.filter((q) => !q.drawn.base && q.drawn.w > 7 && q.drawn.w < 8.4);
     assert.equal(ends.length, 4);
     assert.ok(ends.every((q) => q.drawn.recess && !q.panes.length));
