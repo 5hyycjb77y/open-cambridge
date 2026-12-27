@@ -346,6 +346,44 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("31R Smith keeps the gable, the raised door and the two ground flights separate", () => {
+  const { s, frames } = cases.get(12542);
+  assert.equal(survey[12542][2].length, 5);
+  for (const mode of [close, { fine: false, mobile: true, dist: 329 }]) {
+    const runs = frames.map((f) => trace(f, s, mode));
+    assert.equal(runs[0].panes.length, 4);
+    const open = runs.filter((q) => q.drawn.recess);
+    assert.equal(open.length, 8);
+    const gable = open.find((q) => q.drawn.w > 60);
+    assert.equal(gable.panes.length, 0);
+    assert.ok(gable.boxes.some((q) => q[2] < -5 && q[3] > 12 && q[4] > 11));
+    const covers = open.filter((q) => q.drawn.w > 5 && q.drawn.w < 7);
+    assert.equal(covers.length, 2);
+    for (const { drawn: f, boxes } of covers) {
+      const door = boxes.find((q) => q[2] < -3.3 && q[3] === 3.16);
+      const floor = boxes.find((q) => q[3] === f.w && q[4] === 0.36);
+      assert.ok(door && floor);
+      assert.ok(Math.abs(floor[1] + floor[4] - door[1]) < 0.01);
+      assert.ok(floor[2] - floor[5] / 2 < door[2] && floor[2] + floor[5] / 2 > 0);
+    }
+    const stair = runs.find((q) => Math.abs(q.drawn.w - 26.07) < 0.09);
+    const treads = stair.boxes.filter((q) => q[4] === 0.13 && q[5] === 2.91);
+    assert.equal(treads.length, 14);
+    const { drawn: a } = stair;
+    const b = covers.find((q) => q.drawn.h > 13).drawn;
+    const lower = covers.find((q) => q.drawn === b).boxes.filter((q) => q[4] === 0.12 && q[3] === 3.61);
+    assert.equal(lower.length, 7);
+    for (const [x, , z, w, , d] of lower) {
+      for (const side of [-1, 1])
+        for (const end of [-1, 1]) {
+          const X = b.X + (x + (side * w) / 2) * b.u + (z + (end * d) / 2) * b.v;
+          const Y = b.Y + (x + (side * w) / 2) * b.v - (z + (end * d) / 2) * b.u;
+          assert.ok((X - a.X) * a.v - (Y - a.Y) * a.u > 2.97);
+        }
+    }
+  }
+});
+
 test("10 Fawcett opens the court and leaves a single wall on both tower faces", () => {
   const { b, s, shape, frames: seated, base, ordinary } = cases.get(12126);
   assert.equal(base, 6.077);
