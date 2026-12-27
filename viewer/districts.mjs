@@ -141,6 +141,11 @@ const boathouseWalls = new Map([
   [5289, [12362,-89661,12192,-89656]],
   [5290, [11645,-89625,11442,-89619]],
 ]);
+// City fences redrawn from photographs as granite posts and rails.
+const commonFences = new Map([
+  [10168, [-26952,-5283,-26867,-5381,-26798,-5455,-26713,-5532,-26628,-5601,-26555,-5651,-26371,-5766,-26036,-5959,-25866,-6064,-25769,-6119]],
+  [10169, [-25696,-6167,-25329,-6373,-25100,-6513,-24483,-6876,-24083,-7118,-23965,-7185]],
+]);
 export function stationWork(sites, id, kind, path) {
   if (kind?.endsWith("WALL") && sites?.get(5)?.plazaWalls) {
     const wall = boathouseWalls.get(id);
@@ -152,6 +157,7 @@ export function stationWork(sites, id, kind, path) {
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
   if (id === 3903 && sites.get(17874)?.morganEntry) fence = morganFence;
   if (id === 462 && sites.get(17900)?.mobilityHub) fence = hubFence;
+  if (sites.common && commonFences.has(id)) fence = commonFences.get(id);
   if (id === 3995 && sites.get(3504)) fence = magazineFence;
   if (!fence && sites.get(17977)?.platform) fence = platformFences.get(id);
   return !!fence && path.length === fence.length && fence.every((x, i) => path[i] === x);
