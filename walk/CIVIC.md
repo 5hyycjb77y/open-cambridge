@@ -60,6 +60,14 @@ The [197-4 parcel](https://www.cambridgema.gov/propertydatabase/16565) carries t
 - [17074 · 73-3](../walk.html#F_756550_2968159~row-17074) is the [Gately Youth Center](https://www.cambridgema.gov/departments/humanserviceprograms/cambridgeyouthprograms/locationsandhours). Point 31150 gives 70-R Rindge Ave. The south court follows the aerial and wall returns 1423, 4096 and 4794. The 2018 model locates the three dormers. The grilles, window count, door surround and lettering are inferred. The report describes a sunken court with six steps and a ramp. The illustration indicates the tread edges and handrails at the smoothed Walk grade.
 - The [City rack inventory](../viewer/district-racks.mjs) places rows 1217–1220 outside the school canopy and 1223–1226 beside the library. Only distinct mapped locations are used here. Bicycle presence and rail direction are illustrative.
 
+## Waterhouse Street
+
+[17004 · 252-22](../walk.html#F_758624_2963059~row-17004), [172-15](https://www.cambridgema.gov/propertydatabase/13354), is [First Church of Christ, Scientist](https://www.christiansciencecambridge.org/) at 13 Waterhouse St, point 32100. The 2018 model gives a 44.48 ft portico and a peak of 79.33 ft. The [2009 corner view](https://commons.wikimedia.org/wiki/File:First_Church_of_Christ,_Scientist_-_Cambridge,_Massachusetts.JPG) and the closer Assessing view show four columns, three pairs of doors, the fanlights, notice case and stone bands. The shafts are drawn 12.99 ft apart. The doorway wall moves back 6.57 ft below the architrave in the illustration. Positions follow the proportions of the photographs, checked against laser returns and the narrow end walls.
+
+The curved sections of the 2018 mesh determine how the side windows turn. Farther windows, grilles, capitals and rear openings are estimates. The rear wall facing 1558 Massachusetts Ave is blank where the two buildings meet. That neighboring building also crosses this parcel. It has its own treatment.
+
+The aerial shows radial lines and a darker crown. The [dome drawing](../viewer/civic/waterhouse-dome.mjs) clips 48 estimated seams against 153 sloping facets and follows the 16 triangular faces of the upper cap. Each sliver is lifted slightly above its own plane, preserving the source profile. The metal colors and subdivisions are illustrative.
+
 ## Laser checks
 
 The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) predates the aerial and some photos. Run `python3 docs/audit/civic_sections.py --online` with the building-models dependencies to repeat these checks. The [script](../docs/audit/civic_sections.py) sets out the sample strips and calls the existing USGS tile reader. The reference level is the median of class 2 points 3–30 ft from the footprint. The roof sample takes class 6 first returns at least 2 ft inside. Paving samples take first returns of all classes. Heights here are medians in US survey feet.

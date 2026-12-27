@@ -356,3 +356,38 @@ test("a missing or duplicated face omits that whole skylight and leaves eight co
   assert.equal(count([]), 0);
   assert.deepEqual(original.roof, before);
 });
+
+test("the Waterhouse portico has four free columns and three separate door pairs below the surveyed dome", () => {
+  const source = rows.get(17004).frames[0];
+  const roof = structuredClone(source.roof);
+  for (const distance of [25, 598]) {
+    const [front, ...returns] = trace(17004, distance);
+    const { f, form, column, glass } = front;
+    assert.equal(typeof f.recess, "function");
+    assert.equal(returns.filter((r) => r.f.recess).length, 2);
+    const shafts = column.filter(([, , , d, h]) => d > 3 && h > 28);
+    assert.equal(shafts.length, 4);
+    const doors = glass.filter((g) => g[5] === 3);
+    assert.equal(doors.length, 6);
+    for (let i = 0; i < 3; i++) {
+      for (const [x, , d] of doors.slice(2 * i, 2 * i + 2)) {
+        assert.ok(x > shafts[i][0] && x < shafts[i + 1][0]);
+        assert.ok(d < shafts[i][2] - shafts[i][3] / 2);
+      }
+    }
+    const slopes = form.filter(([pts, , , projection]) => projection === "plan" && pts.every((q) => q[1] > 63.5));
+    assert.equal(slopes.filter(([, , color]) => color === 0xa6c8b6).length, 153);
+    assert.equal(slopes.filter(([, , color]) => color === 0x49686d).length, 16);
+    assert.equal(
+      slopes.some(([, , color]) => color === 0x628e83),
+      distance < 430,
+    );
+    assert.ok(
+      Math.abs(
+        Math.max(...slopes.flatMap(([pts]) => pts.map((q) => q[1]))) -
+          source.roof.flat().reduce((h, q) => Math.max(h, q[2]), 0),
+      ) < 0.2,
+    );
+  }
+  assert.deepEqual(source.roof, roof);
+});

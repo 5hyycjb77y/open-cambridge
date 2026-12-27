@@ -49,4 +49,5 @@ export const sources = {
     city + "/departments/humanserviceprograms/cambridgeyouthprograms/locationsandhours",
     "70-R Rindge Ave",
   ],
+  17004: ["Church exterior · First Church of Christ, Scientist", "https://www.christiansciencecambridge.org/"],
 };
