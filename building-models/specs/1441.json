@@ -1,0 +1,433 @@
+{
+ "address": "117 Cushing St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 1441,
+ "lot": "258-67",
+ "building_id": "254-42",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   750206.811568355,
+   2963002.3833953934
+  ],
+  "x_axis_deg": 10.926666326448755,
+  "z0_navd88_ft": 44.356866666666605
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/04/83/80.jpg",
+    "taken": "",
+    "server_date": "Tue, 04 Feb 2014 20:44:23 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21283_21419.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21283",
+    "exterior": [
+     [
+      "Style",
+      "DAY-CARE-CTR"
+     ],
+     [
+      "Occupancy",
+      "CHILD-CARE"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "WOOD-SHN-SHK"
+     ],
+     [
+      "Roof Material",
+      "ROLL-ROOFING"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,704"
+     ],
+     [
+      "Year Built",
+      "2012"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1128.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      192.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      576.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1287,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.974,
+   "over_3ft": 0.023
+  },
+  "walk_today": {
+   "returns": 1287,
+   "covered": 0.814,
+   "median_ft": 1.92,
+   "bias_ft": 1.54,
+   "within_1ft": 0.002,
+   "over_3ft": 0.433
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1397,
+   "assessor_sqft": 1128,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 49
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "117 Cushing St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -30.1,
+    13.9,
+    18.9
+   ],
+   "A.fr": [
+    -30.1,
+    -13.6,
+    18.9
+   ],
+   "A.bl": [
+    -6.1,
+    13.9,
+    18.2
+   ],
+   "A.br": [
+    -6.1,
+    -13.6,
+    18.2
+   ],
+   "B.fl": [
+    -6.1,
+    13.9,
+    13.4
+   ],
+   "B.fr": [
+    -6.1,
+    -13.6,
+    13.4
+   ],
+   "B.bl": [
+    29.9,
+    13.9,
+    13.4
+   ],
+   "B.br": [
+    29.9,
+    -13.6,
+    13.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -4.2,
+      12.3
+     ],
+     [
+      28.2,
+      12.4
+     ],
+     [
+      28.3,
+      -12.5
+     ],
+     [
+      -5.0,
+      -12.3
+     ]
+    ],
+    "top": 13.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.59,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -5.0,
+      -12.3
+     ],
+     [
+      -28.4,
+      -12.1
+     ],
+     [
+      -28.5,
+      12.3
+     ],
+     [
+      -4.2,
+      12.3
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.041,
+       0.002,
+       17.84
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.59,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.1,
+     0.0,
+     11.1
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     11.65,
+     -12.4,
+     89.66
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.23,
+     6.23
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     28.25,
+     -0.05,
+     -179.77
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.8,
+     0.0,
+     10.8
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     12.0,
+     12.35,
+     -89.82
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.08,
+     6.08
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.35,
+     12.3,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.1
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.59
+    ],
+    "turn": [
+     -28.45,
+     0.1,
+     0.23
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.1,
+     6.1
+    ],
+    "width": 2.9,
+    "z": [
+     12.99,
+     17.08
+    ],
+    "turn": [
+     -28.45,
+     0.1,
+     0.23
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.85,
+     5.85
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.7,
+     -12.2,
+     89.51
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -28.45,
+    "box": [
+     4.6,
+     7.8,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -28.45,
+    "z": 2.8,
+    "span": [
+     3.9,
+     8.5
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#c0aa90",
+   "trim": "#5a3430",
+   "roof": "#8a8a8a"
+  },
+  "fill": false
+ }
+}
