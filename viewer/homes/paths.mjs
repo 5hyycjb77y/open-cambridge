@@ -172,7 +172,7 @@ export function paths(streets, lots, ground, walk, x, y, range) {
         const {x,run,width,garden}=study.walk;
         const runs=garden ? visibleRuns(streets.perimeters,study.frame.X,study.frame.Y,90) : nearby();
         const pts=approach(streets,p,runs,faces,study.frame,x,run,width,next,study.walk);
-        if (pts && garden) return gardenPath(paving,study.frame,pts,garden.bands);
+        if (pts && garden?.bands) return gardenPath(paving,study.frame,pts,garden.bands);
         if (pts) paving.plane([pts.flat().map(v=>v*10)],pathHeight,
           study.walk.concrete ? concrete : new Color(0xc88c70));
         return;

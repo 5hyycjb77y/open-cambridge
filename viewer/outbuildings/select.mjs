@@ -2,18 +2,35 @@
 // opening. It cannot establish a garage use or an address.
 import { pathToFileURL } from "node:url";
 import { availableForDrawing, localCity } from "../homes/select.mjs";
+import { sameHouse } from "../homes/identity.mjs";
 import rows from "../homes/rows.json" with { type: "json" };
 import studies from "../homes/links.json" with { type: "json" };
 
 // House and outbuilding have distinct shapes, terrain seats and picking
-// rows. Keep the entire parcel clear when it has an individual drawing.
+// rows. Keep the entire parcel clear when it has an individual drawing,
+// except for an existing detached drawing checked against that house.
+function retained(b,P,house) {
+  // 37 Huron also overlaps 0.0105% onto 206-83. Each yard has one
+  // previously drawn hip roof. Check the two solids independently.
+  const [[i,pct]]=b[5], lot=P[i];
+  if (house[4]!==11226 || house[0]!=="141-41" || !sameHouse(house,P,studies[11226]) ||
+      b[6] || pct!==100) return false;
+  if (b[4]===2282) return b[0]==="999-2222" && lot[1]==="206-82" && lot.main===house;
+  return b[4]===2288 && b[0]==="999-2228" && lot[1]==="206-83" && lot.main?.[4]===11242;
+}
+
 export function candidates(B,P) {
   const clear = availableForDrawing(B,P);
   const ordinary = new Set(rows);
-  const held = new Set();
+  const held = new Set(), drawn = new Map();
   for (const b of B) {
-    if (b.business || studies[b[4]] || !clear(b))
-      for (const [i] of b[5]) held.add(i);
+    const blocked=b.business || !clear(b);
+    for (const [i] of b[5]) {
+      if (blocked) held.add(i);
+      if (!studies[b[4]]) continue;
+      if (drawn.has(i)) held.add(i);
+      drawn.set(i,b);
+    }
   }
   const found = [];
   for (const b of B) {
@@ -22,7 +39,7 @@ export function candidates(B,P) {
         links.length !== 1 || rings.length !== 1 || rings[0].length !== 1 ||
         !(height >= 5 && height <= 21) || (mesh && (mesh[1] < 78 || mesh[4] > 22))) continue;
     const [[i,share]]=links, lot=P[i], main=lot?.main;
-    if (share<94 || held.has(i) || main===b || !main?.residential ||
+    if (share<94 || held.has(i) || (drawn.has(i) && !retained(b,P,drawn.get(i))) || main===b || !main?.residential ||
         !ordinary.has(main[4]) || main[5][0][0] !== i || ordinary.has(row)) continue;
     found.push([row,id,i,lot[1],lot[2],share,main[4],mesh?.[0] ?? null]);
   }

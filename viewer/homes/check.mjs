@@ -156,6 +156,7 @@ export async function inspect({openings=false,paneRows}={}) {
   for (const [row,original] of solids) {
     if (!selected.has(row) || (paneRows && !paneRows.has(row))) continue;
     const b=selected.get(row), {spec,paint}=match(b,P);
+    if (spec?.mesh) assert.equal(match(b,P,true,original)?.spec,spec,"Updated mesh at "+row);
     const upper=seatedRoof(b,P,original,riseAt);
     if (spec) assert.equal(!!spec.adjusted,!!upper,"Check the eave on "+row);
     if (upperRoofs[row]) {
