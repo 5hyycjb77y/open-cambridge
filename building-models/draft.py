@@ -220,10 +220,10 @@ def extras(q, W):
     return out
 
 
-def main(d, force=False):
+def main(d, force=False, *, write=True):
     d = Path(d)
     out = d / "spec.json"
-    if out.exists() and not force:
+    if write and out.exists() and not force:
         return print("spec.json already exists, left alone")
     facts, P = json.load(open(d / "facts.json")), np.load(d / "points.npy")
     g = max((Polygon(r).buffer(0) for r in facts["footprint"]), key=lambda q: q.area)
@@ -310,7 +310,9 @@ def main(d, force=False):
             n = int(np.clip(round(run / 0.95) + 1, 2, 9))
             parts.append(dict(type="steps", name=f"steps {i + 1}", wall=w, at=round(at, 1), z=floor, span=[round(v, 1) for v in ax], count=n, run=round(run / max(n - 1, 1), 2), back=dist + 0.5, **{"from": "guess"}))
     spec = dict(title=facts["address"], notes=[], unresolved=[], corners=named, photos={}, parts=parts)
-    json.dump(spec, open(out, "w"), indent=1)
+    if not write:
+        return spec
+    out.write_text(json.dumps(spec, indent=1))
     top = np.max([np.where((q[:, 0] > r[0]) & (q[:, 0] < r[1]) & (q[:, 1] > r[2]) & (q[:, 1] < r[3]), env(p, q[:, 0], q[:, 1]), -99) for r, p in W], axis=0)
     e = abs(top - q[:, 2])[top > 0]
     print(f"{facts['address']}: wings " + ", ".join(f"{p['name']} {p['note'].split(' roof')[0]}" for p in parts if "note" in p) + f"; {sum(p['name'].startswith('dormer') for p in parts)} dormers, {sum(p['name'].startswith('chimney') for p in parts)} chimneys, {k} porches. Median miss {np.median(e):.2f} ft, {np.mean(e < 1):.0%} within 1 ft. Assessor wall: {said or 'unknown'}")  # fmt: skip

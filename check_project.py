@@ -22,6 +22,7 @@ def main():
     for folder in (".", "layers", "examples/amendment-bridge", "evidence", "lots", "housing", "parking"):
         run(python, "-m", "unittest", "discover", "-s", folder, "-q")
     run(python, "evidence/check.py")
+    run(python, "building-models/test_records.py")
     run(python, "layers/check.py")
     run(python, "baseline.py", "--check")
     run(python, "envelopes.py", "--check")

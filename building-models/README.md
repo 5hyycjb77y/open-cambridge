@@ -1,6 +1,6 @@
 # Building models
 
-Turn one Cambridge building into a detailed 3D model: a GLB to view and a small JSON file that anyone can rebuild it from. The model is an illustration built from public records. It is not evidence, and it does not change the map or Walk. "Before" pictures show Walk's Geometry view, not its Illustrated view.
+Turn one Cambridge building into a GLB model and a small JSON file with the measurements and source links needed to rebuild it. The model illustrates public records. It leaves the map, Walk and verified building data unchanged. "Before" pictures show Walk's Geometry view, not its Illustrated view.
 
 ## Ask for a building
 
@@ -8,11 +8,11 @@ Turn one Cambridge building into a detailed 3D model: a GLB to view and a small 
 
 ## Make one yourself
 
-Python 3.13, in its own environment:
+Use Python 3.13 in a separate environment. The example below uses a local copy of the assessor page. See [Source files](#source-files) for the folder layout.
 
 ```sh
 python3.13 -m venv .venv && .venv/bin/pip install -r building-models/requirements.txt
-.venv/bin/python building-models/model.py start https://www.cambridgema.gov/propertydatabase/20144
+.venv/bin/python building-models/model.py start row:9544 --property-id 20144 --assessor-dir building-models/work/assessor
 # read work/9544/read.png into readings.json, as READING.md explains
 .venv/bin/python building-models/batch.py apply readings.json --model <model ID> --thinking <level>   # or --by-hand
 # or describe the building in work/9544/spec.json by hand, then:
@@ -20,7 +20,15 @@ python3.13 -m venv .venv && .venv/bin/pip install -r building-models/requirement
 .venv/bin/python building-models/model.py save building-models/work/9544   # add --by-hand if you wrote spec.json
 ```
 
-`start` also takes an address or `row:9544`. You can also write [spec.json](SPEC.md) by hand.
+`start` accepts an exact address, a building row or a City property page URL. If the parcel has several buildings, select a specific row after checking the footprints. If several assessment accounts share a parcel, specify the account with `--property-id`. You can also write [spec.json](SPEC.md) by hand.
+
+### Source files
+
+Keep private material under the ignored `building-models/work/` directory. In the example above, save the original HTML source for [property 20144](https://www.cambridgema.gov/propertydatabase/20144) as `building-models/work/assessor/20144.html`. Preserve the original links. Save the linked images under the same folder using the path after `/Assess/PropertyDatabase/`, for example `Photos/0161/IMG_0005[1]_161406.JPG`. Include the first three photos and first two sketches if available. The script reports missing files.
+
+The City’s [robots.txt](https://www.cambridgema.gov/robots.txt) asks crawlers to avoid property pages. Prefer local copies. Only use the direct single-building option (omitting `--assessor-dir`) when authorized to retrieve that specific record. The script limits those requests to one per second and does not run searches. `batch.py start rows.txt --assessor-dir DIR` requires local copies. While preparing new sources, the script still needs the City open data table for account matching and USGS for lidar. Packing downloads two pinned viewer libraries on first use.
+
+`start` leaves existing work folders intact. A corrected reading starts from the laser draft and keeps the previous reading under `work/<row>/readings/`. The script refuses to replace separate hand edits to `spec.json`.
 
 With an AI assistant, ask for "a model of 55 Fayerweather St" and point it to [WORKFLOW.md](WORKFLOW.md). Any model that can view an image and run commands can do the middle step. Claude Code finds the instructions through [a small skill](../.claude/skills/model-building/SKILL.md). So far only Claude models have been tried.
 
@@ -51,13 +59,15 @@ With an AI assistant, ask for "a model of 55 Fayerweather St" and point it to [W
 - **Windows** are measured from their pixels on the wall that is really there. One that misses its wall is left out and listed.
 - **Walls no photo shows** get plain windows, always marked as guesses.
 
-`gate.py` stops a reading when its corners, outline or window boxes miss the photo, or the roof is more than half a foot off the laser. Its limits were set by eye on about thirty houses. A pass does not replace looking at `compare.png`: it does not yet notice a dormer that a reading removed.
+`gate.py` flags readings for review when the corners, outline or openings miss the photo, or the median roof error exceeds half a foot. These are screening rules. The roof must also cover at least 90% of sampled lidar returns so a small well-fitted part cannot pass for a whole roof. This coverage threshold is a project choice. Review `compare.png` for omissions such as a missing dormer even if the gate passes.
 
 Known weak spots: recessed entries, angled footprints, facades behind trees, and roofs changed since the 2021 laser scan.
 
 ## Share the result
 
-`save` writes `specs/<row>.json`: the spec, source links, solved cameras, scores and how it was made. `model.py rebuild building-models/specs/<row>.json` lets a reviewer reproduce it from the original sources.
+`save` writes the spec, source links, solved cameras, scores and attribution to `specs/<row>.json`. Review the diff before sharing. The sixteen initial examples retain their original kit fingerprints. Their scores describe a fit to source data and still need independent review.
+
+To reproduce an example in a fresh work folder, run `python building-models/model.py rebuild building-models/specs/9544.json --assessor-dir building-models/work/assessor`. After the inputs and viewer libraries have been cached, use `--reuse` in place of `--assessor-dir DIR` for an offline rebuild. Rebuilding checks the snapshot, row, building ID, parcel, coordinate frame and photo references. New records include a photo checksum. Older examples only have URLs and dates, so compare the images before trusting an old reading.
 
 Buildings and scripts change separately. Buildings can be submitted singly or in small batches. Leave script and instruction changes to their own pull request.
 
@@ -81,8 +91,7 @@ Photos, laser points and built models stay in `work/`, which Git ignores. The as
 
 ## Rules the scripts keep
 
-- On the City property site, fetching individual property pages and their images is okay. Running search queries is not. `gather.py` refuses any other address there and waits a second between requests. Please keep to this in your own scripts too.
 - Owner names and mailing addresses are never requested from the open data table or saved from the page.
 - Every part of a model says where it came from: `laser`, `photo`, `record`, `reported` or `guess`. Walls nobody has seen are guesses, and the viewer's **Show sources** button colors them.
 
-Run the offline tests with `.venv/bin/python building-models/test_kit.py`.
+The project check runs `python3 building-models/test_records.py` without additional packages. Run the modeling tests separately with `.venv/bin/python building-models/test_kit.py`.

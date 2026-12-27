@@ -11,7 +11,7 @@ drop (part names to remove), set ({part: {field: value}}), parts (extra parts). 
 
 import json, sys
 from pathlib import Path
-import made
+import draft, identity, made
 from sheet import shown
 
 WORK = Path(__file__).resolve().parent / "work"
@@ -48,15 +48,44 @@ def apply(spec, r):
     return spec
 
 
+def apply_reading(d, reading, who):
+    # Redraft in memory, never on top of a contributor's spec. A missed
+    # photo, bad reading or failed draft must leave their work intact.
+    facts = json.loads((d / "facts.json").read_text())
+    name = reading.get("photo", "photo-0") + ".png"
+    photo = next((p for p in facts["photos"] if p["file"] == name), None)
+    if not photo:
+        sys.exit(f"{d.name}: missing {name} in the assessment record.")
+    f = d / "spec.json"
+    current = json.loads(f.read_text())
+    reader = made.load(d / "reader.json")
+    fresh = draft.main(d, write=False)
+    if current != fresh and (reader.get("spec") != made.spec_digest(d) or reader.get("edits")):
+        sys.exit(f"{f} has local edits. Keep the work folder and apply corrections by hand.")
+    updated = apply(fresh, to_photo(reading, 1 / shown(*photo["size"])))
+    # An earlier reading, even one with no hand edits, is worth keeping.
+    if reader and current != updated:
+        backup = d / "readings"
+        backup.mkdir(exist_ok=True)
+        saved = dict(spec=current, reader=reader)
+        (backup / (made.spec_digest(d) + ".json")).write_text(json.dumps(saved, indent=1))
+    temp = f.with_suffix(".part")
+    temp.write_text(json.dumps(updated, indent=1, allow_nan=False))
+    temp.replace(f)
+    made.wrote(d, who)
+
+
 if __name__ == "__main__":
     who, args = made.flags(sys.argv[1:])
     if not who:
         sys.exit(made.WHO)
-    for row, r in json.load(open(args[0])).items():
-        if args[1:] and row not in args[1:]:
-            continue
-        f = WORK / row / "spec.json"
-        size = next(p["size"] for p in json.load(open(WORK / row / "facts.json"))["photos"] if p["file"] == r.get("photo", "photo-0") + ".png")
-        r = to_photo(r, 1 / shown(*size))
-        f.write_text(json.dumps(apply(json.load(open(f)), r), indent=1))
-        made.wrote(WORK / row, who)
+    readings = json.loads(Path(args[0]).read_text())
+    source = identity.source_rows()
+    for row in identity.reading_rows(readings, args[1:]):
+        directory = WORK / row
+        facts = json.loads((directory / "facts.json").read_text())
+        identity.require_row(facts, source)
+        if facts["row"] != int(row):
+            sys.exit(f"Wrong source files in {directory}.")
+        identity.require_local_photos(directory, facts)
+        apply_reading(directory, readings[row], who)

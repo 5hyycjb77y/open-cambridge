@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Run the no-AI steps for many buildings at once.
 
-  python batch.py start rows.txt          gather, survey, draft and make read.png for each target in the file
+  python batch.py start rows.txt --assessor-dir DIR          gather, survey, draft and make read.png for each target in the file
   python batch.py apply readings.json [rows] --model ID --thinking LEVEL   (or --by-hand)
                                           redraft, merge the readings (see apply.py), then finish
   python batch.py finish 9544 10683 ...   solve, build, draw, score and package; prints one line each
   python batch.py review 9544 10683 ...   one contact sheet, work/review.png: model edges on photo, before (Walk today), after
 """
 
-import json, subprocess, sys
+import argparse, json, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import made
+import identity, made
 
 HERE = Path(__file__).resolve().parent
 WORK = HERE / "work"
@@ -23,27 +23,11 @@ def run(name, *args):
 
 
 def start(target):
-    code, text = run("gather", target, "--repo", HERE.parent, "--out", WORK)
-    if code:
-        return f"{target}: {text.splitlines()[-1]}"
-    return draft(text.splitlines()[-1 if "->" in text.splitlines()[-1] else next(i for i, t in enumerate(text.splitlines()) if "->" in t)].split("-> ")[1].split("/")[-1])
-
-
-def draft(row):
-    for s in ("survey", "draft", "sheet"):
-        code, text = run(s, WORK / row, *(["--force"] if s == "draft" else []))
-        if code:
-            return f"{row}: {s} stopped: {text.splitlines()[-1]}"
-        if s == "draft":
-            said = text.splitlines()[-1]
-    return f"{row}: {said}"
+    code, text = run("model", "start", target, "--assessor-dir", ASSESSOR_DIR)
+    return f"{target}: {'start stopped: ' if code else ''}{text.splitlines()[-1]}"
 
 
 def reading(row):
-    """Fresh draft, then the photo reading, then everything else, so a corrected reading never builds on old edits."""
-    said = draft(row)
-    if "stopped" in said:
-        return said
     code, text = run("apply", READ, row, *WHO)
     return finish(row) if code == 0 else f"{row}: apply stopped: {text.splitlines()[-1]}"
 
@@ -104,13 +88,28 @@ if __name__ == "__main__":
         review(args)
     else:
         if what == "start":
-            args = [t.strip() for t in open(args[0]) if t.strip()]
-        if what == "apply":
+            parser = argparse.ArgumentParser(description="Batch preparation uses locally supplied assessor pages.")
+            parser.add_argument("targets", type=Path)
+            parser.add_argument("--assessor-dir", required=True, type=Path)
+            options = parser.parse_args(args)
+            ASSESSOR_DIR = options.assessor_dir
+            args = [t.strip() for t in options.targets.read_text().splitlines() if t.strip()]
+        elif what == "apply":
             who, rest = made.flags(args)
             if not who:
                 sys.exit(made.WHO)
-            WHO = [a for a in args if a not in rest]
-            READ, args = rest[0], rest[1:] or list(json.load(open(rest[0])))
+            WHO = (["--by-hand"] if who["by"] == "person" else
+                   ["--model", who["model"], "--thinking", who["thinking"]])
+            READ = rest[0]
+            try:
+                args = identity.reading_rows(json.loads(Path(READ).read_text()), rest[1:])
+            except ValueError as e:
+                sys.exit(str(e))
+        elif what != "finish":
+            sys.exit(__doc__)
+        failed = False
         with ThreadPoolExecutor(5) as ex:
-            for line in ex.map(dict(start=start, draft=draft, finish=finish, apply=reading)[what], args):
+            for line in ex.map(dict(start=start, finish=finish, apply=reading)[what], dict.fromkeys(args)):
                 print(line, flush=True)
+                failed |= " stopped:" in line
+        sys.exit(failed)

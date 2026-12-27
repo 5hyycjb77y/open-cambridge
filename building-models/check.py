@@ -39,7 +39,9 @@ def top(V, F, xy):
 
 
 def score(z, h):
-    e = (z - h)[np.isfinite(z)]
+    e = (z - h)[np.isfinite(z) & np.isfinite(h)]
+    if not len(e):
+        raise ValueError("No finite roof comparisons. Check the footprint, lidar and modeled roof.")
     return dict(
         returns=len(h),
         covered=round(len(e) / len(h), 3),
@@ -64,8 +66,10 @@ def main(d):
     out["model"] = score(z, q[:, 2])
     v, t = walk_shape(d)
     if v is not None:
-        out["walk_today"] = score(top(v, t, q[:, :2]), q[:, 2])
-        out["walk_is_box"] = not (d / "mesh.npz").exists()
+        walk = top(v, t, q[:, :2])
+        if np.isfinite(walk).any():
+            out["walk_today"] = score(walk, q[:, 2])
+            out["walk_is_box"] = not (d / "mesh.npz").exists()
     for k, v in out.items():
         if k == "walk_is_box":
             continue
@@ -94,12 +98,12 @@ def main(d):
         ]
     A = [a for a in A if a.area > 60]
     area = unary_union(A).buffer(0.6).buffer(-0.6).area if A else 0
-    rec = sum(x[2] for a in facts["assessor"] for x in a.get("areas", []) if x[0] == "BAS")
-    out["first_floor"] = dict(model_sqft=round(area), assessor_sqft=round(rec), slice_ft=lvl)
+    areas = [x[2] for a in facts["assessor"] for x in a.get("areas", []) if x[0] == "BAS"]
+    out["first_floor"] = dict(model_sqft=round(area), assessor_sqft=round(sum(areas)) if areas else None, slice_ft=lvl)
     print("first floor", out["first_floor"])
     out["parts_by_source"] = dict(Counter(p[2] for p in P))
     print("parts by source", out["parts_by_source"])
-    json.dump(out, open(d / "check.json", "w"), indent=1)
+    (d / "check.json").write_text(json.dumps(out, indent=1, allow_nan=False))
 
 
 if __name__ == "__main__":

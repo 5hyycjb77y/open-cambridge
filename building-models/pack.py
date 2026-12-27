@@ -7,7 +7,7 @@ The folder gets the .glb, viewer.html (works offline), record.json and the revie
 contain the assessor photo, so they stay in the work folder unless you add --with-photo.
 """
 
-import argparse, base64, hashlib, json, pickle, shutil, urllib.request
+import argparse, base64, hashlib, json, pickle, shutil, sys, urllib.request
 from pathlib import Path
 import numpy as np
 import made
@@ -50,7 +50,7 @@ def record(d):
     sol = json.load(open(d / "solved.json"))
     return dict(
         address=facts["address"],
-        snapshot="cambridge-2026-12-23",
+        snapshot=facts["snapshot"],
         row=facts["row"],
         lot=facts["lot"],
         building_id=facts["building_id"],
@@ -59,7 +59,7 @@ def record(d):
         checked=facts["checked"],
         sources=dict(
             laser=facts["laser"],
-            photos=[{k: p[k] for k in ("file", "url", "taken", "server_date")} for p in facts["photos"]],
+            photos=[{k: p[k] for k in ("file", "url", "taken", "server_date", "sha256") if k in p} for p in facts["photos"]],
             sketches=[s["url"] for s in facts["sketches"]],
             assessor=[
                 dict(
@@ -117,6 +117,8 @@ def main(d, to=None, with_photo=False):
     rec = record(d)
     to = Path(to).expanduser() if to else d / "package"
     to.mkdir(parents=True, exist_ok=True)
+    if not with_photo and (to / "compare.png").exists():
+        sys.exit("This folder already contains an assessor photo in compare.png. Choose a clean --to folder.")
     json.dump(rec, open(to / "record.json", "w"), indent=1)
     (to / "viewer.html").write_text(viewer(rec["address"], K))
     for f in ["model.glb", "views.png", "before-after.png"] + (

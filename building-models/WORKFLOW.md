@@ -9,10 +9,10 @@ Use a Python 3.13 environment with `building-models/requirements.txt` (`PY` belo
 ## 1. Gather
 
 ```sh
-PY building-models/model.py start <link | address | row:N>
+PY building-models/model.py start <link | address | row:N> --assessor-dir DIR_WITH_SAVED_PAGES
 ```
 
-On the City property site, fetching individual property pages and their images is fine. Running search queries is not. Let `gather.py` make the requests: it keeps to one a second. To find a building, use its address with `start`, which looks it up in this repository.
+Use [local assessor pages](README.md#source-files) when available. The City asks crawlers to avoid the property database. Direct retrieval is for an individually requested, authorized record only. Batch preparation requires saved pages. Match an exact address or building row in the repository and use `--property-id` to disambiguate multiple accounts on a lot.
 
 If the address matches several buildings, ask which one. This also drafts the walls and roof. If there is no photo, or trees or another house hide this one, say so and offer a roof and walls model with guessed windows.
 

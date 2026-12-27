@@ -56,6 +56,17 @@ def outline(d, G, size, cam):
     return float(rank(G, c, n, round(10 * k), [o * k for o in (-100, -75, -50, -28, 28, 50, 75, 100)]).mean()) if len(c) > 20 else None
 
 
+def roof_issues(score):
+    if not score or not score.get("returns") or not np.isfinite(score.get("median_ft", np.nan)):
+        return ["no usable roof comparison"]
+    issues = []
+    if not 0.90 <= score.get("covered", 0) <= 1:
+        issues.append("roof covers less than 90% of the lidar sample")
+    if score["median_ft"] > 0.5:
+        issues.append(f"roof is {score['median_ft']} ft off the laser")
+    return issues
+
+
 def main(d):
     d = Path(d)
     spec, facts, sol = (json.load(open(d / f)) for f in ("spec.json", "facts.json", "solved.json"))
@@ -115,10 +126,13 @@ def main(d):
             out["buried"] = [n for n, v in json.load(open(d / "windows.json"))["windows"].items() if v["buried"]]
             if out["buried"]:
                 why.append(f"{len(out['buried'])} windows buried in a wall")
-    if (d / "check.json").exists():  # a photo cannot show most of the roof, the laser can
-        out["roof_ft"] = json.load(open(d / "check.json"))["model"]["median_ft"]
-        if out["roof_ft"] > 0.5:
-            why.append(f"roof is {out['roof_ft']} ft off the laser")
+    # A low median on a small or missing part of the roof is insufficient.
+    check = d / "check.json"
+    score = json.loads(check.read_text())["model"] if check.exists() else None
+    why.extend(roof_issues(score))
+    if score and np.isfinite(score["median_ft"]):
+        out["roof_ft"] = score["median_ft"]
+        out["roof_covered"] = score["covered"]
     out["pass"], out["why"] = not why, why
     json.dump(out, open(d / "gate.json", "w"), indent=1)
     print(d.name, "pass" if not why else "ESCALATE: " + "; ".join(why), {k: v if not isinstance(v, list) else len(v) for k, v in out.items() if k not in ("pass", "why")})

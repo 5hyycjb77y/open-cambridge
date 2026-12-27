@@ -3,12 +3,13 @@
 
 import json, sys, tempfile, unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-import build, check, draft, gather, made, pack, paint, shorthand, solve, survey
+import apply, build, check, draft, gate, gather, made, model, pack, paint, shorthand, solve, survey
 
 
 def house(d):
@@ -19,6 +20,7 @@ def house(d):
     np.save(d / "points.npy", np.c_[X, Y, z, np.where(inside, 6, 2), np.ones(len(X))])
     ring = [[-20, -12], [20, -12], [20, 12], [-20, 12], [-20, -12]]
     facts = dict(
+        snapshot="test",
         row=1,
         lot="1-1",
         address="1 Test St",
@@ -159,6 +161,88 @@ class Kit(unittest.TestCase):
     def test_shared_buildings_say_how_they_were_made(self):
         for f in (Path(__file__).parent / "specs").glob("*.json"):
             self.assertEqual(made.problems(json.load(open(f))), [], f.name)
+
+    def test_roof_score_requires_usable_returns_and_gate_checks_coverage(self):
+        for z in ([], [-np.inf], [np.nan, -np.inf]):
+            with self.assertRaisesRegex(ValueError, "No finite"):
+                check.score(np.array(z), np.ones(len(z)))
+        scores = check.score(np.array([1.0] + [-np.inf] * 9), np.ones(10))
+        self.assertEqual(scores["median_ft"], 0.0)
+        self.assertTrue(gate.roof_issues(scores))
+        self.assertTrue(gate.roof_issues(None))
+        self.assertTrue(gate.roof_issues(dict(scores, covered=1, median_ft=np.nan)))
+        self.assertFalse(gate.roof_issues(dict(scores, covered=.95)))
+
+    def test_local_assessor_files_never_trigger_a_property_request(self):
+        with tempfile.TemporaryDirectory() as t, patch.object(gather, "city") as request:
+            root = Path(t)
+            path = "/Assess/PropertyDatabase/Photos/0010/front%20view.jpg"
+            (root / "111.html").write_text(
+                '<h1>Building Information</h1><table><tr><td>Owner</td><td>Private</td></tr>'
+                '<tr><td>Style</td><td>Gable</td></tr><tr><td>BAS</td><td>First Floor</td>'
+                '<td>1,300</td><td></td></tr></table><a href="' + path + '">Photo</a>')
+            photo = root / "Photos/0010/front view.jpg"
+            photo.parent.mkdir(parents=True)
+            photo.write_bytes(b"local")
+            rec, photos, _ = gather.page("111", root)
+            self.assertEqual(rec["exterior"], [["Style", "Gable"]])
+            self.assertEqual(rec["areas"], [["BAS", "First Floor", 1300]])
+            self.assertEqual(gather.property_file(photos[0], root), (b"local", None))
+            with self.assertRaises(SystemExit):
+                gather.page("222", root)
+            request.assert_not_called()
+
+    def test_property_id_and_address_must_match_one_building(self):
+        repo = Path(__file__).resolve().parents[1]
+        self.assertEqual(gather.find_row(repo, "55 Fayerweather St")[:2], ("9544", "236-143"))
+        with self.assertRaisesRegex(SystemExit, "No exact address"):
+            gather.find_row(repo, "55 Fayerweather")
+        with patch.object(gather, "fetch", return_value='[{"gisid":"236-143"}]'):
+            self.assertEqual(gather.find_row(repo, "20144")[:2], ("9544", "236-143"))
+        with patch.object(gather, "fetch", return_value='[{"gisid":"98-7"}]'):
+            with self.assertRaisesRegex(SystemExit, "specific building"):
+                gather.find_row(repo, "123")
+
+    def test_apply_never_replaces_untracked_edits_or_a_failed_reading(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            house(d)
+            f, spec = d / "facts.json", d / "spec.json"
+            facts = json.loads(f.read_text())
+            facts["photos"] = [dict(file="photo-0.png", size=[900, 600])]
+            f.write_text(json.dumps(facts))
+            draft.main(d)
+            who = dict(by="person", date="2026-12-27")
+            apply.apply_reading(d, dict(material="brick"), who)
+            first = json.loads(spec.read_text())
+            apply.apply_reading(d, dict(material="stone"), who)
+            self.assertEqual(json.loads(next((d / "readings").glob("*.json")).read_text())["spec"], first)
+            before = spec.read_bytes()
+            with self.assertRaisesRegex(SystemExit, "missing"):
+                apply.apply_reading(d, dict(photo="absent"), who)
+            self.assertEqual(spec.read_bytes(), before)
+            hand = dict(first, notes=["Keep my changes"])
+            spec.write_text(json.dumps(hand))
+            with self.assertRaisesRegex(SystemExit, "local edits"):
+                apply.apply_reading(d, dict(material="brick"), who)
+            self.assertEqual(json.loads(spec.read_text()), hand)
+
+    def test_rebuild_refuses_changed_footprint_before_requesting_any_data(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(model, "step") as step:
+            f = Path(tmp) / "rebuild.json"
+            f.write_text(json.dumps(dict(snapshot="stale", row=9544)))
+            with self.assertRaisesRegex(ValueError, "snapshot"):
+                model.main(["rebuild", str(f)])
+            step.assert_not_called()
+
+    def test_photo_free_package_never_reuses_a_photo_folder(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(pack, "record", return_value={}):
+            d = Path(tmp)
+            (d / "parts.pkl").touch()
+            (d / "compare.png").write_bytes(b"private")
+            with patch.object(pack.pickle, "load", return_value={}), self.assertRaisesRegex(SystemExit, "photo"):
+                pack.main(d, to=d)
+            self.assertEqual((d / "compare.png").read_bytes(), b"private")
 
     def test_no_search_and_no_owner_fields(self):
         for path in ("/propertydatabase", "/propertydatabase/search?q=1", "/propertydatabase/20144?q=1", "/Search"):

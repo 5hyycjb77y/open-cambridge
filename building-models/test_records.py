@@ -1,0 +1,66 @@
+"""Lightweight offline checks on the submitted specs, independent of the modeling stack."""
+import hashlib
+import json
+import tempfile
+from pathlib import Path
+import unittest
+
+import identity
+import made
+
+
+class SavedModels(unittest.TestCase):
+    def test_records_match_current_sources(self):
+        source = identity.source_rows()
+        for path in Path(__file__).with_name("specs").glob("*.json"):
+            with self.subTest(path=path.name):
+                r = json.loads(path.read_text(), parse_constant=lambda s: self.fail(f"Nonfinite value: {s}"))
+                identity.require_row(r, source)
+                self.assertEqual(path.stem, str(r["row"]))
+                self.assertEqual(made.problems(r), [])
+                self.assertEqual(r["frame"]["epsg"], 2249)
+                photos = {p["file"]: p for p in r["sources"]["photos"]}
+                for name in r["spec"].get("photos", {}):
+                    self.assertTrue(photos[name + ".png"]["url"].startswith(
+                        "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/"))
+                if r["gate"]["pass"]:
+                    score = r["check"]["model"]
+                    self.assertGreater(score["returns"], 0)
+                    self.assertGreaterEqual(score["covered"], .9)
+                    self.assertLessEqual(score["median_ft"], .5)
+
+    def test_reject_changed_identity_or_camera_source(self):
+        record = dict(snapshot="s", row=3, lot="2-1", building_id="B",
+                      frame=dict(epsg=2249, origin=[25, 30], x_axis_deg=0, z0_navd88_ft=10),
+                      spec={"photos": {"photo-0": {}}})
+        source = "s", {3: ("B", "2-1"), 4: ("B", "2-1")}
+        photo = dict(file="photo-0.png", url="original", taken="2025-01-01", sha256="first")
+        facts = dict(record, photos=[photo], laser="2021")
+        record["sources"] = dict(photos=[photo], laser="2021")
+        identity.require_sources(record, facts, source)
+        for changed in [dict(row=4), dict(snapshot="old"), dict(lot="2-2"), dict(building_id="A"),
+                        dict(frame=dict(facts["frame"], origin=[24, 30])), dict(photos=[]),
+                        dict(photos=[dict(photo, url="other")]), dict(photos=[dict(photo, sha256="other")])]:
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                identity.require_sources(record, facts | changed, source)
+
+    def test_changed_local_pixels_invalidate_the_reading(self):
+        with tempfile.TemporaryDirectory() as folder:
+            d = Path(folder)
+            photo = d / "photo-0.png"
+            photo.write_bytes(b"original")
+            facts = dict(photos=[dict(file=photo.name, prepared_sha256=hashlib.sha256(b"original").hexdigest())])
+            identity.require_local_photos(d, facts)
+            photo.write_bytes(b"replacement")
+            with self.assertRaisesRegex(ValueError, "edited local photo"):
+                identity.require_local_photos(d, facts)
+
+    def test_validate_all_readings_before_writing_anything(self):
+        self.assertEqual(identity.reading_rows({"5": {}}, ["5", "5"]), ["5"])
+        for row in ("6", "../5", "0005", ""):
+            with self.assertRaises(ValueError):
+                identity.reading_rows({"5": {}}, ["5", row])
+
+
+if __name__ == "__main__":
+    unittest.main()

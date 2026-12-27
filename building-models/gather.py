@@ -7,13 +7,14 @@
 Writes <out>/<row>/: facts.json, photo-N.png (1600 px, no metadata), sketch-N.png,
 points.npy (laser, local feet), mesh.npz (the shape Walk uses now), foot data.
 Local frame: x runs away from the street, y is left as seen from the street, z is up; feet.
-City property site: fetching individual property pages and their images is fine. Running search queries is not. city() refuses
-anything else and waits 1.05 s between requests. Owner fields are never saved.
+Prefer --assessor-dir DIR for locally saved assessment pages and pictures. For one requested building, city() accepts
+only an individual property page or image and waits 1.05 s between requests. Owner fields are never saved.
 """
 
-import argparse, csv, fcntl, html, io, json, os, re, struct, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
+import argparse, csv, fcntl, hashlib, html, io, json, os, re, struct, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import identity
 import numpy as np, shapefile, shapely, laspy
 from PIL import Image, ImageOps
 from pyproj import Transformer
@@ -36,6 +37,21 @@ KEEP = {
 
 
 PAGES = re.compile(r"/propertydatabase/\d+|/Assess/PropertyDatabase/(Photos|Sketches)/[^?#]+", re.I)
+
+
+def property_file(path, directory):
+    """Read an individual page or image. A local source never falls back to a request."""
+    if not PAGES.fullmatch(path):
+        sys.exit(f"Unexpected assessor path: {path}")
+    if directory is None:
+        return city(path)
+    relative = (path.rsplit("/", 1)[1] + ".html" if path.lower().startswith("/propertydatabase/")
+                else urllib.parse.unquote(path.split("/", 3)[-1]))
+    root = Path(directory).resolve()
+    file = (root / relative).resolve()
+    if not file.is_relative_to(root) or not file.is_file():
+        sys.exit(f"Missing local assessor file: {relative}. Check --assessor-dir.")
+    return file.read_bytes(), None
 
 
 def city(path):
@@ -92,52 +108,54 @@ def records(lot):
 
 def find_row(repo, target):
     """Return (row, lot, pid or None)."""
-    laps = [r for r in csv.DictReader(open(repo / "data/building-parcel-overlaps.csv")) if r["type"] == "BLDG"]
-    detail = {r["building_row"]: r for r in csv.DictReader(open(repo / "data/building-detail.csv"))}
+    _, rows_by_id = identity.source_rows(repo)
+    with (repo / "data/building-detail.csv").open(encoding="utf8", newline="") as f:
+        detail = {r["building_row"]: r for r in csv.DictReader(f) if r["feature_type"] == "BLDG"}
     pid = None
-    m = re.search(r"propertydatabase/(\d+)", target, re.I) or re.fullmatch(r"\s*(\d+)\s*", target)
+    m = re.fullmatch(r"(?:(?:https?://(?:www[.])?cambridgema[.]gov)?/propertydatabase/)?([0-9]+)/?", target.strip(), re.I)
     if m:
         pid = m[1]
         got = json.loads(
             fetch(f"{OPEN}?" + urllib.parse.urlencode({"$select": "distinct gisid", "$where": f"pid='{pid}'"}))
         )
-        if not got:
-            sys.exit(f"No assessor record {pid}.")
+        if len(got) != 1 or not got[0].get("gisid"):
+            sys.exit(f"No unique lot for assessor record {pid}.")
         lot = got[0]["gisid"]
-        hit = [r for r in laps if r["ml"] == lot]
-        if not hit:
-            sys.exit(f"Lot {lot} has no building in this snapshot.")
-        hit.sort(key=lambda r: -float(r["intersection_sqft"]))
-        if len(hit) > 1:
-            print(
-                "Several buildings on this lot; using the largest. Others: "
-                + ", ".join(f"row:{r['source_row']}" for r in hit[1:6])
-            )
-        return hit[0]["source_row"], lot, pid, detail.get(hit[0]["source_row"], {})
-    if target.startswith("row:"):
+        # Avoid adjoining footprints that merely touch a parcel. Even on its
+        # primary parcel, a property ID need not identify a unique building.
+        rows = [str(i) for i, (_, primary) in rows_by_id.items() if primary == lot]
+    elif target.startswith("row:"):
         rows = [target[4:]]
     else:
         key = re.sub(r"\W+", " ", target).lower().strip()
+        if not key:
+            sys.exit("Give an exact address, property page or row.")
         rows = [k for k, r in detail.items() if re.sub(r"\W+", " ", r["address"]).lower().strip() == key]
         if not rows:
-            rows = [k for k, r in detail.items() if key in re.sub(r"\W+", " ", r["address"]).lower()][:8]
+            suggestions = [k for k, r in detail.items() if key in re.sub(r"\W+", " ", r["address"]).lower()][:8]
+            sys.exit("No exact address. Check these candidates and choose a row: " +
+                     ("; ".join(f"row:{k} {detail[k]['address']}" for k in suggestions) or "none"))
     if len(rows) != 1:
         sys.exit(
             "Matches: "
-            + ("; ".join(f"row:{k} {detail[k]['address']}" for k in rows) or "none")
-            + ". Give one row or a property link."
+            + ("; ".join(f"row:{k} {detail.get(k, {}).get('address', '')}" for k in rows[:8]) or "none")
+            + ". Give a specific building row."
         )
-    hit = max((r for r in laps if r["source_row"] == rows[0]), key=lambda r: float(r["footprint_share_pct"]))
-    return rows[0], hit["ml"], None, detail.get(rows[0], {})
+    row = rows[0]
+    if not re.fullmatch("[1-9][0-9]*", row) or int(row) not in rows_by_id or not rows_by_id[int(row)][1]:
+        sys.exit(f"No building with a primary parcel for row {row!r}.")
+    return row, rows_by_id[int(row)][1], pid, detail.get(row, {})
 
 
-def page(pid, out, n):
-    t = city(f"/propertydatabase/{pid}")[0].decode("utf8", "replace")
+def page(pid, directory=None):
+    t = property_file(f"/propertydatabase/{pid}", directory)[0].decode("utf8", "replace")
     i = t.find("Building Information")
-    b = t[i:] if i > 0 else ""
+    if i < 0:
+        sys.exit(f"Property {pid}: no Building Information section. Check the saved page.")
+    b = t[i:]
     links = lambda k: list(
         dict.fromkeys(
-            html.unescape(u) for u in re.findall(r'href="(/Assess/PropertyDatabase/' + k + r'/[^"]+)"', t, re.I)
+            html.unescape(u) for u in re.findall(r'href="(?:https://www[.]cambridgema[.]gov)?(/Assess/PropertyDatabase/' + k + r'/[^"]+)"', t, re.I)
         )
     )
     rows = [
@@ -193,60 +211,82 @@ def main():
     a.add_argument("target")
     a.add_argument("--repo", default=".")
     a.add_argument("--out", default="building-models/work")
+    a.add_argument("--assessor-dir", type=Path, help="Local PID.html pages and Photos/ and Sketches/ folders")
+    a.add_argument("--property-id", help="Assessor account to use when a lot has several")
     a = a.parse_args()
     repo = Path(a.repo).resolve()
     row, lot, pid, info = find_row(repo, a.target)
+    if a.property_id:
+        if (pid and pid != a.property_id) or not re.fullmatch("[0-9]+", a.property_id):
+            sys.exit("Choose a single numeric property ID.")
+        pid = a.property_id
     out = Path(a.out) / row
+    if (out / "spec.json").exists():
+        sys.exit(f"{out}/spec.json exists. Move the work folder before starting again.")
     out.mkdir(parents=True, exist_ok=True)
-    recs = records(lot)
-    ids = [r["pid"] for r in recs]
-    main_ = [r["pid"] for r in recs if r.get("stateclasscode") == "199"] or ids[:1]
-    facts = dict(row=int(row), lot=lot, address=info.get("address", ""), assessor=[], photos=[], sketches=[])
-    seen = set()
-    for p in list(dict.fromkeys(main_[:1] + ([pid] if pid else []))):
-        rec, ph, sk = page(p, out, 0)
-        facts["assessor"].append(rec)
-        for kind, urls in (("photos", ph[:3]), ("sketches", sk[:2])):
-            for u in urls:
-                if u in seen:
-                    continue
-                seen.add(u)
-                raw, when = city(u)
-                im = Image.open(io.BytesIO(raw))
-                ex = im.getexif()
-                sub = ex.get_ifd(0x8769)
-                im = ImageOps.exif_transpose(im).convert("RGB")
-                full = im.size
-                name = f"{kind[:-1] if kind == 'photos' else 'sketch'}-{len(facts[kind])}"
-                if kind == "photos":
-                    im.save(out / f"{name}-full.jpg", quality=92)
-                    im.thumbnail((1600, 1600))
-                    foc = sub.get(0x920A)
-                    f35 = sub.get(0xA405)
-                    model = str(ex.get(272) or "")
-                    f = (
-                        1600 * float(f35) / 36 if f35 else 1600 * float(foc) / 6.17 if foc and "ELPH" in model else None
-                    )  # ELPH: 1/2.3 in sensor
-                    if f:
-                        f = f * max(im.size) / 1600  # small photos stay small
-                    facts["photos"].append(
-                        dict(
-                            file=name + ".png",
-                            url=CITY + u,
-                            size=im.size,
-                            full=full,
-                            taken=str(sub.get(0x9003) or "")[:10].replace(":", "-"),
-                            server_date=when,
-                            focal_px=f,
-                        )
-                    )
-                else:
-                    facts["sketches"].append(dict(file=name + ".png", url=CITY + u))
-                im.save(out / f"{name}.png")
-    # footprint and a street-facing frame
+    source = identity.source_rows(repo)
     b = layer(repo, "BASEMAP_Buildings")
-    g = shape(b.shape(int(row) - 1).__geo_interface__).buffer(0)
     rec = b.record(int(row) - 1).as_dict()
+    recs = records(lot)
+    ids = sorted({r["pid"] for r in recs})
+    primary = sorted({r["pid"] for r in recs if r.get("stateclasscode") == "199"})
+    candidates = primary or ids
+    if pid:
+        if pid not in ids:
+            sys.exit(f"Assessor record {pid} does not match the selected lot {lot}.")
+        selected = pid
+    elif len(candidates) == 1:
+        selected = candidates[0]
+    else:
+        sys.exit(f"Lot {lot} has no unique assessor record. Check the source and specify --property-id.")
+    facts = dict(snapshot=source[0], row=int(row), lot=lot, building_id=(rec.get("BldgID") or "").strip(),
+                 address=info.get("address", ""), assessor=[], photos=[], sketches=[])
+    identity.require_row(facts, source)
+    seen = set()
+    assessment, ph, sk = page(selected, a.assessor_dir)
+    facts["assessor"].append(assessment)
+    for kind, urls in (("photos", ph[:3]), ("sketches", sk[:2])):
+        for u in urls:
+            if u in seen:
+                continue
+            seen.add(u)
+            raw, when = property_file(u, a.assessor_dir)
+            im = Image.open(io.BytesIO(raw))
+            ex = im.getexif()
+            sub = ex.get_ifd(0x8769)
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            full = im.size
+            name = f"{kind[:-1] if kind == 'photos' else 'sketch'}-{len(facts[kind])}"
+            if kind == "photos":
+                im.save(out / f"{name}-full.jpg", quality=92)
+                im.thumbnail((1600, 1600))
+                foc = sub.get(0x920A)
+                f35 = sub.get(0xA405)
+                model = str(ex.get(272) or "")
+                f = (
+                    1600 * float(f35) / 36 if f35 else 1600 * float(foc) / 6.17 if foc and "ELPH" in model else None
+                )  # ELPH: 1/2.3 in sensor
+                if f:
+                    f = f * max(im.size) / 1600  # small photos stay small
+                facts["photos"].append(
+                    dict(
+                        file=name + ".png",
+                        url=CITY + u,
+                        size=im.size,
+                        full=full,
+                        taken=str(sub.get(0x9003) or "")[:10].replace(":", "-"),
+                        server_date=when,
+                        sha256=hashlib.sha256(raw).hexdigest(),
+                        focal_px=f,
+                    )
+                )
+            else:
+                facts["sketches"].append(dict(file=name + ".png", url=CITY + u))
+            im.save(out / f"{name}.png")
+    for photo in facts["photos"]:
+        photo["prepared_sha256"] = hashlib.sha256((out / photo["file"]).read_bytes()).hexdigest()
+    # footprint and a street-facing frame
+    g = shape(b.shape(int(row) - 1).__geo_interface__).buffer(0)
     c = np.array(g.centroid.coords[0])
     street = (info.get("street") or re.sub(r"^[\d\-/A-Za-z]*\d\S*\s+", "", info.get("address", ""))).lower()
     cl = layer(repo, "TRANS_Centerlines")
@@ -267,6 +307,8 @@ def main():
     loc = lambda q: (np.asarray(q, float)[:, :2] - c) @ R.T
     pts = lidar(g.buffer(45).bounds)
     far = pts[(pts[:, 3] == 2) & ~shapely.contains_xy(g.buffer(3), pts[:, 0], pts[:, 1])]
+    if not len(far):
+        sys.exit("No ground returns outside this building. Check its elevation before modeling.")
     z0 = float(np.median(far[:, 2]))
     P = np.c_[loc(pts), pts[:, 2] - z0, pts[:, 3:]]
     np.save(out / "points.npy", P)
@@ -284,7 +326,6 @@ def main():
         for r in ring(h)
     ]
     facts.update(
-        building_id=(rec.get("BldgID") or "").strip(),
         footprint=ring(g),
         footprint_sqft=round(g.area),
         city_peak_ft=rec.get("TOP_GL"),
