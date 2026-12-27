@@ -367,82 +367,6 @@ function armory({ edge }) {
   });
 }
 
-// Row 8758. Paired seven-bay wings. The left wing carries seven blue canopies.
-function commander({ edge }) {
-  const blue = 0x194976,
-    granite = 0xa9a093;
-  edge([-2976.59, -233.18, -2982.46, -224.26], ({ box, disc, sign }, w) => {
-    box(w / 2, 5.71, 0.37, w, 11.9, 1.43, iron);
-    box(w / 2, 4.62, 1.15, 8.67, 8.57, 0.18, 0x151a1d);
-    box(w / 2, 4.55, 1.38, 3.95, 7.98, 0.22, 0x384147);
-    box(w / 2, 4.56, 1.61, 0.17, 8, 0.13, bronze);
-    disc(w / 2, 9.35, 0.79, w + 0.4, 1.54, 0x283141);
-    sign(w / 2, 11.96, 1.69, 8.99, 1.34, "SHERATON", 0x283141);
-    sign(w / 2, 10.37, 1.72, 10.17, 1.56, "16 GARDEN ST", 0x283141);
-  });
-  function wing(left) {
-    return (f, w) => {
-      const { box, disc, sign, mobile } = f;
-      box(w / 2, 37, 0.14, w, 74, 0.29, 0x89443c);
-      box(w / 2, 7.58, 0.34, w, 15.15, 0.53, granite);
-      for (const h of [1.15, 15, 25.5, 63.3, 71.8, 74])
-        box(
-          w / 2,
-          h,
-          0.71,
-          w + 0.33,
-          h === 71.8 ? 0.73 : 0.38,
-          h === 71.8 ? 2.55 : 1.25,
-          h === 25.5 ? bronze : chalk,
-        );
-      if (!mobile) for (let t = 0.8; t < w; t += 1.76) box(t, 71.1, 0.74, 0.75, 0.8, 1.38, 0xc9b49a);
-      for (const [i, fraction] of [0.093, 0.27, 0.386, 0.5, 0.614, 0.73, 0.907].entries()) {
-        const t = w * fraction;
-        box(t, 6.21, 0.78, 3.76, 7.8, 0.36, 0x3a3934);
-        disc(t, 10.11, 0.78, 3.76, 0.33, 0x3a3934);
-        for (const dx of [-0.66, 0.66]) box(t + dx, 6.82, 1.03, 0.11, 8.88, 0.14, granite);
-        for (const h of [5.3, 7.9, 10]) box(t, h, 1.02, 3.7, 0.13, 0.13, granite);
-        if (left) {
-          box(t, 11.37, 2.2, 5.13, 0.26, 4.43, 0x253b50, 0.82);
-          box(t, 9.4, 3.66, 5.15, 0.88, 0.21, blue);
-        }
-        for (let floor = 0; floor < 6; floor++) {
-          const h = 19.9 + floor * 9.49;
-          box(t, h, 0.38, 3.73, 6.43, 0.29, 0xbdb2a2);
-          box(t, h, 0.6, 3.2, 5.87, 0.2, (i + floor) % 4 === 2 ? 0x647d89 : 0x40515c);
-          box(t, h, 0.77, 3.22, 0.17, 0.17, chalk);
-          if (!mobile) {
-            box(t, h, 0.75, 0.09, 5.85, 0.11, 0xafa996);
-            box(t, h - 3.26, 0.54, 4, 0.22, 0.85, 0xc9b69e);
-          }
-          if ((i === 0 || i === 6) && (floor === 2 || floor === 4)) {
-            box(t, h - 3.2, 1.96, 5.1, 0.26, 3.53, iron);
-            box(t, h - 0.4, 3.62, 5.15, 0.14, 0.19, iron);
-            for (let j = -3; j <= 3; j++) box(t + j * 0.8, h - 1.77, 3.62, 0.1, 2.85, 0.11, iron);
-          }
-        }
-      }
-      if (left) {
-        box(w / 2, 23.74, 0.9, 26.43, 2.5, 0.64, chalk);
-        sign(w / 2, 23.74, 1.25, 26.1, 2.16, "Sheraton Commander Hotel", blue, 0xfff6dc, true);
-      } else {
-        for (let i = -4; i <= 4; i++) {
-          const a = i * 0.34;
-          box(w / 2 + 4.5 * Math.sin(a), 8.8 + 3.7 * Math.cos(a), 5.6, 1.73, 0.3, 10.2, 0x27313c, 0, -a);
-        }
-        for (const s of [-1, 1]) box(w / 2 + s * 4.44, 4.77, 10.5, 0.21, 9, 0.21, iron);
-      }
-    };
-  }
-  edge([-2943.63, -295.78, -2975.62, -247.18], wing(true));
-  edge([-2994.24, -217.89, -3025.71, -168.4], wing(false));
-  edge([-3001.85, -263.82, -3020.12, -234.53], ({ box, sign }, w) => {
-    box(w / 2, 8.8, 1, 16, 1.82, 17, 0x2f3842);
-    for (const s of [-1, 1]) box(w / 2 + s * 7.65, 4.37, 8.95, 0.3, 8.66, 0.3, iron);
-    sign(w / 2, 8.88, 9.55, 15.9, 1.56, "16 GARDEN ST", 0x2f3842);
-  });
-}
-
 // The tower is on DeWolfe, west of the nave. The rose-window entrance is
 // on Bow Street, so it must not be pasted on the Mt Auburn apse.
 function paul({ edge }) {
@@ -586,7 +510,6 @@ function cardullos({ edge }) {
 function buildings(b) {
   showroom(b);
   armory(b);
-  commander(b);
   paul(b);
   cardullos(b);
   // Supplemental details for permit-matched storefronts. These positions

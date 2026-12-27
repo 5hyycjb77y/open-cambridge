@@ -6,6 +6,12 @@ Open [Walk](../walk.html), choose **Architecture tour** in the places menu and p
 
 A link such as `walk.html?light=day#district=sever` sets the position, direction and light. Append `~roof` or `~roof~geometry` to compare the same place from above. Use `walk.html?districts=0#district=sever` to isolate the new layer while retaining earlier illustrations. The terrain fix for the river path is independent. These public views are composed for the camera. A viewpoint or an illustrated door gives no indication of actual public access.
 
+## Garden Street and Huron Avenue
+
+Follow Garden Street from [Christ Church](../walk.html?light=day#district=christ) past [First Church](../walk.html?light=day#district=first-church) and the [Sheraton Commander](../walk.html?light=day#district=commander) to [Longy](../walk.html?light=day#district=longy). On the other side of Cambridge Common, [Harvard-Epworth](../walk.html?light=day#district=epworth) faces Massachusetts Avenue.
+
+On Huron Avenue, compare the arched doors at the [Taylor Square Firehouse](../walk.html?light=day#district=taylor-square) with the turreted house by [Downey Square](../walk.html?light=day#district=downey). For the monuments and paving, see the [Cambridge Common study](cambridge-common.md) and [The Hiker](concord-avenue.md).
+
 ## How the buildings were chosen
 
 I used destinations, campus entrances, transfers between transit and walking, storefronts and visibility from riding routes as proxies for visits. This is a selection of places likely to be seen, without measured pedestrian counts. I started with Harvard, MIT, Kendall and Central. I then looked for remaining generic walls at libraries, fire stations, shopping streets and stations. Multiple wings sometimes share one city object. A row count is not an institution count.
@@ -19,9 +25,14 @@ I used destinations, campus entrances, transfers between transit and walking, st
 | [Riverside Boat Club](DISTRICT-RIVERSIDE.md) | 1 | 1 | 0 |
 | [Magazine Beach](magazine-beach.md) | 2 | 2 | 0 |
 | [DeWolfe Boathouse](dewolfe-boathouse.md) | 1 | 1 | 0 |
-| **Total** | **238** | **196** | **42** |
+| [Taylor Square Firehouse](taylor-square-firehouse.md) | 1 | 1 | 0 |
+| [Sheraton Commander Hotel](sheraton-commander.md) | 1 | 1 | 0 |
+| [Harvard-Epworth United Methodist Church](harvard-epworth.md) | 1 | 1 | 0 |
+| [Longy School of Music and The Hiker](concord-avenue.md) | 1 | 1 | 0 |
+| [Francis T. Downey MD Square](downey-square.md) | 1 | 1 | 0 |
+| **Total** | **243** | **201** | **42** |
 
-The 238 entries include **234 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
+The 243 entries include **239 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
 
 ## Keeping the base intact
 
