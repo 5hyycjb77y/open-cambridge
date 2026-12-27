@@ -5,7 +5,7 @@ import { pathHeight } from "./grade.mjs";
 
 // Detect a different triangle set even when the source ID is unchanged.
 // Hash the float32 bit patterns and the original indices in source order.
-function signature(shape) {
+export function signature(shape) {
   const v=shape.vertices;
   if (!(v instanceof Float32Array) || !(shape.index instanceof Uint32Array)) return;
   let h=2166136261;

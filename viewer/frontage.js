@@ -250,7 +250,7 @@ export function relief(group, mats, opts = {}) {
       group.add(mesh);
     }
   }
-  function building(b, faces, levels, site, style, dist, streets, adjoining) {
+  function building(b, faces, levels, site, style, dist, streets, adjoining, mask) {
     if (projected) projected.add(b[4]);
     const row = b[4],
       cx = (b.box[0] + b.box[2]) / 2,
@@ -508,10 +508,10 @@ export function relief(group, mats, opts = {}) {
               whole(top - .65, mid - span, mid + span);
             const wide = commercial && supported(p.width * .5);
             if (!wide && !supported(Math.min(2.32, p.width * .445))) continue;
-            // Only store a bay temporarily where the wall comes close
-            // to another building. Its actual sash may still fit between
-            // the corner of a wing and the end of this run.
-            if (adjoining?.blocked(r.nx*d+r.ny*mid,r.ny*d-r.nx*mid,nx,ny,
+            // Hold a complete bay while testing an overlapping wall
+            // on this solid or a neighboring building. Its sash may
+            // still fit between a corner and the end of this run.
+            if (mask || adjoining?.blocked(r.nx*d+r.ny*mid,r.ny*d-r.nx*mid,nx,ny,
                 p.width+.12,bottom+.75,.77)) candidate=[];
             p.seed = (style.seed + level * 109 + i * 31) >>> 0;
             room = [Math.max(slot - 0.3, p.width), bh, (p.seed % 9973) * 0.37, kind];
@@ -547,7 +547,8 @@ export function relief(group, mats, opts = {}) {
             if (candidate) {
               const parts=candidate;
               candidate=null;
-              if (parts.some(([target,part])=>target===glass && adjoining.covered(part))) continue;
+              if (mask && !mask.fit(r,d,parts,glass,site)) continue;
+              if (adjoining && parts.some(([target,part])=>target===glass && adjoining.covered(part))) continue;
               for (const [target,part] of parts) target.push(part);
             }
             placed++;
