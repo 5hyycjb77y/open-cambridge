@@ -20,8 +20,10 @@ export const walkDetail = {
   // a storefront or switch the sash at the curb.
   apartments: stride + 290,
   commercial: stride + 290,
-  finish: stride + 90,
-  district: stride + 455,
+  finish: stride + 180,
+  // Extend the far edge for a few already cached, painted silhouettes.
+  // inBlock still controls which meshes are loaded and drawn.
+  district: 1000 + stride + 55,
   avenue: stride + 655,
   skyline: stride + 2200,
 };

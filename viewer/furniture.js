@@ -74,7 +74,7 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
   for (const [kind, tx, ty, detail, id, axis] of objects || []) {
     let X = tx / 10,
       Y = ty / 10;
-    const dist = Math.hypot(X - x, Y - y);
+    const dist = Math.max(0, Math.hypot(X - x, Y - y) - (state.overlap ?? 0));
     if (dist > (kind === "signal" ? 670 : 430) || kind === "metered") continue;
     let [u, v] = axis == null ? ham : [Math.cos(axis), Math.sin(axis)];
     let name;

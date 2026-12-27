@@ -133,8 +133,17 @@ test("the distant bank continues along Memorial Drive after the bridge furniture
   const group = new T.Group(), outside = new T.Group();
   const bridge = avenueBridge(group, streets, 4921.5, -7735.7, mats, true);
   assert.ok(bridge);
-  bridgeBackdrop(outside, streets, 4785.2, -7811.5, true);
-  assert.equal(outside.children[0].children.length, 3);
+  const supports = bridgeBackdrop(outside, streets, 4785.2, -7811.5, true);
+  assert.equal(outside.children[0].children.length, 4);
+  const full = bridge.getObjectByName("Bridge girders and piers");
+  assert.equal(outside.getObjectByName(full.name), supports);
+  assert.ok(supports.geometry.index.count < full.geometry.index.count / 2);
+  for (const m of [full, supports]) m.geometry.computeBoundingBox();
+  const close = full.geometry.boundingBox, distant = supports.geometry.boundingBox;
+  // The omitted stiffeners overhang the first girder by 0.3 ft.
+  assert.deepEqual(distant.max, close.max);
+  assert.ok(distant.min.distanceTo(close.min) < .31);
+  assert.equal(distant.min.y, close.min.y);
   for (const name of ["Back Bay backdrop", "Back Bay towers", "Esplanade canopy"]) {
     const a = bridge.getObjectByName(name), b = outside.getObjectByName(name);
     assert.deepEqual(b.instanceMatrix.array, a.instanceMatrix.array);
@@ -148,4 +157,46 @@ test("the distant bank continues along Memorial Drive after the bridge furniture
   assert.equal(outside.children.length, 1);
   dispose(group);
   dispose(outside);
+});
+
+test("the bridge overlaps actors and clips the far ends without changing the skyline", () => {
+  const a = new T.Group(), b = new T.Group(), c = new T.Group();
+  const [x, y] = [5322.9, -7665];
+  const at = t => [x + t * .3448, y - t * .9387];
+  const first = avenueBridge(a, streets, ...at(420), mats, true);
+  const second = avenueBridge(b, streets, ...at(576), mats, true);
+  const third = avenueBridge(c, streets, ...at(732), mats, true);
+  const skyline = "Back Bay backdrop", people = "Bridge walkers and cyclists";
+  assert.deepEqual(first.getObjectByName(skyline).instanceMatrix.array,
+    third.getObjectByName(skyline).instanceMatrix.array);
+  const panels = third.children.filter(child => child.name === "Bridge rails and posts");
+  assert.equal(panels.length, 3);
+  for (const mesh of panels) {
+    assert(mesh.count > 0 && mesh.frustumCulled);
+    const m = mesh.instanceMatrix.array;
+    for (let i = 12; i < m.length; i += 16)
+      assert.equal(m[i] < 567 ? 0 : m[i] > 897 ? 2 : 1, panels.indexOf(mesh));
+  }
+  const actors = first.getObjectByName(people);
+  const saved = actors.geometry.attributes.position.array.slice();
+  const program = { ...T.ShaderLib.lambert };
+  actors.material.onBeforeCompile(program);
+  assert.match(program.vertexShader, /bridgeRange/);
+  assert.match(program.fragmentShader, /vViewPosition/);
+  const count = mesh => {
+    const p = mesh.geometry.attributes.position;
+    let seen = 0;
+    for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i) - 576) < 220) seen++;
+    return seen;
+  };
+  const n = count(actors);
+  assert(n > 100);
+  assert.equal(n, count(second.getObjectByName(people)));
+  assert.equal(n, count(third.getObjectByName(people)));
+  actors.geometry.translate(0, 12, 0);
+  dispose(a);
+  const again = new T.Group();
+  const repeated = avenueBridge(again, streets, ...at(420), mats, true);
+  assert.deepEqual(repeated.getObjectByName(people).geometry.attributes.position.array, saved);
+  for (const group of [b, c, again]) dispose(group);
 });

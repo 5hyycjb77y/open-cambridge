@@ -9,7 +9,9 @@ import { runSlices } from "./slices.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { uploadSteps } from "./walk-upload.mjs";
 
-const margin = 36;
+// Allow one more refill interval for fast movement on a busy phone.
+// Two quick 28 ft taps still wait for the next complete window.
+const margin = 58;
 const refresh = 21;
 const follow = margin - 3;
 export const canopySizes = [32, 96, 448];
@@ -99,6 +101,7 @@ export function streetCanopy(points, describe, compact) {
   const ranges = compact ? [[32, 58], [113, 165], [555, 730]] : [[48, 78], [148, 209], [720, 1050]];
   const eye = new T.Vector2(), here = new T.Vector2(), last = new T.Vector2();
   let live = new Map(), center, pending = false, jump = false;
+  let behind = false, settling = false;
   function* prepare(group, x, y, terrain, renderer) {
     const wanted = canopyWindow(points, x, y, ranges, live);
     const fresh = [...wanted].filter(([key]) => !live.has(key));
@@ -175,18 +178,36 @@ export function streetCanopy(points, describe, compact) {
       }
       const next = await runSlices(refill(), current, undefined, 3);
       if (!next || !current()) return;
-      const group = publish(temp);
-      adopt(next);
-      center = [x, y];
-      if (temp.children.length) group.add(...temp.children.slice());
+      // A U-turn while the worker was busy can put the current blend
+      // outside this refill. Keep the last complete window in that case.
+      if (jump || Math.hypot(x - eye.x, y + eye.y) <= follow) {
+        const group = publish(temp);
+        adopt(next);
+        center = [x, y];
+        if (temp.children.length) group.add(...temp.children.slice());
+        return;
+      }
     } finally {
       pending = false;
       dispose(temp);
     }
+    return refillAtEye(terrain, renderer, current, publish);
+  }
+  function refillAtEye(terrain, renderer, current, publish) {
+    // After a long delay, a refill at the camera can drop trees that are
+    // still fading. Advance by covered steps until the camera is in range.
+    const dx = last.x - eye.x, dy = last.y + eye.y;
+    const gap = Math.hypot(dx, dy);
+    const step = follow - 1;
+    const t = !jump && gap > step ? step / gap : 1;
+    const x = eye.x + t * dx, y = -eye.y + t * dy;
+    if (Math.hypot(x - center[0], y - center[1]) >= refresh)
+      return extend(x, y, terrain, renderer, current, publish);
   }
   // Several 28 ft taps may arrive before the previous refill finishes.
   // Check the last complete window, not the length of the last tap.
   function stepTo(x, y) {
+    behind = settling = false;
     jump = Math.hypot(x - center[0], y - center[1]) > follow;
   }
   function move(x, y, terrain, renderer, current, publish) {
@@ -195,11 +216,26 @@ export function streetCanopy(points, describe, compact) {
     // already available. Keep drawing the previous crowns until ready.
     // On a discontinuous location fix, don't flash the wrong neighborhood
     // for one frame. Ordinary steps and rides keep drawing during refill.
-    if (Math.hypot(x - last.x, y - last.y) > 112) jump = true;
+    const travel = Math.hypot(x - last.x, y - last.y);
+    if (travel > 112) jump = true;
     last.set(x, y);
     if (d <= follow) jump = false;
     const k = d > follow ? follow / d : 1;
-    eye.set(center[0] + k * dx, -center[1] - k * dy);
+    const tx = center[0] + k * dx, tz = -center[1] - k * dy;
+    // A late refill can free a whole block of held detail on a single
+    // frame. Catch up a foot at a time, on top of normal camera travel.
+    // Only interpolate inside the loaded disk. Jumps go there directly.
+    settling = false;
+    if (behind && !jump && Math.hypot(eye.x - center[0], eye.y + center[1]) <= follow) {
+      const gap = Math.hypot(tx - eye.x, tz - eye.y);
+      if (gap > travel + 1) {
+        const t = (travel + 1) / gap;
+        eye.set(eye.x + (tx - eye.x) * t, eye.y + (tz - eye.y) * t);
+        settling = true;
+      }
+    }
+    if (!settling) eye.set(tx, tz);
+    behind = !jump && (settling || d > follow);
     // Skip entire cells outside the blend. Retain the middle layer for
     // the cached shadow map, including trees behind the camera.
     here.set(eye.x, -eye.y);
@@ -208,7 +244,12 @@ export function streetCanopy(points, describe, compact) {
       const visible = bounds.distanceToPoint(here) < ranges[level][1] + 1;
       for (const mesh of meshes) mesh.visible = visible;
     }
-    if (d >= refresh && !pending) return extend(x, y, terrain, renderer, current, publish);
+    if (d >= refresh && !pending) return refillAtEye(terrain, renderer, current, publish);
   }
-  return { points, initial, attach, move, stepTo, get center() { return center; }, get jumping() { return jump; } };
+  return {
+    points, initial, attach, move, stepTo,
+    get center() { return center; },
+    get jumping() { return jump; },
+    get settling() { return settling; },
+  };
 }

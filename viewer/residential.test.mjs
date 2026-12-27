@@ -254,6 +254,12 @@ test("waterfront and pilot detailing leaves the two source shells in place", () 
   distant.add(farRoof);
   draw(distant, record, 300);
   assert.equal(distant.children.length, 1);
+  const crossing = new T.Group(), pilotRoof = roof.clone();
+  pilotRoof.geometry = geometry.clone();
+  crossing.add(pilotRoof);
+  const retained = studyRoofs(crossing, byId, byRow, [b[4]], new Map([[b[4], record]]), 300, 0, 155);
+  assert.deepEqual(retained, new Set([b[4], pilot[4]]));
+  assert.ok(crossing.children.some(m => m.name === "Residential roof trim"));
   const before = position.array.slice(), index = geometry.index.array.slice();
   const group = new T.Group();
   group.add(roof);

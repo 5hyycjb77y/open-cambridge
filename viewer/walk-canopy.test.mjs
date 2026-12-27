@@ -27,8 +27,8 @@ test("overlap includes every crown in the next step, across negative grid lines 
       assert.equal(set.size, visible.length);
       for (const p of points) {
         const d = Math.hypot(p[0] / 10 - x, p[1] / 10 + 3.2);
-        if (d <= end + 33) assert.ok(set.has(p), "missing tree in overlap");
-        if (d > end + 36 + Math.SQRT2 * canopySizes[level]) assert.ok(!set.has(p));
+        if (d <= end + 55) assert.ok(set.has(p), "missing tree in overlap");
+        if (d > end + 58 + Math.SQRT2 * canopySizes[level]) assert.ok(!set.has(p));
       }
     }
   }
@@ -63,7 +63,7 @@ test("the worker transfers whole-tree heights and root positions on both wood an
   }
 });
 
-test("cancelling a refill keeps old GPU buffers usable until their replacements are ready", async t => {
+function mockCanvas(t) {
   const noop = () => {};
   const ctx = {
     createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
@@ -72,8 +72,12 @@ test("cancelling a refill keeps old GPU buffers usable until their replacements 
   };
   globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
   t.after(() => { delete globalThis.document; });
+}
+
+test("cancelling a refill keeps old GPU buffers usable until their replacements are ready", async t => {
+  mockCanvas(t);
   const old = new T.Group(), current = new T.Group();
-  const canopy = streetCanopy([[10, 10, 8], [1100, 20, 9], [20000, 20, 10]], describe, true);
+  const canopy = streetCanopy([[10, 10, 8], [1320, 20, 9], [20000, 20, 10]], describe, true);
   finishNow(canopy.initial(old, 0, 0, flat, null));
   const initial = old.children.slice(), retired = [];
   for (const mesh of initial) mesh.geometry.addEventListener("dispose", () => retired.push(mesh));
@@ -91,6 +95,28 @@ test("cancelling a refill keeps old GPU buffers usable until their replacements 
   assert.ok(current.children.length > initial.length);
   assert.ok(initial.every(m => current.children.includes(m)));
   assert.equal(canopy.jumping, false);
+  // A stalled worker has left the eye at the last covered point.
+  // Once the refill arrives, stopping should finish the blend in small
+  // increments, without another input or a second jump.
+  const eye = initial[0].userData.canopy.eye;
+  const late = moveTo(54);
+  assert.ok(late);
+  moveTo(93);
+  const held = eye.x;
+  assert.ok(held < 93);
+  await late;
+  const finish = moveTo(93);
+  assert.ok(canopy.settling);
+  assert.equal(eye.x, held + 1);
+  await finish;
+  for (let i = 0; i < 45 && canopy.settling; i++) {
+    const previous = eye.x;
+    moveTo(93);
+    assert.ok(eye.x > previous && eye.x <= previous + 1);
+  }
+  assert.equal(eye.x, 93);
+  assert.equal(canopy.settling, false);
+  function moveTo(x) { return canopy.move(x, 0, flat, null, () => true, publish); }
   const jump = canopy.move(2000, 0, flat, null, () => true, publish);
   assert.equal(canopy.jumping, true);
   assert.deepEqual(retired, []);
@@ -100,6 +126,33 @@ test("cancelling a refill keeps old GPU buffers usable until their replacements 
   assert.equal(retired.length, initial.length);
   assert.ok(current.children.every(m => m.userData.treeRanges[2] === 10));
   dispose(current);
+});
+
+test("late tree windows stay covered through a long ride and a reversal", async t => {
+  mockCanvas(t);
+  const group = new T.Group(), canopy = streetCanopy([[0, 0, 8]], describe, true);
+  finishNow(canopy.initial(group, 0, 0, flat, null));
+  const eye = group.children[0].userData.canopy.eye;
+  const move = x => canopy.move(x, 0, flat, null, () => true, () => group);
+  const first = move(24);
+  for (let x = 25; x <= 167; x++) move(x);
+  await first;
+  for (let i = 0; i < 168 && eye.x < 167; i++) {
+    const x = eye.x;
+    await move(167);
+    assert.ok(eye.x > x && eye.x <= x + 1);
+    assert.ok(Math.abs(canopy.center[0] - eye.x) <= 55);
+  }
+  assert.equal(eye.x, 167);
+  await move(167);
+  const next = move(197);
+  assert.ok(next);
+  for (let x = 196; x >= 123; x--) move(x);
+  assert.equal(eye.x, 123);
+  await next;
+  assert.ok(Math.abs(canopy.center[0] - 123) < 21);
+  assert.equal(eye.x, 123);
+  dispose(group);
 });
 
 test("five quick manual steps wait for the camera's own tree window", async () => {

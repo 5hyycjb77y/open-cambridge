@@ -31,7 +31,7 @@ function portrait(kind, id, detail, distant) {
   return actors.get(key);
 }
 
-export function selectFigures(x, y, mobile = false) {
+export function selectFigures(x, y, mobile = false, overlap = 0) {
   const near = (points, maxDistance) =>
     points
       .map(([a, b, bearing, key], i) => ({
@@ -43,7 +43,7 @@ export function selectFigures(x, y, mobile = false) {
   // only the nearest 18 people can leave a gap beside the walker. Keep
   // simpler figures throughout the rest of the visible street instead.
   const people = [], distant = [];
-  for (const point of near(avenue.people, mobile ? 260 : 385)) {
+  for (const point of near(avenue.people, (mobile ? 260 : 385) + overlap)) {
     if (point.range < (mobile ? 64 : 155)) people.push(point);
     else distant.push({ ...point, distant: true });
   }
@@ -51,7 +51,7 @@ export function selectFigures(x, y, mobile = false) {
     people, distant,
     // Parked cars are also obstacles in Drive. Selecting just the closest
     // few could materialize one in the lane next to the camera on a reload.
-    cars: near(avenue.cars.filter((car) => !traffic.omit.includes(car[3])), mobile ? 345 : 455),
+    cars: near(avenue.cars.filter((car) => !traffic.omit.includes(car[3])), (mobile ? 345 : 455) + overlap),
   };
 }
 
@@ -178,24 +178,24 @@ export function avenueLife(...args) {
   return finishNow(avenueLifeSteps(...args));
 }
 
-export function* avenueLifeSteps(group, streets, x, y, mats, mobile = false, square = false) {
+export function* avenueLifeSteps(group, streets, x, y, mats, mobile = false, square = false, overlap = 0) {
   // The source features already include the avenue bearing and support
   // points. Skip allocations when looking at a different part of Cambridge.
   const nearby = avenue.fixtures.filter(([kind, a, b]) => {
     const d2 = (a / 10 - x) ** 2 + (b / 10 - y) ** 2;
     // Keep the silhouette of an approaching intersection between blocks.
-    const limit = kind === "signal" ? 610 : mobile ? 310 : 420;
+    const limit = kind === "signal" ? 610 : (mobile ? 310 : 420) + overlap;
     return d2 < limit * limit;
   });
   group.userData.avenueFixtures = nearby;
   if (!nearby.length) return;
-  drawFurniture(group, nearby, x, y, mats, { avenue: true, mobile, main: "green", other: "red" });
+  drawFurniture(group, nearby, x, y, mats, { avenue: true, mobile, overlap, main: "green", other: "red" });
   yield;
-  const figures = selectFigures(x, y, mobile);
+  const figures = selectFigures(x, y, mobile, overlap);
   // Share only the cars this block actually draws with the driving controls.
   group.userData.parkedCars = figures.cars.map(({ a, b, bearing }) =>
     ({ x: a, y: b, heading: Math.PI / 2 - bearing, size: 15.5 }));
-  if (Math.hypot(x - 5062, y + 6849) < (mobile ? 236 : 360)) {
+  if (Math.hypot(x - 5062, y + 6849) < (mobile ? 236 : 360) + overlap) {
     // Small illustrative groups on opposite sides of the center stair rail.
     for (const [offset, stair, bearing, id] of [
       [-23, 6, 1.9, 16],
@@ -218,5 +218,5 @@ export function* avenueLifeSteps(group, streets, x, y, mats, mobile = false, squ
   }
   yield* snapshot(group, figures, mobile);
   yield;
-  station(group, x, y, mobile, square);
+  station(group, x, y, mobile, square, overlap);
 }

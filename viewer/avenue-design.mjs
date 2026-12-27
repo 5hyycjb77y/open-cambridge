@@ -333,7 +333,7 @@ export function design(f, pen, study, shops) {
   if ([16721, 6931, 12181].includes(f.row) && harvard(f, pen, study, shops)) return;
   if (northDesign(f, pen, study, shops, tools) || southDesign(f, pen, study, shops, tools)) return;
   const { w, h, fine, front } = f,
-    { box, glass } = pen;
+    { box, glass, detailBox = box } = pen;
   const [, kind, , , lettering, stories] = study;
   const labels = front ? lettering.split("|") : kind === "leader" && f.v > 0 ? ["Leader Bank", ""] : [""];
   if (kind === "leader" && h > 150 && w > 60) return tower(f, pen, labels);
@@ -392,8 +392,9 @@ export function design(f, pen, study, shops) {
         box(mid, y - 0.26, 0.24, ww + 0.54, wh + 0.52, 0.33, iron);
         glass(mid, y, 0.46, ww, wh, kind === "residence" ? 0 : 1);
         if (fine || essex || dowse) {
+          const jamb = essex || dowse ? box : detailBox;
           for (const k of [-1, 1])
-            box(
+            jamb(
               mid + k * (ww * 0.5 + 0.18),
               y - 0.31,
               0.453,
@@ -402,18 +403,18 @@ export function design(f, pen, study, shops) {
               0.33,
               dowse || essex ? ivory : stone,
             );
-          box(mid, y + wh * 0.5, 0.56, ww, 0.13, 0.16, dowse ? ivory : bronze);
-          if (essex || ww > 7) for (const k of [-1, 1]) box(mid + k * ww * 0.306, y, 0.56, 0.2, wh, 0.17, iron);
+          jamb(mid, y + wh * 0.5, 0.56, ww, 0.13, 0.16, dowse ? ivory : bronze);
+          if (essex || ww > 7) for (const k of [-1, 1]) jamb(mid + k * ww * 0.306, y, 0.56, 0.2, wh, 0.17, iron);
         }
         for (const h0 of [y - 0.53, y + wh + 0.18]) box(mid, h0, 0.42, ww + 1.01, 0.36, 0.93, ivory);
         if (fine && front && f.X>=-1860 && f.X<2340 && !essex && !dowse && kind==="shop" && wh>4.5) {
-          box(mid,y-.66,.64,ww+1.17,.19,1.04,bronze);
+          detailBox(mid,y-.66,.64,ww+1.17,.19,1.04,bronze);
           if(f.row%3===1){
-            for(const s of [-1,1])box(mid+s*ww*.17,y,.565,.072,wh,.14,iron);
-            box(mid,y+wh*.81,.56,ww,.104,.16,iron);
+            for(const s of [-1,1])detailBox(mid+s*ww*.17,y,.565,.072,wh,.14,iron);
+            detailBox(mid,y+wh*.81,.56,ww,.104,.16,iron);
           }else if(f.row%3===2 && sh-wh>2.44) {
-            arch(box,mid,y+wh+.51,ww+.85,.69,.62,.46,0xb5805a);
-            box(mid,y+wh+.67,.78,.62,.74,.55,stone);
+            arch(detailBox,mid,y+wh+.51,ww+.85,.69,.62,.46,0xb5805a);
+            detailBox(mid,y+wh+.67,.78,.62,.74,.55,stone);
           }
         }
         if (essex) arch(box, mid, y + wh + 0.11, ww + 0.8, 1.24, 0.55, 0.81, ivory);
@@ -439,5 +440,5 @@ export function design(f, pen, study, shops) {
   box(w / 2, h - 1.58, 0.32, w + 0.14, 0.43, 0.81, stone);
   box(w / 2, h - 0.96, 0.49, w + 0.47, 0.66, 1.36, ivory);
   if (fine && kind !== "office" && kind !== "residence")
-    for (let i = 1; i < w / 1.73; i++) box(1.73 * i, h - 2.1, 0.49, 0.59, 0.61, 0.88, ivory);
+    for (let i = 1; i < w / 1.73; i++) detailBox(1.73 * i, h - 2.1, 0.49, 0.59, 0.61, 0.88, ivory);
 }

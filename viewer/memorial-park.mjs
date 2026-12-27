@@ -594,10 +594,12 @@ export function* addParkSteps(scene, route, decks = []) {
     seat = bench();
   const park = new T.Group(),
     bins = new Map();
+  const cell = 540;
+  park.userData.cellSize = cell;
   park.name = "Memorial Drive • park layer";
   const one = new T.Color(1, 1, 1);
   function post(x, z, angle, w, h, d, g, m, c = one, lean = 0) {
-    const key = Math.floor(x / 540) + "/" + Math.floor(z / 540);
+    const key = Math.floor(x / cell) + "/" + Math.floor(z / cell);
     if (!bins.has(key)) bins.set(key, new Map());
     const bucket = bins.get(key);
     if (!bucket.has(g)) bucket.set(g, { material: m, draw: [] });
@@ -615,7 +617,7 @@ export function* addParkSteps(scene, route, decks = []) {
     const kind = dbh < 12 ? 0 : dbh < 23 ? 1 : 2;
     // Switch templates by cell, not by draw. Adjacent cells give broad
     // riverside planes different forks while keeping the same batch count.
-    const variant = kind === 0 ? +(dbh >= 4.5) : (Math.floor(x / 5400) + Math.floor(-y / 5400)) & 1;
+    const variant = kind === 0 ? +(dbh >= 4.5) : (Math.floor(x / (cell * 10)) + Math.floor(-y / (cell * 10))) & 1;
     const pattern = forms[variant][kind];
     const size =
       (0.84 + 0.24 * rand()) *
@@ -648,7 +650,7 @@ export function* addParkSteps(scene, route, decks = []) {
   // In the distance skip fine branch tips, subdivision and ground contact.
   for (const [key, bucket] of bins) {
     yield;
-    const [cx, cz] = key.split("/").map((n) => (Number(n) + 0.5) * 540);
+    const [cx, cz] = key.split("/").map((n) => (Number(n) + 0.5) * cell);
     const lod = new T.LOD(),
       close = new T.Group(),
       distant = new T.Group();

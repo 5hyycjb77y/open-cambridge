@@ -18,7 +18,7 @@ import { cantedBay } from "./bay.mjs";
 import { dormers } from "./dormers.mjs";
 import { steepRoof } from "./mansards.mjs";
 import { fishScaleShingles } from "./shingles.mjs";
-import { homeEntrance } from "./streets.mjs";
+import { homeEntrance, homeEntranceSteps } from "./streets.mjs";
 import { groundAt } from "./grade.mjs";
 import { neighbors } from "./neighbors.mjs";
 import { residentialShell, residentialWing, separateWing } from "./scope.mjs";
@@ -303,7 +303,7 @@ export function drawStudy(b, faces, style, spec, batch, streets, fine = true, ri
 
 export function residentialFronts(group, mats, streets, detail, lots, ground, x, y, riseAt, buildings) {
   const paving = paths(streets,lots,ground,mats.walk,x,y,Math.max(detail.windows,detail.entry));
-  const batch = houseBatch();
+  const batch = houseBatch(detail.facadeCell);
   let nearby;
   return {
     match: (b,adjusted) => match(b,lots,adjusted),
@@ -322,6 +322,7 @@ export function residentialFronts(group, mats, streets, detail, lots, ground, x,
       if (buildings) return (nearby ??= neighbors(buildings,models,riseAt))(b,studies[b[4]]?.garden ? 60 : 26);
     },
     plan: (params,next) => homeEntrance(params,paving.nearby(),riseAt,next),
+    planSteps: (params,next) => homeEntranceSteps(params,paving.nearby(),riseAt,next),
     draw(b, faces, style, spec, distance, panels) {
       return drawStudy(b,faces,style,spec,batch,streets,distance<detail.trim,riseAt,panels);
     },

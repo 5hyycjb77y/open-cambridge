@@ -1,15 +1,16 @@
 // Convert the City's triangulated solids into ground-relative massing.
 // Decorative siding and glazing are intentionally separate from the city geometry.
 import * as T from "three";
-import { facadeCanvas, FACADE_KINDS } from "./facades.js";
+import { facadeCanvasSteps, FACADE_KINDS } from "./facades.js";
 import { shadeArchitecture } from "./architecture.js";
 import { distantWindows, paintedWall, windowProfile } from "./window-mask.mjs";
 import { finishNow } from "./slices.mjs";
+import { flatNormals } from "./flat-normals.mjs";
 import { commercialWalls } from "./commercial-walls.mjs";
 import { commercialRoofs, useCityRoof } from "./commercial-roofs.mjs";
 import { kendallTiers } from "./commercial.mjs";
 import { relief, frontageStyle } from "./frontage.js";
-import { addEntry, planEntry } from "./entry.js";
+import { addEntry, planEntrySteps } from "./entry.js";
 import { pitchedHouse, residentialHeight } from "./residential.mjs";
 import { residentialRoofs, residentialRoofTint, residentialRoofUV } from "./residential-roofs.mjs";
 import { atticOpenings, gableBatch } from "./residential-gables.mjs";
@@ -75,19 +76,25 @@ export async function ensureTiles(x, y, plain = false) {
 }
 export const hasModel = (row) => models.has(row);
 export const modelFor = (row) => models.get(row);
-export const hasHouse = (b) => drawn.has(b[4]) && !!houseLook(b);
-// Keep Geometry on City tiles or the original footprint, even after
-// the illustrated tile for the same building is in cache.
-const houseShape = (b, plain) => !plain && houseLook(b) ? drawn.get(b[4]) : undefined;
+export const hasHouse = (b, group) =>
+  !group?.userData.fallbackHouses?.has(b[4]) && drawn.has(b[4]) && !!houseLook(b);
+// The finish is part of the index. Keep it on the fallback shape
+// while a model tile is missing. Geometry ignores both, even after
+// a successful retry puts the illustrated shape into the cache.
+const finishFor = (b, plain) => plain ? null : houseLook(b);
 const cache = new Map();
 let sharpness = 4;
 export function setFacadeSharpness(n) {
   sharpness = n;
 }
 function wallMaterial(key, variant, plain) {
+  return finishNow(wallMaterialSteps(key, variant, plain));
+}
+function* wallMaterialSteps(key, variant, plain) {
   let id = key + variant + plain;
   if (cache.has(id)) return cache.get(id);
-  const c = facadeCanvas(key, variant, plain);
+  const c = yield* facadeCanvasSteps(key, variant, plain);
+  if (cache.has(id)) return cache.get(id);
   const map = new T.CanvasTexture(c);
   map.colorSpace = T.SRGBColorSpace;
   map.wrapS = map.wrapT = T.RepeatWrapping;
@@ -147,7 +154,7 @@ class Batch {
     g.setAttribute("uv", new T.Float32BufferAttribute(this.uv, 2));
     if (this.info) g.setAttribute("wallInfo", new T.Float32BufferAttribute(this.info, 2));
     if (this.frames) g.setAttribute("framePaint", new T.Float32BufferAttribute(this.frames, 4));
-    g.computeVertexNormals();
+    g.setAttribute("normal", flatNormals(g.attributes.position.array));
     const m = new T.Mesh(g, this.mat);
     m.userData.rows = new Uint32Array(this.owners);
     m.castShadow = m.receiveShadow = true;
@@ -178,6 +185,47 @@ export function wallKind(type,h,row) {
   if (h > 61) return row % 4 === 0 ? "glass" : "brick";
   return h > 38 && row % 3 ? "brick" : "wood";
 }
+function wallPlan(b, h, type, work, housing, home) {
+  let key = wallKind(type, h, b[4]);
+  if (work && !housing && !type && key === "wood")
+    key = ["garage","industrial","service"].includes(work.kind) ? "stone" : "brick";
+  if (home?.spec && !home.spec.stucco) key = home.spec.masonry ? "brick" : "wood";
+  if (FACADE_KINDS.includes(b[9]?.material)) key = b[9].material;
+  const aux = b[2] !== "BLDG" || h < 7;
+  const span = Math.max(b.box[2] - b.box[0], b.box[3] - b.box[1]);
+  const domestic = h < 93 && span <= 175 && key !== "glass";
+  // Keep curtain walls continuous. Give apartment blocks full bays only
+  // up close, where the extra trim can actually be seen.
+  const apartment = housing && h <= 175 && span <= 290 && key !== "glass";
+  return { key, aux, domestic, apartment };
+}
+
+// Linear-light averages of the opaque tiles in facades.js, by variant,
+// converted to sRGB. The skyline should not have to paint every possible
+// 384 x 512 tile, read it back, or request another building model.
+const wallColors = {
+  brick: [0x996458, 0x764d44, 0xb27e69, 0xd8d5cd],
+  wood: [0xd6d4cd, 0x6d7d88, 0xcfc397, 0x4e5b50],
+  stucco: [0xddd0b6, 0xa3a19c, 0x9b9994, 0xc8ac95],
+  stone: [0xc6bda7, 0x908f8d, 0x795042, 0x9b9387],
+  metal: [0x696f74, 0x989c9d, 0xbdb5a4, 0x8b4523],
+  glass: [0x546d72, 0x2b2d2f, 0x82898c, 0xa2afbc],
+};
+export function skylinePaint(b, h, textured) {
+  const look = houseLook(b);
+  if (look) return look.wall;
+  if (b[9]?.wall) return b[9].wall;
+  const type = b[7]?.[0] || (!b[1] && b.business?.peak ? "glass" : undefined);
+  const { key, aux, domestic, apartment } = wallPlan(b, h, type, b.business, b.housing);
+  const variant = b[9]?.tone ?? b[4] % 4;
+  const solid = !aux && (domestic || apartment);
+  if (!solid || (key !== "wood" && key !== "brick")) return wallColors[key][variant];
+  const style = frontageStyle(b, key);
+  if (b.housing) homePalette(b, style);
+  // Ordinary homes use the boards or brick tile under their finish.
+  const coat = key === "wood" ? 0xe7e6e3 : textured ? 0xae6d53 : 0xb8705a;
+  return new T.Color(coat).multiply(paint(key === "wood" ? style.wall : style.masonry ?? 0xfefefe));
+}
 const defaultDetail = { entry: 250, windows: 210 };
 
 // Send only the relevant geometry. Source views share entire cached tiles,
@@ -187,13 +235,13 @@ export function shellInputs(near, x, y, exclude = () => false, detail = defaultD
   let bytes = 0;
   for (const b of near) {
     if (distanceTo(b, x, y) < detail.entry || exclude(b)) continue;
-    const row = b[4], own = houseShape(b, plain), model = own ?? models.get(row);
+    const row = b[4], look = finishFor(b, plain), model = (look && drawn.get(row)) ?? models.get(row);
     // The worker extrudes a constant height. Let the main thread clip
     // evidence-backed roof forms so they do not flatten during movement.
     if (!model && (b.business?.peak || (b.housing && (b[8]?.[0] || !b[1])))) continue;
     if (model) bytes += model.vertices.byteLength + model.index.byteLength;
     houses.push({
-      row, building: b[2] === "BLDG", modern: modernWall(own ? houseLook(b).kind : b[7]?.[0]),
+      row, building: b[2] === "BLDG", modern: modernWall(look?.kind ?? b[7]?.[0]),
       stories: b.business?.stories ?? b[7]?.[2], estimate: b[8]?.[2],
       model, footprint: model ? null : b[3], height: b[1],
     });
@@ -238,25 +286,24 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     return groups.get(mat);
   }
   const decoration = relief(group, mats, { ...detail, eye: [x, y], footings: homes?.footings });
-  const roofs = residentialRoofs(group);
+  const roofs = residentialRoofs(group, detail.facadeCell);
   const attic = gableBatch(group);
   const workWalls = commercialWalls(group, mats, { ...detail, eye: [x, y] });
   const workRoofs = commercialRoofs(group);
   const workplaces = group.userData.commercialDetails = new Map();
   const applied = group.userData.housingDetails = new Map();
-  let count = 0;
   for (const b of near) {
-    if (count === 2) {
-      yield;
-      count = 0;
-    }
-    count++;
     const replaceFront = !plain && study?.building === b;
-    const row = b[4],
-      own = houseShape(b, plain),
-      look = own && houseLook(b),
-      official = own ?? models.get(row);
     if (skip.has(b[0])) continue;
+    const row = b[4], distance = distanceTo(b, x, y);
+    // If a tile recovers mid-walk, don't move a door or a roof in front
+    // of the walker. At the edge of the entry range the distant worker
+    // and the inline path can both switch to the recovered model.
+    const look = finishFor(b, plain);
+    const hold = look && detail.keepFallback?.has(row) && distance < detail.entry;
+    const own = look && !hold ? drawn.get(row) : undefined;
+    const official = own ?? models.get(row);
+    if (look && !own) (group.userData.fallbackHouses ??= new Set()).add(row);
     // A superseded walk must not update the visible block's picking
     // information. Keep the source object's identity for all ownership tests.
     const view = appearances ? Object.create(b) : b;
@@ -271,7 +318,13 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // silhouette across a block transition even beyond the trim range.
     const roofFit = !official && !b[6] && design?.fittedFallback?.(b);
     const upperRoof = housing && !own && !work && official && homes?.upperRoof?.(b,official);
-    const ready = plain || yard?.shape || roofFit || upperRoof ? undefined : shells?.rows.get(row);
+    const shell = plain || yard?.shape || roofFit || upperRoof ? undefined : shells?.rows.get(row);
+    const home = housing && !own && !work && (official || shell) && homes?.match(b,!!upperRoof);
+    // A simplified shell has neither the painted face assignments
+    // nor the recesses of an illustrated house. Use its measured walls
+    // to the end of the block. Fine trim still follows the usual range.
+    const measured = !!(official && home?.spec);
+    const ready = measured ? undefined : shell;
     view.workDetail = view.workFront = null;
     const proposed = !official && !ready ? design?.height ?? avenue?.height(b) : undefined;
     const customHeight = proposed !== b[1] ? proposed : undefined;
@@ -286,25 +339,13 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       heightAdjustments.set(row, estimate && customHeight == null
         ? { drop, peak:h, ...(project ? {commercial:true} : {housing:true}) } : { drop, peak:h });
     if (!official && !ready) raiseLink(shape, design);
-    const home = housing && !own && !work && (official || ready) && homes?.match(b,!!upperRoof);
     view.homeWing = !!home?.wing;
     const rec = b[7],
       type = look?.kind || rec?.[0] || (project ? "glass" : undefined),
       modern = modernWall(type);
-    let key = wallKind(type,h,row);
-    if (work && !housing && !type && key === "wood")
-      key = ["garage","industrial","service"].includes(work.kind) ? "stone" : "brick";
-    if (home?.spec && !home.spec.stucco) key = home.spec.masonry ? "brick" : "wood";
-    if (FACADE_KINDS.includes(b[9]?.material)) key = b[9].material;
-    const aux = b[2] !== "BLDG" || h < 7;
-    const distance = distanceTo(b, x, y);
-    const span = Math.max(b.box[2] - b.box[0], b.box[3] - b.box[1]);
-    const domestic = h < 93 && span <= 175 && key !== "glass";
-    // Keep curtain walls continuous. Give apartment blocks full bays only
-    // up close, where the extra trim can actually be seen.
-    const apartment = housing && h <= 175 && span <= 290 && key !== "glass";
+    const { key, aux, domestic, apartment } = wallPlan(b, h, type, work, housing, home);
     const canDetail = !plain && !aux && (domestic || apartment);
-    view.detailed = canDetail && distance < (domestic ? detail.windows : (detail.apartments ?? 128));
+    view.detailed = canDetail && (measured || distance < (domestic ? detail.windows : (detail.apartments ?? 128)));
     const style = yard?.style ?? frontageStyle(b, key, home?.paint);
     if (housing) homePalette(b, style);
     if (look) {
@@ -321,14 +362,14 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const body = painted ? paintedWall() : yard ? mats.boards.mat : !canDetail ? null : key === "wood"
       ? home?.spec?.scallop ? homes.fishScaleShingles()
         : housing && type === "shingle" && !home?.spec?.lap ? cedarShingles() : mats.boards.mat
-      : key === "brick" ? mats.brick.mat : wallMaterial(key, variant, true);
+      : key === "brick" ? mats.brick.mat : yield* wallMaterialSteps(key, variant, true);
     const baseTint = painted ? paint(design.tone)
       : home?.spec?.stucco && body ? paintOver(style.wall,body)
-      : look ? paintOver(look.wall, body ?? wallMaterial(key, variant, true)) : body && paint(key === "wood" || b[9]?.wall ? style.wall : style.masonry || 0xfefefe);
+      : look ? paintOver(look.wall, body ?? (yield* wallMaterialSteps(key, variant, true))) : body && paint(key === "wood" || b[9]?.wall ? style.wall : style.masonry || 0xfefefe);
     const profile = painted && modernWall(design.kind) ? "modern" : body && windowProfile(style);
     const wood = (painted ? design.kind : key) === "wood";
     const wall = plain ? neutral : yard ? body : body ? distantWindows(body, wood, profile)
-      : wallMaterial(key, variant, aux);
+      : yield* wallMaterialSteps(key, variant, aux);
     const frame = body && paint((painted ? design.frame ?? design.trim : null)
       ?? (profile === "modern" ? style.accent : style.trim));
     const roof = plain ? neutral :
@@ -394,6 +435,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       }
       view.shop = null;
       view.windows = 0;
+      yield;
       continue;
     }
     const slopes = housing && view.detailed && distance < (detail.residential ?? detail.finish ?? 145) ? [] : null;
@@ -485,7 +527,8 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     }
     const site =
       !portrait && !plain && !illustrated && !aux && b.residential && distance < detail.entry
-        ? (home ? homes.plan : planEntry)({ row, faces, b:view, streets },next) : null;
+        ? yield* (home ? homes.planSteps : planEntrySteps)({ row, faces, b:view, streets },next) : null;
+    if (site) yield;
     const fitted = home && view.detailed;
     if (site) addEntry({ row, faces, b: view, group, streets, site, glazing: fitted && homes.entry(row, site) });
     view.shop = null;
@@ -549,10 +592,12 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         projected,
       );
     });
+    if (view.detailed) yield;
     view.windows = view.detailed ? decoration.building(view, reliefFaces, levels, site, style, distance, streets,next,mask)
       + (portrait?.windows ?? 0) + (details?.windows ?? 0) : 0;
     if (equipment || (closeWork && (walls || view.workFront || project || (edge && Object.values(edge).some(Boolean)))))
       workplaces.set(row, { walls, equipment, edge, front:view.workFront, project });
+    yield;
   }
   yield;
   workWalls.flush(detail.trimCell ? decoration : null);

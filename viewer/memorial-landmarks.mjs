@@ -431,8 +431,8 @@ function walker(root) {
   box(0, 60.8, 5, 79, 1, 12, bright);
 }
 
-export function addLandmarks(scene, { court = true, walker: showWalker = true, avenueFront = false } = {}) {
-  const material = new T.MeshLambertMaterial({ map: atlas(), vertexColors: true });
+export function addLandmarks(scene, { court = true, walker: showWalker = true, avenueFront = false, map = atlas() } = {}) {
+  const material = new T.MeshLambertMaterial({ map, vertexColors: true });
   const out = [];
   if (court) {
     const mit = batch(scene, material, "MIT · Killian Court", 5420, -6613, Math.atan(0.456));

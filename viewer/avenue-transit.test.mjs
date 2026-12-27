@@ -140,3 +140,17 @@ test("mapped station details load locally and leave the building pick table unch
   station(group, 4979, -6887);
   assert.equal(group.children.length, 0);
 });
+
+test("Porter station is already in view when approaching from the north", () => {
+  const shape = (x, y) => {
+    const group = new T.Group();
+    station(group, x, y, true, false, 155);
+    const count = group.children.map(m => [m.name, m.count ?? m.geometry.attributes.position.count]);
+    dispose(group);
+    return count;
+  };
+  const arrival = shape(-2161, 4126.45);
+  assert.ok(arrival.some(([name]) => name === "Red Line · station structures"));
+  assert.deepEqual(shape(-2253.7, 4251.9), arrival);
+  assert.deepEqual(shape(-2800, 5010), []);
+});

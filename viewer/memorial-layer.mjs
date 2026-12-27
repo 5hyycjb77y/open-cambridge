@@ -26,7 +26,8 @@ export function riverPark(scene, flat = false) {
 // circuit still use the same geometry in the synchronous entry point.
 export function* riverParkSteps(bank, flat, decks, { boathouses, clearing } = {}) {
   bank.name = "Cambridge waterfront";
-  bank.userData.autumn = (yield* addParkSteps(bank, route, decks)).userData.autumn;
+  const park = yield* addParkSteps(bank, route, decks);
+  bank.userData.autumn = park.userData.autumn;
   yield;
   yield* addPathsSteps(bank, route, undefined, flat, decks);
   yield;
@@ -35,6 +36,7 @@ export function* riverParkSteps(bank, flat, decks, { boathouses, clearing } = {}
   yield* addWaterfrontSteps(bank, route, { flat, boathouses, clearing });
   yield;
   yield* addBeachSteps(bank);
+  return park;
 }
 const contains = (table) => {
   const set = new Set(table.map(([x, y]) => x + "/" + y));
@@ -74,6 +76,44 @@ export function localStreets(streets) {
     trees: streets.trees.filter((p) => !planted(p)),
   };
 }
+// Bridges, islands and the eastern end of the Charles can be well
+// beyond the Memorial Drive centerline. Index the outer water boundary
+// once, in feet. Skip whole runs of shoreline for each camera sample.
+export function riverDistance(water) {
+  const outer = water.find(isCharles)?.[0];
+  if (!outer) return () => Infinity;
+  const ring = Float64Array.from(outer, v => v / 10), runs = [];
+  for (let start = 0; start < ring.length; start += 128) {
+    const end = Math.min(start + 128, ring.length), prev = start || ring.length;
+    let l = ring[prev - 2], r = l, s = ring[prev - 1], n = s;
+    for (let i = start; i < end; i += 2) {
+      l = Math.min(l, ring[i]);
+      r = Math.max(r, ring[i]);
+      s = Math.min(s, ring[i + 1]);
+      n = Math.max(n, ring[i + 1]);
+    }
+    runs.push({ l, r, s, n, start, end, prev });
+  }
+  return (x, y, limit) => {
+    let inside = false, best = limit * limit;
+    for (const run of runs) {
+      const dx = Math.max(0, run.l - x, x - run.r), dy = Math.max(0, run.s - y, y - run.n);
+      // Keep runs that can cross a ray to the east for the inside test.
+      if (dx * dx + dy * dy >= best && (dy || x > run.r)) continue;
+      let a = ring[run.prev - 2], b = ring[run.prev - 1];
+      for (let i = run.start; i < run.end; i += 2) {
+        const c = ring[i], d = ring[i + 1], u = c - a, v = d - b;
+        if ((b > y) !== (d > y) && x < a + (y - b) * u / v) inside = !inside;
+        const t = Math.min(1, Math.max(0, ((x - a) * u + (y - b) * v) / (u * u + v * v || 1)));
+        best = Math.min(best, (x - a - u * t) ** 2 + (y - b - v * t) ** 2);
+        a = c;
+        b = d;
+      }
+    }
+    return inside ? 0 : Math.sqrt(best);
+  };
+}
+
 export function nearMemorial(x, y, radius = 525) {
   return memorialDistance(x, y) < radius;
 }
@@ -162,12 +202,58 @@ const mit = new Map([
   [17173, "668-10"],
 ]);
 
+// The City lists the Great Dome peak for all five parts of the complex.
+// In the illustrated skyline only the centre rises above the court wings.
+// Match the main roof in campusSide() before the detailed block arrives.
+export function courtWingHeight(b) {
+  if (b[4] !== 17173 && mit.get(b[4]) === b[0]) return 62;
+}
+
+// Consecutive blocks share these fixed models, but the ground, picking
+// and roof view may all mutate the active mesh. Retain only the original
+// geometry and atlas until the last overlapping block is retired.
+const drawings = new WeakMap();
+function bankLandmarks(group, renderer, court, walker, avenueFront) {
+  const cache = drawings.get(renderer) ?? { shapes: new Map(), users: 0 };
+  const material = new T.MeshLambertMaterial({ vertexColors: true });
+  function mount(key) {
+    let template = cache.shapes.get(key);
+    if (!template) {
+      [template] = addLandmarks(new T.Group(), {
+        court: key !== "walker", walker: key === "walker", avenueFront, map: cache.map,
+      });
+      cache.map = template.material.map;
+      cache.shapes.set(key, template);
+    }
+    const mesh = new T.Mesh(template.geometry.clone(), material);
+    mesh.name = template.name;
+    mesh.position.copy(template.position);
+    mesh.quaternion.copy(template.quaternion);
+    mesh.receiveShadow = mesh.castShadow = true;
+    mesh.userData = { ...template.userData };
+    group.add(mesh);
+  }
+  if (court) mount(avenueFront ? "wings" : "court");
+  if (walker) mount("walker");
+  material.map = cache.map;
+  material.userData.sharedMap = true;
+  drawings.set(renderer, cache);
+  cache.users++;
+  function release() {
+    material.removeEventListener("dispose", release);
+    if (!--cache.users) {
+      cache.map?.dispose();
+      drawings.delete(renderer);
+    }
+  }
+  material.addEventListener("dispose", release);
+}
 
 export function illustrateBank(group, nearby, byRow, records, skip, reserved) {
   return finishNow(illustrateBankSteps(group, nearby, byRow, records, skip, reserved));
 }
 
-export function* illustrateBankSteps(group, nearby, byRow, records, skip, reserved = new Set(), renderer, launch) {
+export function* illustrateBankSteps(group, nearby, byRow, records, skip, reserved = new Set(), renderer, launch, skylineCourt = false) {
   const rows = new Set(),
     selection = [];
   const eligible = (b) => b && !skip.has(b[0]) && !reserved.has(b[4]);
@@ -191,13 +277,16 @@ export function* illustrateBankSteps(group, nearby, byRow, records, skip, reserv
   // other four wings, including the dome, with the waterfront model.
   const avenueFront = reserved.has(17066);
   const court =
-    nearby.some((b) => mit.has(b[4])) &&
+    (skylineCourt || nearby.some((b) => mit.has(b[4]))) &&
     [...mit].every(([id, key]) => {
       const b = byRow.get(id);
       return b?.[0] === key && !skip.has(key) && (id === 17066 || !reserved.has(id));
     });
   if (court) for (const row of mit.keys()) if (!reserved.has(row)) rows.add(row);
   const walker = rows.has(3970) && byRow.get(3970)?.[0] === "668-50";
-  if (court || walker) addLandmarks(group, { court, walker, avenueFront });
+  if (court || walker) {
+    if (renderer) bankLandmarks(group, renderer, court, walker, avenueFront);
+    else addLandmarks(group, { court, walker, avenueFront });
+  }
   return rows;
 }

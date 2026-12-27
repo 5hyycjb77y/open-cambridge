@@ -14,11 +14,11 @@ const materials = new WeakMap();
 const street = { value: false };
 const patches = new WeakMap();
 export const flatWindowDistance = 270;
-const blend = `
+const blend = (end = flatWindowDistance) => `
   uniform bool streetWindows;
   bool usePainting() {
     if (!streetWindows) return false;
-    float fade = smoothstep(190., ${flatWindowDistance}., length(vViewPosition));
+    float fade = smoothstep(${(end - 80).toFixed(1)}, ${end.toFixed(1)}, length(vViewPosition));
     float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715))));
     return grain < fade;
   }`;
@@ -50,30 +50,37 @@ export function projectedTrim(group, mesh, rows, projected) {
     start = i;
   }
   if (!count) return;
-  mesh.geometry.setAttribute("projected", new T.InstancedBufferAttribute(flags, 1));
   if (count === rows.length) {
     if (!patches.has(group)) patches.set(group, []);
     patches.get(group).push(mesh);
   }
-  if (!projections.has(original)) {
+  fadeTrim(mesh, flags, flatWindowDistance);
+}
+
+// All cells of one material share a distance band. The marked parts
+// have a painted or permanently modelled backing throughout the blend.
+export function fadeTrim(mesh, flags, end) {
+  const original = mesh.material;
+  mesh.geometry.setAttribute("projected", new T.InstancedBufferAttribute(flags, 1));
+  if (projections.get(original)?.end !== end) {
     const mat = original.clone();
     mat.defaultAttributeValues = original.defaultAttributeValues;
     const key = original.customProgramCacheKey();
-    mat.customProgramCacheKey = () => key + "-projection";
+    mat.customProgramCacheKey = () => key + "-projection-" + end;
     mat.onBeforeCompile = (shader, renderer) => {
       original.onBeforeCompile.call(mat, shader, renderer);
       shader.uniforms.streetWindows = street;
       shader.vertexShader = "attribute float projected; varying float vProjected;\n" +
         shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvProjected = projected;");
       shader.fragmentShader = "varying float vProjected;\n" + shader.fragmentShader
-        .replace("void main() {", blend + "\nvoid main() {")
+        .replace("void main() {", blend(end) + "\nvoid main() {")
         .replace("#include <clipping_planes_fragment>", `
           #include <clipping_planes_fragment>
           if (vProjected > .5 && usePainting()) discard;`);
     };
-    projections.set(original, mat);
+    projections.set(original, { end, mat });
   }
-  mesh.material = projections.get(original);
+  mesh.material = projections.get(original).mat;
 }
 
 // District colors already include the wall finish. A white texel lets the
@@ -153,7 +160,7 @@ export function distantWindows(body, wood, shape) {
     shader.vertexShader = "attribute vec4 framePaint; varying float vProjected;\nvarying vec3 vFramePaint;\n" +
       shader.vertexShader.replace("#include <color_vertex>", "#include <color_vertex>\nvFramePaint = framePaint.rgb; vProjected = 1. - framePaint.a;");
     shader.fragmentShader = "uniform sampler2D ocWindowMask; varying float vProjected;\nvarying vec3 vFramePaint;\n" +
-      shader.fragmentShader.replace("void main() {", blend + "\nvoid main() {").replace("#include <color_fragment>", `
+      shader.fragmentShader.replace("void main() {", blend() + "\nvoid main() {").replace("#include <color_fragment>", `
         #include <color_fragment>
         vec3 windowParts = texture2D(ocWindowMask, vMapUv).rgb;
         if (vProjected > .5 && !usePainting()) windowParts = vec3(0.);

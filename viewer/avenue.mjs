@@ -1,9 +1,11 @@
 import { finishNow } from "./slices.mjs";
+import { flatNormals } from "./flat-normals.mjs";
 import { splitHarvard } from "./avenue-harvard.mjs";
 // Street-level details on real wall planes, with a hard boundary between
 // illustrations and City geometry. Nothing in this module edits a source row.
 import * as T from "three";
-import { dimensions } from "./building-geometry.mjs";
+import { dimensions, wallTone } from "./building-geometry.mjs";
+import { shadeArchitecture } from "./architecture.js";
 import { wallSupports } from "./entry.js";
 import { wallDirection } from "./district-frames.mjs";
 import { closest, axisSegments, studyFor, illustrationHeight } from "./avenue-catalog.mjs";
@@ -168,7 +170,10 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
     const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
     if (distance > horizon) continue;
     const h = displayHeight(b);
-    if (h < (corridor && distance <= radius ? 12 : 48)) continue;
+    // Across water or a playing field even a low, wide facade can
+    // span the street. Keep its simple painted outline behind the block.
+    const broad = skylineRange && h >= 30 && Math.max(r - l, n - s) >= 130;
+    if (!broad && h < (corridor && distance <= radius ? 12 : 48)) continue;
     // A stepped tower is recognizable well beyond the trim and glazing
     // range. Use its actual survey silhouette whenever its tile is in
     // memory. No extra tile requests, wall analysis or window geometry.
@@ -190,7 +195,7 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
   for (const { b, h, model } of plan) {
     if (++count % 64 === 0) yield;
     const study = studyFor(b) || genericStudy(b);
-    const col = new T.Color(study?.[2] ?? displayColor?.(b) ?? [0x916557, 0xb7a995, 0x948882, 0x8f7167, 0x817a79][b[4] % 5]);
+    const col = new T.Color(study?.[2] ?? displayColor?.(b, h) ?? [0x916557, 0xb7a995, 0x948882, 0x8f7167, 0x817a79][b[4] % 5]);
     if (model) {
       const { base } = dimensions(model);
       const { vertices: v, index } = model;
@@ -205,7 +210,7 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
         const u = wall ? -ny / (length * 8.5) : 0, w = wall ? nx / (length * 8.5) : 0;
         for (let k = j; k < j+3; k++) {
           const p = index[k]*3, z = Math.max(0, v[p+2] - base);
-          const light = wall ? .42 + .58 * Math.min(1, z / h) : .76;
+          const light = wall ? wallTone(z) : .46;
           add(v[p], z, -v[p+1], col, light, v[p]*u + v[p+1]*w, wall ? z/11.6 : 0);
         }
         rows[face++] = b[4];
@@ -223,10 +228,10 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
         if (span < 0.1) continue;
         const width = Math.max(1, Math.round(span / 8.5));
         const levels = Math.max(1, Math.round(h / 11.6));
-        add(a, 0, c, col, .42, 0, 0);
-        add(d, 0, e, col, .42, width, 0);
+        add(a, 0, c, col, wallTone(0), 0, 0);
+        add(d, 0, e, col, wallTone(0), width, 0);
         add(d, h, e, col, 1, width, levels);
-        add(a, 0, c, col, .42, 0, 0);
+        add(a, 0, c, col, wallTone(0), 0, 0);
         add(d, h, e, col, 1, width, levels);
         add(a, h, c, col, 1, 0, levels);
         rows[face++] = b[4];
@@ -238,9 +243,14 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
   geo.setAttribute("position", new T.BufferAttribute(points.subarray(0, 3 * vertex), 3));
   geo.setAttribute("color", new T.BufferAttribute(tints.subarray(0, 3 * vertex), 3));
   geo.setAttribute("uv", new T.BufferAttribute(uv.subarray(0, 2 * vertex), 2));
-  const material = new T.MeshBasicMaterial({ side: T.DoubleSide, vertexColors: true });
+  yield;
+  geo.setAttribute("normal", flatNormals(geo.attributes.position.array));
+  const material = shadeArchitecture(new T.MeshLambertMaterial({ side: T.DoubleSide, vertexColors: true }));
   material.defines = { USE_UV: "" };
+  const shade = material.onBeforeCompile;
+  material.customProgramCacheKey = () => "oc-skyline";
   material.onBeforeCompile = (shader) => {
+    shade(shader);
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <color_fragment>",
       `
@@ -265,7 +275,7 @@ export function avenueLayer(options) {
   return finishNow(avenueLayerSteps(options));
 }
 
-export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mats, sky, mobile, trimCell, fineRange, drawRange = 0, skylineRange, modelFor, facadesOnly = false, textured, square, displayHeight = illustrationHeight, displayColor }) {
+export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mats, sky, mobile, trimCell, fineRange, drawRange = 0, overlap = 0, skylineRange, modelFor, facadesOnly = false, textured, square, displayHeight = illustrationHeight, displayColor }) {
   const lines = axis(streets);
   const skyline = yield* skylineSteps({ group, all, near, x, y, mobile, skylineRange, modelFor, displayHeight, displayColor }, !facadesOnly);
   // Buildings on the Avenue can still be seen from side streets well
@@ -275,10 +285,10 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
     life = new T.Group();
     group.add(life);
     yield;
-    yield* avenueLifeSteps(life, streets, x, y, mats, mobile, square);
+    yield* avenueLifeSteps(life, streets, x, y, mats, mobile, square, overlap);
     yield;
-    avenuePaint(life, x, y, mobile, streets, lines);
-    avenueTransit(life, streets, x, y, mats, mobile);
+    avenuePaint(life, x, y, mobile, streets, lines, overlap);
+    avenueTransit(life, streets, x, y, mats, mobile, overlap);
     yield;
     bridge = avenueBridge(life, streets, x, y, mats, mobile, ground);
     yield;
@@ -286,7 +296,9 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
   brookTrees = avenueBrook(life ?? skyline, streets, x, y, mats, mobile, facadesOnly);
   const field = roofField(near, x, y, mobile, displayHeight);
   field.paths = streets.paths;
-  const pens = facadeBatches(group, sky, field, mobile, "Avenue", trimCell);
+  // Finish fading the small trim before the next anchor can drop it.
+  const trimEnd = overlap && fineRange > overlap + 90 ? fineRange - overlap - 10 : 0;
+  const pens = facadeBatches(group, sky, field, mobile, "Avenue", trimCell, trimEnd);
   const wall = shaded(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), field, mobile);
   const affected = new Map();
   return {
@@ -305,7 +317,7 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
     draw(b, faces, distance) {
       // The small street structure by the Essex entrance is a separate
       // outbuilding. Retain the City roof and all four mapped walls.
-      if (isKiosk(b) && distance < 320) {
+      if (isKiosk(b) && distance < 320 + overlap) {
         let drew = false;
         const seen = new Set();
         for (const [pts, , r] of faces) {
@@ -336,10 +348,10 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       const named = studyFor(b),
         study = named || genericStudy(b);
       if (!study) return;
-      // A tower's vertical piers are visible from the full length of a
-      // block. Maintain their spacing while its survey walls are loaded.
+      // Keep named shopfronts and tower piers consistent over the full
+      // run of survey walls. Use flat windows on distant generic façades.
       const tower = drawRange && (b[6]?.[4] ?? b[1]) >= 90;
-      const distant = !tower && distance > Math.max(drawRange, mobile ? 395 : 540);
+      const distant = !tower && !(named && drawRange) && distance > Math.max(drawRange, mobile ? 395 : 540);
       const planes = new Map();
       for (const face of faces) {
         if (!planes.has(face[2])) planes.set(face[2], []);
@@ -417,7 +429,10 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       return true;
     },
     finish() {
-      this.lettering = pens.finish();
+      return finishNow(this.finishSteps());
+    },
+    *finishSteps() {
+      this.lettering = yield* pens.finishSteps();
       if (!affected.size) wall.dispose();
     },
   };

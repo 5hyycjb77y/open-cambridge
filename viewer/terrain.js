@@ -121,20 +121,18 @@ export function createTerrain(data, water = []) {
   // Both illustrated corridors share one lattice. Keep the measured grid
   // for water and Geometry, and rebuild only when the chosen layers change.
   const basin = water.length ? basinLevels(water, (x, y) => sampleGrid(data, x, y)) : null;
-  const sample = (x, y) => surface(x, y, z);
-  let street = z, avenue = false, memorial = false;
-  const levels = (x, y) => street !== z && ((memorial && basin.raised(x, y)) ||
-    (avenue && x > 4400 && y < -7100 && raisedAt(x, y))) ? street : z;
-  function setRoutes(showAvenue, showMemorial) {
-    if (avenue === showAvenue && memorial === showMemorial) return false;
-    avenue = showAvenue;
-    memorial = showMemorial;
+  const field = { west, north, cols, rows, width: cols, start: 0, z, street: z, avenue: false, memorial: false };
+  const sample = (x, y) => surface(field, x, y, z);
+  function setRoutes(avenue, memorial) {
+    if (field.avenue === avenue && field.memorial === memorial) return false;
+    field.avenue = avenue;
+    field.memorial = memorial;
     if (!basin || (!avenue && !memorial)) {
-      street = z;
-      paved = natural;
+      field.street = z;
+      field.paved = field.natural;
       return true;
     }
-    street = z.slice();
+    const street = field.street = z.slice();
     for (let j = 0; j < rows; j++) {
       const y = north - j * LATTICE;
       if (y > -7000 || y < -10300) continue;
@@ -151,21 +149,10 @@ export function createTerrain(data, water = []) {
         street[k] += (streetLevel(x, y, sample) - street[k]) * weight * weight * (3 - 2 * weight);
       }
     }
-    paved = slopes(street);
+    field.paved = slopes(street);
     return true;
   }
 
-  // The drawn surface. It matches the bilinear grid at every lattice point. Inside a cell it follows
-  // the two triangles that are drawn, so an object placed with it always touches the ground.
-  function surface(x, y, z) {
-    const u = Math.min(Math.max((x - west) / LATTICE, 0), cols - 1),
-      v = Math.min(Math.max((north - y) / LATTICE, 0), rows - 1);
-    const i = Math.min(Math.floor(u), cols - 2), j = Math.min(Math.floor(v), rows - 2),
-      s = u - i, t = v - j, k = j * cols + i;
-    const a = z[k], d = z[k + cols + 1];
-    return s >= t ? a + s * (z[k + 1] - a) + t * (d - z[k + 1])
-      : a + t * (z[k + cols] - a) + s * (d - z[k + cols]);
-  }
   // Rise per foot toward the east and north at each lattice point, over a street width so shading
   // has no creases.
   const slopes = (z) => {
@@ -179,32 +166,78 @@ export function createTerrain(data, water = []) {
       }
     return slope;
   };
-  const natural = slopes(z);
-  let paved = natural;
+  field.paved = field.natural = slopes(z);
   setRoutes(true, true);
   return {
+    ...terrainSurface(field, basin),
     data,
     basin,
     setRoutes,
+    window: (x, y) => terrainWindow(field, x, y),
+  };
+}
+
+// Keep a one-cell halo outside the clipping window for bilinear normals
+// and for vertices exactly on a lattice boundary. Preserve the city grid's
+// origin and clamping: only the array offsets change at the edge of a tile.
+function terrainWindow(field, x, y) {
+  const { west, north, cols, rows, z, street, natural, paved } = field;
+  const u = (x - west) / LATTICE, v = (north - y) / LATTICE, r = WINDOW / LATTICE;
+  const first = (p, count) => Math.max(0, Math.min(count - 2, Math.floor(p - r) - 1));
+  const last = (p, count) => Math.min(count - 1, Math.max(1, Math.ceil(p + r) + 1));
+  const left = first(u, cols), top = first(v, rows);
+  const width = last(u, cols) - left + 1, height = last(v, rows) - top + 1;
+  function copy(a, size) {
+    const result = new Float32Array(width * height * size);
+    for (let j = 0; j < height; j++) {
+      const at = ((j + top) * cols + left) * size;
+      result.set(a.subarray(at, at + width * size), j * width * size);
+    }
+    return result;
+  }
+  const ground = copy(z, 1), slope = copy(natural, 2);
+  return { west, north, cols, rows, width, start: top * width + left,
+    z: ground, natural: slope, street: street === z ? ground : copy(street, 1),
+    paved: paved === natural ? slope : copy(paved, 2), avenue: field.avenue, memorial: field.memorial };
+}
+
+// The drawn surface. It matches the bilinear grid at every lattice point. Inside a cell it follows
+// the two triangles that are drawn, so an object placed with it always touches the ground.
+function surface({ cols, rows, west, north, width, start }, x, y, z) {
+  const u = Math.min(Math.max((x - west) / LATTICE, 0), cols - 1),
+    v = Math.min(Math.max((north - y) / LATTICE, 0), rows - 1);
+  const i = Math.min(Math.floor(u), cols - 2), j = Math.min(Math.floor(v), rows - 2),
+    s = u - i, t = v - j, k = j * width + i - start;
+  const a = z[k], d = z[k + width + 1];
+  return s >= t ? a + s * (z[k + 1] - a) + t * (d - z[k + 1])
+    : a + t * (z[k + width] - a) + s * (d - z[k + width]);
+}
+
+export function terrainSurface(field, basin) {
+  const { west, north, cols, rows, width, start, z, natural } = field;
+  const levels = (x, y) => field.street !== z && ((field.memorial && basin.raised(x, y)) ||
+    (field.avenue && x > 4400 && y < -7100 && raisedAt(x, y))) ? field.street : z;
+  return {
+    data: { grid: { west, north } },
     enabled: true,
     // Feet above the NAVD88 datum, or 0 everywhere while the level view is on.
     elevationAt(x, y) {
-      return this.enabled ? surface(x, y, levels(x, y)) : 0;
+      return this.enabled ? surface(field, x, y, levels(x, y)) : 0;
     },
     // The river itself, which runs on under the bridge.
     waterAt(x, y) {
-      return this.enabled ? surface(x, y, z) : 0;
+      return this.enabled ? surface(field, x, y, z) : 0;
     },
     slopeAt(x, y, target = [0, 0]) {
       if (!this.enabled) {
         target[0] = target[1] = 0;
         return target;
       }
-      const slope = levels(x, y) === z ? natural : paved;
+      const slope = levels(x, y) === z ? natural : field.paved;
       const u = Math.min(Math.max((x - west) / LATTICE, 0), cols - 1),
         v = Math.min(Math.max((north - y) / LATTICE, 0), rows - 1);
       const i = Math.min(Math.floor(u), cols - 2), j = Math.min(Math.floor(v), rows - 2),
-        a = u - i, b = v - j, k = 2 * (j * cols + i), m = k + 2 * cols;
+        a = u - i, b = v - j, k = 2 * (j * width + i - start), m = k + 2 * width;
       for (let c = 0; c < 2; c++)
         target[c] = (slope[k + c] * (1 - a) + slope[k + 2 + c] * a) * (1 - b) +
           (slope[m + c] * (1 - a) + slope[m + 2 + c] * a) * b;
@@ -396,6 +429,12 @@ function* liftVertices(mesh, terrain) {
   mesh.geometry.computeBoundingSphere();
 }
 
+// Lawns, the river and paths below raised bridges stay at land level.
+// The same layers must use this surface in both pavement builders.
+export function belowDeck(name) {
+  return name === "Ground and verges" || name === "Charles River" || name === "Paths below bridges";
+}
+
 // The meshes of ground.js.
 export function drapeGround(...args) {
   return finishNow(drapeGroundSteps(...args));
@@ -408,9 +447,8 @@ export function* drapeGroundSteps(group, terrain, x, y) {
     if (mesh.isInstancedMesh) drapeDetails(mesh, terrain);
     else if (mesh.name === "Street lights") yield* liftVertices(mesh, terrain);
     else {
-      // Lawns and the river stay below a raised bridge. Its pavement does not.
-      const low = ["Ground and verges", "Charles River", "Paths below bridges"].includes(mesh.name);
-      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, (low && terrain.land) || terrain, [x, y]);
+      const surface = (belowDeck(mesh.name) && terrain.land) || terrain;
+      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, surface, [x, y]);
     }
   }
   for (const head of group.userData.lampHeads || []) head.y += terrain.elevationAt(head.x, -head.z);
@@ -469,6 +507,7 @@ export function* drapeDetailsSteps(group, terrain) {
       }
       mesh.instanceMatrix.needsUpdate = true;
       mesh.boundingBox = mesh.boundingSphere = null;
+      if (mesh.name === "Bridge rails and posts") boundTrim(mesh);
       continue;
     }
     // The waterfront overlays have long triangles across curves. Without
@@ -845,7 +884,7 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
       m[k + 13] = base + y + half - 0.005;
     }
     mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.name.includes("trim")) boundTrim(mesh);
+    if (mesh.name.includes("trim") || mesh.name === "House carpentry") boundTrim(mesh);
     else mesh.computeBoundingSphere();
   }
 

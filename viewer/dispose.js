@@ -17,3 +17,31 @@ export function disposeMaterials(materials) {
   }
   materials.clear();
 }
+
+// Detach the complete block at publication. Keep its shader programs
+// through the first draw, then free the GPU buffers outside that frame.
+// Forced jumps and back-to-back swaps must never build a disposal queue.
+export function blockRetirement() {
+  let pending, timer;
+  function flush() {
+    if (!pending) return;
+    if (timer !== undefined) clearTimeout(timer);
+    timer = undefined;
+    const old = pending;
+    pending = undefined;
+    const materials = new Set();
+    for (const group of old) dispose(group, materials);
+    disposeMaterials(materials);
+  }
+  return {
+    flush,
+    detach(...groups) {
+      flush();
+      for (const group of groups) group?.removeFromParent();
+      pending = groups;
+    },
+    afterDraw() {
+      if (pending && timer === undefined) timer = setTimeout(flush, 0);
+    },
+  };
+}

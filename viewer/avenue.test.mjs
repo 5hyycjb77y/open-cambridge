@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
-import { fallback, houses } from "./houses.js";
+import { fallback, houses, skylinePaint } from "./houses.js";
 import { northCatalog } from "./avenue-north.mjs";
 import { southCatalog } from "./avenue-south.mjs";
 import { catalog, centralCatalog, studyFor, axisSegments, closest, illustrationHeight } from "./avenue-catalog.mjs";
@@ -332,4 +332,42 @@ test("a distant tower keeps the setbacks in its loaded city tile with the right 
     mesh.geometry.dispose();
     mesh.material.dispose();
   }
+});
+
+test("the distant wall keeps the building's paint, material and tile variant across a block change", () => {
+  const b = ["test", 108, "BLDG", [[[0,0,1200,0,1200,650,0,650]]], 90002, [], null, ["brick"]];
+  b.box = [0,0,120,65];
+  const paint = () => new T.Color(skylinePaint(b,108,true)).getHex();
+  const brick = paint();
+  assert.equal(brick,0xb27e69);
+  b[9] = { tone: 1 };
+  assert.equal(paint(),0x764d44);
+  b[9].material = "glass";
+  assert.equal(paint(),0x2b2d2f);
+  b[9].wall = "#875931";
+  assert.equal(paint(),0x875931);
+  b[9] = undefined;
+  const mesh = finishNow(skylineSteps({ group: new T.Group(), all: [b], near: [], x: 980, y: 0,
+    mobile: true, displayColor: (row, height) => skylinePaint(row,height,true) }));
+  assert.ok(mesh.material.isMeshLambertMaterial);
+  const { normal, color } = mesh.geometry.attributes;
+  assert.ok(normal.array.every(Number.isFinite));
+  for (const i of [2,8,14,20]) assert.equal(new T.Color().fromBufferAttribute(color,i).getHex(),brick);
+  mesh.geometry.dispose();
+  mesh.material.dispose();
+});
+
+test("low wide buildings keep an outline across the river without another tile", () => {
+  const building = (row, w, h, x = 1220) => Object.assign(
+    ["wide", h, "BLDG", [[[x*10,0,(x+w)*10,0,(x+w)*10,500,x*10,500]]], row],
+    { box: [x,0,x+w,50] });
+  const all = [building(97001,155,32), building(97002,60,32),
+    building(97003,155,10), building(97004,155,32,2400)];
+  const mesh = finishNow(skylineSteps({
+    group: new T.Group(), all, near: [], x: 0, y: 0, mobile: true, skylineRange: 2355,
+    modelFor() { assert.fail("a simple outline needs no survey mesh"); },
+  }));
+  assert.deepEqual([...new Set(mesh.userData.rows)], [97001]);
+  mesh.geometry.dispose();
+  mesh.material.dispose();
 });

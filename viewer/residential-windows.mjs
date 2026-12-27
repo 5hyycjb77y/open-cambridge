@@ -1,6 +1,7 @@
 // Illustrated Walk only. Keep the opening schedule, paired rooms and trim count
 // from details.js. Work in a single bay's local coordinates, in feet.
 import * as T from "three";
+import earcut from "earcut";
 import { shadeArchitecture } from "./architecture.js";
 import { detailBay } from "./details.js";
 import { deepBay } from "./depth.js";
@@ -179,13 +180,23 @@ function buildProfile(name) {
     for (let i=1; i<points.length; i++) {
       const a=points[i-1], b=points[i];
       face(b[2],pt(0,a),pt(1,a),pt(1,b),pt(0,b));
-      if (a[0] === b[0]) continue;
-      const end = [[a[0],0]];
-      if (a[1]) end.push(a);
-      if (b[1]) end.push(b);
-      end.push([b[0],0]);
-      face(.74,...end.map(p => pt(0,p)));
-      face(.74,...end.reverse().map(p => pt(1,p)));
+    }
+    // The ends are planar, with a single paint and outward normal.
+    // Triangulate the whole profile once, including recessed casings,
+    // instead of carrying a second row of vertices along the flat back.
+    const cap = earcut(points.flatMap(([v,d]) => [v,d]));
+    for (const side of [0,1]) {
+      const base = positions.length/3;
+      for (const p of points) {
+        const [x,y,z] = pt(side,p);
+        positions.push(x-.5,y-.5,z-.5);
+        colors.push(.74,.74,.74);
+      }
+      for (let i=0; i<cap.length; i+=3) {
+        const a = base+cap[i], b = base+cap[i+1], c = base+cap[i+2];
+        if (side) indices.push(a,b,c);
+        else indices.push(a,c,b);
+      }
     }
   }
   switch(name) {

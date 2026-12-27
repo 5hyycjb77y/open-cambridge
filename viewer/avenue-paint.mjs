@@ -70,8 +70,8 @@ const patches = [
   ],
 ];
 
-export function avenuePaint(group, x, y, mobile, streets, axis) {
-  const extent = mobile ? 285 : 475;
+export function avenuePaint(group, x, y, mobile, streets, axis, overlap = 0) {
+  const extent = (mobile ? 285 : 475) + overlap;
   const pos = [],
     rgb = [],
     indices = [],
@@ -151,11 +151,20 @@ export function avenuePaint(group, x, y, mobile, streets, axis) {
       for (let k = 6; k < length - 1; k += 20) posts.push([a + dx * k, b + dy * k]);
     }
   }
+  // Some double-yellow lines run over 270 feet. Their first vertex
+  // can be outside the block while the far end is under the walker.
+  // Keep crossing segments even when both endpoints lie outside.
+  const margin = extent + 40,
+    left = (x - margin) * 10, right = (x + margin) * 10,
+    bottom = (y - margin) * 10, top = (y + margin) * 10;
   function strokes(list, width, h, color) {
     for (const [, p] of list) {
-      if (Math.abs(p[0] / 10 - x) > extent + 40 || Math.abs(p[1] / 10 - y) > extent + 40) continue;
-      for (let i = 2; i < p.length; i += 2)
-        stroke(p[i - 2] / 10, p[i - 1] / 10, p[i] / 10, p[i + 1] / 10, width, h, color);
+      for (let i = 2; i < p.length; i += 2) {
+        const a = p[i - 2], b = p[i - 1], c = p[i], d = p[i + 1];
+        if ((a < left && c < left) || (a > right && c > right) ||
+            (b < bottom && d < bottom) || (b > top && d > top)) continue;
+        stroke(a / 10, b / 10, c / 10, d / 10, width, h, color);
+      }
     }
   }
   strokes(paint.bikes, 0.22, 0.032, cream);
