@@ -61,6 +61,8 @@ With an AI assistant, ask for "a model of 55 Fayerweather St" and point it to [W
 
 `gate.py` flags readings for review when the corners, outline or openings miss the photo, or the median roof error exceeds half a foot. These are screening rules. The roof must also cover at least 90% of sampled lidar returns so a small well-fitted part cannot pass for a whole roof. This coverage threshold is a project choice. Review `compare.png` for omissions such as a missing dormer even if the gate passes.
 
+To reduce wall hits, `check.py` samples roof returns at least 2.5 ft inside the footprint. If fewer than 50 remain, it uses 0.75 ft instead. The score can miss errors at the eaves. The saved `check.model.inset_ft` records the distance. Older scores without this field used 0.75 ft.
+
 The gate also checks door height and sill height. For a sill at least 7 ft above local ground, look at `upper_doors` in `gate.json`. An upper porch floor or a roof explicitly drawn as a deck can support the door. The platform must cover the threshold from 0.1 to 1.5 ft outward, allowing up to 0.14 ft for the jamb on each side. The drawn sill may sit from 0.2 ft below to 0.6 ft above the platform. These illustration tolerances allow for trim and reading error. Inspect the actual landing and the photo, especially where railings hide a sill. Ordinary roofs, ground slabs and guessed stoops cannot clear the warning.
 
 Known weak spots: recessed entries, angled footprints, facades behind trees, and roofs changed since the 2021 laser scan.

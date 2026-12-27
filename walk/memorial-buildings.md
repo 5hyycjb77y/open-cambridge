@@ -44,7 +44,7 @@ The generator lists five illustrated estimates under `EAVES`. For five missing p
 
 ### Kendall power station
 
-Rows 14129 and 14132 at 265 First Street keep the stepped shells of the 2010 City study. [Custom drawing](../viewer/memorial-power-station.mjs) adds what the study leaves out. Geometry mode does not change.
+The City lists 265 First Street as [address 7119](../data/addresses.csv) on the east wing, [row 14129](../walk.html#F_769692_2957627~roof~row-14129). The west wing, [row 14132](../walk.html#F_769692_2957627~roof~row-14132), shares lot 13-21, labeled 273 First Street. Both keep the stepped shells of the 2010 City study. [Custom drawing](../viewer/memorial-power-station.mjs) adds what the study leaves out. Geometry mode does not change.
 
 | Part | Basis |
 | --- | --- |
