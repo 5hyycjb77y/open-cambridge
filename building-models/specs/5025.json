@@ -1,0 +1,532 @@
+{
+ "address": "22 Hancock St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5025,
+ "lot": "119-77",
+ "building_id": "558-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761615.6564958775,
+   2959109.2454033056
+  ],
+  "x_axis_deg": -33.894404926750966,
+  "z0_navd88_ft": 8.202083333333333
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0161/100_0006_161303.JPG",
+    "taken": "2026-04-03",
+    "server_date": null,
+    "sha256": "27bf3b41ddeb218d025946c1709fa0fb01cff58b187100e185c582b9761c9819"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_8951_13589.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/8951",
+    "exterior": [
+     [
+      "Style",
+      "COLONIAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,848"
+     ],
+     [
+      "Year Built",
+      "1870"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      672.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      672.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      672.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      672.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "7599d5cf92c33019dae215104de414d057bace1a",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 856,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.01,
+   "within_1ft": 0.977,
+   "over_3ft": 0.022
+  },
+  "walk_today": {
+   "returns": 856,
+   "covered": 0.998,
+   "median_ft": 1.28,
+   "bias_ft": -1.09,
+   "within_1ft": 0.326,
+   "over_3ft": 0.019
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 781,
+   "assessor_sqft": 672,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 60
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "22 Hancock St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.0,
+    12.7,
+    24.2
+   ],
+   "A.fr": [
+    -17.0,
+    -12.8,
+    24.9
+   ],
+   "A.bl": [
+    17.5,
+    12.7,
+    24.2
+   ],
+   "A.br": [
+    17.5,
+    -12.8,
+    24.9
+   ],
+   "A.r0": [
+    -17.0,
+    -0.4,
+    34.9
+   ],
+   "A.r1": [
+    17.5,
+    -0.4,
+    34.9
+   ],
+   "d1.fl": [
+    -3.9,
+    -4.3,
+    27.3
+   ],
+   "d1.fr": [
+    -3.9,
+    -12.5,
+    27.3
+   ],
+   "d1.bl": [
+    4.7,
+    -4.3,
+    27.6
+   ],
+   "d1.br": [
+    4.7,
+    -12.5,
+    27.6
+   ],
+   "d1.r0": [
+    0.5,
+    -12.5,
+    33.2
+   ],
+   "d1.r1": [
+    0.5,
+    -4.3,
+    33.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      16.55,
+      11.75
+     ],
+     [
+      16.55,
+      -11.95
+     ],
+     [
+      -16.05,
+      -11.95
+     ],
+     [
+      -16.05,
+      5.5
+     ],
+     [
+      -18.15,
+      5.9
+     ],
+     [
+      -18.15,
+      9.65
+     ],
+     [
+      -16.25,
+      9.25
+     ],
+     [
+      -16.25,
+      11.75
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0208,
+       -0.8529,
+       34.9617
+      ],
+      [
+       -0.0232,
+       0.8295,
+       35.4509
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.89,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     [
+      -4.32,
+      -4.42
+     ],
+     [
+      4.5,
+      -4.42
+     ],
+     [
+      4.5,
+      -11.91
+     ],
+     [
+      -4.32,
+      -11.91
+     ]
+    ],
+    "base": 23.6,
+    "top": {
+     "planes": [
+      [
+       1.3223,
+       -0.0604,
+       31.9526
+      ],
+      [
+       -1.397,
+       0.031,
+       34.3958
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.93,
+     0.0,
+     10.93
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.15,
+     11.75,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.93,
+     0.0,
+     10.93
+    ],
+    "width": 2.9,
+    "z": [
+     15.8,
+     21.0
+    ],
+    "turn": [
+     0.15,
+     11.75,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.15,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -18.15,
+     7.78,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.15,
+    "z": [
+     17.05,
+     22.25
+    ],
+    "turn": [
+     -18.15,
+     7.78,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.05,
+     -3.22,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.46,
+     21.66
+    ],
+    "turn": [
+     -16.05,
+     -3.22,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.87,
+     0.0,
+     10.87
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.25,
+     -11.95,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.87,
+     0.0,
+     10.87
+    ],
+    "width": 2.9,
+    "z": [
+     16.08,
+     21.28
+    ],
+    "turn": [
+     0.25,
+     -11.95,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.92,
+     5.92
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.55,
+     -0.1,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.92,
+     5.92
+    ],
+    "width": 2.9,
+    "z": [
+     15.8,
+     21.0
+    ],
+    "turn": [
+     16.55,
+     -0.1,
+     180.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#94383c",
+   "trim": "#e4dcd8",
+   "roof": "#5c5c60"
+  },
+  "fill": false
+ }
+}
