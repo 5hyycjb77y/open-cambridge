@@ -21,7 +21,7 @@ import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { stationWork, districtStudy, districtSites, districtLayer, districtHeight } from "./districts.mjs";
 import { studyFor, illustrationHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
-import { matchBridges, namesBridge } from "./bridge-search.mjs";
+import { bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
 import { bridgeBackdrop } from "./avenue-bridge.mjs";
@@ -104,6 +104,7 @@ import { treeShapes } from "./tree-mesh.mjs";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { buBridge, nearBridge, overBridge, shareRailway } from "./bu-bridge.mjs";
+import { riverStreet, riverStreetBridge } from "./river-street-bridge.mjs";
 import { riverParkSteps, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
@@ -1150,7 +1151,7 @@ function inlandCourt(x, y) {
     Math.hypot(x - domeStop.focus[0], y - domeStop.focus[1]) < 700 && !nearMemorial(x, y, 960);
 }
 async function buildBlock(seq, x, y, force) {
-  const bank = !state.plain && state.memorial && (nearMemorial(x, y, 960) || nearBridge(x, y, 960));
+  const bank = !state.plain && state.memorial && (nearMemorial(x, y, 960) || nearBridge(x, y, 960) || riverStreet.near(x, y, 960));
   const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial);
   if (changed && river) {
     dispose(river);
@@ -1487,7 +1488,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // vegetation, terrain and texture work over the same cancellable slices.
   if (bank && !river) {
     const shore = stage.river = new T.Group();
-    yield* riverParkSteps(shore, true);
+    yield* riverParkSteps(shore, true, terrain.raised ? terrain.decks : []);
     yield* drapeDetailsSteps(shore, terrain.land ?? terrain);
     streetShadows(shore);
     if (!force) {
@@ -1563,6 +1564,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // view. Include a block of slack, then reuse it across block swaps.
   if (bank && nearBridge(x, y, 2600) && !river.getObjectByName("BU Bridge"))
     buBridge(river, terrain);
+  if (bank && riverStreet.near(x, y, 2200) && !river.getObjectByName(riverStreet.name)) riverStreetBridge(river, terrain);
   if (river) river.visible = bank;
   syncRailBridge();
   lighting.corridor(!state.plain);
@@ -4148,7 +4150,7 @@ function controls(locate) {
     }
     if (matches.length || spans.length) {
       const places = matches.map(p => '<button data-place="'+p.id+'">'+p.title+'<small>'+p.hint+'</small></button>').join("");
-      const bridges = spans.map(b => '<button data-stop="'+b.stop+'">'+b.title+'<small>'+b.hint+'</small></button>').join("");
+      const bridges = spans.map(b => '<button data-stop="'+bridgeLink(b)+'">'+b.title+'<small>'+b.hint+'</small></button>').join("");
       const other = hits.length || campus.length || inside || tunnels ? list.innerHTML : "";
       const first = namesBridge(query) || !other;
       const items = places + (first ? bridges : "");
@@ -4206,7 +4208,7 @@ function controls(locate) {
       if (btn.dataset.stop) {
         q.value = "";
         list.replaceChildren();
-        visitStop("#massave=" + btn.dataset.stop);
+        visitStop("#" + btn.dataset.stop);
       } else if (btn.dataset.place)goPlace(placeFor(btn.dataset.place)).catch(error);
       else if (btn.dataset.campus) location.assign(btn.dataset.campus);
       else {
@@ -4970,7 +4972,7 @@ async function start() {
   const measured = await elevation;
   if (measured) {
     try {
-      terrain = overBridge(createTerrain(measured, water));
+      terrain = riverStreet.over(overBridge(createTerrain(measured, water)));
     } catch (e) {
       console.warn("Invalid elevation grid. Showing level ground.", e);
     }
