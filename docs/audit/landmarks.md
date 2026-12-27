@@ -42,7 +42,7 @@ The [parcel overlaps](../../data/building-parcel-overlaps.csv) and [City address
 
 Three photographs add a [Longfellow House drawing](../../walk/longfellow-house.md) to row 8639, which already had an exterior note. City address ID 223 matches 105 Brattle St, building 288-1 on 217-11.
 
-The ledger now identifies 132 [commercial drawings](../../walk/SHOPFRONTS.md) as `shopfront` and 115 [residential elevations](../../viewer/homes/README.md) as `residential-front`. 17 of the commercial buildings already had another study. These drawings add 230 distinct rows. The exterior work does not expand the online research or the 47 aerial inspections described above.
+The ledger now identifies 147 [commercial drawings](../../walk/SHOPFRONTS.md) as `shopfront` and 115 [residential elevations](../../viewer/homes/README.md) as `residential-front`. 32 of the commercial buildings already had another study. These drawings add 230 distinct rows. The exterior work does not expand the online research or the 47 aerial inspections described above.
 
 The [saved model collection](../../building-models/README.md) also contains estimates. Only the 16 houses individually reviewed below carry the `house` label. Check both the model collection and the [building work board](https://github.com/burhanazeem/open-cambridge/issues/173) before starting a drawing. Estimated finishes alone do not reserve a row.
 

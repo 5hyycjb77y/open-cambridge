@@ -1,6 +1,7 @@
 // Sheet-metal shops. Use the individual end-wall heights. A single
 // horizontal strip on a stepped or sloping wall crosses the openings.
 import { rail } from "../district-stonework.mjs";
+import { ground } from "../neighborhood-east-joinery.mjs";
 import { band } from "./joinery.mjs";
 
 export const oxide = 0x7f3632,
@@ -13,6 +14,36 @@ export const oxide = 0x7f3632,
 export function surface(f, p, path, color, height = 0.41) {
   const draw = p.object ?? p.form;
   draw(path.map(([x,d]) => [x,(f.rise?.(x,d) ?? 0) + height,d]),0,color,"plan");
+}
+
+export function shrub(f, p, x, d, w) {
+  const foot = ground(f, x, d);
+  const h = w * 0.73;
+  p.column(x, foot - 0.36, d, 0.41, h * 0.66, 0x604737);
+  const n = f.fine ? 10 : 6;
+  const ring = (i, t, r) => {
+    const angle = (i * Math.PI * 2) / n + x,
+      size = w * r * (1 + 0.079 * Math.sin(angle * 4));
+    return [
+      x + size * Math.cos(angle),
+      foot + h * (t + 0.081 * Math.cos(angle * 3)),
+      d + size * 0.87 * Math.sin(angle),
+    ];
+  };
+  const center = [x, foot + h, d];
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    const a = ring(i, 0.56, 0.47),
+      b = ring(j, 0.56, 0.47);
+    p.form([ring(i, 0.19, 0.33), ring(j, 0.19, 0.33), b, a], 0, 0x48522f, "plan");
+    if (!f.fine) p.form([a, b, center], 0, 0x5c6a38, "plan");
+    else {
+      const u = ring(i, 0.86, 0.34),
+        v = ring(j, 0.86, 0.34);
+      p.form([a, b, v, u], 0, i % 3 ? 0x596837 : 0x51632d, "plan");
+      p.form([u, v, center], 0, i % 2 ? 0x64703b : 0x60723d, "plan");
+    }
+  }
 }
 
 export function flashing(f, p, trim, peak, apex) {

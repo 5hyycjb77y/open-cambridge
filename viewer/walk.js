@@ -18,7 +18,7 @@ import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
 import { gateOpenings, gates } from "./neighborhood-gates.mjs";
-import { stationWork, districtStudy, districtSites, districtLayer, districtHeight } from "./districts.mjs";
+import { stationWork, districtStudy, districtSites, districtSeats, districtLayer, districtHeight } from "./districts.mjs";
 import { studyFor, illustrationHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
@@ -1433,7 +1433,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const mine = squareFronts ? addHarvardSquare(h, remaining, x, y, nextMats, finished, avenueFronts ? isAvenueStudy : null) : remaining;
   if (squareFronts) drapeSquareDetails(h, squareStart, terrain);
   yield;
+  const seats = terrain.enabled && districtSeats(frontages, distantSites, byRow,
+    b => buildingSite(b, terrain, streets));
   const riseAt = terrain.enabled ? (b, east, north) => {
+    const seat = seats?.get(b);
+    if (seat) return terrain.elevationAt(east, north) - seat.base;
     if (!terrainSites.has(b)) terrainSites.set(b, buildingSite(b, terrain, streets));
     return terrain.elevationAt(east, north) - terrainSites.get(b).base;
   } : undefined;
@@ -1472,7 +1476,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     }
   }
   yield* seatBuildingsSteps(h, terrain, { find: (row) => byRow.get(row), byId: (id) => byId.get(id),
-    streets, mats: nextMats, plain: state.plain, appearances, sites: terrainSites });
+    streets, mats: nextMats, plain: state.plain, appearances, sites: terrainSites, seats });
   // These seat themselves, so they join after the City's buildings have moved onto the ground.
   for (const m of planned)
     h.add(m.shape ? massingModel(m.shape, m.lot, terrain) : permitModel(m, finishGlass, terrain));
@@ -3765,6 +3769,7 @@ function describe(b) {
   const facade = !state.plain && avenue?.affected.get(b[4]);
   const exterior = !state.plain && district?.affected.get(b[4]);
   const notes = exterior ? clean(exterior.name) + " · Illustrated façade. Windows, finishes and entrances are approximate. " +
+    (exterior.exteriorNote ? exterior.exteriorNote + " " : "") +
     (exterior.height ? "Illustrated height " + fmt(exterior.height) + " ft" +
       (exterior.peak ? " at base, with an upper volume at " + fmt(exterior.peak) + " ft" : "") + ". " : "") +
     (exterior.fittedFallback && exterior.peak

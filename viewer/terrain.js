@@ -654,10 +654,10 @@ export function seatBuildings(...args) {
   return finishNow(seatBuildingsSteps(...args));
 }
 
-export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats, plain, appearances, sites = new Map() }) {
+export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats, plain, appearances, sites = new Map(), seats }) {
   if (!terrain.enabled) return sites;
   function site(b) {
-    const cached = sites.get(b);
+    const cached = (!plain && seats?.get(b)) || sites.get(b);
     if (cached) return cached;
     const result = buildingSite(b, terrain, streets);
     sites.set(b, result);
