@@ -17,6 +17,16 @@ test("returning from a weekday study opens the closest map hour at the same inte
   }
 });
 
+test("all selectable study windows use the nearest map hour, with ties going earlier", () => {
+  for (const [id, study] of Object.entries(studyCatalog)) {
+    for (const [window] of study.windows) {
+      const [start] = window.split(",");
+      const hour = start <= "10:30" ? "08" : start <= "15:00" ? "13" : start <= "18:30" ? "17" : "20";
+      assert.equal(studyMapHref(id, start), `baseline.html#traffic=${id}&day=weekday&hour=${hour}`, `${id} ${window}`);
+    }
+  }
+});
+
 test("map and Atlas exchange a camera, period and exact road or junction", () => {
   for (const item of [junctions[0], roads[0]]) {
     for (let i = 0; i < 12; i++) {
