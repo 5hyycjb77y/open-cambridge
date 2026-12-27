@@ -25,7 +25,7 @@ Panel colors and their order follow the photographs span by span on both outer s
 
 ## State arms and name tablet
 
-The downstream tower at the Boston end carries the bronze arms of Massachusetts and the 1949 tablet that names the bridge. Both are redrawn from one photograph, and their sizes are estimates. The tablet's words are transcribed. The university seal is only a plain round boss. The other three towers were not photographed from the front, so they repeat the stone shape and leave the panel blank.
+The downstream tower at the Boston end carries the bronze arms of Massachusetts and the 1949 tablet that names the bridge. Both are redrawn from one photograph, and their sizes are estimates. The tablet's words are transcribed. The university seal is only a plain round boss. At least two of the other towers carry an emblem that is too far away to read in the photographs. All three repeat the stone shape with a plain shield.
 
 ## Where the railway goes
 

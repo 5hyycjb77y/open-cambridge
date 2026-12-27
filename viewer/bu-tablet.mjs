@@ -229,6 +229,20 @@ export function towerFronts(parent, { block, rod, ball }, towers, g, { granite, 
     return [x, 7.75 - 0.42 * Math.cos((x / 2.2) * Math.PI * 1.15)];
   });
   stone([...foot, [2.2, 14.6], [-2.2, 14.6]], 0.75, 0xb3aea2);
+  // The other road faces carry an emblem too far off to read in the
+  // photographs, so they get a plain shield.
+  const plainShield = slab(shieldPath(), 0.32),
+    bare = clearer(new T.MeshLambertMaterial({ color: 0x4a3f30 }));
+  for (const s of towers)
+    for (const side of [-1, 1]) {
+      if (s === towers[1] && side > 0) continue;
+      const mesh = new T.Mesh(plainShield, bare);
+      mesh.position.set(s, g(s) + 10.9, -side * (34 - FACE) + side * 0.72);
+      if (side < 0) mesh.rotation.y = Math.PI;
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.name = "BU Bridge plain shield";
+      parent.add(mesh);
+    }
   for (const s of towers)
     for (const side of [-1, 1])
       for (const front of [-1, 1]) {
