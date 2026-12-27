@@ -61,7 +61,7 @@ def record_entry(path):
 def build(root=HERE):
     check(root)
     records_dir = root / "records"
-    records = [record_entry(path) for path in sorted(records_dir.iterdir())]
+    records = [record_entry(path) for path in sorted(records_dir.iterdir(), key=lambda p: p.stem)]
     return {
         "count": len(records),
         "records": records,
