@@ -71,10 +71,23 @@ function distant(material, facades) {
       `,
         );
     }
-    shader.vertexShader = shader.vertexShader.replace(
+    // The far bank is visible along Memorial Drive after the bridge
+    // furniture has unloaded. Dissolve its outer edges using the actual
+    // eye in bridge coordinates, never the current block's center.
+    shader.fragmentShader = "varying float brReveal;\n" + shader.fragmentShader.replace(
+      "#include <clipping_planes_fragment>", `
+        #include <clipping_planes_fragment>
+        if (brReveal < 1. && brReveal <= fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.06711, .00584))))) discard;
+      `,
+    );
+    shader.vertexShader = "varying float brReveal;\n" + shader.vertexShader.replace(
       "#include <project_vertex>",
       `
       #include <project_vertex>
+      vec3 eye = cameraPosition - modelMatrix[3].xyz;
+      float station = dot(eye, modelMatrix[0].xyz);
+      float acrossBank = abs(dot(eye, modelMatrix[2].xyz));
+      brReveal = (1. - smoothstep(1200., 1900., acrossBank)) * smoothstep(-1100., -600., station);
       float range = max(1., length(mvPosition.xyz));
       float adjusted = min(range, 1150.+700.*(1.-exp(-max(0.,range-1150.)*.001)));
       mvPosition.xyz *= adjusted/range;
@@ -220,8 +233,9 @@ function rails(box, rod, eye, mobile) {
         c = mid(t);
       const outside = c + side * 35.65,
         inside = c + side * 26.47;
-      const near = dist < (mobile ? 120 : 245);
-      const count = near ? 30 : dist < (mobile ? 380 : 740) ? 11 : 3;
+      // Preserve the picket spacing in front of a walker at the edge of a block.
+      const near = dist < (mobile ? 365 : 440);
+      const count = near ? 30 : dist < (mobile ? 535 : 740) ? 11 : 3;
       box(t, c + side * 31, h + 0.154, w, 10.25, 0.79, 0xb9b6ad);
       if (dist < 740)
         for (let k = 0; k < 3; k++) box(a + (k * w) / 3, c + side * 31, h + 0.551, 0.07, 9.1, 0.012, 0x6f6a60);
@@ -696,8 +710,11 @@ function bench(box, rod) {
 }
 
 function replaceFences(ground, axis) {
-  const mesh = ground?.children.find((m) => m.name === "Mapped fences, hedges and walls");
-  if (!mesh?.isInstancedMesh) return;
+  for (const mesh of ground?.children ?? [])
+    if (mesh.name === "Mapped fences, hedges and walls" && mesh.isInstancedMesh) trimFences(mesh, axis);
+}
+
+function trimFences(mesh, axis) {
   const copy = new T.Matrix4(),
     color = new T.Color();
   let count = 0;
@@ -770,18 +787,32 @@ function passers(parent, eye, mobile) {
   parent.add(mesh);
 }
 
-export function avenueBridge(group, streets, x, y, mats, mobile, ground) {
+function bridgeView(group, streets, x, y, backdrop) {
   const axis = frame(streets);
   if (!axis) return;
   const { u, v } = axis;
   const t = (x - axis.x) * u + (y - axis.y) * v,
     d = -(x - axis.x) * v + (y - axis.y) * u;
-  if (t < -1070 || t > 2340 || Math.abs(d) > 560) return;
+  if (t > 2340 || (backdrop ? t < -1350 || Math.abs(d) > 2150 : t < -1070 || Math.abs(d) > 560)) return;
   const parent = new T.Group();
-  parent.name = "Harvard Bridge";
+  parent.name = backdrop ? "Across the Charles" : "Harvard Bridge";
   parent.position.set(axis.x, 0, -axis.y);
   parent.rotation.y = Math.atan2(v, u);
   group.add(parent);
+  return { axis, parent, t, d };
+}
+
+// Reuse the bridge's three distant batches without the deck, river,
+// crowd, railings or second set of pavement in the surrounding blocks.
+export function bridgeBackdrop(group, streets, x, y, mobile) {
+  const view = bridgeView(group, streets, x, y, true);
+  if (view) southBank(view.parent, mobile, Math.min(0, view.t));
+}
+
+export function avenueBridge(group, streets, x, y, mats, mobile, ground) {
+  const view = bridgeView(group, streets, x, y, false);
+  if (!view) return;
+  const { axis, parent, t, d } = view;
   const boxes = parts(parent, "Bridge rails and posts", new T.BoxGeometry());
   const rods = parts(parent, "Bridge lamps and guardrails", new T.CylinderGeometry(0.5, 0.5, 1, 7));
   const deck = ribbons(parent, "Bridge deck", mats.pave.mat.map);

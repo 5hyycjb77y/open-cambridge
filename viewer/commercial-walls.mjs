@@ -122,7 +122,7 @@ function mount(group, items, mat, glazing) {
   group.add(mesh);
 }
 
-export function commercialWalls(group, mats, {eye, commercial = 190, trim, finish} = {}) {
+export function commercialWalls(group, mats, {eye, commercial = 190, trim, finish, overlap = 0} = {}) {
   const metal = [], glass = [];
   const mobile = (globalThis.innerWidth ?? 1024) < 700;
   function building(b, faces, levels, style, distance, streets) {
@@ -145,7 +145,8 @@ export function commercialWalls(group, mats, {eye, commercial = 190, trim, finis
     const before = metal.length;
     for (const wall of walls) {
       const {reg, X,Y,u,v,side,mid,width,low,high,base,range,facing} = wall;
-      const near = range < (trim ?? (mobile ? 110 : 160));
+      const trimRange = trim ?? (mobile ? 110 : 160);
+      const near = range < trimRange;
       const close = range < (finish ?? (mobile ? 64 : 115));
       const door = entry?.wall === wall;
       // Match the texture grid in wallTriangles, including truncated spans.
@@ -207,7 +208,10 @@ export function commercialWalls(group, mats, {eye, commercial = 190, trim, finis
       // portion of the wall. Insert paired vision strips where a modern
       // office wing has narrow punched windows under a continuous band.
       const raisedWing = glassWall && reg.lo>4 && high-low>18 && width>17;
-      const end = near ? Math.min(high-.8, mobile ? 43 : 78) : 0;
+      // A strip of glass across several bays reads as a single opening.
+      // In a streaming view keep it for the next stride past the trim.
+      const openings = near || ((ribbon || garage) && range < Math.min(commercial, trimRange + overlap));
+      const end = openings ? Math.min(high-.8, mobile ? 43 : 78) : 0;
       for (let floor=podium ? 1 : 0; .52+floor*rise < end; floor++) {
         const bottom=.52+floor*rise;
         if (bottom<low || bottom+rise>high+.15) continue;
@@ -291,7 +295,8 @@ export function commercialWalls(group, mats, {eye, commercial = 190, trim, finis
     }
     return metal.length>before ? metrics : null;
   }
-  function flush() {
+  function flush(shared) {
+    if (shared) return shared.include(metal, glass);
     mount(group, metal, mats.solid.mat, false);
     mount(group, glass, mats.glass.mat, true);
   }

@@ -9,6 +9,7 @@
 // - Trees, lamps, signals, fences and benches shift by the ground elevation under each part.
 //
 // Local feet: x east, y north, height up. The scene stores them as (x, height, -y).
+import { boundTrim } from "./trim-cells.mjs";
 import { seatDrop } from "./building-seats.mjs";
 import * as T from "three";
 import { finishNow } from "./slices.mjs";
@@ -438,11 +439,17 @@ export function drapeSquareDetails(group, start, terrain) {
 // including LOD groups whose local origins differ from the city origin.
 // World coordinates locate the ground. Keep shared instanced models intact.
 export function drapeDetails(group, terrain) {
+  finishNow(drapeDetailsSteps(group, terrain));
+}
+
+export function* drapeDetailsSteps(group, terrain) {
   if (!terrain.enabled) return;
   group.updateWorldMatrix(true, true);
   const pt = new T.Vector3(), up = new T.Vector3(), inverse = new T.Matrix4();
-  group.traverse(mesh => {
-    if (!mesh.geometry) return;
+  const meshes = [];
+  group.traverse(mesh => { if (mesh.geometry) meshes.push(mesh); });
+  for (const mesh of meshes) {
+    yield;
     const matrix = mesh.matrixWorld;
     inverse.copy(matrix).invert();
     up.set(0, 1, 0).applyMatrix3(new T.Matrix3().setFromMatrix4(inverse));
@@ -458,15 +465,15 @@ export function drapeDetails(group, terrain) {
       }
       mesh.instanceMatrix.needsUpdate = true;
       mesh.boundingBox = mesh.boundingSphere = null;
-      return;
+      continue;
     }
     // The waterfront overlays have long triangles across curves. Without
     // the same lattice cuts as the adjacent sidewalk, they dip under it
     // between samples and expose alternating wedges of gravel and asphalt.
     if (mesh.isMesh && (mesh.name === "Charles River paths" || /paint|symbols/i.test(mesh.name)) &&
         matrix.equals(new T.Matrix4())) {
-      mesh.geometry = drapeGeometry(mesh.geometry, terrain);
-      return;
+      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain);
+      continue;
     }
     const p = mesh.geometry.attributes.position, river = mesh.name === "Charles River" && terrain.waterAt;
     // An above-grade pool has one water level. Only the negative-height
@@ -477,13 +484,14 @@ export function drapeDetails(group, terrain) {
       top = Math.max(top, terrain.elevationAt(pt.x, -pt.z));
     }
     for (let i = 0; i < p.count; i++) {
+      if (i && !(i % 8192)) yield;
       pt.fromBufferAttribute(p, i).applyMatrix4(matrix);
       const h = river ? terrain.waterAt(pt.x, -pt.z) : top !== -Infinity && p.getY(i) >= 0 ? top : terrain.elevationAt(pt.x, -pt.z);
       p.setXYZ(i, p.getX(i) + h * up.x, p.getY(i) + h * up.y, p.getZ(i) + h * up.z);
     }
     p.needsUpdate = true;
     mesh.geometry.boundingBox = mesh.geometry.boundingSphere = null;
-  });
+  }
 }
 
 // Shift one instance by the ground under its center, and lean each of its axes with the slope.
@@ -505,7 +513,11 @@ export function leanMatrix(m, terrain, at = 0) {
 }
 
 // Fences, walls, signals, benches and painted lanes from intersection.js.
-export function drapeProps(group, terrain, from = 0) {
+export function drapeProps(...args) {
+  return finishNow(drapePropsSteps(...args));
+}
+
+export function* drapePropsSteps(group, terrain, from = 0) {
   if (!terrain.enabled && !terrain.raised) return;
   for (const mesh of group.children.slice(from)) {
     const fence = mesh.name === "Mapped fences, hedges and walls";
@@ -523,26 +535,44 @@ export function drapeProps(group, terrain, from = 0) {
       group.add(drapePaint(mesh, terrain));
       continue;
     }
-    // Long rails bend with the ground. Cut them into short lengths first.
-    const matrices = [], colors = [];
+    // Count the long rails first. Most instances need no cuts. Write
+    // directly into the upload buffer instead of allocating two matrices
+    // and several JS arrays per post and copying them all again.
+    const cuts = box ? new Int32Array(mesh.count) : null;
+    let total = 0;
+    if (box) for (let i = 0; i < mesh.count; i++) {
+      const k = i * 16;
+      const w = Math.hypot(old[k], old[k+1], old[k+2]);
+      const d = Math.hypot(old[k+8], old[k+9], old[k+10]);
+      const n = Math.max(1, Math.ceil(Math.max(w, d) / 12));
+      cuts[i] = w >= d ? n : -n;
+      total += n;
+    }
+    else total = mesh.count;
+    const matrices = new Float32Array(16 * total), colors = tint && new Float32Array(3 * total);
+    let count = 0;
     for (let i = 0; i < mesh.count; i++) {
-      const m = old.slice(16 * i, 16 * i + 16), runs = [0, 8].map((c) => Math.hypot(m[c], m[c + 1], m[c + 2]));
-      const c = runs[0] >= runs[1] ? 0 : 8, n = box ? Math.max(1, Math.ceil(Math.max(...runs) / 12)) : 1;
-      const axis = [m[c], m[c + 1], m[c + 2]], center = [m[12], m[13], m[14]];
-      for (let k = 0; k < 3; k++) m[c + k] /= n;
-      for (let k = 0; k < n; k++) {
-        const piece = m.slice(), s = (k + 0.5) / n - 0.5;
-        for (let h = 0; h < 3; h++) piece[12 + h] = center[h] + axis[h] * s;
-        if (fence && terrain.covers?.(piece[12], -piece[14])) continue;
-        if (terrain.enabled) leanMatrix(piece, terrain);
-        matrices.push(...piece);
-        if (tint) colors.push(tint[3 * i], tint[3 * i + 1], tint[3 * i + 2]);
+      if (i && !(i % 512)) yield;
+      const k = i * 16, cut = cuts?.[i] ?? 1, n = Math.abs(cut), axis = cut > 0 ? 0 : 8;
+      for (let j = 0; j < n; j++) {
+        const at = count * 16;
+        for (let l = 0; l < 16; l++) matrices[at+l] = old[k+l];
+        if (n > 1) for (let l = 0; l < 3; l++) {
+          const d = old[k+axis+l];
+          matrices[at+axis+l] = d / n;
+          matrices[at+12+l] += d * ((j + .5) / n - .5);
+        }
+        if (fence && terrain.covers?.(matrices[at+12], -matrices[at+14])) continue;
+        if (terrain.enabled) leanMatrix(matrices, terrain, at);
+        if (tint) for (let l = 0; l < 3; l++) colors[3*count+l] = tint[3*i+l];
+        count++;
       }
     }
-    mesh.instanceMatrix = new T.InstancedBufferAttribute(new Float32Array(matrices), 16);
-    if (tint) mesh.instanceColor = new T.InstancedBufferAttribute(new Float32Array(colors), 3);
-    mesh.count = matrices.length / 16;
+    mesh.instanceMatrix = new T.InstancedBufferAttribute(matrices.subarray(0, count * 16), 16);
+    if (tint) mesh.instanceColor = new T.InstancedBufferAttribute(colors.subarray(0, count * 3), 3);
+    mesh.count = count;
     mesh.boundingSphere = mesh.boundingBox = null;
+    if (fence && count) boundTrim(mesh);
   }
 }
 
@@ -811,7 +841,8 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
       m[k + 13] = base + y + half - 0.005;
     }
     mesh.instanceMatrix.needsUpdate = true;
-    mesh.computeBoundingSphere();
+    if (mesh.name.includes("trim")) boundTrim(mesh);
+    else mesh.computeBoundingSphere();
   }
 
   // A mesh in which each face belongs to one building.

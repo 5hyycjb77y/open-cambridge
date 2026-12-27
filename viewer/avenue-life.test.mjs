@@ -5,6 +5,7 @@ import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import * as T from "three";
 import { avenueLife, selectFigures } from "./avenue-life.mjs";
+import { streetFigure } from "./streetside-figure.mjs";
 import { dispose } from "./dispose.js";
 import { drawFurniture } from "./furniture.js";
 import data from "../walk/avenue-life.json" with { type: "json" };
@@ -72,6 +73,48 @@ test("the street snapshot can reload, unload and scale down for phones", () => {
   assert.equal(frames[0], frames[2]);
   const phone = selectFigures(...central, true);
   assert(phone.people.length <= 18 && phone.cars.length <= 5);
+});
+
+test("a crowd behind the walker cannot displace the people ahead of the next block", () => {
+  const start = [1986.14, -4349.88], end = [2109.20, -4444.12];
+  for (const mobile of [true, false]) {
+    const current = at => {
+      const { people, distant } = selectFigures(...at, mobile);
+      const all = people.concat(distant);
+      assert.equal(new Set(all.map(p => p.id)).size, all.length);
+      assert.ok(people.every(p => !p.distant) && distant.every(p => p.distant));
+      return all.filter(p => Math.hypot(p.a - end[0], p.b - end[1]) < 100)
+        .map(p => [p.id, p.a, p.b, p.bearing]).sort((a, b) => a[0] - b[0]);
+    };
+    assert.ok(current(end).some(([id]) => id === 230));
+    assert.deepEqual(current(start), current(end));
+  }
+});
+
+test("standing silhouettes keep their scale, joint movement and finite geometry at a lower cost", () => {
+  for (let id = 0; id < 41; id++) {
+    const full = streetFigure("stand", id, false);
+    const far = streetFigure("stand", id, false, true);
+    assert.equal(full.scale, far.scale);
+    assert.ok(far.geometry.index.count < full.geometry.index.count * .5);
+    for (const phase of [0, .5]) {
+      far.pose(phase);
+      for (const attribute of Object.values(far.geometry.attributes))
+        assert.ok(attribute.array.every(Number.isFinite));
+    }
+    full.geometry.dispose();
+    far.geometry.dispose();
+  }
+});
+
+test("passing a row of parked cars keeps the same curbside obstacles when the block changes", () => {
+  const start = [-2117.25, 1044.72], end = [-2106.11, 1200.32];
+  for (const mobile of [true, false]) {
+    const first = selectFigures(...start, mobile).cars, second = selectFigures(...end, mobile).cars;
+    const ids = list => list.filter(c => Math.hypot(c.a - end[0], c.b - end[1]) < 120).map(c => c.id).sort();
+    assert.deepEqual(ids(second), [241, 245, 246]);
+    assert.deepEqual(ids(first), ids(second));
+  }
 });
 
 test("the layer leaves other streets alone and preserves the Hampshire signal path", () => {

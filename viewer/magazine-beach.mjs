@@ -4,6 +4,7 @@
 // memorial-park.mjs, the bank by memorial-waterfront.mjs. Photographs, sources
 // and estimates are listed in walk/magazine-beach.md.
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import beach from "../walk/magazine-beach.json" with { type: "json" };
 
 const water = 0xbcdde8,
@@ -728,6 +729,16 @@ function landmarkSign() {
   return m;
 }
 
-export function addBeach(scene) {
-  scene.add(pool(), tables(), ...deck(), footbridge(), pickets(), outdoorGym(), ...playing(), terrace(), landmarkSign());
+export function addBeach(...args) {
+  return finishNow(addBeachSteps(...args));
+}
+
+export function* addBeachSteps(scene) {
+  scene.add(pool(), tables(), ...deck());
+  yield;
+  scene.add(footbridge(), pickets());
+  yield;
+  scene.add(outdoorGym(), ...playing());
+  yield;
+  scene.add(terrace(), landmarkSign());
 }

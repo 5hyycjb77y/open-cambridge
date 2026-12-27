@@ -1,6 +1,7 @@
 // Render-only parkway layer. Feet in Three space, east / up / south.
 // See walk/memorial-park.md for the inventory, estimated gaps and sizes.
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { greenery } from "./green.js";
 import inventory from "../walk/memorial-park.json" with { type: "json" };
@@ -513,7 +514,11 @@ function barkFinish(shader) {
   );
 }
 
-export function addPark(scene, route) {
+export function addPark(...args) {
+  return finishNow(addParkSteps(...args));
+}
+
+export function* addParkSteps(scene, route) {
   if (!route?.length) return;
   const [bark, boughs] = swatch();
   const wood = new T.MeshLambertMaterial({ map: bark, vertexColors: true });
@@ -573,16 +578,16 @@ export function addPark(scene, route) {
       `,
       );
   };
+  yield;
   const painted = new T.MeshLambertMaterial({ vertexColors: true });
   const farForms = new Map();
-  const forms = [0, 1].map((variant) =>
-    [0, 1, 2].map((kind) => {
-      const near = tree(kind, false, variant),
-        far = tree(kind, true, variant);
-      near.forEach((part, j) => farForms.set(part, far[j]));
-      return near;
-    }),
-  );
+  const forms = [[], []];
+  for (const variant of [0, 1]) for (const kind of [0, 1, 2]) {
+    const near = tree(kind, false, variant), far = tree(kind, true, variant);
+    near.forEach((part, j) => farForms.set(part, far[j]));
+    forms[variant].push(near);
+    yield;
+  }
   const shadow = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
   const contact = rootShadow();
   const lamp = pendant(),
@@ -640,6 +645,7 @@ export function addPark(scene, route) {
   // Near and distant versions share the silhouette and instance transforms.
   // In the distance skip fine branch tips, subdivision and ground contact.
   for (const [key, bucket] of bins) {
+    yield;
     const [cx, cz] = key.split("/").map((n) => (Number(n) + 0.5) * 540);
     const lod = new T.LOD(),
       close = new T.Group(),

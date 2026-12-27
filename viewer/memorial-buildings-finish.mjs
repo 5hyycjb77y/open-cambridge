@@ -50,10 +50,9 @@ export const layers = Object.fromEntries(names.map((key, i) => [key, i]));
 
 function patternedWall(kind, surface, mask, random) {
   const [width, height, fw, fh, frame, cols, rows] = profiles[kind];
-  const ctx = surface.getContext("2d", { willReadFrequently: true });
-  const glass = mask.getContext("2d", { willReadFrequently: true });
-  const size = surface.width,
-    tile = size / 3;
+  const ctx = surface?.getContext("2d", { willReadFrequently: true });
+  const glass = mask?.getContext("2d", { willReadFrequently: true });
+  const tile = size / 3;
   function paint(x, y, w, h, color, reflective = false) {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
@@ -67,7 +66,8 @@ function patternedWall(kind, surface, mask, random) {
     return fill;
   }
   const pick = (list) => list[Math.floor(random() * list.length)];
-  if (paintTerrace(kind, ctx, glass, size)) return;
+  if (!ctx && Object.hasOwn(terraceProfiles, kind)) return;
+  if (ctx && paintTerrace(kind, ctx, glass, size)) return;
   const arched = ["millTop", "arch", "arcade"].includes(kind);
   const screened = kind === "clapboard" || kind === "shutters";
   const wood = kind === "boards" || kind === "clapboard",
@@ -106,7 +106,7 @@ function patternedWall(kind, surface, mask, random) {
         : modern
           ? "#656975"
           : "#b9b1a1";
-  paint(0, 0, size, size, kind === "paint" ? "#ffffff" : mortar);
+  if (ctx) paint(0, 0, size, size, kind === "paint" ? "#ffffff" : mortar);
   if (kind === "paint") return;
   const localTone = {
     first: [209, 191, 159],
@@ -152,7 +152,9 @@ function patternedWall(kind, surface, mask, random) {
   const nx = wood ? 1 : Math.round((width * 3) / (masonry ? 0.74 : slate ? 1.18 : 5.9));
   const sx = size / nx,
     sy = size / ny;
-  for (let i = 0; i < ny; i++) {
+  // An omitted layer advances the same palette without rasterizing it.
+  if (!ctx) for (let n = nx * ny; n > 0; n--) random();
+  else for (let i = 0; i < ny; i++) {
     for (let j = 0; j < nx; j++) {
       const x = (j + ((masonry || slate) && i % 2 ? 0.5 : 0)) * sx,
         y = i * sy;
@@ -176,6 +178,13 @@ function patternedWall(kind, surface, mask, random) {
         h = fh * tile,
         x = (j + 0.5) * tile - w * 0.5,
         y = (i + 0.49) * tile - h * 0.5;
+      const shade = pick(["#2c3238", "#37373d", "#212b33", "#404245", "#222931", "#42444b"]);
+      const down = random() < 0.72 && !["oneMain", "frame", "cage", "library", "arch"].includes(kind);
+      const dh = down ? h * (random() ** 2 * 0.59 + 0.08) : 0;
+      const blind = down && pick(["#8f8b77", "#686761", "#ae9e7f", "#706b66"]);
+      const cw = random() > 0.47 && !modern && !arched && !["cage", "green", "fins"].includes(kind)
+        ? w * (random() * 0.2 + 0.1) : 0;
+      if (!ctx) continue;
       const left = j * tile,
         top = i * tile;
       if (kind === "green" || kind === "fins") {
@@ -237,16 +246,13 @@ function patternedWall(kind, surface, mask, random) {
       }
       paint(x - trim - 1, y - trim - 1, w + trim * 2 + 2, h + trim * 2 + 2, "#2c292a");
       paint(x - trim, y - trim, w + trim * 2, h + trim * 2, frame);
-      const shade = pick(["#2c3238", "#37373d", "#212b33", "#404245", "#222931", "#42444b"]);
       paint(x, y, w, h, fade(y, h, modern ? "#2a4657" : "#394149", shade), true);
       if (kind === "cage") paint(x, y, w, h, "#8c8a7e", true);
-      if (random() < 0.72 && !["oneMain", "frame", "cage", "library", "arch"].includes(kind)) {
-        const dh = h * (random() ** 2 * 0.59 + 0.08);
-        paint(x, y, w, dh, fade(y, dh, "#534c44", pick(["#8f8b77", "#686761", "#ae9e7f", "#706b66"])), true);
+      if (blind) {
+        paint(x, y, w, dh, fade(y, dh, "#534c44", blind), true);
         paint(x, y + dh, w, 1.9, "#363835", true);
       }
-      if (random() > 0.47 && !modern && !arched && !["cage", "green", "fins"].includes(kind)) {
-        const cw = w * (random() * 0.2 + 0.1);
+      if (cw) {
         paint(x, y, cw, h, "#cbbfac48", true);
         paint(x + w - cw * 0.85, y, cw * 0.85, h, "#e2cdab51", true);
       }
@@ -274,7 +280,8 @@ function patternedWall(kind, surface, mask, random) {
 }
 
 const size = 512;
-export const atlasBytes = size * size * 4 * names.length;
+export const layerBytes = size * size * 4;
+export const atlasBytes = layerBytes * names.length;
 
 function canvas(side) {
   // Use the same rasterizer for a direct visit and a streamed block.
@@ -288,12 +295,28 @@ function canvas(side) {
   return c;
 }
 
-export function paintAtlas(create = canvas) {
+// Preserve the continuous original random sequence even when drawing
+// only part of the atlas. Square the affine update 18 times to advance
+// one 512 x 512 layer of grain in one step, modulo 2^32.
+const mul = 1664525, add = 1013904223;
+let grainMul = mul, grainAdd = add;
+for (let n = 1; n < size * size; n *= 2) {
+  grainAdd = Math.imul(grainAdd, grainMul + 1);
+  grainMul = Math.imul(grainMul, grainMul);
+}
+
+export function paintAtlas(create = canvas, ids = names.map((_, i) => i)) {
   const surface = create(size), mask = create(size);
   let seed = 991739;
-  const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const data = new Uint8Array(atlasBytes);
+  const random = () => (seed = (Math.imul(seed, mul) + add) >>> 0) / 4294967296;
+  const slots = new Map(ids.map((id, i) => [id, i]));
+  const data = new Uint8Array(layerBytes * ids.length);
   for (const [id, kind] of names.entries()) {
+    if (!slots.has(id)) {
+      patternedWall(kind, null, null, random);
+      seed = Math.imul(seed, grainMul) + grainAdd;
+      continue;
+    }
     patternedWall(kind, surface, mask, random);
     const color = surface.getContext("2d").getImageData(0, 0, size, size).data;
     const glass = mask.getContext("2d").getImageData(0, 0, size, size).data;
@@ -302,12 +325,12 @@ export function paintAtlas(create = canvas) {
       for (let k = 0; k < 3; k++) color[j + k] += grain;
       color[j + 3] = glass[j];
     }
-    data.set(color, id * size * size * 4);
+    data.set(color, slots.get(id) * layerBytes);
   }
   return data;
 }
 
-function makeAtlas(data) {
+export function facadeAtlas(data = paintAtlas()) {
   const atlas = new T.DataArrayTexture(data, size, size, names.length);
   atlas.wrapS = atlas.wrapT = T.RepeatWrapping;
   atlas.magFilter = T.LinearFilter;
@@ -321,9 +344,7 @@ function makeAtlas(data) {
 
 // Keep Lambert lighting, shadow maps, fog and color management intact. The
 // small view-dependent glint is an illustrated horizon, not a captured scene.
-export function buildingFinish(renderer, pixels) {
-  const atlas = makeAtlas(pixels ?? paintAtlas());
-  renderer?.initTexture(atlas);
+export function buildingFinish(atlas = facadeAtlas()) {
   const mat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.facadeAtlas = { value: atlas };

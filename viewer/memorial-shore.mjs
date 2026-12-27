@@ -6,7 +6,7 @@ import * as T from "three";
 import riding from "../walk/memorial-paths.json" with { type: "json" };
 
 let atlas;
-function plants() {
+function* plants() {
   if (typeof document === "undefined") return null;
   if (atlas) return atlas;
   const canvas = document.createElement("canvas");
@@ -44,6 +44,7 @@ function plants() {
       // Splayed stems and clusters of opposed leaflets. Draw the
       // light-catching edges on the upper tips of the widest sprays.
       for (let k = 0; k < 78; k++) {
+        if (!(k % 16)) yield;
         const x = 160 + (rand() - 0.5) * 135,
           y = 326;
         const s = rand() - 0.5,
@@ -235,9 +236,9 @@ export function verge(spray, data, rand) {
 
 // A cell shares one atlas and one draw call, including seedheads and
 // twigs. Normals point up and away from each root, even at the back.
-export function plantings(scene) {
+export function* plantingSteps(scene) {
   const material = new T.MeshLambertMaterial({
-    map: plants(),
+    map: yield* plants(),
     vertexColors: true,
     side: T.DoubleSide,
     alphaTest: 0.31,

@@ -181,7 +181,7 @@ const campusGrove = [
   [5016, -7067, 18],
 ];
 
-export function campusCanopy(flora, x, y, compact) {
+export function campusCanopy(flora, x, y, compact, overlap = 0) {
   for (const [east, north, scale] of campusGrove)
-    if (Math.hypot(east - x, north - y) < (compact ? 456 : 705)) flora.tree(east, -north, scale, true);
+    if (Math.hypot(east - x, north - y) < (compact ? 456 : 705) + overlap) flora.tree(east, -north, scale, true);
 }

@@ -1,0 +1,99 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import * as T from "three";
+import { dispose } from "./dispose.js";
+import { generateTrees, treeTransfers } from "./green.js";
+import { finishNow } from "./slices.mjs";
+import { canopySizes, canopyWindow, streetCanopy } from "./walk-canopy.mjs";
+
+const describe = ([x, y, dbh], level) => [x / 10, -y / 10, dbh, level === 2, "rounded", dbh, null, level];
+const flat = { enabled: false };
+
+test("overlap includes every crown in the next step, across negative grid lines and dense rows", () => {
+  const ranges = [[32, 58], [113, 165], [555, 730]];
+  const points = [];
+  for (let x = -800; x <= 800; x += 16)
+    for (let y = -256; y <= 256; y += 32) points.push([x * 10, y * 10, 8]);
+  let live;
+  for (let x = -130; x <= 130; x += 21) {
+    live = canopyWindow(points, x, -3.2, ranges, live);
+    for (const [level, [, end]] of ranges.entries()) {
+      const visible = [...live.values()].filter(p => p.level === level).flatMap(p => p.rows);
+      const set = new Set(visible);
+      assert.equal(set.size, visible.length);
+      for (const p of points) {
+        const d = Math.hypot(p[0] / 10 - x, p[1] / 10 + 3.2);
+        if (d <= end + 33) assert.ok(set.has(p), "missing tree in overlap");
+        if (d > end + 36 + Math.SQRT2 * canopySizes[level]) assert.ok(!set.has(p));
+      }
+    }
+  }
+});
+
+test("the worker transfers whole-tree heights and root positions on both wood and leaves", () => {
+  const points = [[-11223.9, 17.3, 8, false, "rounded", 0, null, 1, 39.25],
+    [6245.3, -8931.5, 11, true, "cone", 189, null, 2, -4]];
+  const ground = generateTrees(T, points, 0, true);
+  const patch = generateTrees(T, points, 0, true, true);
+  const moved = structuredClone(patch, { transfer: treeTransfers(patch) });
+  for (const part of ["wood", "leaves"]) {
+    const a = ground[part], b = moved[part];
+    assert.equal(patch[part].root.byteLength, 0);
+    assert.deepEqual(a.ix, b.ix);
+    assert.deepEqual(a.ranges, b.ranges);
+    assert.equal(b.root.length, (b.pos.length / 3) * 2);
+    assert.ok(b.col.byteLength <= a.col.byteLength);
+    for (let r = 0; r < points.length; r++) {
+      const [x, z, , , , record, , , base] = points[r];
+      const [start, end, id] = b.ranges.slice(3 * r, 3 * r + 3);
+      assert.equal(id, record);
+      assert.ok(end > start);
+      for (const i of b.ix.subarray(start * 3, end * 3)) {
+        assert.equal(b.root[i * 2], Math.round(x));
+        assert.equal(b.root[i * 2 + 1], Math.round(z));
+        assert.equal(b.pos[i * 3], a.pos[i * 3]);
+        assert.equal(b.pos[i * 3 + 1], Math.fround(a.pos[i * 3 + 1] + base));
+        assert.equal(b.pos[i * 3 + 2], a.pos[i * 3 + 2]);
+      }
+    }
+  }
+});
+
+test("cancelling a refill keeps old GPU buffers usable until their replacements are ready", async t => {
+  const noop = () => {};
+  const ctx = {
+    createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
+    putImageData: noop, save: noop, translate: noop, scale: noop, restore: noop,
+    beginPath: noop, moveTo: noop, quadraticCurveTo: noop, lineTo: noop, fill: noop, stroke: noop,
+  };
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  t.after(() => { delete globalThis.document; });
+  const old = new T.Group(), current = new T.Group();
+  const canopy = streetCanopy([[10, 10, 8], [1100, 20, 9], [20000, 20, 10]], describe, true);
+  finishNow(canopy.initial(old, 0, 0, flat, null));
+  const initial = old.children.slice(), retired = [];
+  for (const mesh of initial) mesh.geometry.addEventListener("dispose", () => retired.push(mesh));
+  assert.ok(initial.length >= 6);
+  assert.equal(new Set(initial.map(m => m.material)).size, 6);
+  assert.equal(initial.filter(m => m.castShadow).length, 4, "two trees cast shadows from a single level");
+  canopy.attach(current);
+  dispose(old);
+  assert.deepEqual(retired, []);
+  const publish = () => current;
+  assert.equal(canopy.move(10, 0, flat, null, () => true, publish), undefined);
+  await canopy.move(31, 0, flat, null, () => false, () => assert.fail("superseded"));
+  assert.deepEqual(current.children, initial);
+  await canopy.move(31, 0, flat, null, () => true, publish);
+  assert.ok(current.children.length > initial.length);
+  assert.ok(initial.every(m => current.children.includes(m)));
+  assert.equal(canopy.jumping, false);
+  const jump = canopy.move(2000, 0, flat, null, () => true, publish);
+  assert.equal(canopy.jumping, true);
+  assert.deepEqual(retired, []);
+  await jump;
+  canopy.move(2000, 0, flat, null, () => true, publish);
+  assert.equal(canopy.jumping, false);
+  assert.equal(retired.length, initial.length);
+  assert.ok(current.children.every(m => m.userData.treeRanges[2] === 10));
+  dispose(current);
+});

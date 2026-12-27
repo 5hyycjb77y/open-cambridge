@@ -99,11 +99,13 @@ function rack(parts, id, fine, side) {
 
 // Sample at both axles and pitch the whole bicycle to that line. Avoid
 // draping each vertex, which would warp the frame on a sloped sidewalk.
-export function cycleParking(sites, x, y, mobile, terrain) {
+export function cycleParking(sites, x, y, mobile, terrain, overlap = 0) {
   const pieces = [];
   for (const [row, id, east, north, axis, side] of placements) {
     if (!sites.has(row)) continue;
-    const d = Math.hypot(x - east, y - north);
+    // A curbside bike can be directly beside the walker even at the
+    // far edge of the old block. Use the nearest eye in that block.
+    const d = Math.max(0, Math.hypot(x - east, y - north) - overlap);
     if (d > (mobile ? 146 : 224)) continue;
     const angle = (axis * Math.PI) / 180;
     const u = Math.sin(angle),

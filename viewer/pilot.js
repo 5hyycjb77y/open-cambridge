@@ -89,9 +89,10 @@ export function addPilot(scene,x,y,radius=450,finishGlass,omit){
 
 // Keep the complete site inventory on the main thread. Only matching records
 // cross into the geometry worker, in their original drawing order.
-export function selectPilot(x,y,radius=450,omit){
+export function selectPilot(x,y,radius=450,omit,retain){
  return sites.filter(b=>{
    if(omit?.has(b.id))return false;
+   if(retain?.has(b.id))return true;
    const [l,f,r,d]=b.limit;
    const extent=Math.hypot(Math.max(Math.abs(l),Math.abs(r)),Math.max(Math.abs(f),Math.abs(d)));
    return Math.hypot(x-b.at[0],y+b.at[1])<=radius+extent;

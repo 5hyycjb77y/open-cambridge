@@ -1,4 +1,5 @@
 import * as T from "three";
+import { trimCells } from "./trim-cells.mjs";
 
 // The City's linework locates each run. Heights, materials and detailing are illustrative.
 const wallColors = [0x9e9182, 0x988a7d, 0x90877e, 0xa59885, 0x948779];
@@ -6,8 +7,7 @@ const brickColors = [0x99654d, 0x965845, 0x88533d, 0x93604c];
 const leaves = [0x5c783f, 0x526e39, 0x647f42, 0x526538, 0x586c3d, 0x607949];
 const woodColors = [0xddd6c1, 0xc6b493, 0xa58764, 0xe3dfd4];
 const metalColors = [0x363c37, 0x434940, 0x2f3e38, 0x313638];
-const up = new T.Vector3(0, 1, 0),
-  tau = Math.PI * 2;
+const tau = Math.PI * 2;
 const cache = new WeakMap();
 function boundsFor(data) {
   if (cache.has(data)) return cache.get(data);
@@ -42,20 +42,17 @@ function* visibleRuns(data, x, y, radius, omitRun, splitRun) {
   }
 }
 
-export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun) {
+export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun, overlap = 0) {
   if (!ancillaries?.walls || !ancillaries?.fences) return;
   const boxes = [],
     foliage = [];
-  const radius = 355;
+  // Keep the silhouette of the next block. Only the innermost runs
+  // need individual pickets and courses of brick.
+  const radius = 355 + overlap;
+  const trim = overlap / 3;
   const material = mats.solid.mat;
   function emit(batch, px, py, h, w, height, depth, angle, c) {
-    const rotation = new T.Quaternion().setFromAxisAngle(up, angle);
-    const matrix = new T.Matrix4().compose(
-      new T.Vector3(px, h, -py),
-      rotation,
-      new T.Vector3(w, height, depth),
-    );
-    batch.push([matrix, c]);
+    batch.push([px, py, h, w, height, depth, angle, c]);
   }
   for (const [, , , , id, kind, width, path] of visibleRuns(ancillaries, x, y, radius, omitRun, splitRun)) {
     const timber = id % 7 < 2;
@@ -98,7 +95,7 @@ export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun
         function upright(t) {
           const topY = guard ? 2.69 : H + 0.36;
           box(t, topY / 2, w, topY, w, guard ? 0x868683 : tint);
-          if (!guard && d < 165) box(t, topY + 0.025, w + 0.1, 0.09, w + 0.1, tint);
+          if (!guard && d < 165 + trim) box(t, topY + 0.025, w + 0.1, 0.09, w + 0.1, tint);
         }
         intervals(guard ? 6.3 : 7.3, (t, step) => upright(t - step / 2));
         if (k === path.length - 2 && end === len) upright(len);
@@ -108,7 +105,7 @@ export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun
         } else {
           rail(0.96, 0.12, 0.14, tint);
           rail(H - 0.16, 0.14, 0.14, tint);
-          if (d < 250) {
+          if (d < 250 + trim) {
             intervals(timber ? 0.68 : 0.66, (t, step) => {
               if (step < 0.24) return;
               const z = timber ? 0.092 : 0;
@@ -135,7 +132,7 @@ export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun
             angle,
             leaves[n % leaves.length],
           );
-          if (d < 190)
+          if (d < 190 + trim)
             for (const side of [-1, 1]) {
               const z = side * depth * 0.34;
               emit(
@@ -159,7 +156,7 @@ export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun
         const palette = brick ? brickColors : wallColors;
         rail(h / 2, h, depth, retaining ? 0x908e87 : palette[id % palette.length]);
         rail(h + 0.1, 0.21, depth + 0.14, retaining ? 0xa7a69e : 0xb9ae9e);
-        if (d < 190) {
+        if (d < 190 + trim) {
           const levels = retaining ? 2 : 3;
           for (let j = 0; j < levels; j++) {
             const dh = (h - 0.31) / levels;
@@ -180,7 +177,11 @@ export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun
     }
   }
   function finish(rows, geometry, name) {
-    if (!rows.length) return;
+    const cells = trimCells(overlap && rows.length > 1600 ? 270 : 0);
+    for (const row of rows) cells.at(row[0], row[1]).push(row);
+    for (const items of cells.lists()) mount(items, geometry(), name);
+  }
+  function mount(rows, geometry, name) {
     if (material.vertexColors)
       geometry.setAttribute(
         "color",
@@ -190,12 +191,15 @@ export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun
     mesh.name = name;
     geometry.addEventListener("dispose", () => mesh.dispose());
     mesh.castShadow = mesh.receiveShadow = true;
-    rows.forEach(([matrix, color], i) => {
+    const matrix = new T.Matrix4(), tint = new T.Color();
+    rows.forEach(([px, py, h, w, height, depth, a, c], i) => {
+      const u = Math.cos(a), v = Math.sin(a);
+      matrix.set(u*w, 0, v*depth, px, 0, height, 0, h, -v*w, 0, u*depth, -py, 0, 0, 0, 1);
       mesh.setMatrixAt(i, matrix);
-      mesh.setColorAt(i, new T.Color(color));
+      mesh.setColorAt(i, tint.setHex(c));
     });
     group.add(mesh);
   }
-  finish(boxes, new T.BoxGeometry(), "Mapped fences, hedges and walls");
-  finish(foliage, new T.IcosahedronGeometry(0.5, 0), "Hedge foliage");
+  finish(boxes, () => new T.BoxGeometry(), "Mapped fences, hedges and walls");
+  finish(foliage, () => new T.IcosahedronGeometry(0.5, 0), "Hedge foliage");
 }

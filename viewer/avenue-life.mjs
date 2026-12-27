@@ -11,13 +11,13 @@ import { finishNow } from "./slices.mjs";
 import { station } from "./avenue-subway.mjs";
 
 const actors = new Map();
-function portrait(kind, id, detail) {
+function portrait(kind, id, detail, distant) {
   // Keep only a small set of CPU templates. Release the original actor and
   // material normally, and give the merged mesh to the block's disposer.
   const variant = id % (kind === "car" ? 11 : 41);
-  const key = kind + variant + detail;
+  const key = kind + variant + detail + distant;
   if (kind === "ped" && !actors.has(key)) {
-    const { geometry, scale } = streetFigure("stand", variant, detail);
+    const { geometry, scale } = streetFigure("stand", variant, detail, distant);
     actors.set(key, geometry.scale(scale, scale, scale));
   }
   if (!actors.has(key)) {
@@ -32,21 +32,26 @@ function portrait(kind, id, detail) {
 }
 
 export function selectFigures(x, y, mobile = false) {
-  const near = (points, maxDistance, count) =>
+  const near = (points, maxDistance) =>
     points
       .map(([a, b, bearing, key], i) => ({
-        a,
-        b,
-        bearing,
-        id: key ?? i,
-        range: Math.hypot(x - a, y - b),
+        a, b, bearing, id: key ?? i, range: Math.hypot(x - a, y - b),
       }))
       .filter((p) => p.range < maxDistance)
-      .sort((a, b) => a.range - b.range)
-      .slice(0, count);
+      .sort((a, b) => a.range - b.range);
+  // The current block can start 155 ft behind the camera. Selecting
+  // only the nearest 18 people can leave a gap beside the walker. Keep
+  // simpler figures throughout the rest of the visible street instead.
+  const people = [], distant = [];
+  for (const point of near(avenue.people, mobile ? 260 : 385)) {
+    if (point.range < (mobile ? 64 : 155)) people.push(point);
+    else distant.push({ ...point, distant: true });
+  }
   return {
-    people: near(avenue.people, mobile ? 260 : 385, mobile ? 18 : 44),
-    cars: near(avenue.cars.filter((car) => !traffic.omit.includes(car[3])), mobile ? 345 : 455, mobile ? 5 : 10),
+    people, distant,
+    // Parked cars are also obstacles in Drive. Selecting just the closest
+    // few could materialize one in the lane next to the camera on a reload.
+    cars: near(avenue.cars.filter((car) => !traffic.omit.includes(car[3])), mobile ? 345 : 455),
   };
 }
 
@@ -55,18 +60,18 @@ function* snapshot(group, figures, mobile) {
     contacts = [];
   const up = new T.Vector3(0, 1, 0);
   for (const [kind, items] of [
-    ["ped", figures.people],
+    ["ped", figures.people.concat(figures.distant)],
     ["car", figures.cars],
   ]) {
     const walker = kind === "ped";
-    for (const { a, b, bearing, id, range = 0, step = 0.39 } of items) {
+    for (const { a, b, bearing, id, range = 0, step = 0.39, distant = false } of items) {
       // The paired sidewalk samples describe companions. Let them look
       // toward one another, while solo figures watch the street or wait.
       const friend = walker && items.find((p) => p.id !== id && (p.a - a) ** 2 + (p.b - b) ** 2 < 4.1 ** 2);
       const angle = friend ? Math.atan2(friend.b - b, friend.a - a) + 0.17 : bearing;
       const heading = angle - Math.PI / 2;
       if (bodies.length && bodies.length % 4 === 0) yield;
-      const body = portrait(kind, id, walker && range < (mobile ? 50 : 87)).clone();
+      const body = portrait(kind, id, walker && range < (mobile ? 50 : 87), distant).clone();
       body.rotateY(heading);
       body.translate(a, walker ? step : 0, -b);
       bodies.push(body);
@@ -178,7 +183,8 @@ export function* avenueLifeSteps(group, streets, x, y, mats, mobile = false, squ
   // points. Skip allocations when looking at a different part of Cambridge.
   const nearby = avenue.fixtures.filter(([kind, a, b]) => {
     const d2 = (a / 10 - x) ** 2 + (b / 10 - y) ** 2;
-    const limit = kind === "signal" ? (mobile ? 390 : 610) : mobile ? 260 : 420;
+    // Keep the silhouette of an approaching intersection between blocks.
+    const limit = kind === "signal" ? 610 : mobile ? 310 : 420;
     return d2 < limit * limit;
   });
   group.userData.avenueFixtures = nearby;

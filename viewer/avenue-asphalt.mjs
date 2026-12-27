@@ -137,13 +137,14 @@ export function asphalt(shader, mobile, paths, alignment, values) {
   };
   shader.uniforms.pvBed = { value: pavingGrain() };
   const slot = "#include <roughnessmap_fragment>";
+  const weight = shader.uniforms.streetMix ? "streetMix" : "1.";
   shader.fragmentShader =
     roadGLSL(n) +
     shader.fragmentShader.replace(
       slot,
       slot +
         `
-  {
+  if (${weight} > 0.) {
     vec3 groundPoint = cameraPosition - vViewPosition * mat3(viewMatrix);
     float distanceFt = length(vViewPosition);
     float road = 1.-smoothstep(.08,.26,groundPoint.y);
@@ -155,8 +156,8 @@ export function asphalt(shader, mobile, paths, alignment, values) {
     float sheen;
     vec3 stone = apRoad(groundPoint.xz,distanceFt,road,gutter,
         1.-abs(dot(normalize(vViewPosition),normalize(vNormal))),sheen);
-    diffuseColor.rgb = mix(diffuseColor.rgb,stone,(1.-smoothstep(255.,550.,distanceFt))*.97);
-    roughnessFactor *= 1.-sheen;
+    diffuseColor.rgb = mix(diffuseColor.rgb,stone,(1.-smoothstep(255.,550.,distanceFt))*.97*${weight});
+    roughnessFactor *= 1.-sheen*${weight};
   }`,
     );
 }

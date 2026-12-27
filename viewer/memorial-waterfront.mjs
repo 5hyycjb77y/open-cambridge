@@ -1,9 +1,10 @@
 import { waterHorizon } from "./memorial-water.mjs";
 import { pavingGrain, pavingGLSL } from "./paving-grain.mjs";
 import { stoneGLSL } from "./paving-stone.mjs";
-import { plantings, verge, slopeFinish } from "./memorial-shore.mjs";
+import { plantingSteps, verge, slopeFinish } from "./memorial-shore.mjs";
 import ground from "../walk/memorial-ground.json" with { type: "json" };
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import shores from "../walk/memorial-waterfront.json" with { type: "json" };
 import beach from "../walk/magazine-beach.json" with { type: "json" };
 
@@ -462,7 +463,7 @@ function rng(seed) {
 
 // A small procedurally painted atlas for the distant bank. A separate
 // seed keeps canopy spacing independent of context/device availability.
-function foliage() {
+function* foliage() {
   if (typeof document === "undefined") return null;
   const rand = rng(86787),
     canvas = document.createElement("canvas");
@@ -497,7 +498,8 @@ function foliage() {
     // Overlap little sprays of broken leaf masses. Leave the outline
     // perforated so the far crown catches a thread of sky between tips.
     tips.sort((a, b) => b[1] - a[1]);
-    for (const [u, v, light] of tips)
+    for (const [u, v, light] of tips) {
+      yield;
       for (let k = 0; k < 7; k++) {
         const a = rand() * Math.PI * 2;
         const x = u + Math.sin(a) * rand() * 25;
@@ -518,6 +520,7 @@ function foliage() {
           );
         }
       }
+    }
     ctx.restore();
   }
   const map = new T.CanvasTexture(canvas);
@@ -621,16 +624,17 @@ function distantHaze(material, deck = false) {
   };
 }
 
-function distantShore(scene) {
+function* distantShore(scene) {
   const bank = [...shores.east.slice(0, -1), ...shores.bank];
   const rand = rng(28454),
-    map = foliage();
+    map = yield* foliage();
   const { face, finish } = builder(scene, "Riverbend bank");
   const points = [],
     uv = [],
     colors = [],
     ix = [];
   for (let i = 1; i < bank.length; i++) {
+    if (!(i % 32)) yield;
     const [x, y] = bank[i - 1],
       [a, b] = bank[i],
       l = Math.hypot(a - x, b - y),
@@ -817,33 +821,39 @@ function harvardSpan(scene) {
   finish();
 }
 
-export function addWaterfront(scene, route, { flat = false } = {}) {
+export function addWaterfront(...args) {
+  return finishNow(addWaterfrontSteps(...args));
+}
+
+export function* addWaterfrontSteps(scene, route, { flat = false } = {}) {
   if (!flat) harvardSpan(scene);
   if (!flat) eliotClock(scene);
   if (!flat) for (const crossing of crossings) bridge(scene, crossing);
   waterHorizon(scene);
-  distantShore(scene);
-  nearShore(scene);
+  yield;
+  yield* distantShore(scene);
+  yield* nearShore(scene);
+  yield;
   launches(scene, true);
   launches(scene, false);
 }
 
 // Low, patchy growth along the Cambridge edge. Keep a clear apron at
 // each abutment and boat launch. Bank runs with land to the left.
-function nearShore(scene) {
+function* nearShore(scene) {
   const rand = rng(28451),
     fern = rng(97021);
   // Continue at the existing edge through Cambridgeport. Land remains
   // on the left. Do not turn onto the opposite shore or the MIT seawall.
   const line = [...shores.near],
-    cover = plantings(scene);
+    cover = yield* plantingSteps(scene);
   const bank = ground.bank[0];
   for (let i = 0; i < bank.length; i += 2)
     if (bank[i + 1] < -38300) line.push([bank[i] / 10, bank[i + 1] / 10]);
-  planted(line, rand, fern);
+  yield* planted(line, rand, fern);
   // Magazine Beach has its own seeds, so the reaches upstream stay as they were.
-  planted(beach.shore, rng(60211), rng(18457), true);
-  function planted(line, rand, fern, downstream = false) {
+  yield* planted(beach.shore, rng(60211), rng(18457), true);
+  function* planted(line, rand, fern, downstream = false) {
     let group, sector;
     const sphere = new T.IcosahedronGeometry(1, 0).attributes.position;
     for (let i = 1; i < line.length; i++) {
@@ -855,6 +865,7 @@ function nearShore(scene) {
       const key = Math.floor(i / 40);
       if (key !== sector) {
         group?.finish();
+        yield;
         sector = key;
         group = builder(scene, "Cambridge riparian edge");
       }
@@ -991,7 +1002,9 @@ function nearShore(scene) {
       }
     }
   }
+  yield;
   verge(cover.spray, ground, rng(13668));
+  yield;
   cover.finish();
 }
 
