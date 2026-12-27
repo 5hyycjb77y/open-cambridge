@@ -346,6 +346,45 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("625 Mt Auburn separates the elevated bridge and the open parking entrance", () => {
+  const { frames, base, ordinary, s } = cases.get(8198);
+  assert.equal(s.address, "625 Mt Auburn St");
+  assert.equal(base, 16.938);
+  assert.ok(ordinary.base - base > 5.62 && ordinary.base - base < 5.64);
+  assert.equal(survey[8198][2].length, 3);
+  for (const mode of [close, { fine: false, mobile: true, dist: 357 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const front = walls.find((q) => Math.abs(q.drawn.w - 12.51) < 0.03 && !q.drawn.base);
+    const rear = walls.find((q) => Math.abs(q.drawn.w - 14.2) < 0.03);
+    const end = walls.find((q) => Math.abs(q.drawn.w - 8.25) < 0.03 && q.drawn.h < 13);
+    assert.deepEqual(walls.filter((q) => q.drawn.recess).length, 3);
+    for (const entry of [front, rear]) {
+      assert.equal(entry.panes.length, 2);
+      assert.ok(entry.panes.every((q) => q[5] === 3));
+    }
+    assert.ok(front.panes.every(([, y, z]) => y > 13.4 && y < 13.6 && z < -1.4));
+    assert.ok(rear.panes.every(([, y, z, , , , , turn]) => y > 2 && y < 3 && z > 5.9 && turn > 2.96));
+    // The footprint test reverses the short face at the lower door.
+    // No sliver of either end may remain between the door and apron.
+    for (const { drawn: f } of [rear, end]) {
+      const at = (x, y) => [f.X + x * f.u, f.Y + x * f.v, y];
+      const tri = (y) => [[at(0, y), at(f.w, y), at(0, y + 1)], [], { nx: f.v, ny: -f.u }];
+      assert.deepEqual(f.recess(tri(8)), []);
+      assert.equal(f.recess(tri(11)).length, 1);
+    }
+    const bridge = walls[0].forms.filter((q) => q[2] === 0xc3bbae).flatMap((q) => q[0]);
+    assert.ok(bridge.some(([, y, d]) => d < -36 && Math.abs(y - 12.855) < 0.001));
+    const toe = bridge.filter(([, , d]) => d > 18);
+    assert.equal(toe.length, 2);
+    for (const [x, y, d] of toe) assert.ok(Math.abs(y - frames[0].rise(x, d) - 0.39) < 0.001);
+    const slots = (w) => walls.find((q) => Math.abs(q.drawn.w - w) < 0.05).panes;
+    assert.equal(slots(49.92).length, 14);
+    assert.equal(slots(86.71).length, 24);
+    assert.equal(slots(92.59).filter((q) => q[1] === 14.07).length, 6);
+    assert.ok(walls[0].panes.every((q) => q[1] > 8.9));
+  }
+});
+
 test("the old school keeps both sill courses, the lower wing windows and the covered approach", () => {
   const { frames, base, ordinary, s } = cases.get(10157);
   assert.equal(base, 53.591);
@@ -1243,7 +1282,8 @@ test("the selected wall receives its own storefront and panes stay on the origin
           let support = f.rise(x, z);
           const stairDoor = row === 12690 && (f.front ? x > 97 : Math.abs(f.w - 52.7) < 0.12);
           const lobby = f.front && ((row === 12316 && z < -4) || [12471, 12231, 12612].includes(row));
-          if (lobby || row === 12807 || stairDoor) {
+          const auburnLanding = row === 8198 && (f.front || f.h > 44 || (f.h > 24 && f.h < 25));
+          if (lobby || row === 12807 || stairDoor || auburnLanding) {
             // The lobbies, raised workshops and steel flights have
             // separate landing heights above their local sidewalks.
             // Both jambs and the first two feet outside must have a floor.

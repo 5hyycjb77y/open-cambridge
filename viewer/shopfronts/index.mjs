@@ -42,6 +42,7 @@ import { smithLobby } from "./smith-lobby.mjs";
 import { smithWarehouse } from "./smith-warehouse.mjs";
 import { dental } from "./concord-dental.mjs";
 import { oldSchool } from "./concord-school.mjs";
+import { auburnOffice } from "./auburn-office.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -88,4 +89,5 @@ export const studies = studiesFor(
   smithWarehouse,
   dental,
   oldSchool,
+  auburnOffice,
 );
