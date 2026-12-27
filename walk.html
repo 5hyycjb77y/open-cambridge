@@ -6,7 +6,9 @@
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
     <script defer src="audio/music.js"></script>
-    <script defer src="walk/app.js?v=42ffdcfe42" fetchpriority="high"></script>
+    <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
+    <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
+    <script defer src="walk/app.js?v=33371d2a07" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -1224,6 +1226,11 @@
       #detail .storeLinks a{padding:0;font-size:13px;font-weight:600;color:#176e7b;text-decoration:underline;text-underline-offset:3px}
       #detail .storeMore small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#526763}
 </style>
+      <style>
+      body.embed #searchbox, body.embed #views, body.embed #level, body.embed #toolbar, body.embed #map,
+      body.embed #nav, body.embed #junction, body.embed #detail, body.embed #notice, body.embed #crosshair,
+      body.embed #bikeRig { display: none !important; }
+    </style>
     <style>
       #underStreet {background:var(--pine);color:white}
       #underStreet[aria-pressed=true] {background:var(--ink)}
@@ -1451,6 +1458,7 @@
               </div>
               <label title="Live bike and dock counts, updated every minute."><input id="bikes" type="checkbox"> Bike share stations</label>
               <label title="Put every building with a 3D model from its permit plans on its lot."><input id="construction" type="checkbox"> New construction</label>
+              <label title="What could be: two-track passenger rail every 15 minutes, from the 2024 Grand Junction Transit Study. Not planned or funded."><input id="gj" type="checkbox"> Proposed Grand Junction rail</label>
               <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
               <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>
