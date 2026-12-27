@@ -26,12 +26,19 @@ The [house selection rules](../homes/select.mjs) exclude protected sites,
 including saved models, permits, district illustrations and
 registered roof work. We also set aside lots with a business, an
 individually illustrated house or an ambiguous outbuilding link.
+At 37 Huron Ave the later front porch study on 11226 leaves the
+existing hip roof on 2282 in place. This pair shares lot 206-82.
+The house also overlaps lot 206-83 by 0.0105%, where 2288 has
+another measured hip. The gaps from the house exceed 3.5 and
+24.2 ft respectively. The test checks vertices because the
+axis-aligned boxes on 206-82 overlap.
+
 `select.mjs` requires one residential lot, at least 94% overlap, one
 exterior ring and a separate eligible main house. Reconcile new claims
 against [the work notes](https://github.com/burhanazeem/open-cambridge/issues/173)
 and [building ledger](../../docs/audit/landmarks.csv) before extending this set.
 
-Of 1,212 candidates, 147 retained drawings use City meshes and 51 keep a
+Of the original 1,212 candidates, 147 retained drawings use City meshes and 51 keep a
 flat extrusion. On 132 more, the 2021 laser data supports a change in
 pitch. These include 92 gables, 21 hips and 19 single slopes. The
 footprint and peak remain fixed. The fitter checks ground returns and

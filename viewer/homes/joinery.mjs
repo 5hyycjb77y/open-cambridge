@@ -17,6 +17,9 @@ export function windowGroup(p, x, floor, w, count, {
   if (!fits(inner, count, 1.18, gap) || h < 1.6) return false;
   const y = floor + sill, pitch = (inner + gap)/count;
   const parlor = pattern==="parlor" && count===3 && w>=7.4;
+  // Three double-hung sash share one casing at 37 Huron. The wider
+  // middle sash has three upper lights and each flanking one has two.
+  const triplet = pattern==="triplet" && count===3 && w>=7.4;
   const room = [w + 3, Math.max(8.5, sill + h + .7), (p.row % 997) * 3.7 + x + floor*2.4, HOME];
   if (pattern==="roundHead") {
     if (count!==1 || h-w*.5<2.6) return false;
@@ -45,7 +48,8 @@ export function windowGroup(p, x, floor, w, count, {
   }
   let at=-inner*.5;
   for (let i = 0; i < count; i++) {
-    const pane=parlor ? (inner-2*gap)*(i===1 ? .58 : .21) : pitch-gap;
+    const pane=parlor ? (inner-2*gap)*(i===1 ? .58 : .21) :
+      triplet ? (inner-2*gap)*(i===1 ? .48 : .26) : pitch-gap;
     const dx=at+pane*.5, a=x+dx;
     if (i) box(x+at-gap*.5, y+.05, z+.176, gap-.045, h-.125, .21, trim);
     at+=pane+gap;
@@ -56,7 +60,9 @@ export function windowGroup(p, x, floor, w, count, {
     for (let j = 0; j < (slider ? 1 : 2); j++) {
       const base = .28 + (half+.12)*j;
       p.glass(a, y+base, z+.222+.012*j, light, half, glass, room, [dx, sill+base+half/2, light, half]);
-      if (fine && (pattern === "six" || pattern==="hopper" || (j && pattern === "three"))) {
+      if (fine && (pattern==="two" || (j && triplet && i!==1)))
+        box(a,y+base,z+.259,.05,half,.052,sash);
+      if (fine && (pattern === "six" || pattern==="hopper" || (j && (pattern === "three" || triplet && i===1)))) {
         for (const k of [-1,1]) box(a+k*light/6, y+base, z+.259, .05, half, .052, sash);
         if (pattern === "six") box(a, y+base+half/2-.025, z+.261, light, .05, .054, sash);
       }

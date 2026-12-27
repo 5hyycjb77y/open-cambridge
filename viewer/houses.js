@@ -286,7 +286,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       heightAdjustments.set(row, estimate && customHeight == null
         ? { drop, peak:h, ...(project ? {commercial:true} : {housing:true}) } : { drop, peak:h });
     if (!official && !ready) raiseLink(shape, design);
-    const home = housing && !own && !work && (official || ready) && homes?.match(b,!!upperRoof);
+    const home = housing && !own && !work && (official || ready) && homes?.match(b,!!upperRoof,official);
     view.homeWing = !!home?.wing;
     const rec = b[7],
       type = look?.kind || rec?.[0] || (project ? "glass" : undefined),
@@ -510,7 +510,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       // Preserve one shingle size across a polygonal bay's narrow faces.
       const tiled = portrait && home.spec.scallop ?
         tri.map(([x,y,z])=>[(x*reg.ny-y*reg.nx)/8,z/8]) : uv;
-      const finish = art?.profile
+      // White boards on a dormer or a porch need their own material.
+      // A tint alone would leave the brick courses showing through.
+      const finish = panel?.[2]==="boards" ? mats.boards.mat : art?.profile
         ? (noWindows ? paintedWall() : distantWindows(paintedWall(), false, art.profile))
         : art?.material;
       const projected = detail.windowBlend && view.detailed && !noWindows && !finish && !upper &&

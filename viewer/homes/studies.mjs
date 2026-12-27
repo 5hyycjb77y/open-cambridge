@@ -11,6 +11,30 @@ function aberdeen(id, main, width, face, bearing, paint, floors, opt) {
 }
 
 export const studies = {
+  // 29 Reservoir. Read the present stepped porch and the two stair
+  // openings in 196796. The earlier survey predates the extended mansard.
+  9427:{
+    id:"234-36",main:48,bearing:83,paint:"a2a4d1 f7f4ed 212a44 282b34",
+    mesh:4157985530,
+    chimneys:[[24.46,-19.32,5.28,2.82,38.2,47.96,"pots"],[2.56,-38.39,3.09,3.23,37.2,47.39]],
+    floors:[3.74,14.98,26.35],pattern:"plain",windows:[],
+    porch:{reservoir:true,face:43,tread:0x394054,riser:0x262e42,
+      steps:[8.09,9.77,5.03],left:[2.94,5.34,3.58],
+      walk:{width:6.6,verge:1.04,concrete:true,garden:{edge:[-65761,5090,-65642,5791]}}},
+    colors:[[[18,19,20,21,22,23,35,36,37,0,1,2,3,26,27],"#f3efe9"]],
+  },
+  // 37 Huron. The porch roof has three walls down to the ground
+  // in the tile. The door in CHC 181248 faces the mapped front stair.
+  11226:{
+    id:"141-41",main:11,bearing:151,paint:"833f35 f6f2eb 593028 faf8ee",masonry:"#bd988c",
+    mesh:3247065812,chimneys:[[-13.27,-9.04,2.35,3.06,21,28.62,"hood"]],
+    floors:[4.12,13.56],pattern:"three",windows:[],
+    colors:[[[17,2,3,18,19,20],"#f2efe8",null,"boards"]],
+    porch:{face:18,width:8.54,returns:[20,19],open:1,cap:14.49,doors:[2.98],
+      steps:[4.85,4.84,5.42],post:.64,posts:[.53,8.01],turned:true,
+      stairColor:0x393a39,iron:true,apron:0x885547,
+      walk:{x:5.25,width:4.5,verge:.55,concrete:true}},
+  },
   // Paired March 2019 staff views in CHC 10334. The older white
   // house in 10345 is a different building. Keep the private entrances
   // behind the fences unmarked.
