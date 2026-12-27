@@ -1,0 +1,447 @@
+{
+ "address": "202 River St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4521,
+ "lot": "125-114",
+ "building_id": "654-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761402.2264499874,
+   2957585.0180319403
+  ],
+  "x_axis_deg": -48.2287038994524,
+  "z0_navd88_ft": 16.535399999999882
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0148/IMG_1483_148480.JPG",
+    "taken": "2023-07-23",
+    "server_date": null,
+    "sha256": "a7b18aa104316a384eaf52c0d738f1722aef3abacd3159cfc52f8518f1f832bd"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_9768_13910.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9768",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,260"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      630.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      40.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      630.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      58.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      630.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3f69266f13d6bfd96006a37df6072a4507aa05ec",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 638,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.0,
+   "within_1ft": 0.997,
+   "over_3ft": 0.003
+  },
+  "walk_today": {
+   "returns": 638,
+   "covered": 0.992,
+   "median_ft": 1.6,
+   "bias_ft": -1.6,
+   "within_1ft": 0.439,
+   "over_3ft": 0.036
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 595,
+   "assessor_sqft": 630,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 48
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "202 River St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.6,
+    9.4,
+    25.6
+   ],
+   "A.fr": [
+    -17.6,
+    -9.6,
+    25.5
+   ],
+   "A.bl": [
+    17.4,
+    9.4,
+    25.6
+   ],
+   "A.br": [
+    17.4,
+    -9.6,
+    25.5
+   ],
+   "A.r0": [
+    -17.6,
+    -0.1,
+    33.2
+   ],
+   "A.r1": [
+    17.4,
+    -0.1,
+    33.2
+   ],
+   "c1.fl": [
+    7.6,
+    8.8,
+    32.1
+   ],
+   "c1.fr": [
+    7.6,
+    6.6,
+    32.1
+   ],
+   "c1.bl": [
+    10.8,
+    8.8,
+    32.1
+   ],
+   "c1.br": [
+    10.8,
+    6.6,
+    32.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -16.84,
+      -8.84
+     ],
+     [
+      -16.84,
+      8.84
+     ],
+     [
+      16.84,
+      8.84
+     ],
+     [
+      16.84,
+      -8.84
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0066,
+       0.7911,
+       33.1744
+      ],
+      [
+       -0.0022,
+       -0.8525,
+       33.4015
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     7.6,
+     10.8,
+     6.6,
+     9.4
+    ],
+    "z": [
+     24.1,
+     32.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.23,
+     0.0,
+     11.23
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -8.84,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.23,
+     0.0,
+     11.23
+    ],
+    "width": 2.9,
+    "z": [
+     16.53,
+     21.73
+    ],
+    "turn": [
+     0.0,
+     -8.84,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.84,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.41,
+     21.61
+    ],
+    "turn": [
+     16.84,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.23,
+     0.0,
+     11.23
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     8.84,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.23,
+     0.0,
+     11.23
+    ],
+    "width": 2.9,
+    "z": [
+     16.41,
+     21.61
+    ],
+    "turn": [
+     0.0,
+     8.84,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.84,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.45,
+     21.65
+    ],
+    "turn": [
+     -16.84,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#4c5054",
+   "trim": "#dcdce0",
+   "roof": "#5a5a5c"
+  },
+  "fill": false
+ }
+}
