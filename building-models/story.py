@@ -201,7 +201,7 @@ def main(d):
         ),
         (
             pic(old + [p for p in P if p[1] == "ground"]),
-            "Before: Walk's Geometry view",
+            "Before: the City's shape",
             f"Typical roof error {k['median_ft']:.2f} ft against the laser.",
         )
         if old

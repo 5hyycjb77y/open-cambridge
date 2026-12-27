@@ -1,6 +1,6 @@
 # Building models
 
-Turn one Cambridge building into a GLB model and a small JSON file with the measurements and source links needed to rebuild it. The model illustrates public records. It leaves the map, Walk and verified building data unchanged. "Before" pictures show Walk's Geometry view, not its Illustrated view.
+Turn one Cambridge building into a GLB model and a small JSON file with the measurements and source links needed to rebuild it. The model illustrates public records. It leaves the map, the City's files and verified building data unchanged. Walk draws the shape once it is packed, as described under [Show the models in Walk](#show-the-models-in-walk). "Before" pictures show the City's shape from `walk/tiles`, without paint.
 
 ## Ask for a building
 
@@ -95,3 +95,20 @@ Photos, laser points and built models stay in `work/`, which Git ignores. The as
 - Every part of a model says where it came from: `laser`, `photo`, `record`, `reported` or `guess`. Walls nobody has seen are guesses, and the viewer's **Show sources** button colors them.
 
 The project check runs `python3 building-models/test_records.py` without additional packages. Run the modeling tests separately with `.venv/bin/python building-models/test_kit.py`.
+
+## Show the models in Walk
+
+`python building-models/walk.py` packs the walls, roofs, bays, dormers and chimneys of every saved building into `walk/house-models/`, with the wall kind and the wall, roof, trim and brick colors. It reads only `specs/` and `walk-parts.json`, so it needs no photo. Then rebuild the pages that draw them:
+
+```sh
+python building-models/walk.py
+python street_build.py
+(cd viewer && node circuit-build.mjs)
+```
+
+- Illustrated Street, Rooftops, the street scenes and the race add finishes like those on neighboring buildings. The [postcards](../postcards/index.html) use the shapes with their own palette. **Geometry** keeps the City mesh or the original footprint fallback, including when switching back from Illustrated.
+- The City's shapes stay in `walk/tiles`. The heights and dates in Walk's building panel are still the City's, and the panel says when the shape is a model.
+- Walk adds its own windows, doors and front steps. The model's own openings and porches are left out, and each building has one wall finish, so a dormer takes the finish of the walls.
+- A building with its own drawing in Walk is never replaced. `viewer/custom-rows.mjs` lists those and says why.
+- A model is used only while its building ID still matches the row.
+- Some specs place bays or dormers by photo pixels. After saving one, run `walk.py --read` while its work folder is there. It stops if a folder is missing.
