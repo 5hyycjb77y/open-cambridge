@@ -93,7 +93,24 @@ test("street contacts respect the active render target, quality cap, stencil and
       first.addEventListener("dispose", () => released++);
     }
   };
+  const group = new T.Group(), pending = Promise.resolve(group);
+  function checkTarget(expected) {
+    renderer.compileAsync = (block, camera, city) => {
+      assert.equal(active, expected);
+      assert.equal(block, group);
+      assert.equal(camera, cam);
+      assert.equal(city, scene);
+      return pending;
+    };
+    assert.equal(pass.compileAsync(group, cam, scene), pending);
+    assert.equal(active, original);
+  }
+  checkTarget(original);
   pass.draw(scene, cam);
+  checkTarget(first);
+  renderer.compileAsync = () => { throw Error("compile interrupted"); };
+  assert.throws(() => pass.compileAsync(group, cam, scene), /compile interrupted/);
+  assert.equal(active, original);
   pass.draw(scene, cam);
   assert.equal(released, 0);
   w += 100;
@@ -103,6 +120,7 @@ test("street contacts respect the active render target, quality cap, stencil and
     frames++;
   };
   pass.draw(scene, cam, false);
+  checkTarget(original);
   assert.equal(released, 2);
   assert.equal(frames, 7);
   renderer.render = () => {

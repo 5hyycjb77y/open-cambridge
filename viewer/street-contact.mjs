@@ -141,8 +141,22 @@ export function streetContact(renderer, { stencil = false, film = false, highDen
     }
     renderer.render(quad, view);
   }
+  // The screen and the contact pass use different output programs. Link
+  // against the current destination, restoring it before the async wait
+  // so an incoming block cannot change where the next frame is drawn.
+  function compileAsync(group, camera, scene) {
+    if (!target) return renderer.compileAsync(group, camera, scene);
+    const previous = renderer.getRenderTarget();
+    renderer.setRenderTarget(target);
+    try {
+      return renderer.compileAsync(group, camera, scene);
+    } finally {
+      renderer.setRenderTarget(previous);
+    }
+  }
   return {
     draw,
+    compileAsync,
     dispose() {
       release();
       quad?.geometry.dispose();

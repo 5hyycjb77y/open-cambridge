@@ -3,28 +3,38 @@
 import * as T from "three";
 import route from "../walk/memorial-route.json" with { type: "json" };
 import inventory from "../walk/memorial-park.json" with { type: "json" };
-import { addPark } from "./memorial-park.mjs";
+import { addParkSteps } from "./memorial-park.mjs";
 import { addRiver } from "./memorial-river.mjs";
 import { riverWater, isCharles } from "./memorial-water.mjs";
 import { addLandmarks } from "./memorial-landmarks.mjs";
 import { finishNow } from "./slices.mjs";
 import { oneShotWorker } from "./one-shot-worker.mjs";
-import { atlasBytes, buildingFinish } from "./memorial-buildings-finish.mjs";
+import { atlasBytes, layerBytes, paintAtlas, facadeAtlas, buildingFinish } from "./memorial-buildings-finish.mjs";
 import { buildingSectors } from "./memorial-buildings.mjs";
-import { addPaths, walkExclusions } from "./memorial-paths.mjs";
-import { addWaterfront } from "./memorial-waterfront.mjs";
-import { addBeach } from "./magazine-beach.mjs";
+import { addPathsSteps, walkExclusions } from "./memorial-paths.mjs";
+import { addWaterfrontSteps } from "./memorial-waterfront.mjs";
+import { addBeachSteps } from "./magazine-beach.mjs";
 
 export function riverPark(scene, flat = false) {
   const bank = new T.Group();
-  bank.name = "Cambridge waterfront";
-  bank.userData.autumn = addPark(bank, route).userData.autumn;
-  addPaths(bank, route, undefined, flat);
-  addRiver(bank, route);
-  addWaterfront(bank, route, { flat });
-  addBeach(bank);
+  finishNow(riverParkSteps(bank, flat));
   scene.add(bank);
   return bank;
+}
+
+// Walk builds a private bank over several frames. The time trial and
+// circuit still use the same geometry in the synchronous entry point.
+export function* riverParkSteps(bank, flat) {
+  bank.name = "Cambridge waterfront";
+  bank.userData.autumn = (yield* addParkSteps(bank, route)).userData.autumn;
+  yield;
+  yield* addPathsSteps(bank, route, undefined, flat);
+  yield;
+  addRiver(bank, route);
+  yield;
+  yield* addWaterfrontSteps(bank, route, { flat });
+  yield;
+  yield* addBeachSteps(bank);
 }
 const contains = (table) => {
   const set = new Set(table.map(([x, y]) => x + "/" + y));
@@ -97,11 +107,50 @@ export function memorialRecords() {
 }
 // The full circuit can prepare this shared texture while the clock is stopped.
 // Walk continues to allocate it only after a successful waterfront lookup.
-export function bankFinish(renderer, pixels) {
+let atlas, paintJob;
+const uploaded = new Set();
+export function bankFinish(renderer) {
   if (!finish) {
-    finish = buildingFinish(renderer, pixels);
+    atlas = facadeAtlas();
+    finish = buildingFinish(atlas);
+    finish.userData.shared = true;
+    renderer?.initTexture(atlas);
+  }
+  return finish;
+}
+
+// A first glimpse of the river can use just a few of the 42 one-megabyte
+// finishes. Paint and upload only the new layers. Keep their original
+// indices so the old and the incoming block can share one texture.
+function* streetFinish(sectors, renderer, launch) {
+  const missing = new Set();
+  for (const sector of sectors.values())
+    for (const id of sector.layer) if (!uploaded.has(id)) missing.add(id);
+  if (!missing.size) return finish;
+  const ids = [...missing].sort((a, b) => a - b);
+  let pixels;
+  if (launch && typeof OffscreenCanvas !== "undefined") {
+    const key = ids.join(",");
+    if (key !== paintJob?.key) paintJob = {
+      key, run: oneShotWorker(data => data instanceof Uint8Array && data.byteLength === ids.length * layerBytes),
+    };
+    const pending = paintJob.run(() => launch(ids));
+    if (pending) pixels = yield pending;
+  }
+  pixels ??= paintAtlas(undefined, ids);
+  if (!finish) {
+    atlas = facadeAtlas(new Uint8Array(atlasBytes));
+    finish = buildingFinish(atlas);
     finish.userData.shared = true;
   }
+  ids.forEach((id, i) => {
+    atlas.image.data.set(pixels.subarray(i * layerBytes, (i + 1) * layerBytes), id * layerBytes);
+    atlas.addLayerUpdate(id);
+  });
+  atlas.needsUpdate = true;
+  renderer.initTexture(atlas);
+  for (const id of ids) uploaded.add(id);
+  yield;
   return finish;
 }
 
@@ -112,7 +161,7 @@ const mit = new Map([
   [17172, "668-4"],
   [17173, "668-10"],
 ]);
-const requestPaint = oneShotWorker(data => data instanceof Uint8Array && data.byteLength === atlasBytes);
+
 
 export function illustrateBank(group, nearby, byRow, records, skip, reserved) {
   return finishNow(illustrateBankSteps(group, nearby, byRow, records, skip, reserved));
@@ -129,18 +178,9 @@ export function* illustrateBankSteps(group, nearby, byRow, records, skip, reserv
     selection.push(data);
   }
   if (selection.length) {
-    // Only allocate after a real match. Approaching Carleton can bring in
-    // just two buildings but they use the entire waterfront texture array.
-    if (!finish && launch && typeof OffscreenCanvas !== "undefined") {
-      const pending = requestPaint(launch);
-      if (pending) {
-        const pixels = yield pending;
-        bankFinish(renderer, pixels);
-        yield;
-      }
-    }
-    const material = bankFinish();
-    for (const sector of buildingSectors(route, selection).values()) {
+    const sectors = buildingSectors(route, selection);
+    const material = renderer ? yield* streetFinish(sectors, renderer, launch) : bankFinish();
+    for (const sector of sectors.values()) {
       const mesh = sector.finish(material);
       const ids = (mesh.userData.rows = new Uint32Array(mesh.geometry.index.count / 3));
       sector.rows.forEach(([start, id], i) => ids.fill(id, start, sector.rows[i + 1]?.[0] ?? ids.length));

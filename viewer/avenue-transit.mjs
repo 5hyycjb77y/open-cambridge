@@ -306,7 +306,7 @@ export function avenueTransit(life, streets, x, y, mats, mobile = false) {
   const solid = [],
     screens = [],
     faces = [];
-  const nearby = ([, a, b]) => Math.hypot(a - x, b - y) < (mobile ? 350 : 470);
+  const nearby = ([, a, b]) => Math.hypot(a - x, b - y) < (mobile ? 510 : 625);
   life.userData.avenueRoofs = transit.roofs.filter(nearby);
   for (const row of life.userData.avenueRoofs)
     shelter(frame(row[1], row[2], row[3], solid, screens, faces), row, mobile);

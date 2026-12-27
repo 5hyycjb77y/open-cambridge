@@ -144,9 +144,15 @@ function visibleLeaf(hit) {
 }
 export function treeHit(ray, group, limit = Infinity) {
   if (!group?.visible) return;
-  const meshes = group.children.filter((m) => m.userData.treeRanges);
+  const meshes = group.children.filter((m) => m.visible && m.userData.treeRanges);
   for (const hit of ray.intersectObjects(meshes, false)) {
     if (hit.distance >= limit) break;
+    const band = hit.object.userData.canopy;
+    if (band) {
+      const roots = hit.object.geometry.attributes.treeRoot;
+      const d = Math.hypot(roots.getX(hit.face.a) - band.eye.x, roots.getY(hit.face.a) - band.eye.y);
+      if (d <= band.from[0] || d >= band.to[1]) continue;
+    }
     const ranges = hit.object.userData.treeRanges;
     for (let k = 0; k < ranges.length; k += 3) {
       if (hit.faceIndex < ranges[k]) break;

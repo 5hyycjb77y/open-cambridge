@@ -49,8 +49,8 @@ export function hampshirePaint() {
   return paint;
 }
 
-export function streetscape(group, streets, x, y, mats, omitRun, splitRun) {
-  drawPerimeters(group, streets.perimeters, x, y, mats, omitRun, splitRun);
+export function streetscape(group, streets, x, y, mats, omitRun, splitRun, overlap = 0) {
+  drawPerimeters(group, streets.perimeters, x, y, mats, omitRun, splitRun, overlap);
   const control = drawFurniture(group, objects, x, y, mats);
   if (Math.hypot(x - 3531.8, y + 2085.4) > 680) return control;
   const post = [];

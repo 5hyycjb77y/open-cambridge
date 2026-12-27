@@ -30,7 +30,7 @@ export function sequence(seed) {
   };
 }
 
-function tailor(racing) {
+function tailor(racing, distant = false) {
   const p = [],
     colors = [],
     idx = [],
@@ -65,6 +65,17 @@ function tailor(racing) {
   }
   // Cross sections can change depth, center and shading along the seam.
   function form(col, rows, n = 7, x = 0) {
+    // For distant standing figures, keep the endpoints of each limb and
+    // the width of the central section, with four faces around the axis.
+    // Their colors, poses and scale still come from the same seed.
+    if (distant) {
+      n = 4;
+      if (rows.length > 2) {
+        const mid = rows[rows.length >> 1];
+        const edge = ([y, w, d, ...rest]) => [y, (w + mid[1]) / 2, (d + mid[2]) / 2, ...rest];
+        rows = [edge(rows[0]), edge(rows.at(-1))];
+      }
+    }
     const start = p.length / 3;
     for (const [y, w, d, z = 0, shade = 1, dx = 0, dye = col] of rows) {
       const k = p.length / 3;
@@ -91,6 +102,7 @@ function tailor(racing) {
   }
   // Round tube normal to any pair of vertices. Used also for garment seams.
   function stitch(col, a, b, r, n = 5, width = r) {
+    if (distant) n = 4;
     const dir = new T.Vector3(...b).sub(new T.Vector3(...a)).normalize();
     const u = (Math.abs(dir.x) > 0.9 ? new T.Vector3(0, 1, 0) : new T.Vector3(1, 0, 0))
       .cross(dir)
@@ -319,7 +331,7 @@ function bicycle(model, frame, detail, racing) {
   };
 }
 
-export function streetFigure(role, id, detail = true) {
+export function streetFigure(role, id, detail = true, distant = false) {
   const rng = sequence(id),
     pick = (a) => a[Math.floor(rng() * a.length)];
   const racing = role === "rider",
@@ -348,7 +360,7 @@ export function streetFigure(role, id, detail = true) {
     phone = gesture === 1,
     coffee = gesture === 3;
   const shoes = pick(sports),
-    model = tailor(racing),
+    model = tailor(racing, distant && role === "stand"),
     { form, bead, stitch, part } = model;
   const n = racing ? 22 : detail ? 10 : 6,
     m = racing ? 12 : detail ? 7 : 4;

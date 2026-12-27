@@ -8,11 +8,12 @@ import { neighborhoodPaint, pairedMarkings } from "./neighborhood-paint.mjs";
 // Keep aggregate, shallow cracks and curb dust in ground coordinates. The
 // street network doesn't tell us where the tires run on residential streets.
 function residentialRoad(shader) {
-  shader.uniforms.pvBed = { value: pavingGrain() };
-  shader.fragmentShader = pavingGLSL + shader.fragmentShader.replace(
+  const corridor = !!shader.uniforms.apSection;
+  shader.uniforms.pvBed ??= { value: pavingGrain() };
+  shader.fragmentShader = (corridor ? "" : pavingGLSL) + shader.fragmentShader.replace(
     "#include <color_fragment>", `
     #include <color_fragment>
-    {
+    ${corridor ? "if (streetMix < 1.)" : ""} {
       vec2 pointFt=(cameraPosition-vViewPosition*mat3(viewMatrix)).xz;
       vec4 grit=texture2D(pvBed,pointFt*.089);
       vec4 mottle=texture2D(pvBed,pointFt*.0157);
@@ -50,6 +51,31 @@ export function neighborhoodMaterials(mats) {
     walk: finish("walk", sidewalkStone), curb: finish("curb", streetStone),
     pave: finish("pave", residentialRoad),
   });
+}
+
+// Approach a corridor in camera space. The loading anchor can switch by
+// 155 ft in one frame, even though the asphalt underfoot hasn't moved.
+// Use the neighborhood light and aggregate until the corridor is in view.
+const blended = new WeakSet();
+export function blendPaving(active, mats, weight) {
+  for (const key of ["pave", "walk", "curb"]) {
+    const mat = (key === "curb" ? active.streetSolid ?? active.solid : active[key]).mat;
+    if (blended.has(mat)) continue;
+    blended.add(mat);
+    const corridor = mat.onBeforeCompile, normal = mats[key].mat.onBeforeCompile;
+    const id = mat.customProgramCacheKey();
+    mat.customProgramCacheKey = () => id + "-blend";
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.streetMix = weight;
+      corridor(shader);
+      if (key === "pave") residentialRoad(shader);
+      const output = "#include <opaque_fragment>";
+      shader.fragmentShader = shader.fragmentShader.replace(output, "vec3 corridorLight = outgoingLight;\n" + output);
+      normal(shader);
+      shader.fragmentShader = "uniform float streetMix;\n" + shader.fragmentShader.replace(output,
+        "outgoingLight = mix(outgoingLight, corridorLight, streetMix);\n" + output);
+    };
+  }
 }
 
 // Use the Hampshire study's exact plan rectangles. Tag them for the

@@ -8,6 +8,74 @@ import { detailBay, period } from "./details.js";
 const masks = new Map();
 const materials = new WeakMap();
 
+// Replace the window geometry with the existing flat painting over a
+// band measured from the camera. The two passes exchange coverage on
+// the same pixels. At the block edge only the paint is still visible.
+const street = { value: false };
+const patches = new WeakMap();
+export const flatWindowDistance = 270;
+const blend = `
+  uniform bool streetWindows;
+  bool usePainting() {
+    if (!streetWindows) return false;
+    float fade = smoothstep(190., ${flatWindowDistance}., length(vViewPosition));
+    float grain = fract(52.982 * fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715))));
+    return grain < fade;
+  }`;
+const projections = new WeakMap();
+
+// All meshes registered here belong to the incoming solids, in the same
+// coordinates as the camera. Rooftops and cutaways keep the original trim.
+export function visibleTrim(group, camera, active) {
+  street.value = active;
+  for (const mesh of patches.get(group) ?? []) {
+    const bound = mesh.boundingSphere;
+    mesh.visible = !active || !bound || bound.center.distanceToSquared(camera.position) <= (flatWindowDistance + 1 + bound.radius) ** 2;
+  }
+}
+
+export function projectedTrim(group, mesh, rows, projected) {
+  const original = mesh.material;
+  if (!(original.isMeshLambertMaterial || original.isMeshStandardMaterial || original.isMeshPhongMaterial)) return;
+  // Some cells also contain curtain walls that have no replacement.
+  // Keep those instances at full strength throughout.
+  const flags = new Uint8Array(rows.length);
+  let count = 0;
+  for (let start = 0, i = 1; i <= rows.length; i++) {
+    if (i < rows.length && rows[i] === rows[start]) continue;
+    if (projected.has(rows[start])) {
+      flags.fill(1, start, i);
+      count += i - start;
+    }
+    start = i;
+  }
+  if (!count) return;
+  mesh.geometry.setAttribute("projected", new T.InstancedBufferAttribute(flags, 1));
+  if (count === rows.length) {
+    if (!patches.has(group)) patches.set(group, []);
+    patches.get(group).push(mesh);
+  }
+  if (!projections.has(original)) {
+    const mat = original.clone();
+    mat.defaultAttributeValues = original.defaultAttributeValues;
+    const key = original.customProgramCacheKey();
+    mat.customProgramCacheKey = () => key + "-projection";
+    mat.onBeforeCompile = (shader, renderer) => {
+      original.onBeforeCompile.call(mat, shader, renderer);
+      shader.uniforms.streetWindows = street;
+      shader.vertexShader = "attribute float projected; varying float vProjected;\n" +
+        shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvProjected = projected;");
+      shader.fragmentShader = "varying float vProjected;\n" + shader.fragmentShader
+        .replace("void main() {", blend + "\nvoid main() {")
+        .replace("#include <clipping_planes_fragment>", `
+          #include <clipping_planes_fragment>
+          if (vProjected > .5 && usePainting()) discard;`);
+    };
+    projections.set(original, mat);
+  }
+  mesh.material = projections.get(original);
+}
+
 // District colors already include the wall finish. A white texel lets the
 // same window shader carry their full tint without a second coat of brick.
 let painted;
@@ -75,16 +143,20 @@ export function distantWindows(body, wood, shape) {
   const compile = mat.onBeforeCompile;
   mat.customProgramCacheKey = () => "oc-cladding-windows";
   // The short strips used on hills have no openings and no frame attribute.
+  // The missing fourth component defaults to 1 in WebGL. Only walls
+  // tagged with an explicit zero have a matching set of 3D windows.
   mat.defaultAttributeValues.framePaint = [1, 1, 1];
   mat.onBeforeCompile = (shader) => {
     compile(shader);
     shader.uniforms.ocWindowMask = { value: mask };
-    shader.vertexShader = "attribute vec3 framePaint;\nvarying vec3 vFramePaint;\n" +
-      shader.vertexShader.replace("#include <color_vertex>", "#include <color_vertex>\nvFramePaint = framePaint;");
-    shader.fragmentShader = "uniform sampler2D ocWindowMask;\nvarying vec3 vFramePaint;\n" +
-      shader.fragmentShader.replace("#include <color_fragment>", `
+    shader.uniforms.streetWindows = street;
+    shader.vertexShader = "attribute vec4 framePaint; varying float vProjected;\nvarying vec3 vFramePaint;\n" +
+      shader.vertexShader.replace("#include <color_vertex>", "#include <color_vertex>\nvFramePaint = framePaint.rgb; vProjected = 1. - framePaint.a;");
+    shader.fragmentShader = "uniform sampler2D ocWindowMask; varying float vProjected;\nvarying vec3 vFramePaint;\n" +
+      shader.fragmentShader.replace("void main() {", blend + "\nvoid main() {").replace("#include <color_fragment>", `
         #include <color_fragment>
         vec3 windowParts = texture2D(ocWindowMask, vMapUv).rgb;
+        if (vProjected > .5 && !usePainting()) windowParts = vec3(0.);
         diffuseColor.rgb = diffuseColor.rgb * max(0., 1.-dot(windowParts,vec3(1.)))
           + vFramePaint * (windowParts.r + windowParts.b*.65)
           + vec3(.055,.08,.105)*windowParts.g;

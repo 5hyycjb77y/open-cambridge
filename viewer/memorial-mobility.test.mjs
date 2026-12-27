@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { startRide, advance, travel, routePoint } from "./memorial-mobility.mjs";
 import { end, segments, sector } from "./memorial-course.mjs";
 import { nearMemorial, localStreets, illustrateBank, illustrateBankSteps } from "./memorial-layer.mjs";
-import { atlasBytes } from "./memorial-buildings-finish.mjs";
+import { atlasBytes, layerBytes } from "./memorial-buildings-finish.mjs";
 import { Box3, Group } from "three";
 import { studyFor } from "./avenue-catalog.mjs";
 import data from "../walk/memorial-buildings.json" with { type: "json" };
@@ -99,7 +99,7 @@ test("Mass Ave keeps its named studies and Building 1 while the rest of Killian 
   }
 });
 
-test("Walk uploads the waterfront wall array once, after a real match and before publishing", async t => {
+test("Walk uploads just the missing waterfront layers once, after a real match and before publishing", async t => {
   const prior = globalThis.OffscreenCanvas;
   globalThis.OffscreenCanvas = class {};
   t.after(() => {
@@ -110,16 +110,23 @@ test("Walk uploads the waterfront wall array once, after a real match and before
   const nearby = [...records.values()].map(d => [d[7], 0, "BLDG", [], d[0]]);
   const byRow = new Map(nearby.map(b => [b[4], b]));
   let worker, uploads = 0, launches = 0, terminated = 0;
-  const pixels = new Uint8Array(atlasBytes);
+  let pixels, requested, atlas;
   const renderer = {
     initTexture(map) {
-      assert.equal(map.image.data, pixels);
+      atlas = map;
+      assert.deepEqual([...map.layerUpdates], requested);
+      assert.ok(requested.length > 0 && pixels.length < atlasBytes);
+      for (const id of requested) assert.equal(map.image.data[id * layerBytes], id + 1);
+      map.clearLayerUpdates();
       assert.equal(map.image.depth * map.image.width * map.image.height * 4, atlasBytes);
       uploads++;
     },
   };
   function draw(group, rows = nearby) {
-    return illustrateBankSteps(group, rows, byRow, records, new Set(), new Set(), renderer, () => {
+    return illustrateBankSteps(group, rows, byRow, records, new Set(), new Set(), renderer, ids => {
+      requested = ids;
+      pixels = new Uint8Array(ids.length * layerBytes);
+      ids.forEach((id, i) => pixels.fill(id + 1, i * layerBytes, (i + 1) * layerBytes));
       launches++;
       worker = { terminate() { terminated++; } };
       return worker;
@@ -139,9 +146,26 @@ test("Walk uploads the waterfront wall array once, after a real match and before
   assert.equal(first.children.length + second.children.length, 0);
   assert.deepEqual(active.next().value, new Set([18211, 18213]));
   assert(second.children.length > 0);
+  const used = new Set(second.children.flatMap(o => [...o.geometry.getAttribute("surfaceIndex").array]));
+  assert.deepEqual(used, new Set(requested));
   const next = new Group();
   assert(draw(next).next().done);
   assert.equal(next.children[0].material, second.children[0].material);
   assert.equal(launches, 1);
   assert.equal(uploads, 1);
+
+  // A different group of buildings adds layers in place. Never rewrite
+  // the slots still being sampled by the previous block.
+  const bank = data.find(d => d[0] === 5036);
+  const west = [bank[7], 0, "BLDG", [], bank[0]];
+  records.set(bank[0], bank);
+  byRow.set(west[4], west);
+  const later = draw(new Group(), [...nearby, west]);
+  const fill = later.next().value;
+  assert.ok(requested.every(id => !used.has(id)));
+  worker.onmessage({ data: pixels });
+  later.next(await fill);
+  assert.equal(uploads, 2);
+  for (const id of used) assert.equal(atlas.image.data[id * layerBytes], id + 1);
+  assert(later.next().done);
 });

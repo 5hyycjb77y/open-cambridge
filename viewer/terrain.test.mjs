@@ -582,3 +582,28 @@ test("packed paving retains its linear colors across the terrain grid", () => {
     close(color.getZ(i),170/255,1e-6);
   }
 });
+
+test("split rails on either axis retain colors after a covered section is removed", () => {
+  const group = new T.Group();
+  const rail = new T.InstancedMesh(new T.BoxGeometry(), new T.MeshBasicMaterial(), 3);
+  rail.name = "Mapped fences, hedges and walls";
+  for (const [i, scale] of [[36,.1,.1],[.1,1,24],[1,1,1]].entries()) {
+    rail.setMatrixAt(i, new T.Matrix4().makeScale(...scale).setPosition(i * 36, 2, 0));
+    rail.setColorAt(i, new T.Color().setRGB(i === 0, i === 1, i === 2));
+  }
+  group.add(rail);
+  drapeProps(group, { enabled: false, raised: true, covers: (x,y) => x === 0 || (x === 36 && y > 0) });
+  assert.equal(rail.count, 4);
+  const m = new T.Matrix4(), out = [], c = new T.Color();
+  for (let i = 0; i < rail.count; i++) {
+    rail.getMatrixAt(i, m);
+    rail.getColorAt(i, c);
+    out.push([m.elements[12], m.elements[14], m.elements[0], m.elements[10], c.getHex()]);
+  }
+  const thin = Math.fround(.1);
+  assert.deepEqual(out, [[-12,0,12,thin,0xff0000], [12,0,12,thin,0xff0000],
+    [36,6,thin,12,0x00ff00], [72,0,1,1,0x0000ff]]);
+  rail.dispose();
+  rail.geometry.dispose();
+  rail.material.dispose();
+});

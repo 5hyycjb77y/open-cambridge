@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
-import { avenueBridge } from "./avenue-bridge.mjs";
+import { avenueBridge, bridgeBackdrop } from "./avenue-bridge.mjs";
 import { dispose } from "./dispose.js";
 import { footprint, layout, marks, smootStation, SMOOT } from "./smoots.mjs";
 
@@ -67,7 +67,8 @@ test("only local overlapping fence instances are replaced, leaving the municipal
   fences.name = "Mapped fences, hedges and walls";
   fences.setMatrixAt(0, new T.Matrix4().makeTranslation(5352, 1, 7654));
   fences.setMatrixAt(1, new T.Matrix4().makeTranslation(5021, 1, 7552));
-  ground.add(fences);
+  const second = fences.clone();
+  ground.add(fences, second);
   const g = new T.BufferGeometry();
   g.setAttribute(
     "position",
@@ -84,6 +85,8 @@ test("only local overlapping fence instances are replaced, leaving the municipal
   assert.equal(life.getObjectByName("Charles River").geometry.index.count, 3);
   assert.equal(g.index.count, 6);
   assert.equal(fences.count, 1);
+  assert.equal(second.count, 1);
+  assert.equal(second.instanceMatrix.array[12], 5021);
   assert.equal(fences.instanceMatrix.array[12], 5021);
   dispose(life);
   dispose(ground);
@@ -124,4 +127,25 @@ test("no two marks share a place in the paint sheet", () => {
     assert(gap > 1.6, `${marks[i].at}`);
   }
   for (const m of marks) assert(footprint(m).every((n) => n > 0));
+});
+
+test("the distant bank continues along Memorial Drive after the bridge furniture ends", () => {
+  const group = new T.Group(), outside = new T.Group();
+  const bridge = avenueBridge(group, streets, 4921.5, -7735.7, mats, true);
+  assert.ok(bridge);
+  bridgeBackdrop(outside, streets, 4785.2, -7811.5, true);
+  assert.equal(outside.children[0].children.length, 3);
+  for (const name of ["Back Bay backdrop", "Back Bay towers", "Esplanade canopy"]) {
+    const a = bridge.getObjectByName(name), b = outside.getObjectByName(name);
+    assert.deepEqual(b.instanceMatrix.array, a.instanceMatrix.array);
+    assert.deepEqual(b.instanceColor.array, a.instanceColor.array);
+    a.updateWorldMatrix(true, false);
+    b.updateWorldMatrix(true, false);
+    assert.deepEqual(a.matrixWorld.elements, b.matrixWorld.elements);
+  }
+  assert.equal(outside.getObjectByName("Bridge deck"), undefined);
+  bridgeBackdrop(outside, streets, 0, 0, true);
+  assert.equal(outside.children.length, 1);
+  dispose(group);
+  dispose(outside);
 });

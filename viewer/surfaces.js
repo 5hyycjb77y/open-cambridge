@@ -11,13 +11,16 @@ import { asphalt, driveSections } from "./avenue-asphalt.mjs";
 import { streetStone, sidewalkStone } from "./paving-stone.mjs";
 
 export function streetMaterials(source, pixels, anisotropy = 4) {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = pixels;
-  const field = new T.CanvasTexture(canvas);
-  field.channel = 1;
-  // Soft shade and fine grain gain nothing visible from long samples. Color takes them instead.
-  field.anisotropy = 2;
-  const ctx = canvas.getContext("2d");
+  function makeField() {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = pixels;
+    const map = new T.CanvasTexture(canvas);
+    map.channel = 1;
+    // Soft shade and fine grain gain nothing visible from long samples.
+    map.anisotropy = 2;
+    return map;
+  }
+  let field = makeField(), spare;
   const mats = { ...source };
   for (const key of ["pave", "walk", "grass"]) {
     const original = source[key];
@@ -71,13 +74,15 @@ export function streetMaterials(source, pixels, anisotropy = 4) {
   // can still be visible while a neighbouring one is being prepared.
   let turf;
   const size = 640, scale = pixels / size;
-  // Prepare only the incoming meshes. Painting the shared map must wait
-  // until the previous block can no longer be drawn.
-  function* prepare(group, buildings, x, y) {
+  // Walk can paint and upload into a spare canvas while the current block
+  // stays visible. A cancelled build leaves the spare for the next request.
+  // Materials are shared and may still point to either canvas after a swap.
+  function* prepare(group, buildings, x, y, renderer, ground = group) {
+    const shaded = mat => mat?.aoMap === field || (spare && mat?.aoMap === spare);
     const cx = Math.round(x * scale) / scale,
       cy = Math.round(y * scale) / scale;
     for (const mesh of group.children) {
-      if (mesh.material.aoMap !== field) continue;
+      if (!shaded(mesh.material)) continue;
       if (group.userData.paved && mesh.material === mats.grass.mat) {
         if (!turf) {
           turf = mats.grass.mat.clone();
@@ -94,7 +99,22 @@ export function streetMaterials(source, pixels, anisotropy = 4) {
       }
       mesh.geometry.setAttribute("uv1", uv);
     }
-    return () => paint(group, buildings, x, y, cx, cy);
+    if (renderer) {
+      spare ??= makeField();
+      paint(spare, group, buildings, cx, cy);
+      yield;
+      renderer.initTexture(spare);
+      yield;
+    }
+    return () => {
+      if (renderer) [field, spare] = [spare, field];
+      else paint(field, group, buildings, cx, cy);
+      if (sections) sections.update(x, -y);
+      // Entrance paving can join after the pavement snapshot. Retarget
+      // its material too, before the old canvas is reused for another block.
+      if (spare) for (const { material } of ground.children)
+        if (shaded(material)) material.aoMap = field;
+    };
   }
 
   function bake(...args) {
@@ -102,8 +122,8 @@ export function streetMaterials(source, pixels, anisotropy = 4) {
     publish();
   }
 
-  function paint(group, buildings, x, y, cx, cy) {
-    if (sections) sections.update(x, -y);
+  function paint(field, group, buildings, cx, cy) {
+    const ctx = field.image.getContext("2d");
     ctx.resetTransform();
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, pixels, pixels);

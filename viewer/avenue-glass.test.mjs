@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { avenueGlass, displaySeed } from "./avenue-glass.mjs";
+import { roofField } from "./avenue-light.mjs";
 import { dispose } from "./dispose.js";
 import { createLighting } from "./lighting.js";
 
@@ -12,6 +13,7 @@ function canvasMock(t) {
     const commands = [];
     const ctx = {};
     for (const key of [
+      "setTransform",
       "fillRect",
       "rect",
       "clip",
@@ -40,6 +42,28 @@ function canvasMock(t) {
   });
   return createElement;
 }
+
+test("a fixed shop window samples the same part of a roof texel across block changes", t => {
+  canvasMock(t);
+  for (const mobile of [true, false]) {
+    const sample = (x, y) => {
+      const field = roofField([], x, y, mobile, () => 0);
+      const { image } = field.texture;
+      const [, sx, , , sy, dx, dy] = image.commands[0];
+      assert.ok(Number.isInteger(dx) && Number.isInteger(dy));
+      assert.equal(dx, image.width / 2 - field.center.x * sx);
+      assert.equal(dy, image.height / 2 + field.center.y * sy);
+      // The reflected roof is in world coordinates, not block coordinates.
+      const u = (3009.57 - field.center.x) / field.span * image.width;
+      const v = (5033.98 - field.center.y) / field.span * image.height;
+      field.texture.dispose();
+      return [u, v];
+    };
+    const a = sample(3107.79, -4907.68), b = sample(3009.57, -5033.98);
+    for (let i = 0; i < 2; i++)
+      assert.ok(Math.abs(a[i] - b[i] - Math.round(a[i] - b[i])) < 1e-9);
+  }
+});
 
 function block() {
   const model = new T.Mesh();

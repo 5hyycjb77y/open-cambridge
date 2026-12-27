@@ -83,10 +83,11 @@ export const grove = [
   [-1000, -7150, 15, "airy"],
   [-985, -7128, 22, "spreading"],
 ];
-export function boathouseGrove(flora, x, y) {
+export function boathouseGrove(flora, x, y, overlap = 0) {
   for (const [east, north, size, habit] of grove) {
     const away = Math.hypot(east - x, north - y);
-    if (away < 520) flora.tree(east, -north, size, away > 330, habit);
+    // Changing a tree's branching pattern is visible across the water.
+    if (away < 520 + overlap) flora.tree(east, -north, size, !overlap && away > 330, habit);
   }
 }
 export const dock = { from: -32, to: 150, near: 20, far: 32 };

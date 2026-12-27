@@ -3,6 +3,7 @@ import { splitHarvard } from "./avenue-harvard.mjs";
 // Street-level details on real wall planes, with a hard boundary between
 // illustrations and City geometry. Nothing in this module edits a source row.
 import * as T from "three";
+import { dimensions } from "./building-geometry.mjs";
 import { wallSupports } from "./entry.js";
 import { wallDirection } from "./district-frames.mjs";
 import { closest, axisSegments, studyFor, illustrationHeight } from "./avenue-catalog.mjs";
@@ -150,23 +151,67 @@ export function isAvenueStudy(b) {
 // avoids a white hole at the end of the block without a second city mesh load.
 // On ordinary streets haze hides low walls first. Carry just the taller
 // silhouettes past the geometry tiles so they don't appear against the sky.
-export function* skylineSteps({ group, all, near, x, y, mobile, displayHeight = illustrationHeight }, corridor = false) {
+export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0, modelFor, displayHeight = illustrationHeight, displayColor }, corridor = false) {
   const radius = corridor ? (mobile ? 1320 : 1970) : (mobile ? 1150 : 1500);
+  // At the Avenue's lower haze density, distant towers still silhouette
+  // against the sky. Carry those simple walls to the camera's far plane.
+  const horizon = Math.max(radius, skylineRange);
   const loaded = new Set(near);
-  const points = [],
-    tints = [],
-    rows = [],
-    uv = [];
-  let count = 0;
+  // Count first. Growing several arrays of tens of thousands of doubles
+  // and converting them all at once used to stall dense block changes.
+  const plan = [];
+  let count = 0, capacity = 0;
   for (const b of all) {
     if (++count % 1024 === 0) yield;
     if (loaded.has(b) || b[2] !== "BLDG") continue;
     const [l, s, r, n] = b.box;
-    if (Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0)) > radius) continue;
+    const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
+    if (distance > horizon) continue;
     const h = displayHeight(b);
-    if (h < (corridor ? 12 : 48)) continue;
+    if (h < (corridor && distance <= radius ? 12 : 48)) continue;
+    // A stepped tower is recognizable well beyond the trim and glazing
+    // range. Use its actual survey silhouette whenever its tile is in
+    // memory. No extra tile requests, wall analysis or window geometry.
+    const model = h >= 55 && modelFor?.(b[4]);
+    plan.push({ b, h, model });
+    if (model) capacity += model.index.length;
+    else for (const [ring] of b[3]) capacity += 3 * ring.length;
+  }
+  if (!capacity) return;
+  const points = new Float32Array(3 * capacity), tints = new Float32Array(3 * capacity),
+    uv = new Float32Array(2 * capacity), rows = new Uint32Array(capacity / 3);
+  let vertex = 0, face = 0;
+  function add(x, y, z, col, light, u, v) {
+    const i = 3 * vertex, j = 2 * vertex++;
+    points[i] = x; points[i+1] = y; points[i+2] = z;
+    tints[i] = col.r * light; tints[i+1] = col.g * light; tints[i+2] = col.b * light;
+    uv[j] = u; uv[j+1] = v;
+  }
+  for (const { b, h, model } of plan) {
+    if (++count % 64 === 0) yield;
     const study = studyFor(b) || genericStudy(b);
-    const col = new T.Color(study?.[2] ?? [0x916557, 0xb7a995, 0x948882, 0x8f7167, 0x817a79][b[4] % 5]);
+    const col = new T.Color(study?.[2] ?? displayColor?.(b) ?? [0x916557, 0xb7a995, 0x948882, 0x8f7167, 0x817a79][b[4] % 5]);
+    if (model) {
+      const { base } = dimensions(model);
+      const { vertices: v, index } = model;
+      for (let j = 0; j < index.length; j += 3) {
+        if (j && !(j % 3072)) yield;
+        const a = 3 * index[j], c = 3 * index[j+1], d = 3 * index[j+2];
+        const dx = v[c]-v[a], dy = v[c+1]-v[a+1], dz = v[c+2]-v[a+2];
+        const ex = v[d]-v[a], ey = v[d+1]-v[a+1], ez = v[d+2]-v[a+2];
+        const nx = dy*ez - dz*ey, ny = dz*ex - dx*ez, nz = dx*ey - dy*ex;
+        const length = Math.hypot(nx, ny);
+        const wall = length > 3 * Math.abs(nz);
+        const u = wall ? -ny / (length * 8.5) : 0, w = wall ? nx / (length * 8.5) : 0;
+        for (let k = j; k < j+3; k++) {
+          const p = index[k]*3, z = Math.max(0, v[p+2] - base);
+          const light = wall ? .42 + .58 * Math.min(1, z / h) : .76;
+          add(v[p], z, -v[p+1], col, light, v[p]*u + v[p+1]*w, wall ? z/11.6 : 0);
+        }
+        rows[face++] = b[4];
+      }
+      continue;
+    }
     for (const [ring] of b[3])
       for (let j = 0; j < ring.length; j += 2) {
         const k = (j + 2) % ring.length;
@@ -174,20 +219,25 @@ export function* skylineSteps({ group, all, near, x, y, mobile, displayHeight = 
           c = -ring[j + 1] / 10,
           d = ring[k] / 10,
           e = -ring[k + 1] / 10;
-        if (Math.hypot(a - d, c - e) < 0.1) continue;
-        points.push(a, 0, c, d, 0, e, d, h, e, a, 0, c, d, h, e, a, h, c);
-        for (const light of [0.42, 0.42, 1, 0.42, 1, 1]) tints.push(col.r * light, col.g * light, col.b * light);
-        const width = Math.max(1, Math.round(Math.hypot(a - d, c - e) / 8.5));
+        const span = Math.hypot(a - d, c - e);
+        if (span < 0.1) continue;
+        const width = Math.max(1, Math.round(span / 8.5));
         const levels = Math.max(1, Math.round(h / 11.6));
-        uv.push(0, 0, width, 0, width, levels, 0, 0, width, levels, 0, levels);
-        rows.push(b[4], b[4]);
+        add(a, 0, c, col, .42, 0, 0);
+        add(d, 0, e, col, .42, width, 0);
+        add(d, h, e, col, 1, width, levels);
+        add(a, 0, c, col, .42, 0, 0);
+        add(d, h, e, col, 1, width, levels);
+        add(a, h, c, col, 1, 0, levels);
+        rows[face++] = b[4];
+        rows[face++] = b[4];
       }
   }
-  if (!points.length) return;
+  if (!vertex) return;
   const geo = new T.BufferGeometry();
-  geo.setAttribute("position", new T.Float32BufferAttribute(points, 3));
-  geo.setAttribute("color", new T.Float32BufferAttribute(tints, 3));
-  geo.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+  geo.setAttribute("position", new T.BufferAttribute(points.subarray(0, 3 * vertex), 3));
+  geo.setAttribute("color", new T.BufferAttribute(tints.subarray(0, 3 * vertex), 3));
+  geo.setAttribute("uv", new T.BufferAttribute(uv.subarray(0, 2 * vertex), 2));
   const material = new T.MeshBasicMaterial({ side: T.DoubleSide, vertexColors: true });
   material.defines = { USE_UV: "" };
   material.onBeforeCompile = (shader) => {
@@ -206,7 +256,7 @@ export function* skylineSteps({ group, all, near, x, y, mobile, displayHeight = 
   };
   const mesh = new T.Mesh(geo, material);
   mesh.name = corridor ? "Avenue distance" : "Neighborhood distance";
-  mesh.userData.rows = new Uint32Array(rows);
+  mesh.userData.rows = rows.subarray(0, face);
   group.add(mesh);
   return mesh;
 }
@@ -215,32 +265,38 @@ export function avenueLayer(options) {
   return finishNow(avenueLayerSteps(options));
 }
 
-export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mats, sky, mobile, fineRange, textured, square, displayHeight = illustrationHeight }) {
+export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mats, sky, mobile, trimCell, fineRange, drawRange = 0, skylineRange, modelFor, facadesOnly = false, textured, square, displayHeight = illustrationHeight, displayColor }) {
   const lines = axis(streets);
-  const skyline = yield* skylineSteps({ group, all, near, x, y, mobile, displayHeight }, true);
-  const life = new T.Group();
-  group.add(life);
-  yield;
-  yield* avenueLifeSteps(life, streets, x, y, mats, mobile, square);
-  yield;
-  avenuePaint(life, x, y, mobile, streets, lines);
-  avenueTransit(life, streets, x, y, mats, mobile);
-  yield;
-  avenueBridge(life, streets, x, y, mats, mobile, ground);
-  const brookTrees = avenueBrook(life, streets, x, y, mats, mobile);
-  yield;
+  const skyline = yield* skylineSteps({ group, all, near, x, y, mobile, skylineRange, modelFor, displayHeight, displayColor }, !facadesOnly);
+  // Buildings on the Avenue can still be seen from side streets well
+  // beyond the loading radius for traffic, lane paint and park furniture.
+  let life, brookTrees, bridge;
+  if (!facadesOnly) {
+    life = new T.Group();
+    group.add(life);
+    yield;
+    yield* avenueLifeSteps(life, streets, x, y, mats, mobile, square);
+    yield;
+    avenuePaint(life, x, y, mobile, streets, lines);
+    avenueTransit(life, streets, x, y, mats, mobile);
+    yield;
+    bridge = avenueBridge(life, streets, x, y, mats, mobile, ground);
+    yield;
+  }
+  brookTrees = avenueBrook(life ?? skyline, streets, x, y, mats, mobile, facadesOnly);
   const field = roofField(near, x, y, mobile, displayHeight);
   field.paths = streets.paths;
-  const pens = facadeBatches(group, sky, field, mobile);
+  const pens = facadeBatches(group, sky, field, mobile, "Avenue", trimCell);
   const wall = shaded(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), field, mobile);
   const affected = new Map();
   return {
     field,
     affected,
     life,
+    bridge,
     skyline,
     brookTrees,
-    mats: textured ? streetShade(ground, mats, field, mobile) : mats,
+    mats: textured && !facadesOnly ? streetShade(ground, mats, field, mobile) : mats,
     height(b) {
       const estimate = !b[6] && studyFor(b)?.[3];
       if (estimate) affected.set(b[4], { named: true, estimate });
@@ -280,7 +336,10 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       const named = studyFor(b),
         study = named || genericStudy(b);
       if (!study) return;
-      const distant = distance > (mobile ? 395 : 540);
+      // A tower's vertical piers are visible from the full length of a
+      // block. Maintain their spacing while its survey walls are loaded.
+      const tower = drawRange && (b[6]?.[4] ?? b[1]) >= 90;
+      const distant = !tower && distance > Math.max(drawRange, mobile ? 395 : 540);
       const planes = new Map();
       for (const face of faces) {
         if (!planes.has(face[2])) planes.set(face[2], []);
@@ -312,7 +371,7 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
         // Keep side returns close to the street. The drawing decides which signs wrap.
         const dorm = b[4] === 3800;
         const extra = !f.front && (!named || f.dist > (dorm || b[4] === 5235 ? 125 : 102) || f.w < (dorm ? 4 : 16));
-        f.fine = !extra && distance < Math.max(fineRange ?? 0, mobile ? 145 : 247);
+        f.fine = !extra && distance < Math.max((fineRange ?? 0) + (tower ? 100 : 0), mobile ? 145 : 247);
         candidates.push({ f, reg, extra, score: f.w - Math.abs(f.dist - 50) * 1.6 });
       }
       candidates.sort((a, b) => b.score - a.score);

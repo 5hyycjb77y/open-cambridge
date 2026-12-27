@@ -127,7 +127,7 @@ function drawDeck(deck, b, base, terrain, batch) {
 
 // Pass ordinary (before waterfront filtering) after seatBuildings. Keep the
 // two batches pickable and attached to the same block for disposal and shadows.
-export function addDecks(group, buildings, terrain, streets, x, y) {
+export function addDecks(group, buildings, terrain, streets, x, y, overlap = 0) {
   const xyz = [], rgb = [], owners = [], boxes = [], color = new T.Color(), levels = new Map();
   const batch = {
     box(...box) { boxes.push(box); },
@@ -148,7 +148,7 @@ export function addDecks(group, buildings, terrain, streets, x, y) {
     if (!decks) continue;
     let base;
     for (const deck of decks) {
-      if (positioned ? Math.hypot(deck.ring[0]/10-x, deck.ring[1]/10-y) > 250 : !b.detailed) continue;
+      if (positioned ? Math.hypot(deck.ring[0]/10-x, deck.ring[1]/10-y) > 250 + overlap : !b.detailed) continue;
       if (!matches(deck, b)) continue;
       if (base === undefined) {
         base = buildingSite(b, terrain, streets).base;
