@@ -204,6 +204,17 @@
       "time": "Drawing date and permit issue date kept separately",
       "scope": "Planned buildings measured from the plans the City had on file when it issued the permit. Each file says how its plans are marked, and some are early designs. One file can cover several permits on a lot. Shown in place of today's buildings only on request. Never a record of what was built.",
       "vertical": "Heights on the drawing's City of Cambridge datum, drawn above its average grade, which sits at the average ground around the building on the walk's terrain"
+    },
+    "map-buildings": {
+      "kind": "geometry",
+      "status": "probe",
+      "optional": true,
+      "depends": [],
+      "files": ["topo/outlines.json", "topo/matches.csv", "topo/shoreline.json", "topo/dates.json"],
+      "key": "Map date and number, such as 1956-001. Matches cite the footprint row and building ID.",
+      "time": "Year of survey, photographs or field check in topo/dates.json, not the year in the sheet title",
+      "vertical": "None",
+      "scope": "Buildings drawn on USGS maps of 1943, 1949, 1956, 1970 and 1978, and water surveyed in 1885-86. Crowded areas show landmark buildings only. Traced by computer. A second person has checked a random sample of 10 buildings, not the rest."
     }
   }
 }
