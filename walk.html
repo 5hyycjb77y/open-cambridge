@@ -6,7 +6,7 @@
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
     <script defer src="audio/music.js"></script>
-    <script defer src="walk/app.js?v=c9c4a29922" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=0b7db53ef5" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -906,6 +906,24 @@
       #busJump button {padding:6px 9px;background:#dfe9db;color:var(--pine);font-size:13px}
       #resetPlace {background:#dfe9db}
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
+      #carPanel {position:fixed;left:20px;top:92px;z-index:4;display:block;width:286px;max-height:calc(100dvh - 210px);overflow:auto;padding:10px 14px 12px;font-size:13px}
+      #carPanel[hidden] {display:none}
+      #carPanel :is(.carHead,.carTime) {display:flex;align-items:center;justify-content:space-between;gap:8px}
+      #carPanel button {padding:5px 9px;min-height:30px;font-size:13px}
+      #carPanel select {font:inherit;padding:5px;border:1px solid var(--edge);border-radius:8px;background:white;color:inherit}
+      #carClock {font-size:20px;flex:1;font-variant-numeric:tabular-nums}
+      #carRail {width:100%;margin:6px 0 2px;accent-color:var(--pine)}
+      #carPanel p {margin:2px 0 6px}
+      #carDetail {border-top:1px solid var(--edge);padding-top:8px;margin-bottom:6px}
+      #carDetail #carStatus {color:#1b62c4}
+      #carRows {display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0}
+      #carRows dt {color:#5b6675} #carRows dd {margin:0}
+      #carPanel button#carClear {padding:4px 0;color:var(--pine);text-decoration:underline;background:none}
+      #carPanel small {display:block;color:#5b6675;line-height:1.35}
+      #carPanel small a {padding:0;display:inline;color:var(--pine);text-decoration:underline}
+      @media(max-width:790px) {
+        #carPanel {left:10px;right:10px;top:auto;bottom:84px;width:auto;max-height:42dvh;padding:8px 12px 10px}
+      }
       #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
       #squareBar[hidden] {display:none}
       #squareBar button[aria-pressed="true"] {background:var(--pine);color:#fff}
@@ -1393,6 +1411,7 @@
                 <small id="stopSignNote">Estimated from 2014 City records and mapped stop lines. Current signs may differ.</small>
               </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
+              <label title="Simulated cars from City traffic counts, on the streets from Harvard Square to Kendall. Not live."><input id="cars" type="checkbox"> Realistic traffic</label>
               <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
@@ -1576,6 +1595,16 @@
       <button class="pine" id="alternate" hidden></button>
       <button id="backToCity">City streets →</button>
     </div>
+    <section id="carPanel" class="card" aria-label="Realistic traffic" hidden>
+      <div class="carHead"><strong>Realistic traffic</strong><button id="carsOff" type="button" aria-label="Turn off realistic traffic">✕</button></div>
+      <div class="carTime"><b id="carClock"></b>
+        <select id="carDay" aria-label="Day"><option value="weekday">Weekday</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select>
+        <button id="carNow" type="button">Now</button></div>
+      <input id="carRail" type="range" min="0" max="1439" step="5" aria-label="Time of day for traffic">
+      <p id="carNote" role="status"></p>
+      <div id="carDetail" hidden><b id="carStatus"></b><dl id="carRows"></dl><button id="carClear" type="button">Clear selection</button></div>
+      <small>Simulated from City counts, crash and tow records and Census commuting totals. Not live, and not real cars or people. <a href="traffic/" id="carMap">Traffic map →</a></small>
+    </section>
     <div id="squareBar" class="card" role="group" aria-label="Harvard Square version" hidden>
       <button data-square="today" aria-pressed="true">Today</button><button data-square="brattle" aria-pressed="false">Brattle block</button><button data-square="car-free" aria-pressed="false">Car-free</button>
       <small id="squareNote" hidden>An idea, not a City plan. <span id="squareTrucks">Eastbound Route 2A uses this block, so trucks would need another path. </span><a href="baseline.html#place=harvard&amp;square=car-free">Where would cars go?</a></small>

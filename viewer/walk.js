@@ -90,6 +90,7 @@ import { bikeCard } from "./bikes.js";
 import { walkTrains, CONSISTS } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
 import { walkBuses, stopStatus } from "./walk-buses.js";
+import { cambridgeClock, DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
 import { busCard } from "./bus.js";
 import { carFreeData, version, viewName } from "./car-free.js";
 import { furnishPlaza, nearSquare, pavePlaza, visiblePlaza } from "./walk-car-free.js";
@@ -206,6 +207,13 @@ let trains = null,
 // Live buses (viewer/walk-buses.js), loaded the same way.
 let buses = null,
   busesLoading = null;
+// Simulated cars (viewer/walk-traffic.js), loaded the same way.
+let cars = null,
+  carsLoading = null,
+  carsRequest = 0,
+  carsMoved = false,
+  carsUI = 0;
+const carsShown = () => !!cars && $("cars").checked && !localView && !state.plain && !utilities.mode && !network.mode;
 // The card for the train car under the pointer, as on the parcel map (viewer/rail.js trainCard).
 function trainAt(x, y) {
   if (!trains?.visible || localView) return null;
@@ -451,6 +459,103 @@ async function showBuses(on, persist = true) {
     expireTransitTip(buses, 0);
   }
   dirty = true;
+}
+// Realistic traffic. Its clock runs in real time, or follows the Time Machine when that is open.
+function saveCars(value) {
+  const url = new URL(location.href);
+  if (value) url.searchParams.set("cars", value);
+  else url.searchParams.delete("cars");
+  history.replaceState(null, "", url);
+}
+async function showCars(on, asked) {
+  const request = ++carsRequest;
+  dirty = true;
+  if (!on) {
+    $("carPanel").hidden = true;
+    if (cars) cars.choose(null);
+    return saveCars(null);
+  }
+  if (!cars) notice("Loading traffic…");
+  carsLoading ??= walkTraffic(city, terrain, pocket.matches);
+  try {
+    cars = await carsLoading;
+  } catch (err) {
+    carsLoading = null;
+    if (request === carsRequest) throw err;
+    return;
+  }
+  if (request !== carsRequest) return;
+  if (asked?.day) setCarTime(asked.day, asked.minute, true);
+  else {
+    const now = cambridgeClock(new Date());
+    setCarTime(now.day, now.minute);
+    saveCars("1");
+  }
+  $("carPanel").hidden = false;
+}
+function setCarTime(day, minute, keep = false) {
+  cars.setTime(day, minute);
+  cars.choose(null);
+  if (keep) saveCars(day + "-" + Math.floor(minute));
+  carsMoved = true;
+  carsUI = 0;
+}
+function tickCars(dt) {
+  if (!carsShown()) return;
+  const still = reducedMotion.matches, machine = state.light === "time";
+  if (machine) {
+    const clock = cambridgeClock(timeMachine.instant);
+    if (clock.day !== cars.day || Math.abs(clock.minute - cars.minute) > 0.0005) {
+      cars.setTime(clock.day, clock.minute);
+      carsMoved = true;
+    }
+  } else if (!still && !document.hidden) {
+    cars.setTime(cars.day, (cars.minute + dt / 60) % 1440);
+    carsMoved = true;
+  }
+  // Walking into view of new cars has to place them even when the clock is still.
+  if (carsMoved || dirty) {
+    const s = at();
+    cars.update(s.x, s.y, still ? 0 : dt, state.roof, cam);
+    cars.settle();
+    dirty = true;
+  }
+  carsMoved = false;
+  if (performance.now() - carsUI > 400) {
+    carsUI = performance.now();
+    carPanel(machine);
+  }
+}
+function carPanel(machine) {
+  const s = at(), put = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
+  put("carClock", cars.clock());
+  $("carDay").value = cars.day;
+  if (document.activeElement !== $("carRail")) $("carRail").value = cars.minute;
+  for (const id of ["carDay", "carRail", "carNow"]) $(id).disabled = machine;
+  put("carNote", !cars.covers(s.x, s.y) ? "No simulated traffic here. It covers Harvard Square to Kendall Square."
+    : (machine ? "Following the Time Machine, " + DAY_NAMES[cars.day].toLowerCase() + ". " : "") +
+      (cars.moving === 1 ? "1 car driving nearby." : cars.moving + " cars driving nearby.") + (cars.chosen ? "" : " Select one for its details."));
+  const card = cars.card();
+  $("carDetail").hidden = !card;
+  if (!card) return;
+  put("carStatus", card.status);
+  const rows = card.rows.flat().join("|");
+  if ($("carRows").dataset.rows === rows) return;
+  $("carRows").dataset.rows = rows;
+  $("carRows").replaceChildren(...card.rows.flatMap(([a, b]) => ["dt", "dd"].map((tag, i) => Object.assign(document.createElement(tag), { textContent: i ? b : a }))));
+}
+function carAt(x, y) {
+  return carsShown() ? cars.pick(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam, solids) : null;
+}
+function chooseCar(x, y) {
+  const found = carAt(x, y);
+  if (!found) return false;
+  showTrainCard(null);
+  closeDetails();
+  cars.choose(found);
+  carsMoved = true;
+  carsUI = 0;
+  return true;
 }
 // Where to stand to look down the Brattle Street block from the Mass Ave end.
 const brattleEnd = () => ({ id: "brattle", title: "Brattle Street", position: nav.nearest(-2056, -1670, { dx: -1, dy: -0.24 }), look: [-2012, -1662, -1.81, 0.02] });
@@ -1771,7 +1876,11 @@ function draw() {
     const roll = riding ? cameraRoll(bike.lean, wet) : 0;
     if (roll) cam.rotateZ(roll);
   }
-  yieldTraffic(roof ? null : s, solids);
+  yieldTraffic(roof ? null : s, solids, carsShown());
+  if (cars) {
+    cars.group.visible = carsShown();
+    cars.night = Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.7 : 0);
+  }
   lighting.setFog(state.plain, roof);
   if (avenue) avenue.life.visible = !roof;
   if (skyline) skyline.visible = !roof;
@@ -1813,13 +1922,13 @@ function draw() {
     const areas = { terrain, avenue: !!avenue, memorial: !!river?.visible };
     life ??= streetsideLife(city, pocket.matches);
     life.update(cam, streetTime, areas);
-    if (!$("buses").checked) {
+    if (!$("buses").checked && !$("cars").checked) {
       traffic ??= parkwayTraffic(city, pocket.matches, lighting.windowSky.towardSun.value);
       traffic.update(cam, streetTime, areas);
     }
   }
   if (!streetMotion && life) life.group.visible = false;
-  if ((!streetMotion || $("buses").checked) && traffic) traffic.group.visible = false;
+  if ((!streetMotion || $("buses").checked || $("cars").checked) && traffic) traffic.group.visible = false;
   // The pavement mirror and the main view must share the current wire layer.
   network.syncOverhead(s, !localView && !roof && (!state.plain || network.mode) &&
     !utilities.mode && !riverDesign, avenue?.life.userData, terrain, previousMaterials);
@@ -2111,6 +2220,7 @@ function frame() {
     expireTransitTip(buses, n);
     if (buses.changed) dirty = true;
   }
+  tickCars(dt);
   advanceRide(dt);
   if (bikes?.visible && !localView) {
     const s = at();
@@ -3067,6 +3177,7 @@ function controls(locate) {
         pauseRide();
         if (!utilities.mode && !network.mode &&
             selectVehicle(vehicleAt(innerWidth / 2, innerHeight / 2), innerWidth / 2, innerHeight / 2)) return;
+        if (chooseCar(innerWidth / 2, innerHeight / 2)) return;
         const sign = !utilities.mode && !network.mode && shopAt(innerWidth / 2, innerHeight / 2);
         if (sign) showShopCard(sign);
         else pick(innerWidth / 2, innerHeight / 2);
@@ -3119,6 +3230,7 @@ function controls(locate) {
       const car = !utilities.mode && !network.mode && vehicleAt(e.clientX, e.clientY);
       const sign = !utilities.mode && !network.mode && !car && shopAt(e.clientX, e.clientY);
       if (car) selectVehicle(car, e.clientX, e.clientY);
+      else if (!ride && chooseCar(e.clientX, e.clientY)) { /* shown in its panel */ }
       else if (ride) trips.stopFollowing();
       else if (sign) showShopCard(sign);
       else {
@@ -3387,6 +3499,29 @@ function controls(locate) {
       showBuses(false);
       notice("Live buses could not load.");
     });
+  $("cars").onchange = (e) =>
+    showCars(e.target.checked, e.asked).catch((err) => {
+      console.error(err);
+      e.target.checked = false;
+      showCars(false);
+      notice("Realistic traffic could not load.");
+    });
+  $("carsOff").onclick = () => {
+    $("cars").checked = false;
+    showCars(false);
+  };
+  $("carNow").onclick = () => {
+    const now = cambridgeClock(new Date());
+    setCarTime(now.day, now.minute);
+    saveCars("1");
+  };
+  $("carDay").onchange = () => setCarTime($("carDay").value, cars.minute, true);
+  $("carRail").oninput = () => setCarTime(cars.day, +$("carRail").value, true);
+  $("carClear").onclick = () => {
+    cars.choose(null);
+    carsMoved = true;
+    carsUI = 0;
+  };
   $("shops").onchange = (e) =>
     showShops(e.target.checked).catch((err) => {
       console.error(err);
@@ -3405,6 +3540,11 @@ function controls(locate) {
       control.checked = on;
       control.onchange({ target: control });
     }
+    const asked = readCars(params.get("cars"));
+    if ($("cars").checked !== asked.on) {
+      $("cars").checked = asked.on;
+      $("cars").onchange({ target: $("cars"), asked });
+    } else if (asked.day && cars && (asked.day !== cars.day || Math.abs(asked.minute - cars.minute) > 1)) setCarTime(asked.day, asked.minute, true);
     if (trains?.visible && trains.xray !== xray) {
       trains.xray = xray;
       xrayGround(xray);

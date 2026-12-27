@@ -64,6 +64,14 @@ A place with few crashes says little on its own, so its rate is pulled toward si
 
 No ages, injuries or dates of single crashes are stored, and no crash shown is a real one. Vehicles are stored only as totals by model and year, apart from where or when they crashed. Plates are never downloaded.
 
+## In Walk
+
+**Display > Realistic traffic** in [Walk](../walk.html) draws the same cars on the 3D streets, at the same day and minute. `walk.html?cars=weekday-1050` opens a weekday at 5:30 PM, and `?cars=1` opens the current time.
+
+`lanes.py` measures where each lane runs from Walk's road outlines. `drive.mjs` keeps cars in those lanes, queues them, has them give way at corners, and parks them one to a space. This can put a car some seconds behind its place on the map page, or on a nearby block when its own is full. A car that falls more than 220 feet behind stops waiting at corners, so nothing locks up. That is a shortcut, not how people drive.
+
+Cars come in six plain shapes with no badges or plates. While the switch is on, Walk hides its staged vehicles on Memorial Drive and in Harvard Square.
+
 ## Rebuild
 
 ```

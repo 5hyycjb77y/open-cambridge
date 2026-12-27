@@ -1,0 +1,233 @@
+// Realistic traffic in Walk: the same simulated cars as the map in traffic/, drawn on the street.
+// Nothing here is live. The trips come from traffic/model.mjs, and traffic/drive.mjs keeps the
+// cars in lanes, apart from each other and at the curb. A car never affects walking or loading.
+import * as T from "three";
+import { clockText, crashes, details, read, story, traffic } from "../traffic/model.mjs";
+import { drivers, LENGTH } from "../traffic/drive.mjs";
+import { bodyGeometry, PAINT_MARK } from "./vehicles.js";
+import avenue from "../walk/avenue-life.json" with { type: "json" };
+
+const RANGE = { street: 950, phone: 620, above: 1500 }, MAX = 220, HOLD = 20;
+// Plain paints for the colors in the City's tow log. No badges, plates or logos.
+const PAINTS = { Gray: 0x7d848a, Black: 0x1e2226, White: 0xe6e7e3, Blue: 0x2c5078, Red: 0x8c2b2c, Green: 0x2f5243, Brown: 0x5f4a3b, Silver: 0xb4babd, Yellow: 0xd9b23c, Orange: 0xc4622d, Purple: 0x51406b, Maroon: 0x5e2230, Tan: 0xb5a27f };
+const STRETCH = { sedan: 1, suv: 1.02, wagon: 0.98, pickup: 1.2, van: 1.24, truck: 1 };
+const DAYS = ["sunday", "weekday", "weekday", "weekday", "weekday", "weekday", "saturday"];
+
+export const DAY_NAMES = { weekday: "Weekday", saturday: "Saturday", sunday: "Sunday" };
+
+// Day type and minute of the day in Cambridge for any instant.
+const fields = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" });
+export function cambridgeClock(instant) {
+  const p = Object.fromEntries(fields.formatToParts(instant).map(({ type, value }) => [type, value]));
+  return { day: DAYS[["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday)], minute: +p.hour * 60 + +p.minute + +p.second / 60 };
+}
+
+// ?cars=1 means now. ?cars=weekday-1050 is a weekday at 5:30 PM.
+export function readCars(value) {
+  const [, day, minute] = /^(weekday|saturday|sunday)-(\d{1,4})$/.exec(value ?? "") ?? [];
+  if (day && minute < 1440) return { on: true, day, minute: +minute };
+  return { on: value === "1" };
+}
+
+function beside(s, d) {
+  let i = 1;
+  while (i < s.along.length - 1 && s.along[i] < d) i++;
+  const [ax, ay] = s.points[i - 1], [bx, by] = s.points[i], size = s.along[i] - s.along[i - 1] || 1, t = (d - s.along[i - 1]) / size;
+  return [ax + (bx - ax) * t, ay + (by - ay) * t, (bx - ax) / size, (by - ay) / size];
+}
+
+function paintwork() {
+  const material = new T.MeshPhongMaterial({ vertexColors: true, side: T.DoubleSide, shininess: 56, specular: 0x43444a });
+  const night = (material.userData.night = { value: 0 });
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.night = night;
+    shader.vertexShader = `
+      attribute float part; attribute vec2 hub; attribute vec4 tint; attribute vec2 roll;
+      varying float vPart; varying float vFade; varying float vBrake;
+    ` + shader.vertexShader
+      .replace("#include <color_vertex>", "#include <color_vertex>\nif (part > .5 && part < 1.5) vColor.rgb = tint.rgb;\nvPart = part; vFade = tint.a; vBrake = roll.y;")
+      .replace("#include <beginnormal_vertex>", `#include <beginnormal_vertex>
+        mat2 spin = mat2(1.);
+        if (hub.x > 0.) { float a = -roll.x / hub.x; spin = mat2(cos(a), sin(a), -sin(a), cos(a)); objectNormal.yz = spin * objectNormal.yz; }`)
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed.yz = hub + spin * (transformed.yz - hub);");
+    shader.fragmentShader = "uniform float night; varying float vPart; varying float vFade; varying float vBrake;\n" +
+      shader.fragmentShader.replace("#include <opaque_fragment>", `
+        if (vFade < .999 && fract(52.982*fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715)))) > vFade) discard;
+        if (vPart > 3.5) outgoingLight += diffuseColor.rgb * (.3 + 1.1*vBrake + .7*night);
+        else if (vPart > 2.5) outgoingLight += diffuseColor.rgb * (.45 + 1.6*night);
+        else if (vPart > 1.5) {
+          vec3 eye = normalize(vViewPosition);
+          vec3 r = inverseTransformDirection(reflect(-eye, normal), viewMatrix);
+          vec3 sky = mix(vec3(.47,.61,.74), vec3(.13,.25,.38), smoothstep(.11,.87,r.y)) * (1. - .85*night);
+          outgoingLight = outgoingLight*.5 + mix(vec3(.028,.04,.051), sky, smoothstep(.12,.19,r.y)) * (.28 + .62*pow(1.-max(0.,dot(eye,normal)),3.));
+        }
+        #include <opaque_fragment>`);
+  };
+  return material;
+}
+
+function shape(kind) {
+  const g = bodyGeometry(kind), c = g.attributes.color, part = new Float32Array(c.count), color = new T.Color();
+  for (let i = 0; i < c.count; i++) {
+    const hex = color.fromBufferAttribute(c, i).getHex();
+    part[i] = hex === PAINT_MARK ? 1 : [0x243e4a, 0x324854, 0x344f60, 0x517382].includes(hex) ? 2 : hex === 0xffefca ? 3 : hex === 0xb53428 ? 4 : 0;
+  }
+  g.setAttribute("part", new T.BufferAttribute(part, 1));
+  g.scale(1, 1, STRETCH[kind]);
+  const hub = g.attributes.hub;
+  for (let i = 0; i < hub.count; i++) hub.setY(i, hub.getY(i) * STRETCH[kind]);
+  return g;
+}
+
+export async function walkTraffic(scene, terrain, phone) {
+  const response = await fetch("traffic/data.json");
+  if (!response.ok) throw Error("Missing traffic data");
+  const city = read(await response.json());
+  const about = new Map(); // what each nearby car is, kept while it is near
+  const detail = (c) => about.get(c.key) ?? about.set(c.key, details(city, c)).get(c.key);
+  // Walk already draws a few parked cars on Mass Ave. Leave those spaces to them.
+  const full = new Set();
+  city.streets.forEach((s, k) => s.spaces.forEach(([d, off], n) => {
+    const [x, y, dx, dy] = beside(s, d), at = [x + dy * off, y - dx * off];
+    if (avenue.cars.some((c) => Math.hypot(c[0] - at[0], c[1] - at[1]) < 17)) full.add(k + "|" + n);
+  }));
+  const crowd = drivers(city, (c) => detail(c).body, (k, n) => full.has(k + "|" + n));
+
+  const group = new T.Group(), material = paintwork(), batches = {};
+  group.name = "Simulated traffic";
+  group.visible = false;
+  for (const kind of Object.keys(LENGTH)) {
+    const mesh = (batches[kind] = new T.InstancedMesh(shape(kind), material, MAX));
+    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    for (const [name, size] of [["tint", 4], ["roll", 2]]) mesh.geometry.setAttribute(name, new T.InstancedBufferAttribute(new Float32Array(MAX * size), size).setUsage(T.DynamicDrawUsage));
+    mesh.receiveShadow = true;
+    mesh.frustumCulled = false;
+    mesh.count = 0;
+    mesh.name = "Simulated " + kind;
+    mesh.userData.cars = [];
+    group.add(mesh);
+  }
+  // Soft shade under each car, so moving cars do not redraw the city's shadows.
+  const shade = new T.InstancedMesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.ShaderMaterial({
+    transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1,
+    vertexShader: "varying vec2 at; varying float fade; void main(){at=uv;fade=instanceColor.r;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}",
+    fragmentShader: "varying vec2 at; varying float fade; void main(){vec2 d=abs(at-.5)*2.;gl_FragColor=vec4(.02,.024,.03,.6*fade*(1.-smoothstep(.55,1.,d.x))*(1.-smoothstep(.8,1.,d.y)));}",
+  }), MAX * 2);
+  shade.frustumCulled = false;
+  shade.raycast = () => {};
+  shade.setColorAt(0, new T.Color(1, 1, 1));
+  shade.count = 0;
+  group.add(shade);
+  const marker = new T.Mesh(new T.ConeGeometry(1.5, 2.8, 4).rotateX(Math.PI), new T.MeshBasicMaterial({ color: 0x1b62c4, fog: false }));
+  marker.visible = false;
+  marker.raycast = () => {};
+  group.add(marker);
+  scene.add(group);
+
+  let day = "weekday", minute = 0, seed = 1, carsAt, list, chosen = null, shown = [], held = 0;
+  const pose = new T.Object3D(), paint = new T.Color(), level = new T.Color(), ray = new T.Raycaster();
+
+  function setTime(nextDay, nextMinute) {
+    if (nextDay !== day || !carsAt) {
+      day = nextDay;
+      list = crashes(city, day, seed);
+      carsAt = traffic(city, day, seed, list);
+      about.clear();
+    }
+    minute = nextMinute;
+  }
+
+  // Move every nearby car on by dt seconds and place it. Returns how many are near.
+  function update(x, y, dt, above, camera) {
+    const range = above ? RANGE.above : phone ? RANGE.phone : RANGE.street;
+    shown = crowd.update(carsAt, minute, x, y, range, dt);
+    if (about.size > 900) { const near = new Set(shown.map((o) => o.car.key)); for (const key of about.keys()) if (!near.has(key)) about.delete(key); }
+    const counts = Object.fromEntries(Object.keys(batches).map((k) => [k, 0]));
+    let n = 0, moving = 0;
+    marker.visible = false;
+    for (const o of shown) {
+      const mesh = batches[o.kind], i = counts[o.kind];
+      const { x: cx, y: cy, heading } = o.pose, dx = cx - camera.position.x, dy = cy + camera.position.z, away = Math.hypot(cx - x, cy - y);
+      if (!o.parked) moving++;
+      if (o.away >= 1) continue;
+      o.age = Math.min(1, (o.age ?? (dt ? 0 : 1)) + dt * 2);
+      if (i >= MAX || n >= MAX * 2 || away > range) continue;
+      // Keep the walker's own space clear, even for someone standing in the road.
+      const along = Math.abs(dx * Math.sin(heading) + dy * Math.cos(heading)), side = Math.abs(dx * Math.cos(heading) - dy * Math.sin(heading));
+      const clear = above ? 9 : Math.max(along - o.size / 2 - 0.5, side - (o.kind === "truck" ? 4.6 : 3.5));
+      const fade = o.age * (1 - o.away) * T.MathUtils.smoothstep(clear, 0.42, 1.95) * (1 - T.MathUtils.smoothstep(away, range * 0.85, range));
+      const [east, north] = terrain.enabled ? terrain.slopeAt(cx, cy) : [0, 0];
+      pose.position.set(cx, terrain.elevationAt(cx, cy) + 0.03, -cy);
+      pose.rotation.set(Math.atan(east * Math.sin(heading) + north * Math.cos(heading)), -heading, 0, "YXZ");
+      pose.scale.set(1, 1, 1);
+      pose.updateMatrix();
+      mesh.setMatrixAt(i, pose.matrix);
+      paint.set(PAINTS[detail(o.car).color] ?? PAINTS.Gray);
+      mesh.geometry.attributes.tint.setXYZW(i, paint.r, paint.g, paint.b, fade);
+      mesh.geometry.attributes.roll.setXY(i, o.d, !o.parked && o.speed < 1 ? 1 : 0);
+      mesh.userData.cars[i] = o;
+      if (o.id === chosen?.id) {
+        marker.visible = true;
+        marker.position.set(cx, pose.position.y + (o.kind === "truck" ? 14 : 10), -cy);
+      }
+      pose.position.y += 0.05;
+      pose.scale.set(o.kind === "truck" ? 11 : 8.4, 1, o.size + 3.5);
+      pose.updateMatrix();
+      shade.setMatrixAt(n, pose.matrix);
+      shade.setColorAt(n, level.setRGB(fade, fade, fade));
+      counts[o.kind]++;
+      n++;
+    }
+    for (const [kind, mesh] of Object.entries(batches)) {
+      mesh.count = counts[kind];
+      mesh.userData.cars.length = mesh.count;
+      mesh.instanceMatrix.needsUpdate = mesh.geometry.attributes.tint.needsUpdate = mesh.geometry.attributes.roll.needsUpdate = true;
+    }
+    shade.count = n;
+    shade.instanceMatrix.needsUpdate = shade.instanceColor.needsUpdate = true;
+    held = moving;
+    return n;
+  }
+
+  // The car under a point on the screen, unless a building hides it.
+  function pick(at, camera, solids) {
+    ray.setFromCamera(at, camera);
+    const meshes = Object.values(batches).filter((b) => b.count);
+    for (const b of meshes) b.boundingSphere = b.boundingBox = null;
+    const hit = ray.intersectObjects(meshes, false)[0];
+    if (!hit || ray.intersectObject(solids, true)[0]?.distance < hit.distance - 1) return null;
+    return hit.object.userData.cars[hit.instanceId] ?? null;
+  }
+
+  // Rows for the panel about the selected car.
+  function card() {
+    if (!chosen) return null;
+    const c = chosen.car, d = detail(c), s = story(city, c), over = minute >= c.end, left = Math.round(c.end - minute);
+    const waiting = c.trip.startsParked && minute < c.start;
+    if (chosen.spots[1] && chosen.spots[1].n === null) { s.to = "Parks in a lot, garage or driveway"; s.done = "Parked in a lot, garage or driveway"; }
+    return {
+      status: waiting ? `Parked, leaves at ${clockText(c.start)}` : over ? (chosen.parked ? s.done : s.to) : chosen.speed < 1 ? "Stopped in traffic" : `Driving, about ${Math.max(5, Math.round(chosen.speed / 1.467 / 5) * 5)} mph`,
+      rows: [
+        ["Car", `${d.year} ${d.make} ${d.model}`], ["Color", d.color],
+        ["Passengers", d.passengers ? `${d.passengers}, plus the driver` : "None, just the driver"],
+        ["Origin", d.origin], ["Destination", d.destination],
+        ["Trip", over ? s.done : `${s.miles.toFixed(1)} miles on this map, ${left > 1 ? `${left} minutes` : "under a minute"} to go`],
+      ],
+    };
+  }
+
+  const [x0, y0, x1, y1] = city.view;
+  return {
+    group, setTime, update, pick, card,
+    get day() { return day; },
+    get minute() { return minute; },
+    get moving() { return held; },
+    get chosen() { return chosen; },
+    set night(v) { material.userData.night.value = v; },
+    choose(o) { chosen = o; },
+    // A selected car that has left the area is forgotten.
+    settle() { if (chosen && !crowd.cars.has(chosen.id)) chosen = null; },
+    covers: (x, y) => x > x0 - HOLD && x < x1 + HOLD && y > y0 - HOLD && y < y1 + HOLD,
+    clock: () => clockText(minute),
+  };
+}

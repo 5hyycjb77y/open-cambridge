@@ -249,9 +249,11 @@ function wheel(g, x, y, z, r, w, s, fleet = false) {
 // Store wheel centers alongside the original vertices so each instance can
 // roll at its own speed in the shader without allocating a second mesh.
 export function rollingGeometry(coach, id) {
+  return withHubs((g) => (coach ? bus(g, rng("bus/" + id)) : car(g, rng("car/" + id))));
+}
+function withHubs(build) {
   const axles = [], g = model(axles);
-  if (coach) bus(g, rng("bus/" + id));
-  else car(g, rng("car/" + id));
+  build(g);
   const geo = g.finish();
   const hubs = new T.BufferAttribute(new Float32Array(geo.attributes.position.count * 2), 2);
   for (const [start, end, y, z] of axles) {
@@ -261,20 +263,31 @@ export function rollingGeometry(coach, id) {
   return geo;
 }
 
+// A plain body for a known kind of car. Its paint is PAINT_MARK, so one shape can be tinted
+// for every car that shares it.
+export const PAINT_MARK = 0xff00ff;
+export function bodyGeometry(shape) {
+  return withHubs((g) => (shape === "truck" ? freight(g, rng("truck"), false, true) : car(g, rng("car"), shape)));
+}
+
 // Wrapped body cross sections, roof pillars and glazing keep the silhouette
 // legible at a low camera angle and from the intersection overview.
-function car(g, random) {
+function car(g, random, shape) {
   const { face, box, end, side, tube } = g;
-  const body = choose(random, paint),
-    variant = Math.floor(random() * 4);
+  const chosen = choose(random, paint),
+    rolled = Math.floor(random() * 4),
+    body = shape ? PAINT_MARK : chosen,
+    variant = shape ? { sedan: 0, wagon: 3 }[shape] ?? 1 : rolled;
+  const pickup = shape === "pickup", van = shape === "van";
   const high = variant === 1 || variant === 2,
     wagon = variant !== 0,
     truck = variant === 2;
   const h = high ? 3.61 : 3.18,
-    roof = high ? 5.66 : 4.94;
-  const rear = wagon ? -7.57 : -5.62,
-    back = wagon ? -6.33 : -3.31,
-    front = 2.1;
+    roof = van ? 7.3 : high ? 5.66 : 4.94;
+  const rear = pickup ? -2.1 : wagon ? -7.57 : -5.62,
+    back = pickup ? -1.75 : van ? -7.3 : wagon ? -6.33 : -3.31,
+    front = van ? 3.1 : 2.1,
+    top = van ? 2.62 : 2.2;
   let prev;
   for (const [z, w, t, l] of [
     [-7.68, 2.68, h - 0.31, 0.98],
@@ -304,24 +317,34 @@ function car(g, random) {
   box(0, 1, -7.62, 5.29, 0.29, 0.2, dark);
   const profile = (w, y, z) => [-1, 1].map((s) => [s * w, y, z]);
   const b0 = profile(2.77, h - 0.03, rear),
-    b1 = profile(2.21, roof - 0.14, back);
+    b1 = profile(top + 0.01, roof - 0.14, back);
   const a0 = profile(2.76, h - 0.11, 4.61),
-    a1 = profile(2.19, roof - 0.14, front);
+    a1 = profile(top - 0.01, roof - 0.14, front);
   face(glass, ...a0, a1[1], a1[0]);
   face(0x324854, ...b0, b1[1], b1[0]);
   face(body, ...b1, a1[1], a1[0]);
   const roofMid = (back + front) / 2;
-  box(0, roof - 0.098, roofMid, 4.31, 0.178, front - back - 0.06, body);
+  box(0, roof - 0.098, roofMid, top * 2 - 0.09, 0.178, front - back - 0.06, body);
+  if (pickup) {
+    box(0, h + 0.02, -4.85, 5.1, 0.05, 4.9, dark);
+    for (const s of sides) box(s * 2.8, h + 0.14, -4.85, 0.42, 0.34, 5.4, body);
+    box(0, h + 0.14, -7.4, 5.9, 0.34, 0.36, body);
+  }
   for (let i = 0; i < 2; i++) {
     const s = sides[i];
     face(0x344f60, b0[i], a0[i], a1[i], b1[i]);
     tube(a0[i], a1[i], 0.119, body, 5, 0.119, true);
     tube(b0[i], b1[i], wagon ? 0.18 : 0.25, body, 5, wagon ? 0.16 : 0.21, true);
     tube(b1[i], a1[i], 0.105, body, 5);
-    tube([s * 2.79, h - 0.015, -0.55], [s * 2.235, roof - 0.12, -0.55], 0.104, dark, 4);
-    if (wagon) tube([s * 2.79, h - 0.02, -4.02], [s * 2.235, roof - 0.1, -4.02], 0.094, dark, 4);
+    if (van) {
+      // Panel sides behind the front doors.
+      const wall = (y, z) => [s * (y < 5 ? 2.84 : top + 0.05), y, z];
+      face(body, wall(h - 0.03, -7.55), wall(h - 0.03, 0.2), wall(roof - 0.1, 0.2), wall(roof - 0.1, -7.3));
+    }
+    tube([s * 2.79, h - 0.015, -0.55], [s * (top + 0.035), roof - 0.12, -0.55], 0.104, van ? body : dark, 4);
+    if (wagon && !pickup && !van) tube([s * 2.79, h - 0.02, -4.02], [s * 2.235, roof - 0.1, -4.02], 0.094, dark, 4);
     tube([s * 2.84, h - 0.045, rear], [s * 2.84, h - 0.14, 4.69], 0.048, bright, 4);
-    if (high) box(s * 1.92, roof + 0.05, roofMid, 0.093, 0.105, front - back - 0.65, steel);
+    if (high && !pickup && !van) box(s * 1.92, roof + 0.05, roofMid, 0.093, 0.105, front - back - 0.65, steel);
     side(s * 3.066, 1.17, 0, 0.115, 7.24, truck ? dark : steel);
     side(s * 3.062, (h + 0.72) / 2, -0.57, h - 1.18, 0.039, dark);
     for (const z of [-3.62, -0.06])
@@ -432,13 +455,13 @@ function bus(g, random) {
   for (let j = 0; j < 6; j++) end(-19.979, 0, 2.25 + j * 0.25, 5.02, 0.115, dark);
 }
 
-function freight(g, random, semi) {
+function freight(g, random, semi, plain) {
   const { box, side, end, tube } = g;
   const nose = semi ? 27.5 : 12.5,
     tail = -nose,
     split = nose - (semi ? 14.7 : 7.95),
     width = semi ? 8.46 : 8.2;
-  const color = choose(random, [0x32536b, 0xb44c32, 0xf1eee0, 0x286454, 0x7b3031]);
+  const painted = choose(random, [0x32536b, 0xb44c32, 0xf1eee0, 0x286454, 0x7b3031]), color = plain ? PAINT_MARK : painted;
   const top = semi ? 13.18 : 11.59,
     bed = semi ? 4 : 3.15;
   const length = split - tail,
