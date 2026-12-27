@@ -29,6 +29,19 @@ class SavedModels(unittest.TestCase):
                     self.assertGreaterEqual(score["covered"], .9)
                     self.assertLessEqual(score["median_ft"], .5)
 
+    def test_measured_openings_in_walk_match_the_saved_models(self):
+        folder = Path(__file__).resolve().parents[1] / "walk/house-details"
+        rows = json.loads((folder / "index.json").read_text())["rows"]
+        self.assertEqual({f.stem for f in folder.glob("*.bin")}, set(rows))
+        for row, entry in rows.items():
+            with self.subTest(row=row):
+                r = json.loads(Path(__file__).with_name("specs").joinpath(f"{row}.json").read_text())
+                self.assertEqual(entry["id"], r["building_id"])
+                self.assertEqual(entry["spec"], made.digest(json.dumps(r["spec"], sort_keys=True).encode()))
+                data = (folder / f"{row}.bin").read_bytes()
+                self.assertEqual(entry["file"], f"{row}.bin?v={made.digest(data)}")
+                self.assertEqual(entry["bytes"], len(data))
+
     def test_reject_changed_identity_or_camera_source(self):
         record = dict(snapshot="s", row=3, lot="2-1", building_id="B",
                       frame=dict(epsg=2249, origin=[25, 30], x_axis_deg=0, z0_navd88_ft=10),

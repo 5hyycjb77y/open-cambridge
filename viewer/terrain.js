@@ -734,7 +734,9 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
   const brick = foundation(plain ? mats.solid : mats.brick), stone = foundation(mats.solid);
   // The finish of a building's own footing course wins, so corners show one material.
   const course = new Map();
-  const footing = (b) => course.get(b[4]) || (plain ? [stone, footingPlain]
+  // A measured house carries the color of its own foundation.
+  const own = (b) => !plain && appearances?.get(b)?.footing;
+  const footing = (b) => own(b) ? [stone, own(b)] : course.get(b[4]) || (plain ? [stone, footingPlain]
     : ["stone", "concrete", "stucco", "glass", "metal", "drum", "shingle"].includes(
         group.userData.districtWalls?.get(b[4])?.kind ?? b[7]?.[0],
       ) ? [stone, footingStone] : [brick, footingBrick]);

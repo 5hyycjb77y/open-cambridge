@@ -21,6 +21,7 @@ import {
 } from "./building-geometry.mjs";
 export { fallback };
 import { chimneyRow, houseLook, paintOver, tiles as houseTiles } from "./house-models.mjs";
+import { detailFor, detailsNear, drawDetail, isMeasured } from "./house-details.mjs";
 import manifest from "../walk/tiles/index.json" with { type: "json" };
 const tiles = new Map(),
   models = new Map(),
@@ -58,8 +59,9 @@ export async function ensureTiles(x, y, plain = false) {
     ([, { bbox: [a, b, c, d] }, into]) =>
       (!plain || into === models) && a <= x + 1050 && b <= y + 1050 && c >= x - 1050 && d >= y - 1050,
   );
-  const result = await Promise.allSettled(
-    needed.map(([folder, t, into]) => {
+  const result = await Promise.allSettled([
+    ...(plain ? [] : detailsNear(x, y)),
+    ...needed.map(([folder, t, into]) => {
       const id = folder + t.id;
       if (!tiles.has(id))
         tiles.set(
@@ -71,11 +73,13 @@ export async function ensureTiles(x, y, plain = false) {
         );
       return tiles.get(id);
     }),
-  );
+  ]);
   return result.filter((r) => r.status === "rejected").length;
 }
 export const hasModel = (row) => models.has(row);
 export const modelFor = (row) => models.get(row);
+// The openings are drawn as measured, not laid out by Walk.
+export const hasOpenings = (b) => isMeasured(b) && !!detailFor(b);
 export const hasHouse = (b, group) =>
   !group?.userData.fallbackHouses?.has(b[4]) && drawn.has(b[4]) && !!houseLook(b);
 // The finish is part of the index. Keep it on the fallback shape
@@ -130,6 +134,13 @@ class Batch {
       this.uv.push(uv[i][0], uv[i][1]);
     }
     this.endFace(row, eave, room, frame, projected);
+  }
+  // Finished triangles for one building, already in the viewer's axes.
+  extend({ xyz, cols, uv }, row) {
+    for (let i = 0; i < xyz.length; i++) this.xyz.push(xyz[i]);
+    for (let i = 0; i < cols.length; i++) this.cols.push(cols[i]);
+    for (let i = 0; i < uv.length; i++) this.uv.push(uv[i]);
+    for (let i = 0; i < xyz.length; i += 9) this.endFace(row, 0, 0, paint("#ffffff"), true);
   }
   append(vertices, triangle, row, eave, room, roofTint, paintTint, frame) {
     let i = triangle * TRIANGLE_FLOATS;
@@ -401,6 +412,36 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const upperWall = top && paint(top[1]);
     const crownColor = top?.[3] && new T.Color(top[1]).multiplyScalar(1 / .55);
     const roofColor = design?.roof != null && new T.Color(design.roof).multiplyScalar(1 / .55);
+    // The finished model has its own windows, doors, porches and chimney.
+    const finished = own && !ready && distance < detail.entry && detailFor(b);
+    if (finished) {
+      const shingle = paintOver(look.roof, mats.shingle.mat, .45).toArray();
+      const surfaces = {
+        wall: { batch: batch(body ?? neutral), tint: (body ? baseTint : paint(look.wall)).toArray() },
+        roof: { batch: batch(mats.shingle.mat), tint: shingle },
+        brick: { batch: batch(mats.brick.mat), tint: paintOver(look.brick, mats.brick.mat).toArray() },
+        paint: { batch: batch(neutral) },
+      };
+      const dark = paint("#374754").toArray();
+      view.windows = drawDetail(finished, row, {
+        surfaces,
+        linear: (hex) => paint(hex).toArray(),
+        pane({ X, Y, u, v, low, width, height }) {
+          // Seat the room behind the glass on the floor under the window.
+          const base = low - Math.min(2.3, Math.max(0, low));
+          if (homes) return homes.entry(row, { X, Y, u, v, base, top: base + 8.4 }).pane(0, width, low, low + height, .01);
+          const at = (s, z) => [X - v * s * width / 2 + u * .01, Y + u * s * width / 2 + v * .01, z];
+          const [a, c, d, e] = [at(-1, low), at(1, low), at(1, low + height), at(-1, low + height)];
+          for (const tri of [[a, c, d], [a, d, e]])
+            batch(neutral).face(tri, row, [dark, dark, dark], roofUV(tri));
+        },
+      });
+      view.footing = paint(finished.footing);
+      view.detailed = true;
+      view.shop = null;
+      yield;
+      continue;
+    }
     // The model's chimneys are few enough to skip the worker.
     const stack = own && drawn.get(chimneyRow(row));
     if (stack) {
