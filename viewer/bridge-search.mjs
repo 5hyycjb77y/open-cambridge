@@ -40,7 +40,8 @@ export const bridges = [
     id: "westernbridge",
     title: "Western Avenue Bridge",
     hint: "Charles River",
-    point: [-1095, -4988],
+    // Pick the side of the road that makes Walk approach the deck from Cambridge.
+    point: [-1100, -4988],
     names: [["westernavenuebridge", 14], ["westernavebridge", 11], ["westernbridge", 8]],
   },
   {
@@ -54,7 +55,7 @@ export const bridges = [
     id: "andersonbridge",
     title: "Anderson Memorial Bridge",
     hint: "Charles River",
-    point: [-2898, -3134],
+    point: [-2899, -3133],
     names: [["andersonmemorialbridge", 5], ["andersonbridge", 5], ["larzandersonbridge", 5], ["nicholasandersonbridge", 9], ["greatbridge", 6]],
   },
 ];
