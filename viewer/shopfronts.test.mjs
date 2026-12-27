@@ -9,6 +9,7 @@ import { commercialRoofs, useCityRoof } from "./commercial-roofs.mjs";
 import survey from "./commercial-roofs.json" with { type: "json" };
 import { buildingSite, createTerrain } from "./terrain.js";
 import { readCity } from "./context.js";
+import { createNavigator } from "./navigation.mjs";
 import { ensureTiles, hasModel, shellInputs } from "./houses.js";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { districtFrames } from "./district-frames.mjs";
@@ -23,6 +24,7 @@ async function fixture(plain = false, onlyRow) {
   globalThis.fetch = async (path) => new Response(readFileSync(new URL("../" + path, import.meta.url)));
   try {
     const { P, B, streets } = await readCity();
+    const nav = createNavigator(streets.paths);
     const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
     const rows = B.filter((b) => Object.hasOwn(snapshot, b[4]) && (!onlyRow || b[4] === onlyRow));
     const peers = new Map();
@@ -41,7 +43,7 @@ async function fixture(plain = false, onlyRow) {
     const shapes = new Map(houses.map((h) => [h.row, h.model]));
     const obstructions = new Map();
     for (const b of near) {
-      const shape = shapes.get(b[4]) ?? fallback(b);
+      const shape = shapes.get(b[4]) ?? studies[b[4]]?.fittedFallback?.(b) ?? fallback(b);
       const { base } = buildingSite(b, terrain, streets);
       const roof = [];
       wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, (t) => {
@@ -52,8 +54,8 @@ async function fixture(plain = false, onlyRow) {
     const result = new Map();
     for (const b of rows) {
       const row = b[4],
-        shape = shapes.get(row),
-        s = studies[row];
+        s = studies[row],
+        shape = shapes.get(row) ?? s.fittedFallback?.(b) ?? fallback(b);
       const roof = [];
       const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
       const frames = districtFrames(b, faces, s, streets).map(({ f, tris }) => {
@@ -72,6 +74,8 @@ async function fixture(plain = false, onlyRow) {
       result.set(row, {
         b,
         lot,
+        nav,
+        roof,
         frames,
         s,
         shape,
@@ -115,6 +119,7 @@ const workshops = new Map([
   [15587, [12682, "69-5"]],
   [12911, [12963, "999-3783"]],
   [12890, [12963, "999-3783"]],
+  [12807, [12963, "999-3783"]],
   [12958, [12864, "48-21"]],
 ]);
 const solidShops = new Set([12864, 12890, 12911, 12923, 12958, 12963, 15587]);
@@ -124,7 +129,13 @@ test("each commercial elevation belongs to the matched building and all its parc
   assert.equal(cases.size, Object.keys(studies).length);
   for (const [row, { b, lot, s }] of cases) {
     const id = String(row);
-    assert.deepEqual(snapshot[row], [b[0], b.address, b[1], b[6][0], b[6][4], b[5], lot[2]], id);
+    const lock = [b[0], b.address, b[1], b[6]?.[0] ?? null, b[6]?.[4] ?? null, b[5], lot[2]];
+    if (!b[6]) {
+      assert.ok(row === 12807 || row === 16835);
+      lock.push(b[3]);
+      assert.equal(s.ring, JSON.stringify(b[3]));
+    }
+    assert.deepEqual(snapshot[row], lock, id);
     assert.ok(!b.sharedSite, id);
     if (row === 12958) {
       // Both parcels carry the same continuous rear gable. Never infer
@@ -167,15 +178,21 @@ test("each commercial elevation belongs to the matched building and all its parc
     } else assert.equal(lot.main, b, id);
     assert.equal(districtStudy(b), s, id);
     assert.equal(s.name, lot[0], id);
-    for (const key of ["height", "peak", "soffit", "canopy", "supported", "dependsOn"])
+    for (const key of ["height", "soffit", "canopy", "supported", "dependsOn"])
       assert.equal(s[key], undefined, id);
+    assert.equal(s.peak, row === 16835 ? 31 : undefined, id);
     // A new survey, missing mesh, split parcel, or a site-specific
     // treatment must take the building back out of this layer.
     const changed = [
       b.with(1, b[1] + 1),
-      b.with(6, null),
-      b.with(6, b[6].with(0, "new")),
-      b.with(6, b[6].with(4, b[6][4] + 0.1)),
+      ...(b[6] ? [
+        b.with(6, null),
+        b.with(6, b[6].with(0, "new")),
+        b.with(6, b[6].with(4, b[6][4] + 0.1)),
+      ] : [
+        b.with(6, ["new",100,"id+overlap","D-1",b[1]]),
+        b.with(3, [[b[3][0][0].with(0,b[3][0][0][0] + 1)]]),
+      ]),
       b.with(5, [...b[5], [1, 0.1]]),
       b.with(9, true),
     ];
@@ -212,6 +229,33 @@ test("wall studies keep the existing roof surveys and site notes available", () 
     const counts = kit.building(b, shape, dimensions(shape), 0);
     const fitted = counts.fans + counts.generators + counts.housings + counts.arrays;
     assert.equal(fitted, survey[row][2].length, String(row));
+  }
+});
+
+test("the evidence link reaches the section containing this exact building and any separate door matches a City address", () => {
+  const doc = readFileSync(new URL("../walk/SHOPFRONTS.md", import.meta.url), "utf8");
+  const groups = new Map(doc.split(/^### /m).slice(1).map(part => [
+    part.split("\n")[0].toLowerCase().replaceAll(" ", "-"), part,
+  ]));
+  const addresses = readFileSync(new URL("../data/addresses.csv", import.meta.url), "utf8");
+  for (const [row, { s, b, lot }] of cases) {
+    const section = groups.get(s.shopSources);
+    assert.ok(section?.includes(") · " + row + " | " + b[0] + " |"), String(row));
+    if (s.address)
+      assert.ok(addresses.includes("," + s.address + "," + lot[1] + "," + b[0] + ",BUILDING,"), String(row));
+  }
+});
+
+test("each special street view starts on a mapped road and aims into the selected roof", () => {
+  for (const [row, { nav, roof, frames: [f], s }] of cases) {
+    if (!s.streetView) continue;
+    const [x,y,e,n] = s.streetView;
+    const road = nav.nearest(x,y,{maxDist:4});
+    assert.ok(road,String(row));
+    assert.match(nav.sample(road).name,/^(Smith Pl|Fawcett St)$/);
+    const at = roofAt({...f,roof});
+    const u = (e-f.X)*f.u + (n-f.Y)*f.v, d = (n-f.Y)*f.u - (e-f.X)*f.v;
+    assert.ok(Number.isFinite(at(u,d)),String(row));
   }
 });
 
@@ -289,6 +333,92 @@ function covers(f, x, y, half, height) {
 }
 
 const close = { fine: true, mobile: false, dist: 40 };
+
+test("155 Fawcett fits the ridge to one wing and retains the footprint of the flat City extrusion", () => {
+  const { b, shape, frames: [f], s } = cases.get(16835);
+  const before = structuredClone(b[3]), city = fallback(b);
+  assert.equal(dimensions(city).h, b[1]);
+  assert.ok(Math.abs(dimensions(shape).h - districtHeight(b)) < 0.01);
+  const ring = b[3][0][0], polygon = [];
+  for (let i = 0; i < ring.length; i += 2) polygon.push([ring[i]/10,ring[i+1]/10]);
+  const area = points => Math.abs(points.reduce((sum,[x,y],i) => {
+    const [u,v] = points[(i+1)%points.length];
+    return sum + x*v - u*y;
+  },0))/2;
+  assert.ok(Math.abs(f.roof.reduce((sum,t) => sum + area(t),0) - area(polygon)) < 0.001);
+  // Sample both sides of the valley where the pitched roof meets the
+  // wall. The hall stays level even beside the higher part of the ridge.
+  const at = roofAt(f);
+  assert.ok(at(-42,85.6) < 18 && at(-42,165) < 19);
+  assert.ok(at(-42,126.6) > 30.8 && at(-42,131) < 30);
+  assert.equal(at(2,126.6), b[1]);
+  assert.equal(at(-42,70), -Infinity);
+  for (const changed of [
+    b.with(0,"new"), b.with(4,0), b.with(1,b[1]+0.1), b.with(6,["matched"]),
+    b.with(3,[[ring.with(21,ring[21]+1)]]),
+  ]) assert.equal(s.fittedFallback(changed), undefined);
+  assert.deepEqual(b[3],before);
+});
+
+test("the nine staggered lights stay on their individual pitches and the solar rows clear the roof boxes", () => {
+  const { frames:[f], s } = cases.get(16835), at = roofAt(f);
+  const { boxes, forms, panes } = trace(f,s,close);
+  const lights = forms.filter(([, , color]) => color === 0x93a4a3);
+  assert.equal(lights.length,9);
+  for (const [face] of lights) {
+    for (const [x,y,z] of face) {
+      assert.ok(x < 0 && Math.abs(y-at(x,-z)-0.23) < 0.001);
+    }
+  }
+  const groups = boxes.filter(a => a[6] === 0x9fa9ac);
+  assert.equal(groups.length,36);
+  const curbs = boxes.filter(a => a[6] === 0x777b78);
+  assert.equal(curbs.length,5);
+  for (const [x,,d,w,,l] of groups) {
+    assert.ok(x - w/2 > 0 && coversRoof(f,x,d,w,l));
+    for (const [u,,v,a,,b] of curbs)
+      assert.ok(Math.abs(u-x) >= (a+w)/2 || Math.abs(v-d) >= (l+b)/2);
+  }
+  assert.equal(panes.filter(a => a[1] === 16.35).length,10);
+  assert.equal(panes.filter(a => a[1] === 5.6).length,7);
+  assert.equal(trace({...f,roof:[]},s,close).forms.length,0);
+});
+
+test("the lumber office has a two-sided stair at the raised door and four stacks on its own roof", () => {
+  const { frames, s } = cases.get(12807);
+  const porch = frames.find(f => Math.abs(f.w - 7.09) < 0.1);
+  const { panes, boxes, forms } = trace(porch,s,close);
+  assert.equal(panes.length,1);
+  assert.equal(panes[0][5],3);
+  const steps = boxes.filter(a => a[4] === 0.13 && a[5] === 4.23);
+  assert.equal(steps.length,6);
+  for (const side of [-1,1]) {
+    const end = side > 0 ? porch.w : 0;
+    const tops = steps.filter(a => side*(a[0]-end) > 0).map(a => a[1]+a[4]);
+    const bottom = porch.rise(end+3.72*side,4.65)+0.39;
+    for (const [i,h] of tops.entries())
+      assert.ok(Math.abs(h - (2.64-(i+1)*(2.64-bottom)/4)) < 0.001);
+    assert.equal(tops.length,3);
+  }
+  assert.equal(forms.length,5);
+  assert.equal(trace(frames[0],s,close).columns.length,8);
+  assert.equal(trace({...frames[0],roof:[]},s,close).columns.length,0);
+});
+
+test("100 Smith turns the ribbons onto two streets and keeps the loading reveal and office portal separate", () => {
+  const { frames, s } = cases.get(12779);
+  assert.equal(survey[12779][2].length,1);
+  const face = width => trace(frames.find(f => Math.abs(f.w-width)<0.1),s,close);
+  assert.equal(face(27.13).panes.length,2);
+  assert.equal(face(55.32).panes.length,2);
+  const port = face(16.32), drive = face(218.83);
+  assert.equal(typeof port.drawn.recess,"function");
+  assert.equal(typeof drive.drawn.recess,"function");
+  assert.ok(port.panes.length === 3 && port.panes.every(a => a[2] < -1.5));
+  assert.equal(drive.panes.length,1);
+  assert.equal(drive.boxes.filter(a => a[6] === 0xd5d2c9).length,2);
+  assert.ok(face(163.83).panes.length === 0, "party wall with 155 Fawcett");
+});
 
 test("the loading frame at 125 opens only the two complete matching roof panels and three yard faces", () => {
   const { b, shape, s } = cases.get(12682);
@@ -623,8 +753,9 @@ test("the selected wall receives its own storefront and panes stay on the origin
         // threshold should clear the grade at both leaves of a double door.
         if (kind === 3 || kind === 7 || kind === 9) {
           let support = f.rise(x, z);
-          if (f.front && ((row === 12316 && z < -4) || row === 12471)) {
-            // The lobbies at 777 Concord and 77 Fawcett sit above grade.
+          if ((f.front && ((row === 12316 && z < -4) || row === 12471)) || row === 12807) {
+            // The lobbies at 777 Concord and 77 Fawcett, and the office
+            // in the lumber yard, sit above grade.
             // Both jambs and the first two feet outside must have a floor.
             const slab = boxes.find(([u, v, d, a, b, depth, , tilt, angle]) =>
               !tilt && !angle && b >= 0.3 && v + b > 0 && v + b < y &&

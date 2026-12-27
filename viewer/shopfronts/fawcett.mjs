@@ -12,7 +12,7 @@ import { charcoal, flashing, lamp, roofAt, roofLight, shutter, steel, surface, z
 const metal = { kind: "metal", minW: 2.2, minH: 5, seams: true };
 export const fawcett = {
   12709: { ...metal, bearing: 193, tone: 0x777771, roof: 0xc8ccca, floors: 1, paint: longShop },
-  12960: { ...metal, bearing: 190, tone: 0xaaaead, roof: 0x5b5d60, floors: 2, paint: factory },
+  12960: { ...metal, address: "180 Fawcett St", bearing: 190, tone: 0xaaaead, roof: 0x5b5d60, floors: 2, paint: factory },
 };
 const sash = 0x353538,
   red = 0xa13028,

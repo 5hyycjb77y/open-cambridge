@@ -224,7 +224,7 @@ test("all elevations fit their source triangles and draw at every detail level",
   for (const [row, study, draw] of plans) {
     try {
       const b = byRow.get(row);
-      const shape = shapes.get(row) ?? fallback(b, study.height);
+      const shape = shapes.get(row) ?? study.fittedFallback?.(b) ?? fallback(b, study.height);
       const size = dimensions(shape, study.supported);
       if (study.soffit) {
         assert.equal(study.type, "OVHD-WALKWAY");
@@ -265,7 +265,7 @@ test("only CambridgeSide receives the paired skylight peaks, never the adjoining
   for (const row of [15187, 16921]) {
     const [, s, draw] = plans.find(([r]) => r === row);
     const b = byRow.get(row),
-      shape = shapes.get(row) ?? fallback(b, s.height);
+      shape = shapes.get(row) ?? s.fittedFallback?.(b) ?? fallback(b, s.height);
     const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
     const peaks = new Set();
     const p = trace(row);
@@ -317,7 +317,7 @@ test("neighborhood fabric, trim and glazing survive projection onto the wall", (
   for (const { studies, draw } of neighborhoods) {
     for (const [id, study] of Object.entries(studies)) {
       const row = +id, b = byRow.get(row);
-      const shape = shapes.get(row) ?? fallback(b, study.height);
+      const shape = shapes.get(row) ?? study.fittedFallback?.(b) ?? fallback(b, study.height);
       const size = dimensions(shape, study.supported), roof = [];
       if (study.soffit) raiseLink(shape, study);
       const { faces } = wallPlanes(shape, size, b[7]?.[2], b[8]?.[2], null, (triangle) => roof.push(triangle));

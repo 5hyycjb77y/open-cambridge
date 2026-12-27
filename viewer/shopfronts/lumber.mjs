@@ -15,8 +15,8 @@ export const lumber = {
     ...metal, bearing: 96, frontX: -9400.6, frontY: 5380.7, groundSection: true,
     roof: 0x42454a, floors: 2, openRoof: loadingPanels, paint: timber,
   },
-  12729: { ...metal, bearing: 9, roof: 0xb9bcb9, floors: 1, paint: twins },
-  15587: { ...metal, bearing: 6, tone: 0xdddcd2, roof: 0xeeeada, floors: 1, paint: unit },
+  12729: { ...metal, address: "135 Fawcett St", bearing: 9, roof: 0xb9bcb9, floors: 1, paint: twins },
+  15587: { ...metal, address: "131 Fawcett St", bearing: 6, tone: 0xdddcd2, roof: 0xeeeada, floors: 1, paint: unit },
 };
 
 const barn = 0x973937,

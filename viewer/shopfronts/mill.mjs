@@ -9,7 +9,7 @@ import { charcoal, flashing, lamp, oxide, roofAt, steel, zinc } from "./shed-par
 const metal = { kind: "metal", floors: 1, minW: 2.2, minH: 5, bearing: 190, seams: true };
 export const mill = {
   12864: { ...metal, tone: 0xc8c7bd, roof: 0xd8dad2, paint: barrel },
-  12958: { ...metal, tone: 0xe2dfcd, roof: 0xc9cdc8, paint: gable },
+  12958: { ...metal, address: "176-R Fawcett St", tone: 0xe2dfcd, roof: 0xc9cdc8, paint: gable },
 };
 
 const pipe = 0xabb4b8,

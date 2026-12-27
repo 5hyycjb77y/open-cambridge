@@ -55,7 +55,11 @@ export function districtStudy(b) {
   if (study.supported && (b[2] !== "OVHD-WALKWAY" || !b[6] || study.sourcePeak == null)) return;
   // Measured clearances and artwork based on a construction-stage mesh
   // are valid only while its acquisition date, top and footprint match.
-  if (
+  // Only a drawing made on this exact extrusion can use a missing
+  // survey. Retire it as soon as a matched model becomes available.
+  if (study.sourcePeak === null) {
+    if (b[6] || !study.ring || study.sourceDate !== null || study.sourceHeight !== b[1]) return;
+  } else if (
     study.sourcePeak !== undefined &&
     (study.sourcePeak !== b[6]?.[4] || study.sourceDate !== b[6]?.[0] || study.sourceHeight !== b[1])
   ) return;
@@ -86,7 +90,9 @@ export function districtSites(near, x, y, mobile, hasModel, owned, distantSites,
     if (!study || (study.requiresTerrain && !terrainEnabled) || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
     const [l, s, r, n] = b.box;
     const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
-    if (study.height || study.peak || study.soffit || study.supported || distance < Math.max(drawRange, mobile ? 350 : 505) + frontageOverlap(b, study, drawRange)) sites.set(b[4], study);
+    // A fitted footprint supplies its own silhouette on the distant
+    // shell too. Its ridge does not need an extra batch of trim there.
+    if (study.height || (study.peak && !study.fittedFallback) || study.soffit || study.supported || distance < Math.max(drawRange, mobile ? 350 : 505) + frontageOverlap(b, study, drawRange)) sites.set(b[4], study);
     // Keep the same palette on a distant shell without asking for facade
     // geometry or a lighting atlas. Only the active sites own custom drawings.
     else if (b[2] === "BLDG" && !study.dependsOn) distantSites?.set(b[4], study);

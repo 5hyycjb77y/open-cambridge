@@ -269,7 +269,8 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       homes?.outbuilding?.(b,official);
     // An extruded worker shell has no pitched eaves. Keep the fitted
     // silhouette across a block transition even beyond the trim range.
-    const ready = plain || yard?.shape ? undefined : shells?.rows.get(row);
+    const roofFit = !official && !b[6] && design?.fittedFallback?.(b);
+    const ready = plain || yard?.shape || roofFit ? undefined : shells?.rows.get(row);
     view.workDetail = view.workFront = null;
     const proposed = !official && !ready ? design?.height ?? avenue?.height(b) : undefined;
     const customHeight = proposed !== b[1] ? proposed : undefined;
@@ -277,7 +278,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const estimate = project ?? (housing && !b[1] ? residentialHeight(b) : undefined);
     const pitch = housing && !ready && !official && customHeight == null ?
       pitchedHouse(b, b[1] || estimate) : null;
-    const shape = ready ? null : official || yard?.shape || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);
+    const shape = ready ? null : official || roofFit || yard?.shape || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);
     const size = ready ?? dimensions(shape, design?.supported);
     const { h, drop } = size;
     if (drop > 0 || (!official && !b[1] && !design?.height))
