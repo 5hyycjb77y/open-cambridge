@@ -60,6 +60,22 @@ class Kit(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "deck identity"):
             fits(dict(platform(200), id="2-2"))
 
+    def test_upper_floor_on_porch_posts_reaches_the_ground_in_walk(self):
+        import walk
+        frame = dict(origin=walk.ORIGIN.tolist(), x_axis_deg=0)
+        main = dict(type="mass", name="main", area=[0, 20, 0, 20], top=25)
+        upper = dict(type="mass", name="over the porch", area=[-5, 0, 0, 20], base=12, top=25)
+        posts = dict(type="column", name="posts", at=[[-4.5, 1], [-4.5, 19]], z=[3, 12], d=0.5)
+
+        def floor(*parts):  # the lowest point of the packed walls in front of the main house
+            v = walk.model(dict(spec=dict(parts=[main, *parts]), frame=frame), [])[0][0]
+            return v[v[:, 0] < -1][:, 2].min()
+
+        self.assertAlmostEqual(floor(upper, posts), 0, places=3)
+        self.assertAlmostEqual(floor(upper), 12, places=3)  # a bay or overhang without posts stays up
+        self.assertAlmostEqual(floor(upper, posts | {"z": [3, 9]}), 12, places=3)  # posts stop short
+        self.assertAlmostEqual(floor(upper, posts | {"at": [[-9, 1], [-4.5, 19]]}), 12, places=3)  # one stands elsewhere
+
     def test_porch_door_support(self):
         # Actual blocks made by shorthand, including a clipped floor and a railed top.
         spec = dict(parts=[dict(name="house", type="mass", area=[0, 25, -10, 10], top=32)],
