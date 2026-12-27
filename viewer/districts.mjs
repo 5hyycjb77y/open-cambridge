@@ -113,6 +113,29 @@ export function districtSites(near, x, y, mobile, hasModel, owned, distantSites,
   return sites;
 }
 
+// Some industrial sites have their lowest wall in a downhill yard.
+// Keep the measured datum through the switch to distant paint. A block
+// may be discarded mid-build, so never write it to Walk's terrain cache.
+export function districtSeats(near, distant, byRow, site) {
+  if (!near) return;
+  let placed;
+  for (const drawings of [near, distant]) {
+    if (!drawings) continue;
+    for (const [row, study] of drawings) {
+      if (study.surveyBase == null) continue;
+      const b = byRow.get(row);
+      if (!b || districtStudy(b) !== study) continue;
+      const ordinary = site(b);
+      (placed ??= new Map()).set(b, {
+        ...ordinary,
+        base: study.surveyBase,
+        bottom: Math.min(ordinary.bottom, study.surveyBase),
+      });
+    }
+  }
+  return placed;
+}
+
 // A survey-time construction fence intersects the completed station.
 // Fence and retaining wall IDs can coincide. Check the full run too.
 const stationFence = [

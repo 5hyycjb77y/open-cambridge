@@ -13,7 +13,7 @@ import { createNavigator } from "./navigation.mjs";
 import { ensureTiles, hasModel, shellInputs } from "./houses.js";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { districtFrames } from "./district-frames.mjs";
-import { districtLayer, districtStudy, districtSites, districtHeight, openPorch } from "./districts.mjs";
+import { districtLayer, districtStudy, districtSeats, districtSites, districtHeight, openPorch } from "./districts.mjs";
 import { studies, draw } from "./shopfronts/index.mjs";
 import { coversRoof } from "./shopfronts/flat-roof.mjs";
 import { roofAt } from "./shopfronts/shed-parts.mjs";
@@ -41,10 +41,14 @@ async function fixture(plain = false, onlyRow) {
     await Promise.all([...near].map((b) => ensureTiles(b.box[0], b.box[1])));
     const { houses } = shellInputs([...near], 1e5, 1e5, undefined, undefined, plain);
     const shapes = new Map(houses.map((h) => [h.row, h.model]));
+    const byRow = new Map(rows.map(b => [b[4],b]));
+    const standard = b => buildingSite(b,terrain,streets);
+    const seats = districtSeats(new Map(rows.map(b => [b[4],studies[b[4]]])),null,byRow,standard);
+    const placement = b => seats?.get(b) ?? standard(b);
     const obstructions = new Map();
     for (const b of near) {
       const shape = shapes.get(b[4]) ?? studies[b[4]]?.fittedFallback?.(b) ?? fallback(b);
-      const { base } = buildingSite(b, terrain, streets);
+      const { base } = placement(b);
       const roof = [];
       wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, (t) => {
         roof.push(t.map(([x, y, z]) => [x, y, base + z]));
@@ -64,7 +68,7 @@ async function fixture(plain = false, onlyRow) {
         );
         return { ...f, triangles, roof: f.front && s.seams ? roof : null };
       });
-      const site = buildingSite(b, terrain, streets),
+      const site = placement(b),
         lot = P[b[5][0][0]];
       for (const f of frames)
         f.rise = (a, d = 0) => terrain.elevationAt(f.X + a * f.u + d * f.v, f.Y + a * f.v - d * f.u) - site.base;
@@ -81,6 +85,7 @@ async function fixture(plain = false, onlyRow) {
         shape,
         neighbors,
         perimeters: streets.perimeters,
+        ordinary: standard(b),
         base: site.base,
         notes: await recordsFor(b, lot),
       });
@@ -334,22 +339,132 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("the two flights at 763 follow separate City stair polygons with a full landing over each grade", () => {
+  const { s, frames, base, shape } = cases.get(12690);
+  assert.ok(Math.abs(dimensions(shape).base - base) < 0.001);
+  for (const [frame, x, w, depth, landing, top] of [
+    [frames[0], 100.19, 5.33, 15.51, 6.91, 5.27],
+    [frames.find((q) => Math.abs(q.w - 52.7) < 0.1), 38.96, 8.03, 13.78, 5.07, 4.63],
+  ]) {
+    const { boxes, panes } = trace(frame, s, close);
+    const stairs = boxes.filter((q) => q[3] === w + 0.1 && q[4] === 0.12);
+    const slab = boxes.find((q) => q[3] === w && q[5] === landing);
+    const leaf = panes.find((q) => q[5] === 3 && Math.abs(q[0] - x) < 1.6);
+    assert.ok(Math.abs(slab[1] + slab[4] - top) < 0.001 && leaf[1] > top);
+    const foot = frame.rise(x, depth) + 0.357;
+    assert.equal(stairs.length, 7);
+    for (const [j, q] of stairs.entries()) {
+      assert.ok(q[2] > landing && q[2] < depth);
+      assert.ok(Math.abs(q[1] + q[4] - foot - ((j + 1) * (top - foot)) / 8) < 0.001);
+    }
+    const rails = boxes.filter((q) => q[8] === -Math.PI / 2);
+    assert.equal(rails.length, 2);
+    for (const [u, y, d, length, height, , , tilt] of rails) {
+      assert.ok(Math.abs(u - x) < w / 2 && Math.abs(u - x) > w / 2 - 0.2);
+      assert.ok(Math.abs(d - (Math.cos(tilt) * length) / 2 - landing) < 0.001);
+      assert.ok(Math.abs(y - (Math.sin(tilt) * length) / 2 - top - 2.91) < 0.001);
+      assert.ok(y + height + (Math.sin(tilt) * length) / 2 > foot + 2.9);
+    }
+  }
+});
+
+test("53 Smith keeps the lid of the projecting awning and opens the two east service bays", () => {
+  const { s, frames, roof } = cases.get(12604);
+  const soffit = roof.filter((t) => t.every((q) => Math.abs(q[2] - 12.096) < 0.02));
+  assert.equal(soffit.length, 3);
+  assert.equal(s.openRoof, undefined);
+  for (const mode of [close, { fine: false, mobile: true, dist: 290 }]) {
+    const [east, ...others] = frames.map((f) => trace(f, s, mode));
+    assert.equal(Math.round(east.drawn.bearing), 99);
+    assert.equal(others.filter((q) => q.drawn.omit).length, 4);
+    assert.ok(others.filter((q) => q.drawn.omit).every((q) => q.drawn.w < 9 && Math.abs(q.drawn.h - 12.096) < 0.02));
+    assert.equal(typeof east.drawn.recess, "function");
+    const floors = east.forms.filter((q) => q[2] === 0x777674);
+    assert.deepEqual(
+      floors.map((q) => q[0][2][2]),
+      [-17.2, -12.31],
+    );
+    assert.ok(east.panes.every(([x, , , w]) => x - w / 2 > 14.73 && x + w / 2 < 35.89));
+    assert.ok(east.panes.some((q) => q[5] === 3 && q[0] > 25.76 && q[0] < 34.4));
+  }
+});
+
+test("the sign at 679 Concord stands apart from the entry on the short diagonal", () => {
+  const { s, frames } = cases.get(12229);
+  const walls = frames.map((f) => trace(f, s, close));
+  const door = walls.find((q) => q.drawn.w < 4);
+  assert.equal(door.panes.filter((q) => q[5] === 3).length, 1);
+  const sign = walls.find((q) => q.drawn.h < 9 && q.drawn.w > 20);
+  assert.equal(sign.panes.length, 0);
+  assert.equal(sign.boxes.filter((q) => q[3] === 5.18).length, 3);
+  assert.ok(sign.forms.some(([path]) => path.some((q) => q[1] === 18.23)));
+  const seams = walls[0].forms.filter((q) => q[2] === 0x788087);
+  assert.equal(seams.length, 68);
+  const at = roofAt(walls[0].drawn);
+  for (const [path] of seams) for (const [x, y, z] of path) assert.ok(Math.abs(y - at(x, -z) - 0.118) < 0.001);
+});
+
+test("665 Concord seats both roof levels on the same survey datum in near and distant Illustrated blocks", () => {
+  const { b, s, ordinary, frames, base, shape } = cases.get(12190);
+  assert.ok(Math.abs(dimensions(shape).base - base) < 0.001);
+  assert.ok(ordinary.base - base > 6.1 && ordinary.base - base < 6.3);
+  assert.ok(Math.abs(frames[0].h + base - 26.07) < 0.02);
+  assert.ok(Math.abs(dimensions(shape).h + base - 31.53) < 0.02);
+  const rows = new Map([[12190, b]]);
+  const [x, y] = b.box;
+  for (const dist of [0, 1800]) {
+    const distant = new Map();
+    const near = districtSites([b], x - dist, y, false, hasModel, null, distant);
+    const seats = districtSeats(near, distant, rows, () => ordinary);
+    assert.equal(seats.get(b).base, base);
+    assert.equal(seats.get(b).low, ordinary.low);
+    assert.equal(seats.get(b).bottom, ordinary.bottom);
+    assert.notEqual(seats.get(b), ordinary);
+    assert.equal(near.has(12190), !dist);
+    assert.equal(
+      districtSeats(null, distant, rows, () => ordinary),
+      undefined,
+    );
+    const moved = new Map([[12190, b.with(1, 27)]]);
+    assert.equal(
+      districtSeats(near, distant, moved, () => ordinary),
+      undefined,
+    );
+  }
+  assert.equal(districtSites([b], x, y, false, hasModel, null, null, false).size, 0);
+  const reveal = trace(
+    frames.find((f) => Math.abs(f.w - 16.53) < 0.05),
+    s,
+    close,
+  );
+  assert.equal(typeof reveal.drawn.recess, "function");
+  assert.equal(reveal.panes.length, 2);
+  assert.ok(reveal.panes.every((q) => q[2] < -1.2 && q[2] > -1.3));
+});
+
 test("701 Concord keeps 27 bays on the street, 23 toward parking and only one raised entrance", () => {
   const { frames, s } = cases.get(12231);
-  for (const mode of [close, {fine:false,mobile:true,dist:285}]) {
-    const front = trace(frames[0],s,mode);
-    const parking = trace(frames.find(f => f.bearing > 279 && f.bearing < 281 && !f.base),s,mode);
-    for (const [side,count] of [[front,27],[parking,23]]) {
-      const fins = side.boxes.filter(q => q[3] === 0.295 || q[3] === 0.93);
+  for (const mode of [close, { fine: false, mobile: true, dist: 285 }]) {
+    const front = trace(frames[0], s, mode);
+    const parking = trace(
+      frames.find((f) => f.bearing > 279 && f.bearing < 281 && !f.base),
+      s,
+      mode,
+    );
+    for (const [side, count] of [
+      [front, 27],
+      [parking, 23],
+    ]) {
+      const fins = side.boxes.filter((q) => q[3] === 0.295 || q[3] === 0.93);
       assert.equal(fins.length, count + 1);
-      assert.equal(side.panes.filter(q => q[1] === 17.22).length,1);
-      assert.equal(side.panes.filter(q => q[5] === 3).length, side === front ? 2 : 0);
+      assert.equal(side.panes.filter((q) => q[1] === 17.22).length, 1);
+      assert.equal(side.panes.filter((q) => q[5] === 3).length, side === front ? 2 : 0);
     }
-    const hood = front.boxes.find(q => q[5] === 6.26);
+    const hood = front.boxes.find((q) => q[5] === 6.26);
     assert.ok(Math.abs(hood[1] + hood[4] - 14.23) < 0.001);
-    const treads = front.boxes.filter(q => q[4] === 0.12 && q[3] > 15);
-    assert.equal(treads.length,4);
-    assert.ok(treads.every(q => q[2] > 3.55 && q[1] + q[4] < 3.13));
+    const treads = front.boxes.filter((q) => q[4] === 0.12 && q[3] > 15);
+    assert.equal(treads.length, 4);
+    assert.ok(treads.every((q) => q[2] > 3.55 && q[1] + q[4] < 3.13));
   }
 });
 
@@ -772,9 +887,10 @@ test("the selected wall receives its own storefront and panes stay on the origin
         // threshold should clear the grade at both leaves of a double door.
         if (kind === 3 || kind === 7 || kind === 9) {
           let support = f.rise(x, z);
-          if ((f.front && ((row === 12316 && z < -4) || row === 12471 || row === 12231)) || row === 12807) {
-            // The lobbies at 777 Concord and 77 Fawcett, and the office
-            // in the lumber yard and the glass entrance at 701 sit above grade.
+          const stairDoor = row === 12690 && (f.front ? x > 97 : Math.abs(f.w - 52.7) < 0.12);
+          if ((f.front && ((row === 12316 && z < -4) || row === 12471 || row === 12231)) || row === 12807 || stairDoor) {
+            // The lobbies, raised workshops and steel flights have
+            // separate landing heights above their local sidewalks.
             // Both jambs and the first two feet outside must have a floor.
             const slab = boxes.find(([u, v, d, a, b, depth, , tilt, angle]) =>
               !tilt && !angle && b >= 0.3 && v + b > 0 && v + b < y &&

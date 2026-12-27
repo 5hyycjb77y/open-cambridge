@@ -32,6 +32,8 @@ import { solarYard } from "./fawcett-solar.mjs";
 import { yard } from "./fawcett-yard.mjs";
 import { smithCorner } from "./smith-corner.mjs";
 import { concordWest } from "./concord-west.mjs";
+import { driveThrough } from "./drive-through.mjs";
+import { repairs } from "./repairs.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -68,4 +70,6 @@ export const studies = studiesFor(
   yard,
   smithCorner,
   concordWest,
+  driveThrough,
+  repairs,
 );
