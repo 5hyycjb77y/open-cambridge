@@ -645,7 +645,6 @@ export const drawnHere = b => !!squareBuilding(b) || finishes[b[4]]?.[0] === b[0
 // "owned" picks out rows the Massachusetts Avenue layer draws. That layer also has the station
 // entrance and the elevator, so with it on they are left out here.
 export function addHarvardSquare(group, rows, x, y, mats, idea = false, owned = null) {
-  if (!nearHarvard(x, y)) return rows;
   const k = kit(group, mats), done = new Set();
   for (const b of rows) {
     if (owned?.(b)) continue;
@@ -663,7 +662,7 @@ export function addHarvardSquare(group, rows, x, y, mats, idea = false, owned = 
       done.add(b);
     }
   }
-  if (nearHarvard(x, y, 700)) {
+  if (nearHarvard(x, y)) {
     const phone = globalThis.innerWidth < 650;
     if (!owned) entrance(group, k);
     furniture(group, k, idea);

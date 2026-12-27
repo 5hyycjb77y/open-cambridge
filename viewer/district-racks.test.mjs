@@ -109,3 +109,23 @@ test("a garden follows the site through visibility and mobile detail changes", (
   assert.ok(near.some(p=>p[1]===1064 && p[3]===false));
   assert.ok(far.length && far.length<near.length && far.every(p=>p[3]===true));
 });
+
+test("a mobile street handoff keeps curbside bikes and garden tree silhouettes", () => {
+  const [row, , x, y] = racks[0];
+  const visible = new Set([row]);
+  const draw = (offset) => cycleParking(visible, x + offset, y, true, null, 155);
+  assert.deepEqual(draw(155).geometry.attributes.position.array, draw(0).geometry.attributes.position.array);
+  assert.equal(draw(550), undefined);
+  const garden = new Set([8257]);
+  const trees = (east, north) => {
+    const points = [];
+    courtPlantings(garden, {
+      tree: (...point) => points.push(point),
+      shrub: () => {},
+    }, east, north, true, 310);
+    return points;
+  };
+  const close = trees(1479, -1269);
+  assert.ok(close.length > 0);
+  assert.deepEqual(trees(1632, -1295), close);
+});

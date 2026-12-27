@@ -246,3 +246,76 @@ test("autumn foliage switches back for geometry and other light presets", () => 
     assert.equal(flag.value, colored);
   }
 });
+
+test("a side street keeps the Avenue height and owner without loading street furniture", t => {
+  const doc = globalThis.document;
+  const ctx = { setTransform() {}, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, fill() {} };
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  t.after(() => {
+    if (doc === undefined) delete globalThis.document;
+    else globalThis.document = doc;
+  });
+  const streets = read("streets.json.gz");
+  const bank = rows.get(17034);
+  const group = new T.Group();
+  const layer = avenueLayer({
+    group, all: [bank], near: [bank], streets, mobile: true, x: 2311, y: -3893, facadesOnly: true,
+  });
+  assert.equal(layer.life, undefined);
+  assert.equal(layer.height(bank), 42.65);
+  assert.equal(layer.affected.get(17034).estimate, 42.65);
+  assert.equal(bank[1], 193.6);
+  assert.equal(layer.height(Object.assign(bank.slice(), { 0: "other" })), 193.6);
+  assert.equal(group.children.length, 0);
+  layer.finish();
+  layer.field.texture.dispose();
+});
+
+test("the street skyline keeps tall silhouettes through the last block visible to the camera", () => {
+  const tower = (row, x, h) => Object.assign(
+    ["far", h, "BLDG", [[[10*x,0,10*x+100,0,10*x+100,100,10*x,100]]], row], { box: [x,0,x+10,10] });
+  const loaded = tower(90001, 725, 90);
+  const all = [loaded, tower(90002, 1500, 92), tower(90003, 2130, 104),
+    tower(90004, 2420, 175), tower(90005, 2080, 17)];
+  for (const corridor of [true, false]) for (const x of [0, -155]) {
+    const mesh = finishNow(skylineSteps({
+      group: new T.Group(), all, near: [loaded], x, y: 0, mobile: true, skylineRange: 2200 + 155,
+    }, corridor));
+    assert.deepEqual([...new Set(mesh.userData.rows)], [90002, 90003]);
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+  }
+});
+
+test("a distant tower keeps the setbacks in its loaded city tile with the right row and floor", () => {
+  const site = (x, id, height) => Object.assign(
+    ["far", height, "BLDG", [[[10*x,0,10*x+100,0,10*x+100,100,10*x,100]]], id],
+    { box: [x,0,x+10,10] });
+  const tower = site(1200, 90002, 171), shorter = site(1300, 90003, 69), outside = site(3100, 90004, 213);
+  const model = {
+    floor: 26, vertices: new Float32Array([1200,0,26, 1210,0,26, 1200,0,117,
+      1202,2,117, 1206,2,117, 1202,2,197, 1206,2,197, 1206,6,197]),
+    index: new Uint32Array([0,1,2, 3,4,5, 5,6,7]),
+  };
+  const original = structuredClone(model);
+  for (const loaded of [false, true]) {
+    const queries = [];
+    const mesh = finishNow(skylineSteps({
+      group: new T.Group(), all: [tower,shorter,outside], near: [], x: 0, y: 0, mobile: true, skylineRange: 2355,
+      modelFor(id) { queries.push(id); return loaded ? model : undefined; },
+    }));
+    assert.deepEqual(queries, [90002]);
+    const { position, uv } = mesh.geometry.attributes;
+    assert.ok(uv.array.every(Number.isFinite));
+    assert.equal(mesh.userData.rows.length * 3, position.count);
+    assert.equal(mesh.userData.rows.filter(row => row === 90002).length, loaded ? 3 : 8);
+    if (loaded) for (const [i, j] of model.index.entries()) {
+      assert.equal(position.getX(i), model.vertices[3*j]);
+      assert.equal(position.getY(i), model.vertices[3*j+2] - model.floor);
+      assert.equal(position.getZ(i), -model.vertices[3*j+1]);
+    }
+    assert.deepEqual(model, original);
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+  }
+});

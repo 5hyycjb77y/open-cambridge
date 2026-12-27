@@ -6,7 +6,7 @@ import { readCity } from "./context.js";
 import { houses, housesSteps, shellInputs, ensureTiles, hasModel } from "./houses.js";
 import { districtSites, districtLayer } from "./districts.mjs";
 import { buildShells } from "./building-geometry.mjs";
-import { distantWindows } from "./window-mask.mjs";
+import { distantWindows, projectedTrim, visibleTrim, flatWindowDistance } from "./window-mask.mjs";
 import { cedarShingles } from "./residential-finish.mjs";
 import { stride, walkDetail } from "./walk-visibility.mjs";
 import { runSlices } from "./slices.mjs";
@@ -59,6 +59,7 @@ test("block swaps keep wall and roof finishes, colors and texture coordinates", 
         const { framePaint, position } = painted.geometry.attributes;
         assert.equal(framePaint.count, position.count);
         assert.ok(framePaint.array.every(Number.isFinite));
+        for (let i = 0; i < framePaint.count; i++) assert.equal(framePaint.getW(i), 1);
       }
       const roof = group.children.find(m => m.material === mats.shingle.mat || m.material.name.startsWith("Flat roof "));
       assert.ok(roof);
@@ -74,6 +75,17 @@ test("block swaps keep wall and roof finishes, colors and texture coordinates", 
     houses(approach, [b], new Set(), mats, false, streets, x - stride - 32, y,
       null, null, null, null, walkDetail);
     assert.equal(b.windows, bays, "nearby opening count changed on row " + row);
+    // The wall and its relief must agree. A close wall suppresses the
+    // painting, while the openings of a distant wall are always painted.
+    const tags = approach.children.flatMap(m => {
+      const paint = m.geometry.attributes.framePaint;
+      if (!paint) return [];
+      assert.equal(paint.itemSize, 4);
+      return Array.from({ length: paint.count }, (_, i) => paint.getW(i));
+    });
+    assert.ok(tags.includes(0), "missing wall mask on row " + row);
+    assert.ok(approach.children.some(m => m.geometry.attributes.projected?.array.includes(1)));
+    assert.deepEqual(wallData(approach, row, texture), close.walls);
     assert.deepEqual(draw(x - 500), close);
     assert.deepEqual(draw(x - 500, true), close);
     assert.deepEqual(draw(x), close);
@@ -129,6 +141,15 @@ test("district walls, crowns and roofs retain the illustrated palette beyond the
     }
     assert.ok(colors.length);
     return colors.sort();
+  }
+  // Walk requests more overlap, but the standalone district default below
+  // still exercises the distant painted shell and the worker handoff.
+  for (const mobile of [true, false]) {
+    const at = d => districtSites([b], x - d, y, mobile, hasModel, null, null, true, walkDetail.district);
+    assert.ok(at(510).has(row));
+    assert.ok(at(750).has(row), "keep the tall facade one more block");
+    assert.ok(at(walkDetail.district + 224).has(row));
+    assert.ok(!at(walkDetail.district + 225).has(row));
   }
   const near = draw(0);
   assert.deepEqual(draw(490, false, true), near, "retain the crown even if no frames are drawn");
@@ -213,4 +234,44 @@ test("sliced construction keeps differently painted buildings in one batch with 
   const next = walls[0].userData.rows.indexOf(rows[1][4]) * 3;
   assert.notEqual(color.getX(0), color.getX(next));
   assert.notEqual(framePaint.getX(0), framePaint.getX(next));
+});
+
+test("only trim with matching painted openings leaves the street view", () => {
+  const group = new T.Group(), original = new T.MeshLambertMaterial(), eligible = new Set([2, 4]);
+  const camera = new T.PerspectiveCamera();
+  assert.ok(walkDetail.windows >= stride + flatWindowDistance);
+  assert.ok(walkDetail.apartments >= stride + flatWindowDistance);
+  function cell(rows) {
+    const mesh = new T.InstancedMesh(new T.BoxGeometry(), original, rows.length);
+    mesh.boundingSphere = new T.Sphere(new T.Vector3(10, 0, 0), 15);
+    group.add(mesh);
+    projectedTrim(group, mesh, Uint32Array.from(rows), eligible);
+    return mesh;
+  }
+  const mixed = cell([3, 2, 2, 4, 3, 2]), all = cell([4, 4, 2]), none = cell([3]);
+  assert.deepEqual([...mixed.geometry.attributes.projected.array], [0, 1, 1, 1, 0, 1]);
+  assert.deepEqual([...all.geometry.attributes.projected.array], [1, 1, 1]);
+  assert.equal(all.material, mixed.material);
+  assert.notEqual(all.material, original);
+  assert.equal(none.material, original);
+  assert.equal(none.geometry.attributes.projected, undefined);
+  const trim = { ...T.ShaderLib.lambert, uniforms: {} };
+  const wall = { ...T.ShaderLib.lambert, uniforms: {} };
+  all.material.onBeforeCompile(trim);
+  distantWindows(mats.boards.mat, true, "paired").onBeforeCompile(wall);
+  assert.equal(trim.uniforms.streetWindows, wall.uniforms.streetWindows);
+  assert.match(trim.fragmentShader, /vProjected > .5 && usePainting\(\)/);
+  assert.match(wall.fragmentShader, /vProjected > .5 && !usePainting\(\)/);
+  camera.position.x = flatWindowDistance + 24;
+  visibleTrim(group, camera, true);
+  assert.equal(all.visible, true);
+  camera.position.x += 5;
+  visibleTrim(group, camera, true);
+  assert.equal(trim.uniforms.streetWindows.value, true);
+  assert.equal(all.visible, false);
+  assert.equal(mixed.visible, true);
+  assert.equal(none.visible, true);
+  visibleTrim(group, camera, false);
+  assert.equal(all.visible, true);
+  assert.equal(trim.uniforms.streetWindows.value, false);
 });

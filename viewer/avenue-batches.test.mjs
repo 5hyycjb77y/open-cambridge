@@ -58,3 +58,32 @@ test("lettering keeps its pixel insets and picking rows on a compact sheet", t =
     }
   }
 });
+
+test("splitting a street into trim cells preserves rows, transforms, sill grades and colors", () => {
+  function draw(cell) {
+    const group = new Group();
+    const pens = facadeBatches(group, null, null, true, "District", cell);
+    for (const [row, X] of [[42, -205], [43, -194], [75, 8], [88, 400]]) {
+      const pen = pens.writer({ X, Y: 3, w: 20, u: 1, v: 0, row, trimGrade: row / 4 });
+      pen.box(10, 2, .3, 18, .4, .5, 0x865432);
+      pen.box(5, 3, .3, 2, 4, .2, 0x345678);
+    }
+    pens.finish();
+    const seen = [];
+    for (const mesh of group.children) {
+      assert.ok(mesh.userData.seatTrim);
+      assert.ok(mesh.castShadow && mesh.receiveShadow);
+      for (let i = 0; i < mesh.count; i++) {
+        seen.push([mesh.userData.instances[i], mesh.userData.trimGrades[i],
+          ...mesh.instanceMatrix.array.slice(16 * i, 16 * i + 16),
+          ...mesh.instanceColor.array.slice(3 * i, 3 * i + 3)]);
+      }
+    }
+    return { seen, count: group.children.length };
+  }
+  const together = draw(), split = draw(165);
+  assert.equal(together.count, 1);
+  assert.equal(split.count, 3);
+  assert.equal(split.seen.length, 8);
+  assert.deepEqual(split.seen, together.seen);
+});

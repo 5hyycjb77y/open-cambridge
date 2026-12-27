@@ -152,3 +152,24 @@ test("a missing short name can still select a form from the recorded genus", () 
   assert.equal(title, "Acer rubrum");
   assert.ok(!lines.includes(title));
 });
+
+test("a hidden or fully faded tree cannot take a tap from the visible row behind it", () => {
+  const trees = new T.Group(), eye = new T.Vector2();
+  const front = new T.Mesh(new T.PlaneGeometry(2, 2));
+  front.geometry.setAttribute("treeRoot", new T.Int16BufferAttribute(new Int16Array(8), 2));
+  front.userData.treeRanges = [0, 2, 0];
+  front.userData.canopy = { eye, from: [32, 58], to: [113, 165] };
+  const back = new T.Mesh(new T.PlaneGeometry(2, 2));
+  back.userData.treeRanges = [0, 2, 41];
+  back.position.z = -1;
+  trees.add(front, back);
+  trees.updateMatrixWorld();
+  const ray = new T.Raycaster(new T.Vector3(0, 0, 3), new T.Vector3(0, 0, -1));
+  for (const [distance, record] of [[0, 41], [32, 41], [70, 0], [165, 41], [400, 41]]) {
+    eye.set(-distance, 0);
+    assert.equal(treeHit(ray, trees), record);
+  }
+  eye.set(0, 70);
+  front.visible = false;
+  assert.equal(treeHit(ray, trees), 41);
+});

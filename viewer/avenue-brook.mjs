@@ -75,19 +75,17 @@ const canopy = [
   [-95, 211, 18],
   [-120, 96, 21],
 ];
-function grove(group, x, y, mobile) {
+function grove(group, mobile) {
   const trees = new T.Group();
   const flora = greenery(T, trees, 0.31, { castShadows: true });
-  const near = canopy
-    .map(([t, d, k]) => {
-      const [u, v] = xy(t, d);
-      return [u, v, k, Math.hypot(u - x, v - y)];
-    })
-    .sort((a, b) => a[3] - b[3]);
-  for (const [u, v, k, l] of near.slice(0, mobile ? 22 : 52)) {
-    if (l > (mobile ? 355 : 485)) break;
-    flora.tree(u, -v, k);
-    if (l < 315 && Math.abs(Math.sin(u)) > 0.32) {
+  // These sixty illustrated trees are separate from the City inventory.
+  // Keep both banks in view from the parkway. Give the trees beside the
+  // roads full branches and the interior of the grove lighter crowns.
+  for (const [t, d, k] of canopy) {
+    const [u, v] = xy(t, d);
+    const outer = Math.min(Math.abs(t), Math.abs(d)) > (mobile ? 90 : 170);
+    flora.tree(u, -v, k, outer);
+    if (!outer && Math.abs(Math.sin(u)) > 0.32) {
       flora.shrub(u - 1, -v + 1, 6 + k * 0.14, 2 + k * 0.064);
       if (!mobile) flora.shrub(u + 5, -v + 3, 5, 2.4);
     }
@@ -140,10 +138,14 @@ function islandPaint(streets, add) {
       );
   }
 }
-export function avenueBrook(group, streets, x, y, mats, mobile) {
-  if (Math.hypot(x + 6518, y - 8342) > 680) return null;
+// The grove can be seen from the parkway well outside the lane paint.
+export const nearBrook = (x, y) => Math.hypot(x + 6518, y - 8342) <= 1040;
+export function avenueBrook(group, streets, x, y, mats, mobile, groveOnly = false) {
+  if (!group || !nearBrook(x, y)) return null;
   if (!streets.paths.some(([name, , , a, b]) => name === "Massachusetts Ave" && (a === 1009 || b === 1009)))
     return null;
+  if (groveOnly || Math.hypot(x + 6518, y - 8342) > 680)
+    return typeof document === "undefined" ? null : grove(group, mobile);
   const pos = [],
     rgb = [],
     ix = [];
@@ -333,5 +335,5 @@ export function avenueBrook(group, streets, x, y, mats, mobile) {
   mesh.receiveShadow = true;
   mesh.name = "Alewife Brook • lane paint and planting beds";
   group.add(mesh);
-  return typeof document === "undefined" ? null : grove(group, x, y, mobile);
+  return typeof document === "undefined" ? null : grove(group, mobile);
 }

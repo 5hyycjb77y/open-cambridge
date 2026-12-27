@@ -255,16 +255,18 @@ export const courts = new Map([
   ],
 ]);
 
-export function courtPlantings(sites, flora, x, y, mobile = false) {
+export function courtPlantings(sites, flora, x, y, mobile = false, overlap = 0) {
   if (!sites) return;
-  const reach = mobile ? 354 : 506,
-    near = mobile ? 123 : 209;
+  const reach = (mobile ? 354 : 506) + overlap,
+    near = (mobile ? 123 : 209) + overlap;
   for (const row of sites.keys()) {
     const plot = courts.get(row);
     if (!plot) continue;
     for (const [a, b, d] of plot.trees) {
       const distance = Math.hypot(x - a, y - b);
-      if (distance <= reach) flora.tree(a, -b, d, distance > near);
+      // Walk already draws these small gardens only on loaded lots.
+      // Keep each tree's silhouette throughout the overlapping blocks.
+      if (distance <= reach) flora.tree(a, -b, d, !overlap && distance > near);
     }
     for (const [a, b, w, h] of plot.shrubs) {
       if (Math.hypot(x - a, y - b) <= near + 28) flora.shrub(a, -b, w, h);

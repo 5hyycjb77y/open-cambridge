@@ -67,6 +67,7 @@ export async function ensureTiles(x, y) {
   return result.filter((r) => r.status === "rejected").length;
 }
 export const hasModel = (row) => models.has(row);
+export const modelFor = (row) => models.get(row);
 const cache = new Map();
 let sharpness = 4;
 export function setFacadeSharpness(n) {
@@ -97,12 +98,12 @@ class Batch {
     this.frames = mat.defaultAttributeValues?.framePaint ? [] : null;
   }
   // One eave and room seed per face, including worker triangles and roofs.
-  endFace(row, eave, room, frame) {
-    if (this.frames) for (let i = 0; i < 3; i++) this.frames.push(frame.r, frame.g, frame.b);
+  endFace(row, eave, room, frame, projected) {
+    if (this.frames) for (let i = 0; i < 3; i++) this.frames.push(frame.r, frame.g, frame.b, projected ? 0 : 1);
     this.owners.push(row);
     this.info?.push(eave, room, eave, room, eave, room);
   }
-  face(points, row, colors, uv, eave = 0, room = 0, frame) {
+  face(points, row, colors, uv, eave = 0, room = 0, frame, projected) {
     for (let i = 0; i < 3; i++) {
       const [x, y, z] = points[i],
         c = colors[i];
@@ -110,7 +111,7 @@ class Batch {
       this.cols.push(c[0], c[1], c[2]);
       this.uv.push(uv[i][0], uv[i][1]);
     }
-    this.endFace(row, eave, room, frame);
+    this.endFace(row, eave, room, frame, projected);
   }
   append(vertices, triangle, row, eave, room, roofTint, paintTint, frame) {
     let i = triangle * TRIANGLE_FLOATS;
@@ -134,7 +135,7 @@ class Batch {
     g.setAttribute("color", new T.Float32BufferAttribute(this.cols, 3));
     g.setAttribute("uv", new T.Float32BufferAttribute(this.uv, 2));
     if (this.info) g.setAttribute("wallInfo", new T.Float32BufferAttribute(this.info, 2));
-    if (this.frames) g.setAttribute("framePaint", new T.Float32BufferAttribute(this.frames, 3));
+    if (this.frames) g.setAttribute("framePaint", new T.Float32BufferAttribute(this.frames, 4));
     g.computeVertexNormals();
     const m = new T.Mesh(g, this.mat);
     m.userData.rows = new Uint32Array(this.owners);
@@ -362,20 +363,23 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     if (illustrated || avenueFront) view.detailed = false;
     // Authored Avenue fronts retain ownership of the walls. Fit surveyed
     // roof equipment only to the corresponding City mesh.
+    // Match the roof, attic and wall detail available from the closest
+    // camera position in this block, including the side facing a turn.
+    const trimDistance = Math.max(0, distance - (detail.overlap ?? 0));
     const closeWork = work && !aux && distance < (detail.commercial ?? 240);
     if (closeWork && !avenueFront) view.workDetail = work;
     // On the Avenue only unclaimed side and rear planes receive relief.
     const walls = closeWork && !view.detailed ?
       workWalls.building(view, faces, levels, style, distance, streets) : null;
     const equipment = official && !plain && !replaceFront && !aux && useCityRoof(b, design)
-      ? workRoofs.building(b, shape, size, distance) : null;
+      ? workRoofs.building(b, shape, size, trimDistance) : null;
     const edge = closeWork && !housing ?
-      roofs.building({...b, homeDetail:true}, shape, size, distance, style) : null;
+      roofs.building({...b, homeDetail:true}, shape, size, trimDistance, style) : null;
     if (housing && !aux && distance < (detail.residential ?? 230)) {
-      const profile = roofs.building(view, shape, size, distance, style);
+      const profile = roofs.building(view, shape, size, trimDistance, style);
       const openings = view.detailed && slopes ? atticOpenings(view, faces, h, slopes) : [];
-      attic.add(view, openings, style, distance < 95);
-      const frame = !walls && !avenueFront && !view.detailed && !domestic && !apartment && distance<175
+      attic.add(view, openings, style, trimDistance < 95);
+      const frame = !walls && !avenueFront && !view.detailed && !domestic && !apartment && trimDistance < 175
         ? attic.frame(view,faces,modern,style) : 0;
       applied.set(row, { pitch: pitch ? b[8][0] : "", profile, frame,
         attic: openings.length, sash: openings.filter(o=>o.sash).length });
@@ -387,8 +391,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       const finish = art?.profile
         ? (noWindows ? paintedWall() : distantWindows(paintedWall(), false, art.profile))
         : art?.material;
+      const projected = detail.windowBlend && view.detailed && !noWindows && !finish && !upper;
       const material = finish ?? (upper ? neutral : view.detailed
-        ? body
+        ? projected ? wall : body
         : plain
           ? neutral
           : noWindows && !(project && reg.lo > 4)
@@ -418,6 +423,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         eave,
         interior,
         frame || (art?.profile && paint(style.trim)),
+        projected,
       );
     });
     const site =
@@ -429,7 +435,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       workplaces.set(row, { walls, equipment, edge, front:view.workFront, project });
   }
   yield;
-  workWalls.flush();
+  workWalls.flush(detail.trimCell ? decoration : null);
   yield;
   workRoofs.flush();
   yield;

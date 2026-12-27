@@ -244,11 +244,11 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
   // main numbers the main limb each piece belongs to. 0 is the trunk.
   let limbNumber = 0;
   const put = (x, y, z, p, size) => {
-    const d = [x - X[p], y - Y[p], z - Z[p]], l = Math.hypot(...d) || 0.01;
+    const dx = x - X[p], dy = y - Y[p], dz = z - Z[p], l = Math.hypot(dx, dy, dz) || 0.01;
     born.push(size);
     main.push(main[p] || limbNumber);
     length.push(length[p] + l);
-    way.push(d.map((c) => c / l));
+    way.push([dx / l, dy / l, dz / l]);
     return add(x, y, z, p);
   };
   // The trunk shifts away from each limb it gives off, so it is never a straight pole.
@@ -329,6 +329,7 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
 
   // Twigs, oldest first. An end appeared when the young crown, the same shape but
   // smaller, first reached it. It joins the wood that was there at the time.
+  const branches = X.length;
   const young = { ...size, base: Math.min(size.base, size.height * 0.2) };
   const age = (p) => {
     const d = Math.hypot(p[0], p[2]), a = Math.atan2(-p[2], p[0]);
@@ -348,19 +349,18 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     const own = ((0.7 + 0.28 * rule.leader) * out) / (out + widest * 0.15);
     const side = ((1 - own) * out) / far + own * Math.sin(slope), f = [(p[0] / out) * side, ((1 - own) * (p[1] - fork * 0.7)) / far + own * Math.cos(slope), (p[2] / out) * side];
     for (let i = 1; i < X.length; i++) {
-      if (born[i] > t || Y[i] < fork) continue;
       const dx = p[0] - X[i], dy = p[1] - Y[i], dz = p[2] - Z[i], d2 = dx * dx + dy * dy + dz * dz;
-      if (d2 > least * least) continue;
+      if (d2 > least * least || born[i] > t || Y[i] < fork) continue;
       const d = Math.sqrt(d2) || 0.01, w = way[i];
       // Shoots grow only so fast. Wood that is too young could not have got here in
       // time, which stops twigs creeping around the outside of the crown.
       const late = Math.max(0, born[i] + (0.75 * d) / far - t - 0.02);
       // Prefer near wood that points this way, outward growth and short routes to the root.
       const cost = d * (1.9 - (0.45 * (dx * w[0] + dy * w[1] + dz * w[2]) + 0.45 * (dx * f[0] + dy * f[1] + dz * f[2])) / d)
-        + 0.1 * length[i] + late * far * 5 + (stem.has(i) ? step * (straight ? 0.4 : 2.5) : 0);
+        + 0.1 * length[i] + late * far * 5 + (i < branches && stem.has(i) ? step * (straight ? 0.4 : 2.5) : 0);
       // The lowest limb had the space to itself first, so it holds more of the crown,
       // except under a straight leader, which outgrows every limb.
-      const claim = (main[i] === 1 && !straight ? cost * 0.9 : cost) * (lead.has(i) ? 0.8 : 1);
+      const claim = (main[i] === 1 && !straight ? cost * 0.9 : cost) * (i < branches && lead.has(i) ? 0.8 : 1);
       if (claim < least) (least = claim), (at = i);
     }
     const to = [p[0] - X[at], p[1] - Y[at], p[2] - Z[at]], l = Math.hypot(...to) || 0.01;
@@ -448,7 +448,11 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
             if (!dark) continue;
             const below = ((h - 1) * n + u) * n + w;
             grid[below] += dark * 0.4;
-            for (const k of [1, -1, n, -n]) grid[below + k] += dark * 0.15;
+            const side = dark * 0.15;
+            grid[below + 1] += side;
+            grid[below - 1] += side;
+            grid[below + n] += side;
+            grid[below - n] += side;
           }
       light = new Float32Array(X.length);
       live = new Uint16Array(X.length);
@@ -499,19 +503,25 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
       if (!gone[i] && area[i] > 3) wood.push(i);
     }
     const mid = (i) => [X, Y, Z].map((c) => Math.floor((c[i] + c[P[i]]) / 2 / cell) + 512);
-    const thick = (i) => (size.dbh / 24) * (area[i] / area[0]) ** (1 / N);
-    const between = (i, j) => Math.hypot(X[i] - X[j], Y[i] - Y[j], Z[i] - Z[j]);
+    const radius = new Float64Array(X.length);
+    const thick = (i) => radius[i] ||= (size.dbh / 24) * (area[i] / area[0]) ** (1 / N);
+    const close = (i, j) => {
+      const x = X[i] - X[j], y = Y[i] - Y[j], z = Z[i] - Z[j];
+      return x * x + y * y + z * z < cell * cell;
+    };
     const sway = step * 0.04, hits = [];
     for (const i of wood) {
       const [a, b, c] = mid(i);
-      for (let u = a - 1; u <= a + 1; u++) for (let v = b - 1; v <= b + 1; v++) for (let w = c - 1; w <= c + 1; w++)
-        for (const j of cells.get((u * 1024 + v) * 1024 + w) || []) {
+      for (let u = a - 1; u <= a + 1; u++) for (let v = b - 1; v <= b + 1; v++) for (let w = c - 1; w <= c + 1; w++) {
+        const neighbours = cells.get((u * 1024 + v) * 1024 + w);
+        if (!neighbours) continue;
+        for (const j of neighbours) {
           if (base[i] === base[j]) continue;
           // Wood always meets where a branch joins. Only count contact beyond that.
-          const near = step * 1.2;
-          if (between(i, P[base[j]]) < near || between(j, P[base[i]]) < near) continue;
+          if (close(i, P[base[j]]) || close(j, P[base[i]])) continue;
           if (segments(i, j) < thick(i) + thick(j) + sway) hits.push([i, j]);
         }
+      }
       const key = (a * 1024 + b) * 1024 + c;
       cells.has(key) ? cells.get(key).push(i) : cells.set(key, [i]);
     }
@@ -541,7 +551,7 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     let s = m > 1e-9 ? fit((b * f - c * e) / m) : 0;
     const t = fit((b * s + f) / e);
     s = fit((b * t - c) / a);
-    return Math.hypot(...r.map((v, k) => v + d1[k] * s - d2[k] * t));
+    return Math.hypot(r[0] + d1[0] * s - d2[0] * t, r[1] + d1[1] * s - d2[1] * t, r[2] + d1[2] * s - d2[2] * t);
   }
 
   const count = X.length;
@@ -558,11 +568,15 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
   // At each fork the pipe model shares out the wood. Between forks a real limb also feeds
   // many small side twigs that are not drawn, so it thins with the distance left to its tip.
   // With this power, limbs come near the 1.5 that keeps the bend alike at any size.
-  const long = new Float64Array(count), seg = (i) => Math.hypot(X[i] - X[P[i]], Y[i] - Y[P[i]], Z[i] - Z[P[i]]);
-  for (let i = count - 1; i > 0; i--) long[P[i]] = Math.max(long[P[i]], long[i] + seg(i));
+  const long = new Float64Array(count), span = new Float64Array(count);
+  const seg = (i) => Math.hypot(X[i] - X[P[i]], Y[i] - Y[P[i]], Z[i] - Z[P[i]]);
+  for (let i = count - 1; i > 0; i--) {
+    span[i] = seg(i);
+    long[P[i]] = Math.max(long[P[i]], long[i] + span[i]);
+  }
   r[0] = trunk;
   for (let i = 1; i < count; i++) {
-    const p = P[i], far = long[i] + step, thin = Y[i] < 4.5 ? 1 : (far / (far + seg(i))) ** 0.5;
+    const p = P[i], far = long[i] + step, thin = Y[i] < 4.5 ? 1 : (far / (far + span[i])) ** 0.5;
     r[i] = Math.max(tip, r[p] * (area[i] / area[p]) ** (1 / N) * thin);
   }
   for (let i = 0; i < count; i++) {
@@ -601,27 +615,39 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     // A leaf and its twiglet weigh about 0.05 lb per square foot of leaf.
     const leaf = (0.05 * leafLayers(rule) * Math.PI * size.spread.reduce((t, v) => t + v * v, 0)) / size.spread.length;
     // Leaves hang all along the thin wood, not only at its ends.
-    const leafy = (i) => (r[i] < 0.08 || !kids[i] ? seg(i) : 0);
+    const leafy = (i) => (r[i] < 0.08 || !kids[i] ? span[i] : 0);
     let shoots = 0;
     for (let i = 1; i < count; i++) shoots += leafy(i);
     // Wood under load for years keeps bending, to about three times its first bend. Twigs
     // are too young for that, and their new growth turns up to the light.
     const set = (thick) => 0.5 + 2.5 * Math.min(1, thick / 0.15), fixed = new Uint8Array(count), before = X.map((x, i) => Math.hypot(x, Z[i]));
     for (let i = 0; i >= 0; i = heir[i]) fixed[i] = 1;
+    // Radius, stiffness and wood properties are the same in each
+    // round. Only the mass distribution and segment lengths change.
+    const stiffness = new Float64Array(count), settle = new Float64Array(count);
+    for (let i = 1; i < count; i++) if (!fixed[i]) {
+      const thick = (r[i] + Math.min(r[P[i]], r[i] * 1.3)) / 2;
+      stiffness[i] = E * Math.PI * thick ** 4 / 4;
+      settle[i] = set(thick);
+    }
     const m = new Float64Array(count), mx = new Float64Array(count), mz = new Float64Array(count);
+    const ax = new Float64Array(count), az = new Float64Array(count);
     for (let round = 0; round < 4; round++) {
       m.fill(0), mx.fill(0), mz.fill(0);
       for (let i = count - 1; i > 0; i--) {
-        const p = P[i], own = Math.PI * r[i] * r[i] * seg(i) * wood + (leaf * leafy(i)) / shoots;
+        // Mass and bending use the same segment before it rotates. Measure
+        // it once per round, retaining the original order of the rotations.
+        if (round) span[i] = seg(i);
+        const p = P[i], own = Math.PI * r[i] * r[i] * span[i] * wood + (leaf * leafy(i)) / shoots;
         m[i] += own, mx[i] += own * X[i], mz[i] += own * Z[i];
         m[p] += m[i], mx[p] += mx[i], mz[p] += mz[i];
       }
-      const x = X.slice(), y = Y.slice(), z = Z.slice(), ax = new Float64Array(count), az = new Float64Array(count);
+      const x = X.slice(), y = Y.slice(), z = Z.slice();
       for (let i = 1; i < count; i++) {
         if (fixed[i]) continue;
-        const p = P[i], thick = (r[i] + Math.min(r[p], r[i] * 1.3)) / 2, dx = x[i] - x[p], dy = y[i] - y[p], dz = z[i] - z[p];
+        const p = P[i], dx = x[i] - x[p], dy = y[i] - y[p], dz = z[i] - z[p];
         // Turn per piece = load x leverage x length / stiffness, about a level axis.
-        const k = (set(thick) * Math.hypot(dx, dy, dz)) / ((E * Math.PI * thick ** 4) / 4) / 4;
+        const k = (settle[i] * span[i]) / stiffness[i] / 4;
         ax[i] = ax[p] + (mz[i] - m[i] * (z[i] + z[p]) / 2) * k;
         az[i] = az[p] - (mx[i] - m[i] * (x[i] + x[p]) / 2) * k;
         const a = Math.hypot(ax[i], az[i]);

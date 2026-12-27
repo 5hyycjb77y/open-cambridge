@@ -3,9 +3,13 @@ import test from "node:test";
 import * as T from "three";
 import { runSlices, finishNow } from "./slices.mjs";
 import { housesSteps, shellInputs } from "./houses.js";
-import { needsBlock, outsideOverlap, avenueRange, shadowTile, streetDensity, stride, walkDetail } from "./walk-visibility.mjs";
+import { needsBlock, outsideOverlap, avenueRange, shadowTile, snapShadow, streetShadows, shadowFade, corridorWeight, streetDensity, stride, walkDetail } from "./walk-visibility.mjs";
 
 test("the camera settles into neighborhood haze before a corridor can unload", () => {
+  assert.equal(corridorWeight(90), 1);
+  assert.equal(corridorWeight(195), .5);
+  assert.equal(corridorWeight(avenueRange - stride), 0);
+  assert.equal(corridorWeight(Infinity), 0);
   for (const spring of [true, false]) {
     const fog = d => streetDensity(.0037, d, spring);
     assert.equal(fog(0), spring ? .00094 : .00056);
@@ -17,6 +21,55 @@ test("the camera settles into neighborhood haze before a corridor can unload", (
     }
   }
   assert.deepEqual(shadowTile(-97, 331), shadowTile(-100, 330));
+});
+
+test("a shadow tile move keeps the same world texels, sunlight direction and room for a tall roof", () => {
+  for (const size of [1024, 2048]) for (const offset of [[205,150,90], [-250,87,125]]) {
+    const light = new T.DirectionalLight(), ray = new T.Vector3(...offset);
+    light.shadow.mapSize.setScalar(size);
+    const camera = light.shadow.camera;
+    Object.assign(camera, { left: -165, right: 165, bottom: -155, top: 155, near: 1, far: 1000 });
+    camera.updateProjectionMatrix();
+    const sample = (x, height, z) => {
+      light.target.position.set(x, height, z);
+      light.position.copy(light.target.position).add(ray);
+      snapShadow(light);
+      const delta = light.position.clone().sub(light.target.position);
+      assert.ok(delta.length() > 600);
+      assert.ok(delta.normalize().distanceTo(ray.clone().normalize()) < 1e-12);
+      light.updateMatrixWorld();
+      light.target.updateMatrixWorld();
+      light.shadow.updateMatrices(light);
+      return new T.Vector3(9672, 14, 1736).applyMatrix4(light.shadow.matrix).multiplyScalar(size);
+    };
+    const step = sample(9632, 18, 1792).sub(sample(9632, 21, 1680));
+    for (const v of [step.x, step.y]) assert.ok(Math.abs(v - Math.round(v)) < 1e-8);
+    light.dispose();
+  }
+});
+
+test("street shadows taper once on shared materials without changing Three's other viewers", () => {
+  const original = T.ShaderChunk.shadowmap_pars_fragment, block = new T.Group();
+  const material = new T.MeshLambertMaterial(), geometry = new T.BoxGeometry();
+  material.onBeforeCompile = s => { s.uniforms.original = { value: 1 }; };
+  for (let i = 0; i < 2; i++) {
+    const mesh = new T.Mesh(geometry, material);
+    mesh.receiveShadow = true;
+    block.add(mesh);
+  }
+  streetShadows(block);
+  const key = material.customProgramCacheKey();
+  streetShadows(block);
+  const shader = { uniforms: {}, fragmentShader: T.ShaderLib.lambert.fragmentShader };
+  material.onBeforeCompile(shader);
+  assert.equal(shader.uniforms.original.value, 1);
+  assert.equal(shader.uniforms.walkShadows, shadowFade);
+  assert.equal(shader.fragmentShader.split("uniform bool walkShadows;").length, 2);
+  assert.match(shader.fragmentShader, /shadowIntensity \*=/);
+  assert.equal(T.ShaderChunk.shadowmap_pars_fragment, original);
+  assert.equal(material.customProgramCacheKey(), key);
+  geometry.dispose();
+  material.dispose();
 });
 
 test("the worker never replaces foreground trim during a 155 foot walk", () => {

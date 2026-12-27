@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
 import { drawGround } from "./ground.js";
-import { blockFinish, crossingView } from "./walk-paving.mjs";
+import { blendPaving, blockFinish, crossingView } from "./walk-paving.mjs";
 import { pointViewLink } from "./links.mjs";
 import { rampGrades, rampGradeSteps } from "./ramp-grades.mjs";
 import { drawTactile } from "./tactile.mjs";
@@ -35,6 +35,33 @@ function level(mesh,x,y) {
   const ray = new T.Raycaster(new T.Vector3(x,500,-y), new T.Vector3(0,-1,0));
   return ray.intersectObject(mesh)[0]?.point.y;
 }
+
+test("moving onto waterfront pavement blends the cached ground once without editing the city materials", () => {
+  const surface = name => {
+    const mat = new T.MeshStandardMaterial();
+    mat.customProgramCacheKey = () => name;
+    mat.onBeforeCompile = shader => {
+      shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>",
+        name + "();\n#include <opaque_fragment>");
+    };
+    return { mat };
+  };
+  const city = { pave: surface("aggregate"), walk: surface("stone"), curb: surface("edge") };
+  const bank = { pave: surface("drive"), walk: surface("path"), streetSolid: surface("curb") };
+  const weight = { value: 0 };
+  blendPaving(bank, city, weight);
+  blendPaving(bank, city, weight);
+  for (const key of ["walk", "pave", "curb"]) {
+    const base = city[key].mat, active = bank[key === "curb" ? "streetSolid" : key].mat;
+    const shader = { uniforms: {}, fragmentShader: "#include <color_fragment>\n#include <opaque_fragment>" };
+    active.onBeforeCompile(shader);
+    assert.equal(shader.uniforms.streetMix, weight);
+    assert.equal(shader.fragmentShader.split("uniform float streetMix;").length, 2);
+    assert.ok(shader.fragmentShader.indexOf("vec3 corridorLight") < shader.fragmentShader.indexOf(base.customProgramCacheKey() + "()"));
+    assert.match(shader.fragmentShader, /mix\(outgoingLight, corridorLight, streetMix\)/);
+    assert.ok(!base.customProgramCacheKey().includes("-blend"));
+  }
+});
 
 test("Pinned sidewalk pieces, including otherwise unknown types, retain their source rows", () => {
   assert.equal(data.labels.length,streets.walks.length);

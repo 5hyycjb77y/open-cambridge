@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { buildingSectors } from "./memorial-buildings.mjs";
-import { layers } from "./memorial-buildings-finish.mjs";
+import { layers, layerBytes, paintAtlas } from "./memorial-buildings-finish.mjs";
 import route from "../walk/memorial-route.json" with { type: "json" };
 import records from "../walk/memorial-buildings.json" with { type: "json" };
 
@@ -151,4 +151,27 @@ test("Drawing the separate Hyatt pavilion removes overlapping hotel faces only i
   const old = JSON.stringify(hotel);
   assert.ok(n(hotel, pavilion) < n(hotel) + n(pavilion));
   assert.equal(JSON.stringify(hotel), old);
+});
+
+test("sparse facade painting preserves the full atlas grain for every finish, in any order", () => {
+  // Keep the channels away from clipping to exercise the random sequence
+  // without depending on a particular browser canvas rasterizer.
+  function surface(width) {
+    const state = {
+      createLinearGradient: () => ({ addColorStop() {} }),
+      getImageData: () => ({ data: new Uint8ClampedArray(layerBytes).fill(96) }),
+    };
+    const ctx = new Proxy(state, { get: (t, k) => t[k] ?? (() => {}) });
+    return { width, getContext: () => ctx };
+  }
+  const complete = paintAtlas(surface);
+  for (let i = 0; i < 5; i++) {
+    const ids = Object.values(layers).filter(id => id % 5 === i).reverse();
+    const sparse = paintAtlas(surface, ids);
+    assert.equal(sparse.byteLength, layerBytes * ids.length);
+    ids.forEach((id, slot) => {
+      const slice = (data, n) => data.subarray(n * layerBytes, (n + 1) * layerBytes);
+      assert.ok(Buffer.from(slice(complete, id)).equals(slice(sparse, slot)), "layer " + id);
+    });
+  }
 });

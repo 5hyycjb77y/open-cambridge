@@ -2,8 +2,8 @@
 import { sharedSite, businessFor } from "./commercial.mjs";
 import { housingShare } from "./residential.mjs";
 
-export async function dataFile(url) {
-  const res = await fetch(url);
+export async function dataFile(url, options) {
+  const res = await fetch(url, options);
   if (!res.ok) throw Error("Missing " + url);
   const bytes = new Uint8Array(await res.arrayBuffer());
   if (bytes[0] !== 31) return JSON.parse(new TextDecoder().decode(bytes));
@@ -29,7 +29,7 @@ export async function readCity() {
       "walk/sites.dat?v=@@SITES@@",
       "walk/porches.json.gz",
       "walk/ancillaries.json.gz",
-    ].map(dataFile),
+    ].map(url => dataFile(url)),
   );
   for (const p of P) p.box = bounds(p[8]);
   for (const b of B) {

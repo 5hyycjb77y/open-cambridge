@@ -112,3 +112,11 @@ test("an empty pilot selection leaves the scene and glass alone", () => {
   assert.deepEqual(mountPilot(scene, batches, assert.fail), new Set());
   assert.equal(scene.children.length, 0);
 });
+
+test("a retained stepped pilot keeps its wings on the approach, respecting explicit omissions", () => {
+  const id = "266-18", keep = new Set([id]);
+  const matching = omit => selectPilot(-371.65, -434.26, 640, omit, keep).filter(s => s.id === id);
+  assert.equal(selectPilot(-371.65, -434.26, 640).some(s => s.id === id), false);
+  assert.equal(matching(null).length, 1);
+  assert.deepEqual(matching(keep), []);
+});

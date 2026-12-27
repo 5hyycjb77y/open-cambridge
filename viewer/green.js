@@ -241,7 +241,8 @@ const textures = new WeakMap();
 
 // The geometry pass needs only Vector3. A positive curb splits ground shade
 // into correctly elevated sidewalk and asphalt patches.
-function treeGeometry(T, curb, castShadows) {
+function treeGeometry(T, curb, castShadows, canopy) {
+  const starts = canopy ? [] : null;
   const pt = (x, y, z) => new T.Vector3(x, y, z);
   const batch = () => ({ pos: [], col: [], uv: [], ix: [] });
   const wood = batch(),
@@ -368,7 +369,8 @@ function treeGeometry(T, curb, castShadows) {
     const height = item.size.height, reach = Math.max(...item.size.spread);
     shadePatch(x - height * 0.2, z - height * 0.12, reach * 2.2, reach * 2, 0.4);
   }
-  function tree(x, z, dbh = 14, distant = false, form = "", record = -1, shape = null, level = 0) {
+  function tree(x, z, dbh = 14, distant = false, form = "", record = -1, shape = null, level = 0, base = 0) {
+    if (starts) starts.push({ x, z, base, wood: wood.pos.length / 3, leaves: leaves.pos.length / 3 });
     if (shape) return grown(x, z, record, shape, distant ? 2 : level);
     const stems = wood.pos.length, spraysStart = leaves.pos.length;
     const firstWood = wood.ix.length / 3, firstLeaf = leaves.ix.length / 3;
@@ -637,9 +639,11 @@ function treeGeometry(T, curb, castShadows) {
     if (!b.ix.length) return null;
     // Every vertex is indexed. Three reserves index 65535 for primitive restart.
     const Index = b.pos.length / 3 > 65535 ? Uint32Array : Uint16Array;
+    // Tints, UVs and leaf directions need less precision than geometry.
+    const Channel = starts && typeof Float16Array !== "undefined" ? Float16Array : Float32Array;
     const data = {
       pos: new Float32Array(b.pos),
-      uv: new Float32Array(b.uv),
+      uv: new Channel(b.uv),
       ix: new Index(b.ix),
     };
     if (b.ranges?.length) {
@@ -649,11 +653,28 @@ function treeGeometry(T, curb, castShadows) {
     if (b === shadows) {
       data.col = new Float32Array((b.col.length / 3) * 4).fill(1);
       for (let i = 0; i < b.col.length; i += 3) data.col[(i / 3) * 4 + 3] = b.col[i];
-    } else data.col = new Float32Array(b.col);
+    } else data.col = new Channel(b.col);
     if (b === leaves) {
-      data.crownOffset = new Float32Array(crownVectors);
-      data.leafTone = new Float32Array(autumnColors);
+      data.crownOffset = new Channel(crownVectors);
+      data.leafTone = new Channel(autumnColors);
       crownVectors.length = autumnColors.length = 0;
+    }
+    if (starts && b !== shadows) {
+      // Every vertex on a tree uses the same distance to the viewer. Keep
+      // the trunk position in whole local feet even for anonymous stems.
+      const root = data.root = new Int16Array((b.pos.length / 3) * 2);
+      const first = b === wood ? "wood" : "leaves";
+      for (let i = 0; i < starts.length; i++) {
+        const p = starts[i], end = starts[i + 1]?.[first] ?? b.pos.length / 3;
+        const x = Math.round(p.x), z = Math.round(p.z);
+        // Seat the whole tree at its root. A branch extending across a
+        // slope or over a bridge must not bend to follow the pavement.
+        for (let j = p[first]; j < end; j++) {
+          root[2 * j] = x;
+          root[2 * j + 1] = z;
+          data.pos[3 * j + 1] += p.base;
+        }
+      }
     }
     b.ix.length = b.uv.length = b.col.length = b.pos.length = 0;
     return data;
@@ -669,10 +690,10 @@ export function generateTrees(...args) {
 }
 
 // A blocked worker must not put a whole block of trees on one frame.
-export function* generateTreeSteps(T, points, curb = 0, castShadows = false) {
+export function* generateTreeSteps(T, points, curb = 0, castShadows = false, canopy = false) {
   // Shrubs share the tree worker and batches. A string tag distinguishes
   // their width/height arguments from the normal numeric tree records.
-  const { tree, shrub, collect } = treeGeometry(T, curb, castShadows);
+  const { tree, shrub, collect } = treeGeometry(T, curb, castShadows, canopy);
   let count = 0;
   for (const point of points) {
     // Grown trees cost a few milliseconds each. Keep fallback frames short.
@@ -702,15 +723,17 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       const g = new T.BufferGeometry();
       // Wrap the exact-size buffers without copying the transferred arrays.
       g.setAttribute("position", new T.Float32BufferAttribute(b.pos.buffer, 3));
-      g.setAttribute("uv", new T.Float32BufferAttribute(b.uv.buffer, 2));
-      g.setAttribute("color", new T.Float32BufferAttribute(b.col.buffer, alpha ? 4 : 3));
+      const Attribute = b.col.BYTES_PER_ELEMENT === 2 ? T.Float16BufferAttribute : T.Float32BufferAttribute;
+      if (b.root) g.setAttribute("treeRoot", new T.Int16BufferAttribute(b.root.buffer, 2));
+      g.setAttribute("uv", new Attribute(b.uv.buffer, 2));
+      g.setAttribute("color", new Attribute(b.col.buffer, alpha ? 4 : 3));
       const Index = b.ix instanceof Uint32Array ? T.Uint32BufferAttribute : T.Uint16BufferAttribute;
       g.setIndex(new Index(b.ix.buffer, 1));
       const m = new T.MeshBasicMaterial({ map, vertexColors: true, ...params });
       m.userData.sharedMap = true;
       if (b === leaves) {
-        g.setAttribute("crownOffset", new T.Float32BufferAttribute(b.crownOffset.buffer, 3));
-        g.setAttribute("leafTone", new T.Float32BufferAttribute(b.leafTone.buffer, 1));
+        g.setAttribute("crownOffset", new Attribute(b.crownOffset.buffer, 3));
+        g.setAttribute("leafTone", new Attribute(b.leafTone.buffer, 1));
         const light = new T.Vector3(205,150,90).normalize();
         const autumn = m.userData.autumn = {value: false};
         m.userData.crownSun = light;

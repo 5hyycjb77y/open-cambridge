@@ -13,6 +13,11 @@ export function roofField(buildings, x, y, mobile, height) {
   canvas.width = canvas.height = pixels;
   const c = canvas.getContext("2d", { alpha: false }),
     scale = pixels / span;
+  // Snap the field to whole texels. Sliding a roof edge by a fraction
+  // of a texel can turn a sky reflection into a building across a whole
+  // shop window, even when the camera has stayed still.
+  x = Math.round(x * scale) / scale;
+  y = Math.round(y * scale) / scale;
   c.setTransform(scale, 0, 0, -scale, pixels / 2 - x * scale, pixels / 2 + y * scale);
   c.globalCompositeOperation = "lighten";
   for (const b of buildings) {
@@ -124,7 +129,7 @@ export function shaded(material, field, mobile, finish = "facade") {
         "#include <aomap_fragment>",
         `
       #include <aomap_fragment>
-      float bsFree=bsAccess(vViewPosition,normal);
+      float bsFree=mix(1.,bsAccess(vViewPosition,normal),${s.uniforms.streetMix ? "streetMix" : "1."});
       reflectedLight.indirectDiffuse*=mix(vec3(.085,.045,.027),vec3(1.),bsFree);
       reflectedLight.indirectSpecular*=.42+.58*bsFree;
     `,

@@ -126,7 +126,7 @@ export function gableBatch(group) {
       } else {
         const count=Math.max(3,Math.round((size-.32)/.23));
         for(let i=0;i<count;i++)
-          box(0,low+.2+(i+.5)*(size-.4)/count,.197,w-.33,.11,.108,near ? shadow : trim);
+          box(0,low+.2+(i+.5)*(size-.4)/count,.197,w-.33,.11,.108,shadow);
       }
       if (near) {
         box(0,high+.128,.193,w+.38,.095,.363,trim);

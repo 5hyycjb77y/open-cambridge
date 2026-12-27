@@ -56,22 +56,29 @@ export function districtStudy(b) {
 
 // A wide shopfront can fill most of a street even two blocks away.
 // Give those faces more overlap before reducing them to shell paint.
-function frontageOverlap(b, study) {
+function frontageOverlap(b, study, drawRange) {
   const [l, s, r, n] = b.box;
-  return study.use === "shop" ? Math.min(130, Math.max(0, Math.max(r - l, n - s) - 100)) : 0;
+  const span = Math.max(r - l, n - s);
+  if (!drawRange) return study.use === "shop" ? Math.min(130, Math.max(0, span - 100)) : 0;
+  // Large glazed faces, civic porticoes and arcades read as a
+  // single shape, even past the fine-detail range.
+  if (study.floors >= 6) return 225;
+  if (study.use === "civic" || study.use === "academic") return 120;
+  // Large auditoriums and labs need the same treatment as storefronts.
+  return Math.min(190, Math.max(0, span - (study.use === "shop" ? 100 : 140)));
 }
 
 // Decide before either the distant building worker or the waterfront can
 // claim the same wall. When a City mesh is missing, leave its normal
 // fallback intact rather than projecting surveyed details onto an extrusion.
-export function districtSites(near, x, y, mobile, hasModel, owned, distantSites, terrainEnabled = true) {
+export function districtSites(near, x, y, mobile, hasModel, owned, distantSites, terrainEnabled = true, drawRange = 0) {
   const sites = new Map();
   for (const b of near) {
     const study = districtStudy(b);
     if (!study || (study.requiresTerrain && !terrainEnabled) || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
     const [l, s, r, n] = b.box;
     const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
-    if (study.height || study.peak || study.soffit || study.supported || distance < (mobile ? 350 : 505) + frontageOverlap(b, study)) sites.set(b[4], study);
+    if (study.height || study.peak || study.soffit || study.supported || distance < Math.max(drawRange, mobile ? 350 : 505) + frontageOverlap(b, study, drawRange)) sites.set(b[4], study);
     // Keep the same palette on a distant shell without asking for facade
     // geometry or a lighting atlas. Only the active sites own custom drawings.
     else if (b[2] === "BLDG" && !study.dependsOn) distantSites?.set(b[4], study);
@@ -172,6 +179,9 @@ export function districtHeight(b, active) {
 
 export function districtLayer({
   fineRange,
+  drawRange = 0,
+  overlap = 0,
+  trimCell,
   sites,
   group,
   near,
@@ -194,7 +204,7 @@ export function districtLayer({
     const design = sites.get(b[4]);
     return design?.peak ?? design?.height ?? (b[6]?.[4] || b[1] || 0);
   });
-  const pens = facadeBatches(group, sky, field, mobile, "District");
+  const pens = facadeBatches(group, sky, field, mobile, "District", trimCell);
   const details = ornaments(group),
     loose = ornaments(group, true);
   // Entry slabs and court paint sit below surveyed walks. Drape the
@@ -217,7 +227,7 @@ export function districtLayer({
       if (study.height || study.peak || study.soffit || study.supported) affected.set(row, study);
       const draw = drawings.get(row).draw;
       const frames = districtFrames(b, faces, study, streets);
-      const extra = frontageOverlap(b, study);
+      const extra = frontageOverlap(b, study, drawRange);
       if (!frames.length) return;
       const paint = (tone, kind) => {
         const uv = [finishes.indexOf(kind), (row % 197) / 7];
@@ -237,14 +247,20 @@ export function districtLayer({
         // Sample only when an entrance needs an explicit threshold.
         if (riseAt) f.rise = (a, d = 0) => riseAt(b, f.X + a * f.u + d * f.v, f.Y + a * f.v - d * f.u);
         f.mobile = mobile;
-        f.dist = faceDistance(f, x, y);
-        f.fine = f.dist < (fineRange ?? (mobile ? 105 : 195));
-        if (f.dist > (mobile ? 405 : 570) + extra && !study.peak && !study.soffit && !study.supported && !study.canopy) continue;
+        // A walker can be a whole stride closer than the loading point.
+        // Let the individual studies budget their window bars and door
+        // details for that nearest view. Keep the footprint checks local.
+        const distance = faceDistance(f, x, y);
+        f.dist = Math.max(0, distance - overlap);
+        f.fine = distance < (fineRange ?? (mobile ? 105 : 195));
+        // Keep the whole side of a tower together. One wing can face
+        // the camera even when looking past the opposite corner.
+        if (!(drawRange && study.floors >= 6) && distance > Math.max(drawRange + 55, mobile ? 405 : 570) + extra && !study.peak && !study.soffit && !study.supported && !study.canopy) continue;
         const pen = pens.writer(f);
         pen.form = details.writer(f);
         pen.object = loose.writer(f);
         pen.apron = (path, tint = 0xf5f1ea, marking = false) => {
-          if (!paving || f.base > 3 || f.dist > 315) return;
+          if (!paving || f.base > 3 || distance > 315) return;
           const ring = path.flatMap(([a, b]) => [
             10 * (f.X + a * f.u + b * f.v),
             10 * (f.Y + a * f.v - b * f.u),
@@ -252,7 +268,7 @@ export function districtLayer({
           paving.plane([ring], marking ? 0.38 : 0.357, new T.Color(tint));
         };
         pen.gravel = (...strip) => {
-          if (gravel && f.base <= 3 && f.dist <= 400) gravel.writer(f)(...strip);
+          if (gravel && f.base <= 3 && distance <= 400) gravel.writer(f)(...strip);
         };
         const custom = draw(f, pen, study);
         if (!custom && !frontage(f, pen, study)) continue;
@@ -280,7 +296,7 @@ export function districtLayer({
     },
     finish() {
       if (ground) {
-        const bikes = cycleParking(sites, x, y, mobile, terrain);
+        const bikes = cycleParking(sites, x, y, mobile, terrain, overlap);
         if (bikes) ground.add(bikes);
       }
       this.lettering = pens.finish();

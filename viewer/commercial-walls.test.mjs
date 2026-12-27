@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { commercialWalls } from "./commercial-walls.mjs";
-import { frontageStyle } from "./frontage.js";
+import { frontageStyle, relief } from "./frontage.js";
 import { OFFICE, SHOP } from "./rooms.js";
 
 const mats = { solid:{mat:new T.MeshLambertMaterial()}, glass:{mat:new T.MeshLambertMaterial()} };
@@ -93,6 +93,17 @@ test("Co-planar wings keep a passage through every level and outward-facing pane
   assert.ok(fronts>=8);
 });
 
+test("streamed blocks keep the same ribbon glazing past the trim boundary", () => {
+  const lab = tower("lab", "metal");
+  const panes = (distance, overlap) => {
+    const group = new T.Group();
+    const batch = commercialWalls(group, mats, {eye: [60, -distance], trim: 335, commercial: 445, overlap});
+    return build(batch, lab, { distance }).panes;
+  };
+  assert.ok(panes(360, 155) > panes(360, 0));
+  assert.equal(panes(360, 155), panes(205, 155));
+});
+
 test("Keep large shells separate from dedicated frontage and retain tower relief at a distance", () => {
   const b=tower("lab","metal");
   assert.equal(draw(b,{distance:190}).counts,null);
@@ -107,4 +118,30 @@ test("Keep large shells separate from dedicated frontage and retain tower relief
   b.detailed=false;
   delete b.business;
   assert.equal(draw(b).counts,null);
+});
+
+test("shared frontage batches keep commercial transforms, colors, rooms and source rows", () => {
+  function render(split) {
+    const group = new T.Group(), commercial = commercialWalls(group, mats);
+    const decoration = split ? relief(group, { ...mats, brick: mats.solid }, { trimCell: 50 }) : null;
+    build(commercial, tower("office"));
+    build(commercial, tower("retail", "brick", 126));
+    commercial.flush(decoration);
+    decoration?.flush();
+    const instances = [];
+    for (const mesh of group.children) {
+      const { room, pane } = mesh.geometry.attributes;
+      for (let i=0; i<mesh.count; i++) {
+        const read = a => a ? Array.from(a.array.subarray(i*a.itemSize, (i+1)*a.itemSize)) : [];
+        instances.push(JSON.stringify([mesh.name, mesh.userData.instances[i], ...read(mesh.instanceMatrix),
+          ...read(mesh.instanceColor), ...read(room), ...read(pane)]));
+      }
+      mesh.dispose();
+      mesh.geometry.dispose();
+    }
+    return { calls: group.children.length, instances: instances.sort() };
+  }
+  const original = render(false), split = render(true);
+  assert.ok(split.calls > original.calls);
+  assert.deepEqual(split.instances, original.instances);
 });

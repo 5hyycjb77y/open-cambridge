@@ -3,6 +3,7 @@
 import * as T from "three";
 import { avenueGlass } from "./avenue-glass.mjs";
 import { shaded } from "./avenue-light.mjs";
+import { trimCells, trimShapes } from "./trim-cells.mjs";
 
 class Panels {
   constructor() {
@@ -125,14 +126,15 @@ function signFace(ctx, idx, text, bg, fg, ratio, oval, serif) {
   ctx.restore();
 }
 
-export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
-  const cubes = [],
+export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimCell) {
+  const cells = trimCells(trimCell),
     rounds = [],
     panes = new Panels(),
     type = new Panels(),
     labels = new Map();
   function writer(frame) {
     const { X, Y, u, v, row, base = 0 } = frame;
+    const cubes = cells.at(X + u * (frame.w ?? 0) / 2, Y + v * (frame.w ?? 0) / 2);
     const place = (list, x, y, z, w, h, d, color, tilt = 0, turn = 0) => {
       if (Math.min(w, h, d) <= 0.001) return;
       const pos = new T.Vector3(X + u * x + v * z, y + base + h / 2, -Y - v * x + u * z);
@@ -179,8 +181,9 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
     }
     return { box, column, glass, sign };
   }
+  let mat;
   function mount(list, shape, name) {
-    const mat = shaded(new T.MeshLambertMaterial(), field, mobile, label === "District" ? "trim" : "facade");
+    mat ??= shaded(new T.MeshLambertMaterial(), field, mobile, label === "District" ? "trim" : "facade");
     const mesh = new T.InstancedMesh(shape, mat, list.length);
     const rows = (mesh.userData.instances = new Uint32Array(list.length));
     const color = new T.Color();
@@ -198,7 +201,9 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
     group.add(mesh);
   }
   function finish() {
-    if (cubes.length) mount(cubes, new T.BoxGeometry(), label + " masonry and trim");
+    const shape = trimShapes();
+    for (const cubes of cells.lists())
+      if (cubes.length) mount(cubes, shape("box", () => new T.BoxGeometry()), label + " masonry and trim");
     if (rounds.length) mount(rounds, new T.CylinderGeometry(0.5, 0.5, 1, 16), label === "Avenue" ? "Savings Bank columns" : label + " columns");
     if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile), label + " glass");
     if (type.owner.length) {
