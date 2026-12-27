@@ -41,10 +41,16 @@ test("the river stays level under the deck and beyond the wall", () => {
 
 test("ground away from the bridge keeps its measured height", () => {
   const plain = createTerrain(data, water);
+  // The western sample lies on Memorial Drive. Compare the avenue alone
+  // against the measured surface, then the combined view against the basin.
+  plain.setRoutes(true, false);
+  const basin = createTerrain(data, water);
+  basin.setRoutes(false, true);
   for (const [t, d] of [[-400, 0], [-150, 900], [-150, -900], [2600, 0]]) {
     const [x, y] = place(t, d);
     assert(!raisedAt(x, y));
-    assert.equal(city.elevationAt(x, y), plain.waterAt(x, y));
+    assert.equal(plain.elevationAt(x, y), plain.waterAt(x, y));
+    assert.equal(city.elevationAt(x, y), basin.elevationAt(x, y));
   }
 });
 
@@ -88,8 +94,8 @@ test("the river wall reaches from the water to the path", () => {
 
 test("turning off the illustrated avenue removes the deck from ground queries", () => {
   const p = place(500, 0);
-  city.routes.avenue = false;
+  city.setRoutes(false, true);
   assert.equal(city.elevationAt(...p), city.waterAt(...p));
-  city.routes.avenue = true;
+  city.setRoutes(true, true);
   assert.ok(city.elevationAt(...p) > 10);
 });

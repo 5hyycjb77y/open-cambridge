@@ -5,6 +5,7 @@ import * as T from "three";
 import { finishNow } from "./slices.mjs";
 import earcut from "earcut";
 import { nearDeck, splitFloor } from "./harvard-deck.mjs";
+import { landFloor, nearBasin } from "./river-level.mjs";
 import { reidCurbs, reidDeck, reidFinish, reidMarkings } from "./paving-reid.mjs";
 import { coverFan, roadCovers, slabAxis } from "./paving-stone.mjs";
 
@@ -322,7 +323,7 @@ export function drawGround(...args) {
   return finishNow(drawGroundSteps(...args));
 }
 
-export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null, harvardDeck = nearDeck(x, y)) {
+export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null, harvardDeck = nearDeck(x, y), basin = null) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
@@ -358,9 +359,10 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   // A slightly lower continuous plane closes small gaps between different
   // survey dates. The raised land mask is cut around roads, ponds and rivers.
   const a = 925, floor = river ? -4.65 : -0.27;
+  const shore = river && basin && nearBasin(x, y);
   if (river && !circuit && harvardDeck) {
     // Land stays level up to the river wall by the Harvard Bridge.
-    for (const { poly, land } of splitFloor(x, y, a))
+    for (const { poly, land } of splitFloor(x, y, a, shore))
       grass.plane([poly.flatMap(([e, n]) => [e * 10, n * 10])], land ? -0.27 : -4.65, white);
   } else grass.quad(
     [x - a, y - a, floor],
@@ -369,6 +371,11 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
     [x - a, y + a, floor],
     white,
   );
+  // Land beside the basin stands above the river floor. See river-level.mjs.
+  if (shore) {
+    const floor = landFloor(x, basin, harvardDeck);
+    if (floor.length) grass.plane(floor, -0.27, white);
+  }
   surface(streets.lawns, grass, 0.31);
   const blue = new T.Color(0x517f93);
   if (river && streets.riverWater) {

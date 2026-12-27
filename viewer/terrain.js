@@ -14,6 +14,7 @@ import * as T from "three";
 import { finishNow } from "./slices.mjs";
 import { streetDirection } from "./entry.js";
 import { raisedAt, station, streetLevel } from "./harvard-deck.mjs";
+import { EAST, WEST, basinLevels } from "./river-level.mjs";
 
 const LATTICE = 25;         // ft between draped vertices
 const WINDOW = 925;         // ft of ground kept around the viewer, as in ground.js
@@ -112,20 +113,42 @@ export function createTerrain(data, water = []) {
     for (let i = 0; i < cols; i++) z[j * cols + i] = sampleGrid(data, west + i * LATTICE, north - j * LATTICE);
   levelWater(z, cols, rows, west, north, water);
 
-  // Street level on and beside the Harvard Bridge. Only the city's own river
-  // needs it, so a grid without water keeps the measured ground.
-  let street = z;
+  // Both illustrated corridors share one lattice. Keep the measured grid
+  // for water and Geometry, and rebuild only when the chosen layers change.
+  const basin = water.length ? basinLevels(water, (x, y) => sampleGrid(data, x, y)) : null;
   const sample = (x, y) => surface(x, y, z);
-  if (water.length) {
+  let street = z, avenue = false, memorial = false;
+  const levels = (x, y) => street !== z && ((memorial && basin.raised(x, y)) ||
+    (avenue && x > 4400 && y < -7100 && raisedAt(x, y))) ? street : z;
+  function setRoutes(showAvenue, showMemorial) {
+    if (avenue === showAvenue && memorial === showMemorial) return false;
+    avenue = showAvenue;
+    memorial = showMemorial;
+    if (!basin || (!avenue && !memorial)) {
+      street = z;
+      paved = natural;
+      return true;
+    }
     street = z.slice();
-    for (let j = 0; j < rows; j++)
+    for (let j = 0; j < rows; j++) {
+      const y = north - j * LATTICE;
+      if (y > -7000 || y < -10300) continue;
       for (let i = 0; i < cols; i++) {
-        const x = west + i * LATTICE, y = north - j * LATTICE, [t, d] = station(x, y);
-        if (t > -240 && t < 2380 && Math.abs(d) < 780) street[j * cols + i] = streetLevel(x, y, sample);
+        const x = west + i * LATTICE, k = j * cols + i;
+        if (x < WEST - 60 || x > 7000) continue;
+        if (memorial && x < EAST + 60) street[k] = basin.level(x, y, z[k]);
+        if (!avenue || x < 4400) continue;
+        const [t, d] = station(x, y);
+        if (t < -200 || t > 2340 || Math.abs(d) > 760) continue;
+        // Ease the path up to the bridge approach over its last 250 ft.
+        // The ramp reaches the deck before either study fades to water.
+        const weight = memorial ? Math.max(0, Math.min(1, (x - 4775) / 250)) : 1;
+        street[k] += (streetLevel(x, y, sample) - street[k]) * weight * weight * (3 - 2 * weight);
       }
+    }
+    paved = slopes(street);
+    return true;
   }
-  const routes = { avenue: true };
-  const levels = (x, y) => (routes.avenue && street !== z && raisedAt(x, y) ? street : z);
 
   // The drawn surface. It matches the bilinear grid at every lattice point. Inside a cell it follows
   // the two triangles that are drawn, so an object placed with it always touches the ground.
@@ -151,10 +174,13 @@ export function createTerrain(data, water = []) {
       }
     return slope;
   };
-  const natural = slopes(z), paved = street === z ? natural : slopes(street);
+  const natural = slopes(z);
+  let paved = natural;
+  setRoutes(true, true);
   return {
     data,
-    routes,
+    basin,
+    setRoutes,
     enabled: true,
     // Feet above the NAVD88 datum, or 0 everywhere while the level view is on.
     elevationAt(x, y) {

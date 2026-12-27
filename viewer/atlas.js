@@ -842,7 +842,8 @@ function details() {
     html += '<p class="note"><a href="baseline.html#lot=' + encodeURIComponent(p[16])
       + (b ? '&amp;row=' + b[4] : '') + '">2026 imagery &amp; earlier maps →</a></p>';
   else html+='<p class="note"><a href="baseline.html#dates=1">Explore the dates of the 3D models →</a></p>';
-  $("details").innerHTML = on && !p ? siteList() : html;
+  // A bridge is a search result even though it has no associated parcel.
+  $("details").innerHTML = on && !p ? (span ? html : "") + siteList() : html;
   // A downloaded atlas can be offline, so a picture that doesn't load is left out.
   for (const img of $("details").querySelectorAll("img")) img.onerror = () => img.remove();
   if ($("permitDetails")) $("permitDetails").ontoggle = (e) => (permitsOpen = e.target.open);

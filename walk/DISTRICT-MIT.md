@@ -91,9 +91,9 @@ The map still shows continuous fencing in front of the illustrated doors at 189 
 
 ## Richard J. Resch Boathouse W8
 
-[MIT Athletics](https://daper.mit.edu/location/richard-j-resch-boathouse/) dates the reopening to fall 2021, after the 2018 solid. The [campus view](https://whereis.mit.edu/?go=W8) locates the boathouse at 409 Memorial Drive. [Peterson Architects](https://peterson-architects.com/projects/mit-richard-j-resch-boathouse/) shows the pale beams, six bays facing the road, timber doors, glazing above the entrance, terrace railings, five red boat doors and projecting floats. The illustration retains the solid's upper setback. It estimates the pile positions, deck projections and four floating docks. These details carry row 3488 for selection.
+[MIT Athletics](https://daper.mit.edu/location/richard-j-resch-boathouse/) dates the reopening to fall 2021, after the 2018 solid. The [campus view](https://whereis.mit.edu/?go=W8) locates the boathouse at 409 Memorial Drive. [Peterson Architects](https://peterson-architects.com/projects/mit-richard-j-resch-boathouse/) shows the pale beams, six bays facing the road, timber doors, glazing above the entrance, terrace railings, five red boat doors and projecting floats. The illustration retains the solid's upper setback. Photographs from the river path in December 2026 place the red doors, balcony and stair on the upstream side. These details carry row 3488 for selection.
 
-The stair is centered in the mapped opening between retaining walls 7602 and 7603 and fences 18425 and 12850. It stops before the bike path. The ground model levels the shore near the water. Consequently the building looks taller from the path than in the entrance photograph, and the stair has more risers. The auxiliary stairs, exact launch layout, boats, accessibility features and interiors are outside the study.
+The entrance bridge is centered in the mapped opening between retaining walls 7602 and 7603 and fences 18425 and 12850. It stops before the bike path, which now stands on level ground. The deck, docks, boats and estimates are described in [river-basin.md](river-basin.md).
 
 ## Albany Street and Pacific Street
 
