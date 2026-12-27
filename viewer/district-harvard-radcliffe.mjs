@@ -36,10 +36,12 @@ const hall = (id, name, tone, floors, bearing, frontWidth, extra = {}) => ({
   ...extra,
 });
 export const radcliffeStudies = {
-  8513: hall("290-8", "First Church in Cambridge", 0x817362, 2, 67, 41, {
+  8513: hall("290-8", "First Church in Cambridge", 0x6e645a, 2, 67, 41, {
     kind: "stone",
     use: "civic",
-    roof: 0x545657,
+    roof: 0x47494b,
+    railFence: true,
+    seams: true,
   }),
   8050: hall("307-14", "Longfellow Hall", 0x974c3e, 3, 131.9, 140),
   7793: hall("319-13", "Gutman Library", 0xb6aa94, 4, 312, 85, {
@@ -55,8 +57,8 @@ export const radcliffeStudies = {
   16999: hall("307-12", "Schlesinger Library", 0x8e4737, 3, 71.1, 102.8),
 };
 
-const sand = 0xb19b7c,
-  brown = 0x886446,
+const sand = 0x9c8c74,
+  brown = 0x6a594b,
   deep = 0x443733,
   buff = 0xd7c6a7,
   cream = 0xede4c9;
@@ -103,10 +105,66 @@ function churchLight(f, p, x, y, w, h, bell = false, quarries = false) {
   }
 }
 
+// Low windows with a small arched head under a heavy peaked hood.
+function eyelet(f, p, x, y) {
+  arched(p, x, y + 0.7, 0.13, 1.35, 1.35, y, 0x2c2f31);
+  archTrim(p, x, y + 0.7, 0.24, 1.35, 1.35, 0.34, sand);
+  p.box(x, y - 0.55, 0.3, 5, 0.55, 0.6, sand);
+  if (!f.fine) return;
+  for (const k of pair) {
+    rail(p, x + k * 2.5, y + 0.5, x, y + 2.9, 0.26, 0.55, 0.44, sand);
+    p.box(x + k * 2.1, y, 0.22, 0.75, 0.75, 0.4, sand);
+  }
+}
+
+// Scattered dark and light stones break up the even courses.
+function rubble(f, p) {
+  if (!f.fine || f.mobile || f.dist > 130 || f.w < 8) return;
+  for (let y = 1.1, j = 0; y < Math.min(f.h, 81) - 2; y += 1.35, j++)
+    for (let x = 1.6 + ((j * 7) % 5) * 0.8, i = 0; x < f.w - 1.8; x += 5.7, i++) {
+      const n = (i * 13 + j * 29 + Math.round(f.w)) % 17;
+      if (n > 9) continue;
+      p.box(x + (n % 4) * 0.5, y, 0.02, 1.6 + (n % 3) * 0.7, n % 2 ? 0.62 : 0.95, 0.09, [0x554e48, 0x7d7264, 0x5f5650, 0x84796a, 0x4e4a47][n % 5]);
+    }
+}
+
+// Pale slate courses run around the steep roofs. Clip each roof triangle
+// to a thin level slice and lift it just clear of the surface.
+export function slateBands(roof, levels, thick = 0.75) {
+  const strips = [];
+  for (const { points } of roof) {
+    const [a, b, c] = points;
+    const u = b.map((v, i) => v - a[i]),
+      v = c.map((t, i) => t - a[i]);
+    let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const l = Math.hypot(...n);
+    if (l < 0.01) continue;
+    n = n.map((t) => (t / l) * Math.sign(n[2] || 1));
+    if (n[2] > 0.85 || n[2] < 0.2) continue;
+    for (const low of levels) {
+      let ring = points;
+      for (const [sign, at] of [[1, low], [-1, low + thick]]) {
+        const next = [];
+        ring.forEach((q, i) => {
+          const r = ring[(i + 1) % ring.length],
+            d = sign * (q[2] - at),
+            e = sign * (r[2] - at);
+          if (d >= 0) next.push(q);
+          if (d > 0 !== e > 0 && d !== e) next.push(q.map((t, k) => t + ((r[k] - t) * d) / (d - e)));
+        });
+        ring = next;
+        if (ring.length < 3) break;
+      }
+      if (ring.length > 2) strips.push(ring.map((q) => q.map((t, k) => t + n[k] * 0.12)));
+    }
+  }
+  return strips;
+}
+
 // Alternate runs of rough blocks on the face of each projecting buttress.
 function buttress(f, p, x, h, w) {
   const z = 0.986;
-  p.box(x, -0.93, z, w, h + 0.83, z * 2, 0x796c5b);
+  p.box(x, -0.93, z, w, h + 0.83, z * 2, 0x665d53);
   ledge(p, x, h - 0.48, w + 0.66, 0.708, sand, 4.03);
   p.box(x, 0, z, w + 0.49, 3.71, z * 2.49, brown);
   p.box(x, 3.56, z, w + 0.58, 0.47, z * 2.65, sand);
@@ -114,7 +172,7 @@ function buttress(f, p, x, h, w) {
   const n = Math.ceil((h - 4) / 1.56),
     pitch = (h - 4) / n;
   for (let i = 0; i < n; i++) {
-    const color = [0x8a7967, 0x82725b, 0x726860, 0x978777, 0x846955][(3 * i + Math.floor(x)) % 5];
+    const color = [0x857a6b, 0x6d6459, 0x5c554e, 0x948a7a, 0x766a5c][(3 * i + Math.floor(x)) % 5];
     p.box(x, 4 + pitch * i, 1.96, w + 0.034, pitch - 0.054, 0.124, color);
   }
 }
@@ -124,7 +182,7 @@ function belfry(f, p) {
     x = w / 2;
   for (const k of pair) {
     buttress(f, p, x + k * (x - 1.477), 33.5, 2.74);
-    p.box(x + k * (x - 1.211), 33, 0.369, 2.32, h - 33, 0.723, 0x8c7c68);
+    p.box(x + k * (x - 1.211), 33, 0.369, 2.32, h - 33, 0.723, 0x756b5f);
   }
   for (const y of [4, 32.55, 58.81, 77.691, h - 0.936]) ledge(p, x, y, w, 0.837, sand, 1.78);
   for (const a of centres(2, x, 6.31)) {
@@ -135,7 +193,7 @@ function belfry(f, p) {
   const y = 24.62;
   p.box(x, y, 0.146, 4.761, 0.983, 0.21, deep);
   p.box(x, y - 2.14, 0.182, 0.974, 5.19, 0.246, deep);
-  churchLight(f, p, x, 6.26, 3.37, 5.45);
+  eyelet(f, p, x, 6.26);
   if (!f.fine) return;
   for (const a of centres(11, x, w / 11)) p.box(a, h - 1.659, 0.476, 0.626, 0.741, 0.976, sand);
 }
@@ -158,12 +216,12 @@ function stonePortal(f, p) {
       [x, 25.62],
     ],
     0.235,
-    0x826f5c,
+    0x73685b,
   );
   for (const k of pair) {
     rail(p, x + k * 9.42, 15.74, x, 25.74, 0.369, 0.559, 0.541, sand);
-    p.box(x + k * 7.77, -0.81, 0.395, 1.923, 16.78, 0.751, 0x87735c);
-    churchLight(f, p, x + k * 12.26, 6.24, 2.581, 3.663);
+    p.box(x + k * 7.77, -0.81, 0.395, 1.923, 16.78, 0.751, 0x756a5d);
+    eyelet(f, p, x + k * 12.26, 6.24);
   }
   arched(p, x, 14.67, 0.452, 4.736, 4.731, 2.328, deep);
   p.box(x, 2.39, 0.397, 9.395, 11.813, 0.362, 0x503528);
@@ -194,15 +252,40 @@ function stonePortal(f, p) {
   p.box(x, 65.815, 0.42, 2.36, 0.64, 0.875, sand);
 }
 
+function slateStrips(f, p) {
+  const roof = f.roof.map((points) => ({ points })).filter((t) => t.points.every((q) => q[2] < 72));
+  for (const ring of slateBands(roof, [42.6, 44.4, 52.2])) {
+    const q = ring.map(([X, Y, h]) => [(X - f.X) * f.u + (Y - f.Y) * f.v, h, (X - f.X) * f.v - (Y - f.Y) * f.u]);
+    const area = q.reduce((t, [x, y], i) => t + x * q[(i + 1) % q.length][1] - y * q[(i + 1) % q.length][0], 0);
+    if (Math.abs(area) > 0.02) p.form(q, 0, 0x9b8b74, "plan");
+  }
+}
+
 function firstChurch(f, p) {
   const { w, h, bearing } = f,
     x = w / 2;
+  rubble(f, p);
   if (h > 76 && w > 17) return belfry(f, p);
-  if (f.front) return stonePortal(f, p);
+  if (f.front) {
+    stonePortal(f, p);
+    lawnRails(f, p);
+    lawnSign(f, p);
+    if (f.roof && f.dist < (f.mobile ? 220 : 400)) slateStrips(f, p);
+    return;
+  }
   ledge(p, x, 3.53, w, 0.632, sand, 1.27);
   ledge(p, x, h - 0.861, w, 0.83, sand, 1.31);
   if (w < 8) return;
   const large = h > 32;
+  // The short wing right of the gable has one round light over a low one.
+  if (large && w < 15.5 && Math.abs(bearing - 67) < 1 && f.Y > -455) {
+    disk(p, x, 25.6, 0.14, 1.95, 0x35434a, 24);
+    for (let i = 0; i < 8; i++)
+      archTrim(p, x + 1.5 * Math.cos((i * Math.PI) / 4), 25.6 + 1.5 * Math.sin((i * Math.PI) / 4), 0.2, 0.44, 0.44, 0.16, sand);
+    p.form([...arc(x, 25.6, 2.7, 2.7, 28, 0, 2 * Math.PI), ...arc(x, 25.6, 1.95, 1.95, 28, 0, 2 * Math.PI).reverse()], 0.24, sand);
+    eyelet(f, p, x, 6.24);
+    return;
+  }
   if (large && w > 35) {
     const a = x - 1.222;
     for (const k of pair) {
@@ -220,6 +303,47 @@ function firstChurch(f, p) {
     }
     if (large && Math.abs(bearing - 67) < 1) buttress(f, p, w - 1.481, 31.56, 2.73);
   }
+}
+
+// Split rails around the lawns replace the survey's generic pickets.
+export const lawns = [
+  [-2870, -409, -2860, -426, -2846, -446, -2868, -456],
+  [-2863, -467, -2840, -456, -2816, -494, -2812, -501, -2811, -507, -2813, -514, -2820, -520, -2853, -532, -2858, -518],
+];
+function lawnRails(f, p) {
+  const at = (X, Y) => [(X - f.X) * f.u + (Y - f.Y) * f.v, (X - f.X) * f.v - (Y - f.Y) * f.u];
+  const rise = (x, z) => f.rise?.(x, z) ?? 0;
+  for (const path of lawns)
+    for (let i = 2; i < path.length; i += 2) {
+      const [a, b] = at(path[i - 2], path[i - 1]),
+        [c, d] = at(path[i], path[i + 1]),
+        l = Math.hypot(c - a, d - b),
+        n = Math.max(1, Math.round(l / 8)),
+        turn = Math.atan2(b - d, c - a);
+      for (let j = 0; j < n; j++) {
+        const [x, z] = [a + ((c - a) * j) / n, b + ((d - b) * j) / n],
+          [X, Z] = [a + ((c - a) * (j + 1)) / n, b + ((d - b) * (j + 1)) / n],
+          y = rise(x, z),
+          Y = rise(X, Z);
+        p.box(x, y - 0.6, z, 0.42, 3.9, 0.42, 0x857866);
+        if (f.dist > (f.mobile ? 120 : 260)) continue;
+        for (const h of [1.1, 2.4])
+          p.box((x + X) / 2, (y + Y) / 2 + h, (z + Z) / 2, l / n + 0.2, 0.3, 0.17, 0x948570, Math.atan2(Y - y, l / n), turn);
+      }
+    }
+}
+
+// The brown board on the lawn names the church. Its smaller notices are left out.
+function lawnSign(f, p) {
+  const x = f.w / 2 - 21,
+    z = 17,
+    y = f.rise?.(x, z) ?? 0;
+  for (const k of pair) p.box(x + k * 3, y - 0.8, z, 0.35, 7, 0.35, 0x553a2c);
+  p.box(x, y + 1.4, z, 6.2, 4.8, 0.3, 0x71462f);
+  p.box(x - 2.1, y + 2.4, z + 0.19, 0.2, 3, 0.06, 0xd8c9ac);
+  p.box(x - 2.1, y + 4.1, z + 0.19, 1.3, 0.2, 0.06, 0xd8c9ac);
+  p.sign(x + 0.75, y + 4, z + 0.2, 3.9, 0.9, "First Church", 0x71462f, 0xe4d8bf, 0, 0, 0);
+  p.sign(x + 0.75, y + 3, z + 0.2, 3.9, 0.9, "in Cambridge", 0x71462f, 0xe4d8bf, 0, 0, 0);
 }
 
 function dentils(f, p, x, y, w, color) {

@@ -3,7 +3,7 @@ import colors from "./colors.json" with { type:"json" };
 // The aerials record illumination as well as reflectance. Use the paired
 // sample to tint Walk's own lit texture. Compress the extremes and preserve
 // a little of the existing cover tint. No image is shipped or requested.
-function channel(rgb, base, flat) {
+export function channel(rgb, base, flat) {
   if (!rgb) return;
   const sample = parseInt(rgb,16);
   return base.map((v,i) => {
@@ -16,7 +16,7 @@ function channel(rgb, base, flat) {
 // An observed cover can occupy just one pitch. Use the signed gradient
 // of that face in local feet. A similar slope across the ridge must not
 // inherit the same finish. Both render paths supply float32 vertices.
-function bySlope(slopes, base) {
+export function bySlope(slopes, base) {
   const entries=slopes.map(([east,north,rgb,smooth])=>
     ({east,north,smooth,tint:channel(rgb,base,false)}));
   return ([a,b,c])=>{

@@ -86,6 +86,10 @@ import { finishNow, runSlices } from "./slices.mjs";
 import { drawGroundSteps } from "./ground.js";
 import { nearDeck, riverWall } from "./harvard-deck.mjs";
 import { riverBank, nearBasin } from "./river-level.mjs";
+import { longyWall } from "./longy-wall.mjs";
+import { concordHiker, nearHiker } from "./concord-hiker.mjs";
+import { downeySquare } from "./downey-square.mjs";
+import { cambridgeCommon, nearCircle } from "./cambridge-common.mjs";
 import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
@@ -1235,6 +1239,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const distantSites = new Map();
   const frontages = !state.plain && state.districts
     ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites, terrain.enabled, walkDetail.district) : null;
+  if (frontages) {
+    frontages.hiker = nearHiker(x, y);
+    frontages.common = nearCircle(x, y);
+  }
   yield;
   const points = state.plain ? [] : blockTrees(x, y);
   const reuseCanopy = !force && canopy?.points === local.trees && !outsideOverlap([x, y], canopy.center);
@@ -1379,6 +1387,12 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield* drapeGroundSteps(pavement, terrain, x, y);
   yield;
   yield* drapePropsSteps(g, terrain, surfaceCount);
+  if (frontages) {
+    concordHiker(g, x, y, terrain);
+    longyWall(g, x, y, terrain);
+    downeySquare(g, x, y, terrain);
+    cambridgeCommon(g, x, y, terrain);
+  }
   if (deck) riverWall(g, x, y, terrain, basin);
   if (basin) {
     riverBank(g, x, y, terrain, deck);
@@ -3791,7 +3805,11 @@ function describe(b) {
   }
   if (!state.plain && hasHouse(b)) flags.push(modelNote(b));
   const joinery = solids?.userData.housingDetails?.get(b[4]);
+  // An outbuilding can have its own drawing without any of the
+  // assessment history or photos attached to the main house.
+  const detached = !state.plain && b[2] === "OUTBLDG" && joinery?.source;
   if (joinery && !state.plain) {
+    if (detached) flags.push(clean(detached.note));
     if (joinery.pitch) flags.push("The illustrated " + joinery.pitch +
       " roof follows the assessor category. Its slopes and orientation are estimates.");
     if (joinery.wing) flags.push("Exterior details are illustrative. This secondary structure has no separate dwelling or entrance assigned here.");
@@ -3816,6 +3834,9 @@ function describe(b) {
     (flags.length ? '<p class="caution">' + flags.join(" ") + "</p>" : "") +
     (notes ? "<p><small>" + notes + "</small></p>" : "") +
     '<div id="refs">';
+  if (detached)
+    html += '<a href="' + clean(detached.url) + '" target="_blank" rel="noopener">' +
+      clean(detached.label) + ' ↗</a>';
   if (/^https:\/\/[^\s"<>]+$/.test(b[9]?.source || ""))
     html +=
       '<a href="' + clean(b[9].source) + '" target="_blank" rel="noopener">Exterior source ↗</a>';

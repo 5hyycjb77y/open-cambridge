@@ -19,6 +19,11 @@ import * as squares from "./district-squares.mjs";
 import * as riverside from "./district-riverside.mjs";
 import * as magazine from "./district-magazine.mjs";
 import * as dewolfe from "./district-dewolfe.mjs";
+import * as taylorSquare from "./district-taylor-square.mjs";
+import * as commander from "./district-commander.mjs";
+import * as epworth from "./district-epworth.mjs";
+import * as longy from "./district-longy.mjs";
+import * as downey from "./district-downey.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -28,7 +33,8 @@ import * as westArea from "./neighborhood-west.mjs";
 import * as shopfronts from "./shopfronts/index.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts];
-export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe, ...neighborhoods];
+export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe,
+  taylorSquare, commander, epworth, longy, downey, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
@@ -141,6 +147,22 @@ const boathouseWalls = new Map([
   [5289, [12362,-89661,12192,-89656]],
   [5290, [11645,-89625,11442,-89619]],
 ]);
+// City fences redrawn from photographs as granite posts and rails.
+const hikerFences = new Map([
+  [9955, [-32781,2753,-32454,2160,-32526,2104,-32711,2236,-33072,2503]],
+  [9956, [-33138,2551,-33362,2715,-33396,2747,-33404,2802,-33389,2856,-33263,2973,-33084,3126,-33032,3127,-32981,3105,-32945,3054,-32825,2832]],
+]);
+// City fences redrawn from photographs as granite posts and rails.
+const commonFences = new Map([
+  [10168, [-26952,-5283,-26867,-5381,-26798,-5455,-26713,-5532,-26628,-5601,-26555,-5651,-26371,-5766,-26036,-5959,-25866,-6064,-25769,-6119]],
+  [10169, [-25696,-6167,-25329,-6373,-25100,-6513,-24483,-6876,-24083,-7118,-23965,-7185]],
+]);
+// Generic pickets around the First Church lawns. The photograph of December
+// 27, 2026 shows wooden split rails there, drawn with the church.
+const churchFences = new Map([
+  [10156, [-28704,-4093,-28601,-4259,-28465,-4463,-28677,-4562]],
+  [10157, [-28628,-4674,-28403,-4563,-28160,-4941,-28122,-5013,-28112,-5069,-28118,-5097,-28135,-5136,-28159,-5171,-28197,-5203,-28527,-5317,-28581,-5182]],
+]);
 export function stationWork(sites, id, kind, path) {
   if (kind?.endsWith("WALL") && sites?.get(5)?.plazaWalls) {
     const wall = boathouseWalls.get(id);
@@ -152,6 +174,9 @@ export function stationWork(sites, id, kind, path) {
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
   if (id === 3903 && sites.get(17874)?.morganEntry) fence = morganFence;
   if (id === 462 && sites.get(17900)?.mobilityHub) fence = hubFence;
+  if (sites.hiker && hikerFences.has(id)) fence = hikerFences.get(id);
+  if (sites.common && commonFences.has(id)) fence = commonFences.get(id);
+  if (churchFences.has(id) && sites.get(8513)?.railFence) fence = churchFences.get(id);
   if (id === 3995 && sites.get(3504)) fence = magazineFence;
   if (!fence && sites.get(17977)?.platform) fence = platformFences.get(id);
   return !!fence && path.length === fence.length && fence.every((x, i) => path[i] === x);

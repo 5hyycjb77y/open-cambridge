@@ -34,6 +34,25 @@ test("an open card comes before the searched building, and only on the same lot"
   assert.equal(linkedBuilding(["row-" + away[4]], byRow, hit.lot).building, undefined);
 });
 
+test("a selected outbuilding keeps its own row without becoming the address search result", () => {
+  const yard=byRow.get(121), lot=yard[5][0][0], site=P[lot][2];
+  const main=byRow.get(3788);
+  assert.equal(yard[2],"OUTBLDG");
+  assert.equal(site,"F_762297_2955844");
+  assert.equal(searchedBuilding([yard],{building:yard[0],lot}),undefined);
+  assert.equal(searchedBuilding([yard,main],{building:main[0],lot}),main);
+  const link=lotLink(lot,site,{roof:true,plain:true},yard,main);
+  assert.equal(link,"#F_762297_2955844~roof~geometry~row-121");
+  const modes=link.split("~").slice(1);
+  assert.equal(linkedBuilding(modes,byRow,lot).building,yard);
+  assert.equal(linkedBuilding(modes,byRow,lot+1).building,undefined);
+  for (const links of [[[lot,93]],[[lot,98],[lot+1,2]],[]]) {
+    const apart=Object.assign([],yard,{5:links});
+    assert.equal(lotLink(lot,site,street,apart,main),"#"+site+"~row-3788");
+    assert.equal(linkedBuilding(modes,new Map([[121,apart]]),lot).building,undefined);
+  }
+});
+
 test("a point without a parcel keeps roof and geometry modes without a building row", () => {
   assert.equal(viewLink("point=-389,456", { roof: true, plain: true }), "#point=-389,456~roof~geometry");
   assert.equal(viewLink("point=-389,456", street), "#point=-389,456");
