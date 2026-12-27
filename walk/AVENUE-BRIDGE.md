@@ -43,8 +43,12 @@ December 26, 2026 photographs by mterwiesch, taken from the river path west of t
 
 The deck height of about 10.4 ft above the river, its 3.5 ft crown, the 105 ft and 76 ft gaps, girder depths, the number of girders, the wall's block pattern and the bench's position are estimates from these views. They are not survey or engineering measurements.
 
+The Charles Circuit and the level street setting have no measured ground. There the river is only 4.5 ft below the road, so the girders reach the water and the piers are hidden.
+
+Photograph records: [piers](../evidence/records/harvard-bridge-piers.json), [bench](../evidence/records/harvard-bridge-bench.json), [marker](../evidence/records/harvard-bridge-marker.json), [smoot 364](../evidence/records/harvard-bridge-smoot-364.json), [smoot 350](../evidence/records/harvard-bridge-smoot-350.json), [deck](../evidence/records/harvard-bridge-deck.json), [smoot 314](../evidence/records/harvard-bridge-smoot-314.json), [smoot halfway](../evidence/records/harvard-bridge-smoot-halfway.json), [smoot flag](../evidence/records/harvard-bridge-smoot-flag.json), [smoot 99](../evidence/records/harvard-bridge-smoot-99.json).
+
 ## Limits and checks
 
-All references above were checked December 25, 2026. The geometry of the water surface comes from the existing City hydrography triangles. A shader places the ripple pattern visually below the eye. It does not measure river level, and the clearance under the deck is an estimate. The slight rise near the far edge keeps the drawing clear of the land mask. Lamps, shadows, walkers, cyclists, vehicles, greenery and signal states are illustrative. The study contains no downloaded photographs.
+All references above were checked December 25, 2026. The geometry of the water surface comes from the existing City hydrography triangles. A shader places the ripple pattern visually below the eye. It does not measure river level, and the clearance under the deck is an estimate. The slight rise near the far edge keeps the drawing clear of the land mask. Lamps, shadows, walkers, cyclists, vehicles, greenery and signal states are illustrative. The study contains no downloaded photographs. The credited photographs above are kept as evidence and are not used as textures.
 
 Run `node --test viewer/avenue-bridge.test.mjs viewer/harvard-deck.test.mjs` and `python3 evidence/check.py` from the repository root. To compare visually, look south toward Boston from the middle of the crossing. Turn to face Cambridge, then compare the west sidewalk at the Memorial Drive end with the 364.4 mark and the plaque. Switch to Geometry to inspect the original flat surface data.
