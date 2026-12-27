@@ -1,0 +1,379 @@
+{
+ "address": "16 Jay St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17751,
+ "lot": "125-118",
+ "building_id": "628-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761653.578492503,
+   2958102.1874947697
+  ],
+  "x_axis_deg": 7.010882538236719,
+  "z0_navd88_ft": 14.370049999999987
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0148/IMG_1570_148699.JPG",
+    "taken": "2023-08-22",
+    "server_date": "Wed, 23 Aug 2023 03:54:50 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_9772_13912.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9772",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHSE-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,024"
+     ],
+     [
+      "Year Built",
+      "1985"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      512.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      16.0
+     ],
+     [
+      "FGR",
+      "Garage",
+      288.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      512.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      224.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 586,
+   "covered": 1.0,
+   "median_ft": 0.03,
+   "bias_ft": -0.01,
+   "within_1ft": 0.997,
+   "over_3ft": 0.003
+  },
+  "walk_today": {
+   "returns": 586,
+   "covered": 0.988,
+   "median_ft": 2.73,
+   "bias_ft": -2.73,
+   "within_1ft": 0.0,
+   "over_3ft": 0.38
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 571,
+   "assessor_sqft": 512,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 37
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "16 Jay St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.4,
+    9.0,
+    21.3
+   ],
+   "A.fr": [
+    -18.4,
+    -9.0,
+    21.3
+   ],
+   "A.bl": [
+    18.1,
+    9.0,
+    21.6
+   ],
+   "A.br": [
+    18.1,
+    -9.0,
+    21.6
+   ],
+   "A.r0": [
+    0.3,
+    -9.0,
+    27.4
+   ],
+   "A.r1": [
+    0.3,
+    9.0,
+    27.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -18.4,
+    "z": 2.6,
+    "span": [
+     2.0,
+     5.5
+    ],
+    "count": 9,
+    "run": 1.05,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      17.54,
+      8.24
+     ],
+     [
+      17.44,
+      -8.24
+     ],
+     [
+      -17.64,
+      -8.04
+     ],
+     [
+      -17.56,
+      8.04
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.3316,
+       -0.0037,
+       27.4331
+      ],
+      [
+       -0.3346,
+       -0.0031,
+       27.6123
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -17.6,
+     0.0,
+     -0.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.29,
+     19.49
+    ],
+    "turn": [
+     -17.6,
+     0.0,
+     -0.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.16,
+     -4.39,
+     4.39,
+     13.16
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.1,
+     -8.14,
+     89.67
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.16,
+     -4.39,
+     4.39,
+     13.16
+    ],
+    "width": 2.9,
+    "z": [
+     14.31,
+     19.51
+    ],
+    "turn": [
+     -0.1,
+     -8.14,
+     89.67
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     17.49,
+     0.0,
+     179.65
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.36,
+     19.56
+    ],
+    "turn": [
+     17.49,
+     0.0,
+     179.65
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#9a6030",
+   "trim": "#d8d8d8",
+   "roof": "#5f6063"
+  },
+  "fill": false
+ }
+}
