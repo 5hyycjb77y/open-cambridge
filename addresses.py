@@ -93,7 +93,7 @@ def embed(write=True):
         old = path.read_bytes()
         new, n = re.subn(pattern, lambda m: m[1] + value.encode(), old)
         if n != 1:
-            raise SystemExit(f"Expected one address reference in {path.name}, found {n}")
+            raise SystemExit(f"Expected one embedded reference in {path.name}, found {n}")
         if new != old:
             stale.append(path.name)
             if write:
@@ -102,6 +102,10 @@ def embed(write=True):
     data = OUTPUT.read_bytes()
     put(ATLAS, rb'(id="addresses">)[^<]*', base64.b64encode(data).decode())
     put(BUNDLE, rb"(addresses\.json\.gz\?v=)[0-9a-f]{12}", hashlib.sha256(data).hexdigest()[:12])
+    # A City address change can also move a permit linked by its street address.
+    permits = (ROOT / "walk/permits.json.gz").read_bytes()
+    put(ATLAS, rb'(id="permits">)[^<]*', base64.b64encode(permits).decode())
+    put(BUNDLE, rb"(permits\.json\.gz\?v=)[0-9a-f]{12}", hashlib.sha256(permits).hexdigest()[:12])
     put(WALK, rb"(walk/app\.js\?v=)[0-9a-f]{10}", hashlib.sha256(BUNDLE.read_bytes()).hexdigest()[:10])
     return stale
 
