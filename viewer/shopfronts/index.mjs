@@ -1,0 +1,49 @@
+import { studies as studiesFor } from "./studies.mjs";
+import { cambridge } from "./cambridge.mjs";
+import { lower } from "./lower-cambridge.mjs";
+import { inman } from "./inman.mjs";
+import { firstShops } from "./first-shops.mjs";
+import { markets } from "./markets.mjs";
+import { corners } from "./corners.mjs";
+import { upperCambridge } from "./upper-cambridge.mjs";
+import { broadway } from "./broadway.mjs";
+import { hampshire } from "./hampshire.mjs";
+import { prospect } from "./prospect.mjs";
+import { river } from "./river.mjs";
+import { riverCorners } from "./river-corners.mjs";
+import { mountAuburn } from "./mount-auburn.mjs";
+import { companions } from "./companions.mjs";
+import { concord } from "./concord.mjs";
+import { observatory } from "./observatory.mjs";
+import { appleton } from "./appleton.mjs";
+import { freshPond } from "./fresh-pond.mjs";
+import { service } from "./service.mjs";
+import { forecourts } from "./forecourts.mjs";
+import { medical } from "./medical.mjs";
+import { rugs } from "./rugs.mjs";
+export { draw } from "./studies.mjs";
+
+export const studies = studiesFor(
+  cambridge,
+  lower,
+  inman,
+  firstShops,
+  markets,
+  corners,
+  upperCambridge,
+  broadway,
+  hampshire,
+  prospect,
+  river,
+  riverCorners,
+  mountAuburn,
+  companions,
+  concord,
+  observatory,
+  appleton,
+  freshPond,
+  service,
+  forecourts,
+  medical,
+  rugs,
+);
