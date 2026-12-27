@@ -13,7 +13,7 @@ import { nearBrook } from "./avenue-brook.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
 import { boathouseGrove } from "./district-riverside.mjs";
 import { addDecks } from "./neighborhoods/decks.mjs";
-import { residentialFronts } from "./homes/index.mjs";
+import { houseOpenings, residentialFronts } from "./homes/index.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
@@ -1310,7 +1310,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
   yield;
-  const openings = gateOpenings(frontages, gates);
+  const showHomes = !state.plain && new URLSearchParams(location.search).get("homes") !== "0";
+  const districtGates = gateOpenings(frontages, gates);
+  const openings = showHomes ? houseOpenings(group, P, hasModel, frontages, districtGates) : districtGates;
   const railing = basin && matchingRailings(local.perimeters);
   if (!state.plain) streetscape(g, local, x, y, fixtures,
     (...run) => (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
@@ -1423,7 +1425,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   });
   yield;
   const appearances = new Map();
-  const homes = !state.plain && new URLSearchParams(location.search).get("homes") !== "0"
+  const homes = showHomes
     ? residentialFronts(h, nextMats, streets, walkDetail, P, g, x, y,
         (view,e,n)=>riseAt?.(byRow.get(view[4]),e,n) ?? 0,group) : null;
   yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, walkDetail, appearances, distantSites, homes);
@@ -3644,13 +3646,19 @@ async function reportEvidence(panel, b, p) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
+  if (drawing?.lower) {
+    const link = append("a", "USGS 2021 laser survey ↗");
+    link.href = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
   if (drawing?.roof?.banks > drawing?.roof?.recent) {
     const link = append("a", "City solar outlines ↗");
     link.href = "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_rooftopsolarpanels";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
-  if (drawing?.roof?.recent || drawing?.aerial) {
+  if (drawing?.roof?.recent || drawing?.roof?.lights || drawing?.aerial) {
     const link = append("a", "City aerial survey ↗");
     link.href = "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer";
     link.target = "_blank";
@@ -3836,9 +3844,11 @@ function describe(b) {
       " roof follows the assessor category. Its slopes and orientation are estimates.");
     if (joinery.wing) flags.push("Exterior details are illustrative. This secondary structure has no separate dwelling or entrance assigned here.");
     else if (!joinery.source) flags.push("Windows, woodwork and exterior colors are illustrative. Parcel use may cover multiple buildings.");
+    if (joinery.lower) flags.push("The illustration lowers the upper roof by " +
+      joinery.lower.toFixed(1) + " ft to fit the 2021 laser survey. Geometry keeps the City roof.");
     if (joinery.aerial) flags.push("Roof colors are estimated from City aerial photographs.");
-    if (joinery.roof?.recent) flags.push((joinery.roof.lights ? "Solar rows and roof lights" : "Solar rows") +
-      " follow the 2026 City aerial. Mounts and panel divisions are estimates.");
+    if (joinery.roof?.recent) flags.push("Solar rows follow the 2026 City aerial. Mounts and panel divisions are estimates.");
+    if (joinery.roof?.lights) flags.push("Roof lights follow the 2023 and 2026 City aerials. Their profiles are estimated.");
     if (joinery.roof?.banks > joinery.roof?.recent) flags.push("Solar panels follow 2018 City outlines. Mounts and panel divisions are estimates.");
     if (joinery.roof?.stacks) flags.push("Raised roof details follow 2021 laser returns. Their function is unknown.");
   }

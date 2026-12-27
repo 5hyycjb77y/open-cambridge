@@ -196,7 +196,7 @@ def extent(box, margin):
     return rectangle(box).buffer(margin, join_style="mitre")
 
 
-def fit_array(q, box, height, faces, base, points, bias, *, rack=False):
+def fit_array(q, box, height, faces, base, points, bias, *, rack=False, glass=False):
     # The .069 ft rim is extruded along the surface normal. Its horizontal
     # projection is at most .069/2 * 1.22 ft beyond the reference rectangle.
     support = plane(faces, box, base, .05)
@@ -216,6 +216,21 @@ def fit_array(q, box, height, faces, base, points, bias, *, rack=False):
         return
     uv = (pts[:, :2] - np.array(box[:2])/10) @ axes(box[2]).T
     err = pts[:, 2] - (uv @ np.array([a, b])/10000 + base + level/100 + bias)
+    if glass:
+        # For a continuous raised return, compare to the actual top of
+        # the rendered panel (.201 + .054 in roofs.mjs). No adjustment
+        # to the roof plane, its bias or the support under the rim.
+        # Only an individually read grid can request this check. Require
+        # dense, consistently positive support over the entire bank.
+        if height is not None or rack or len(err) < max(16, q.area*.45):
+            return
+        lo, hi = np.percentile(err, [5, 95])
+        if lo < .25 or hi-lo > .6 or np.max(err) > 1.6:
+            return
+        if any(np.sum((uv[:, 0]*x >= 0) & (uv[:, 1]*y >= 0)) < 3
+               for x in (-1, 1) for y in (-1, 1)):
+            return
+        err = err - .255
     if (np.mean(abs(err) < 1.5) < .78 or np.median(abs(err)) > .92 or
             np.sum(err > 2.) > 1 or np.max(err) > 3.8):
         return
@@ -262,7 +277,8 @@ def recent_banks(grids, faces, base, points, bias, g, placed):
                 if not g.covers(bounds) or any(bounds.intersects(r) for r in placed):
                     continue
                 fit = fit_array(rectangle(box), box, None, faces, base, points, bias,
-                                rack=count == 1 and bool(grid.get("rack")))
+                                rack=count == 1 and bool(grid.get("rack")),
+                                glass=grid.get("surface") == "glass")
                 if fit:
                     placed.append(bounds)
                     skip = count-1
@@ -348,8 +364,60 @@ def observed_stack(reading, faces, base, points, bias, g, placed):
     return [0, *box, *fit, height, len(caps)]
 
 
+def ridge_cap(box, faces, base, points, bias, g, placed):
+    """A small cap crossing two roof faces, seen on both aerials.
+
+    Fit the two skirts separately. Only accept a continuous, almost
+    level ridge inside the box with laser support on both sides.
+    """
+    if not (24 <= box[3] <= 64 and 14 <= box[4] <= 36):
+        return
+    bounds = extent(box, .18)
+    if not g.covers(bounds) or any(bounds.intersects(r) for r in placed):
+        return
+    center, basis = np.array(box[:2])/10, axes(box[2])
+    xy = (faces[:, :, :2] - center) @ basis.T
+    w, d = np.array(box[3:])/20 + .18
+    area = geo.box(-w, -d, w, d)
+    pieces = geo.intersection(geo.polygons(xy), area)
+    hits = np.flatnonzero(geo.area(pieces) > 1e-7)
+    if len(hits) != 2 or area.difference(geo.union_all(pieces[hits])).area > 1e-6:
+        return
+    fits = np.linalg.solve(np.dstack((xy[hits], np.ones((2, 3)))),
+                           faces[hits, :, 2, None] - base)[:, :, 0]
+    (right, ry, r), (left, ly, l) = sorted(fits.tolist())
+    if not (-1 < right < -.22 and .22 < left < 1 and max(abs(ry), abs(ly)) < .006):
+        return
+    x = round((r-l)/(left-right), 2)
+    peak = round(l + x*left, 2)
+    if abs(x) > .31*w:
+        return
+    grades = [round(left, 4), round(right, 4)]
+    for i, (slope, across, level) in zip(hits, fits):
+        u, v = geo.get_coordinates(pieces[i]).T
+        expected = peak + np.minimum((u-x)*grades[0], (u-x)*grades[1])
+        if np.max(abs(u*slope + v*across + level - expected)) > .025:
+            return
+    pts = points[geo.contains_xy(bounds, points[:, 0], points[:, 1])]
+    z = pts[:, 2] - base - bias
+    keep = z > peak + .55
+    sides = ((pts[keep, :2]-center) @ basis.T)[:, 0]
+    if keep.sum() < 6 or np.ptp(z[keep]) > .85 or min(sides) > x-.6 or max(sides) < x+.6:
+        return
+    high = round(float(np.median(z[keep])), 2)
+    if not .88 <= high-peak <= 5:
+        return
+    low = peak - max((w+x)*left, (w-x)*-right)
+    placed.append(bounds)
+    return [0, *box, 0, 0, round(low*100), round(high*100), int(keep.sum()),
+            [x, peak, *grades]]
+
+
 def lights_and_stacks(record, faces, base, points, bias, g, placed):
     boxes = record.get("lights", [])
+    profiles = record.get("profiles", [None] * len(boxes))
+    if len(profiles) != len(boxes) or any(s not in (None, "split", "ridge") for s in profiles):
+        raise ValueError("Check roof light profiles")
     twins = {}
     for i, j in record.get("pairs", []):
         if (not isinstance(i, int) or not isinstance(j, int) or
@@ -361,12 +429,21 @@ def lights_and_stacks(record, faces, base, points, bias, g, placed):
         light = roof_light(box, faces, base, points, bias, g, trial, twin=twins.get(i))
         if not light:
             raise ValueError(f"Check light {box} at {record['id']}")
+        if profiles[i]:
+            if light[6:8] != [0, 0] or min(box[3:]) < 34 or (profiles[i] == "ridge" and box[3] > box[4]):
+                raise ValueError("Check the curb under the roof light")
+            light.append(profiles[i])
         parts.append(light)
     for reading in record.get("stacks", []):
         stack = observed_stack(reading, faces, base, points, bias, g, trial)
         if not stack:
             raise ValueError(f"Check stack {reading} at {record['id']}")
         parts.append(stack)
+    if "ridgeCap" in record:
+        cap = ridge_cap(record["ridgeCap"], faces, base, points, bias, g, trial)
+        if not cap:
+            raise ValueError(f"Check ridge cap at {record['id']}")
+        parts.append(cap)
     placed[:] = trial
     return parts
 
@@ -452,12 +529,63 @@ def supported_roof(b, v, f, base, cache):
     return g, p, ok, err, bias
 
 
+def panel_bands(rec, originals, faces, base, points, bias, g, placed):
+    """Read a complete rectangular grid on each existing tilted rack.
+
+    Keep its surveyed centre, angle and height check. When a full rim
+    would overhang the mesh, try a concentric inset up to 0.4 ft per
+    edge. Require support for the whole band, including its trim.
+    """
+    original = {fid: (height, box) for fid, height, box in originals}
+    bands = rec["bands"]
+    if (rec["grids"] or len(original) != len(originals)
+            or sorted(fid for fid, _, _ in bands) != sorted(original)):
+        raise ValueError("Each measured rack needs exactly one grid")
+    for fid, cols, rows in bands:
+        height, (x, y, angle, length, width) = original[fid]
+        if not all(type(k) is int and k > 0 for k in (cols, rows)):
+            raise ValueError("Invalid panel count")
+        for trim in range(9):
+            box = [x, y, angle, length-trim, width-trim]
+            if min(box[3]/cols, box[4]/rows) < 14.5:
+                raise ValueError(f"Recheck panel spacing at rack {fid}")
+            bounds = extent(box, .05)
+            if not g.covers(bounds) or any(bounds.intersects(r) for r in placed):
+                continue
+            fit = fit_array(rectangle(box), box, height, faces, base, points, bias)
+            if fit is None:
+                continue
+            placed.append(bounds)
+            yield [-2026, *fit, cols, rows]
+            break
+        else:
+            raise ValueError(f"Unseated rack {fid}")
+
+
+def crosscheck_outlines(rec, originals, fitted):
+    """One replacement bank per unseated survey band. No mixed versions."""
+    if not originals or rec.get("surveyIds") != sorted({fid for fid, _, _ in originals}):
+        return False
+    if len(originals) != len(fitted) or not {"2023", "2026"} <= rec.get("surveys", {}).keys():
+        return False
+    available = [rectangle(bank[1:6]) for bank in fitted if bank[0] == -2026]
+    for _, _, box in originals:
+        prior = rectangle(box)
+        matches = [i for i, bank in enumerate(available)
+                   if prior.hausdorff_distance(bank) < 2.5 and
+                   prior.intersection(bank).area > .6*max(prior.area, bank.area)]
+        if len(matches) != 1:
+            return False
+        available.pop(matches[0])
+    return not available
+
+
 def build(cache, folder):
     buildings, selected = inventory()
     outlines = solar(folder, buildings, selected)
     arrays = {int(k): v for k, v in json.loads((HERE / "evidence/arrays.json").read_text()).items()}
     for row, rec in arrays.items():
-        if selected[row][0] != rec["id"] or outlines[row]:
+        if selected[row][0] != rec["id"] or bool(outlines[row]) != bool(rec.get("surveyIds")):
             raise ValueError(f"Reconcile aerial {row} with City outlines and building ID")
     result, summary = {}, Counter()
     for row, v, f, base in models(selected):
@@ -479,10 +607,15 @@ def build(cache, folder):
                 items.append([fid, *packed])
         if row in arrays:
             rec = arrays.pop(row)
-            items.extend(recent_banks(rec["grids"], faces, base, p, bias, g, placed))
+            banks = (list(panel_bands(rec, outlines[row], faces, base, p, bias, g, placed))
+                     if "bands" in rec else list(recent_banks(rec["grids"], faces, base, p, bias, g, placed)))
+            if items or (outlines[row] and not crosscheck_outlines(rec, outlines[row], banks)):
+                raise ValueError(f"Check existing City solar on {row} before using aerial measurements")
+            items.extend(banks)
             cells = sum(s.count("1") for grid in rec["grids"] for s in grid["rows"])
+            cells += sum(cols*rows for _, cols, rows in rec.get("bands", []))
             fitted = sum(item[9]*item[10] for item in items if item[0] < 0)
-            if fitted != cells or not (cells or rec.get("lights") or rec.get("stacks")):
+            if fitted != cells or not (cells or rec.get("lights") or rec.get("stacks") or rec.get("ridgeCap")):
                 raise ValueError(f"Recheck {row} aerial. Supported {fitted} of {cells} cells.")
             summary["aerial cells"] += fitted
             items.extend(lights_and_stacks(rec, faces, base, p, bias, g, placed))
