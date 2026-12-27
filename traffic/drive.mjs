@@ -1,0 +1,264 @@
+// Turns the traffic model's trips into cars that can be drawn on a street: in a lane,
+// around corners, behind the car ahead, and at the curb when parked. No drawing here.
+// The model says where each car should be. This keeps cars apart on the way there.
+import { CRUISE, locate, SPEED } from "./model.mjs";
+
+export const LENGTH = { sedan: 15.5, suv: 15.5, wagon: 15.5, pickup: 19, van: 20, truck: 25 };
+const GAP = 6; // feet between a stopped car and the one ahead
+const DRIVEWAY = 11; // feet past the curb where a car without a space leaves the street
+const PULL = 38; // feet to swing between the lane and the curb
+const TURN = 10; // seconds a car waits at a corner before it takes its turn
+const PATIENCE = 220; // feet behind schedule before a car stops giving way, so no corner locks up
+const AHEAD = 10; // minutes a car is shown parked before it sets off
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+
+function along(points, at, d) {
+  let low = 0, high = points.length - 1;
+  while (high > low + 1) { const mid = (low + high) >> 1; if (at[mid] > d) high = mid; else low = mid; }
+  const t = (d - at[low]) / (at[high] - at[low] || 1);
+  return [points[low][0] + (points[high][0] - points[low][0]) * t, points[low][1] + (points[high][1] - points[low][1]) * t];
+}
+
+// Feet between a corner and where cars stop for it: past the widest street that meets there.
+function corners(city) {
+  const wide = new Map();
+  for (const s of city.streets) for (const n of [s.from, s.to]) wide.set(n, Math.max(wide.get(n) ?? 0, Math.abs(s.parked) + 4));
+  return wide;
+}
+
+// One car's whole line of travel. Each leg covers the turn into its street and the street itself.
+export function route(city, car, setback, slots = {}) {
+  const points = [], at = [], legs = [], last = car.legs.length - 1;
+  const add = ([x, y]) => {
+    const p = points.at(-1), step = p ? Math.hypot(x - p[0], y - p[1]) : 0;
+    if (p && step < 0.05) return;
+    points.push([x, y]);
+    at.push(p ? at.at(-1) + step : 0);
+  };
+  car.legs.forEach(({ k, a, b }, i) => {
+    const s = city.streets[k], L = s.length, room = (n) => Math.min(0.38 * L, (setback.get(n) ?? 12) + 8);
+    const from = i ? room(s.from) : slots.start?.d ?? a * L, to = i < last ? L - room(s.to) : slots.end?.d ?? b * L;
+    const off = (d) => {
+      let by = s.lane;
+      if (!i && car.trip.startsParked) by += ((slots.start?.off ?? s.parked) - s.lane) * (1 - smooth((d - from) / PULL));
+      if (i === last && car.trip.endsParked) by += ((slots.end?.off ?? s.parked) - s.lane) * smooth(1 - (to - d) / PULL);
+      return by;
+    };
+    const put = (d) => {
+      const [x, y] = along(s.points, s.along, d), [ax, ay] = along(s.points, s.along, Math.max(0, d - 6)), [bx, by] = along(s.points, s.along, Math.min(L, d + 6));
+      const size = Math.hypot(bx - ax, by - ay) || 1, o = off(d);
+      return [x + ((by - ay) / size) * o, y - ((bx - ax) / size) * o];
+    };
+    const end = Math.max(to, from + 1), first = put(from), start = at.at(-1) ?? 0;
+    if (i) {
+      // Swing through the corner on a curve that leaves one lane and joins the next.
+      const p = points.at(-1), q = points.at(-2) ?? p, r = put(Math.min(end, from + 3));
+      const ux = p[0] - q[0], uy = p[1] - q[1], vx = r[0] - first[0], vy = r[1] - first[1], cross = ux * vy - uy * vx;
+      const gx = first[0] - p[0], gy = first[1] - p[1], reach = Math.hypot(gx, gy);
+      let t = Math.abs(cross) > 0.2 * Math.hypot(ux, uy) * Math.hypot(vx, vy) ? ((gx * vy - gy * vx) / cross) * Math.hypot(ux, uy) : reach / 2;
+      t = clamp(t, 0, reach);
+      const size = Math.hypot(ux, uy) || 1, mid = [p[0] + (ux / size) * t, p[1] + (uy / size) * t];
+      for (let j = 1; j < 8; j++) { const f = j / 8, g = 1 - f; add([g * g * p[0] + 2 * g * f * mid[0] + f * f * first[0], g * g * p[1] + 2 * g * f * mid[1] + f * f * first[1]]); }
+    }
+    const turned = at.length;
+    const steps = Math.max(1, Math.ceil((end - from) / 9));
+    for (let j = 0; j <= steps; j++) add(put(from + ((end - from) * j) / steps));
+    legs.push({ k, start, enter: at[Math.min(turned, at.length - 1)], end: at.at(-1) });
+  });
+  return { points, at, legs, length: at.at(-1) };
+}
+
+export function pose(path, d) {
+  const a = along(path.points, path.at, clamp(d - 5, 0, path.length)), b = along(path.points, path.at, clamp(d + 5, 0, path.length));
+  return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, heading: Math.atan2(b[0] - a[0], b[1] - a[1]) };
+}
+
+// Feet along the route where the model wants this car at this minute.
+export function wanted(city, car, path, minute) {
+  if (minute <= car.start) return 0;
+  if (minute >= car.end) return path.length;
+  const { state } = locate(city, car, minute);
+  const i = car.legs.findIndex((l) => minute < l.leave), { start, end } = path.legs[i], l = car.legs[i];
+  return state === "waiting" || minute >= l.arrive ? end : start + ((end - start) * (minute - l.start)) / (l.arrive - l.start || 1);
+}
+
+const across = (a, b) => Math.abs(Math.sin(a - b)) > 0.6;
+
+// Cars near one place. kindOf(car) names the body, which sets how long the car is.
+// blocked(street, space) leaves out curb already filled by something else in the scene.
+export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
+  const leaving = new Map();
+  city.streets.forEach((s, k) => leaving.set(s.from, [...(leaving.get(s.from) ?? []), k]));
+  const setback = corners(city), cars = new Map(), curb = new Map(), released = new Set();
+  const inTheWay = []; // {x, y, size} of anything in the road that the model does not drive
+  let last = null, source = null, listed = -Infinity, listedAt = [0, 0], nearby = [];
+
+  // Give each parked car the nearest free curb space on its block, from the parking study.
+  // With none free it turns off into a lot, garage or driveway instead.
+  function park(k, wish, low, high) {
+    const s = city.streets[k], taken = curb.get(k) ?? curb.set(k, new Set()).get(k);
+    let best = null;
+    s.spaces.forEach(([d], n) => {
+      if (!taken.has(n) && !blocked(k, n) && d >= low && d <= high && (best === null || Math.abs(d - wish) < Math.abs(s.spaces[best][0] - wish))) best = n;
+    });
+    if (best === null) return { k, n: null, d: clamp(wish, Math.min(low, s.length), Math.max(high, 0)), off: s.parked + DRIVEWAY };
+    taken.add(best);
+    return { k, n: best, d: s.spaces[best][0], off: s.spaces[best][1] };
+  }
+  const open = (k, low = 0) => city.streets[k].spaces.some(([d], n) => d >= low && !blocked(k, n) && !curb.get(k)?.has(n));
+  const entry = (k) => Math.min(0.6 * city.streets[k].length, (setback.get(city.streets[k].from) ?? 12) + 20);
+
+  // When the block is full, drive on to the nearest one with a free space. The model does not
+  // know which spaces are taken, so the last few hundred feet can differ from the map page.
+  function onward(c) {
+    const end = c.legs.at(-1);
+    if (!c.trip.endsParked || open(end.k, c.legs.length > 1 ? entry(end.k) : 0)) return c;
+    const best = new Map([[end.k, { feet: 0, path: [] }]]), queue = [end.k];
+    while (queue.length) {
+      queue.sort((a, b) => best.get(a).feet - best.get(b).feet);
+      const k = queue.shift(), { feet, path } = best.get(k);
+      if (path.length && open(k, entry(k))) {
+        const legs = [...c.legs.slice(0, -1), { ...end, b: 1 }];
+        let clock = end.arrive;
+        path.forEach((j, i) => {
+          const b = i === path.length - 1 ? 0.6 : 1, arrive = clock + (city.streets[j].length * b) / (SPEED[city.streets[j].major] * 88);
+          legs.push({ k: j, a: 0, b, start: clock, arrive, leave: arrive });
+          clock = arrive;
+        });
+        return { ...c, legs, end: clock };
+      }
+      const s = city.streets[k], out = leaving.get(s.to) ?? [];
+      for (const j of out) {
+        if (city.streets[j].to === s.from && out.length > 1) continue;
+        const total = feet + city.streets[j].length;
+        if (total > CRUISE || total >= (best.get(j)?.feet ?? Infinity)) continue;
+        best.set(j, { feet: total, path: [...path, j] });
+        if (!queue.includes(j)) queue.push(j);
+      }
+    }
+    return c;
+  }
+  function drop(id) {
+    for (const spot of cars.get(id).spots) if (spot?.n != null) curb.get(spot.k).delete(spot.n);
+    cars.delete(id);
+  }
+  function take(asked, minute) {
+    const c = onward(asked);
+    const first = c.legs[0], end = c.legs.at(-1), done = minute >= c.end;
+    const L = city.streets[first.k].length, M = city.streets[end.k].length, one = c.legs.length === 1;
+    const near = (n) => (setback.get(n) ?? 12) + 8;
+    const leaves = c.trip.startsParked && !(done && c.trip.endsParked) ? park(first.k, first.a * L, 0, one ? L * 0.6 : Math.max(0.3 * L, L - near(city.streets[first.k].to) - 12)) : null;
+    const spots = [leaves, c.trip.endsParked ? park(end.k, end.b * M, one ? Math.min(M, (leaves?.d ?? first.a * M) + 20) : Math.min(0.6 * M, near(city.streets[end.k].from) + 12), M) : null];
+    const path = route(city, c, setback, { start: spots[0], end: spots[1] }), kind = kindOf(c);
+    const car = { car: c, id: c.id, kind, size: LENGTH[kind], path, spots, d: wanted(city, c, path, minute), speed: 0, leg: 0, fresh: true };
+    cars.set(c.id, car);
+    return car;
+  }
+
+  function step(minute, dt) {
+    const lanes = new Map(), inside = new Map(), tails = new Map();
+    const put = (map, key, o) => (map.get(key) ?? map.set(key, []).get(key)).push(o);
+    for (const o of cars.values()) {
+      const { legs, length } = o.path;
+      o.want = Math.max(o.d, wanted(city, o.car, o.path, minute));
+      if (o.fresh) o.leg = Math.max(0, legs.findIndex((l) => o.d <= l.end + 0.01));
+      while (o.leg < legs.length - 1 && o.d >= legs[o.leg].end - 0.01 && o.want > legs[o.leg].end + 0.01) o.leg++;
+      o.off = (o.car.trip.startsParked && o.want <= 0) || (o.car.trip.endsParked && o.d >= length - 1);
+      if (o.off) continue;
+      const leg = legs[o.leg], into = o.d - leg.start;
+      put(lanes, leg.k, o);
+      if (!o.leg) continue;
+      if (into > 0.5 && o.d < leg.enter + 4) put(inside, city.streets[leg.k].from, o);
+      // Its back is still on the street it came from, so cars there have to see it.
+      if (into < o.size / 2 + GAP + 14) put(tails, legs[o.leg - 1].k, { into, size: o.size });
+    }
+    const left = (o) => o.path.legs[o.leg].end - o.d, bearing = (o) => pose(o.path, o.path.legs[o.leg].start - 6).heading;
+    for (const [k, line] of lanes) {
+      // Whoever is closest to the end of the block goes first.
+      line.sort((a, b) => left(a) - left(b) || (a.id < b.id ? -1 : 1));
+      line.forEach((o, i) => {
+        const leg = o.path.legs[o.leg], ahead = line[i - 1], late = o.want - o.d, corner = city.streets[k].from;
+        let goal = o.want;
+        if (ahead) goal = Math.min(goal, leg.end - left(ahead) - (ahead.size + o.size) / 2 - GAP);
+        for (const t of tails.get(k) ?? []) goal = Math.min(goal, leg.end + t.into - (t.size + o.size) / 2 - GAP);
+        if (inTheWay.length) {
+          const here = pose(o.path, o.d), sin = Math.sin(here.heading), cos = Math.cos(here.heading);
+          for (const b of inTheWay) {
+            const dx = b.x - here.x, dy = b.y - here.y, front = dx * sin + dy * cos;
+            if (front > 0 && front < 90 && Math.abs(dx * cos - dy * sin) < 6.5) goal = Math.min(goal, o.d + Math.max(0, front - (b.size + o.size) / 2 - GAP));
+          }
+        }
+        if (o.fresh) { o.d = clamp(goal, 0, o.path.length); o.speed = 0; return; }
+        // Wait at the curb for a gap before pulling out.
+        if (o.d < 1 && !o.leg && o.car.trip.startsParked && late < PATIENCE &&
+            line.some((q) => q !== o && q.d > 1 && left(q) - left(o) < 45 && left(o) - left(q) < 22)) { o.speed = 0; return; }
+        if (late < PATIENCE && o.leg && o.d <= leg.start + 0.5) {
+          // Enter the corner only when nobody is crossing it and there is room beyond it.
+          const from = o.path.legs[o.leg - 1].k, own = bearing(o);
+          const busy = (inside.get(corner) ?? []).some((q) => q !== o && (across(own, bearing(q)) || (q.path.legs[q.leg].k === k && q.path.legs[q.leg - 1].k !== from)));
+          o.waited = busy ? (o.waited ?? 0) + dt : 0;
+          if ((busy && o.waited < TURN) || goal < Math.min(leg.enter + 6, leg.end)) goal = Math.min(goal, leg.start);
+          else if (goal > o.d) put(inside, corner, o);
+        }
+        // Ease up to a sensible speed and brake for whatever is ahead.
+        const room = Math.max(0, goal - o.d), turning = o.leg && o.d < leg.enter && leg.enter - leg.start > 12;
+        const top = Math.min(turning ? 20 : city.streets[k].major === "0" ? 34 : 42, Math.sqrt(2 * 11 * room) + 0.5);
+        o.speed = Math.min(top, o.speed + 9 * dt);
+        const by = Math.min(room, o.speed * dt);
+        o.d += by;
+        if (room < 0.001) o.speed = 0; // not by distance moved, which is tiny on a fast screen
+      });
+    }
+  }
+
+  // carsAt is traffic() from the model. dt is in seconds. Returns the cars to draw.
+  function update(carsAt, minute, x, y, range, dt) {
+    const jumped = carsAt !== source || last === null || Math.abs(minute - last) > Math.max(0.12, (dt / 60) * 3) || minute < last;
+    if (jumped) { cars.clear(); curb.clear(); listed = -Infinity; }
+    if (carsAt !== source) released.clear();
+    source = carsAt;
+    last = minute;
+    // Looking through every car in the city is the slow part, so do it only now and then.
+    if (Math.abs(minute - listed) > 0.02 || Math.hypot(x - listedAt[0], y - listedAt[1]) > 60) {
+      listed = minute;
+      listedAt = [x, y];
+      nearby = carsAt(minute, AHEAD).filter((c) => {
+        if (cars.has(c.id) || released.has(c.id)) return false;
+        const p = locate(city, c, minute);
+        return p.state !== "gone" && Math.hypot(p.x - x, p.y - y) < range;
+      });
+      for (const c of nearby) take(c, minute);
+      for (const [id, o] of cars) {
+        const p = pose(o.path, o.d);
+        if (Math.hypot(p.x - x, p.y - y) > range + 150) drop(id);
+      }
+    }
+    // New arrivals line up behind whoever is already there before anyone sees them.
+    if ([...cars.values()].some((o) => o.fresh)) { for (let n = 0; n < 4; n++) step(minute, 0); for (const o of cars.values()) o.fresh = false; }
+    step(minute, dt);
+    const out = [];
+    for (const o of cars.values()) {
+      // Off the edge of the map: the only way a car ever leaves the street.
+      if (!o.car.trip.endsParked && o.d >= o.path.length - 1 && minute >= o.car.end) { drop(o.id); continue; }
+      o.pose = pose(o.path, o.d);
+      o.parked = o.off;
+      // How far a car without a curb space is off the street: 0 on it, 1 out of sight.
+      const [leaves, ends] = o.spots, gone = (spot, left) => (spot && spot.n === null ? 1 - clamp(left / 16, 0, 1) : 0);
+      o.away = Math.max(gone(leaves, o.d), gone(ends, o.path.length - o.d));
+      if (!o.car.trip.startsParked && minute < o.car.start) continue;
+      out.push(o);
+    }
+    return out;
+  }
+  // Take a car out of the simulation, for someone else to drive.
+  const release = (id) => { released.add(id); if (cars.has(id)) drop(id); };
+  return { update, cars, release, inTheWay };
+}
+
+// Cars near a point with enough of their trip left to be worth riding in, nearest first.
+export function rides(cars, minute, x, y, most = 6, least = 1.5) {
+  const far = (o) => Math.hypot(o.pose.x - x, o.pose.y - y);
+  return cars.filter((o) => !o.parked && !o.away && o.car.end - minute >= least).sort((a, b) => far(a) - far(b)).slice(0, most)
+    .map((o) => ({ o, feet: far(o), minutes: o.car.end - minute }));
+}
