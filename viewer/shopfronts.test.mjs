@@ -334,6 +334,25 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("701 Concord keeps 27 bays on the street, 23 toward parking and only one raised entrance", () => {
+  const { frames, s } = cases.get(12231);
+  for (const mode of [close, {fine:false,mobile:true,dist:285}]) {
+    const front = trace(frames[0],s,mode);
+    const parking = trace(frames.find(f => f.bearing > 279 && f.bearing < 281 && !f.base),s,mode);
+    for (const [side,count] of [[front,27],[parking,23]]) {
+      const fins = side.boxes.filter(q => q[3] === 0.295 || q[3] === 0.93);
+      assert.equal(fins.length, count + 1);
+      assert.equal(side.panes.filter(q => q[1] === 17.22).length,1);
+      assert.equal(side.panes.filter(q => q[5] === 3).length, side === front ? 2 : 0);
+    }
+    const hood = front.boxes.find(q => q[5] === 6.26);
+    assert.ok(Math.abs(hood[1] + hood[4] - 14.23) < 0.001);
+    const treads = front.boxes.filter(q => q[4] === 0.12 && q[3] > 15);
+    assert.equal(treads.length,4);
+    assert.ok(treads.every(q => q[2] > 3.55 && q[1] + q[4] < 3.13));
+  }
+});
+
 test("155 Fawcett fits the ridge to one wing and retains the footprint of the flat City extrusion", () => {
   const { b, shape, frames: [f], s } = cases.get(16835);
   const before = structuredClone(b[3]), city = fallback(b);
@@ -753,9 +772,9 @@ test("the selected wall receives its own storefront and panes stay on the origin
         // threshold should clear the grade at both leaves of a double door.
         if (kind === 3 || kind === 7 || kind === 9) {
           let support = f.rise(x, z);
-          if ((f.front && ((row === 12316 && z < -4) || row === 12471)) || row === 12807) {
+          if ((f.front && ((row === 12316 && z < -4) || row === 12471 || row === 12231)) || row === 12807) {
             // The lobbies at 777 Concord and 77 Fawcett, and the office
-            // in the lumber yard, sit above grade.
+            // in the lumber yard and the glass entrance at 701 sit above grade.
             // Both jambs and the first two feet outside must have a floor.
             const slab = boxes.find(([u, v, d, a, b, depth, , tilt, angle]) =>
               !tilt && !angle && b >= 0.3 && v + b > 0 && v + b < y &&
