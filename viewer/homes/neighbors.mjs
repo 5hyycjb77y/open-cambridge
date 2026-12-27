@@ -4,7 +4,7 @@
 import { dimensions, fallback } from "../building-geometry.mjs";
 import { local, point } from "./frame.mjs";
 
-function clip(poly, axis, limit, sign) {
+export function clip(poly, axis, limit, sign) {
   const out=[];
   let a=poly.at(-1), da=(a[axis]-limit)*sign;
   for (const b of poly) {

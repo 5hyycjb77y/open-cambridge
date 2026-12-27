@@ -2,6 +2,16 @@ import { gates as harvard } from "./neighborhood-harvard-gates.mjs";
 
 export const gates = [
   ...harvard,
+  // The open sides of the bridge at 625 Mt Auburn have their own
+  // railings on the deck. Keep the segments around both light wells.
+  {
+    row: 8198, id: 8645, path: [-94933, -10413, -94845, -10402, -94905, -9878],
+    segment: 1, from: 0, to: 1,
+  },
+  {
+    row: 8198, id: 15323, path: [-94730, -9860, -94686, -10383, -94551, -10368, -94543, -10456],
+    segment: 0, from: 0, to: 1,
+  },
   // Right-hand entrance of St. Augustine’s. See NEIGHBORHOOD-TECH.md.
   {
     row: 3819,

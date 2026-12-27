@@ -31,6 +31,19 @@ import { brickworks } from "./brickworks.mjs";
 import { solarYard } from "./fawcett-solar.mjs";
 import { yard } from "./fawcett-yard.mjs";
 import { smithCorner } from "./smith-corner.mjs";
+import { concordWest } from "./concord-west.mjs";
+import { driveThrough } from "./drive-through.mjs";
+import { repairs } from "./repairs.mjs";
+import { showroom } from "./showroom.mjs";
+import { reservoir } from "./reservoir.mjs";
+import { fawcettOffice } from "./fawcett-office.mjs";
+import { smithYard } from "./smith-yard.mjs";
+import { smithLobby } from "./smith-lobby.mjs";
+import { smithWarehouse } from "./smith-warehouse.mjs";
+import { dental } from "./concord-dental.mjs";
+import { oldSchool } from "./concord-school.mjs";
+import { auburnOffice } from "./auburn-office.mjs";
+import { auburnMarket } from "./auburn-market.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -66,4 +79,17 @@ export const studies = studiesFor(
   solarYard,
   yard,
   smithCorner,
+  concordWest,
+  driveThrough,
+  repairs,
+  showroom,
+  reservoir,
+  fawcettOffice,
+  smithYard,
+  smithLobby,
+  smithWarehouse,
+  dental,
+  oldSchool,
+  auburnOffice,
+  auburnMarket,
 );

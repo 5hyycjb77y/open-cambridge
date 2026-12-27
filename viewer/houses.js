@@ -443,6 +443,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const portrait = view.detailed && home?.spec && homes.draw(b, faces, style, home.spec, distance, balconies?.keys());
     if (balconies) for (const [pts, shade] of balconies) drawRoof(portrait?.plates?.get(pts) ?? pts, shade);
     const ordinaryFaces = portrait?.relief ?? faces;
+    const mask = home && !home.spec && view.detailed ? homes.windowMask?.(b,official,faces) : undefined;
     // Authored Avenue fronts retain ownership of the walls. Fit surveyed
     // roof equipment only to the corresponding City mesh.
     // Match the roof, attic and wall detail available from the closest
@@ -461,7 +462,8 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       const profile = roofs.building(view, shape, size, trimDistance, style, portrait?.plates);
       const small = home && view.detailed && homes.dormers(b, ordinaryFaces, style, slopes, distance,next);
       const atticFaces = view.detailed && slopes ? atticOpenings(view, ordinaryFaces, h, slopes) : [];
-      const visible = next ? atticFaces.filter(next.visible) : atticFaces;
+      const visible = mask ? atticFaces.filter(a => (!next || next.visible(a)) &&
+        !mask.blocked(a.x,a.y,a.u,a.v,a.w/2,a.low,a.high)) : next ? atticFaces.filter(next.visible) : atticFaces;
       const openings = small ? visible.filter(small.keep) : visible;
       attic.add(view, openings, style, trimDistance < 95);
       const frame = !walls && !avenueFront && !view.detailed && !domestic && !apartment && trimDistance < 175
@@ -488,13 +490,14 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     if (site) addEntry({ row, faces, b: view, group, streets, site, glazing: fitted && homes.entry(row, site) });
     view.shop = null;
     if (fitted) homes.paving.add(b, portrait?.shell ?? faces, site, portrait,next);
+    const windowFaces = mask ? mask.visibleFaces(site) : ordinaryFaces;
     const details = fitted &&
-      homes.elevations(b, ordinaryFaces, style, site, distance, portrait && home.spec,next,upperRoof);
+      homes.elevations(b, windowFaces, style, site, distance, portrait && home.spec,next,upperRoof,mask);
     if (details?.roof && applied.has(row)) applied.get(row).roof = details.roof;
     // Only the ordinary relief batch fades to the painted window mask.
     // A fitted front, a return or a side drawn in houseBatch keeps its
     // own openings. Never paint a second set through those frames.
-    const reliefFaces = details?.relief ?? ordinaryFaces;
+    const reliefFaces = details?.relief ?? windowFaces;
     const paintable = detail.windowBlend && reliefFaces !== faces
       ? new Set(reliefFaces.map(t => t[2])) : null;
     wallTriangles(portrait?.shell ?? outbuilding?.shell ?? faces, modern, plain, aux, (tri, uv, noWindows, reg, eave) => {
@@ -546,7 +549,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         projected,
       );
     });
-    view.windows = view.detailed ? decoration.building(view, reliefFaces, levels, site, style, distance, streets,next)
+    view.windows = view.detailed ? decoration.building(view, reliefFaces, levels, site, style, distance, streets,next,mask)
       + (portrait?.windows ?? 0) + (details?.windows ?? 0) : 0;
     if (equipment || (closeWork && (walls || view.workFront || project || (edge && Object.values(edge).some(Boolean)))))
       workplaces.set(row, { walls, equipment, edge, front:view.workFront, project });

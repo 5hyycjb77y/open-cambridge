@@ -63,12 +63,33 @@ checked neighbor, the horizontal gap in feet and the SHA-256 of its spec.
 Check these pairs with `python viewer/homes/check_neighbors.py` in the
 building-models environment. It uses the same body builder as Walk.
 The 50 pairs have at least 1.52 feet of clearance between projected roofs.
-Their 47 illustrations and one dependent wing retained the same 4,110
-opening checks with the City and replacement shapes. This includes
-three doorless wings beside models on their own lots. No modeled building
-gets a second drawing. Selection drops the exception for a new neighbor,
+Their 47 illustrations and one dependent wing have the same 4,102
+opening checks with the City and replacement shapes. Eight of the
+original 4,110 panes were behind another wall of 112A Inman. Three
+doorless wings stand beside models on their own lots. No modeled
+building gets a second drawing. Selection drops the exception for a new neighbor,
 a changed spec or any extra mass or dormer in `walk-parts.json`. Recheck
 entry, stair and trim clearance in both views before restoring it.
+
+## Overlapping walls
+
+Some solids have almost coincident exterior faces. At 6 Holden St, two
+complete window grids and their trim were drawn in the same place.
+`overlap.json` identifies 47 reviewed rows by the source mesh signature
+and all parcel links. A change to either disables the correction. The
+filter only applies to estimated openings on these houses. It leaves
+site-specific elevations and the source solids alone.
+
+For a fully backed wall the trim can go with the inner grid. On partial
+overlaps, test each opening against the triangles in front of it. Keep
+both sashes, their frames and the original head where a higher sill
+clears a lower roof and still leaves at least three feet and half the
+height. Check both near and distant views. On these rows the near-view
+checks cover 5,735 panes, down from 6,901. All 40 entrances, 17 mapped
+stairs and 30 dormer lights remain. These totals measure visual clearance. The actual window counts
+remain estimates.
+
+## Checking a photograph
 
 For a new photo reading use the [model kit](../../building-models/WORKFLOW.md).
 Identify the correct solid and visible wall, solve camera controls where

@@ -91,7 +91,9 @@ export function door(p, x, base, z, width = 3.3, paint = p.accent, lite = true) 
   box(x, base+7.18, z+.2, width+.18, .19, .34, trim);
   if (lite==="fan") {
     const span=w-.91, y=base+5.35, room=[7.45,8.7,p.row%793+x+base*2,HOME];
-    p.oval(x,y,.369+z,span,span,0x6d5449,0x354958,room,[0,5.35,span,span]);
+    // oval takes the bottom of the disc. Centre it on the horizontal
+    // rail so only the upper semicircle shows below the door head.
+    p.oval(x,y-span/2,.369+z,span,span,0x6d5449,0x354958,room,[0,5.35,span,span]);
     // The upper half is glass. A solid raised door panel covers the rest.
     box(x,y-span*.54-.13,z+.412,span+.28,span*.54+.14,.097,paint);
     box(x,y-.03,z+.422,span+.19,.087,.106,paint);

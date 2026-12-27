@@ -8,6 +8,8 @@ import { Group, MeshBasicMaterial } from "three";
 import { createTerrain, buildingSite } from "../terrain.js";
 import { groundAt } from "./grade.mjs";
 import { neighbors } from "./neighbors.mjs";
+import { windowMask } from "./overlap.mjs";
+import overlaps from "./overlap.json" with { type:"json" };
 import { localCity, select } from "./select.mjs";
 import { addEntry, insideRing } from "../entry.js";
 import { homeEntrance, perimeterRadius } from "./streets.mjs";
@@ -77,7 +79,7 @@ function geometry(batch, row) {
 // Exercise the real relief renderer, including its grouping and distance
 // switches. Test the whole segment at the bottom edge of each emitted pane
 // in world coordinates. The small tolerance covers Float32 conversion.
-function checkOpenings({view,faces,levels,site,style,streets,next,batch,retained}, panes) {
+function checkOpenings({view,faces,levels,site,style,streets,next,batch,retained,mask}, panes) {
   const row=view[4];
   let details=0;
   function clear(x,y,h,u,v,w,H) {
@@ -94,7 +96,7 @@ function checkOpenings({view,faces,levels,site,style,streets,next,batch,retained
     const g=new Group(), count=details;
     const deco=relief(g,{glass:plain,solid:plain,brick:plain},
       {residential:95,eye:[view.box[0],view.box[1]]});
-    deco.building(view,faces,levels,site,style,distance,streets,next);
+    deco.building(view,faces,levels,site,style,distance,streets,next,mask);
     deco.flush();
     for (const mesh of g.children) {
       if (mesh.name==="Glazing") {
@@ -141,7 +143,8 @@ export async function inspect({openings=false,paneRows}={}) {
   }
   for (const n of Object.keys(readings)) assert.ok(studies[n], "Missing front "+n);
   for (const n of [...Object.keys(roofs),...Object.keys(studies),...Object.keys(mansards),
-                    ...Object.keys(arrays),...Object.keys(colors),...Object.keys(upperRoofs)])
+                    ...Object.keys(arrays),...Object.keys(colors),...Object.keys(upperRoofs),
+                    ...Object.keys(overlaps)])
     assert.ok(selected.has(+n), "Reserved row "+n);
   const perimeters = new Map();
   function lines({X,Y}) {
@@ -263,7 +266,10 @@ export async function inspect({openings=false,paneRows}={}) {
     }
     const small=dormers(b,portrait?.relief??faces,style,slopes,batch,true,next);
     if (mansards[row]) assert.equal(small?.surveyed,mansards[row][2].length,"Missing dormer "+row);
-    const pending=atticOpenings(view,portrait?.relief??faces,size.h,slopes).filter(s=>!next || next.visible(s));
+    const mask=!spec ? windowMask(b,P,original,faces) : undefined;
+    if (overlaps[row]) assert.ok(mask && !upper,"Review overlapping walls "+row);
+    const pending=atticOpenings(view,portrait?.relief??faces,size.h,slopes).filter(s=>
+      (!next || next.visible(s)) && !mask?.blocked(s.x,s.y,s.u,s.v,s.w/2,s.low,s.high));
     const retained=small ? pending.filter(small.keep) : pending;
     if (small) {
       const far=houseBatch();
@@ -281,7 +287,8 @@ export async function inspect({openings=false,paneRows}={}) {
         }
       }
     }
-    const more=elevations(b,portrait?.relief??faces,style,site,streets,batch,true,spec,next);
+    const windowFaces=mask?.visibleFaces(site)??portrait?.relief??faces;
+    const more=elevations(b,windowFaces,style,site,streets,batch,true,spec,next,mask);
     const roof=roofDetails(b,batch,true,upper);
     if (roofs[row]) assert.equal(roof?.banks+roof?.stacks+roof?.lights,roofs[row][2].length,"Roof mismatch "+row);
     if (arrays[row] || roof?.recent) {
@@ -321,8 +328,8 @@ export async function inspect({openings=false,paneRows}={}) {
       geometry(coarse,row);
     }
     geometry(batch,row);
-    const checks=(openings || paneRows) && checkOpenings({view,faces:more?.relief??portrait?.relief??faces,
-      levels,site,style,streets,next,batch,retained},paneRows?.get(row));
+    const checks=(openings || paneRows) && checkOpenings({view,faces:more?.relief??windowFaces,
+      levels,site,style,streets,next,batch,retained,mask},paneRows?.get(row));
     const f=portrait?.frame??site, parcel=P[b[5][0][0]];
     const stair=portrait?.stair;
     let path;

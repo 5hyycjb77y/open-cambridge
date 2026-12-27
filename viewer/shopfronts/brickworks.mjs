@@ -6,7 +6,7 @@ import { door, ground } from "../neighborhood-east-joinery.mjs";
 import { pivot } from "../neighborhood-joinery.mjs";
 import { arcade } from "./arcade.mjs";
 import { band, letters, light } from "./joinery.mjs";
-import { charcoal, lamp, steel, surface, zinc } from "./shed-parts.mjs";
+import { charcoal, lamp, shrub, steel, surface, zinc } from "./shed-parts.mjs";
 
 export const brickworks = {
   12471: {
@@ -102,26 +102,7 @@ function hedge(f,p) {
   for (const [x,d,w] of [[74.86,4.46,7.73],[80.12,2.31,4.51],[84.38,2.34,4.71],
     [88.76,2.24,4.52],[101.88,2.83,5.09],[106.18,2.38,4.47],[111.34,2.34,5.34],
     [118.47,2.46,4.84],[126.65,2.43,5.06]]) {
-    const foot = ground(f,x,d);
-    const h = w * 0.73;
-    p.column(x,foot - 0.36,d,0.41,h*0.66,0x604737);
-    const n = f.fine ? 10 : 6;
-    const ring = (i,t,r) => {
-      const angle = i * Math.PI*2/n + x, size = w * r * (1 + 0.079*Math.sin(angle*4));
-      return [x + size*Math.cos(angle),foot + h * (t + 0.081*Math.cos(angle*3)),d + size*0.87*Math.sin(angle)];
-    };
-    const center = [x,foot + h,d];
-    for (let i = 0; i < n; i++) {
-      const j = (i+1)%n;
-      const a = ring(i,0.56,0.47), b = ring(j,0.56,0.47);
-      p.form([ring(i,0.19,0.33),ring(j,0.19,0.33),b,a],0,0x48522f,"plan");
-      if (!f.fine) p.form([a,b,center],0,0x5c6a38,"plan");
-      else {
-        const u = ring(i,0.86,0.34), v = ring(j,0.86,0.34);
-        p.form([a,b,v,u],0,i%3 ? 0x596837 : 0x51632d,"plan");
-        p.form([u,v,center],0,i%2 ? 0x64703b : 0x60723d,"plan");
-      }
-    }
+    shrub(f,p,x,d,w);
   }
 }
 

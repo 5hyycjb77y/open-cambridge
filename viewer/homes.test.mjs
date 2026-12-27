@@ -13,6 +13,8 @@ import { local, point, roundRecess, planes, supported } from "./homes/frame.mjs"
 import { flight } from "./homes/grade.mjs";
 import { sameHouse, links } from "./homes/identity.mjs";
 import { depthUnder } from "./homes/neighbors.mjs";
+import { behindWall, obstructionTop, raiseSill, windowMask } from "./homes/overlap.mjs";
+import overlaps from "./homes/overlap.json" with { type:"json" };
 import { approach, crosses, paths } from "./homes/paths.mjs";
 import { visibleRuns } from "./perimeters.js";
 import { fenceClearance, perimeterRadius } from "./homes/streets.mjs";
@@ -126,7 +128,7 @@ test("Photo studies retain their wall supports, thresholds and separate flights"
   const {B,P,streets}=await localCity();
   const wanted=new Set([5955,5995,14050,14435,5493,5608,7403,7523,7642,
     5369,5403,8890,9733,11269,11318,5668,6225,6532,11876,12396,
-    5960,8259,10160,15473,12225,12236,14145,8400,6543]);
+    5960,8259,10160,15473,12225,12236,14145,8400,6543,15116]);
   const solids=new Map(models(wanted));
   assert.equal(solids.size,wanted.size);
   const lots=new Map(B.map(b=>[b[4],b]));
@@ -155,6 +157,16 @@ test("Photo studies retain their wall supports, thresholds and separate flights"
       return made;
     }
     const made=draw(spec,true);
+    if (row===15116) {
+      const lights=output.panes.filter(p=>p.round);
+      assert.equal(lights.length,1);
+      const [,,,height,,,w,h]=lights[0];
+      near(height,spec.floors[0]+5.35);
+      near(w,h);
+      assert.ok(height+h/2+.097<spec.floors[0]+6.97);
+      assert.ok(output.trim.some(t=>t[6]>w && t[7]<h && t[9]==="#912b31" &&
+        t[3]+t[7]/2>=height && t[3]-t[7]/2<height-h/2));
+    }
     if (row===6543) {
       assert.equal(made.entrances.length,0);
       const {frame}=made, {perimeters}=streets;
@@ -402,20 +414,101 @@ test("Photo studies retain their wall supports, thresholds and separate flights"
   }
 });
 
+test("An inner wall needs continuous exterior backing before its trim is hidden",()=>{
+  const a={...f,width:15,reg:{lo:0,cut:21}};
+  const bottom=[[0,0,0],[15,0,0],[0,0,21]],top=[[15,0,21],[0,0,21],[15,0,0]];
+  const b={...a,Y:-.16,start:0,sign:-1,tris:[[bottom,[0,15,0]],[top,[15,0,15]]]};
+  assert.ok(behindWall(a,b));
+  assert.ok(!behindWall(b,a));
+  for (const change of [{Y:1},{Y:0},{Y:-1.2},{u:.009,v:-Math.sqrt(1-.009**2),Y:-.08},
+    {X:-1},{width:12},{reg:{lo:8,cut:21}},{reg:{lo:0,cut:24}},{tris:b.tris.slice(0,1)}])
+    assert.ok(!behindWall(a,{...b,...change}));
+});
+
+test("A sloping edge can mask the middle of a pane without covering either jamb",()=>{
+  const tri=[[-.9,.54,1],[.9,.54,1],[0,.42,6]];
+  near(obstructionTop(tri,1.24,2.8,7),6);
+  near(obstructionTop(tri,.4,1,3),3);
+  for (const offset of [-1,1.6]) {
+    assert.equal(obstructionTop(tri.map(([x,,z])=>[x,offset,z]),1,1,6),-Infinity);
+  }
+  assert.equal(obstructionTop(tri,1,6,9),-Infinity);
+  const crossing=[[-1,-.6,2],[-1,-.6,8],[1,1.8,2]];
+  assert.ok(obstructionTop(crossing,.85,2,8)>4);
+});
+
+test("A sill can rise above a shallow obstruction without moving the lintel",()=>{
+  const glass=[], trim=[];
+  const part=(z,h)=>[1,7,4,z,1,0,3,h,.12,0,[6,9,2,0],[0,z-1,3,h]];
+  const a=part(4.5,3), b=part(7.5,3), head=part(9.5,1), sill=part(2.72,.56);
+  const parts=[[glass,a],[glass,b],[trim,head],[trim,sill]];
+  const orig=structuredClone([a,b,head,sill]);
+  assert.ok(!raiseSill(parts,glass,3,9,7.18));
+  assert.deepEqual([a,b,head,sill],orig);
+  assert.ok(raiseSill(parts,glass,3,9,4.6));
+  near(a[3]-a[7]/2,4.6);
+  near(a[3]+a[7]/2,b[3]-b[7]/2);
+  near(b[3]+b[7]/2,9);
+  for (const t of [a,b]) {
+    near(t[11][1],t[3]-1);
+    near(t[11][3],t[7]);
+  }
+  near(sill[3]+sill[7]/2,4.6);
+  near(head[3],9.5);
+});
+
+test("A missing tile, another mesh or a changed property link retires the mask",()=>{
+  const row=9066, [model]=Array.from(models(new Set([row])),([,m])=>m);
+  const [, [id,date,places]]=overlaps[row];
+  const lots=[], house=[id,35,"BLDG",[],row,places.map(([i,,,pct])=>[i,pct]),[date]];
+  for (const [i,lot,parcel] of places) lots[i]=[0,lot,parcel];
+  const source=structuredClone(model);
+  assert.ok(windowMask(house,lots,model,[]));
+  assert.deepEqual(model,source);
+  assert.ok(!windowMask(house,lots,null,[]));
+  assert.ok(!windowMask(house,lots,{...model,index:model.index.slice(3)},[]));
+  assert.ok(!windowMask(house,lots,{...model,vertices:model.vertices.slice(3)},[]));
+  lots[places[0][0]][2]="F_other";
+  assert.ok(!windowMask(house,lots,model,[]));
+});
+
+// Project one pane onto the other and check depth over the common
+// interval. Parallel sets of sashes can interleave without sharing
+// centres. Include windows added by the ordinary relief renderer.
+function doubled(a,b) {
+  const [u,v]=a.n, [l,m]=b.n;
+  if (u*l+v*m<.998) return false;
+  const dy=Math.min(a.h+a.H/2,b.h+b.H/2)-Math.max(a.h-a.H/2,b.h-b.H/2);
+  if (dy<.15) return false;
+  const x=b.xy[0]-a.xy[0], y=b.xy[1]-a.xy[1];
+  const t=y*u-x*v, d=x*u+y*v;
+  const left=Math.max(-b.w/2,-a.w/2-t), right=Math.min(b.w/2,a.w/2-t);
+  if ((right-left)*dy<.08*Math.min(a.w*a.H,b.w*b.H)) return false;
+  const start=d+left*(l*v-m*u), end=d+right*(l*v-m*u);
+  return start*end<=0 || Math.min(Math.abs(start),Math.abs(end))<.75;
+}
+
 test("Photo review reports the checked near panes once in Walk feet",async()=>{
-  const paneRows=new Map([[6225,[]],[11876,[]]]);
+  const paneRows=new Map([6225,11876,...Object.keys(overlaps).map(Number)].map(n=>[n,[]]));
   const result=await inspect({paneRows});
-  assert.equal(result.length,2);
+  assert.equal(result.length,paneRows.size);
   for (const {row,openingChecks,panes} of result) {
     const emitted=paneRows.get(row);
     assert.equal(emitted.length,openingChecks);
-    assert.ok(openingChecks>=panes && panes>0);
+    assert.ok(openingChecks>=panes && openingChecks>0);
+    if (overlaps[row]) {
+      assert.ok(!studies[row]);
+      for (let i=0;i<emitted.length;i++) for (let j=0;j<i;j++)
+        assert.ok(!doubled(emitted[i],emitted[j]),"Overlapping windows "+row+" "+i+" "+j);
+    } else assert.ok(panes>0);
     for (const {row:id,xy,n,h,w,H} of emitted) {
       assert.equal(id,row);
       near(Math.hypot(...n),1);
       assert.ok(w>0 && H>0 && [h,...xy].every(Number.isFinite));
     }
   }
+  const {sides,windows}=result.find(b=>b.row===9066);
+  assert.deepEqual([sides,windows],[2,20]);
 });
 
 test("A raking roof crosses the sill inside the span even when both endpoints miss",()=>{
