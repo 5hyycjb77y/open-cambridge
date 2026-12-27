@@ -112,3 +112,21 @@ test("towns suit the direction a car is going", () => {
   }
   assert.ok(sensible / cars.length > 0.85, `${sensible} of ${cars.length}`);
 });
+
+test("all displayed volumes are estimates, even at an instrumented intersection", () => {
+  for (const basis of new Set(city.streets.map(s => s.basis))) assert.match(m.basisLabel(basis), /^Estimated /);
+  const garden = city.streets.findIndex(s => s.from === 958 && s.to === 983);
+  const counts = JSON.parse(readFileSync(new URL("inputs/turns.json", import.meta.url)));
+  const measured = counts["Garden Street and Massachusetts Avenue"].iW.weekday.slice(32, 36).reduce((a, b) => a + b);
+  assert.equal(city.streets[garden].basis, "counter");
+  assert.notEqual(Math.round(measured), m.vehiclesPerHour(city, garden, "weekday", 510));
+  assert.match(m.basisLabel("counter"), /sensor/);
+});
+
+test("Walk links carry the chosen minute and simulated day across midnight", () => {
+  const point = { x: 4000, y: -5946 };
+  assert.equal(m.walkLink("weekday", 780.9, 1, point), "../walk.html?cars=weekday-780#point=4000,-5946");
+  assert.equal(m.walkLink("sunday", 1440, 3, point), "../walk.html?cars=sunday-0-3#point=4000,-5946");
+  assert.deepEqual(m.cambridgeClock(Date.parse("2026-12-27T04:55:00Z")), { day: "saturday", minute: 1435 });
+  assert.deepEqual(m.cambridgeClock(Date.parse("2026-06-22T04:00:00Z")), { day: "weekday", minute: 0 });
+});

@@ -2,12 +2,19 @@ import * as m from "./model.mjs";
 
 const $ = (id) => document.getElementById(id), canvas = $("map"), g = canvas.getContext("2d");
 const COLORS = ["#35a56c", "#f2a53a", "#df4e3c", "#8f1d2c"], CARS = ["#2f3f52", "#50606f", "#7b8791", "#8c3a34", "#2e5877"];
-const city = m.read(await (await fetch("data.json")).json());
+const city = await fetch("data.json").then((response) => {
+  if (!response.ok) throw Error("Missing traffic data");
+  return response.json();
+}).then(m.read).catch((err) => {
+  $("count").textContent = "Traffic data could not load. Reload the page to try again.";
+  document.querySelectorAll("#work button, #work select, #work input").forEach((control) => control.disabled = true);
+  throw err;
+});
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const local = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+const local = m.cambridgeClock(new Date());
 
-let day = ["sunday", "weekday", "weekday", "weekday", "weekday", "weekday", "saturday"][local.getDay()];
-let minute = local.getHours() * 60 + local.getMinutes(), playing = !calm, seed = 1, list = [], carsAt;
+let day = local.day;
+let minute = local.minute, playing = !calm, seed = 1, list = [], carsAt;
 let car = null, held = false, focus = null, view = null, dirty = true, ratio = 1, width = 0, height = 0;
 
 const water = city.water.map((ring) => { const p = new Path2D(); for (let i = 0; i < ring.length; i += 2) p[i ? "lineTo" : "moveTo"](ring[i] / 10, ring[i + 1] / 10); p.closePath(); return p; });
@@ -264,7 +271,7 @@ function setDay(next, again) {
   walk();
   for (const b of $("days").children) b.setAttribute("aria-pressed", b.dataset.day === day);
   const n = list.length, kind = called(), year = Math.round(city.crashes.per_year);
-  $("summary").textContent = `${n ? `This simulated ${kind} has ${n} ${n === 1 ? "crash" : "crashes"}.` : `No crashes on this simulated ${kind}.`} The records average about ${year} a year here, or ${(year / 365).toFixed(1)} a day.`;
+  $("summary").textContent = `${n ? `This simulated ${kind} has ${n} ${n === 1 ? "crash" : "crashes"}.` : `No crashes on this simulated ${kind}.`} The model estimates about ${year} a year here, or ${(year / 365).toFixed(1)} a day.`;
   $("today").replaceChildren(...list.map((c) => { const b = document.createElement("button"); text("b", m.clockText(c.minute), b); text("span", c.place, b); text("small", `${c.kind}, simulated`, b); b.onclick = () => jump(c); c.button = b; return b; }));
   $("ticks").replaceChildren(...list.map((c) => { const b = text("button", "!"); b.style.left = `calc(8px + (100% - 16px) * ${c.minute / 1439})`; b.tabIndex = -1; b.onclick = () => jump(c); return b; }));
   $("next").disabled = !n;
@@ -282,9 +289,13 @@ function jump(c) {
 }
 // On a phone the map can be off screen when a button below it is pressed.
 function show() { if (canvas.getBoundingClientRect().bottom < 200) $("frame").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }
-function walk(c) { $("walk").hidden = !c; if (c) $("walk").href = `../walk.html?cars=${day}-${Math.floor(minute)}#point=${c.x},${c.y}`; }
+function walk(c) {
+  $("walk").hidden = !c;
+  if (c) $("walk").href = m.walkLink(day, minute, seed, c);
+}
 function time() {
   const t = ((minute % 1440) + 1440) % 1440;
+  if (focus) walk(focus);
   $("clock").textContent = m.clockText(t);
   $("slider").value = Math.floor(t);
   $("slider").setAttribute("aria-valuetext", m.clockText(t));
@@ -298,7 +309,7 @@ function likely(t) {
   const h = Math.floor(t / 60), each = city.crashes.clock[day][h];
   $("odds").dataset.hour = `${day}${h}`;
   const any = city.crashes.per_year * each;
-  $("odds").textContent = `Chance of a crash somewhere here on a ${called()} between ${m.clockText(h * 60)} and ${m.clockText(h * 60 + 60)}: ${any < 0.01 ? "less than 1" : `about ${Math.round(100 * (1 - Math.exp(-any)))}`}%.`;
+  $("odds").textContent = `Modeled chance of a crash in this area on a ${called()} between ${m.clockText(h * 60)} and ${m.clockText(h * 60 + 60)}: ${any < 0.01 ? "less than 1" : `about ${Math.round(100 * (1 - Math.exp(-any)))}`}%.`;
   if ($("likely").children.length) return;
   $("likely").replaceChildren(...city.crashes.places.slice(0, 8).map(([place, x, y, perYear]) => {
     const li = document.createElement("li"), b = text("button", "", li);
@@ -374,7 +385,7 @@ function hover(x, y) {
   $("tip").hidden = best === null;
   if (best === null) return;
   const s = city.streets[best], a = s.points[0], b = s.points.at(-1), n = m.vehiclesPerHour(city, best, day, minute);
-  $("tip").textContent = `${s.street || "Side street"}, ${m.heading(b[0] - a[0], b[1] - a[1])}: about ${n < 20 ? Math.round(n) : Math.round(n / 10) * 10} cars an hour. ${{ counter: "Counted by a City sensor.", recent: "From a recent City count.", older: "Estimated with an older count here.", estimate: "Estimated." }[s.basis]}`;
+  $("tip").textContent = `${s.street || "Side street"}, ${m.heading(b[0] - a[0], b[1] - a[1])} · About ${n < 20 ? Math.round(n) : Math.round(n / 10) * 10} vehicles an hour. ${m.basisLabel(s.basis)}`;
   $("tip").style.left = `${Math.min(x + 14, width - 250)}px`;
   $("tip").style.top = `${Math.min(y + 14, height - 70)}px`;
 }
@@ -382,7 +393,7 @@ function hover(x, y) {
 // ---- words from the data
 const near5 = (n) => Math.round(n / 5) * 5, { median_miss_percent: miss } = city.accuracy, fit = city.trips.fit;
 $("accuracy").textContent = `When we hide a sensor and estimate its streets, the daily total is typically off by about ${near5(miss.day)}%, and the rush hours by about ${near5(miss["5 PM"])}%.`;
-$("trips").textContent = `Together the cars typically match each street’s estimate within ${near5(fit.evening.typical_miss_percent)}%. Which trips people really take is unknown.`;
+$("trips").textContent = `On streets above 50 estimated vehicles per hour, the fitted trips differ from the evening estimate by about ${near5(fit.evening.typical_miss_percent)}% at the median. Actual trips are unknown.`;
 $("fleet").textContent = `Make, model and year match the mix of ${city.vehicles.used.toLocaleString()} moving vehicles in City crash records since 2023. Passengers follow the same records by time of day. Towns come from Census counts of where people live and work, limited to places that fit the car’s route.`;
 $("records").textContent = `The City recorded ${city.crashes.reported.toLocaleString()} crashes from 2021 through 2025. Places with more crashes in the past, and hours with more crashes citywide, are more likely to get one here. Few places have enough records to be sure, so quiet corners are pulled toward similar ones.`;
 

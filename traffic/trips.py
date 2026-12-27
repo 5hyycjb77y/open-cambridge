@@ -122,7 +122,10 @@ def make(rows, ids, lengths, city_gate, flows):
         a = np.where(f == k, 0, D[V[f], U[k]] + cost[k])
         z = np.where(l == k, 0, D[V[k], U[l]])
         direct = np.where((f == k) | (l == k), a + z, D[V[f], U[l]])
-        extra = (a + z - direct) / (direct + 60)
+        # Unreachable pairs have infinite costs. Skip them before subtracting.
+        extra = np.full_like(direct, np.inf)
+        ok = np.isfinite(direct)
+        extra[ok] = (a[ok] + z[ok] - direct[ok]) / (direct[ok] + 60)
         plain = np.where(np.isfinite(extra), extra, 9) + rng.random(len(f)) * 0.08
         # Mostly longer trips, then a few short ones that let quiet side streets fit too.
         for order, wanted in ((plain + 0.12 * (start[i] + end[j]) + 0.6 * np.exp(-(a + z) / 90), 9), (plain, SHORT)):

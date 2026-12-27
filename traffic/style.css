@@ -66,6 +66,11 @@ button.main, button[aria-pressed=true] { background: var(--navy); border-color: 
 .columns p { margin-top: 8px; }
 section.text { padding-top: 34px; }
 footer { padding: 18px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+@media (max-width: 420px) {
+  header { gap: 8px; }
+  .brand { font-size: 21px; }
+  header nav { font-size: 14px; gap: 10px; }
+}
 @media (max-width: 860px) {
   #work { display: flex; flex-direction: column; height: auto; }
   #frame { height: 56vh; border-right: 0; border-bottom: 1px solid var(--line); }

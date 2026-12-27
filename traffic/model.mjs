@@ -23,6 +23,34 @@ export function random(...parts) {
 
 const wrap = (n, size) => ((n % size) + size) % size;
 
+// Use the same Cambridge clock and the same simulated day in the map and Walk.
+let fields;
+export function cambridgeClock(instant) {
+  fields ??= new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" });
+  const p = Object.fromEntries(fields.formatToParts(instant).map(({ type, value }) => [type, value]));
+  const day = p.weekday === "Sun" ? "sunday" : p.weekday === "Sat" ? "saturday" : "weekday";
+  return { day, minute: +p.hour * 60 + +p.minute + +p.second / 60 };
+}
+
+export function carTime(day, minute, seed = 1) {
+  return day + "-" + wrap(Math.floor(minute), 1440) + (seed === 1 ? "" : "-" + seed);
+}
+
+export function walkLink(day, minute, seed, { x, y }) {
+  return `../walk.html?cars=${carTime(day, minute, seed)}#point=${x},${y}`;
+}
+
+// Counter locations are fitted and interpolated too. The source describes the
+// input to the model, never a direct observation of the displayed volume.
+export function basisLabel(basis) {
+  switch (basis) {
+    case "counter": return "Estimated with City sensor data.";
+    case "recent": return "Estimated with a City turning count.";
+    case "older": return "Estimated with an older City count.";
+    default: return "Estimated without a local count.";
+  }
+}
+
 // Feet of driving from the end of each street to the nearest one with a legal space, and which
 // street to take next. One pass outward from every space at once serves every car: each just
 // goes downhill. The idea is the "Dijkstra map" from Brogue, described on RogueBasin. With
@@ -252,7 +280,7 @@ export const heading = (dx, dy) => ["east", "northeast", "north", "northwest", "
 export function story(city, c) {
   const first = city.streets[c.legs[0].k], last = city.streets[c.legs.at(-1).k], out = spot(last, 1), name = (s) => s.street || "a side street";
   // The block they wanted can be full, or have no legal spaces at all.
-  const moved = c.legs.at(-1).k !== c.trip.path.at(-1) ? ", the nearest free space" : "";
+  const moved = c.legs.at(-1).k !== c.trip.path.at(-1) ? ", a nearby modeled space" : "";
   return {
     // A street with no legal curb space still has driveways, lots and garages.
     from: c.trip.startsParked ? (first.spaces.length ? `Pulled out of a parking spot on ${name(first)}` : `Came from a lot, garage or driveway near ${name(first)}`) : `Drove onto the map on ${name(first)}`,
