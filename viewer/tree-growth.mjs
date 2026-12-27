@@ -82,6 +82,8 @@ const genera = {
   small: "Amelanchier Syringa Cornus Malus Cercis Magnolia Crataegus Hamamelis",
 };
 const byGenus = new Map(Object.entries(genera).flatMap(([k, v]) => v.split(" ").map((g) => [g, k])));
+// Leaf layers over the ground a crown covers. Trees that tolerate shade hold more.
+export const leafLayers = (rule) => 1.6 + 0.75 * rule.shade;
 export function habitFor(scientific = "") {
   const [genus, species] = scientific.split(" "), full = genus + " " + species;
   return Object.hasOwn(habits, full) ? full : /^[A-Z]/.test(genus) && Object.hasOwn(habits, genus) ? genus : byGenus.get(genus) || "rounded";
@@ -359,7 +361,7 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     // Finish with a small spray of twigs. They are never joined by later growth.
     for (let i = 0; i < 3; i++) {
       const reachOut = step * (0.45 + 0.5 * rand());
-      const v = way[end].map((c, k) => c + (rand() - 0.5) * 1.5 + (k === 1 ? rule.lift : 0)), m = Math.hypot(...v) || 1;
+      const v = way[end].map((c, k) => c + (rand() - 0.5) * 1.1 + (k === 1 ? rule.lift : 0)), m = Math.hypot(...v) || 1;
       put(X[end] + (v[0] / m) * reachOut, Math.min(size.height, Y[end] + (v[1] / m) * reachOut), Z[end] + (v[2] / m) * reachOut, end, 2);
     }
   }
@@ -414,7 +416,7 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     const wide = Math.ceil((widest * 1.3) / cell) + 5, n = 2 * wide + 1, high = Math.ceil((size.height * 1.1) / cell) + 2;
     const spot = (i) => [Math.round(X[i] / cell) + wide, Math.max(0, Math.round(Y[i] / cell)), Math.round(Z[i] / cell) + wide];
     // Leaf layers over the crown's footprint: denser on shade-tolerant trees.
-    const layers = 1.6 + 0.75 * rule.shade, footprint = Math.PI * size.spread.reduce((s, r) => s + r * r, 0) / size.spread.length;
+    const layers = leafLayers(rule), footprint = Math.PI * size.spread.reduce((s, r) => s + r * r, 0) / size.spread.length;
     const leaf = (layers * footprint) / tip.length / (cell * cell);
     // Light a branch needs, as a share of full sun. Tolerance 1.6 needs about
     // 31%, 4.2 about 9%. The ranking is published. This scale is our choice.
@@ -534,12 +536,13 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
   }
 
   const count = X.length;
-  // Ease the joint at each fork.
-  for (let i = 1; i < count; i++) {
-    const h = heir[i], p = P[i];
-    if (h < 0) continue;
-    for (const c of [X, Y, Z]) c[i] = c[i] * 0.5 + (c[p] + c[h]) * 0.25;
-  }
+  // Ease the elbows out of each limb.
+  for (let pass = 0; pass < 3; pass++)
+    for (let i = 1; i < count; i++) {
+      const h = heir[i], p = P[i];
+      if (h < 0) continue;
+      for (const c of [X, Y, Z]) c[i] = c[i] * 0.5 + (c[p] + c[h]) * 0.25;
+    }
   const r = new Float32Array(count);
   const trunk = size.dbh / 24;
   const tip = Math.min(0.02, trunk * 0.12);
@@ -552,6 +555,10 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     const flare = Math.min(3, 1 + size.dbh / 12);
     if (Y[i] < flare && P[i] < 1) r[i] *= 1 + 0.42 * (1 - Y[i] / flare) ** 2;
   }
+  // Wood tapers between forks too, not in one step at each.
+  for (let pass = 0; pass < 3; pass++)
+    for (let i = 1; i < count; i++) if (Y[i] > 6 && heir[i] >= 0 && heir[P[i]] === i) r[i] = r[i] * 0.4 + (r[P[i]] + r[heir[i]]) * 0.3;
+  for (let i = 1; i < count; i++) r[i] = Math.min(r[i], r[P[i]]);
   // Swell each limb where it joins, as a branch collar does.
   for (let i = 1; i < count; i++) {
     const p = P[i];

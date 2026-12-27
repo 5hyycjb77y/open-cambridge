@@ -5,8 +5,9 @@ import { crowd, crownTop, fillProfile, growTree, habitFor, habits, treeSize } fr
 import { gunzipSync } from "node:zlib";
 import { Vector3 } from "three";
 import { generateTrees } from "./green.js";
-import { treeCard } from "./tree-records.mjs";
-import { shapeSize, treeBuffers, treeShapes } from "./tree-mesh.mjs";
+import { addExtraTrees, treeCard, treeIndex } from "./tree-records.mjs";
+import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
+import { joint, shapeSize, treeBuffers, treeShapes } from "./tree-mesh.mjs";
 
 const pilot = JSON.parse(readFileSync(new URL("../tree-models/pilot.json", import.meta.url)));
 const oak = pilot.trees.find((t) => t.row === 1061);
@@ -160,4 +161,42 @@ test("the tree card says which heights were measured", () => {
   assert.match(treeCard(data, 0, Array(17).fill(63)).lines.at(-1), /63 ft.*2021/);
   assert.match(treeCard(data, 0, [25, 9, 4]).lines.at(-1), /estimated/);
   assert.equal(treeCard(data, 0).lines.at(-1), "Illustrated shape and height");
+});
+
+test("a sourced tree outside the City inventory is added after it", () => {
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const points = inventory.records.map((r) => r.slice(0, 3)), n = points.length, first = points[0];
+  addExtraTrees(points, inventory, shapes, extraTrees.trees);
+  assert.equal(points.length, n + extraTrees.trees.length);
+  const index = treeIndex(points, inventory), find = treeShapes(inventory, shapes);
+  assert.equal(index.get(first)[1], 0);
+  assert.equal(index.get(points[n])[1], n);
+  for (const t of extraTrees.trees) assert.ok(t.source.startsWith("https://") && t.limits && t.row.length === 17);
+  assert.equal(find(n).scientific, "Fagus sylvatica");
+  const card = treeCard(inventory, n, find(n).row);
+  assert.equal(card.title, "Houghton Beech");
+  assert.ok(!card.lines.some((l) => /Cambridge GIS/.test(l)));
+  // Without matching lists nothing changes.
+  const lone = [];
+  addExtraTrees(lone, inventory, shapes, extraTrees.trees);
+  assert.equal(lone.length, 0);
+});
+
+test("every branch starts inside the wood it grows from", () => {
+  for (const { row } of extraTrees.trees) {
+    const g = growTree(shapeSize(row, 5), "Fagus", 5);
+    for (let i = 1; i < g.x.length; i++) {
+      const p = g.parent[i];
+      if (g.heir[p] === i || p < 2) continue;
+      const [first] = joint(g, i, 0);
+      // Distance from the parent's line, which continues below the fork.
+      let near = Infinity;
+      for (let k = p, hops = 0; g.parent[k] >= 0 && hops < 6; k = g.parent[k], hops++) {
+        const o = g.parent[k], d = [g.x[k] - g.x[o], g.y[k] - g.y[o], g.z[k] - g.z[o]], v = [first.x - g.x[o], first.y - g.y[o], first.z - g.z[o]];
+        const t = Math.min(1, Math.max(0, (d[0] * v[0] + d[1] * v[1] + d[2] * v[2]) / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2 || 1)));
+        near = Math.min(near, Math.hypot(...v.map((c, n) => c - d[n] * t)) - g.r[k]);
+      }
+      assert.ok(near < 0.12, `branch ${i} starts ${near.toFixed(2)} ft outside its parent`);
+    }
+  }
 });

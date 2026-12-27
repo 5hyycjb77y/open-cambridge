@@ -80,8 +80,30 @@ export function treeIndex(points, data) {
   }
   return index;
 }
+// Add sourced trees that the City inventory leaves out, in memory only. Each goes at
+// the end of all three lists, so inventory rows keep their numbers.
+export function addExtraTrees(points, inventory, shapes, extra) {
+  if (inventory?.records?.length !== points.length || shapes?.rows?.length !== points.length || shapes.sha256 !== inventory.sha256) return;
+  for (const t of extra) {
+    const x = Math.round((t.e - 761000) * 10), y = Math.round((t.n - 2963000) * 10), i = points.length;
+    points.push([x, y, t.dbh]);
+    inventory.names.push(t.name);
+    inventory.records.push([x, y, t.dbh, inventory.names.length - 1, "", i, t]);
+    shapes.rows.push(t.row);
+  }
+}
 export function treeCard(data, i, shape) {
-  const [, , diameter, key, id, row] = data.records[i];
+  const [, , diameter, key, id, row, extra] = data.records[i];
+  if (extra)
+    return {
+      title: extra.title,
+      lines: [
+        `${extra.name[1]} · ${extra.name[2]}`,
+        `Trunk diameter · ${diameter} in, ${extra.dbh_date}`,
+        `${extra.note} · ${extra.credit}`,
+        `About ${shape[1]} ft tall · USGS lidar, spring 2021 · branches illustrated`,
+      ],
+    };
   const [group, name, latin] = data.names[key];
   const title = name || group || latin || "Species unrecorded";
   return {

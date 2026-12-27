@@ -1,6 +1,6 @@
 // Turn grown skeletons into wood and foliage batches for green.js, so grown
 // trees share its bark, leaf sheet, lighting and autumn color.
-import { crowd, crownTop, growTree, habitFor, habits, random, reach } from "./tree-growth.mjs";
+import { crowd, crownTop, growTree, habitFor, habits, leafLayers, random, reach } from "./tree-growth.mjs";
 const TAU = 2 * Math.PI;
 const cube = (size) => Math.cbrt((size.height - size.base) * Math.max(...size.spread) ** 2);
 
@@ -75,20 +75,67 @@ export function treeBuffers(items) {
 }
 
 function limbs(b, g, item, level) {
+  const forks = new Uint8Array(g.x.length);
+  for (let i = 1; i < g.x.length; i++) if (g.heir[g.parent[i]] !== i) forks[g.parent[i]] = 1;
   for (let i = 0; i < g.x.length; i++) {
     const p = g.parent[i];
     if (p >= 0 && g.heir[p] === i) continue;
-    const run = p < 0 ? [] : [p];
+    const run = [];
     for (let k = i; k >= 0; k = g.heir[k]) run.push(k);
-    if (run.length < 2) continue;
-    const lead = g.r[p < 0 ? run[0] : run[1]];
+    if (p < 0 && run.length < 2) continue;
+    const lead = g.r[i];
     // Across the street, foliage hides the finest twigs.
     if (level && lead < Math.max(0.045, g.r[0] * 0.075)) continue;
     const sides = level ? (lead > 0.4 ? 6 : 3) : lead > 0.8 ? 14 : lead > 0.4 ? 9 : lead > 0.16 ? 5 : 3;
-    // Thin limbs need fewer rings along their length.
-    const skip = level ? (lead > 0.4 ? 2 : 4) : lead > 0.4 ? 1 : lead > 0.16 ? 2 : 3;
-    tube(b, g, item, run.filter((_, j) => j < 2 || j === run.length - 1 || j % skip === 0), lead, sides, (i * 0.37) % 1);
+    // A thin limb needs fewer points, but keeps each one where a side branch starts.
+    const thin = level ? 3 : lead > 0.16 ? 1 : 2, fine = level ? 1 : lead > 0.5 ? 3 : lead > 0.2 ? 2 : 1;
+    const line = run.filter((k, j) => !j || j === run.length - 1 || j % thin === 0 || (forks[k] && !level));
+    tube(b, item, curve([...(p < 0 ? [] : joint(g, i, level)), ...line.map((k) => ({ x: g.x[k], y: g.y[k], z: g.z[k], r: g.r[k], root: g.parent[k] < 0 }))], fine), lead, sides, (i * 0.37) % 1, i);
   }
+}
+
+// A limb starts out as part of the wood below it, then peels away. Begin inside the
+// parent, running along its grain, and bend out to the limb's first node.
+export function joint(g, i, level) {
+  const p = g.parent[i];
+  // Twigs just start on their branch.
+  if (g.r[i] < (level ? 0.2 : 0.07)) return [{ x: g.x[p], y: g.y[p], z: g.z[p], r: Math.min(g.r[i], g.r[p]) }];
+  const q = g.parent[p] < 0 ? g.heir[p] : p, o = g.parent[q];
+  const at = [g.x[p], g.y[p], g.z[p]], out = [g.x[i] - at[0], g.y[i] - at[1], g.z[i] - at[2]], l = Math.hypot(...out) || 0.01;
+  const up = [g.x[q] - g.x[o], g.y[q] - g.y[o], g.z[q] - g.z[o]], m = Math.hypot(...up) || 1;
+  for (let k = 0; k < 3; k++) (up[k] /= m), (out[k] /= l);
+  const along = out[0] * up[0] + out[1] * up[1] + out[2] * up[2], side = out.map((v, k) => v - along * up[k]), n = Math.hypot(...side) || 1;
+  const big = g.r[p], r = Math.min(g.r[i], big * 0.95), room = (big - r) * 0.62;
+  // Steeper limbs share the parent's wood for longer.
+  const back = big * 1.2 + r * 2.4, far = Math.min(l * 0.8, big * 1.2 + r * 2.2);
+  const a = at.map((v, k) => v - up[k] * back + (side[k] / n) * room), c = at.map((v, k) => v + (side[k] / n) * room), e = at.map((v, k) => v + out[k] * far);
+  const face = side.map((v) => v / n), path = [], steps = level || g.r[i] < 0.14 ? 2 : g.r[i] < 0.3 ? 3 : 5;
+  for (let j = 0; j < steps; j++) {
+    const t = j / steps, u = 1 - t, [x, y, z] = [0, 1, 2].map((k) => u * u * a[k] + 2 * u * t * c[k] + t * t * e[k]);
+    // Widest in the crotch, easing down to the limb's own size.
+    path.push({ x, y, z, side: face, blend: Math.min(1, u * 1.25), r: Math.min(big * 0.97, r * (1 + 0.6 * u * u + 0.12 * u)) });
+  }
+  if (far < l * 0.6) path.push({ x: e[0], y: e[1], z: e[2], r });
+  return path;
+}
+
+// Round off a chain of straight pieces, passing through every point.
+function curve(pts, fine) {
+  if (fine < 2 || pts.length < 3) return pts;
+  const line = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], before = pts[i - 2] || a, after = pts[i + 1] || b;
+    const d = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z), n = d < a.r * 1.5 ? 1 : fine;
+    // Tangents scaled to each piece, so uneven spacing cannot make a loop.
+    const slope = (p, q, k) => ((q[k] - p[k]) / (Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z) || 1)) * d;
+    for (let j = 1; j < n; j++) {
+      const t = j / n, h = t * t * (3 - 2 * t), u = t * (1 - t) ** 2, v = t * t * (t - 1), at = { r: a.r + (b.r - a.r) * t, side: a.side, blend: (a.blend || 0) * (1 - t) + (b.blend || 0) * t };
+      for (const k of ["x", "y", "z"]) at[k] = a[k] * (1 - h) + b[k] * h + slope(before, b, k) * u + slope(a, after, k) * v;
+      line.push(at);
+    }
+    line.push(b);
+  }
+  return line;
 }
 
 // Bark tint over the shared brown bark sheet, at height y. mix picks a patch.
@@ -104,13 +151,14 @@ function bark(scientific, y, mix) {
   return [1.04, 1, 0.96];
 }
 
-function tube(b, g, { x: ox, z: oz, scientific, seed }, run, lead, sides, along) {
-  const patch = random((seed || 1) * 7 + run[1] * 131), turn = patch() * TAU;
+// Sweep a ring of bark along points that each have a position and a radius.
+function tube(b, { x: ox, z: oz, scientific, seed }, run, lead, sides, along, key) {
+  const patch = random((seed || 1) * 7 + key * 131), turn = patch() * TAU;
   const wrap = Math.max(1, Math.round(lead * 1.58));
   let rx = 1, ry = 0, rz = 0, last = -1;
   for (let j = 0; j < run.length; j++) {
     const k = run[j], a = run[Math.max(0, j - 1)], c = run[Math.min(run.length - 1, j + 1)];
-    let dx = g.x[c] - g.x[a], dy = g.y[c] - g.y[a], dz = g.z[c] - g.z[a];
+    let dx = c.x - a.x, dy = c.y - a.y, dz = c.z - a.z;
     const l = Math.hypot(dx, dy, dz) || 1;
     dx /= l; dy /= l; dz /= l;
     let d = rx * dx + ry * dy + rz * dz;
@@ -122,21 +170,23 @@ function tube(b, g, { x: ox, z: oz, scientific, seed }, run, lead, sides, along)
     const m = Math.hypot(rx, ry, rz) || 1;
     rx /= m; ry /= m; rz /= m;
     const fx = ry * dz - rz * dy, fy = rz * dx - rx * dz, fz = rx * dy - ry * dx;
-    const radius = j === 0 ? lead : g.r[k];
-    if (j) along += Math.hypot(g.x[k] - g.x[a], g.y[k] - g.y[a], g.z[k] - g.z[a]) / 7;
+    if (j) along += Math.hypot(k.x - a.x, k.y - a.y, k.z - a.z) / 7;
     const start = b.pos.length / 3, tint = [];
     // Set the root collar slightly into sloping ground.
-    const y = g.parent[k] < 0 ? -0.4 : g.y[k];
+    const y = k.root ? -0.4 : k.y;
     for (let s = 0; s <= sides; s++) {
       const t = (s / sides) * TAU, u = Math.cos(t), v = Math.sin(t);
       const nx = rx * u + fx * v, ny = ry * u + fy * v, nz = rz * u + fz * v;
       // Big stems are lobed, most of all at the roots, instead of perfectly round.
-      const lobe = lead < 0.4 ? 1 : 1 + (y < 3 && g.parent[k] < 1 ? 0.11 : 0.035) * Math.sin(3 * t + turn + along * 2.2) + 0.03 * Math.sin(5 * t - turn);
-      const wide = radius * lobe;
-      b.pos.push(ox + g.x[k] + nx * wide, y + ny * wide, oz + g.z[k] + nz * wide);
+      const lobe = lead < 0.4 ? 1 : 1 + (y < 3 && run[0].root ? 0.11 : 0.035) * Math.sin(3 * t + turn + along * 2.2) + 0.03 * Math.sin(5 * t - turn);
+      const wide = k.r * lobe;
+      b.pos.push(ox + k.x + nx * wide, y + ny * wide, oz + k.z + nz * wide);
       b.uv.push((s / sides) * wrap, along);
-      const sun = Math.max(0, nx * 0.53 + ny * 0.78 + nz * 0.33);
-      const light = (0.42 + sun * 1.15 + 0.1 * ny) * (y < 1.5 ? 0.75 : 1);
+      // At a joint, light the limb like the wood it grows from, so no edge shows.
+      const m = k.blend || 0, [px, py, pz] = k.side || [0, 0, 0];
+      const lx = nx * (1 - m) + px * m, ly = ny * (1 - m) + py * m, lz = nz * (1 - m) + pz * m;
+      const sun = Math.max(0, lx * 0.53 + ly * 0.78 + lz * 0.33);
+      const light = (0.42 + sun * 1.15 + 0.1 * ly) * (y < 1.5 ? 0.75 : 1);
       // The seam is one line of bark drawn twice, so both copies share a patch.
       if (s < sides) tint[s] = bark(scientific, y, patch());
       const [red, green, blue] = tint[s % sides];
@@ -199,11 +249,13 @@ function painter(b, { x: ox, z: oz, size, habit, seed, scientific }) {
 
 function foliage(b, g, item, level) {
   const { size } = item, card = painter(b, item), step = cube(size) / 23;
-  // Every twig end carries three tips. Across the street one larger card covers them.
-  if (level) return g.tips.forEach((i, n) => n % 3 || card(g.x[i], g.y[i], g.z[i], step * 7.2, step));
+  // Beech and maple crowns are dense, honeylocust and birch airy. 1 is a middling tree.
+  const dense = leafLayers(habits[item.habit]) / 3.7;
+  // Every twig end carries three tips. Across the street fewer, larger cards cover them.
+  if (level) return g.tips.forEach((i, n) => n % 2 || card(g.x[i], g.y[i], g.z[i], step * 5.8 * Math.sqrt(dense), step));
   // Close up, a spray is a few feet wide on any tree, so a big crown gets more of
   // them. Most sit along the shoots, so that leaves do not bunch at the twig ends.
-  const wide = Math.min(step * 3.4, 2.7 + step * 0.45), more = Math.min(3, ((step * 3.4) / wide) ** 1.7), rand = random(item.seed + 77);
+  const wide = Math.min(step * 3.4, 2.7 + step * 0.45), more = Math.min(4.5, dense ** 1.5 * ((step * 3.4) / wide) ** 1.9), rand = random(item.seed + 77);
   const spray = (i, share, loose) => {
     for (let n = more * share, first = true; n > 0; n--, first = false)
       if (n >= 1 || rand() < n) card(g.x[i], g.y[i], g.z[i], wide, step * (first ? loose : loose + 1.3));
@@ -216,8 +268,7 @@ function foliage(b, g, item, level) {
 function distant(wood, leaves, item) {
   const { size, habit } = item, rand = random(item.seed), crown = size.height - size.base;
   const profile = size.profile || habits[habit].profile, card = painter(leaves, item);
-  const stem = { x: [0, 0], y: [0, size.base + crown * 0.55], z: [0, 0], r: [size.dbh / 24, size.dbh / 60], parent: [-1, 0] };
-  tube(wood, stem, item, [0, 1], stem.r[0], 5, 0);
+  tube(wood, item, [{ x: 0, y: 0, z: 0, r: size.dbh / 24, root: true }, { x: 0, y: size.base + crown * 0.55, z: 0, r: size.dbh / 60 }], size.dbh / 24, 5, 0, 1);
   const width = cube(size) * 0.7;
   for (let i = 0; i < 16; i++) {
     const y = size.base + crown * (0.12 + (0.76 * (i + 0.5)) / 16), a = i * 2.4 + rand();

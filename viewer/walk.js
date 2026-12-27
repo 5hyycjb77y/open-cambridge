@@ -76,7 +76,8 @@ import { materials, sky, clamp } from "./finishes.js";
 import { housesSteps, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { dispose, disposeMaterials } from "./dispose.js";
-import { treeIndex, treeCard, treeHit } from "./tree-records.mjs";
+import { addExtraTrees, treeIndex, treeCard, treeHit } from "./tree-records.mjs";
+import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
 import { generateTreeSteps, greenery } from "./green.js";
 import { treeShapes } from "./tree-mesh.mjs";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
@@ -3647,6 +3648,7 @@ async function start() {
     supplement("walk/tree-shapes.json.gz?v=@@TREE_SHAPES@@"),
   ]);
   ({ P, B, water, streets } = cityData);
+  addExtraTrees(streets.trees, inventory, shapeData, extraTrees.trees);
   treeRecords = treeIndex(streets.trees, inventory);
   treeShape = treeShapes(inventory, shapeData);
   const measured = await elevation;

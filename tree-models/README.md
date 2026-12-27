@@ -23,7 +23,11 @@
 | Limb count, limb angles and how high the trunk continues, by genus | Tuned to 443 laser-scanned street trees in Munich where the genus was scanned. Otherwise from published descriptions of the tree's form |
 | Which inner branches are missing | Self-pruning, from published shade tolerance and from branches rubbing |
 | Individual branches | Grown by an algorithm. They are not a survey of the real limbs |
-| Bark, leaves and autumn color | Illustration. Autumn color follows what is usual for the species |
+| Bark, leaves and autumn color | Illustration. Autumn color follows what is usual for the species. Leaves are denser on species that tolerate more shade, such as beech and maple, than on birch or honeylocust. The amount is our choice |
+
+## Trees outside the inventory
+
+The City inventory covers street trees, so trees on private land are missing. [extra-trees.json](extra-trees.json) lists those added one at a time, each with its source and limits. [extra.py](extra.py) measures their crowns from the same lidar. Walk adds them after the inventory and names the source when you click one. So far it holds one tree, the Houghton Beech at 1008 Massachusetts Avenue.
 
 ## How a tree is grown
 
@@ -33,6 +37,7 @@
 4. **Shed for rubbing.** Where two branches cross and touch, the one gathering less light is dropped, if it carries under 6% of the crown. A limb that has lost most of its twigs goes too, and so does a long side branch with almost none. Larger crossing limbs stay, because losing one would leave a hole that the lidar does not show.
 5. **Make room for neighbors.** Crowns that would overlap stop at a shared boundary with a one-foot gap. An estimated crown gives way to a lidar one. A touching neighbor also darkens the side facing it, so lower branches there are shed first. This affects 12,195 trees. [neighbors.py](neighbors.py) works it out for the whole city in advance, so a tree looks the same from every block.
 6. **Thicken.** Limb thickness follows the pipe model, scaled to the recorded trunk. Shed branches still count for part, because the trunk grew while it carried them.
+7. **Draw the wood.** Each limb starts inside its parent, running along the grain, then bends away. It is widest at the joint. Limbs are drawn as smooth curves that taper between forks. This step is illustration.
 
 | Step | Source |
 | --- | --- |
@@ -66,7 +71,7 @@ The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, swee
 - The Munich trees are mostly European species and were pruned by another city. A Cambridge red maple uses the scans of Norway and sycamore maples.
 - Scanned models exaggerate the thickness of small branches, so the share of wood in the trunk was matched only loosely.
 - The ranking of shade tolerance is published. The light level at which a branch drops, and the size limit for rubbing, are our choices.
-- Neighbors include only trees in the City street tree inventory. Yard and park trees outside it still limit lidar crowns, but not estimated ones.
+- Neighbors include only trees in the City street tree inventory. Yard and park trees outside it, including those in `extra-trees.json`, still limit lidar crowns, but not estimated ones.
 - City crews also prune for clearance, wires and safety. That is only included where it shows in the lidar crown.
 - Each of the six measured widths rests on few returns, so they are smoothed for drawing. A slice pinched between two wider ones is widened, which can hide a real gap in a crown. The stored measurements are not changed.
 - Lidar meets treetops first. Where the top two or more of the six slices are empty, the recorded height probably came from a wire or another stray return. Those 309 trees are drawn only as tall as the crown that was seen. The stored height is not changed.
