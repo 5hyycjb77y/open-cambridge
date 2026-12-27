@@ -63,7 +63,14 @@ async function fixture(plain = false, onlyRow) {
       const roof = [];
       const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
       const frames = districtFrames(b, faces, s, streets).map(({ f, tris }) => {
-        const triangles = tris.map(([tri]) =>
+        // The north and east tower faces at 10 Fawcett overlap a lower
+        // shell. Test the exact single layer left after the Illustrated cut.
+        const backing = tris.slice();
+        if (row === 12126 && f.base + f.h > 97) {
+          const { drawn } = trace(f, s, { fine: true, mobile: false, dist: 40 });
+          openPorch(backing, new Map(tris.map((face) => [face, drawn])));
+        }
+        const triangles = backing.map(([tri]) =>
           tri.map(([x, y, z]) => [(x - f.X) * f.u + (y - f.Y) * f.v, z - f.base]),
         );
         return { ...f, triangles, roof: f.front && s.seams ? roof : null };
@@ -338,6 +345,62 @@ function covers(f, x, y, half, height) {
 }
 
 const close = { fine: true, mobile: false, dist: 40 };
+
+test("10 Fawcett opens the court and leaves a single wall on both tower faces", () => {
+  const { b, s, shape, frames: seated, base, ordinary } = cases.get(12126);
+  assert.equal(base, 6.077);
+  assert.ok(Math.abs(ordinary.base - base - 3.78) < 0.01);
+  assert.equal(survey[12126][2].length, 2);
+  const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
+  const original = structuredClone(faces);
+  const frames = districtFrames(b, faces, s);
+  assert.equal(frames.length, 53);
+  for (const mode of [close, { fine: false, mobile: true, dist: 395 }]) {
+    const drawings = seated.map((f) => trace(f, s, mode));
+    const court = drawings[0];
+    assert.equal(court.drawn.bearing.toFixed(), "358");
+    const tiles = court.forms.filter((q) => [0xb2a999, 0xb5ab9c].includes(q[2]));
+    assert.equal(tiles.length, 28);
+    for (const [path] of tiles)
+      for (const [x, y, d] of path)
+        assert.ok(Math.abs(y - court.drawn.rise(x, d) - 0.41) < 0.001);
+    assert.equal(court.boxes.filter(([, y, , w, h]) => y < 0 && w === 2.61 && h > 27).length, 3);
+    assert.equal(court.panes.filter((q) => q[2] < -10 && q[5] === 3).length, 2);
+    const north = drawings.filter(({ drawn: f }) => f.bearing > 357 && f.h > 60);
+    assert.equal(north.length, 3);
+    assert.equal(north.flatMap(({ drawn: f, panes }) => panes.filter((q) => q[1] + f.base > 70)).length, 15);
+    const opened = new Map();
+    frames.forEach(({ tris }, i) => {
+      const { drawn } = drawings[i];
+      if (drawn.recess) for (const t of tris) opened.set(t, drawn);
+    });
+    const project = (f, faces) => ({
+      triangles: faces.map(([t]) => t.map(([x, y, z]) => [(x - f.X) * f.u + (y - f.Y) * f.v, z])),
+    });
+    const towers = frames.filter(({ f }) => f.base + f.h > 97);
+    assert.equal(towers.length, 2);
+    for (const { f, tris } of towers) {
+      const panels = tris.slice();
+      assert.ok(!covers(project(f, panels), f.w / 2, 36, 10, 41));
+      openPorch(panels, opened);
+      assert.ok(covers(project(f, panels), f.w / 2, 36, 10, 41));
+      assert.ok(covers(project(f, panels), f.w / 2, 81, 10, 15));
+    }
+    const { f, tris } = frames[0];
+    const panels = tris.slice();
+    openPorch(panels, opened);
+    for (const [d, y, h] of [
+      [-10.8, 1, 25],
+      [0, 26.31, 56],
+    ]) {
+      const part = panels.filter(([tri]) =>
+        tri.every(([x, y]) => Math.abs((x - f.X) * f.v - (y - f.Y) * f.u - d) < 0.01),
+      );
+      assert.ok(covers(project(f, part), 39, y, 37, h));
+    }
+  }
+  assert.deepEqual(faces, original);
+});
 
 test("545 Concord clears the covered parking on all three sides and keeps the office roof", () => {
   const { b, s, shape, frames: seated } = cases.get(11897);
