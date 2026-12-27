@@ -346,6 +346,35 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("the old school keeps both sill courses, the lower wing windows and the covered approach", () => {
+  const { frames, base, ordinary, s } = cases.get(10157);
+  assert.equal(base, 53.591);
+  assert.ok(ordinary.base - base > 3.04 && ordinary.base - base < 3.07);
+  assert.equal(survey[10157][2].length, 1);
+  for (const mode of [close, { fine: false, mobile: true, dist: 350 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const court = walls[0];
+    for (const y of [16.04, 29.03]) {
+      const row = court.panes.filter((q) => q[1] === y);
+      assert.equal(row.length, 17);
+      assert.ok(row.every((q) => q[4] > 8));
+    }
+    assert.equal(court.panes.filter((q) => q[1] < 12).length, 16);
+    assert.ok(court.panes.every(([x, y]) => y > 12 || x < 7.7 || x > 16.18));
+    const cover = walls.find((q) => Math.abs(q.drawn.w - 80.45) < 0.1 && q.drawn.bearing < 140);
+    const arch = cover.forms.filter((q) => [0x9d3731, 0x9a3530].includes(q[2])).flatMap((q) => q[0]);
+    assert.ok(arch.length > 0 && arch.every(([x, y, z]) => x > 37.25 && x < 43.7 && y >= 8.97 && z <= 10.73));
+    assert.ok(arch.some(([, y, z]) => y > 10.8 && z > 10));
+    const door = cover.panes.find((q) => q[5] === 3);
+    assert.ok(door && door[0] > 40 && door[0] < 41);
+    const wing = walls.find((q) => Math.abs(q.drawn.w - 28.85) < 0.1);
+    const trio = wing.panes.filter((q) => q[1] < 10);
+    assert.equal(trio.length, 3);
+    assert.ok(trio.every((q) => q[1] === 6.66));
+    assert.ok(trio[1][3] > 1.6 * Math.max(trio[0][3], trio[2][3]));
+  }
+});
+
 test("the 181 Concord door is recessed between the three shades on the 183 parcel", () => {
   const { s, frames } = cases.get(10318);
   assert.equal(s.address, "181 Concord Ave");
