@@ -1,0 +1,579 @@
+{
+ "address": "80 Hammond St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 9950,
+ "lot": "149-40",
+ "building_id": "221-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   760640.3120529026,
+   2964161.7410356244
+  ],
+  "x_axis_deg": -55.42038027760721,
+  "z0_navd88_ft": 14.927791666666517
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0131/IMG_0003_131836.JPG",
+    "taken": "2019-02-07",
+    "server_date": null,
+    "sha256": "7d1af3d0a23a0b9522b4c9c40837900538e916284e9729be337d0d661a326b55"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_11812_14509.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/11812",
+    "exterior": [
+     [
+      "Style",
+      "VICTORIAN"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,187"
+     ],
+     [
+      "Year Built",
+      "1895"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1283.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      96.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      1242.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      156.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1283.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1283.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "7905b6ef214bad6c8096337ec2b2f5982a0fa7ed",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1424,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.01,
+   "within_1ft": 0.906,
+   "over_3ft": 0.055
+  },
+  "walk_today": {
+   "returns": 1424,
+   "covered": 1.0,
+   "median_ft": 0.93,
+   "bias_ft": -0.75,
+   "within_1ft": 0.544,
+   "over_3ft": 0.048
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1279,
+   "assessor_sqft": 1283,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 91
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "80 Hammond St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.0,
+    15.1,
+    23.9
+   ],
+   "A.fr": [
+    -24.0,
+    -14.9,
+    24.0
+   ],
+   "A.bl": [
+    25.0,
+    15.1,
+    23.9
+   ],
+   "A.br": [
+    25.0,
+    -14.9,
+    24.0
+   ],
+   "A.r0": [
+    -24.0,
+    0.1,
+    38.6
+   ],
+   "A.r1": [
+    25.0,
+    0.1,
+    38.6
+   ],
+   "d1.fl": [
+    -16.1,
+    -2.7,
+    28.4
+   ],
+   "d1.fr": [
+    -16.1,
+    -14.6,
+    28.4
+   ],
+   "d1.bl": [
+    3.6,
+    -2.7,
+    28.0
+   ],
+   "d1.br": [
+    3.6,
+    -14.6,
+    28.0
+   ],
+   "d1.r0": [
+    -6.5,
+    -14.6,
+    38.7
+   ],
+   "d1.r1": [
+    -6.5,
+    -2.7,
+    38.7
+   ],
+   "c2.fl": [
+    8.7,
+    3.6,
+    39.3
+   ],
+   "c2.fr": [
+    8.7,
+    1.5,
+    39.3
+   ],
+   "c2.bl": [
+    10.8,
+    3.6,
+    39.3
+   ],
+   "c2.br": [
+    10.8,
+    1.5,
+    39.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -24.2,
+    "z": 2.6,
+    "span": [
+     -1.5,
+     3.8
+    ],
+    "count": 9,
+    "run": 0.94,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      23.65,
+      13.65
+     ],
+     [
+      23.65,
+      -13.45
+     ],
+     [
+      -24.55,
+      -13.45
+     ],
+     [
+      -24.55,
+      -1.45
+     ],
+     [
+      -22.75,
+      -1.45
+     ],
+     [
+      -22.75,
+      13.65
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.024,
+       -1.0137,
+       38.9295
+      ],
+      [
+       -0.0114,
+       1.0435,
+       38.7315
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     [
+      -16.83,
+      -2.81
+     ],
+     [
+      4.06,
+      -2.81
+     ],
+     [
+      4.06,
+      -13.41
+     ],
+     [
+      -16.83,
+      -13.41
+     ]
+    ],
+    "base": 22.2,
+    "top": {
+     "planes": [
+      [
+       -1.0922,
+       0.0406,
+       32.3824
+      ],
+      [
+       1.0858,
+       -0.0794,
+       45.0855
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.56,
+     -9.28,
+     0.0,
+     9.28,
+     18.56
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.45,
+     13.65,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.56,
+     -9.28,
+     0.0,
+     9.28,
+     18.56
+    ],
+    "width": 2.9,
+    "z": [
+     15.76,
+     20.96
+    ],
+    "turn": [
+     0.45,
+     13.65,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -22.75,
+     6.1,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.32,
+     21.52
+    ],
+    "turn": [
+     -22.75,
+     6.1,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -24.55,
+     -7.45,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.99,
+     21.19
+    ],
+    "turn": [
+     -24.55,
+     -7.45,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.28,
+     -9.64,
+     0.0,
+     9.64,
+     19.28
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.45,
+     -13.45,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.28,
+     -9.64,
+     0.0,
+     9.64,
+     19.28
+    ],
+    "width": 2.9,
+    "z": [
+     15.71,
+     20.91
+    ],
+    "turn": [
+     -0.45,
+     -13.45,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.03,
+     0.0,
+     9.03
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     23.65,
+     0.1,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.03,
+     0.0,
+     9.03
+    ],
+    "width": 2.9,
+    "z": [
+     15.71,
+     20.91
+    ],
+    "turn": [
+     23.65,
+     0.1,
+     180.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#b4b0a8",
+   "trim": "#e4e4e0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
