@@ -7,6 +7,7 @@ import { atlasColor, names, specHeight, squareBuilding } from "./harvard-square-
 import square from "../walk/harvard-square.json";
 import { bindSearchKeys } from "./search-keys.mjs";
 import { bridgeAt, matchBridges, namesBridge } from "./bridge-search.mjs";
+import { scenarioPicker } from "./atlas-traffic.js";
 const $ = (id) => document.getElementById(id),
   map = $("map"),
   ink = $("labels").getContext("2d"),
@@ -612,6 +613,7 @@ function draw(pick = false) {
     ink.fill();
     ink.stroke();
   }
+  scenarios.draw(ink, project);
   let step =
     [5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000]
       .filter((n) => n * k < 100)
@@ -927,6 +929,7 @@ function pickSite(u, v) {
   return true;
 }
 function pick(u, v) {
+  if (scenarios.pick(u, v)) return;
   if (pickSite(u, v)) return;
   // Render a single-sample ID pass so a click on an edge can't blend two IDs.
   const px = Math.floor((u * map.width) / width),
@@ -1294,6 +1297,21 @@ async function unpack(id) {
     new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
   ).json();
 }
+const scenarios = scenarioPicker({
+  view: "aerial",
+  focus(X, Y, span) {
+    [x, y, k] = [X, Y, Math.max(0.007, Math.min(11, width / span))];
+    render();
+  },
+  change() {
+    const previous = location.hash.slice(1);
+    let hash = scenarios.hash(previous.split("&").filter(part => !/^(x|y|w|traffic)=/.test(part)).join("&"));
+    if ($("whatIf").open && hash.startsWith("flow="))
+      hash = `x=${x.toFixed(1)}&y=${y.toFixed(1)}&w=${Math.round(width / k)}&` + hash;
+    if (hash !== previous) history.replaceState(null, "", location.pathname + location.search + (hash ? "#" + hash : ""));
+    render();
+  },
+});
 async function start() {
   if (!gl)
     throw Error(
@@ -1324,8 +1342,8 @@ async function start() {
   size();
   controls();
   legendUpdate();
-  const visit = () => {
-    const [loc, kind] = location.hash.substring(1).split("~");
+  const visitPlace = () => {
+    const [loc, kind] = location.hash.slice(1).split("&")[0].split("~");
     if (loc === "harvard" || loc === "central") {
       select(-1);
       [x, y] = loc === "harvard" ? [-1860, -1570] : [2255, -4595];
@@ -1347,6 +1365,10 @@ async function start() {
     setMode("sites");
     history.replaceState(null, "", location.pathname + location.search + lot);
   }
+  const visit = () => {
+    visitPlace();
+    scenarios.visit(new URLSearchParams(location.hash.slice(1)));
+  };
   visit();
   window.addEventListener("hashchange", visit);
   draw();

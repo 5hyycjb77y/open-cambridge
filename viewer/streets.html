@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>Hampshire &amp; Prospect · Open Cambridge</title>
+    <title>Intersection studies · Open Cambridge</title>
     <link rel="icon" href="data:," />
     <style>
       :root {
@@ -68,8 +68,12 @@
       }
       button:focus-visible,
       a:focus-visible,
+      canvas:focus-visible,
       select:focus-visible {
         outline: 3px solid #e4883b;
+      }
+      canvas:focus-visible {
+        outline-offset: -4px;
       }
       canvas {
         display: block;
@@ -266,6 +270,7 @@
       #phase {
         font-size: 13px;
         font-weight: 650;
+        font-variant-numeric: tabular-nums;
       }
       dialog {
         padding: 22px;
@@ -451,6 +456,9 @@
       nav{top:86px}
       #tray{width:356px;max-height:calc(100dvh - 36px)}
       #player{bottom:18px}
+      @media(min-width:781px){
+        #player{max-width:calc(100vw - 410px)}
+      }
       #info{bottom:90px}
       #info h2{font-size:25px}
       #info a{margin-right:10px}
@@ -476,6 +484,265 @@
         td i{margin-right:4px;width:6px;height:6px}
         #bottom a,#bottom button{font-size:12px}
       }
+      header.card {
+        padding: 0;
+        gap: 0;
+        min-height: 58px;
+        max-width: min(490px, 100vw - 410px);
+      }
+      h1 { min-width: 0; flex: 1; position: relative }
+      #site {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        opacity: 0;
+        font-size: 16px;
+      }
+      h1:focus-within { outline: 3px solid #e4883b; border-radius: 9px }
+      #siteName {
+        display: block;
+        padding: 10px 40px 10px 15px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23176e7b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center no-repeat;
+      }
+      #map {
+        font-size: 14px;
+        color: var(--pine);
+        border-left: 1px solid var(--line);
+        padding: 8px 14px;
+        white-space: nowrap;
+      }
+      #corner { position: fixed; top: 18px; left: 18px; display: grid; gap: 10px; justify-items: start }
+      #corner .card { position: static }
+      #assist { border-left: 1px solid var(--line); margin-left: 2px }
+      @media (max-width: 380px) {
+        #corner nav button { padding-inline: 7px }
+      }
+      #clock {
+        color: var(--muted);
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+      }
+      #measured { margin: 4px 0 10px }
+      #measured .row { align-items: baseline }
+      #motorTotal { font: 600 28px/1 Barlow, sans-serif }
+      #motorComparison { font-variant-numeric: tabular-nums }
+      #profile, .period { display: flex }
+      #profile { gap: 14px; margin: 7px -1px 0 }
+      #profile button {
+        flex: 1;
+        position: relative;
+        display: flex;
+        align-items: end;
+        gap: 1px;
+        padding: 2px 1px 16px;
+        height: 53px;
+        border-radius: 3px;
+        color: var(--muted);
+        font: 600 11px Instrument, sans-serif;
+      }
+      #profile button::after {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        left: 0;
+        content: attr(data-hour);
+      }
+      #profile i { flex: 1; background: #a5bcb7; border-radius: 2px 2px 0 0 }
+      #profile i.active { background: var(--pine) }
+      #profile button:hover i { background: #bd7136 }
+      #profile button:has(.active) { color: var(--pine) }
+      #quarters {
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 5px;
+        margin-top: 7px;
+      }
+      #quarters button {
+        flex: 1;
+        padding: 6px 2px;
+        border: 1px solid var(--line);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.3;
+      }
+      #quarters button span { display: block; font-size: 15px }
+      #quarters button:not([aria-pressed=true]) span { color: var(--pine) }
+      #sources { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; font-size: 13px }
+      #sources a { display: flex; justify-content: space-between; gap: 6px; text-decoration: none }
+      #sources b { white-space: nowrap; text-decoration: underline }
+      #how { color: var(--pine); padding: 4px 6px; font-size: 12px; text-decoration: underline }
+      #walk { color: var(--pine) }
+      #turns .row { margin: 7px 0 }
+      #turns button { padding: 5px 10px; font-size: 12px }
+      #turns .row div { border: 1px solid var(--line); border-radius: 10px }
+      #markers { pointer-events: none }
+      #markers span {
+        position: fixed;
+        transform: translate(-50%, -50%);
+        padding: 6px 10px;
+        color: white;
+        background: #1a344ce8;
+        border-radius: 8px;
+        box-shadow: var(--shade);
+        font-size: 12px;
+        font-weight: 650;
+        width: max-content;
+        max-width: min(40vw, 148px);
+        text-align: center;
+      }
+      #markers b { display: block; font-size: 14px; color: var(--warm) }
+      [data-aspect="red"] { --lit: #ff4948 }
+      [data-aspect="yellow"] { --lit: #ffce35 }
+      [data-aspect="green"] { --lit: #24f69b }
+      #markers span[data-aspect] { box-shadow: inset 4px 0 var(--lit), var(--shade) }
+      #markers span[data-sim]::after { content: attr(data-sim); display: block }
+      #signals {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        --lens: 13px;
+      }
+      #signals div {
+        position: absolute;
+        display: grid;
+        gap: 3px;
+        padding: 4px;
+        background: #122535;
+        border: 2px solid var(--cream);
+        border-radius: 12px;
+        box-shadow: 0 2px 6px #0b1a288f;
+      }
+      #signals div:not(.edge)::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: calc(50% - 5px);
+        border: 5px solid transparent;
+        border-top: 8px solid var(--cream);
+      }
+      #signals div.left::after, #signals div.right::after {
+        top: calc(50% - 5px);
+        left: auto;
+        border: 5px solid transparent;
+      }
+      #signals div.left::after { right: 100%; border-right: 8px solid var(--cream) }
+      #signals div.right::after { left: 100%; border-left: 8px solid var(--cream) }
+      .priority [data-aspect] { --lit: var(--warm) }
+      .priority [data-aspect="green"], .priority [data-aspect="yellow"] { --lit: #75f1da }
+      #signals.priority div {
+        font-size: 12px;
+        border-radius: 8px;
+        color: var(--lit);
+        padding: 4px 6px;
+        text-align: center;
+        min-width: 42px;
+      }
+      #signals div[data-exception] {
+        color: white;
+        font-size: 11px;
+        font-weight: 650;
+        border-radius: 8px;
+        white-space: pre;
+        text-align: center;
+        padding: 4px 7px;
+      }
+      #signals i {
+        width: var(--lens);
+        height: var(--lens);
+        background: #3b4b56;
+        border-radius: 50%;
+        box-shadow: inset 0 1px 3px #020e18;
+      }
+      #signals [data-aspect="red"] i:first-child,
+      #signals [data-aspect="yellow"] i:nth-child(2),
+      #signals [data-aspect="green"] i:nth-child(3) {
+        background: var(--lit);
+        box-shadow: 0 0 8px var(--lit), inset 0 1px 2px #ffffff80;
+      }
+      #signals span {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #122535e8;
+        border-radius: 6px;
+        color: white;
+        padding: 3px 7px;
+        font-size: 12px;
+        font-weight: 650;
+        width: max-content;
+        max-width: 128px;
+        text-align: center;
+        box-shadow: var(--shade);
+      }
+      @media(max-width:780px), (max-height:500px) {
+        #signals { --lens: 11px }
+        #signals div { padding: 3px; gap: 2px }
+        #signals span { font-size: 10px; padding: 3px 5px; max-width: 94px }
+      }
+      #tray:has(#body:not([hidden])) .folded,
+      #tray:has(#body[hidden]) .expanded { display: none }
+      #tray:has(#body[hidden]) .studyDate { font-size: 12px }
+      @media(max-width:365px){
+        #tray:has(#body[hidden]) .studyDate { font-size: 11px }
+        #tray h2.folded { font-size: 19px }
+      }
+      .studyDate { font-variant-numeric: tabular-nums }
+      #tray:has(#measured:not([hidden])) #totals td { padding: 4px 0 }
+      @media(max-width:780px){
+        #corner { left: 10px; right: 10px; top: 10px }
+        header.card { min-height: 48px; width: 100%; max-width: none }
+        #siteName { padding-left: 12px }
+        #clock { font-size: 10px }
+        #markers span { font-size: 10px; padding: 4px 6px }
+        #markers b { font-size: 12px }
+        #sources { grid-template-columns: 1fr }
+        #tray { display: flex; flex-direction: column; overflow: hidden }
+        #tray > .row { flex-shrink: 0 }
+        #body { overflow-y: auto; scrollbar-width: thin; margin-right: -6px; padding-right: 6px }
+      }
+      @media(max-width:365px){
+        #siteName { font-size: 21px }
+        #map { padding: 6px 10px }
+        #speed { font-size: 11px }
+        #player { gap: 2px }
+      }
+      #days, #hours { display: grid; gap: 4px; margin: 10px 0 }
+      #days { grid-template-columns: repeat(3, 1fr); padding: 3px; background: #e3e9dd; border-radius: 11px }
+      #days button, #hours button { padding: 7px 2px; font-size: 13px }
+      #hours { grid-template-columns: repeat(4, 1fr); margin-top: 2px }
+      #hours button { border: 1px solid #cfd6c8; font-size: 12px }
+      #hours b { display: block; font: 600 21px/1.2 Barlow,sans-serif }
+      #hours i { display: block; height: 4px; border-radius: 3px; margin: 6px auto 1px; background: currentColor; opacity: .7 }
+      #hours button[aria-pressed=true] i { background: var(--warm); opacity: 1 }
+      #profileSource table { font-size: 13px }
+      #held { margin: 5px 0; color: #923517; font-size: 12px }
+      #historical:not([hidden]) { display: block; margin: 8px 0 12px; font-size: 14px }
+      #endpoints { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 12px; color: var(--pine) }
+      #profileSource td:first-child { overflow-wrap: anywhere }
+      #sourceLinks { display: grid; gap: 4px; font-size: 13px }
+      #tray:has(#profiles:not([hidden])) .studyDate { font-size: 12px }
+      @media(max-width:780px){
+        #days button, #hours button { padding: 9px 2px }
+        #tray:has(#profiles:not([hidden])) h2 { font-size: 22px }
+        #siteName { font-size: 21px }
+        #markers span { max-width: 104px }
+        #phase { line-height: 1.18 }
+      }
+      @media(max-height:500px){
+        #corner { gap: 4px }
+        #corner h1 { font-size: 19px }
+        #siteName { padding-block: 5px }
+        #corner header { min-height: 38px }
+        #corner nav button { padding: 6px 9px }
+        #markers span { font-size: 10px; padding: 3px 6px }
+        #markers b { font-size: 11px }
+      }
+      @media(max-height:500px) and (max-width:780px) and (min-width:530px){
+        #player { bottom: 12px; right: 255px }
+        #tray:has(#body[hidden]) { right: 10px; left: auto; width: 235px }
+        #tray h2.folded { font-size: 18px }
+      }
     </style>
   </head>
   <body>
@@ -484,15 +751,20 @@
       tabindex="0"
       aria-label="Interactive intersection model. Use drag to orbit, scroll to zoom, or click a building to inspect its records."
     ></canvas>
-    <header class="card">
-      <h1><a href="walk.html#place=hampshire" aria-label="Walk Hampshire Street">Hampshire &amp; Prospect</a></h1>
-    </header>
-    <nav class="card" aria-label="Camera and music">
-      <button id="aerial" aria-pressed="true">Aerial</button><button id="curb">Curbside</button
-      ><button id="plan">Plan</button
-      ><button id="reverse" title="View from opposite side" aria-label="Reverse angle">↶</button>
-      <oc-music mix="city"></oc-music>
-    </nav>
+    <div id="signals" aria-hidden="true"></div>
+    <div id="markers" aria-hidden="true" hidden></div>
+    <div id="corner">
+      <header class="card">
+        <h1><span id="siteName" aria-hidden="true"></span><select id="site" aria-label="Play an intersection"></select></h1>
+        <a id="map" aria-label="Find this intersection on the 2D map">Map ↗</a>
+      </header>
+      <nav class="card" aria-label="Camera">
+        <button id="aerial" aria-pressed="true">Aerial</button><button id="curb">Curbside</button
+        ><button id="plan">Plan</button
+        ><button id="reverse" title="View from opposite side" aria-label="Reverse angle">↶</button>
+        <button id="assist" aria-pressed="false" title="Show entry lights and street names, even from behind">Signal labels</button>
+      </nav>
+    </div>
     <section id="player" class="card">
       <button id="play">Ⅱ Pause</button
       ><select id="speed" aria-label="Playback speed">
@@ -502,8 +774,8 @@
         <option value="10">10×</option>
       </select>
       <div id="signal">
+        <div id="clock"></div>
         <div id="phase"></div>
-
       </div>
       <button id="resetTime" aria-label="Restart playback" title="Restart playback">↺</button>
     </section>
@@ -514,9 +786,11 @@
     <aside id="tray" class="card">
       <div class="row">
         <div>
-          <h2>Traffic patterns</h2>
-          <div class="studyDate">April 2023 study*</div>
+          <h2 class="expanded" id="basisTitle">Traffic counts</h2>
+          <h2 class="folded" id="foldedCount"></h2>
+          <div class="studyDate"><span id="date"></span><span class="folded" id="foldedPeriod"></span></div>
         </div>
+        <button class="expanded" id="how">Data &amp; limits</button>
         <button
           id="fold"
           aria-expanded="true"
@@ -527,28 +801,44 @@
         </button>
       </div>
       <div id="body">
-        <select id="range" aria-label="Count period in April 2023">
-          <option value="07:00">7–8 am</option>
-          <option value="08:00" selected>8–9 am</option>
-          <option value="16:00">4–5 pm</option>
-          <option value="17:00">5–6 pm</option>
-          <option value="07:00,120">Full morning · 7–9 am</option>
-          <option value="16:00,120">Full evening · 4–6 pm</option>
-        </select>
+        <select id="range" aria-label="Count period, Cambridge local time"></select>
+        <section id="profiles" hidden>
+          <div id="days" role="group" aria-label="Day">
+            <button>Weekday</button><button>Saturday</button><button>Sunday</button>
+          </div>
+          <div id="hours" role="group" aria-label="Hour starting, Cambridge local time"></div>
+          <a id="historical" hidden>Replay recorded counts · Dec 16, 2026 →</a>
+        </section>
+        <section id="measured">
+          <div class="row">
+            <b><span id="motorTotal"></span> <span id="units">motor vehicles</span></b>
+            <span class="help" id="motorComparison"></span>
+          </div>
+          <p id="held" hidden></p>
+          <div id="profile" role="group" aria-label="Motor vehicles by quarter hour. Choose an hour, Cambridge local time."></div>
+          <div id="quarters" role="group" aria-label="Counted vehicles by 15-minute start time"></div>
+        </section>
         <table>
           <thead>
             <tr>
               <th>Movement</th>
-              <th>Counted</th>
+              <th id="baseHeading">Counted</th>
               <th>What if</th>
-              <th>Est. people</th>
+              <th id="people">Est. people</th>
             </tr>
           </thead>
           <tbody id="totals"></tbody>
         </table>
         <p class="help" id="basis">People estimated for the “What if” scenario.</p>
         <details id="turns">
-          <summary>Motor vehicles by approach</summary>
+          <summary id="approachLabel">Motor vehicles by approach</summary>
+          <div class="row">
+            <span class="help">Entering from</span>
+            <div role="group" aria-label="Approach totals">
+              <button id="counted" aria-pressed="true">Counted</button>
+              <button id="whatIf" aria-pressed="false">What if</button>
+            </div>
+          </div>
           <table>
             <thead>
               <tr>
@@ -556,20 +846,26 @@
                 <th>Left</th>
                 <th>Straight</th>
                 <th>Right</th>
+                <th id="uTurn">U</th>
+                <th>Total</th>
               </tr>
             </thead>
             <tbody id="legs"></tbody>
           </table>
-          <div class="help">Scenario movements, excluding U-turns.</div>
+          <div class="help" id="turnNote">Includes buses and trucks. Rounded rows may not add up.</div>
+          <div id="unreported" class="help" hidden>N/A = not reported. No north approach was counted.</div>
         </details>
         <div id="tools">
           <div class="row"><b>What if?</b><button id="reset">Reset</button></div>
-          <label for="shift">Switch cars to bikes <output id="nShift">0%</output></label>
+          <label for="shift"><span id="shiftLabel">Switch cars to bikes</span> <output id="nShift">0%</output></label>
           <input type="range" min="0" max="50" step="5" value="0" id="shift" />
-          <label for="traffic">Motor vehicle demand <output id="nTraffic">0%</output></label>
+          <label for="traffic"><span id="demandLabel">Motor vehicle demand</span> <output id="nTraffic">0%</output></label>
           <input type="range" min="-50" max="50" step="5" value="0" id="traffic" />
-          <label for="turn">Change car turns <output id="nTurn">0%</output></label>
-          <input type="range" min="-50" max="50" step="5" value="0" id="turn" />
+          <div id="turnControls">
+            <label for="turn"><span id="turnLabel">Change car turns</span> <output id="nTurn">0%</output></label>
+            <input type="range" min="-50" max="50" step="5" value="0" id="turn" />
+          </div>
+          <div data-hampshire>
           <label class="ban"
             ><input id="noLeft" type="checkbox" />Apply 2026 southbound left turn ban</label
           >
@@ -577,32 +873,65 @@
           <label class="ban"><input type="checkbox" id="design" />Show 2026 design markings</label>
           <p id="designNote" hidden>Approximate plan overlay. Playback still uses the old paths.</p>
           <button id="park" aria-pressed="false">Try outdoor dining</button>
+          </div>
         </div>
+        <p id="smallprint"></p>
+        <div id="endpoints" hidden><a id="profileLink" target="_blank" rel="noopener"></a><a id="atlasLink">3D Atlas ↗</a></div>
         <div class="row" id="bottom">
-          <button id="how">Data &amp; limits</button
-          ><a href="walk.html#F_764504_2961058">Walk the block ↗</a>
+          <a href="walk.html#place=hampshire" data-hampshire>Hampshire Street ↗</a>
+          <a id="walk">Walk the block ↗</a>
+          <oc-music mix="city"></oc-music>
         </div>
-        <p><a href="central-traffic.html">Replay traffic at 19 intersections →</a></p>
-        <p id="smallprint">* Counts predate the bike lane redesign and the 2026 turn ban.</p>
       </div>
     </aside>
     <dialog id="about">
       <h2>What the model can tell you</h2>
+      <p>For a separate view of recorded traffic, <a href="central-traffic.html">explore counts at 19 intersections</a>.</p>
+      <div id="profileSource" hidden>
+        <p id="provenance"></p>
+        <div id="sourceLinks"></div>
+        <p id="assumptions"></p>
+        <table>
+          <thead><tr><th>From → to</th><th id="turnBasis"></th><th>In play</th></tr></thead>
+          <tbody id="turnData"></tbody>
+        </table>
+        <p id="turnLegend"></p>
+        <p>Only the selected hour is modeled. Times are local to Cambridge; weekday represents Tuesday–Thursday.
+          Lighting suggests the hour, not the season or weather. No measured heavy vehicles, bikes, pedestrians or signal timings are supplied here. Bike shifts are hypothetical,
+          not a count of all cyclists. Missing movements are not measured zeros.</p>
+        <p>Demand changes first. A switch to bikes replaces one eligible vehicle with one bike on the same path.
+          Turn changes move demand between straight and turning trips where both are active, preserving the left/right split.
+          U-turns are not shifted. Values are rounded; no rerouting is assumed.</p>
+      </div>
+      <div id="studySource">
+        <p>
+          <a id="report" target="_blank" rel="noopener">City turning count report ↗</a>
+          <span id="locator"></span>
+        </p>
+        <div id="sources"></div>
+        <p id="sourceNote"></p>
+        <a id="controlSource" target="_blank" rel="noopener" hidden></a>
+        <p>
+          These are counts during the selected period, not hourly rates or unique people.
+          Each bar represents 15 minutes. Gaps separate observation periods.
+          Choose an hour or tap a quarter-hour count to isolate it. Tap again to return.
+          Plan labels show motor vehicles entering <b>from</b> each side as named in the report.
+        </p>
+        <p>
+          Motor vehicles include cars and all heavy vehicles (buses, single-unit and articulated trucks).
+          Crosswalk bikes are separate from roadway bikes and pedestrian crossings.
+          The report does not measure passengers or establish traffic on other days.
+        </p>
+      </div>
+      <div data-hampshire>
       <p>
-        The totals come from the
-        <a
-          href="https://www.cambridgema.gov/-/media/files/traffic/2023/hampshirest/counts/hampshirestreetcountsapril2023.pdf"
-          target="_blank"
-          rel="noopener"
-          >observed turning and crossing counts</a
-        >
-        from one Wednesday, before the
+        The counts predate the
         <a
           href="https://www.cambridgema.gov/streetsandtransportation/projectsandprograms/hampshirestreetsafetyimprovementproject"
           target="_blank"
           rel="noopener"
           >Hampshire Street redesign</a
-        >. One person can account for more than one counted movement. The table separates buses from other motor vehicles. The approach totals include buses.
+        >. The table separates buses from other motor vehicles.
       </p>
       <p>
         <b>Estimated people.</b> The study counted movements, not passengers. We assume one
@@ -616,11 +945,13 @@
         on routes 83 and 91 near the intersection, using weekday trips starting from 7–9 am or 4–6 pm in fall 2023.
         Other buses may carry different loads.
       </p>
-      <p>
+      </div>
+      <p id="studyWhatIf">
         <b>What if</b> scales all motor traffic first. Each eligible car trip switched adds one bicycle
         trip following the same turn. Changing car turns moves demand between left and right turns as a
-        group and straight trips. The left-to-right split stays fixed. Totals are rounded.
+        group and straight trips where both are reported. The left-to-right split stays fixed. Totals are rounded.
       </p>
+      <div data-hampshire>
       <p>
         The
         <a
@@ -645,27 +976,31 @@
         draws selected markings, posts, dividers and a sign. It does not change paths, signals or
         movements. Use both checkboxes to also remove southbound left turns.
       </p>
+      </div>
       <p>
-        Playback spreads counts within their 15-minute intervals. Sequences, speeds, lane paths and the
-        102-second signal cycle are illustrative. Queues, gaps and conflicts are uncalibrated. This
+        <span id="spread">Playback spreads counts within their 15-minute intervals.</span> Sequences, speeds, lane paths and the
+        <span id="cycle"></span>-second cycle are illustrative, not measured signal timing. Heads face approaching drivers. Placement and size are modeled using available map points and the shape of the street. From behind a light, use the countdown or turn on Signal labels for each entry. An arrow at the edge points toward an approach outside the view. Vehicles already in the intersection can still clear it while others wait. The scene starts with a simulated
+        queue and loops the selected period. Arrivals may wait off screen. The animation is not
+        a tally of vehicles crossing the line. Queues, gaps and conflicts are uncalibrated. This
         cannot predict delay, diversion, emissions or crashes.
       </p>
-      <p>
+      <p data-hampshire>
         Try replacing about 40 feet of curb parking west of Prospect with outdoor dining. It
         changes only the drawing. Access, drainage, visibility and clearance need field and engineering
         review.
       </p>
       <p>
         Mapped buildings, markings and street fixtures come from different years. Some buildings have
-        changed. Aerial and curbside views add illustrative details. Select a building for its address. <a href="https://github.com/burhanazeem/open-cambridge/blob/main/walk/STREETS-PILOT.md">Sources and methods ↗</a>
+        changed. Aerial and curbside views add illustrative details. Select a building for its address. <a data-hampshire href="https://github.com/burhanazeem/open-cambridge/blob/main/walk/STREETS-PILOT.md">Sources and methods ↗</a>
       </p>
       <form method="dialog"><button aria-pressed="true">Close</button></form>
     </dialog>
     <div id="loading">
-      <h2>Hampshire &amp; Prospect</h2>
-      <p id="message">Loading buildings and intersection counts…</p>
+      <h2 id="loadingTitle">Intersection studies</h2>
+      <p id="message">Loading buildings and traffic…</p>
       <a href="./">Open Cambridge</a>
     </div>
+    <script src="data/traffic/city.js" defer></script>
     <script src="@@TRAFFIC@@" defer></script>
     <script defer src="audio/music.js"></script>
   </body>

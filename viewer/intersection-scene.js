@@ -9,7 +9,7 @@ import { streetscape } from "./intersection.js";
 import { createActor, poseActor, disposeActor } from "./vehicles.js";
 
 // Keep the pool, shadows and distance tracking local to each intersection.
-function actorDisplay(city) {
+function actorDisplay(city, layer) {
   const fleet = new Map(), pool = [];
   // One soft contact patch per moving object. The sun map is cached for stationary geometry.
   const patchMatrix = new T.Matrix4();
@@ -36,6 +36,7 @@ function actorDisplay(city) {
       limit,
     );
     mesh.frustumCulled = false;
+    mesh.layers.set(layer);
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
     city.add(mesh);
     return mesh;
@@ -98,6 +99,7 @@ function actorDisplay(city) {
         actor = idx >= 0 ? pool.splice(idx, 1)[0] : createActor(a.kind, seed);
         actor.traverse((o) => {
           o.castShadow = false;
+          o.layers.set(layer);
         });
         actor.visible = true;
         actor.userData.cycle = 0;
@@ -131,8 +133,8 @@ function actorDisplay(city) {
 }
 
 // Local feet, east and north. The caller owns the camera and frame loop.
-export async function buildIntersection(canvas, city, x, y) {
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+export function intersectionStage(canvas, city, { stencil = false, actorLayer = 0 } = {}) {
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, stencil, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.45));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -143,7 +145,8 @@ export async function buildIntersection(canvas, city, x, y) {
   const skybox = sky(city);
   skybox.scale.setScalar(1.34);
   const sun = new T.DirectionalLight(0xfff0db, 2.6);
-  city.add(sun, sun.target, new T.HemisphereLight(0xf6fbff, 0xeadac8, 1.66));
+  const ambient = new T.HemisphereLight(0xf6fbff, 0xeadac8, 1.66);
+  city.add(sun, sun.target, ambient);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(2048);
   Object.assign(sun.shadow.camera, {
@@ -160,13 +163,17 @@ export async function buildIntersection(canvas, city, x, y) {
   const mats = materials();
   // One renderer and one decoded city per page, even when browsing many sites.
   for (const {mat} of Object.values(mats)) mat.userData.shared = true;
+  return { renderer, skybox, sun, ambient, mats, ...actorDisplay(city, actorLayer) };
+}
+
+export async function buildIntersection(canvas, city, x, y) {
+  const { renderer, skybox, sun, mats, displayAgents, clearAgents } = intersectionStage(canvas, city);
   const [{ B, P, streets, water }, missing] = await Promise.all([readCity(), ensureTiles(x,y)]);
   const byRow = new Map(B.map((b) => [b[4], b]));
-  const actors = actorDisplay(city);
   let previous;
   function build(x, y) {
     if (previous) {
-      actors.clearAgents();
+      clearAgents();
       for (const group of previous) dispose(group);
     }
     sun.position.set(x + 125, 293, -y + 113);
@@ -195,6 +202,6 @@ export async function buildIntersection(canvas, city, x, y) {
   }
   return {
     renderer, skybox, missing, P, byRow, move, streets, water,
-    ...build(x,y), ...actors,
+    ...build(x,y), displayAgents, clearAgents,
   };
 }

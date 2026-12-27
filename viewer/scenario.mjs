@@ -43,7 +43,7 @@ function parameters(input) {
   }
   return args;
 }
-function change(leg, { motorPct, bikePct, shiftPct, turnPct }) {
+function change(leg, { motorPct, bikePct, shiftPct, turnPct }, through) {
   const motor = 1 + motorPct / 100;
   const bikes = leg.bikes.map((n) => n * (1 + bikePct / 100));
   const cars = leg.cars.map((n, i) => {
@@ -54,7 +54,7 @@ function change(leg, { motorPct, bikePct, shiftPct, turnPct }) {
   });
   // Adjust car turns relative to remaining turns. Keep L:R, volume and U-turns fixed.
   const turns = cars[0] + cars[2];
-  if (turns > 0 && turnPct !== 0) {
+  if (through && turns > 0 && turnPct !== 0) {
     const inc = Math.min(cars[1], (turns * turnPct) / 100);
     const ratio = 1 + inc / turns;
     cars[0] *= ratio;
@@ -70,6 +70,22 @@ function time(t) {
     throw new RangeError("Expected local HH:MM");
   return Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
 }
+export function compareHour(start, movements, options) {
+  const settings = parameters(options);
+  const bundleHour = (adjust) => {
+    const legs = series(LEGS, (d) => {
+      const cars = Array(4).fill(0);
+      for (const turn of movements)
+        if (turn.from === d && !turn.held) cars[turn.move] += turn.count;
+      const empty = [0, 0, 0, 0];
+      return change({ cars, bikes: empty, peds: [], buses: empty, single: empty, articulated: empty },
+        adjust, cars[1] > 0);
+    });
+    const row = { start, legs, totals: describe(legs) };
+    return { ...row, minutes: 60, intervalMinutes: 60, intervals: [row] };
+  };
+  return { base: bundleHour(parameters({})), scenario: bundleHour(settings) };
+}
 /** Compare a complete contiguous observation window. All percentages are relative. */
 export function compare(data, start = "08:00", minutes = 60, options = {}) {
   const settings = parameters(options);
@@ -83,7 +99,10 @@ export function compare(data, start = "08:00", minutes = 60, options = {}) {
     throw new RangeError("Observation window crosses an uncounted interval");
   let unassigned = 0;
   const modified = rows.map((r) => {
-    const legs = series(LEGS, (d) => change(r.legs[d], settings));
+    const legs = series(LEGS, (d) => {
+      const through = data.reportedMovements?.[d]?.includes("through") ?? !data.absentMovements?.[d]?.includes(1);
+      return change(r.legs[d], settings, through);
+    });
     // The November 2026 restriction affects motor traffic entering from the north.
     // Retain displaced trips separately. An intersection count gives no alternate route.
     if (settings.noLeft) {
