@@ -1,0 +1,987 @@
+{
+ "address": "102 Ellery St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 16753,
+ "lot": "139-10",
+ "building_id": "335-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761939.1973346865,
+   2961577.367246996
+  ],
+  "x_axis_deg": -28.414350416988377,
+  "z0_navd88_ft": 17.552458333333405
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0147/IMG_1418_147953.JPG",
+    "taken": "2023-07-09",
+    "server_date": "Mon, 10 Jul 2023 19:44:33 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_11077_14219.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/11077",
+    "exterior": [
+     [
+      "Style",
+      "ROW-END"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Brick"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,400"
+     ],
+     [
+      "Year Built",
+      "1880"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      800.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      64.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      320.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      40.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1600.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      480.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1009,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.03,
+   "within_1ft": 0.814,
+   "over_3ft": 0.133
+  },
+  "walk_today": {
+   "returns": 1009,
+   "covered": 1.0,
+   "median_ft": 6.32,
+   "bias_ft": 6.32,
+   "within_1ft": 0.006,
+   "over_3ft": 0.888
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 902,
+   "assessor_sqft": 800,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "guess": 110
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "102 Ellery St",
+  "notes": [
+   "Walls come from the City outline and the upper roof from the 2021 laser. The photo shows a mansard. The eave height comes from laser returns along the edge."
+  ],
+  "unresolved": [
+   "The dormers, windows and doors are guesses. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.3,
+    12.6,
+    36.5
+   ],
+   "A.fr": [
+    -20.3,
+    -12.9,
+    36.5
+   ],
+   "A.bl": [
+    20.2,
+    12.6,
+    36.4
+   ],
+   "A.br": [
+    20.2,
+    -12.9,
+    36.4
+   ],
+   "A.r0": [
+    -0.1,
+    -12.9,
+    45.1
+   ],
+   "A.r1": [
+    -0.1,
+    12.6,
+    45.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -20.5,
+      -16.0
+     ],
+     [
+      -24.3,
+      -16.1
+     ],
+     [
+      -24.5,
+      -5.6
+     ],
+     [
+      -20.6,
+      -5.5
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      -20.1,
+      -16.4
+     ],
+     [
+      -24.7,
+      -16.5
+     ],
+     [
+      -24.9,
+      -5.2
+     ],
+     [
+      -20.2,
+      -5.1
+     ]
+    ],
+    "z": [
+     13.8,
+     14.6
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      -24.0,
+      -15.6
+     ],
+     [
+      -24.0,
+      -6.0
+     ],
+     [
+      -21.0,
+      -15.6
+     ],
+     [
+      -21.0,
+      -6.0
+     ]
+    ],
+    "z": [
+     2.6,
+     13.9
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      19.2,
+      -12.1
+     ],
+     [
+      -19.2,
+      -11.4
+     ],
+     [
+      -19.5,
+      11.5
+     ],
+     [
+      18.9,
+      12.0
+     ]
+    ],
+    "top": 29.6,
+    "material": "brick",
+    "roof": "trim",
+    "overhang": 0.7,
+    "note": "outline from the City, eave from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 1",
+    "area": [
+     [
+      19.14,
+      12.02
+     ],
+     [
+      19.22,
+      -12.12
+     ],
+     [
+      -19.44,
+      -12.25
+     ],
+     [
+      -19.52,
+      11.9
+     ]
+    ],
+    "base": 29.4,
+    "top": {
+     "planes": [
+      [
+       0.4214,
+       -0.0114,
+       45.079
+      ],
+      [
+       -0.4268,
+       -0.0231,
+       45.0334
+      ],
+      [
+       0.0131,
+       -4.0141,
+       77.445
+      ],
+      [
+       4.0141,
+       0.0131,
+       107.648
+      ],
+      [
+       -4.0141,
+       -0.0131,
+       106.436
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep lower slope, its angle is assumed",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 1",
+    "area": [
+     [
+      16.18,
+      11.62
+     ],
+     [
+      12.38,
+      11.61
+     ],
+     [
+      12.39,
+      8.41
+     ],
+     [
+      16.19,
+      8.42
+     ]
+    ],
+    "base": 30.2,
+    "top": 36.8,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     31.3,
+     35.9
+    ],
+    "turn": [
+     14.28,
+     11.62,
+     -89.81
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 2",
+    "area": [
+     [
+      6.53,
+      11.59
+     ],
+     [
+      2.73,
+      11.58
+     ],
+     [
+      2.74,
+      8.38
+     ],
+     [
+      6.54,
+      8.39
+     ]
+    ],
+    "base": 30.2,
+    "top": 36.8,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     31.3,
+     35.9
+    ],
+    "turn": [
+     4.63,
+     11.58,
+     -89.81
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 3",
+    "area": [
+     [
+      -3.11,
+      11.56
+     ],
+     [
+      -6.91,
+      11.55
+     ],
+     [
+      -6.9,
+      8.35
+     ],
+     [
+      -3.1,
+      8.36
+     ]
+    ],
+    "base": 30.2,
+    "top": 36.8,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     31.3,
+     35.9
+    ],
+    "turn": [
+     -5.01,
+     11.55,
+     -89.81
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 4",
+    "area": [
+     [
+      -12.76,
+      11.53
+     ],
+     [
+      -16.56,
+      11.52
+     ],
+     [
+      -16.55,
+      8.32
+     ],
+     [
+      -12.75,
+      8.33
+     ]
+    ],
+    "base": 30.2,
+    "top": 36.8,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 4",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     31.3,
+     35.9
+    ],
+    "turn": [
+     -14.66,
+     11.52,
+     -89.81
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 5",
+    "area": [
+     [
+      -19.12,
+      7.74
+     ],
+     [
+      -19.11,
+      3.94
+     ],
+     [
+      -15.91,
+      3.95
+     ],
+     [
+      -15.92,
+      7.75
+     ]
+    ],
+    "base": 30.2,
+    "top": 36.8,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 5",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     31.3,
+     35.9
+    ],
+    "turn": [
+     -19.11,
+     5.84,
+     0.19
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 6",
+    "area": [
+     [
+      -19.08,
+      -4.29
+     ],
+     [
+      -19.07,
+      -8.09
+     ],
+     [
+      -15.87,
+      -8.08
+     ],
+     [
+      -15.88,
+      -4.28
+     ]
+    ],
+    "base": 30.2,
+    "top": 36.8,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 6",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     31.3,
+     35.9
+    ],
+    "turn": [
+     -19.07,
+     -6.19,
+     0.19
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 7",
+    "area": [
+     [
+      18.82,
+      -7.97
+     ],
+     [
+      18.81,
+      -4.17
+     ],
+     [
+      15.61,
+      -4.18
+     ],
+     [
+      15.62,
+      -7.98
+     ]
+    ],
+    "base": 30.2,
+    "top": 36.8,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 7",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     31.3,
+     35.9
+    ],
+    "turn": [
+     18.81,
+     -6.07,
+     -179.81
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 8",
+    "area": [
+     [
+      18.78,
+      4.06
+     ],
+     [
+      18.77,
+      7.86
+     ],
+     [
+      15.57,
+      7.85
+     ],
+     [
+      15.58,
+      4.05
+     ]
+    ],
+    "base": 30.2,
+    "top": 36.8,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 8",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     31.3,
+     35.9
+    ],
+    "turn": [
+     18.77,
+     5.96,
+     -179.81
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.03,
+     6.03
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.63
+    ],
+    "turn": [
+     19.05,
+     -0.05,
+     -179.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.03,
+     6.03
+    ],
+    "width": 2.9,
+    "z": [
+     14.03,
+     19.17
+    ],
+    "turn": [
+     19.05,
+     -0.05,
+     -179.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.03,
+     6.03
+    ],
+    "width": 2.9,
+    "z": [
+     22.57,
+     27.7
+    ],
+    "turn": [
+     19.05,
+     -0.05,
+     -179.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.4,
+     -4.8,
+     4.8,
+     14.4
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.63
+    ],
+    "turn": [
+     -0.3,
+     11.75,
+     -89.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.4,
+     -4.8,
+     4.8,
+     14.4
+    ],
+    "width": 2.9,
+    "z": [
+     14.03,
+     19.17
+    ],
+    "turn": [
+     -0.3,
+     11.75,
+     -89.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.4,
+     -4.8,
+     4.8,
+     14.4
+    ],
+    "width": 2.9,
+    "z": [
+     22.57,
+     27.7
+    ],
+    "turn": [
+     -0.3,
+     11.75,
+     -89.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.73
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.63
+    ],
+    "turn": [
+     -19.35,
+     0.05,
+     0.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.73,
+     5.73
+    ],
+    "width": 2.9,
+    "z": [
+     14.03,
+     19.17
+    ],
+    "turn": [
+     -19.35,
+     0.05,
+     0.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.73,
+     5.73
+    ],
+    "width": 2.9,
+    "z": [
+     22.57,
+     27.7
+    ],
+    "turn": [
+     -19.35,
+     0.05,
+     0.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -19.35,
+    "box": [
+     4.18,
+     7.38,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -19.35,
+    "z": 2.8,
+    "span": [
+     3.48,
+     8.08
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#8f4a3f",
+   "trim": "#a9a49c",
+   "roof": "#55565a"
+  },
+  "fill": false
+ }
+}

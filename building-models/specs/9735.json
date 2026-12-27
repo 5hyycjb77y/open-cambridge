@@ -1,0 +1,364 @@
+{
+ "address": "2 Hemlock Rd",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 9735,
+ "lot": "231-45",
+ "building_id": "230-25",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755575.3671347289,
+   2963918.177108505
+  ],
+  "x_axis_deg": -77.0359551424519,
+  "z0_navd88_ft": 39.69808333333341
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0159/IMG_0004[1]_159523.JPG",
+    "taken": "2026-01-21",
+    "server_date": "Wed, 21 Jan 2026 16:35:26 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_19587_17476.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/19587",
+    "exterior": [
+     [
+      "Style",
+      "CONTEMPORARY"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,912"
+     ],
+     [
+      "Year Built",
+      "2012"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1244.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      1244.0
+     ],
+     [
+      "FGR",
+      "Garage",
+      300.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      2668.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2672,
+   "covered": 1.0,
+   "median_ft": 0.23,
+   "bias_ft": -0.03,
+   "within_1ft": 0.926,
+   "over_3ft": 0.066
+  },
+  "walk_today": {
+   "returns": 2672,
+   "covered": 1.0,
+   "median_ft": 6.63,
+   "bias_ft": 6.63,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 1821,
+   "assessor_sqft": 1244,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "guess": 171
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "2 Hemlock Rd",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.9,
+    10.0,
+    31.9
+   ],
+   "A.fr": [
+    -15.9,
+    -31.3,
+    31.9
+   ],
+   "A.bl": [
+    15.1,
+    10.0,
+    30.8
+   ],
+   "A.br": [
+    15.1,
+    -31.3,
+    30.8
+   ],
+   "B.fl": [
+    -15.9,
+    27.7,
+    23.2
+   ],
+   "B.fr": [
+    -15.9,
+    10.0,
+    23.2
+   ],
+   "B.bl": [
+    15.1,
+    27.7,
+    24.4
+   ],
+   "B.br": [
+    15.1,
+    10.0,
+    24.4
+   ],
+   "B.r0": [
+    4.6,
+    10.0,
+    25.4
+   ],
+   "B.r1": [
+    4.6,
+    27.7,
+    25.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -15.1,
+      11.2
+     ],
+     [
+      15.2,
+      11.2
+     ],
+     [
+      15.2,
+      -30.5
+     ],
+     [
+      -15.1,
+      -30.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.074,
+       0.0,
+       33.05
+      ],
+      [
+       -0.074,
+       0.0,
+       31.96
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.42 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      14.3,
+      8.8
+     ],
+     [
+      -15.1,
+      8.8
+     ],
+     [
+      -15.1,
+      27.8
+     ],
+     [
+      14.3,
+      27.8
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.114,
+       0.0,
+       25.01
+      ],
+      [
+       -0.114,
+       0.0,
+       26.1
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.37 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -2.9,
+      26.6
+     ],
+     [
+      -2.9,
+      27.4
+     ],
+     [
+      -0.8,
+      27.4
+     ],
+     [
+      -0.8,
+      32.2
+     ],
+     [
+      14.8,
+      32.2
+     ],
+     [
+      14.8,
+      26.6
+     ]
+    ],
+    "top": 24.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 2",
+    "area": [
+     [
+      -3.4,
+      26.6
+     ],
+     [
+      -15.5,
+      26.6
+     ],
+     [
+      -15.5,
+      32.2
+     ],
+     [
+      -5.5,
+      32.2
+     ],
+     [
+      -5.5,
+      27.4
+     ],
+     [
+      -3.4,
+      27.4
+     ]
+    ],
+    "top": 23.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#b4b0ac",
+   "trim": "#6a6a6a",
+   "roof": "#8a8a8a"
+  },
+  "fill": true
+ }
+}

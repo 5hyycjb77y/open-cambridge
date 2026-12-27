@@ -1,0 +1,365 @@
+{
+ "address": "9 Walden Mews",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18114,
+ "lot": "202-127",
+ "building_id": "114-49",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   756897.4590276205,
+   2966649.6363897524
+  ],
+  "x_axis_deg": 22.742512713730964,
+  "z0_navd88_ft": 33.923816666666774
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/51/47.jpg",
+    "taken": "",
+    "server_date": "Wed, 20 Jan 2016 21:11:02 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_17222_16560.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/17222",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHSE-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,612"
+     ],
+     [
+      "Year Built",
+      "1987"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      640.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      120.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      360.0
+     ],
+     [
+      "FGR",
+      "Garage",
+      280.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      568.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      24.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      688.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 568,
+   "covered": 1.0,
+   "median_ft": 0.28,
+   "bias_ft": 0.08,
+   "within_1ft": 0.88,
+   "over_3ft": 0.095
+  },
+  "walk_today": {
+   "returns": 568,
+   "covered": 1.0,
+   "median_ft": 7.82,
+   "bias_ft": 7.82,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 624,
+   "assessor_sqft": 640,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 69
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "9 Walden Mews",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.7,
+    11.3,
+    29.5
+   ],
+   "A.fr": [
+    -14.7,
+    -11.2,
+    29.6
+   ],
+   "A.bl": [
+    15.8,
+    11.3,
+    29.5
+   ],
+   "A.br": [
+    15.8,
+    -11.2,
+    29.6
+   ],
+   "A.r0": [
+    -14.7,
+    0.1,
+    39.8
+   ],
+   "A.r1": [
+    15.8,
+    0.1,
+    39.8
+   ],
+   "d1.fl": [
+    -6.2,
+    -3.1,
+    33.6
+   ],
+   "d1.fr": [
+    -6.2,
+    -11.0,
+    33.6
+   ],
+   "d1.bl": [
+    8.9,
+    -3.1,
+    32.0
+   ],
+   "d1.br": [
+    8.9,
+    -11.0,
+    32.0
+   ],
+   "d1.r0": [
+    0.4,
+    -11.0,
+    39.7
+   ],
+   "d1.r1": [
+    0.4,
+    -3.1,
+    39.7
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -14.4,
+      10.6
+     ],
+     [
+      15.1,
+      10.7
+     ],
+     [
+      15.0,
+      -10.4
+     ],
+     [
+      -14.8,
+      -10.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.918,
+       39.88
+      ],
+      [
+       0.0,
+       -0.918,
+       39.87
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 1.02 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -6.2,
+     8.9,
+     -11.0,
+     -3.1
+    ],
+    "base": 29.1,
+    "top": {
+     "planes": [
+      [
+       0.944,
+       0.0,
+       39.42
+      ],
+      [
+       -0.944,
+       0.0,
+       40.43
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -13.6,
+      -1.6
+     ],
+     [
+      -13.6,
+      -10.9
+     ],
+     [
+      -14.6,
+      -10.9
+     ],
+     [
+      -14.6,
+      -9.0
+     ],
+     [
+      -17.3,
+      -9.0
+     ],
+     [
+      -17.4,
+      -3.7
+     ],
+     [
+      -14.9,
+      -3.7
+     ],
+     [
+      -14.9,
+      -1.6
+     ]
+    ],
+    "top": 33.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 15.8,
+    "z": 2.6,
+    "span": [
+     10.0,
+     15.1
+    ],
+    "count": 5,
+    "run": 0.88,
+    "back": 2.4978936178825,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#76807a",
+   "trim": "#dcd8cc",
+   "roof": "#6a6a6c"
+  },
+  "fill": true
+ }
+}

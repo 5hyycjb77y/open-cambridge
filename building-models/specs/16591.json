@@ -1,0 +1,432 @@
+{
+ "address": "12B Watson St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 16591,
+ "lot": "94-225",
+ "building_id": "675-29",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763048.3210943398,
+   2957112.237464604
+  ],
+  "x_axis_deg": -125.9427654939595,
+  "z0_navd88_ft": 9.284758333333468
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0156/100_0018_156068.JPG",
+    "taken": "2025-04-09",
+    "server_date": "Wed, 09 Apr 2025 14:00:54 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_187033_26540.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/187033",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHOUSE"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,615"
+     ],
+     [
+      "Year Built",
+      "2005"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      527.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      220.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      461.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      32.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1088.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      66.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 654,
+   "covered": 1.0,
+   "median_ft": 0.24,
+   "bias_ft": 0.19,
+   "within_1ft": 0.647,
+   "over_3ft": 0.336
+  },
+  "walk_today": {
+   "returns": 654,
+   "covered": 0.992,
+   "median_ft": 1.04,
+   "bias_ft": 0.94,
+   "within_1ft": 0.455,
+   "over_3ft": 0.251
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 497,
+   "assessor_sqft": 527,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 55
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "12B Watson St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -11.5,
+    10.8,
+    30.6
+   ],
+   "A.fr": [
+    -11.5,
+    -12.7,
+    30.6
+   ],
+   "A.bl": [
+    11.5,
+    10.8,
+    30.6
+   ],
+   "A.br": [
+    11.5,
+    -12.7,
+    30.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "left",
+    "at": 12.8,
+    "z": 2.6,
+    "span": [
+     -12.0,
+     -7.2
+    ],
+    "count": 6,
+    "run": 1.0,
+    "back": 1.3438283063903318,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -11.0,
+      11.8
+     ],
+     [
+      8.9,
+      11.5
+     ],
+     [
+      8.9,
+      10.3
+     ],
+     [
+      10.8,
+      10.0
+     ],
+     [
+      10.8,
+      -11.7
+     ],
+     [
+      -10.4,
+      -11.5
+     ]
+    ],
+    "top": 30.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.96,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.3,
+     5.3
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.2,
+     -11.6,
+     89.46
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.3,
+     5.3
+    ],
+    "width": 2.9,
+    "z": [
+     14.47,
+     19.67
+    ],
+    "turn": [
+     0.2,
+     -11.6,
+     89.46
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.3,
+     5.3
+    ],
+    "width": 2.9,
+    "z": [
+     23.43,
+     28.63
+    ],
+    "turn": [
+     0.2,
+     -11.6,
+     89.46
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.42,
+     5.42
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     10.8,
+     -0.85,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.42,
+     5.42
+    ],
+    "width": 2.9,
+    "z": [
+     14.47,
+     19.67
+    ],
+    "turn": [
+     10.8,
+     -0.85,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.42,
+     5.42
+    ],
+    "width": 2.9,
+    "z": [
+     23.43,
+     28.63
+    ],
+    "turn": [
+     10.8,
+     -0.85,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.98,
+     4.98
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -1.05,
+     11.65,
+     -90.86
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.98,
+     4.98
+    ],
+    "width": 2.9,
+    "z": [
+     14.47,
+     19.67
+    ],
+    "turn": [
+     -1.05,
+     11.65,
+     -90.86
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.98,
+     4.98
+    ],
+    "width": 2.9,
+    "z": [
+     23.43,
+     28.63
+    ],
+    "turn": [
+     -1.05,
+     11.65,
+     -90.86
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#6c7868",
+   "trim": "#e4e4dc",
+   "roof": "#5a5a5a"
+  },
+  "fill": false
+ }
+}

@@ -1,0 +1,627 @@
+{
+ "address": "11 Fulkerson St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6522,
+ "lot": "34-5",
+ "building_id": "421-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767730.8299815845,
+   2960696.5759343915
+  ],
+  "x_axis_deg": 170.28136988133798,
+  "z0_navd88_ft": 8.825441666666473
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0132/IMG_1526_132664.JPG",
+    "taken": "2018-12-03",
+    "server_date": "Mon, 03 Dec 2018 19:01:58 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_1732_11230.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1732",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Brick"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,627"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1209.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      725.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      2418.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      484.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1350,
+   "covered": 1.0,
+   "median_ft": 0.19,
+   "bias_ft": -0.0,
+   "within_1ft": 0.903,
+   "over_3ft": 0.068
+  },
+  "walk_today": {
+   "returns": 1350,
+   "covered": 0.958,
+   "median_ft": 0.56,
+   "bias_ft": -0.53,
+   "within_1ft": 0.863,
+   "over_3ft": 0.066
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1308,
+   "assessor_sqft": 1209,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 100
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "11 Fulkerson St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.6,
+    14.7,
+    35.0
+   ],
+   "A.fr": [
+    -20.6,
+    -15.3,
+    35.0
+   ],
+   "A.bl": [
+    20.9,
+    14.7,
+    35.0
+   ],
+   "A.br": [
+    20.9,
+    -15.3,
+    35.0
+   ],
+   "c1.fl": [
+    -7.4,
+    9.6,
+    39.6
+   ],
+   "c1.fr": [
+    -7.4,
+    6.5,
+    39.6
+   ],
+   "c1.bl": [
+    -4.8,
+    9.6,
+    39.6
+   ],
+   "c1.br": [
+    -4.8,
+    6.5,
+    39.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -19.8,
+      -12.0
+     ],
+     [
+      -23.0,
+      -12.0
+     ],
+     [
+      -22.6,
+      14.9
+     ],
+     [
+      -19.6,
+      14.9
+     ],
+     [
+      -19.7,
+      13.9
+     ],
+     [
+      25.1,
+      14.0
+     ],
+     [
+      24.9,
+      -0.3
+     ],
+     [
+      20.3,
+      -0.2
+     ],
+     [
+      20.2,
+      -14.8
+     ],
+     [
+      -19.8,
+      -15.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.004,
+       -0.016,
+       35.05
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.55,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -7.2,
+     -4.8,
+     6.5,
+     9.6
+    ],
+    "z": [
+     33.9,
+     39.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     20.25,
+     -7.5,
+     179.61
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.88,
+     21.08
+    ],
+    "turn": [
+     20.25,
+     -7.5,
+     179.61
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     26.26,
+     31.46
+    ],
+    "turn": [
+     20.25,
+     -7.5,
+     179.61
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     22.6,
+     -0.25,
+     88.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     15.88,
+     21.08
+    ],
+    "turn": [
+     22.6,
+     -0.25,
+     88.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     26.26,
+     31.46
+    ],
+    "turn": [
+     22.6,
+     -0.25,
+     88.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     25.0,
+     6.85,
+     179.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.81,
+     21.01
+    ],
+    "turn": [
+     25.0,
+     6.85,
+     179.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     26.12,
+     31.32
+    ],
+    "turn": [
+     25.0,
+     6.85,
+     179.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -17.92,
+     -8.96,
+     0.0,
+     8.96,
+     17.92
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     2.7,
+     13.95,
+     -89.87
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -17.92,
+     -8.96,
+     0.0,
+     8.96,
+     17.92
+    ],
+    "width": 2.9,
+    "z": [
+     15.75,
+     20.95
+    ],
+    "turn": [
+     2.7,
+     13.95,
+     -89.87
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -17.92,
+     -8.96,
+     0.0,
+     8.96,
+     17.92
+    ],
+    "width": 2.9,
+    "z": [
+     26.0,
+     31.2
+    ],
+    "turn": [
+     2.7,
+     13.95,
+     -89.87
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.97,
+     8.97
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -22.8,
+     1.45,
+     -0.85
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.97,
+     0.0,
+     8.97
+    ],
+    "width": 2.9,
+    "z": [
+     15.74,
+     20.94
+    ],
+    "turn": [
+     -22.8,
+     1.45,
+     -0.85
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.97,
+     0.0,
+     8.97
+    ],
+    "width": 2.9,
+    "z": [
+     25.98,
+     31.18
+    ],
+    "turn": [
+     -22.8,
+     1.45,
+     -0.85
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -22.8,
+    "box": [
+     -0.15,
+     3.05,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -22.8,
+    "z": 2.8,
+    "span": [
+     -0.85,
+     3.75
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#7a4a40",
+   "trim": "#c8b8a8",
+   "roof": "#6d6d6d"
+  },
+  "fill": false
+ }
+}

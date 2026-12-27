@@ -1,0 +1,325 @@
+{
+ "address": "22 Dudley St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18047,
+ "lot": "192-126",
+ "building_id": "40-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   756101.7166404603,
+   2969549.884722579
+  ],
+  "x_axis_deg": -50.65830892072137,
+  "z0_navd88_ft": 24.803099999999823
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0146/IMG_4099_146914.JPG",
+    "taken": "2019-04-10",
+    "server_date": "Wed, 10 Apr 2019 23:45:26 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15955_15881.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15955",
+    "exterior": [
+     [
+      "Style",
+      "ROW-END"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Brick"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,965"
+     ],
+     [
+      "Year Built",
+      "1897"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1311.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      16.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      2654.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1311.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 753,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.956,
+   "over_3ft": 0.023
+  },
+  "walk_today": {
+   "returns": 753,
+   "covered": 1.0,
+   "median_ft": 10.96,
+   "bias_ft": 10.96,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 1195,
+   "assessor_sqft": 1311,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 100
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "22 Dudley St",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.7,
+    12.9,
+    36.0
+   ],
+   "A.fr": [
+    -24.7,
+    -12.6,
+    36.0
+   ],
+   "A.bl": [
+    26.3,
+    12.9,
+    34.1
+   ],
+   "A.br": [
+    26.3,
+    -12.6,
+    34.1
+   ],
+   "c1.fl": [
+    -11.3,
+    -10.1,
+    41.2
+   ],
+   "c1.fr": [
+    -11.3,
+    -12.4,
+    41.2
+   ],
+   "c1.bl": [
+    -8.3,
+    -10.1,
+    41.2
+   ],
+   "c1.br": [
+    -8.3,
+    -12.4,
+    41.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      25.4,
+      -11.8
+     ],
+     [
+      -24.8,
+      -11.8
+     ],
+     [
+      -24.8,
+      12.0
+     ],
+     [
+      25.4,
+      12.0
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.039,
+       0.0,
+       36.92
+      ],
+      [
+       -0.039,
+       0.0,
+       35.08
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.25 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -11.3,
+     -8.3,
+     -12.4,
+     -10.1
+    ],
+    "z": [
+     32.4,
+     41.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -23.6,
+      5.4
+     ],
+     [
+      -23.6,
+      -12.2
+     ],
+     [
+      -25.0,
+      -12.2
+     ],
+     [
+      -26.4,
+      -10.7
+     ],
+     [
+      -27.3,
+      -8.8
+     ],
+     [
+      -27.9,
+      -5.2
+     ],
+     [
+      -26.9,
+      -1.3
+     ],
+     [
+      -24.8,
+      1.3
+     ],
+     [
+      -24.7,
+      4.4
+     ]
+    ],
+    "top": 35.8,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -24.9,
+    "z": 2.6,
+    "span": [
+     6.1,
+     19.5
+    ],
+    "count": 4,
+    "run": 0.93,
+    "back": 1.6313708498984771,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#8a463e",
+   "trim": "#cfc6b8",
+   "roof": "#6a6a6a"
+  },
+  "fill": true
+ }
+}

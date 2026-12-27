@@ -1,0 +1,413 @@
+{
+ "address": "2145 Massachusetts Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18061,
+ "lot": "181-197",
+ "building_id": "72-17",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   757691.5710889633,
+   2968228.2954365
+  ],
+  "x_axis_deg": 40.1162999754626,
+  "z0_navd88_ft": 25.984199999999863
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0142/IMG_0011_142234.JPG",
+    "taken": "2022-03-31",
+    "server_date": "Thu, 31 Mar 2022 14:24:06 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_14784_15237.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/14784",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHOUSE"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,380"
+     ],
+     [
+      "Year Built",
+      "1984"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      474.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      100.0
+     ],
+     [
+      "FGR",
+      "Garage",
+      198.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      906.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 507,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.899,
+   "over_3ft": 0.089
+  },
+  "walk_today": {
+   "returns": 507,
+   "covered": 1.0,
+   "median_ft": 5.51,
+   "bias_ft": 5.51,
+   "within_1ft": 0.041,
+   "over_3ft": 0.783
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 491,
+   "assessor_sqft": 474,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "guess": 18
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "2145 Massachusetts Ave",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -8.3,
+    8.2,
+    35.6
+   ],
+   "A.fr": [
+    -8.3,
+    -16.6,
+    34.6
+   ],
+   "A.bl": [
+    1.9,
+    8.2,
+    35.6
+   ],
+   "A.br": [
+    1.9,
+    -16.6,
+    34.6
+   ],
+   "A.r0": [
+    -8.3,
+    -3.3,
+    41.1
+   ],
+   "A.r1": [
+    1.9,
+    -3.3,
+    41.1
+   ],
+   "B.fl": [
+    1.9,
+    8.2,
+    35.7
+   ],
+   "B.fr": [
+    1.9,
+    -16.6,
+    28.3
+   ],
+   "B.bl": [
+    8.7,
+    8.2,
+    35.7
+   ],
+   "B.br": [
+    8.7,
+    -16.6,
+    28.3
+   ],
+   "B.r0": [
+    1.9,
+    3.5,
+    37.9
+   ],
+   "B.r1": [
+    8.7,
+    3.5,
+    37.9
+   ],
+   "C.fl": [
+    -8.3,
+    14.4,
+    19.1
+   ],
+   "C.fr": [
+    -8.3,
+    8.2,
+    22.6
+   ],
+   "C.bl": [
+    8.7,
+    14.4,
+    17.5
+   ],
+   "C.br": [
+    8.7,
+    8.2,
+    21.0
+   ],
+   "C.r0": [
+    -8.3,
+    8.4,
+    22.5
+   ],
+   "C.r1": [
+    -5.8,
+    8.2,
+    22.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -8.0,
+      -15.7
+     ],
+     [
+      -8.0,
+      9.4
+     ],
+     [
+      3.1,
+      9.4
+     ],
+     [
+      3.1,
+      -15.8
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.501,
+       42.87
+      ],
+      [
+       0.0,
+       -0.501,
+       39.73
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.09 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      0.7,
+      9.4
+     ],
+     [
+      8.5,
+      9.4
+     ],
+     [
+      8.5,
+      -15.8
+     ],
+     [
+      0.7,
+      -15.8
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.485,
+       36.38
+      ],
+      [
+       0.0,
+       -0.485,
+       39.66
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.86 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      8.1,
+      13.5
+     ],
+     [
+      8.2,
+      7.0
+     ],
+     [
+      -7.8,
+      7.0
+     ],
+     [
+      -7.8,
+      14.5
+     ],
+     [
+      2.5,
+      14.5
+     ],
+     [
+      2.5,
+      13.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.093,
+       -0.563,
+       26.44
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "shed roof, mean miss 0.88 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      5.1,
+      13.3
+     ],
+     [
+      -8.2,
+      13.3
+     ],
+     [
+      -8.2,
+      17.6
+     ],
+     [
+      3.0,
+      17.6
+     ],
+     [
+      3.0,
+      14.0
+     ],
+     [
+      5.1,
+      14.0
+     ]
+    ],
+    "top": 18.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#8c8878",
+   "trim": "#4a4640",
+   "roof": "#6a6a68"
+  },
+  "fill": true
+ }
+}
