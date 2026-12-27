@@ -31,13 +31,14 @@ The City inventory covers street trees, so trees on private land are missing. [e
 
 ## How a tree is grown
 
-1. **Limbs, in order of age.** An old tree was once a young one, so it is grown from small to large. A limb forms as the treetop passes that height. Low limbs are therefore the oldest and longest, and high ones are young and steep. Each leaves the trunk at the angle for its genus and bends out toward the edge of the measured crown. It sags a little below a straight line, then turns up toward the light, by an amount we chose. The lowest starts at the height scanned for its genus. In the scans that height rises only with about the square root of tree height, because a limb stays where it formed. Under a narrow, high crown it starts up to a third higher, since a low limb there could only run up beside the trunk.
+1. **Limbs, in order of age.** An old tree was once a young one, so it is grown from small to large. A limb forms as the treetop passes that height. Low limbs are therefore the oldest and longest, and high ones are young and steep. Each leaves the trunk at the angle for its genus and bends out toward the edge of the measured crown. The lowest starts at the height scanned for its genus. In the scans that height rises only with about the square root of tree height, because a limb stays where it formed. Under a narrow, high crown it starts up to a third higher, since a low limb there could only run up beside the trunk.
 2. **Twigs, oldest first.** Twig ends are scattered through the crown. Each is dated by when the young crown, the same shape but smaller, first reached it. It joins wood that already existed and was close enough to have grown there in time. Branches therefore run outward and cannot creep around the surface.
 3. **Shed for shade.** Every twig shades a widening patch below it. A side branch is dropped when it gathers too little light per twig, in three rounds, because each loss lets light through. Species that tolerate less shade shed more.
 4. **Shed for rubbing.** Where two branches cross and touch, the one gathering less light is dropped, if it carries under 6% of the crown. A limb that has lost most of its twigs goes too, and so does a long side branch with almost none. Larger crossing limbs stay, because losing one would leave a hole that the lidar does not show.
 5. **Make room for neighbors.** Crowns that would overlap stop at a shared boundary with a one-foot gap. An estimated crown gives way to a lidar one. A touching neighbor also darkens the side facing it, so lower branches there are shed first. This affects 12,195 trees. [neighbors.py](neighbors.py) works it out for the whole city in advance, so a tree looks the same from every block.
-6. **Thicken.** Limb thickness follows the pipe model, scaled to the recorded trunk. Shed branches still count for part, because the trunk grew while it carried them.
-7. **Draw the wood.** Each limb starts inside its parent, running along the grain, then bends away. It is widest at the joint, where the two surfaces are merged so the crease between them is rounded. The bow in a limb is a set shape, not a calculation of weight and stiffness. Limbs are drawn as smooth curves that taper between forks. This step is illustration.
+6. **Thicken.** Limb thickness follows the pipe model, scaled to the recorded trunk. Shed branches still count for part, because the trunk grew while it carried them. Between forks a limb also thins steadily toward its tip, for the many small side twigs that are not drawn. Halfway out, a main limb is a little under half as thick as at its base.
+7. **Bend under the load.** Each limb bends as a beam held at the trunk, under its own wood and leaves. Green wood weight and stiffness are by genus. Main limbs drop by a median of about 3% of their length, and long thin ones by up to about a third. The trunk does not bend. A limb cannot swing wider than the measured crown, which was already hanging when it was scanned.
+8. **Draw the wood.** Each limb starts inside its parent, running along the grain, then bends away. It is widest at the joint, where the two surfaces are merged so the crease between them is rounded. Limbs are drawn as smooth curves that taper between forks. This step is illustration.
 
 | Step | Source |
 | --- | --- |
@@ -45,22 +46,23 @@ The City inventory covers street trees, so trees on private land are missing. [e
 | Shedding by light, shade passed down through a grid | Pałubicki and others, [Self-organizing tree models for image synthesis](https://algorithmicbotany.org/papers/selforg.sig2009.small.pdf), 2009 |
 | Shade tolerance by species | Niinemets and Valladares, [Tolerance to shade, drought, and waterlogging](https://doi.org/10.6084/m9.figshare.3565671), 2006, CC0 table of 806 species |
 | Tolerant species keep branches in deeper shade | Kothari and others, [Functional Ecology](https://doi.org/10.1111/1365-2435.70116), 2025 |
+| Weight and stiffness of green wood | USDA Forest Products Laboratory, [Wood Handbook, chapter 5](https://research.fs.usda.gov/download/treesearch/62244.pdf), 2021, Table 5-3b |
 | Branch angles and counts | Yazdi and others, [TreeML-Data](https://doi.org/10.1038/s41597-023-02873-x), 2024, CC0 |
 
 [branching.py](branching.py) measures the scanned trees and writes [branching.json](branching.json). The same code measured the grown trees while their settings were tuned. Median limb angles from vertical, in degrees:
 
 | Species | Scans | Leaving the trunk, scanned | grown | Whole limb, scanned | grown |
 | --- | --- | --- | --- | --- | --- |
-| Norway maple | 30 | 47 | 47 | 49 | 49 |
-| Littleleaf linden | 30 | 57 | 62 | 69 | 61 |
-| London plane | 30 | 51 | 48 | 50 | 43 |
-| Ash | 30 | 44 | 40 | 38 | 36 |
-| Horse chestnut | 30 | 39 | 42 | 38 | 38 |
-| Black locust | 40 | 45 | 50 | 58 | 43 |
-| Hornbeam | 30 | 48 | 47 | 41 | 44 |
-| Cherry | 30 | 57 | 54 | 57 | 49 |
+| Norway maple | 30 | 47 | 47 | 49 | 47 |
+| Littleleaf linden | 30 | 57 | 61 | 69 | 67 |
+| London plane | 30 | 51 | 48 | 50 | 45 |
+| Ash | 30 | 44 | 41 | 38 | 39 |
+| Horse chestnut | 30 | 39 | 40 | 38 | 40 |
+| Black locust | 40 | 45 | 49 | 58 | 48 |
+| Hornbeam | 30 | 48 | 46 | 41 | 45 |
+| Cherry | 30 | 57 | 51 | 57 | 50 |
 
-Limbs leave the trunk at close to the scanned angle. Most then climb a little more steeply than in the scans. Black locust and littleleaf linden are furthest off, by 8 to 15 degrees. The grown figures are medians for the genus, from up to 24 Cambridge trees.
+Limbs leave the trunk at close to the scanned angle. Whole limbs are mostly within 5 degrees. Black locust and cherry are furthest off, climbing 7 to 10 degrees more steeply than in the scans. The bending was not tuned to these figures. The grown figures are medians for the genus, from up to 24 Cambridge trees.
 
 The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, sweetgums or conifers. Those forms lean on general descriptions, such as a pin oak's straight leader and drooping lower limbs or an elm's vase shape. The table in [tree-growth.mjs](../viewer/tree-growth.mjs) gives the number of scans behind each genus.
 
@@ -70,6 +72,7 @@ The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, swee
 - The scan was made before leaves came out. Thin outer twigs can be missed, so crowns may be slightly small.
 - The Munich trees are mostly European species and were pruned by another city. A Cambridge red maple uses the scans of Norway and sycamore maples.
 - Scanned models exaggerate the thickness of small branches, so the share of wood in the trunk was matched only loosely.
+- Leaf weight, how much old wood keeps bending under a steady load, and how fast limbs thin between forks are our estimates. Real limbs also straighten themselves by growing stronger wood on one side, which is left out.
 - The ranking of shade tolerance is published. The light level at which a branch drops, and the size limit for rubbing, are our choices.
 - Neighbors include only trees in the City street tree inventory. Yard and park trees outside it, including those in `extra-trees.json`, still limit lidar crowns, but not estimated ones.
 - City crews also prune for clearance, wires and safety. That is only included where it shows in the lidar crown.

@@ -93,6 +93,26 @@ test("limbs never thicken away from the trunk, and the trunk matches its record"
   assert.ok(Math.abs(g.r[chest] * 24 - oak.dbh) < oak.dbh * 0.03);
 });
 
+test("limbs thin steadily toward their tips", () => {
+  const { maxima, tips } = pilot.trees.filter((t) => t.dbh >= 12).slice(0, 40).reduce((sum, t) => {
+    const g = growTree(treeSize(t, pilot.curves), habitFor(t.name[2]), t.row), stem = new Set();
+    for (let i = 0; i >= 0; i = g.heir[i]) stem.add(i);
+    for (let i = 1; i < g.x.length; i++) {
+      if (stem.has(i) || !stem.has(g.parent[i]) || g.r[i] < 0.12) continue;
+      const run = [i];
+      while (g.heir[run.at(-1)] >= 0) run.push(g.heir[run.at(-1)]);
+      if (run.length < 8) continue;
+      sum.maxima.push(Math.max(...run.slice(1).map((k, n) => 1 - g.r[k] / g.r[run[n]])));
+      sum.tips.push(g.r[run[run.length >> 1]] / g.r[i]);
+    }
+    return sum;
+  }, { maxima: [], tips: [] });
+  const median = (a) => a.sort((x, y) => x - y)[a.length >> 1];
+  assert.ok(maxima.length > 50);
+  assert.ok(median(maxima) < 0.35, `sharpest step ${median(maxima)}`);
+  assert.ok(median(tips) < 0.6, `halfway ${median(tips)}`);
+});
+
 test("grown crowns stay inside the measured size", () => {
   for (const t of pilot.trees.filter((t) => t.source === "lidar")) {
     const size = treeSize(t, pilot.curves), g = growTree(size, habitFor(t.name[2]), t.row);

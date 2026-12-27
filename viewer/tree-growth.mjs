@@ -73,6 +73,15 @@ const firstLimb = {
   Acer: 9.7, Tilia: 12.6, Platanus: 11.2, Fraxinus: 11.6, Aesculus: 8.1, Robinia: 13.5, Corylus: 10.8, Sorbus: 9.5,
   Fagus: 7.8, Betula: 9.1, Carpinus: 6.8, Prunus: 8.4, Liriodendron: 17.5,
 };
+// Green wood by genus: weight relative to water, then stiffness in million psi. Means for
+// the common species here, from Table 5-3b of the USDA Wood Handbook, chapter 5, 2021.
+// Zelkova borrows elm, dawn redwood borrows bald cypress and the last entry is a middle value.
+const greenWood = {
+  Acer: [0.5, 1.29], Tilia: [0.32, 1.04], Platanus: [0.46, 1.06], Fraxinus: [0.54, 1.42], Robinia: [0.66, 1.85], Fagus: [0.56, 1.38],
+  Betula: [0.52, 1.34], Liriodendron: [0.4, 1.22], Prunus: [0.47, 1.31], Quercus: [0.6, 1.4], "Quercus palustris": [0.58, 1.32],
+  Gleditsia: [0.6, 1.29], Ulmus: [0.46, 1.11], Zelkova: [0.46, 1.11], Liquidambar: [0.46, 1.2], Pinus: [0.38, 1.14], Redwood: [0.42, 1.18],
+  other: [0.5, 1.25],
+};
 const genera = {
   Redwood: "Metasequoia Taxodium",
   Conifer: "Picea Abies Thuja Juniperus Tsuga Cedrus Taxus Chamaecyparis",
@@ -269,7 +278,7 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     return best;
   };
   // Grow one shoot from a node, starting along dir. Limbs also wander a little.
-  const shoot = (from, dir, to, keep, last, sway, bow = 0) => {
+  const shoot = (from, dir, to, keep, last, sway) => {
     const q = [to[0] - X[from], to[1] - Y[from], to[2] - Z[from]], l = Math.hypot(...q) || 0.01;
     const n = Math.max(2, Math.min(16, Math.round(l / (step * 0.6)))), x = X[from], y = Y[from], z = Z[from], first = born[from];
     const turn = rand() * TAU, wave = l * sway;
@@ -277,7 +286,7 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     for (let i = 1; i <= n; i++) {
       // Hermite curve that starts along dir and arrives heading outward.
       const t = i / n, a = t * (1 - t) ** 2, b = t * t * (3 - 2 * t), c = t * t * (t - 1);
-      const w = Math.sin(t * Math.PI) * wave, p = [0, 1, 2].map((k) => dir[k] * l * keep * a * 1.6 + q[k] * (b + a * (1 - keep) + c) + (k === 1 ? c * l * bow : 0));
+      const w = Math.sin(t * Math.PI) * wave, p = [0, 1, 2].map((k) => dir[k] * l * keep * a * 1.6 + q[k] * (b + a * (1 - keep) + c));
       const jog = i < n ? step * 0.07 : 0;
       at = put(x + p[0] + Math.sin(turn + t * 5) * w + (rand() - 0.5) * jog, y + p[1] + Math.sin(turn * 2 + t * 6) * w * 0.7 + (rand() - 0.5) * jog,
         z + p[2] + Math.cos(turn + t * 4) * w + (rand() - 0.5) * jog, at, first + (last - first) * t);
@@ -289,13 +298,11 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
   const lead = new Set();
   const limb = (a, leave, slope) => {
     const to = aim(a, slope), rise = Math.atan2(Math.hypot(to[0] - X[node], to[2] - Z[node]), to[1] - Y[node]);
-    // A limb sags under its weight, then turns up to the light, so it bows below a
-    // straight line. Level limbs bow most.
-    // Limbs bend outward with age and weight, so they never start flatter than they end.
+    // Limbs bend outward with age, so they never start flatter than they end.
     const l = Math.min((leave * Math.PI) / 180, rise + 0.1);
     limbNumber = ++limbCount;
     const first = X.length;
-    shoot(node, [Math.cos(a) * Math.sin(l), Math.cos(l), -Math.sin(a) * Math.sin(l)], to, 0.8, 1, 0.022, (0.3 + 0.6 * rand()) * Math.sin(rise) ** 2);
+    shoot(node, [Math.cos(a) * Math.sin(l), Math.cos(l), -Math.sin(a) * Math.sin(l)], to, 0.8, 1, 0.022);
     for (let i = first; i < X.length; i++) lead.add(i);
     limbNumber = 0;
   };
@@ -548,11 +555,17 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
   const r = new Float32Array(count);
   const trunk = size.dbh / 24;
   const tip = Math.min(0.02, trunk * 0.12);
-  // The skeleton stops well short of real twigs, so taper each last run to a point.
-  const left = new Uint16Array(count);
-  for (let i = count - 1; i > 0; i--) left[P[i]] = Math.max(left[P[i]], left[i] + 1);
+  // At each fork the pipe model shares out the wood. Between forks a real limb also feeds
+  // many small side twigs that are not drawn, so it thins with the distance left to its tip.
+  // With this power, limbs come near the 1.5 that keeps the bend alike at any size.
+  const long = new Float64Array(count), seg = (i) => Math.hypot(X[i] - X[P[i]], Y[i] - Y[P[i]], Z[i] - Z[P[i]]);
+  for (let i = count - 1; i > 0; i--) long[P[i]] = Math.max(long[P[i]], long[i] + seg(i));
+  r[0] = trunk;
+  for (let i = 1; i < count; i++) {
+    const p = P[i], far = long[i] + step, thin = Y[i] < 4.5 ? 1 : (far / (far + seg(i))) ** 0.5;
+    r[i] = Math.max(tip, r[p] * (area[i] / area[p]) ** (1 / N) * thin);
+  }
   for (let i = 0; i < count; i++) {
-    r[i] = Math.max(tip, trunk * (area[i] / area[0]) ** (1 / N) * Math.min(1, 0.4 + left[i] / 6));
     // Diameter is recorded 4.5 ft up. Flare the root collar below it.
     const flare = Math.min(3, 1 + size.dbh / 12);
     if (Y[i] < flare && P[i] < 1) r[i] *= 1 + 0.42 * (1 - Y[i] / flare) ** 2;
@@ -573,8 +586,58 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
   }
   const tips = [];
   for (let i = 1; i < count; i++) if (!kids[i]) tips.push(i);
+  sag();
   // Points along the last runs, where a leafy shoot also carries leaves.
   const shoots = [];
   for (let i = 1; i < count; i++) if (kids[i] && area[i] <= 3) shoots.push(i);
+
+  // Bend every limb under its own wood and leaves, as a beam held at the trunk. Loads go on
+  // in quarters, since a limb that has dropped is pulled down with less leverage. The trunk
+  // stays put: it was measured under load, and new wood keeps it upright.
+  function sag() {
+    const [heavy, stiff] = greenWood[habit] || greenWood.other;
+    // Pounds per cubic foot with 80% water, and pounds per square foot of bending stiffness.
+    const wood = heavy * 1.8 * 62.4, E = stiff * 144e6;
+    // A leaf and its twiglet weigh about 0.05 lb per square foot of leaf.
+    const leaf = (0.05 * leafLayers(rule) * Math.PI * size.spread.reduce((t, v) => t + v * v, 0)) / size.spread.length;
+    // Leaves hang all along the thin wood, not only at its ends.
+    const leafy = (i) => (r[i] < 0.08 || !kids[i] ? seg(i) : 0);
+    let shoots = 0;
+    for (let i = 1; i < count; i++) shoots += leafy(i);
+    // Wood under load for years keeps bending, to about three times its first bend. Twigs
+    // are too young for that, and their new growth turns up to the light.
+    const set = (thick) => 0.5 + 2.5 * Math.min(1, thick / 0.15), fixed = new Uint8Array(count), before = X.map((x, i) => Math.hypot(x, Z[i]));
+    for (let i = 0; i >= 0; i = heir[i]) fixed[i] = 1;
+    const m = new Float64Array(count), mx = new Float64Array(count), mz = new Float64Array(count);
+    for (let round = 0; round < 4; round++) {
+      m.fill(0), mx.fill(0), mz.fill(0);
+      for (let i = count - 1; i > 0; i--) {
+        const p = P[i], own = Math.PI * r[i] * r[i] * seg(i) * wood + (leaf * leafy(i)) / shoots;
+        m[i] += own, mx[i] += own * X[i], mz[i] += own * Z[i];
+        m[p] += m[i], mx[p] += mx[i], mz[p] += mz[i];
+      }
+      const x = X.slice(), y = Y.slice(), z = Z.slice(), ax = new Float64Array(count), az = new Float64Array(count);
+      for (let i = 1; i < count; i++) {
+        if (fixed[i]) continue;
+        const p = P[i], thick = (r[i] + Math.min(r[p], r[i] * 1.3)) / 2, dx = x[i] - x[p], dy = y[i] - y[p], dz = z[i] - z[p];
+        // Turn per piece = load x leverage x length / stiffness, about a level axis.
+        const k = (set(thick) * Math.hypot(dx, dy, dz)) / ((E * Math.PI * thick ** 4) / 4) / 4;
+        ax[i] = ax[p] + (mz[i] - m[i] * (z[i] + z[p]) / 2) * k;
+        az[i] = az[p] - (mx[i] - m[i] * (x[i] + x[p]) / 2) * k;
+        const a = Math.hypot(ax[i], az[i]);
+        let v = [dx, dy, dz];
+        if (a > 1e-6) {
+          const u = ax[i] / a, w = az[i] / a, c = Math.cos(a), n = Math.sin(a), dot = (u * dx + w * dz) * (1 - c);
+          v = [dx * c - w * dy * n + u * dot, dy * c + (w * dx - u * dz) * n, dz * c + u * dy * n + w * dot];
+        }
+        X[i] = X[p] + v[0], Y[i] = Y[p] + v[1], Z[i] = Z[p] + v[2];
+      }
+    }
+    // The measured crown already hung under its load, so bending cannot make it wider.
+    for (let i = 1; i < count; i++) {
+      const out = Math.hypot(X[i], Z[i]), most = Math.max(before[i], reach(size, [1], size.base + crown / 2, Math.atan2(-Z[i], X[i])));
+      if (out > most) (X[i] *= most / out), (Z[i] *= most / out);
+    }
+  }
   return { x: Float32Array.from(X), y: Float32Array.from(Y), z: Float32Array.from(Z), r, parent: Int32Array.from(P), heir, tips, shoots, shed, rubbed };
 }
