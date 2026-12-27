@@ -4,7 +4,7 @@ We're recreating Cambridge, Massachusetts, block by block, as it looks today and
 
 [**Take the 3D tour**](https://burhanazeem.github.io/open-cambridge/tour/) · [**Walk the city**](https://burhanazeem.github.io/open-cambridge/walk.html) · [**Compare Central Square in 1916 and today**](https://burhanazeem.github.io/open-cambridge/journey/central/?split=50) · [**Explore the map**](https://burhanazeem.github.io/open-cambridge/baseline.html)
 
-[Make a postcard of your block](https://burhanazeem.github.io/open-cambridge/postcards/) · [Find a tree on your street](https://burhanazeem.github.io/open-cambridge/trees/)
+[Make a postcard of your block](https://burhanazeem.github.io/open-cambridge/postcards/) · [Find a tree on your street](https://burhanazeem.github.io/open-cambridge/trees/) · [See your street on old maps](https://burhanazeem.github.io/open-cambridge/topo/)
 
 The [Cambridge soundtrack](audio/README.md) changes with the ride, weather and era. Use the music note to choose a track, change volume or mute.
 
@@ -23,6 +23,8 @@ Try the [47-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yar
 [**Study a building’s shadow**](shadow/) on nearby lots and open spaces. Try a hypothetical change beside Market Street Park, compare heights and print a seasonal study. [Methods and limits](shadow/README.md).
 
 [**Explore curb parking estimates**](parking/) by street and block, with three scenarios and comparisons to City counts. [Method, checks and limits](parking/README.md).
+
+[**Cambridge on old maps**](topo/) lines up federal survey maps from 1886 to 1978 with today’s streets. Pick a building to see it on every date, or see where the Charles used to be. [Dates, method and limits](topo/README.md).
 
 ## Help get a block right
 
