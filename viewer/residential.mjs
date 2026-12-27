@@ -68,6 +68,13 @@ export function pitchedHouse(b, peak) {
   else if (form==="gambrel")
     planes = sides.flatMap(d=>[p=>eave+slope*1.7*d(p), p=>peak-slope*.53*(half-d(p))]);
   else planes = sides.map(d=>p=>eave+slope*d(p));
+  if (width>130) return null;
+  return clippedRoof(points, planes, peak, .58*fit.area);
+}
+
+// Clip each actual footprint triangle to the lower envelope of the roof
+// planes. Outbuildings supply measured slopes to the same wall builder.
+export function clippedRoof(points, planes, peak, minimumArea) {
   const height = p=>Math.min(...planes.map(fn=>fn(p)));
   function clip(poly, fn) {
     const cut = [];
@@ -101,7 +108,7 @@ export function pitchedHouse(b, peak) {
       }
     }
   }
-  if (area < .58*fit.area || Math.abs(max-peak)>.01 || width>130) return null;
+  if (area < minimumArea || Math.abs(max-peak)>.01) return null;
   for (let i=0; i<points.length; i++) {
     const p=points[i], q=points[(i+1)%points.length];
     const breaks=[0,1];

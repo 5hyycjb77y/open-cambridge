@@ -66,7 +66,9 @@ export function protectedSites(B, P) {
   })).map(b => b[4]));
 }
 
-export function select(B, P) {
+// The same exclusions apply to a detached outbuilding and a house.
+// A drawing on a house does not automatically describe its outbuildings.
+export function availableForDrawing(B, P) {
   const records = [];
   for (const file of readdirSync("evidence/records")) {
     if (!file.endsWith(".json")) continue;
@@ -82,13 +84,17 @@ export function select(B, P) {
     ...protectedSites(B, P), ...records, ...Object.keys(mechanicals).map(Number),
     ...[...profiles, ...history, ...exterior.records].map(note => note.row),
   ]);
-  const available = B.filter(b => {
+  return b => {
     const [id, , , , row] = b;
-    if (!residentialShell(b)) return false;
     if (skip.has(row) || pilot.has(id) || isAvenueStudy(b) || squareBuilding(b) ||
         atlasColor(b) || fitWestBuilding(b) !== b || isFoundry(b) || landmarkFor(b)) return false;
     return true;
-  });
+  };
+}
+
+export function select(B, P) {
+  const clear = availableForDrawing(B, P);
+  const available = B.filter(b => residentialShell(b) && clear(b));
   // A smaller solid on a residential lot can be a wing or an outbuilding.
   // Only decorate it if *every* overlapping lot has a clear main building.
   const mains = new Set(available.filter(b => b.residential));

@@ -1,0 +1,239 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { Group, MeshLambertMaterial } from "three";
+import { buildShells, dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
+import { houses, shellInputs } from "./houses.js";
+import { visibleRuns } from "./perimeters.js";
+import { houseBatch } from "./homes/batch.mjs";
+import { point } from "./homes/frame.mjs";
+import { residentialFronts } from "./homes/index.mjs";
+import rows from "./homes/rows.json" with {type:"json"};
+import drawings from "./outbuildings/drawings.json" with {type:"json"};
+import evidence from "./outbuildings/evidence.json" with {type:"json"};
+import { roofColor } from "./outbuildings/covers.mjs";
+import { scene, singleShell } from "./outbuildings/frames.mjs";
+import { finishOutbuilding, outbuilding } from "./outbuildings/index.mjs";
+import { pitchedOutbuilding } from "./outbuildings/shape.mjs";
+import { opening } from "./outbuildings/opening.mjs";
+import { eaves } from "./outbuildings/finish.mjs";
+
+const city=await scene();
+const {analyze,B,P,streets,riseAt}=city;
+const inspect=n=>analyze(n,...drawings[n].slice(3,6));
+const runs=b=>[...visibleRuns(streets.perimeters,b.box[0],b.box[1],87)];
+const near=(a,b,eps=.001)=>assert.ok(Math.abs(a-b)<=eps,a+" vs "+b);
+
+test("only detached, unclaimed residential rows with an independent main building",()=>{
+  const ordinary=new Set(rows);
+  const records=readFileSync("docs/audit/landmarks.csv","utf8").trim().split("\n").slice(1);
+  const ledger=new Set(records.map(line=>+line.split(",")[1]));
+  for (const [key,[id,i,parent,form,angle,drop,color,ends]] of Object.entries(drawings)) {
+    const n=+key,{b,model,walls}=inspect(n);
+    assert.ok(city.eligible.has(n) && !ordinary.has(n) && ordinary.has(parent));
+    assert.ok(!ledger.has(n) && !ledger.has(parent));
+    assert.equal(b[2],"OUTBLDG");
+    assert.equal(b[0],id);
+    assert.equal(b[5].length,1);
+    assert.equal(b[5][0][0],i);
+    assert.equal(parent,P[i].main[4]);
+    assert.ok(singleShell(walls));
+    assert.ok(outbuilding(b,P,model));
+    assert.equal(!!model,form==="mesh");
+    assert.ok(Number.isInteger(angle) && Number.isInteger(drop));
+    assert.equal(!!drop,["gable","hip","shed"].includes(form));
+    if (color) {
+      assert.match(color[0],/^[0-9a-f]{6}$/);
+      assert.ok([0,1].includes(color[1]));
+    }
+    if (ends) assert.equal(ends.length,4);
+  }
+  for (const n of [954,2316]) {
+    assert.ok(!drawings[n]);
+    assert.equal(singleShell(analyze(n,"mesh",0,0).walls),false);
+  }
+});
+
+test("a stale link, another lot, an exterior study or a missing City tile drops the drawing",()=>{
+  const {b}=inspect(121);
+  for (const change of [{0:"old"},{2:"BLDG"},{9:{}},{5:[[2,100]]},{business:{}},
+    {sharedSite:true},{use:"Commercial"},{5:[[b[5][0][0],93]]}])
+    assert.equal(outbuilding(Object.assign([],b,change),P),undefined);
+  assert.equal(outbuilding(b,[]),undefined);
+  assert.equal(outbuilding(b,P,fallback(b)),undefined);
+  const solid=inspect(102);
+  assert.equal(outbuilding(solid.b,P),undefined);
+  assert.equal(pitchedOutbuilding(solid.b,"gable",0,40),null);
+  assert.equal(pitchedOutbuilding(b,"hip",0,Math.ceil(b[1]*20)),null);
+  assert.equal(pitchedOutbuilding(b,"gable",NaN,24),null);
+});
+
+test("a hip, gable or single pitch covers the footprint once and keeps its actual peak",()=>{
+  const forms=new Set();
+  for (const [row,[,,,form,,drop]] of Object.entries(drawings)) {
+    if (!drop) continue;
+    const {b,shape,size}=inspect(+row), ring=b[3][0][0];
+    forms.add(form);
+    let area=0, cap=0, low=Infinity;
+    for (let i=0;i<ring.length;i+=2) {
+      const j=(i+2)%ring.length;
+      area+=(ring[i]*ring[j+1]-ring[j]*ring[i+1])/200;
+    }
+    const {vertices:v,index:t}=shape;
+    for (let i=0;i<t.length;i+=3) {
+      const a=t[i]*3,b=t[i+1]*3,c=t[i+2]*3;
+      const span=Math.abs((v[b]-v[a])*(v[c+1]-v[a+1])-(v[c]-v[a])*(v[b+1]-v[a+1]))*.5;
+      if (span<1e-8) continue;
+      cap+=span;
+      low=Math.min(low,v[a+2],v[b+2],v[c+2]);
+    }
+    near(cap,Math.abs(area));
+    near(size.h,b[1]);
+    near(low,b[1]-Math.abs(drop)/20);
+    assert.ok(low>=4.8-.0001);
+    assert.ok(v.every(Number.isFinite));
+  }
+  assert.deepEqual([...forms].sort(),["gable","hip","shed"]);
+});
+
+test("endpoints, grade, full wall backing, neighbor roof and fence must all agree",()=>{
+  const {b,walls,next}=inspect(121);
+  const ends=drawings[121][7], lines=runs(b);
+  const project=(frames,coordinates=ends,ground=riseAt,other=next,bounds=lines)=>
+    opening(b,frames,coordinates,ground,other,bounds);
+  const {f,l,r,x,width}=project(walls);
+  near(project([...walls].reverse()).x,x);
+  assert.equal(project(walls,[ends[0]+50,...ends.slice(1)]),undefined);
+  assert.equal(project([{...f,tris:f.tris.slice(1)}]),undefined);
+  assert.equal(project(walls,ends,(_,a,c)=>a*1.5),undefined);
+  assert.equal(project(walls,ends,riseAt,{hit:()=>({row:1,depth:.2})}),undefined);
+  const path=[point(f,l-5,4),point(f,r+5,4)].flat().map(p=>Math.round(p*10));
+  const [a,c]=point(f,x,4);
+  assert.equal(project(walls,ends,riseAt,next,[[a-width,a+width,c-width,c+width,1,"FENCE",0,path]]),undefined);
+  assert.equal(eaves(f).length,2);
+});
+
+// Evaluate the triangles the JS renderer will use, independently of the
+// Python polygon overlay. Exclude side triangles and take the upper skin.
+function level({vertices:v,index:t},base,x,y) {
+  let high=-Infinity;
+  for (let i=0;i<t.length;i+=3) {
+    const a=t[i]*3,b=t[i+1]*3,c=t[i+2]*3;
+    const dx=v[b]-v[a],dy=v[b+1]-v[a+1],ex=v[c]-v[a],ey=v[c+1]-v[a+1];
+    const det=dx*ey-dy*ex;
+    if (Math.abs(det)<.0001) continue;
+    const u=((x-v[a])*ey-(y-v[a+1])*ex)/det;
+    const w=(dx*(y-v[a+1])-dy*(x-v[a]))/det;
+    if (Math.min(u,w,1-u-w)<-1e-7) continue;
+    high=Math.max(high,(1-u-w)*v[a+2]+u*v[b+2]+w*v[c+2]-base);
+  }
+  return high;
+}
+
+test("the later flights veto missing roofs and each reviewed span fits one surface",()=>{
+  for (const [key,study] of Object.entries(evidence)) {
+    for (const year of [2023,2026]) assert.match(study[year],/^[0-9a-f]{64}$/);
+    assert.equal(study.pixels,5*(study.bbox[2]-study.bbox[0]));
+    assert.equal(study.pixels,5*(study.bbox[3]-study.bbox[1]));
+    if (study.omit) {
+      assert.ok(!drawings[key]);
+      continue;
+    }
+    const {shape,size,b,model}=inspect(+key);
+    const yard=outbuilding(b,P,model);
+    assert.equal(P[b[5][0][0]][1],study.lot);
+    assert.equal(b[0],study.id);
+    assert.equal(yard.sample[0],study.color);
+    const colors=roofColor(yard,[1,1,1]);
+    assert.equal(!!colors.slope,["sheet","pyramid","rim"].includes(study.cover));
+    assert.equal(!!colors.flat,["flat","pyramid","rim"].includes(study.cover));
+    if (study.tones) {
+      const tints=new Set();
+      wallPlanes(shape,size,null,null,null,(tri,shade)=>{
+        assert.ok(shade<.4);
+        const pitch=colors.slope(tri);
+        assert.ok(pitch?.smooth);
+        tints.add(pitch.tint.join(","));
+      });
+      assert.equal(tints.size,2);
+    }
+    const spans=yard.sample[3] ?? [];
+    assert.equal(spans.length,study.readings?.length ?? 0);
+    for (const [kind,e,n,az,w,d,a,c,h,count,amount] of spans) {
+      const f={X:e/10,Y:n/10,u:Math.sin(az/1000),v:-Math.cos(az/1000)};
+      if (kind==="ribs") assert.ok((count-1)*amount/100+.097<=w/10);
+      for (const x of [-w/20,0,w/20]) for (const y of [-d/20,0,d/20]) {
+        const z=level(shape,size.base,...point(f,x,y));
+        near(z,h/100+(a*x+c*y)/10000,.039);
+      }
+    }
+  }
+  for (const key of [2083,817,3110,3318,1312,2973]) assert.equal(evidence[key].omit,true);
+  assert.equal(drawings[1393][6][3].length,2);
+  assert.equal(drawings[15229][6][3][0][9],6);
+});
+
+test("each piece clears the adjacent solids in both detail ranges, with no fake panes or rooms",t=>{
+  let parts=0,doors=0;
+  for (const [k,record] of Object.entries(drawings)) {
+    const n=+k,{b,model,faces,next,size}=inspect(n);
+    const yard=outbuilding(b,P,model), lines=runs(b);
+    let detailed;
+    for (const fine of [true,false]) {
+      const batch=houseBatch();
+      const {door,shell,roofParts}=finishOutbuilding(b,faces,yard,batch,fine,riseAt,next,lines);
+      assert.equal(!!door,!!record[7],k);
+      if (door && fine) doors++;
+      if (fine) detailed=shell;
+      else assert.deepEqual(shell,detailed);
+      assert.ok(batch.trim.length>0,k);
+      assert.equal(batch.panes.length+batch.lamps.length+batch.footings.length,0);
+      for (const [i,[row,X,Y,z,u,v,w,h,d,paint,s,p]] of batch.trim.entries()) {
+        assert.equal(row,n);
+        near(u*u+v*v,1);
+        assert.ok(Math.min(w,h,d)>0 && paint!=null && Number.isFinite(X+Y+z+u+v+w+h+d+s+p),k);
+        const half=(h+Math.abs(s)*w+Math.abs(p)*d)/2;
+        const onRoof=i>=batch.trim.length-roofParts;
+        // Only the recorded raised objects may extend above the peak.
+        const allowance=onRoof ? Math.max(...yard.sample[3].map(([kind,,,,,,,,,,h])=>
+          kind==="ribs" ? .14 : h/100+.14)) : 0;
+        assert.ok(z+half<=size.h+allowance+.003,k);
+        const hit=next?.hit({X,Y,u,v},-w/2,w/2,z-half,-d/2,d/2);
+        assert.ok(!hit,"row "+n+" crosses "+hit?.row);
+        parts++;
+      }
+    }
+  }
+  t.diagnostic(Object.keys(drawings).length+" buildings, "+doors+" panels and "+parts+" trim checks");
+});
+
+test("Illustrated keeps the slope through worker handoff, Geometry stays unchanged",()=>{
+  const {b}=inspect(121), base=JSON.stringify([...b]);
+  const mats=Object.fromEntries(["boards","brick","solid","glass","shingle"]
+    .map(n=>[n,{mat:new MeshLambertMaterial()}]));
+  const position=[b.box[0]-520,b.box[1]], detail={entry:449,windows:445,trim:335};
+  const prepared=buildShells(shellInputs([b],...position).houses);
+  assert.ok(prepared.rows.has(b[4]));
+  function draw(plain,range,prepared) {
+    const group=new Group(), [x,y]=range;
+    const homes=residentialFronts(group,mats,streets,detail,P,new Group(),x,y,riseAt,B);
+    const views=new Map();
+    houses(group,[b],new Set(),mats,plain,streets,x,y,null,null,prepared,null,detail,views,null,homes);
+    assert.equal(views.get(b).windows,0);
+    return group;
+  }
+  const before=draw(true,b.box), close=draw(false,b.box), far=draw(false,position,prepared);
+  const after=draw(true,position,prepared);
+  assert.equal(before.children.length,1);
+  assert.equal(after.userData.housingDetails.size,0);
+  for (const [key,attr] of Object.entries(before.children[0].geometry.attributes))
+    assert.deepEqual(attr.array,after.children[0].geometry.attributes[key].array);
+  assert.equal(dimensions(fallback(b)).h,b[1]);
+  assert.equal(JSON.stringify([...b]),base);
+  const roof=g=>g.children.find(o=>o.material===mats.shingle.mat).geometry.attributes.position.array;
+  assert.deepEqual(roof(far),roof(close));
+  assert.ok(close.getObjectByName("House carpentry"));
+  assert.ok(!close.getObjectByName("Glazing"));
+  assert.match(close.userData.housingDetails.get(b[4]).source.note,/driveway/);
+  assert.ok(!far.getObjectByName("House carpentry"));
+});

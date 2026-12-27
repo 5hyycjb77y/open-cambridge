@@ -261,11 +261,15 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // information. Keep the source object's identity for all ownership tests.
     const view = appearances ? Object.create(b) : b;
     appearances?.set(b, view);
-    const ready = plain ? undefined : shells?.rows.get(row);
     const distant = !plain && distantSites?.get(row);
     const design = !plain && (district?.sites.get(row) ?? distant);
     const housing = view.homeDetail = !!(!plain && b.housing && !replaceFront && !design);
     const work = !plain && !replaceFront && !design && b.business;
+    const yard = !plain && !own && !replaceFront && !design && !work && b[2]==="OUTBLDG" &&
+      homes?.outbuilding?.(b,official);
+    // An extruded worker shell has no pitched eaves. Keep the fitted
+    // silhouette across a block transition even beyond the trim range.
+    const ready = plain || yard?.shape ? undefined : shells?.rows.get(row);
     view.workDetail = view.workFront = null;
     const proposed = !official && !ready ? design?.height ?? avenue?.height(b) : undefined;
     const customHeight = proposed !== b[1] ? proposed : undefined;
@@ -273,7 +277,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const estimate = project ?? (housing && !b[1] ? residentialHeight(b) : undefined);
     const pitch = housing && !ready && !official && customHeight == null ?
       pitchedHouse(b, b[1] || estimate) : null;
-    const shape = ready ? null : official || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);
+    const shape = ready ? null : official || yard?.shape || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);
     const size = ready ?? dimensions(shape, design?.supported);
     const { h, drop } = size;
     if (drop > 0 || (!official && !b[1] && !design?.height))
@@ -299,7 +303,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const apartment = housing && h <= 175 && span <= 290 && key !== "glass";
     const canDetail = !plain && !aux && (domestic || apartment);
     view.detailed = canDetail && distance < (domestic ? detail.windows : (detail.apartments ?? 128));
-    const style = frontageStyle(b, key, home?.paint);
+    const style = yard?.style ?? frontageStyle(b, key, home?.paint);
     if (housing) homePalette(b, style);
     if (look) {
       style.trim = look.trim;
@@ -312,7 +316,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // Only studies marked blank paint the entire shell. A color specified
     // for one frontage must not spread around its ordinary side walls.
     const painted = design?.blank;
-    const body = painted ? paintedWall() : !canDetail ? null : key === "wood"
+    const body = painted ? paintedWall() : yard ? mats.boards.mat : !canDetail ? null : key === "wood"
       ? home?.spec?.scallop ? homes.fishScaleShingles()
         : housing && type === "shingle" && !home?.spec?.lap ? cedarShingles() : mats.boards.mat
       : key === "brick" ? mats.brick.mat : wallMaterial(key, variant, true);
@@ -320,7 +324,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       : look ? paintOver(look.wall, body ?? wallMaterial(key, variant, true)) : body && paint(key === "wood" || b[9]?.wall ? style.wall : style.masonry || 0xfefefe);
     const profile = painted && modernWall(design.kind) ? "modern" : body && windowProfile(style);
     const wood = (painted ? design.kind : key) === "wood";
-    const wall = plain ? neutral : body ? distantWindows(body, wood, profile)
+    const wall = plain ? neutral : yard ? body : body ? distantWindows(body, wood, profile)
       : wallMaterial(key, variant, aux);
     const frame = body && paint((painted ? design.frame ?? design.trim : null)
       ?? (profile === "modern" ? style.accent : style.trim));
@@ -328,15 +332,16 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       ((housing || work) && !aux && flatCover(b, !!project)) || mats.shingle.mat;
     // Roof faces carry a shade near .45 for their slope.
     const tint = look ? paintOver(look.roof, roof, .45).toArray()
-      : (housing || work) && !aux ? residentialRoofTint(b) : null;
+      : yard || (housing || work) && !aux ? residentialRoofTint(b) : null;
     const interior = (b.residential ? 0 : 2) + ((row * 0.618) % 1) * 0.4;
     const top = design?.crown;
     // Retain the seed but use a residential window for a secondary
     // house volume. Its source still has no separate dwelling assigned.
     const room = home?.wing ? interior-2 : interior;
-    const aerial = home && homes.roofFinishes(b,tint);
+    const aerial = yard ? homes.roofColor(yard,tint) : home && homes.roofFinishes(b,tint);
+    if (yard) applied.set(row,{source:yard.source,aerial:!!aerial});
     const pitchTone = aerial?.pitched || tint, flatTone = aerial?.flat || tint;
-    const lowRoof = aerial?.flat ? (flatCover(b,true) || flatCover([],true)) : roof;
+    const lowRoof = yard || aerial?.flat ? (flatCover(b,true) || flatCover([],true)) : roof;
     const smooth = aerial?.slope && flatCover([],true);
     // An identified mansard can cross the wall classifier's steepness
     // threshold. Use the same shingle courses in both rendering paths.
@@ -417,7 +422,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const illustrated = design && !distant && district.draw(b, faces, roofFaces);
     const avenueFront = !illustrated && avenue?.draw(b, faces, distance);
     if (illustrated || avenueFront) view.detailed = false;
-    const next = home && (view.detailed || distance < detail.entry) ? homes.adjacent(b,models) : undefined;
+    const next = (home || yard) && (view.detailed || distance < detail.entry) ? homes.adjacent(b,models) : undefined;
+    const outbuilding = yard && !illustrated && !avenueFront && distance < detail.entry &&
+      homes.finishOutbuilding(b,faces,yard,distance,next);
     const portrait = view.detailed && home?.spec && homes.draw(b, faces, style, home.spec, distance);
     const ordinaryFaces = portrait?.relief ?? faces;
     // Authored Avenue fronts retain ownership of the walls. Fit surveyed
@@ -469,7 +476,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const reliefFaces = details?.relief ?? ordinaryFaces;
     const paintable = detail.windowBlend && reliefFaces !== faces
       ? new Set(reliefFaces.map(t => t[2])) : null;
-    wallTriangles(portrait?.shell ?? faces, modern, plain, aux, (tri, uv, noWindows, reg, eave) => {
+    wallTriangles(portrait?.shell ?? outbuilding?.shell ?? faces, modern, plain, aux, (tri, uv, noWindows, reg, eave) => {
       if (steep && noWindows && steep(tri)) return;
       const art = reg.district ?? reg.avenue;
       const upper = upperWall && tri.every(p => Math.fround(p[2]) >= top[0]);
