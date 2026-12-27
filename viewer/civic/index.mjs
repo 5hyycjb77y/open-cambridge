@@ -39,6 +39,7 @@ import { windsor } from "./windsor.mjs";
 import { montessori } from "./montessori.mjs";
 import { store } from "./montessori.mjs";
 import { columbia } from "./columbia.mjs";
+import { elmChurch } from "./elm-church.mjs";
 
 const schedule = {
   3438: plaza,
@@ -59,6 +60,7 @@ const schedule = {
   12179: store,
   12193: montessori,
   12741: reservoir,
+  12861: elmChurch,
   13067: mccrehan,
   13288: fieldHouse,
   14212: boardman,

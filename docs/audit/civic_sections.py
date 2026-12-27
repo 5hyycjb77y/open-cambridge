@@ -12,6 +12,10 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    12861: (json.loads((ROOT / "viewer/civic/elm-section.json").read_text())["wall"],
+            {"landing": (3.6, -6.7, 25.11, -3.16), "lower tread": (5, 7.47, 23.2, 8.15),
+             "left cheek": (.68, .4, 2.6, 6.9), "right cheek": (26, .6, 27.94, 7),
+             "chimney top": (.9, -68.71, 8.34, -64.23)}),
     15001: (json.loads((ROOT / "viewer/civic/columbia-section.json").read_text())["wall"],
             {"entry grade": (22, 2.5, 28, 6), "rear ledge": (18, -88.7, 33, -87.3)}),
     7296: (json.loads((ROOT / "viewer/civic/simoni-section.json").read_text())["wall"],
@@ -181,6 +185,9 @@ def compare():
             x0, y0, u, v = wall
             a, d = x - (761000 + x0), y - (2963000 + y0)
             s, t = a * u + d * v, a * v - d * u
+            if i == 12861:
+                from elm_church import check
+                check(s, t, z - base, roof)
             if i == 15001:
                 from columbia_roof import check
                 check(s, t, z - base, roof)
@@ -199,6 +206,12 @@ def compare():
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 12861:
+                    if name == "chimney top":
+                        sample = roof & (z > base + 38)
+                    else:
+                        # Keep later echoes underneath the portico.
+                        sample = (z > base - 1) & (z < base + 8.5)
                 if i in (12179, 12193):
                     if name.endswith("roof"):
                         sample = roof

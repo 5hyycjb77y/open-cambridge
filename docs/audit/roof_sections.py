@@ -72,3 +72,24 @@ def compare(row, x, z, h, held, source, display):
               file=sys.stderr)
         if after.mean() >= before.mean():
             raise ValueError(f"Check the roof correction for building {row}")
+
+
+def section(row, path, wall, old, faces, new, x, z, h, held, write, remove=(), add=()):
+    """Check only the coordinates used by the viewer. Omit unchanged vertices."""
+    changed = []
+    for i, (u, v, level) in enumerate(new):
+        if i < len(old) and np.array_equal(new[i], old[i]):
+            continue
+        # A null plan coordinate keeps the original double exactly.
+        changed.append([i, *(None if i < len(old) and t == old[i, j] else round(float(t), 3)
+                             for j, t in enumerate((u, v, level)))])
+    record = dict(wall=wall, vertices=changed, remove=list(remove), add=list(add))
+    # Score the rounded coordinates actually used by Walk.
+    for i, u, v, level in changed:
+        new[i] = [u if u is not None else old[i, 0], v if v is not None else old[i, 1], level]
+    revised = np.vstack([np.delete(faces, remove, axis=0), add]) if add else faces
+    compare(row, x, z, h, held, (old, faces), (new, revised))
+    if write:
+        path.write_text(json.dumps(record) + "\n")
+    if json.loads(path.read_text()) != record:
+        raise ValueError(f"Check the illustrated roof of building {row}")

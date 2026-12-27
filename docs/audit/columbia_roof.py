@@ -1,9 +1,7 @@
 """Reproduce the broken roof pitch and crossing at 211 Columbia Street."""
-import json
-
 import numpy as np
 
-from roof_sections import ROOT, city_mesh, compare, plane
+from roof_sections import ROOT, city_mesh, plane, section
 
 WALL = [4049.4363, -3423.0791, .3965, .918]
 SECTION = ROOT / "viewer/civic/columbia-section.json"
@@ -93,21 +91,4 @@ def check(x, z, h, roof, write=False):
            [59, 24, 60], [24, 57, 60], [57, 51, 60]]
     for j, (a, b) in enumerate(((25, 59), (59, 24), (24, 27))):
         add.extend([[a, 61 + j, b], [b, 61 + j, 62 + j]])
-    changed = []
-    for i, (u, v, level) in enumerate(new):
-        if i < len(old) and np.array_equal(new[i], old[i]):
-            continue
-        # A null plan coordinate keeps the original double exactly.
-        changed.append([i, *(None if i < len(old) and t == old[i, j] else round(float(t), 3)
-                             for j, t in enumerate((u, v, level)))])
-    record = dict(wall=WALL, vertices=changed, remove=remove, add=add)
-    # Score the rounded coordinates actually used by Walk.
-    for i, u, v, level in changed:
-        new[i] = [u if u is not None else old[i, 0], v if v is not None else old[i, 1], level]
-    revised = np.vstack([np.delete(faces, remove, axis=0), add])
-    compare(15001, x, z, h, held, (old, faces), (new, revised))
-    if write:
-        SECTION.write_text(json.dumps(record) + "\n")
-    if json.loads(SECTION.read_text()) != record:
-        raise ValueError("Review the 211 Columbia roof sections")
-    return new, revised
+    section(15001, SECTION, WALL, old, faces, new, x, z, h, held, write, remove, add)

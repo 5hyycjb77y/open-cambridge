@@ -1404,3 +1404,37 @@ test("Columbia separates the aisle from the nave and keeps the entry in the smal
     assert.equal(gate.sign.map((q) => q[5]).join(""), "211");
   }
 });
+
+test("At Russell and Elm the stair reaches the measured landing between four round shafts", () => {
+  const { study, display, model } = rows.get(12861);
+  assert.ok(Math.abs(dimensions(display).h - 43.276) < 0.001);
+  assert.ok(Math.abs(dimensions(model).h - 42.819) < 0.001);
+  assert.deepEqual(display.index, Array.from(model.index));
+  const later = { ...model, vertices: model.vertices.slice() };
+  later.vertices[3 * 12] += 0.17;
+  assert.equal(study.displayShape(later, dimensions(later)), later);
+  for (const mobile of [true, false]) {
+    const walls = trace(12861, 26, mobile),
+      { f, column, box } = walls.find((t) => t.f.front);
+    assert.equal(walls.filter((t) => t.f.recess).length, 3);
+    const shafts = column.filter(([, , , , height]) => height > 14);
+    assert.deepEqual(
+      shafts.map(([x]) => Math.round(x * 1000)),
+      [1153, 9949, 18745, 27541],
+    );
+    assert.ok(shafts.every(([, , z, d]) => z === -1.542 && d === 1.396));
+    assert.equal(box.filter(([, , , w, h]) => w > 21 && h === 0.148).length, 12);
+    assert.equal(walls.filter((t) => t.glass.filter(([, , , , h]) => h > 10).length === 3).length, 2);
+    assert.equal(f.walkLevel(2, 4), undefined);
+    assert.equal(f.walkLevel(14.35, 8.09), undefined);
+    assert.equal(f.walkLevel(14.35, -4.5), 7.05);
+    assert.ok(Math.abs(f.walkLevel(14.35, 0) - 5.205) < 0.091);
+    let previous = 0;
+    for (let i = 0; i < 64; i++) {
+      const z = 8.087 - i * 0.19,
+        now = f.walkLevel(14.35, z);
+      assert.ok(now >= previous && (!i || now - previous < 0.13));
+      previous = now;
+    }
+  }
+});
