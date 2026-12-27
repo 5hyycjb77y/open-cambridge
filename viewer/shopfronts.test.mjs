@@ -346,6 +346,29 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("380 Cambridge keeps the porch, six-window floor and dormer on separate planes", () => {
+  const { frames, s, base, ordinary } = cases.get(6222);
+  assert.equal(base, 26.705);
+  assert.ok(ordinary.base - base > 3.2 && ordinary.base - base < 3.25);
+  assert.equal(survey[6222][2].length, 2);
+  for (const mode of [close, { fine: false, mobile: true, dist: 353 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const tiers = walls
+      .filter((q) => Math.abs(q.drawn.bearing - 9.54) < 0.1 && q.panes.length)
+      .sort((a, b) => a.drawn.base - b.drawn.base);
+    assert.deepEqual(
+      tiers.map((q) => q.panes.length),
+      [7, 6, 4],
+    );
+    assert.ok(tiers[0].panes.every(([x, , , w]) => x - w / 2 > 4.07));
+    assert.equal(walls.filter((q) => q.drawn.recess).length, 2);
+    const doors = walls.filter((q) => q.panes.some((a) => a[5] === 3));
+    assert.equal(doors.length, 1);
+    assert.ok(doors[0].drawn.recess && Math.abs(doors[0].drawn.bearing - 99.54) < 0.1);
+    assert.ok(doors[0].panes[0][0] + doors[0].panes[0][3] / 2 < doors[0].drawn.w - 3.72);
+  }
+});
+
 test("the 315 Broadway stair turns along the short wall on the 166 Prospect parcel", () => {
   const { frames, s } = cases.get(5389);
   assert.equal(s.address, "315 Broadway");
