@@ -63,4 +63,8 @@ export const sources = {
     "https://www.reservoirchurch.org/visit/directions-parking/",
     "170 Rindge Ave",
   ],
+  6492: [
+    "Exterior · Cambridge Office for Tourism",
+    "https://cambridgeusa.org/listings/catholic-saint-anthony-catholic-church/",
+  ],
 };

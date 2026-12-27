@@ -2,6 +2,15 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // The low hedge behind the small figure on Cardinal Medeiros Ave.
+  [6492, {
+    trees: [],
+    shrubs: [
+      [6367.5, -2235.3, 5.1, 4.7], [6365.5, -2243, 6.9, 5.2], [6364.1, -2252.9, 7.11, 4.7],
+      [6362.9, -2262.9, 6.8, 4.4], [6361.5, -2270.5, 5.1, 4.4], [6359.3, -2274.4, 6.4, 4.9],
+      [6358.7, -2281.8, 5.4, 3.8], [6357.9, -2287.1, 5.8, 4.5],
+    ],
+  }],
   // The Rindge Avenue drive loops around the grass and hedge.
   [12741, {
     trees: [[-5222.1, 5503.9, 5.6], [-5284.6, 5502.2, 4.42]],

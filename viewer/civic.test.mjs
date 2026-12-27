@@ -13,6 +13,7 @@ import { districtFrames } from "./district-frames.mjs";
 import { studies, draw } from "./civic/index.mjs";
 import { schoolRacks } from "./district-racks.mjs";
 import { pyramids } from "./civic/school-lights.mjs";
+import { standingSeams } from "./civic/anthony-roof.mjs";
 import { solar } from "./civic/king-solar.mjs";
 import { corner } from "./civic/tobin-roofs.mjs";
 import source from "./civic/snapshot.json" with { type: "json" };
@@ -525,4 +526,49 @@ test("Reservoir's two bell chambers are open on all eight sides and the entrance
       assert.deepEqual(faces, copy);
     }
   }
+});
+
+test("Saint Anthony uses the sloping mesh, three recessed corners and a slatted canopy above the passage", () => {
+  const original = rows.get(6492).frames[0],
+    copy = structuredClone(original.roof);
+  const [front, ...walls] = trace(6492);
+  assert.deepEqual(
+    front.sign.map((s) => s[5]),
+    ["SAINT ANTHONY CHURCH", "IGREJA DE SANTO ANTÓNIO"],
+  );
+  const corners = walls.filter((r) => r.f.recess);
+  assert.equal(corners.length, 3);
+  for (const corner of corners) assert.equal(corner.glass.filter((g) => g[5] === 3 && g[2] < -3).length, 2);
+  const slats = front.box.filter((b) => b[3] === 15.51);
+  assert.equal(slats.length, 14);
+  assert.ok(slats.every(([x, y, z, w, h]) => Math.abs(y + h - front.f.rise(100, -23) - 0.36 - 10.7) < 0.05));
+  assert.equal(original.roof.length, 122);
+  const seams = front.form.filter((a) => a[2] === 0x6a6663);
+  assert.ok(seams.length > 400);
+  // Check every seam fragment against the actual supporting triangle,
+  // including its pitch. A changed mesh must leave the roof untouched.
+  const { X, Y, u, v } = front.f;
+  const roof = original.roof.map((t) =>
+    t.map(([x, y, h]) => [(x - X) * u + (y - Y) * v, (x - X) * v - (y - Y) * u, h]),
+  );
+  for (const [path] of seams) {
+    assert.ok(
+      roof.some(([[x, z, h], [a, b, c], [d, e, g]]) => {
+        const D = (a - x) * (e - z) - (d - x) * (b - z);
+        if (Math.abs(D) < 0.06) return false;
+        return path.every(([s, t, q]) => {
+          const A = ((s - x) * (e - z) - (q - z) * (d - x)) / D;
+          const B = ((a - x) * (q - z) - (b - z) * (s - x)) / D;
+          return (
+            A >= -1e-6 &&
+            B >= -1e-6 &&
+            A + B <= 1.000001 &&
+            Math.abs(t - (h + (c - h) * A + (g - h) * B + 0.228)) < 1e-5
+          );
+        });
+      }),
+    );
+  }
+  standingSeams({ ...front.f, roof: copy.slice(1) }, { form: assert.fail });
+  assert.deepEqual(original.roof, copy);
 });

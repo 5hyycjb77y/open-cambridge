@@ -18,6 +18,7 @@ import { waterhouse } from "./waterhouse.mjs";
 import { king } from "./king.mjs";
 import { spring } from "./spring.mjs";
 import { reservoir } from "./reservoir.mjs";
+import { anthony } from "./anthony.mjs";
 
 const schedule = {
   3438: plaza,
@@ -25,6 +26,7 @@ const schedule = {
   5478: spring,
   5636: annex,
   5885: oconnell,
+  6492: anthony,
   8517: collins,
   8998: haggerty,
   9581: lexington,

@@ -92,12 +92,19 @@ The [2015 front view by CaribDigita](https://commons.wikimedia.org/wiki/File:Our
 
 The arched caps, valley walls and small curved chapels use the 2018 model. Its recorded peak is 114.675 ft and the footprint height is 120.1 ft. City parking polygon 957 already includes the semicircular drive, confirmed by a dark band of low return intensity in the USGS point cloud. The side paths, hedges and low sign are estimates.
 
+## Saint Anthony of Padua and Lisbon
+
+[6492 · 417-3](../walk.html#F_767357_2960569~row-6492) joins the church, tower and parish buildings on [parcel 37-127](https://www.cambridgema.gov/propertydatabase/202150). The [parish](https://saintanthonyparish.com/contact-us) and City address point 892 put the entrance at 400 Cardinal Medeiros Ave. The [Cambridge Office for Tourism](https://cambridgeusa.org/listings/catholic-saint-anthony-catholic-church/) and [parish directory](https://www.thebostonpilot.com/bcd/web_parish.asp?ektronid=4462) give the English and Portuguese lettering and garden figure. The City exterior shows the cut corner, block courses, tower vent and cladding. The [2020 zoning file, pp. 27–28](https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/400cardinalmedeirosavebza0173062020documents.pdf#page=27) shows the service wing.
+
+The three recessed corners follow separate wall frames. Roof plates and seams are projected onto the 2010 model one triangle at a time. A striped patch at the entrance to the courtyard is visible in the [2021 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2021/MapServer) and again in 2026. The laser data support an overhead structure. The open canopy, slat spacing, supports, interior court windows, flower beds and small sculpted figures are interpretations. Walk retains the existing mapped walls and hedges.
+
 ## Laser checks
 
 The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) predates the aerial and some photos. Run `python3 docs/audit/civic_sections.py --online` with the building-models dependencies to repeat these checks. The [script](../docs/audit/civic_sections.py) sets out the sample strips and calls the existing USGS tile reader. The reference level is the median of class 2 points 3–30 ft from the footprint. The roof sample takes class 6 first returns at least 2 ft inside. Paving samples take first returns of all classes. Heights here are medians in US survey feet.
 
 | Location | Check |
 | --- | --- |
+| Saint Anthony court | 472 first returns on the striped structure give 21.03 ft NAVD88. 161 on the passage to the west give 10.33 ft. The illustrated slats sit about 10.7 ft above the walk. |
 | Reservoir Church | The landing measures 24.70 ft NAVD88 (185 returns), the drive 23.46 ft (72 returns). Both strips exclude points over 6 ft from the ground reference. The tower roof samples give 99th percentiles of 112.22 ft above ground to the east (215 returns) and 73.98 ft to the west (103). |
 | Spring Street classroom bays | The first returns 10–32 ft up within four 12 ft strips on the north wall give median right edges at 28.69, 58.71, 88.64 and 118.73 ft from its east end (2, 4, 4 and 1 returns). These sparse samples support the illustrated 30 ft interval. They cannot establish the depth of the windows. |
 | Haggerty entrance | 150 approach points at 43.83 and 328 terrace points at 47.74 ft NAVD88 give about 3.9 ft of rise. There were no interior roof returns on row 3438. These support the interpretation of the low terrace. The tread positions remain estimates. |
