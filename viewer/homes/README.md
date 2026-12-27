@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 6,673 are eligible and 6,480 emit a detail,
+December 23, 2026 snapshot, 6,082 are eligible and 5,910 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -39,7 +39,16 @@ run `node viewer/homes/select.mjs --write` to refresh the eligible list
 and links. Do not add a finished model until its row and conflicting
 details are removed from this fallback. Selection reads the saved models in
 [the kit](../../building-models/specs/) directly, including the estimated
-openings from [#170](https://github.com/burhanazeem/open-cambridge/pull/170).
+openings from [#170](https://github.com/burhanazeem/open-cambridge/pull/170)
+and [#196](https://github.com/burhanazeem/open-cambridge/pull/196).
+
+`city-walls.json` keeps the City walls available for measured elevations
+at 329 Harvard and 61–69 Bolton. Match both the footprint row and building
+ID. The model packer and selection use the same exceptions, so the other
+Bolton wing stays eligible too. Recheck all parcel overlaps before removing
+an exception. The other saved models still reserve overlapping parcels
+even when a deck or another drawing rules out their replacement shells.
+
 Check [the work board](https://github.com/burhanazeem/open-cambridge/issues/173)
 for other contributions. See `select.mjs`
 for the reviewed 0.0008% corner overlap at 243 Columbia.

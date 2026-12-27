@@ -98,7 +98,14 @@ test("A model never replaces a protected drawing", async () => {
   assert.ok(custom.size > 2000);
   const studies = JSON.parse(readFileSync(new URL("viewer/homes/links.json", root)));
   for (const row of Object.keys(studies)) assert.equal(custom.get(+row), "residential elevation", row);
+  const equipment = JSON.parse(readFileSync(new URL("viewer/commercial-roofs.json", root)));
+  for (const row of Object.keys(equipment)) assert.ok(custom.has(+row), "City roof " + row);
   const ordinary = JSON.parse(readFileSync(new URL("viewer/homes/rows.json", root)));
+  const cityWalls = JSON.parse(readFileSync(new URL("viewer/homes/city-walls.json", root)));
+  for (const row of Object.keys(cityWalls)) {
+    assert.ok(custom.has(+row), "City walls " + row);
+    assert.ok(ordinary.includes(+row), "Keep the residential frontage available on row " + row);
+  }
   assert.ok(ordinary.some(row => !custom.has(row)), "defaults remain open to a model");
   assert.deepEqual(Object.keys(index.rows).filter((row) => custom.has(+row)).map((row) => [row, custom.get(+row)]), []);
 });

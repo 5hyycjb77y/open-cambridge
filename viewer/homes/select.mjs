@@ -19,6 +19,7 @@ import mechanicals from "../commercial-roofs.json" with { type: "json" };
 import profiles from "../../data/assessment-notes.json" with { type: "json" };
 import history from "../../data/site-history.json" with { type: "json" };
 import exterior from "../../data/exterior-observations.json" with { type: "json" };
+import cityWalls from "./city-walls.json" with { type: "json" };
 import reserved from "./reserved.json" with { type: "json" };
 import bank from "../../walk/memorial-buildings.json" with { type: "json" };
 import decks from "../neighborhoods/decks.json" with { type: "json" };
@@ -42,8 +43,15 @@ export async function localCity() {
 // Derive exclusions from the same saved records used to pack Walk.
 // A model with estimated openings is still a starting point for that row.
 export function savedModelRows() {
-  return new Set(readdirSync("building-models/specs").filter(f => f.endsWith(".json"))
-    .map(f => JSON.parse(readFileSync("building-models/specs/" + f)).row));
+  const rows = new Set();
+  for (const file of readdirSync("building-models/specs")) {
+    if (!file.endsWith(".json")) continue;
+    const { row, building_id } = JSON.parse(readFileSync("building-models/specs/" + file));
+    // Match the packing exception by ID too. Keep adjoining wings on the
+    // same parcel eligible when the saved shell won't be installed.
+    if (cityWalls[row] !== building_id) rows.add(row);
+  }
+  return rows;
 }
 
 // Keep the entire lot clear for a proposed building, including small
