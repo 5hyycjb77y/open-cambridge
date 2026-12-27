@@ -15,6 +15,7 @@ import * as harvard from "./district-harvard.mjs";
 import * as mit from "./district-mit.mjs";
 import * as kendall from "./district-kendall.mjs";
 import * as squares from "./district-squares.mjs";
+import * as dewolfe from "./district-dewolfe.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -23,7 +24,7 @@ import * as midArea from "./neighborhood-mid.mjs";
 import * as westArea from "./neighborhood-west.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea];
-export const districts = [harvard, mit, kendall, squares, ...neighborhoods];
+export const districts = [harvard, mit, kendall, squares, dewolfe, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
@@ -107,7 +108,20 @@ const morganFence = [
   105811,-25171,105837,-25133,106255,-25255,106555,-25337,106804,-25411,
   107677,-25653,107902,-25687,108052,-25688,108414,-25783,
 ];
+// Generic low walls where DeWolfe Boathouse's plaza walls are now drawn from
+// photographs. See walk/dewolfe-boathouse.md.
+const boathouseWalls = new Map([
+  [962, [11121,-89671,10986,-89656,10974,-89741]],
+  [1012, [12565,-89677,12550,-89913]],
+  [2278, [11214,-89843,11224,-89658]],
+  [5289, [12362,-89661,12192,-89656]],
+  [5290, [11645,-89625,11442,-89619]],
+]);
 export function stationWork(sites, id, kind, path) {
+  if (kind?.endsWith("WALL") && sites?.get(5)?.plazaWalls) {
+    const wall = boathouseWalls.get(id);
+    return !!wall && path.length === wall.length && wall.every((x, i) => path[i] === x);
+  }
   if (!sites || kind !== "FENCE") return false;
   let fence;
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;

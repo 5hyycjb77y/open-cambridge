@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import * as T from "three";
 import { BURY, LIFT, MARGIN, buildingSite, createTerrain, drapeDetails, drapeSquareDetails, drapeGeometry, drapeGround, drapeProps, drapeTrees,
   sampleGrid, seatBuildings } from "./terrain.js";
+import { seatDrop } from "./building-seats.mjs";
 import { clipBelowStreet, precipitation, reflectCamera } from "./rain.js";
 import { onRoad, walkTrains } from "./walk-trains.js";
 import { walkBuses } from "./walk-buses.js";
@@ -95,6 +96,7 @@ test("The level view returns zero everywhere and moves nothing", () => {
 
 test("Every City footprint has a foundation below its lowest ground", () => {
   let exposed = 0;
+  const lowered = [];
   for (const b of B) {
     const site = buildingSite(b, city, streets);
     let minCornerElevation = Infinity;
@@ -102,9 +104,13 @@ test("Every City footprint has a foundation below its lowest ground", () => {
       for (let i = 0; i < ring.length; i += 2)
         minCornerElevation = Math.min(minCornerElevation, city.elevationAt(ring[i] / 10, ring[i + 1] / 10));
     assert.ok(site.bottom <= minCornerElevation - MARGIN + 1e-6, "Row " + b[4] + " floats");
-    assert.ok(site.base >= site.street - 1e-6 && site.base <= site.street + LIFT + 1e-6, "Row " + b[4] + " leaves its street");
+    // DeWolfe Boathouse is surveyed from the river, so its upper floor meets the street.
+    const threshold = site.base + seatDrop(b);
+    assert.ok(threshold >= site.street - 1e-6 && threshold <= site.street + LIFT + 1e-6, "Row " + b[4] + " leaves its street");
+    if (seatDrop(b)) lowered.push(b[4]);
     if (site.base > site.low + 1) exposed++;
   }
+  assert.deepEqual(lowered, [5]);
   assert.ok(exposed > 1000, "Hillside buildings show a foundation");
 });
 
