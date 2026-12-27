@@ -346,6 +346,41 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("40 Smith has a level vestibule, a sloping return to the walk and a separate side porch", () => {
+  const { s, frames } = cases.get(12612);
+  assert.equal(survey[12612][2].length, 6);
+  for (const settings of [close, { fine: false, mobile: true, dist: 332 }]) {
+    const views = frames.map((f) => trace(f, s, settings));
+    const { panes, boxes, forms, drawn } = views[0];
+    const doors = panes.filter((q) => q[5] === 3);
+    assert.equal(doors.length, 2);
+    assert.ok(doors.every((q) => q[2] > 10.6 && q[2] < 11));
+    const pads = forms.filter((q) => q[2] === 0x5988a8);
+    assert.equal(pads.length, settings.fine ? 3 : 0);
+    assert.ok(forms.some(([path]) => path.some(([x, , d]) => x > 100 && d > 79)));
+    assert.equal(panes.filter((q) => q[2] < 1).length, 4);
+    const slab = boxes.find((q) => q[5] === 15.31);
+    const top = slab[1] + slab[4];
+    const [ramp] = forms.find((q) => q[2] === 0xc6bfae);
+    for (const [x, y, d] of ramp) {
+      if (x > 100) {
+        assert.ok(Math.abs(x - (slab[0] - slab[3] / 2)) < 0.01 && Math.abs(top - y) < 0.001);
+        assert.ok(d > 10.61 && d <= slab[5]);
+      } else {
+        assert.ok(y < top - 0.7 && Math.abs(y - drawn.rise(x, d) - 0.41) < 0.14);
+      }
+    }
+    const stair = boxes.filter((q) => q[4] === 0.12 && q[3] > 6);
+    assert.equal(stair.length, 2);
+    assert.ok(stair[0][1] < stair[1][1] && stair[1][1] + 0.12 < top);
+    const side = views.filter((q) => q.drawn.recess);
+    assert.equal(side.length, 3);
+    const porch = side.find((q) => q.panes.length);
+    assert.equal(porch.panes.length, 1);
+    assert.ok(porch.panes[0][2] < -3 && porch.panes[0][1] > 0.03);
+  }
+});
+
 test("31R Smith keeps the gable, the raised door and the two ground flights separate", () => {
   const { s, frames } = cases.get(12542);
   assert.equal(survey[12542][2].length, 5);
@@ -1109,7 +1144,8 @@ test("the selected wall receives its own storefront and panes stay on the origin
         if (kind === 3 || kind === 7 || kind === 9) {
           let support = f.rise(x, z);
           const stairDoor = row === 12690 && (f.front ? x > 97 : Math.abs(f.w - 52.7) < 0.12);
-          if ((f.front && ((row === 12316 && z < -4) || row === 12471 || row === 12231)) || row === 12807 || stairDoor) {
+          const lobby = f.front && ((row === 12316 && z < -4) || [12471, 12231, 12612].includes(row));
+          if (lobby || row === 12807 || stairDoor) {
             // The lobbies, raised workshops and steel flights have
             // separate landing heights above their local sidewalks.
             // Both jambs and the first two feet outside must have a floor.
