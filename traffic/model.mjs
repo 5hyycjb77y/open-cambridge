@@ -178,12 +178,20 @@ function car(city, day, seed, list, bucket, n, period) {
 export function traffic(city, day, seed, list) {
   const made = new Map();
   const bucket = (b) => {
-    if (made.has(b)) return made.get(b);
+    // Keep the most recently viewed buckets when scrubbing backwards.
+    if (made.has(b)) {
+      const cached = made.get(b);
+      made.delete(b);
+      made.set(b, cached);
+      return cached;
+    }
     const hour = Math.floor(wrap(b * STEP, 1440) / 60), [period] = city.trips.pace[day][hour];
     const rate = (eased(b * STEP, (h) => city.trips.pace[day][h][1]) * city.sums[period].at(-1) * STEP) / 60;
     const count = Math.floor(rate + random("count", seed, day, b)());
     const cars = Array.from({ length: count }, (_, n) => car(city, day, seed, list, b, n, period));
-    if (made.size > 120) made.delete(made.keys().next().value);
+    // Keep a little more than one hour of trips and ten minutes of upcoming
+    // departures. A time jump can reproduce older buckets from the seed.
+    if (made.size >= 42) made.delete(made.keys().next().value);
     made.set(b, cars);
     return cars;
   };
@@ -266,13 +274,21 @@ const SHAPES = [
 const body = (make, model) => (make === "Ram" && model === "ProMaster" ? "van" : SHAPES.find(([, r]) => r.test(model))?.[0] ?? "sedan");
 
 // What the panel says about one car. Drawn from totals, so it describes no real vehicle or person.
-export function details(city, c) {
+// Drawing only needs the body and paint. Save the roll for the commuter
+// lookup so opening the details card cannot change any of the other fields.
+export function appearance(city, c) {
   const next = random("details", c.key), { models, people } = city.vehicles;
   const [make, model, years] = pick(models, (m) => (m.total ??= Object.values(m[2]).reduce((a, b) => a + b, 0)), next());
   const year = +pick(Object.entries(years), ([, n]) => n, next())[0];
   const inside = people[Math.floor(wrap(c.start, 1440) / 240)].map((n, i) => [i, n]), passengers = pick(inside, ([, n]) => n, next())[0];
-  const far = towns(city, c, next()), color = pick(city.vehicles.colors, ([, n]) => n, next())[0];
-  return { make, model, year, color, body: body(make, model), passengers, origin: far.from ?? curb(city, c.trip.path[0]), destination: far.to ?? curb(city, c.trip.path.at(-1)) };
+  const townRoll = next(), color = pick(city.vehicles.colors, ([, n]) => n, next())[0];
+  return { make, model, year, color, body: body(make, model), passengers, townRoll };
+}
+
+export function details(city, c) {
+  const { townRoll, ...car } = appearance(city, c);
+  const far = towns(city, c, townRoll);
+  return { ...car, origin: far.from ?? curb(city, c.trip.path[0]), destination: far.to ?? curb(city, c.trip.path.at(-1)) };
 }
 
 export const heading = (dx, dy) => ["east", "northeast", "north", "northwest", "west", "southwest", "south", "southeast"][wrap(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)), 8)];

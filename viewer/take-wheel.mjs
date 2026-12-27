@@ -4,7 +4,7 @@
 // Positions are local feet, headings clockwise from north in radians.
 import { advance, newRace } from "./circuit-race.mjs";
 
-const CRUISE = 59, FAST = 88; // ft/s, 40 mph, or 60 with boost, so the city can load ahead of the car
+const CRUISE = 40 * 1.467, FAST = 60 * 1.467; // ft/s, 40 mph, or 60 with boost, so the city can load ahead of the car
 const REVERSE = 11, CELL = 120, WIDTH = 6.6;
 const { sin, cos, abs, min, max, hypot, sign } = Math;
 
@@ -86,7 +86,11 @@ export function drive(car, input, seconds, road, others = [], paved = null) {
   for (let n = 0; n < steps && dt > 0; n++) {
     const reversing = input.brake && !input.gas && me.speed < 0.5;
     car.back = reversing ? min(REVERSE, car.back + 9 * dt) : max(0, car.back - 24 * dt);
+    const previous = me.speed;
     advance(car.race, { ...input, gas: input.gas && !car.back }, dt);
+    // Circuit assists allow a little overspeed. Here the street limits are
+    // actual caps. Bleed boost speed off smoothly on release.
+    me.speed = min(me.speed, car.race.boost ? FAST : max(CRUISE, previous - 35 * dt));
     me.offset = me.side = 0;
     const v = me.speed - car.back;
     // Tight at walking pace, and limited by grip as the car speeds up.

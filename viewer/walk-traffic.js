@@ -1,32 +1,23 @@
-// Realistic traffic in Walk: the same simulated cars as the map in traffic/, drawn on the street.
+// Simulated traffic in Walk: the same simulated cars as the map in traffic/, drawn on the street.
 // Nothing here is live. The trips come from traffic/model.mjs, and traffic/drive.mjs keeps the
 // cars in lanes, apart from each other and at the curb. A car never affects walking or loading.
 import * as T from "three";
-import { clockText, crashes, details, read, story, traffic } from "../traffic/model.mjs";
+import { appearance, clockText, crashes, details, read, story, traffic } from "../traffic/model.mjs";
 import { drivers, LENGTH, rides } from "../traffic/drive.mjs";
 import { bodyGeometry, PAINT_MARK } from "./vehicles.js";
 import { drive, pavement, roadway, takeWheel } from "./take-wheel.mjs";
-import avenue from "../walk/avenue-life.json" with { type: "json" };
 
 const RANGE = { street: 950, phone: 620, above: 1500 }, MAX = 220, HOLD = 20;
 // Plain paints for the colors in the City's tow log. No badges, plates or logos.
 const PAINTS = { Gray: 0x7d848a, Black: 0x1e2226, White: 0xe6e7e3, Blue: 0x2c5078, Red: 0x8c2b2c, Green: 0x2f5243, Brown: 0x5f4a3b, Silver: 0xb4babd, Yellow: 0xd9b23c, Orange: 0xc4622d, Purple: 0x51406b, Maroon: 0x5e2230, Tan: 0xb5a27f };
 const STRETCH = { sedan: 1, suv: 1.02, wagon: 0.98, pickup: 1.2, van: 1.24, truck: 1 };
-const DAYS = ["sunday", "weekday", "weekday", "weekday", "weekday", "weekday", "saturday"];
-
 export const DAY_NAMES = { weekday: "Weekday", saturday: "Saturday", sunday: "Sunday" };
-
-// Day type and minute of the day in Cambridge for any instant.
-const fields = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" });
-export function cambridgeClock(instant) {
-  const p = Object.fromEntries(fields.formatToParts(instant).map(({ type, value }) => [type, value]));
-  return { day: DAYS[["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday)], minute: +p.hour * 60 + +p.minute + +p.second / 60 };
-}
 
 // ?cars=1 means now. ?cars=weekday-1050 is a weekday at 5:30 PM.
 export function readCars(value) {
-  const [, day, minute] = /^(weekday|saturday|sunday)-(\d{1,4})$/.exec(value ?? "") ?? [];
-  if (day && minute < 1440) return { on: true, day, minute: +minute };
+  // The optional third field keeps "Try another day" from rerolling the trip.
+  const [, day, minute, seed = "1"] = /^(weekday|saturday|sunday)-(\d{1,4})(?:-([1-9]\d{0,8}))?$/.exec(value ?? "") ?? [];
+  if (day && minute < 1440) return { on: true, day, minute: +minute, seed: +seed };
   return { on: value === "1" };
 }
 
@@ -80,21 +71,21 @@ function shape(kind) {
   return g;
 }
 
-export async function walkTraffic(scene, terrain, phone, outlines) {
+export async function walkTraffic(scene, terrain, phone, outlines, parked = () => []) {
   const response = await fetch("traffic/data.json");
   if (!response.ok) throw Error("Missing traffic data");
   const city = read(await response.json());
-  const about = new Map(); // what each nearby car is, kept while it is near
-  const detail = (c) => about.get(c.key) ?? about.set(c.key, details(city, c)).get(c.key);
-  // Walk already draws a few parked cars on Mass Ave. Leave those spaces to them.
-  const full = new Set();
-  city.streets.forEach((s, k) => s.spaces.forEach(([d, off], n) => {
-    const [x, y, dx, dy] = beside(s, d), at = [x + dy * off, y - dx * off];
-    if (avenue.cars.some((c) => Math.hypot(c[0] - at[0], c[1] - at[1]) < 17)) full.add(k + "|" + n);
-  }));
-  // Solid when you drive. Their length runs along the drawn angle, whichever way they face.
-  const standing = avenue.cars.map(([x, y, turn]) => ({ x, y, heading: Math.PI / 2 - turn, size: 15.5 }));
-  const crowd = drivers(city, (c) => detail(c).body, (k, n) => full.has(k + "|" + n));
+  const paintOf = c => c.appearance ??= appearance(city, c);
+  const detail = c => c.details ??= details(city, c);
+  // Reserve only visible parked props. At most ten are drawn, and the
+  // selection changes with the active block and Mass Ave detail switch.
+  const crowd = drivers(city, c => paintOf(c).body, (k, n) => {
+    const cars = parked();
+    if (!cars.length) return false;
+    const s = city.streets[k], [d, off] = s.spaces[n];
+    const [x, y, dx, dy] = beside(s, d);
+    return cars.some(c => Math.hypot(c.x - (x + dy * off), c.y - (y - dx * off)) < 17);
+  });
 
   const group = new T.Group(), material = paintwork(), batches = {};
   group.name = "Simulated traffic";
@@ -130,12 +121,13 @@ export async function walkTraffic(scene, terrain, phone, outlines) {
   let day = "weekday", minute = 0, seed = 1, carsAt, list, chosen = null, shown = [], held = 0, aboard = null, seated = false, mine = null, road = null, paved = null;
   const pose = new T.Object3D(), paint = new T.Color(), level = new T.Color(), ray = new T.Raycaster();
 
-  function setTime(nextDay, nextMinute) {
-    if (nextDay !== day || !carsAt) {
+  function setTime(nextDay, nextMinute, nextSeed = seed) {
+    if (nextDay !== day || nextSeed !== seed || !carsAt) {
+      seed = nextSeed;
       day = nextDay;
       list = crashes(city, day, seed);
       carsAt = traffic(city, day, seed, list);
-      about.clear();
+      chosen = null;
     }
     minute = nextMinute;
   }
@@ -143,18 +135,22 @@ export async function walkTraffic(scene, terrain, phone, outlines) {
   // Move every nearby car on by dt seconds and place it. Returns how many are near.
   function update(x, y, dt, above, camera) {
     const range = above ? RANGE.above : phone ? RANGE.phone : RANGE.street;
-    shown = crowd.update(carsAt, minute, x, y, range, dt);
-    if (about.size > 900) { const near = new Set(shown.map((o) => o.car.key)); for (const key of about.keys()) if (!near.has(key)) about.delete(key); }
+    const nearby = crowd.update(carsAt, minute, x, y, range, dt);
+    shown = [];
     const counts = Object.fromEntries(Object.keys(batches).map((k) => [k, 0]));
     let n = 0, moving = 0;
     marker.visible = false;
-    for (const o of mine ? [...shown, mine] : shown) {
+    // Reserve the player's place in the batch even on crowded streets.
+    for (const o of mine ? [mine, ...nearby] : nearby) {
       const mesh = batches[o.kind], i = counts[o.kind];
       const { x: cx, y: cy, heading } = o.pose, dx = cx - camera.position.x, dy = cy + camera.position.z, away = Math.hypot(cx - x, cy - y);
-      if (!o.parked && o !== mine) moving++;
       if (o.away >= 1) continue;
       o.age = Math.min(1, (o.age ?? (dt ? 0 : 1)) + dt * 2);
       if (i >= MAX || n >= MAX * 2 || away > range) continue;
+      if (o !== mine) {
+        shown.push(o);
+        if (!o.parked) moving++;
+      }
       // Keep the walker's own space clear, even for someone standing in the road.
       const along = Math.abs(dx * Math.sin(heading) + dy * Math.cos(heading)), side = Math.abs(dx * Math.cos(heading) - dy * Math.sin(heading));
       const own = o.id === aboard?.id, clear = above || own ? 9 : Math.max(along - o.size / 2 - 0.5, side - (o.kind === "truck" ? 4.6 : 3.5));
@@ -165,7 +161,7 @@ export async function walkTraffic(scene, terrain, phone, outlines) {
       pose.scale.set(1, 1, 1);
       pose.updateMatrix();
       mesh.setMatrixAt(i, pose.matrix);
-      paint.set(PAINTS[detail(o.car).color] ?? PAINTS.Gray);
+      paint.set(PAINTS[paintOf(o.car).color] ?? PAINTS.Gray);
       mesh.geometry.attributes.tint.setXYZW(i, paint.r, paint.g, paint.b, fade);
       mesh.geometry.attributes.roll.setXY(i, o.d, o === mine ? +mine.wheel.braking : !o.parked && o.speed < 1 ? 1 : 0);
       mesh.userData.cars[i] = o;
@@ -222,7 +218,11 @@ export async function walkTraffic(scene, terrain, phone, outlines) {
   }
   function steer(input, dt) {
     const w = mine.wheel;
-    drive(w, input, dt, road, [...standing, ...shown.filter((o) => o.away < 1).map((o) => ({ ...o.pose, size: o.size }))], paved);
+    const obstacles = [...parked()];
+    for (const o of shown) {
+      if (o.id !== mine.id && Math.hypot(o.pose.x - w.x, o.pose.y - w.y) < 75) obstacles.push({ ...o.pose, size: o.size });
+    }
+    drive(w, input, dt, road, obstacles, paved);
     Object.assign(mine.pose, { x: w.x, y: w.y, heading: w.heading });
     mine.d = w.rolled;
     mine.speed = w.speed;
@@ -261,7 +261,13 @@ export async function walkTraffic(scene, terrain, phone, outlines) {
   const [x0, y0, x1, y1] = city.view;
   return {
     group, setTime, update, pick, card,
+    advance(seconds) {
+      // Wrapping at midnight would clear the active route mid-ride.
+      minute += seconds / 60;
+      if (!aboard) minute %= 1440;
+    },
     get day() { return day; },
+    get seed() { return seed; },
     get minute() { return minute; },
     get moving() { return held; },
     get chosen() { return chosen; },
@@ -277,7 +283,7 @@ export async function walkTraffic(scene, terrain, phone, outlines) {
     takeOver, steer,
     ended: () => !!chosen && !mine && minute >= chosen.car.end,
     // A selected car that has left the area is forgotten.
-    settle() { if (chosen && !mine && !crowd.cars.has(chosen.id)) chosen = null; },
+    settle() { if (chosen && !aboard && !shown.includes(chosen)) chosen = null; },
     covers: (x, y) => x > x0 - HOLD && x < x1 + HOLD && y > y0 - HOLD && y < y1 + HOLD,
     clock: () => clockText(minute),
   };

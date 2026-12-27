@@ -48,6 +48,10 @@ test("the street snapshot can reload, unload and scale down for phones", () => {
   for (const mobile of [false, true, false]) {
     const group = new T.Group();
     avenueLife(group, {}, ...central, mats, mobile);
+    const expected = selectFigures(...central, mobile).cars;
+    const parked = group.userData.parkedCars;
+    assert.deepEqual(parked.map(c => [c.x, c.y]), expected.map(c => [c.a, c.b]));
+    assert.ok(parked.every(c => Number.isFinite(c.heading) && c.size === 15.5));
     const count = triangles(group);
     assert(count > 10000 && count < (mobile ? 50000 : 125000));
     assert(group.children.length <= 8);

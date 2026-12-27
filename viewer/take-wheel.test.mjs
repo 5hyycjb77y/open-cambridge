@@ -75,3 +75,12 @@ test("wild drives stay on Cambridge's mapped roads and never get stuck", () => {
   }
   assert.ok(off / all < 0.03, `off the mapped road ${Math.round((100 * off) / all)}% of the time`);
 });
+
+test("street speeds stay within 40 mph and 60 mph with boost", () => {
+  const car = go(start(), { gas: true }, 5);
+  assert.ok(car.speed <= 40 * 1.467);
+  go(car, { gas: true, boost: true }, 2);
+  assert.ok(car.speed > 50 * 1.467 && car.speed <= 60 * 1.467);
+  go(car, { gas: true }, 2);
+  assert.ok(car.speed <= 40 * 1.467);
+});
