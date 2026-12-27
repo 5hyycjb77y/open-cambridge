@@ -16,9 +16,10 @@ I used destinations, campus entrances, transfers between transit and walking, st
 | [MIT, Vassar Street and University Park](DISTRICT-MIT.md) | 49 | 43 | 6 |
 | [Kendall, Lechmere and Cambridge Crossing](DISTRICT-KENDALL.md) | 41 | 34 | 7 |
 | [Central, Inman, Porter, Broadway, East Cambridge, Alewife and Fresh Pond](DISTRICT-SQUARES.md) | 76 | 60 | 16 |
-| **Total** | **234** | **192** | **42** |
+| [Magazine Beach](magazine-beach.md) | 2 | 2 | 0 |
+| **Total** | **236** | **194** | **42** |
 
-The 234 entries include **230 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
+The 236 entries include **232 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
 
 ## Keeping the base intact
 

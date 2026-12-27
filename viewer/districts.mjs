@@ -15,6 +15,7 @@ import * as harvard from "./district-harvard.mjs";
 import * as mit from "./district-mit.mjs";
 import * as kendall from "./district-kendall.mjs";
 import * as squares from "./district-squares.mjs";
+import * as magazine from "./district-magazine.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -23,7 +24,7 @@ import * as midArea from "./neighborhood-mid.mjs";
 import * as westArea from "./neighborhood-west.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea];
-export const districts = [harvard, mit, kendall, squares, ...neighborhoods];
+export const districts = [harvard, mit, kendall, squares, magazine, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
@@ -107,12 +108,21 @@ const morganFence = [
   105811,-25171,105837,-25133,106255,-25255,106555,-25337,106804,-25411,
   107677,-25653,107902,-25687,108052,-25688,108414,-25783,
 ];
+// A survey-time perimeter stood across the powder magazine's front door. The
+// December 2026 photographs show open paving. See walk/magazine-beach.md.
+const magazineFence = [
+  -8324,-81113,-8923,-81116,-8939,-81059,-8944,-80756,-8930,-80625,
+  -8770,-80608,-8325,-80594,-8309,-80811,-8292,-81115,-8324,-81113,
+];
 export function stationWork(sites, id, kind, path) {
   if (!sites || kind !== "FENCE") return false;
+  // The pool's two runs are drawn as chain link by magazine-beach.mjs.
+  if (sites.get(3619) && ((id === 12794 && path.length === 68) || (id === 3366 && path.length === 10))) return true;
   let fence;
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
   if (id === 3903 && sites.get(17874)?.morganEntry) fence = morganFence;
   if (id === 462 && sites.get(17900)?.mobilityHub) fence = hubFence;
+  if (id === 3995 && sites.get(3504)) fence = magazineFence;
   if (!fence && sites.get(17977)?.platform) fence = platformFences.get(id);
   return !!fence && path.length === fence.length && fence.every((x, i) => path[i] === x);
 }

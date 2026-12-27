@@ -5,6 +5,7 @@ import { plantings, verge, slopeFinish } from "./memorial-shore.mjs";
 import ground from "../walk/memorial-ground.json" with { type: "json" };
 import * as T from "three";
 import shores from "../walk/memorial-waterfront.json" with { type: "json" };
+import beach from "../walk/magazine-beach.json" with { type: "json" };
 
 // Local feet. Axes are the city path/road alignments. The first and last
 // pier stations are the corresponding Water intersections, rounded to 1 ft.
@@ -839,124 +840,129 @@ function nearShore(scene) {
   const bank = ground.bank[0];
   for (let i = 0; i < bank.length; i += 2)
     if (bank[i + 1] < -38300) line.push([bank[i] / 10, bank[i + 1] / 10]);
-  let group, sector;
-  const sphere = new T.IcosahedronGeometry(1, 0).attributes.position;
-  for (let i = 1; i < line.length; i++) {
-    const [x, y] = line[i - 1],
-      [a, b] = line[i],
-      l = Math.hypot(a - x, b - y),
-      u = (a - x) / l,
-      v = (b - y) / l;
-    const key = Math.floor(i / 40);
-    if (key !== sector) {
-      group?.finish();
-      sector = key;
-      group = builder(scene, "Cambridge riparian edge");
-    }
-    const { face } = group;
-    const q = (s, r, h) => [x + s * u - v * r, y + s * v + u * r, h];
-    function stone(s, r, h, w, t, c) {
-      const pt = (j) => q(s + sphere.getX(j) * w, r + sphere.getY(j) * w * 0.79, h + sphere.getZ(j) * t);
-      for (let j = 0; j < sphere.count; j += 3) face(pt(j), pt(j + 1), pt(j + 2), null, c);
-    }
-    if (inLanding((x + a) / 2, (y + b) / 2, l / 2 + 4)) continue;
-    if ((x < -5750 && y < -1990) || (x > -2830 && x < -2600) || y < -7730) continue;
-    // An irregular earthen slope over the vertical retaining edge.
-    face(q(0, 1.6, 0.14), q(l, 1.6, 0.14), q(l, -0.73, 0.24), q(0, -0.73, 0.24), 0x697e3d);
-    // Band the topsoil and darken stone at the waterline. The slope
-    // projects below the field so that neither surface moves a GIS path.
-    const slices = Math.ceil(l / 4);
-    function profile(s) {
-      const rough = Math.sin((x + u * s) * 0.19) + 0.65 * Math.cos((y + v * s) * 0.36);
-      return [
-        q(s, -0.73, 0.24),
-        q(s, -1.82, -0.87 + 0.21 * rough),
-        q(s, -3.28, -2.62 + 0.38 * rough),
-        q(s, -4.6, -3.83 + 0.09 * rough),
-        q(s, -5.56, -4.85),
-      ];
-    }
-    let prev = profile(0);
-    for (let j = 1; j <= slices; j++) {
-      const curr = profile((l * j) / slices);
-      const tones = [0x728142, 0x575a34, 0x716a54, 0x3f4436];
-      for (let k = 0; k < 4; k++) face(prev[k], curr[k], curr[k + 1], prev[k + 1], tones[k]);
-      prev = curr;
-    }
-    const tangent = Math.atan2(v, u);
-    for (let s = rand(); s < l; s += 0.94 + rand() * 1.62) {
-      const east = x + u * s,
-        north = y + v * s;
-      const mood = Math.sin(east * 0.061) + Math.cos(north * 0.084) + 0.45 * Math.cos((east + north) * 0.027);
-      const h = 0.62 + (mood + 2.5) * (0.14 + rand() * 0.49);
-      const root = q(s, rand() * 1.45 - 0.6, 0.01);
-      // A discontinuous thread of low sedges and tawny seedheads.
-      for (const turn of [0, 1.27]) {
-        cover.spray(
-          root,
-          tangent + rand() * 0.53 + turn,
-          2.4 + rand() * 2.6,
-          h * (0.78 + 0.36 * rand()),
-          rand() > 0.66 ? 1 : 0,
-          0.72 + 0.42 * rand(),
-          h * 0.19,
-        );
+  planted(line, rand, fern);
+  // Magazine Beach has its own seeds, so the reaches upstream stay as they were.
+  planted(beach.shore, rng(60211), rng(18457), true);
+  function planted(line, rand, fern, downstream = false) {
+    let group, sector;
+    const sphere = new T.IcosahedronGeometry(1, 0).attributes.position;
+    for (let i = 1; i < line.length; i++) {
+      const [x, y] = line[i - 1],
+        [a, b] = line[i],
+        l = Math.hypot(a - x, b - y),
+        u = (a - x) / l,
+        v = (b - y) / l;
+      const key = Math.floor(i / 40);
+      if (key !== sector) {
+        group?.finish();
+        sector = key;
+        group = builder(scene, "Cambridge riparian edge");
       }
-      if (mood > 0.62 && rand() < 0.44) {
-        // Older, taller clusters break the horizon occasionally, leaving
-        // the river visible between groups from the cycle path.
-        const height = 2.1 + rand() * 1.97;
-        for (let k = 0; k < 4; k++) {
-          const r = 1.15 - rand() * 1.65;
+      const { face } = group;
+      const q = (s, r, h) => [x + s * u - v * r, y + s * v + u * r, h];
+      function stone(s, r, h, w, t, c) {
+        const pt = (j) => q(s + sphere.getX(j) * w, r + sphere.getY(j) * w * 0.79, h + sphere.getZ(j) * t);
+        for (let j = 0; j < sphere.count; j += 3) face(pt(j), pt(j + 1), pt(j + 2), null, c);
+      }
+      if (inLanding((x + a) / 2, (y + b) / 2, l / 2 + 4)) continue;
+      if ((x < -5750 && y < -1990) || (x > -2830 && x < -2600) || (y < -7730 && !downstream)) continue;
+      // An irregular earthen slope over the vertical retaining edge.
+      face(q(0, 1.6, 0.14), q(l, 1.6, 0.14), q(l, -0.73, 0.24), q(0, -0.73, 0.24), 0x697e3d);
+      // Band the topsoil and darken stone at the waterline. The slope
+      // projects below the field so that neither surface moves a GIS path.
+      const slices = Math.ceil(l / 4);
+      function profile(s) {
+        const rough = Math.sin((x + u * s) * 0.19) + 0.65 * Math.cos((y + v * s) * 0.36);
+        return [
+          q(s, -0.73, 0.24),
+          q(s, -1.82, -0.87 + 0.21 * rough),
+          q(s, -3.28, -2.62 + 0.38 * rough),
+          q(s, -4.6, -3.83 + 0.09 * rough),
+          q(s, -5.56, -4.85),
+        ];
+      }
+      let prev = profile(0);
+      for (let j = 1; j <= slices; j++) {
+        const curr = profile((l * j) / slices);
+        const tones = [0x728142, 0x575a34, 0x716a54, 0x3f4436];
+        for (let k = 0; k < 4; k++) face(prev[k], curr[k], curr[k + 1], prev[k + 1], tones[k]);
+        prev = curr;
+      }
+      const tangent = Math.atan2(v, u);
+      for (let s = rand(); s < l; s += 0.94 + rand() * 1.62) {
+        const east = x + u * s,
+          north = y + v * s;
+        const mood = Math.sin(east * 0.061) + Math.cos(north * 0.084) + 0.45 * Math.cos((east + north) * 0.027);
+        const h = 0.62 + (mood + 2.5) * (0.14 + rand() * 0.49);
+        const root = q(s, rand() * 1.45 - 0.6, 0.01);
+        // A discontinuous thread of low sedges and tawny seedheads.
+        for (const turn of [0, 1.27]) {
           cover.spray(
-            q(s + rand() * 2.3 - 1, r, -0.24),
-            tangent + k * 1.92,
-            3.4 + rand() * 3.35,
-            height * (0.64 + 0.62 * rand()),
-            [2, 3, 6, 7][k],
-            0.53 + rand() * 0.57,
-            0.48,
+            root,
+            tangent + rand() * 0.53 + turn,
+            2.4 + rand() * 2.6,
+            h * (0.78 + 0.36 * rand()),
+            rand() > 0.66 ? 1 : 0,
+            0.72 + 0.42 * rand(),
+            h * 0.19,
+          );
+        }
+        if (mood > 0.62 && rand() < 0.44) {
+          // Older, taller clusters break the horizon occasionally, leaving
+          // the river visible between groups from the cycle path.
+          const height = 2.1 + rand() * 1.97;
+          for (let k = 0; k < 4; k++) {
+            const r = 1.15 - rand() * 1.65;
+            cover.spray(
+              q(s + rand() * 2.3 - 1, r, -0.24),
+              tangent + k * 1.92,
+              3.4 + rand() * 3.35,
+              height * (0.64 + 0.62 * rand()),
+              [2, 3, 6, 7][k],
+              0.53 + rand() * 0.57,
+              0.48,
+            );
+          }
+        }
+        if (rand() < 0.29)
+          stone(
+            s,
+            -4.24 - rand() * 1.9,
+            -3.87,
+            1.34 + rand(),
+            0.61 + rand() * 0.63,
+            [0x726a5c, 0x787668, 0x665f53][Math.floor(rand() * 3)],
+          );
+        if (fern() < 0.69) {
+          const spread = 1.6 + fern() * 2.6;
+          const p = q(s, -2.23 - fern() * 0.63, -2.13);
+          for (const turn of [0.24, 1.21])
+            cover.spray(
+              p,
+              tangent + turn,
+              spread,
+              1.88 + fern() * 0.83,
+              fern() < 0.47 ? 0 : 6,
+              0.59 + fern() * 0.48,
+              0.56,
+            );
+        }
+        if (mood > -0.48) {
+          const silt = q(s, -3.4 - rand() * 0.51, -3.6);
+          cover.spray(
+            silt,
+            tangent + rand(),
+            3 + rand() * 3,
+            2.8 + h,
+            rand() < 0.7 ? 1 : 4,
+            0.61 + rand() * 0.66,
+            1.25,
           );
         }
       }
-      if (rand() < 0.29)
-        stone(
-          s,
-          -4.24 - rand() * 1.9,
-          -3.87,
-          1.34 + rand(),
-          0.61 + rand() * 0.63,
-          [0x726a5c, 0x787668, 0x665f53][Math.floor(rand() * 3)],
-        );
-      if (fern() < 0.69) {
-        const spread = 1.6 + fern() * 2.6;
-        const p = q(s, -2.23 - fern() * 0.63, -2.13);
-        for (const turn of [0.24, 1.21])
-          cover.spray(
-            p,
-            tangent + turn,
-            spread,
-            1.88 + fern() * 0.83,
-            fern() < 0.47 ? 0 : 6,
-            0.59 + fern() * 0.48,
-            0.56,
-          );
-      }
-      if (mood > -0.48) {
-        const silt = q(s, -3.4 - rand() * 0.51, -3.6);
-        cover.spray(
-          silt,
-          tangent + rand(),
-          3 + rand() * 3,
-          2.8 + h,
-          rand() < 0.7 ? 1 : 4,
-          0.61 + rand() * 0.66,
-          1.25,
-        );
-      }
     }
+    group?.finish();
   }
-  group?.finish();
   // Small pockets of volunteer growth on top of the Longfellow
   // seawall. Use only the lawn corners either side of the bridge.
   const edge = ground.bank[1];

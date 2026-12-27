@@ -13,6 +13,7 @@ import { atlasBytes, buildingFinish } from "./memorial-buildings-finish.mjs";
 import { buildingSectors } from "./memorial-buildings.mjs";
 import { addPaths, walkExclusions } from "./memorial-paths.mjs";
 import { addWaterfront } from "./memorial-waterfront.mjs";
+import { addBeach } from "./magazine-beach.mjs";
 
 export function riverPark(scene, flat = false) {
   const bank = new T.Group();
@@ -21,6 +22,7 @@ export function riverPark(scene, flat = false) {
   addPaths(bank, route, undefined, flat);
   addRiver(bank, route);
   addWaterfront(bank, route, { flat });
+  addBeach(bank);
   scene.add(bank);
   return bank;
 }
