@@ -50,6 +50,18 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 #view figcaption{margin-top:6px}
 .details{max-width:820px}
 @media(max-width:820px){.grid,.pair{grid-template-columns:1fr;gap:16px}.intro{margin-top:24px}table{font-size:14px}.map figcaption{font-size:13px;padding:12px}header a:first-child{font-size:25px}}
+#sewer-plans h3{margin:24px 0 10px}
+#sewer-filter{margin:18px 0}
+#sewer-filter label{display:inline-block;margin:0 12px 10px 0;max-width:100%}
+#sewer-filter :is(select,input,button){display:block;font:inherit;color:inherit;background:white;border:1px solid #829d96;border-radius:6px;padding:8px 10px;margin-top:4px;max-width:100%}
+#sewer-filter select{width:100%}
+#sewer-filter button{cursor:pointer}
+#sewer-filter button[hidden]{display:none}
+#sewer-filter output,#sewer-filter small{display:block;font-size:14px}
+#sewer-filter ol{padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;list-style:none}
+#sewer-filter li{background:#edf2ec;border-radius:8px;padding:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#sewer-filter li div{margin:8px 0}
+#sewer-filter summary{color:#00695d;cursor:pointer}
 </style>
 </head>
 <body>
@@ -92,6 +104,31 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 <p>Combined pipes carry both wastewater and rainwater. During heavy rain, they can overflow. Cambridge described about 45% of the city as combined in its <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/135shermanstmultiusefacility/shermantankvirtualpublicmeetingmay2026_final.pdf#page=7">May 2026 illustrated explanation</a>. Counting line segments cannot measure the area served.</p>
 <p><strong>Never use this model to locate utilities or plan excavation.</strong></p>
 </div>
+</section>
+<section id="sewer-plans">
+<span class="tag">From the original drawings · December 27, 2026 review</span>
+<h2>How deep was the pipe on Gore Street?</h2>
+<div class="grid">
+<div>
+<p>The City lists a short sewer at Seventh Street with no pipe invert at either end. The <a href="https://www.cambridgema.gov/TheWorks/documents/GoreStAsbuilt20201130-AB1.pdf">2020 as-built drawing, AB-1</a>, shows both. Follow the red 24-inch pipe between SMH 107 and 108.</p>
+<p>At SMH 108, use the incoming pipe’s 11.01 ft elevation. The outgoing pipe is lower, at 10.95 ft. Subtracting the wrong one would overstate the depth here by 0.06 ft.</p>
+<p>The <strong>invert</strong> is the inside bottom of the pipe. A center estimate subtracts half the stated diameter from the depth to that invert. Neither gives the amount of soil over the pipe today.</p>
+<a class="cta" href="../../grid/#9,2~mains~depth~wet_gravity-737853">Compare both ends on the map →</a>
+</div>
+<figure><a href="sewer-depth.svg"><img src="sewer-depth.svg" width="640" height="440" alt="From rim to pipe bottom, 11.28 feet at SMH 107 and 11.66 feet at SMH 108. The estimated centers are a foot shallower."></a>
+<figcaption>Redrawn from AB-1, revised November 30, 2020. Elevations are in feet. The horizontal distance is compressed.</figcaption></figure>
+</div>
+<h3>Find a drawing by street, main or structure</h3>
+<p class="details">These are selected public sewer records. Confidence describes the match between a drawing and a mapped pipe end. Low-confidence entries are leads. Start and end follow the map’s path order. Open a result’s sheet details to see the source and limits.</p>
+<div id="sewer-filter" hidden>
+<label>Search readings <input type="search" placeholder="Gore, Huron, 6590…" autocomplete="off"></label>
+<label>Show <select><option value="all">All readings</option><option value="missing">Depth where GIS lacks a pipe invert</option><option value="record">Depth on a record drawing</option><option value="review">Missing rim or match to check</option></select></label>
+<output aria-live="polite"></output>
+<ol></ol>
+<button type="button">Show six more</button>
+</div>
+<p><a href="sewer-readings.csv">Download readings</a> · <a href="sewer-sources.csv">Drawing index</a> · <a href="sewer-plans.md">Methods and confidence</a></p>
+<p class="details">Have a newer public sheet? Help check the <a href="https://github.com/burhanazeem/open-cambridge/issues/168">pipe size on Gore Street</a> or the <a href="https://github.com/burhanazeem/open-cambridge/issues/169">invert elevations on Kelly Road</a>.</p>
 </section>
 <section id="overflows">
 <span class="tag">Combined sewers · Calendar year 2025</span>
@@ -179,7 +216,7 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 <figcaption>Sixteen paired elevations. Positive values mean the GIS surface is higher. <a href="river-review.csv">Download all 28 readings</a>.</figcaption></figure>
 <div>
 <h3>Does a matching name identify a structure?</h3>
-<p>We read 28 callouts on ten sheets plotted April 15, 2022. We linked 24 to distinct GIS points by label and location. Sixteen pairs include both a plan rim and a GIS surface. The median absolute difference is about three inches. These two fields may describe different physical surfaces.</p>
+<p>We read 28 callouts on ten sheets plotted April 15, 2022. We linked 24 to distinct GIS labels. At Blackstone Street one symbol is about 15 ft from its namesake. We kept that link for comparison only. Sixteen pairs include both a plan rim and a GIS surface. The median absolute difference is about three inches. These two fields may describe different physical surfaces.</p>
 <p>The largest gap is at <a href="../../grid/#2,6~mains~wet_manholes-841">S23SMH2210</a>. The GIS surface is 27.66 ft. The <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=42">River Street sheet</a> shows a 26.37 ft rim. The <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=46">Green Street sheet</a> prints the same ID at another location with a 24.22 ft rim. We left the second reading unassigned.</p>
 <p>An unopened structure is another limit. <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=39">Sheet EX-1.03</a> gives a rim for <a href="../../grid/#0,7~mains~wet_manholes-1244415">S30SMH0765</a> but says the crew could not open it. The drawing cannot confirm the invert in GIS.</p>
 </div></div>
@@ -293,5 +330,6 @@ for(const link of choices)link.addEventListener("click",event=>{
   img.src=link.href;
 });
 </script>
+<script type="module" src="sewer-search.mjs"></script>
 </body>
 </html>

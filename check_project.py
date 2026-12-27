@@ -29,6 +29,7 @@ def main():
     run(python, "docs/audit/bridge_flights.py")
     run(python, "-m", "layers.grid_stormwater")
     run(python, "docs/audit/grid_review.py")
+    run(python, "docs/audit/sewer_plans.py")
     run(python, "docs/audit/overflows.py")
     run(python, "docs/audit/tree_review.py")
     run(python, "docs/audit/traffic_inputs.py")

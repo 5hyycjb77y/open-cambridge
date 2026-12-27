@@ -42,6 +42,10 @@ The separate `routes.json.gz` file contains 3,820 plan traces from 77 distinct C
 - [Drawing links](drawing-review.csv) distinguishes catalogue entries, ZIP listings, PDF text checks and individual sheet reviews. [Commission leads](hearing-leads.csv) are street references from petitions. None were used as route geometry.
 - [Rebuild the additional layers](../layers/plan_routes/README.md) or inspect the [source matching and assumptions](../layers/plan_routes/wires.md).
 
+## Dated sewer drawings
+
+[Look up a street, structure or pipe](../docs/audit/index.html#sewer-plans). On reviewed sewer mains and manholes, select **Match and limits** for the evidence behind each branch. The dated values use a single sheet’s rim and pipe invert. GIS-only colors, geometry and the Walk model keep their original inputs. [Drawing index and calculation rules](../docs/audit/sewer-plans.md).
+
 ## Accuracy and limits
 
 The [Water Department](https://gisserver.cambridgema.gov/arcgis/rest/services/AxisGIS/Water/MapServer/12) and [DPW](https://gisserver.cambridgema.gov/arcgis/rest/services/AxisGIS/DPW/MapServer/22) layers provide mapped horizontal geometry. Water includes 14,526 main records, 3,813 hydrant branches and 14 blowoffs. Service laterals, meters at premises and private service details are excluded. For the wet networks we retained 78,981 records after spatial clipping and filtering, including 3,040 retired records. The regional overlay repeats 627 gravity records. Another 360 footprints match across stormwater and structure inventories. Each of these pairs is represented once. For those 360 footprints the atlas links both records. [The comparison](../docs/audit/README.md#stormwater-footprints) preserves both installation years where reported. They differ in 24 cases. Force mains with unreported status are labeled accordingly.

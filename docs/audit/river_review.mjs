@@ -90,4 +90,4 @@ for (const [file,content] of [["river-review.csv",csv],["river-review.svg",chart
   if (cli.includes("--write")) writeFileSync(path(file),content);
   else assert.equal(readFileSync(path(file),"utf8"),content,"Review changes to "+file);
 }
-console.log("28 River Street callouts, 24 location and ID pairs, 16 surface comparisons");
+console.log("28 River Street callouts, 24 ID links including one position conflict, 16 surface comparisons");

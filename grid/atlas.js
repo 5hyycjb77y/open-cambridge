@@ -1,3 +1,4 @@
+import { planEnds, planEntry } from "./sewer-evidence.mjs";
 import { outfallEvidence, operations } from "./outfalls.mjs";
 import { canCheckYear, comparison, confidence, depthClass, depthClasses, imageURL, installYear, recordURL, sourceDate, utilityLocation } from "./evidence.mjs";
 import { bikeEvidence } from "./bike-evidence.mjs";
@@ -391,6 +392,32 @@ function loadPack(name){
   });
   packCatalog(name);
 }
+function sewerEvidence(p,row){
+  const readings=planEnds(row);
+  if(!readings.length)return;
+  regular(p,"p","Sewer drawings · historical depths","finding");
+  regular(p,"p","Below the rim at each structure. These values do not establish current cover. The atlas uses GIS alone.","small");
+  for(const r of readings){
+    const item=planEntry(r), block=regular(p,"div",null,"planEnd");
+    regular(block,"b",item.name);
+    regular(block,"div",item.heading);
+    regular(block,"div",item.match,item.conflict?"caution":"small");
+    regular(block,"p",item.distance);
+    regular(block,"p",item.comparison,"small");
+    const d=details(block,"Match and limits");
+    regular(d,"p",item.detail);
+    if(item.locator)regular(d,"p",item.locator,"small");
+    link(block,item.title+" ↗",item.link);
+    const inspectMain=row[1]==="wet_manholes";
+    const src=inspectMain?"wet_gravity":"wet_manholes";
+    const oid=Number(inspectMain?r.main_oid:r.manhole_oid);
+    button(block,(inspectMain?"View main #":"View manhole #")+oid,()=>{
+      const target=core.rows.find(t=>t[1]===src && t[2]===oid);
+      if(target)location.hash=utilityLocation(core,target);
+    },"item inspectPoint");
+  }
+  link(regular(p,"div"),"How to read these depths ↗","../docs/audit/index.html#sewer-plans");
+}
 function wetEvidence(p,row,source){
   const [,,id]=row;
   const extra=row[9];
@@ -425,6 +452,7 @@ function wetEvidence(p,row,source){
       location.hash=utilityLocation(core,target);
     },"item inspectPoint");
   }
+  sewerEvidence(p,row);
   const paired=comparison(row);
   if(paired){
     regular(p,"p",paired.text);
@@ -472,6 +500,8 @@ function inspect(row){
       regular(p,"p",bike.text);
       for(const [title,url] of bike.links)link(regular(p,"div"),title+" ↗",url);
     }
+    if(planEnds(row).some(r=>r.section==="disputed"))
+      regular(p,"p","Pipe size disputed in the drawing. Check the profile before relying on a GIS center estimate.","caution");
     if(note)regular(p,"p",bike?"April 2026 GIS · "+note:src==="wet_outfalls"?"GIS · "+note:note);
 
     if(diam)regular(p,"p","Nominal diameter · "+diam+" in");

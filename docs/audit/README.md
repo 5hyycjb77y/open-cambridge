@@ -35,9 +35,15 @@ The December 27 DPW section overlay matched all 11,357 source lines by object ID
 
 **Never use this map to locate utilities, plan excavation, determine drainage capacity or establish a safe clearance.** No field surveys were made. Private service laterals are excluded. The 198 retained force mains have unreported status and the 673 abandoned gravity lines are outside the depth table.
 
+## Dated sewer profiles
+
+[Search by location or ID](index.html#sewer-plans) · [What the drawings establish](sewer-plans.md) · [Pipe ends and map links](sewer-readings.csv) · [Source editions](sewer-sources.csv)
+
+The atlas shows the readings separately on both mains and manholes. A historic rim and pipe invert can give a useful dated depth even where GIS leaves either field empty. Select a particular branch at a junction. The manhole bottom or another branch can be at a different elevation.
+
 ## River Street drawings and GIS
 
-The [28 selected readings](river-review.csv) come from the magenta sewer and green drainage callouts on the [April 15, 2022 existing-conditions sheets](https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=37), EX-1.01 through EX-1.10. We read the labels and rim elevations on the original pages and checked the mapped locations against the named streets. There are 24 distinct site and identifier matches. Eight have no usable GIS surface. For the other 16 the median absolute difference is 0.245 ft, about three inches. One GIS record is abandoned. These are selected comparisons across different dates, not an accuracy test of a representative sample.
+The [28 selected readings](river-review.csv) come from the magenta sewer and green drainage callouts on the [April 15, 2022 existing-conditions sheets](https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=37), EX-1.01 through EX-1.10. We read the labels and rim elevations on the original pages and checked the mapped locations against the named streets. There are 24 links by printed identifier. Eight have no usable GIS surface, including a position conflict at [Blackstone Street](../../grid/#-1,7~mains~wet_manholes-1244401). The S31SMH0010 symbol on p. 38 is roughly 15 ft from the same ID in GIS. See the [station check](sewer-plans.md#river-street). For the other 16 the median absolute difference is 0.245 ft, about three inches. One GIS record is abandoned. These are selected comparisons across different dates, not an accuracy test of a representative sample.
 
 Four readings have no separate GIS pairing.
 

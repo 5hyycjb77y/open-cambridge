@@ -9,7 +9,7 @@ export const riverReadings = [
   [38,"S30SMH0720","Blackstone near River",19.77,6559,null],
   [38,"S30SMH0420","River at Putnam",20.59,6151,null],
   [38,"S30SMH0715","River at Blackstone",20.09,986,20.40,"GIS now codes the asset as abandoned."],
-  [38,"S31SMH0010","River near Blackstone",20.58,1244401,null],
+  [38,"S31SMH0010","River near Blackstone",20.58,1244401,null,"ID only. The drawing symbol is about 15 ft from this GIS point and closer to a different ID. Do not use it for depth."],
   [39,"S30SMH0765","River near Montague",19.80,1244415,null,"The drawing notes that the structure could not be opened."],
   [39,"S30SMH3112","River near Rockwell",24.13,52456,null],
   [39,"S30SMH3105","River at Fairmont",19.77,1545,20.00],
@@ -49,6 +49,6 @@ export function comparison([kind,src,id,title,note]) {
   if (id===821 && note.includes("Invert elevation")) return null;
   const reported = surface===null ? "no usable surface reading" : "a "+surface.toFixed(2)+" ft surface";
   const text=place+" · The 2022 plan gives a "+rim.toFixed(2)+" ft rim. GIS has "+reported+"."+(context?" "+context:"");
-  const label=kind==="retired"?"Retired record · earlier plan":surface===null?"Historical rim only · current depth unknown":"Check conflicting values";
+  const label=id===1244401?"Check location · ID only":kind==="retired"?"Retired record · earlier plan":surface===null?"Historical rim only · current depth unknown":"Check conflicting values";
   return {sheet:riverPDF+"#page="+page, drawing:riverSheet(page), text, label};
 }
