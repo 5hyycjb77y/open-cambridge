@@ -13,6 +13,7 @@ export const districtStops = [
   ["epworth", "Harvard-Epworth United Methodist Church", 8952, -2215, -20, 91, 22],
   ["taylor-square", "Taylor Square Firehouse", 11030, -4775, 2165, 327, 12],
   ["downey", "Francis T. Downey MD Square", 10091, -6052, 1292, 36, 10],
+  ["weld", "Weld Boathouse", 5365, -2738, -3034, 170, 14],
   ["wadsworth", "Wadsworth House", 7300, -1648, -1787, 9, 8],
   ["harvard", "Harvard Hall · the Yard", 7765, -1645, -1254, -20, 11],
   ["sever", "Sever Hall", 7695, -1016, -1279, 127, 9],

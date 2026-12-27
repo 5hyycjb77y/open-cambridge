@@ -834,7 +834,7 @@ export function* addWaterfrontSteps(scene, route, { flat = false } = {}) {
   yield* distantShore(scene);
   yield* nearShore(scene);
   yield;
-  launches(scene, true);
+  launches(scene, true, flat);
   launches(scene, false);
 }
 
@@ -1010,20 +1010,22 @@ function* nearShore(scene) {
 
 // Both boathouse envelopes remain the city meshes. These faces and the
 // two launches use the direction of their corresponding waterside walls.
-function launches(scene, weld) {
+// Walk draws Weld's own walls, so it takes only the slips here.
+function launches(scene, weld, flat = false) {
   const { box, face, finish } = weld
     ? builder(scene, "Weld boat bays and slips", [-2711.3, -3171.5], [0.9877, 0.1564])
     : builder(scene, "Cambridge Boat Club launch", [-5887.6, -2114.5], [0.12, 0.99277]);
   const chalk = 0xf3efe2,
     shadow = 0x302d30,
-    timber = 0xb8a995;
+    timber = flat ? 0x9a988f : 0xb8a995,
+    seam = flat ? 0x7f7d75 : 0xa29480;
   const ramp = (x, w, z, h, b, k) => {
     const pt = (f, d) => [x + (f * w) / 2, z + (b - z) * d, h + (k - h) * d];
     const n = Math.ceil(Math.abs(z - b) / 1.03);
     for (let j = 0; j < n; j++) {
       const a = j / n,
         b = (j + 1) / n;
-      face(pt(-1, a), pt(1, a), pt(1, b), pt(-1, b), j % 4 === 0 ? 0xa29480 : timber);
+      face(pt(-1, a), pt(1, a), pt(1, b), pt(-1, b), j % 4 === 0 ? seam : timber);
     }
     for (const f of [-1, 1]) {
       const [i, u, v] = pt(f, 0),
@@ -1035,13 +1037,19 @@ function launches(scene, weld) {
   };
   if (weld) {
     for (const sign of [-1, 1]) {
-      ramp(sign * 48, 60, -1, 1.1, -53, -3.28);
-      box(sign * 48, 0, -4.7, 62, 5, 18.4, 0xcfb488);
-      for (const x of [18, 35, 78])
+      if (flat) {
+        // A level deck at the door sills, then the slip down to the float.
+        ramp(sign * 48, 60, 3, 7.4, -13, 7.4);
+        ramp(sign * 48, 60, -13, 7.4, -53, -3.28);
+      } else {
+        ramp(sign * 48, 60, -1, 1.1, -53, -3.28);
+        box(sign * 48, 0, -4.7, 62, 5, 18.4, 0xcfb488);
+      }
+      if (!flat) for (const x of [18, 35, 78])
         for (let j = 0; j < 8; j++) box(x * sign, -2.58, j * 1.7, 2 + (j % 2) * 1.4, 0.6, 1.59, 0x985939);
     }
-    box(0, 3, -4.7, 36, 11, 19.5, 0xcda980);
-    for (let j = -4; j <= 4; j++) {
+    if (!flat) box(0, 3, -4.7, 36, 11, 19.5, 0xcda980);
+    for (let j = flat ? 5 : -4; j <= 4; j++) {
       const x = j * 16.9,
         mid = Math.abs(j) <= 1,
         z = mid ? -2.83 : -2.84;
@@ -1059,11 +1067,13 @@ function launches(scene, weld) {
       }
       box(x, z - 0.31, 12.03, 1, 0.64, 1.62, chalk);
     }
-    box(0, -0.6, -3.84, 36, 5, 6.45, 0xb8976e);
-    box(0, -0.6, 2.59, 37, 5.2, 0.37, limestone);
+    box(0, -0.6, -3.84, 36, flat ? 12 : 5, flat ? 10.8 : 6.45, 0xb8976e);
+    box(0, -0.6, flat ? 6.96 : 2.59, 37, flat ? 12.2 : 5.2, 0.37, limestone);
+    if (!flat) {
     box(0, -3.54, 13.22, 46, 5, 0.64, shadow);
     box(0, -5.8, 16.87, 46, 0.41, 0.36, shadow);
     for (let j = -22; j <= 22; j++) box(j, -5.8, 13.82, 0.17, 0.27, 3.12, shadow);
+    }
   } else {
     box(0, -7, -1, 104, 6, 13, 0xd4d1c8);
     for (let j = -3; j <= 3; j++) {

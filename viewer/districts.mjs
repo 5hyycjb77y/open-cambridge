@@ -24,6 +24,7 @@ import * as commander from "./district-commander.mjs";
 import * as epworth from "./district-epworth.mjs";
 import * as longy from "./district-longy.mjs";
 import * as downey from "./district-downey.mjs";
+import * as weld from "./district-weld.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -34,7 +35,7 @@ import * as shopfronts from "./shopfronts/index.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts];
 export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe,
-  taylorSquare, commander, epworth, longy, downey, ...neighborhoods];
+  taylorSquare, commander, epworth, longy, downey, weld, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
