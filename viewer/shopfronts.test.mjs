@@ -346,6 +346,26 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("the 315 Broadway stair turns along the short wall on the 166 Prospect parcel", () => {
+  const { frames, s } = cases.get(5389);
+  assert.equal(s.address, "315 Broadway");
+  assert.equal(survey[5389][2].length, 3);
+  for (const mode of [close, { fine: false, mobile: true, dist: 359 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const front = walls.find((q) => q.drawn.front);
+    assert.ok(Math.abs(front.drawn.w - 31.14) < 0.02);
+    assert.deepEqual(
+      front.panes.map((q) => q[0]),
+      [13.27, 28.47, 16.51, 28.62],
+    );
+    const stair = front.boxes.filter((q) => q[3] === 1.21);
+    assert.equal(stair.length, 2);
+    assert.ok(stair[0][0] > stair[1][0] && stair[0][1] > stair[1][1]);
+    assert.ok(walls.find((q) => q.drawn.w > 52).panes.every((q) => q[5] !== 3));
+    assert.equal(walls.find((q) => Math.abs(q.drawn.w - 33.16) < 0.02).boxes.filter((q) => q[5] > 2).length, 6);
+  }
+});
+
 test("699 Mt Auburn opens both canopies, with doors only behind the short one", () => {
   const { frames, base, ordinary, s } = cases.get(8058);
   assert.equal(s.address, "699 Mt Auburn St");
@@ -1320,7 +1340,8 @@ test("the selected wall receives its own storefront and panes stay on the origin
           const lobby = f.front && ((row === 12316 && z < -4) || [12471, 12231, 12612].includes(row));
           const auburnLanding = row === 8198 && (f.front || f.h > 44 || (f.h > 24 && f.h < 25));
           const marketLanding = row === 8058 && Math.abs(f.w - 21.47) < 0.02 && z < -7;
-          if (lobby || row === 12807 || stairDoor || auburnLanding || marketLanding) {
+          const cornerLanding = row === 5389 && f.front;
+          if (lobby || row === 12807 || stairDoor || auburnLanding || marketLanding || cornerLanding) {
             // The lobbies, raised workshops and steel flights have
             // separate landing heights above their local sidewalks.
             // Both jambs and the first two feet outside must have a floor.
