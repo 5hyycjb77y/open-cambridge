@@ -1352,3 +1352,55 @@ test("Only Cambridge Montessori's Sherman Street wall gets a school sign and the
     assert.ok(shed.filter((q) => q.f.base > 14).every((q) => q.box.every((a) => a[1] > 0)));
   }
 });
+
+test("Columbia separates the aisle from the nave and keeps the entry in the smaller return", () => {
+  const { model, display, study, frames } = rows.get(15001);
+  const { vertices: v, index: t } = display,
+    size = dimensions(model);
+  assert.equal(model.vertices.length, 177);
+  assert.equal(model.index.length, 324);
+  assert.equal(v.length, 65 * 3);
+  assert.equal(t.length, 118 * 3);
+  assert.ok(Math.abs(size.h - 38.822) < 0.001);
+  assert.equal(dimensions(display).h, study.peak);
+  const y = (i) => v[i * 3 + 2] - size.base;
+  assert.ok(Math.abs(y(18) - 20.138) < 0.001);
+  assert.ok(Math.abs(y(59) - y(60)) < 0.02);
+  for (let i = 0; i < model.vertices.length; i += 3) {
+    if (model.vertices[i + 2] - size.base < 1)
+      assert.deepEqual(v.slice(i, i + 3), Array.from(model.vertices.slice(i, i + 3)));
+  }
+  const edges = new Set();
+  for (let j = 0; j < t.length; j += 3) {
+    for (let k = 0; k < 3; k++) {
+      const a = t[j + k],
+        b = t[j + ((k + 1) % 3)];
+      assert.ok(a !== b && Number.isFinite(y(a)));
+      edges.add(a + "/" + b);
+    }
+  }
+  // Both sides of the pitch break and its junction with the front gable.
+  for (const [i, j] of [
+    [59, 60],
+    [59, 25],
+    [59, 24],
+    [51, 60],
+    [60, 57],
+    [59, 20],
+  ]) {
+    assert.ok(edges.has(i + "/" + j) && edges.has(j + "/" + i));
+  }
+  assert.equal(frames.find((f) => f.front).roof.length, 45);
+  const changed = { ...model, vertices: model.vertices.slice() };
+  changed.vertices[3 * 18 + 2] += 0.18;
+  assert.equal(study.displayShape(changed, size), changed);
+  for (const mobile of [false, true]) {
+    const log = trace(15001, 28, mobile);
+    const [gate] = log.filter(({ f }) => f.recess);
+    assert.ok(Math.abs(gate.f.w - 18.27) < 0.01);
+    const doors = gate.glass.filter((q) => q[5] === 3);
+    assert.equal(doors.length, 2);
+    assert.ok(doors.every(([x, , z]) => x > 1.2 && x < 6.7 && z < -8));
+    assert.equal(gate.sign.map((q) => q[5]).join(""), "211");
+  }
+});

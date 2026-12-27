@@ -38,6 +38,7 @@ import { boardman } from "./boardman.mjs";
 import { windsor } from "./windsor.mjs";
 import { montessori } from "./montessori.mjs";
 import { store } from "./montessori.mjs";
+import { columbia } from "./columbia.mjs";
 
 const schedule = {
   3438: plaza,
@@ -69,6 +70,7 @@ const schedule = {
   14710: highSchool,
   14838: bart,
   14885: moses,
+  15001: columbia,
   15200: cambridgeport,
   15870: inman,
   15899: peabody,

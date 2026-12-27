@@ -1,0 +1,74 @@
+"""Compare matched City mesh triangles with 2021 roof samples, in local feet."""
+import json
+from pathlib import Path
+import struct
+import sys
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def city_mesh(row, wall):
+    """Read the exact tile and turn to face the indicated street wall."""
+    folder = ROOT / "walk/tiles"
+    for tile in json.loads((folder / "index.json").read_text())["tiles"]:
+        data = (folder / tile["file"]).read_bytes()
+        pos = 4
+        for _ in range(struct.unpack_from("<I", data)[0]):
+            key, floor, nv, nt = struct.unpack_from("<IfII", data, pos)
+            pos += 16
+            if key == row:
+                x0, y0, u, v = wall
+                x, y, h = np.frombuffer(data, "<f4", 3 * nv, pos).reshape(-1, 3).astype(float).T
+                triangles = np.frombuffer(data, "<u4", 3 * nt, pos + 12 * nv).reshape(-1, 3)
+                xx, yy = x - x0, y - y0
+                base = h.min() if h.min() > floor + .5 else floor
+                return np.c_[u * xx + v * yy, v * xx - u * yy, h - base], triangles
+            pos += 12 * (nv + nt)
+    raise ValueError(f"No City mesh for building {row}")
+
+
+def plane(x, z, h, mask):
+    """Robust fit to a roof panel. Refit the inliers by ordinary least squares."""
+    design = np.c_[x[mask], z[mask], np.ones(mask.sum())]
+    y = h[mask]
+    w = np.ones_like(y)
+    for _ in range(12):
+        p = np.linalg.lstsq(design * w[:, None], y * w, rcond=None)[0]
+        residual = abs(design @ p - y)
+        w = 1 / np.sqrt(np.maximum(residual, .06))
+    keep = residual <= .32
+    if keep.sum() < 12 or keep.sum() < mask.sum() / 2:
+        raise ValueError("Too few supporting laser returns for this plane")
+    return np.linalg.lstsq(design[keep], y[keep], rcond=None)[0]
+
+
+def surface(vertices, triangles, x, z):
+    """Highest roof at each sample. Never extrapolate beyond a face."""
+    high = np.full_like(x, np.nan)
+    for a, b, c in vertices[triangles]:
+        normal = np.cross(b - a, c - a)
+        if abs(normal[2]) <= .23 * np.linalg.norm(normal) or max(a[2], b[2], c[2]) < .5:
+            continue
+        uv = np.array([b[:2] - a[:2], c[:2] - a[:2]])
+        s, t = (np.c_[x - a[0], z - a[1]] @ np.linalg.inv(uv)).T
+        mask = (s >= 0) & (t >= 0) & (s + t <= 1)
+        level = a[2] + s * (b[2] - a[2]) + t * (c[2] - a[2])
+        high[mask] = np.fmax(high[mask], level[mask])
+    return high
+
+
+def compare(row, x, z, h, held, source, display):
+    a, b = (surface(*mesh, x, z) for mesh in (source, display))
+    if not np.array_equal(np.isfinite(a), np.isfinite(b)):
+        raise ValueError(f"Roof coverage changed for building {row}")
+    for label, take in (("all", np.ones(len(h), bool)), ("held out", held)):
+        m = take & np.isfinite(a)
+        before, after = abs(a[m] - h[m]), abs(b[m] - h[m])
+        print(f"{row} {label}, {m.sum()}/{take.sum()} returns within both roofs, "
+              f"mean absolute vertical difference {before.mean():.3f} → {after.mean():.3f} ft, "
+              f"90th percentile {np.percentile(before, 90):.3f} → {np.percentile(after, 90):.3f} ft",
+              file=sys.stderr)
+        if after.mean() >= before.mean():
+            raise ValueError(f"Check the roof correction for building {row}")

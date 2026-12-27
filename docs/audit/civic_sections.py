@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    15001: (json.loads((ROOT / "viewer/civic/columbia-section.json").read_text())["wall"],
+            {"entry grade": (22, 2.5, 28, 6), "rear ledge": (18, -88.7, 33, -87.3)}),
     7296: (json.loads((ROOT / "viewer/civic/simoni-section.json").read_text())["wall"],
            {"lobby": (35, -30, 62, -5), "west bank": (9, -28, 16, -10),
             "hall crown": (71.6, -270, 74.9, -65), "high plant": (68, -54, 76, -45)}),
@@ -179,6 +181,9 @@ def compare():
             x0, y0, u, v = wall
             a, d = x - (761000 + x0), y - (2963000 + y0)
             s, t = a * u + d * v, a * v - d * u
+            if i == 15001:
+                from columbia_roof import check
+                check(s, t, z - base, roof)
             if i == 7296:
                 check_rink(s, t, z - base, roof)
             if i == 5478:
