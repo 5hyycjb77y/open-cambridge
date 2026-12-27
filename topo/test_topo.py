@@ -22,9 +22,8 @@ class MapHistory(unittest.TestCase):
 
     def test_projection(self):
         # Reference values from PROJ, EPSG:2249 to EPSG:4269
-        convert = build.degrees_from_grid()
         for (x, y), (lon, lat) in REFERENCE.items():
-            a, b = convert(x, y)
+            a, b = build.degrees(x, y)
             self.assertAlmostEqual(a, lon, 6)
             self.assertAlmostEqual(b, lat, 6)
 
