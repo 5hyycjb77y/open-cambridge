@@ -1157,7 +1157,7 @@ async function buildBlock(seq, x, y, force) {
   const station = !bank && !state.plain && state.districts && state.memorial &&
     byRow.has(17920) && near(byRow.get(17920).box, x, y, 750);
   const [missing, records] = await Promise.all([
-    ensureTiles(x, y), bank ? memorialRecords() : station ? carleton : inlandCourt(x, y) ? courtOnly : null,
+    ensureTiles(x, y, state.plain), bank ? memorialRecords() : station ? carleton : inlandCourt(x, y) ? courtOnly : null,
   ]);
   if (seq !== stamp) return;
   // Planned buildings take the place of today's footprints. A lot cleared for a zoning
@@ -1245,7 +1245,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     const ids = new Set(sites.map((site) => site.id));
     const { houses: far, transfer } = shellInputs(group, x, y, (b) =>
       ids.has(b[0]) || frontages?.has(b[4]) || (records?.has(b[4]) && !houseRows.has(b[4]) && !distantSites.has(b[4])) ||
-      isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)) || (harvard && drawnHere(b)), walkDetail);
+      isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)) || (harvard && drawnHere(b)), walkDetail, state.plain);
     if (far.length || sites.length) buildings = requestBuildings(seq, { houses: far, sites }, transfer);
   }
   yield;
@@ -3610,8 +3610,8 @@ function describe(b) {
     if (work.equipment)
       flags.push("Equipment follows 2018 City rooftop outlines. Heights and finishes are approximate.");
   }
-  if (hasHouse(b))
-    flags.push("The shape comes from a model built from the City footprint, the 2021 laser scan and an assessor photo. The figures above are the City's.");
+  if (!state.plain && hasHouse(b))
+    flags.push("Illustrated shape based on the City footprint and 2021 laser scan. Windows and doors are approximate. The measurements above are from the City. Choose Geometry for the source view.");
   const joinery = solids?.userData.housingDetails?.get(b[4]);
   if (joinery && !state.plain) {
     if (joinery.pitch) flags.push("The illustrated " + joinery.pitch +
@@ -4686,7 +4686,7 @@ async function start() {
   // walk coordinates (median offset exactly that across all 12,920 parcels). loadBlock
   // shares the in-flight tile promises and retries any failed requests.
   const opening = /^F_(\d{6})_(\d{7})$/.exec(location.hash.slice(1).split("~")[0] || "F_766939_2960510");
-  if (opening) void ensureTiles(+opening[1] - 761000, +opening[2] - 2963000);
+  if (opening) void ensureTiles(+opening[1] - 761000, +opening[2] - 2963000, location.hash.split("~").includes("geometry"));
   const elevation = fetch("data/terrain.json", { signal: AbortSignal.timeout?.(8000) })
     .then(response => {
       if (!response.ok) throw Error("Missing elevation grid");

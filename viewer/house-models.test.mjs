@@ -49,18 +49,19 @@ function draw(b, plain) {
   for (const key of ["shingle", "boards", "brick", "solid", "glass"]) mats[key] = { mat: new T.MeshLambertMaterial() };
   houses(group, [b], new Set(), mats, plain, {}, x + 300, y);
   let top = -Infinity;
-  const colors = new Set(), maps = [];
+  const colors = new Set(), maps = [], positions = [];
   for (const mesh of group.children) {
     if (!mesh.userData.rows) continue;
     const { position: p, color } = mesh.geometry.attributes;
     maps.push(mesh.material.map);
+    positions.push(p.array);
     for (let i = 0; i < p.count; i++) {
       top = Math.max(top, p.getY(i));
       const [r, g, blue] = [color.getX(i), color.getY(i), color.getZ(i)];
       colors.add(r < g && g < blue ? "modeled" : "other");
     }
   }
-  return { top, colors: [...colors], maps: maps.filter(Boolean) };
+  return { top, positions, colors: [...colors], maps: maps.filter(Boolean) };
 }
 
 test("Every packed building has a shape, a finish and a chimney numbered after it", () => {
@@ -94,7 +95,7 @@ test("A row with another building ID keeps the City's shape", async () => {
   assert.notEqual(own.vertices.length, other?.vertices.length);
 });
 
-test("Every view uses the model and Geometry leaves it unpainted", async (t) => {
+test("Illustrated draws the packed model, Geometry keeps the source after switching", async (t) => {
   fakeCanvas(t);
   const row = +Object.keys(index.rows).find((r) => {
     const { at } = packed.get(+r);
@@ -109,10 +110,29 @@ test("Every view uses the model and Geometry leaves it unpainted", async (t) => 
   for (const v of [at, packed.get(chimneyRow(row)).at]) for (let i = 2; i < v.length; i += 3) top = Math.max(top, v[i]);
   assert.ok(Math.abs(draw(b, false).top - top) < 1.5, "Illustrated follows the model");
   const plain = draw(b, true);
-  assert.ok(Math.abs(plain.top - top) < .1, "Geometry follows the model");
+  const sourceOnly = lot(row, "unmodeled", [x, y]);
+  assert.deepEqual(plain, draw(sourceOnly, true), "Geometry uses the same City vertices as a row with no overlay");
   assert.deepEqual(plain.maps, [], "Geometry has no texture");
-  // Geometry's gray blue for a real shape, not its tan for a guessed box, and none of the photo's paint.
-  assert.deepEqual(plain.colors, ["modeled"]);
+  assert.ok(plain.positions.length && Number.isFinite(plain.top));
+  assert.ok(Math.abs(draw(b, false).top - top) < 1.5, "switching back still shows the model");
+});
+
+test("Distant geometry keeps both official tiles and fallback footprints after the model loads", async () => {
+  const cases = new Set();
+  for (const key of Object.keys(index.rows)) {
+    const row = Number(key), [x, y] = centerOf(row);
+    const b = lot(row, index.rows[row][0], [x, y]);
+    await ensureTiles(x, y);
+    const far = (b, plain) => shellInputs([b], x + 400, y, undefined, undefined, plain).houses[0];
+    const source = far(lot(row, "unmodeled", [x, y]), true);
+    const kind = source.model ? "City mesh" : "footprint";
+    if (cases.has(kind)) continue;
+    assert.deepEqual(far(b, true), source, kind);
+    assert.deepEqual(far(b, false).model.vertices, packed.get(row).at);
+    cases.add(kind);
+    if (cases.size === 2) break;
+  }
+  assert.equal(cases.size, 2);
 });
 
 test("Paint averages out to the chosen color", () => {

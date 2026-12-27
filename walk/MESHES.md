@@ -4,7 +4,7 @@ The [City of Cambridge GIS 3D download map](https://www.cambridgema.gov/gis/3d/3
 
 The [City's 3D program](https://www.cambridgema.gov/gis/3d/3ddata) describes the data as free and open. Its [OBJ guide](https://www.cambridgema.gov/gis/3d/3ddata/buildngmodelobj) describes use in web visualization and credits CyberCity 3D. The OBJ guide and bundled model readme specify no separate license code. The [City's open-data policy](https://www.cambridgema.gov/departments/opendata/news/2024/02/cambridgeadoptspddllicenseforopendataamilestoneforenhancedusabilityandpublictrust) applies PDDL by dataset. Preserve the 3D source and credit information separately from the software and 2D data licenses. The conversion includes geometry only. It omits textures, aerial photos, source links to commercial imagery and externally credited 3D Warehouse and BPDA objects.
 
-Walk draws several hundred ordinary houses from [building models](../building-models/README.md#show-the-models-in-walk) instead. Their shapes are in `house-models/`, apart from the City tiles described here.
+In Illustrated views, Walk draws several hundred ordinary houses from [building models](../building-models/README.md#show-the-models-in-walk) instead. Their shapes are in `house-models/`, apart from the City tiles described here. Geometry keeps the original City shape or footprint fallback.
 
 ## How footprints and models align
 

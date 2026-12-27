@@ -1,7 +1,5 @@
-// Shapes and paint for ordinary buildings from building-models/. They replace
-// the City's shape in every view. Geometry draws them without paint. The files
-// in walk/tiles stay as they are, and a building with its own drawing never has
-// a model here (see custom-rows.mjs).
+// Shapes and paint from building-models/ for Illustrated views. Geometry
+// keeps the original City tiles. See custom-rows.mjs for protected drawings.
 import * as T from "three";
 import index from "../walk/house-models/index.json" with { type: "json" };
 

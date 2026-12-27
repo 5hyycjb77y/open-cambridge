@@ -52,9 +52,10 @@ async function loadTile(folder, tile, into) {
   if (o !== u.length) throw Error("Bad geometry " + tile.id);
   for (const [id, obj] of rows) into.set(id, obj);
 }
-export async function ensureTiles(x, y) {
+export async function ensureTiles(x, y, plain = false) {
   const needed = sources.filter(
-    ([, { bbox: [a, b, c, d] }]) => a <= x + 1050 && b <= y + 1050 && c >= x - 1050 && d >= y - 1050,
+    ([, { bbox: [a, b, c, d] }, into]) =>
+      (!plain || into === models) && a <= x + 1050 && b <= y + 1050 && c >= x - 1050 && d >= y - 1050,
   );
   const result = await Promise.allSettled(
     needed.map(([folder, t, into]) => {
@@ -74,7 +75,9 @@ export async function ensureTiles(x, y) {
 }
 export const hasModel = (row) => models.has(row);
 export const hasHouse = (b) => drawn.has(b[4]) && !!houseLook(b);
-const houseShape = (b) => (houseLook(b) ? drawn.get(b[4]) : undefined);
+// Keep Geometry on City tiles or the original footprint, even after
+// the illustrated tile for the same building is in cache.
+const houseShape = (b, plain) => !plain && houseLook(b) ? drawn.get(b[4]) : undefined;
 const cache = new Map();
 let sharpness = 4;
 export function setFacadeSharpness(n) {
@@ -170,12 +173,12 @@ const defaultDetail = { entry: 250, windows: 210 };
 
 // Send only the relevant geometry. Source views share entire cached tiles,
 // so never transfer them or clone the backing tiles with each block.
-export function shellInputs(near, x, y, exclude = () => false, detail = defaultDetail) {
+export function shellInputs(near, x, y, exclude = () => false, detail = defaultDetail, plain = false) {
   const houses = [];
   let bytes = 0;
   for (const b of near) {
     if (distanceTo(b, x, y) < detail.entry || exclude(b)) continue;
-    const row = b[4], own = houseShape(b), model = own ?? models.get(row);
+    const row = b[4], own = houseShape(b, plain), model = own ?? models.get(row);
     // The worker extrudes a constant height. Let the main thread clip
     // evidence-backed roof forms so they do not flatten during movement.
     if (!model && (b.business?.peak || (b.housing && (b[8]?.[0] || !b[1])))) continue;
@@ -241,15 +244,15 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     count++;
     const replaceFront = !plain && study?.building === b;
     const row = b[4],
-      own = houseShape(b),
-      look = own && !plain && houseLook(b),
+      own = houseShape(b, plain),
+      look = own && houseLook(b),
       official = own ?? models.get(row);
     if (skip.has(b[0])) continue;
     // A superseded walk must not update the visible block's picking
     // information. Keep the source object's identity for all ownership tests.
     const view = appearances ? Object.create(b) : b;
     appearances?.set(b, view);
-    const ready = shells?.rows.get(row);
+    const ready = plain ? undefined : shells?.rows.get(row);
     const distant = !plain && distantSites?.get(row);
     const design = !plain && (district?.sites.get(row) ?? distant);
     const housing = view.homeDetail = !!(!plain && b.housing && !replaceFront && !design);
@@ -335,8 +338,8 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // The model's chimneys are few enough to skip the worker.
     const stack = own && drawn.get(chimneyRow(row));
     if (stack) {
-      const brick = plain ? neutral : mats.brick.mat, at = stack.vertices;
-      const shade = plain ? [0.41, 0.49, 0.53] : paintOver(look.brick, brick).toArray();
+      const brick = mats.brick.mat, at = stack.vertices;
+      const shade = paintOver(look.brick, brick).toArray();
       for (let i = 0; i < stack.index.length; i += 3) {
         const pts = [0, 1, 2].map((j) => [0, 1, 2].map((k) => at[stack.index[i + j] * 3 + k]));
         const flat = pts.every((p) => Math.abs(p[2] - pts[0][2]) < .05);
