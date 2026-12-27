@@ -1,0 +1,408 @@
+{
+ "address": "146 Charles St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14703,
+ "lot": "27-23",
+ "building_id": "549-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768997.5351607384,
+   2959299.9840236823
+  ],
+  "x_axis_deg": -99.20310124725982,
+  "z0_navd88_ft": 9.875308333333304
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/71/97.jpg",
+    "taken": "",
+    "server_date": "Fri, 30 Nov 2018 15:14:37 GMT"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1563",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      960.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      24.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      960.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      960.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1992,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": -0.02,
+   "within_1ft": 0.998,
+   "over_3ft": 0.002
+  },
+  "walk_today": {
+   "returns": 1992,
+   "covered": 0.97,
+   "median_ft": 3.33,
+   "bias_ft": 3.33,
+   "within_1ft": 0.0,
+   "over_3ft": 0.996
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1011,
+   "assessor_sqft": 960,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 75
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "146 Charles St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.6,
+    12.9,
+    23.5
+   ],
+   "A.fr": [
+    -20.6,
+    -13.1,
+    23.5
+   ],
+   "A.bl": [
+    20.4,
+    12.9,
+    23.5
+   ],
+   "A.br": [
+    20.4,
+    -13.1,
+    23.5
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 20.6,
+    "z": 2.6,
+    "span": [
+     7.9,
+     11.2
+    ],
+    "count": 9,
+    "run": 1.1,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 20.6,
+    "z": 2.6,
+    "span": [
+     -0.3,
+     3.7
+    ],
+    "count": 7,
+    "run": 1.02,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      20.1,
+      12.6
+     ],
+     [
+      20.0,
+      -12.6
+     ],
+     [
+      -20.0,
+      -12.6
+     ],
+     [
+      -20.1,
+      12.6
+     ]
+    ],
+    "top": 23.5,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.52,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.08,
+     -5.03,
+     5.02,
+     15.08
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     12.6,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.08,
+     -5.03,
+     5.02,
+     15.08
+    ],
+    "width": 2.9,
+    "z": [
+     15.25,
+     20.45
+    ],
+    "turn": [
+     0.0,
+     12.6,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.3
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -20.05,
+     0.0,
+     0.23
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.3,
+     6.3
+    ],
+    "width": 2.9,
+    "z": [
+     15.25,
+     20.45
+    ],
+    "turn": [
+     -20.05,
+     0.0,
+     0.23
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.0,
+     -5.0,
+     5.0,
+     15.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -12.6,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.0,
+     -5.0,
+     5.0,
+     15.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.25,
+     20.45
+    ],
+    "turn": [
+     0.0,
+     -12.6,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.3,
+     6.3
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     20.05,
+     0.0,
+     179.77
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.3,
+     6.3
+    ],
+    "width": 2.9,
+    "z": [
+     15.25,
+     20.45
+    ],
+    "turn": [
+     20.05,
+     0.0,
+     179.77
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -20.05,
+    "box": [
+     4.7,
+     7.9,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -20.05,
+    "z": 2.8,
+    "span": [
+     4.0,
+     8.6
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#b0a8a0",
+   "trim": "#d8d4d0",
+   "roof": "#6d6d6d"
+  },
+  "fill": false
+ }
+}
