@@ -11,6 +11,81 @@ function aberdeen(id, main, width, face, bearing, paint, floors, opt) {
 }
 
 export const studies = {
+  // Paired March 2019 staff views in CHC 10334. The older white
+  // house in 10345 is a different building. Keep the private entrances
+  // behind the fences unmarked.
+  6543:{
+    id:"399-32",main:9,bearing:116,paint:"d1b48b f5f1e8 565954 fafafa",adjusted:true,
+    floors:[.23,9.59,18.94],pattern:"picture",windows:[],
+    dana:{axis:19.08,project:.73,belt:9.06,columns:[6.85,16.15,26.03,33.58]},
+  },
+  // 182 Brattle. The front faces the garden path on the east. The
+  // mapped platform to the left belongs to the setback wing.
+  8400:{
+    id:"306-2",main:36,bearing:73,paint:"67574b ece2cf 624236 f0eadd",adjusted:true,
+    floors:[2.14,12.81],pattern:"plain",windows:[],
+    arch:{x:9.27,radius:6.45,rise:3.59,spring:18.51,depth:5.46},
+    garden:{edge:[-68339,-5415,-68436,-4997],bands:[[15.52,1.18],[23.17,1.16]]},
+    bay:{x:30.88,width:7.06,face:3.87,depth:1.98,bottom:.85,top:23.52,rise:.48,
+      lights:[[3.95,6.35,3.11,0],[15.84,6.38,3.07,0]]},
+  },
+  14145:{
+    id:"645-8",main:20,bearing:185,lap:true,floors:[.31,10.86,20.23,29.85],
+    paint:"a19b8c f0eade 573f30 202122",balconies:{height:15.49,deck:10.86},
+  },
+  // 61 and 69 share a lot. These are the separate City address
+  // points on either side of the court. Each house has its own
+  // balcony widths, roof elevations and folded corner.
+  12236:{
+    id:"97-5",addresses:[32042],main:51,bearing:192,lap:true,
+    paint:"d5a391 f1dfb5 713622 faf6e9",floors:[1.25,11.04,22.18],
+    bolton:{
+      axis:63,angle:102,apron:.1,returns:[62,64],bands:[10.93,21.86],
+      court:[[84,83,61,60,true],[81,82,65,66,false]],
+      tower:36.71,turn:[[79,236],[68,192],[69,149],[70,192],[71,102],[72,158],[73,102],[74,63]],
+      inside:[[33.7,1.55],[38.04,1.55],[40.9,-.94],[42.88,-.94],[42.88,-4.21],[45.51,-6.85],[45.51,-11.4]],
+    },
+  },
+  12225:{
+    id:"97-1",addresses:[31816],main:73,bearing:193,lap:true,
+    paint:"d9a895 f5e3bd 784130 faf6e9",floors:[1.37,11.37,22.58],
+    bolton:{
+      axis:65,angle:283,apron:2.13,returns:[64,66],bands:[11.19,22.18],
+      court:[[53,52,63,62,false],[84,85,67,68,true]],
+      tower:39.54,turn:[[3,334],[4,283],[5,220],[6,283],[7,193],[8,247],[9,193],[10,142]],
+      inside:[[-19.71,-11.61],[-19.71,-7.37],[-16.54,-4.58],[-16.54,-2.02],
+        [-13.51,-2.02],[-10.46,1.03],[-6.06,1.03]],
+    },
+  },
+  15473:{
+    id:"602-34",main:59,bearing:218,paint:"e3e2dd 384044 79382e 3a4144",lap:true,
+    floors:[1.26,11.14,21.92,32.74],pattern:"transom",windows:[],
+    unionHouse:{left:20,right:14,depth:4.36},
+    colors:[[[59,60,20,14,6,16],"#838582"]],
+  },
+  // The red street gable at 46 Hudson Place has three lights. The
+  // survey photo shows no entrance on it. Keep that end doorless.
+  10160:{
+    id:"212-25",main:6,bearing:58,paint:"b43529 e9ddc5 a1392e d8cec0",
+    lap:true,pattern:"six",floors:[3.03],noVisibleEntry:true,windows:[],
+  },
+  // The small light between the paired windows and the door is the
+  // stair landing. The lower two openings are almost at grade.
+  8259:{
+    id:"306-11",main:15,bearing:17,paint:"e6e4de 525957 343d37 55554a",adjusted:true,
+    stucco:true,pattern:"six",floors:[1.06,10.68],windows:[],
+    entry:{x:14.11,doorX:14.21,steps:[14.14,4.81,1.01],span:5.66,landing:.95,
+      drive:[-70346,-6698,-70640,-6597],
+      projection:1.89,doorWidth:3.37,hoodHeight:8.91,hood:"hip",hoodRise:1.06,ridge:3.1,lite:true,rails:[],
+      finish:{riser:0x91887a,tread:0xaaa393}},
+  },
+  // The two views look diagonally across the same wall from opposite
+  // sides of Harvard Street. The canopy already has a roof in Walk.
+  5960:{
+    id:"440-18",main:21,bearing:204,paint:"914f42 bebab1 373e43 9caaac",masonry:"#ebcbc2",adjusted:true,
+    floors:[.2,6.17,14.91,23.65],windows:[],pattern:"slider",
+    lobby:{hood:[24,23,25],x:29.63,w:7.21,head:30.29,rails:[7.09,13.33,15.14,21.99,30.29]},
+  },
   11876:{
     id:"92-60",main:37,bearing:64,paint:"b0a589 f2ecde 25343a 252a34",floors:[5.32,15.76,25.56],
     sherman:true,windows:[],colors:[[[48,49,50,51,52,57,58,59,60,61,62],"#343d4b"],

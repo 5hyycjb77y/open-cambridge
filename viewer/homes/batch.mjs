@@ -40,11 +40,17 @@ export function houseBatch() {
     function footing(x, w, top) {
       footings.push([row, X-v*x+u*.04, Y+u*x+v*.04, top/2, u,v,w,top,.13,"#d0b6ab"]);
     }
+    function masonry(x,y,z,w,h,d,paint) {
+      footings.push([row, X-v*x+u*z,Y+u*x+v*z,y+h*.5,u,v,w,h,d,paint]);
+    }
+    function disk(x,y,z,w,h,paint) {
+      box(x,y,z,w,h,.05,paint);
+      trim.at(-1).round=true;
+    }
     function oval(x,y,z,w,h,frame,paint,room,pane) {
       // An oval door light has a projecting moulding and a smaller
       // glass disc, both in the same coordinates as rectangular sash.
-      box(x,y-.097,z-.024,w+.194,h+.194,.05,frame);
-      trim.at(-1).round=true;
+      disk(x,y-.097,z-.024,w+.194,h+.194,frame);
       glass(x,y,z,w,h,paint,room,pane);
       panes.at(-1).round=true;
     }
@@ -61,7 +67,7 @@ export function houseBatch() {
       box(x,y,z,w,h,2*d,paint);
       trim.at(-1).step=true;
     }
-    return { box, glass, lamp, footing, oval, shaft, radial, halfStep };
+    return { box, glass, lamp, footing, masonry, disk, oval, shaft, radial, halfStep };
   }
 
   function entry(row, site) {

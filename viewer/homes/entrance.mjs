@@ -278,14 +278,30 @@ export function flatEntry(b, spec, ctx, frame) {
     }
     const hoodBrush=spec.brackets ? {...p,trim:spec.brackets} : p;
     if (hood==="hip") {
-      if (spec.inset || depth<1.5 || !supported(frame,x,span+.47,top-.5,top+2.37)) return;
+      const rise=spec.hoodRise??2.12;
+      if (spec.inset || depth<1.5 || !(rise>.6 && rise<3) ||
+          !supported(frame,x,span+.47,top-.5,top+rise+.25)) return;
       const half=span/2+.2, edge=top+.11;
       p.box(x,top-.42,depth/2,span+.24,.46,depth+.1,p.trim);
       p.box(x,top-.059,depth/2,2*half,.17,depth+.28,p.trim);
       const at=(i,j,h=edge)=>[...point(frame,x+i,j),h];
       const a=at(-half,-.11), b=at(-half,depth+.14), c=at(half,depth+.14), e=at(half,-.11);
-      const peak=at(0,-.11,edge+2.12);
-      ctx.caps.push([a,b,peak],[b,c,peak],[c,e,peak]);
+      // On Brattle the sides of the hood run into the two jambs
+      // of the stair light. Keep a ridge across the full sill.
+      if (spec.ridge==null) {
+        const peak=at(0,-.11,edge+rise);
+        ctx.caps.push([a,b,peak],[b,c,peak],[c,e,peak]);
+      } else {
+        const ridge=spec.ridge/2;
+        if (!(ridge>0 && ridge<half)) return;
+        const left=at(-ridge,-.11,edge+rise), right=at(ridge,-.11,edge+rise);
+        ctx.caps.push([a,b,left],[b,c,right],[b,right,left],[c,e,right]);
+      }
+      if (p.fine && spec.ridge) {
+        for (let i=-3;i<=3;i++) p.box(x+i*(span-.49)/6,top-.472,depth+.067,.197,.331,.197,p.accent);
+        for (const s of [-1,1]) for (let i=0;i<2;i++)
+          p.box(x+s*(span/2+.129),top-.472,depth*(.31+i*.43),.21,.331,.193,p.accent);
+      }
     } else canopy(hoodBrush,x,span+.16,depth,top,hood,spec.canopyColor);
     if (!posts && !spec.pilasters && !spec.transom && hood!=="awning") for (const s of [-1,1]) {
       const a=x+s*(span/2-.31);
@@ -293,5 +309,7 @@ export function flatEntry(b, spec, ctx, frame) {
       p.box(a,top-.975,depth*.34,.211,.238,depth*.65,hoodBrush.trim,0,1.31/depth);
     }
   }
-  return { frame:approach, stair, shell:faces };
+  const walk=spec.drive && stair && {x:stair.x,run:stair.run,width:stair.width,
+    drive:spec.drive,concrete:true,verge:0};
+  return { frame:approach, stair, shell:faces, walk };
 }

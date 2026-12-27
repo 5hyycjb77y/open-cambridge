@@ -2,18 +2,24 @@
 // The lidar cannot say what a small raised object is. Keep the silhouette
 // simple, with dark flashing and a cap but no invented ducts or flues.
 import index from "./roofs.json" with { type:"json" };
+import levels from "./roof-levels.json" with { type:"json" };
 
 const ceramic = [0x886153,0x866458,0x75635a,0x8f7663];
 const panel = [0x283e56,0x243a51,0x293f56,0x2c4359];
 
-export function roofDetails(b, batch, fine) {
+export function roofDetails(b, batch, fine, upper) {
   const row=b[4], rec=index[row];
   if (!rec || rec[0]!==b[0] || rec[1]!==b[6]?.[3]) return;
+  // The aerial curb heights were measured on the unmodified City
+  // triangles. Lower them once, with the exact same upper surface.
+  const seat=levels[row];
+  if (seat && (seat.lower!==upper?.lower || rec[2].some(([id,,,,w,d,a,c,z,,,ridge])=>
+    !(id===-1 || id===0 && ridge) || z/100-(Math.abs(a)*w+Math.abs(c)*d)/200000<=seat.cut))) return;
   const count={ banks:0, stacks:0, modules:0, recent:0, lights:0 };
-  for (const [id,e,n,az,length,breadth,sx,sz,level,top,rows] of rec[2]) {
+  for (const [id,e,n,az,length,breadth,sx,sz,level,top,rows,ridge] of rec[2]) {
     const u=Math.sin(az/1000), v=-Math.cos(az/1000);
     const {box}=batch.at(row,{ X:e/10, Y:n/10, u, v });
-    const w=length/10, d=breadth/10, a=sx/10000, c=sz/10000, z=level/100;
+    const w=length/10, d=breadth/10, a=sx/10000, c=sz/10000, z=level/100-(seat?.lower??0);
     const rise=(Math.abs(a)*w+Math.abs(c)*d)/2;
     if (id===-1) {
       // A flashed curb with a narrow inset reveal. Use the same roof
@@ -22,10 +28,41 @@ export function roofDetails(b, batch, fine) {
       count.lights++;
       box(0,z-.12,0,w-.18,h+.013,d-.18,0x665f56,a,c);
       box(0,z+h-.11,0,w,.127,d,0xb5b2a8,a,c);
+      // Two ridged lights between flat hatches at 19–21 Agassiz.
+      // The pitch is estimated. Both sloping panes meet the central
+      // glazing bar and have a solid back over the full flashed curb.
+      if (rows==="ridge") {
+        const half=(w-.26)/2, rise=.4*half, mid=z+h+rise/2;
+        for (const sign of [-1,1]) {
+          const x=sign*half/2, slope=-sign*.4;
+          box(x,mid-rise,0,half,rise+.05,d-.22,0x777a76,slope);
+          box(x,mid+.049,0,half-.16,.067,d-.43,0x52646c,slope,0,true);
+          if (fine) box(x,mid+.112,0,half,.056,.085,0xaeb6b6,slope);
+        }
+        box(0,z+h+rise+.091,0,.163,.102,d-.1,0xaeb6b6);
+        continue;
+      }
       box(0,z+h+.012,0,w-.38,.061,d-.38,0x45545a,a,c);
       if (fine) {
         box(0,z+h+.072,0,w-.54,.029,d-.54,0x73858b,a,c);
-        if (w>5.5) box(0,z+h+.1,0,.106,.072,d-.37,0xaba99f,a,c);
+        if (w>5.5 || rows==="split") box(0,z+h+.1,0,.106,.072,d-.37,0xaba99f,a,c);
+      }
+      continue;
+    }
+    if (id===0 && ridge) {
+      // On Columbia Street the top straddles the ridge. Follow both
+      // roof faces with flashing and keep the measured top level.
+      const [x,peak,left,right]=ridge;
+      const y=peak-(seat?.lower??0), h=top/100-(seat?.lower??0);
+      count.stacks++;
+      box(0,z-.04,0,w,h-z-.1,d,0x989a87);
+      box(0,h-.18,0,w+.14,.18,d+.14,0x94aeaa);
+      if (fine) {
+        box(0,h-.255,0,w+.085,.085,d+.085,0x5e6d6a);
+        for (const [edge,slope] of [[-w/2-.16,left],[w/2+.16,right]]) {
+          const at=(edge+x)/2;
+          box(at,y+(at-x)*slope-.092,0,Math.abs(edge-x),.22,d+.32,0x5f6660,slope);
+        }
       }
       continue;
     }

@@ -9,26 +9,30 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 6,130 are eligible and 5,958 emit a detail,
+December 23, 2026 snapshot, 6,130 are eligible and 5,982 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
-- 106 elevations in `studies.mjs` refer to exterior photographs. 56 use
+- 115 elevations in `studies.mjs` refer to exterior photographs. 56 use
   the porch builder. The balconies and lower landing at 85 Sherman have
   their own drawing. `openings.mjs` gives façade coordinates in
-  feet for 66 of the studies. Sill elevations are relative to the Walk
+  feet for 75 of the studies. Sill elevations are relative to the Walk
   building seat. Materials, unseen faces and small details are estimates.
 - Other homes use estimates constrained by actual wall triangles, neighbor
   roofs, grade, steps, decks, perimeters and the street. A wing gets no
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 3,727 roof colors have paired aerial readings or an explicit reviewed
-  exception. 184 roofs have panels. The 2018 survey provides outlines.
-  On 17 additional roofs, 603 panel positions are
-  estimated from major joints or rail spacing in a newer image. 37
+- 3,747 buildings have roof color estimates from paired flights or
+  reviewed exceptions. 186 roofs have panels. The 2018 survey provides
+  outlines for 374 banks. On 19 roofs, 716 panel positions are
+  estimated from major joints or rail spacing in newer images. 50
   openings are drawn as roof lights. Lidar projections are capped shapes
   of uncertain purpose. Neither installations nor capacities are certified.
+- 19 upper roofs have a measured height correction in Illustrated.
+  `roof-levels.json` identifies the exact mesh, parcel links, original
+  height cutoff, seated base and change in feet. Geometry keeps the
+  source triangles. See [Roof heights](#roof-heights) below.
 
 ## Adding or retiring a building
 
@@ -92,6 +96,46 @@ stair. The stair layout uses those polygons, with estimated risers. At
 10 Ellery (5668) the screen and basement windows are read from a winter
 1965–66 print. The survey catalog's acceptance dates are not photo dates.
 
+### Recheck the apartment and house elevations
+
+Use the Commission links in `evidence/sources.json`. Match the wall
+endpoints as well as the street name. Some photographs show two
+buildings and some scans include several camera positions.
+
+| Row | Place | What to compare |
+| --- | --- | --- |
+| 5960 | 329 Harvard St | Four rows of sliding windows on either side of the stair strip. Check the separate canopy with terrain both on and off. |
+| 12236 and 12225 | 61 and 69 Bolton St | Shared view in [50354](https://cdash.cambridgema.gov/s/cdash/item/50354). Use [50356](https://cdash.cambridgema.gov/s/cdash/item/50356) and 50358 for the east bays. Compare the two entrances and the driveway between them. Parts of the west court are inferred. |
+| 15473 | Union House, Bishop Allen Dr | Check the 2021 entrance against the gap in the illustrated fence. Only the matching segment of run 13908 can open. |
+| 14145 | 821–823 Main St | Twelve balcony triangles move down to the deck. Five adjoining triangles at the old height stay in place. The rail, piers and panel divisions are estimates. |
+| 6543 | 39–41 Dana St | Use the two March 2019 staff views in 10334. Check the projecting window and the glass block strips separately. The screens follow runs 3234 and 3292 with the lane open. Keep the hidden entrances unassigned. |
+| 10160 | 46 Hudson Pl | Use [182318](https://cdash.cambridgema.gov/s/cdash/item/182318) with 182319. The adjoining porch belongs to another house. |
+| 8400 and 8259 | 182 and 192 Brattle St | At 182 check both arches and the garden path between two fence ends. At 192 compare the hood, fan vents and shutters. The side openings are estimates where the old view and current wing differ. |
+
+### Roof heights
+
+On sloping lots the lowest wall and the seated ground can differ by
+several feet. Compare the **displayed** height of the roof in local
+survey feet to the [2021 laser survey](#sources-and-limits). Keep the
+original roof shape and move every vertex above the reviewed cut by
+the same vertical distance. Check that the cut crosses no roof face.
+The entrance canopy at 329 Harvard has its own returns. Its clearance
+also has a lower bound when the terrain is level.
+
+`roof_levels.py` uses alternate five-foot grid cells to fit and check
+the offset. For these 19 selected roofs the median of the per-roof
+median absolute errors fell from 2.20 to 0.20 ft on 30,100 held-out
+returns. This checks the vertical correction on these sites only.
+Selection included visual review of the surveys. It does not validate
+the whole building or tell us what changed after the flight.
+
+Upper roof details use the same correction once. A missing or stale
+mesh disables the correction and dependent details. At 19–21 Agassiz
+compare the red slopes, the white deck and five roof lights across the
+two flights. The tile sizes and glazing profiles are estimates. At
+Columbia Street row 14285 check the cap against both slopes of the
+ridge. Eight elevated laser returns support its position and height.
+
 ## Sources and limits
 
 Checked December 27, 2026. No photographs or lidar tiles ship with the
@@ -101,7 +145,7 @@ HTML around them.
 - `evidence/sources.json` stores kind, public record number, capture date
   if known and SHA-256 by row. `evidence.mjs` builds the links. The 81
   City of Cambridge [assessor](https://www.cambridgema.gov/propertydatabase)
-  readings used saved exterior material. Another 22 readings use
+  readings used saved exterior material. Another 31 readings use
   [Historical Commission](https://cdash.cambridgema.gov/s/cdash) survey
   views. Older photos can predate changes. No claim of current paint color.
 - [HRI](https://www.homeownersrehab.org/properties/columbia-terrace)
@@ -157,6 +201,7 @@ python3 viewer/homes/test_roofs.py
 python3 viewer/homes/laser.py "$cache/laser"
 python3 viewer/homes/aerial.py "$cache/flights"
 python3 viewer/homes/roof_fit.py "$cache/laser" "$cache"
+python3 viewer/homes/roof_levels.py "$cache/laser"
 python3 viewer/homes/mansards.py "$cache/laser"
 python3 viewer/homes/roof_colors.py "$cache/laser" "$cache" "$cache/flights"
 ```
@@ -164,5 +209,5 @@ python3 viewer/homes/roof_colors.py "$cache/laser" "$cache" "$cache/flights"
 Compare the printed source fingerprints before refreshing a snapshot.
 USGS tiles gave `c5e010c2d3858881a51c3537358b862d0e726f2280d293d0cf79e3ec653407b6`.
 The paired City images gave `5b250b58109a69e5ca53bff3a0447ac2a832cc8bb1f9ef8540064ac1225bca09`.
-The last three commands compare with the tracked results. Use `--write`
+The last four commands compare with the tracked results. Use `--write`
 only after reviewing changes to the inputs and protected rows.
