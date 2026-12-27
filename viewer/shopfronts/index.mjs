@@ -46,6 +46,7 @@ import { auburnOffice } from "./auburn-office.mjs";
 import { auburnMarket } from "./auburn-market.mjs";
 import { prospectCorner } from "./prospect-corner.mjs";
 import { rogers } from "./rogers.mjs";
+import { royalPastry } from "./royal-pastry.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -96,4 +97,5 @@ export const studies = studiesFor(
   auburnMarket,
   prospectCorner,
   rogers,
+  royalPastry,
 );

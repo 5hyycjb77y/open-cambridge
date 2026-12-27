@@ -346,6 +346,29 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("Royal Pastry has a flat display across a splayed upper bay and a separate recessed door", () => {
+  const { frames, s } = cases.get(6666);
+  assert.equal(survey[6666][2].length, 1);
+  for (const mode of [close, { fine: false, mobile: true, dist: 301 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const bow = walls.filter((q) => q.drawn.recess);
+    assert.equal(bow.length, 3);
+    const left = bow.find((q) => q.drawn.bearing > 40 && q.drawn.bearing < 50);
+    const pane = left.panes.find((q) => q[5] === 6);
+    assert.ok(Math.abs(left.drawn.bearing - (pane[7] * 180) / Math.PI - walls[0].drawn.bearing) < 0.03);
+    assert.equal(walls.filter((q) => q.panes.some((a) => a[5] === 0)).length, 4);
+    const doors = walls.flatMap((q) => q.panes.filter((a) => a[5] === 3));
+    assert.equal(doors.length, 1);
+    assert.ok(doors[0][2] < -4.5);
+    const shop = bow.find((q) => q.drawn.bearing < 12);
+    assert.ok(
+      shop.forms.some(
+        ([path]) => path.some(([, , d]) => d < doors[0][2]) && path.some(([, , d]) => d > doors[0][2] + 2),
+      ),
+    );
+  }
+});
+
 test("380 Cambridge keeps the porch, six-window floor and dormer on separate planes", () => {
   const { frames, s, base, ordinary } = cases.get(6222);
   assert.equal(base, 26.705);
