@@ -5,7 +5,7 @@ import { HOME } from "../rooms.js";
 
 // A landing is located by the measured steps when they touch this front.
 // Do not use a stair across the house or one on a different side.
-export function stairRun(b, frame, faces, streets, guess, z = 0) {
+export function stairRun(b, frame, faces, streets, guess, z = 0, maxWidth = 9.5) {
   const [at, width, run] = guess;
   let nearest, score = Infinity;
   for (const r of b.entryFeatures?.steps ?? []) {
@@ -20,7 +20,7 @@ export function stairRun(b, frame, faces, streets, guess, z = 0) {
     const center = (left+right)/2, span = right-left;
     const delta = Math.abs(center-at) + Math.abs(back);
     if (back < -1.5 || back > 2 || front < 1.1 || front > 11 || span < 2.7 ||
-        span > 9.5 || Math.abs(center-at) > 2.6 || delta >= score) continue;
+        span > maxWidth || Math.abs(center-at) > 2.6 || delta >= score) continue;
     nearest = [center, span, front];
     score = delta;
   }

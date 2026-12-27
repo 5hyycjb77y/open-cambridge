@@ -319,7 +319,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const roofFit = !official && !b[6] && design?.fittedFallback?.(b);
     const upperRoof = housing && !own && !work && official && homes?.upperRoof?.(b,official);
     const shell = plain || yard?.shape || roofFit || upperRoof ? undefined : shells?.rows.get(row);
-    const home = housing && !own && !work && (official || shell) && homes?.match(b,!!upperRoof);
+    const home = housing && !own && !work && (official || shell) && homes?.match(b,!!upperRoof,official);
     // A simplified shell has neither the painted face assignments
     // nor the recesses of an illustrated house. Use its measured walls
     // to the end of the block. Fine trim still follows the usual range.
@@ -553,7 +553,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       // Preserve one shingle size across a polygonal bay's narrow faces.
       const tiled = portrait && home.spec.scallop ?
         tri.map(([x,y,z])=>[(x*reg.ny-y*reg.nx)/8,z/8]) : uv;
-      const finish = art?.profile
+      // White boards on a dormer or a porch need their own material.
+      // A tint alone would leave the brick courses showing through.
+      const finish = panel?.[2]==="boards" ? mats.boards.mat : art?.profile
         ? (noWindows ? paintedWall() : distantWindows(paintedWall(), false, art.profile))
         : art?.material;
       const projected = detail.windowBlend && view.detailed && !noWindows && !finish && !upper &&

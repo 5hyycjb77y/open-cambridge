@@ -42,6 +42,25 @@ The generator lists five illustrated estimates under `EAVES`. For five missing p
 
 **585 Kendall Street, row 17977.** The [developer’s description](../evidence/records/kendall-585-height.json) and [FY2027 card](https://www.cambridgema.gov/assess/PropertyDatabase/14-67) support 16 stories. The developer gives 250 ft. This replaces a 131.5 ft estimate from five unrelated nearby buildings in Memorial Drive’s single-volume illustration. The [district illustration](NEIGHBORHOOD-EAST.md#17977--620-4--585-kendall-and-the-platform) has separate tiers and shows the [proposed cladding edge](../evidence/records/kendall-585-screen.json) at 292.5 ft. Neither figure is a surveyed peak. The 2023 year on the card cannot establish when tenants moved in. [The Platform opened](../evidence/records/kendall-585-opening.json) on November 5, 2026.
 
+### Kendall power station
+
+The City lists 265 First Street as [address 7119](../data/addresses.csv) on the east wing, [row 14129](../walk.html#F_769692_2957627~roof~row-14129). The west wing, [row 14132](../walk.html#F_769692_2957627~roof~row-14132), shares lot 13-21, labeled 273 First Street. Both keep the stepped shells of the 2010 City study. [Custom drawing](../viewer/memorial-power-station.mjs) adds what the study leaves out. Geometry mode does not change.
+
+| Part | Basis |
+| --- | --- |
+| Four stacks, their galleries and heights | [2021 laser returns](../evidence/records/power-station-stacks.json). The stack heights are consistent with the mapped peaks of 175.5 and 248.6 ft. The sources of those peaks remain unconfirmed. |
+| Glazed hall and open frame above the canal wing | Laser returns for the outline and height. A [January 2022 drone video](../evidence/records/power-station-front.json) for the finish. |
+| First Street windows, entrance and dark red lines | Positions read from the video to about three feet |
+| Gray stair housing on the middle roof | Position from the City study, gray color from the video, corrugated metal from a contributor who knows the site |
+| Three ridged metal units beside the brick stacks | Shape from the City study, gray tops and pale ridges from the 2025 aerial image, corrugated metal from the same contributor, who believes they are ventilation units |
+| White tank beside those units | Shape from the City study, pale top from the aerial image, smooth white sides from the same contributor. The material is probably metal. |
+| Extent of the two canal window rows | The upper row stops at the roof step and the lower row runs to the back, from the video and the same contributor |
+| Ground bays on the canal, windows on the low front wing and along the First Street base, openings under the hall | Read from the video to a few feet. Only four ground bays are visible, so the wall behind them stays blank. The six openings under the hall are shorter than in the video because the City study puts the canal roof about seven feet higher than the laser returns. |
+| Dark red unit on the boiler roof | The laser returns give the outline and top at 128.4 ft. The City roof sits at 124.61 ft, about 6 ft higher than the scanned roof. The drawing fits the rounded edge from the video into the remaining 3.79 ft. A contributor identifies metal siding and suggests ventilation equipment. Seams are estimated. |
+| Canal window sizes and heights, panel spacing, and colors | Estimated from the video and the 2025 aerial image |
+
+Walls without a clear view, mainly on the north and west, stay blank. That means unseen and does not mean windowless. A sign on First Street is a plain white panel. The middle and front roofs, with the housing and pier on them, follow the City study and stand about six to eight feet above the 2021 returns. Pipes, other tanks, roof fans and steam are omitted. Both rows now use the `first` finish, which is blank buff brick. The [earlier review table](memorial-review.csv) records the `ribbon` finish that 14132 had before this change.
+
 ### Independent roof checks
 
 A review of the 85 initial peak flags found one additional affected footprint, row 15501 at 325 Main Street. Testing the other 107 blocks that initially used their mapped height uncovered 29 more where that value disagreed with independent aerial evidence. The [supplemental list](memorial-buildings-supplement.csv) documents these 30 additional footprints separately. The revised cache therefore has 115 peak differences. The count compares render geometry with the unmodified footprint peak field. A flag means the measurements differ and says nothing by itself about which measurement better represents the building.

@@ -2,9 +2,10 @@ import links from "./links.json" with { type:"json" };
 import { current, sameHouse } from "./identity.mjs";
 import { roofDetails } from "./roofs.mjs";
 import { roofFinishes } from "./finishes.mjs";
-import { seatedRoof } from "./roof-levels.mjs";
+import { seatedRoof, signature } from "./roof-levels.mjs";
 import { windowMask } from "./overlap.mjs";
 import { readings } from "./openings.mjs";
+import { chimney, fanPanel } from "./masonry.mjs";
 import { flatEntry } from "./entrance.mjs";
 import { paths } from "./paths.mjs";
 import rows from "./rows.json" with { type:"json" };
@@ -13,6 +14,7 @@ import { houseBatch } from "./batch.mjs";
 import { planes, wallFrame, supported } from "./frame.mjs";
 import { elevations, gambrel } from "./elevations.mjs";
 import { porch } from "./porch.mjs";
+import { reservoir } from "./reservoir.mjs";
 import { windowGroup } from "./joinery.mjs";
 import { cantedBay } from "./bay.mjs";
 import { dormers } from "./dormers.mjs";
@@ -20,7 +22,7 @@ import { steepRoof } from "./mansards.mjs";
 import { fishScaleShingles } from "./shingles.mjs";
 import { homeEntrance, homeEntranceSteps } from "./streets.mjs";
 import { groundAt } from "./grade.mjs";
-import { neighbors } from "./neighbors.mjs";
+import { neighborRange, neighbors } from "./neighbors.mjs";
 import { residentialShell, residentialWing, separateWing } from "./scope.mjs";
 import { exteriorSource } from "./evidence.mjs";
 import { terrace } from "./terrace.mjs";
@@ -40,9 +42,10 @@ function paint(spec) {
   return spec.masonry ? {wall,trim,accent,sash,masonry:spec.masonry} : {wall,trim,accent,sash};
 }
 
-export function match(b, lots, adjusted=true) {
+export function match(b, lots, adjusted=true, model) {
   if (!current || !eligible.has(b[4]) || !residentialShell(b)) return;
   const spec = studies[b[4]];
+  if (spec?.mesh && model!==undefined && (!model || signature(model)!==spec.mesh)) return;
   // These openings were read against the adjusted eave. An altered
   // tile must also retire the facade until both can be checked again.
   if (spec?.adjusted && !adjusted) return;
@@ -92,17 +95,19 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt, panels) {
   if (spec.bolton) return bolton(ctx,main,spec);
   if (spec.terrace) return terrace(b,ctx,spec);
   const entry = spec.unionHouse ? unionHouse(b,ctx,main,spec.unionHouse) :
+    deck?.reservoir ? reservoir(b,ctx,main,deck) :
     spec.arch ? brattle(b,ctx,main,spec.arch,spec.garden) :
     spec.dana ? dana(ctx,main,spec.dana) :
     spec.lobby ? glassLobby(b,ctx,main,spec.lobby) :
     spec.sherman ? sherman(b,ctx,main) : deck ? porch(b,deck,ctx,main) : spec.noVisibleEntry ?
     {frame:main,shell:faces} : flatEntry(b,spec.entry,ctx,main);
-  if (!entry) return;
+  if (!entry || (deck?.walk && !entry.stair?.mapped)) return;
+  for (const stack of spec.chimneys ?? []) chimney(brush(main),...stack);
   const { stair } = entry, { caps } = ctx;
   const bays=spec.bays ?? (spec.bay ? [spec.bay] : []);
   let shell = bays.length ? entry.shell.slice() : entry.shell;
   const entrances=stair ? [{stair,frame:entry.frame}] : [];
-  if (entry.second) entrances.push({stair:entry.second,frame:entry.frame});
+  if (entry.second) entrances.push({stair:entry.second,frame:entry.secondFrame ?? entry.frame});
   for (const opt of spec.moreEntries ?? []) {
     const wall=opt.wall==null ? main : use(opt.wall,opt.bearing);
     if (!wall) return;
@@ -140,6 +145,11 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt, panels) {
     const f = use(i, angle);
     if (!f) return;
     const p = brush(f);
+    if (opt.fan) {
+      const [x,y,w,h]=opt.fan;
+      if (!(h>0 && h<=w/2 && w>1.8) || !supported(f,x,w+1.2,y-.1,y+h+.54)) return;
+      fanPanel(p,x,y,w,h);
+    }
     if (opt.cornice) {
       const w=f.width,h=f.reg.cut;
       const c=opt.cornice===true ? p.trim : opt.cornice;
@@ -253,7 +263,7 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt, panels) {
     const run=seen.find(([idx])=>idx===i);
     const stop=Math.min(1.75,floors[0]-.43,...(run?.[2] ?? []).map(w=>w[1]-.45));
     const w=f.width, h=f.reg.cut, p=brush(f);
-    if (spec.dana) continue;
+    if (spec.dana || deck?.reservoir && i>=38 && i<=47) continue;
     if (run?.[3]?.base == null && !spec.masonry && !spec.entry?.inset &&
         stop>.58 && supported(f,w/2,w-.09,.45,stop)) {
       p.footing(w/2,w,stop);
@@ -277,12 +287,13 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt, panels) {
   if (ctx.returnFaces) relief.push(...ctx.returnFaces);
   const { finishes }=ctx;
   if (spec.colors) {
-    for (const [ids,color,gable] of spec.colors) for (const i of ids) {
+    for (const [ids,...finish] of spec.colors) for (const i of ids) {
       if (!walls[i]) return;
-      finishes.set(walls[i].reg,[color,gable]);
+      finishes.set(walls[i].reg,finish);
     }
   }
-  return { shell, caps, stair, frame:entry.frame, entrances, relief, finishes, walk:entry.walk };
+  const walk=deck?.walk && stair ? {x:stair.x,run:stair.run,...deck.walk} : entry.walk;
+  return { shell, caps, stair, frame:entry.frame, entrances, relief, finishes, walk };
 }
 
 export function drawStudy(b, faces, style, spec, batch, streets, fine = true, riseAt, panels) {
@@ -306,7 +317,7 @@ export function residentialFronts(group, mats, streets, detail, lots, ground, x,
   const batch = houseBatch(detail.facadeCell);
   let nearby;
   return {
-    match: (b,adjusted) => match(b,lots,adjusted),
+    match: (b,adjusted,model) => match(b,lots,adjusted,model ?? null),
     upperRoof: (b,model) => eligible.has(b[4]) && seatedRoof(b,lots,model,riseAt),
     windowMask: (b,model,faces) => windowMask(b,lots,model,faces),
     outbuilding: (b,model)=>outbuilding(b,lots,model),
@@ -319,7 +330,7 @@ export function residentialFronts(group, mats, streets, detail, lots, ground, x,
     footings:batch.footings,
     entry:batch.entry,
     adjacent(b,models) {
-      if (buildings) return (nearby ??= neighbors(buildings,models,riseAt))(b,studies[b[4]]?.garden ? 60 : 26);
+      if (buildings) return (nearby ??= neighbors(buildings,models,riseAt))(b,neighborRange(studies[b[4]]));
     },
     plan: (params,next) => homeEntrance(params,paving.nearby(),riseAt,next),
     planSteps: (params,next) => homeEntranceSteps(params,paving.nearby(),riseAt,next),

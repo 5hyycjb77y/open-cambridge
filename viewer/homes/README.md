@@ -13,10 +13,10 @@ December 23, 2026 snapshot, 6,130 are eligible and 5,982 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
-- 115 elevations in `studies.mjs` refer to exterior photographs. 56 use
-  the porch builder. The balconies and lower landing at 85 Sherman have
+- 117 elevations in `studies.mjs` refer to exterior photographs. 58 include
+  porch studies. The balconies and lower landing at 85 Sherman have
   their own drawing. `openings.mjs` gives façade coordinates in
-  feet for 75 of the studies. Sill elevations are relative to the Walk
+  feet for 77 of the studies. Sill elevations are relative to the Walk
   building seat. Materials, unseen faces and small details are estimates.
 - Other homes use estimates constrained by actual wall triangles, neighbor
   roofs, grade, steps, decks, perimeters and the street. A wing gets no
@@ -125,6 +125,8 @@ buildings and some scans include several camera positions.
 
 | Row | Place | What to compare |
 | --- | --- | --- |
+| 9427 | 29 Reservoir St | [196796](https://cdash.cambridgema.gov/s/cdash/item/196796) shows the stepped porch, unlike the earlier survey. The two mapped stair runs land on separate faces. Check the paired posts around the large flight and the balusters on the connecting span. |
+| 11226 | 37 Huron Ave | Use [181248](https://cdash.cambridgema.gov/s/cdash/item/181248) for the two tripartite windows, blind arch and open portico. The upper window over the portico is shortened to fit the City roof. |
 | 5960 | 329 Harvard St | Four rows of sliding windows on either side of the stair strip. Check the separate canopy with terrain both on and off. |
 | 12236 and 12225 | 61 and 69 Bolton St | Shared view in [50354](https://cdash.cambridgema.gov/s/cdash/item/50354). Use [50356](https://cdash.cambridgema.gov/s/cdash/item/50356) and 50358 for the east bays. Compare the two entrances and the driveway between them. Parts of the west court are inferred. |
 | 15473 | Union House, Bishop Allen Dr | Check the 2021 entrance against the gap in the illustrated fence. Only the matching segment of run 13908 can open. |
@@ -132,6 +134,14 @@ buildings and some scans include several camera positions.
 | 6543 | 39–41 Dana St | Use the two March 2019 staff views in 10334. Check the projecting window and the glass block strips separately. The screens follow runs 3234 and 3292 with the lane open. Keep the hidden entrances unassigned. |
 | 10160 | 46 Hudson Pl | Use [182318](https://cdash.cambridgema.gov/s/cdash/item/182318) with 182319. The adjoining porch belongs to another house. |
 | 8400 and 8259 | 182 and 192 Brattle St | At 182 check both arches and the garden path between two fence ends. At 192 compare the hood, fan vents and shutters. The side openings are estimates where the old view and current wing differ. |
+
+At 29 Reservoir and 37 Huron the porch drawings depend on the original
+mesh and mapped stairs. Check both before carrying them to another
+snapshot. The paths illustrate connections to the sidewalk. Compare
+the chimneys with the 2023 and 2026 aerials and street views. Their
+profiles and heights are estimates, particularly the rear stack at
+Reservoir and the tree-covered stack at Huron. The roof check here
+only verifies that all four corners of each stack meet the City roof.
 
 ### Roof heights
 
@@ -166,7 +176,7 @@ HTML around them.
 - `evidence/sources.json` stores kind, public record number, capture date
   if known and SHA-256 by row. `evidence.mjs` builds the links. The 81
   City of Cambridge [assessor](https://www.cambridgema.gov/propertydatabase)
-  readings used saved exterior material. Another 31 readings use
+  readings used saved exterior material. Another 33 readings use
   [Historical Commission](https://cdash.cambridgema.gov/s/cdash) survey
   views. Older photos can predate changes. No claim of current paint color.
 - [HRI](https://www.homeownersrehab.org/properties/columbia-terrace)

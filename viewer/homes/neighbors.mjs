@@ -4,6 +4,11 @@
 import { dimensions, fallback } from "../building-geometry.mjs";
 import { local, point } from "./frame.mjs";
 
+// A garden path may cross up to 55 feet from the entrance to the sidewalk.
+export function neighborRange(spec) {
+  return spec?.garden || spec?.porch?.walk?.garden ? 60 : 26;
+}
+
 export function clip(poly, axis, limit, sign) {
   const out=[];
   let a=poly.at(-1), da=(a[axis]-limit)*sign;

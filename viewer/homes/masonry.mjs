@@ -2,6 +2,31 @@
 // The arc starts at the crown. Width is the chord at the spring line.
 import { HOME } from "../rooms.js";
 
+// Photo studies only. Coordinates in the main wall frame, dimensions
+// and heights in feet. The bottom sits just inside the lowest pitch,
+// even where the stack straddles two different roof planes.
+export function chimney(p,x,d,w,t,bottom,top,cover) {
+  const cap=top-(cover==="hood" ? .8 : cover==="pots" ? .89 : 0);
+  const brick="#bf9283", stone=0xa9a397;
+  p.masonry(x,bottom,d,w,cap-bottom-.25,t,brick);
+  p.masonry(x,cap-.88,d,w+.19,.57,t+.19,brick);
+  p.box(x,cap-.31,d,w+.28,.31,t+.28,stone);
+  if (p.fine) {
+    p.box(x,cap-.39,d,w+.21,.095,t+.21,0x695047);
+    p.box(x,cap-.91,d,w+.096,.122,t+.096,0x704839);
+  }
+  if (cover==="hood") {
+    for (const dx of [-1,1]) for (const dz of [-1,1])
+      p.box(x+dx*.36*w,cap,d+dz*.36*t,.094,.71,.094,0x56524f);
+    p.box(x,top-.13,d,w,.13,t,0x6a6962);
+  } else if (cover==="pots") {
+    for (const side of [-1,1]) {
+      p.shaft(x+side*.72,cap,d,.91,.8,0x544a47);
+      p.shaft(x+side*.72,top-.12,d,1.06,.12,0x302e30);
+    }
+  }
+}
+
 export function arch(p,x,y,z,width,rise,depth,band,paint,joints) {
   const r=width*width/(8*rise)+rise/2, angle=Math.asin(width/(2*r));
   const span=2*angle*(r+band/2);
@@ -18,6 +43,22 @@ export function arch(p,x,y,z,width,rise,depth,band,paint,joints) {
     if (joints && p.fine)
       segment(.109,band-.215,depth+.041,.65*span/n,joints);
   }
+}
+
+// The blind arch at 37 Huron has a painted insert with a smaller
+// raised semicircle. Follow the full spring line with a brick border.
+export function fanPanel(p,x,y,w,h) {
+  const r=w*w/(8*h)+h/2;
+  const n=p.fine ? 38 : 18, pitch=w/n;
+  for (let i=0; i<n; i++) {
+    const a=(i+.5)*pitch-w/2;
+    const rise=Math.sqrt(r*r-a*a)+h-r;
+    p.box(x+a,y-.09,.052,pitch+.018,rise+.151,.147,p.trim);
+  }
+  arch(p,x,y,.051,w,h,.14,.147,p.trim);
+  arch(p,x,y,.012,w+.3,h+.056,.106,.47,0xb48771,0x753b30);
+  arch(p,x,y,.172,1.48,.74,.079,.121,0xcec6b8);
+  p.box(x,y-.08,.164,w+.13,.134,.174,p.trim);
 }
 
 export function masonryWindow(p,x,y,w,h,{z=0,head,stone=p.trim,sash=p.sash,shadow=0x362c29}={}) {
