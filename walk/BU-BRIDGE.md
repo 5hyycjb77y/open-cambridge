@@ -1,6 +1,6 @@
 # BU Bridge and the rail bridge below it
 
-[The renderer](../viewer/bu-bridge.mjs) draws the Boston University Bridge and the Grand Junction rail bridge that passes under it. [A second file](../viewer/bu-graffiti.mjs) paints the graffiti. Both appear in Walk with the riverfront. The Memorial Drive ride and the plain Geometry view are unchanged.
+[The renderer](../viewer/bu-bridge.mjs) draws the Boston University Bridge and the Grand Junction rail bridge that passes under it. [A second file](../viewer/bu-graffiti.mjs) paints the graffiti, and [a third](../viewer/bu-tablet.mjs) shapes the towers and their bronze. All appear in Walk with the riverfront. The Memorial Drive ride and the plain Geometry view are unchanged.
 
 ## What is measured
 
@@ -18,6 +18,8 @@ The photographs were taken on foot on December 26, 2026 by mterwiesch. Phone pos
 - A green steel stair down each side of the Boston approach. Both tops are photographed. The number of steps, the landings and the foot are estimates. Walk does not climb them.
 - Rivet rows on the arch plates. Their pattern is simplified and is not a count.
 - Granite parapets and towers, lattice railings with ball ornaments, green lamp posts, green bike lanes, white posts and the metal rail along the curb.
+
+Records: [arch](../evidence/records/bu-bridge-arch.json), [sidewalk](../evidence/records/bu-bridge-sidewalk.json), [parapet](../evidence/records/bu-bridge-parapet.json), [tower](../evidence/records/bu-bridge-tower.json), [tablet](../evidence/records/bu-bridge-tablet.json), [stair](../evidence/records/bu-bridge-stair.json), [rail upstream](../evidence/records/bu-bridge-rail-upstream.json), [rail downstream](../evidence/records/bu-bridge-rail-downstream.json), [pier lettering](../evidence/records/bu-bridge-pier-lettering.json), [girder lettering](../evidence/records/bu-bridge-girder-lettering.json).
 
 ## Graffiti
 
