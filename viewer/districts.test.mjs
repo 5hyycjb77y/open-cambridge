@@ -71,7 +71,8 @@ test("every study has a unique, current, previously generic wall", () => {
         !isNamedAvenueStudy(b) &&
         (!isAvenueStudy(b) || (row === 18176 && b[0] === "74-4" && b[1] === 83 && !b[6])) &&
         !westHeight(b) &&
-        !b[9] &&
+        // A study may sit beside an exterior record only by naming it.
+        (!b[9] || (study.recorded && study.recorded === b[9].name)) &&
         !reviewed.has(row),
       "already claimed " + row,
     );

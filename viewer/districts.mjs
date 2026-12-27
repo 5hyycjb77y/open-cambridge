@@ -24,6 +24,7 @@ import * as commander from "./district-commander.mjs";
 import * as epworth from "./district-epworth.mjs";
 import * as longy from "./district-longy.mjs";
 import * as downey from "./district-downey.mjs";
+import * as longfellow from "./district-longfellow.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -34,7 +35,7 @@ import * as shopfronts from "./shopfronts/index.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts];
 export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe,
-  taylorSquare, commander, epworth, longy, downey, ...neighborhoods];
+  taylorSquare, commander, epworth, longy, downey, longfellow, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
@@ -44,7 +45,8 @@ for (const district of districts)
 
 export function districtStudy(b) {
   const study = drawings.get(b[4])?.study;
-  if (!study || study.id !== b[0] || b[2] !== (study.type ?? "BLDG") || b[9]) return;
+  // An exterior record keeps its name and source beside a study that allows it.
+  if (!study || study.id !== b[0] || b[2] !== (study.type ?? "BLDG") || (b[9] && (!study.recorded || study.recorded !== b[9].name))) return;
   // Russell Street's corner shop shares an 83-foot fallback with its
   // neighbor. Only this unmeshed, automatically illustrated shop changes
   // here. A named Avenue illustration always takes precedence.
@@ -183,6 +185,7 @@ export function stationWork(sites, id, kind, path) {
   if (sites.hiker && hikerFences.has(id)) fence = hikerFences.get(id);
   if (sites.common && commonFences.has(id)) fence = commonFences.get(id);
   if (churchFences.has(id) && sites.get(8513)?.railFence) fence = churchFences.get(id);
+  if (longfellow.fences.has(id) && sites.get(8639)?.lattice) fence = longfellow.fences.get(id);
   if (id === 3995 && sites.get(3504)) fence = magazineFence;
   if (!fence && sites.get(17977)?.platform) fence = platformFences.get(id);
   return !!fence && path.length === fence.length && fence.every((x, i) => path[i] === x);
