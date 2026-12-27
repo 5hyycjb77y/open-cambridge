@@ -74,12 +74,13 @@ function geometry(batch, row) {
 // Exercise the real relief renderer, including its grouping and distance
 // switches. Test the whole segment at the bottom edge of each emitted pane
 // in world coordinates. The small tolerance covers Float32 conversion.
-function checkOpenings({view,faces,levels,site,style,streets,next,batch,retained}) {
+function checkOpenings({view,faces,levels,site,style,streets,next,batch,retained}, panes) {
   const row=view[4];
   let details=0;
   function clear(x,y,h,u,v,w,H) {
     const hit=next?.hit({X:x,Y:y,u,v},-w/2,w/2,h-H/2,-.007,.013);
     assert.ok(!hit, "Opening on "+row+" crosses "+hit?.row+" at "+[x,y,h]);
+    if (panes) panes.push({row,xy:[x,y],n:[u,v],h,w,H});
     details++;
   }
   for (const [,x,y,h,u,v,w,H] of batch.panes) clear(x,y,h,u,v,w,H);
@@ -103,13 +104,17 @@ function checkOpenings({view,faces,levels,site,style,streets,next,batch,retained
     }
     return details-count;
   }
-  const near=pass(45), far=pass(164);
+  const near=pass(45);
+  // The optional photo check wants a single set of outlines. Repeat
+  // the clearance check at distance without counting these panes twice.
+  panes=undefined;
+  const far=pass(164);
   material.dispose();
   assert.equal(near,far,"Glazing changed with distance at "+row);
   return {openingChecks:hand+near};
 }
 
-export async function inspect({openings=false}={}) {
+export async function inspect({openings=false,paneRows}={}) {
   const { B,P,streets,water } = await localCity();
   const terrain=createTerrain(JSON.parse(readFileSync("data/terrain.json")),water);
   terrain.enabled=true;
@@ -143,7 +148,7 @@ export async function inspect({openings=false}={}) {
   }
   const details=[];
   for (const [row,shape] of solids) {
-    if (!selected.has(row)) continue;
+    if (!selected.has(row) || (paneRows && !paneRows.has(row))) continue;
     const b=selected.get(row), {spec,paint}=match(b,P);
     const next=nearby(b);
     const size=dimensions(shape);
@@ -264,9 +269,16 @@ export async function inspect({openings=false}={}) {
     if (roofs[row]) assert.equal(roof?.banks+roof?.stacks+roof?.lights,roofs[row][2].length,"Roof mismatch "+row);
     if (arrays[row] || roof?.recent) {
       const record=arrays[row];
-      assert.equal(record?.id,b[0],"Stale solar grid "+row);
+      assert.equal(record?.id,b[0],"Stale roof survey "+row);
+      assert.ok(roof,"Missing roof survey "+row);
       assert.equal(roof?.recent,roof?.banks,"Reconcile duplicate solar surveys "+row);
       assert.equal(roof.lights,record.lights?.length??0,"Roof lights "+row);
+      for (const stack of record.stacks??[]) {
+        assert.ok(studies[row] && sources[row],"Missing stack photo "+row);
+        const found=roofs[row][2].filter(part=>part[0]===0 && part[10]>=4 && part[9]===stack[5] &&
+          stack.slice(0,5).every((value,i)=>part[i+1]===value));
+        assert.equal(found.length,1,"Missing or duplicate stack "+row);
+      }
       const cells=record.grids.flatMap(grid=>grid.rows).join("").replaceAll(".","").length;
       assert.equal(roof.modules,cells,"Aerial panel layout "+row);
       const coarse=houseBatch();
@@ -274,8 +286,8 @@ export async function inspect({openings=false}={}) {
       geometry(coarse,row);
     }
     geometry(batch,row);
-    const checks=openings && checkOpenings({view,faces:more?.relief??portrait?.relief??faces,
-      levels,site,style,streets,next,batch,retained});
+    const checks=(openings || paneRows) && checkOpenings({view,faces:more?.relief??portrait?.relief??faces,
+      levels,site,style,streets,next,batch,retained},paneRows?.get(row));
     const f=portrait?.frame??site, parcel=P[b[5][0][0]];
     const stair=portrait?.stair;
     let path;
@@ -297,13 +309,18 @@ export async function inspect({openings=false}={}) {
       replaced:pending.length-retained.length, surveyed:small?.surveyed??0,
       panes:batch.panes.length, boxes:batch.trim.length, stair:stair && [stair.x,stair.width,stair.run]});
   }
-  assert.equal(new Set(details.map(r=>r.row)).size,selected.size);
+  assert.equal(new Set(details.map(r=>r.row)).size,paneRows?.size ?? selected.size);
   return details.sort((a,b)=>a.row-b.row);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const result=await inspect({openings:process.argv.includes("--openings")});
-  if (process.argv.includes("--json")) console.log(JSON.stringify(result));
+  const index=process.argv.indexOf("--panes");
+  const paneRows=index<0 ? undefined : new Map(process.argv.slice(index+1).map(n=>[Number(n),[]]));
+  if (paneRows) assert.ok(paneRows.size && [...paneRows.keys()].every(row=>rows.includes(row)),
+    "Supply eligible residential rows after --panes");
+  const result=await inspect({openings:process.argv.includes("--openings"),paneRows});
+  if (paneRows) console.log(JSON.stringify(Object.fromEntries(paneRows)));
+  else if (process.argv.includes("--json")) console.log(JSON.stringify(result));
   else {
     const totals = {candidates:result.length};
     for (const key of Object.keys(result[0])) if (!["row","kind","stair"].includes(key))

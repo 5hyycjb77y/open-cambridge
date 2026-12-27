@@ -1,5 +1,5 @@
-import { point, supported, recess, local } from "./frame.mjs";
-import { column, door, rail, stairs, sconce, sideLights } from "./joinery.mjs";
+import { point, supported, recess, local, openWalls, wallFrame, backing } from "./frame.mjs";
+import { column, door, latticework, rail, stairs, sconce, sideLights } from "./joinery.mjs";
 import { entryClearance } from "../entry.js";
 import { HOME } from "../rooms.js";
 
@@ -64,6 +64,51 @@ export function canopy(p, x, width, z, bottom, kind, paint = p.trim) {
   }
 }
 
+// A small hood can appear in the City mesh as three walls all the way
+// to grade. Check both ends of both returns before freeing the space
+// beneath it. Keep the roof and close its underside at the measured rake.
+function underHood(b, ctx, main, ids, x) {
+  if (!Array.isArray(ids) || ids.length!==3 || !ids.every(Number.isInteger)) return;
+  const [front,left,right]=ids;
+  const face = wallFrame(b,ctx.walls[front],ctx.bearing);
+  if (!face || face.reg===main.reg || face.width<3 || face.width>12) return;
+  const w=face.width, h=face.reg.cut;
+  const [a,d]=local(main,face.X,face.Y);
+  const [end,far]=local(main,...point(face,w));
+  if (d<.7 || d>5 || Math.abs(far-d)>.15 || Math.abs((a+end)/2-x)>.62 ||
+      a<-.1 || end>main.width+.1 || h<ctx.floors[0]+7.65 || face.reg.lo>1.2) return;
+  const cut=new Map([[face.reg,Infinity]]);
+  const jambs=[];
+  let rise=0;
+  for (const [j,index] of [left,right].entries()) {
+    const side=wallFrame(b,ctx.walls[index],ctx.bearing+(j ? -90 : 90));
+    if (!side || side.reg===main.reg || cut.has(side.reg)) return;
+    const corners=[local(face,side.X,side.Y),local(face,...point(side,side.width))];
+    corners.sort((p,q)=>q[1]-p[1]);
+    const [[u,v],[s,t]]=corners;
+    if (Math.hypot(u-j*w,v)>.17 || Math.hypot(s-j*w,t+d)>.22 ||
+        Math.abs(side.reg.hi-h)>1.5 || side.reg.lo>1.2) return;
+    rise+=(side.reg.hi-h)/2;
+    jambs.push(local(main,...point(face,s,t))[0]);
+    cut.set(side.reg,Infinity);
+  }
+  const shell=openWalls(ctx.faces,cut);
+  const [l,r]=jambs;
+  // Restore only the missing strip. Express the two new triangles
+  // in the main wall's coordinates for full door and sidelight checks.
+  const start=shell.length;
+  backing(shell,main,l,r,0,main.reg.lo,h+rise);
+  const added=shell.slice(start).map(([points])=>[points,points.map(([x,y])=>
+    main.start-main.sign*local(main,x,y)[0])]);
+  const frame={...main,tris:[...main.tris,...added]};
+  if (!supported(frame,(l+r)/2,r-l+.25,ctx.floors[0],h-.2)) return;
+  for (const reg of cut.keys()) ctx.taken.add(reg);
+  const p=ctx.brush(face);
+  p.box(w/2,h+rise/2-.19,-d/2,w+.04,.18,d+.04,p.trim,0,-rise/d);
+  p.box(w/2,h-.23,0,w+.15,.232,.168,p.trim);
+  return {shell,frame};
+}
+
 export function flatEntry(b, spec, ctx, frame) {
   const { floors, streets, brush } = ctx;
   let faces=ctx.faces;
@@ -72,6 +117,12 @@ export function flatEntry(b, spec, ctx, frame) {
   const span = spec.span ?? Math.max(steps[1]+.31,leaves===2 ? 6.81 : 4.92);
   const width = spec.doorWidth ?? (leaves===2 ? 3.01 : 3.47);
   const center=spec.doorX ?? x;
+  if (spec.underHood) {
+    const front=underHood(b,ctx,frame,spec.underHood,x);
+    if (!front) return;
+    faces=front.shell;
+    frame=front.frame;
+  }
   if (Math.abs(center-x)+width*leaves/2>span/2 ||
       !supported(frame,center,width*leaves+.13,base+.023,top-.35)) return;
   if (spec.inset) {
@@ -165,6 +216,16 @@ export function flatEntry(b, spec, ctx, frame) {
     if (!stair.flight) return;
     stair.run+=d;
   }
+  if (spec.screen) {
+    const [l,r]=spec.screen;
+    if (!spec.inset || d<spec.inset || l<x-span/2 || r>x+span/2 || r-l<.45 ||
+        (l<stair.x+stair.width/2+.17 && r>stair.x-stair.width/2-.17) ||
+        (l<center+width/2 && r>center-width/2)) return;
+    const z=spec.inset-.22;
+    for (const a of [l,r]) p.box(a,base,z,.24,top-base,.25,p.trim);
+    for (const y of [base+.06,base+2.8,top-.32]) p.box((l+r)/2,y,z,r-l,.224,.288,p.trim);
+    latticework(p,l,r,base+.24,top-.29,z);
+  }
   p.box(x,-.13,d/2,span-.08,base-.09,d+.17,spec.apron ?? 0xa59a89);
   p.box(x,base-.22,d/2,span+.098,.22,d+.1,p.tread);
   for (let i=0; i<leaves; i++)
@@ -216,7 +277,16 @@ export function flatEntry(b, spec, ctx, frame) {
       p.box(x,base+7.24,.095,span-.15,h-7.24,.251,p.trim);
     }
     const hoodBrush=spec.brackets ? {...p,trim:spec.brackets} : p;
-    canopy(hoodBrush,x,span+.16,depth,top,hood,spec.canopyColor);
+    if (hood==="hip") {
+      if (spec.inset || depth<1.5 || !supported(frame,x,span+.47,top-.5,top+2.37)) return;
+      const half=span/2+.2, edge=top+.11;
+      p.box(x,top-.42,depth/2,span+.24,.46,depth+.1,p.trim);
+      p.box(x,top-.059,depth/2,2*half,.17,depth+.28,p.trim);
+      const at=(i,j,h=edge)=>[...point(frame,x+i,j),h];
+      const a=at(-half,-.11), b=at(-half,depth+.14), c=at(half,depth+.14), e=at(half,-.11);
+      const peak=at(0,-.11,edge+2.12);
+      ctx.caps.push([a,b,peak],[b,c,peak],[c,e,peak]);
+    } else canopy(hoodBrush,x,span+.16,depth,top,hood,spec.canopyColor);
     if (!posts && !spec.pilasters && !spec.transom && hood!=="awning") for (const s of [-1,1]) {
       const a=x+s*(span/2-.31);
       p.box(a,top-1.32,.154,.22,1.19,.378,hoodBrush.trim);

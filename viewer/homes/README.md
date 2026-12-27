@@ -13,18 +13,20 @@ December 23, 2026 snapshot, 6,673 are eligible and 6,480 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
-- 86 elevations in `studies.mjs` refer to exterior photographs. 50 have
-  individually drawn porches. `openings.mjs` gives façade coordinates in
-  feet for 46 of the studies. Sill elevations are relative to the Walk
+- 106 elevations in `studies.mjs` refer to exterior photographs. 56 use
+  the porch builder. The balconies and lower landing at 85 Sherman have
+  their own drawing. `openings.mjs` gives façade coordinates in
+  feet for 66 of the studies. Sill elevations are relative to the Walk
   building seat. Materials, unseen faces and small details are estimates.
 - Other homes use estimates constrained by actual wall triangles, neighbor
   roofs, grade, steps, decks, perimeters and the street. A wing gets no
   automatic entrance. Separate City address points support the three
-  Columbia Terrace studies. The pointers do not assign a door to a unit.
+  Columbia Terrace studies and the 267 Norfolk wing on the assessor's
+  265 Norfolk lot. The pointers do not assign a door to a unit.
 - 3,727 roof colors have paired aerial readings or an explicit reviewed
-  exception. 183 roofs have panels. The 2018 survey provides outlines,
-  not a module count. On 16 additional roofs, 588 panel positions are
-  estimated from major joints or rail spacing in a newer image. 19
+  exception. 184 roofs have panels. The 2018 survey provides outlines.
+  On 17 additional roofs, 603 panel positions are
+  estimated from major joints or rail spacing in a newer image. 37
   openings are drawn as roof lights. Lidar projections are capped shapes
   of uncertain purpose. Neither installations nor capacities are certified.
 
@@ -50,6 +52,24 @@ the same camera in both views. A good façade fit is not a whole-model
 gate result. If the evidence no longer fits, keep the generic illustration
 and flag the site for review. Never batch-fetch the assessor database.
 
+For a local reprojection check, run
+`node viewer/homes/check.mjs --panes 6225 11876`. The JSON groups the
+near glazing by row. Each entry has a horizontal centre `xy` in Walk's
+local survey feet, an outward unit normal `n`, centre height `h` above
+the seated building base, width `w` and height `H`. The horizontal ends
+are `xy ± w/2 × [-n[1],n[0]]`. Transform the four corners to the kit's
+frame before projecting. Check the actual glass as well as the casings,
+including any generic windows left on the same elevation. This check
+uses rectangular bounds for round lights. Reflections, frames, plants,
+view angle and changes after the photo can all affect the comparison.
+
+At 43–49 Ellery (6532) check both flights and the sloping porch seam.
+At 85 Sherman (11876) the photograph shows temporary barriers at the
+entrance. The landing turns at the common edge of the surveyed deck and
+stair. The stair layout uses those polygons, with estimated risers. At
+10 Ellery (5668) the screen and basement windows are read from a winter
+1965–66 print. The survey catalog's acceptance dates are not photo dates.
+
 ## Sources and limits
 
 Checked December 27, 2026. No photographs or lidar tiles ship with the
@@ -57,9 +77,9 @@ viewer. Source hashes refer to the inputs used for reading, not to the
 HTML around them.
 
 - `evidence/sources.json` stores kind, public record number, capture date
-  if known and SHA-256 by row. `evidence.mjs` builds the links. The 79
+  if known and SHA-256 by row. `evidence.mjs` builds the links. The 81
   City of Cambridge [assessor](https://www.cambridgema.gov/propertydatabase)
-  readings used saved exterior material. Four additional readings use
+  readings used saved exterior material. Another 22 readings use
   [Historical Commission](https://cdash.cambridgema.gov/s/cdash) survey
   views. Older photos can predate changes. No claim of current paint color.
 - [HRI](https://www.homeownersrehab.org/properties/columbia-terrace)
@@ -78,7 +98,11 @@ HTML around them.
   shadows, vegetation and low coverage. `evidence/finishes.json` gives
   reviewed image bounds, sizes, hashes and exceptions. `arrays.json` in
   that directory gives occupied positions, spacing and dimensions in feet,
-  angles in milliradians and roof-light boxes in tenths of a foot. A
+  angles in milliradians and roof-light boxes in tenths of a foot.
+  Its `surveys` entries identify the paired 2023 and 2026 JPEGs for new
+  readings. A pair of touching skylight surrounds needs two separate
+  seats on one continuous plane. The chimney cap height at 101 Pearl is
+  estimated from the exterior view and checked against elevated returns. A
   surveyed block can differ from the 2021 roof. Check the entire final
   rectangle, including across changes of pitch. At row 6291 only, test
   individual rigid frames across a shallow drainage change with less than

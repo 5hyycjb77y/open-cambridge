@@ -11,6 +11,158 @@ function aberdeen(id, main, width, face, bearing, paint, floors, opt) {
 }
 
 export const studies = {
+  11876:{
+    id:"92-60",main:37,bearing:64,paint:"b0a589 f2ecde 25343a 252a34",floors:[5.32,15.76,25.56],
+    sherman:true,windows:[],colors:[[[48,49,50,51,52,57,58,59,60,61,62],"#343d4b"],
+      [[32,33,34,40,41,42,76,77,78,79],"#eee9df"]],
+  },
+  6225:{
+    id:"436-4",main:14,bearing:28,paint:"e3b969 f5e6c6 793438 744239",floors:[6.12,17.8,27.6],windows:[],
+    bay:{x:17.21,width:6.29,face:0,bottom:18.92,top:25.5,depth:.5,rise:.11,
+      lights:[[19.25,5.55,0,2.87]],panels:true},
+    porch:{face:24,width:24.83,returns:[23,22],open:1,cap:17.8,depthRight:3.79,
+      closeBay:[[15,93],[16,28,0,.978]],steps:[17.86,9.23,7.51],doors:[13.86],doorWidth:3.86,
+      groundLite:false,groundPaint:0x37292a,backSurround:6.37,iron:true,tread:0x753f3c,riser:0xe6d6b9,
+      posts:[1.12,10.31,11.72,22.98,24.36],post:.46,turned:true,
+      piers:[[1.12,2.18],[11.01,3.01],[23.62,2.32]],apron:"lattice",rail:false,roofDoor:9.2},
+  },
+  12396:{
+    id:"64-21",main:8,bearing:88,paint:"554b56 efe9da 432e38",floors:[3.55,12.31],windows:[],
+    porch:{face:12,width:19.88,partial:9.818,returns:[null,18],closeBay:[[13,178]],
+      open:1,cap:11.316,backEave:13.207,posts:[.36,4.26,9.77],post:.32,apron:"lattice",
+      steps:[6.91,4.64,7.27],doors:[7.34],doorWidth:3.43,groundLite:false},
+  },
+  // Both Ellery flights have their own City steps polygon. They lead
+  // through separate breaks in the rail under a single sloping roof.
+  6532:{
+    id:"384-28",main:26,bearing:116,paint:"d3cdc5 756359 463731 ece8df",floors:[3.56,14.18],windows:[],
+    porch:{face:14,width:16.95,returns:[13,15],open:1,cap:13.746,backEave:16.746,
+      steps:[3.32,3.43,3.5],secondSteps:[14.72,3.94,3.69],doors:[3.35,14.21],
+      posts:[.34,5.63,11.89,16.62],post:.29,apron:"lattice",turned:true},
+  },
+  // The winter view at 10 Ellery is monochrome. The dark field and
+  // pale casings are visible, the hues are illustrative.
+  5668:{
+    id:"453-23",main:10,bearing:295,paint:"918780 bfb4a9 352d2b eae5d9",floors:[5.36,16.8],
+    pattern:"six",windows:[],
+    entry:{x:4.71,steps:[5.6,4.65,5.24],span:7.56,landing:1.12,doorWidth:3.77,
+      hoodHeight:14.8,projection:2.11,pilasters:true,surround:5.85,sideLights:true,
+      railColor:0x373033,finish:{iron:true},lite:true},
+  },
+  // The porch is inside the older front gable. The columns sit in
+  // front of the two windows, with the steps at the far right.
+  5369:{
+    id:"462-31",main:17,bearing:118,paint:"b4aca1 ece8e0 483d36",floors:[3.81,15.24],windows:[],
+    porch:{face:17,width:24.22,depth:6.2,returns:[16,13],shared:[16,13],open:1,cap:16.06,
+      doors:[20.99],doorWidth:3.85,posts:[1.07,8.57,16.4,23.29],turned:true,post:.98,
+      steps:[20.24,4.43,5.91],rail:false,apron:0x85796e,groundLite:false,
+      backWindows:[[6.43,3.99,1,{sill:1.91,h:6.19}],[14.68,2.97,1,{sill:2.14,h:5.81}]]},
+  },
+  5403:{
+    id:"462-4",main:0,bearing:118,paint:"99938d e7e4de 343535",floors:[4.37,13.23],windows:[],
+    porch:{face:4,width:24.93,returns:[6,5],open:0,doors:[22.26],doorWidth:3.53,
+      steps:[22.27,4.65,6.81],apron:0x847b70,post:.39,railColor:0x4a413d,groundLite:"french",
+      balcony:[22.31,.29,7.86,16.05,24.61]},
+  },
+  8890:{
+    id:"261-17",main:20,bearing:58,paint:"e9dfca f8f3e7 242623",floors:[3.47,14.56],
+    pattern:"six",windows:[],
+    entry:{x:20.56,doorX:19.91,steps:[20.59,5.78,4.55],span:8.11,landing:1.74,inset:1.47,
+      piers:.68,lintel:1.15,hood:false,hoodHeight:11.83,doorWidth:3.68,lite:"french",rails:[]},
+  },
+  9733:{
+    id:"239-8",main:3,bearing:37,paint:"867065 e7e2d6 6a3528",floors:[5.72,16.91],
+    pattern:"six",windows:[],gambrel:true,
+    colors:[[[3],"#d5cdba","#785f52"]],
+    entry:{x:18.56,steps:[18.56,9.82,4.07],span:11.47,landing:4.19,projection:5.44,
+      hoodHeight:15.21,hood:"hip",doorWidth:3.67,transom:1.19,lights:5,surround:7.35,
+      sideLights:true,posts:true,post:.41,lite:false,rails:[],finish:{tread:0xa49787}},
+  },
+  11269:{
+    id:"150-13",main:3,bearing:301,paint:"e5e3dc f8f6ed 383631",floors:[2.37,11.82],
+    pattern:"six",windows:[],
+    porch:{face:7,width:18.23,returns:[6,8],open:1,cap:10.18,doors:[3.42],doorWidth:3.16,
+      steps:[3.29,4.07,3.8],posts:[.27,6.2,12.18,17.94],post:.47,rail:false,apron:0x7c736c,
+      backWindows:[[8.69,2.94,1,{sill:1.74,h:5.28}],[14.55,2.93,1,{sill:1.88,h:5.39}]]},
+  },
+  11318:{
+    id:"141-30",main:13,bearing:148,paint:"92999a f0ede5 faf8ef",floors:[5.57,14.75],windows:[],
+    entry:{x:6.21,doorX:3.72,steps:[3.35,4.58,6.38],landing:4.16,span:10.83,
+      inset:3.88,hood:false,hoodHeight:14.19,doorWidth:3.02,screen:[6.68,11.51],
+      finish:{riser:0xa9a19a,tread:0x777b7f}},
+  },
+  // The archive view at 232 Norfolk is monochrome. The siding tone
+  // is an estimate. Its flanking bays are already in the City shell.
+  5493:{
+    id:"456-27",main:13,bearing:297,paint:"86878a f3f1eb 413e3e",floors:[2.04,13.03,23.96],windows:[],
+    entry:{x:9.34,steps:[9.07,5.58,2.75],span:6.02,landing:1.49,inset:2.32,transom:1.05,
+      hood:false,hoodHeight:11.09,doorWidth:4.44,lite:"french"},
+    bay:{x:9.44,width:9.73,face:9.73,depth:1.11,bottom:13.68,top:21.46,pediment:true,
+      panels:true,lights:[[14.68,6.23,8.49,0,2]]},
+  },
+  5608:{
+    id:"448-34",main:7,bearing:200,paint:"e7d785 f4f2e8 63997a",
+    floors:[4.38,14.1],windows:[],
+    entry:{x:27.04,steps:[26.4,4.33,4.31],landing:1.94,span:5.99,hood:"pediment",
+      hoodHeight:12.68,projection:2.8,posts:true,post:.34,doorWidth:3.78,railColor:0x303036,
+      finish:{iron:true,riser:0x904a38,tread:0xa4654c}},
+    bays:[
+      {x:7.99,width:10.94,face:10.94,depth:1.4,bottom:4.55,top:12.87,panels:true,
+        lights:[[6.34,5.58,9.5,0,3,"parlor"]]},
+      {x:7.99,width:10.94,face:10.94,depth:1.4,bottom:15.86,top:22.19,panels:true,
+        brackets:[-4,0,4],lights:[[16.2,5.36,9.78,0,3,"parlor"]]},
+    ],
+  },
+  7403:{
+    id:"347-13",main:5,bearing:294,paint:"34465a f4f1eb 419fb2",floors:[1.67,11.52],windows:[],
+    entry:{x:4.86,steps:[4.86,4.77,1.86],landing:1.14,span:5.32,projection:1.72,
+      hoodHeight:10.35,pilasters:true,doorWidth:3.47,lite:false},
+  },
+  7523:{
+    id:"342-10",main:2,bearing:114,paint:"c2ad90 f6f2eb 242222",floors:[2.33,12.6],windows:[],
+    entry:{x:19.51,steps:[19.44,4.55,3],span:5.03,landing:1.92,hood:false,doorWidth:4.2},
+    moreEntries:[{wall:1,bearing:204,x:27.71,steps:[28,5.31,2.3],span:5.62,
+      landing:1.76,hood:false,doorWidth:3.67}],
+    bay:{x:6.79,width:8.22,face:8.22,depth:1.69,bottom:12.76,top:21.07,rise:.51,
+      panels:true,brackets:[-3.31,3.31],lights:[[14.35,5.81,6.73,0,3]]},
+  },
+  7642:{
+    id:"342-2",main:6,bearing:113,paint:"797f88 f8f5ef b79651",floors:[4.15,13.54],
+    colors:[[[6],"#797f88","#ab7450"]],windows:[],
+    entry:{x:18.88,steps:[18.88,2.65,6.33],stairSide:"left",landing:2.91,span:6.64,
+      hood:"pediment",hoodHeight:12.86,projection:3.08,doorWidth:3.67,lite:true,
+      finish:{iron:true,riser:0x78462c,tread:0x985a38},railColor:0x222327,apron:0x754932},
+  },
+  // The photo on the 265 Norfolk lot shows the street building, 267.
+  // The larger rear building has a different ID and address points.
+  5955:{
+    id:"441-12",addresses:[31381],main:0,bearing:113,paint:"725767 f7f3ea efb424 f2f0e8",
+    floors:[1.5,11.26],windows:[],
+    entry:{x:19.99,steps:[20.08,6.03,3.66],landing:1.55,span:7.53,projection:2.51,
+      hoodHeight:11.11,lite:false,doorWidth:3.57,sideLights:true,surround:5.69,lights:5,
+      transom:.9,finish:{riser:0xd1c8b8,tread:0xa79784}},
+  },
+  5995:{
+    id:"456-7",main:8,bearing:293,paint:"dad294 f8f5e9 e6ddbd",
+    floors:[1.23,11.82,22.53,33.13],windows:[],
+    entry:{x:39.88,steps:[39.88,4.41,1.14],inset:2.26,landing:1.06,span:5.4,projection:2.78,
+      hood:"pediment",hoodHeight:10.31,doorWidth:3.72,pilasters:true,rails:[]},
+  },
+  14050:{
+    id:"649-23",main:1,bearing:129,paint:"f1e1b5 f6f5ec 222c36",floors:[2.08],windows:[],
+    entry:{underHood:[4,6,5],x:17.28,steps:[17.77,5.68,2.11],landing:2.43,span:6.24,
+      projection:2.84,hood:"pediment",hoodHeight:10.28,doorWidth:3.64,sideLights:true,
+      rails:[],apron:0x968879,finish:{riser:0x90847b,tread:0xa5968d}},
+  },
+  14435:{
+    id:"588-1",main:0,bearing:24,paint:"a38e8a 75655b b44e5c 30292a",
+    floors:[3.57,12.64],windows:[],
+    entry:{underHood:[12,14,13],x:6.68,steps:[5.18,5.74,4.44],span:7.98,landing:2.43,
+      doorWidth:3.49,hoodHeight:12.91,projection:2.25,pilasters:true,lite:false,sideLights:true,
+      surround:5.85,finish:{riser:0x9d928c,tread:0xb2a7a0}},
+    bay:{x:17.79,width:10.56,face:6.22,depth:2.22,bottom:2.87,top:21.92,rise:.54,
+      lights:[[4.26,5.62,3.61,1.88],[14.25,5.82,3.57,1.87]]},
+  },
   3968:{
     id:"704-23",main:2,bearing:218,paint:"b4b9bd f5f1e7 302a28",floors:[1.86,12.19],
     entry:{steps:[4.58,3.89,1.92],x:3.28,landing:1.92,span:6.17,projection:2.31,hoodHeight:11.72,

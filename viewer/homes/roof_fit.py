@@ -270,7 +270,7 @@ def recent_banks(grids, faces, base, points, bias, g, placed):
                     break
 
 
-def roof_light(box, faces, base, points, bias, g, placed):
+def roof_light(box, faces, base, points, bias, g, placed, *, twin=None):
     """A small glazed hatch seen in two surveys, with laser support.
 
     Some laser shots penetrate the glass. Use only the cluster at the
@@ -282,11 +282,25 @@ def roof_light(box, faces, base, points, bias, g, placed):
     fit = plane(faces, box, base, .08)
     if not fit or math.hypot(*fit[:2]) > 10000:
         return
+    # Do not count adjacent glazing as the roof around a curb. Verify
+    # that the companion is close, clear and on the same roof plane.
+    if twin is not None:
+        other = extent(twin, .08)
+        if box[2] != twin[2] or not 0 < footprint.distance(other) < .65:
+            return
+        neighbor = plane(faces, twin, base, .08)
+        offset = (np.array(twin[:2]) - box[:2]) @ axes(box[2]).T / 10
+        predicted = fit[2]/100 + offset @ np.array(fit[:2])/10000
+        if (not neighbor or math.dist(fit[:2], neighbor[:2]) > 100
+                or abs(predicted - neighbor[2]/100) > .06):
+            return
     if math.hypot(*fit[:2]) > 2400:
         # On a pitched roof, an apparent light could sit over a dormer
         # or straddle two planes in the scan. Check the adjacent return
         # heights against the same slope before seating its curb.
         strip = footprint.buffer(2.3).difference(footprint)
+        if twin is not None:
+            strip = strip.difference(other)
         ring = points[geo.contains_xy(strip, points[:, 0], points[:, 1])]
         axis = (ring[:, :2] - np.array(box[:2])/10) @ axes(box[2]).T
         delta = ring[:, 2] - (base+bias+fit[2]/100 + axis @ np.array(fit[:2])/10000)
@@ -301,6 +315,60 @@ def roof_light(box, faces, base, points, bias, g, placed):
     height = round(100*np.clip(np.median(near), .38, 1.36))
     placed.append(footprint)
     return [-1, *box, *fit, height]
+
+
+def observed_stack(reading, faces, base, points, bias, g, placed):
+    """A stack seen in a photograph and two aerials, with a measured roof seat.
+
+    Its top is an estimate from the facade. Require elevated returns at
+    that location, including on a pitch where the upper curb is close to
+    the ridge and some of the returns fall on the flashing.
+    """
+    *box, height = reading
+    if not (12 <= box[3] <= 60 and 12 <= box[4] <= 60):
+        return
+    footprint = extent(box, .17)
+    if not g.covers(footprint) or any(footprint.intersects(r) for r in placed):
+        return
+    fit = plane(faces, box, base, .17)
+    if not fit:
+        return
+    a, b, level = fit
+    span = (box[3]*abs(a) + box[4]*abs(b))/200000
+    rise = (height-level)/100
+    if rise-span < 1.62 or rise > 8.55:
+        return
+    q = points[geo.contains_xy(footprint, points[:, 0], points[:, 1])]
+    uv = (q[:, :2]-np.array(box[:2])/10) @ axes(box[2]).T
+    z = q[:, 2]-base-bias
+    caps = z[z > level/100 + uv @ np.array([a,b])/10000 + 1]
+    if len(caps) < 4 or np.ptp(caps) > .78 or abs(np.median(caps)-height/100) > 1.5:
+        return
+    placed.append(footprint)
+    return [0, *box, *fit, height, len(caps)]
+
+
+def lights_and_stacks(record, faces, base, points, bias, g, placed):
+    boxes = record.get("lights", [])
+    twins = {}
+    for i, j in record.get("pairs", []):
+        if (not isinstance(i, int) or not isinstance(j, int) or
+                not 0 <= i < j < len(boxes) or i in twins or j in twins):
+            raise ValueError("Invalid roof light pair")
+        twins[i], twins[j] = boxes[j], boxes[i]
+    parts, trial = [], placed.copy()
+    for i, box in enumerate(boxes):
+        light = roof_light(box, faces, base, points, bias, g, trial, twin=twins.get(i))
+        if not light:
+            raise ValueError(f"Check light {box} at {record['id']}")
+        parts.append(light)
+    for reading in record.get("stacks", []):
+        stack = observed_stack(reading, faces, base, points, bias, g, trial)
+        if not stack:
+            raise ValueError(f"Check stack {reading} at {record['id']}")
+        parts.append(stack)
+    placed[:] = trial
+    return parts
 
 
 def clusters(xy):
@@ -414,15 +482,11 @@ def build(cache, folder):
             items.extend(recent_banks(rec["grids"], faces, base, p, bias, g, placed))
             cells = sum(s.count("1") for grid in rec["grids"] for s in grid["rows"])
             fitted = sum(item[9]*item[10] for item in items if item[0] < 0)
-            if not fitted or fitted != cells:
+            if fitted != cells or not (cells or rec.get("lights") or rec.get("stacks")):
                 raise ValueError(f"Recheck {row} aerial. Supported {fitted} of {cells} cells.")
             summary["aerial cells"] += fitted
-            for box in rec.get("lights", []):
-                light = roof_light(box, faces, base, p, bias, g, placed)
-                if not light:
-                    raise ValueError(f"Check light {box} at {row}")
-                items.append(light)
-                summary["roof lights"] += 1
+            items.extend(lights_and_stacks(rec, faces, base, p, bias, g, placed))
+            summary["roof lights"] += len(rec.get("lights", []))
         for stack in projections(p[ok], err, g, faces, base, bias):
             q = extent(stack[:5], .17)
             if any(q.intersects(r) for r in placed):

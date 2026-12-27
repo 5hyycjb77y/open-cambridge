@@ -2,7 +2,7 @@ import { HOME } from "../rooms.js";
 import { canopy, stairRun } from "./entrance.mjs";
 import { local, point, wallFrame, backing, openWalls, supported } from "./frame.mjs";
 import { entryClearance } from "../entry.js";
-import { column, door, rail, sconce, sideLights, stairs, windowGroup } from "./joinery.mjs";
+import { column, door, latticework, rail, sconce, sideLights, stairs, windowGroup } from "./joinery.mjs";
 
 function skirt(p, w, depth, y, z, apron) {
   const { box, trim, fine } = p, c = w/2, ht = y-.49;
@@ -13,15 +13,6 @@ function skirt(p, w, depth, y, z, apron) {
     for (const x of [.26,c,w-.26]) box(x, 0, z-.046, .37, ht+.03, .177, trim);
     box(c, .12, z-.063, w-.22, .17, .16, trim);
     if (fine) latticework(p,.32,w-.32,.23,ht,z-.108);
-  }
-}
-
-function latticework(p, start, end, floor, ceiling, z) {
-  for (const s of [-1,1]) for (let y=floor-(end-start); y<ceiling; y+=.81) {
-    const a=Math.max(0,floor-y), d=Math.min(end-start,ceiling-y);
-    if (d-a<.1) continue;
-    const t=(d+a)/2;
-    p.box(s>0?start+t:end-t,y+t-.045,z+s*.04,d-a,.107,.084,p.trim,s);
   }
 }
 
@@ -52,15 +43,43 @@ function enclosure(p, w, base, top, pattern, panels, measured) {
   }
 }
 
-function gallery(p, floor, top, w, depth, stairs, opt, level, roof) {
+// At 390 Broadway the paired shafts share three stone pedestals.
+// Work from the post centres so neither shaft hangs off its cap.
+function pedestals(p, spec, floor, w) {
+  const height=floor+2.98, depth=1.57, z=-.34;
+  for (const [x,width] of spec.piers) {
+    if (x-width/2<0 || x+width/2>w) return;
+    p.box(x,-.14,z,width,height+.08,depth,0x79716a);
+    p.box(x,height-.17,z,width+.17,.22,depth+.22,0xaaa398);
+    if (p.fine) {
+      // The course joints are schematic. Stagger them at each lift.
+      const count=Math.round(height/1.03), h=(height-.15)/count;
+      for (let i=0;i<count;i++) {
+        const split=width*(i%2 ? .38 : .62), a=x-width/2;
+        for (const [l,r] of [[0,split],[split,width]]) {
+          const stone=[0x645f59,0x58504d,0x6c6966,0x615e5c][(i+(l ? 1 : 0))%4];
+          p.box(a+(l+r)/2,i*h,z,r-l-.052,h-.047,depth+.102,stone);
+        }
+      }
+    }
+  }
+  return spec.posts.every(a=>spec.piers.some(([x,width])=>Math.abs(x-a)+(spec.post+.17)/2<=width/2));
+}
+
+function gallery(p, floor, top, w, depth, stairs, opt, level, roof, second) {
   const { x, width } = stairs;
   const left = x-width/2, right = x+width/2;
   const full = level || opt.stairSide || opt.vestibule;
+  // Keep the rails between the two flights of a paired entry. Both
+  // openings use the actual width after seating between the posts.
+  const spans = full ? [[0,w]] : second ?
+    [[0,left],[right,second.x-second.width/2],[second.x+second.width/2,w]] :
+    [[0,left],[right,w]];
   const posts = opt.posts ?? [.42, w-.42];
   const near = -.265;
-  for (const a of posts) column(p, a, near, floor, top, opt.post ?? .46);
+  const seat=!level && opt.piers ? floor+3.03 : floor;
+  for (const a of posts) column(p, a, near, seat, top, opt.post ?? .46);
   if (opt.solidRail?.includes(level)) {
-    const spans = full ? [[0,w]] : [[0,left],[right,w]];
     for (const [l,r] of spans) if (r-l>.28) {
       p.box((r+l)/2,floor,near,r-l-.07,2.94,.26,p.wall);
       p.box((r+l)/2,floor+2.92,near,r-l+.024,.131,.4,p.trim);
@@ -68,11 +87,7 @@ function gallery(p, floor, top, w, depth, stairs, opt, level, roof) {
   } else if (level || opt.rail !== false) {
     for (let i = 1; i < posts.length; i++) {
       const a = posts[i-1], b = posts[i];
-      if (full) rail(p,a,b,near,floor);
-      else {
-        rail(p,a,Math.min(left,b),near,floor);
-        rail(p,Math.max(right,a),b,near,floor);
-      }
+      for (const [l,r] of spans) rail(p,Math.max(a,l),Math.min(b,r),near,floor);
     }
   }
   for (const a of [posts[0],posts.at(-1)]) {
@@ -87,7 +102,7 @@ function gallery(p, floor, top, w, depth, stairs, opt, level, roof) {
     } else if (d > 1) rail(p,-d+.08,near,a,floor,true);
   }
   if (!full) {
-    for (const a of [left,right]) {
+    for (const a of spans.flat().slice(1,-1)) {
       if (a < 0 || a > w || posts.some(px => Math.abs(px-a)<.37)) continue;
       column(p,a,near,floor,floor+3.13,.272,p.rail);
     }
@@ -153,6 +168,10 @@ export function betweenPosts(stair, spec, w) {
     if (x<stair.x) a=Math.max(a,x+margin);
     else b=Math.min(b,x-margin);
   }
+  for (const [x,width] of spec.piers ?? []) {
+    if (x<stair.x) a=Math.max(a,x+width/2+.12);
+    else b=Math.min(b,x-width/2-.12);
+  }
   if (b-a<2.5) return false;
   stair.x=(a+b)/2;
   stair.width=b-a;
@@ -198,8 +217,17 @@ export function porch(b, spec, ctx, main) {
   const { open, returns = [], omit = [], closeBay = [], steps, doors, extra, upper, enclosed } = spec;
   const full = use(spec.face, ctx.bearing);
   if (!full || !main || Math.abs(full.width-spec.width) > .1) return;
-  let frame = full;
-  if (spec.wing) {
+  let frame = full, keep;
+  if (spec.partial!=null) {
+    // One continuous street plane across two different building parts.
+    // Split at an original vertex and clip the porch portion only.
+    const left=full.tris.flatMap(([,s])=>s.map(x=>(full.start-x)*full.sign))
+      .find(a=>Math.abs(a-spec.partial)<.025);
+    if (!open || spec.wing || returns[0]!=null || !(left>2 && full.width-left>4)) return;
+    const [X,Y]=point(full,left);
+    frame={...full,X,Y,width:full.width-left};
+    keep={reg:full.reg,front:full,left};
+  } else if (spec.wing) {
     const {left=0,right=full.width}=spec.wing;
     const split=left || right;
     if (main.reg !== full.reg || split<5 || full.width-split<5 || !spec.depth) return;
@@ -241,7 +269,8 @@ export function porch(b, spec, ctx, main) {
     for (const i of omit) cuts.set(walls[i].reg, Infinity);
   }
   for (const i of [...returns,...omit,...cheeks]) if (i!=null) ctx.taken.add(walls[i].reg);
-  const shell = openWalls(faces,cuts,shared);
+  const shell = openWalls(faces,cuts,keep ? [...shared,keep] : shared);
+  if (keep) walls[spec.face].tris=shell.filter(t=>t[2]===full.reg);
   for (const edge of shared) {
     // One long wall also frames the open end of the porch. Preserve
     // the rest as a supported run for the usual side-window generator.
@@ -303,7 +332,14 @@ export function porch(b, spec, ctx, main) {
     // where a filled porch ran right into a bay.
     const from=spec.from ?? Math.max(-.035,start-.05), to=spec.to ?? Math.min(w+.035,start+main.width+.05);
     if (from>=to) return;
-    backing(shell, frame, from, to, -depth+.049, .01, top+.04);
+    // On a shed roof the back of the void can be considerably higher
+    // than the front fascia. Seat the replacement under the actual seam.
+    let back=top;
+    if (spec.backEave!=null) {
+      back=main.tris.flatMap(([pts])=>pts).find(p=>Math.abs(p[2]-spec.backEave)<.02)?.[2];
+      if (!(back>top && back<top+5 && Math.abs(depth+d)<.07)) return;
+    }
+    backing(shell, frame, from, to, -depth+.049, .01, back+.04);
     if (spec.vestibule) {
       // The small glassed-in entry and the open sitting porch share
       // one shed roof. Close the return between them at the deck.
@@ -358,13 +394,51 @@ export function porch(b, spec, ctx, main) {
   if (stair.width < 2.5 || stair.run < .5) return;
   if (open && !betweenPosts(stair,spec.stairSide ? {post:spec.post} : spec,approach.width)) return;
   const p = brush(frame);
+  let second;
+  if (spec.secondSteps) {
+    if (!open || spec.stairSide || notch || spec.vestibule || doors.length!==2) return;
+    second=stairRun(b,frame,shell,streets,spec.secondSteps);
+    if (!betweenPosts(second,spec,w) || second.x-stair.x<(second.width+stair.width)/2+.49 ||
+        Math.abs(doors[0]-stair.x)>stair.width/2 || Math.abs(doors[1]-second.x)>second.width/2) return;
+    second.flight=stairs(p,second.x,second.width,0,floors[0],second.run,p.stair);
+    if (!second.flight) return;
+  }
+  if (spec.balcony || spec.roofDoor!=null) {
+    // The flat top of an enclosed porch doubles as a landing. Pin
+    // the upstairs threshold to the deck and to the supporting wall.
+    const [at,...posts]=spec.balcony ?? [spec.roofDoor];
+    const height=front, first=posts[0], last=posts.at(-1);
+    const [x,gap]=local(main,...point(frame,at,-depth));
+    if (!Number.isFinite(floors[1]) || Math.abs(front-floors[1])>.12 ||
+        Math.abs(gap)>.15 || !supported(main,x,3.26,height+.025,height+7.48) ||
+        !supported(frame,at,3.26,front-.31,front-.01)) return;
+    if (spec.balcony) {
+      if (open || posts.length<2 || first<.13 || last>w-.13 || at<first+1.74 || at>last-1.74) return;
+    } else if (open!==1 || Math.abs(top-front)>.05 || depth<3) return;
+    for (let i=0;i<posts.length;i++) {
+      const a=posts[i];
+      if (i && a-posts[i-1]<.52) return;
+      p.box(a,height,-.23,.33,3.16,.33,p.rail);
+      p.box(a,height+3.12,-.23,.47,.146,.47,p.rail);
+      if (i) rail(p,posts[i-1],a,-.23,height);
+    }
+    if (posts.length) for (const a of [first,last]) rail(p,-depth+.11,-.23,a,height,true);
+    door(brush(main),x,height,0,3.09,p.accent,"french");
+  }
   stair.flight=stairs(brush(approach), stair.x, stair.width, -notch, floors[0], stair.run, p.stair);
   if (!stair.flight) return;
   stair.run-=notch;
   stair.clear-=notch;
   if (stair.run<=0) return;
   const z = open && !spec.vestibule ? -depth+.074 : 0;
-  for (const x of doors) door(p,x,floors[0],z,spec.doorWidth,p.accent,spec.groundLite);
+  for (const x of doors) door(p,x,floors[0],z,spec.doorWidth,spec.groundPaint??p.accent,spec.groundLite);
+  if (spec.backSurround) {
+    const w=spec.backSurround, x=doors[0];
+    if (z>=0 || doors.length!==1 || x<w/2 || x+w/2>frame.width ||
+        !sideLights(p,x,floors[0],w,spec.doorWidth,z)) return;
+    p.box(x,floors[0]+7.27,z+.18,w+.07,.45,.372,p.trim);
+    p.lamp(x,top-.97,-depth+.77,.48,.295,.48);
+  }
   if (spec.surround) {
     const x=doors[0], width=spec.surround, y=floors[0]+7.36;
     if (z!==0 || x<width/2 || x+width/2>(spec.vestibule ?? w) ||
@@ -385,6 +459,7 @@ export function porch(b, spec, ctx, main) {
   if (spec.light != null) sconce(p,spec.light,floors[0]+5.4,z);
   if (open) {
     skirt(p,w,depth-notch,floors[0],-notch,spec.apron);
+    if (spec.piers && !pedestals(p,spec,floors[0],w)) return;
     if (notch) {
       // The stair begins within the deck. Split its front strip into
       // two short returns, leaving the mapped opening clear.
@@ -400,7 +475,7 @@ export function porch(b, spec, ctx, main) {
       const end = i+1===open ? top : floors[i+1];
       deck(p,w,depth-(i ? 0 : notch),floors[i],i ? 0 : -notch);
       const roof = Math.abs(end-front)<.2 && (!floors[i+1] || spec.cap);
-      gallery(p,floors[i],end-(roof ? .65 : .84),w,depth,stair,spec,i,roof);
+      gallery(p,floors[i],end-(roof ? .65 : .84),w,depth,stair,spec,i,roof,second);
       if (i && upper?.[i-1] != null) door(p,upper[i-1],floors[i],z,3,spec.upperPaint);
     }
     if (floors[open] && !spec.cap) {
@@ -461,5 +536,5 @@ export function porch(b, spec, ctx, main) {
     if (enclosed) p.box(a,open ? floors[1] : floors[0],.145,.326,front-(open ? floors[1] : floors[0]),.29,p.trim);
   }
   p.box(w*.5,front-.36,.08,w+.28,.36,.35,p.trim);
-  return { shell, stair, frame:approach, depth };
+  return { shell, stair, frame:approach, depth, second };
 }
