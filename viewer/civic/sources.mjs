@@ -33,4 +33,9 @@ export const sources = {
     "https://resources.finalsite.net/images/v1764113331/dvwyxicu05jmrk6vnyqv/fma.pdf#page=4",
     "225 Windsor St",
   ],
+  15200: [
+    "School elevations · Cambridge Public Schools",
+    "https://resources.finalsite.net/images/v1764113327/p366xzxp6zd0qsqrmthq/cport.pdf#page=34",
+    "89 Elm St",
+  ],
 };

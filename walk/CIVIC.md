@@ -43,6 +43,14 @@ The 2010 school mesh includes a sloped surface over the front steps. Its lower e
 - The aerial locates the groups of solar panels on the upper roof and play markings and shades on the recessed roof. The lower deck sits about 39 ft above the model base. Court colors, climbing nets, paint and equipment are approximate.
 - Only this illustration substitutes an iron railing and painted gate for the generic rendering of fence 2394. It follows the whole survey path, including the inset opposite the entrance. The two curved planter walls remain. The gate is depicted closed. No changes were made to pedestrian routing.
 
+## Cambridgeport School
+
+[Row 15200 · 456-3](../walk.html#F_764821_2959852~row-15200) crosses four parcels. The [primary record, 86-105](https://www.cambridgema.gov/propertydatabase/4212), is labeled 87 Elm St and covers 67.362% of the footprint. Point 670 gives 89 Elm St on the same building.
+
+The [Cambridge Public Schools facilities assessment](https://resources.finalsite.net/images/v1764113327/p366xzxp6zd0qsqrmthq/cport.pdf#page=34), PDF pages 1, 3–4 and 34, distinguishes the 1903 school, 1980 addition and the covered entrance. Some openings were boarded during window work. The September 26, 2023 Assessing photo shows the later green frames. An 18.28 ft span is recessed 12.94 ft under the gym in the illustration. The bounds follow the relative width of the sign, column and step in the photographs. Door finishes and setback are approximate.
+
+The aerial and north elevation locate the half court, the sloping metal roof and a long mural. The colored wall uses an original geometric interpretation of the arch, foliage and crowd. It does not document individual figures or reproduce the mural.
+
 ## Recheck
 
 Run `node --test viewer/civic.test.mjs viewer/districts.test.mjs viewer/district-racks.test.mjs` after installing the viewer dependencies. The [architecture guide](DISTRICTS.md) describes the builds and browser checks. A different source date, peak, City ID, height, parcel list or unmeshed outline should trigger another review.

@@ -270,3 +270,23 @@ test("Fletcher Maynard keeps two round corners, the painted court, play roof and
     assert.equal(log[0].box.filter(([, y, , , , , color]) => y === 48.32 && color === 0xf9f4e7).length, 3);
   }
 });
+
+test("the Elm Street entrance is under the gym, leaving the upper brick wall intact", () => {
+  const [gym, ...walls] = trace(15200);
+  const { X, Y, u, v, w } = gym.f;
+  assert.equal(typeof gym.f.recess, "function");
+  assert.equal(walls.filter(({ f }) => f.recess).length, 1);
+  const door = gym.glass.find(([x, , z, , , type]) => x < 18 && z < 0 && type === 3);
+  assert.ok(door && door[2] < -12.4);
+  assert.ok(gym.sign.some((s) => s[5] === "CAMBRIDGEPORT SCHOOL"));
+  const q = (x, y) => [X + x * u, Y + x * v, y];
+  const triangles = gym.f.recess([[q(0, 0), q(w, 0), q(0, 39)], null, { nx: v, ny: -u }]);
+  const points = triangles
+    .flatMap(([p]) => p)
+    .map(([a, b, y]) => [(a - X) * u + (b - Y) * v, y, (a - X) * v - (b - Y) * u]);
+  assert.ok(points.some(([, , d]) => d < -12.9));
+  assert.ok(points.some(([, y, d]) => y > 35 && Math.abs(d) < 0.001));
+  for (const [x, y, d] of points) if (d < -0.01) assert.ok(x <= 18.29 && y <= 13.65);
+  const north = walls.find(({ f }) => f.w > 74 && f.bearing < 24);
+  assert.ok(north.form.length > 45 && north.apron.length > 45);
+});

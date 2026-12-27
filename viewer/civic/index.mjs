@@ -10,6 +10,7 @@ import { annex } from "./annex.mjs";
 import { inman } from "./inman.mjs";
 import { haggerty, plaza } from "./haggerty.mjs";
 import { fletcher } from "./fletcher.mjs";
+import { cambridgeport } from "./cambridgeport.mjs";
 
 const schedule = {
   3438: plaza,
@@ -19,6 +20,7 @@ const schedule = {
   8998: haggerty,
   9581: lexington,
   14585: fletcher,
+  15200: cambridgeport,
   15870: inman,
   18016: school,
 };
