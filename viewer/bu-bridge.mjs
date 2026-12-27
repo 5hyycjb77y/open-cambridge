@@ -319,7 +319,7 @@ function railing({ beam, rod, ball }, g) {
   }
 }
 
-function masonry({ beam, block, rod, ball }, { quad, strip }, g) {
+function masonry({ beam, block, rod, ball }, { quad, strip }, g, raised) {
   const [a, b] = towers;
   // Granite parapets on the approaches, with a rounded coping.
   for (const side of [-1, 1]) {
@@ -376,7 +376,9 @@ function masonry({ beam, block, rod, ball }, { quad, strip }, g) {
       block(s, o, d + 18.2, d + 18.7, 7.9, 5.5, coping);
     }
   // Side walls carry a masonry arch between each tower and its bank.
-  const openings = [[120, 173], [491, 546]];
+  // In the flat view there is no clearance for either arch. Its spring
+  // line is 1 ft above the datum, which would cross the entire roadway.
+  const openings = raised ? [[120, 173], [491, 546]] : [];
   const hollow = (s) => {
     for (const [p, q] of openings)
       if (s >= p && s <= q) {
@@ -789,7 +791,7 @@ export function buBridge(scene, terrain) {
     paint = sheets(road);
   arch(draw, level);
   railing(draw, level);
-  masonry(draw, skin, level);
+  masonry(draw, skin, level, terrain.enabled);
   towerFronts(road, draw, towers, level, { granite, coping });
   bronze(road, towers[1], level(towers[1]));
   roadway(draw, skin, paint, level);
