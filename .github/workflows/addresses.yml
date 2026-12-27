@@ -48,6 +48,7 @@ jobs:
       - name: Check the project
         if: steps.list.outputs.changed == 'true'
         run: |
+          python3 -m pip install -r requirements.txt
           npm ci --prefix viewer --ignore-scripts --no-audit --no-fund
           python3 check_project.py --viewer
       # Only this step receives GH_TOKEN. It never merges.

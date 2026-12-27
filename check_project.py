@@ -1,5 +1,6 @@
 """Check the shipped project from a fresh checkout. Never rewrite release files."""
 import argparse
+from importlib.util import find_spec
 from pathlib import Path
 import subprocess
 import sys
@@ -21,6 +22,11 @@ def main():
     python = sys.executable
     for folder in (".", "layers", "examples/amendment-bridge", "evidence", "addresses", "lots", "housing", "parking", "topo"):
         run(python, "-m", "unittest", "discover", "-s", folder, "-q")
+    run(python, "-m", "unittest", "discover", "-s", "walk", "-p", "test_extract_daytime_studies.py", "-q")
+    if all(find_spec(name) for name in ("numpy", "shapefile", "shapely")):
+        run(python, "-m", "unittest", "-q", "traffic.scenarios.test_build", "transportation.test_corridors")
+    else:
+        print("Skipped traffic scenario and corridor tests. Install the packages in requirements.txt to run them.", flush=True)
     run(python, "evidence/check.py")
     run(python, "permits.py", "--check")
     run(python, "building-models/test_records.py")
