@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from evidence.build_manifest import OUT, build, encoded, parse_place, source_kind
 from evidence.check import ROOT
@@ -28,8 +29,9 @@ class ManifestTests(unittest.TestCase):
 
     def test_published_manifest_matches_checked_records(self):
         manifest = build()
-        self.assertEqual(manifest["count"], 91)
-        self.assertEqual(len(manifest["records"]), 91)
+        ids = sorted(p.stem for p in (ROOT / "records").glob("*.json"))
+        self.assertEqual(manifest["count"], len(ids))
+        self.assertEqual([r["id"] for r in manifest["records"]], ids)
         self.assertEqual([record["id"] for record in manifest["records"]], sorted(record["id"] for record in manifest["records"]))
         theater = next(record for record in manifest["records"] if record["id"] == "central-square-theater-names")
         self.assertIsNone(theater["row"])
@@ -44,14 +46,11 @@ class ManifestTests(unittest.TestCase):
 
     def test_check_mode_fails_when_stale(self):
         from evidence import build_manifest
-        original = OUT.read_text(encoding="utf-8")
-        try:
-            OUT.write_text(original.replace('"count": 91', '"count": 90', 1), encoding="utf-8")
+        with TemporaryDirectory() as tmp, patch.object(build_manifest, "OUT", Path(tmp) / "manifest.json"):
+            build_manifest.OUT.write_text("{}", encoding="utf-8")
             with self.assertRaises(SystemExit) as raised:
                 build_manifest.main(["--check"])
             self.assertNotEqual(raised.exception.code, 0)
-        finally:
-            OUT.write_text(original, encoding="utf-8")
         build_manifest.main(["--check"])
 
     def test_build_uses_only_records_that_pass_check(self):

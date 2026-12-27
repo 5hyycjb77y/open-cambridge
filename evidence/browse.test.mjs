@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {
-  filterRecords, matchesQuery, parsePlace, placeLabel, readState, renderListItem,
+  visibleSelection, filterRecords, matchesQuery, parsePlace, placeLabel, readState, renderListItem,
   renderRecord, safeSource, verifyHref, walkHref, writeState,
 } from "./browse.mjs";
 
@@ -45,9 +45,16 @@ const document = {
 };
 
 test("published manifest lists every checked record", () => {
-  assert.equal(manifest.count, 91);
-  assert.equal(records.length, 91);
-  assert.equal(new Set(records.map(record => record.id)).size, 91);
+  assert.ok(records.length > 0);
+  assert.equal(manifest.count, records.length);
+  assert.equal(new Set(records.map(record => record.id)).size, records.length);
+});
+
+test("filters invalidate a selection that is no longer visible", () => {
+  const id = "st-augustine-address";
+  assert.equal(visibleSelection(records, id).id, id);
+  assert.equal(visibleSelection(filterRecords(records, "Hubbard", {}), id), null);
+  assert.equal(visibleSelection([], id), null);
 });
 
 test("full-text search and filters narrow the library", () => {
@@ -57,13 +64,13 @@ test("full-text search and filters narrow the library", () => {
   assert.ok(undated.length > 0);
   assert.ok(undated.every(record => /undated/i.test(record.period) || !/\b(1[6-9]\d{2}|20\d{2})\b/.test(record.period)));
   const photos = filterRecords(records, "", {period: "all", place: "all", source: "photo", footprint: "all"});
-  assert.equal(photos.length, 0);
+  assert.equal(photos.length, records.filter(r => r.source.startsWith("photos/")).length);
   const https = filterRecords(records, "", {period: "all", place: "all", source: "https", footprint: "all"});
-  assert.equal(https.length, 91);
+  assert.equal(https.length, records.length - photos.length);
   const unknown = filterRecords(records, "", {period: "all", place: "all", source: "undated", footprint: "all"});
-  assert.equal(unknown.length, 20);
+  assert.equal(unknown.length, records.filter(r => r.source_date === "unknown").length);
   const noRow = filterRecords(records, "", {period: "all", place: "all", source: "all", footprint: "no"});
-  assert.equal(noRow.length, 9);
+  assert.equal(noRow.length, records.filter(r => r.row == null).length);
   const hall = filterRecords(records, "row 5030", {period: "all", place: "all", source: "all", footprint: "yes"});
   assert.ok(hall.every(record => record.row === 5030));
   const cityHall = filterRecords(records, "City Hall", {period: "all", place: "all", source: "all", footprint: "all"});

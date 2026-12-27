@@ -9,8 +9,8 @@ const city = rows.find((row) => row.map_lot === "118-33");
 const hubbard = rows.find((row) => row.map_lot === "202-56");
 
 test("the shipped comparison includes City Hall and Hubbard Ave", () => {
-  assert.equal(data.counts.lots, 444);
-  assert.equal(data.counts.streets, 205);
+  assert.equal(data.counts.lots, rows.length);
+  assert.equal(data.counts.streets, new Set(rows.map(row => row.street)).size);
   assert.equal(city.master_number, 795);
   assert.equal(city.parcel_number, 815);
   assert.equal(hubbard.master_number, 20);

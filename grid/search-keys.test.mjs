@@ -158,7 +158,7 @@ test("Enter on a focused Street Atlas suggestion is left to the button", () => {
 
 test("Street Atlas keeps submit, pointer dismissal and suggestion-key wiring", () => {
   assert.match(atlas, /bindSearchKeys\(term,results,\{close:\(\)=>\{results\.hidden=true;\},open:\(\)=>!results\.hidden\}\)/);
-  assert.match(atlas, /\$\("search"\)\.onsubmit=e=>\{e\.preventDefault\(\);results\.querySelector\("button"\)\?\.click\(\);\}/);
+  assert.match(atlas, /\$\("search"\)\.onsubmit=e=>\{e\.preventDefault\(\);if\(!results\.hidden\)results\.querySelector\("button"\)\?\.click\(\);\}/);
   assert.match(atlas, /document\.addEventListener\("pointerdown",e=>\{if\(!e\.target\.closest\("#search"\)\)results\.hidden=true;\}\)/);
   assert.match(atlas, /button\(results,/);
 });

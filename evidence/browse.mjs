@@ -119,6 +119,10 @@ export function matchesFilters(record, filters = {}) {
   return true;
 }
 
+export function visibleSelection(visible, id) {
+  return visible.find(record => record.id === id) || null;
+}
+
 export function filterRecords(records, query, filters) {
   const phraseHits = records.filter(record => matchesQuery(record, query, {phraseOnly: true}) && matchesFilters(record, filters));
   if (fold(query) && phraseHits.length) return phraseHits;
@@ -300,16 +304,13 @@ function start() {
   function paint(focusDetail) {
     const state = currentState();
     visible = filterRecords(records, state.q, state);
-    if (selectedId && !visible.some(record => record.id === selectedId)) {
-      const chosen = records.find(record => record.id === selectedId);
-      if (!chosen) selectedId = "";
-    }
+    const selected = visibleSelection(visible, selectedId);
+    selectedId = selected?.id || "";
     status.textContent = visible.length
       ? `${visible.length.toLocaleString("en-US")} of ${records.length.toLocaleString("en-US")} records`
       : `No matching records. ${records.length.toLocaleString("en-US")} records are in the library.`;
     list.replaceChildren();
     for (const record of visible) list.append(renderListItem(document, record, record.id === selectedId));
-    const selected = records.find(record => record.id === selectedId) || null;
     paintDetail(selected, focusDetail);
     persist();
   }

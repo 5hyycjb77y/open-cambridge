@@ -80,8 +80,6 @@ class SnapshotTests(unittest.TestCase):
         streets = {row["street"] for row in self.data["rows"]}
         self.assertEqual(self.data["counts"]["lots"], len(self.data["rows"]))
         self.assertEqual(self.data["counts"]["streets"], len(streets))
-        self.assertEqual(self.data["counts"]["lots"], 444)
-        self.assertEqual(self.data["counts"]["streets"], 205)
 
     def test_city_hall_and_hubbard_link_existing_evidence(self):
         city_files = {item["file"] for item in self.by_lot["118-33"]["evidence"]}

@@ -91,6 +91,9 @@ def matching_evidence(row, records):
 def compare(addresses, parcels, records=None):
     """Return discrepancy rows using the issue #41 method."""
     lots = unique_standard_parcels(parcels)
+    by_id = {}
+    for parcel in lots.values():
+        by_id.setdefault(parcel["loc_id"], parcel)
     by_lot = defaultdict(list)
     for address in addresses:
         parcel = lots.get(address.get("maplot"))
@@ -103,7 +106,7 @@ def compare(addresses, parcels, records=None):
         if len(labels) != 1:
             continue
         master = next(iter(labels))
-        parcel = next(row for row in lots.values() if row["loc_id"] == loc_id)
+        parcel = by_id[loc_id]
         master_parts = numbered(master)
         parcel_parts = numbered(parcel.get("cdd_address"))
         if not master_parts or not parcel_parts:

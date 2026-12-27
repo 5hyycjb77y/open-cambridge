@@ -665,7 +665,7 @@ function events(){
     for(const [s,k] of names.filter(a=>a[2].includes(q)).sort((a,b)=>score(a[2])-score(b[2])||a[0].localeCompare(b[0])))add(s,k);
     if(!results.childElementCount)regular(results,"p","No street or grid match.");
   };
-  $("search").onsubmit=e=>{e.preventDefault();results.querySelector("button")?.click();};
+  $("search").onsubmit=e=>{e.preventDefault();if(!results.hidden)results.querySelector("button")?.click();};
   document.addEventListener("pointerdown",e=>{if(!e.target.closest("#search"))results.hidden=true;});
   bindSearchKeys(term,results,{close:()=>{results.hidden=true;},open:()=>!results.hidden});
   canvas.addEventListener("wheel",e=>{e.preventDefault();magnify(Math.exp(-Math.max(-150,Math.min(e.deltaY,150))*.006),e.offsetX,e.offsetY);},{passive:false});

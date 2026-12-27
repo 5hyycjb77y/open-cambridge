@@ -34,3 +34,7 @@ A public link is enough. Existing works keep their own terms. Only include a pho
 3. For this photo alone, add `"license": "CC-BY-4.0"` for [attribution](https://creativecommons.org/licenses/by/4.0/) or `"license": "CC0-1.0"` for [public domain dedication](https://creativecommons.org/publicdomain/zero/1.0/). Confirm your choice in the pull request. If unsure, leave the file out and share a link.
 
 Run `python3 evidence/check.py` from the project root, then rebuild the library catalog with `python3 evidence/build_manifest.py`. Anyone can check the source and comment on the pull request. The check reads local files only. People still need to verify the claim, privacy and rights. Adding a record leaves the map unchanged. Link the record from any later change that uses it.
+
+After editing records, run `python3 evidence/build_manifest.py` and
+`python3 addresses/build.py` from the repository root. Include changes to
+`evidence/manifest.json` and `addresses/discrepancies.json` in the same commit.
