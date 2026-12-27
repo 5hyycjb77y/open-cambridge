@@ -3435,6 +3435,38 @@ async function jump(i, initial = false, targetRow, address) {
 }
 // Every selection gets its own destination node. A slow fetch for a previous
 // building cannot overwrite the current card, including after loading a block.
+// A parcel address can describe a different entrance. Match both footprint
+// identifiers before naming an interior in the illustrated view.
+const mitEntrances = new Map([
+  [17053, {id:"668-31", title:"MIT Building 31 · Sloan Laboratories", label:"the level 3 bridge", stop:"?stop=u31",
+    source:"https://capitalprojects.mit.edu/projects/aeroastro-and-meche-building-31"}],
+  [17906, {id:"667-3", title:"MIT Building 45 · College of Computing", label:"the oak lobby", stop:"?stop=computing",
+    source:"https://computing.mit.edu/about/mit-stephen-a-schwarzman-college-of-computing-building/"}],
+  [14074, {id:"667-2", title:"MIT Building 46 · Brain and Cognitive Sciences", label:"the atrium", stop:"?stop=atrium",
+    source:"https://capitalprojects.mit.edu/projects/bcs-complex-building-46"}],
+  [3970, {id:"668-50", title:"MIT Building 50 · Walker Memorial", label:"Morss Hall", stop:"?stop=morss",
+    source:"https://listart.mit.edu/art-artists/walker-memorial-mural-1923-30"}],
+  [16938, {id:"668-57", title:"MIT Building 57 · Alumni Pool and Wang Fitness Center", label:"Alumni Pool", stop:"?stop=pool",
+    source:"https://daper.mit.edu/location/alumni-pool-and-wang-fitness-center/"}],
+  [3795, {id:"708-13", title:"MIT Kresge Auditorium · W16", label:"Kresge Auditorium", stop:"?stop=kresge",
+    source:"https://capitalprojects.mit.edu/projects/kresge-building-w16"}],
+  [17981, {id:"708-3", title:"MIT Linde Music Building · W18", label:"Thomas Tull Concert Hall", stop:"?stop=music",
+    source:"https://campusplanning.mit.edu/highlights-and-initiatives/seen-and-heard-the-new-edward-and-joyce-linde-music-building/"}],
+  [3922, {id:"708-18", sheet:true, title:"MIT Stratton Student Center · W20", label:"Student Center", stop:"?study=W20",
+    source:"https://web.mit.edu/origamit/www/assets/legacy/convention/conv25/conv_25_map.pdf"}],
+  [4006, {id:"708-20", sheet:true, title:"MIT Zesiger Center · W35", label:"Zesiger Center", stop:"?study=W35",
+    source:"https://news.mit.edu/2002/zesiger-pool-1009"}],
+  [3798, {id:"708-12", title:"MIT Chapel · W15", label:"MIT Chapel", stop:"?stop=chapel",
+    source:"https://capitalprojects.mit.edu/projects/mit-chapel-building-w15"}],
+  [17064, {id:"668-7", title:"MIT Building 7 · Rogers", label:"Lobby 7", stop:"",
+    source:"https://news.mit.edu/2002/lobby7-0109"}],
+  [17173, {id:"668-10", title:"MIT Building 10 · Maclaurin", label:"Memorial Lobby", stop:"?stop=m10",
+    source:"https://calendar.mit.edu/memorial_lobby"}]
+]);
+function mitEntrance(b) {
+  const entry = mitEntrances.get(b[4]);
+  return b[2] === "BLDG" && entry?.id === b[0] ? entry : null;
+}
 async function reportEvidence(panel, b, p) {
   const { events, profiles, unavailable } = await recordsFor(b, p);
   if (!panel.isConnected || chosen !== b) return;
@@ -3464,6 +3496,13 @@ async function reportEvidence(panel, b, p) {
       source.target = "_blank";
       source.rel = "noopener noreferrer";
     }
+  }
+  const entrance = !state.plain && mitEntrance(b);
+  if (entrance) {
+    const source = append("a", "MIT · " + entrance.label + " ↗");
+    source.href = entrance.source;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
   }
   const campus = !state.plain && landmarkFor(b);
   if (!state.plain && isFoundry(b) && hasModel(foundryRow)) {
@@ -3517,6 +3556,7 @@ function describe(b) {
     matched = !!model && hasModel(b[4]);
   const line = (a, v) => "<dt>" + a + "</dt><dd>" + clean(v) + "</dd>";
   const landmark = !state.plain && landmarkFor(b);
+  const entrance = !state.plain && mitEntrance(b);
   const foundry = !state.plain && isFoundry(b) && matched;
   const redrawn = !state.plain && !avenue?.affected.has(b[4]) && squareBuilding(b);
   const facade = !state.plain && avenue?.affected.get(b[4]);
@@ -3544,18 +3584,20 @@ function describe(b) {
       : "A registered city mesh is unavailable here.";
   let html =
     "<h2>" +
-    clean(!state.plain && b[4] === 17977 && b.business?.peak ? "585 Kendall Street" : foundry ? "The Foundry · " + site : landmark ? landmark.title : redrawn ? redrawn.name || site : site) +
+    clean(!state.plain && b[4] === 17977 && b.business?.peak ? "585 Kendall Street" : foundry ? "The Foundry · " + site : landmark ? landmark.title : entrance ? entrance.title : redrawn ? redrawn.name || site : site) +
     "</h2>" +
     (redrawn ? '<p class="campusLinks"><a href="' + clean(redrawn.source) + '" target="_blank" rel="noopener">See the drawings and photos ↗</a></p>' : "") +
+    (entrance ? '<p class="campusLinks"><a href="campus/inside.html' + entrance.stop + '">' +
+      (entrance.sheet ? 'View ' + entrance.label + ' drawing' : 'Enter ' + entrance.label) + ' →</a></p>' : "") +
     (landmark ? '<p class="campusLinks"><a href="' + landmark.url + '">Explore ' + landmark.place +
       ' in 3D →</a>' + (landmark.id === "668-32" ?
-      ' <a href="campus/?site=mit&view=tunnels">See the tunnels →</a>' : '') + '</p>' : "") +
+      ' <a href="campus/inside.html?stop=m32">Enter Stata →</a> <a href="campus/?site=mit&view=tunnels">See the tunnels →</a>' : '') + '</p>' : "") +
     '<div id="lotAddresses"></div>' +
     (p ? '<div id="permits"></div>' : "") +
     (p ? '<div id="envelope"></div>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
-    (landmark || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : door && p?.[0] ? line("Parcel address",p[0]) : "") +
+    (landmark || entrance || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : door && p?.[0] ? line("Parcel address",p[0]) : "") +
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=
@@ -3872,10 +3914,27 @@ function controls(locate) {
       }
     }
     const campus = landmarks.filter(l => !query || (query.length >= 3 && l.search.split(" ").some(name => name.startsWith(query))));
+    // Keep the usual street abbreviations applied by norm().
+    const inside = (!query || query.length >= 3) && [
+      ["insidemit mitinteriors 77massave", "", "Walk the Infinite Corridor and tunnels"],
+      ["lobby7 mitlobby7", "?stop=m7", "Lobby 7"],
+      ["infinitecorridor", "?stop=m3", "Infinite Corridor"],
+      ["lobby10 mitlobby10 memoriallobby", "?stop=m10", "Memorial Lobby"],
+      ["mittunnels statatunnels", "?stop=t32", "Beneath Stata"],
+      ["statacenter mitstata studentst", "?stop=m32", "Student Street"],
+      ["mitchapel chapel", "?stop=chapel", "MIT Chapel"],
+      ["tunnelwalk borderline mitmurals mitglasslab glasslab", "?tour=tunnels", "Walk from the courtyard to the murals"],
+      ["mit45 building45 schwarzman collegeofcomputing", "?stop=computing", "College of Computing"],
+      ["mit46 building46 brainandcognitivesciences", "?stop=atrium", "Brain and Cognitive Sciences atrium"],
+      ["mit50 building50 morsshall walkermemorial", "?stop=morss", "Morss Hall"],
+      ["mit57 building57 alumnipool", "?stop=pool", "Alumni Pool"],
+      ["mitw16 kresgeauditorium", "?stop=kresge", "Kresge Auditorium"],
+      ["mitw18 lindemusicbuilding thomastull", "?stop=music", "Linde Music Building"]
+    ].find(([names]) => names.split(" ").some(name => name.startsWith(query)));
     const tunnels = !query || (query.length >= 3 && ["tunnels", "mittunnels", "statatunnels", "mit", "stata"].some(name => name.startsWith(query)));
     const matches=matchPlaces(query), spans=matchBridges(query);
     // A named place is a real match. Skip spelling suggestions, such as State St for Stata.
-    if ((hits[0]?.corrected || hits[0]?.nearby) && (campus.length || tunnels || matches.length || spans.length)) hits = [];
+    if ((hits[0]?.corrected || hits[0]?.nearby) && (campus.length || inside || tunnels || matches.length || spans.length)) hits = [];
     found = hits;
     if (!hits.length) list.innerHTML = "<span>No match. Try another number, street or map-lot.</span>";
     else
@@ -3893,16 +3952,17 @@ function controls(locate) {
               "</small></button>",
           )
           .join("");
-    if (campus.length || tunnels) {
+    if (campus.length || inside || tunnels) {
       const link = (url, name, label) => '<button data-campus="' + url + '">' + name + '<small>' + label + '</small></button>';
       const items = campus.map(l => link(l.url,l.title,l.place)).join("") +
+        (inside ? link("campus/inside.html" + inside[1], "Inside MIT", inside[2]) : "") +
         (tunnels ? link("campus/?site=mit&view=tunnels","MIT tunnels","Cutaway") : "");
       list.innerHTML = (query ? "" : "<span>Explore a campus</span>") + items + (hits.length ? list.innerHTML : "");
     }
     if (matches.length || spans.length) {
       const places = matches.map(p => '<button data-place="'+p.id+'">'+p.title+'<small>'+p.hint+'</small></button>').join("");
       const bridges = spans.map(b => '<button data-stop="'+b.stop+'">'+b.title+'<small>'+b.hint+'</small></button>').join("");
-      const other = hits.length || campus.length || tunnels ? list.innerHTML : "";
+      const other = hits.length || campus.length || inside || tunnels ? list.innerHTML : "";
       const first = namesBridge(query) || !other;
       const items = places + (first ? bridges : "");
       list.innerHTML = (items ? '<span>Walk here</span>' + items : "") + other + (first ? "" : bridges);
@@ -4324,7 +4384,7 @@ function controls(locate) {
     showMode();
     setWalk(false);
     await loadBlock(true);
-    if (chosen && (landmarkFor(chosen) || isFoundry(chosen) || squareBuilding(chosen) || districtStudy(chosen))) describe(chosen);
+    if (chosen && (landmarkFor(chosen) || mitEntrance(chosen) || isFoundry(chosen) || squareBuilding(chosen) || districtStudy(chosen))) describe(chosen);
     else if (!$("detail").hidden) showPermits();
     trees.visible = !state.roof;
   }
