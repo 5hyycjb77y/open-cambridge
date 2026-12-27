@@ -133,8 +133,9 @@ def camera(i, p, height, shapes, tree, buildings):
     # A small sideways shift keeps the full railing in the frame.
     angle += {9845: .22, 14707: .36}.get(buildings[i][4], 0)
     # The pitched roof trim on York Pl and Leonard Ave extends beyond the
-    # footprint screen. Raise these views to clear the new eaves.
-    minimum = {5385: 39, 7766: 34}.get(buildings[i][4], 25)
+    # footprint screen. Raise these views to clear the new eaves. Behind
+    # Milton St, the modeled gable on Russell St is taller than its City box.
+    minimum = {5385: 39, 7766: 34, 12689: 36}.get(buildings[i][4], 25)
     degrees = max(minimum, min(67, math.ceil(pitch[best]*180/pi)))
     return [round(x, 2), round(y, 2), round(radius), round(atan2(sin(angle), cos(angle)), 4),
             degrees, round(height+1.8, 1)]

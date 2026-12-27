@@ -1,0 +1,122 @@
+# Residential illustrations in Walk
+
+These are additions to Illustrated, in local survey feet. They do not
+change the City model, Geometry, parcel records, entrances in the address
+data or collision. Append `?homes=0` before a location hash to compare.
+After rebuilding, try `walk.html?light=day#point=3410,-4726` and look west
+along Columbia Terrace, then inspect 55–59 Columbia from the street.
+
+## What is covered
+
+`rows.json` lists eligible solids, not individual photo readings. On the
+December 23, 2026 snapshot, 6,673 are eligible and 6,480 emit a detail,
+illustrated connection or roof finish in the offline close-view check.
+The groups below overlap.
+
+- 86 elevations in `studies.mjs` refer to exterior photographs. 50 have
+  individually drawn porches. `openings.mjs` gives façade coordinates in
+  feet for 46 of the studies. Sill elevations are relative to the Walk
+  building seat. Materials, unseen faces and small details are estimates.
+- Other homes use estimates constrained by actual wall triangles, neighbor
+  roofs, grade, steps, decks, perimeters and the street. A wing gets no
+  automatic entrance. Separate City address points support the three
+  Columbia Terrace studies. The pointers do not assign a door to a unit.
+- 3,727 roof colors have paired aerial readings or an explicit reviewed
+  exception. 183 roofs have panels. The 2018 survey provides outlines,
+  not a module count. On 16 additional roofs, 588 panel positions are
+  estimated from major joints or rail spacing in a newer image. 19
+  openings are drawn as roof lights. Lidar projections are capped shapes
+  of uncertain purpose. Neither installations nor capacities are certified.
+
+## Adding or retiring a building
+
+First check open work, `building-models/specs`, studies, permit lots and
+records. Match the snapshot row, City ID, mesh date and all parcel overlaps.
+A parcel can contain multiple solids and IDs repeat. Edit source, then
+run `node viewer/homes/select.mjs --write` to refresh the eligible list
+and links. Do not add a finished model until its row and conflicting
+details are removed from this fallback. Selection reads the saved models in
+[the kit](../../building-models/specs/) directly, including the estimated
+openings from [#170](https://github.com/burhanazeem/open-cambridge/pull/170).
+Check [the work board](https://github.com/burhanazeem/open-cambridge/issues/173)
+for other contributions. See `select.mjs`
+for the reviewed 0.0008% corner overlap at 243 Columbia.
+
+For a new photo reading use the [model kit](../../building-models/WORKFLOW.md).
+Identify the correct solid and visible wall, solve camera controls where
+available, project openings onto the actual display plane and reproject the
+drawn edges. Exclude occluded controls. Inspect silhouettes and compare
+the same camera in both views. A good façade fit is not a whole-model
+gate result. If the evidence no longer fits, keep the generic illustration
+and flag the site for review. Never batch-fetch the assessor database.
+
+## Sources and limits
+
+Checked December 27, 2026. No photographs or lidar tiles ship with the
+viewer. Source hashes refer to the inputs used for reading, not to the
+HTML around them.
+
+- `evidence/sources.json` stores kind, public record number, capture date
+  if known and SHA-256 by row. `evidence.mjs` builds the links. The 79
+  City of Cambridge [assessor](https://www.cambridgema.gov/propertydatabase)
+  readings used saved exterior material. Four additional readings use
+  [Historical Commission](https://cdash.cambridgema.gov/s/cdash) survey
+  views. Older photos can predate changes. No claim of current paint color.
+- [HRI](https://www.homeownersrehab.org/properties/columbia-terrace)
+  and three historical survey records cover Columbia Terrace. See
+  `evidence/terrace.json` for locators and limitations. No names or
+  observations of occupants are needed.
+- City building, parcel, terrain, step and street geometry comes from the
+  project snapshot. [USGS Central Eastern Massachusetts 2021 lidar](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json)
+  helps reject poor roof fits. Multiple returns through glazing are possible.
+  The City [rooftop solar layer](https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_rooftopsolarpanels)
+  is checked with the source fingerprint in `../commercial-roofs.py`.
+- City GIS [2021](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2021/MapServer),
+  [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2023/MapServer)
+  and [2026](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer)
+  images use EPSG:2249. The paired sampler rejects inconsistent brightness,
+  shadows, vegetation and low coverage. `evidence/finishes.json` gives
+  reviewed image bounds, sizes, hashes and exceptions. `arrays.json` in
+  that directory gives occupied positions, spacing and dimensions in feet,
+  angles in milliradians and roof-light boxes in tenths of a foot. A
+  surveyed block can differ from the 2021 roof. Check the entire final
+  rectangle, including across changes of pitch. At row 6291 only, test
+  individual rigid frames across a shallow drainage change with less than
+  0.093 ft of separation on the entire quantized footprint.
+
+## Reproduce
+
+Run at repository root with Node 24 and the project dependencies.
+
+```sh
+node viewer/homes/select.mjs
+node --test viewer/homes.test.mjs
+node viewer/homes/check.mjs --openings
+python3 street_build.py
+node viewer/circuit-build.mjs
+```
+
+The selection and exhaustive checks use only tracked inputs. The latter
+verifies the actual mesh tiles and both levels of joinery detail. Add
+`--json` for per-row coverage. The Python checks use the model kit
+environment plus the dependencies of the commercial roof builder.
+Cache raw files outside the checkout. The following examples use
+`$cache` for that directory. Save the City
+[solar archive](https://gis.cambridgema.gov/download/shp/BASEMAP_RooftopSolarPanels.shp.zip)
+as `$cache/RooftopSolarPanels.zip`. Only the two preparation commands
+accept `--download` to retrieve missing USGS and aerial inputs.
+
+```sh
+python3 viewer/homes/test_roofs.py
+python3 viewer/homes/laser.py "$cache/laser"
+python3 viewer/homes/aerial.py "$cache/flights"
+python3 viewer/homes/roof_fit.py "$cache/laser" "$cache"
+python3 viewer/homes/mansards.py "$cache/laser"
+python3 viewer/homes/roof_colors.py "$cache/laser" "$cache" "$cache/flights"
+```
+
+Compare the printed source fingerprints before refreshing a snapshot.
+USGS tiles gave `c5e010c2d3858881a51c3537358b862d0e726f2280d293d0cf79e3ec653407b6`.
+The paired City images gave `5b250b58109a69e5ca53bff3a0447ac2a832cc8bb1f9ef8540064ac1225bca09`.
+The last three commands compare with the tracked results. Use `--write`
+only after reviewing changes to the inputs and protected rows.

@@ -1,0 +1,27 @@
+import sources from "./evidence/sources.json" with { type: "json" };
+
+// Links go to a public record, never to copied imagery. The capture date
+// is optional. A file modification date is not evidence of when it was taken.
+export function exteriorSource(row) {
+  const source=sources[row];
+  if (!source) return;
+  const [kind,id,date]=source;
+  if (!Number.isInteger(id) || id<=0) return;
+  if (kind==="hri") return {
+    label:"Columbia Terrace photographs",
+    url:"https://www.homeownersrehab.org/properties/columbia-terrace",
+    note:"This front draws on HRI’s exterior photographs. Hidden walls, colors and some dimensions are estimates.",
+  };
+  if (kind==="survey") return {
+    label:"Historical survey",
+    url:"https://cdash.cambridgema.gov/s/cdash/item/"+id,
+    note:"The front draws on a Historical Commission photograph. Later changes may be missing. Colors and unseen details are estimates.",
+  };
+  if (kind!=="assessor") return;
+  const year=date ? "a "+date.slice(0,4) : "an undated";
+  return {
+    label:"Assessor record",
+    url:"https://www.cambridgema.gov/propertydatabase/"+id,
+    note:"The front draws on "+year+" assessor photo. Colors, hidden walls and some dimensions are estimates.",
+  };
+}

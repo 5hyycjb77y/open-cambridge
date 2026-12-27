@@ -13,6 +13,7 @@ import { nearBrook } from "./avenue-brook.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
 import { boathouseGrove } from "./district-riverside.mjs";
 import { addDecks } from "./neighborhoods/decks.mjs";
+import { residentialFronts } from "./homes/index.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
@@ -88,7 +89,8 @@ import { riverBank, nearBasin } from "./river-level.mjs";
 import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
-import { housesSteps, ensureTiles, hasModel, modelFor, setFacadeSharpness, shellInputs } from "./houses.js";
+import { modelNote } from "./house-models.mjs";
+import { housesSteps, ensureTiles, hasHouse, hasModel, modelFor, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { dispose, disposeMaterials } from "./dispose.js";
 import { addExtraTrees, treeIndex, treeCard, treeHit } from "./tree-records.mjs";
@@ -1162,7 +1164,7 @@ async function buildBlock(seq, x, y, force) {
   const station = !bank && !state.plain && state.districts && state.memorial &&
     byRow.has(17920) && near(byRow.get(17920).box, x, y, 750);
   const [missing, waterfront] = await Promise.all([
-    ensureTiles(x, y), studies ? walkWaterfront(modelFor) : null,
+    ensureTiles(x, y, state.plain), studies ? walkWaterfront(modelFor) : null,
   ]);
   if (seq !== stamp) return;
   // A cached full study can cover a missing tile. Keep valid compact
@@ -1271,7 +1273,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     const ids = new Set(sites.map((site) => site.id));
     const { houses: far, transfer } = shellInputs(group, x, y, (b) =>
       ids.has(b[0]) || frontages?.has(b[4]) || (records?.has(b[4]) && !houseRows.has(b[4]) && !distantSites.has(b[4])) ||
-      isFoundry(b) || landmarkFor(b) || (avenueFronts && isAvenueStudy(b)) || (squareFronts && drawnHere(b)), walkDetail);
+      isFoundry(b) || landmarkFor(b) || (avenueFronts && isAvenueStudy(b)) || (squareFronts && drawnHere(b)), walkDetail, state.plain);
     if (far.length || sites.length) buildings = requestBuildings(seq, { houses: far, sites }, transfer);
   }
   yield;
@@ -1396,21 +1398,27 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const mine = squareFronts ? addHarvardSquare(h, remaining, x, y, nextMats, finished, avenueFronts ? isAvenueStudy : null) : remaining;
   if (squareFronts) drapeSquareDetails(h, squareStart, terrain);
   yield;
+  const riseAt = terrain.enabled ? (b, east, north) => {
+    if (!terrainSites.has(b)) terrainSites.set(b, buildingSite(b, terrain, streets));
+    return terrain.elevationAt(east, north) - terrainSites.get(b).base;
+  } : undefined;
   const nextDistrict = stage.district = districtLayer({
     sites: frontages, group: h, near: group, streets, x, y, ground: g, walk: nextMats.walk, terrain,
     sky: lighting.windowSky, mobile: innerWidth < 700, fineRange: walkDetail.residential, trimCell: walkDetail.facadeCell, drawRange: walkDetail.district, overlap: stride + 65, field: street?.field,
-    riseAt: terrain.enabled ? (b, east, north) => {
-      if (!terrainSites.has(b)) terrainSites.set(b, buildingSite(b, terrain, streets));
-      return terrain.elevationAt(east, north) - terrainSites.get(b).base;
-    } : undefined,
+    riseAt,
   });
   yield;
   const appearances = new Map();
-  yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, walkDetail, appearances, distantSites);
+  const homes = !state.plain && new URLSearchParams(location.search).get("homes") !== "0"
+    ? residentialFronts(h, nextMats, streets, walkDetail, P, g, x, y,
+        (view,e,n)=>riseAt?.(byRow.get(view[4]),e,n) ?? 0,group) : null;
+  yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, walkDetail, appearances, distantSites, homes);
   yield;
   if (!state.plain && (nextBankRows || pilot.size))
     studyRoofs(h, byId, byRow, nextBankRows, records, x, y);
   yield;
+  const paths = homes?.paving.finish();
+  if (paths) paths.geometry = yield* drapeGeometrySteps(paths.geometry, terrain, [x, y]);
   const aprons = nextDistrict?.finish();
   for (const mesh of [aprons, nextDistrict?.gravel])
     if (mesh) mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, [x, y]);
@@ -3589,6 +3597,32 @@ async function reportEvidence(panel, b, p) {
     source.title = "Source checked " + e.checked;
   }
   if (unavailable.length) append("small", "Unavailable here · " + unavailable.join(" and "));
+  if (!state.plain && hasHouse(b)) {
+    const link = append("a", "Model sources and checks ↗");
+    link.href = "https://github.com/burhanazeem/open-cambridge/blob/main/building-models/specs/" + b[4] + ".json";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  const drawing = !state.plain && solids?.userData.housingDetails?.get(b[4]);
+  if (drawing?.source) {
+    append("small", drawing.source.note);
+    const link = append("a", drawing.source.label + " ↗");
+    link.href = drawing.source.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  if (drawing?.roof?.banks > drawing?.roof?.recent) {
+    const link = append("a", "City solar outlines ↗");
+    link.href = "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_rooftopsolarpanels";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  if (drawing?.roof?.recent || drawing?.aerial) {
+    const link = append("a", "City aerial survey ↗");
+    link.href = "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
   if (!state.plain && b.business?.peak) {
     for (const [label,url] of projectSources(b[4])) {
       const source = append("a", label + " ↗");
@@ -3725,7 +3759,10 @@ function describe(b) {
         .map((k) => (k === "porches" ? "porch" : k))
         .join(", "),
     );
-  if (!state.plain && !pilot && b.windows) html += line("Window layout", "Illustrative");
+  if (!state.plain && !pilot && b.windows) {
+    const source = solids?.userData.housingDetails?.get(b[4])?.source;
+    html += line("Window layout", source ? "Photo-guided front" : "Illustrative");
+  }
   if (b[9]?.completed) html += line("Project completion", String(b[9].completed));
   if (b[9]?.reviewed) html += line("Source checked", b[9].reviewed);
   if (b[9]?.name) html += line("Building", b[9].name);
@@ -3752,11 +3789,18 @@ function describe(b) {
     if (work.equipment)
       flags.push("Equipment follows 2018 City rooftop outlines. Heights and finishes are approximate.");
   }
+  if (!state.plain && hasHouse(b)) flags.push(modelNote(b));
   const joinery = solids?.userData.housingDetails?.get(b[4]);
   if (joinery && !state.plain) {
     if (joinery.pitch) flags.push("The illustrated " + joinery.pitch +
       " roof follows the assessor category. Its slopes and orientation are estimates.");
-    flags.push("Windows, woodwork and exterior colors are illustrative. Parcel use may cover multiple buildings.");
+    if (joinery.wing) flags.push("Exterior details are illustrative. This secondary structure has no separate dwelling or entrance assigned here.");
+    else if (!joinery.source) flags.push("Windows, woodwork and exterior colors are illustrative. Parcel use may cover multiple buildings.");
+    if (joinery.aerial) flags.push("Roof colors are estimated from City aerial photographs.");
+    if (joinery.roof?.recent) flags.push((joinery.roof.lights ? "Solar rows and roof lights" : "Solar rows") +
+      " follow the 2026 City aerial. Mounts and panel divisions are estimates.");
+    if (joinery.roof?.banks > joinery.roof?.recent) flags.push("Solar panels follow 2018 City outlines. Mounts and panel divisions are estimates.");
+    if (joinery.roof?.stacks) flags.push("Raised roof details follow 2021 laser returns. Their function is unknown.");
   }
   if (p && b[5][0][1] < 90)
     flags.push("Showing the largest parcel overlap (" + fmt(b[5][0][1]) + "%).");
@@ -4845,7 +4889,7 @@ async function start() {
   // walk coordinates (median offset exactly that across all 12,920 parcels). loadBlock
   // shares the in-flight tile promises and retries any failed requests.
   const opening = /^F_(\d{6})_(\d{7})$/.exec(location.hash.slice(1).split("~")[0] || "F_766939_2960510");
-  if (opening) void ensureTiles(+opening[1] - 761000, +opening[2] - 2963000);
+  if (opening) void ensureTiles(+opening[1] - 761000, +opening[2] - 2963000, location.hash.split("~").includes("geometry"));
   const elevation = fetch("data/terrain.json", { signal: AbortSignal.timeout?.(8000) })
     .then(response => {
       if (!response.ok) throw Error("Missing elevation grid");
