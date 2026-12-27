@@ -34,6 +34,7 @@ import { moses } from "./moses.mjs";
 import { simoni } from "./simoni.mjs";
 import { fieldHouse } from "./russell-field.mjs";
 import { mccrehan } from "./mccrehan.mjs";
+import { boardman } from "./boardman.mjs";
 
 const schedule = {
   3438: plaza,
@@ -54,6 +55,7 @@ const schedule = {
   12741: reservoir,
   13067: mccrehan,
   13288: fieldHouse,
+  14212: boardman,
   14241: paul,
   14321: tabernacle,
   14585: fletcher,

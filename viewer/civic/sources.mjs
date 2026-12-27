@@ -128,4 +128,10 @@ export const sources = {
     "https://www.mass.gov/locations/francis-j-mccrehan-memorial-swimming-and-wading-pool",
     "359 Rindge Ave",
   ],
+  14212: [
+    "Existing school · City site assessment",
+    city +
+      "/-/media/images/cdd/planning/centralsquarelots/appa_centralsqlotspreliminarysiteassessments_compressed.pdf#page=36",
+    "105 Windsor St",
+  ],
 };

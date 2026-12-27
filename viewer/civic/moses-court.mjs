@@ -4,8 +4,9 @@
 import { pivot } from "../neighborhood-joinery.mjs";
 import { rail } from "../district-stonework.mjs";
 
-const railPaint = 0x3c4847,
-  baseTint = 0x98877b,
+import { guard, blend, railPaint } from "./ramp-rails.mjs";
+
+const baseTint = 0x98877b,
   top = 0xc9c3b6,
   edge = 0xa69b8a,
   cap = 0xded8ce;
@@ -21,7 +22,6 @@ const left = 48.44,
 const t0 = -10.33,
   t1 = -36.24,
   rampStart = -2.73;
-const blend = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
 const run = (a, b, from, to, z) => blend(a, b, (z - from) / (to - from));
 const surface = (z) => run(deck, back, t0, -41.2, z);
 
@@ -47,19 +47,6 @@ function levels(low, entry) {
   };
 }
 
-// A post and its inclined rails share endpoints with the ramp deck.
-function guard(p, x, z, u, v, a, b, solid = false) {
-  const len = Math.hypot(u - x, v - z),
-    q = pivot(p, x, z, Math.atan2(z - v, u - x));
-  const count = Math.ceil(len / (solid ? 0.74 : 5.42));
-  for (let i = 0; i <= count; i++) {
-    const t = i / count,
-      d = solid && i % 6 ? 0.081 : 0.166;
-    q.box(t * len, blend(a, b, t) - 0.147, 0, d, 3.221, d, railPaint);
-  }
-  for (const h of solid ? [0.396, 2.723, 3.13] : [0.26, 1.703, 3.088])
-    rail(q, 0, a + h, len, b + h, 0, h > 3 ? 0.173 : 0.12, 0.147, railPaint);
-}
 function slab(p, l, r, a, b, y, h) {
   const z = (b + a) / 2,
     w = r - l;

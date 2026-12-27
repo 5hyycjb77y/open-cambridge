@@ -15,6 +15,10 @@ SECTIONS = {
     7296: (json.loads((ROOT / "viewer/civic/simoni-section.json").read_text())["wall"],
            {"lobby": (35, -30, 62, -5), "west bank": (9, -28, 16, -10),
             "hall crown": (71.6, -270, 74.9, -65), "high plant": (68, -54, 76, -45)}),
+    14212: ((4149.0363, -5092.0874, .2676, .9635),
+            {"front landing": (37, 1.4, 45, 4.4), "walk": (37, 7.39, 45, 9.97),
+             "west landing": (37, -64.65, 46, -58.4), "outer run": (49, -69.26, 53, -65.3),
+             "turn": (71.53, -69, 76, -60.34), "west upper": (49, -64.48, 53, -60.4)}),
     13067: ((-6849.105, 5961.8647, .9995, .0315),
             {"main ridge": (4, -23.71, 33, -22.66), "chimney": (35.1, -25.3, 39.21, -21.1),
              "west ledge": (-2.95, -33.6, 0, -18.3), "east chair": (75.61, -136, 80.7, -131.1),
@@ -177,6 +181,8 @@ def compare():
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 14212:
+                    sample = (echo == 1) & (abs(z - base) < 7)
                 if i == 14885:
                     # The tree canopy crosses both legs of the east approach.
                     # Keep the low paving returns apart from the high roof.

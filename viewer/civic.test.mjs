@@ -924,6 +924,44 @@ test("Moses keeps the western wall returns and the Harvard fence jog specific to
   assert.ok(Math.abs(east.reduce((sum, d) => sum + d.f.w, 0) - 39.24) < 0.1);
 });
 
+function checkApproaches(row, paths, outside, landings) {
+  const walls = createWalls([...rows.values()].map(({ b }) => b));
+  for (const grade of [false, true])
+    for (const mobile of [true, false]) {
+      const { f } = trace(row, 35, mobile, grade).find((d) => d.f.walkLevel);
+      const { X, Y, u, v, walkLevel: level } = f;
+      const base = grade ? 17.4 : 0,
+        terraces = [{ X, Y, u, v, level, base }];
+      const coord = (x, z) => [X + u * x + v * z, Y + v * x - u * z];
+      const ground = (x, z) => base + (f.rise?.(x, z) ?? 0);
+      const floor = (x, z) => ground(x, z) + terraceLift(terraces, ...coord(x, z), ground(x, z));
+      for (const [x, z] of outside) assert.equal(floor(x, z), ground(x, z));
+      assert.equal(terraceLift([], ...coord(...paths[0][0]), base), 0);
+      for (const [x, z, y] of landings) {
+        assert.ok(Math.abs(floor(x, z) + 0.36 - base - y) < 0.015);
+      }
+      for (const path of paths) {
+        let prev = floor(...path[0]),
+          pos = coord(...path[0]);
+        for (let i = 1; i < path.length; i++) {
+          const [x, z] = path[i - 1],
+            [a, b] = path[i],
+            n = Math.ceil(Math.hypot(a - x, b - z) * 4);
+          for (let j = 1; j <= n; j++) {
+            const l = x + ((a - x) * j) / n,
+              r = z + ((b - z) * j) / n,
+              h = floor(l, r);
+            assert.ok(Math.abs(h - prev) < 0.19, "step at " + [l, r, h - prev]);
+            const [e, north] = coord(l, r);
+            pos = walls.move(...pos, e - pos[0], north - pos[1]);
+            assert.ok(Math.hypot(e - pos[0], north - pos[1]) < 0.005, "blocked at " + [l, r]);
+            prev = h;
+          }
+        }
+      }
+    }
+}
+
 test("both approaches to Moses share a smooth raised landing without changing the collision footprints", () => {
   const stairs = [
     [66, 11],
@@ -948,56 +986,78 @@ test("both approaches to Moses share a smooth raised landing without changing th
     [56.44, -47],
     [53, -51],
   ];
-  const walls = createWalls([...rows.values()].map(({ b }) => b));
-  for (const grade of [false, true])
-    for (const mobile of [true, false]) {
-      const { f } = trace(14885, 35, mobile, grade)[0];
-      const { X, Y, u, v, walkLevel: level } = f;
-      const base = grade ? 17.4 : 0,
-        terraces = [{ X, Y, u, v, level, base }];
-      const coord = (x, z) => [X + u * x + v * z, Y + v * x - u * z];
-      const ground = (x, z) => base + (f.rise?.(x, z) ?? 0);
-      const floor = (x, z) => ground(x, z) + terraceLift(terraces, ...coord(x, z), ground(x, z));
-      for (const [x, z] of [
-        [66, 11],
-        [61.6, 2],
-        [42, 1],
-        [78, -30],
-        [123, -20],
-        [65, -74],
-        [19, -15],
-      ]) {
-        assert.equal(floor(x, z), ground(x, z));
-      }
-      assert.equal(terraceLift([], ...coord(57, -39), base), 0);
-      for (const [x, z, y] of [
-        [52, 1.5, 2.69],
-        [59, -8, 5.43],
-        [66, -39, 3.22],
-        [53, -51, 5.72],
-      ]) {
-        assert.ok(Math.abs(floor(x, z) + 0.36 - base - y) < 0.015);
-      }
-      for (const path of [stairs, ramp]) {
-        let prev = floor(...path[0]),
-          pos = coord(...path[0]);
-        for (let i = 1; i < path.length; i++) {
-          const [x, z] = path[i - 1],
-            [a, b] = path[i],
-            n = Math.ceil(Math.hypot(a - x, b - z) * 4);
-          for (let j = 1; j <= n; j++) {
-            const l = x + ((a - x) * j) / n,
-              r = z + ((b - z) * j) / n,
-              h = floor(l, r);
-            assert.ok(Math.abs(h - prev) < 0.19, "step at " + [l, r, h - prev]);
-            const [e, north] = coord(l, r);
-            pos = walls.move(...pos, e - pos[0], north - pos[1]);
-            assert.ok(Math.hypot(e - pos[0], north - pos[1]) < 0.005, "blocked at " + [l, r]);
-            prev = h;
-          }
-        }
-      }
-    }
+  checkApproaches(
+    14885,
+    [stairs, ramp],
+    [
+      [66, 11],
+      [61.6, 2],
+      [42, 1],
+      [78, -30],
+      [123, -20],
+      [65, -74],
+      [19, -15],
+    ],
+    [
+      [52, 1.5, 2.69],
+      [59, -8, 5.43],
+      [66, -39, 3.22],
+      [53, -51, 5.72],
+    ],
+  );
+});
+
+test("Boardman has two entrances at different levels, joined to separate paths", () => {
+  const log = trace(14212);
+  const [front] = log.filter(({ f }) => f.front);
+  assert.equal(front.f.roof.length, 25);
+  assert.equal(log.filter(({ f }) => f.recess).length, 2);
+  assert.equal(log.filter(({ f }) => f.walkLevel).length, 1);
+  assert.deepEqual(
+    log.flatMap((d) => d.sign.map((s) => s[5])),
+    ["105"],
+  );
+  const steps = [
+    [41, 12],
+    [41, 2.45],
+  ];
+  const left = [
+    [21, 2.36],
+    [41, 2.36],
+  ];
+  const right = [
+    [61, 2.36],
+    [41, 2.36],
+  ];
+  const rear = [
+    [39, -68],
+    [48.11, -67.11],
+    [73.8, -67.11],
+    [73.8, -62.19],
+    [41.5, -62.19],
+    [41.5, -60.51],
+  ];
+  checkApproaches(
+    14212,
+    [steps, left, right, rear],
+    [
+      [41, 7.65],
+      [23, 2],
+      [60, 2],
+      [39, -68],
+      [35, -63],
+      [72, -58.6],
+      [78, -63],
+      [52, -70.1],
+    ],
+    [
+      [41, 3.26, 1.562],
+      [73, -66, 3.079],
+      [73, -62, 3.079],
+      [41.5, -59.6, 5.777],
+      [41.5, -62.19, 5.777],
+    ],
+  );
 });
 
 test("Simoni fits the arch without splitting the end walls away from it", () => {
