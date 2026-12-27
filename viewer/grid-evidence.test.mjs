@@ -25,7 +25,7 @@ test("all gravity records and cell summaries agree after boundary and conflict c
     }
     assert.equal(row[4].includes("Estimated center"), level === 0 || level === 1);
   }
-  assert.deepEqual(counts, [1062,1977,7950,234]);
+  assert.deepEqual(counts, [1061,1975,7953,234]);
   for (const [k,c] of Object.entries(index.cells)) {
     const ends = cells[k].reduce((n,i)=>n+Number(rows[i][6]!=null)+Number(rows[i][7]!=null),0);
     assert.equal(c.estimates, ends, k);
@@ -66,4 +66,23 @@ test("live install year requires a matching entity, system and complete rounded 
   for (const edit of [{OBJECTID:2},{FACILITYID:"B_A"},{WATERTYPE:"COMB"},{WATERTYPE:null},{LIFECYCLESTATUS:null},{LIFECYCLESTATUS:"ABN"}])
     assert.match(installYear(row,data(edit)),/cannot be matched/);
   assert.match(installYear(row,data({},[[[761000,2963000],[761001,2963005]]])),/cannot be matched/);
+});
+
+test("ground comparisons distinguish severe conflicts from a possible change of reference", () => {
+  const points = rows.filter(row=>row[9]?.ground);
+  assert.equal(points.length,96);
+  assert.equal(points.filter(row=>row[9].flags?.includes("ground")).length,26);
+  for (const row of points) {
+    const {city,usgs,reason} = row[9].ground;
+    assert.ok(Math.abs(city-usgs) <= 1.0001);
+    assert.equal(!!row[9].flags?.includes("ground"),reason==="conflict");
+  }
+  assert.equal(find("wet_catch",4238)[9].ground.reason,"conflict");
+  assert.equal(find("wet_manholes",3194)[9].ground.row,22052);
+  assert.deepEqual(find("wet_gravity",2785).slice(6,8),[null,11.57]);
+  assert.deepEqual(find("wet_gravity",7213).slice(6,8),[null,null]);
+  for (const row of rows) for (const [position,id,reason] of row[9]?.surfaceChecks||[]) {
+    assert.equal(find("wet_manholes",id)[9].ground.reason,reason);
+    assert.equal(row[position==="Start"?6:7] == null,reason==="conflict");
+  }
 });

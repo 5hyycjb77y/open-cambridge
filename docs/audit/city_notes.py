@@ -11,18 +11,27 @@ CASES = "mytq-5qzr"
 PERMITS = {"qu2z-8suj", "du4x-rm75", "ddej-349p", "qwvv-deed", "79ih-g44d", "tdg3-whvc"}
 
 
-def fetch(dataset, key, ids):
-    fields = ("pid,map_lot,address,yearofassessment,exterior_numstories,condition_yearbuilt"
-              if dataset == CARD else "plan_number,full_address,decision_date,application_status"
-              if dataset == CASES else "id,full_address,mbl,issue_date,status")
+def request(dataset, fields, key=None, ids=None):
+    url = f"https://data.cambridgema.gov/resource/{dataset}.json?$select={fields}"
+    if ids is not None:
+        if not ids or not all(re.fullmatch(r"[0-9-]+", x) for x in ids):
+            raise ValueError(f"Recheck lookup IDs for {dataset}")
+        url += "&$where=" + quote(key + " in ('" + "','".join(ids) + "')")
+    with urlopen(url, timeout=30) as response:
+        result = json.load(response)
+    if len(result) >= 1000:
+        raise ValueError(f"Review paging for {dataset}")
+    return result
+
+
+def fetch(dataset, key, ids, fields=None):
+    if fields is None:
+        fields = ("pid,map_lot,address,yearofassessment,exterior_numstories,condition_yearbuilt"
+                  if dataset == CARD else "plan_number,full_address,decision_date,application_status"
+                  if dataset == CASES else "id,full_address,mbl,issue_date,status")
     for start in range(0, len(ids), 70):
         group = ids[start:start+70]
-        if not all(re.fullmatch(r"[0-9-]+", x) for x in group):
-            raise ValueError(f"Recheck lookup IDs for {dataset}")
-        where = quote(key + " in ('" + "','".join(group) + "')")
-        url = f"https://data.cambridgema.gov/resource/{dataset}.json?$select={fields}&$where={where}"
-        with urlopen(url, timeout=25) as response:
-            data = json.load(response)
+        data = request(dataset, fields, key, group)
         if Counter(r[key] for r in data) != Counter(group):
             raise ValueError(f"Missing or ambiguous {key} in {dataset}, batch {start}")
         yield from data
@@ -91,3 +100,86 @@ def check(root):
     print("City API matches requested", dict(counts))
     if failed:
         raise ValueError(f"Review dated City records for {failed}")
+    check_houses(root, table("addresses.csv"))
+    check_plans(root, table("building-permits.csv"))
+
+
+def check_houses(root, addresses):
+    cards, keys = {}, set()
+    for path in (root / "building-models/specs").glob("*.json"):
+        model = json.loads(path.read_bytes())
+        card, = model["sources"]["assessor"]
+        cards[card["url"].rsplit("/", 1)[1]] = model
+        keys.add((model["building_id"], model["lot"]))
+    fields = {"exterior_style": "Style", "exterior_numstories": "Number of Stories",
+              "exterior_walltype": "Exterior Wall Type", "exterior_rooftype": "Roof Type",
+              "exterior_roofmaterial": "Roof Material", "condition_yearbuilt": "Year Built"}
+    checked = Counter()
+    for r in fetch(CARD, "pid", sorted(cards), "pid,map_lot,address,yearofassessment," + ",".join(fields)):
+        h = cards[r["pid"]]
+        # Address ranges for two parcels are independently checked against both door IDs below.
+        address = {8761: "36-38 Lawn St", 14580: "37-39 Essex St"}.get(h["row"], h["address"])
+        saved = dict(h["sources"]["assessor"][0]["exterior"])
+        if (r["map_lot"], r["address"], r["yearofassessment"]) != (h["lot"], address, "2027"):
+            raise ValueError(f"Review house assessment {h['row']}")
+        for field, title in fields.items():
+            value = r.get(field)
+            if value == "0" and field in ("exterior_numstories", "condition_yearbuilt"):
+                value = None
+            if saved.get(title) != value:
+                raise ValueError(f"Review {title} for house {h['row']}")
+            checked[field] += value is not None
+    # Include adjacent 34 Lawn and the aliases for three waterfront sites.
+    ids = {a["address_id"]: a for a in addresses if (a["building_id"], a["maplot"]) in keys
+           or a["address_id"] in {"14299", "26064", "72", "32506", "35359", "9643", "9730"}}
+    labels = "address_id,full_addr,maplot,building_id"
+    for r in fetch("vup6-kpwv", "address_id", sorted(ids), labels):
+        if any(r[k] != ids[r["address_id"]][k] for k in labels.split(",")):
+            raise ValueError(f"Review door {r['address_id']}")
+    print(len(cards), "house cards", dict(checked), len(ids), "City addresses")
+
+
+def check_plans(root, permits):
+    fields = ("id,viewpoint_id,full_address,mbl,status,applicant_submit_date,issue_date,"
+              "stories_above_grade,building_height,proposed_count_of_dwelling,gross_square_footage,"
+              "proposed_building_use")
+    # The publisher repeats two records. Accept exact repeats, never conflicting values.
+    current = {}
+    for r in request("9qm7-wbdc", fields + ",storm_sewer_connections"):
+        if current.setdefault(r["id"], r) != r:
+            raise ValueError(f"Conflicting permit records for {r['id']}")
+    for p in permits:
+        r = current.get(p["id"], {})
+        for k in fields.split(","):
+            value = " ".join(r.get(k, "").split())
+            if k in ("applicant_submit_date", "issue_date"):
+                value = value[:10]
+            if p[k] != value:
+                raise ValueError(f"Recheck {k} in permit {p['id']}")
+    print(len(permits), "construction records match,",
+          len(current.keys() - {p["id"] for p in permits}), "new records outside the snapshot")
+
+    with (root / "docs/audit/landmarks-plans.csv").open() as f:
+        plans = {x["permit"]: x for x in csv.DictReader(f)}
+    print("Planned permits, applicant sewer answer", dict(Counter(
+        current[k].get("storm_sewer_connections") for k in plans)))
+
+    revisions = {p["revision"]: p for p in plans.values() if p["revision"]}
+    expected = set(revisions) | {"1235559"}  # personnel change at 79 Rice
+    fields = "id,orig_permit_num,viewpoint_id,mbl,status,issue_date,change_scope,change_personnel"
+    changes = request("tdg3-whvc", fields, "orig_permit_num", sorted(plans))
+    if Counter(r["id"] for r in changes) != Counter(expected):
+        raise ValueError("Reconcile plan modifications against the City register")
+    for change in changes:
+        p = plans[change["orig_permit_num"]]
+        scope = change["id"] in revisions
+        if scope:
+            expected_id, issued = p["revision"], p["revision_issued"]
+            expected_record = p["source"].rsplit("/", 1)[1]
+        else:
+            expected_id, issued, expected_record = "1235559", "2026-10-29", "1492554"
+        if (change["id"], change["issue_date"][:10], change["viewpoint_id"], change["mbl"],
+                change["status"], change["change_scope"], change["change_personnel"]) != (
+                expected_id, issued, expected_record, p["map_lot"], "Complete", scope, not scope):
+            raise ValueError(f"Recheck modification {change['id']}")
+    print(len(revisions), "scope changes, one personnel change")

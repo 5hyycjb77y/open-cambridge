@@ -1,4 +1,6 @@
-import { canCheckYear, comparison, confidence, depthClass, depthClasses, imageURL, installYear, recordURL, sourceDate } from "./evidence.mjs";
+import { outfallEvidence, operations } from "./outfalls.mjs";
+import { canCheckYear, comparison, confidence, depthClass, depthClasses, imageURL, installYear, recordURL, sourceDate, utilityLocation } from "./evidence.mjs";
+import { bikeEvidence } from "./bike-evidence.mjs";
 const $=id=>document.getElementById(id), canvas=$("map"), ctx=canvas.getContext("2d");
 const number=n=>n.toLocaleString("en-US");
 const sets={
@@ -398,6 +400,31 @@ function wetEvidence(p,row,source){
     regular(p,"p",label+" · "+(start==="match" && end==="match" ?
       "ID, position and network agree at both ends." : "Start – "+start+". End – "+end+"."),"small");
   }
+  if(row[1]==="wet_outfalls"){
+    const entry=outfallEvidence(row,source);
+    if(entry){
+      regular(p,"p",entry.text);
+      link(regular(p,"div"),"2025 City report · p. "+entry.page+" ↗",entry.url);
+    }else{
+      regular(p,"p","The GIS outfall layer also includes connections and end walls. This record alone cannot establish a discharge.","small");
+    }
+    link(regular(p,"div"),"Which overflows are open? ↗",operations);
+    link(regular(p,"div"),"Reported volumes and dates ↗","../docs/audit/index.html#overflows");
+  }
+  if(extra?.ground){
+    const g=extra.ground, meta=info.sources[g.source];
+    regular(p,"p","Ground comparison · NAVD88, feet","finding");
+    regular(p,"p","2018 City terrain "+g.city.toFixed(2)+" ft, sampled "+g.distance.toFixed(1)+
+      " ft away. 2021 USGS terrain "+g.usgs.toFixed(2)+" ft. The City Base zero is about 11.65 ft below NAVD88.","small");
+    link(regular(p,"div"),meta.label+" · row "+g.row+(g.source.endsWith("Breaklines")?" · vertex "+g.vertex:"")+" ↗",meta.url);
+    link(regular(p,"div"),"Ground checks and limits ↗","../docs/audit/index.html#ground");
+  }
+  for(const [position,oid] of extra?.surfaceChecks||[]){
+    const target=core.rows.find(r=>r[1]==="wet_manholes" && r[2]===oid);
+    if(target)button(p,position+" · check manhole #"+oid,()=>{
+      location.hash=utilityLocation(core,target);
+    },"item inspectPoint");
+  }
   const paired=comparison(row);
   if(paired){
     regular(p,"p",paired.text);
@@ -432,8 +459,13 @@ function inspect(row){
     const source=(packs[tab]?.data||info).sources[src];
     button(p,"×",()=>inspect(null)).setAttribute("aria-label","Close feature");
     regular(p,"strong",name||source.label);
-    regular(p,"div",confidence(row),extra?.flags||comparison(row)?"caution":"finding");
-    if(note)regular(p,"p",note);
+    const bike=bikeEvidence(row,source);
+    regular(p,"div",bike?.title||(outfallEvidence(row,source)?"GIS asset · see 2025 operating record":confidence(row)),extra?.flags||extra?.ground||comparison(row)?"caution":"finding");
+    if(bike){
+      regular(p,"p",bike.text);
+      for(const [title,url] of bike.links)link(regular(p,"div"),title+" ↗",url);
+    }
+    if(note)regular(p,"p",bike?"April 2026 GIS · "+note:src==="wet_outfalls"?"GIS · "+note:note);
 
     if(diam)regular(p,"p","Nominal diameter · "+diam+" in");
     if(packs[tab]){

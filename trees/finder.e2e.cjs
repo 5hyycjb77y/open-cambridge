@@ -140,6 +140,13 @@ async function check(browser,phone) {
   await page.goto(base+"#date=2026-12-25&row=29912");
   await page.getByRole("heading",{name:"Check names",exact:true}).waitFor();
   assert.match(await $("#names").innerText(),/Japanese tree lilac · Prunus x yedoensis/);
+  await page.goto(base+"#date=2026-12-25&row=40584");
+  await page.getByText(/Cartegraph planting 2024-11-14.*Height unknown/).first().waitFor();
+  assert.equal(await $("#earlier").getAttribute("href"),
+    (await $("#aerial").getAttribute("href")).replace("Cambridge_2026","Cambridge_2021"));
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
+  await page.goto(base+"#date=2026-12-25&row=41737");
+  await page.getByText(/Site removal date 2026-10-26.*status unconfirmed/).first().waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
   await page.goto(base+"#date=2020-01-01&row=4565");
   await page.getByText(/Link unavailable/).waitFor();

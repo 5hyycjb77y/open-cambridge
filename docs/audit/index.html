@@ -58,7 +58,7 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 <div class="intro">
 <span class="tag">Evidence review · December 27, 2026</span>
 <h1>What lies beneath Cambridge?</h1>
-<p>Cambridge maps 11,223 in-service gravity mains inside the city boundary. Only <strong>1,062</strong> have enough evidence to estimate center depth at both ends. Follow a line to see which parts of the drawing you can trust.</p>
+<p>Cambridge maps 11,223 in-service gravity mains inside the city boundary. Only <strong>1,061</strong> have enough evidence to estimate center depth at both ends. Follow a line to see which parts of the drawing you can trust.</p>
 </div>
 <div class="grid">
 <figure class="map">
@@ -70,15 +70,15 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 <table aria-label="In-service gravity main records with estimated center depths">
 <thead><tr><th>System</th><th>Both</th><th>One</th><th>Unknown</th><th>Check</th></tr></thead>
 <tbody>
-<tr><td>Sanitary</td><td>553</td><td>960</td><td>2,533</td><td>48</td></tr>
+<tr><td>Sanitary</td><td>552</td><td>958</td><td>2,536</td><td>48</td></tr>
 <tr><td>Combined</td><td>25</td><td>98</td><td>1,548</td><td>58</td></tr>
 <tr><td>Storm</td><td>484</td><td>919</td><td>3,869</td><td>128</td></tr>
 </tbody>
-<tfoot><tr><td>Total</td><td>1,062</td><td>1,977</td><td>7,950</td><td>234</td></tr></tfoot>
+<tfoot><tr><td>Total</td><td>1,061</td><td>1,975</td><td>7,953</td><td>234</td></tr></tfoot>
 </table>
 <p class="small">Each record counts once. The 234 flagged mains have unknown depths. The review list also includes 21 retired mains and six structures. Force mains, abandoned lines and water pipes are outside this table.</p>
 <a class="cta" href="../../grid/#5,6~mains~depth~wet_gravity-1534">Inspect a flagged pipe →</a>
-<p class="small"><a href="utility-review.csv">Review 261 flagged records</a> · <a href="../../grid/sources.csv">64 sources</a></p>
+<p class="small"><a href="utility-review.csv">Review 287 flagged records</a> · <a href="../../grid/sources.csv">64 sources</a></p>
 </div>
 </div>
 <section>
@@ -91,6 +91,40 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 <p><strong>Unknown where values conflict.</strong> <a href="../../grid/#5,6~mains~depth~wet_gravity-1534">Storm main 1534</a> has a 32-inch diameter field alongside a height of 51 inches and width of 40 inches. DPW codes the section as elliptical. The map now withholds both depths. <a href="../../grid/#6,7~mains~depth~wet_gravity-141">Main 141</a> has a downstream bottom elevation 0.30 feet higher than the upstream one. The direction needs a profile check.</p>
 <p>Combined pipes carry both wastewater and rainwater. During heavy rain, they can overflow. Cambridge described about 45% of the city as combined in its <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/135shermanstmultiusefacility/shermantankvirtualpublicmeetingmay2026_final.pdf#page=7">May 2026 illustrated explanation</a>. Counting line segments cannot measure the area served.</p>
 <p><strong>Never use this model to locate utilities or plan excavation.</strong></p>
+</div>
+</section>
+<section id="overflows">
+<span class="tag">Combined sewers · Calendar year 2025</span>
+<h2>Which outfalls discharged?</h2>
+<div class="pair">
+<div>
+<p>The <a href="https://www.cambridgema.gov/services/combinedseweroverflows">City lists seven open overflow sites</a>. In 2025, only three had reported discharges. The City recorded 19 activations on Alewife Brook and six on the Charles River. The same storm can activate several sites.</p>
+<p>Most of the volume came from <a href="../../grid/#-10,-8~mains~wet_outfalls-131">CAM401A</a>. The City reported 17 activations there. Its hydraulic model estimated nine for the same year. The chart shows <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=25">reported results</a>. Some sites needed modeling to fill gaps in monitoring.</p>
+</div>
+<figure><a href="overflows-2025.csv"><img src="overflows.svg" width="640" height="424" alt="Monthly overflow volumes in 2025 peaked in October. Alewife Brook received 10.19 million gallons over the year and the Charles River received 0.53 million."></a>
+<figcaption>Cambridge municipal sites only. <a href="overflows-2025.csv">Daily volumes at all seven sites</a> · <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=48">Original tables</a></figcaption></figure>
+</div>
+<div class="details">
+<p><strong>In service can still mean closed.</strong> The GIS labels <a href="../../grid/#-4,3~mains~wet_outfalls-55">CAM009</a> and <a href="../../grid/#-2,4~mains~wet_outfalls-39">CAM011</a> in service. The <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=6">operating table</a> lists both as temporarily closed. An asset record alone cannot tell us whether sewage flowed.</p>
+<p><strong>A year to double-check.</strong> The report says 2024 in its <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=28">CAM401B narrative</a>. The daily tables place the two discharges on <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=56">September 6</a> and <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=57">October 8, 2025</a>. Their combined 40,000 gallons agree with the 2025 annual table.</p>
+<p class="small"><a href="README.md#checking-reported-overflows">Match sites to records</a> · <a href="https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting">Latest City notifications ↗</a></p>
+</div>
+</section>
+<section id="ground">
+<span class="tag">Ground elevations · 2018 to 2026</span>
+<h2>Why a 42-foot depth disappeared</h2>
+<div class="pair">
+<div>
+<p>At <a href="../../grid/#-9,-2~mains~wet_manholes-3194">manhole S61SMH7205</a>, the City’s utility record gives a surface of 54.56 ft. Two older ground models put the land nearby around 24½ ft on the City Base scale. Even a change of elevation reference cannot explain that gap.</p>
+<p>The old estimate at the start of <a href="../../grid/#-9,-2~mains~depth~wet_gravity-2785">main 2785</a> was about 42 ft below the surface. We withdrew it. The other end still has enough evidence for an estimate of 11.6 ft. Only a profile or survey could resolve the difference.</p>
+</div>
+<figure><a href="../../grid/#-9,-2~mains~wet_manholes-3194"><img src="ground.svg" width="640" height="364" alt="Surface reported as 54.56 feet against City Base equivalents of 24.58 feet from City terrain and 24.47 feet from USGS terrain."></a>
+<figcaption>The chart assumes the utility record uses City Base. The record does not name its reference. The terrain samples cannot replace a rim survey.</figcaption></figure>
+</div>
+<div class="details">
+<p>We could compare <strong>6,489 of 7,237</strong> in-service manholes and catch basins with usable surface readings. The 2018 City and 2021 USGS elevations had to agree within a foot, with no steep change across the four USGS samples.</p>
+<p>In <strong>26 cases</strong> the reading missed both terrain values by more than five feet under either reference. That cost four endpoint estimates at two manholes. Another 70 readings could reflect a difference in reference alone. We kept both groups in the <a href="ground-review.csv">ground review list</a> and marked them separately.</p>
+<p class="small"><a href="https://www.cambridgema.gov/gis/gisdatadictionary/topography/elevation_dtm_breaklines">2018 City terrain</a> · <a href="https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/metadata/MA_CentralEastern_2021_B21/MA_CentralEastern_2_2021/reports/Central_East_MA_NIR_lidar_Report_Final_Signed.pdf#page=6">2021 USGS lidar</a> · <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/floodviewer2022faqandlayerdefinitions.pdf#page=4">City elevation reference</a> · <a href="README.md#comparing-ground-elevations">Method and limits</a></p>
 </div>
 </section>
 <section>
@@ -131,7 +165,7 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 </article>
 <article>
 <h3>Previously improved structures</h3>
-<p>2,801 selected features were checked against the original footprint and parcel links. At 585 Kendall, the waterfront model now uses an estimated 250 ft main body. The proposed screen has a separate height. Most façade details remain illustrative.</p>
+<p>2,822 selected features were checked against the original footprint and parcel links. At 585 Kendall, the waterfront model now uses an estimated 250 ft main body. The proposed screen has a separate height. Most façade details remain illustrative.</p>
 <a href="landmarks.md">Building review ↗</a> · <a href="landmarks.csv">Rows and aerials</a>
 </article>
 <article>

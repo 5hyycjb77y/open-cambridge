@@ -1,4 +1,5 @@
 import { shapeSize } from "./tree-mesh.mjs";
+import { afterSurvey, siteNote } from "../trees/history.mjs";
 
 // Illustrative habits. Width and height scale above the trunk, taper is
 // positive for vase shapes and negative for conical crowns. Colors are relative.
@@ -98,11 +99,14 @@ export function addExtraTrees(points, inventory, shapes, extra) {
 }
 export function treeCard(data, i, shape) {
   const [, , diameter, key, id, row, extra] = data.records[i];
+  const site = data.sites?.[row];
   // Use the crown after filtering stray returns, just as the mesh does.
   const height = shape?.length === 17 ? shapeSize(shape, row).height : null;
-  const note = !shape ? "Illustrated shape and height"
-    : height === null ? "Height estimated · branches illustrated"
-    : `About ${Math.round(height)} ft tall · ${height < shape[1] ? "filtered " : ""}USGS lidar, spring 2021 · branches illustrated`;
+  const note = afterSurvey(site) && (!shape || height !== null)
+    ? "2021 lidar predates the planting record · shape and height illustrated"
+    : !shape ? "Illustrated shape and height"
+    : height === null ? (diameter > 0 ? "Height estimated from trunk diameter" : "Height estimated with an assumed trunk") + " · branches illustrated"
+    : `About ${Math.round(height)} ft in spring 2021 · ${height < shape[1] ? "filtered " : ""}USGS lidar estimate · branches illustrated`;
   if (extra)
     return {
       title: extra.title,
@@ -121,6 +125,7 @@ export function treeCard(data, i, shape) {
       latin === title ? null : latin,
       diameter > 0 ? "Trunk diameter · " + diameter + " in" : null,
       "Cambridge GIS · " + (id ? "Tree " + id : "Row " + row) + " · " + data.date,
+      siteNote(site),
       note,
     ].filter(Boolean),
   };

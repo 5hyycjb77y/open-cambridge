@@ -1,6 +1,6 @@
 # DeWolfe Boathouse
 
-Boston University's boathouse stands on the river side of Memorial Drive, just downstream of the BU Bridge. It is footprint row 5, `751-1`. The drawing is in [district-dewolfe.mjs](../viewer/district-dewolfe.mjs).
+Boston University's boathouse stands on the river side of Memorial Drive, just downstream of the BU Bridge. It is footprint row 5, `751-1`. [City address point 26064](https://data.cambridgema.gov/resource/vup6-kpwv.json?$select=address_id,full_addr,maplot,building_id&address_id=26064) gives 619 Memorial Drive. Its primary parcel, 274-1F, is labeled 621. [BU Athletics](https://goterriers.com/facilities/dewolfe-boathouse/15) dates the dedication to October 23, 1999. The drawing is in [district-dewolfe.mjs](../viewer/district-dewolfe.mjs).
 
 In Walk, go to Memorial Drive at the BU Bridge and head downstream along the river path.
 
@@ -15,9 +15,11 @@ In Walk, go to Memorial Drive at the BU Bridge and head downstream along the riv
 
 Photographs taken on December 26, 2026 record the street side: yellow clapboard with white trim, dark red window frames, wood soffits, tapered white brackets, copper gutters and standing seams, snow guards, vents, the glazed vault with its louver, the slate and tan plaza, dark granite walls with pyramid caps, bike racks, steel and green railings, the drinking fountain, the call box, the bins and the grasses. Five cropped copies are in [the evidence folder](../evidence/photos/).
 
+The December photographs do not cover the river face. A [BU photograph published February 2, 2017](https://www.bu.edu/today/close-ups/2017/snowy-boathouse/) shows five broad red doors with white arched surrounds, two narrower doors and the central glazing above the balcony. The [October 21, 2021 view](https://www.bu.edu/articles/2021/video-behind-the-scenes-at-bu-dewolfe-boathouse/) also shows five broad openings. [See the comparison](../evidence/records/dewolfe-boathouse-river-doors.json).
+
 ## What is estimated
 
-- The river side was not photographed. Its glazed middle, balcony posts and five boat bays are guesses that follow the solid. The number of bays is not confirmed.
+- The five broad doors are drawn schematically. Their spacing, the balcony posts and the glazing are approximate. The interior bay count remains open. BU Today reported five in 2021, while [BU Athletics](https://goterriers.com/facilities/dewolfe-boathouse/15) and [the architect](https://www.arcusa.com/spaces/dewolfe-boathouse-boston-university) describe six. A current floor plan could settle this.
 - Wall setbacks behind the eaves, window sizes, stone courses, dock thickness and the exact paver pattern are fitted by eye.
 - The steps follow the terrain, and their count is not surveyed.
 

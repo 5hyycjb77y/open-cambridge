@@ -1,5 +1,6 @@
 import * as T from "three";
-import { comparison, confidence, recordURL, sourceDate } from "../grid/evidence.mjs";
+import { comparison, confidence, recordURL, sourceDate, utilityLocation } from "../grid/evidence.mjs";
+import { outfallEvidence } from "../grid/outfalls.mjs";
 import { dispose } from "./dispose.js";
 import { transparentStreet } from "./river-cutaway.js";
 import { nearWire, overheadGeometry } from "./overhead.js";
@@ -385,6 +386,12 @@ export function networkViewer(scene,redraw,switchMode,lights){
       $("networkInfo").textContent+=" "+sourceDate(src,meta)+" · "+confidence(row)+".";
       if(evidence)$("networkInfo").textContent+=" "+evidence.text;
     }
+    const cso=outfallEvidence(row,meta);
+    if(cso)$("networkInfo").textContent="GIS · "+$("networkInfo").textContent+" 2025 City report · "+cso.text;
+    const key=utilityLocation(pack,row);
+    $("networkAtlas").hidden=!key;
+    if(key)$("networkAtlas").href="grid/#"+key;
+    else $("networkAtlas").removeAttribute("href");
     $("networkSource").textContent=meta.label+" · "+id+" ↗";
     $("networkSource").href=recordURL(row,meta);
     return true;

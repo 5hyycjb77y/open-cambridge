@@ -10,9 +10,9 @@ HERE = pathlib.Path(__file__).parent
 INPUTS = HERE / "inputs"
 API = "https://data.cambridgema.gov/resource/"
 DAYS = {"weekday": "12345", "saturday": "6", "sunday": "0"}
-# The City publishes universal time. The daily pattern moves by one hour on
-# November 1, 2026, when clocks change in Cambridge. Each period has one offset.
-# Labor Day, Indigenous Peoples' Day, Veterans Day and Thanksgiving week are out.
+# Infer UTC from the identifier and the shift in weekday volume profiles
+# over November 1, 2026. See docs/audit/mobility.md for the comparison.
+# Skip the clock-change weekend, October 12, November 11 and November 25–29.
 PERIODS = [
     (4, "timebin>='2026-09-08T04:00:00' AND timebin<'2026-10-31T04:00:00' AND NOT (timebin>='2026-10-12T04:00:00' AND timebin<'2026-10-13T04:00:00')"),
     (5, "timebin>='2026-11-02T05:00:00' AND timebin<'2026-12-19T05:00:00' AND NOT (timebin>='2026-11-11T05:00:00' AND timebin<'2026-11-12T05:00:00') AND NOT (timebin>='2026-11-25T05:00:00' AND timebin<'2026-11-30T05:00:00')"),

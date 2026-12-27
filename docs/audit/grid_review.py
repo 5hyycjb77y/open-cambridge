@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 FLAGS = {"rise": "Downstream invert higher by over 0.05 ft",
          "section": "Diameter conflicts with another dimension",
          "rim": "Invert at or above surface",
+         "ground": "Surface differs from both terrain checks under both conventions",
          "shape": "Diameter on noncircular section",
          "ends": "Structure IDs differ between fields",
          "order": "Manhole ID at opposite end"}
@@ -134,6 +135,73 @@ def findings(index, pack):
     return result.getvalue()
 
 
+def ground(index, pack):
+    from layers.grid_surface_check import load_screen, OUT
+
+    screen = load_screen(index["sources"])
+    totals = read(OUT)["counts"]
+    locations = {}
+    for key, rows in pack["cells"].items():
+        for i in rows:
+            locations.setdefault(i, key)
+    result = StringIO()
+    out = csv.writer(result, lineterminator="\n")
+    out.writerow(["source", "object_id", "record", "result", "reported_surface_ft", "city_2018_navd88_ft",
+                  "distance_ft", "usgs_2021_navd88_ft", "usgs_local_range_ft", "city_terrain_layer",
+                  "row", "vertex", "atlas", "city_query", "terrain_source"])
+    found = set()
+    for i, (kind, src, oid, title, note, _, a, b, paths, extra) in enumerate(pack["rows"]):
+        if src not in ("wet_manholes", "wet_catch"):
+            continue
+        key = (src[4:], oid)
+        item = screen.get(key)
+        detail = (extra or {}).get("ground")
+        if not item and not detail:
+            continue
+        if key in found or not item or not detail or any(item[k] != detail[k] for k in detail):
+            raise ValueError(f"Check the ground comparison at {src} {oid}")
+        flagged = "ground" in extra.get("flags", [])
+        if flagged != (item["reason"] == "conflict") or f"Surface elevation {item['rim']:.2f} ft." not in note:
+            raise ValueError(f"Check the ground flag and surface at {src} {oid}")
+        found.add(key)
+        m = index["sources"][src]
+        query = urlencode(dict(objectIds=oid, outFields=",".join(m["fields"]), returnGeometry="false", f="pjson"))
+        out.writerow([src, oid, title, item["reason"], item["rim"], item["city"], item["distance"],
+                      item["usgs"], item["spread"], item["source"], item["row"], item["vertex"],
+                      f"../../grid/#{locations[i]}~mains~{src}-{oid}", m["url"]+"/query?"+query,
+                      index["sources"][item["source"]]["url"]])
+    if found != screen.keys():
+        raise ValueError("Some ground comparisons are missing from the map")
+    report = (HERE / "README.md").read_text(encoding="utf-8")
+    for reason in ("insufficient", "within_one", "datum", "conflict", "other"):
+        m, c = (totals[k]["counts"][reason] for k in ("manholes", "catch"))
+        if f"| {m:,} | {c:,} | {m+c:,} |" not in report:
+            raise ValueError("Check ground counts in report for " + reason)
+    return result.getvalue()
+
+
+def ground_chart(index, pack):
+    from layers.grid_surface_check import load_screen, BASES
+
+    sample = load_screen(index["sources"])["manholes", 3194]
+    bars = [("Utility record · surface", sample["rim"], "#ff9ba5"),
+            ("Cambridge terrain · 2018", sample["city"] + BASES[0], "#43e7c3"),
+            ("USGS terrain · 2021", sample["usgs"] + BASES[0], "#ffcf6a")]
+    lines = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 364">',
+             '<title>Reported surface and two nearby elevations for manhole S61SMH7205</title>',
+             '<rect width="640" height="364" fill="#102c38"/>',
+             '<g fill="#faf9f3" font-family="sans-serif" font-size="24">',
+             '<text x="32" y="43" font-weight="bold">Feet above City Base, if applicable</text>']
+    for i, (name, value, color) in enumerate(bars):
+        y = 94 + 88*i
+        width = value*8.6
+        lines.extend([f'<text x="32" y="{y}">{name}</text>',
+                      f'<rect x="32" y="{y+14}" width="{width:.1f}" height="25" rx="3" fill="{color}"/>',
+                      f'<text x="{width+46:.1f}" y="{y+35}" fill="{color}" font-weight="bold">{value:.2f}</text>'])
+    lines.append('<text x="32" y="345" font-size="20">Terrain heights include the 11.65 ft offset.</text></g></svg>')
+    return "\n".join(lines) + "\n"
+
+
 def graphic(index, pack):
     # North up. Aggregate paths by evidence class. Rounding is for the overview only.
     def path(p):
@@ -169,7 +237,7 @@ def graphic(index, pack):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--write", action="store_true", help="Update the map and exception ledger only")
+    p.add_argument("--write", action="store_true", help="Update both graphics and review lists")
     p.add_argument("--inputs", type=Path, help="Compare a downloaded input folder with the map")
     p.add_argument("--projects", action="store_true", help="Recheck DPW segments online")
     p.add_argument("--drawings", action="store_true", help="Recheck all selected CAD archives online")
@@ -183,7 +251,8 @@ def main():
     if args.drawings:
         drawings()
     pack = read(GRID / "core.json.gz")
-    for file, build in (("utility-review.csv", findings), ("depth.svg", graphic)):
+    for file, build in (("utility-review.csv", findings), ("depth.svg", graphic),
+                        ("ground-review.csv", ground), ("ground.svg", ground_chart)):
         data = build(index, pack)
         dest = HERE / file
         if args.write:

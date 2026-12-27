@@ -5,16 +5,22 @@ from layers.grid_water import _feature, depth_note
 
 
 class GravityTests(unittest.TestCase):
-    def pipe(self, shape="CIR", start="A", **changes):
+    def pipe(self, shape="CIR", start="A", screen=None, **changes):
         a = dict(OBJECTID=9, FACILITYID="A_B", LIFECYCLESTATUS="IS", WATERTYPE="SEW",
                  UPSTREAMINVERT=11, DOWNSTREAMINVERT=10, DIAMETER=12)
         a.update(changes)
         row = dict(attributes=a, geometry=dict(paths=[[[0, 0], [1, 0]]]))
-        holes = {key: [dict(attributes=dict(WATERTYPE="SEW", SURFACEELEVATION=18,
+        holes = {key: [dict(attributes=dict(OBJECTID=100+x, WATERTYPE="SEW", SURFACEELEVATION=18,
                                             INVERTELEVATION=11-x), geometry=dict(x=x, y=0))]
                  for x, key in enumerate(("A", "B"))}
         section = dict(PIPESHAPE=shape, FROMSTRID=start, TOSTRID="B") if shape else None
-        return _feature("gravity", row, holes, set(), {}, section)
+        return _feature("gravity", row, holes, set(), {}, section, screen)
+
+    def test_terrain_review_only_removes_the_affected_end(self):
+        screen = {("manholes", 100): {"reason": "conflict"}, ("manholes", 101): {"reason": "datum"}}
+        pipe = self.pipe(screen=screen)
+        self.assertEqual(pipe["depth"], [None, 7.5])
+        self.assertEqual(pipe["extra"]["surfaceChecks"], [["Start", 100, "conflict"], ["End", 101, "datum"]])
 
     def test_overlay_crosscheck(self):
         self.assertEqual(self.pipe()["extra"]["ends"], ["match", "match"])

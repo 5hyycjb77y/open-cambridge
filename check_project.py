@@ -26,6 +26,9 @@ def main():
     run(python, "building-models/test_records.py")
     run(python, "layers/check.py")
     run(python, "docs/audit/grid_review.py")
+    run(python, "docs/audit/overflows.py")
+    run(python, "docs/audit/tree_review.py")
+    run(python, "docs/audit/traffic_inputs.py")
     run(python, "docs/audit/traffic_chart.py", "--check")
     run(python, "baseline.py", "--check")
     run(python, "envelopes.py", "--check")
@@ -38,6 +41,8 @@ def main():
     run(python, "check_review.py", "CAM-01", "examples/112-berkshire-area.json")
     if args.viewer:
         run(python, "docs/audit/landmarks.py")
+        run("node", "docs/audit/traffic-rates.mjs")
+        run("node", "docs/audit/bike_review.mjs")
         for script in ("grid/atlas.js", "examples/berkshire/block.js", "verify/review.js", "housing/app.js",
                        "postcards/studio.mjs", "trees/finder.mjs", "topo/app.mjs"):
             run("node", "--check", script)

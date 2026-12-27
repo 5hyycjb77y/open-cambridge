@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 
+from landmarks_models import houses, plans
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -21,6 +22,20 @@ from layers.records import Snapshot
 EDITION = "cambridge-2026-12-23"
 SITES = "0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9"
 ORTHO = "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export"
+
+# These older photo records omit the snapshot key. Match the documented
+# illustration explicitly. No automatic matches by address or park name.
+PHOTO_SETS = (
+    (5, "751-1", "dewolfe-boathouse", "east-plaza east-wing fountain racks vault"),
+    (3488, "742-5", "river-basin-boathouse", "downstream entrance upstream"),
+    (3504, "999-3395", "magazine-beach", "nature-center nature-center-side"),
+    (3619, "721-1", "magazine-beach", "bathhouse"),
+    (3751, "721-2", "riverside-boat-club",
+     "drawbridge front-door leaning-tree north-racks north-stair north-wall oar-rack-shed "
+     "porch-end river-face shore-piles south-side street-corner wing-door yard-racks"),
+    (14508, "584-4", "central-square", "leader-bank"),
+    (16877, "596-1", "central-square", "corner-shops"),
+)
 
 
 def read(path):
@@ -94,7 +109,9 @@ def ledger():
     for n in (1, 2, 3, 4, 10):
         add({1: 17066, 2: 17068, 3: 17067, 4: 17172, 10: 17173}[n], f"668-{n}", "waterfront-review")
 
-    aliases = {(r["building_id"], r["maplot"], r["full_addr"]) for r in table("data/addresses.csv")}
+    addresses = list(table("data/addresses.csv"))
+    aliases = {(r["building_id"], r["maplot"], r["full_addr"]) for r in addresses}
+    house_csv = houses(EDITION, rows, parcels, addresses, add, aerial)
     exteriors = read("data/exterior-observations.json")
     require(exteriors["snapshot"] == EDITION, "Exterior edition")
     for group, notes in [("exterior", exteriors["records"]), ("event", read("data/site-history.json")),
@@ -108,6 +125,14 @@ def ledger():
             require(lot[2] == note["parcel"] and (lot[0] == address or alias),
                     f"{group} primary parcel or address at {row}")
             citations[row].append(note["source"])
+    for row, bid, prefix, names in PHOTO_SETS:
+        require(row in selected and rows[row][0] == bid, f"Unmatched photograph at {row}")
+        for name in names.split():
+            record = f"{prefix}-{name}"
+            source = read(f"evidence/records/{record}.json")["source"]
+            if source.startswith("photos/"):
+                require((ROOT / "evidence" / source).is_file(), f"Missing photo for {record}")
+            evidence[row].append(record)
     # Independent records with explicit snapshot rows. Don't infer one from street text.
     for path in sorted((ROOT / "evidence/records").glob("*.json")):
         place = read(path)["place"]
@@ -120,12 +145,14 @@ def ledger():
                     f"Recheck {path.name}")
             evidence[row].append(path.stem)
 
+    plan_csv, permits = plans(EDITION, rows, parcels, addresses, selected)
     output = io.StringIO()
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(["snapshot", "row", "building_id", "kind", "parcel_label", "primary_lot",
                      "other_lots", "primary_percent", "studies", "footprint_ft", "mesh_ft",
                      "mesh_date", "mesh_match", "architecture_or_avenue_estimate_ft",
-                     "review_flags", "evidence_records", "note_urls", "city_aerial"])
+                     "review_flags", "evidence_records", "note_urls", "city_aerial",
+                     "permit_portal_ids_on_linked_lots"])
     for row in sorted(selected):
         b = rows[row]
         feature = city.footprint(row, snapshot=EDITION)
@@ -142,9 +169,11 @@ def ledger():
                          feature["primary_loc_id"], "|".join(lots[1:]),
                          b[5][0][1] if lots else None, "|".join(sorted(selected[row])),
                          b[1], mesh[4], mesh[0], mesh[2], heights.get(row), "|".join(feature["flags"]),
-                         "|".join(evidence[row]), "|".join(citations[row]), aerial(b[3])])
+                         "|".join(evidence[row]), "|".join(citations[row]), aerial(b[3]),
+                         "|".join(record for lot in lots for record in permits.get(lot, ()))])
     print(len(selected), "rows", Counter(g for groups in selected.values() for g in groups))
-    return output.getvalue()
+    return {"landmarks.csv": output.getvalue(), "landmarks-houses.csv": house_csv,
+            "landmarks-plans.csv": plan_csv}
 
 
 if __name__ == "__main__":
@@ -152,12 +181,12 @@ if __name__ == "__main__":
     parser.add_argument("--online", action="store_true", help="Also recheck selected City API fields")
     parser.add_argument("--write", action="store_true", help="Regenerate the local CSV")
     args = parser.parse_args()
-    path = HERE / "landmarks.csv"
-    result = ledger().encode()
-    if args.write:
-        path.write_bytes(result)
-    else:
-        require(path.read_bytes() == result, "Rebuild and review landmarks.csv")
+    for name, result in ledger().items():
+        path = HERE / name
+        if args.write:
+            path.write_bytes(result.encode())
+        else:
+            require(path.read_bytes() == result.encode(), f"Rebuild and review {name}")
     if args.online:
         from city_notes import check
         check(ROOT)

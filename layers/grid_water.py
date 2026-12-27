@@ -132,7 +132,7 @@ def _endpoint(name, path, i, holes, network):
     return "match"
 
 
-def _feature(key, row, holes, regional, practices, section=None):
+def _feature(key, row, holes, regional, practices, section=None, screen=None):
     a, g = row["attributes"], row["geometry"]
     oid, status = a["OBJECTID"], a.get("LIFECYCLESTATUS")
     kind, title = LAYERS[key]
@@ -226,6 +226,22 @@ def _feature(key, row, holes, regional, practices, section=None):
             info.append("Downstream invert is higher. Check the profile and flow direction.")
         if len(paths) == 1 and not flags:
             depths = [_center(a, paths[0], i, holes, diameter) for i in (0, -1)]
+            # Only the implicated end loses its estimate. The other end has its
+            # own manhole, its own elevations and its own set of checks.
+            for i, position in enumerate(("Start", "End")):
+                if depths[i] is None or not screen:
+                    continue
+                point = holes[ids[i]][0]["attributes"]["OBJECTID"]
+                warning = screen.get(("manholes", point))
+                if not warning:
+                    continue
+                problem = warning["reason"] == "conflict"
+                extra.setdefault("surfaceChecks", []).append([position, point, warning["reason"]])
+                if problem:
+                    depths[i] = None
+                    info.append(f"{position} depth withheld. Check the surface at manhole #{point}.")
+                else:
+                    info.append(f"{position} estimate assumes a shared reference at manhole #{point}.")
     elif kind in ("vault", "green"):
         info.append("Mapped footprint. Vertical extent unknown.")
         if key == "structures" and _rings(g) in practices:
@@ -243,6 +259,16 @@ def _feature(key, row, holes, regional, practices, section=None):
         if all(_number(v) and v != 0 for v in (rim, invert)) and invert >= rim:
             flags.append("rim")
             info.append("Check elevations. The invert is at or above the surface.")
+        warning = (screen or {}).get((key, oid))
+        if warning:
+            if round(rim, 4) != warning["rim"]:
+                raise ValueError(f"Changed DPW surface reading {key} {oid}")
+            extra["ground"] = {k: warning[k] for k in ("source", "row", "vertex", "reason", "city", "usgs", "distance")}
+            if warning["reason"] == "conflict":
+                flags.append("ground")
+                info.append("The surface disagrees with two ground models under both elevation conventions.")
+            else:
+                info.append("Check the vertical reference. The reading may use a different datum.")
         info.append("Display depth is schematic.")
     if "FACILITYID" in a and not str(a.get("FACILITYID") or "").strip():
         extra["noFacilityId"] = True
@@ -274,6 +300,8 @@ def build(directory: Path):
     sources, data = {}, {}
     for key in LAYERS:
         sources["wet_" + key], data[key] = _read(directory, key)
+    from .grid_surface_check import load_screen
+    screen = load_screen(sources, wet_only=True)
     gravity = {r["attributes"]["OBJECTID"]: r["geometry"] for r in data["gravity"]}
     regional = {r["attributes"]["OBJECTID"] for r in data["mwra"]
                 if gravity.get(r["attributes"]["OBJECTID"]) == r["geometry"]}
@@ -315,7 +343,7 @@ def build(directory: Path):
             if key == "pumps" and row["attributes"]["SUBTYPEFIELD"] == 4:
                 continue  # Standalone generators are not hydraulic structures.
             section = sections.get(row["attributes"]["OBJECTID"]) if key == "gravity" else None
-            features.append(_feature(key, row, holes, regional, practices, section))
+            features.append(_feature(key, row, holes, regional, practices, section, screen))
     sources["wet_mwra"]["note"] += f" All {len(regional)} rows match gravity mains by OBJECTID and path. Counted once."
     sources["wet_bmp"]["note"] += f" {len(practices)} exact footprint matches retained only as structures."
     sources["wet_pumps"]["note"] += f" Excluded {sum(r['attributes']['SUBTYPEFIELD'] == 4 for r in data['pumps'])} generators."
@@ -326,5 +354,10 @@ def build(directory: Path):
         " matching rounded endpoint and invert difference at most 0.05 ft. Assumes common vertical datum."
         " Zero elevations, cover under 0.2 ft and center depths over 50 ft fail the check."
         " Withhold estimates at clipped boundaries, for conflicting dimensions or when the"
-        " downstream invert exceeds the upstream invert by more than 0.05 ft.")
+        " downstream invert exceeds the upstream invert by more than 0.05 ft."
+        " Individual ends also require no major surface conflict with both 2018 and 2021 terrain.")
+    for key in ("wet_manholes", "wet_catch"):
+        sources[key]["note"] += (
+            " DPW does not specify the vertical datum on these fields. Check the separate ground review."
+            " Surface screens do not replace DPW values.")
     return sources, features

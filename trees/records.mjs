@@ -1,5 +1,7 @@
 // The street atlas stores east and north in tenths of a US survey foot.
 // All calculations and map positions below use US survey feet.
+import {afterSurvey, siteNote} from "./history.mjs";
+
 export const reach = 100;
 export const radius = 250;
 export const others = "*";
@@ -27,11 +29,21 @@ export function nameNote(tree) {
   return fields.length ? "City file · " + fields.join(" · ") : "";
 }
 
-// City orthophoto, 160 feet across. Center on the unrounded atlas point.
-export function aerialURL({x, y}) {
+export function treeHistory({site, diameter, lidar}) {
+  if (diameter == null) return ""; // An older cached map has no trunk or model fields.
+  const trunk = diameter > 0 ? "Trunk " + diameter + " in" : "";
+  const evidence = lidar
+    ? afterSurvey(site) ? "2021 lidar predates this planting record. Height unknown." : "Walk uses a 2021 lidar estimate."
+    : diameter > 0 ? "Walk estimates height from the trunk." : "Walk assumes a trunk size.";
+  return [siteNote(site), trunk, evidence].filter(Boolean).join(" · ");
+}
+
+// City orthophoto, 160 feet across. Center on the atlas point.
+export function aerialURL({x, y}, year = 2026) {
+  if (year !== 2021 && year !== 2026) throw Error("Unsupported aerial");
   const east = 761000+x, north = 2963000+y;
   const box = [east-80, north-80, east+80, north+80].map(n => n.toFixed(1));
-  return "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox="+
+  return "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_"+year+"/MapServer/export?bbox="+
     box.join(",")+"&bboxSR=2249&imageSR=2249&size=600,600&format=jpg&f=image";
 }
 
@@ -55,10 +67,11 @@ function line(coordinates) {
 
 export function records(data) {
   const labels = new Map();
-  const trees = data.trees.map(([row, east, north, name, wire, key]) => {
+  const trees = data.trees.map(([row, east, north, name, wire, key, diameter, site, lidar]) => {
     const [common, scientific, review] = data.inventoryNames?.[key] ?? ["", "", false];
     labels.set(name, (labels.get(name) || 0) + 1);
-    return {row, name, common, scientific, review, x: east / 10, y: north / 10, wire: Boolean(wire), group: category(name)};
+    return {row, name, common, scientific, review, diameter, site, lidar: Boolean(lidar),
+      x: east / 10, y: north / 10, wire: Boolean(wire), group: category(name)};
   });
   const streets = new Map();
   for (const [name, paths] of data.streets) {

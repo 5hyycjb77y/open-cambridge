@@ -1,6 +1,6 @@
 import {
   records, palette, display, category, others, byLabel, nearStreet, nearestStreet,
-  streetSearch, readHash, hashFor, reach, treeCircle, radius, recordsAt, shareURL, treeTitle, nameNote, aerialURL
+  streetSearch, readHash, hashFor, reach, treeCircle, radius, recordsAt, shareURL, treeTitle, nameNote, aerialURL, treeHistory
 } from "./records.mjs";
 import {createMap} from "./map.mjs";
 
@@ -176,6 +176,8 @@ function finder(data) {
     $("treeName").textContent = treeTitle(tree);
     $("names").textContent = nameNote(tree);
     $("names").hidden = !$("names").textContent;
+    $("history").textContent = treeHistory(tree);
+    $("earlier").href = aerialURL(tree, 2021);
     $("aerial").href = aerialURL(tree);
     $("drawing").replaceChildren(leaf(tree.name));
     const nearest = nearestStreet(data.streets,tree);
@@ -209,7 +211,7 @@ function finder(data) {
     }
     $("walk").href="../walk.html#point="+Math.round(tree.x)+","+Math.round(tree.y);
     $("share").textContent="Copy link";
-    $("status").textContent=treeTitle(tree)+". "+nameNote(tree)+". "+near+". Row "+tree.row+"."+
+    $("status").textContent=treeTitle(tree)+". "+nameNote(tree)+". "+near+". "+treeHistory(tree)+" Row "+tree.row+"."+
       (group.length>1 ? " "+$("sharedCount").textContent+"." : "");
   }
   function show({street:name,label:type,selected:tree}, save = true) {

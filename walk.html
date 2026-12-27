@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=3ab0fabbcb" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=a9351419ac" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -1668,6 +1668,7 @@
       <strong id="networkTitle"></strong>
       <p id="networkInfo"></p>
       <a target="_blank" rel="noopener" id="networkSource"></a>
+      <a target="_blank" rel="noopener" id="networkAtlas" hidden>View this record in the atlas ↗</a>
     </aside>
     <aside id="utilityPanel" hidden aria-label="Underground utilities">
       <div class="cutHeading">

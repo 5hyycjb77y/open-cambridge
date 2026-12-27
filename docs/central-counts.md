@@ -18,7 +18,7 @@ The [separate daily pedestrian table](https://data.cambridgema.gov/resource/7zcp
 
 The [City field definitions](https://data.cambridgema.gov/api/views/jwtp-n65u.json) identify `timebin` as the beginning of each interval. A [floating timestamp](https://dev.socrata.com/docs/datatypes/floating_timestamp.html) carries no offset. In every row here, `unique_identifier` repeats that timestamp with a [Z suffix indicating UTC](https://www.rfc-editor.org/rfc/rfc3339#section-2). For example, the first bin reads `2026-12-16T00:00:00.000` and the identifier contains `2026-12-16T00:00:00Z`.
 
-The City metadata does not confirm the time zone used to construct the identifier. The replay keeps the published clock and date. If those labels represent UTC, these 24 hours run from 7 pm December 15 to 7 pm December 16 in Cambridge. Confirm the clock with the publisher before aligning these counts with other observations.
+The replay keeps the published clock and date. The City metadata leaves the time zone open. A [December 27 comparison of 20 counters](audit/mobility.md#reading-the-sensor-clock) found that weekday volumes aligned best with a 60-minute shift after daylight saving time ended. This supports the [typical traffic model](../traffic/README.md) using UTC. Under that interpretation these 24 hours run from 7 pm December 15 to 7 pm December 16 in Cambridge. The 23:15 peak falls at 6:15 pm locally. A City statement about the field would settle the remaining uncertainty.
 
 ## Locating each approach
 

@@ -25,6 +25,7 @@ export function confidence(row) {
   if (row[4]?.startsWith("Proposed.") || extra?.status === "proposed" || kind === "plannedBike")
     return "Proposal · installation unconfirmed";
   if (extra?.flags?.length || comparison(row)) return "Check conflicting values";
+  if (extra?.ground?.reason === "datum") return "Check elevation reference";
   if (kind === "retired") return "Retired record · location approximate";
   if (extra?.clipped) return "Partial geometry · depth unknown";
   if (src === "wet_gravity") {
@@ -113,4 +114,22 @@ export function depthClass(row) {
   if (row[1] !== "wet_gravity" || !["sewer","combined","storm"].includes(row[0])) return -1;
   if (row[9]?.flags?.length) return 3;
   return Number(row[6] == null) + Number(row[7] == null);
+}
+
+// Walk shows a nine-cell neighborhood. Link to a cell that contains the
+// selected record even if it is beyond the cell the camera stands in.
+const firstCells = new WeakMap();
+export function utilityLocation(pack, row) {
+  if (!row[1].startsWith("wet_")) return null;
+  let cells = firstCells.get(pack);
+  if (!cells) {
+    cells = new WeakMap();
+    for (const [k, ids] of Object.entries(pack.cells)) for (const i of ids) {
+      const target = pack.rows[i];
+      if (target[1].startsWith("wet_") && !cells.has(target)) cells.set(target,k);
+    }
+    firstCells.set(pack,cells);
+  }
+  const key = cells.get(row);
+  return key ? key+"~mains~"+row[1]+"-"+row[2] : null;
 }

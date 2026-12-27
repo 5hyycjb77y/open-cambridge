@@ -1,7 +1,8 @@
 // Read the actual illustration schedules. The audit runs in Node, outside Walk.
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { districts, districtStudy } from "../../viewer/districts.mjs";
+import { districts, districtStudy, neighborhoods } from "../../viewer/districts.mjs";
+import { isShelter } from "../../viewer/river-path.mjs";
 import { catalog, studyFor } from "../../viewer/avenue-catalog.mjs";
 import { atlasColor, buildings } from "../../viewer/harvard-square-data.mjs";
 import { fitWestBuilding } from "../../viewer/circuit-west.mjs";
@@ -16,10 +17,17 @@ function add(row, id, group, height = null) {
   records.push([+row, id, group, height]);
 }
 for (const district of districts) {
+  const group = neighborhoods.includes(district) ? "neighborhood" : "district";
   for (const [row, s] of Object.entries(district.studies)) {
     if (districtStudy(rows.get(+row)) !== s) throw Error("Inactive study " + row);
-    add(row, s.id, "architecture", s.peak ?? s.height);
+    add(row, s.id, group, s.peak ?? s.height);
   }
+}
+const basin = JSON.parse(readFileSync(new URL("../../walk/river-basin.json", import.meta.url)));
+for (const [row] of basin.shelters) {
+  const b = rows.get(row);
+  if (!isShelter(b)) throw Error("Inactive river shelter " + row);
+  add(row, b[0], "river-shelter");
 }
 for (const [row, s] of Object.entries(catalog)) {
   if (studyFor(rows.get(+row)) !== s) throw Error("Inactive Avenue row " + row);

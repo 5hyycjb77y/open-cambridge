@@ -292,6 +292,8 @@ class Grid:
         from layers.grid_water import build
         sources, features = build(self.folder/"city-wet")
         self.sources.update(sources)
+        from layers.grid_surface_check import load_screen
+        load_screen(self.sources)  # also bind the screen to this boundary and terrain
         for r in features:
             paths=r["paths"]
             if not paths:
