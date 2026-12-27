@@ -110,7 +110,7 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 <h2>How deep was the pipe on Gore Street?</h2>
 <div class="grid">
 <div>
-<p>The City lists a short sewer at Seventh Street with no pipe invert at either end. The <a href="https://www.cambridgema.gov/TheWorks/documents/GoreStAsbuilt20201130-AB1.pdf">2020 as-built drawing, AB-1</a>, shows both. Follow the red 24-inch pipe between SMH 107 and 108.</p>
+<p>The City lists a short sewer near Seventh Street with no pipe invert at either end. The <a href="https://www.cambridgema.gov/TheWorks/documents/GoreStAsbuilt20201130-AB1.pdf">2020 as-built drawing, AB-1</a>, shows both. Follow the red 24-inch pipe between SMH 107 and 108.</p>
 <p>At SMH 108, use the incoming pipe’s 11.01 ft elevation. The outgoing pipe is lower, at 10.95 ft. Subtracting the wrong one would overstate the depth here by 0.06 ft.</p>
 <p>The <strong>invert</strong> is the inside bottom of the pipe. A center estimate subtracts half the stated diameter from the depth to that invert. Neither gives the amount of soil over the pipe today.</p>
 <a class="cta" href="../../grid/#9,2~mains~depth~wet_gravity-737853">Compare both ends on the map →</a>
@@ -118,11 +118,19 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 <figure><a href="sewer-depth.svg"><img src="sewer-depth.svg" width="640" height="440" alt="From rim to pipe bottom, 11.28 feet at SMH 107 and 11.66 feet at SMH 108. The estimated centers are a foot shallower."></a>
 <figcaption>Redrawn from AB-1, revised November 30, 2020. Elevations are in feet. The horizontal distance is compressed.</figcaption></figure>
 </div>
+<div class="pair">
+<div>
+<h3>Where do the estimates disagree?</h3>
+<p>Each dot represents a pipe end with two center estimates. Negative means the pipe looks shallower on the drawing. Several pipes at one junction can share a rim, so the dots can reflect the same underlying disagreement.</p>
+<p>At <a href="../../grid/#-3,-5~mains~depth~wet_gravity-3538">Richdale Avenue</a>, the plan gives about 12.29 ft and the inventory gives 9.64 ft. The plan has no City structure ID. At <a href="../../grid/#-8,-2~mains~depth~wet_gravity-946">Granville Road</a>, the ID agrees but two ends differ by 2.08 ft each. The one-foot filter is a way to prioritize review.</p>
+</div>
+<figure><a href="sewer-comparison.svg"><img src="sewer-comparison.svg" width="700" height="350" alt="Drawing-based centers range from 2.08 ft shallower to 2.65 ft deeper than the GIS estimates."></a><figcaption>Selected locations only. Gold marks differences over one foot. Heights separate nearby dots.</figcaption></figure>
+</div>
 <h3>Find a drawing by street, main or structure</h3>
-<p class="details">These are selected public sewer records. Confidence describes the match between a drawing and a mapped pipe end. Low-confidence entries are leads. Start and end follow the map’s path order. Open a result’s sheet details to see the source and limits.</p>
+<p class="details">These are selected public sewer records. Confidence describes the match between a drawing and a mapped pipe end. Low-confidence entries are leads. Start and end follow the map’s path order. Open the sheet details for sources and limits. A single end can have more than one dated reading. GIS installation years are separate from drawing dates.</p>
 <div id="sewer-filter" hidden>
 <label>Search readings <input type="search" placeholder="Gore, Huron, 6590…" autocomplete="off"></label>
-<label>Show <select><option value="all">All readings</option><option value="missing">Depth where GIS lacks a pipe invert</option><option value="record">Depth on a record drawing</option><option value="review">Missing rim or match to check</option></select></label>
+<label>Show <select><option value="all">All readings</option><option value="missing">Depth where GIS lacks a pipe invert</option><option value="record">Depth on a record drawing</option><option value="difference">Center estimates over 1 ft apart</option><option value="review">Missing rim or match to check</option></select></label>
 <output aria-live="polite"></output>
 <ol></ol>
 <button type="button">Show six more</button>
@@ -130,6 +138,7 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 <p><a href="sewer-readings.csv">Download readings</a> · <a href="sewer-sources.csv">Drawing index</a> · <a href="sewer-plans.md">Methods and confidence</a></p>
 <p class="details">Have a newer public sheet? Help check the <a href="https://github.com/burhanazeem/open-cambridge/issues/168">pipe size on Gore Street</a> or the <a href="https://github.com/burhanazeem/open-cambridge/issues/169">invert elevations on Kelly Road</a>.</p>
 </section>
+<p class="details"><strong>What happened at Alewife Brook?</strong> The City’s <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/stormwatermanagement/annualreports/annualreportsept2021/d36sewersepsummarymemofeb232016.pdf#page=14">2016 memo, photographs P8–P11</a> shows closure work between the rotary and Wheeler Street. Match both IDs on <a href="https://www.cambridgema.gov/TheWorks/documents/ConcordAve_Asbuilt201806_C32.jpg">sheet C-32</a> to <a href="../../grid/#-10,-5~mains~wet_gravity-5241">main 5241</a>. A separate downstream record starts at the retained vault. <a href="concord-status.csv">Check all seven links.</a></p>
 <section id="overflows">
 <span class="tag">Combined sewers · Calendar year 2025</span>
 <h2>Which outfalls discharged?</h2>

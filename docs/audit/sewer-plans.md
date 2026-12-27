@@ -6,6 +6,24 @@ An elevation needs a reference level. A depth needs two elevations. At a manhole
 
 ![Rim-to-invert depths of 11.28 and 11.66 feet on Gore Street](sewer-depth.svg)
 
+## Coverage
+
+We read **442 pipe-end labels** from 110 sheets and linked them to **432 distinct mapped ends** on 288 sanitary and combined mains, at 230 manholes. A second source for one end counts as another observation. The source catalog also covers the separate structure, storm and closure checks below.
+
+| Drawing evidence | Distinct ends | Mains with both ends | Ends without a corresponding GIS pipe invert |
+| --- | ---: | ---: | ---: |
+| Same-sheet rim and pipe invert | 387 | 121 | 211 |
+| Nominal center meeting the additional checks | 250 | 76 | 155 |
+
+Among the 211 depths where the GIS pipe invert is missing, **7** matches are high confidence, **153** medium and **51** low. The last group is for investigation only. The 250 drawing centers include 209 ends where the atlas gives no GIS center estimate. At 58 mains both dated estimates are available and both GIS estimates are missing. These figures do not increase the 577 sanitary and combined mains with two GIS estimates.
+
+![Signed differences between 41 drawing and GIS center estimates](sewer-comparison.svg)
+
+At the **41** ends with both kinds of center estimate, the median absolute difference is 0.59 ft. Fourteen differ by more than a foot. The figures compare two estimates with different dates, sources and sometimes different definitions of grade. Several ends share a structure. A disagreement deserves another look and agreement can reflect records copied between sources.
+
+- At [Granville Road](../../grid/#-8,-2~mains~depth~wet_gravity-946), the printed ID and both branch labels are clear on [Huron C-22](https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_C22.jpg). The 37.25 ft finished rim and 30.13 ft invert imply a 6.62 ft center for the 12-inch pipe. The separate GIS pair, 37.40 and 28.20 ft, gives 8.70 ft.
+- On [Richdale Avenue, p. 3](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp284/sp284_plans.pdf#page=3) the west branch at the bend gives 41.45 − 28.83 = 12.62 ft to invert. An 8-inch diameter implies a 12.29 ft center, 2.65 ft deeper than the GIS estimate. This 2013 plan lacks a City identifier. We used the sequence of bends, size transition and distance to the next structure.
+
 ## How to read the results
 
 These are selected public sanitary and combined sewer records checked December 27, 2026. We looked for missing pipe elevations, ambiguous labels and disagreements. This sample cannot establish a citywide error rate. GIS colors, endpoint estimates and scene geometry still use the separate [inventory rules](README.md#do-the-sewers-line-up). The drawings are dated evidence, unsuitable for excavation or locating a utility.
@@ -48,6 +66,33 @@ The 2022 sheets use lettered ports. Follow the letter into the SS line. We check
 On [p. 38](https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=38) the S31SMH0010 symbol lies near pixel (702, 1843) when rendered 6,000 pixels wide. The 16+00 and 18+00 stations at (767, 1636) and (2532, 1636) set the scale and direction. Using tangent L3 on p. 18 places the symbol at about (760353, 2957133) in Massachusetts Mainland US survey feet. That is about 15 ft from the matching ID and closer to a different one. Keep the label link for review only.
 
 On [Kelly Road](../../grid/#1,7~mains~depth~wet_gravity-6590), port A on [p. 319](https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=319) falls from 19.97 to 19.41 ft. GIS rises from 19.87 to 21.53 ft. Page 326 repeats the plan inverts with different rims and mixed SS and SD labels. [Section 01200 §3.11, pp. 99–101](https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetspecsforweb.pdf#page=99) requires surveys of new or relocated utilities before backfill. It cannot establish that this line was included. [Help find later records](https://github.com/burhanazeem/open-cambridge/issues/169).
+
+## Alignment, date and conflicting sources
+
+For River Street, the [baseline coordinates](river-baselines.csv) and the pairs of pixel controls in the [2022 position table](river-positions.csv) let another reader reproduce the matches. Render each page 6,000 pixels wide with Poppler. Read positive x rightward and positive y downward from the top left. The checker uses the two labeled stations to scale and rotate the symbol relative to the surveyed tangent. It also checks an [earlier sheet](river-earlier-positions.csv) and the [stations and offsets on later markups](river-markup-positions.csv). Station 12+62.46 is 1,262.46 ft along the baseline.
+
+All 32 existing-condition points from 2022 are within 2.7 ft of the corresponding atlas manhole. The January 2021 Fairmont point is within 0.8 ft. The ten markup points are within 2.5 ft. These are rounded offsets. The check requires the intended manhole to be nearest and the next active sanitary or combined candidate to be more than 5 ft away. This comparison uses City data at 0.1 ft horizontal precision. It cannot verify an underground elevation.
+
+- The [July 22, 1904 assessment drawing](https://www.cambridgema.gov/TheWorks/documents/sew-22-45.jpg) uses [Warland Street, the former name of Kelly Road](https://massrods.com/files/MiddlesexSouth/Grantor%201952/Watson%20-%20X%20-%20Y%20-%20Z%20-%20Vol.%2017.pdf#page=81). A 169.35 ft reach at 0.40 ft per 100 ft falls about 0.68 ft toward Pleasant. The GIS reach is 169.48 ft. The blue and red pipes are separate, two blue figures appear at Pleasant and the service type and continuity are uncertain. The black elevations lack a rim label.
+- On [Fairmont sheet 2](https://www.cambridgema.gov/TheWorks/documents/FairmontStreetSewer1992-Sht02.tif), the 11.61, 12.00 and 12.36 ft profile values match those in the GIS. The [later survey, p. 315](https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=315) differs. The year 1992 comes from the filename. No rim or current depth was inferred from these earlier sheets.
+- **Markup** denotes annotations over a construction drawing. The date shown is the revision of the underlying sheet. The [C1.01 red notes](https://www.cambridgema.gov/TheWorks/documents/RiverSt_202411_C1.01.jpg) refer to February 2025 work. Stations distinguish SMH-25B and SMH-25C despite the duplicate GIS ID S31SMH0015. The [12-inch pipe](../../grid/#-1,7~mains~depth~wet_gravity-1237357) has red invert readings of 9.59 and 9.31 ft. All 17 annotated readings exclude black proposed rims. We found no basis to certify the completed grades.
+- At Blackstone the [marked C1.08 sheet](https://www.cambridgema.gov/TheWorks/documents/RiverSt_202406_C1.08.zip) has different figures in the plan and profile. The table identifies the branch and retains the conflicting numbers in the note. A later transfer of a GIS label could explain a position difference. The evidence cannot establish the cause.
+
+## Other districts and systems
+
+**Concord Avenue and Huron B.** Follow [the Huron conflicts](huron-conflicts.csv) and [Concord conflicts](concord-conflicts.csv) back to the two source keys in each row. At [Fern Street](../../grid/#-9,-3~mains~depth~wet_gravity-1281) the outlet is labeled 8 inches on C-13 and the inlet 10 inches on C-2. We withhold centers on both ends. At Walden Street, stations on C-27 put SMH-41 about 270 ft beyond SMH-39. The [matched location](../../grid/#-7,-3~mains~depth~wet_gravity-137240) is 269.7 ft away. The similar nearby structure 457.6 ft away belongs to SMH-30 on C-20. Its service labels disagree.
+
+**Whittemore and Kimball.** The [CAM 400 project](https://www.cambridgema.gov/departments/publicworks/cityprojects/2010/cam400infrastructureimprovementproject) converted common manholes. [C-2](https://www.cambridgema.gov/TheWorks/documents/CAM400Asbuilt20120924-ShtC02.tif) shows two retained 8-inch inlets at S75SMH1710. The one from Kassul is at −0.7 ft, and the inlet from the west at −0.8 ft. The latter is 10.18 ft below the 9.38 ft rim. The [Kimball outlet](../../grid/#-8,-9~mains~depth~wet_gravity-62819) is 9.03 − (−1.91) = 10.94 ft below the rim on both C-3 and C-7. Negative elevations can be valid. Struck-out branches labeled for bulkheading do not supply port readings.
+
+**Structure-only findings.** [Thirteen other manhole comparisons](sewer-structures.csv) include three from a draft Mercer Circle profile. At Winter and Third the plan gives a general invert near 18.20 ft, which agrees with two 10-inch pipes. The third branch is at 22.00 ft in GIS. Only the directional readings in the main table contribute to pipe counts.
+
+**Separate storm checks.** [Fresh Pond profiles](fresh-pond-structures.csv) label structures D31 while the possible GIS counterparts use D33. Seven paired node inverts differ by 10.59 to 11.21 ft. A change in reference level could explain part of that difference. We did not shift the elevations or join by suffix. An [approximate 36-inch branch](fresh-pond-inlet.csv) is distinct from the trunk. These findings are excluded from the sewer depth counts.
+
+**Alewife Brook.** The [December 2015 closure work](https://www.cambridgema.gov/-/media/files/publicworksdepartment/stormwatermanagement/annualreports/annualreportsept2021/d36sewersepsummarymemofeb232016.pdf#page=14) is documented in photographs. [C-32](https://www.cambridgema.gov/TheWorks/documents/ConcordAve_Asbuilt201806_C32.jpg) agrees on the two 48-inch pipes in Notes 1C and 1D. Note 1E describes a 36-inch siphon and different endpoints. Keep that link tentative. The [seven status comparisons](concord-status.csv) separate the abandoned reaches from the downstream record at vault 1007029.
+
+## Installation years
+
+[City year fields](sewer-years.csv) match 211 of 288 mains and 173 of 230 manholes to a populated INSTALLDATE. Blank means the field was empty. Only the UTC calendar year is retained. The field can describe an old pipe, a replacement or a database convention. A drawing date does not date every structure on the sheet. The [live checker](sewer_city.py) compares facility IDs, attributes and complete geometry at the snapshot precision before accepting a year. Run `python3 docs/audit/sewer_city.py --inputs /path/to/snapshot` to check for changes before updating the year table.
 
 ## Recheck
 

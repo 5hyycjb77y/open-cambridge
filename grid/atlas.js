@@ -1,4 +1,4 @@
-import { planEnds, planEntry } from "./sewer-evidence.mjs";
+import { planEnds, planEntry, closureEntry, sizeDisputed } from "./sewer-evidence.mjs";
 import { outfallEvidence, operations } from "./outfalls.mjs";
 import { canCheckYear, comparison, confidence, depthClass, depthClasses, imageURL, installYear, recordURL, sourceDate, utilityLocation } from "./evidence.mjs";
 import { bikeEvidence } from "./bike-evidence.mjs";
@@ -393,6 +393,14 @@ function loadPack(name){
   packCatalog(name);
 }
 function sewerEvidence(p,row){
+  const closure=closureEntry(row);
+  if(closure){
+    regular(p,"p","Alewife Brook Conduit · 2015 work","finding");
+    regular(p,"p",closure.label,"small");
+    regular(p,"p",closure.note);
+    link(regular(p,"div"),"2016 memo · construction photos ↗",closure.photos);
+    link(regular(p,"div"),"June 2018 record drawing ↗",closure.drawing);
+  }
   const readings=planEnds(row);
   if(!readings.length)return;
   regular(p,"p","Sewer drawings · historical depths","finding");
@@ -403,7 +411,9 @@ function sewerEvidence(p,row){
     regular(block,"div",item.heading);
     regular(block,"div",item.match,item.conflict?"caution":"small");
     regular(block,"p",item.distance);
+    if(item.comparisonDepth)regular(block,"p",item.comparisonDepth,item.largeDifference?"caution":"small");
     regular(block,"p",item.comparison,"small");
+    if(item.years)regular(block,"div",item.years,"small");
     const d=details(block,"Match and limits");
     regular(d,"p",item.detail);
     if(item.locator)regular(d,"p",item.locator,"small");
@@ -500,8 +510,8 @@ function inspect(row){
       regular(p,"p",bike.text);
       for(const [title,url] of bike.links)link(regular(p,"div"),title+" ↗",url);
     }
-    if(planEnds(row).some(r=>r.section==="disputed"))
-      regular(p,"p","Pipe size disputed in the drawing. Check the profile before relying on a GIS center estimate.","caution");
+    if(planEnds(row).some(sizeDisputed))
+      regular(p,"p","Pipe size disputed in the drawings. Check the profile before relying on a GIS center estimate.","caution");
     if(note)regular(p,"p",bike?"April 2026 GIS · "+note:src==="wet_outfalls"?"GIS · "+note:note);
 
     if(diam)regular(p,"p","Nominal diameter · "+diam+" in");
@@ -892,7 +902,9 @@ function openLocation(){
   const id=flags.find(x=>/^wet_[a-z]+-\d+$/.test(x));
   if(tab==="mains" && cells[key] && id){
     const row=(core.cells[key]||[]).map(i=>core.rows[i]).find(r=>r[1]+"-"+r[2]===id);
-    if(row && (!depthView||depthClass(row)>=0)){
+    if(row){
+      // A direct link to a retired pipe or a point takes priority over a gravity filter.
+      if(depthView && depthClass(row)<0){depthView=false;panel();}
       if(baseOff.has(row[0])){
         const group=sets.mains.find(g=>g[2].split(" ").includes(row[0]));
         for(const kind of group[2].split(" "))baseOff.delete(kind);
