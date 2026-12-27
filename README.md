@@ -8,7 +8,7 @@ We're recreating Cambridge, Massachusetts, block by block, as it looks today and
 
 The [Cambridge soundtrack](audio/README.md) changes with the ride, weather and era. Use the music note to choose a track, change volume or mute.
 
-Try the [65-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yard and MIT to neighborhood libraries, shops and stations.
+Try the [79-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yard and MIT to neighborhood libraries, schools, shops and recreation centers.
 
 [Walk Mass Ave](walk/MASS-AVE.md) from the Arlington line through Porter, Harvard, Central and MIT to the Harvard Bridge. Other starting points include the [Stata Center](https://burhanazeem.github.io/open-cambridge/walk.html#place=mit) and the [Harvard Square kiosk](https://burhanazeem.github.io/open-cambridge/walk.html#place=harvard). [Choose a turn or add another place](walk/PLACES.md).
 

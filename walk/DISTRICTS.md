@@ -63,7 +63,7 @@ node viewer/circuit-build.mjs
 python3 check_project.py --viewer
 ```
 
-For a browser audit, serve the checkout locally and make Playwright Core available to Node. With Chrome and the Playwright WebKit engine installed, the following exercise the public controls and center selection at all [52 stops](../viewer/district-stops.mjs).
+For a browser audit, serve the checkout locally and make Playwright Core available to Node. With Chrome and the Playwright WebKit engine installed, the following exercise the public controls and center selection at all [79 stops](../viewer/district-stops.mjs).
 
 ```sh
 node viewer/check-districts.cjs http://127.0.0.1:8000/
