@@ -20,6 +20,7 @@ import { spring } from "./spring.mjs";
 import { reservoir } from "./reservoir.mjs";
 import { anthony } from "./anthony.mjs";
 import { korean } from "./magazine.mjs";
+import { tabernacle } from "./tabernacle.mjs";
 
 const schedule = {
   3438: plaza,
@@ -33,6 +34,7 @@ const schedule = {
   8998: haggerty,
   9581: lexington,
   12741: reservoir,
+  14321: tabernacle,
   14585: fletcher,
   15200: cambridgeport,
   15870: inman,

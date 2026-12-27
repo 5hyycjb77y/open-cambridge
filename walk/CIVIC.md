@@ -104,6 +104,12 @@ The three recessed corners follow separate wall frames. Roof plates and seams ar
 
 [Daderot’s corner view](https://commons.wikimedia.org/wiki/File:First_Korean_Church_in_Cambridge_-_35_Magazine_Street,_Cambridge,_MA_-_IMG_3972.JPG) and [Swampyank’s front view](https://commons.wikimedia.org/wiki/File:First_Korean_Church_on_Magazine_Street_in_Cambridge_Massachusetts_USA.JPG), both January 2010, show two eight-part rose windows below the lost belfry, a triple arched window, a diamond panel, two red doors and seven long lights down the street side. Comparing the surviving elements with City Assessing informed their spacing and the stairs. The lettering on the notice case is the heading only. The small panes, borders, plantings, handrails, side entrance and rear arrangement are interpretations.
 
+## Pentecostal Tabernacle
+
+[14321 · 602-16](../walk.html#F_764534_2958426~row-14321) is 77 Columbia St (point 652). The [City exterior](https://www.cambridgema.gov/propertydatabase/4700) shows a cream upper wall, a painted red brick base, two groups of three windows, the narrow side triplet and an open-looking louver stage on the tower. The [entrance photograph](https://cambridgeusa.org/listings/pentecostal-pentecostal-tabernacle/) shows the twin wooden doors behind folded gates, lights, two pots, a side case and a small 1903 plaque. The exact door depth, carvings, pane patterns, side and rear openings, roof vents and planting are estimates.
+
+The spire in the 2010 City model is steep enough for some of the faces to be classified as walls. A single dark finish spans all 17 triangles meeting at the 74.894 ft apex. The eaves, tower walls and roof stay in the same positions.
+
 ## Laser checks
 
 The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) predates the aerial and some photos. Run `python3 docs/audit/civic_sections.py --online` with the building-models dependencies to repeat these checks. The [script](../docs/audit/civic_sections.py) sets out the sample strips and calls the existing USGS tile reader. The reference level is the median of class 2 points 3–30 ft from the footprint. The roof sample takes class 6 first returns at least 2 ft inside. Paving samples take first returns of all classes. Heights here are medians in US survey feet.
@@ -112,6 +118,7 @@ The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) p
 | --- | --- |
 | Saint Anthony court | 472 first returns on the striped structure give 21.03 ft NAVD88. 161 on the passage to the west give 10.33 ft. The illustrated slats sit about 10.7 ft above the walk. |
 | First Korean Church | 101 first returns over the capped tower give 61.78 ft above nearby ground, with a 99th percentile of 62.37 ft. The steps give 18.44 ft NAVD88 (30 returns), the sidewalk 16.63 ft (67). |
+| Pentecostal Tabernacle | 80 first returns over a 10 by 9 ft patch at the spire have a 99th percentile of 72.32 ft above ground. A steep point has very few echoes near its tip. |
 | Reservoir Church | The landing measures 24.70 ft NAVD88 (185 returns), the drive 23.46 ft (72 returns). Both strips exclude points over 6 ft from the ground reference. The tower roof samples give 99th percentiles of 112.22 ft above ground to the east (215 returns) and 73.98 ft to the west (103). |
 | Spring Street classroom bays | The first returns 10–32 ft up within four 12 ft strips on the north wall give median right edges at 28.69, 58.71, 88.64 and 118.73 ft from its east end (2, 4, 4 and 1 returns). These sparse samples support the illustrated 30 ft interval. They cannot establish the depth of the windows. |
 | Haggerty entrance | 150 approach points at 43.83 and 328 terrace points at 47.74 ft NAVD88 give about 3.9 ft of rise. There were no interior roof returns on row 3438. These support the interpretation of the low terrace. The tread positions remain estimates. |

@@ -72,4 +72,8 @@ export const sources = {
     "https://www.cambridgema.gov/~/media/files/historicalcommission/pdf/meetingminutes/chc/2018/minutes_chc_20180712.pdf#page=11",
     "35 Magazine St",
   ],
+  14321: [
+    "Entrance · Cambridge Office for Tourism",
+    "https://cambridgeusa.org/listings/pentecostal-pentecostal-tabernacle/",
+  ],
 };

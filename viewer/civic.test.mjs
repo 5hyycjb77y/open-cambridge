@@ -605,3 +605,29 @@ test("35 Magazine keeps the cap, the two rose windows and the taller nave when t
       assert.equal(t.form.filter(([path, z, c]) => path.length === 4 && z === 0.68 && c === 0x70553a).length, 8);
   }
 });
+
+test("77 Columbia keeps the spire, four sets of louvers and two groups of three stained lights", () => {
+  const { model, display, study } = rows.get(14321);
+  assert.equal(display, model);
+  const { base } = dimensions(model);
+  let facets = 0;
+  for (let j = 0; j < model.index.length; j += 3) {
+    const t = [0, 1, 2].map((k) => model.vertices[3 * model.index[j + k] + 2] - base);
+    if (Math.max(...t) < 74.8) continue;
+    assert.ok(Math.min(...t) > study.crown[0]);
+    facets++;
+  }
+  assert.equal(facets, 17);
+  for (const d of [24, 423]) {
+    const [front, ...others] = trace(14321, d);
+    const top = others.filter((t) => t.f.base > 42.5);
+    assert.equal(top.length, 4);
+    assert.ok(top.every((t) => t.box.filter((b) => b[6] === 0x4a4a4a).length === 12));
+    assert.equal(typeof front.f.recess, "function");
+    assert.equal(front.box.filter((b) => b[2] === -2.91).length, 2);
+    const stack = front.glass.filter((g) => g[0] > 12);
+    assert.equal(stack.length, 6);
+    assert.equal(new Set(stack.map((g) => g[1])).size, 2);
+    assert.ok(others.some((r) => r.sign.some((s) => s[5] === "1903")));
+  }
+});
