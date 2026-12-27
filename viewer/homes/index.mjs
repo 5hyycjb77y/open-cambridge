@@ -3,6 +3,7 @@ import { current, sameHouse } from "./identity.mjs";
 import { roofDetails } from "./roofs.mjs";
 import { roofFinishes } from "./finishes.mjs";
 import { seatedRoof } from "./roof-levels.mjs";
+import { windowMask } from "./overlap.mjs";
 import { readings } from "./openings.mjs";
 import { flatEntry } from "./entrance.mjs";
 import { paths } from "./paths.mjs";
@@ -307,6 +308,7 @@ export function residentialFronts(group, mats, streets, detail, lots, ground, x,
   return {
     match: (b,adjusted) => match(b,lots,adjusted),
     upperRoof: (b,model) => eligible.has(b[4]) && seatedRoof(b,lots,model,riseAt),
+    windowMask: (b,model,faces) => windowMask(b,lots,model,faces),
     outbuilding: (b,model)=>outbuilding(b,lots,model),
     roofColor,
     finishOutbuilding(b,faces,yard,distance,next) {
@@ -326,10 +328,10 @@ export function residentialFronts(group, mats, streets, detail, lots, ground, x,
     paving,
     dormers: (b, faces, style, slopes, distance, next) =>
       dormers(b,faces,style,slopes,batch,distance<detail.trim,next),
-    elevations(b, faces, style, site, distance, spec, next, upper) {
+    elevations(b, faces, style, site, distance, spec, next, upper, mask) {
       const fine = distance < detail.trim;
       const roof=roofDetails(b,batch,fine,upper);
-      const more=elevations(b,faces,style,site,streets,batch,fine,spec,next);
+      const more=elevations(b,faces,style,site,streets,batch,fine,spec,next,mask);
       return roof ? { ...more, roof } : more;
     },
     flush() { return batch.flush(group,mats); },
