@@ -49,7 +49,7 @@ Sanborn drew these maps for fire insurance. They show the outline, material and 
 
 Each sheet has a straight placement plus a smooth bend. Both come from about 9,600 matched points: buildings that still stand, buildings and lines on the [1916 atlas](https://burhanazeem.github.io/open-cambridge/topo/#date=1916), spots that two neighboring sheets both show, and about 150 corners matched by hand. The 1916 atlas has local errors of its own. Where buildings that still stand disagreed with it, the 1916 points were corrected or dropped, and points far from their neighbors were dropped too.
 
-To test the fit, the buildings that still stand were left out of the bend, which then followed the 1916 atlas. The straight placements had already used some of them.
+The contributor reported the following fit test. It left standing buildings out of the bend, which then followed the 1916 atlas. The straight placements had already used some of them. The [published points](fits/1900-sanborn-points.csv) include 1,355 standing-building matches for volume 1 and 1,402 for volume 2. Those counts differ from the reported test sample, so the table cannot be reproduced from this file alone.
 
 | Volume | Standing buildings | Half are within | Nine in ten are within |
 | --- | --- | --- | --- |
