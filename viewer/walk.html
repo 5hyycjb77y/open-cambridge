@@ -494,6 +494,16 @@
       #nav #bike.on:hover {
         background: var(--ink);
       }
+      #nav #drive {
+        border-radius: 11px;
+        min-width: 82px;
+        font-size: 15px;
+        padding: 10px 13px;
+        color: var(--ink);
+        background: #e9f1ea;
+      }
+      #nav #drive:hover { background: #d2e4dc; }
+      #nav #drive.on { background: var(--pine); color: white; }
       #nav #faster {
         padding: 10px;
         min-width: 100px;
@@ -503,6 +513,7 @@
       }
       #nav #faster:hover { background: #b4d3c8; }
       #nav :is(#pedal,#brake) { display:none }
+      #nav:has(#bikeSpeed:not([hidden])) #drive { display:none }
       @media (any-pointer:coarse), (max-width:790px) {
         #nav:has(#bikeSpeed:not([hidden])) :is(#prev,#next,#reverse,#center) { display:none }
         #nav:has(#bikeSpeed:not([hidden])) :is(#pedal,#brake) {
@@ -939,6 +950,63 @@
       #busJump button {padding:6px 9px;background:#dfe9db;color:var(--pine);font-size:13px}
       #resetPlace {background:#dfe9db}
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
+      #carPanel {position:fixed;left:20px;top:92px;z-index:4;display:block;width:286px;max-height:calc(100dvh - 210px);overflow:auto;padding:10px 14px 12px;font-size:13px}
+      #carPanel[hidden],body:not([data-riding=car]):has(#detail:not([hidden]),#tripPanel:not([hidden])) #carPanel {display:none}
+      #carPanel :is(.carHead,.carTime) {display:flex;align-items:center;justify-content:space-between;gap:8px}
+      #carPanel button {padding:5px 9px;min-height:30px;font-size:13px}
+      #carPanel select {font:inherit;padding:5px;border:1px solid var(--edge);border-radius:8px;background:white;color:inherit}
+      #carClock {font-size:20px;flex:1;font-variant-numeric:tabular-nums}
+      #carRail {width:100%;margin:6px 0 2px;accent-color:var(--pine)}
+      #carPanel p {margin:2px 0 6px}
+      #carDetail {border-top:1px solid var(--edge);padding-top:8px;margin-bottom:6px}
+      #carDetail #carStatus {color:#1b62c4}
+      #carLabel {display:none}
+      #carRows {display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0}
+      #carRows dt {color:#5b6675} #carRows dd {margin:0}
+      #carPanel button#carClear {padding:4px 0;color:var(--pine);text-decoration:underline;background:none}
+      #carList {list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+      #carPanel #carList button {display:block;width:100%;text-align:left;white-space:normal;padding:7px 10px;background:#e9f1ea;border-radius:9px}
+      #carPanel #carList button:is(:hover,:focus-visible) {background:#d2e4dc}
+      #carList span {display:block;font-size:12.5px;line-height:1.35;color:#475566;font-weight:400}
+      #carPanel.offering :is(#carDetail,#carNote,small) {display:none}
+      #carOffers {border-top:1px solid var(--edge);padding-top:6px}
+      .carActions {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      #carPanel :is(#carRide,#carOut) {background:var(--pine);color:white}
+      #carPanel #carView {background:#dfe9db;color:var(--pine)}
+      body:not([data-riding=car]) :is(#carOut,#carView), body[data-riding=car] #carPanel :is(#carClear,#carRail,#carNote,#carNow,small,#carsOff) {display:none}
+      body[data-riding=car] #squareBar {display:none}
+      body:not([data-riding=car]) #carTake, body[data-driving] #carTake, body:not([data-driving]) #carMeter, body[data-driving] #carVents, body:not([data-driving]) #carPad {display:none}
+      #carPanel #carTake {background:var(--warm);color:#263752}
+      #carPad {display:none;position:fixed;left:10px;right:10px;bottom:max(16px,env(safe-area-inset-bottom));z-index:4;gap:7px}
+      #carPad button {flex:1;min-height:58px;border-radius:14px;background:#fcf4e5e8;color:#263752;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+      #carPad button:active {background:var(--warm)}
+      @media (any-pointer:coarse), (max-width:790px) {
+        body[data-driving] #carPad {display:flex}
+        body[data-driving] :is(#carRows,#map) {display:none}
+      }
+      #carRig {position:fixed;left:50%;bottom:0;width:max(100vw,900px);transform:translate3d(-50%,0,0);pointer-events:none;z-index:1}
+      #carRig svg {display:block;width:100%;height:clamp(150px,27dvh,250px)}
+      #carRig[hidden] {display:none}
+      #carPanel small {display:block;color:#5b6675;line-height:1.35}
+      #carPanel small a {padding:0;display:inline;color:var(--pine);text-decoration:underline}
+      @media(max-width:790px) {
+        #carPanel {left:10px;right:10px;top:auto;bottom:84px;width:auto;max-height:42dvh;padding:8px 12px 10px}
+        /* Keep the map, intersection controls and bicycle bell reachable. */
+        #carPanel:not(.offering) {top:112px;bottom:auto}
+        body:has(#placeBar:not([hidden])):not([data-riding]) #carPanel:not(.offering) {top:166px}
+        body:has(#turns:not([hidden])) #carPanel {display:none}
+        body:has(#carPanel.offering,#carPanel:not([hidden]) #carDetail:not([hidden])) #timeMachine {display:none}
+        body:has(#timeMachine:not([hidden])) #carPanel :is(.carTime,#carRail,small) {display:none}
+        body:has(#liveWeather:not([hidden])) #carPanel:not(.offering) {top:162px}
+        body[data-riding=car] #carPanel :is(.carHead,.carTime) {display:none}
+        body[data-riding=car] #carLabel {display:inline}
+        #carPanel.offering :is(.carTime,#carRail,.carHead:has(#carsOff)) {display:none}
+        #carRig {width:900px;left:calc(50% + 150px)}
+        #nav #drive {min-width:62px;font-size:13px;padding:9px 8px;gap:4px}
+      }
+      @media(max-width:790px) and (max-height:530px) {
+        body:has(#timeMachine:not([hidden]) #skyFields:not([hidden])) #carPanel:not(.offering):has(#carDetail[hidden]) {display:none}
+      }
       #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
       #squareBar[hidden] {display:none}
       #squareBar button[aria-pressed="true"] {background:var(--pine);color:#fff}
@@ -958,7 +1026,7 @@
       #course iframe {display:block;width:100%;height:100%;border:0}
       #course > button {position:absolute;top:max(16px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));border-radius:24px;padding:12px 18px;background:#fffdf4;color:#10292c}
       #course::backdrop {background:#10292c}
-      [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings,#bike,#bikeSpeed,#bikeRig),
+      [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings,#bike,#bikeSpeed,#bikeRig,#drive),
       body:not([data-place]) #sceneSettings,
       body:has(#detail:not([hidden])) #placeBar,
       body:has(#results:not(:empty)) :is(#placeBar,#localBar),
@@ -1028,6 +1096,12 @@
         #nav button {min-width:30px;padding-inline:5px}
         #nav #walk {min-width:72px;padding-inline:7px}
         #nav #bike {min-width:58px;padding-inline:6px;font-size:12px}
+        #nav #drive {min-width:0;padding-inline:6px;font-size:12px}
+        #nav #bike {min-width:0}
+        #nav button {min-width:27px;padding-inline:4px}
+        #nav #walk {min-width:66px;padding-inline:5px}
+        #nav #faster {min-width:66px;padding-inline:4px;font-size:12px}
+        #nav :is(#bike,#drive) svg {display:none}
         #nav #faster {min-width:74px;padding-inline:5px}
         #bikeSpeed {min-width:56px;padding-inline:6px;font-size:12px}
         #junction button,#photos {padding-inline:6px}
@@ -1445,6 +1519,7 @@
                 <small id="stopSignNote">Estimated from 2014 City records and mapped stop lines. Current signs may differ.</small>
               </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
+              <label title="Simulated cars from City traffic counts, on the streets from Harvard Square to Kendall. Not live."><input id="cars" type="checkbox"> Simulated traffic</label>
               <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
@@ -1632,6 +1707,21 @@
       <button class="pine" id="alternate" hidden></button>
       <button id="backToCity">City streets →</button>
     </div>
+    <section id="carPanel" class="card" aria-label="Simulated traffic" hidden>
+      <div class="carHead"><strong>Simulated traffic</strong><button id="carsOff" type="button" aria-label="Turn off simulated traffic">✕</button></div>
+      <div class="carTime"><b id="carClock"></b>
+        <select id="carDay" aria-label="Day"><option value="weekday">Weekday</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select>
+        <button id="carNow" type="button">Now</button></div>
+      <input id="carRail" type="range" min="0" max="1439" step="1" aria-label="Time of day for traffic">
+      <p id="carNote" role="status"></p>
+      <div id="carOffers" role="group" aria-label="Choose a simulated car to ride in" hidden>
+        <div class="carHead"><strong>Choose a simulated car</strong><button id="carOffersOff" type="button">Cancel</button></div>
+        <ul id="carList"></ul><p id="carNone" hidden>No cars nearby with far to go. Try a busier street or time.</p>
+      </div>
+      <div id="carDetail" hidden><span id="carLabel">Simulated car · </span><b id="carStatus"></b><dl id="carRows"></dl>
+        <div class="carActions"><button id="carRide" type="button">Ride along</button><button id="carTake" type="button">Take the wheel</button><button id="carOut" type="button">Get out</button><button id="carView" type="button">Outside view</button><button id="carClear" type="button">Clear selection</button></div></div>
+      <small>Simulated from City counts, crash and tow records and Census commuting totals. Not live, and not real cars or people. <a href="traffic/" id="carMap">Traffic map →</a></small>
+    </section>
     <div id="squareBar" class="card" role="group" aria-label="Harvard Square version" hidden>
       <button data-square="today" aria-pressed="true">Today</button><button data-square="brattle" aria-pressed="false">Brattle block</button><button data-square="car-free" aria-pressed="false">Car-free</button>
       <small id="squareNote" hidden>An idea, not a City plan. <span id="squareTrucks">Eastbound Route 2A uses this block, so trucks would need another path. </span><a href="baseline.html#place=harvard&amp;square=car-free">Where would cars go?</a></small>
@@ -1642,6 +1732,28 @@
     </aside>
     <div id="map" class="card" title="Click the map to move to a nearby street">
       <canvas id="mini" width="344" height="344" aria-label="Neighborhood map"></canvas>
+    </div>
+    <div id="carRig" aria-hidden="true" hidden>
+      <svg viewBox="0 0 1200 260" fill="none" preserveAspectRatio="xMidYMin slice">
+        <path d="M0 260 V118 C120 82 330 66 600 66 S1080 82 1200 118 V260 Z" fill="#26313c" />
+        <path d="M0 118 C120 82 330 66 600 66 S1080 82 1200 118" stroke="#42525f" stroke-width="5" />
+        <path d="M168 92 C190 40 410 40 432 74 L436 128 H160 Z" fill="#1c252e" stroke="#42525f" stroke-width="3" />
+        <text id="carMph" x="300" y="98" text-anchor="middle" fill="#fcf4e5" font-size="38" font-weight="700">0</text>
+        <text x="300" y="117" text-anchor="middle" fill="#b4d3c8" font-size="15">mph</text>
+        <rect x="560" y="104" width="190" height="104" rx="12" fill="#1c252e" stroke="#42525f" stroke-width="3" />
+        <path id="carVents" d="M578 128 H732 M578 156 H732 M578 184 H732" stroke="#42525f" stroke-width="6" stroke-linecap="round" />
+        <g id="carMeter"><text x="572" y="133" fill="#b4d3c8" font-size="17">Boost</text><rect x="572" y="144" width="166" height="13" rx="6" fill="#42525f" /><rect id="carBoost" x="572" y="144" width="124" height="13" rx="6" fill="#ffd257" /></g>
+        <rect x="900" y="126" width="210" height="62" rx="12" stroke="#42525f" stroke-width="3" />
+        <g id="carWheel">
+          <circle cx="300" cy="176" r="126" stroke="#11181f" stroke-width="27" />
+          <circle cx="300" cy="176" r="126" stroke="#39464f" stroke-width="15" />
+          <path d="M184 184 H416 M300 196 V296" stroke="#11181f" stroke-width="26" stroke-linecap="round" />
+          <rect x="256" y="152" width="88" height="62" rx="20" fill="#2d3943" stroke="#11181f" stroke-width="4" />
+        </g>
+      </svg>
+    </div>
+    <div id="carPad" role="group" aria-label="Drive the car">
+      <button type="button" data-key="a" aria-label="Steer left">◀</button><button type="button" data-key="d" aria-label="Steer right">▶</button><button type="button" data-key=" ">Boost</button><button type="button" data-key="s">Brake</button><button type="button" data-key="w">Go</button>
     </div>
     <div id="bikeRig" hidden>
       <svg viewBox="0 0 840 200" fill="none" role="group" aria-label="Bicycle handlebar, front wheel and brass bell">
@@ -1743,6 +1855,10 @@
             <circle cx="18.5" cy="16.5" r="3.5" />
             <path d="M5.5 16.5L10 9.5h5l3.5 7M10 9.5l2.5 7M9 6.5h3M15 6.5h2.5l1 3" />
           </svg>Bike</button
+        ><button id="drive" aria-pressed="false" title="Ride in a nearby simulated car">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 16v-3.5l2-1 2.2-4.5h9.6l2.2 4.5 2 1V16zM5 11.5h14" /><circle cx="7.5" cy="17" r="1.8" /><circle cx="16.5" cy="17" r="1.8" />
+          </svg>Drive</button
         ><button id="next" title="Step ahead" aria-label="Step ahead">+</button
         ><button id="center" title="Look ahead" aria-label="Look ahead">◎</button>
         <button id="faster">Faster · 1×</button>

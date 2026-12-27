@@ -112,3 +112,18 @@ test("a late clipboard success cannot confirm an invalid edit", async t => {
   assert.equal(field("Copy").textContent, "Copy link");
   assert.equal(field("Copy").disabled, true);
 });
+
+test("accelerated sky playback can pause for a ride without changing the chosen time", t => {
+  const { clock, field } = panel(t);
+  const start = clock.instant;
+  field("Speed").value = "600";
+  field("Play").onclick();
+  assert.equal(clock.fastForwarding, true);
+  clock.pause();
+  assert.equal(clock.fastForwarding, false);
+  assert.equal(clock.instant, start);
+  assert.equal(field("Play")["aria-label"], "Play sky");
+  field("Speed").value = "1";
+  field("Play").onclick();
+  assert.equal(clock.fastForwarding, false, "ordinary playback can keep traffic visible");
+});

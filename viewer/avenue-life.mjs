@@ -186,6 +186,9 @@ export function* avenueLifeSteps(group, streets, x, y, mats, mobile = false, squ
   drawFurniture(group, nearby, x, y, mats, { avenue: true, mobile, main: "green", other: "red" });
   yield;
   const figures = selectFigures(x, y, mobile);
+  // Share only the cars this block actually draws with the driving controls.
+  group.userData.parkedCars = figures.cars.map(({ a, b, bearing }) =>
+    ({ x: a, y: b, heading: Math.PI / 2 - bearing, size: 15.5 }));
   if (Math.hypot(x - 5062, y + 6849) < (mobile ? 236 : 360)) {
     // Small illustrative groups on opposite sides of the center stair rail.
     for (const [offset, stair, bearing, id] of [

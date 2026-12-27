@@ -189,6 +189,8 @@ export function createTimeMachine(root, { change, live, aim, view }) {
     get instant() { return ms; },
     get active() { return !root.hidden; },
     collapse() { expand(false); },
+    get fastForwarding() { return playing && Number(speed.value) > 1; },
+    pause() { if (playing) setPlaying(false); },
     restore(params) {
       root.hidden = true;
       clearCopy();

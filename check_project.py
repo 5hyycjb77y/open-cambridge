@@ -40,10 +40,10 @@ def main():
             run("node", "--check", script)
         run("node", "postcards/build.mjs", "--check")
         run(python, "trees/build.py", "--check")
-        folders = ("viewer", "parking", "journey/central", "tour", "tour/people", "tour/then", "tour/stata",
+        folders = ("viewer", "parking", "traffic", "journey/central", "tour", "tour/people", "tour/then", "tour/stata",
                    "postcards", "trees", "grid", "shadow", "addresses", "evidence", "topo")
         tests = sorted(p.relative_to(ROOT) for folder in folders for p in (ROOT / folder).glob("*.test.mjs"))
-        for script in ("lots/app.js", "lots/map.js", "capacity/app.js", "parking/app.js"):
+        for script in ("lots/app.js", "lots/map.js", "capacity/app.js", "parking/app.js", "traffic/app.js"):
             run("node", "--check", script)
         workbooks = sorted(p.relative_to(ROOT) for p in (ROOT / "lots").glob("test_*.cjs"))
         run("node", "--test", *map(str, workbooks), "capacity/model.test.cjs")
