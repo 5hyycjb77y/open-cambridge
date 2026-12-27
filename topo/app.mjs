@@ -203,7 +203,12 @@ function show(key, keep = false) {
   for (const button of $("dates").children) button.setAttribute("aria-pressed", button.dataset.key === key);
   $("survey").textContent = date.title;
   $("printed").textContent = date.printed;
+  if (date.source) $("printed").append(" ", Object.assign(element("a", date.source.name), {href: date.source.url}));
   $("note").textContent = date.note;
+  if (date.note_link) {
+    const {text, url} = date.note_link, [before, after] = date.note.split(text);
+    $("note").replaceChildren(before, Object.assign(element("a", text), {href: url}), after);
+  }
   if (!keep && selected) {
     // Follow a direct outline match to the new date.
     const id = selected.id.startsWith(key) ? selected.id : selected.same.find(s => s.startsWith(key));

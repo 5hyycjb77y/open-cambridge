@@ -130,6 +130,10 @@ class MapHistory(unittest.TestCase):
         for m in fitted:
             fit = build.read(f"fits/{m['key']}.json")
             grid, size = fit["grid"], fit["grid"]["metres_per_pixel"]
+            if "hosted" in fit:
+                self.assertRegex(fit["hosted"]["url"], r"^https://\S+\.tif$")
+                self.assertRegex(fit["hosted"]["sha256"], r"^[0-9a-f]{64}$")
+                continue
             data = (HERE / "scans" / f"{m['key']}.tif").read_bytes()
             self.assertLess(len(data), 50e6, "GitHub warns about files over 50 MB")
             self.assertIn(b"LAYOUT=IFDS_BEFORE_DATA", data[:400])
@@ -151,6 +155,36 @@ class MapHistory(unittest.TestCase):
                     self.assertTrue(left < x < right and top < y < bottom, c)
                     east, south = c["at"][0] - grid["west_m"], grid["north_m"] - c["at"][1]
                     self.assertTrue(0 < east < grid["width"] * size and 0 < south < grid["height"] * size, c)
+
+    def test_linked_words_are_in_the_note(self):
+        for m in build.read("other-maps.json")["maps"]:
+            if "note_link" in m:
+                self.assertEqual(m["note"].count(m["note_link"]["text"]), 1, m["key"])
+
+    def test_atlas_sheets_and_points_belong_together(self):
+        for file in (HERE / "fits").glob("*-points.csv"):
+            name = file.name.removesuffix("-points.csv")
+            fit = build.read(f"fits/{name}.json")
+            grid, sheets = fit["grid"], {s["name"]: s for s in fit["sheets"]}
+            self.assertEqual(len(sheets), len(fit["sheets"]))
+            width, height = (grid[k] * grid["metres_per_pixel"] for k in ("width", "height"))
+            # One gray pixel for each half metre. Its value is the sheet's place in the list, so 255 sheets at most.
+            head = (HERE / "fits" / f"{name}-sheets.png").read_bytes()[:26]
+            self.assertEqual(struct.unpack(">IIBB", head[16:]), (width * 2, height * 2, 8, 0))
+            self.assertLess(len(sheets), 256)
+            used = set()
+            for r in build.table(file):
+                used |= {r["sheet"], r["other_sheet"]}
+                self.assertIn(r["kind"], fit["bend"]["trust_m"])
+                self.assertEqual(r["kind"] == "next sheet", bool(r["other_sheet"]))
+                for sheet, x, y in ((r["sheet"], r["x"], r["y"]), (r["other_sheet"], r["other_x"], r["other_y"])):
+                    if sheet:
+                        # The middle of a building cut off by the edge of the page can lie just outside it.
+                        across, down = sheets[sheet]["size"]
+                        self.assertTrue(-150 < float(x) < across + 150 and -150 < float(y) < down + 150, r)
+                if not r["other_sheet"]:
+                    self.assertTrue(0 < float(r["east"]) - grid["west_m"] < width and 0 < grid["north_m"] - float(r["north"]) < height, r)
+            self.assertLessEqual(used - {""}, set(sheets))
 
     def test_names_use_known_dates(self):
         keys = {d["key"] for d in self.dates["dates"]}

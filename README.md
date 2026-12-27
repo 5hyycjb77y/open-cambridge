@@ -24,7 +24,7 @@ Try the [47-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yar
 
 [**Explore curb parking estimates**](parking/) by street and block, with three scenarios and comparisons to City counts. [Method, checks and limits](parking/README.md).
 
-[**Cambridge on old maps**](topo/) lines up ten maps from 1854 to 1978 with today’s streets. Pick a building to see it on every date, or see where the Charles used to be. [Dates, method and limits](topo/README.md). The oldest is [H. F. Walling's map of 1854](https://burhanazeem.github.io/open-cambridge/topo/#date=1854), with houses and owners' names. [Source and fit](topo/OTHER-MAPS.md#walling-1854).
+[**Cambridge on old maps**](topo/) lines up eleven maps from 1854 to 1978 with today’s streets. Pick a building to see it on every date, or see where the Charles used to be. [Dates, method and limits](topo/README.md). The oldest is [H. F. Walling's map of 1854](https://burhanazeem.github.io/open-cambridge/topo/#date=1854), with houses and owners' names. [Source and fit](topo/OTHER-MAPS.md#walling-1854). The most detailed is the [Sanborn atlas of 1900](https://burhanazeem.github.io/open-cambridge/topo/#date=1900-sanborn), with the outline, material and height of each building. [Source and fit](topo/OTHER-MAPS.md#sanborn-1900).
 
 ## Help get a block right
 
