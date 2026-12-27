@@ -169,9 +169,9 @@ function lantern(f, p) {
     [43.112, 0.642, white],
     [43.311, 0.664, slate],
   ]) {
-    p.box(w / 2, h, d / 2 - 0.118, w + 2 * d - 0.218, 0.236, d, tint);
+    p.box(w / 2, h - f.base, d / 2 - 0.118, w + 2 * d - 0.218, 0.236, d, tint);
   }
-  for (const x of [0.191, w - 0.191]) p.box(x, f.base, 0.064, 0.371, 42.606 - f.base, 0.21, chalk);
+  for (const x of [0.191, w - 0.191]) p.box(x, 0, 0.064, 0.371, 42.606 - f.base, 0.21, chalk);
 }
 function roof(f, p) {
   if (f.roof?.length !== 14) return;

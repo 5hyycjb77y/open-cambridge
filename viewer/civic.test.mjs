@@ -114,8 +114,32 @@ test("civic façades require the original parcel, roof and wall", () => {
   }
 });
 
+// The pen adds the wall base when placing every local ornament. Keep
+// these checks in building coordinates, including the two ends of a rake.
+function upperExtent({ f, box, column, form, glass, clearGlass, sign }) {
+  let high = 0;
+  for (const [, y, , w, h, , , tilt = 0] of box) {
+    high = Math.max(high, y + (h + Math.abs(w * Math.sin(tilt)) + Math.abs(h * Math.cos(tilt))) / 2);
+  }
+  for (const [, y, , , h] of column) high = Math.max(high, y + h);
+  for (const batch of [glass, clearGlass, sign]) for (const [, y, , , h] of batch) high = Math.max(high, y + h);
+  for (const [points] of form) for (const [, y] of points) high = Math.max(high, y);
+  return f.base + high;
+}
+
 test("terrain, mobile detail and distance retain valid shapes and bounded ornament", () => {
-  for (const n of rows.keys()) {
+  // Features above the surveyed roof or deck in the illustration.
+  const tops = {
+    3438: 8.5, // plaza railings
+    6089: 63.11, // tower parapet
+    8517: 27.57, // chimney
+    9581: 30.6, // mechanical equipment
+    12741: 119.1, // cross
+    14668: 81.9, // cross
+    16945: 19.1, // mechanical equipment
+  };
+  for (const [n, { study, display }] of rows) {
+    const roof = tops[n] ?? study.peak ?? study.height ?? dimensions(display).h;
     for (const [dist, mobile, grade] of [
       [0, false, true],
       [36, true, true],
@@ -128,7 +152,10 @@ test("terrain, mobile detail and distance retain valid shapes and bounded orname
       let solids = 0,
         glass = 0,
         triangles = 0;
-      for (const { box, column, glass: windows, form } of log) {
+      for (const wall of log) {
+        const { box, column, glass: windows, form } = wall;
+        const highest = upperExtent(wall);
+        assert.ok(highest <= roof + 1.0, n + " trim at " + highest + " above roof " + roof);
         for (const [, y, , w, h, d] of box) assert.ok(Number.isFinite(y + h) && Math.min(w, h, d) > 0, String(n));
         for (const [, y, , d, h] of column) assert.ok(Number.isFinite(y + h) && h > 0 && d > 0, String(n));
         solids += box.length + column.length;
