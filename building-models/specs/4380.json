@@ -1,0 +1,571 @@
+{
+ "address": "60 Magazine St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4380,
+ "lot": "103-29",
+ "building_id": "676-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762232.5986270251,
+   2957216.6315304404
+  ],
+  "x_axis_deg": -38.4679245853409,
+  "z0_navd88_ft": 16.108891666666562
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0145/IMG_4536_145446.JPG",
+    "taken": "2022-12-29",
+    "server_date": null,
+    "sha256": "939c5bd457639c7e122cdbbe0a5638b2e2895d71f20e7d71e07b128b07accdd2"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_6156_12979.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6156",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Brick"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,685"
+     ],
+     [
+      "Year Built",
+      "1930"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1290.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      20.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      516.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      930.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      930.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      774.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "8b63265f29e934ea7e1c9b099729ad7e78a860fc",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1292,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.01,
+   "within_1ft": 0.984,
+   "over_3ft": 0.016
+  },
+  "walk_today": {
+   "returns": 1292,
+   "covered": 1.0,
+   "median_ft": 0.93,
+   "bias_ft": 0.78,
+   "within_1ft": 0.526,
+   "over_3ft": 0.125
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1303,
+   "assessor_sqft": 1290,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 72
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "60 Magazine St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.5,
+    13.9,
+    22.5
+   ],
+   "A.fr": [
+    -15.5,
+    -22.5,
+    22.5
+   ],
+   "A.bl": [
+    16.0,
+    13.9,
+    22.1
+   ],
+   "A.br": [
+    16.0,
+    -22.5,
+    22.1
+   ],
+   "A.r0": [
+    -0.1,
+    -22.5,
+    32.6
+   ],
+   "A.r1": [
+    -0.1,
+    13.9,
+    32.6
+   ],
+   "B.fl": [
+    -15.5,
+    23.0,
+    13.9
+   ],
+   "B.fr": [
+    -15.5,
+    13.9,
+    13.9
+   ],
+   "B.bl": [
+    16.0,
+    23.0,
+    13.9
+   ],
+   "B.br": [
+    16.0,
+    13.9,
+    13.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 16.2,
+    "z": 2.6,
+    "span": [
+     -2.7,
+     1.6
+    ],
+    "count": 4,
+    "run": 0.8,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "front",
+    "at": -16.5,
+    "z": 2.6,
+    "span": [
+     -7.9,
+     -2.3
+    ],
+    "count": 9,
+    "run": 0.96,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      15.11,
+      -21.41
+     ],
+     [
+      -15.41,
+      -21.41
+     ],
+     [
+      -15.41,
+      11.01
+     ],
+     [
+      -14.21,
+      11.01
+     ],
+     [
+      -14.21,
+      12.64
+     ],
+     [
+      15.11,
+      12.64
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.6664,
+       -0.0049,
+       32.8695
+      ],
+      [
+       -0.6728,
+       0.0033,
+       32.9148
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 1.13,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      15.11,
+      21.71
+     ],
+     [
+      15.11,
+      12.56
+     ],
+     [
+      -14.21,
+      12.56
+     ],
+     [
+      -14.21,
+      21.71
+     ]
+    ],
+    "top": 13.9,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 1.13,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -2.9,
+     2.6,
+     -22.5,
+     -20.4
+    ],
+    "z": [
+     29.7,
+     36.0
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.35,
+     0.0,
+     11.35
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.11,
+     -4.38,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.35,
+     0.0,
+     11.35
+    ],
+    "width": 2.9,
+    "z": [
+     14.84,
+     20.04
+    ],
+    "turn": [
+     15.11,
+     -4.38,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.81,
+     10.81
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.41,
+     -5.2,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.81,
+     0.0,
+     10.81
+    ],
+    "width": 2.9,
+    "z": [
+     14.77,
+     19.97
+    ],
+    "turn": [
+     -15.41,
+     -5.2,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.17,
+     0.0,
+     10.17
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.15,
+     -21.41,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.17,
+     0.0,
+     10.17
+    ],
+    "width": 2.9,
+    "z": [
+     14.84,
+     20.04
+    ],
+    "turn": [
+     -0.15,
+     -21.41,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.77,
+     0.0,
+     9.77
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.45,
+     21.71,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -14.21,
+     17.14,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.11,
+     17.14,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.41,
+    "box": [
+     -6.8,
+     -3.6,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -15.41,
+    "z": 2.8,
+    "span": [
+     -7.5,
+     -2.9
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#a06450",
+   "trim": "#b87c44",
+   "roof": "#545c64"
+  },
+  "fill": false
+ }
+}
