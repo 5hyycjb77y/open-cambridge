@@ -1,9 +1,13 @@
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import assert from "node:assert/strict";
 import test from "node:test";
 import * as T from "three";
 import { dispose } from "./dispose.js";
 import { generateTrees, treeTransfers } from "./green.js";
 import { finishNow } from "./slices.mjs";
+import { treeShapes } from "./tree-mesh.mjs";
+import { treeIndex } from "./tree-records.mjs";
 import { canopySizes, canopyWindow, streetCanopy } from "./walk-canopy.mjs";
 
 const describe = ([x, y, dbh], level) => [x / 10, -y / 10, dbh, level === 2, "rounded", dbh, null, level];
@@ -121,4 +125,31 @@ test("five quick manual steps wait for the camera's own tree window", async () =
   // A step back is already covered and needs no hold.
   canopy.stepTo(112, 0);
   assert.equal(canopy.jumping, false);
+});
+
+test("plantings newer than the survey keep their own roots and picking IDs through each transition", () => {
+  const read = name => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name + ".json.gz", import.meta.url))));
+  const data = read("tree-inventory"), shape = treeShapes(data, read("tree-shapes"));
+  const points = data.records.map(row => row.slice(0, 3));
+  const records = treeIndex(points, data);
+  const recent = points.filter((p, i) => !shape(i));
+  assert.ok(recent.length > 0);
+  for (const level of [0, 1, 2]) {
+    const input = recent.map(p => {
+      const [habit, id] = records.get(p);
+      return [p[0] / 10, -p[1] / 10, p[2] || 11, level === 2, habit, id, shape(id), level];
+    });
+    const { wood, leaves } = generateTrees(T, input, 0, true, true);
+    for (const part of [wood, leaves]) {
+      assert.equal(part.ranges.length, recent.length * 3);
+      for (let i = 0; i < recent.length; i++) {
+        const [start, end, id] = part.ranges.slice(3 * i, 3 * i + 3);
+        assert.ok(end > start);
+        assert.equal(points[id], recent[i]);
+        const vertex = part.ix[3 * start];
+        assert.equal(part.root[2 * vertex], Math.round(input[i][0]));
+        assert.equal(part.root[2 * vertex + 1], Math.round(input[i][1]));
+      }
+    }
+  }
 });
