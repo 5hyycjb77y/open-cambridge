@@ -19,7 +19,7 @@ import { fishScaleShingles } from "./shingles.mjs";
 import { homeEntrance } from "./streets.mjs";
 import { groundAt } from "./grade.mjs";
 import { neighbors } from "./neighbors.mjs";
-import { residentialShell, residentialWing } from "./scope.mjs";
+import { residentialShell, residentialWing, separateWing } from "./scope.mjs";
 import { exteriorSource } from "./evidence.mjs";
 import { terrace } from "./terrace.mjs";
 import { sherman } from "./sherman.mjs";
@@ -36,7 +36,8 @@ export function match(b, lots) {
   if (!current || !eligible.has(b[4]) || !residentialShell(b)) return;
   const spec = studies[b[4]];
   if (!b.residential) {
-    if (!residentialWing(b,lots) || !b[5].every(([i])=>eligible.has(lots[i].main[4]))) return;
+    if (!residentialWing(b,lots) || !b[5].every(([i])=>
+      eligible.has(lots[i].main[4]) || separateWing(b,lots[i].main))) return;
     // An individually addressed wing may have observed doors. With no
     // separate address evidence retain the usual doorless treatment.
     if (!spec?.addresses) return { wing:true, steep:steepRoof(b) };

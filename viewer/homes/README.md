@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 6,082 are eligible and 5,910 emit a detail,
+December 23, 2026 snapshot, 6,130 are eligible and 5,958 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -46,12 +46,25 @@ and [#196](https://github.com/burhanazeem/open-cambridge/pull/196).
 at 329 Harvard and 61–69 Bolton. Match both the footprint row and building
 ID. The model packer and selection use the same exceptions, so the other
 Bolton wing stays eligible too. Recheck all parcel overlaps before removing
-an exception. The other saved models still reserve overlapping parcels
-even when a deck or another drawing rules out their replacement shells.
+an exception. By default, saved models reserve overlapping parcels even
+when a deck or another drawing rules out their replacement shells.
 
 Check [the work board](https://github.com/burhanazeem/open-cambridge/issues/173)
 for other contributions. See `select.mjs`
 for the reviewed 0.0008% corner overlap at 243 Columbia.
+
+For [#196](https://github.com/burhanazeem/open-cambridge/pull/196),
+`evidence/neighbors.json` lists the City ID followed by each independently
+checked neighbor, the horizontal gap in feet and the SHA-256 of its spec.
+Check these pairs with `python viewer/homes/check_neighbors.py` in the
+building-models environment. It uses the same body builder as Walk.
+The 50 pairs have at least 1.52 feet of clearance between projected roofs.
+Their 47 illustrations and one dependent wing retained the same 4,110
+opening checks with the City and replacement shapes. This includes
+three doorless wings beside models on their own lots. No modeled building
+gets a second drawing. Selection drops the exception for a new neighbor,
+a changed spec or any extra mass or dormer in `walk-parts.json`. Recheck
+entry, stair and trim clearance in both views before restoring it.
 
 For a new photo reading use the [model kit](../../building-models/WORKFLOW.md).
 Identify the correct solid and visible wall, solve camera controls where

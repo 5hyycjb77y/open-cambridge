@@ -13,6 +13,13 @@ export function residentialShell(b) {
   return Math.max(e-w,n-s)<=maxSpan && (material ? finishes.has(material) : model[4]<=61);
 }
 
+// Three existing doorless wings sit at least eight feet from a model
+// on their own parcel. select.mjs checks the exact neighbouring specs.
+const wings = new Map([[5442,15879],[8527,8525],[11193,11256]]);
+export function separateWing(b,main) {
+  return !!main && wings.get(b[4])===main[4];
+}
+
 // Do not infer a front door or reassign an address on a secondary solid.
 // An explicit study can separately document an entrance with City points.
 export function residentialWing(b,lots) {
