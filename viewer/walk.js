@@ -18,7 +18,7 @@ import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
 import { gateOpenings, gates } from "./neighborhood-gates.mjs";
-import { stationWork, districtStudy, districtSites, districtSeats, districtLayer, districtHeight } from "./districts.mjs";
+import { stationWork, districtStudy, districtSites, districtSeats, districtLayer, terraceLift, districtHeight } from "./districts.mjs";
 import { studyFor, illustrationHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
@@ -2622,10 +2622,14 @@ function draw() {
       cam.updateProjectionMatrix();
     }
     const riding = bikeActive();
-    const eyeY = terrain.elevationAt(s.x, s.y) + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT);
+    const groundY = terrain.elevationAt(s.x, s.y);
+    const eyeY = groundY + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT);
     cam.up.set(0, 1, 0);
-    // Keep the eye at the same elevation when comparing the two views.
-    const floor = ((riverDesign&&!state.plain) || onRiverWalk()) ? walkingHeight(s.x,s.y) : 0;
+    // Keep the river comparison at one elevation. Use a drawn landing
+    // only in the block and mode in which the walker can see it.
+    const floor = ((riverDesign&&!state.plain) || onRiverWalk()) ? walkingHeight(s.x,s.y)
+      : !state.plain && state.districts && district?.terraces?.length
+        ? terraceLift(district.terraces, s.x, s.y, groundY) : 0;
     cam.position.set(s.x, eyeY+floor, -s.y);
     const dip = riding ? bike.brakeDip * 0.012 : 0;
     cam.lookAt(s.x + dx, eyeY + floor + Math.tan(state.tilt - dip), -s.y - dy);

@@ -108,4 +108,9 @@ export const sources = {
     "691 Huron Ave",
   ],
   4638: ["Moore exterior · City Assessing", city + "/propertydatabase/9877", "12 Gilmore St"],
+  14885: [
+    "Moses entrance · Cambridge Arts",
+    city + "/arts/publicart/whatsnew/davidfichtermosesyouthcentermosaic",
+    "243 Harvard St",
+  ],
 };

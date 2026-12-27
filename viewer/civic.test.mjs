@@ -8,7 +8,8 @@ import { readCity } from "./context.js";
 import { buildingSite, createTerrain } from "./terrain.js";
 import { dimensions, wallPlanes, fallback } from "./building-geometry.mjs";
 import { ensureTiles, shellInputs } from "./houses.js";
-import { districtSites, districtStudy, stationWork } from "./districts.mjs";
+import { districtSites, districtStudy, stationWork, terraceLift } from "./districts.mjs";
+import { createWalls } from "./roam.mjs";
 import { districtFrames } from "./district-frames.mjs";
 import { studies, draw } from "./civic/index.mjs";
 import { schoolRacks } from "./district-racks.mjs";
@@ -893,4 +894,106 @@ test("Hoyt Field keeps the glazed corner, three roof lights and all five surveye
   const { roof } = front.f;
   assert.equal(roof.length, 59);
   mooreRoof({ ...front.f, roof: roof.slice(0, -1) }, {});
+});
+
+test("Moses keeps the western wall returns and the Harvard fence jog specific to their survey lines", () => {
+  const { walls, fences } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const sites = new Map([[14885, studies[14885]]]);
+  const changed = [...walls, ...fences].filter(([id, kind, , path]) => stationWork(sites, id, kind, path));
+  assert.deepEqual(
+    changed.map((c) => c[0]),
+    [6052, 18041],
+  );
+  for (const [id, kind, , path] of changed) {
+    assert.ok(!stationWork(new Map(), id, kind, path));
+    assert.ok(!stationWork(new Map([[14885, studies[14838]]]), id, kind, path));
+    assert.ok(!stationWork(sites, id, kind === "WALL" ? "FENCE" : "WALL", path));
+    assert.ok(!stationWork(sites, id, kind, path.with(2, 0)));
+  }
+  const log = trace(14885);
+  assert.deepEqual(
+    log.flatMap((d) => d.sign.map((s) => s[5])),
+    ["MOSES"],
+  );
+  assert.equal(log.filter((d) => d.f.walkLevel).length, 1);
+  assert.equal(log[0].f.roof.length, 83);
+  const east = log.filter((d) => d.f.recess && d.f.bearing < 170);
+  assert.equal(east.length, 2);
+  assert.ok(Math.abs(east.reduce((sum, d) => sum + d.f.w, 0) - 39.24) < 0.1);
+});
+
+test("both approaches to Moses share a smooth raised landing without changing the collision footprints", () => {
+  const stairs = [
+    [66, 11],
+    [66, 1.5],
+    [52, 1.5],
+    [52, -12],
+    [58, -21],
+    [58, -39],
+    [56.44, -47],
+    [53, -51],
+  ];
+  const ramp = [
+    [66, 11],
+    [66, 2],
+    [71.45, 1],
+    [71.45, -39.45],
+    [66.01, -39.45],
+    [66.01, -6.61],
+    [60, -6.61],
+    [60, -13],
+    [58, -41],
+    [56.44, -47],
+    [53, -51],
+  ];
+  const walls = createWalls([...rows.values()].map(({ b }) => b));
+  for (const grade of [false, true])
+    for (const mobile of [true, false]) {
+      const { f } = trace(14885, 35, mobile, grade)[0];
+      const { X, Y, u, v, walkLevel: level } = f;
+      const base = grade ? 17.4 : 0,
+        terraces = [{ X, Y, u, v, level, base }];
+      const coord = (x, z) => [X + u * x + v * z, Y + v * x - u * z];
+      const ground = (x, z) => base + (f.rise?.(x, z) ?? 0);
+      const floor = (x, z) => ground(x, z) + terraceLift(terraces, ...coord(x, z), ground(x, z));
+      for (const [x, z] of [
+        [66, 11],
+        [61.6, 2],
+        [42, 1],
+        [78, -30],
+        [123, -20],
+        [65, -74],
+        [19, -15],
+      ]) {
+        assert.equal(floor(x, z), ground(x, z));
+      }
+      assert.equal(terraceLift([], ...coord(57, -39), base), 0);
+      for (const [x, z, y] of [
+        [52, 1.5, 2.69],
+        [59, -8, 5.43],
+        [66, -39, 3.22],
+        [53, -51, 5.72],
+      ]) {
+        assert.ok(Math.abs(floor(x, z) + 0.36 - base - y) < 0.015);
+      }
+      for (const path of [stairs, ramp]) {
+        let prev = floor(...path[0]),
+          pos = coord(...path[0]);
+        for (let i = 1; i < path.length; i++) {
+          const [x, z] = path[i - 1],
+            [a, b] = path[i],
+            n = Math.ceil(Math.hypot(a - x, b - z) * 4);
+          for (let j = 1; j <= n; j++) {
+            const l = x + ((a - x) * j) / n,
+              r = z + ((b - z) * j) / n,
+              h = floor(l, r);
+            assert.ok(Math.abs(h - prev) < 0.19, "step at " + [l, r, h - prev]);
+            const [e, north] = coord(l, r);
+            pos = walls.move(...pos, e - pos[0], north - pos[1]);
+            assert.ok(Math.hypot(e - pos[0], north - pos[1]) < 0.005, "blocked at " + [l, r]);
+            prev = h;
+          }
+        }
+      }
+    }
 });

@@ -208,6 +208,8 @@ export function stationWork(sites, id, kind, path) {
     const wall = parkWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
   }
+  if (kind === "WALL" && id === 6052 && sites?.get(14885) === civic.studies[14885])
+    return path.length === civic.mosesWall.length && civic.mosesWall.every((x, i) => path[i] === x);
   if (kind === "WALL" && id === 4805 && sites?.get(18016) === civic.studies[18016])
     return path.length === schoolWall.length && schoolWall.every((x, i) => path[i] === x);
   if (kind?.endsWith("WALL") && sites?.get(5)?.plazaWalls) {
@@ -216,6 +218,7 @@ export function stationWork(sites, id, kind, path) {
   }
   if (!sites || kind !== "FENCE") return false;
   let fence;
+  if (id === 18041 && sites.get(14885) === civic.studies[14885]) fence = civic.mosesFence;
   if (id === 2394 && sites.get(14585) === civic.studies[14585]) fence = civic.schoolFence;
   if (id === 3368 && sites.has(3751)) fence = boathouseFence;
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
@@ -255,6 +258,19 @@ export function districtHeight(b, active) {
   return study?.peak ?? study?.height ?? illustrationHeight(b);
 }
 
+// Small walkable terraces can stand several feet above the interpolated
+// terrain. Keep camera height local to the same frames that drew them.
+// Wall collision, underlying terrain and the Geometry view stay intact.
+export function terraceLift(terraces, x, y, ground) {
+  let lift = 0;
+  for (const { X, Y, u, v, level, base } of terraces) {
+    const a = x - X, b = y - Y;
+    const surface = level(a * u + b * v, a * v - b * u);
+    if (surface != null) lift = Math.max(lift, base + surface - ground - 0.36);
+  }
+  return lift;
+}
+
 export function districtLayer({
   fineRange,
   drawRange = 0,
@@ -276,6 +292,7 @@ export function districtLayer({
 }) {
   if (!sites?.size) return;
   const affected = new Map();
+  const terraces = [];
   group.userData.districtWalls = affected;
   const ownField = !field;
   field ??= roofField(near, x, y, mobile, (b) => {
@@ -294,6 +311,7 @@ export function districtLayer({
   let painted = false;
   return {
     affected,
+    terraces,
     field,
     sites,
     draw(b, faces, roof, pendingRoof) {
@@ -358,6 +376,11 @@ export function districtLayer({
         };
         const custom = draw(f, pen, study);
         if (!custom && !frontage(f, pen, study)) continue;
+        if (f.walkLevel) {
+          const { X, Y, u, v } = f;
+          const base = f.rise ? terrain.elevationAt(X, Y) - f.rise(0, 0) : 0;
+          terraces.push({ X, Y, u, v, level: f.walkLevel, base });
+        }
         if (custom && study.canopy && f.front && roof?.length) openCanopy = true;
         const surface = f.tone != null || f.kind ? paint(f.tone ?? study.tone, f.kind ?? study.kind) : art;
         for (const face of tris) if (!covered.has(face)) covered.set(face, surface);

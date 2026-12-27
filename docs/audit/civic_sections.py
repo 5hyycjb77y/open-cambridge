@@ -45,6 +45,14 @@ SECTIONS = {
            {"front walk": (14.5, 6.2, 20, 16), "stoop": (14.25, 0.8, 18.9, 3),
             "ridge": (0, -14, 11, -13), "cupola": (14, -16.4, 19.2, -11),
             "course side": (17, -39, 34, -34)}),
+    14885: ((2976.7302, -3562.5754, .9031, -.4295),
+            {"walk": (49, 7.7, 67, 11.3), "lower landing": (50, -2, 55.6, 4.7),
+             "upper landing": (51, -15, 61.3, -11), "entry court": (53, -51, 61.4, -38),
+             "outer ramp low": (70, -10, 73, -4), "outer ramp high": (70, -35, 73, -30),
+             "turn": (64, -42, 73.4, -36), "inner ramp low": (64, -35, 67, -30),
+             "inner ramp high": (64, -16, 67, -11), "rear walk": (13, -111, 35, -99),
+             "west cap": (-26.9, -24, -24.9, -3.5), "west paving": (-28.5, -23, -27, -4),
+             "high roof": (-4, -78, 26, -19)}),
     14668: ((3282.3102, -3851.3489, .4422, .8969),
             {"side landing": (39, -7.8, 48, -5), "porch": (4, 4, 33, 6.4),
              "sidewalk": (5, 11, 33, 14), "gable porch": (16, 1.5, 20, 3.5)}),
@@ -118,6 +126,13 @@ def compare():
             for name, (left, back, right, front) in sections.items():
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 14885:
+                    # The tree canopy crosses both legs of the east approach.
+                    # Keep the low paving returns apart from the high roof.
+                    sample = roof if name == "high roof" else (echo == 1) & (abs(z - base) < 7)
+                    if name in ("west cap", "west paving"):
+                        # Include later echoes beneath the west eave.
+                        sample = abs(z - base) < 12
                 if i == 14241:
                     sample = (echo == 1) if name == "tower" else (echo == 1) & (abs(z - base) < 6)
                 report(name, sample & (s >= left) & (s < right) & (t >= back) & (t < front))
