@@ -38,7 +38,7 @@ const study = (id, name, use, tone, floors, bearing, frontWidth, extra = {}) => 
   ...extra,
 });
 export const civicStudies = {
-  7934: study("319-8", "Christ Church Cambridge", "civic", 0xcccfc9, 1, 32.3, 21, { kind: "wood" }),
+  7934: study("319-8", "Christ Church Cambridge", "civic", 0xaeb4b4, 1, 32.3, 21, { kind: "wood", roof: 0x6b6d6b }),
   7936: study("323-2", "Cambridge Fire Headquarters", "civic", 0x88483a, 3, 279.6, 46.7, {
     crown: [61.6, 0xd9cfb9, "stone"],
   }),
@@ -62,81 +62,96 @@ function blocks(f, p, x, y, w, color) {
   for (const a of centres(n, x, w / n)) p.box(a, y, 0.586, 0.553, 0.441, 0.661, color);
 }
 
-// The open lights of the bell stage have a diagonal grille. Clip both
-// families of oblique bars to the jambs and the circular head.
-function lattice(p, x, y, r, h, z, tone) {
-  const size = 0.738;
-  for (const k of pair)
-    for (let j = -Math.floor(r / size); j <= Math.ceil((h + 2 * r) / size); j++) {
-      const level = j * size,
-        offset = level - h;
-      if (offset > Math.SQRT2 * r) continue;
-      let a = Math.max(-r, -level),
-        b = r;
-      if (offset > -r) {
-        const d = Math.sqrt(2 * r * r - offset * offset);
-        b = (d - offset) / 2;
-        if (offset > r) a = (-d - offset) / 2;
-      }
-      if (a >= b) continue;
-      stroke(p, x + a * k, y + level + a, x + b * k, y + level + b, z, 0.084, tone);
+// Clapboards and trim share one pale gray paint. Only the doors and the
+// noticeboards stand out. Measured from photographs of December 27, 2026.
+const trim = 0xc3c8c7,
+  dentil = 0xccd0cf,
+  door = 0x8f2430;
+
+// A molding with a gray shadow line beneath it.
+function band(p, x, y, w, t, tone, depth = 0.61) {
+  p.box(x, y, 0.13, w, t * 0.45, depth * 0.64, 0x8d9494);
+  p.box(x, y + t * 0.37, 0.15, w, t * 0.63, depth, tone);
+}
+
+// Louvers fill the narrow arched openings of the bell stage.
+function belfry(f, p) {
+  const { w, h } = f,
+    x = w / 2,
+    r = 1.75,
+    y = 4.1,
+    t = 9.6;
+  p.box(x, 0, 0.1, w, 0.7, 0.3, trim);
+  arched(p, x, t, 0.13, r, r, y, 0x2a2f31);
+  archTrim(p, x, t, 0.34, r, r, 0.46, trim);
+  for (const k of pair) p.box(x + k * (r + 0.23), y, 0.25, 0.46, t - y, 0.4, trim);
+  band(p, x, y - 0.45, 2 * r + 1.7, 0.45, trim, 0.9);
+  p.form([[x - 0.32, t + r + 0.1], [x + 0.32, t + r + 0.1], [x + 0.46, t + r + 1.15], [x - 0.46, t + r + 1.15]], 0.44, dentil);
+  if (f.fine)
+    for (let a = y + 0.25; a < t + r - 0.25; a += 0.52) {
+      const half = a <= t ? r : Math.sqrt(r * r - (a - t) ** 2);
+      p.box(x, a, 0.22, 2 * half, 0.2, 0.16, 0x596265);
     }
+  for (const k of pair) p.box(x + k * (x - 0.5), 0.7, 0.16, 1, h - 2, 0.32, trim);
+}
+
+// Round window: a molded ring, eight bars and a small hub.
+function rose(p, x, y, r) {
+  disk(p, x, y, 0.2, r, 0x34403f, 24);
+  for (let i = 0; i < 8; i++) {
+    const t = (i * Math.PI) / 4;
+    stroke(p, x, y, x + r * Math.cos(t), y + r * Math.sin(t), 0.27, 0.12, dentil);
+  }
+  disk(p, x, y, 0.3, r * 0.3, dentil, 16);
+  archTrim(p, x, y, 0.33, r, r, 0.4, dentil);
+  p.form([...Array.from({ length: 17 }, (_, i) => [x + (r + 0.4) * Math.cos((-i * Math.PI) / 16), y + (r + 0.4) * Math.sin((-i * Math.PI) / 16)]), ...Array.from({ length: 17 }, (_, i) => [x - r * Math.cos((-i * Math.PI) / 16), y + r * Math.sin((-i * Math.PI) / 16)])], 0.33, dentil);
+}
+
+// A red double door under a round head, up one step.
+function redDoor(f, p, x, w, h) {
+  const r = w / 2,
+    t = h - r;
+  steps(p, f, x, 0.989, w + 1.6, 1.498);
+  arched(p, x, t, 0.2, r, r, 0.95, door);
+  archTrim(p, x, t, 0.52, r, r, 0.62, dentil);
+  archTrim(p, x, t, 0.42, r + 0.62, r + 0.62, 0.22, trim);
+  for (const k of pair) p.box(x + k * (r + 0.31), 0.95, 0.34, 0.62, t - 0.95, 0.4, dentil);
+  if (!f.fine) return;
+  p.box(x, 0.95, 0.24, 0.1, h - 1.1, 0.1, 0x5f1720);
+  p.box(x, t - 0.1, 0.26, w, 0.2, 0.1, 0x6d1a24);
+  for (const k of pair) {
+    for (const [a, b] of [[1.4, 2.4], [4.4, t - 4.9]]) p.box(x + k * r * 0.5, a, 0.25, r * 0.66, b, 0.08, 0x7c1e29);
+    p.box(x + k * 0.28, 4.1, 0.34, 0.14, 0.3, 0.2, 0xc5a765);
+  }
 }
 
 function meetingTower(f, p) {
   const { w, h } = f,
     x = w / 2;
-  ledge(p, x, h - 1.628, w, 1.649, cream, 1.904);
-  blocks(f, p, x, h - 2.013, w, white);
+  band(p, x, h - 1.3, w, 1.3, trim, 1.904);
+  blocks(f, p, x, h - 1.75, w, dentil);
+  if (f.base > 41) return belfry(f, p);
+  for (const k of pair) p.box(x + k * (x - 0.5), 0, 0.13, 1, h - 1.5, 0.26, trim);
+  if (f.base) return;
+  // A half-round light in the middle stage, narrower on the two sides.
+  const y = 29.96,
+    r = f.front ? 3.75 : 3.1;
+  arch(p, x, y, r, r, 0.45, dentil, 0x323a3c);
+  for (const a of centres(5, x, r * 0.36)) p.box(a, y, 0.31, 0.12, Math.sqrt((r - 0.15) ** 2 - (a - x) ** 2), 0.12, dentil);
+  for (const b of [r * 0.33, r * 0.66]) p.box(x, y + b, 0.31, 2 * Math.sqrt((r - 0.15) ** 2 - b * b), 0.11, 0.12, dentil);
+  band(p, x, y - 0.5, 2 * r + 1.3, 0.5, dentil, 0.9);
+  band(p, x, 0, w, 1.1, granite);
+  rose(p, x, 18.4, f.front ? 1.7 : 1.35);
+  if (!f.front) {
+    // The tower's west side has no door in the photographs.
+    if (Math.abs(f.bearing - 302.3) < 2) return;
+    return redDoor(f, p, x, 4.2, 10.4);
+  }
+  redDoor(f, p, x, 5.2, 11.6);
   for (const k of pair) {
-    p.box(x + k * (x - 0.724), 0, 0.286, 1.204, h - 1.509, 0.554, cream);
-    ledge(p, x + k * (x - 0.732), h - 2.854, 1.805, 0.61, white, 1.173);
-  }
-  if (f.base) {
-    const r = 3.731,
-      y = 1.326,
-      t = 10.134;
-    arched(p, x, t, 0.127, r, r, y, 0x24272a);
-    archTrim(p, x, t, 0.361, r, r, 0.448, white);
-    for (const k of pair) p.box(x + k * (r + 0.196), y, 0.258, 0.423, t - y, 0.257, cream);
-    ledge(p, x, y - 0.412, 8.867, 0.451, white, 1.124);
-    if (f.fine) lattice(p, x, y, r, t - y, 0.259, 0x655f57);
-    return;
-  }
-  // Semicircular high lights, with short mullions crossing the arch.
-  const y = 29.961,
-    r = f.front ? 5.446 : 4.671;
-  arch(p, x, y, r, r, 0.432, cream, 0x323a3c);
-  for (const [i, a] of centres(7, x, r * 0.244).entries()) {
-    const top = Math.sqrt((r - 0.204) ** 2 - (a - x) ** 2);
-    p.box(a, y, 0.328, i % 2 ? 0.22 : 0.111, top, 0.134, white);
-  }
-  for (const b of [1.317, 2.79]) {
-    const span = Math.sqrt((r - 0.19) ** 2 - b * b);
-    p.box(x, y + b, 0.337, span * 2, 0.116, 0.136, cream);
-  }
-  ledge(p, x, 29.481, 2 * r + 0.841, 0.486, white, 0.969);
-  ledge(p, x, 0, w, 1.217, granite);
-  if (!f.front) return;
-  medallion(p, x, 19.504, 2.643, cream, 0x35393b, 9, 0.317);
-  for (let i = 0; i < 8; i++) {
-    const t = (i * Math.PI) / 4;
-    stroke(p, x, 19.503, x + 2.497 * Math.cos(t), 19.503 + 2.497 * Math.sin(t), 0.423, 0.151, white);
-  }
-  disk(p, x, 19.503, 0.451, 0.786, 0x3b4547, 20);
-  disk(p, x, 19.503, 0.461, 0.721, white, 20);
-  disk(p, x, 19.503, 0.487, 0.513, 0x303838, 20);
-  steps(p, f, x, 0.989, 7.163, 1.498);
-  arched(p, x, 9.909, 0.178, 3.568, 3.541, 0.895, 0x30251d);
-  archTrim(p, x, 9.906, 0.517, 3.59, 3.571, 0.463, white);
-  doorway(p, f, x, 0.988, 5.647, 8.684, 0x8a2a27, wood, 2);
-  for (const k of pair) {
-    p.box(x + k * 3.839, 0.878, 0.461, 0.438, 9.164, 0.543, cream);
-    p.box(x + k * 7.304, 5.441, 0.212, 3.466, 5.223, 0.337, iron);
-    p.box(x + k * 7.304, 5.667, 0.412, 3.078, 4.807, 0.124, white);
-    if (f.fine)
-      for (let i = 0; i < 6; i++)
-        p.box(x + k * 7.304, 7.736 + i * 0.346, 0.514, 1.572 + 0.537 * Math.sin(i), 0.061, 0.053, slate);
+    p.box(x + k * 6.7, 4.6, 0.2, 2.5, 3.9, 0.3, 0x3a4142);
+    p.box(x + k * 6.7, 4.8, 0.37, 2.15, 3.5, 0.08, 0xe9ebe6);
+    if (f.fine) for (let i = 0; i < 5; i++) p.box(x + k * 6.7, 5.4 + i * 0.5, 0.42, 1.2 + 0.3 * Math.sin(i * 2), 0.07, 0.03, slate);
   }
   p.apron(
     [
@@ -154,20 +169,20 @@ function christChurch(f, p) {
     x = w / 2;
   if (h > 40 || (base > 41 && w > 10)) return meetingTower(f, p);
   if (w < 4 || base) return;
-  ledge(p, x, h - 0.872, w, 0.878, cream, 1.242);
-  ledge(p, x, 0.146, w, 0.814, 0x8c8272);
+  band(p, x, h - 0.872, w, 0.878, trim, 1.242);
+  band(p, x, 0.146, w, 0.814, 0x8c8272);
   if (h > 21.96 && h < 23.79) {
-    const n = Math.max(1, Math.round(w / 14.331));
-    for (const a of centres(n, x, w / n)) archedLight(p, f, a, 4.329, 6.552, 14.832, white, 1);
-    for (const k of pair) p.box(x + k * (x - 0.636), 1.063, 0.236, 1.238, h - 1.781, 0.435, cream);
-    blocks(f, p, x, h - 1.336, w, cream);
+    const n = Math.max(1, Math.round(w / 12.4));
+    for (const a of centres(n, x, w / n)) archedLight(p, f, a, 4.6, 5.3, 12.4, dentil, 1);
+    for (const k of pair) p.box(x + k * (x - 0.45), 1.063, 0.2, 0.9, h - 1.781, 0.36, trim);
+    blocks(f, p, x, h - 1.336, w, dentil);
     return;
   }
   if (w < 7 || h < 10) return;
   const n = Math.max(1, Math.round(w / 10.3));
   for (const a of centres(n, x, w / n)) {
-    sash(p, f, a, 2.612, 3.209, 5.414, white, 1);
-    if (h > 15.1) sash(p, f, a, h - 6.623, 3.235, 4.682, white, 1);
+    sash(p, f, a, 2.612, 3.209, 5.414, dentil, 1);
+    if (h > 15.1) sash(p, f, a, h - 6.623, 3.235, 4.682, dentil, 1);
   }
 }
 

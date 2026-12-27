@@ -86,6 +86,10 @@ import { finishNow, runSlices } from "./slices.mjs";
 import { drawGroundSteps } from "./ground.js";
 import { nearDeck, riverWall } from "./harvard-deck.mjs";
 import { riverBank, nearBasin } from "./river-level.mjs";
+import { longyWall } from "./longy-wall.mjs";
+import { concordHiker, nearHiker } from "./concord-hiker.mjs";
+import { downeySquare } from "./downey-square.mjs";
+import { cambridgeCommon, nearCircle } from "./cambridge-common.mjs";
 import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
@@ -1235,6 +1239,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const distantSites = new Map();
   const frontages = !state.plain && state.districts
     ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites, terrain.enabled, walkDetail.district) : null;
+  if (frontages) {
+    frontages.hiker = nearHiker(x, y);
+    frontages.common = nearCircle(x, y);
+  }
   yield;
   const points = state.plain ? [] : blockTrees(x, y);
   const reuseCanopy = !force && canopy?.points === local.trees && !outsideOverlap([x, y], canopy.center);
@@ -1379,6 +1387,12 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield* drapeGroundSteps(pavement, terrain, x, y);
   yield;
   yield* drapePropsSteps(g, terrain, surfaceCount);
+  if (frontages) {
+    concordHiker(g, x, y, terrain);
+    longyWall(g, x, y, terrain);
+    downeySquare(g, x, y, terrain);
+    cambridgeCommon(g, x, y, terrain);
+  }
   if (deck) riverWall(g, x, y, terrain, basin);
   if (basin) {
     riverBank(g, x, y, terrain, deck);
