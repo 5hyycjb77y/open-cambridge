@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
-import { buBridge, deckLevel, nearBridge, overBridge, place, railLevel, station, track, END, START } from "./bu-bridge.mjs";
+import { buBridge, deckLevel, nearBridge, onRailBridge, overBridge, place, railHeight, railLevel, seatTrack, shareRailway, station, track, END, START } from "./bu-bridge.mjs";
 import { createTerrain, drapeProps } from "./terrain.js";
 
 const file = (name) => readFileSync(new URL("../" + name, import.meta.url));
@@ -58,6 +58,44 @@ test("trains pass below the arch span with room to spare", () => {
       assert(deckLevel(s) - 5 - railLevel(200) > 15);
     }
   assert(crossings > 3);
+});
+
+test("another layer can seat one or two tracks in the bays", () => {
+  const [a, b] = [track[6], track[7]],
+    len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    v = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+  const left = ([x, y]) => (y - a[1]) * v[0] - (x - a[0]) * v[1];
+  const far = [[-1500, -8600], ...track, [1100, -8500]];
+  for (const [side, bay, want] of [[0, 0, 0], [7, 0, 0], [-7, 1, 17]]) {
+    // A plain sideways copy, positive to the right, as a two-track plan draws it.
+    const moved = far.map(([x, y]) => [x + v[1] * side, y - v[0] * side]),
+      seated = seatTrack(moved, bay);
+    const on = seated.filter((p) => onRailBridge(...p));
+    assert(on.length > 40);
+    for (const p of on) assert(Math.abs(left(p) - want) < 0.2, `${side}: ${left(p)}`);
+    assert.deepEqual(seated[0], moved[0]);
+    assert.deepEqual(seated.at(-1), moved.at(-1));
+    for (let i = 1; i < seated.length; i++)
+      assert(Math.hypot(seated[i][0] - seated[i - 1][0], seated[i][1] - seated[i - 1][1]) > 0.5);
+  }
+  const middle = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  assert(Math.abs(railHeight(...middle, 40) - railLevel(len / 2)) < 1e-6);
+  assert.equal(railHeight(-1500, -8600, 40), 40);
+});
+
+test("only one railway shows, and the structure stays", () => {
+  const river = new T.Group();
+  buBridge(river, terrain);
+  const own = river.getObjectByName("Grand Junction track");
+  assert.equal(shareRailway(river, false), true);
+  assert.equal(own.visible, true);
+  assert.equal(shareRailway(river, true), true);
+  assert.equal(own.visible, false);
+  for (const name of ["Grand Junction rail bridge", "Grand Junction approach banks"])
+    assert.equal(river.getObjectByName(name).visible, true);
+  river.visible = false;
+  assert.equal(shareRailway(river, true), false);
+  assert.equal(shareRailway(null, true), false);
 });
 
 test("mapped fences no longer cross the raised road", () => {

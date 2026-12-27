@@ -591,6 +591,59 @@ export const railLevel = (u) => 11.4 + (0.6 * Math.max(-300, Math.min(R + 150, u
 const railAt = (x, y) => (x - south[0]) * V[0] + (y - south[1]) * V[1];
 const piers = Array.from({ length: 7 }, (_, i) => 12 + (i * (R - 14)) / 6);
 
+// Handoff for another layer that brings its own track and trains, such as the
+// Grand Junction layer proposed in #113. The structure stays. The other layer
+// sets its rails in the bays, at this height, and hides the plain track here.
+const BAYS = [0, 17],
+  EASE = 160;
+const leftOf = (x, y) => (y - south[1]) * V[0] - (x - south[0]) * V[1];
+// 1 on the bridge, easing to 0 along the approaches.
+function seated(x, y) {
+  const d = leftOf(x, y);
+  if (d < -150 || d > 150) return 0;
+  const u = railAt(x, y),
+    t = Math.max(0, 1 - Math.max(0, -u, u - R) / EASE);
+  return t * t * (3 - 2 * t);
+}
+export function onRailBridge(x, y) {
+  const u = railAt(x, y),
+    d = leftOf(x, y);
+  return u > piers[0] && u < piers[6] && d > -24 && d < 40;
+}
+// Top of rail on the bridge, eased into the caller's own height beyond it.
+export function railHeight(x, y, beyond) {
+  const w = seated(x, y);
+  return w ? beyond + (railLevel(railAt(x, y)) - beyond) * w : beyond;
+}
+// Move a track sideways into bay 0 (downstream, in use) or bay 1 (upstream).
+export function seatTrack(line, bay = 0) {
+  const out = [];
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = line[i - 1],
+      [c, d] = line[i],
+      len = Math.hypot(c - a, d - b) || 1;
+    const near = [0, 0.25, 0.5, 0.75, 1].some((t) => seated(a + (c - a) * t, b + (d - b) * t));
+    const n = near ? Math.ceil(len / 10) : 1;
+    for (let k = 0; k < n; k++) {
+      const x = a + ((c - a) * k) / n,
+        y = b + ((d - b) * k) / n,
+        w = seated(x, y);
+      out.push([x, y, w, -(d - b) / len, (c - a) / len]);
+    }
+  }
+  // The sideways move that puts this track on the bay's centerline.
+  const middle = out.filter(([x, y, w]) => w === 1 && Math.abs(railAt(x, y) - R / 2) < 60);
+  const move = middle.length ? BAYS[bay] - middle.reduce((s, [x, y]) => s + leftOf(x, y), 0) / middle.length : 0;
+  return [...out.map(([x, y, w, nx, ny]) => [x + nx * move * w, y + ny * move * w]), line.at(-1)];
+}
+// Show one track at a time. Returns whether this bridge is on screen, so the
+// other layer knows when to hide its own.
+export function shareRailway(river, other) {
+  const own = river?.getObjectByName("Grand Junction track");
+  if (own) own.visible = !other;
+  return !!river?.visible && !!river.getObjectByName("Grand Junction rail bridge");
+}
+
 function railBridge(scene, terrain) {
   const parent = new T.Group();
   parent.name = "Grand Junction rail bridge";
@@ -670,10 +723,14 @@ function railBridge(scene, terrain) {
   paint.finish();
   scene.add(parent);
 
-  // Track in world feet: it follows the state centerline off both ends.
-  const line = new T.Group();
+  // Track in world feet: it follows the state centerline off both ends. The
+  // earth under the approaches is separate, so it stays when the track is hidden.
+  const line = new T.Group(),
+    earth = new T.Group();
   line.name = "Grand Junction track";
-  const t = kit(line);
+  earth.name = "Grand Junction approach banks";
+  const t = kit(line),
+    bank = kit(earth);
   const height = (x, y) => {
     const u = railAt(x, y);
     return u > first && u < end ? railLevel(u) : Math.max(railLevel(u), terrain.land.elevationAt(x, y) + 1);
@@ -708,12 +765,13 @@ function railBridge(scene, terrain) {
         const top = Math.min(height(x, y), height(X, Y)) - 0.95,
           foot = Math.min(terrain.land.elevationAt(x, y), terrain.land.elevationAt(X, Y)) - 1.5;
         t.beam(w(x, y, top - 0.5), w(X, Y, top - 0.5), 12, 1, 0x837a70);
-        if (top - 1 > foot) t.beam(w(x, y, (top - 1 + foot) / 2), w(X, Y, (top - 1 + foot) / 2), 16, top - 1 - foot, 0x6d6551);
+        if (top - 1 > foot) bank.beam(w(x, y, (top - 1 + foot) / 2), w(X, Y, (top - 1 + foot) / 2), 16, top - 1 - foot, 0x6d6551);
       }
     }
   }
   t.finish("Track");
-  scene.add(line);
+  bank.finish("Approach banks");
+  scene.add(line, earth);
 }
 
 export function buBridge(scene, terrain) {
