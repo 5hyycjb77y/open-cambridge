@@ -15,9 +15,11 @@ import { oneill } from "./oneill.mjs";
 import { peabody } from "./peabody.mjs";
 import { gately } from "./gately.mjs";
 import { waterhouse } from "./waterhouse.mjs";
+import { king } from "./king.mjs";
 
 const schedule = {
   3438: plaza,
+  5034: king,
   5636: annex,
   5885: oconnell,
   8517: collins,

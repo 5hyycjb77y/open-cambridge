@@ -68,6 +68,14 @@ The curved sections of the 2018 mesh determine how the side windows turn. Farthe
 
 The aerial shows radial lines and a darker crown. The [dome drawing](../viewer/civic/waterhouse-dome.mjs) clips 48 estimated seams against 153 sloping facets and follows the 16 triangular faces of the upper cap. Each sliver is lifted slightly above its own plane, preserving the source profile. The metal colors and subdivisions are illustrative.
 
+## Putnam Avenue and Magee Street
+
+[5034 · 553-4](../walk.html#F_760822_2958998~row-5034) is the shared Dr. Martin Luther King, Jr. School and Putnam Avenue Upper School building. The [parcel](https://www.cambridgema.gov/propertydatabase/9446) at 98 Putnam Ave, 122-199, includes address points 483 at 100 Putnam, 32840 at 102 Putnam and 31636 at 101 Kinnaird. The Assessing record still lists a 1965 structure. This study uses the 2018 model with a 67.90 ft peak and the replacement building in the [City project record](https://www.cambridgema.gov/departments/publicworks/cityprojects/2017/mlkjrschoolconstruction).
+
+The [architect’s photographs](https://www.perkinseastman.com/projects/martin-luther-king-jr-school/) and [construction manager’s views](https://www.wtrich.com/project-portfolio/projects/MartinLutherKingschool) show the contrasting materials on the classroom wings, colored outlines, deep shades, two signs, glass block and dark steel forks. They inform the street drawing in preference to the earlier [permit proposal](https://www.cambridgema.gov/specialpermits/pb277). The model gives nine short walls on the curve. The illustration opens the ground floor below them and below two walls at the Magee entrance. The lobby setback, stairs, ramps, signs, shade depths, planting, secondary doors and window counts are estimates.
+
+The [solar drawing](../viewer/civic/king-solar.mjs) uses 256 sloping triangles in opposed pairs, four on the smaller wing and portions of eight more. The breaks follow the 2026 aerial. Filled polygons sit on their own model planes. The seams, colors and gaps are estimates. Counts refer to mesh faces and do not measure equipment or electrical capacity. The yard uses the court, field, paths and circles visible in the aerial. Its slide, climbing frames, backboards, court markings and surface colors are illustrations.
+
 ## Laser checks
 
 The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) predates the aerial and some photos. Run `python3 docs/audit/civic_sections.py --online` with the building-models dependencies to repeat these checks. The [script](../docs/audit/civic_sections.py) sets out the sample strips and calls the existing USGS tile reader. The reference level is the median of class 2 points 3–30 ft from the footprint. The roof sample takes class 6 first returns at least 2 ft inside. Paving samples take first returns of all classes. Heights here are medians in US survey feet.

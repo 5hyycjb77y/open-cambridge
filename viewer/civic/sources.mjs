@@ -50,4 +50,8 @@ export const sources = {
     "70-R Rindge Ave",
   ],
   17004: ["Church exterior · First Church of Christ, Scientist", "https://www.christiansciencecambridge.org/"],
+  5034: [
+    "Completed school · Perkins Eastman",
+    "https://www.perkinseastman.com/projects/martin-luther-king-jr-school/",
+  ],
 };

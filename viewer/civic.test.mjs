@@ -13,6 +13,7 @@ import { districtFrames } from "./district-frames.mjs";
 import { studies, draw } from "./civic/index.mjs";
 import { schoolRacks } from "./district-racks.mjs";
 import { pyramids } from "./civic/school-lights.mjs";
+import { solar } from "./civic/king-solar.mjs";
 import { corner } from "./civic/tobin-roofs.mjs";
 import source from "./civic/snapshot.json" with { type: "json" };
 
@@ -390,4 +391,74 @@ test("the Waterhouse portico has four free columns and three separate door pairs
     );
   }
   assert.deepEqual(source.roof, roof);
+});
+
+test("King and Putnam share a recessed court with two school signs and a separate Magee entrance", () => {
+  for (const distance of [22, 515]) {
+    const result = trace(5034, distance);
+    assert.equal(result.filter((w) => w.f.recess).length, 11);
+    const labels = result.flatMap((w) => w.sign.map((a) => a[5]));
+    for (const label of ["Dr. Martin Luther King, Jr. School", "Putnam Avenue Upper School"])
+      assert.ok(labels.includes(label));
+    const aprons = result.flatMap((w) => w.apron);
+    assert.equal(
+      aprons.some((a) => a[1] === 0x497e7e),
+      distance < 308,
+    );
+    assert.equal(
+      aprons.some((a) => a[1] === 0x586f67),
+      distance < 308,
+    );
+  }
+});
+
+test("the King solar fields follow the selected planes and disappear if that set changes", () => {
+  const original = rows.get(5034).frames[0];
+  const before = structuredClone(original.roof);
+  const panels = (roof, dist, mobile = false) => {
+    const colors = [];
+    solar(
+      { ...original, roof, dist, mobile },
+      {
+        form: (pts, z, c) => {
+          assert.ok(pts.length >= 3 && pts.every((q) => q.every(Number.isFinite)));
+          colors.push(c);
+        },
+      },
+    );
+    return colors;
+  };
+  for (const [dist, mobile, cells] of [
+    [25, false, true],
+    [300, false, true],
+    [300, true, false],
+    [601, false, false],
+  ]) {
+    const colors = panels(original.roof, dist, mobile);
+    assert.equal(colors.filter((c) => c === 0x25344a || c === 0x323a50).length, 277);
+    assert.equal(colors.includes(0x93a4af), cells);
+  }
+  const selected = original.roof.find((t) => {
+    const [[a, b, h], [x, y, k], [u, v, j]] = t;
+    const area = (x - a) * (v - b) - (u - a) * (y - b);
+    if (Math.abs(area) < 0.1 || Math.min(h, k, j) < 30) return false;
+    const e = ((k - h) * (v - b) - (j - h) * (y - b)) / area,
+      n = ((x - a) * (j - h) - (u - a) * (k - h)) / area;
+    return (
+      Math.abs(e * original.u + n * original.v) < 0.09 &&
+      Math.abs(e * original.v - n * original.u) > 0.09 &&
+      Math.abs(e * original.v - n * original.u) < 0.32
+    );
+  });
+  assert.ok(selected);
+  assert.deepEqual(
+    panels(
+      original.roof.filter((t) => t !== selected),
+      10,
+    ),
+    [],
+  );
+  assert.deepEqual(panels([...original.roof, selected], 10), []);
+  assert.deepEqual(panels([], 10), []);
+  assert.deepEqual(original.roof, before);
 });

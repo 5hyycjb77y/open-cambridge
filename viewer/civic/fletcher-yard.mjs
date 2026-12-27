@@ -109,7 +109,7 @@ function boundary(f, p) {
 
 // Two cabled cones in the blue play surface. The sloping members run in
 // vertical planes that meet at the mast. Bottom rings are level estimates.
-function net(f, p, x, z) {
+export function climbingNet(f, p, x, z) {
   const y = (f.rise?.(x, z) ?? 0) + 0.49,
     peak = 13.7;
   p.column(x, y - 0.27, z, 0.34, peak + 0.27, iron);
@@ -178,7 +178,7 @@ export function yard(f, p) {
     [42, 29],
     [66, 31],
   ])
-    net(f, p, x, z);
+    climbingNet(f, p, x, z);
   p.apron(
     [
       [0, 22],
