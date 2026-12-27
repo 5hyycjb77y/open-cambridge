@@ -52,7 +52,7 @@ Any model that can read pixel positions from an image will do. A small one can r
 
 ## 6. Hand over
 
-Say what is measured, what is read from the photo and what is guessed, with the scores for the model and for Walk's Geometry view. Ask the person what the photo could not show, and record their answers as `reported`. Files are in `DIR/package`.
+Say what is measured, what is read from the photo and what is guessed, with the scores for the model and for the City's shape. Ask the person what the photo could not show, and record their answers as `reported`. Files are in `DIR/package`.
 
 ## Keeping it cheap
 

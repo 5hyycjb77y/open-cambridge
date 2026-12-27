@@ -137,3 +137,21 @@ test("five stories include the selected building or unique parcel address and re
     assert.ok(result.some(s => !s.record.kind.startsWith("Permit")));
   }
 });
+
+test("a modeled house replaces the City shape, with its chimneys", async () => {
+  const houses = JSON.parse(read("house-models/index.json"));
+  const load = async (meta, folder = "tiles") => {
+    const bin = read(folder + "/" + meta.file.split("?")[0]);
+    return readTile(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength), meta);
+  };
+  const modeled = prepare(sites, streets, addresses, index, load, houses);
+  const [x, y] = [-1442, 1577];
+  const [before, after] = await Promise.all([city, modeled].map(c => c.nearby(x, y, 600)));
+  assert.equal(after.missing, 0);
+  const shape = (view, row) => view.solids.find(({ b }) => b[4] === row).mesh;
+  const own = shape(after, 10359);
+  assert.notDeepEqual(own.vertices, shape(before, 10359).vertices);
+  assert.ok(own.index.every(i => i * 3 < own.vertices.length));
+  assert.ok(own.vertices.some((z, i) => i % 3 === 2 && z > 39), "The chimney is above the roof");
+  for (const { b, mesh } of after.solids) if (!houses.rows[b[4]]) assert.deepEqual(mesh, shape(before, b[4]));
+});
