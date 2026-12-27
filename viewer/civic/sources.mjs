@@ -38,4 +38,15 @@ export const sources = {
     "https://resources.finalsite.net/images/v1764113327/p366xzxp6zd0qsqrmthq/cport.pdf#page=34",
     "89 Elm St",
   ],
+  16945: ["O’Neill Branch · Cambridge Public Library", branch + "oneillbranch"],
+  15899: [
+    "School exterior · Cambridge Public Schools",
+    "https://cdnsm5-ss5.sharpschool.com/UserFiles/Servers/Server_3042785/File/departments/administration/facilities/reports/peabody.pdf#page=38",
+    "70 Rindge Ave",
+  ],
+  17074: [
+    "Gately Youth Center · City of Cambridge",
+    city + "/departments/humanserviceprograms/cambridgeyouthprograms/locationsandhours",
+    "70-R Rindge Ave",
+  ],
 };

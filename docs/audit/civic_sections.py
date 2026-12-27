@@ -1,0 +1,85 @@
+"""Recheck the library roof, school landing and youth center court with the 2021 USGS survey."""
+import argparse
+import csv
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# Reference exterior wall start and unit tangent in Walk's local feet,
+# then bounds parallel and perpendicular to that wall. Outward is positive.
+SECTIONS = {
+    8998: ((-10860.1602, -19.1189, -0.1806, 0.9836),
+           {"approach": (5, 0, 40, 5), "terrace": (5, -20, 40, -10)}),
+    16945: ((-4504.3, 5364.9, -0.8939, 0.4483),
+            {"link": (-13, -66, 3, -46), "main roof": (-2, -37, 43, -4)}),
+    17074: ((-4479.4785, 5026.1104, 0.9999, -0.0112),
+            {"court": (25, 10, 45, 28), "east path": (56, 20, 73, 26)}),
+    3438: (None, {}),
+}
+
+
+def compare():
+    sys.path.insert(0, str(ROOT / "building-models"))
+    import gather
+    import numpy as np
+    import shapely as geo
+
+    data = (ROOT / "walk/sites.dat").read_bytes()
+    if hashlib.sha256(data).hexdigest() != "0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9":
+        raise ValueError("Review the civic sections against the new snapshot")
+    rows = {b[4]: b for b in json.loads(gzip.decompress(data))["B"]}
+    keys = json.loads((ROOT / "viewer/civic/snapshot.json").read_text())
+
+    def ring(a):
+        return np.array(a).reshape(-1, 2) / 10 + (761000, 2963000)
+
+    out = csv.writer(sys.stdout)
+    out.writerow(["row", "building_id", "sample", "points", "median_NAVD88_ft",
+                  "median_relative_ft", "p99_relative_ft"])
+    for i, (wall, sections) in SECTIONS.items():
+        b = rows[i]
+        if b[0] != keys[str(i)][0]:
+            raise ValueError(f"Review building identity at row {i}")
+        footprint = geo.union_all([
+            geo.make_valid(geo.Polygon(ring(r), [ring(h) for h in holes]))
+            for r, *holes in b[3]])
+        nearby = footprint.buffer(30)
+        x, y, z, cls, echo = gather.lidar(nearby.bounds).T
+        # Same height reference and inset as landmarks_lidar.py.
+        ground = (cls == 2) & geo.contains_xy(nearby, x, y) & ~geo.contains_xy(footprint.buffer(3), x, y)
+        roof = (cls == 6) & (echo == 1) & geo.contains_xy(footprint.buffer(-2), x, y)
+        if not ground.any():
+            raise ValueError(f"Missing ground sample at row {i}")
+        base = np.median(z[ground])
+
+        def report(label, mask):
+            count = int(mask.sum())
+            if count:
+                median, high = np.percentile(z[mask], [50, 99])
+                stats = [round(median, 2), round(median - base, 2), round(high - base, 2)]
+            else:
+                stats = [None, None, None]
+            out.writerow([i, b[0], label, count, *stats])
+
+        report("ground", ground)
+        report("roof", roof)
+        if wall:
+            x0, y0, u, v = wall
+            a, d = x - (761000 + x0), y - (2963000 + y0)
+            s, t = a * u + d * v, a * v - d * u
+            # Keep all first returns over paving, which can carry a variety of classes.
+            sample = roof if i == 16945 else echo == 1
+            for name, (left, back, right, front) in sections.items():
+                report(name, sample & (s >= left) & (s < right) & (t >= back) & (t < front))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--online", action="store_true", required=True,
+                        help="Read USGS 2021 lidar for the four footprints")
+    parser.parse_args()
+    compare()

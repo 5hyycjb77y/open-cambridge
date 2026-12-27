@@ -51,6 +51,25 @@ The [Cambridge Public Schools facilities assessment](https://resources.finalsite
 
 The aerial and north elevation locate the half court, the sloping metal roof and a long mural. The colored wall uses an original geometric interpretation of the arch, foliage and crowd. It does not document individual figures or reproduce the mural.
 
+## Rindge Avenue
+
+The [197-4 parcel](https://www.cambridgema.gov/propertydatabase/16565) carries three building rows and repeats the same 39.4 ft footprint height on each one. The [school facilities assessment](https://cdnsm5-ss5.sharpschool.com/UserFiles/Servers/Server_3042785/File/departments/administration/facilities/reports/peabody.pdf#page=3) describes the separate entrances and materials on PDF pages 3–4. Photos on pages 38–43 show the elevations, window panels, dormer materials and skylights. Its printed report refers to parts of the complex together. Walk keeps the three selections separate.
+
+- [15899 · 73-1](../walk.html#F_756550_2968159~row-15899) is the Peabody and [Rindge Avenue Upper School](https://rindgeavenue.cpsd.us/explore-rauc) building. Point 26247 gives 70 Rindge Ave. The 2018 mesh extends slightly into a second parcel. The canopy follows five segments in that mesh. The entry behind it follows the school and 2019 Assessing photos. Nine skylights use the actual 36 triangular roof facets. Each group needs four sides and a shared apex to accept its blue glazing. The uncovered school walls and most service openings are inferred.
+- [16945 · 73-2](../walk.html#F_756550_2968159~row-16945) is the [Mildred A. O’Neill Branch](https://www.cambridgema.gov/departments/cambridgepubliclibrary/locations/oneillbranch) at 66 Rindge Ave. There is no matched City model here. The library's photo shows the stone sign, teal ramp rail, entrance facing down the ramp and narrow side light. The illustration follows the footprint with roofs at 13.79 and 17.09 ft. Roof equipment, side openings and the ramp slope are estimates. The original 39.4 ft remains in Geometry.
+- [17074 · 73-3](../walk.html#F_756550_2968159~row-17074) is the [Gately Youth Center](https://www.cambridgema.gov/departments/humanserviceprograms/cambridgeyouthprograms/locationsandhours). Point 31150 gives 70-R Rindge Ave. The south court follows the aerial and wall returns 1423, 4096 and 4794. The 2018 model locates the three dormers. The grilles, window count, door surround and lettering are inferred. The report describes a sunken court with six steps and a ramp. The illustration indicates the tread edges and handrails at the smoothed Walk grade.
+- The [City rack inventory](../viewer/district-racks.mjs) places rows 1217–1220 outside the school canopy and 1223–1226 beside the library. Only distinct mapped locations are used here. Bicycle presence and rail direction are illustrative.
+
+## Laser checks
+
+The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) predates the aerial and some photos. Run `python3 docs/audit/civic_sections.py --online` with the building-models dependencies to repeat these checks. The [script](../docs/audit/civic_sections.py) sets out the sample strips and calls the existing USGS tile reader. The reference level is the median of class 2 points 3–30 ft from the footprint. The roof sample takes class 6 first returns at least 2 ft inside. Paving samples take first returns of all classes. Heights here are medians in US survey feet.
+
+| Location | Check |
+| --- | --- |
+| Haggerty entrance | 150 approach points at 43.83 and 328 terrace points at 47.74 ft NAVD88 give about 3.9 ft of rise. There were no interior roof returns on row 3438. These support the interpretation of the low terrace. The tread positions remain estimates. |
+| O’Neill Branch | 8,327 ground points give 22.05 ft NAVD88. The 3,984 roof returns have a median height above that reference of 16.99 ft and a 99th percentile of 18.77 ft. The corridor and reading room strips give 13.78 ft (193 returns) and 17.06 ft (1,173). |
+| Gately court | 340 court points at 16.24 and 96 east path points at 20.55 ft NAVD88 show about 4.3 ft of grade change across the wall. Walk does not model the full drop. |
+
 ## Recheck
 
 Run `node --test viewer/civic.test.mjs viewer/districts.test.mjs viewer/district-racks.test.mjs` after installing the viewer dependencies. The [architecture guide](DISTRICTS.md) describes the builds and browser checks. A different source date, peak, City ID, height, parcel list or unmeshed outline should trigger another review.

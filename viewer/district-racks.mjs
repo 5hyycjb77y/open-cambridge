@@ -33,9 +33,19 @@ export const racks = [
   [5832, 2310, 2275.1, -2745.2, 118, 1],
 ];
 
-// The school racks are on the two private approaches beside the court.
+// Racks on school and library property include private approaches.
 // They use the same City source as the sidewalk racks above.
 export const schoolRacks = [
+  // Four distinct survey points by the Peabody canopy and four west
+  // of O’Neill. Exclude the coincident markers at the road.
+  [15899, 1217, -4392.7, 5254.6, 26, 0],
+  [15899, 1218, -4390.8, 5253.8, 26, 1],
+  [15899, 1219, -4387.9, 5251.8, 26, 0],
+  [15899, 1220, -4385.8, 5250.6, 26, -1],
+  [16945, 1223, -4550.7, 5376, 117, 1],
+  [16945, 1224, -4549.7, 5378.3, 117, 0],
+  [16945, 1225, -4548.3, 5381.1, 117, -1],
+  [16945, 1226, -4547.1, 5383.2, 117, 0],
   [6162, 1714, 2171.3, -2671.5, 118, 0],
   [6162, 1715, 2173.2, -2667.7, 118, 0],
   [6162, 1716, 2174.8, -2664.8, 118, 0],

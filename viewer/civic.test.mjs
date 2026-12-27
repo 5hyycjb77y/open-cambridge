@@ -11,6 +11,8 @@ import { ensureTiles, shellInputs } from "./houses.js";
 import { districtSites, districtStudy, stationWork } from "./districts.mjs";
 import { districtFrames } from "./district-frames.mjs";
 import { studies, draw } from "./civic/index.mjs";
+import { schoolRacks } from "./district-racks.mjs";
+import { pyramids } from "./civic/school-lights.mjs";
 import { corner } from "./civic/tobin-roofs.mjs";
 import source from "./civic/snapshot.json" with { type: "json" };
 
@@ -289,4 +291,68 @@ test("the Elm Street entrance is under the gym, leaving the upper brick wall int
   for (const [x, y, d] of points) if (d < -0.01) assert.ok(x <= 18.29 && y <= 13.65);
   const north = walls.find(({ f }) => f.w > 74 && f.bearing < 24);
   assert.ok(north.form.length > 45 && north.apron.length > 45);
+});
+
+test("three Rindge buildings share a lot while retaining separate addresses, doors and roofs", () => {
+  const branch = rows.get(16945);
+  assert.equal(branch.b[1], 39.4);
+  assert.equal(branch.b[6], null);
+  assert.equal(branch.study.height, 13.79);
+  assert.equal(branch.study.peak, 17.09);
+  assert.equal(rows.get(15899).study.address, "70 Rindge Ave");
+  assert.equal(rows.get(17074).study.address, "70-R Rindge Ave");
+  const ids = [15899, 16945, 17074];
+  assert.equal(new Set(ids.map((n) => rows.get(n).lot)).size, 1);
+  assert.equal(new Set(ids.map((n) => rows.get(n).b[0])).size, 3);
+  assert.deepEqual(
+    schoolRacks.filter(([n]) => ids.includes(n)).map(([n, id]) => [n, id]),
+    [1217, 1218, 1219, 1220, 1223, 1224, 1225, 1226].map((id) => [id < 1223 ? 15899 : 16945, id]),
+  );
+  for (const ground of [true, false]) {
+    const [library] = trace(16945, 16, false, ground);
+    const door = library.glass.find((g) => g[5] === 3);
+    assert.ok(door[1] > 2.4 && Math.abs(door.at(-1) + 1.446) < 0.01);
+    assert.ok(library.form.some(([pts, , , mode]) => mode === "plan" && pts.every(([, y]) => y === 17.09)));
+    const school = trace(15899, 16, false, ground);
+    const setBack = school.find((r) => r.sign.some((s) => s[5] === "PEABODY SCHOOL"));
+    assert.equal(typeof setBack.f.recess, "function");
+    assert.ok(setBack.glass.some((g) => g[5] === 3 && g[2] < -17));
+    const wing = school.find(({ f }) => Math.abs(f.w - 29.07) < 0.02 && Math.abs(f.bearing - 271.97) < 0.02);
+    assert.ok(wing.box.some(([, y, z, w, h]) => w > 8 && z > 2 && y < (wing.f.rise?.(14.5, z) ?? 0) && h > 1));
+    const court = trace(17074, 16, false, ground);
+    assert.equal(court.filter((t) => t.f.base > 26.8 && t.box.length >= 12).length, 3);
+    assert.equal(court[0].glass.filter((g) => g[5] === 3).length, 1);
+    assert.ok(court[0].apron.length >= 4);
+  }
+});
+
+test("a missing or duplicated face omits that whole skylight and leaves eight complete", () => {
+  const original = rows.get(15899).frames[0];
+  const before = structuredClone(original.roof);
+  const count = (roof) => {
+    const panes = [];
+    pyramids(
+      { ...original, roof, dist: 55 },
+      {
+        form: (pts, z, color) => {
+          if (color === 0x25525d) panes.push(pts);
+        },
+      },
+    );
+    return panes.length;
+  };
+  assert.equal(count(original.roof), 36);
+  const { X, Y, u, v } = original;
+  const index = original.roof.findIndex((t) =>
+    t.some(
+      ([x, y, h]) =>
+        Math.hypot((x - X) * u + (y - Y) * v - 9.93, (x - X) * v - (y - Y) * u + 88.39, h - 17.29) < 0.1,
+    ),
+  );
+  assert.ok(index >= 0);
+  const missing = original.roof.filter((_, i) => i !== index);
+  assert.equal(count(missing), 32);
+  assert.equal(count([...original.roof, original.roof[index]]), 32);
+  assert.equal(count([]), 0);
+  assert.deepEqual(original.roof, before);
 });

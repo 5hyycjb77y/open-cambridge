@@ -11,6 +11,9 @@ import { inman } from "./inman.mjs";
 import { haggerty, plaza } from "./haggerty.mjs";
 import { fletcher } from "./fletcher.mjs";
 import { cambridgeport } from "./cambridgeport.mjs";
+import { oneill } from "./oneill.mjs";
+import { peabody } from "./peabody.mjs";
+import { gately } from "./gately.mjs";
 
 const schedule = {
   3438: plaza,
@@ -22,6 +25,9 @@ const schedule = {
   14585: fletcher,
   15200: cambridgeport,
   15870: inman,
+  15899: peabody,
+  16945: oneill,
+  17074: gately,
   18016: school,
 };
 

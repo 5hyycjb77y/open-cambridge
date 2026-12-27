@@ -2,6 +2,14 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Below the low blue tiles, between the school and the drop-off.
+  [15899, {
+    trees: [],
+    shrubs: [
+      [-4389.2, 5244.2, 4.1, 3.6], [-4393.2, 5245.1, 4.7, 3.8],
+      [-4401, 5247.3, 3, 3.6], [-4404.9, 5248.5, 4.2, 3.3],
+    ],
+  }],
   // Collins and O'Connell branch reading-room windows. See walk/CIVIC.md.
   [8517, {
     trees: [],
