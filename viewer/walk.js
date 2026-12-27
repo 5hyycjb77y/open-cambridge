@@ -21,7 +21,7 @@ import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { stationWork, districtStudy, districtSites, districtLayer, districtHeight } from "./districts.mjs";
 import { studyFor, illustrationHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
-import { matchBridges, namesBridge } from "./bridge-search.mjs";
+import { bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
 import { bridgeBackdrop } from "./avenue-bridge.mjs";
@@ -90,6 +90,7 @@ import { longyWall } from "./longy-wall.mjs";
 import { concordHiker, nearHiker } from "./concord-hiker.mjs";
 import { downeySquare } from "./downey-square.mjs";
 import { cambridgeCommon, nearCircle } from "./cambridge-common.mjs";
+import { jfkPark, nearPark } from "./jfk-park.mjs";
 import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
@@ -104,6 +105,7 @@ import { treeShapes } from "./tree-mesh.mjs";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { buBridge, nearBridge, overBridge, shareRailway } from "./bu-bridge.mjs";
+import { name as newell, near as nearNewell, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverParkSteps, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
@@ -1150,7 +1152,7 @@ function inlandCourt(x, y) {
     Math.hypot(x - domeStop.focus[0], y - domeStop.focus[1]) < 700 && !nearMemorial(x, y, 960);
 }
 async function buildBlock(seq, x, y, force) {
-  const bank = !state.plain && state.memorial && (nearMemorial(x, y, 960) || nearBridge(x, y, 960));
+  const bank = !state.plain && state.memorial && (nearMemorial(x, y, 960) || nearBridge(x, y, 960) || nearNewell(x, y, 960));
   const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial);
   if (changed && river) {
     dispose(river);
@@ -1242,6 +1244,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   if (frontages) {
     frontages.hiker = nearHiker(x, y);
     frontages.common = nearCircle(x, y);
+    frontages.park = nearPark(x, y);
   }
   yield;
   const points = state.plain ? [] : blockTrees(x, y);
@@ -1394,6 +1397,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     longyWall(g, x, y, terrain);
     downeySquare(g, x, y, terrain);
     cambridgeCommon(g, x, y, terrain);
+    jfkPark(g, x, y, terrain);
   }
   if (deck) riverWall(g, x, y, terrain, basin);
   if (basin) {
@@ -1565,6 +1569,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // view. Include a block of slack, then reuse it across block swaps.
   if (bank && nearBridge(x, y, 2600) && !river.getObjectByName("BU Bridge"))
     buBridge(river, terrain);
+  if (bank && nearNewell(x, y, 2600) && !river.getObjectByName(newell)) newellBoathouse(river, terrain.land ?? terrain);
   if (river) river.visible = bank;
   syncRailBridge();
   lighting.corridor(!state.plain);
@@ -4158,7 +4163,7 @@ function controls(locate) {
     }
     if (matches.length || spans.length) {
       const places = matches.map(p => '<button data-place="'+p.id+'">'+p.title+'<small>'+p.hint+'</small></button>').join("");
-      const bridges = spans.map(b => '<button data-stop="'+b.stop+'">'+b.title+'<small>'+b.hint+'</small></button>').join("");
+      const bridges = spans.map(b => '<button data-stop="'+bridgeLink(b)+'">'+b.title+'<small>'+b.hint+'</small></button>').join("");
       const other = hits.length || campus.length || inside || tunnels ? list.innerHTML : "";
       const first = namesBridge(query) || !other;
       const items = places + (first ? bridges : "");
@@ -4216,7 +4221,7 @@ function controls(locate) {
       if (btn.dataset.stop) {
         q.value = "";
         list.replaceChildren();
-        visitStop("#massave=" + btn.dataset.stop);
+        visitStop("#" + btn.dataset.stop);
       } else if (btn.dataset.place)goPlace(placeFor(btn.dataset.place)).catch(error);
       else if (btn.dataset.campus) location.assign(btn.dataset.campus);
       else {
