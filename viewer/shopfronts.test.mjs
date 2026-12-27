@@ -346,6 +346,22 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("966 Cambridge keeps the street corner clear and the garage on the side wing", () => {
+  const { frames, s } = cases.get(6909);
+  assert.equal(survey[6909][2].length, 1);
+  for (const mode of [close, { fine: false, mobile: true, dist: 340 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const shop = walls.find((q) => q.drawn.front);
+    assert.equal(shop.panes.length, 6);
+    assert.ok(shop.signs.every((a) => a[5] === "966"));
+    const service = walls.find((q) => Math.abs(q.drawn.w - 54.54) < 0.02);
+    assert.ok(service.boxes.some(([x, , , w, h]) => x > 40 && w > 12 && h > 11));
+    assert.equal(service.panes.length, 1);
+    assert.equal(walls.find((q) => Math.abs(q.drawn.w - 16.4) < 0.1).panes.length, 2);
+    assert.equal(walls.find((q) => Math.abs(q.drawn.w - 19.81) < 0.1).panes.length, 0);
+  }
+});
+
 test("the IDEAL VIEW cap sits along the leading roof edge at 801 Cambridge", () => {
   const { frames, s } = cases.get(6916);
   assert.equal(survey[6916][2].length, 5);
