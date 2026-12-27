@@ -1,0 +1,97 @@
+# Building models
+
+Turn one Cambridge building into a GLB model and a small JSON file with the measurements and source links needed to rebuild it. The model illustrates public records. It leaves the map, Walk and verified building data unchanged. "Before" pictures show Walk's Geometry view, not its Illustrated view.
+
+## Ask for a building
+
+[Open a request](https://github.com/burhanazeem/open-cambridge/issues/new?template=building-model.md) with the address or [property page link](https://www.cambridgema.gov/propertydatabase). No code needed. The most useful thing you can add is what the street photo cannot show: back porches, side windows, bays, and anything that has changed.
+
+## Make one yourself
+
+Use Python 3.13 in a separate environment. The example below uses a local copy of the assessor page. See [Source files](#source-files) for the folder layout.
+
+```sh
+python3.13 -m venv .venv && .venv/bin/pip install -r building-models/requirements.txt
+.venv/bin/python building-models/model.py start row:9544 --property-id 20144 --assessor-dir building-models/work/assessor
+# read work/9544/read.png into readings.json, as READING.md explains
+.venv/bin/python building-models/batch.py apply readings.json --model <model ID> --thinking <level>   # or --by-hand
+# or describe the building in work/9544/spec.json by hand, then:
+.venv/bin/python building-models/model.py finish building-models/work/9544
+.venv/bin/python building-models/model.py save building-models/work/9544   # add --by-hand if you wrote spec.json
+```
+
+`start` accepts an exact address, a building row or a City property page URL. If the parcel has several buildings, select a specific row after checking the footprints. If several assessment accounts share a parcel, specify the account with `--property-id`. You can also write [spec.json](SPEC.md) by hand.
+
+### Source files
+
+Keep private material under the ignored `building-models/work/` directory. In the example above, save the original HTML source for [property 20144](https://www.cambridgema.gov/propertydatabase/20144) as `building-models/work/assessor/20144.html`. Preserve the original links. Save the linked images under the same folder using the path after `/Assess/PropertyDatabase/`, for example `Photos/0161/IMG_0005[1]_161406.JPG`. Include the first three photos and first two sketches if available. The script reports missing files.
+
+The City’s [robots.txt](https://www.cambridgema.gov/robots.txt) asks crawlers to avoid property pages. Prefer local copies. Only use the direct single-building option (omitting `--assessor-dir`) when authorized to retrieve that specific record. The script limits those requests to one per second and does not run searches. `batch.py start rows.txt --assessor-dir DIR` requires local copies. While preparing new sources, the script still needs the City open data table for account matching and USGS for lidar. Packing downloads two pinned viewer libraries on first use.
+
+`start` leaves existing work folders intact. A corrected reading starts from the laser draft and keeps the previous reading under `work/<row>/readings/`. The script refuses to replace separate hand edits to `spec.json`.
+
+With an AI assistant, ask for "a model of 55 Fayerweather St" and point it to [WORKFLOW.md](WORKFLOW.md). Any model that can view an image and run commands can do the middle step. Claude Code finds the instructions through [a small skill](../.claude/skills/model-building/SKILL.md). So far only Claude models have been tried.
+
+| Step | Script | Uses AI |
+| --- | --- | --- |
+| Photos, sketch, floor areas, footprint, laser points | `gather.py` | no |
+| Roof planes, wall lines, ground heights, plan drawing | `survey.py` | no |
+| Wings, roofs, dormers, chimneys, bays, porches | `draft.py` | no |
+| Photo and plan on one gridded sheet, `read.png` | `sheet.py` | no |
+| **Reading the photo: corners, windows, porches, materials** | **[READING.md](READING.md)** | **yes, or by hand** |
+| Merging that reading into the draft | `apply.py` | no |
+| Camera position, window sizes in feet | `solve.py` | no |
+| 3D model (GLB) | `build.py` | no |
+| Model over photo, four views, before and after | `look.py` | no |
+| Photo painted on the model, seen from the sides and above | `drape.py` | no |
+| Paint color of each wall, measured from the photo by height | `paint.py` | no |
+| Each window: photo beside model, measured colors | `panes.py` | no |
+| Score against laser and floor area | `check.py` | no |
+| Pass, or the reasons a person or stronger model should look | `gate.py` | no |
+| Offline viewer and shareable record | `pack.py` | no |
+
+`batch.py` runs these for many buildings. `section.py`, `crop.py` and `probe.py` answer one question at a time: a slice through the laser, a zoomed photo with a pixel grid, and a pixel turned into feet.
+
+## How the geometry is decided
+
+- **Walls and roofs** come from the footprint and laser. Each wing gets the simplest of six roof shapes that fits.
+- **The camera** comes from roof corners marked in the photo. If they do not fit, the solver tries the neighboring corner names.
+- **Windows** are measured from their pixels on the wall that is really there. One that misses its wall is left out and listed.
+- **Walls no photo shows** get plain windows, always marked as guesses.
+
+`gate.py` flags readings for review when the corners, outline or openings miss the photo, or the median roof error exceeds half a foot. These are screening rules. The roof must also cover at least 90% of sampled lidar returns so a small well-fitted part cannot pass for a whole roof. This coverage threshold is a project choice. Review `compare.png` for omissions such as a missing dormer even if the gate passes.
+
+Known weak spots: recessed entries, angled footprints, facades behind trees, and roofs changed since the 2021 laser scan.
+
+## Share the result
+
+`save` writes the spec, source links, solved cameras, scores and attribution to `specs/<row>.json`. Review the diff before sharing. The sixteen initial examples retain their original kit fingerprints. Their scores describe a fit to source data and still need independent review.
+
+To reproduce an example in a fresh work folder, run `python building-models/model.py rebuild building-models/specs/9544.json --assessor-dir building-models/work/assessor`. After the inputs and viewer libraries have been cached, use `--reuse` in place of `--assessor-dir DIR` for an offline rebuild. Rebuilding checks the snapshot, row, building ID, parcel, coordinate frame and photo references. New records include a photo checksum. Older examples only have URLs and dates, so compare the images before trusting an old reading.
+
+Buildings and scripts change separately. Buildings can be submitted singly or in small batches. Leave script and instruction changes to their own pull request.
+
+### How each one was made
+
+```json
+"made_with": {
+ "kit": {"commit": "<full commit>", "local_edits": false, "fingerprint": "<hash of the scripts>"},
+ "built": "2026-12-26",
+ "reading": {"by": "model", "model": "claude-opus-5-6", "thinking": "medium", "date": "2026-12-26"}
+}
+```
+
+`kit` is filled in when the model is built. The fingerprint still identifies the scripts if a merge rewrites the commit. `reading` comes from the `--model` and `--thinking` flags, or `--by-hand`. Any vendor's model ID and level work, and `unknown` is better than a guess. Changes made to the spec afterward are listed under `edits`. `save` warns if the scripts had uncommitted changes.
+
+`python building-models/made.py` lists every saved building with its roof error, gate result, script version and model, worst first. Use it to pick what to improve.
+
+`python building-models/story.py building-models/work/9544` draws `story.png`, a nine-panel explanation of how the model was made, for the pull request.
+
+Photos, laser points and built models stay in `work/`, which Git ignores. The assessor's photos are linked and not copied. `compare.png` and `story.png` contain one, so before posting either, check it for people and plates.
+
+## Rules the scripts keep
+
+- Owner names and mailing addresses are never requested from the open data table or saved from the page.
+- Every part of a model says where it came from: `laser`, `photo`, `record`, `reported` or `guess`. Walls nobody has seen are guesses, and the viewer's **Show sources** button colors them.
+
+The project check runs `python3 building-models/test_records.py` without additional packages. Run the modeling tests separately with `.venv/bin/python building-models/test_kit.py`.

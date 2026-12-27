@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff6da">
+  <title>Cambridge on old maps · Open Cambridge</title>
+  <meta name="description" content="Compare Cambridge on federal survey maps from 1886 to 1978. Compare historic outlines with today’s City footprints and see where the Charles used to be.">
+  <link rel="icon" href="../home/block.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../home/block.svg" alt="" width="44" height="44"> Open Cambridge</a>
+    <nav aria-label="More about this map"><button id="about">Sources and limits</button></nav>
+  </header>
+  <main>
+    <div id="stage">
+      <canvas id="map" tabindex="0" aria-label="Map of Cambridge" aria-describedby="mapHelp"></canvas>
+      <p id="mapHelp" class="sr">Select an outlined building for details. Pan with the arrow keys, zoom with plus and minus, and press Enter to select the building closest to the center. Number keys 1 to 8 change the map date.</p>
+      <div id="tools" aria-label="Map controls" role="group">
+        <button id="plus" aria-label="Zoom in">+</button>
+        <button id="minus" aria-label="Zoom out">−</button>
+        <button id="fit" aria-label="Show all Cambridge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <p id="status" role="status">Loading the maps…</p>
+    </div>
+    <section id="panel" aria-label="Map date and details">
+      <h1>Cambridge on old maps</h1>
+      <div id="dates" role="group" aria-label="Map date"></div>
+      <h2 id="survey"></h2>
+      <p id="printed"></p>
+      <p id="note"></p>
+      <div id="legend" role="group" aria-label="Show historic outlines by overlap with current City footprints"></div>
+      <div id="shown">
+        <label><input type="checkbox" id="scan" checked> Printed map</label>
+        <label><input type="checkbox" id="now"> Buildings now</label>
+      </div>
+      <form id="search" autocomplete="off">
+        <label for="query">Find a street or a name on the maps</label>
+        <input id="query" type="search" list="names" spellcheck="false" placeholder="Garden St, Clay pit…">
+        <datalist id="names"></datalist>
+      </form>
+      <section id="detail" aria-live="polite" hidden>
+        <button id="close" aria-label="Close details">×</button>
+        <h2 id="title"></h2>
+        <div id="facts"></div>
+        <button id="compare">See this spot on every map</button>
+      </section>
+    </section>
+  </main>
+  <dialog id="every" aria-labelledby="everyTitle">
+    <div class="bar">
+      <div><h2 id="everyTitle"></h2><p id="everyNote"></p></div>
+      <div class="controls">
+        <button id="closer">Closer</button>
+        <button id="wider">Wider</button>
+        <button id="everyDone" aria-label="Close comparison">×</button>
+      </div>
+    </div>
+    <div id="grid"></div>
+  </dialog>
+  <dialog id="sources" aria-labelledby="sourcesTitle">
+    <button id="done" aria-label="Close sources">×</button>
+    <h2 id="sourcesTitle">Sources and limits</h2>
+    <p>The maps are public domain sheets from the <a href="https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past">U.S. Geological Survey</a>. Each sheet was shifted to fit today’s City footprints. Where a large building has the same outline today, the two are usually within about 6 meters. One in ten is off by more than 10 to 13 meters, depending on the date.</p>
+    <p>An AI assistant reviewed the computer tracings. A person checked 10 of the 2,362 outlines, all at least 250 m², and found no errors in that sample. Other outlines remain provisional.</p>
+    <p>In crowded areas the mapmakers drew only landmark buildings. A building that isn’t on a map may well have been there. We test shifts up to 10 m. “Similar outline today” means the shared area is at least half the combined area. A replacement could match too. “Little or no overlap today” means City footprints cover less than 30% of the old outline at every tested shift.</p>
+    <p>The 1886 and 1900 maps show streets lined with buildings as black bars, so no buildings are traced from them.</p>
+    <p>Today’s buildings, streets and water come from the City of Cambridge GIS.</p>
+    <p><a href="https://github.com/burhanazeem/open-cambridge/blob/main/topo/README.md">Methods and dates</a> · <a href="buildings.geojson" download>Buildings (GeoJSON)</a> · <a href="sheets.csv" download>All 101 maps (CSV)</a></p>
+  </dialog>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
