@@ -15,6 +15,7 @@ import * as harvard from "./district-harvard.mjs";
 import * as mit from "./district-mit.mjs";
 import * as kendall from "./district-kendall.mjs";
 import * as squares from "./district-squares.mjs";
+import * as riverside from "./district-riverside.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -23,7 +24,7 @@ import * as midArea from "./neighborhood-mid.mjs";
 import * as westArea from "./neighborhood-west.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea];
-export const districts = [harvard, mit, kendall, squares, ...neighborhoods];
+export const districts = [harvard, mit, kendall, squares, riverside, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
@@ -117,6 +118,20 @@ export function stationWork(sites, id, kind, path) {
   return !!fence && path.length === fence.length && fence.every((x, i) => path[i] === x);
 }
 
+// The survey closes a covered porch down to grade. Set its outer wall back by
+// f.recess feet, or leave out an f.omit end. Copy the moved vertices so the
+// source mesh, picking and the solid footprint for movement stay as they were.
+export function openPorch(faces, opened) {
+  if (!opened.size) return;
+  const kept = [];
+  for (const face of faces) {
+    const f = opened.get(face);
+    if (f?.omit) continue;
+    kept.push(f ? face.with(0, face[0].map(([x, y, z]) => [x - f.v * f.recess, y + f.u * f.recess, z])) : face);
+  }
+  faces.splice(0, faces.length, ...kept);
+}
+
 // Use the same height for shadows and distant silhouettes as at the curb.
 export function districtHeight(b, active) {
   const study = districtStudy(b);
@@ -178,7 +193,8 @@ export function districtLayer({
       };
       const art = paint(study.tone, study.kind);
       const crown = study.crown && paint(study.crown[1], study.crown[2]);
-      const covered = new Map();
+      const covered = new Map(),
+        opened = new Map();
       let openCanopy = false;
       for (const { f, tris } of frames) {
         if (f.front && roof) {
@@ -207,6 +223,7 @@ export function districtLayer({
         if (custom && study.canopy && f.front && roof?.length) openCanopy = true;
         const surface = f.tone != null || f.kind ? paint(f.tone ?? study.tone, f.kind ?? study.kind) : art;
         for (const face of tris) if (!covered.has(face)) covered.set(face, surface);
+        if (f.omit || f.recess) for (const face of tris) opened.set(face, f);
       }
       if (!covered.size) return;
       // The survey extrudes the Kendall canopy to grade. Only when the
@@ -221,6 +238,7 @@ export function districtLayer({
           painted = true;
         }
       }
+      openPorch(faces, opened);
       affected.set(row, study);
       return true;
     },

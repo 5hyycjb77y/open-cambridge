@@ -560,7 +560,7 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
   // The finish of a building's own footing course wins, so corners show one material.
   const course = new Map();
   const footing = (b) => course.get(b[4]) || (plain ? [stone, footingPlain]
-    : ["stone", "concrete", "stucco", "glass", "metal", "drum"].includes(
+    : ["stone", "concrete", "stucco", "glass", "metal", "drum", "shingle"].includes(
         group.userData.districtWalls?.get(b[4])?.kind ?? b[7]?.[0],
       ) ? [stone, footingStone] : [brick, footingBrick]);
   // Index edges by the lesser endpoint's x coordinate. Check all remaining
