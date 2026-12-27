@@ -291,7 +291,8 @@ test("a distant tower keeps the setbacks in its loaded city tile with the right 
   const site = (x, id, height) => Object.assign(
     ["far", height, "BLDG", [[[10*x,0,10*x+100,0,10*x+100,100,10*x,100]]], id],
     { box: [x,0,x+10,10] });
-  const tower = site(1200, 90002, 171), shorter = site(1300, 90003, 69), outside = site(3100, 90004, 213);
+  const tower = site(1200, 90002, 171), midrise = site(1300, 90003, 69), outside = site(3100, 90004, 213);
+  const threshold = site(1390, 90005, 55), low = site(1410, 90006, 54);
   const model = {
     floor: 26, vertices: new Float32Array([1200,0,26, 1210,0,26, 1200,0,117,
       1202,2,117, 1206,2,117, 1202,2,197, 1206,2,197, 1206,6,197]),
@@ -301,14 +302,27 @@ test("a distant tower keeps the setbacks in its loaded city tile with the right 
   for (const loaded of [false, true]) {
     const queries = [];
     const mesh = finishNow(skylineSteps({
-      group: new T.Group(), all: [tower,shorter,outside], near: [], x: 0, y: 0, mobile: true, skylineRange: 2355,
-      modelFor(id) { queries.push(id); return loaded ? model : undefined; },
+      group: new T.Group(), all: [tower,midrise,outside,threshold,low], near: [], x: 0, y: 0, mobile: true, skylineRange: 2355,
+      modelFor(id) {
+        queries.push(id);
+        // Only the tower tile is resident. A missing mid-rise must still
+        // have its own footprint, row and height.
+        return loaded && id === tower[4] ? model : undefined;
+      },
     }));
-    assert.deepEqual(queries, [90002]);
+    assert.deepEqual(queries, [tower[4], midrise[4], threshold[4]]);
     const { position, uv } = mesh.geometry.attributes;
     assert.ok(uv.array.every(Number.isFinite));
     assert.equal(mesh.userData.rows.length * 3, position.count);
     assert.equal(mesh.userData.rows.filter(row => row === 90002).length, loaded ? 3 : 8);
+    assert.ok(!mesh.userData.rows.includes(outside[4]));
+    for (const b of [midrise, threshold, low]) {
+      const rows = mesh.userData.rows;
+      assert.equal(rows.filter(row => row === b[4]).length, 8);
+      const first = rows.indexOf(b[4]) * 3;
+      assert.equal(position.getX(first), b.box[0]);
+      assert.equal(position.getY(first + 2), b[1]);
+    }
     if (loaded) for (const [i, j] of model.index.entries()) {
       assert.equal(position.getX(i), model.vertices[3*j]);
       assert.equal(position.getY(i), model.vertices[3*j+2] - model.floor);
