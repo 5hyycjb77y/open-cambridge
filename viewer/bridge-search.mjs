@@ -6,6 +6,7 @@ export const bridges = [
     id: "harvardbridge",
     title: "Harvard Bridge (Mass Ave Bridge)",
     hint: "Charles River · Smoot marks",
+    description: "Massachusetts Avenue over the Charles River. Open Street view to cross it.",
     stop: "bridge",
     point: [5330, -7685],
     // The shortest typed text that opens each name. A plain "mass ave" stays a
@@ -17,8 +18,44 @@ export const bridges = [
     id: "newellboathouse",
     title: "Newell Boathouse",
     hint: "Charles River · Boston side",
+    description: "Newell Boathouse stands on the Boston bank of the Charles River. Open Street view to see it from Cambridge.",
     point: [-3830, -3102],
     names: [["newellboathouse", 4], ["harvardboathouse", 9]],
+  },
+  {
+    id: "eliotbridge",
+    title: "Eliot Bridge",
+    hint: "Charles River",
+    point: [-5460, -2168],
+    names: [["eliotbridge", 6], ["charleseliotbridge", 8]],
+  },
+  {
+    id: "weeksbridge",
+    title: "Weeks Footbridge",
+    hint: "Charles River",
+    point: [-1498, -3287],
+    names: [["weeksfootbridge", 5], ["weeksbridge", 5], ["weeksmemorialbridge", 5], ["johnwweeksbridge", 6]],
+  },
+  {
+    id: "westernbridge",
+    title: "Western Avenue Bridge",
+    hint: "Charles River",
+    point: [-1095, -4988],
+    names: [["westernavenuebridge", 14], ["westernavebridge", 11], ["westernbridge", 8]],
+  },
+  {
+    id: "riverstreetbridge",
+    title: "River Street Bridge",
+    hint: "Charles River",
+    point: [-1061, -6025],
+    names: [["riverstreetbridge", 12], ["riverstbridge", 8]],
+  },
+  {
+    id: "andersonbridge",
+    title: "Anderson Memorial Bridge",
+    hint: "Charles River",
+    point: [-2898, -3134],
+    names: [["andersonmemorialbridge", 5], ["andersonbridge", 5], ["larzandersonbridge", 5], ["nicholasandersonbridge", 9], ["greatbridge", 6]],
   },
 ];
 

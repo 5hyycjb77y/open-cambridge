@@ -781,7 +781,7 @@ function details() {
               : "area";
   } else if (mark) {
     html = "<section><h2>" + esc(asked || "Map location") +
-      '</h2><p class="note">' + (span ? "Massachusetts Avenue over the Charles River. Open Street view to cross it."
+      '</h2><p class="note">' + (span ? esc(span.description || span.title + " over the Charles River. Open Street view to cross it.")
         : "This is the City's map point for the address. No lot is linked to it.") + "</p></section>";
   } else if (!b) {
     html =

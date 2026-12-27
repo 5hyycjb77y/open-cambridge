@@ -34,9 +34,10 @@ I used destinations, campus entrances, transfers between transit and walking, st
 | [Cambridge Boat Club](cambridge-boat-club.md) | 1 | 1 | 0 |
 | [Society of Saint John the Evangelist](society-of-st-john.md) | 1 | 1 | 0 |
 | [Cambridge Skating Club](skating-club.md) | 1 | 1 | 0 |
-| **Total** | **247** | **205** | **42** |
+| [Longfellow House](longfellow-house.md) | 1 | 1 | 0 |
+| **Total** | **248** | **206** | **42** |
 
-The 247 entries include **243 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
+The 248 entries include **244 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
 
 ## Keeping the base intact
 

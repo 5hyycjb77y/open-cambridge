@@ -67,7 +67,8 @@ const crossings = [
 const raised = [
   ...crossings
     .filter(({ name }) => name !== "Eliot")
-    .map(({ start, axis, width, spans }) => ({
+    .map(({ name, start, axis, width, spans }) => ({
+      name,
       start,
       axis,
       width,
@@ -83,7 +84,7 @@ const raised = [
 // raised bridge footprints. Clip crossing triangles to the four edges
 // so triangles shared with the approach or its curb survive.
 // No terrain, water or source planimetry changes.
-export function clipFlatDecks({ p, c, uv, ix, kind }) {
+export function clipFlatDecks({ p, c, uv, ix, kind }, decks) {
   if (kind !== 0) return;
   for (const {
     start: [x, y],
@@ -91,8 +92,9 @@ export function clipFlatDecks({ p, c, uv, ix, kind }) {
     width,
     section: [a, b],
     clipBank,
-  } of raised) {
-    const w = width / 2 + 4,
+  } of decks ? raised.filter(({ name }) => decks.includes(name)) : raised) {
+    // The raised decks reach past the course's simpler widths.
+    const w = width / 2 + (decks ? 14 : 4),
       pad = w + 14;
     const xmin = x + Math.min(a * u, b * u) - pad,
       xmax = x + Math.max(a * u, b * u) + pad,
@@ -1073,9 +1075,9 @@ function launches(scene, weld, landingOnly = false) {
     box(0, -0.6, -3.84, 36, landingOnly ? 12 : 5, landingOnly ? 10.8 : 6.45, 0xb8976e);
     box(0, -0.6, landingOnly ? 6.96 : 2.59, 37, landingOnly ? 12.2 : 5.2, 0.37, limestone);
     if (!landingOnly) {
-    box(0, -3.54, 13.22, 46, 5, 0.64, shadow);
-    box(0, -5.8, 16.87, 46, 0.41, 0.36, shadow);
-    for (let j = -22; j <= 22; j++) box(j, -5.8, 13.82, 0.17, 0.27, 3.12, shadow);
+      box(0, -3.54, 13.22, 46, 5, 0.64, shadow);
+      box(0, -5.8, 16.87, 46, 0.41, 0.36, shadow);
+      for (let j = -22; j <= 22; j++) box(j, -5.8, 13.82, 0.17, 0.27, 3.12, shadow);
     }
   } else if (landingOnly) {
     // A concrete apron slopes from the north boat door to the float.

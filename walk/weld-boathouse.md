@@ -1,6 +1,6 @@
 # Weld Boathouse
 
-Harvard's stucco and brick boathouse at 971 Memorial Drive, just downstream of the Anderson Memorial Bridge. The drawing is in [district-weld.mjs](../viewer/district-weld.mjs).
+Harvard's stucco and brick boathouse stands on Memorial Drive, just downstream of the Anderson Memorial Bridge. The [photograph of the entrance](../evidence/photos/weld-boathouse-front.jpg) shows 971 Memorial Drive on the wall to the right of the door. The City's point at that number is a park on a different parcel. The [building ledger](../docs/audit/landmarks.md) identifies the boathouse on 274-1H by footprint 5365. The drawing is in [district-weld.mjs](../viewer/district-weld.mjs).
 
 ## What is measured
 

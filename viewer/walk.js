@@ -21,7 +21,7 @@ import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { stationWork, districtStudy, districtSites, districtLayer, districtHeight } from "./districts.mjs";
 import { studyFor, illustrationHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
-import { bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
+import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
 import { bridgeBackdrop } from "./avenue-bridge.mjs";
@@ -105,7 +105,12 @@ import { treeShapes } from "./tree-mesh.mjs";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { buBridge, nearBridge, overBridge, shareRailway } from "./bu-bridge.mjs";
-import { name as newell, near as nearNewell, newellBoathouse } from "./newell-boathouse.mjs";
+import { eliot, eliotBridge, eliotUnderpass } from "./eliot-bridge.mjs";
+import { weeks, weeksBridge } from "./weeks-bridge.mjs";
+import { western, westernBridge } from "./western-bridge.mjs";
+import { riverStreet, riverStreetBridge } from "./river-street-bridge.mjs";
+import { anderson, andersonBridge } from "./anderson-bridge.mjs";
+import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverParkSteps, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
@@ -1151,10 +1156,20 @@ function inlandCourt(x, y) {
   return !state.plain && state.memorial && (focusB === domeStop.focus || hackMorning()) &&
     Math.hypot(x - domeStop.focus[0], y - domeStop.focus[1]) < 700 && !nearMemorial(x, y, 960);
 }
+const riverCrossings = [
+  [eliot, eliotBridge],
+  [weeks, weeksBridge],
+  [western, westernBridge],
+  [riverStreet, riverStreetBridge],
+  [anderson, andersonBridge],
+];
 async function buildBlock(seq, x, y, force) {
-  const bank = !state.plain && state.memorial && (nearMemorial(x, y, 960) || nearBridge(x, y, 960) || nearNewell(x, y, 960));
+  const bank = !state.plain && state.memorial && (nearMemorial(x, y, 960) || nearBridge(x, y, 960) ||
+    nearNewell(x, y, 960) || riverCrossings.some(([span]) => span.near(x, y, 960)));
   const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial);
-  if (changed && river) {
+  // Walk uses the district facades instead of the park's simplified boat bays.
+  // Rebuild the cached landings when the user switches those facades on or off.
+  if (river && (changed || river.userData.boathouses !== state.districts)) {
     dispose(river);
     river = null;
   }
@@ -1493,7 +1508,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // vegetation, terrain and texture work over the same cancellable slices.
   if (bank && !river) {
     const shore = stage.river = new T.Group();
-    yield* riverParkSteps(shore, true);
+    shore.userData.boathouses = state.districts;
+    const decks = terrain.enabled && terrain.raised ? terrain.decks : [];
+    yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: newellGround });
     yield* drapeDetailsSteps(shore, terrain.land ?? terrain);
     streetShadows(shore);
     if (!force) {
@@ -1569,6 +1586,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // view. Include a block of slack, then reuse it across block swaps.
   if (bank && nearBridge(x, y, 2600) && !river.getObjectByName("BU Bridge"))
     buBridge(river, terrain);
+  if (bank && terrain.enabled && terrain.raised) for (const [span, draw] of riverCrossings) {
+    if (span.near(x, y, 2200) && !river.getObjectByName(span.name)) draw(river, terrain);
+  }
   if (bank && nearNewell(x, y, 2600) && !river.getObjectByName(newell)) newellBoathouse(river, terrain.land ?? terrain);
   if (river) river.visible = bank;
   syncRailBridge();
@@ -3458,7 +3478,10 @@ async function goPoint(x, y, { address = "", building, riverbend = false, stop, 
   await loadBlock(true);
   if (focusB !== target || !trees) return;
   trees.visible = !state.roof;
-  if (!riverbend && !stop && !transitStop) notice((address || "Map location") + " · City map point, no lot", 2300);
+  if (!riverbend && !stop && !transitStop) {
+    const named = !address && bridgeAt([x, y]);
+    notice(named ? named.title + " · " + named.hint : (address || "Map location") + " · City map point, no lot", 2300);
+  }
   dirty = true;
 }
 async function jump(i, initial = false, targetRow, address) {
@@ -4986,6 +5009,8 @@ async function start() {
   if (measured) {
     try {
       terrain = overBridge(createTerrain(measured, water));
+      streets.passesBelow = eliotUnderpass;
+      for (const [span] of riverCrossings) terrain = span.over(terrain);
     } catch (e) {
       console.warn("Invalid elevation grid. Showing level ground.", e);
     }

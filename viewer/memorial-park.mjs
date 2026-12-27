@@ -518,7 +518,7 @@ export function addPark(...args) {
   return finishNow(addParkSteps(...args));
 }
 
-export function* addParkSteps(scene, route) {
+export function* addParkSteps(scene, route, decks = []) {
   if (!route?.length) return;
   const [bark, boughs] = swatch();
   const wood = new T.MeshLambertMaterial({ map: bark, vertexColors: true });
@@ -638,6 +638,8 @@ export function* addParkSteps(scene, route) {
     post(x / 10, -y / 10, angle, radius, 1, radius * 0.92, shadow, contact);
   }
   for (const [x, y, a] of inventory.lamps) {
+    // Two City lamps stand on the Western Avenue Bridge, which draws its own.
+    if (decks.includes("Western Avenue") && x > -11470 && x < -11425 && y > -50160 && y < -49700) continue;
     post(x / 10, -y / 10, a / 1000, 1, 1, 1, lamp, painted);
     post(x / 10, -y / 10, 0, 4, 1, 4, shadow, contact);
   }
