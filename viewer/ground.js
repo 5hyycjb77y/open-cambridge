@@ -4,6 +4,7 @@
 import * as T from "three";
 import { finishNow } from "./slices.mjs";
 import earcut from "earcut";
+import { nearDeck, splitFloor } from "./harvard-deck.mjs";
 import { reidCurbs, reidDeck, reidFinish, reidMarkings } from "./paving-reid.mjs";
 import { coverFan, roadCovers, slabAxis } from "./paving-stone.mjs";
 
@@ -321,7 +322,7 @@ export function drawGround(...args) {
   return finishNow(drawGroundSteps(...args));
 }
 
-export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null) {
+export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null, harvardDeck = nearDeck(x, y)) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
@@ -357,7 +358,11 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   // A slightly lower continuous plane closes small gaps between different
   // survey dates. The raised land mask is cut around roads, ponds and rivers.
   const a = 925, floor = river ? -4.65 : -0.27;
-  grass.quad(
+  if (river && !circuit && harvardDeck) {
+    // Land stays level up to the river wall by the Harvard Bridge.
+    for (const { poly, land } of splitFloor(x, y, a))
+      grass.plane([poly.flatMap(([e, n]) => [e * 10, n * 10])], land ? -0.27 : -4.65, white);
+  } else grass.quad(
     [x - a, y - a, floor],
     [x + a, y - a, floor],
     [x + a, y + a, floor],
