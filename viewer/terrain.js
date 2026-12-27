@@ -9,6 +9,7 @@
 // - Trees, lamps, signals, fences and benches shift by the ground elevation under each part.
 //
 // Local feet: x east, y north, height up. The scene stores them as (x, height, -y).
+import { seatDrop } from "./building-seats.mjs";
 import * as T from "three";
 import { finishNow } from "./slices.mjs";
 import { streetDirection } from "./entry.js";
@@ -542,7 +543,8 @@ export function buildingSite(b, terrain, streets) {
     count++;
   }
   const street = sum / count;
-  return { base: Math.max(street, Math.min(high - BURY, street + LIFT)), bottom: low - MARGIN, low, high, street };
+  const base = Math.max(street, Math.min(high - BURY, street + LIFT)) - seatDrop(b);
+  return { base, bottom: Math.min(low - MARGIN, base), low, high, street };
 }
 
 const tint = (hex) => new T.Color(hex);

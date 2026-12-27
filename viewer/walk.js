@@ -800,7 +800,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const harvard = !state.plain && nearHarvard(x, y);
   const distantSites = new Map();
   const frontages = !state.plain && state.districts
-    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites) : null;
+    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites, terrain.enabled) : null;
   yield;
   const points = state.plain ? [] : blockTrees(x, y, along, local);
   if (frontages?.has(3751)) boathouseGrove({ tree: (...point) => points.push(point) }, x, y);

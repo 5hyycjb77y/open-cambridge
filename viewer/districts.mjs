@@ -18,6 +18,7 @@ import * as kendall from "./district-kendall.mjs";
 import * as squares from "./district-squares.mjs";
 import * as riverside from "./district-riverside.mjs";
 import * as magazine from "./district-magazine.mjs";
+import * as dewolfe from "./district-dewolfe.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -26,7 +27,7 @@ import * as midArea from "./neighborhood-mid.mjs";
 import * as westArea from "./neighborhood-west.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea];
-export const districts = [harvard, mit, kendall, squares, riverside, magazine, ...neighborhoods];
+export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
@@ -63,11 +64,11 @@ function frontageOverlap(b, study) {
 // Decide before either the distant building worker or the waterfront can
 // claim the same wall. When a City mesh is missing, leave its normal
 // fallback intact rather than projecting surveyed details onto an extrusion.
-export function districtSites(near, x, y, mobile, hasModel, owned, distantSites) {
+export function districtSites(near, x, y, mobile, hasModel, owned, distantSites, terrainEnabled = true) {
   const sites = new Map();
   for (const b of near) {
     const study = districtStudy(b);
-    if (!study || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
+    if (!study || (study.requiresTerrain && !terrainEnabled) || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
     const [l, s, r, n] = b.box;
     const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
     if (study.height || study.peak || study.soffit || study.supported || distance < (mobile ? 350 : 505) + frontageOverlap(b, study)) sites.set(b[4], study);
@@ -122,7 +123,20 @@ const magazineFence = [
   -8324,-81113,-8923,-81116,-8939,-81059,-8944,-80756,-8930,-80625,
   -8770,-80608,-8325,-80594,-8309,-80811,-8292,-81115,-8324,-81113,
 ];
+// Generic low walls where DeWolfe Boathouse's plaza walls are now drawn from
+// photographs. See walk/dewolfe-boathouse.md.
+const boathouseWalls = new Map([
+  [962, [11121,-89671,10986,-89656,10974,-89741]],
+  [1012, [12565,-89677,12550,-89913]],
+  [2278, [11214,-89843,11224,-89658]],
+  [5289, [12362,-89661,12192,-89656]],
+  [5290, [11645,-89625,11442,-89619]],
+]);
 export function stationWork(sites, id, kind, path) {
+  if (kind?.endsWith("WALL") && sites?.get(5)?.plazaWalls) {
+    const wall = boathouseWalls.get(id);
+    return !!wall && path.length === wall.length && wall.every((x, i) => path[i] === x);
+  }
   if (!sites || kind !== "FENCE") return false;
   let fence;
   if (id === 3368 && sites.has(3751)) fence = boathouseFence;
