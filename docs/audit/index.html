@@ -126,11 +126,12 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 </div>
 <figure><a href="sewer-comparison.svg"><img src="sewer-comparison.svg" width="700" height="350" alt="Drawing-based centers range from 2.08 ft shallower to 2.65 ft deeper than the GIS estimates."></a><figcaption>Selected locations only. Gold marks differences over one foot. Heights separate nearby dots.</figcaption></figure>
 </div>
+<p class="details"><strong>A larger gap at Reservoir and Huron.</strong> The <a href="https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_C05.jpg">2018 profile</a> puts the south inlet 12.88 ft below the finished rim. At <a href="../../grid/#-8,-1~mains~depth~wet_gravity-458123">main 458123</a>, the GIS surface minus pipe invert is 5.83 ft. A replacement is shown on the drawings. This field comparison cannot establish which depth applies now. The GIS center remains unknown, so this example has no dot above.</p>
 <h3>Find a drawing by street, main or structure</h3>
-<p class="details">These are selected public sewer records. Confidence describes the match between a drawing and a mapped pipe end. Low-confidence entries are leads. Start and end follow the map’s path order. Open the sheet details for sources and limits. A single end can have more than one dated reading. GIS installation years are separate from drawing dates.</p>
+<p class="details">These are selected public sewer records. Confidence describes the match between a drawing and a mapped pipe end. Low-confidence entries are leads. Start and end follow the map’s path order. Open the sheet details for sources and limits. A single end can have more than one dated reading. GIS installation years are separate from drawing dates. Record drawings can include proposed labels. Check the individual notes.</p>
 <div id="sewer-filter" hidden>
 <label>Search readings <input type="search" placeholder="Gore, Huron, 6590…" autocomplete="off"></label>
-<label>Show <select><option value="all">All readings</option><option value="missing">Depth where GIS lacks a pipe invert</option><option value="record">Depth on a record drawing</option><option value="difference">Center estimates over 1 ft apart</option><option value="review">Missing rim or match to check</option></select></label>
+<label>Show <select><option value="all">All readings</option><option value="missing">Depth where GIS lacks a pipe invert</option><option value="record">Depth on a record drawing</option><option value="invert">Invert depths over 1 ft apart</option><option value="difference">Center estimates over 1 ft apart</option><option value="review">Missing rim or match to check</option></select></label>
 <output aria-live="polite"></output>
 <ol></ol>
 <button type="button">Show six more</button>

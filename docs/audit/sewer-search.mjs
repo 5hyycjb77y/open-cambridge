@@ -1,6 +1,6 @@
 // Filter local readings only. No network request on search or page load.
 import {sewerReadings, sewerSources} from "../../grid/sewer-plans.mjs";
-import {planEntry} from "../../grid/sewer-evidence.mjs";
+import {planEntry, filterReading} from "../../grid/sewer-evidence.mjs";
 
 const form=document.querySelector("#sewer-filter");
 const search=form.querySelector("input"), scope=form.querySelector("select");
@@ -23,6 +23,7 @@ function addRow(r){
   append(item,"a",r.location+" · "+r.main_oid,r.atlas);
   append(item,"small",entry.name+" · "+entry.match);
   append(item,"div",entry.distance);
+  if(entry.invertCheck)append(item,"small",entry.invertCheck);
   if(entry.comparisonDepth)append(item,"small",entry.comparisonDepth);
   const detail=append(item,"details","");
   append(detail,"summary",entry.heading+" · "+r.sheet);
@@ -42,12 +43,7 @@ function show(){
 }
 function update(){
   const terms=search.value.trim().toLowerCase().split(/\s+/);
-  matches=rows.filter(({r,search})=>terms.every(t=>search.includes(t)) && (
-    scope.value==="all" ||
-    (scope.value==="missing" && r.plan_depth_ft && !r.dpw_pipe_invert_ft) ||
-    (scope.value==="difference" && Math.abs(Number(r.plan_minus_gis_center_ft))>1) ||
-    (scope.value==="record" && r.plan_status==="record" && r.plan_depth_ft) ||
-    (scope.value==="review" && (!r.plan_depth_ft || planEntry(r).conflict))));
+  matches=rows.filter(({r,search})=>terms.every(t=>search.includes(t)) && filterReading(r, scope.value));
   shown=0;
   results.replaceChildren();
   show();

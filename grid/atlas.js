@@ -403,14 +403,15 @@ function sewerEvidence(p,row){
   }
   const readings=planEnds(row);
   if(!readings.length)return;
-  regular(p,"p","Sewer drawings · historical depths","finding");
-  regular(p,"p","Below the rim at each structure. These values do not establish current cover. The atlas uses GIS alone.","small");
+  regular(p,"p","Sewer drawings · dated readings","finding");
+  regular(p,"p","Depths use the rim on the drawing. Some record sheets retain proposed labels. Current cover is unverified. Map colors use GIS alone.","small");
   for(const r of readings){
     const item=planEntry(r), block=regular(p,"div",null,"planEnd");
     regular(block,"b",item.name);
     regular(block,"div",item.heading);
     regular(block,"div",item.match,item.conflict?"caution":"small");
     regular(block,"p",item.distance);
+    if(item.invertCheck)regular(block,"p",item.invertCheck,"caution");
     if(item.comparisonDepth)regular(block,"p",item.comparisonDepth,item.largeDifference?"caution":"small");
     regular(block,"p",item.comparison,"small");
     if(item.years)regular(block,"div",item.years,"small");
@@ -511,7 +512,7 @@ function inspect(row){
       for(const [title,url] of bike.links)link(regular(p,"div"),title+" ↗",url);
     }
     if(planEnds(row).some(sizeDisputed))
-      regular(p,"p","Pipe size disputed in the drawings. Check the profile before relying on a GIS center estimate.","caution");
+      regular(p,"p","Pipe size differs between records. Check the profile before relying on a GIS center estimate.","caution");
     if(note)regular(p,"p",bike?"April 2026 GIS · "+note:src==="wet_outfalls"?"GIS · "+note:note);
 
     if(diam)regular(p,"p","Nominal diameter · "+diam+" in");

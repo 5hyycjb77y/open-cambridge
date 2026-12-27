@@ -30,7 +30,8 @@ BEARINGS = "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split()
 FIELDS = ("source_key page sheet location plan_status printed_id manhole_oid main_oid end bearing "
           "rim_ft invert_ft diameter_in section confidence note").split()
 DERIVED = ("plan_depth_ft plan_center_ft dpw_pipe_invert_ft dpw_surface_ft gis_center_ft "
-           "dpw_manhole dpw_main link_check atlas drawing main_year manhole_year plan_minus_gis_center_ft").split()
+           "dpw_manhole dpw_main link_check atlas drawing dpw_diameter_in main_year manhole_year plan_minus_gis_center_ft "
+           "gis_surface_minus_pipe_ft plan_minus_gis_invert_depth_ft").split()
 
 
 def check(test, message):
@@ -125,6 +126,14 @@ def reading(r, source, mains, holes, cells, raw):
             radius = Decimal(r["diameter_in"]) / 24
             check(depth > radius * 2, f"Insufficient depth {label}")
             center = depth - radius
+    # Compare two differences, never elevations from different sources. Keep
+    # this diagnostic separate from the atlas's stricter test for drawing a pipe.
+    gis_drop = contrast = None
+    if (match == "match" and depth is not None and rim and invert
+            and Decimal(rim) and Decimal(invert) and Decimal(rim) > Decimal(invert)):
+        gis_drop = Decimal(rim) - Decimal(invert)
+        contrast = depth - gis_drop
+    r.update(gis_surface_minus_pipe_ft=feet(gis_drop), plan_minus_gis_invert_depth_ft=feet(contrast))
     page = int(r["page"] or 1)
     check(page > 0, label)
     url = source["url"]
@@ -135,6 +144,7 @@ def reading(r, source, mains, holes, cells, raw):
     r.update(plan_depth_ft=feet(depth), plan_center_ft=feet(center), dpw_pipe_invert_ft=invert,
              dpw_surface_ft=rim, gis_center_ft=feet(main[6+index]), dpw_manhole=hole_id,
              dpw_main=main_id, link_check=match, drawing=url,
+             dpw_diameter_in="" if not main[5] else f"{main[5]:g}",
              atlas=f"../../grid/#{cells[m]}~mains~depth~wet_gravity-{m}")
 
 
@@ -294,6 +304,9 @@ def main():
             check(path.read_bytes() == content.encode(), f"Rebuild {path.name}")
     print(len(rows), "readings at", len({r["manhole_oid"] for r in rows}), "manholes on",
           len({r["main_oid"] for r in rows}), "mains")
+    contrasts = [r for r in rows if r["plan_minus_gis_invert_depth_ft"]]
+    print(len(contrasts), "rim-to-invert checks,", len({(r["main_oid"], r["end"]) for r in contrasts}),
+          "ends,", sum(abs(Decimal(r["plan_minus_gis_invert_depth_ft"])) > 1 for r in contrasts), "over 1 ft")
     compared = [abs(Decimal(r["plan_minus_gis_center_ft"])) for r in rows if r["plan_minus_gis_center_ft"]]
     print(len(compared), "center comparisons,", sum(delta > 1 for delta in compared), "over 1 ft")
     for field in ("plan_depth_ft", "plan_center_ft"):

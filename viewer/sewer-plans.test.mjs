@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {sewerReadings, sewerSources} from "../grid/sewer-plans.mjs";
-import {planEnds, planEntry, closureEntry} from "../grid/sewer-evidence.mjs";
+import {planEnds, planEntry, closureEntry, filterReading} from "../grid/sewer-evidence.mjs";
 
 const main = id => planEnds(["sewer","wet_gravity",id]);
 
@@ -63,4 +63,28 @@ test("keep proposed rims out of redline profiles and use signed elevations",()=>
   assert.equal(kimball.plan_minus_gis_center_ft,"1.28");
   assert.equal(planEntry(kimball).largeDifference,true);
   assert.equal(planEntry(main(737853)[0]).largeDifference,false);
+});
+
+test("include existing branches on record sheets and isolate size conflicts at a junction",()=>{
+  const granville=main(946).find(r=>r.manhole_oid==="715");
+  assert.equal(filterReading(granville,"record"),true);
+  assert.equal(filterReading(granville,"difference"),true);
+  const webster=main(3881).find(r=>r.end==="start");
+  assert.equal(filterReading(webster,"review"),true);
+  assert.match(planEntry(webster).comparison,/GIS diameter 10 in/);
+  const southeast=main(1357).find(r=>r.end==="end");
+  assert.equal(planEntry(southeast).conflict,false);
+  assert.doesNotMatch(southeast.note,/C-13 labels/);
+  assert.equal(filterReading(main(1237357)[0],"record"),false);
+});
+
+test("compare complete rim/invert pairs even when GIS cannot support a center",()=>{
+  const end=main(458123).find(r=>r.end==="end");
+  assert.equal(end.gis_surface_minus_pipe_ft,"5.83");
+  assert.equal(end.plan_minus_gis_invert_depth_ft,"7.05");
+  assert.equal(filterReading(end,"invert"),true);
+  assert.equal(filterReading(end,"difference"),false);
+  assert.match(planEntry(end).invertCheck,/7.05 ft more/);
+  assert.ok(main(737853).every(r=>!r.plan_minus_gis_invert_depth_ft));
+  assert.match(planEntry(main(1237357)[0]).detail,/February 2025/);
 });
