@@ -1,0 +1,308 @@
+{
+ "address": "19-21 Cogswell Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18069,
+ "lot": "199-158",
+ "building_id": "77-85",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   757386.3795373325,
+   2967792.9310679734
+  ],
+  "x_axis_deg": 141.70333132510123,
+  "z0_navd88_ft": 19.947466666666802
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0159/IMG_5815[1]_159141.JPG",
+    "taken": "2021-12-01",
+    "server_date": "Thu, 02 Dec 2021 03:49:00 GMT"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0159/IMG_5816[1]_159142.JPG",
+    "taken": "2021-12-01",
+    "server_date": "Thu, 02 Dec 2021 03:49:20 GMT"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/16882",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1575.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      2079.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      1575.0
+     ],
+     [
+      "BAS",
+      "First Floor",
+      1575.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      2079.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      1575.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 496,
+   "covered": 1.0,
+   "median_ft": 0.15,
+   "bias_ft": -0.03,
+   "within_1ft": 0.806,
+   "over_3ft": 0.194
+  },
+  "walk_today": {
+   "returns": 496,
+   "covered": 1.0,
+   "median_ft": 4.94,
+   "bias_ft": 4.94,
+   "within_1ft": 0.0,
+   "over_3ft": 0.774
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 603,
+   "assessor_sqft": 3150,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 64
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "19-21 Cogswell Ave",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.7,
+    10.2,
+    22.6
+   ],
+   "A.fr": [
+    -15.7,
+    -10.3,
+    22.6
+   ],
+   "A.bl": [
+    -9.4,
+    10.2,
+    25.3
+   ],
+   "A.br": [
+    -9.4,
+    -10.3,
+    25.3
+   ],
+   "A.r0": [
+    -10.3,
+    -10.3,
+    25.7
+   ],
+   "A.r1": [
+    -10.3,
+    10.2,
+    25.7
+   ],
+   "B.fl": [
+    -9.4,
+    10.2,
+    32.1
+   ],
+   "B.fr": [
+    -9.4,
+    -10.3,
+    32.1
+   ],
+   "B.bl": [
+    15.8,
+    10.2,
+    30.6
+   ],
+   "B.br": [
+    15.8,
+    -10.3,
+    30.6
+   ],
+   "B.r0": [
+    1.6,
+    -10.3,
+    38.0
+   ],
+   "B.r1": [
+    1.6,
+    10.2,
+    38.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -15.8,
+      9.5
+     ],
+     [
+      -8.2,
+      9.5
+     ],
+     [
+      -8.2,
+      -9.7
+     ],
+     [
+      -15.0,
+      -9.6
+     ],
+     [
+      -15.0,
+      -5.7
+     ],
+     [
+      -15.8,
+      -5.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.6,
+       0.0,
+       32.04
+      ],
+      [
+       -0.6,
+       0.0,
+       19.64
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.53 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -10.6,
+      -10.0
+     ],
+     [
+      -10.6,
+      9.8
+     ],
+     [
+      15.0,
+      9.8
+     ],
+     [
+      15.0,
+      -10.0
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.539,
+       0.0,
+       37.19
+      ],
+      [
+       -0.539,
+       0.0,
+       39.12
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.53 ft",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -15.8,
+    "z": 2.6,
+    "span": [
+     -10.4,
+     -5.9
+    ],
+    "count": 3,
+    "run": 1.05,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#7a8a84",
+   "trim": "#c9b9a8",
+   "roof": "#5f6264"
+  },
+  "fill": true
+ }
+}
