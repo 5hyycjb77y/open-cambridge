@@ -4,6 +4,8 @@
 
 Use the campus switch at the top and the camera presets at the bottom. In Tunnels, **32** brings the camera down to the junction. The Stata shell slider fades the original city model over the corridors. **Share** copies a link that includes the camera, lighting and cutaway opacity. **City walk** opens the same building in the citywide renderer.
 
+Open [Inside MIT](../../campus/inside.html) for an indoor walk from the Massachusetts Avenue steps. The [indoor drawing notes](inside/README.md) describe the six circulation drawings, the separate visitor plans and the limits of the model.
+
 ## Sources and scope
 
 | Study | Municipal footprint | Reference | What the model adds |

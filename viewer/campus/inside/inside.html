@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#133b3a" />
+    <title>Inside MIT · Open Cambridge</title>
+    <link rel="icon" href="../home/block.svg" />
+    <link rel="stylesheet" href="inside.css" />
+    <script defer src="inside.js"></script>
+  </head>
+  <body>
+    <canvas
+      id="scene"
+      aria-label="Walk inside MIT. Drag to look around, use W A S D to move, or open Floor plans to choose a building."
+      tabindex="0"
+    ></canvas>
+    <div id="loading">Drawing the entrance…</div>
+    <div id="hud">
+      <header>
+        <a class="card brand" href="../" aria-label="Open Cambridge home"
+          ><img src="../home/block.svg" alt="" width="32" height="32" /><span>Open Cambridge</span></a
+        >
+        <nav class="card" aria-label="MIT interiors">
+          <button id="plans">
+            <svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16" /></svg>Floor
+            plans
+          </button>
+          <button id="quick">Highlights</button>
+        </nav>
+        <div class="card tools">
+          <button id="share" title="Copy view link" aria-label="Copy view link">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 7V6a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-1" />
+              <rect x="3" y="7" width="13" height="15" rx="3" />
+            </svg>
+          </button>
+          <button id="about" title="Sources and controls" aria-label="Sources and controls">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v6M12 7v.3" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div id="touch" aria-label="Movement controls">
+        <button data-key="KeyW" aria-label="Walk forward">↑</button>
+        <button data-key="KeyA" aria-label="Move left">←</button>
+        <button data-key="KeyS" aria-label="Walk backward">↓</button>
+        <button data-key="KeyD" aria-label="Move right">→</button>
+      </div>
+      <section id="caption">
+        <small id="place"></small>
+        <h1 id="title"></h1>
+        <div id="hint"></div>
+        <div id="actions">
+          <button class="gold" id="guide"></button>
+          <button class="card" id="change" hidden></button>
+          <button class="card" id="skip" hidden>Skip ahead</button>
+        </div>
+      </section>
+      <button id="mini" aria-label="Open floor plan">
+        <canvas width="512" height="352" id="locator"></canvas><span id="floor"></span>
+      </button>
+      <div id="toast" role="status" hidden></div>
+    </div>
+    <dialog id="directory">
+      <div class="head">
+        <h2>Inside MIT</h2>
+        <a href="mit-atlas.pdf" target="_blank" rel="noopener">Print atlas ↗</a
+        ><button class="close" aria-label="Close floor plans">×</button>
+      </div>
+      <div id="spread">
+        <div id="drawing">
+          <select id="levels" aria-label="Drawing level"></select>
+          <canvas
+            id="map"
+            aria-label="Pedestrian routes and approximate building outlines. Choose a numbered stop or search the index."
+          ></canvas>
+          <div id="zoom">
+            <button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button
+            ><button aria-label="Fit plan">Fit</button>
+          </div>
+          <div id="legend">● Current position　 ◇ Level link　 ··· Selected walk</div>
+        </div>
+        <section id="index">
+          <input
+            id="search"
+            placeholder="Building number or name"
+            type="search"
+            aria-label="Find a building"
+          />
+          <div id="count"></div>
+          <div id="results"></div>
+          <div id="target">
+            <strong></strong>
+            <div id="floors"></div>
+            <div id="message"></div>
+            <div id="go">
+              <button id="follow" class="primary">Walk there</button><button id="jump">Start here</button
+              ><button id="sheet" hidden></button
+              ><a id="official" target="_blank" rel="noopener">MIT map ↗</a>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="note">
+        Illustrated passages only. Level changes and dimensions are approximate. For real visits, check
+        <a href="https://whereis.mit.edu/" target="_blank" rel="noopener">MIT’s map ↗</a>.
+      </div>
+    </dialog>
+    <dialog id="highlights">
+      <div class="head">
+        <h2>Explore inside MIT</h2>
+        <button class="close" aria-label="Close highlights">×</button>
+      </div>
+      <button class="primary" id="tour">Guided walk · Mass Ave to Stata →</button>
+      <button class="primary" id="tunnelTour">Tunnel walk · Courtyard to murals →</button>
+      <button id="browse">Browse visitor drawings →</button>
+      <div id="categories">
+        <button id="pathsTab" aria-controls="stops" aria-pressed="true">Along the walk</button>
+        <button id="roomsTab" aria-controls="rooms" aria-pressed="false">Separate 3D spaces</button>
+      </div>
+      <div id="rooms" hidden></div>
+      <div id="stops"></div>
+
+      <button id="all">All buildings and floor plans →</button>
+    </dialog>
+    <dialog id="gallery">
+      <div class="head">
+        <h2>Visitor drawings</h2>
+        <button class="close" aria-label="Close drawings">×</button>
+      </div>
+      <input
+        id="filter"
+        aria-label="Filter visitor drawings"
+        type="search"
+        placeholder="Building number or name"
+      />
+      <p id="found" aria-live="polite" class="note"></p>
+      <div id="drawings"></div>
+    </dialog>
+    <dialog id="study">
+      <div class="head">
+        <h2 id="studyTitle"></h2>
+        <button class="close" aria-label="Close drawing">×</button>
+      </div>
+      <div id="paper"><img id="plate" alt="" /></div>
+      <div id="studyActions">
+        <button id="previous" aria-label="Previous drawing">←</button><span id="counter"></span>
+        <button id="next" aria-label="Next drawing">→</button>
+        <button id="enterRoom" class="primary">Enter space</button>
+        <button id="detail">Enlarge</button><a id="download" download>Save SVG ↓</a>
+      </div>
+    </dialog>
+    <dialog id="info">
+      <div class="head">
+        <h2>Inside MIT</h2>
+        <button class="close" aria-label="Close information">×</button>
+      </div>
+      <h3>How to walk</h3>
+      <p>
+        Drag to look. Use W A S D to walk, ← → to turn, ↑ ↓ to move and Shift to go faster. Press H to hide
+        the controls or M to open the plans. On a phone, hold an arrow and drag the scene with your other
+        hand.
+      </p>
+      <p>
+        Pick a destination on the plan. <b>Walk there</b> follows the drawn connections. Any movement key
+        stops the walk. <b>Start here</b> jumps to the selected stop. Level switches stand in for stairs or
+        elevators.
+      </p>
+      <h3>What’s drawn</h3>
+      <p id="scope"></p>
+      <p>
+        Routes follow MIT’s
+        <a href="https://web.mit.edu/facilities/maps/mit_Tunnel_map.pdf">tunnel map</a> and
+        <a href="https://web.mit.edu/Facilities/maps/mit-accessibility-bw.pdf#page=2">circulation diagrams</a
+        >. The lobbies use photographs. Passage dimensions, doors, lighting and the art in the
+        <a href="https://arts.mit.edu/people/the-borderline/">Borderline tunnel</a> are interpretations.
+      </p>
+      <p>
+        Highlights includes a second guided walk through the tunnels, separate 3D spaces and a searchable
+        gallery of visitor drawings. Dates and sources vary by building. No tunnel connection is implied by a
+        visitor drawing.
+      </p>
+      <p>
+        Use this for virtual exploration only. It cannot establish current access, accessibility, a safe route
+        or room locations.
+      </p>
+      <p>
+        <a href="mit-atlas.pdf" target="_blank" rel="noopener">Eight-page atlas ↗</a>　<a
+          href="mit-coverage.csv"
+          download
+          >Coverage CSV ↓</a
+        >
+      </p>
+      <p>
+        <a
+          id="sources"
+          href="https://github.com/burhanazeem/open-cambridge/tree/mit-walk/viewer/campus/inside"
+          >Drawing notes and references ↗</a
+        >　<a id="contribute" href="https://github.com/burhanazeem/open-cambridge/issues/165"
+          >Share a correction ↗</a
+        >
+      </p>
+      <p>
+        <a href="./?site=mit&amp;view=tunnels">Stata cutaway</a>　<a
+          href="../walk.html#F_766725_2956445~roof~row-17064"
+          >City walk</a
+        >
+      </p>
+    </dialog>
+  </body>
+</html>

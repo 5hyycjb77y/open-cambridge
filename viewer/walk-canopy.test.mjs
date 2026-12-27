@@ -97,3 +97,28 @@ test("cancelling a refill keeps old GPU buffers usable until their replacements 
   assert.ok(current.children.every(m => m.userData.treeRanges[2] === 10));
   dispose(current);
 });
+
+test("five quick manual steps wait for the camera's own tree window", async () => {
+  const group = new T.Group(), canopy = streetCanopy([], describe, true);
+  const move = x => canopy.move(x, 0, flat, null, () => true, () => group);
+  finishNow(canopy.initial(group, 0, 0, flat, null));
+  canopy.stepTo(28, 0);
+  assert.equal(canopy.jumping, false);
+  const first = move(28);
+  for (const x of [56, 84, 112, 140]) {
+    canopy.stepTo(x, 0);
+    assert.equal(canopy.jumping, true);
+    assert.equal(move(x), undefined);
+  }
+  await first;
+  assert.deepEqual(canopy.center, [28, 0]);
+  const last = move(140);
+  assert.equal(canopy.jumping, true);
+  await last;
+  move(140);
+  assert.deepEqual(canopy.center, [140, 0]);
+  assert.equal(canopy.jumping, false);
+  // A step back is already covered and needs no hold.
+  canopy.stepTo(112, 0);
+  assert.equal(canopy.jumping, false);
+});

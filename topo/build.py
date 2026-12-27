@@ -2,6 +2,7 @@
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -31,6 +32,27 @@ def packed(path):
 def degrees(x, y):
     """Project grid, in tenths of a foot, to NAD 83 longitude and latitude."""
     return tuple(round(v, 7) for v in inverse(761000 + x / 10, 2963000 + y / 10))
+
+
+def all_maps():
+    """The USGS dates and the maps from other sources, oldest first."""
+    others = []
+    for m in read("other-maps.json")["maps"]:
+        m = dict(m)
+        if "service" not in m:
+            m["grid"] = read(f"fits/{m['key']}.json")["grid"]
+            # The version keeps a browser from mixing tiles of an old file with a new one.
+            version = hashlib.sha256((HERE / "scans" / f"{m['key']}.tif").read_bytes()).hexdigest()[:8]
+            m["file"] = f"scans/{m['key']}.tif?v={version}"
+        others.append(m)
+    return sorted(read("dates.json")["dates"] + others, key=lambda d: d["key"])
+
+
+def saved_maps():
+    """The fitted scans for the parcel map, which does not load map.json.gz."""
+    rows = {m["key"]: {k: m[k] for k in ("label", "kind", "credit", "file", "grid")} for m in all_maps() if "grid" in m}
+    return ("// Made by topo/build.py from other-maps.json and fits/. Do not edit.\nexport default "
+            + json.dumps(rows, ensure_ascii=False, indent=1) + ";\n").encode()
 
 
 def build():
@@ -76,7 +98,7 @@ def build():
     water = [r[8] for r in packed(ROOT / "grid/surface.json.gz")["rows"] if r[0] == "river"]
     streets = [[r[3], r[8]] for r in packed(ROOT / "grid/core.json.gz")["rows"] if r[0] == "street"]
     data = {
-        **{k: read("dates.json")[k] for k in ("checked", "scan_grid", "dates")},
+        **{k: read("dates.json")[k] for k in ("checked", "scan_grid")}, "dates": all_maps(),
         "outline": atlas["outline"], "water": water, "streets": streets,
         "buildings": buildings, "today": today, "filled": read("filled.json")["land"],
         "places": [[r["place"], r["kind"], r["map_date"], r["printed_name"], int(r["east"]), int(r["north"])]
@@ -96,9 +118,11 @@ if __name__ == "__main__":
     viewer, download = build()
     if parser.parse_args().check:
         if (gzip.decompress((HERE / "map.json.gz").read_bytes()) != viewer
-                or (HERE / "buildings.geojson").read_bytes() != download):
+                or (HERE / "buildings.geojson").read_bytes() != download
+                or (HERE / "other-scans.mjs").read_bytes() != saved_maps()):
             raise SystemExit("Map history is stale. Run python3 topo/build.py.")
         print("Map history matches its sources.")
     else:
         (HERE / "map.json.gz").write_bytes(gzip.compress(viewer, compresslevel=9, mtime=0))
         (HERE / "buildings.geojson").write_bytes(download)
+        (HERE / "other-scans.mjs").write_bytes(saved_maps())
