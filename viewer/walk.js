@@ -89,6 +89,7 @@ import { riverBank, nearBasin } from "./river-level.mjs";
 import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
+import { modelNote } from "./house-models.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, modelFor, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { dispose, disposeMaterials } from "./dispose.js";
@@ -3595,6 +3596,12 @@ async function reportEvidence(panel, b, p) {
     source.title = "Source checked " + e.checked;
   }
   if (unavailable.length) append("small", "Unavailable here · " + unavailable.join(" and "));
+  if (!state.plain && hasHouse(b)) {
+    const link = append("a", "Model sources and checks ↗");
+    link.href = "https://github.com/burhanazeem/open-cambridge/blob/main/building-models/specs/" + b[4] + ".json";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
   const drawing = !state.plain && solids?.userData.housingDetails?.get(b[4]);
   if (drawing?.source) {
     append("small", drawing.source.note);
@@ -3781,8 +3788,7 @@ function describe(b) {
     if (work.equipment)
       flags.push("Equipment follows 2018 City rooftop outlines. Heights and finishes are approximate.");
   }
-  if (!state.plain && hasHouse(b))
-    flags.push("Illustrated shape based on the City footprint and 2021 laser scan. Windows and doors are approximate. The measurements above are from the City. Choose Geometry for the source view.");
+  if (!state.plain && hasHouse(b)) flags.push(modelNote(b));
   const joinery = solids?.userData.housingDetails?.get(b[4]);
   if (joinery && !state.plain) {
     if (joinery.pitch) flags.push("The illustrated " + joinery.pitch +

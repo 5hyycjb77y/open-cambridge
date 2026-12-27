@@ -109,7 +109,7 @@ python street_build.py
 ```
 
 - Illustrated Street, Rooftops, the street scenes and the race add finishes like those on neighboring buildings. The [postcards](../postcards/index.html) use the shapes with their own palette. **Geometry** keeps the City mesh or the original footprint fallback, including when switching back from Illustrated.
-- The City's shapes stay in `walk/tiles`. The heights and dates in Walk's building panel are still the City's, and the panel says when the shape is a model.
+- The City's shapes stay in `walk/tiles`. The heights and dates in Walk's building panel are still the City's, and the panel links to the saved record in Illustrated. It calls out a median roof discrepancy over 0.5 ft. Also inspect individual roof planes where they meet low walls. A small bad section may barely change the median, as at [35 Follen and 7 Foch](https://github.com/burhanazeem/open-cambridge/pull/179).
 - Walk adds its own windows, doors and front steps. The model's own openings and porches are left out, and each building has one wall finish, so a dormer takes the finish of the walls.
 - An existing drawing takes priority. `viewer/custom-rows.mjs` checks site studies and individually drawn home fronts. For a tested example of fitting a storefront to both the City and model walls, see [883 Cambridge St](../walk/SHOPFRONTS.md#combining-a-frontage-with-a-saved-model). Other defenses, including published exterior records, still apply.
 - A model is used only while its building ID still matches the row.

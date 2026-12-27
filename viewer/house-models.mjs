@@ -12,10 +12,20 @@ export function houseLook(b) {
   const entry = index.rows[b[4]];
   if (!entry || entry[0] !== b[0]) return null;
   if (!looks.has(b[4])) {
-    const [, kind, wall, roof, trim, brick, guessed] = entry;
-    looks.set(b[4], { kind: kinds[kind] ?? kind, wall, roof, trim, brick, guessed: !!guessed });
+    const [, kind, wall, roof, trim, brick, passed, roofError] = entry;
+    looks.set(b[4], { kind: kinds[kind] ?? kind, wall, roof, trim, brick, passed: !!passed, roofError });
   }
   return looks.get(b[4]);
+}
+// This describes the *saved* shape. Openings drawn in Walk come from
+// the viewer's own wall layout, even on a photo-read house.
+export function modelNote(b) {
+  const look = houseLook(b);
+  if (!look) return "";
+  const caution = !Number.isFinite(look.roofError) ? " This roof needs a laser comparison."
+    : look.roofError > 0.5 ? " Check the roof. The median difference from the scan is " + look.roofError + " ft." : "";
+  return "Illustrated shape from the City footprint and 2021 laser scan." + caution +
+    " Walk estimates the openings. Choose Geometry for the City reference.";
 }
 export const chimneyRow = (row) => index.chimney + row;
 

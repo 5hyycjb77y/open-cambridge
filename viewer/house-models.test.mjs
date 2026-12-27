@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as T from "three";
 import index from "../walk/house-models/index.json" with { type: "json" };
-import { averageColor, chimneyRow, houseLook, paintOver, tiles } from "./house-models.mjs";
+import { averageColor, chimneyRow, houseLook, modelNote, paintOver, tiles } from "./house-models.mjs";
 import { ensureTiles, hasHouse, houses, shellInputs } from "./houses.js";
 import { customRows } from "./custom-rows.mjs";
 import { FACADE_KINDS, setCanvasFactory } from "./facades.js";
@@ -69,6 +69,11 @@ test("Every packed building has a shape, a finish and a chimney numbered after i
   for (const [row, [id, kind, ...colors]] of Object.entries(index.rows)) {
     assert.ok(packed.has(+row), row);
     const look = houseLook([id, , , , +row]);
+    const saved = JSON.parse(readFileSync(new URL("building-models/specs/" + row + ".json", root)));
+    assert.equal(saved.snapshot, index.snapshot, row);
+    assert.equal(saved.building_id, id, row);
+    assert.equal(look.passed, saved.gate.pass, row);
+    assert.equal(look.roofError, saved.check.model.median_ft, row);
     assert.ok([...FACADE_KINDS, "shingle"].includes(look.kind), row + " " + kind);
     for (const c of colors.slice(0, 4)) assert.match(c, /^#[0-9a-f]{6}$/i, row);
   }
@@ -78,7 +83,17 @@ test("Every packed building has a shape, a finish and a chimney numbered after i
   }
 });
 
-test("A model never replaces a building with its own drawing", async () => {
+test("An uncertain roof stays flagged even when a shape is available", () => {
+  for (const [row, [id]] of Object.entries(index.rows)) {
+    const b = [id, , , , +row], note = modelNote(b);
+    const error = houseLook(b).roofError;
+    assert.equal(note.includes("Check the roof"), error > 0.5, row);
+    assert.match(note, /estimates the openings/);
+    assert.equal(modelNote(["wrong", , , , +row]), "");
+  }
+});
+
+test("A model never replaces a protected drawing", async () => {
   const custom = await customRows();
   assert.ok(custom.size > 2000);
   const studies = JSON.parse(readFileSync(new URL("viewer/homes/links.json", root)));

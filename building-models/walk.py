@@ -105,8 +105,10 @@ def pack():
         cells.setdefault(key, []).append((r["row"], body))
         if flue:
             cells[key].append((CHIMNEY + r["row"], flue))
-        guessed = "openings" not in r["spec"]
-        index[r["row"]] = [r["building_id"], *look, int(guessed)]
+        # The saved camera and roof checks are independent. A close
+        # roof match does not turn the Walk windows into measurements.
+        score = r["check"]["model"]
+        index[r["row"]] = [r["building_id"], *look, int(r["gate"]["pass"]), score.get("median_ft")]
     files, tiles = {}, []
     for (i, j), models in sorted(cells.items()):
         data = struct.pack("<I", len(models))
