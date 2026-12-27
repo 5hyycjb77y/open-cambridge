@@ -36,6 +36,12 @@ export const racks = [
 // Racks on civic property include school, recreation and library approaches.
 // They use the same City source as the sidewalk racks above.
 export const schoolRacks = [
+  // Russell Field, alongside the bleachers east of the building.
+  [13288, 1242, -6953.4, 6392.6, 88, 0],
+  [13288, 1243, -6953.8, 6396.7, 88, -1],
+  [13288, 1244, -6953.7, 6400.7, 88, 0],
+  [13288, 1245, -6953.8, 6404.6, 88, 1],
+  [13288, 1246, -6954.0, 6408.6, 88, 0],
   // The six clubhouse stands run across the short end of the lot.
   [9904, 2230, -11061.2, 1075.2, 17, 0],
   [9904, 2231, -11057.9, 1074.0, 17, -1],

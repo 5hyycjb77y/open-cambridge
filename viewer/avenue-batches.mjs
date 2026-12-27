@@ -1,6 +1,7 @@
 // Render many fronts with a single window mesh, instanced trim and a type atlas.
 // All positions are in feet. Preserve row ownership even on projecting signs.
 import * as T from "three";
+import { glassBlock } from "./glass-blocks.mjs";
 import { avenueGlass } from "./avenue-glass.mjs";
 import { shaded } from "./avenue-light.mjs";
 import { trimCells, trimShapes } from "./trim-cells.mjs";
@@ -136,7 +137,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     perSheet = mobile ? 4 : 64,
     sheets = [],
     labels = new Map();
-  let atrium;
+  let atrium, blocks = false;
   function writer(frame) {
     const { X, Y, u, v, row, base = 0 } = frame;
     const cubes = cells.at(X + u * (frame.w ?? 0) / 2, Y + v * (frame.w ?? 0) / 2);
@@ -168,6 +169,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     function glass(x, y, z, w, h, kind = 1, seed = null, turn = 0) {
       if (w < 0.25 || h < 0.25) return;
       const id = seed ?? Math.abs(Math.sin(row * 34.7 + x * 1.427 + y * 0.17) * 137.54) % 1;
+      if (kind === glassBlock) blocks = true;
       panel(panes, x, y, z, w, h, [w, h, id, kind], turn);
     }
     // Passing a roll, even zero, selects the serif face.
@@ -220,7 +222,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     for (const cubes of cells.lists())
       if (cubes.length) mount(cubes, shape("box", () => new T.BoxGeometry()), label + " masonry and trim");
     if (rounds.length) mount(rounds, new T.CylinderGeometry(0.5, 0.5, 1, 16), label === "Avenue" ? "Savings Bank columns" : label + " columns");
-    if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile), label + " glass");
+    if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile, false, blocks), label + " glass");
     if (atrium) atrium.mount(group, avenueGlass(T, sky, field, mobile, true), label + " atrium glass");
     const entries = [...labels.values()];
     return sheets.map((type, index) => {

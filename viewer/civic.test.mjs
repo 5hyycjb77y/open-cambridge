@@ -15,6 +15,8 @@ import { studies, draw } from "./civic/index.mjs";
 import { schoolRacks } from "./district-racks.mjs";
 import { pyramids } from "./civic/school-lights.mjs";
 import { standingSeams } from "./civic/anthony-roof.mjs";
+import { glassBlock } from "./glass-blocks.mjs";
+import { seamedPlane } from "./civic/standing-seams.mjs";
 import { mooreRoof } from "./civic/moore.mjs";
 import { solar } from "./civic/king-solar.mjs";
 import { corner } from "./civic/tobin-roofs.mjs";
@@ -1042,5 +1044,64 @@ test("Simoni fits the arch without splitting the end walls away from it", () => 
     assert.equal(face.sign.filter((s) => s[5] === "SIMONI SKATING RINK").length, 2);
     assert.ok(log.some((r) => r.f.bearing < 30 && r.sign.some((s) => s[5] === "MEMORIAL RINK")));
     assert.ok(log.every((r) => r === face || !r.glass.length));
+  }
+});
+
+test("Russell Field fits the doors, banded walls, glass blocks and the east stand pad to its own site", () => {
+  const n = 13288,
+    { study } = rows.get(n);
+  assert.equal(study.kind, "banded block");
+  const stands = schoolRacks.filter(([row]) => row === n);
+  assert.deepEqual(
+    stands.map((row) => row[1]),
+    [1242, 1243, 1244, 1245, 1246],
+  );
+  for (const mobile of [false, true]) {
+    const log = trace(n, 22, mobile),
+      { f, glass, apron, sign, form } = log[0];
+    assert.equal(f.roof.length, 32);
+    assert.ok(f.recess);
+    assert.equal(sign[0][5], study.name);
+    assert.equal(glass.filter((g) => g[5] === 3 && g[2] < -3).length, 4);
+    assert.equal(log.flatMap((r) => r.glass).filter((g) => g[5] === glassBlock).length, 8);
+    assert.ok(form.filter((t) => t[2] === 0x414746).length > 24, "missing entrance hip");
+    const xs = apron[1][0].map((t) => t[0]),
+      zs = apron[1][0].map((t) => t[1]);
+    for (const [, , x, y] of stands) {
+      const a = (x - f.X) * f.u + (y - f.Y) * f.v,
+        b = (x - f.X) * f.v - (y - f.Y) * f.u;
+      assert.ok(a > Math.min(...xs) && a < Math.max(...xs) && b > Math.min(...zs) && b < Math.max(...zs));
+    }
+  }
+});
+
+test("shingle courses and strips of roof glass keep their elevations on all four slopes", () => {
+  for (const [dx, dz] of [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ]) {
+    const tri = [
+      [0, 0, 6],
+      [8 * dx, 8 * dz, 14],
+      [8 * dz, -8 * dx, 6],
+    ];
+    const log = [];
+    const pen = { form: (p, z, tint) => log.push({ p, tint }) };
+    seamedPlane({ dist: 11 }, pen, tri, () => ({
+      tone: 1,
+      courses: true,
+      spacing: Math.SQRT2,
+      seam: 2,
+      lights: { bottom: 8, top: 11, tint: 3 },
+    }));
+    const skylight = log.find((t) => t.tint === 3);
+    assert.ok(skylight);
+    for (const [x, y, z] of skylight.p)
+      assert.ok(Math.abs(6 + x * dx + z * dz + 0.174 - y) < 1e-5 && y > 8.17 && y < 11.18);
+    const courses = log.filter((t) => t.tint === 2);
+    assert.equal(courses.length, 8);
+    for (const [i, { p }] of courses.entries()) assert.ok(p.every(([, y]) => Math.abs(y - 0.124 - (i + 6)) < 0.05));
   }
 });

@@ -4,6 +4,7 @@
 // and cityFinish.js (glass response). See BOSTON-DRIVE-LICENSE.
 // The room artwork is original to this viewer.
 import { streetSkyGLSL } from "./street-sky.js";
+import { glassBlock, glassBlockGLSL } from "./glass-blocks.mjs";
 import { roomAtlas } from "./avenue-rooms.mjs";
 
 // Keep room contents consistent across a shop, but let the glazing vary.
@@ -271,6 +272,7 @@ const fragmentShader = `
   ${streetSkyGLSL}
   ${projection}
   ${mirror}
+  ${glassBlockGLSL}
   void main() {
     vec3 eye = normalize(point-cameraPosition);
     vec3 n = normalize(outward);
@@ -291,6 +293,11 @@ const fragmentShader = `
     float twilight = (1.-smoothstep(.06,.33,towardSun.y))*.58;
     dark = max(nightFactor,max(twilight,dusk*.78));
 
+    #ifdef BLOCK_GLASS
+    if (pane.w==${glassBlock}.) {
+      gl_FragColor = vec4(blockLight(eye,n,tangent,id,pixel),1.);
+    } else {
+    #endif
     #ifdef CLEAR_ATRIUM
     // Draw the reflected street over an actual modeled staircase.
     // Only outward faces of this convex corner receive the clear coating.
@@ -336,6 +343,9 @@ const fragmentShader = `
     glass = mix(glass,vec3(.015,.019,.023),bead*(1.-smoothstep(.025,.086,pixel)));
     gl_FragColor = vec4(glass,1.);
     #endif
+    #ifdef BLOCK_GLASS
+    }
+    #endif
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     #include <fog_fragment>
@@ -345,9 +355,10 @@ const fragmentShader = `
 // The geometry is a batch of vertical, world-space quads. Its room attribute
 // stores width and height in feet, a stable [0,1] seed, and a pane class
 // (0 home, 1 office, 2 shop, 3 door, 4 smoked office, 5 reflective curtain wall,
-// 6 additional street display, 7 matching door, 8 library / gallery, 9 its door).
+// 6 additional street display, 7 matching door, 8 library / gallery, 9 its door,
+// 10 translucent glass block).
 // The caller owns the shared roof field.
-export function avenueGlass(T, sky, field, mobile = false, clear = false) {
+export function avenueGlass(T, sky, field, mobile = false, clear = false, blocks = false) {
   const atlas = clear ? null : roomAtlas(T, mobile);
   const material = new T.ShaderMaterial({
     name: "Mass Ave • room and street glazing",
@@ -355,7 +366,7 @@ export function avenueGlass(T, sky, field, mobile = false, clear = false) {
     transparent: clear,
     depthWrite: !clear,
     fog: true,
-    defines: { ...(mobile && { COMPACT_GLASS: 1 }), ...(clear && { CLEAR_ATRIUM: 1 }) },
+    defines: { ...(mobile && { COMPACT_GLASS: 1 }), ...(clear && { CLEAR_ATRIUM: 1 }), ...(blocks && { BLOCK_GLASS: 1 }) },
     uniforms: {
       ...T.UniformsUtils.clone(T.UniformsLib.fog),
       high: sky.high,

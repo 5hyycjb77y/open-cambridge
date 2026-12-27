@@ -118,4 +118,9 @@ export const sources = {
     "https://www.familyaction.com/activity/simoni-skating-rink",
     "155 Gore St",
   ],
+  13288: [
+    "Fieldhouse photographs · City of Cambridge",
+    city + "/participatorybudgeting/pbcycles/pbcycle1/muralprojectatrussellfield",
+    "72 Clifton St",
+  ],
 };

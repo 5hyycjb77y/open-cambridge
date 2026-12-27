@@ -32,6 +32,7 @@ import { freshPond } from "./fresh-pond.mjs";
 import { moore } from "./moore.mjs";
 import { moses } from "./moses.mjs";
 import { simoni } from "./simoni.mjs";
+import { fieldHouse } from "./russell-field.mjs";
 
 const schedule = {
   3438: plaza,
@@ -50,6 +51,7 @@ const schedule = {
   9703: russell,
   9904: freshPond,
   12741: reservoir,
+  13288: fieldHouse,
   14241: paul,
   14321: tabernacle,
   14585: fletcher,

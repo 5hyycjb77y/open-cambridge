@@ -13,9 +13,12 @@ export function seamedPlane(f, p, tri, finish) {
   if (length < 0.06) return;
   const center = (x + u + a) / 3,
     back = (z + v + b) / 3;
-  const { tone, spacing: space, seam, lip, lights } = finish({ center, back, low, dx, dz });
-  const vertical = Math.abs(dz / dx) > 6,
-    horizontal = Math.abs(dx / dz) > 6;
+  const { tone, spacing: space, seam, lip, lights, courses } = finish({ center, back, low, dx, dz });
+  // Horizontal bands and roof lights use the exact uphill direction,
+  // including its sign, because they are clipped at given elevations.
+  const snap = !lights && !courses;
+  const vertical = snap && Math.abs(dz / dx) > 6,
+    horizontal = snap && Math.abs(dx / dz) > 6;
   // Group nearly parallel plates onto one axis. Preserve the slope
   // perpendicular to that axis by evaluating the original plane.
   const U = vertical ? 1 : horizontal ? 0 : dz / length,
@@ -44,6 +47,19 @@ export function seamedPlane(f, p, tri, finish) {
       0.174,
       tint,
     );
+  }
+  // For shingle work the exposed edges instead run across the pitch.
+  // Align strips from both triangles by their common elevation datum.
+  if (courses) {
+    if (f.dist > (f.mobile ? 102 : 187)) return;
+    const high = Math.max(h, s, t),
+      delta = z * U - x * V;
+    const step = (space * length) / Math.sqrt(1 + length * length);
+    for (let j = Math.ceil(low / step); j * step < high; j++) {
+      const at = delta + (j * step - h) / length;
+      patch(clipRect(flat, -Infinity, Infinity, at - 0.037, at + 0.048), 0.124, seam);
+    }
+    return;
   }
   const left = Math.min(...flat.map((a) => a[0])),
     right = Math.max(...flat.map((a) => a[0]));

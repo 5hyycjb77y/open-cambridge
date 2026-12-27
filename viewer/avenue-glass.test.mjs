@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { avenueGlass, displaySeed } from "./avenue-glass.mjs";
+import { facadeBatches } from "./avenue-batches.mjs";
+import { glassBlock } from "./glass-blocks.mjs";
 import { roofField } from "./avenue-light.mjs";
 import { dispose } from "./dispose.js";
 import { createLighting } from "./lighting.js";
@@ -142,4 +144,28 @@ test("windows keep the live block and lighting references across preset changes"
   light.set("live", false, false, { name: "rain", offset: [50, -120, 84], nightFactor: 0.9 });
   assert.equal(material.uniforms.nightFactor.value, 0.9);
   material.dispose();
+});
+
+test("glass masonry shares the pane mesh and only enables its shader on the blocks that need it", (t) => {
+  canvasMock(t);
+  const { light, field } = block();
+  for (const mobile of [false, true]) for (const kind of [1, glassBlock]) {
+    const group = new T.Group(), batches = facadeBatches(group, light.windowSky, field, mobile);
+    const panel = (row, x, k) => batches.writer({ X: 0, Y: 0, u: 1, v: 0, w: 25, row })
+      .glass(x, .8, .3, 8, 10, k);
+    panel(9703, 3, 5);
+    panel(13288, 12, kind);
+    batches.finish();
+    assert.equal(group.children.length, 1);
+    const [mesh] = group.children;
+    assert.deepEqual([...mesh.userData.rows], [9703, 9703, 13288, 13288]);
+    const pane = mesh.geometry.getAttribute("room");
+    assert.equal(pane.count, 8);
+    for (let i = 0; i < 8; i++) assert.equal(pane.getW(i), i < 4 ? 5 : kind);
+    assert.equal(mesh.material.defines.BLOCK_GLASS, kind === glassBlock ? 1 : undefined);
+    assert.equal(mesh.material.uniforms.roof.value, field.texture);
+    assert.equal(mesh.material.transparent, false);
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+  }
 });
