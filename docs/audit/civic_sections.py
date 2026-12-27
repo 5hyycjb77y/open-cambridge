@@ -15,6 +15,11 @@ SECTIONS = {
     7296: (json.loads((ROOT / "viewer/civic/simoni-section.json").read_text())["wall"],
            {"lobby": (35, -30, 62, -5), "west bank": (9, -28, 16, -10),
             "hall crown": (71.6, -270, 74.9, -65), "high plant": (68, -54, 76, -45)}),
+    13067: ((-6849.105, 5961.8647, .9995, .0315),
+            {"main ridge": (4, -23.71, 33, -22.66), "chimney": (35.1, -25.3, 39.21, -21.1),
+             "west ledge": (-2.95, -33.6, 0, -18.3), "east chair": (75.61, -136, 80.7, -131.1),
+             "inner chair": (26.31, -119.12, 31.62, -114.12), "north chair": (10, -185, 15, -178.97),
+             "west chair": (-28.85, -122.8, -22.6, -119.2)}),
     13288: ((-7042.8394, 6390.2061, .9995, .0331),
             {"main ridge": (-43, -23, 35, -22), "four units": (10.65, -38.8, 18.18, -31.2),
              "east stack": (52.3, -14.2, 55.2, -11.2), "south bank": (56.73, 10, 60.1, 25.5),
@@ -128,7 +133,12 @@ def compare():
             geo.make_valid(geo.Polygon(ring(r), [ring(h) for h in holes]))
             for r, *holes in b[3]])
         nearby = footprint.buffer(30)
-        x, y, z, cls, echo = gather.lidar(nearby.bounds).T
+        bounds = nearby.bounds
+        if i == 13067:
+            # Include the pool too. Keep the ground reference local to
+            # the bathhouse as for the other rows.
+            bounds = (754027, 2968910, 754269, 2969200)
+        x, y, z, cls, echo = gather.lidar(bounds).T
         # Same height reference and inset as landmarks_lidar.py.
         ground = (cls == 2) & geo.contains_xy(nearby, x, y) & ~geo.contains_xy(footprint.buffer(3), x, y)
         roof = (cls == 6) & (echo == 1) & geo.contains_xy(footprint.buffer(-2), x, y)
@@ -161,8 +171,10 @@ def compare():
                 for j, center in enumerate((29, 59, 89, 119), 1):
                     report(f"Spring right jamb {j}", face & (abs(s - center) < 6), s)
             # Keep all first returns over paving, which can carry a variety of classes.
-            sample = roof if i == 16945 else echo == 1
             for name, (left, back, right, front) in sections.items():
+                sample = roof if i == 16945 else echo == 1
+                if i == 13067 and (name.endswith("chair") or name == "west ledge"):
+                    sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
                 if i == 14885:

@@ -153,7 +153,7 @@ const city = new T.Scene(),
 let district, avenue, skyline, river, riverStreets, bankRows;
 const pavingWeight = { value: 1 };
 let contact, life, traffic;
-let streetMotion = false, streetTime = 0, streetWait = 0;
+let streetMotion = false, poolMotion = false, streetTime = 0, streetWait = 0;
 const pocket = matchMedia("(max-width:760px), (pointer:coarse)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let renderer,
@@ -2649,6 +2649,11 @@ function draw() {
     // The same clock holds the water still during reduced-motion redraws.
     riverStreets.riverWater().uniforms.time.value = streetTime;
   }
+  const pool = district?.poolTime;
+  if (pool) {
+    pool.value = streetTime;
+    pool.active = false;
+  }
   const leaves = ground.userData.leaves;
   if (leaves) leaves.visible = !!avenue?.life && !roof && state.light === "autumn" &&
     !state.plain && !utilities.mode && !network.mode;
@@ -2678,8 +2683,9 @@ function draw() {
   }
   const { x: eastFt, z: southFt } = cam.position, y0 = terrain.elevationAt(eastFt, -southFt);
   if (drops) drops.material.uniforms.street.value.set(y0, ...terrain.slopeAt(eastFt, -southFt));
-  streetMotion = !!longView && !state.plain && !utilities.mode && !network.mode &&
+  const moving = !!(longView || pool) && !roof && !state.plain && !utilities.mode && !network.mode &&
     !(trains?.visible && trains.xray) && $("activity").checked;
+  streetMotion = !!longView && moving;
   if (streetMotion) {
     const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible };
     life ??= streetsideLife(city, pocket.matches);
@@ -2709,6 +2715,7 @@ function draw() {
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
   else contact.draw(city, cam, !roof && state.grade && !state.plain &&
     !pocket.matches && !wet && state.light !== "live" && !timedLook);
+  poolMotion = moving && !!pool?.active;
   disposeMaterials(previousMaterials);
   refreshHUD(s);
   if (sceneBusy) sceneStatus();
@@ -3217,9 +3224,9 @@ function frame() {
   }
   // Keep idle views cheap. Resume with the same stride when returning from
   // a menu, a hidden tab or any of the analytical layers.
-  if (!localView && streetMotion && !document.hidden && !reducedMotion.matches) {
+  if (!localView && (streetMotion || poolMotion) && !document.hidden && !reducedMotion.matches) {
     // An empty frustum must still advance until the next passer-by arrives.
-    const interval = life.active || traffic?.group.visible ? 1 / 18 : .4;
+    const interval = poolMotion || life?.active || traffic?.group.visible ? 1 / 18 : .4;
     streetTime += dt;
     streetWait += dt;
     if (streetWait >= interval) dirty = true;

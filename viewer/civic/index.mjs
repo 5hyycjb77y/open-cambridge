@@ -33,6 +33,7 @@ import { moore } from "./moore.mjs";
 import { moses } from "./moses.mjs";
 import { simoni } from "./simoni.mjs";
 import { fieldHouse } from "./russell-field.mjs";
+import { mccrehan } from "./mccrehan.mjs";
 
 const schedule = {
   3438: plaza,
@@ -51,6 +52,7 @@ const schedule = {
   9703: russell,
   9904: freshPond,
   12741: reservoir,
+  13067: mccrehan,
   13288: fieldHouse,
   14241: paul,
   14321: tabernacle,
@@ -94,3 +96,4 @@ export function draw(f, p, study) {
 }
 export { schoolFence } from "./fletcher-yard.mjs";
 export { mosesFence, mosesWall } from "./moses-court.mjs";
+export { poolFence } from "./mccrehan-fence.mjs";

@@ -1105,3 +1105,85 @@ test("shingle courses and strips of roof glass keep their elevations on all four
     for (const [i, { p }] of courses.entries()) assert.ok(p.every(([, y]) => Math.abs(y - 0.124 - (i + 6)) < 0.05));
   }
 });
+
+test("the park parcel distinguishes the McCrehan bathhouse from the fieldhouse", () => {
+  const pool = rows.get(13067),
+    field = rows.get(13288);
+  assert.equal(pool.lot, field.lot);
+  assert.equal(pool.study.address, "359 Rindge Ave");
+  assert.equal(field.study.address, "72 Clifton St");
+  assert.notEqual(pool.b[0], field.b[0]);
+  assert.equal(field.study.poolSurface, undefined);
+  const { walls, fences } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const sites = new Map([[13067, pool.study]]);
+  const changed = [...walls, ...fences].filter(([id, kind, , path]) => stationWork(sites, id, kind, path));
+  assert.equal(changed.length, 1);
+  const [[id, kind, , path]] = changed;
+  assert.equal(id, 15994);
+  assert.equal(kind, "FENCE");
+  assert.ok(!stationWork(sites, id, kind, path.with(1, 0)));
+  assert.ok(!stationWork(sites, id, "WALL", path));
+  assert.ok(!stationWork(new Map([[13288, field.study]]), id, kind, path));
+  const front = trace(13067).find((q) => q.f.front);
+  assert.ok(front.f.recess);
+  assert.equal(front.f.roof.length, 6);
+  assert.equal(front.sign.length, 1);
+  assert.equal(front.apron.filter(([, , paint]) => paint).length, 1);
+});
+
+test("McCrehan keeps a single level survey basin above the deck, with upward normals", () => {
+  const { study } = rows.get(13067);
+  for (const terrain of [true, false]) {
+    const { f } = trace(13067, 12, false, terrain).find((q) => q.f.front);
+    const floor = terrain ? 13.93 : 0;
+    const posts = [],
+      bars = [];
+    const p = { column: (...a) => posts.push(a), box: (...a) => bars.push(a) };
+    const basin = study.poolSurface(f, floor, {}, p);
+    const {
+      attributes: { position: pos, normal, uv },
+      index,
+    } = basin.geometry;
+    assert.equal(pos.count, 186);
+    assert.equal(index.count, 3 * 184);
+    assert.equal(basin.children.length, 1);
+    assert.equal(basin.children[0].name, "McCrehan spray deck fence");
+    assert.ok(posts.length > 30 && bars.length > 20);
+    const level = pos.getY(0) - floor;
+    for (let j = 0; j < pos.count; j++) {
+      assert.equal(pos.getY(j), pos.getY(0));
+      assert.equal(normal.getY(j), 1);
+      const x = uv.getX(j),
+        z = uv.getY(j);
+      assert.ok(x > -26.2 && x < 76.4 && z > -181.4 && z < -65.5);
+      assert.ok(level > (f.rise?.(x, z) ?? 0) + 0.357);
+      assert.ok(Math.abs(f.X + f.u * x + f.v * z - pos.getX(j)) < 0.002);
+      assert.ok(Math.abs(f.Y + f.v * x - f.u * z + pos.getZ(j)) < 0.002);
+    }
+    let area = 0;
+    for (let i = 0; i < index.count; i += 3) {
+      const [a, b, c] = index.array.slice(i, i + 3);
+      const triangle =
+        ((pos.getZ(b) - pos.getZ(a)) * (pos.getX(c) - pos.getX(a)) -
+          (pos.getX(b) - pos.getX(a)) * (pos.getZ(c) - pos.getZ(a))) /
+        2;
+      assert.ok(triangle > 0);
+      area += triangle;
+    }
+    assert.ok(Math.abs(area - 8925.169) < 1);
+    const clock = basin.userData.clock,
+      center = basin.geometry.boundingSphere.center;
+    const after = (distance, isPerspectiveCamera = true) =>
+      basin.onAfterRender(null, null, { isPerspectiveCamera, position: center.clone().setX(center.x + distance) });
+    after(500);
+    assert.equal(clock.active, false);
+    after(5, false);
+    assert.equal(clock.active, false);
+    after(26);
+    assert.equal(clock.active, true);
+    basin.traverse((mesh) => {
+      mesh.geometry.dispose();
+      mesh.material.dispose();
+    });
+  }
+});

@@ -123,4 +123,9 @@ export const sources = {
     city + "/participatorybudgeting/pbcycles/pbcycle1/muralprojectatrussellfield",
     "72 Clifton St",
   ],
+  13067: [
+    "McCrehan Pool · Massachusetts DCR",
+    "https://www.mass.gov/locations/francis-j-mccrehan-memorial-swimming-and-wading-pool",
+    "359 Rindge Ave",
+  ],
 };

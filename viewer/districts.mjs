@@ -218,6 +218,7 @@ export function stationWork(sites, id, kind, path) {
   }
   if (!sites || kind !== "FENCE") return false;
   let fence;
+  if (id === 15994 && sites.get(13067) === civic.studies[13067]) fence = civic.poolFence;
   if (id === 18041 && sites.get(14885) === civic.studies[14885]) fence = civic.mosesFence;
   if (id === 2394 && sites.get(14585) === civic.studies[14585]) fence = civic.schoolFence;
   if (id === 3368 && sites.has(3751)) fence = boathouseFence;
@@ -357,6 +358,14 @@ export function districtLayer({
         // the camera even when looking past the opposite corner.
         if (!(drawRange && study.floors >= 6) && distance > Math.max(drawRange + 55, mobile ? 405 : 570) + extra && !study.peak && !study.soffit && !study.supported && !study.canopy && !panels) continue;
         const pen = pens.writer(f);
+        // Only an active bathhouse drawing supplies a basin. Ground has
+        // already been draped, so seat the water once at the building base.
+        if (f.front && ground && sky && study.poolSurface) {
+          const base = f.rise ? terrain.elevationAt(f.X, f.Y) - f.rise(0, 0) : 0;
+          const pool = study.poolSurface(f, base, sky, pen);
+          ground.add(pool);
+          this.poolTime = pool.userData.clock;
+        }
         pen.form = details.writer(f);
         pen.object = loose.writer(f);
         pen.apron = (path, tint = 0xf5f1ea, marking = false) => {
