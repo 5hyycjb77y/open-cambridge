@@ -572,3 +572,36 @@ test("Saint Anthony uses the sloping mesh, three recessed corners and a slatted 
   standingSeams({ ...front.f, roof: copy.slice(1) }, { form: assert.fail });
   assert.deepEqual(original.roof, copy);
 });
+
+test("35 Magazine keeps the cap, the two rose windows and the taller nave when the lost belfry is omitted", () => {
+  const { b, model, display, study } = rows.get(4557),
+    size = dimensions(model);
+  assert.equal(display.vertices, model.vertices);
+  assert.equal(display.index.length, model.index.length - 30);
+  const peak = (s) => Math.max(...Array.from(s.index, (j) => s.vertices[j * 3 + 2] - size.base));
+  assert.ok(Math.abs(peak(display) - 74.78) < 0.02);
+  assert.ok(Math.abs(peak(model) - 80.917) < 0.002);
+  const changed = { ...model, vertices: model.vertices.slice() };
+  changed.vertices[11] -= 1;
+  assert.equal(study.displayShape(changed, size), changed);
+  const same = { ...model, vertices: model.vertices.slice(), index: model.index.slice() };
+  const copy = study.displayShape(same, size);
+  assert.deepEqual(same.index, model.index);
+  assert.deepEqual(same.vertices, model.vertices);
+  assert.deepEqual(display.index, copy.index);
+  // The belfry should not pop back into the skyline as we move away.
+  for (const d of [35, 890]) {
+    assert.equal(districtSites([b], b.box[0] - d, b.box[1], true, () => true).get(4557), study);
+    const exterior = trace(4557, d),
+      [front] = exterior;
+    assert.equal(typeof front.f.recess, "function");
+    assert.equal(front.sign[0][5], "예배안내");
+    assert.equal(front.box.filter((q) => q[6] === 0x351d25 && q[2] === -1.18).length, 2);
+    const paired = exterior.filter((t) =>
+      t.form.some(([points, z, c]) => points.length >= 18 && z === 0.62 && c === 0xece8df),
+    );
+    assert.equal(paired.length, 2);
+    for (const t of paired)
+      assert.equal(t.form.filter(([path, z, c]) => path.length === 4 && z === 0.68 && c === 0x70553a).length, 8);
+  }
+});

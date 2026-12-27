@@ -67,4 +67,9 @@ export const sources = {
     "Exterior · Cambridge Office for Tourism",
     "https://cambridgeusa.org/listings/catholic-saint-anthony-catholic-church/",
   ],
+  4557: [
+    "Belfry removal · Cambridge Historical Commission",
+    "https://www.cambridgema.gov/~/media/files/historicalcommission/pdf/meetingminutes/chc/2018/minutes_chc_20180712.pdf#page=11",
+    "35 Magazine St",
+  ],
 };

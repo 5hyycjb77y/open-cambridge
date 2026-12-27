@@ -19,9 +19,11 @@ import { king } from "./king.mjs";
 import { spring } from "./spring.mjs";
 import { reservoir } from "./reservoir.mjs";
 import { anthony } from "./anthony.mjs";
+import { korean } from "./magazine.mjs";
 
 const schedule = {
   3438: plaza,
+  4557: korean,
   5034: king,
   5478: spring,
   5636: annex,

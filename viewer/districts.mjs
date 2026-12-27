@@ -101,7 +101,7 @@ export function districtSites(near, x, y, mobile, hasModel, owned, distantSites,
     const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
     // A fitted footprint supplies its own silhouette on the distant
     // shell too. Its ridge does not need an extra batch of trim there.
-    if (study.height || (study.peak && !study.fittedFallback) || study.soffit || study.supported || distance < Math.max(drawRange, mobile ? 350 : 505) + frontageOverlap(b, study, drawRange)) sites.set(b[4], study);
+    if (study.height || (study.peak && !study.fittedFallback) || study.soffit || study.supported || study.keepSilhouette || distance < Math.max(drawRange, mobile ? 350 : 505) + frontageOverlap(b, study, drawRange)) sites.set(b[4], study);
     // Keep the same palette on a distant shell without asking for facade
     // geometry or a lighting atlas. Only the active sites own custom drawings.
     else if (b[2] === "BLDG" && !study.dependsOn) distantSites?.set(b[4], study);
@@ -302,7 +302,7 @@ export function districtLayer({
       if (!study) return;
       // Distant extrusions still use these heights even when the window
       // batches have been culled. Disclose that on the parcel too.
-      if (study.height || study.peak || study.soffit || study.supported) affected.set(row, study);
+      if (study.height || study.peak || study.soffit || study.supported || study.keepSilhouette) affected.set(row, study);
       const draw = drawings.get(row).draw;
       const frames = districtFrames(b, faces, study, streets);
       const extra = frontageOverlap(b, study, drawRange);

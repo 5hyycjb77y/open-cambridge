@@ -2,6 +2,15 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // First Korean Church. Two fenced beds flank the brick walk.
+  [4557, {
+    trees: [],
+    shrubs: [
+      [1453.5, -5378, 6.3, 4.7], [1456.9, -5373.2, 4, 5.33], [1484.9, -5335.6, 5.25, 4.1],
+      [1488.6, -5331.4, 6.27, 4.89], [1377.7, -5330, 5.44, 4.48], [1388.7, -5336.9, 4.44, 5.17],
+      [1408.3, -5355.6, 4.47, 3.87], [1417.9, -5362.1, 6.32, 5.98],
+    ],
+  }],
   // The low hedge behind the small figure on Cardinal Medeiros Ave.
   [6492, {
     trees: [],
