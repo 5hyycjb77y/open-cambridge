@@ -31,6 +31,7 @@ import { russell } from "./russell.mjs";
 import { freshPond } from "./fresh-pond.mjs";
 import { moore } from "./moore.mjs";
 import { moses } from "./moses.mjs";
+import { simoni } from "./simoni.mjs";
 
 const schedule = {
   3438: plaza,
@@ -42,6 +43,7 @@ const schedule = {
   5885: oconnell,
   6089: baptist,
   6492: anthony,
+  7296: simoni,
   8517: collins,
   8998: haggerty,
   9581: lexington,

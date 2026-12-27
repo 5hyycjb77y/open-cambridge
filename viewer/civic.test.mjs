@@ -997,3 +997,50 @@ test("both approaches to Moses share a smooth raised landing without changing th
       }
     }
 });
+
+test("Simoni fits the arch without splitting the end walls away from it", () => {
+  const { study, model, display, frames } = rows.get(7296);
+  const size = dimensions(model);
+  assert.ok(Math.abs(size.h - 44.656) < 0.004);
+  assert.ok(Math.abs(dimensions(display).h - study.peak) < 0.01);
+  assert.equal(display.vertices.length, 82 * 3);
+  assert.equal(display.index.length, 160 * 3);
+  assert.equal(frames.find((f) => f.front).roof.length, 68);
+  const { vertices: v, index: faces } = display;
+  const edges = new Set();
+  for (let j = 0; j < faces.length; j += 3) {
+    for (let k = 0; k < 3; k++) {
+      const a = faces[j + k],
+        b = faces[j + ((k + 1) % 3)];
+      assert.ok(a !== b && Number.isFinite(v[3 * a + 2]));
+      edges.add(a + "/" + b);
+    }
+  }
+  // Two oppositely oriented faces at each edge, no open seams or duplicates.
+  assert.equal(edges.size, faces.length);
+  for (const key of edges) assert.ok(edges.has(key.split("/").reverse().join("/")));
+  let changed = 0;
+  for (let i = 0; i < model.vertices.length; i++)
+    if (v[i] !== model.vertices[i]) {
+      assert.equal(i % 3, 2);
+      assert.ok(model.vertices[i] - size.base > 33 && v[i] < model.vertices[i]);
+      changed++;
+    }
+  assert.equal(changed, 14);
+  const other = { ...model, vertices: model.vertices.slice() };
+  other.vertices[23 * 3 + 2] += 0.18;
+  assert.equal(study.displayShape(other, size), other);
+  assert.deepEqual(study.displayShape(model, size), display);
+  for (const mobile of [true, false]) {
+    const log = trace(7296, 30, mobile);
+    const face = log.find(({ f }) => f.front);
+    assert.deepEqual(
+      face.glass.filter((g) => g[5] === 3).map((g) => Math.round(g[0])),
+      [79, 82, 106, 109],
+    );
+    assert.equal(face.glass.filter((g) => g[5] !== 3).length, 4);
+    assert.equal(face.sign.filter((s) => s[5] === "SIMONI SKATING RINK").length, 2);
+    assert.ok(log.some((r) => r.f.bearing < 30 && r.sign.some((s) => s[5] === "MEMORIAL RINK")));
+    assert.ok(log.every((r) => r === face || !r.glass.length));
+  }
+});

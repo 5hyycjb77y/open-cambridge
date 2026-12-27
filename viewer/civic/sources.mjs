@@ -113,4 +113,9 @@ export const sources = {
     city + "/arts/publicart/whatsnew/davidfichtermosesyouthcentermosaic",
     "243 Harvard St",
   ],
+  7296: [
+    "Gore Street entrance · Family Action",
+    "https://www.familyaction.com/activity/simoni-skating-rink",
+    "155 Gore St",
+  ],
 };

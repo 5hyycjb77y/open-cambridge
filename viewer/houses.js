@@ -408,7 +408,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       if (!pendingRoof) roofFaces?.push(pts);
       const color = crownColor && pts.every(p => Math.fround(p[2]) >= top[0]) ? crownColor : roofColor;
       if (color) {
-        const c = color.toArray().map(v => v * Math.fround(shade));
+        // A single membrane can cross the flat/pitched threshold. Let
+        // the face normals light that continuous surface without a stripe.
+        const c = color.toArray().map(v => v * Math.fround(design?.roofShade ?? shade));
         batch(neutral).face(pts, row, [c, c, c], roofUV(pts));
         return;
       }

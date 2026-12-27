@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    7296: (json.loads((ROOT / "viewer/civic/simoni-section.json").read_text())["wall"],
+           {"lobby": (35, -30, 62, -5), "west bank": (9, -28, 16, -10),
+            "hall crown": (71.6, -270, 74.9, -65), "high plant": (68, -54, 76, -45)}),
     8998: ((-10860.1602, -19.1189, -0.1806, 0.9836),
            {"approach": (5, 0, 40, 5), "terrace": (5, -20, 40, -10)}),
     16945: ((-4504.3, 5364.9, -0.8939, 0.4483),
@@ -65,6 +68,36 @@ SECTIONS = {
 }
 
 
+def check_rink(x, z, h, roof):
+    """Fit a circle to 1 ft cross-section medians. Reserve two end strips."""
+    import numpy as np
+
+    m = json.loads((ROOT / "viewer/civic/simoni-section.json").read_text())
+    relevant = roof & (x > 14.5) & (x < 130.5) & (h > 20)
+    inside = relevant & (z > -270) & (z < -66)
+    ends = relevant & (z >= -276) & (z <= -60) & ~inside
+    a = np.arange(15, 131)
+    y = np.array([np.median(h[inside & (abs(x - j) < .5)]) for j in a])
+    # (a - u)^2 + (y - v)^2 = R^2
+    u, v, k = np.linalg.lstsq(np.column_stack((2*a, 2*y, np.ones_like(a))),
+                              a*a + y*y, rcond=None)[0]
+    r = np.sqrt(k + u*u + v*v)
+    if not np.allclose([u, r, v+r], [m["center"], m["radius"], m["peak"]], atol=.01):
+        raise ValueError("Review the Simoni section against the new laser points")
+    # Subdivide each of the eight spans, keeping both eave datums intact.
+    axis = np.arange(len(m["stations"]))
+    parts = m["segments"]
+    t = np.interp(np.arange(axis[-1]*parts + 1) / parts, axis, m["stations"])
+    level = m["peak"] - m["radius"] + np.sqrt(m["radius"]**2 - (t - m["center"])**2)
+    level[0], level[-1] = m["source"][0], m["source"][-1]
+    for label, mask in (("fit", inside), ("ends", ends)):
+        before = abs(np.interp(x[mask], m["stations"], m["source"]) - h[mask])
+        after = abs(np.interp(x[mask], t, level) - h[mask])
+        print(f"7296 {label}, {mask.sum()} returns, mean absolute vertical difference "
+              f"{before.mean():.3f} → {after.mean():.3f} ft, "
+              f"90th percentile {np.percentile(after, 90):.3f} ft", file=sys.stderr)
+
+
 def compare():
     sys.path.insert(0, str(ROOT / "building-models"))
     import gather
@@ -115,6 +148,8 @@ def compare():
             x0, y0, u, v = wall
             a, d = x - (761000 + x0), y - (2963000 + y0)
             s, t = a * u + d * v, a * v - d * u
+            if i == 7296:
+                check_rink(s, t, z - base, roof)
             if i == 5478:
                 # Very few laser echoes strike these vertical surfaces. Use
                 # broad strips around the four visible right-hand reveals.
