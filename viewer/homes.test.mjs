@@ -12,7 +12,7 @@ import levels from "./homes/roof-levels.json" with { type:"json" };
 import { local, point, roundRecess, planes, supported } from "./homes/frame.mjs";
 import { flight } from "./homes/grade.mjs";
 import { sameHouse, links } from "./homes/identity.mjs";
-import { depthUnder } from "./homes/neighbors.mjs";
+import { depthUnder, neighborRange } from "./homes/neighbors.mjs";
 import { behindWall, obstructionTop, raiseSill, windowMask } from "./homes/overlap.mjs";
 import overlaps from "./homes/overlap.json" with { type:"json" };
 import { approach, crosses, paths } from "./homes/paths.mjs";
@@ -128,7 +128,7 @@ test("Photo studies retain their wall supports, thresholds and separate flights"
   const {B,P,streets}=await localCity();
   const wanted=new Set([5955,5995,14050,14435,5493,5608,7403,7523,7642,
     5369,5403,8890,9733,11269,11318,5668,6225,6532,11876,12396,
-    5960,8259,10160,15473,12225,12236,14145,8400,6543,15116]);
+    5960,8259,10160,15473,12225,12236,14145,8400,6543,15116,9427,11226]);
   const solids=new Map(models(wanted));
   assert.equal(solids.size,wanted.size);
   const lots=new Map(B.map(b=>[b[4],b]));
@@ -157,6 +157,45 @@ test("Photo studies retain their wall supports, thresholds and separate flights"
       return made;
     }
     const made=draw(spec,true);
+    if (row===9427 || row===11226) {
+      const reservoir=row===9427, walls=planes(faces);
+      assert.equal(neighborRange(spec),reservoir ? 60 : 26);
+      assert.equal(match(b,P,true,source).spec,spec);
+      assert.ok(!match(b,P,true,null));
+      assert.ok(!match(b,P,true,{...source,index:source.index.slice(3)}));
+      const edges=reservoir ? [38,39,40,41,42,43,44] : [18,19,20];
+      for (const i of edges) {
+        const {reg}=walls[i];
+        const cut=reservoir ? reg.cut : spec.porch.cap;
+        assert.ok(made.shell.filter(t=>t[2]===reg).every(([pts])=>
+          pts.every(p=>p[2]>=cut-.04)),"Closed porch "+row+" wall "+i);
+      }
+      assert.equal(made.entrances.length,reservoir ? 2 : 1);
+      for (const {stair} of made.entrances) assert.ok(stair.mapped && stair.flight.count>=4);
+      const {frame,walk,stair}=made;
+      near(walk.run,stair.run);
+      assert.ok(Math.abs(walk.x-stair.x)+walk.width/2<stair.width/2);
+      if (reservoir) {
+        const second=made.entrances[1];
+        const [,depth]=local(frame,second.frame.X,second.frame.Y);
+        assert.ok(depth< -11.9 && depth> -12.3);
+        assert.ok(stair.width>9.8 && second.stair.width<4.5);
+      } else {
+        assert.equal(made.finishes.get(walls[17].reg)[2],"boards");
+      }
+      const stacks=output.footings.filter(t=>t[9]==="#bf9283" && t[7]>1);
+      assert.equal(stacks.length,reservoir ? 2 : 1);
+      // At each corner the roof crosses the brickwork below the cap.
+      for (const [,X,Y,z,u,v,w,h,d] of stacks) {
+        const facets=panels.map(t=>t.map(([x,y,a])=>[...local({X,Y,u,v},x,y),a]));
+        for (const dx of [-w/2,w/2]) for (const dz of [-d/2,d/2]) {
+          const above=a=>facets.some(t=>depthUnder(t,dx-.001,dx+.001,a,dz-.001,dz+.001)<dz+.001);
+          assert.ok(above(z-h/2) && !above(z+h/2),"Detached stack "+row);
+        }
+      }
+      const changed=Object.assign(Object.create(b),{entryFeatures:{...b.entryFeatures,steps:[]}});
+      draw(spec,false,changed);
+    }
     if (row===15116) {
       const lights=output.panes.filter(p=>p.round);
       assert.equal(lights.length,1);

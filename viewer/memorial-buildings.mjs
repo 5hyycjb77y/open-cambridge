@@ -2,6 +2,7 @@
 // walk/memorial-buildings.md. No changes to the factual atlas or its picking.
 import * as T from "three";
 import { buildingFinish, profiles, layers } from "./memorial-buildings-finish.mjs";
+import { isMetal, isPowerStation, powerStation, wallColor } from "./memorial-power-station.mjs";
 
 const tones = {
   boards: [0xf8f6e3, 0xc4d5e2, 0xeac896, 0xded0ba, 0xb4cbc6, 0xeae1cf, 0x9faab4],
@@ -608,7 +609,8 @@ function dunsterTrim(batch, w) {
 }
 
 function building(batch, record, route, vertices, peak) {
-  const [row, dist, kind, levels, , , indices] = record;
+  const [row, dist, kind, levels, , , indices, id] = record;
+  const plant = isPowerStation(row, id);
   const palette = tones[kind] || [0xffffff];
   const tint = rgb(colorByRow[row] || palette[row % palette.length]);
   const { walls, roofs } = surfaces(vertices, indices);
@@ -642,6 +644,20 @@ function building(batch, record, route, vertices, peak) {
     const start = batch.layer.length;
     for (const p of [a, b, c]) batch.vertex(p, p[0] / 30, p[1] / 30, layer, paint, 0.87);
     batch.index.push(start, start + 1, start + 2);
+  }
+  if (plant) {
+    // Blank buff brick at one scale on every step of the shell.
+    const paint = rgb(wallColor);
+    for (const w of walls.values()) {
+      if (isMetal(row, w)) continue;
+      for (const p of w.points) {
+        const u = (p[0] - w.x) * w.dx + (p[1] - w.y) * w.dy;
+        batch.index.push(batch.layer.length);
+        batch.vertex(p, u / 32.1, -p[2] / 35.1, layers.first, paint, 0.63 + 0.37 * clamp(p[2] / 20, 0, 1));
+      }
+    }
+    powerStation(batch, row, walls.values());
+    return;
   }
   let doorway = null;
   for (const wall of walls.values()) {

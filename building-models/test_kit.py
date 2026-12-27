@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import cv2
 import numpy as np
+from shapely.geometry import Polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
 import apply, build, check, draft, gate, gather, made, model, pack, paint, shorthand, solve, survey
@@ -254,6 +255,17 @@ class Kit(unittest.TestCase):
     def test_shared_buildings_say_how_they_were_made(self):
         for f in (Path(__file__).parent / "specs").glob("*.json"):
             self.assertEqual(made.problems(json.load(open(f))), [], f.name)
+
+    def test_wall_hits_inside_the_outline_are_not_scored_as_roof(self):
+        """16 Marney St: the outline sat a foot outside the walls, and wall hits outnumbered the roof."""
+        roof = [(x, y, 30, 6, 1) for x in range(-12, 13, 2) for y in range(-8, 9, 2)]
+        wall = [(x / 4, y, 6 + (x % 23), 6, 1) for x in range(-48, 49) for y in (-9, 9)]
+        q, inset = check.roof_returns(np.array(roof + wall, float), Polygon([(-15, -10), (15, -10), (15, 10), (-15, 10)]))
+        self.assertEqual((inset, set(q[:, 2])), (2.5, {30.0}))
+        # A narrow building keeps the old edge instead of losing its sample.
+        strip = np.array([(x / 4, 0, 12, 6, 1) for x in range(-40, 41)], float)
+        q, inset = check.roof_returns(strip, Polygon([(-15, -2), (15, -2), (15, 2), (-15, 2)]))
+        self.assertEqual((inset, len(q)), (.75, 81))
 
     def test_roof_score_requires_usable_returns_and_gate_checks_coverage(self):
         for z in ([], [-np.inf], [np.nan, -np.inf]):

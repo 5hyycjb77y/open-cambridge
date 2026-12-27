@@ -29,9 +29,20 @@ test("only detached, unclaimed residential rows with an independent main buildin
   const records=readFileSync("docs/audit/landmarks.csv","utf8").trim().split("\n").slice(1);
   const ledger=new Set(records.map(line=>+line.split(",")[1]));
   for (const [key,[id,i,parent,form,angle,drop,color,ends]] of Object.entries(drawings)) {
-    const n=+key,{b,model,walls}=inspect(n);
+    const n=+key,{b,model,walls,shape}=inspect(n);
     assert.ok(city.eligible.has(n) && !ordinary.has(n) && ordinary.has(parent));
-    assert.ok(!ledger.has(n) && !ledger.has(parent));
+    assert.ok(!ledger.has(n) && (!ledger.has(parent) || n===2282 && parent===11226));
+    if (n===2282 || n===2288) {
+      assert.match(records.find(line=>+line.split(",")[1]===11226),
+        /,141-41,BLDG,37 Huron Ave,F_756731_2965538,F_756768_2965560,99\.9895,residential-front,/);
+      // The bounding boxes overlap. Project the actual roofs toward
+      // the back yard to verify a clear strip between the two solids.
+      const angle=(n===2282 ? 330.7 : 33.4)*Math.PI/180;
+      const depths=({vertices:v})=>Array.from(v).flatMap((x,j)=>
+        j%3===0 ? [x*Math.sin(angle)+v[j+1]*Math.cos(angle)] : []);
+      const house=city.solids.get(11226);
+      assert.ok(Math.min(...depths(shape))-Math.max(...depths(house))>(n===2282 ? 3.5 : 24.2));
+    }
     assert.equal(b[2],"OUTBLDG");
     assert.equal(b[0],id);
     assert.equal(b[5].length,1);

@@ -136,8 +136,8 @@ def ledger():
     # Independent records with explicit snapshot rows. Don't infer one from street text.
     for path in sorted((ROOT / "evidence/records").glob("*.json")):
         place = read(path)["place"]
-        match = re.search(r"row (\d+), building ([\d-]+)", place)
-        if match:
+        # One source can cover several buildings on the same parcel.
+        for match in re.finditer(r"row (\d+), building ([\d-]+)", place):
             row = int(match[1])
             add(row, match[2], "record")
             lot = parcels[rows[row][5][0][0]]
