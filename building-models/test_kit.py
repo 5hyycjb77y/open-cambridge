@@ -40,6 +40,46 @@ def house(d):
 
 
 class Kit(unittest.TestCase):
+    def test_porch_door_support(self):
+        # Actual blocks made by shorthand, including a clipped floor and a railed top.
+        spec = dict(parts=[dict(name="house", type="mass", area=[0, 25, -10, 10], top=32)],
+                    porches={"porch": dict(area=[-5, .5, -6, 4], levels=[2, 12], top=22, deck=True)})
+        parts = {p["name"]: p for p in shorthand.expand(spec, {})}
+        door = dict(wall="front", at=0)
+        def landing(z, left=-3, right=0):
+            return gate.landing(spec, parts, door, (left, right, z, z + 6.75))
+        self.assertEqual(landing(12.1), "porch floor 2")
+        self.assertEqual(landing(22.45), "porch roof")
+        self.assertIsNone(landing(12.9))  # elevated above the actual deck
+        self.assertIsNone(landing(11.2))  # under a deck
+        self.assertIsNone(landing(12, 2, 5))  # threshold crosses the end of the platform
+        self.assertIsNone(landing(12, 6, 9))  # laterally displaced
+        self.assertIsNone(landing(12, 1, 1))
+        self.assertIsNone(landing(2))  # a ground-floor slab cannot hide a wrong camera
+        self.assertIsNone(landing(float("nan")))
+        door["wall"] = "back"
+        self.assertIsNone(landing(12))  # the platform is on the wrong side
+        door["wall"] = "front"
+        door["at"] = 1.5
+        self.assertIsNone(landing(12))  # gap from facade
+        door["at"] = 0
+        spec["porches"]["porch"]["deck"] = False
+        self.assertIsNone(landing(22))  # an ordinary roof is not a landing
+        del spec["porches"]["porch"]
+        self.assertIsNone(landing(12))  # a similarly named block is insufficient
+
+    def test_side_door_and_narrow_platform(self):
+        spec = dict(parts=[], porches={"balcony": dict(area=[3, 11, 7, 10], levels=[11], raised=True, top=20)})
+        parts = {p["name"]: p for p in shorthand.expand(spec, {})}
+        door = dict(wall="left", at=7)
+        box = [5, 8, 11, 18]
+        self.assertEqual(gate.landing(spec, parts, door, box), "balcony floor 1")
+        parts["balcony floor 1"]["area"] = [3, 11, 7, 7.4]
+        self.assertIsNone(gate.landing(spec, parts, door, box))
+        parts["balcony floor 1"]["area"] = [3, 11, 7, 10]
+        parts["balcony floor 1"]["z"] = [10, 10.1]
+        self.assertIsNone(gate.landing(spec, parts, door, box))
+
     def test_draft_build_and_score(self):
         with tempfile.TemporaryDirectory() as t:
             d = Path(t)
