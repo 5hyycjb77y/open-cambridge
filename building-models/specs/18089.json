@@ -1,0 +1,299 @@
+{
+ "address": "9-1 Bellis Cir",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18089,
+ "lot": "271-46",
+ "building_id": "92-7",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755301.8041339867,
+   2967300.6276300745
+  ],
+  "x_axis_deg": 77.4324051631272,
+  "z0_navd88_ft": 11.089216666666651
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0155/IMG_0013[1]_155373.JPG",
+    "taken": "2025-03-11",
+    "server_date": "Tue, 11 Mar 2025 18:43:02 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21808_18835.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21808",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHSE-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Shed"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,200"
+     ],
+     [
+      "Year Built",
+      "1979"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      480.0
+     ],
+     [
+      "CTH",
+      "Cathedral Ceiling",
+      480.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      110.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      720.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 872,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.04,
+   "within_1ft": 0.831,
+   "over_3ft": 0.169
+  },
+  "walk_today": {
+   "returns": 872,
+   "covered": 1.0,
+   "median_ft": 6.36,
+   "bias_ft": 6.36,
+   "within_1ft": 0.069,
+   "over_3ft": 0.78
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 466,
+   "assessor_sqft": 480,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "9-1 Bellis Cir",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -9.6,
+    2.8,
+    30.6
+   ],
+   "A.fr": [
+    -9.6,
+    -14.0,
+    23.1
+   ],
+   "A.bl": [
+    9.4,
+    2.8,
+    30.7
+   ],
+   "A.br": [
+    9.4,
+    -14.0,
+    23.1
+   ],
+   "A.r0": [
+    -9.6,
+    2.6,
+    30.5
+   ],
+   "A.r1": [
+    9.4,
+    2.6,
+    30.6
+   ],
+   "B.fl": [
+    -9.6,
+    14.0,
+    16.5
+   ],
+   "B.fr": [
+    -9.6,
+    2.8,
+    22.7
+   ],
+   "B.bl": [
+    9.4,
+    14.0,
+    16.5
+   ],
+   "B.br": [
+    9.4,
+    2.8,
+    22.7
+   ],
+   "B.r0": [
+    -9.6,
+    3.5,
+    22.9
+   ],
+   "B.r1": [
+    9.4,
+    3.5,
+    22.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -8.8,
+      -13.2
+     ],
+     [
+      -8.8,
+      4.0
+     ],
+     [
+      8.8,
+      4.0
+     ],
+     [
+      8.8,
+      -13.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.002,
+       0.45,
+       29.38
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "shed roof, mean miss 0.54 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      8.8,
+      13.3
+     ],
+     [
+      8.8,
+      1.6
+     ],
+     [
+      -8.8,
+      1.6
+     ],
+     [
+      -8.8,
+      13.3
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.636,
+       20.88
+      ],
+      [
+       0.0,
+       -0.636,
+       25.36
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.42 ft",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#c9d2dc",
+   "trim": "#6f625c",
+   "roof": "#6a6866"
+  },
+  "fill": true
+ }
+}

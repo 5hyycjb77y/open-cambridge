@@ -3,6 +3,7 @@ import { busLayer as loadBuses, placeOnRoute } from "./bus.js";
 import { railLayer as loadRail, staleReport } from "./rail.js";
 import { isRail, validId } from "./trip-data.js";
 import { scan } from "../topo/scans.mjs";
+import { openCog } from "../topo/cog.mjs";
 
 // North-up State Plane Massachusetts Mainland, US survey feet. All overlays
 // share one transform. Reuse the last exact map extent while a new one loads.
@@ -188,7 +189,11 @@ function squareNames(names) {
 }
 function placeRaster(asset) {
   const [l, s, r, n] = asset.view;
-  ctx.drawImage(asset.img, W / 2 + (l - x) * z, H / 2 - (n - y) * z, (r - l) * z, (n - s) * z);
+  const at = [W / 2 + (l - x) * z, H / 2 - (n - y) * z, (r - l) * z, (n - s) * z];
+  if (asset.map) {
+    asset.map.draw(ctx, ...at.map((v) => (v * canvas.width) / W));
+    if (asset.map.failed) note("Part of the old map did not load. Move the map to retry.");
+  } else ctx.drawImage(asset.img, ...at);
 }
 let transitLayer, transitLoading, transitKey;
 let railLayer, railLoading;
@@ -807,7 +812,7 @@ async function refresh(n) {
   const ratio = Math.min(devicePixelRatio || 1, 1.55, 2280 / W, 1960 / H);
   const dims = [Math.round(W * ratio), Math.round(H * ratio)].join(",");
   const old = compare && scan($("year").value);
-  note(old && !$("air").checked ? "Loading USGS map…" : "Loading city imagery…");
+  note(old && !$("air").checked ? "Loading old map…" : "Loading city imagery…");
   const failures = [];
   await Promise.all(
     years.map(async (year) => {
@@ -823,18 +828,26 @@ async function refresh(n) {
         dims +
         "&format=jpg&f=image";
       if (layers[year]?.url === url) return;
+      // Large old maps load one tile at a time.
+      const map = saved?.tiled && openCog(url, paint);
       const img = new Image();
       img.referrerPolicy = "no-referrer";
       img.alt = "City layer " + year;
       flight[year] = img;
       try {
-        img.src = url;
-        await img.decode();
+        if (map) await map.opened;
+        else {
+          img.src = url;
+          await img.decode();
+        }
         if (saved) {
-          // One file covers the city, so it stays valid while the map moves. Keep one: each takes about 50 MB.
-          if ($("year").value !== year) return;
-          for (const key of Object.keys(layers)) if (scan(key)) delete layers[key];
-          layers[year] = { view: saved.view, img, url };
+          // One file covers the city, so it stays valid while the map moves. Keep one: a whole image takes about 50 MB.
+          if ($("year").value !== year || layers[year]?.url === url) return map?.close();
+          for (const key of Object.keys(layers)) if (scan(key)) {
+            layers[key].map?.close();
+            delete layers[key];
+          }
+          layers[year] = { view: saved.view, img, map, url };
           paint();
           return;
         }
@@ -843,6 +856,7 @@ async function refresh(n) {
           throw new Error("No image");
         layers[year] = { view, img, url };
       } catch (e) {
+        map?.close?.();
         if (n === seq) {
           failures.push(saved ? saved.year + " " + saved.kind : year + " imagery");
           delete layers[year];
@@ -1308,7 +1322,7 @@ function show() {
   $("credit").textContent =
     "City of Cambridge GIS" +
     (compare && $("year").value === "1916" ? " · Bromley / Harvard Map Collection" : "") +
-    (compare && old ? " · U.S. Geological Survey" : "") +
+    (compare && old ? " · " + old.credit : "") +
     (compare ? " · Modern lots on right" : " · FY2027 parcels");
   $("right").innerHTML = $("air").checked
     ? "<strong>2026</strong> City imagery"

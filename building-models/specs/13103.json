@@ -1,0 +1,440 @@
+{
+ "address": "1 Rice Cir",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13103,
+ "lot": "192-170",
+ "building_id": "43-46",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   756144.1555976792,
+   2969047.6518434747
+  ],
+  "x_axis_deg": 129.71586925843633,
+  "z0_navd88_ft": 26.541941666666773
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0136/IMG_3556_136014.JPG",
+    "taken": "2020-01-05",
+    "server_date": "Mon, 06 Jan 2020 04:31:14 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_16006_15908.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/16006",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,652"
+     ],
+     [
+      "Year Built",
+      "1880"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      970.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      284.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      682.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      954.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 541,
+   "covered": 0.996,
+   "median_ft": 0.06,
+   "bias_ft": -0.02,
+   "within_1ft": 0.842,
+   "over_3ft": 0.061
+  },
+  "walk_today": {
+   "returns": 541,
+   "covered": 1.0,
+   "median_ft": 5.96,
+   "bias_ft": 5.96,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 737,
+   "assessor_sqft": 970,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 29,
+   "guess": 18
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -3.2568194467120293,
+    2.030351755365511,
+    -2.488391841509366,
+    -45.5598045962863,
+    -20.880704043176017,
+    3.9156022970534567,
+    582.1338066516698
+   ],
+   "size": [
+    640,
+    480
+   ],
+   "median_px": 3.7264069235285793,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "1 Rice Cir",
+  "notes": [],
+  "unresolved": [
+   "The two dormers on the right side are seen edge-on and are not modeled.",
+   "No photo of the back or left side: windows there are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.0,
+    11.2,
+    23.3
+   ],
+   "A.fr": [
+    -14.0,
+    -11.8,
+    22.8
+   ],
+   "A.bl": [
+    15.0,
+    11.2,
+    23.3
+   ],
+   "A.br": [
+    15.0,
+    -11.8,
+    22.8
+   ],
+   "A.r0": [
+    -3.8,
+    0.3,
+    27.0
+   ],
+   "A.r1": [
+    4.8,
+    0.3,
+    27.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      94,
+      189,
+      -16.3,
+      11.8,
+      16.1
+     ],
+     [
+      509,
+      240,
+      17.2,
+      -12.3,
+      16.1
+     ],
+     [
+      139,
+      103,
+      -13.6,
+      9.2,
+      23.3
+     ],
+     [
+      403,
+      45,
+      -13.6,
+      -9.7,
+      23.3
+     ],
+     [
+      415,
+      423,
+      -15.75,
+      -11.85,
+      0.6
+     ]
+    ],
+    "edges": [
+     [
+      409,
+      175,
+      415,
+      422,
+      -15.6,
+      -11.7
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -15.6,
+     16.6,
+     -11.7,
+     11.2
+    ],
+    "top": {
+     "planes": [
+      [
+       3.7,
+       0,
+       73.7
+      ],
+      [
+       -3.7,
+       0,
+       77.4
+      ],
+      [
+       0,
+       -3.7,
+       57.4
+      ],
+      [
+       0,
+       3.7,
+       59.3
+      ],
+      [
+       0.357,
+       0,
+       28.36
+      ],
+      [
+       -0.312,
+       0,
+       28.33
+      ],
+      [
+       0,
+       0.331,
+       26.88
+      ],
+      [
+       0,
+       -0.354,
+       27.29
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "area": [
+     -16.3,
+     17.2,
+     -12.3,
+     11.8
+    ],
+    "z": [
+     14.9,
+     16.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "skirt",
+    "area": [
+     -15.75,
+     16.75,
+     -11.85,
+     11.35
+    ],
+    "z": [
+     "ground",
+     2.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -18.6,
+    "z": 2.6,
+    "span": [
+     5.5,
+     10.3
+    ],
+    "count": 4,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front landing",
+    "area": [
+     -18.6,
+     -15.6,
+     5.5,
+     10.3
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#474c53",
+   "trim": "#e4e6e4",
+   "roof": "#7d8a76",
+   "door": "#a8563c",
+   "frame": "#dfe2e0"
+  },
+  "openings": [
+   {
+    "on": "right A",
+    "px": [
+     [
+      440,
+      258,
+      454,
+      362
+     ],
+     [
+      485,
+      286,
+      493,
+      370
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [],
+    "door": [
+     [
+      134,
+      273,
+      167,
+      367
+     ]
+    ],
+    "hood": true
+   }
+  ],
+  "bays": [
+   {
+    "on": "front A",
+    "px": [
+     226,
+     199,
+     357,
+     421
+    ],
+    "depth": 2,
+    "floors": 1
+   }
+  ],
+  "dormers": [
+   {
+    "on": "front A",
+    "px": [
+     219,
+     81,
+     272,
+     171
+    ],
+    "head": "flat",
+    "inset": 0.6
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

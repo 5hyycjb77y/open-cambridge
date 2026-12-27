@@ -1,0 +1,340 @@
+{
+ "address": "39.5 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 16662,
+ "lot": "20-94",
+ "building_id": "431-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769845.5108617841,
+   2960634.573296242
+  ],
+  "x_axis_deg": -99.99769564571106,
+  "z0_navd88_ft": 28.379208333333256
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0131/33%20029_131457.JPG",
+    "taken": "1980-01-01",
+    "server_date": "Mon, 03 Dec 2018 19:47:08 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_855_10745.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/855",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,279"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      752.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      527.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      752.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 521,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.02,
+   "within_1ft": 0.96,
+   "over_3ft": 0.04
+  },
+  "walk_today": {
+   "returns": 521,
+   "covered": 1.0,
+   "median_ft": 18.77,
+   "bias_ft": 18.77,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 631,
+   "assessor_sqft": 752,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 52
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "39.5 Gore St",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.4,
+    5.1,
+    21.0
+   ],
+   "A.fr": [
+    -15.4,
+    -11.4,
+    21.9
+   ],
+   "A.bl": [
+    15.1,
+    5.1,
+    20.7
+   ],
+   "A.br": [
+    15.1,
+    -11.4,
+    21.6
+   ],
+   "B.fl": [
+    -2.9,
+    15.6,
+    11.8
+   ],
+   "B.fr": [
+    -2.9,
+    5.1,
+    11.8
+   ],
+   "B.bl": [
+    15.1,
+    15.6,
+    11.8
+   ],
+   "B.br": [
+    15.1,
+    5.1,
+    11.8
+   ],
+   "C.fl": [
+    -21.9,
+    -3.9,
+    12.2
+   ],
+   "C.fr": [
+    -21.9,
+    -11.4,
+    12.2
+   ],
+   "C.bl": [
+    -15.4,
+    -3.9,
+    12.2
+   ],
+   "C.br": [
+    -15.4,
+    -11.4,
+    12.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -14.7,
+      4.5
+     ],
+     [
+      -2.3,
+      4.4
+     ],
+     [
+      -2.3,
+      6.3
+     ],
+     [
+      14.1,
+      6.3
+     ],
+     [
+      14.1,
+      -10.9
+     ],
+     [
+      -16.6,
+      -10.9
+     ],
+     [
+      -16.6,
+      -4.5
+     ],
+     [
+      -14.7,
+      -4.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.011,
+       -0.056,
+       21.11
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "shed roof, mean miss 0.13 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      14.5,
+      14.9
+     ],
+     [
+      14.5,
+      3.9
+     ],
+     [
+      -2.3,
+      3.9
+     ],
+     [
+      -2.3,
+      15.0
+     ]
+    ],
+    "top": 11.77,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 0.35 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      -21.1,
+      -4.5
+     ],
+     [
+      -14.2,
+      -4.5
+     ],
+     [
+      -14.2,
+      -11.1
+     ],
+     [
+      -21.1,
+      -11.1
+     ]
+    ],
+    "top": 12.17,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 0.16 ft",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "left",
+    "at": 5.2,
+    "z": 2.6,
+    "span": [
+     -6.4,
+     -3.1
+    ],
+    "count": 5,
+    "run": 0.87,
+    "back": 1.2999999999999998,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#e4e4e0",
+   "trim": "#eeeeec",
+   "roof": "#8a8a88"
+  },
+  "fill": true
+ }
+}

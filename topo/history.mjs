@@ -52,6 +52,13 @@ export function scanBox({west_m, north_m, metres_per_pixel, width, height}) {
     right: x(west_m + width * metres_per_pixel), bottom: y(north_m - height * metres_per_pixel)};
 }
 
+// A picture from a City of Cambridge map service, for a box in the project grid.
+export function cityPicture(service, {left, bottom, right, top}, width, height) {
+  const most = 4096, k = Math.min(1, most / width, most / height);
+  const bbox = [left / 10 + 761000, bottom / 10 + 2963000, right / 10 + 761000, top / 10 + 2963000].map(v => +v.toFixed(2));
+  return `${service}/export?bbox=${bbox}&bboxSR=2249&imageSR=2249&size=${Math.round(width * k)},${Math.round(height * k)}&format=jpg&f=image`;
+}
+
 export function parse(hash, dates) {
   const q = new URLSearchParams(hash.replace(/^#/, ""));
   const at = (q.get("at") || "").split(",").map(Number);

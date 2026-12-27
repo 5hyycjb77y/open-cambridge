@@ -1,0 +1,289 @@
+{
+ "address": "41 Harvey St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18026,
+ "lot": "191-115",
+ "building_id": "26-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755626.4849860994,
+   2970098.235962813
+  ],
+  "x_axis_deg": 86.16268714524114,
+  "z0_navd88_ft": 17.585266666666712
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/03/90/53.jpg",
+    "taken": "",
+    "server_date": "Wed, 28 Mar 2012 18:09:09 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15869_15836.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15869",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHOUSE"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,304"
+     ],
+     [
+      "Year Built",
+      "1985"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      625.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      96.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      18.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      679.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      625.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 869,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.04,
+   "within_1ft": 0.904,
+   "over_3ft": 0.096
+  },
+  "walk_today": {
+   "returns": 869,
+   "covered": 1.0,
+   "median_ft": 4.44,
+   "bias_ft": 4.44,
+   "within_1ft": 0.0,
+   "over_3ft": 0.75
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 653,
+   "assessor_sqft": 625,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 24
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "41 Harvey St",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.3,
+    15.1,
+    22.9
+   ],
+   "A.fr": [
+    -12.3,
+    -13.9,
+    23.3
+   ],
+   "A.bl": [
+    12.2,
+    15.1,
+    22.9
+   ],
+   "A.br": [
+    12.2,
+    -13.9,
+    23.3
+   ],
+   "A.r0": [
+    -12.3,
+    0.2,
+    28.2
+   ],
+   "A.r1": [
+    12.2,
+    0.2,
+    28.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      11.9,
+      -13.5
+     ],
+     [
+      -0.4,
+      -13.4
+     ],
+     [
+      -0.4,
+      -14.0
+     ],
+     [
+      -11.5,
+      -14.0
+     ],
+     [
+      -11.5,
+      14.6
+     ],
+     [
+      11.5,
+      14.3
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.363,
+       28.33
+      ],
+      [
+       0.0,
+       -0.363,
+       28.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.36 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      2.3,
+      -12.8
+     ],
+     [
+      2.2,
+      -13.9
+     ],
+     [
+      0.1,
+      -13.9
+     ],
+     [
+      0.0,
+      -15.9
+     ],
+     [
+      -10.0,
+      -16.1
+     ],
+     [
+      -10.0,
+      -13.7
+     ],
+     [
+      -12.0,
+      -13.6
+     ],
+     [
+      -12.0,
+      -12.8
+     ]
+    ],
+    "top": 22.3,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#e8e4cc",
+   "trim": "#2f4a44",
+   "roof": "#6a6a6a"
+  },
+  "fill": true
+ }
+}

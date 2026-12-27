@@ -49,7 +49,7 @@ def main():
         run("node", "docs/audit/bike_review.mjs")
         run("node", "docs/audit/river_review.mjs")
         for script in ("grid/atlas.js", "examples/berkshire/block.js", "verify/review.js", "housing/app.js",
-                       "postcards/studio.mjs", "trees/finder.mjs", "topo/app.mjs"):
+                       "postcards/studio.mjs", "trees/finder.mjs", "topo/app.mjs", "topo/cog.mjs"):
             run("node", "--check", script)
         run("node", "postcards/build.mjs", "--check")
         run(python, "trees/build.py", "--check")

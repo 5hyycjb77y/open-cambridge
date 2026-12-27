@@ -20,7 +20,7 @@ The shifts use the [street corner errors](../../topo/README.md#how-the-outlines-
 
 ## Map dates and original images
 
-The [source list](../../topo/sheets.csv) has 101 rows. The eight views use 24 scans. The dates below were checked against the map margins, including the four sheets in each of the 1943, 1949, 1956, 1970 and 1977 groups. Links in the table open individual USGS scans in GeoTIFF format. Each sheet has its own scale, edition and coverage.
+The [source list](../../topo/sheets.csv) has 101 rows. The eight USGS views use 24 scans. This review excludes the 1854 Walling map and 1916 Bromley atlas. The dates below were checked against the map margins, including the four sheets in each of the 1943, 1949, 1956, 1970 and 1977 groups. Links in the table open individual USGS scans in GeoTIFF format. Each sheet has its own scale, edition and coverage.
 
 | View | What to inspect |
 | --- | --- |

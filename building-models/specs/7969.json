@@ -1,0 +1,661 @@
+{
+ "address": "4 Spruce Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 7969,
+ "lot": "254-54",
+ "building_id": "279-70",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   750560.7229368486,
+   2962067.402285108
+  ],
+  "x_axis_deg": 99.62849814741504,
+  "z0_navd88_ft": 29.593116666666603
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0133/IMG_0423_133125.JPG",
+    "taken": "2019-04-15",
+    "server_date": "Mon, 15 Apr 2019 23:35:50 GMT"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20952",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1247.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      1223.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      183.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1223.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1223.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2570,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.02,
+   "within_1ft": 0.835,
+   "over_3ft": 0.159
+  },
+  "walk_today": {
+   "returns": 2570,
+   "covered": 0.933,
+   "median_ft": 2.44,
+   "bias_ft": -1.91,
+   "within_1ft": 0.326,
+   "over_3ft": 0.235
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1348,
+   "assessor_sqft": 1247,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "guess": 97
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "4 Spruce Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.5,
+    14.2,
+    25.5
+   ],
+   "A.fr": [
+    -26.5,
+    -13.8,
+    26.3
+   ],
+   "A.bl": [
+    26.5,
+    14.2,
+    25.5
+   ],
+   "A.br": [
+    26.5,
+    -13.8,
+    26.3
+   ],
+   "A.r0": [
+    -26.5,
+    -0.2,
+    39.4
+   ],
+   "A.r1": [
+    26.5,
+    -0.2,
+    39.4
+   ],
+   "d1.fl": [
+    -7.7,
+    14.0,
+    29.1
+   ],
+   "d1.fr": [
+    -7.7,
+    5.2,
+    29.1
+   ],
+   "d1.bl": [
+    3.6,
+    14.0,
+    29.1
+   ],
+   "d1.br": [
+    3.6,
+    5.2,
+    29.1
+   ],
+   "d1.r0": [
+    -2.0,
+    5.2,
+    36.5
+   ],
+   "d1.r1": [
+    -2.0,
+    14.0,
+    36.5
+   ],
+   "d2.fl": [
+    -7.9,
+    -5.8,
+    28.8
+   ],
+   "d2.fr": [
+    -7.9,
+    -14.0,
+    28.8
+   ],
+   "d2.bl": [
+    3.5,
+    -5.8,
+    29.0
+   ],
+   "d2.br": [
+    3.5,
+    -14.0,
+    29.0
+   ],
+   "d2.r0": [
+    -2.1,
+    -14.0,
+    36.3
+   ],
+   "d2.r1": [
+    -2.1,
+    -5.8,
+    36.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      26.4,
+      14.3
+     ],
+     [
+      30.1,
+      14.3
+     ],
+     [
+      30.1,
+      -13.4
+     ],
+     [
+      26.5,
+      -13.4
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      26.0,
+      14.7
+     ],
+     [
+      30.5,
+      14.7
+     ],
+     [
+      30.5,
+      -13.8
+     ],
+     [
+      26.1,
+      -13.8
+     ]
+    ],
+    "z": [
+     12.8,
+     13.6
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      26.9,
+      -12.9
+     ],
+     [
+      26.9,
+      13.8
+     ],
+     [
+      29.6,
+      -12.9
+     ],
+     [
+      29.6,
+      13.8
+     ]
+    ],
+    "z": [
+     2.6,
+     12.9
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -26.5,
+    "z": 2.6,
+    "span": [
+     0.2,
+     8.5
+    ],
+    "count": 5,
+    "run": 0.9,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      25.39,
+      13.29
+     ],
+     [
+      25.49,
+      -13.29
+     ],
+     [
+      -23.92,
+      -13.19
+     ],
+     [
+      -25.49,
+      -12.94
+     ],
+     [
+      -25.49,
+      13.19
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0056,
+       0.986,
+       39.9016
+      ],
+      [
+       0.0079,
+       -0.9894,
+       39.6544
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.05,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     [
+      3.55,
+      5.26
+     ],
+     [
+      -7.71,
+      5.27
+     ],
+     [
+      -7.7,
+      13.19
+     ],
+     [
+      3.56,
+      13.21
+     ]
+    ],
+    "base": 24.4,
+    "top": {
+     "planes": [
+      [
+       1.2334,
+       -0.0209,
+       39.039
+      ],
+      [
+       -1.3111,
+       0.0092,
+       33.7902
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     [
+      -7.97,
+      -5.91
+     ],
+     [
+      3.65,
+      -5.92
+     ],
+     [
+      3.65,
+      -13.23
+     ],
+     [
+      -7.97,
+      -13.2
+     ]
+    ],
+    "base": 24.7,
+    "top": {
+     "planes": [
+      [
+       1.351,
+       -0.0056,
+       39.37
+      ],
+      [
+       -1.3604,
+       -0.0155,
+       33.6458
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -20.35,
+     -10.18,
+     0.0,
+     10.18,
+     20.35
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.05,
+     13.24,
+     -89.89
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -20.35,
+     -10.18,
+     0.0,
+     10.18,
+     20.35
+    ],
+    "width": 2.9,
+    "z": [
+     16.7,
+     21.9
+    ],
+    "turn": [
+     -0.05,
+     13.24,
+     -89.89
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.53
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -25.49,
+     0.12,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.53,
+     6.53
+    ],
+    "width": 2.9,
+    "z": [
+     16.7,
+     21.9
+    ],
+    "turn": [
+     -25.49,
+     0.12,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.76,
+     -9.88,
+     0.0,
+     9.88,
+     19.76
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.78,
+     -13.24,
+     89.88
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.76,
+     -9.88,
+     0.0,
+     9.88,
+     19.76
+    ],
+    "width": 2.9,
+    "z": [
+     16.83,
+     22.03
+    ],
+    "turn": [
+     0.78,
+     -13.24,
+     89.88
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.86,
+     0.0,
+     8.86
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     25.44,
+     0.0,
+     -179.78
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.86,
+     0.0,
+     8.86
+    ],
+    "width": 2.9,
+    "z": [
+     16.83,
+     22.03
+    ],
+    "turn": [
+     25.44,
+     0.0,
+     -179.78
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -25.49,
+    "box": [
+     5.06,
+     8.26,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -25.49,
+    "z": 2.8,
+    "span": [
+     4.36,
+     8.96
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#8a9ec4",
+   "trim": "#e4e8f0",
+   "roof": "#5f6063"
+  },
+  "fill": false
+ }
+}

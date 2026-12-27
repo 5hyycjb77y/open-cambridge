@@ -67,6 +67,8 @@ The few high returns at Memorial Church span only 5.9 by 3.5 ft in plan, consist
 
 ## Sixteen house models
 
+This comparison covers the 16 specifications available when we checked the aerials on December 27. The 816 models added in [#170](https://github.com/burhanazeem/open-cambridge/pull/170) fall outside that sample. Both the offline and online checks use the same 16 rows.
+
 [House comparison](landmarks-houses.csv) · [Saved specifications](../../building-models/specs/) · [What the score measures](../../building-models/check.py)
 
 **High confidence in the saved roof comparisons for spring 2021.** The 16 specifications report 23,748 laser returns from March 20 to April 24, 2021. Each covers at least 98.8% of its sample. The median of the 16 reported median absolute errors is 0.12 ft, against about 2.06 ft for the corresponding Walk surfaces. Eight comparisons use simple boxes in Walk. This audit checked the saved statistics, sample counts, coordinate frames, floor areas, lot IDs and labels. It did not refit the laser points or reread the original property photos. The separate house models are outside the ordinary Walk geometry.

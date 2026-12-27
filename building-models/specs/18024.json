@@ -1,0 +1,313 @@
+{
+ "address": "37 Harvey St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18024,
+ "lot": "191-113",
+ "building_id": "26-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755618.9562762593,
+   2970047.0462020226
+  ],
+  "x_axis_deg": 84.71135124947003,
+  "z0_navd88_ft": 17.84773333333314
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0149/IMG_1893_149799.JPG",
+    "taken": "2024-01-10",
+    "server_date": "Wed, 10 Jan 2024 05:47:34 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15867_15834.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15867",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHSE-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,314"
+     ],
+     [
+      "Year Built",
+      "1985"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      625.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      96.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      625.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      40.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      689.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1097,
+   "covered": 0.994,
+   "median_ft": 0.24,
+   "bias_ft": -0.05,
+   "within_1ft": 0.874,
+   "over_3ft": 0.12
+  },
+  "walk_today": {
+   "returns": 1097,
+   "covered": 1.0,
+   "median_ft": 6.02,
+   "bias_ft": 6.02,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 680,
+   "assessor_sqft": 625,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 50
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "37 Harvey St",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.5,
+    15.0,
+    21.4
+   ],
+   "A.fr": [
+    -12.5,
+    -14.5,
+    21.4
+   ],
+   "A.bl": [
+    13.0,
+    15.0,
+    21.4
+   ],
+   "A.br": [
+    13.0,
+    -14.5,
+    21.4
+   ],
+   "A.r0": [
+    -12.5,
+    0.2,
+    27.2
+   ],
+   "A.r1": [
+    13.0,
+    0.2,
+    27.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -12.6,
+      8.3
+     ],
+     [
+      -12.2,
+      8.3
+     ],
+     [
+      -11.8,
+      14.1
+     ],
+     [
+      12.3,
+      14.1
+     ],
+     [
+      12.2,
+      -13.5
+     ],
+     [
+      9.2,
+      -13.5
+     ],
+     [
+      9.2,
+      -14.6
+     ],
+     [
+      0.4,
+      -14.6
+     ],
+     [
+      0.4,
+      -13.6
+     ],
+     [
+      -11.6,
+      -13.8
+     ],
+     [
+      -11.8,
+      3.1
+     ],
+     [
+      -12.6,
+      3.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.391,
+       27.08
+      ],
+      [
+       0.0,
+       -0.391,
+       27.27
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.59 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -11.4,
+      11.0
+     ],
+     [
+      -11.4,
+      0.5
+     ],
+     [
+      -12.3,
+      0.5
+     ],
+     [
+      -12.3,
+      2.6
+     ],
+     [
+      -15.1,
+      2.5
+     ],
+     [
+      -15.2,
+      8.7
+     ],
+     [
+      -12.7,
+      8.8
+     ],
+     [
+      -12.6,
+      10.9
+     ]
+    ],
+    "top": 24.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#93b9c4",
+   "trim": "#e9ecec",
+   "roof": "#66686b"
+  },
+  "fill": true
+ }
+}

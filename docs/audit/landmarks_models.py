@@ -61,9 +61,22 @@ def csv_text(records):
     return out.getvalue()
 
 
+# The December 27 aerial review covered the pre-#170 sample. Later models
+# need their own observations before they can enter the dated comparison.
+REVIEWED_HOUSES = (
+    3664, 5509, 6169, 6602, 8000, 8053, 8204, 8623,
+    8761, 9544, 12736, 12903, 13643, 14580, 15074, 16812,
+)
+
+
+def reviewed_house_paths(root):
+    for row in REVIEWED_HOUSES:
+        yield root / "building-models/specs" / f"{row}.json"
+
+
 def houses(snapshot, rows, parcels, addresses, add, aerial):
     result = []
-    for path in sorted((ROOT / "building-models/specs").glob("*.json"), key=lambda p: int(p.stem)):
+    for path in reviewed_house_paths(ROOT):
         spec = json.loads(path.read_bytes())
         i = spec["row"]
         b = rows[i]

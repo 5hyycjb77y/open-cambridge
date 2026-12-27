@@ -6,6 +6,8 @@ import re
 from urllib.parse import parse_qs, quote, urlsplit
 from urllib.request import urlopen
 
+from landmarks_models import reviewed_house_paths
+
 CARD = "4xjz-zvc9"
 CASES = "mytq-5qzr"
 PERMITS = {"qu2z-8suj", "du4x-rm75", "ddej-349p", "qwvv-deed", "79ih-g44d", "tdg3-whvc"}
@@ -109,7 +111,7 @@ def check(root):
 
 def check_houses(root, addresses, lots):
     cards, keys = {}, set()
-    for path in (root / "building-models/specs").glob("*.json"):
+    for path in reviewed_house_paths(root):
         model = json.loads(path.read_bytes())
         card, = model["sources"]["assessor"]
         cards[card["url"].rsplit("/", 1)[1]] = model
