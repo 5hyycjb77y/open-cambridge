@@ -16,9 +16,12 @@ I used destinations, campus entrances, transfers between transit and walking, st
 | [MIT, Vassar Street and University Park](DISTRICT-MIT.md) | 49 | 43 | 6 |
 | [Kendall, Lechmere and Cambridge Crossing](DISTRICT-KENDALL.md) | 41 | 34 | 7 |
 | [Central, Inman, Porter, Broadway, East Cambridge, Alewife and Fresh Pond](DISTRICT-SQUARES.md) | 76 | 60 | 16 |
-| **Total** | **234** | **192** | **42** |
+| [Riverside Boat Club](DISTRICT-RIVERSIDE.md) | 1 | 1 | 0 |
+| [Magazine Beach](magazine-beach.md) | 2 | 2 | 0 |
+| [DeWolfe Boathouse](dewolfe-boathouse.md) | 1 | 1 | 0 |
+| **Total** | **238** | **196** | **42** |
 
-The 234 entries include **230 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
+The 238 entries include **234 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
 
 ## Keeping the base intact
 
@@ -27,6 +30,7 @@ The source is the [December 23, 2026 snapshot](sites.dat), SHA-256 `0d7957915d24
 - [The registry](../viewer/districts.mjs) checks identity and claims eligible walls before the distant worker. A missing expected mesh falls back to the ordinary view. The coverage tests check existing Mass Ave, Harvard, Memorial, pilot, landmark and circuit work. Rows claimed by those drawings are outside the new schedules. The citywide coverage CSV measures the existing base pass and is unchanged.
 - The [face fit](../viewer/district-frames.mjs) groups connected wall triangles. It uses the footprint to determine outside and, where a raised wing projects over the ground floor, a vote from three cross-sections. Distances are local US survey feet. Windows, masonry, signs and shaped trim retain the original picking row. The store and gallery scenes behind the glass are invented. Selected entrances include short paving connections and the surrounding walks include a small [sample of bicycle racks](DISTRICT-SQUARES.md#frontage-kit-and-cycle-parking).
 - Thirty-six footprint illustrations have explicit height or underside adjustments. These operate on local display copies only when the source height still matches. Roof accents can extend above a shell. The parcel card identifies the illustration. Structure, overlap weights, public records, navigable surfaces and comparisons of zoning entitlements remain separate. Decorative stairs, ramps and doors have no new collision geometry.
+- The Riverside Boat Club porch is open. The display copy moves its outer river wall back to the measured house wall and omits the two short ends. The City solid, picking and navigation footprint stay closed.
 - The Kendall station displays a canopy instead of a solid wall under its roof. The dated construction fence is omitted only with the matching canopy and fence path. Its navigation footprint remains solid. Two adjacent Carleton studies, 18211 and 18213, are reused from [the waterfront schedule](memorial-buildings.json) when both relevant settings are on. They do not count toward the new studies.
 - The new wall and window batches follow the same level floor as their building. Upright supports extend down to the local pavement on hills. Ground surfaces are triangulated on the terrain grid, including the long path triangles by the boathouse. Bare-earth data can be coarse at bridges and retaining walls.
 

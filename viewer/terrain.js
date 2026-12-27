@@ -9,6 +9,7 @@
 // - Trees, lamps, signals, fences and benches shift by the ground elevation under each part.
 //
 // Local feet: x east, y north, height up. The scene stores them as (x, height, -y).
+import { seatDrop } from "./building-seats.mjs";
 import * as T from "three";
 import { finishNow } from "./slices.mjs";
 import { streetDirection } from "./entry.js";
@@ -344,7 +345,11 @@ export function* drapeGroundSteps(group, terrain, x, y) {
     yield;
     if (mesh.isInstancedMesh) drapeDetails(mesh, terrain);
     else if (mesh.name === "Street lights") yield* liftVertices(mesh, terrain);
-    else mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, [x, y]);
+    else {
+      // Lawns and the river stay below a raised bridge. Its pavement does not.
+      const low = mesh.name === "Ground and verges" || mesh.name === "Charles River";
+      mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, (low && terrain.land) || terrain, [x, y]);
+    }
   }
   for (const head of group.userData.lampHeads || []) head.y += terrain.elevationAt(head.x, -head.z);
 }
@@ -407,9 +412,16 @@ export function drapeDetails(group, terrain) {
       return;
     }
     const p = mesh.geometry.attributes.position;
+    // An above-grade pool has one water level. Only the negative-height
+    // skirt follows the ground, down past the lowest corner.
+    let top = -Infinity;
+    if (mesh.userData.levelTop) for (let i = 0; i < p.count; i++) {
+      pt.fromBufferAttribute(p, i).applyMatrix4(matrix);
+      top = Math.max(top, terrain.elevationAt(pt.x, -pt.z));
+    }
     for (let i = 0; i < p.count; i++) {
       pt.fromBufferAttribute(p, i).applyMatrix4(matrix);
-      const h = terrain.elevationAt(pt.x, -pt.z);
+      const h = top !== -Infinity && p.getY(i) >= 0 ? top : terrain.elevationAt(pt.x, -pt.z);
       p.setXYZ(i, p.getX(i) + h * up.x, p.getY(i) + h * up.y, p.getZ(i) + h * up.z);
     }
     p.needsUpdate = true;
@@ -437,8 +449,10 @@ export function leanMatrix(m, terrain, at = 0) {
 
 // Fences, walls, signals, benches and painted lanes from intersection.js.
 export function drapeProps(group, terrain, from = 0) {
-  if (!terrain.enabled) return;
+  if (!terrain.enabled && !terrain.raised) return;
   for (const mesh of group.children.slice(from)) {
+    const fence = mesh.name === "Mapped fences, hedges and walls";
+    if (!terrain.enabled && !fence) continue;
     if (!mesh.isInstancedMesh) {
       mesh.position.y += terrain.elevationAt(mesh.position.x, -mesh.position.z);
       continue;
@@ -462,7 +476,8 @@ export function drapeProps(group, terrain, from = 0) {
       for (let k = 0; k < n; k++) {
         const piece = m.slice(), s = (k + 0.5) / n - 0.5;
         for (let h = 0; h < 3; h++) piece[12 + h] = center[h] + axis[h] * s;
-        leanMatrix(piece, terrain);
+        if (fence && terrain.covers?.(piece[12], -piece[14])) continue;
+        if (terrain.enabled) leanMatrix(piece, terrain);
         matrices.push(...piece);
         if (tint) colors.push(tint[3 * i], tint[3 * i + 1], tint[3 * i + 2]);
       }
@@ -535,7 +550,8 @@ export function buildingSite(b, terrain, streets) {
     count++;
   }
   const street = sum / count;
-  return { base: Math.max(street, Math.min(high - BURY, street + LIFT)), bottom: low - MARGIN, low, high, street };
+  const base = Math.max(street, Math.min(high - BURY, street + LIFT)) - seatDrop(b);
+  return { base, bottom: Math.min(low - MARGIN, base), low, high, street };
 }
 
 const tint = (hex) => new T.Color(hex);
@@ -560,7 +576,7 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
   // The finish of a building's own footing course wins, so corners show one material.
   const course = new Map();
   const footing = (b) => course.get(b[4]) || (plain ? [stone, footingPlain]
-    : ["stone", "concrete", "stucco", "glass", "metal", "drum"].includes(
+    : ["stone", "concrete", "stucco", "glass", "metal", "drum", "shingle"].includes(
         group.userData.districtWalls?.get(b[4])?.kind ?? b[7]?.[0],
       ) ? [stone, footingStone] : [brick, footingBrick]);
   // Index edges by the lesser endpoint's x coordinate. Check all remaining

@@ -1,10 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import * as T from "three";
-import { addPark } from "./memorial-park.mjs";
-import site from "../walk/memorial-park.json" with { type: "json" };
+import { addPark, beachTrees } from "./memorial-park.mjs";
+import inventory from "../walk/memorial-park.json" with { type: "json" };
+import beach from "../walk/magazine-beach.json" with { type: "json" };
 import route from "../walk/memorial-route.json" with { type: "json" };
 import { path } from "./memorial-course.mjs";
+
+const site = {
+  ...inventory,
+  illustrative: [...inventory.illustrative, ...beachTrees],
+  benches: [...inventory.benches, ...beach.benches],
+};
 
 test("Memorial Drive park furniture and trunks sit outside the entire racing line", () => {
   for (const [layer, points] of Object.entries(site)) {

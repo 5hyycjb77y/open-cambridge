@@ -7,6 +7,7 @@ import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { streetsideLife } from "./streetside-life.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
+import { boathouseGrove } from "./district-riverside.mjs";
 import { addDecks } from "./neighborhoods/decks.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
@@ -85,6 +86,7 @@ import { treeIndex, treeCard, treeHit } from "./tree-records.mjs";
 import { generateTreeSteps, greenery } from "./green.js";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
+import { buBridge, nearBridge, overBridge, shareRailway } from "./bu-bridge.mjs";
 import { riverPark, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
@@ -484,6 +486,12 @@ async function showBuses(on, persist = true) {
   }
   dirty = true;
 }
+// Let the active proposal supply the rails. Use its schematic bridge only
+// while the detailed river crossing is absent (including level terrain).
+function syncRailBridge() {
+  if (!gj) return;
+  gj.plainBridge = !shareRailway(river, gj.visible);
+}
 async function showGrandJunction(on) {
   const url = new URL(location.href);
   if (on) url.searchParams.set("gj", "1");
@@ -502,6 +510,7 @@ async function showGrandJunction(on) {
     notice("Proposed: passenger rail on the Grand Junction, from the 2024 Grand Junction Transit Study. Not planned or funded.", 6000);
   }
   if (gj) gj.visible = on;
+  syncRailBridge();
   dirty = true;
 }
 // Where to stand to look down the Brattle Street block from the Mass Ave end.
@@ -800,7 +809,8 @@ function inlandCourt(x, y) {
     Math.hypot(x - domeStop.focus[0], y - domeStop.focus[1]) < 700 && !nearMemorial(x, y);
 }
 async function buildBlock(seq, x, y, force) {
-  const bank = !state.plain && state.memorial && nearMemorial(x, y);
+  const bank = !state.plain && state.memorial && (nearMemorial(x, y) || nearBridge(x, y));
+  terrain.raised = bank;
   const station = !bank && !state.plain && state.districts && state.memorial &&
     byRow.has(17920) && near(byRow.get(17920).box, x, y, 750);
   const [missing, records] = await Promise.all([
@@ -855,9 +865,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const harvard = !state.plain && nearHarvard(x, y);
   const distantSites = new Map();
   const frontages = !state.plain && state.districts
-    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites) : null;
+    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites, terrain.enabled) : null;
   yield;
   const points = state.plain ? [] : blockTrees(x, y, along, local);
+  if (frontages?.has(3751)) boathouseGrove({ tree: (...point) => points.push(point) }, x, y);
   courtPlantings(frontages, {
     tree: (...point) => points.push(point),
     shrub: (...point) => points.push(["shrub", ...point]),
@@ -914,7 +925,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
   yield;
-  if (!state.plain) streetscape(g, streets, x, y, fixtures,
+  if (!state.plain) streetscape(g, local, x, y, fixtures,
     (...run) => (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
     gateOpenings(frontages, gates));
   if (foundry) h.add(createFoundryFront());
@@ -994,7 +1005,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     studyRoofs(h, byId, byRow, nextBankRows, records, x, y);
   yield;
   const aprons = nextDistrict?.finish();
-  if (aprons) aprons.geometry = yield* drapeGeometrySteps(aprons.geometry, terrain, [x, y]);
+  for (const mesh of [aprons, nextDistrict?.gravel])
+    if (mesh) mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, [x, y]);
   yield;
   street?.finish();
   yield;
@@ -1082,9 +1094,14 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // worker job. A newer camera can supersede this block while it waits.
   if (bank && !river) {
     river = riverPark(city, true);
-    drapeDetails(river, terrain);
+    drapeDetails(river, terrain.land ?? terrain);
   }
+  // Omit the steelwork until the crossing could enter the 2,200 ft
+  // view. Include a block of slack, then reuse it across block swaps.
+  if (bank && nearBridge(x, y, 2600) && !river.getObjectByName("BU Bridge"))
+    buBridge(river, terrain);
   if (river) river.visible = bank;
+  syncRailBridge();
   lighting.corridor(!state.plain);
   bankRows = nextBankRows;
   avenue = street;
@@ -3100,7 +3117,10 @@ async function reportEvidence(panel, b, p) {
 let doors = new Map();
 function showAddresses() {
   const el = $("lotAddresses"), p = P[chosen?.[5][0]?.[0]];
-  if (el && p) el.innerHTML = addressList(doors.get(p[2]), p[0], clean);
+  if (el && p) {
+    const door = districtStudy(chosen)?.address || p[0];
+    el.innerHTML = addressList(doors.get(p[2]), door, clean);
+  }
 }
 function describe(b) {
   trips?.close();
@@ -3109,7 +3129,9 @@ function describe(b) {
   chosen = b;
   setWalk(false);
   const p = P[b[5][0]?.[0]],
-    site = p?.[0] || "Structure " + b[0],
+    // A park parcel can hold several buildings, each with its own door number.
+    door = districtStudy(b)?.address,
+    site = door || p?.[0] || "Structure " + b[0],
     model = b[6],
     material = b[7];
   const pilot = ids.has(b[0]),
@@ -3154,7 +3176,7 @@ function describe(b) {
     (p ? '<div id="envelope"></div>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
-    (landmark || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : "") +
+    (landmark || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : door && p?.[0] ? line("Parcel address",p[0]) : "") +
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=
@@ -4236,7 +4258,7 @@ async function start() {
   const measured = await elevation;
   if (measured) {
     try {
-      terrain = createTerrain(measured, water);
+      terrain = overBridge(createTerrain(measured, water));
     } catch (e) {
       console.warn("Invalid elevation grid. Showing level ground.", e);
     }

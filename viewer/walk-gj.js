@@ -14,6 +14,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { measure, along } from "./rail.js";
 import { trainsAt } from "./gj-sim.js";
 import { inWater } from "./walk-trains.js";
+import { onRailBridge, railHeight, seatTrack } from "./bu-bridge.mjs";
 
 const C = {
   ballast: "#9a9284", tie: "#5b5047", rail: "#3a3d42", path: "#b9b2a4", platform: "#d8d3c9", edge: "#e8c547",
@@ -258,7 +259,7 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
   // the terrain grid, not a survey of the railbed.
   const GSTEP = 20, gn = Math.ceil(L / GSTEP) + 1;
   let profile = new Float32Array(gn), gradedWith = null, gradedOn = null;
-  const ground = (x, y) => terrain()?.elevationAt(x, y) ?? 0;
+  const ground = (x, y) => (terrain()?.land ?? terrain())?.elevationAt(x, y) ?? 0;
   const grade = (d) => {
     const u = Math.min(Math.max(d / GSTEP, 0), gn - 1), i = Math.min(Math.floor(u), gn - 2), t = u - i;
     return profile[i] * (1 - t) + profile[i + 1] * t;
@@ -280,6 +281,11 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
     });
     let g = ease(raw, 5).map((v, i) => Math.max(v, raw[i]));
     g = ease(g, 2).map((v, i) => Math.max(v, raw[i] - 0.3));
+    // The BU Bridge drawing sets the height of its rails, which sit 1.2 ft above this grade.
+    if (terrain()?.enabled) g = g.map((v, i) => {
+      const at = along(line, cum, Math.min(L, i * GSTEP)), h = railHeight(...at, v + 1.2) - 1.2;
+      return onRailBridge(...at) ? h : Math.max(h, raw[i] - 0.3);
+    });
     profile = g;
     const t = terrain();
     gradedWith = t;
@@ -310,7 +316,7 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
     group.add(m);
   }
 
-  let proposal = null, gates = [], tracks = null;
+  let proposal = null, gates = [], tracks = null, plainBridge = true;
   // A station name tag that keeps the same size on screen, drawn over everything, with a short leader
   // line down to the platform.
   function stationTag(name, sub) {
@@ -364,19 +370,25 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
     rail = new T.Group();
     const parts = [], two = p.tracks === 2, half = two ? 7 : 0;
     const lift = (z) => (d) => z + grade(d);
-    parts.push(ribbon(line, cum, 0, L, -half - 6.5, half + 6.5, lift(0.68), C.ballast));
+    // The northbound track takes the rail bridge's downstream bay, the southbound one its upstream bay.
+    const seated = (side) => seatTrack(side ? offsetLine(line, side) : line, side < 0 ? 1 : 0);
+    // Ballast and the side path stop at the rail bridge, which has an open deck.
+    const open = [];
+    for (let d = 0; d <= L; d += 5) if (terrain()?.enabled && onRailBridge(...along(line, cum, d))) open.push(d);
+    const beds = open.length ? [[0, open[0]], [open.at(-1), L]] : [[0, L]];
+    for (const [a, b] of beds) parts.push(ribbon(line, cum, a, b, -half - 6.5, half + 6.5, lift(0.68), C.ballast));
     if (p.path) {
       // The path beside the tracks keeps to the ground under it where that is higher than the trackbed.
       const mid = offsetLine(line, half + 20);
-      parts.push(ribbon(line, cum, 0, L, half + 14, half + 26, (d) => Math.max(grade(d), ground(...along(mid, cum, d))) + 0.7, C.path));
+      for (const [a, b] of beds) parts.push(ribbon(line, cum, a, b, half + 14, half + 26, (d) => Math.max(grade(d), ground(...along(mid, cum, d))) + 0.7, C.path));
     }
     for (const side of two ? [half, -half] : [0]) {
-      const c = offsetLine(line, side);
-      for (let d = 2.5; d < L; d += 2.5) {
-        const q = along(c, cum, d);
-        parts.push(boxAt(8.5, 0.35, 0.75, C.tie, q[0], 0.86 + grade(d), -q[1], yawAlong(line, cum, d)));
+      const c = seated(side), cc = measure(c), end = cc.at(-1), at = (d) => grade((d * L) / end);
+      for (let d = 2.5; d < end; d += 2.5) {
+        const q = along(c, cc, d);
+        parts.push(boxAt(8.5, 0.35, 0.75, C.tie, q[0], 0.86 + at(d), -q[1], yawAlong(c, cc, d)));
       }
-      for (const r of [2.35, -2.35]) parts.push(ribbon(line, cum, 0, L, side + r - 0.13, side + r + 0.13, lift(1.2), C.rail));
+      for (const r of [2.35, -2.35]) parts.push(ribbon(c, cc, 0, end, r - 0.13, r + 0.13, (d) => 1.2 + at(d), C.rail));
     }
     for (const st of stationsFor(p)) {
       for (const dir of st.single ? ["northbound"] : ["northbound", "southbound"]) {
@@ -403,25 +415,34 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
     }
     // A plain steel bridge: a dark deck under the ties, plate girders along both sides and concrete
     // piers. Its form is illustrative, not the real bridge's design.
+    const bridge = [];
     for (const [a0, b0] of spans) {
       const a = a0 - 12, b = b0 + 12, w = half + 6.5;
-      parts.push(ribbon(line, cum, a, b, -w, w, lift(0.66), "#4b4640"));
+      bridge.push(ribbon(line, cum, a, b, -w, w, lift(0.66), "#4b4640"));
       for (const s of [w - 0.4, -w + 0.4]) {
         const side = offsetLine(line, s);
         for (let d = a; d < b; d += 8) {
           const q = along(side, cum, d + 4);
-          parts.push(boxAt(0.8, 5.5, 8.3, "#7b4b33", q[0], 2.6 + grade(d + 4), -q[1], yawAlong(line, cum, d + 4)));
+          bridge.push(boxAt(0.8, 5.5, 8.3, "#7b4b33", q[0], 2.6 + grade(d + 4), -q[1], yawAlong(line, cum, d + 4)));
         }
       }
       for (let d = a + 40; d < b - 20; d += 95) {
         // Each pier stands from the water (or bank) up to the deck.
         const q = along(line, cum, d), top = grade(d) + 0.1, foot = Math.min(ground(...q), top - 7) - 2;
-        parts.push(boxAt(2 * w + 4, top - foot, 9, "#9a968d", q[0], (top + foot) / 2, -q[1], yawAlong(line, cum, d)));
+        bridge.push(boxAt(2 * w + 4, top - foot, 9, "#9a968d", q[0], (top + foot) / 2, -q[1], yawAlong(line, cum, d)));
       }
     }
     const mesh = new T.Mesh(mergeGeometries(parts), flat);
     mesh.receiveShadow = mesh.castShadow = true;
     rail.add(mesh);
+    // Drawn only where the photographed bridge is not on screen, such as from far along the line.
+    if (bridge.length) {
+      const plain = new T.Mesh(mergeGeometries(bridge), flat);
+      plain.name = "Plain river bridge";
+      plain.receiveShadow = plain.castShadow = true;
+      plain.visible = plainBridge;
+      rail.add(plain);
+    }
     gates = [];
     const armMat = new T.MeshLambertMaterial({ color: "#f4f2ec" }), poleMat = new T.MeshLambertMaterial({ color: "#2f3338" });
     const lampMat = new T.MeshBasicMaterial({ color: "#d23b2a" });
@@ -465,7 +486,7 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
       rail.add(tag, stick);
     }
     group.add(rail);
-    tracks = two ? { northbound: offsetLine(line, half), southbound: offsetLine(line, -half).reverse() } : { northbound: line, southbound: [...line].reverse() };
+    tracks = two ? { northbound: seated(half), southbound: seated(-half).reverse() } : { northbound: seated(0), southbound: seated(0).reverse() };
     tracks.cumN = measure(tracks.northbound);
     tracks.cumS = measure(tracks.southbound);
   }
@@ -615,6 +636,11 @@ export async function walkGrandJunction(scene, water = [], terrain = () => null)
     get visible() { return group.visible; },
     set visible(x) { group.visible = x; },
     get proposal() { return proposal; },
+    set plainBridge(on) {
+      plainBridge = on;
+      const mesh = rail.getObjectByName("Plain river bridge");
+      if (mesh) mesh.visible = on;
+    },
     setLandmark(spec) {
       landmark.set(spec);
     },

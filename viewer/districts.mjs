@@ -1,5 +1,6 @@
 // Additional architecture on selected, previously generic Walk walls.
 // The catalog identifies illustrations. It never patches the city records.
+import { gravelLayer } from "./district-gravel.mjs";
 import * as T from "three";
 import { Batch } from "./ground.js";
 import { facadeBatches } from "./avenue-batches.mjs";
@@ -15,6 +16,9 @@ import * as harvard from "./district-harvard.mjs";
 import * as mit from "./district-mit.mjs";
 import * as kendall from "./district-kendall.mjs";
 import * as squares from "./district-squares.mjs";
+import * as riverside from "./district-riverside.mjs";
+import * as magazine from "./district-magazine.mjs";
+import * as dewolfe from "./district-dewolfe.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -23,7 +27,7 @@ import * as midArea from "./neighborhood-mid.mjs";
 import * as westArea from "./neighborhood-west.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea];
-export const districts = [harvard, mit, kendall, squares, ...neighborhoods];
+export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
@@ -60,11 +64,11 @@ function frontageOverlap(b, study) {
 // Decide before either the distant building worker or the waterfront can
 // claim the same wall. When a City mesh is missing, leave its normal
 // fallback intact rather than projecting surveyed details onto an extrusion.
-export function districtSites(near, x, y, mobile, hasModel, owned, distantSites) {
+export function districtSites(near, x, y, mobile, hasModel, owned, distantSites, terrainEnabled = true) {
   const sites = new Map();
   for (const b of near) {
     const study = districtStudy(b);
-    if (!study || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
+    if (!study || (study.requiresTerrain && !terrainEnabled) || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
     const [l, s, r, n] = b.box;
     const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
     if (study.height || study.peak || study.soffit || study.supported || distance < (mobile ? 350 : 505) + frontageOverlap(b, study)) sites.set(b[4], study);
@@ -107,14 +111,55 @@ const morganFence = [
   105811,-25171,105837,-25133,106255,-25255,106555,-25337,106804,-25411,
   107677,-25653,107902,-25687,108052,-25688,108414,-25783,
 ];
+// The surveyed fence south of the boat club is absent from the photographs
+// of December 26, 2026. See DISTRICT-RIVERSIDE.md.
+const boathouseFence = [
+  -10499,-73628,-10509,-73603,-10520,-73589,-10579,-73538,-10603,-73512,
+  -10628,-73442,-10634,-73343,-10631,-73308,-10559,-73120,-10521,-72963,
+];
+// A survey-time perimeter stood across the powder magazine's front door. The
+// December 2026 photographs show open paving. See walk/magazine-beach.md.
+const magazineFence = [
+  -8324,-81113,-8923,-81116,-8939,-81059,-8944,-80756,-8930,-80625,
+  -8770,-80608,-8325,-80594,-8309,-80811,-8292,-81115,-8324,-81113,
+];
+// Generic low walls where DeWolfe Boathouse's plaza walls are now drawn from
+// photographs. See walk/dewolfe-boathouse.md.
+const boathouseWalls = new Map([
+  [962, [11121,-89671,10986,-89656,10974,-89741]],
+  [1012, [12565,-89677,12550,-89913]],
+  [2278, [11214,-89843,11224,-89658]],
+  [5289, [12362,-89661,12192,-89656]],
+  [5290, [11645,-89625,11442,-89619]],
+]);
 export function stationWork(sites, id, kind, path) {
+  if (kind?.endsWith("WALL") && sites?.get(5)?.plazaWalls) {
+    const wall = boathouseWalls.get(id);
+    return !!wall && path.length === wall.length && wall.every((x, i) => path[i] === x);
+  }
   if (!sites || kind !== "FENCE") return false;
   let fence;
+  if (id === 3368 && sites.has(3751)) fence = boathouseFence;
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
   if (id === 3903 && sites.get(17874)?.morganEntry) fence = morganFence;
   if (id === 462 && sites.get(17900)?.mobilityHub) fence = hubFence;
+  if (id === 3995 && sites.get(3504)) fence = magazineFence;
   if (!fence && sites.get(17977)?.platform) fence = platformFences.get(id);
   return !!fence && path.length === fence.length && fence.every((x, i) => path[i] === x);
+}
+
+// The survey closes a covered porch down to grade. Set its outer wall back by
+// f.recess feet, or leave out an f.omit end. Copy the moved vertices so the
+// source mesh, picking and the solid footprint for movement stay as they were.
+export function openPorch(faces, opened) {
+  if (!opened.size) return;
+  const kept = [];
+  for (const face of faces) {
+    const f = opened.get(face);
+    if (f?.omit) continue;
+    kept.push(f ? face.with(0, face[0].map(([x, y, z]) => [x - f.v * f.recess, y + f.u * f.recess, z])) : face);
+  }
+  faces.splice(0, faces.length, ...kept);
 }
 
 // Use the same height for shadows and distant silhouettes as at the curb.
@@ -150,11 +195,13 @@ export function districtLayer({
     return design?.peak ?? design?.height ?? (b[6]?.[4] || b[1] || 0);
   });
   const pens = facadeBatches(group, sky, field, mobile, "District");
-  const details = ornaments(group);
+  const details = ornaments(group),
+    loose = ornaments(group, true);
   // Entry slabs and court paint sit below surveyed walks. Drape the
   // whole batch over the terrain after drawing the walls.
   const paving = ground && walk && new Batch(walk);
   if (paving) paving.alignSlabs = true;
+  const gravel = ground && gravelLayer();
   const material = districtWall(field, mobile);
   let painted = false;
   return {
@@ -178,7 +225,8 @@ export function districtLayer({
       };
       const art = paint(study.tone, study.kind);
       const crown = study.crown && paint(study.crown[1], study.crown[2]);
-      const covered = new Map();
+      const covered = new Map(),
+        opened = new Map();
       let openCanopy = false;
       for (const { f, tris } of frames) {
         if (f.front && roof) {
@@ -194,6 +242,7 @@ export function districtLayer({
         if (f.dist > (mobile ? 405 : 570) + extra && !study.peak && !study.soffit && !study.supported && !study.canopy) continue;
         const pen = pens.writer(f);
         pen.form = details.writer(f);
+        pen.object = loose.writer(f);
         pen.apron = (path, tint = 0xf5f1ea, marking = false) => {
           if (!paving || f.base > 3 || f.dist > 315) return;
           const ring = path.flatMap(([a, b]) => [
@@ -202,11 +251,15 @@ export function districtLayer({
           ]);
           paving.plane([ring], marking ? 0.38 : 0.357, new T.Color(tint));
         };
+        pen.gravel = (...strip) => {
+          if (gravel && f.base <= 3 && f.dist <= 400) gravel.writer(f)(...strip);
+        };
         const custom = draw(f, pen, study);
         if (!custom && !frontage(f, pen, study)) continue;
         if (custom && study.canopy && f.front && roof?.length) openCanopy = true;
         const surface = f.tone != null || f.kind ? paint(f.tone ?? study.tone, f.kind ?? study.kind) : art;
         for (const face of tris) if (!covered.has(face)) covered.set(face, surface);
+        if (f.omit || f.recess) for (const face of tris) opened.set(face, f);
       }
       if (!covered.size) return;
       // The survey extrudes the Kendall canopy to grade. Only when the
@@ -221,6 +274,7 @@ export function districtLayer({
           painted = true;
         }
       }
+      openPorch(faces, opened);
       affected.set(row, study);
       return true;
     },
@@ -231,7 +285,9 @@ export function districtLayer({
       }
       this.lettering = pens.finish();
       details.finish();
+      loose.finish();
       if (!painted) material.dispose();
+      this.gravel = gravel?.mount(ground);
       if (paving?.ix.length) {
         paving.mount(ground, "Illustrated entrance paving");
         return ground.children.at(-1);
