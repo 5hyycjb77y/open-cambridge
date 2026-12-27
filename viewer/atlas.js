@@ -631,6 +631,7 @@ function render() {
     requestAnimationFrame(() => {
       pending = false;
       draw();
+      if ($("whatIf").open && location.hash.startsWith("#x=")) shareScenario();
     });
   }
 }
@@ -1297,6 +1298,13 @@ async function unpack(id) {
     new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
   ).json();
 }
+function shareScenario() {
+  const previous = location.hash.slice(1);
+  let hash = scenarios.hash(previous.split("&").filter(part => !/^(x|y|w|traffic)=/.test(part)).join("&"));
+  if ($("whatIf").open && hash.startsWith("flow="))
+    hash = `x=${x.toFixed(1)}&y=${y.toFixed(1)}&w=${Math.round(width / k)}&` + hash;
+  if (hash !== previous) history.replaceState(null, "", location.pathname + location.search + (hash ? "#" + hash : ""));
+}
 const scenarios = scenarioPicker({
   view: "aerial",
   focus(X, Y, span) {
@@ -1304,11 +1312,7 @@ const scenarios = scenarioPicker({
     render();
   },
   change() {
-    const previous = location.hash.slice(1);
-    let hash = scenarios.hash(previous.split("&").filter(part => !/^(x|y|w|traffic)=/.test(part)).join("&"));
-    if ($("whatIf").open && hash.startsWith("flow="))
-      hash = `x=${x.toFixed(1)}&y=${y.toFixed(1)}&w=${Math.round(width / k)}&` + hash;
-    if (hash !== previous) history.replaceState(null, "", location.pathname + location.search + (hash ? "#" + hash : ""));
+    shareScenario();
     render();
   },
 });

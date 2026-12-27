@@ -10,8 +10,7 @@ export function trafficPeriod(params) {
 }
 
 export function clockPeriod(day, minute) {
-  const time = Math.floor(minute / 60);
-  const nearest = nearestHour(time);
+  const nearest = nearestHour(minute / 60);
   return dayNames.findIndex(name => name.toLowerCase() === day) * 4 + hours.indexOf(nearest);
 }
 

@@ -23,6 +23,17 @@ test("the traffic map uses its own day and time, never the historical replay clo
   assert.equal(trafficPeriod(new URLSearchParams("day=Monday&hour=25")), 0);
 });
 
+test("the traffic clock switches profiles just after each midpoint, with ties going earlier", () => {
+  for (const [d, day] of ["weekday", "saturday", "sunday"].entries()) {
+    for (const [slot, midpoint] of [630, 900, 1110].entries()) {
+      assert.equal(clockPeriod(day, midpoint - 1), 4 * d + slot);
+      assert.equal(clockPeriod(day, midpoint), 4 * d + slot);
+      assert.equal(clockPeriod(day, midpoint + 1), 4 * d + slot + 1);
+    }
+    assert.equal(clockPeriod(day, 10 * 60 + 59), 4 * d + 1);
+  }
+});
+
 test("map return links select the same playable junction, not a nearby road or duplicate name", () => {
   assert.equal(sites.length, 42);
   assert.equal(sites.filter(site => historicalHref(site.id)).length, 19);
