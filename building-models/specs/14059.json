@@ -1,0 +1,549 @@
+{
+ "address": "10 Salem St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14059,
+ "lot": "93-12",
+ "building_id": "663-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763140.0548771169,
+   2957375.666620468
+  ],
+  "x_axis_deg": -37.73812640408697,
+  "z0_navd88_ft": 10.36743333333323
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/60/72.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "ed532d26fd0fc1db8f84554c6c09c5555a5c03f710efa5bd6bea0b4f66df097a"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_4819_12431.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4819",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,288"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      664.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      624.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      624.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "2ffe424cd3056a6a0d97f8d47049e803a203a7c8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "unknown",
+    "date": "2026-12-27"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1143,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": -0.02,
+   "within_1ft": 0.97,
+   "over_3ft": 0.028
+  },
+  "walk_today": {
+   "returns": 1143,
+   "covered": 0.905,
+   "median_ft": 1.22,
+   "bias_ft": 1.22,
+   "within_1ft": 0.401,
+   "over_3ft": 0.049
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 659,
+   "assessor_sqft": 664,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 33
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "10 Salem St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.1,
+    7.9,
+    16.0
+   ],
+   "A.fr": [
+    -23.1,
+    -7.1,
+    15.7
+   ],
+   "A.bl": [
+    17.4,
+    7.9,
+    16.0
+   ],
+   "A.br": [
+    17.4,
+    -7.1,
+    15.7
+   ],
+   "A.r0": [
+    -23.1,
+    0.6,
+    20.7
+   ],
+   "A.r1": [
+    17.4,
+    0.6,
+    20.7
+   ],
+   "B.fl": [
+    17.4,
+    7.9,
+    16.0
+   ],
+   "B.fr": [
+    17.4,
+    -1.1,
+    15.8
+   ],
+   "B.bl": [
+    25.9,
+    7.9,
+    16.0
+   ],
+   "B.br": [
+    25.9,
+    -1.1,
+    15.8
+   ],
+   "C.fl": [
+    -0.1,
+    -7.1,
+    8.5
+   ],
+   "C.fr": [
+    -0.1,
+    -11.6,
+    8.4
+   ],
+   "C.bl": [
+    9.9,
+    -7.1,
+    8.5
+   ],
+   "C.br": [
+    9.9,
+    -11.6,
+    8.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      17.06,
+      7.67
+     ],
+     [
+      16.96,
+      -6.64
+     ],
+     [
+      9.44,
+      -6.44
+     ],
+     [
+      9.47,
+      -7.64
+     ],
+     [
+      0.15,
+      -7.64
+     ],
+     [
+      0.15,
+      -6.55
+     ],
+     [
+      -2.35,
+      -6.55
+     ],
+     [
+      -2.3,
+      -9.3
+     ],
+     [
+      -7.0,
+      -9.3
+     ],
+     [
+      -6.95,
+      -6.75
+     ],
+     [
+      -22.65,
+      -6.75
+     ],
+     [
+      -22.65,
+      7.75
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0036,
+       0.6619,
+       20.3953
+      ],
+      [
+       -0.0041,
+       -0.6859,
+       21.3199
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.49,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      25.35,
+      7.65
+     ],
+     [
+      25.35,
+      -0.45
+     ],
+     [
+      16.98,
+      -0.45
+     ],
+     [
+      16.98,
+      7.67
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0954,
+       0.0886,
+       18.396
+      ],
+      [
+       -0.0041,
+       -0.6859,
+       21.3199
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.49,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      9.54,
+      -11.36
+     ],
+     [
+      0.15,
+      -11.64
+     ],
+     [
+      0.15,
+      -7.56
+     ],
+     [
+      9.46,
+      -7.56
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0182,
+       0.5874,
+       14.9955
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.49,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.89,
+     -4.96,
+     4.96,
+     14.89
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -2.79,
+     7.71,
+     -90.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -22.65,
+     0.5,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -14.8,
+     -6.75,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -4.65,
+     -9.3,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 11 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     13.2,
+     -6.54,
+     88.48
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     21.16,
+     7.66,
+     -90.14
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     21.16,
+     -0.45,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     25.35,
+     3.6,
+     180.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#b8c8a8",
+   "trim": "#e4e8e0",
+   "roof": "#6a6a6c"
+  },
+  "fill": false
+ }
+}
