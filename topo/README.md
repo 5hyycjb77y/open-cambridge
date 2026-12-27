@@ -4,7 +4,9 @@
 
 Eight dates of federal survey maps, lined up with today's City data. Each building drawn from 1943 to 1978 is outlined and compared with the City's current footprints. Select one, then choose **See this spot on every map** for a full-screen comparison. **Closer** and **Wider**, or plus and minus, change all eight pictures together. Pick a picture to open that date. Search for a street or for a name printed on the maps, such as Clay pit or Drive-in Theater.
 
-**Status:** provisional. The outlines were traced by computer and looked over against the scans by an AI coding agent. A second person has not checked them. Please open the map before relying on any single building.
+**Status:** provisional. The outlines were traced by computer and looked over against the scans by an AI coding agent. On December 27, 2026, [@crschmidt](https://github.com/crschmidt) checked a random sample of 10 against the maps, two from each date, and found all 10 right. A second person has not checked the rest. Please open the map before relying on any single building.
+
+The sample covers buildings of 250 m² and up: 1943-170, 1943-234, 1949-015, 1949-036, 1956-375, 1956-484, 1970-117, 1970-631, 1978-248 and 1978-376. It does not cover smaller buildings, place names, the shoreline or the years to check.
 
 The same scans are in **Compare years** on the [parcel map](https://burhanazeem.github.io/open-cambridge/baseline.html#place=kendall&year=usgs-1970), where a divider slides between an old map and 2026.
 
