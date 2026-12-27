@@ -19,6 +19,7 @@ import * as squares from "./district-squares.mjs";
 import * as riverside from "./district-riverside.mjs";
 import * as magazine from "./district-magazine.mjs";
 import * as dewolfe from "./district-dewolfe.mjs";
+import * as commander from "./district-commander.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -28,7 +29,7 @@ import * as westArea from "./neighborhood-west.mjs";
 import * as shopfronts from "./shopfronts/index.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts];
-export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe, ...neighborhoods];
+export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe, commander, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
