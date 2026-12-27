@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Street tree models, pilot area</title>
+<style>
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;font:15px/1.4 system-ui,sans-serif;color:#23302a;background:#f6f6f1}
+header{padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+h1{font-size:17px;margin:0}
+select{font:inherit;max-width:250px;min-height:32px}
+label{white-space:nowrap}
+#fact{margin:0;flex-basis:100%}
+#view{flex:1;min-height:0;overflow:hidden;position:relative}
+#view b{position:absolute;top:10px;left:12px;background:#fffd;padding:3px 9px;border-radius:4px}
+#view b+b{left:calc(50% + 12px)}
+@media(max-width:639px){#view b+b{left:12px;top:calc(50% + 10px)}}
+canvas{display:block}
+</style>
+<header>
+<h1>Street tree models</h1>
+<label>Tree <select id="tree"><option value="">Whole pilot area</option></select></label>
+<label><input type="checkbox" id="leaves" checked> Leaves</label>
+<label><input type="checkbox" id="points"> Lidar returns</label>
+<p id="fact" role="status">Loading</p>
+</header>
+<main id="view"><b>Earlier Walk trees</b><b>Pilot models</b></main>
+<script src="pilot.js" defer></script>
+</html>
