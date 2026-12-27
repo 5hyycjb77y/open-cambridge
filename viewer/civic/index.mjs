@@ -36,6 +36,8 @@ import { fieldHouse } from "./russell-field.mjs";
 import { mccrehan } from "./mccrehan.mjs";
 import { boardman } from "./boardman.mjs";
 import { windsor } from "./windsor.mjs";
+import { montessori } from "./montessori.mjs";
+import { store } from "./montessori.mjs";
 
 const schedule = {
   3438: plaza,
@@ -53,6 +55,8 @@ const schedule = {
   9581: lexington,
   9703: russell,
   9904: freshPond,
+  12179: store,
+  12193: montessori,
   12741: reservoir,
   13067: mccrehan,
   13288: fieldHouse,

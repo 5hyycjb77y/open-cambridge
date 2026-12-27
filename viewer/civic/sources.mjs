@@ -138,4 +138,6 @@ export const sources = {
     "Clinic exterior · Cambridge Health Alliance",
     "https://challiance.org/locations/cambridge/cha-windsor-street-care-center",
   ],
+  12193: ["School exterior · City property record", city + "/propertydatabase/21762", "129 Sherman St"],
+  12179: property(21762),
 };

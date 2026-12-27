@@ -1311,3 +1311,44 @@ test("Windsor has a covered passage plus two surveyed screens facing Washington 
     assert.equal(log.flatMap((d) => d.box).filter((a) => a[4] === 14.07 + 0.154).length, 4);
   }
 });
+
+test("Only Cambridge Montessori's Sherman Street wall gets a school sign and the 18.67 ft parapet", () => {
+  const main = rows.get(12193),
+    rear = rows.get(12179);
+  assert.equal(main.lot, rear.lot);
+  assert.equal(main.study.address, "129 Sherman St");
+  assert.equal(rear.study.address, undefined);
+  assert.equal(main.study.sourceDate, "2018-04-12");
+  assert.equal(rear.study.sourceDate, "2010-04-14");
+  for (const [dist, phone, terrain] of [
+    [17, false, true],
+    [38, true, false],
+    [211, false, false],
+    [552, true, true],
+  ]) {
+    const log = trace(12193, dist, phone, terrain);
+    const [front] = log.filter(({ f }) => f.front);
+    const shed = trace(12179, dist, phone, terrain);
+    assert.equal(front.f.roof.length, 56);
+    assert.ok(front.f.recess);
+    assert.equal(front.glass.length, 1);
+    assert.equal(front.glass[0][5], 3);
+    assert.deepEqual(
+      front.sign.map((a) => a[5]),
+      ["129", "CAMBRIDGE", "Montessori School", "Toddler – Middle School"],
+    );
+    assert.equal(log.flatMap((a) => a.sign).length, 4);
+    const top = front.box.filter((a) => a[4] === 0.332).map((a) => +(a[1] + a[4]).toFixed(2));
+    assert.deepEqual(top, [17.75, 18.67, 17.68, 17.27]);
+    const capDepth = Math.max(...front.box.filter((a) => a[1] > 16).map((a) => a[2] + a[5] / 2));
+    const paintDepth = Math.min(...front.form.filter((a) => a[0].some((q) => q[1] > 17)).map((a) => a[1]));
+    assert.ok(Number.isFinite(paintDepth) && capDepth < paintDepth);
+    assert.equal(shed.flatMap((q) => q.sign).length, 0);
+    assert.equal(shed.flatMap((q) => q.glass).length, 0);
+    const hood = shed.find((q) => q.f.front);
+    assert.ok(Math.abs(hood.f.h - 15.872) < 0.01);
+    assert.equal(hood.f.roof.length, 4);
+    assert.equal(hood.box.filter((a) => a[4] === 0.848).length, 1);
+    assert.ok(shed.filter((q) => q.f.base > 14).every((q) => q.box.every((a) => a[1] > 0)));
+  }
+});

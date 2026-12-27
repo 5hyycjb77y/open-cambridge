@@ -2,6 +2,20 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Montessori garden on Sherman and the trees beside the rear store.
+  [12193, {
+    trees: [[-5635.1, 4396.6, 5.93]],
+    shrubs: [
+      [-5630.8, 4352, 5.1, 2.62], [-5634.4, 4355.1, 4.2, 1.73], [-5636.5, 4356.8, 3.2, 3.11],
+      [-5636.9, 4362.8, 5.22, 2.26], [-5637.4, 4369.1, 3.21, 2.44], [-5638.2, 4374, 4.89, 2.83],
+      [-5638.5, 4378.6, 4.92, 2.43], [-5635.6, 4380.6, 4.67, 3.47], [-5636.1, 4385.3, 4.28, 3.19],
+      [-5633.1, 4386.3, 4.39, 3.77],
+    ],
+  }],
+  [12179, {
+    trees: [[-5884.2, 4409.6, 5.5]],
+    shrubs: [[-5885.4, 4409.1, 7.43, 8.3], [-5883.8, 4407, 7.31, 5.42]],
+  }],
   // 119 Windsor. The line of trees rises behind the low covered walk.
   [17483, {
     trees: [[4198.3, -4908.6, 4.7], [4183.4, -4904.8, 6.1], [4163.8, -4899.0, 5.3]],
