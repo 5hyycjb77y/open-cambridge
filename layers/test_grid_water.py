@@ -56,3 +56,22 @@ class GravityTests(unittest.TestCase):
         a["INVERTELEVATION"] = 999
         self.assertIsNone(_feature("manholes", row, {}, set(), {})["extra"])
         self.assertEqual(_feature("outfalls", row, {}, set(), {})["extra"]["network"], "combined")
+
+
+class StormwaterTests(unittest.TestCase):
+    def test_comparison_has_no_construction_year_fallback(self):
+        from layers.grid_stormwater import describe, read, same_type, year
+        pairs = read()
+        self.assertEqual(year(1388534400000), "2014")  # midnight UTC on January 1
+        self.assertEqual(year(None), "")
+        self.assertTrue(same_type("Cultec_System", "Cultec System"))
+        self.assertFalse(same_type("Rain_Tank", "Storage Tank"))
+        found = dict(OBJECTID=769075, Type="Infiltration_System")
+        note, details = describe(found, pairs[482])
+        self.assertTrue(details["labelsDiffer"])
+        self.assertFalse(details["yearsDiffer"])
+        self.assertIn("no year for the structure and 2020 for the practice", note)
+        with self.assertRaises(ValueError):
+            describe(found, pairs[862])
+        with self.assertRaises(ValueError):
+            describe(dict(found, Type="Drywell"), pairs[482])

@@ -428,9 +428,16 @@ function wetEvidence(p,row,source){
   const paired=comparison(row);
   if(paired){
     regular(p,"p",paired.text);
-    link(p,"2022 plan · EX-1.05 ↗",paired.sheet);
+    link(p,"2022 plan · "+paired.drawing+" ↗",paired.sheet);
+    link(regular(p,"div"),"Compare survey sheets ↗","../docs/audit/index.html#river");
   }
   link(regular(p,"div"),"City record "+id+" ↗",recordURL(row,source));
+  if(extra?.practice && info.sources.wet_bmp){
+    const practiceId=extra.practice.id;
+    link(regular(p,"div"),"Stormwater record "+practiceId+" ↗",
+      recordURL([null,"wet_bmp",practiceId],info.sources.wet_bmp));
+    link(regular(p,"div"),"December 27, 2026 comparison ↗","../docs/audit/index.html#runoff");
+  }
   if(extra?.section && info.sources.wet_sections){
     const overlay=info.sources.wet_sections;
     link(regular(p,"div"),"Section and endpoint IDs · "+overlay.date+" ↗",recordURL(row,overlay));

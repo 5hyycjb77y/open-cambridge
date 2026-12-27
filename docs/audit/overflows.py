@@ -57,6 +57,7 @@ def check(content):
     active = [0]*7
     monthly = Counter()
     dates = []
+    reporting_sites = Counter()
     for i, (iso, page, *amounts) in enumerate(records[1:]):
         d = START+timedelta(days=i)
         if iso != str(d) or int(page) != d.month+47 or len(amounts) != 7:
@@ -64,6 +65,7 @@ def check(content):
         values = list(map(Decimal, amounts))
         if not all(v.is_finite() and v >= 0 for v in values):
             raise ValueError("Invalid volume at "+iso)
+        reporting_sites[sum(v > 0 for v in values)] += 1
         if values[3]:
             dates.append(iso)
         for j, value in enumerate(values):
@@ -73,6 +75,8 @@ def check(content):
     if tuple(totals) != VOLUMES or dates != ["2025-09-06", "2025-10-08"]:
         raise ValueError("Daily observations and report summary differ")
     # Positive day counts happen to match here. They are not a definition of activations.
+    if reporting_sites != {0: 348, 1: 11, 2: 4, 3: 2}:
+        raise ValueError("Review the 17 distinct discharge dates and their site counts")
     if tuple(active) != ACTIVATIONS:
         raise ValueError("Review positive days against Table 8. Check multi-day and same-day events.")
     print("365 reported days, 7 sites, daily volumes match Table 8 by site", *totals)

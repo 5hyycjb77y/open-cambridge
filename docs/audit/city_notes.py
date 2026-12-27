@@ -11,12 +11,15 @@ CASES = "mytq-5qzr"
 PERMITS = {"qu2z-8suj", "du4x-rm75", "ddej-349p", "qwvv-deed", "79ih-g44d", "tdg3-whvc"}
 
 
-def request(dataset, fields, key=None, ids=None):
+def request(dataset, fields, key=None, ids=None, since=None):
     url = f"https://data.cambridgema.gov/resource/{dataset}.json?$select={fields}"
     if ids is not None:
-        if not ids or not all(re.fullmatch(r"[0-9-]+", x) for x in ids):
+        if not ids or not all(re.fullmatch(r"[a-zA-Z0-9.-]+", x) for x in ids):
             raise ValueError(f"Recheck lookup IDs for {dataset}")
-        url += "&$where=" + quote(key + " in ('" + "','".join(ids) + "')")
+        match = key + " in ('" + "','".join(ids) + "')"
+        if since:
+            match += f" and issue_date >= '{since}'"
+        url += "&$where=" + quote(match)
     with urlopen(url, timeout=30) as response:
         result = json.load(response)
     if len(result) >= 1000:
@@ -100,11 +103,11 @@ def check(root):
     print("City API matches requested", dict(counts))
     if failed:
         raise ValueError(f"Review dated City records for {failed}")
-    check_houses(root, table("addresses.csv"))
+    check_houses(root, table("addresses.csv"), lots)
     check_plans(root, table("building-permits.csv"))
 
 
-def check_houses(root, addresses):
+def check_houses(root, addresses, lots):
     cards, keys = {}, set()
     for path in (root / "building-models/specs").glob("*.json"):
         model = json.loads(path.read_bytes())
@@ -129,7 +132,10 @@ def check_houses(root, addresses):
             if saved.get(title) != value:
                 raise ValueError(f"Review {title} for house {h['row']}")
             checked[field] += value is not None
-    # Include adjacent 34 Lawn and the aliases for three waterfront sites.
+    # Include the solar hosts, adjacent 34 Lawn, Kinnaird and waterfront aliases.
+    roofs = json.loads((root / "viewer/commercial-roofs.json").read_bytes())
+    solar = {int(i) for i, (_, _, parts, *_) in roofs.items() if any(p[0] == 0 for p in parts)}
+    keys.update((roofs[str(i)][0], lots[i]) for i in solar)
     ids = {a["address_id"]: a for a in addresses if (a["building_id"], a["maplot"]) in keys
            or a["address_id"] in {"14299", "26064", "72", "32506", "35359", "9643", "9730"}}
     labels = "address_id,full_addr,maplot,building_id"
@@ -137,6 +143,62 @@ def check_houses(root, addresses):
         if any(r[k] != ids[r["address_id"]][k] for k in labels.split(",")):
             raise ValueError(f"Review door {r['address_id']}")
     print(len(cards), "house cards", dict(checked), len(ids), "City addresses")
+    check_later_work({h["lot"]: h["row"] for h in cards.values()}, ids.values())
+    check_solar(ids)
+
+
+def check_later_work(houses, doors):
+    # Issue dates later than the last day of the lidar collection window.
+    # A permit on a lot does not tell us whether a roof was changed.
+    expected = {
+        "qu2z-8suj": {
+            "135103": (9544, "2021-12-14", "Complete"),
+            "172760": (16812, "2022-06-24", "Active"),
+            "186165": (8000, "2022-07-27", "Active"),
+            "280490": (12736, "2024-08-01", "Complete"),
+            "1216192": (14580, "2026-09-14", "Active"),
+        },
+        "79ih-g44d": {
+            "144911": (8000, "2021-09-21", "Complete"),
+            "247628": (14580, "2023-10-27", "Complete"),
+        },
+        "ddej-349p": {"1227064": (8000, "2026-09-04", "Active")},
+        "qwvv-deed": {
+            "114711": (8761, "2021-05-19", "Complete"),
+            "114712": (8761, "2021-05-19", "Complete"),
+        },
+    }
+    for dataset, cases in expected.items():
+        entries = request(dataset, "id,mbl,full_address,issue_date,status",
+                          "mbl", sorted(houses), since="2021-04-25")
+        if Counter(x["id"] for x in entries) != Counter(cases.keys()):
+            raise ValueError(f"Recheck house work in {dataset}")
+        for x in entries:
+            door = x["full_address"].split(",")[0]
+            if not any(a["full_addr"] == door and a["maplot"] == x["mbl"] for a in doors):
+                raise ValueError(f"Unmatched address on {dataset} permit {x['id']}")
+            if cases[x["id"]] != (houses[x["mbl"]], x["issue_date"][:10], x["status"]):
+                raise ValueError(f"Review house, issue date and status for {dataset} permit {x['id']}")
+        print(len(entries), "later house records in", dataset)
+
+
+def check_solar(doors):
+    # Address ID and permit date, never a position inferred from a system centroid.
+    systems = {
+        "BDVB0C0g": ("26254", "2009-12-31"), "McRXF577": ("567", "2014-10-06"),
+        "eJ7K5Rja": ("8012", "2015-03-09"), "8YIbdlpz": ("8012", "2023-03-13"),
+        "DRehiGEM": ("3872", "2014-05-05"), "uP9Mjrxv": ("2495", "2015-12-23"),
+        "FIrzg6bx": ("2073", "2014-04-01"), "F7eSGsli": ("4332", "2013-06-18"),
+        "TR7kdgND": ("2225", "2023-05-11"), "fiJkNGgf": ("10303", "2018-04-12"),
+    }
+    fields = "systemid,systemtype,streetaddress,permitissuedate"
+    for r in fetch("5a85-fb2s", "systemid", sorted(systems), fields):
+        address, issued = systems[r["systemid"]]
+        kind = "Solar Hot Water" if address == "3872" else "PV"
+        if (r["systemtype"], r["streetaddress"], r["permitissuedate"][:10]) != (
+                kind, doors[address]["full_addr"], issued):
+            raise ValueError(f"Review solar system {r['systemid']}")
+    print(len(systems), "solar inventory entries")
 
 
 def check_plans(root, permits):
@@ -161,8 +223,10 @@ def check_plans(root, permits):
 
     with (root / "docs/audit/landmarks-plans.csv").open() as f:
         plans = {x["permit"]: x for x in csv.DictReader(f)}
-    print("Planned permits, applicant sewer answer", dict(Counter(
-        current[k].get("storm_sewer_connections") for k in plans)))
+    sewer = Counter(current[k].get("storm_sewer_connections") for k in plans)
+    if sewer != {True: 54, False: 12}:
+        raise ValueError(f"Review the applicant sewer answers for drawn plans {sewer}")
+    print("Planned permits, applicant sewer answer", dict(sewer))
 
     revisions = {p["revision"]: p for p in plans.values() if p["revision"]}
     expected = set(revisions) | {"1235559"}  # personnel change at 79 Rice

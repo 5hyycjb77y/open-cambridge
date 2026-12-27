@@ -86,3 +86,23 @@ test("ground comparisons distinguish severe conflicts from a possible change of 
     assert.equal(row[position==="Start"?6:7] == null,reason==="conflict");
   }
 });
+
+test("paired stormwater footprints keep both IDs and competing years", () => {
+  const pairs = rows.filter(r => r[9]?.practice);
+  assert.equal(pairs.length,360);
+  assert.equal(new Set(pairs.map(r=>r[9].practice.id)).size,360);
+  assert.equal(pairs.filter(r=>r[9].practice.yearsDiffer).length,24);
+  assert.equal(pairs.filter(r=>r[9].practice.labelsDiffer).length,28);
+  assert.ok(pairs.every(r=>r[1]==="wet_structures" && r[6]===null && r[7]===null));
+  const sample = find("wet_structures",274199);
+  assert.match(sample[4],/2018 for the structure and 2016 for the practice/);
+  assert.equal(confidence(sample),"Reported installation years differ");
+  const id = sample[9].practice.id;
+  assert.equal(id,862);
+  const url = new URL(recordURL([null,"wet_bmp",id],index.sources.wet_bmp));
+  assert.match(url.pathname,/\/27\/query$/);
+  assert.equal(url.searchParams.get("where"),"OBJECTID=862");
+  assert.ok(url.searchParams.get("outFields").split(",").includes("Installed"));
+  assert.equal(confidence(find("wet_structures",769075)),"Compare City descriptions");
+  assert.match(find("wet_structures",769075)[4],/no year for the structure and 2020 for the practice/);
+});

@@ -5,6 +5,7 @@ import {join} from "node:path";
 import {createHash} from "node:crypto";
 import {gunzipSync} from "node:zlib";
 import assert from "node:assert/strict";
+import {records, nearestStreet, distance2} from "../../trees/records.mjs";
 import {bikeEvidence} from "../../grid/bike-evidence.mjs";
 
 const file = path => new URL(path,import.meta.url);
@@ -31,12 +32,35 @@ for (const row of planned) {
   else groups[1].push(row);
 }
 assert.deepEqual(groups.map(g=>g.length),[51,42,32,3]);
-assert.equal(rows.filter(checked).length,86);
+assert.equal(rows.filter(checked).length,90);
 assert.equal(rows.length,666);
 
 function compare(name, text) {
   if (write) writeFileSync(file(name),text);
   else assert.equal(read(name).toString()===text,true,name+" differs from the latest checks");
+}
+
+// Sample nine positions at tenths of the drawn length. This only screens
+// street labels. Some facility names cover a whole project or a path.
+const centerlines = records({
+  trees:[], outline:[], water:[], streets:roads.filter(r=>r[3]).map(r=>[r[3],r[8]])
+}).streets;
+function sample(paths) {
+  let length = 0;
+  const segments = [];
+  for (const p of paths) {
+    for (let i=2;i<p.length;i+=2) {
+      const x=p[i-2]/10, y=p[i-1]/10, dx=p[i]/10-x, dy=p[i+1]/10-y;
+      const d = Math.hypot(dx,dy);
+      if (d) segments.push({x,y,dx,dy,start:length,d});
+      length += d;
+    }
+  }
+  return Array.from({length:9},(_,i)=>{
+    const position = (i+1)*length/10;
+    const {x,y,dx,dy,start,d} = segments.find(s=>s.start+s.d>=position);
+    return {x:x+dx*(position-start)/d,y:y+dy*(position-start)/d};
+  });
 }
 
 if (raw>=0 || fetchData) {
@@ -49,6 +73,10 @@ if (raw>=0 || fetchData) {
   assert.equal(createHash("sha256").update(bytes).digest("hex"),hashes[url]);
   const original = JSON.parse(bytes).features;
   assert.equal(original.length,source.count);
+  let named=0, datedPlans=0;
+  const distant = [];
+  const nameChecks = new Map([[141,"Brookline St"], [244,"DeWolfe St"], [287,"Quincy St"],
+    [366,"Alewife Brook Pkwy"], [620,"Kirkland St"], [621,"Quincy St"], [623,"Quincy St"]]);
   const lines = ["row,street_in_gis,april_2026_status,facility_type,year_added_field,review,scope,city_source,additional_source,photo_source"];
   const escape = text => '"'+String(text??"").replaceAll('"','""')+'"';
   for (const row of rows) {
@@ -58,13 +86,32 @@ if (raw>=0 || fetchData) {
     assert.equal(name,p.FacilityType);
     assert.equal(Boolean(p.ExistingFacility),kind==="bike");
     assert.equal(Boolean(p.PlannedFacility),kind==="plannedBike");
+    if (p.YearAdded && kind==="plannedBike") datedPlans++;
+    if (kind==="plannedBike") assert.equal(row[4],"No existing facility code. Planned code "+p.PlannedFacility.toFixed(1));
+    const same = centerlines.get(p.STREET);
+    const points = sample(row[8]);
+    if (same) {
+      named++;
+      const minimum = Math.min(...points.flatMap(pt=>same.map(line=>distance2(pt,line))));
+      if (minimum>100**2) distant.push(id);
+    }
+    if (nameChecks.has(id)) {
+      const target = nameChecks.get(id);
+      const n = points.filter(pt=>nearestStreet(centerlines,pt).name===target).length;
+      assert.equal(n,id===620 ? 6 : 9);
+      console.log("Row", id, "says", p.STREET, "and follows", target, "at", n, "of 9 samples");
+    }
     const item = checked(row);
     if (!item && kind==="bike") continue;
     const links = item?.links.map(([,url])=>url)??[];
     lines.push([id,p.STREET,kind==="bike"?"Existing":"Planned",name,p.YearAdded,
       item?.title??"Installation unverified",item?.text,links[0],links[1],links[2]].map(escape).join(","));
   }
-  assert.equal(lines.length,138);
+  assert.equal(datedPlans,21);
+  assert.equal(named,558);
+  assert.deepEqual(distant,[109,244,287,500,620,621,623,636]);
+  console.log("Minimum sampled distance to same-name street over 100 feet",distant);
+  assert.equal(lines.length,142);
   compare("bike-review.csv",lines.join("\n")+"\n");
   console.log("Checked source names, planned and existing codes for 666 retained City bike rows.");
 }
@@ -119,4 +166,4 @@ svg.push(`<text x="1017" y="748" font-size="17" fill="#c6dedf">Counts describe G
 <text x="44" y="857" font-size="17" fill="#c6dedf">City of Cambridge GIS and Department of Transportation · Lines show April geometry. Existing facilities are omitted.</text>
 </g></svg>\n`);
 compare("bike-review.svg",svg.join("\n"));
-console.log("Checked 128 plan rows, 77 with notes. Nine earlier existing lines also have updates.");
+console.log("Checked 128 plan rows, 77 with notes. 13 earlier existing lines also have notes.");

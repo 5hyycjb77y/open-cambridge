@@ -105,7 +105,7 @@ def houses(snapshot, rows, parcels, addresses, add, aerial):
             slice_ft=area["slice_ft"], slice_sqft=area["model_sqft"],
             assessor_bas_sqft=area["assessor_sqft"], aerial=aerial(b[3])))
     print("House median of reported roof errors (ft)", {
-        field: statistics.median(r[field] for r in result)
+        field: round(statistics.median(r[field] for r in result), 3)
         for field in ("median_error_ft", "walk_median_error_ft")})
     return csv_text(result)
 

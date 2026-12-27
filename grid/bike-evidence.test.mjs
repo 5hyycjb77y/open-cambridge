@@ -17,7 +17,7 @@ test("bike notes follow the reviewed archive and layer, never row number alone",
   assert.equal(planned.length,128);
   assert.equal(planned.filter(r=>at(r[2])).length,77);
   const checked = records.filter(r=>at(r[2]));
-  assert.equal(checked.length,86);
+  assert.equal(checked.length,90);
   for (const row of checked) {
     const note = at(row[2]);
     assert.equal(new Set(note.links.map(([,url])=>url)).size,note.links.length);
@@ -43,6 +43,10 @@ test("later project reports do not turn the original plans into surveyed lanes",
   assert.match(at(581).text,/Ellery/);
   assert.match(at(583).text,/Antrim/);
   assert.match(at(516).text,/during construction/);
+  assert.match(at(141).text,/Brookilne St.*Brookline Street/);
+  assert.match(at(244).text,/Bow St.*DeWolfe/);
+  assert.match(at(287).text,/Bow St.*Quincy/);
+  assert.match(at(366).text,/Alewfie Brook Parkway Path.*Alewife Brook Parkway/);
   assert.match(at(327).text,/opening date need confirmation/);
   assert.match(at(534).text,/2027 for installation/);
   assert.match(at(542).text,/2027–28/);

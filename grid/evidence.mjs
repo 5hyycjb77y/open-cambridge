@@ -1,17 +1,8 @@
+import { comparison } from "./river-evidence.mjs";
+export { comparison };
+
 // The snapshot remains offline. Only an explicit lookup sends a City record ID.
 const images = "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/";
-const sheet = "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=41";
-
-// Join on both identifiers so a later OBJECTID cannot silently inherit a note.
-export function comparison([,src,id,title,note]) {
-  if (src !== "wet_manholes") return null;
-  if (id === 821 && title.endsWith(" · S23SMH2215") && note?.includes("Surface elevation 27.91 ft.") && !note.includes("Invert elevation"))
-    return {sheet, text:"River at William · The 2022 plan gives a 27.37 ft rim and 16.97 ft inverts. GIS lists a 27.91 ft surface and no usable invert."};
-  if (id === 4726 && title.endsWith(" · S30SMH3125") && note?.includes("Surface elevation 29.66 ft. Invert elevation 20.80 ft."))
-    return {sheet, text:"River near Kinnaird · The 2022 plan gives a 29.23 ft rim and 20.83 ft invert. GIS lists 29.66 and 20.80 ft. Check the removal plans."};
-  return null;
-}
-
 export function sourceDate(src, source) {
   if (!source.date) return "Source date unknown";
   if (src.startsWith("wet_") || src === "work" || src === "index")
@@ -24,7 +15,11 @@ export function confidence(row) {
   if (kind === "pending") return "Other status · check source";
   if (row[4]?.startsWith("Proposed.") || extra?.status === "proposed" || kind === "plannedBike")
     return "Proposal · installation unconfirmed";
-  if (extra?.flags?.length || comparison(row)) return "Check conflicting values";
+  if (extra?.flags?.length) return "Check conflicting values";
+  if (extra?.practice?.yearsDiffer) return "Reported installation years differ";
+  if (extra?.practice?.labelsDiffer) return "Compare City descriptions";
+  const plan = comparison(row);
+  if (plan) return plan.label;
   if (extra?.ground?.reason === "datum") return "Check elevation reference";
   if (kind === "retired") return "Retired record · location approximate";
   if (extra?.clipped) return "Partial geometry · depth unknown";
@@ -50,7 +45,7 @@ export function imageURL(cell, width, historic = false) {
 export function recordURL([,src,id], source, live = false) {
   if (!src.startsWith("wet_") || !source.fields || !Number.isSafeInteger(id)) return source.url;
   const fields = [...source.fields];
-  if (src !== "wet_bmp") fields.push(src === "wet_drains" ? "INSTALL_DATE" : "INSTALLDATE");
+  fields.push(src === "wet_bmp" ? "Installed" : src === "wet_drains" ? "INSTALL_DATE" : "INSTALLDATE");
   const query = new URLSearchParams({
     where: "OBJECTID=" + id + (src === "wet_whydrants" ? " AND SUBTYPE=2" : ""),
     outFields: fields.join(","), returnGeometry: String(live), f: live ? "json" : "pjson"

@@ -146,6 +146,17 @@ def ledger():
             evidence[row].append(path.stem)
 
     plan_csv, permits = plans(EDITION, rows, parcels, addresses, selected)
+    model_index = {int(m["row"]): m for m in table("walk/tiles/models.csv")}
+    # Identical peak attributes can recur across separate parts of a complex.
+    # Only report this as a review lead. It is never a correction to the City data.
+    peers = Counter((b[5][0][0], b[1]) for b in rows.values() if b[5] and b[1])
+    peak_gaps = Counter()
+    shared_peak = Counter()
+    for link in table("data/building-parcel-overlaps.csv"):
+        i = int(link["source_row"])
+        if i in selected:
+            require((float(link["peak_ft"] or 0) or None) == (rows[i][1] or None),
+                    f"Footprint peak disagreement at {i}")
     output = io.StringIO()
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(["snapshot", "row", "building_id", "kind", "parcel_label", "primary_lot",
@@ -165,6 +176,22 @@ def ledger():
                 all(abs(p["footprint_share_pct"] - pct) <= .000051 for p, (_, pct) in zip(links, b[5])),
                 f"Overlap mismatch at {row}")
         mesh = b[6] or [None] * 5
+        require((row in model_index) == bool(b[6]), f"Mesh presence at {row}")
+        if b[6]:
+            m = model_index[row]
+            require((b[0], feature["model_id"], mesh[0], mesh[2], mesh[3], mesh[4], b[1]) ==
+                    (m["building_id"], m["model_id"], m["date"], m["method"], m["tile"],
+                     float(m["peak_above_ground_ft"]), float(m["footprint_peak_ft"] or 0) or None)
+                    and abs(100 * float(m["iou"]) - mesh[1]) <= .051,
+                    f"City model identity, peak or shape match at {row}")
+            gap = b[1] is not None and abs(b[1] - mesh[4]) >= 5
+            require(gap == ("peak_gap_5ft" in feature["flags"]), f"Peak flag at {row}")
+            if b[1] is not None:
+                for threshold in (0, 5, 10, 20, 30):
+                    if abs(b[1] - mesh[4]) >= threshold:
+                        peak_gaps[threshold] += 1
+                        if b[5] and peers[b[5][0][0], b[1]] > 1:
+                            shared_peak[threshold] += 1
         writer.writerow([EDITION, row, b[0], b[2], parcels[b[5][0][0]][0] if lots else "",
                          feature["primary_loc_id"], "|".join(lots[1:]),
                          b[5][0][1] if lots else None, "|".join(sorted(selected[row])),
@@ -172,6 +199,8 @@ def ledger():
                          "|".join(evidence[row]), "|".join(citations[row]), aerial(b[3]),
                          "|".join(record for lot in lots for record in permits.get(lot, ()))])
     print(len(selected), "rows", Counter(g for groups in selected.values() for g in groups))
+    print("Minimum gap (ft), total and shared peak on the same primary lot",
+          [(t, peak_gaps[t], shared_peak[t]) for t in sorted(peak_gaps)])
     return {"landmarks.csv": output.getvalue(), "landmarks-houses.csv": house_csv,
             "landmarks-plans.csv": plan_csv}
 

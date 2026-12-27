@@ -46,6 +46,21 @@ notes.get(620).text += "Kirkland between Oxford and Quincy. The City lists separ
 for (const id of [621,623])
   notes.get(id).text += "Quincy between Cambridge and Kirkland. The City lists a completed northbound separated lane only.";
 
+const centerlines = ["City street names · Oct 29, 2026", city + "gis/gisdatadictionary/trans/trans_centerlines"];
+const connections = ["City data report · 2023 photos", city +
+  "-/media/files/cdd/transportation/bike/bikereports/20231023bicyclingincambridgedatareport_final.pdf#page=22"];
+for (const [id, street] of [[244, "DeWolfe"], [287, "Quincy"]])
+  add([id], "Check street name",
+    "The GIS field says Bow St. This line follows " + street +
+    " Street. The City describes a single 2020 project on DeWolfe, Bow and Quincy.",
+    connections, centerlines);
+add([141], "Brookline Street · check spelling",
+  "The GIS street field reads Brookilne St. The line follows Brookline Street on the City centerline map.",
+  centerlines, report(12));
+add([366], "Alewife Brook Parkway · check spelling",
+  "The GIS street field reads Alewfie Brook Parkway Path. The path follows Alewife Brook Parkway. Current path conditions need a separate check.",
+  centerlines, ["City cycling map", city + "-/media/files/cdd/maps/bike/cddmap_bike_wayfind_outbound.pdf#page=1"]);
+
 add(range(542,565), "Cambridge Street · staged work",
   "The City reported sidewalk and utility work on Sept 16, 2026. The project table schedules installation between Prospect and Second for 2027–28. Check the specific block before assuming a lane is open.",
   ["Project update · Sept 16, 2026", projects + "cambridgestreetsafetyimprovementproject"], status);

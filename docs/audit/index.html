@@ -98,7 +98,7 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 <h2>Which outfalls discharged?</h2>
 <div class="pair">
 <div>
-<p>The <a href="https://www.cambridgema.gov/services/combinedseweroverflows">City lists seven open overflow sites</a>. In 2025, only three had reported discharges. The City recorded 19 activations on Alewife Brook and six on the Charles River. The same storm can activate several sites.</p>
+<p>The <a href="https://www.cambridgema.gov/services/combinedseweroverflows">City lists seven open overflow sites</a>. In 2025, only three had reported discharges. The City recorded 19 activations on Alewife Brook and six on the Charles River. The daily tables show volume on 17 distinct dates. On two of those dates, all three sites reported volume.</p>
 <p>Most of the volume came from <a href="../../grid/#-10,-8~mains~wet_outfalls-131">CAM401A</a>. The City reported 17 activations there. Its hydraulic model estimated nine for the same year. The chart shows <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=25">reported results</a>. Some sites needed modeling to fill gaps in monitoring.</p>
 </div>
 <figure><a href="overflows-2025.csv"><img src="overflows.svg" width="640" height="424" alt="Monthly overflow volumes in 2025 peaked in October. Alewife Brook received 10.19 million gallons over the year and the Charles River received 0.53 million."></a>
@@ -110,12 +110,33 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 <p class="small"><a href="README.md#checking-reported-overflows">Match sites to records</a> · <a href="https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting">Latest City notifications ↗</a></p>
 </div>
 </section>
+<section id="runoff">
+<span class="tag">Stormwater · Two City inventories</span>
+<h2>One footprint, two installation years</h2>
+<div class="pair">
+<div>
+<p><a href="../../grid/#7,3~mains~wet_structures-274199">Structure 274199</a> and <a href="../../evidence/records/stormwater-years.json">stormwater practice 862</a> occupy the same mapped space. One record says 2018, the other 2016. They may describe different stages of work. The atlas now links both records.</p>
+<p>At <a href="../../grid/#5,8~mains~wet_structures-769075">another site</a>, the structure record describes infiltration and the stormwater layer says detention. Twenty-eight pairs have different labels. Some are simply different names for related equipment.</p>
+</div>
+<div>
+<table aria-label="Installation years for stormwater footprints shared between two City layers">
+<thead><tr><th>Installation fields</th><th>Pairs</th></tr></thead>
+<tbody>
+<tr><td>Same year</td><td>188</td></tr>
+<tr><td>Different years</td><td>24</td></tr>
+<tr><td>Year in only one record</td><td>134</td></tr>
+<tr><td>No year recorded</td><td>14</td></tr>
+</tbody><tfoot><tr><td>Mapped once</td><td>360</td></tr></tfoot>
+</table>
+<p class="small"><a href="README.md#stormwater-footprints">How we matched the two layers</a> · <a href="../../layers/grid-references/stormwater.csv">Paired records</a></p>
+</div></div>
+</section>
 <section id="ground">
 <span class="tag">Ground elevations · 2018 to 2026</span>
 <h2>Why a 42-foot depth disappeared</h2>
 <div class="pair">
 <div>
-<p>At <a href="../../grid/#-9,-2~mains~wet_manholes-3194">manhole S61SMH7205</a>, the City’s utility record gives a surface of 54.56 ft. Two older ground models put the land nearby around 24½ ft on the City Base scale. Even a change of elevation reference cannot explain that gap.</p>
+<p>At <a href="../../grid/#-9,-2~mains~wet_manholes-3194">manhole S61SMH7205</a>, the City’s utility record gives a surface of 54.56 ft. Two older ground models put the land nearby around 24½ ft on the City Base scale. Neither City Base nor NAVD88 explains that gap.</p>
 <p>The old estimate at the start of <a href="../../grid/#-9,-2~mains~depth~wet_gravity-2785">main 2785</a> was about 42 ft below the surface. We withdrew it. The other end still has enough evidence for an estimate of 11.6 ft. Only a profile or survey could resolve the difference.</p>
 </div>
 <figure><a href="../../grid/#-9,-2~mains~wet_manholes-3194"><img src="ground.svg" width="640" height="364" alt="Surface reported as 54.56 feet against City Base equivalents of 24.58 feet from City terrain and 24.47 feet from USGS terrain."></a>
@@ -123,11 +144,11 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 </div>
 <div class="details">
 <p>We could compare <strong>6,489 of 7,237</strong> in-service manholes and catch basins with usable surface readings. The 2018 City and 2021 USGS elevations had to agree within a foot, with no steep change across the four USGS samples.</p>
-<p>In <strong>26 cases</strong> the reading missed both terrain values by more than five feet under either reference. That cost four endpoint estimates at two manholes. Another 70 readings could reflect a difference in reference alone. We kept both groups in the <a href="ground-review.csv">ground review list</a> and marked them separately.</p>
+<p>In <strong>26 cases</strong> the reading missed both terrain values by more than five feet on both the City Base and NAVD88 scales. We withheld four endpoint estimates at two manholes. Testing an older reference changes three borderline comparisons and leaves those four estimates unresolved. Another 70 readings could reflect a difference in reference alone. We kept both groups in the <a href="ground-review.csv">ground review list</a> and marked them separately.</p>
 <p class="small"><a href="https://www.cambridgema.gov/gis/gisdatadictionary/topography/elevation_dtm_breaklines">2018 City terrain</a> · <a href="https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/metadata/MA_CentralEastern_2021_B21/MA_CentralEastern_2_2021/reports/Central_East_MA_NIR_lidar_Report_Final_Signed.pdf#page=6">2021 USGS lidar</a> · <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/floodviewer2022faqandlayerdefinitions.pdf#page=4">City elevation reference</a> · <a href="README.md#comparing-ground-elevations">Method and limits</a></p>
 </div>
 </section>
-<section>
+<section id="river">
 <span class="tag">A closer look · River Street</span>
 <h2>One manhole, two elevations</h2>
 <div class="pair">
@@ -153,19 +174,71 @@ section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
 <p class="small"><a href="../../walk.html#place=river~underground">Explore the separate River &amp; Pleasant plan study →</a></p>
 </div>
 </div>
+<div class="pair">
+<figure><a href="river-review.svg"><img src="river-review.svg" width="650" height="654" alt="GIS surfaces range from 0.53 ft below to 1.29 ft above the corresponding plan rims."></a>
+<figcaption>Sixteen paired elevations. Positive values mean the GIS surface is higher. <a href="river-review.csv">Download all 28 readings</a>.</figcaption></figure>
+<div>
+<h3>Does a matching name identify a structure?</h3>
+<p>We read 28 callouts on ten sheets plotted April 15, 2022. We linked 24 to distinct GIS points by label and location. Sixteen pairs include both a plan rim and a GIS surface. The median absolute difference is about three inches. These two fields may describe different physical surfaces.</p>
+<p>The largest gap is at <a href="../../grid/#2,6~mains~wet_manholes-841">S23SMH2210</a>. The GIS surface is 27.66 ft. The <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=42">River Street sheet</a> shows a 26.37 ft rim. The <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=46">Green Street sheet</a> prints the same ID at another location with a 24.22 ft rim. We left the second reading unassigned.</p>
+<p>An unopened structure is another limit. <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=39">Sheet EX-1.03</a> gives a rim for <a href="../../grid/#0,7~mains~wet_manholes-1244415">S30SMH0765</a> but says the crew could not open it. The drawing cannot confirm the invert in GIS.</p>
+</div></div>
+</section>
+<section id="bridges">
+<span class="tag">Charles River · March 20, 2021 flight</span>
+<h2>Two roads above the river</h2>
+<div class="pair">
+<figure><a href="bridge-profiles.svg"><img src="bridge-profiles.svg" width="640" height="670" alt="Two road profiles. Both previous estimates sit below the USGS elevations. The revised curves follow the intervening points closely."></a>
+<figcaption>Each graph uses its own distance scale. The earlier Harvard curve stops at the illustrated abutment. <a href="bridge-samples.csv">Download 122 samples</a>.</figcaption></figure>
+<div>
+<h3>Why were both roads too low?</h3>
+<p>The ground map leaves bridge decks out. Walk estimated their heights from photographs. The revised roads follow <a href="bridges.md">USGS laser measurements</a> of the decks themselves.</p>
+<p>We left out every other location when fitting the curves. At 56 road locations beyond the start of each crossing, the old profiles averaged about seven feet too low on BU Bridge and nine feet too low on Harvard Bridge.</p>
+<p>Both new curves come within a tenth of a foot on average at those locations. That checks the fit within one flight. It cannot tell us today’s road height or how much room a boat has underneath.</p>
+<h3>Where does the rain go?</h3>
+<p>The <a href="https://archives.lib.state.ma.us/server/api/core/bitstreams/c539510b-a525-4020-8a73-6b5243fba4e9/content#page=69">state’s 2015 plan</a> records a treatment system installed during BU Bridge’s 2009–11 deck replacement. It was designed to remove oil and sediment from runoff. We could not link it to a specific discharge point.</p>
+<p class="small"><a href="../../walk.html#point=437,-9000">Walk BU Bridge</a> · <a href="../../walk.html#massave=bridge">Walk Harvard Bridge</a> · <a href="bridges.md">Flight records and limits</a></p>
+</div>
+<figure><a href="../../evidence/photos/bu-bridge-arch.jpg"><img src="../../evidence/photos/bu-bridge-arch.jpg" alt="BU Bridge arch with overhead lattice, green bike lanes and double yellow center line."></a>
+<figcaption><a href="../../evidence/records/bu-bridge-arch.json">BU Bridge</a> opened as Cottage Farm Bridge in 1928. The <a href="https://www.bu.edu/bridge/archive/1999/05-14/features11.html">1949 ceremony</a> marked its renaming.</figcaption></figure>
+<figure><a href="../../evidence/photos/harvard-bridge-deck.jpg"><img src="../../evidence/photos/harvard-bridge-deck.jpg" alt="View toward Boston along the west sidewalk of Harvard Bridge with white flexible posts and a guardrail."></a>
+<figcaption><a href="../../evidence/records/harvard-bridge-deck.json">Harvard Bridge</a> opened on <a href="https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1200/ma1293/data/ma1293data.pdf#page=4">September 1, 1891</a>. The posts in this view document a much later street layout.</figcaption></figure>
+</div>
+<p class="small">Both photographs by mterwiesch · December 26, 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Open each photo for a larger view.</p>
+</section>
+<section id="shore">
+<span class="tag">Historical maps · 1885–1982</span>
+<h2>How much land used to be water?</h2>
+<div class="grid">
+<figure><a href="shoreline.svg"><img src="shoreline.svg" alt="Comparison of Cambridge’s historic shoreline with modern water polygons, highlighting differences along the MIT riverfront and in East Cambridge."></a></figure>
+<div>
+<p>Twenty highlighted areas in the <a href="../../topo/#date=1886">1886 view</a> total about 127 hectares. A direct comparison of mapped water with the City layer gives about 147 hectares. The extra area includes narrow strips where map alignment matters.</p>
+<p>The old sheet dates the survey to 1885–86 and the edition to 1893. Neither comparison establishes how much land people filled or when they did it.</p>
+<a href="shoreline.md">See all eight map dates and the area checks ↗</a>
+</div>
+</div>
 </section>
 <section>
 <span class="tag">Beyond the sewers</span>
 <h2>What else changed?</h2>
 <div class="pair">
 <article>
-<h3>Streets, parking and trees</h3>
+<a href="tree-lidar.svg"><img src="tree-lidar.svg" alt="Two estimates of 26 feet predate the planting records. A separate 71-foot reading is consistent with a mature beech."></a>
+<h3>Tree dates and parking counts</h3>
+<p>The viewer no longer applies 17 old canopy measurements to trees planted after the scan. An elm in <a href="../../trees/#date=2026-12-25&amp;row=40584">Carl Barron Plaza</a> has a 2024 planting entry. Its former 26 ft estimate came from 2021.</p>
 <p>6,076 tree records with no short label had a fuller name. The <a href="../../trees/">tree finder</a> now shows it and flags unusual pairings. On Cambridge Street, the corrected survey comparison is 173 spaces. The <a href="../../parking/">curb model</a> estimates 179.</p>
 <a href="streets.md">Surface checks and sources ↗</a> · <a href="README.md#places-and-permits">Permit corrections</a>
 </article>
 <article>
+<a href="bike-review.svg"><img src="bike-review.svg" alt="The City file shows 128 planned alignments. Completion reports cover the corridors containing 32 of them."></a>
+<h3>Bike lanes, lights and shelters</h3>
+<p>We added dated notes to 90 bicycle segments. Some streets listed as planned in April have later completion reports. The project limits alone cannot confirm every turn or pavement marking.</p>
+<p>We checked 42 pairs of lights at the same position. Of 67 shelter records, 36 share an ID with a bus stop within 100 ft in the December 2026 schedule.</p>
+<a href="bike-review.csv">Bike rows</a> · <a href="light-review.csv">Lights</a> · <a href="shelter-review.csv">Shelters</a>
+</article>
+<article>
 <h3>Previously improved structures</h3>
-<p>2,822 selected features were checked against the original footprint and parcel links. At 585 Kendall, the waterfront model now uses an estimated 250 ft main body. The proposed screen has a separate height. Most façade details remain illustrative.</p>
+<p>2,822 selected features were checked against the original footprint and parcel links. At 585 Kendall, the waterfront model now uses an estimated 250 ft main body. The proposed screen has a separate height. The separate review of 53 proposed structures distinguishes permit records from completed work. Most façade details remain illustrative.</p>
 <a href="landmarks.md">Building review ↗</a> · <a href="landmarks.csv">Rows and aerials</a>
 </article>
 <article>

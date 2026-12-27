@@ -245,7 +245,9 @@ def _feature(key, row, holes, regional, practices, section=None, screen=None):
     elif kind in ("vault", "green"):
         info.append("Mapped footprint. Vertical extent unknown.")
         if key == "structures" and _rings(g) in practices:
-            info.append(f"Also stormwater BMP #{practices[_rings(g)]}.")
+            from .grid_stormwater import describe
+            note, extra["practice"] = describe(a, practices[_rings(g)])
+            info.append(note)
     else:
         depth = a.get("DEPTH")
         if _number(depth) and depth > 0:
@@ -328,8 +330,20 @@ def build(directory: Path):
         if a.get("FACILITYID") and a["LIFECYCLESTATUS"] == "IS":
             holes[a["FACILITYID"]].append(row)
     footprints = {_rings(r["geometry"]) for r in data["structures"]}
-    practices = {_rings(r["geometry"]): r["attributes"]["OBJECTID"] for r in data["bmp"]
-                 if _rings(r["geometry"]) in footprints}
+    from .grid_stormwater import read as stormwater_pairs
+    pairs = stormwater_pairs()
+    practices = {}
+    for row in data["bmp"]:
+        shape = _rings(row["geometry"])
+        if shape not in footprints:
+            continue
+        attributes = row["attributes"]
+        match = pairs.get(attributes["OBJECTID"])
+        if not match or match["practice_type"] != attributes["Type"] or shape in practices:
+            raise ValueError("Review changed stormwater practice overlay")
+        practices[shape] = match
+    if len(practices) != len(pairs):
+        raise ValueError("Missing stormwater footprint pairs")
     features = []
     for key, rows in data.items():
         if key in ("mwra", "sections"):
@@ -345,7 +359,7 @@ def build(directory: Path):
             section = sections.get(row["attributes"]["OBJECTID"]) if key == "gravity" else None
             features.append(_feature(key, row, holes, regional, practices, section, screen))
     sources["wet_mwra"]["note"] += f" All {len(regional)} rows match gravity mains by OBJECTID and path. Counted once."
-    sources["wet_bmp"]["note"] += f" {len(practices)} exact footprint matches retained only as structures."
+    sources["wet_bmp"]["note"] += f" {len(practices)} footprints match at 0.1 ft and are shown once with both labels. Installation years checked December 27, 2026."
     sources["wet_pumps"]["note"] += f" Excluded {sum(r['attributes']['SUBTYPEFIELD'] == 4 for r in data['pumps'])} generators."
     sources["wet_whydrants"]["note"] += " Hydrant branches only. No service laterals."
     sources["wet_gravity"]["note"] += (
