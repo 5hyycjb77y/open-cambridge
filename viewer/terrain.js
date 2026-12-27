@@ -851,6 +851,9 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
     const faces = (index ? index.length : p.count) / 3, moved = index && new Uint8Array(p.count);
     // A stoop's own boxes start just below ground. Deepen those instead of adding a wall.
     const solid = mesh.name === "Illustrated entry";
+    // On a downhill flight several tread tops may be below the house
+    // datum. Only the bottom vertices of the risers reach the footing.
+    const foot = mesh.userData.entryFoot;
     const bases = mesh.material.userData.architecture && new Float32Array(p.count);
     if (bases) mesh.geometry.setAttribute("wallBase", new T.BufferAttribute(bases, 1));
     // Killian Court is a single rotated assembly. Its wings share a base,
@@ -892,7 +895,8 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
         if (moved) moved[i] = 1;
         const base = b ? siteAt.base : level(i), h = p.getY(i);
         if (bases) bases[i] = base;
-        const y = !b ? base + h : solid && h < -0.2 ? siteAt.bottom
+        const y = !b ? base + h : solid && h < (foot == null ? -.2 : foot+.01)
+          ? (foot == null ? siteAt.bottom : Math.min(siteAt.bottom,base+h))
           : extend && h < 0.06 ? Math.min(base + h, level(i) - MARGIN) : base + h;
         p.setY(i, y);
       }

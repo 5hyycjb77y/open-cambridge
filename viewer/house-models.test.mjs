@@ -81,6 +81,10 @@ test("Every packed building has a shape, a finish and a chimney numbered after i
 test("A model never replaces a building with its own drawing", async () => {
   const custom = await customRows();
   assert.ok(custom.size > 2000);
+  const studies = JSON.parse(readFileSync(new URL("viewer/homes/links.json", root)));
+  for (const row of Object.keys(studies)) assert.equal(custom.get(+row), "residential elevation", row);
+  const ordinary = JSON.parse(readFileSync(new URL("viewer/homes/rows.json", root)));
+  assert.ok(ordinary.some(row => !custom.has(row)), "defaults remain open to a model");
   assert.deepEqual(Object.keys(index.rows).filter((row) => custom.has(+row)).map((row) => [row, custom.get(+row)]), []);
 });
 

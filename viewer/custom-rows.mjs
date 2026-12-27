@@ -30,6 +30,10 @@ export async function customRows() {
   const claim = (row, why) => custom.has(+row) || custom.set(+row, why);
   for (const [row] of JSON.parse(readFileSync(new URL("walk/memorial-buildings.json", root)))) claim(row, "Memorial Drive");
   for (const { studies } of api.districts) for (const row of Object.keys(studies)) claim(row, "district");
+  // Only measured elevations reserve a drawing. The ordinary visual
+  // defaults in homes/rows.json can give way to a new building model.
+  const homes = JSON.parse(readFileSync(new URL("viewer/homes/links.json", root)));
+  for (const row of Object.keys(homes)) claim(row, "residential elevation");
   const pilot = new Set(api.selectPilot(0, 0, Infinity).map((site) => site.id));
   const landmarks = new Set(api.landmarks.map((l) => l.site.row));
   claim(api.foundryRow, "Foundry");

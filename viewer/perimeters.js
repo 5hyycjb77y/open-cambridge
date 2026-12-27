@@ -31,7 +31,7 @@ function boundsFor(data) {
 }
 // Apply openings only to the displayed, nearby runs. Unchanged fences
 // share the cached linework and retain the same post spacing.
-function* visibleRuns(data, x, y, radius, omitRun, splitRun) {
+export function* visibleRuns(data, x, y, radius, omitRun, splitRun) {
   for (const run of boundsFor(data)) {
     const [left, right, bottom, top, id, kind, width, path] = run;
     if (left > x + radius || right < x - radius || bottom > y + radius || top < y - radius) continue;

@@ -9,7 +9,7 @@ finish.userData.shared = true;
 
 // A wall floating above grade can also be a chimney or a utility box.
 // Require a pitched roof just below it, sloping down toward the viewer.
-function onSlope(slopes, x, y, u, v, sill) {
+export function onSlope(slopes, x, y, u, v, sill, out=.2) {
   for (const [a,b,c] of slopes) {
     const dx=b[0]-a[0], dy=b[1]-a[1], dz=b[2]-a[2];
     const ex=c[0]-a[0], ey=c[1]-a[1], ez=c[2]-a[2];
@@ -17,7 +17,7 @@ function onSlope(slopes, x, y, u, v, sill) {
     if (Math.abs(det)<1e-6) continue;
     const gx=(dz*ey-dy*ez)/det, gy=(dx*ez-dz*ex)/det;
     if (gx*u+gy*v>-.22 || Math.abs(gx*v-gy*u)>.22) continue;
-    const X=x+.2*u-a[0], Y=y+.2*v-a[1];
+    const X=x+out*u-a[0], Y=y+out*v-a[1];
     const p=(X*ey-Y*ex)/det, q=(Y*dx-X*dy)/det;
     if (p>=0 && q>=0 && p+q<=1 && Math.abs(a[2]+gx*X+gy*Y-sill)<.92) return true;
   }
