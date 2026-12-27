@@ -31,13 +31,13 @@ The City inventory covers street trees, so trees on private land are missing. [e
 
 ## How a tree is grown
 
-1. **Limbs, in order of age.** An old tree was once a young one, so it is grown from small to large. A limb forms as the treetop passes that height. Low limbs are therefore the oldest and longest, and high ones are young and steep. Each leaves the trunk at the angle for its genus and bends out toward the edge of the measured crown. The lowest starts at the height scanned for its genus. In the scans that height rises only with about the square root of tree height, because a limb stays where it formed. Under a narrow, high crown it starts up to a third higher, since a low limb there could only run up beside the trunk.
+1. **Limbs, in order of age.** An old tree was once a young one, so it is grown from small to large. A limb forms as the treetop passes that height. Low limbs are therefore the oldest and longest, and high ones are young and steep. Each leaves the trunk at the angle for its genus and bends out toward the edge of the measured crown. It sags a little below a straight line, then turns up toward the light, by an amount we chose. The lowest starts at the height scanned for its genus. In the scans that height rises only with about the square root of tree height, because a limb stays where it formed. Under a narrow, high crown it starts up to a third higher, since a low limb there could only run up beside the trunk.
 2. **Twigs, oldest first.** Twig ends are scattered through the crown. Each is dated by when the young crown, the same shape but smaller, first reached it. It joins wood that already existed and was close enough to have grown there in time. Branches therefore run outward and cannot creep around the surface.
 3. **Shed for shade.** Every twig shades a widening patch below it. A side branch is dropped when it gathers too little light per twig, in three rounds, because each loss lets light through. Species that tolerate less shade shed more.
 4. **Shed for rubbing.** Where two branches cross and touch, the one gathering less light is dropped, if it carries under 6% of the crown. A limb that has lost most of its twigs goes too, and so does a long side branch with almost none. Larger crossing limbs stay, because losing one would leave a hole that the lidar does not show.
 5. **Make room for neighbors.** Crowns that would overlap stop at a shared boundary with a one-foot gap. An estimated crown gives way to a lidar one. A touching neighbor also darkens the side facing it, so lower branches there are shed first. This affects 12,195 trees. [neighbors.py](neighbors.py) works it out for the whole city in advance, so a tree looks the same from every block.
 6. **Thicken.** Limb thickness follows the pipe model, scaled to the recorded trunk. Shed branches still count for part, because the trunk grew while it carried them.
-7. **Draw the wood.** Each limb starts inside its parent, running along the grain, then bends away. It is widest at the joint. Limbs are drawn as smooth curves that taper between forks. This step is illustration.
+7. **Draw the wood.** Each limb starts inside its parent, running along the grain, then bends away. It is widest at the joint, where the two surfaces are merged so the crease between them is rounded. The bow in a limb is a set shape, not a calculation of weight and stiffness. Limbs are drawn as smooth curves that taper between forks. This step is illustration.
 
 | Step | Source |
 | --- | --- |
@@ -51,16 +51,16 @@ The City inventory covers street trees, so trees on private land are missing. [e
 
 | Species | Scans | Leaving the trunk, scanned | grown | Whole limb, scanned | grown |
 | --- | --- | --- | --- | --- | --- |
-| Norway maple | 30 | 47 | 48 | 49 | 47 |
-| Littleleaf linden | 30 | 57 | 59 | 69 | 62 |
-| London plane | 30 | 51 | 49 | 50 | 43 |
-| Ash | 30 | 44 | 40 | 38 | 35 |
-| Horse chestnut | 30 | 39 | 40 | 38 | 37 |
-| Black locust | 40 | 45 | 49 | 58 | 45 |
-| Hornbeam | 30 | 48 | 46 | 41 | 44 |
-| Cherry | 30 | 57 | 51 | 57 | 46 |
+| Norway maple | 30 | 47 | 47 | 49 | 49 |
+| Littleleaf linden | 30 | 57 | 62 | 69 | 61 |
+| London plane | 30 | 51 | 48 | 50 | 43 |
+| Ash | 30 | 44 | 40 | 38 | 36 |
+| Horse chestnut | 30 | 39 | 42 | 38 | 38 |
+| Black locust | 40 | 45 | 50 | 58 | 43 |
+| Hornbeam | 30 | 48 | 47 | 41 | 44 |
+| Cherry | 30 | 57 | 54 | 57 | 49 |
 
-Limbs leave the trunk at close to the scanned angle. Most then climb a little more steeply than in the scans. Black locust and cherry are furthest off, by 11 to 13 degrees. The grown figures are medians for the genus, from up to 24 Cambridge trees.
+Limbs leave the trunk at close to the scanned angle. Most then climb a little more steeply than in the scans. Black locust and littleleaf linden are furthest off, by 8 to 15 degrees. The grown figures are medians for the genus, from up to 24 Cambridge trees.
 
 The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, sweetgums or conifers. Those forms lean on general descriptions, such as a pin oak's straight leader and drooping lower limbs or an elm's vase shape. The table in [tree-growth.mjs](../viewer/tree-growth.mjs) gives the number of scans behind each genus.
 

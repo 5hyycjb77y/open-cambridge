@@ -77,21 +77,47 @@ export function treeBuffers(items) {
 function limbs(b, g, item, level) {
   const forks = new Uint8Array(g.x.length);
   for (let i = 1; i < g.x.length; i++) if (g.heir[g.parent[i]] !== i) forks[g.parent[i]] = 1;
+  const tubes = new Map(), owner = new Int32Array(g.x.length);
   for (let i = 0; i < g.x.length; i++) {
     const p = g.parent[i];
     if (p >= 0 && g.heir[p] === i) continue;
     const run = [];
-    for (let k = i; k >= 0; k = g.heir[k]) run.push(k);
+    for (let k = i; k >= 0; k = g.heir[k]) run.push(k), (owner[k] = i);
     if (p < 0 && run.length < 2) continue;
     const lead = g.r[i];
     // Across the street, foliage hides the finest twigs.
     if (level && lead < Math.max(0.045, g.r[0] * 0.075)) continue;
-    const sides = level ? (lead > 0.4 ? 6 : 3) : lead > 0.8 ? 14 : lead > 0.4 ? 9 : lead > 0.16 ? 5 : 3;
+    const sides = level ? (lead > 0.4 ? 6 : 3) : lead > 0.8 ? 18 : lead > 0.4 ? 11 : lead > 0.16 ? 6 : 3;
     // A thin limb needs fewer points, but keeps each one where a side branch starts.
     const thin = level ? 3 : lead > 0.16 ? 1 : 2, fine = level ? 1 : lead > 0.5 ? 3 : lead > 0.2 ? 2 : 1;
     const line = run.filter((k, j) => !j || j === run.length - 1 || j % thin === 0 || (forks[k] && !level));
-    tube(b, item, curve([...(p < 0 ? [] : joint(g, i, level)), ...line.map((k) => ({ x: g.x[k], y: g.y[k], z: g.z[k], r: g.r[k], root: g.parent[k] < 0 }))], fine), lead, sides, (i * 0.37) % 1, i);
+const pts = curve([...(p < 0 ? [] : joint(g, i, level)), ...line.map((k) => ({ x: g.x[k], y: g.y[k], z: g.z[k], r: g.r[k], root: g.parent[k] < 0 }))], fine);
+    const self = { pts, lead, sides, welds: [] };
+    tubes.set(i, self);
+    // Remember which wood meets here, so both surfaces can be merged. Parents come first.
+    const base = p < 0 ? null : tubes.get(owner[p]);
+    if (!base || lead < (level ? 0.3 : 0.12)) continue;
+    const at = { x: g.x[p], y: g.y[p], z: g.z[p] }, span = g.r[p] * 2.5 + lead * 5, blend = Math.min(lead * 1.8, g.r[p] * 1.2);
+    const near = (pts) => {
+      const hit = pts.map((q) => Math.hypot(q.x - at.x, q.y - at.y, q.z - at.z) < span);
+      return pts.filter((_, n) => hit[n] || hit[n - 1] || hit[n + 1]);
+    };
+    base.welds.push({ at, span, blend, line: near(pts) });
+    self.welds.push({ at, span, blend, line: near(base.pts) });
   }
+  for (const [i, t] of tubes) tube(b, item, t.pts, t.lead, t.sides, (i * 0.37) % 1, i, t.welds);
+}
+
+// Distance from a point to the surface of a tapering line, and the way out from it.
+function outside(line, x, y, z) {
+  let best = Infinity, way = null;
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1], b = line[i], dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+    const t = Math.min(1, Math.max(0, ((x - a.x) * dx + (y - a.y) * dy + (z - a.z) * dz) / (dx * dx + dy * dy + dz * dz || 1)));
+    const u = x - a.x - dx * t, v = y - a.y - dy * t, w = z - a.z - dz * t, l = Math.hypot(u, v, w) || 0.01, d = l - a.r - (b.r - a.r) * t;
+    if (d < best) (best = d), (way = [u / l, v / l, w / l]);
+  }
+  return [best, way];
 }
 
 // A limb starts out as part of the wood below it, then peels away. Begin inside the
@@ -109,11 +135,11 @@ export function joint(g, i, level) {
   // Steeper limbs share the parent's wood for longer.
   const back = big * 1.2 + r * 2.4, far = Math.min(l * 0.8, big * 1.2 + r * 2.2);
   const a = at.map((v, k) => v - up[k] * back + (side[k] / n) * room), c = at.map((v, k) => v + (side[k] / n) * room), e = at.map((v, k) => v + out[k] * far);
-  const face = side.map((v) => v / n), path = [], steps = level || g.r[i] < 0.14 ? 2 : g.r[i] < 0.3 ? 3 : 5;
+  const path = [], steps = level || g.r[i] < 0.14 ? 2 : g.r[i] < 0.3 ? 3 : 5;
   for (let j = 0; j < steps; j++) {
     const t = j / steps, u = 1 - t, [x, y, z] = [0, 1, 2].map((k) => u * u * a[k] + 2 * u * t * c[k] + t * t * e[k]);
     // Widest in the crotch, easing down to the limb's own size.
-    path.push({ x, y, z, side: face, blend: Math.min(1, u * 1.25), r: Math.min(big * 0.97, r * (1 + 0.6 * u * u + 0.12 * u)) });
+    path.push({ x, y, z, r: Math.min(big * 0.95, r * (1 + 0.3 * u)) });
   }
   if (far < l * 0.6) path.push({ x: e[0], y: e[1], z: e[2], r });
   return path;
@@ -129,7 +155,7 @@ function curve(pts, fine) {
     // Tangents scaled to each piece, so uneven spacing cannot make a loop.
     const slope = (p, q, k) => ((q[k] - p[k]) / (Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z) || 1)) * d;
     for (let j = 1; j < n; j++) {
-      const t = j / n, h = t * t * (3 - 2 * t), u = t * (1 - t) ** 2, v = t * t * (t - 1), at = { r: a.r + (b.r - a.r) * t, side: a.side, blend: (a.blend || 0) * (1 - t) + (b.blend || 0) * t };
+      const t = j / n, h = t * t * (3 - 2 * t), u = t * (1 - t) ** 2, v = t * t * (t - 1), at = { r: a.r + (b.r - a.r) * t };
       for (const k of ["x", "y", "z"]) at[k] = a[k] * (1 - h) + b[k] * h + slope(before, b, k) * u + slope(a, after, k) * v;
       line.push(at);
     }
@@ -152,7 +178,7 @@ function bark(scientific, y, mix) {
 }
 
 // Sweep a ring of bark along points that each have a position and a radius.
-function tube(b, { x: ox, z: oz, scientific, seed }, run, lead, sides, along, key) {
+function tube(b, { x: ox, z: oz, scientific, seed }, run, lead, sides, along, key, welds = []) {
   const patch = random((seed || 1) * 7 + key * 131), turn = patch() * TAU;
   const wrap = Math.max(1, Math.round(lead * 1.58));
   let rx = 1, ry = 0, rz = 0, last = -1;
@@ -172,6 +198,7 @@ function tube(b, { x: ox, z: oz, scientific, seed }, run, lead, sides, along, ke
     const fx = ry * dz - rz * dy, fy = rz * dx - rx * dz, fz = rx * dy - ry * dx;
     if (j) along += Math.hypot(k.x - a.x, k.y - a.y, k.z - a.z) / 7;
     const start = b.pos.length / 3, tint = [];
+    const here = welds.filter(({ at, span }) => Math.hypot(k.x - at.x, k.y - at.y, k.z - at.z) < span + k.r);
     // Set the root collar slightly into sloping ground.
     const y = k.root ? -0.4 : k.y;
     for (let s = 0; s <= sides; s++) {
@@ -180,13 +207,25 @@ function tube(b, { x: ox, z: oz, scientific, seed }, run, lead, sides, along, ke
       // Big stems are lobed, most of all at the roots, instead of perfectly round.
       const lobe = lead < 0.4 ? 1 : 1 + (y < 3 && run[0].root ? 0.11 : 0.035) * Math.sin(3 * t + turn + along * 2.2) + 0.03 * Math.sin(5 * t - turn);
       const wide = k.r * lobe;
-      b.pos.push(ox + k.x + nx * wide, y + ny * wide, oz + k.z + nz * wide);
+      let px = k.x + nx * wide, py = y + ny * wide, pz = k.z + nz * wide, lx = nx, ly = ny, lz = nz, crease = 0;
+      // Merge with the wood that joins here. Both surfaces swell toward each other and
+      // share one direction where they meet, so light and shape run on across the seam.
+      for (const { line, blend } of here) {
+        const [d, way] = outside(line, px, py, pz), h = Math.max(0, 1 - Math.abs(d) / blend);
+        if (!h) continue;
+        // Only a crease needs filling. Where one surface runs along inside the other, both
+        // face the same way and the stem keeps its width.
+        const apart = Math.min(1, Math.max(0, 1 - lx * way[0] - ly * way[1] - lz * way[2]));
+        lx += (way[0] - lx) * h * 0.5; ly += (way[1] - ly) * h * 0.5; lz += (way[2] - lz) * h * 0.5;
+        const l = Math.hypot(lx, ly, lz) || 1, push = (h * h * blend * apart) / 4;
+        lx /= l; ly /= l; lz /= l;
+        px += lx * push; py += ly * push; pz += lz * push;
+        crease = Math.max(crease, h * apart);
+      }
+      b.pos.push(ox + px, py, oz + pz);
       b.uv.push((s / sides) * wrap, along);
-      // At a joint, light the limb like the wood it grows from, so no edge shows.
-      const m = k.blend || 0, [px, py, pz] = k.side || [0, 0, 0];
-      const lx = nx * (1 - m) + px * m, ly = ny * (1 - m) + py * m, lz = nz * (1 - m) + pz * m;
       const sun = Math.max(0, lx * 0.53 + ly * 0.78 + lz * 0.33);
-      const light = (0.42 + sun * 1.15 + 0.1 * ly) * (y < 1.5 ? 0.75 : 1);
+      const light = (0.42 + sun * 1.15 + 0.1 * ly) * (y < 1.5 ? 0.75 : 1) * (1 - 0.1 * crease);
       // The seam is one line of bark drawn twice, so both copies share a patch.
       if (s < sides) tint[s] = bark(scientific, y, patch());
       const [red, green, blue] = tint[s % sides];

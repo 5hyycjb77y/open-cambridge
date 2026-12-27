@@ -269,7 +269,7 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     return best;
   };
   // Grow one shoot from a node, starting along dir. Limbs also wander a little.
-  const shoot = (from, dir, to, keep, last, sway) => {
+  const shoot = (from, dir, to, keep, last, sway, bow = 0) => {
     const q = [to[0] - X[from], to[1] - Y[from], to[2] - Z[from]], l = Math.hypot(...q) || 0.01;
     const n = Math.max(2, Math.min(16, Math.round(l / (step * 0.6)))), x = X[from], y = Y[from], z = Z[from], first = born[from];
     const turn = rand() * TAU, wave = l * sway;
@@ -277,7 +277,7 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     for (let i = 1; i <= n; i++) {
       // Hermite curve that starts along dir and arrives heading outward.
       const t = i / n, a = t * (1 - t) ** 2, b = t * t * (3 - 2 * t), c = t * t * (t - 1);
-      const w = Math.sin(t * Math.PI) * wave, p = [0, 1, 2].map((k) => dir[k] * l * keep * a * 1.6 + q[k] * (b + a * (1 - keep) + c));
+      const w = Math.sin(t * Math.PI) * wave, p = [0, 1, 2].map((k) => dir[k] * l * keep * a * 1.6 + q[k] * (b + a * (1 - keep) + c) + (k === 1 ? c * l * bow : 0));
       const jog = i < n ? step * 0.07 : 0;
       at = put(x + p[0] + Math.sin(turn + t * 5) * w + (rand() - 0.5) * jog, y + p[1] + Math.sin(turn * 2 + t * 6) * w * 0.7 + (rand() - 0.5) * jog,
         z + p[2] + Math.cos(turn + t * 4) * w + (rand() - 0.5) * jog, at, first + (last - first) * t);
@@ -289,11 +289,13 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
   const lead = new Set();
   const limb = (a, leave, slope) => {
     const to = aim(a, slope), rise = Math.atan2(Math.hypot(to[0] - X[node], to[2] - Z[node]), to[1] - Y[node]);
+    // A limb sags under its weight, then turns up to the light, so it bows below a
+    // straight line. Level limbs bow most.
     // Limbs bend outward with age and weight, so they never start flatter than they end.
     const l = Math.min((leave * Math.PI) / 180, rise + 0.1);
     limbNumber = ++limbCount;
     const first = X.length;
-    shoot(node, [Math.cos(a) * Math.sin(l), Math.cos(l), -Math.sin(a) * Math.sin(l)], to, 0.8, 1, 0.018);
+    shoot(node, [Math.cos(a) * Math.sin(l), Math.cos(l), -Math.sin(a) * Math.sin(l)], to, 0.8, 1, 0.022, (0.3 + 0.6 * rand()) * Math.sin(rise) ** 2);
     for (let i = first; i < X.length; i++) lead.add(i);
     limbNumber = 0;
   };
