@@ -1,4 +1,5 @@
 import * as m from "./model.mjs";
+import { scenarioPicker } from "../viewer/atlas-traffic.js";
 
 const $ = (id) => document.getElementById(id), canvas = $("map"), g = canvas.getContext("2d");
 const COLORS = ["#35a56c", "#f2a53a", "#df4e3c", "#8f1d2c"], CARS = ["#2f3f52", "#50606f", "#7b8791", "#8c3a34", "#2e5877"];
@@ -12,6 +13,7 @@ const city = await fetch("data.json").then((response) => {
 });
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const local = m.cambridgeClock(new Date());
+const scenarios = scenarioPicker({ view: "plan", prefix: "../" });
 
 let day = local.day;
 let minute = local.minute, playing = !calm, seed = 1, list = [], carsAt;
@@ -295,6 +297,7 @@ function walk(c) {
 }
 function time() {
   const t = ((minute % 1440) + 1440) % 1440;
+  scenarios.time(day, t);
   if (focus) walk(focus);
   $("clock").textContent = m.clockText(t);
   $("slider").value = Math.floor(t);

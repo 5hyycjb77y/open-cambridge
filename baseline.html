@@ -178,6 +178,11 @@
         color: var(--quiet);
         margin: 7px 0;
       }
+      #whatIf { width: 100%; margin: 6px 0; padding: 10px; border-radius: 9px; background: #dfefe7; font-size: 13px; }
+      #whatIf summary { cursor: pointer; color: #176e7b; font-weight: 600; }
+      #whatIf select { width: auto; max-width: 100%; padding: 7px; margin-top: 7px; }
+      #whatIf #junctions { width: 100%; }
+      #playScenario:not([hidden]), #replayCounts:not([hidden]) { display: block; margin: 7px 0; font-weight: 600; }
       #transitKey {
         width: 100%;
         margin: 10px 0 2px;
@@ -775,6 +780,7 @@ dialog{background:#fcf4e5}
         </section>
         <section id="layers">
           <button type="button" id="departures" aria-controls="tripPanel" disabled>Live departures <span>Ride along →</span></button>
+          <details id="whatIf"><summary>Traffic what-ifs · 42 intersections</summary><div></div></details>
           <label><input type="checkbox" id="lots" checked />FY2027 parcels</label>
           <label><input type="checkbox" id="age" />3D model dates</label>
           <label><input type="checkbox" id="air" checked />City imagery</label>
@@ -1034,7 +1040,7 @@ dialog{background:#fcf4e5}
         }
       }
     </script>
-    <script type="module" src="viewer/baseline.js?v=20261227-tiles"></script>
+    <script type="module" src="viewer/baseline.js?v=20261227-intersections"></script>
     <script defer src="audio/music.js"></script>
   </body>
 </html>

@@ -1,5 +1,7 @@
 // A repeatable illustration of counted movements. Timing, queues, paths and speeds are hypothetical.
 // Positions in local feet, x east and y north. One tick is 1/20 of a simulated second.
+import { hampshire, axis, eastWest, point, sign } from "./junctions.mjs";
+
 const LEGS = "NESW";
 const CLASSES = {
   cars: "car",
@@ -17,39 +19,20 @@ const SIZES = {
   bike: [6, 2.1],
   ped: [1.8, 2],
 };
-const ORIGIN = [3531.8, -2085.4],
-  H = [0.674, -0.739],
-  P = [0.461, 0.887];
-const TICK = 0.05,
-  CYCLE = 102;
+const TICK = 0.05;
 const clamp = (x, lo, hi) => Math.min(Math.max(lo, x), hi);
 const mix = (a, b, t) => a + (b - a) * t;
 const mod = (a, m) => ((a % m) + m) % m;
-const smooth = (a, b, x) => {
-  const t = clamp((x - a) / (b - a), 0, 1);
-  return t * t * (3 - 2 * t);
-};
-const isH = (d) => d === "E" || d === "W";
-const sign = (d) => (d === "E" || d === "N" ? 1 : -1);
-const axis = (d) => (isH(d) ? H : P);
-const range = (d) => (isH(d) ? 274 : 209);
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const shift = (a, v, s) => [a[0] + v[0] * s, a[1] + v[1] * s];
 const scale = (v, s) => [v[0] * s, v[1] * s];
 const cross = (a, b) => a[0] * b[1] - a[1] * b[0];
-const direction = (d) => scale(axis(d), sign(d));
-const exitLeg = (leg, move) => LEGS[mod(LEGS.indexOf(leg) - 1 - move, 4)];
+const direction = (site, d) => scale(axis(site, d), sign(d));
+export const exitLeg = (leg, move) => LEGS[mod(LEGS.indexOf(leg) - 1 - move, 4)];
 
-export function signalAt(seconds) {
-  const t = mod(seconds, CYCLE);
-  for (const [end, phase] of [
-    [32, "NS"],
-    [40, "clear"],
-    [72, "EW"],
-    [80, "clear"],
-    [94, "walk"],
-    [102, "clear"],
-  ])
+export function signalAt(seconds, site = hampshire) {
+  const t = mod(seconds, site.phases.at(-1)[0]);
+  for (const [end, phase] of site.phases)
     if (t < end) return { phase, remaining: end - t };
 }
 
@@ -61,14 +44,15 @@ function randomizer(seed) {
     return x / 4294967296;
   };
 }
-function laneFor(leg, move, kind) {
+function laneFor(site, leg, move, kind) {
   if (move >= 4) return leg + "cross" + move;
   if (kind === "bike") return leg + "bike";
-  return leg === "S" && move === 0 ? "Sright" : leg + "motor";
+  return leg + (leg === site.rightPocket && move === 0 ? "right" : "motor");
 }
 /** All attempted arrivals, each with a time in simulated seconds from window start. */
-export function demandEvents(result, seed = 42) {
+export function demandEvents(result, seed = 42, site = hampshire) {
   const rng = randomizer(seed),
+    interval = (result.intervalMinutes ?? 15) * 60,
     events = [];
   result.intervals.forEach((row, i) => {
     const lanes = new Map();
@@ -82,12 +66,12 @@ export function demandEvents(result, seed = 42) {
               leg,
               move,
               kind,
-              lane: laneFor(leg, move, kind),
+              lane: laneFor(site, leg, move, kind),
               count: Math.floor(v),
               frac: v % 1,
             });
         });
-      // Largest remainder within each class and quarter hour. Exact for all source counts.
+      // Largest remainder within each class and interval. Exact for all source counts.
       let extra = Math.round(cells.reduce((s, c) => s + c.frac, 0));
       cells.sort((a, b) => b.frac - a.frac);
       for (const c of cells) {
@@ -104,7 +88,7 @@ export function demandEvents(result, seed = 42) {
       }
       const offset = rng();
       lane.forEach(({ leg, move, kind, lane: laneId }, j) => {
-        const time = i * 900 + mod((j + offset + (rng() - 0.5) * 0.72) / lane.length, 1) * 900;
+        const time = i * interval + mod((j + offset + (rng() - 0.5) * 0.72) / lane.length, 1) * interval;
         events.push({ leg, move, kind, lane: laneId, time });
       });
     }
@@ -113,53 +97,38 @@ export function demandEvents(result, seed = 42) {
 }
 
 // s along positive axis, t to its left. These paths approximate the surveyed marking bands.
-function point(d, s, t) {
-  const [x, y] = axis(d);
-  return [ORIGIN[0] + x * s - y * t, ORIGIN[1] + y * s + x * t];
+function lanePoint(site, d, r, inbound, bike, right) {
+  const s = sign(d) * r;
+  return point(site, d, s, site.offset(d, s, inbound, bike, right));
 }
-function lanePoint(d, r, inbound, bike, right) {
-  const s = sign(d) * r,
-    forward = sign(d) * (inbound ? -1 : 1) > 0;
-  let t;
-  if (isH(d)) {
-    if (bike) t = forward ? -19 : 19;
-    else if (forward)
-      t = -1.7 - 1.3 * smooth(-145, -80, s) - 1.2 * smooth(-80, 40, s) + 2.4 * smooth(105, 153, s);
-    else t = 9.5 - 2.1 * smooth(-57, 45, s) + 2.1 * smooth(108, 151, s);
-  } else if (bike) {
-    t = forward ? (inbound ? -16 : -7.6) : 14.55;
-  } else t = forward ? (right ? -10.65 : -1.1) : 9.05;
-  return point(d, s, t);
-}
-function stripe(d, t, offset) {
-  const s = { N: 31 + 0.3 * t, S: -33.7 + 0.32 * t, E: 33.6 - 0.38 * t, W: -32.3 - 0.095 * t }[d];
-  return point(d, s + offset, t);
-}
-function crossing(d, move) {
+function crossing(site, d, move) {
   const dir = (move === 4 ? -1 : 1) * sign(d),
-    half = isH(d) ? 23.5 : 18.95;
-  const slope = { N: 0.3, S: 0.32, E: -0.38, W: -0.095 }[d],
-    offset = (d === "W" && move === 5 ? 2.65 : d === "N" && move === 4 ? 1.35 : 1.6) * dir;
+    [station, slope, half, first = 1.6, second = 1.6] = site.crossings[d],
+    offset = (move === 4 ? first : second) * dir;
   const span = 2 * half * Math.hypot(1, slope);
   return {
     start: -8.5,
     finish: span + 3.2,
     span,
-    at: (s) => stripe(d, dir * (s / Math.hypot(1, slope) - half), offset),
+    at(s) {
+      const t = dir * (s / Math.hypot(1, slope) - half);
+      return point(site, d, station + slope * t + offset, t);
+    },
   };
 }
-function route(d, move, bike) {
-  if (move >= 4) return crossing(d, move);
+export function route(site, d, move, bike) {
+  if (move >= 4) return crossing(site, d, move);
   const dest = exitLeg(d, move),
-    right = d === "S" && move === 0;
-  const incoming = (r) => lanePoint(d, r, true, bike, right);
-  const outgoing = (r) => lanePoint(dest, r, false, bike, false);
-  const r0 = d === "E" && !bike ? 50 : d === "N" && !bike ? 48 : 47,
-    r1 = right && !bike ? 24 : 44,
+    right = d === site.rightPocket && move === 0;
+  const incoming = (r) => lanePoint(site, d, r, true, bike, right);
+  const outgoing = (r) => lanePoint(site, dest, r, false, bike, false);
+  const r0 = bike && site.bikeStop ? site.bikeStop : site.stops[d],
+    setback = bike ? site.arms?.[d]?.bikeSetback ?? 0 : 0,
+    r1 = move === 0 && !bike ? (right ? 24 : site.rightExit ?? 44) : 44,
     p = incoming(r0),
     q = outgoing(r1);
-  const u = scale(direction(d), -1),
-    v = direction(dest);
+  const u = scale(direction(site, d), -1),
+    v = direction(site, dest);
   // Cubic controls follow approach tangents. Shallow and acute turns need different radii.
   const vec = [q[0] - p[0], q[1] - p[1]];
   const tangent = (a, b) =>
@@ -170,11 +139,13 @@ function route(d, move, bike) {
     );
   const straight = move === 1,
     turnBack = move === 3;
-  const a = shift(p, u, straight ? 31 : turnBack ? 54 : tangent(vec, v));
-  const b = shift(q, v, straight ? -31 : turnBack ? -54 : -tangent(u, vec));
+  const [a, b] = site.controls?.[d + dest + (bike ? "b" : "")] ?? [
+    shift(p, u, straight ? 31 : turnBack ? 54 : tangent(vec, v)),
+    shift(q, v, straight ? -31 : turnBack ? -54 : -tangent(u, vec)),
+  ];
   if (turnBack) {
     // Loop at the median for the two reported car U-turns.
-    const w = axis(d);
+    const w = axis(site, d);
     a[0] -= w[1] * sign(d) * 7;
     a[1] += w[0] * sign(d) * 7;
     b[0] += w[1] * sign(d) * 7;
@@ -195,6 +166,7 @@ function route(d, move, bike) {
   }
   const span = arc[n];
   function at(s) {
+    s -= setback;
     if (s <= 0) return incoming(r0 - s);
     if (s >= span) return outgoing(r1 + s - span);
     let lo = 0,
@@ -207,21 +179,24 @@ function route(d, move, bike) {
     const f = (s - arc[lo]) / (arc[hi] - arc[lo]);
     return [mix(path[lo][0], path[hi][0], f), mix(path[lo][1], path[hi][1], f)];
   }
-  return { at, start: r0 - range(d), finish: span + range(dest) - r1, span };
+  return {
+    at,
+    start: r0 + setback - site.reach[d],
+    finish: span + setback + site.reach[dest] - r1,
+    span: span + setback,
+  };
 }
 // Supply the same illustrative turn curve to the comparison overlay.
 export function southboundLeftPath() {
-  const path = route("N", 2, false);
+  const path = route(hampshire, "N", 2, false);
   return Array.from({ length: 65 }, (_, i) => path.at(-22 + ((path.span + 44) * i) / 64));
 }
-const rightSpeed = (leg, move) => (leg === "S" && move === 0 ? 15 : 19);
-const routes = new Map();
-function newActor(e, id) {
+function newActor(e, id, site, routes) {
   const { leg, move, kind } = e,
     bike = kind === "bike",
     walk = move >= 4;
   const key = leg + move + (bike ? "b" : "a");
-  if (!routes.has(key)) routes.set(key, route(leg, move, bike));
+  if (!routes.has(key)) routes.set(key, route(site, leg, move, bike));
   const path = routes.get(key),
     [length, width] = SIZES[kind];
   const cruise = walk
@@ -234,7 +209,7 @@ function newActor(e, id) {
         ? 24
         : move === 3
           ? 10
-          : rightSpeed(leg, move);
+          : leg === site.rightPocket && move === 0 ? 15 : 19;
   const accel = walk ? 5 : bike ? 6 : kind === "car" ? 9 : 6.5;
   const s = walk ? -length / 2 : path.start + length / 2;
   return {
@@ -323,49 +298,51 @@ function canEnter(a, current) {
 function eligible(a, state) {
   if (a.walk) {
     if (state.phase !== "walk") return false;
-  } else if (state.phase !== (isH(a.leg) ? "EW" : "NS")) return false;
+  } else if (state.phase !== (eastWest(a.leg) ? "EW" : "NS")) return false;
   // Do not release if the front would still be waiting as the green interval ends.
   const t = state.remaining;
   return a.s + travel(a, t) + a.half > 0 && a.s + travel(a, t + 8) > a.path.span + a.half;
 }
 
 /** Deterministic looping illustration. Speed is simulated seconds per wall-clock second. */
-export function createPlayback(result, { speed = 1, seed = 42 } = {}) {
-  const events = demandEvents(result, seed),
+export function createPlayback(result, { speed = 1, seed = 42, site = hampshire } = {}) {
+  const events = demandEvents(result, seed, site),
     duration = result.minutes * 60;
-  if (!(duration > 0 && duration === result.intervals.length * 900))
+  if (!(duration > 0 && duration === result.intervals.length * (result.intervalMinutes ?? 15) * 60))
     throw new RangeError("Invalid time window");
-  const lanes = new Map();
+  const lanes = new Map(), routes = new Map();
   for (const e of events) if (!lanes.has(e.lane)) lanes.set(e.lane, { waiting: [], approach: [] });
   const moving = [];
-  const warmTicks = Math.round(CYCLE / TICK);
+  const cycle = site.phases.at(-1)[0];
+  const warmTicks = Math.round(cycle / TICK);
   let tick = -warmTicks,
     index = 0,
     nextId = 1,
     balance = 0,
     multiplier = 1;
   // Prime the scene with one synthetic signal cycle at the first slot's demand rate.
-  const warm = events.filter((e) => e.time < CYCLE).map((e) => ({ ...e, time: e.time - CYCLE }));
+  const warm = events.filter((e) => e.time < cycle).map((e) => ({ ...e, time: e.time - cycle }));
   let warmIndex = 0;
   function add(e) {
     lanes.get(e.lane).waiting.push(e);
   }
   function step() {
     const seconds = tick * TICK,
-      state = signalAt(seconds);
+      state = signalAt(seconds, site);
     if (tick < 0) {
       while (warmIndex < warm.length && warm[warmIndex].time <= seconds) add(warm[warmIndex++]);
     } else {
       const t = mod(seconds, duration);
       if (t === 0) index = 0;
-      while (index < events.length && events[index].time <= t) add(events[index++]);
+      const through = (tick + 1) % (duration / TICK) === 0 ? duration : t;
+      while (index < events.length && events[index].time <= through) add(events[index++]);
     }
     const entrants = [];
     for (const stream of lanes.values()) {
       const { waiting, approach } = stream;
       const tail = approach[approach.length - 1] || stream.last;
       if (waiting.length) {
-        const a = newActor(waiting[0], nextId);
+        const a = newActor(waiting[0], nextId, site, routes);
         if (!tail || tail.s - tail.half > a.s + a.half + (a.walk ? 0.6 : 2)) {
           if (tail)
             a.v = Math.min(
@@ -419,7 +396,7 @@ export function createPlayback(result, { speed = 1, seed = 42 } = {}) {
         if (actor.stopped && !a.walk && a.kind !== "bike") queues[a.leg]++;
         agents.push(actor);
       }
-    return { seconds, ...signalAt(seconds), agents, queues };
+    return { seconds, ...signalAt(seconds, site), agents, queues };
   }
   function setSpeed(x) {
     if (!Number.isFinite(x) || x < 0 || x > 120) throw new RangeError("Speed outside 0–120");

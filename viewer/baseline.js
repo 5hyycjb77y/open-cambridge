@@ -4,6 +4,7 @@ import { railLayer as loadRail, staleReport } from "./rail.js";
 import { isRail, validId } from "./trip-data.js";
 import { scan } from "../topo/scans.mjs";
 import { openCog } from "../topo/cog.mjs";
+import { scenarioPicker } from "./atlas-traffic.js";
 
 // North-up State Plane Massachusetts Mainland, US survey feet. All overlays
 // share one transform. Reuse the last exact map extent while a new one loads.
@@ -700,6 +701,17 @@ async function enableTransit(key, moveCamera = true) {
   }
   show();
 }
+const scenarios = scenarioPicker({
+  view: "plan",
+  focus(u, v, width, saved) {
+    $("where").value = "custom";
+    move(u - (compare && !saved ? width * split / 2 : 0), v, width);
+  },
+  change() {
+    paint();
+    if (zoomReady) share();
+  },
+});
 function draw() {
   frame = 0;
   if (!zoomReady) return;
@@ -739,6 +751,7 @@ function draw() {
   }
   if ($("bus").checked) busLayer?.draw(ctx, W, H, x, y, z);
   if ($("rail").checked) railLayer?.draw(ctx, W, H, x, y, z);
+  scenarios.draw(ctx, (u, v) => [W / 2 + (u - x) * z, H / 2 - (v - y) * z], compare ? W * split : 0);
   if (compare) {
     ctx.save();
     ctx.beginPath();
@@ -797,7 +810,7 @@ function share() {
   if (!$("lots").checked) qs.set("lots", "0");
   if (!$("air").checked) qs.set("air", "0");
   trips.writeParams(qs);
-  history.replaceState(null, "", "#" + qs);
+  history.replaceState(null, "", "#" + scenarios.hash(qs.toString()));
 }
 async function refresh(n) {
   share();
@@ -1246,6 +1259,7 @@ function pick(a, b) {
     return;
   }
   trips.close();
+  if (scenarios.pick(a, b)) return;
   if ($("shops").checked && shopLayer) {
     const items = shopLayer.hit(a, b);
     if (items) return openShopCard(items);
@@ -1620,10 +1634,12 @@ async function init() {
       !params.has("departures") && !params.has("trip"));
   }
   show();
+  scenarios.visit(params);
   if (!$("air").checked && !compare) note("");
   trips.startFromUrl(params);
   addEventListener("hashchange", () => {
     const next = new URLSearchParams(location.hash.slice(1));
+    scenarios.visit(next);
     if (next.has("departures") || next.has("trip")) trips.startFromUrl(next);
     else trips.close();
   });
