@@ -22,7 +22,7 @@ import { steepRoof } from "./mansards.mjs";
 import { fishScaleShingles } from "./shingles.mjs";
 import { homeEntrance } from "./streets.mjs";
 import { groundAt } from "./grade.mjs";
-import { neighbors } from "./neighbors.mjs";
+import { neighborRange, neighbors } from "./neighbors.mjs";
 import { residentialShell, residentialWing, separateWing } from "./scope.mjs";
 import { exteriorSource } from "./evidence.mjs";
 import { terrace } from "./terrace.mjs";
@@ -330,7 +330,7 @@ export function residentialFronts(group, mats, streets, detail, lots, ground, x,
     footings:batch.footings,
     entry:batch.entry,
     adjacent(b,models) {
-      if (buildings) return (nearby ??= neighbors(buildings,models,riseAt))(b,studies[b[4]]?.garden ? 60 : 26);
+      if (buildings) return (nearby ??= neighbors(buildings,models,riseAt))(b,neighborRange(studies[b[4]]));
     },
     plan: (params,next) => homeEntrance(params,paving.nearby(),riseAt,next),
     draw(b, faces, style, spec, distance, panels) {

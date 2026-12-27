@@ -12,7 +12,7 @@ import levels from "./homes/roof-levels.json" with { type:"json" };
 import { local, point, roundRecess, planes, supported } from "./homes/frame.mjs";
 import { flight } from "./homes/grade.mjs";
 import { sameHouse, links } from "./homes/identity.mjs";
-import { depthUnder } from "./homes/neighbors.mjs";
+import { depthUnder, neighborRange } from "./homes/neighbors.mjs";
 import { behindWall, obstructionTop, raiseSill, windowMask } from "./homes/overlap.mjs";
 import overlaps from "./homes/overlap.json" with { type:"json" };
 import { approach, crosses, paths } from "./homes/paths.mjs";
@@ -159,6 +159,7 @@ test("Photo studies retain their wall supports, thresholds and separate flights"
     const made=draw(spec,true);
     if (row===9427 || row===11226) {
       const reservoir=row===9427, walls=planes(faces);
+      assert.equal(neighborRange(spec),reservoir ? 60 : 26);
       assert.equal(match(b,P,true,source).spec,spec);
       assert.ok(!match(b,P,true,null));
       assert.ok(!match(b,P,true,{...source,index:source.index.slice(3)}));

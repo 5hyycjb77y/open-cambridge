@@ -169,7 +169,9 @@ function patternedWall(kind, surface, mask, random) {
       }
     }
   }
-  if (!fw) return;
+  // The station now has hand-drawn openings. Still advance its old nine
+  // bays so the shared random sequence for the next finish stays stable.
+  if (!fw && kind !== "first") return;
   // A nine-bay repeat with varied interior luminance, curtains, mullions
   // and shadows. Alpha is a glazing mask, never surface transparency.
   for (let i = 0; i < 3; i++)
@@ -184,7 +186,7 @@ function patternedWall(kind, surface, mask, random) {
       const blind = down && pick(["#8f8b77", "#686761", "#ae9e7f", "#706b66"]);
       const cw = random() > 0.47 && !modern && !arched && !["cage", "green", "fins"].includes(kind)
         ? w * (random() * 0.2 + 0.1) : 0;
-      if (!ctx) continue;
+      if (!ctx || !fw) continue;
       const left = j * tile,
         top = i * tile;
       if (kind === "green" || kind === "fins") {

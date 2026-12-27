@@ -141,6 +141,27 @@ test("The red unit on the boiler roof stays on the roof and clear of the stack",
   const block = draw(record(14132)),
     [stack] = stacks[14132];
   assert.ok(boiler.to[0] < stack.x - stack.radius[0] - 5);
+  // Test the footprint against the actual horizontal roof triangles in
+  // the retained City shell. Coordinates in the cache are tenths of feet.
+  const [, , , , , xyz, indices] = record(14132);
+  const dx = boiler.to[0] - boiler.from[0], dy = boiler.to[1] - boiler.from[1];
+  const scale = boiler.depth / Math.hypot(dx, dy);
+  const roof = [];
+  for (let i = 0; i < indices.length; i += 3) {
+    const face = indices.slice(i, i + 3).map(k => xyz.slice(3*k, 3*k+3).map(v => v / 10));
+    if (face.every(p => Math.abs(p[2] - boiler.low) < 0.001)) roof.push(face);
+  }
+  for (const t of [0, 0.5, 1]) for (const s of [0, 0.5, 1]) {
+    const x = boiler.from[0] + t*dx - s*dy*scale;
+    const y = boiler.from[1] + t*dy + s*dx*scale;
+    assert.ok(roof.some(face => {
+      const sides = face.map(([a,b], k) => {
+        const [c,d] = face[(k+1)%3];
+        return (c-a)*(y-b) - (d-b)*(x-a);
+      });
+      return sides.every(v => v >= 0) || sides.every(v => v <= 0);
+    }), "Unsupported roof unit at " + [x,y]);
+  }
   let high = 0;
   for (let i = 0; i < block.layer.length; i++) {
     const [x, z, s] = block.xyz.slice(3 * i, 3 * i + 3);
@@ -150,10 +171,10 @@ test("The red unit on the boiler roof stays on the roof and clear of the stack",
   assert.ok(Math.abs(high - boiler.top) < 0.3);
 });
 
-test("The shell keeps every City triangle under the added parts", () => {
+test("The illustration adds detail without mutating the two City shells", () => {
   for (const row of [14129, 14132]) {
-    const r = record(row),
-      block = draw(r);
+    const r = record(row), original = structuredClone(r), block = draw(r);
+    assert.deepEqual(r, original);
     assert.ok(block.layer.includes(layers.first));
     assert.ok(block.index.length > r[6].length);
   }

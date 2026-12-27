@@ -48,7 +48,7 @@ The City lists 265 First Street as [address 7119](../data/addresses.csv) on the 
 
 | Part | Basis |
 | --- | --- |
-| Four stacks, their galleries and heights | [2021 laser returns](../evidence/records/power-station-stacks.json). They explain the mapped peaks of 175.5 and 248.6 ft. |
+| Four stacks, their galleries and heights | [2021 laser returns](../evidence/records/power-station-stacks.json). The stack heights are consistent with the mapped peaks of 175.5 and 248.6 ft. The sources of those peaks remain unconfirmed. |
 | Glazed hall and open frame above the canal wing | Laser returns for the outline and height. A [January 2022 drone video](../evidence/records/power-station-front.json) for the finish. |
 | First Street windows, entrance and dark red lines | Positions read from the video to about three feet |
 | Gray stair housing on the middle roof | Position from the City study, gray color from the video, corrugated metal from a contributor who knows the site |
@@ -56,7 +56,7 @@ The City lists 265 First Street as [address 7119](../data/addresses.csv) on the 
 | White tank beside those units | Shape from the City study, pale top from the aerial image, smooth white sides from the same contributor. The material is probably metal. |
 | Extent of the two canal window rows | The upper row stops at the roof step and the lower row runs to the back, from the video and the same contributor |
 | Ground bays on the canal, windows on the low front wing and along the First Street base, openings under the hall | Read from the video to a few feet. Only four ground bays are visible, so the wall behind them stays blank. The six openings under the hall are shorter than in the video because the City study puts the canal roof about seven feet higher than the laser returns. |
-| Dark red unit on the boiler roof | Outline and height from the laser returns, rounded edge from the video, metal from the same contributor, who believes it is ventilation equipment. Seams are estimated. |
+| Dark red unit on the boiler roof | The laser returns give the outline and top at 128.4 ft. The City roof sits at 124.61 ft, about 6 ft higher than the scanned roof. The drawing fits the rounded edge from the video into the remaining 3.79 ft. A contributor identifies metal siding and suggests ventilation equipment. Seams are estimated. |
 | Canal window sizes and heights, panel spacing, and colors | Estimated from the video and the 2025 aerial image |
 
 Walls without a clear view, mainly on the north and west, stay blank. That means unseen and does not mean windowless. A sign on First Street is a plain white panel. The middle and front roofs, with the housing and pier on them, follow the City study and stand about six to eight feet above the 2021 returns. Pipes, other tanks, roof fans and steam are omitted. Both rows now use the `first` finish, which is blank buff brick. The [earlier review table](memorial-review.csv) records the `ribbon` finish that 14132 had before this change.

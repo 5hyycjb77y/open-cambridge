@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 import { Group, MeshBasicMaterial } from "three";
 import { createTerrain, buildingSite } from "../terrain.js";
 import { groundAt } from "./grade.mjs";
-import { neighbors } from "./neighbors.mjs";
+import { neighborRange, neighbors } from "./neighbors.mjs";
 import { windowMask } from "./overlap.mjs";
 import overlaps from "./overlap.json" with { type:"json" };
 import { localCity, select } from "./select.mjs";
@@ -165,7 +165,7 @@ export async function inspect({openings=false,paneRows}={}) {
         "Changed terrain under roof "+row);
     }
     const shape=upper??original;
-    const next=nearby(b,spec?.garden ? 60 : 26);
+    const next=nearby(b,neighborRange(spec));
     const size=dimensions(shape);
     const slopes=[], panels=spec?.balconies ? [] : null;
     let flat=false;

@@ -319,8 +319,9 @@ function roofUnits(batch) {
 }
 
 // A dark red metal unit on the boiler roof with a rounded south edge. It stops
-// short of the parapet beside the tall stack.
-export const boiler = { from: [8676, -5383.6], to: [8714.5, -5387.3], low: 118.6, top: 128.4, depth: 18 };
+// short of the parapet beside the tall stack. Seat the curved profile on
+// the higher City roof while retaining the top from the laser returns.
+export const boiler = { from: [8676, -5383.6], to: [8714.5, -5387.3], low: 124.61, top: 128.4, depth: 18 };
 
 function boilerUnit(batch) {
   const { from, to, low, top, depth } = boiler,
