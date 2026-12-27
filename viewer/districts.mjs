@@ -24,6 +24,7 @@ import * as commander from "./district-commander.mjs";
 import * as epworth from "./district-epworth.mjs";
 import * as longy from "./district-longy.mjs";
 import * as downey from "./district-downey.mjs";
+import { fences as parkFences, walls as parkWalls } from "./jfk-park.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -170,6 +171,10 @@ const churchFences = new Map([
   [10157, [-28628,-4674,-28403,-4563,-28160,-4941,-28122,-5013,-28112,-5069,-28118,-5097,-28135,-5136,-28159,-5171,-28197,-5203,-28527,-5317,-28581,-5182]],
 ]);
 export function stationWork(sites, id, kind, path) {
+  if (kind?.endsWith("WALL") && sites?.park && parkWalls.has(id)) {
+    const wall = parkWalls.get(id);
+    return path.length === wall.length && wall.every((x, i) => path[i] === x);
+  }
   if (kind?.endsWith("WALL") && sites?.get(5)?.plazaWalls) {
     const wall = boathouseWalls.get(id);
     return !!wall && path.length === wall.length && wall.every((x, i) => path[i] === x);
@@ -182,6 +187,7 @@ export function stationWork(sites, id, kind, path) {
   if (id === 462 && sites.get(17900)?.mobilityHub) fence = hubFence;
   if (sites.hiker && hikerFences.has(id)) fence = hikerFences.get(id);
   if (sites.common && commonFences.has(id)) fence = commonFences.get(id);
+  if (sites.park && parkFences.has(id)) fence = parkFences.get(id);
   if (churchFences.has(id) && sites.get(8513)?.railFence) fence = churchFences.get(id);
   if (id === 3995 && sites.get(3504)) fence = magazineFence;
   if (!fence && sites.get(17977)?.platform) fence = platformFences.get(id);

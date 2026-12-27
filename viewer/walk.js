@@ -90,6 +90,7 @@ import { longyWall } from "./longy-wall.mjs";
 import { concordHiker, nearHiker } from "./concord-hiker.mjs";
 import { downeySquare } from "./downey-square.mjs";
 import { cambridgeCommon, nearCircle } from "./cambridge-common.mjs";
+import { jfkPark, nearPark } from "./jfk-park.mjs";
 import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
@@ -1242,6 +1243,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   if (frontages) {
     frontages.hiker = nearHiker(x, y);
     frontages.common = nearCircle(x, y);
+    frontages.park = nearPark(x, y);
   }
   yield;
   const points = state.plain ? [] : blockTrees(x, y);
@@ -1392,6 +1394,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     longyWall(g, x, y, terrain);
     downeySquare(g, x, y, terrain);
     cambridgeCommon(g, x, y, terrain);
+    jfkPark(g, x, y, terrain);
   }
   if (deck) riverWall(g, x, y, terrain, basin);
   if (basin) {
