@@ -665,3 +665,21 @@ test("Hampshire separates the angled door, nave glass and bell tower from its re
     assert.equal(door.glass.length, 3);
   }
 });
+
+test("St Paul AME follows both street faces, the short raised Columbia landing and flat tower", () => {
+  const { model, display } = rows.get(14241);
+  assert.equal(model, display);
+  const cap = rows.get(14241).frames[0].roof.filter((t) => t.every(([, , z]) => Math.abs(z - 62.26) < 0.01));
+  assert.equal(cap.length, 2);
+  for (const d of [22, 395]) {
+    const [tower, ...others] = trace(14241, d);
+    const columbia = others.find((r) => Math.abs(r.f.w - 47.48) < 0.04);
+    const porch = others.find((r) => Math.abs(r.f.w - 19.26) < 0.04 && !r.f.base);
+    assert.ok(Math.abs(tower.f.bearing - columbia.f.bearing - 90) < 0.1);
+    assert.equal(others.filter((r) => r.f.recess).length, 3);
+    assert.equal(columbia.box.filter((b) => Math.abs(b[2] + 1.22) < 0.001 && b[6] === 0x79523d).length, 3);
+    assert.equal(porch.box.filter((b) => Math.abs(b[2] + 2.54) < 0.001 && b[6] === 0x79523d).length, 2);
+    const slab = columbia.box.find((b) => Math.abs(b[3] - 42.23) < 0.01);
+    assert.ok(Math.abs(slab[1] + slab[4] - columbia.f.rise(25.89, 4.5) - 0.35 - 1.31) < 0.01);
+  }
+});

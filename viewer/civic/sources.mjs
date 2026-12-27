@@ -80,4 +80,9 @@ export const sources = {
     "Corner view · Daderot, Wikimedia Commons",
     "https://commons.wikimedia.org/wiki/File:Massachusetts_Avenue_Baptist_Church_-_Cambridge,_MA_-DSC00575.JPG",
   ],
+  14241: [
+    "Corner and sign · City Assessing",
+    "https://www.cambridgema.gov/propertydatabase/4731",
+    "37 Bishop Allen Dr",
+  ],
 };

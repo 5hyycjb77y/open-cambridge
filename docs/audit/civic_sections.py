@@ -30,6 +30,9 @@ SECTIONS = {
             {"spire": (27, -11, 37, -2)}),
     6089: ((3866.4404, -2504.1199, -0.9073, 0.4206),
            {"tower deck": (3, -12, 12, -3), "front coping": (.5, -1.1, 14.6, -.1)}),
+    14241: ((3386.6688, -4953.2585, 0.9272, -0.3745),
+            {"tower": (2, -14, 14, -2), "Columbia landing": (20.8, -60, 22.2, -34),
+             "Columbia walk": (25.5, -60, 27, -34)}),
     5478: ((7076.8608, -3029.6733, -0.9861, 0.1661), {}),
 }
 
@@ -95,6 +98,8 @@ def compare():
             for name, (left, back, right, front) in sections.items():
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 14241:
+                    sample = (echo == 1) if name == "tower" else (echo == 1) & (abs(z - base) < 6)
                 report(name, sample & (s >= left) & (s < right) & (t >= back) & (t < front))
 
 

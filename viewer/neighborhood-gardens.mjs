@@ -2,6 +2,15 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // St Paul AME. Shrubs inside the fenced corner at Columbia.
+  [14241, {
+    trees: [],
+    shrubs: [
+      [3382.1, -4958, 5.4, 5.7], [3388, -4959, 5.6, 4.8], [3392.7, -4960.6, 4.5, 3.7],
+      [3398.8, -4965.1, 5.11, 4.48], [3400.7, -4968.9, 6, 4.62], [3405.1, -4959.3, 4.78, 5.67],
+      [3416, -4940.3, 3.84, 3.59], [3433.6, -4899.4, 4.05, 5.36],
+    ],
+  }],
   // First Korean Church. Two fenced beds flank the brick walk.
   [4557, {
     trees: [],
