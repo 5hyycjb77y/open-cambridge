@@ -141,6 +141,12 @@ const boathouseWalls = new Map([
   [5289, [12362,-89661,12192,-89656]],
   [5290, [11645,-89625,11442,-89619]],
 ]);
+// Generic pickets around the First Church lawns. The photograph of December
+// 27, 2026 shows wooden split rails there, drawn with the church.
+const churchFences = new Map([
+  [10156, [-28704,-4093,-28601,-4259,-28465,-4463,-28677,-4562]],
+  [10157, [-28628,-4674,-28403,-4563,-28160,-4941,-28122,-5013,-28112,-5069,-28118,-5097,-28135,-5136,-28159,-5171,-28197,-5203,-28527,-5317,-28581,-5182]],
+]);
 export function stationWork(sites, id, kind, path) {
   if (kind?.endsWith("WALL") && sites?.get(5)?.plazaWalls) {
     const wall = boathouseWalls.get(id);
@@ -152,6 +158,7 @@ export function stationWork(sites, id, kind, path) {
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
   if (id === 3903 && sites.get(17874)?.morganEntry) fence = morganFence;
   if (id === 462 && sites.get(17900)?.mobilityHub) fence = hubFence;
+  if (churchFences.has(id) && sites.get(8513)?.railFence) fence = churchFences.get(id);
   if (id === 3995 && sites.get(3504)) fence = magazineFence;
   if (!fence && sites.get(17977)?.platform) fence = platformFences.get(id);
   return !!fence && path.length === fence.length && fence.every((x, i) => path[i] === x);
