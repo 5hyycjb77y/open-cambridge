@@ -35,6 +35,7 @@ import { simoni } from "./simoni.mjs";
 import { fieldHouse } from "./russell-field.mjs";
 import { mccrehan } from "./mccrehan.mjs";
 import { boardman } from "./boardman.mjs";
+import { windsor } from "./windsor.mjs";
 
 const schedule = {
   3438: plaza,
@@ -70,6 +71,7 @@ const schedule = {
   16945: oneill,
   17004: waterhouse,
   17074: gately,
+  17483: windsor,
   18016: school,
 };
 
@@ -99,3 +101,4 @@ export function draw(f, p, study) {
 export { schoolFence } from "./fletcher-yard.mjs";
 export { mosesFence, mosesWall } from "./moses-court.mjs";
 export { poolFence } from "./mccrehan-fence.mjs";
+export { courtWalls } from "./windsor-court.mjs";

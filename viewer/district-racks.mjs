@@ -36,6 +36,8 @@ export const racks = [
 // Racks on civic property include school, recreation and library approaches.
 // They use the same City source as the sidewalk racks above.
 export const schoolRacks = [
+  // 356–363 share one point on the Windsor curb extension.
+  [17483, 356, 4254.0, -4780.4, 16, 0],
   // Russell Field, alongside the bleachers east of the building.
   [13288, 1242, -6953.4, 6392.6, 88, 0],
   [13288, 1243, -6953.8, 6396.7, 88, -1],

@@ -1247,3 +1247,67 @@ test("McCrehan keeps a single level survey basin above the deck, with upward nor
     });
   }
 });
+
+test("Windsor seats the connected roof on the grade without changing pitches or the original model", () => {
+  const { study, model, display } = rows.get(17483);
+  assert.notEqual(model.vertices, display.vertices);
+  assert.equal(model.index, display.index);
+  const { base, h } = dimensions(model);
+  assert.ok(Math.abs(h - 43.432) < 0.005);
+  assert.ok(Math.abs(dimensions(display).h - study.peak) < 0.01);
+  let count = 0;
+  for (const [i, z] of model.vertices.entries()) {
+    if (i % 3 !== 2 || z < base + 0.01) assert.equal(display.vertices[i], z);
+    else {
+      count++;
+      assert.ok(Math.abs(z - display.vertices[i] - 2.93) < 0.001);
+    }
+  }
+  assert.equal(count, 195);
+  const changed = { ...model, vertices: model.vertices.slice() };
+  changed.vertices[2] = base + 2.15;
+  assert.equal(study.displayShape(changed, dimensions(model)), changed);
+  assert.equal(study.displayShape({ ...model, index: [] }, dimensions(model)).vertices, model.vertices);
+});
+
+test("Windsor has a covered passage plus two surveyed screens facing Washington Street", () => {
+  const { walls } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const sites = new Map([[17483, studies[17483]]]);
+  const screen = walls.filter(([id, kind, , path]) => stationWork(sites, id, kind, path));
+  assert.deepEqual(
+    screen.map(([id]) => id),
+    [5729, 5753],
+  );
+  for (const [id, kind, , path] of screen) {
+    assert.ok(!stationWork(new Map(), id, kind, path));
+    assert.ok(!stationWork(sites, id, kind, path.with(0, 0)));
+    assert.ok(!stationWork(sites, id, "FENCE", path));
+  }
+  assert.deepEqual(
+    schoolRacks.filter(([n]) => n === 17483).map((a) => a[1]),
+    [356],
+  );
+  for (const [distance, phone, terrain] of [
+    [30, false, true],
+    [45, true, false],
+    [193, true, true],
+    [412, false, false],
+  ]) {
+    const log = trace(17483, distance, phone, terrain);
+    const open = log.filter(({ f }) => f.omit);
+    assert.equal(open.length, 3);
+    assert.ok(open.every(({ f }) => Math.abs(f.h - 11.751) < 0.005));
+    const end = open.find(({ f }) => f.w < 12);
+    assert.deepEqual(
+      end.sign.map((a) => a[5]),
+      ["119", "119", "CHA Windsor Street Care Center"],
+    );
+    assert.equal(end.box.filter((a) => a[3] === 1.741).length, 14);
+    assert.equal(end.glass.filter((a) => a[5] === 3).length, 1);
+    const front = log.find(({ f }) => f.front);
+    assert.equal(front.f.roof.length, 93);
+    assert.equal(front.form.filter((a) => a[2] === 0x8b9486).length, 2);
+    assert.equal(front.glass.filter((a) => a[4] === 10.091).length, 7);
+    assert.equal(log.flatMap((d) => d.box).filter((a) => a[4] === 14.07 + 0.154).length, 4);
+  }
+});

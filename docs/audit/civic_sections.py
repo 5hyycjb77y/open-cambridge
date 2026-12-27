@@ -15,6 +15,13 @@ SECTIONS = {
     7296: (json.loads((ROOT / "viewer/civic/simoni-section.json").read_text())["wall"],
            {"lobby": (35, -30, 62, -5), "west bank": (9, -28, 16, -10),
             "hall crown": (71.6, -270, 74.9, -65), "high plant": (68, -54, 76, -45)}),
+    17483: ((4208.7622, -4906.1221, .2676, .9635),
+            {"canopy": (-19.22, -55, -12.86, 1), "high roof": (3, -77, 56, -4),
+             "low roof": (116, -186, 142, -163), "arch": (3, -165.42, 60, -162.7),
+             "east ridge": (132.8, -77, 133.98, -12),
+             "wall 5729": (143.9, -113.3, 146.15, -90.5),
+             "wall 5753": (134, -126.6, 145.43, -124.45),
+             "dock": (124, -125, 129.2, -87)}),
     14212: ((4149.0363, -5092.0874, .2676, .9635),
             {"front landing": (37, 1.4, 45, 4.4), "walk": (37, 7.39, 45, 9.97),
              "west landing": (37, -64.65, 46, -58.4), "outer run": (49, -69.26, 53, -65.3),
@@ -181,6 +188,8 @@ def compare():
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 17483 and name not in ("dock", "wall 5729", "wall 5753"):
+                    sample = roof
                 if i == 14212:
                     sample = (echo == 1) & (abs(z - base) < 7)
                 if i == 14885:

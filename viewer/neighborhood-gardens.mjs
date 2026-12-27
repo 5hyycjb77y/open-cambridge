@@ -2,6 +2,11 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // 119 Windsor. The line of trees rises behind the low covered walk.
+  [17483, {
+    trees: [[4198.3, -4908.6, 4.7], [4183.4, -4904.8, 6.1], [4163.8, -4899.0, 5.3]],
+    shrubs: [],
+  }],
   // Moore Youth Center. The low hedge sits inside the fence on the return.
   [4638, {
     trees: [],

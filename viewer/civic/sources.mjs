@@ -134,4 +134,8 @@ export const sources = {
       "/-/media/images/cdd/planning/centralsquarelots/appa_centralsqlotspreliminarysiteassessments_compressed.pdf#page=36",
     "105 Windsor St",
   ],
+  17483: [
+    "Clinic exterior · Cambridge Health Alliance",
+    "https://challiance.org/locations/cambridge/cha-windsor-street-care-center",
+  ],
 };
