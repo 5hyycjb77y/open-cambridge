@@ -4033,7 +4033,7 @@ async function start() {
     riverRoute=null;riverDesign=false;$("riverStop").value="";
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
-    if (loc === "dome") return goPoint(domeStop.x, domeStop.y, "MIT Great Dome", null, false, domeStop);
+    if (loc === "dome") return goPoint(domeStop.x, domeStop.y, { stop: domeStop });
     const crossing = loc.startsWith("crossing=") && crossingView(loc.slice(9));
     if (crossing) return goPoint(crossing.x, crossing.y, { stop: crossing });
     const view = loc.startsWith("district=") && districtStop(loc.slice(9));
