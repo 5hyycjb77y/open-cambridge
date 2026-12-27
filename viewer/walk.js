@@ -81,8 +81,10 @@ import { materials, sky, clamp } from "./finishes.js";
 import { housesSteps, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { dispose, disposeMaterials } from "./dispose.js";
-import { treeIndex, treeCard, treeHit } from "./tree-records.mjs";
+import { addExtraTrees, treeIndex, treeCard, treeHit } from "./tree-records.mjs";
+import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
 import { generateTreeSteps, greenery } from "./green.js";
+import { treeShapes } from "./tree-mesh.mjs";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { riverPark, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
@@ -709,10 +711,16 @@ const requestBuildings = geometryJobs(
     Array.isArray(pilot) && !!pilot.length === !!input.sites.length,
 );
 const previousMaterials = new Set();
-let inventory, treeRecords;
+let inventory, treeRecords, treeShape = () => undefined, shapeData;
 function blockTrees(x, y, along, local) {
   const ordered = [];
   const tree = (...point) => ordered.push(point);
+  // Full branching close by, then lighter versions of the same crowns.
+  const closeTrees = innerWidth < 650 ? 8 : 20;
+  const known = (p, level) => {
+    const record = treeRecords.get(p);
+    return record ? [...record, treeShape(record[1]), level] : [];
+  };
   const maxTrees = innerWidth < 650 ? 50 : 85;
   const points = local.trees.filter(
     (p) => Math.abs(p[0] - 10 * x) < 3300 && Math.abs(p[1] - 10 * y) < 3300,
@@ -720,7 +728,8 @@ function blockTrees(x, y, along, local) {
   const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
   points.sort((a, b) => distance(a) - distance(b));
   const detailed = points.slice(0, maxTrees);
-  for (const p of detailed) tree(p[0] / 10, -p[1] / 10, p[2] || 11, false, ...(treeRecords.get(p) || []));
+  for (const [i, p] of detailed.entries())
+    tree(p[0] / 10, -p[1] / 10, p[2] || 11, false, ...known(p, i < closeTrees ? 0 : 1));
   // Retain a cheaper crown when a nearby tree drops out of the branch
   // budget, including streets outside the illustrated Avenue.
   const compact = innerWidth < 700;
@@ -728,7 +737,7 @@ function blockTrees(x, y, along, local) {
   const middle = local.trees.filter(p => !nearTrees.has(p) && distance(p) < 520 ** 2);
   middle.sort((a, b) => distance(a) - distance(b));
   for (const p of middle.slice(0, compact ? 150 : 300)) {
-    tree(p[0]/10, -p[1]/10, p[2] || 11, true, ...(treeRecords.get(p) || []));
+    tree(p[0]/10, -p[1]/10, p[2] || 11, true, ...known(p));
     nearTrees.add(p);
   }
   if (along) {
@@ -737,7 +746,7 @@ function blockTrees(x, y, along, local) {
       distance(p) < (compact ? 720 : 1140) ** 2 && onAvenue(streets, p[0]/10, p[1]/10, 106));
     farTrees.sort((a, b) => distance(a) - distance(b));
     for (const p of farTrees.slice(0, compact ? 70 : 175))
-      tree(p[0]/10, -p[1]/10, p[2] || 11, true, ...(treeRecords.get(p) || []));
+      tree(p[0]/10, -p[1]/10, p[2] || 11, true, ...known(p));
   }
   return ordered;
 }
@@ -3061,7 +3070,7 @@ function pick(x, y) {
   if (!state.roof && !network.mode && !utilities.mode && inventory) {
     const record = treeHit(ray, trees, Math.min(wall ?? Infinity, walls[0]?.distance ?? Infinity));
     if (record !== undefined) {
-      showTreeCard(treeCard(inventory, record), x, y);
+      showTreeCard(treeCard(inventory, record, treeShape(record)?.row), x, y);
       return;
     }
   }
@@ -3975,13 +3984,16 @@ async function start() {
     return null;
   });
   let cityData;
-  [cityData, sidewalkData, inventory, paintData] = await Promise.all([
+  [cityData, sidewalkData, inventory, paintData, shapeData] = await Promise.all([
     readCity(), supplement("walk/sidewalks.json.gz?v=@@SIDEWALKS@@"),
     supplement("walk/tree-inventory.json.gz?v=@@TREE_INVENTORY@@"),
     supplement("walk/neighborhood-paint.json.gz?v=@@PAINT@@"),
+    supplement("walk/tree-shapes.json.gz?v=@@TREE_SHAPES@@"),
   ]);
   ({ P, B, water, streets } = cityData);
+  addExtraTrees(streets.trees, inventory, shapeData, extraTrees.trees);
   treeRecords = treeIndex(streets.trees, inventory);
+  treeShape = treeShapes(inventory, shapeData);
   const measured = await elevation;
   if (measured) {
     try {
