@@ -1,0 +1,524 @@
+{
+ "address": "69 Gold Star Rd",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13833,
+ "lot": "184-58",
+ "building_id": "15-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   756074.2196598534,
+   2970892.6648713723
+  ],
+  "x_axis_deg": 140.29953122514848,
+  "z0_navd88_ft": 12.13908333333311
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0134/IMG_0022_134934.JPG",
+    "taken": "2019-07-24",
+    "server_date": null,
+    "sha256": "131591268ee1bdfe5094b39582c484b96bc619cc24cae0baf8b57b819ac981e1"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15088_15364.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15088",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "924"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      528.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      32.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      528.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      528.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e8a3d57705e04061f72aa08fa7c441439b0b1005",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 371,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.01,
+   "within_1ft": 0.978,
+   "over_3ft": 0.019
+  },
+  "walk_today": {
+   "returns": 371,
+   "covered": 0.987,
+   "median_ft": 1.41,
+   "bias_ft": 1.39,
+   "within_1ft": 0.418,
+   "over_3ft": 0.016
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 600,
+   "assessor_sqft": 528,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 50
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "69 Gold Star Rd",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -11.9,
+    13.0,
+    18.0
+   ],
+   "A.fr": [
+    -11.9,
+    -12.5,
+    17.0
+   ],
+   "A.bl": [
+    13.6,
+    13.0,
+    18.0
+   ],
+   "A.br": [
+    13.6,
+    -12.5,
+    17.0
+   ],
+   "A.r0": [
+    -11.9,
+    0.9,
+    30.0
+   ],
+   "A.r1": [
+    13.6,
+    0.9,
+    30.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "left",
+    "at": -0.9,
+    "z": 2.6,
+    "span": [
+     -15.6,
+     -12.0
+    ],
+    "count": 5,
+    "run": 0.92,
+    "back": 1.3000000000000003,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 13.6,
+    "z": 2.6,
+    "span": [
+     -1.5,
+     3.4
+    ],
+    "count": 3,
+    "run": 1.1,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -14.75,
+      -1.78
+     ],
+     [
+      -11.12,
+      -1.78
+     ],
+     [
+      -11.21,
+      12.13
+     ],
+     [
+      12.72,
+      12.32
+     ],
+     [
+      12.72,
+      -11.62
+     ],
+     [
+      -10.92,
+      -11.52
+     ],
+     [
+      -10.92,
+      -10.42
+     ],
+     [
+      -14.99,
+      -10.42
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0089,
+       -0.9529,
+       30.623
+      ],
+      [
+       -0.0018,
+       1.0174,
+       29.5445
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.92,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.59
+    ],
+    "turn": [
+     -14.87,
+     -6.1,
+     -1.59
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     12.99,
+     17.07
+    ],
+    "turn": [
+     -14.87,
+     -6.1,
+     -1.59
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     9.58
+    ],
+    "turn": [
+     -12.96,
+     -10.42,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     12.98,
+     17.06
+    ],
+    "turn": [
+     -12.96,
+     -10.42,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.91,
+     5.91
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.9,
+     -11.57,
+     89.76
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.98,
+     5.98
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     12.72,
+     0.35,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.98,
+     5.98
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.58
+    ],
+    "turn": [
+     0.75,
+     12.23,
+     -89.55
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.98,
+     5.98
+    ],
+    "width": 2.9,
+    "z": [
+     12.98,
+     17.06
+    ],
+    "turn": [
+     0.75,
+     12.23,
+     -89.55
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.58
+    ],
+    "turn": [
+     -11.16,
+     5.18,
+     0.37
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     12.98,
+     17.06
+    ],
+    "turn": [
+     -11.16,
+     5.18,
+     0.37
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.03,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -12.93,
+     -1.78,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.03,
+    "z": [
+     17.38,
+     22.58
+    ],
+    "turn": [
+     -12.93,
+     -1.78,
+     -90.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d88c80",
+   "trim": "#6c3c38",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
