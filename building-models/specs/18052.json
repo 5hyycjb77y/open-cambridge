@@ -1,0 +1,238 @@
+{
+ "address": "20 Loomis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18052,
+ "lot": "267C-46",
+ "building_id": "65-22",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   749415.678980306,
+   2968518.8524852535
+  ],
+  "x_axis_deg": -106.64142271531313,
+  "z0_navd88_ft": 21.062949999999866
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0141/IMG_4216_141977.JPG",
+    "taken": "2022-03-15",
+    "server_date": "Tue, 15 Mar 2022 08:13:00 GMT"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/22492",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      2400.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      2400.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      2432.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      2400.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 753,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.0,
+   "within_1ft": 0.92,
+   "over_3ft": 0.066
+  },
+  "walk_today": {
+   "returns": 753,
+   "covered": 1.0,
+   "median_ft": 7.81,
+   "bias_ft": 7.81,
+   "within_1ft": 0.0,
+   "over_3ft": 0.883
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 752,
+   "assessor_sqft": 2400,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 54
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "20 Loomis St",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.1,
+    8.6,
+    19.6
+   ],
+   "A.fr": [
+    -23.1,
+    -8.9,
+    19.6
+   ],
+   "A.bl": [
+    22.9,
+    8.6,
+    22.1
+   ],
+   "A.br": [
+    22.9,
+    -8.9,
+    22.1
+   ],
+   "A.r0": [
+    2.2,
+    -8.9,
+    34.3
+   ],
+   "A.r1": [
+    2.2,
+    8.6,
+    34.3
+   ],
+   "c1.fl": [
+    -19.4,
+    -2.6,
+    25.5
+   ],
+   "c1.fr": [
+    -19.4,
+    -8.4,
+    25.5
+   ],
+   "c1.bl": [
+    -15.8,
+    -2.6,
+    25.5
+   ],
+   "c1.br": [
+    -15.8,
+    -8.4,
+    25.5
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      22.2,
+      8.5
+     ],
+     [
+      22.2,
+      -8.4
+     ],
+     [
+      -22.3,
+      -8.4
+     ],
+     [
+      -22.3,
+      8.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.587,
+       0.0,
+       33.19
+      ],
+      [
+       -0.587,
+       0.0,
+       35.59
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.36 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -19.4,
+     -15.8,
+     -8.4,
+     -2.6
+    ],
+    "z": [
+     18.9,
+     25.5
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#9a9a88",
+   "trim": "#e4e4d8",
+   "roof": "#5a5a5a"
+  },
+  "fill": true
+ }
+}
