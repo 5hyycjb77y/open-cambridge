@@ -1,6 +1,6 @@
 import { construction, passageLight, shadeShell } from "./tunnel-geometry.mjs";
 import { tunnelArt } from "./tunnel-art.mjs";
-import { workshop, garden, glassCeiling, vitrines, courtWindows, windows } from "./workshops.mjs";
+import { workshop, garden, glassCeiling, vitrines as fronts, courtWindows, windows } from "./workshops.mjs";
 import { mural } from "./navigation.mjs";
 import { tunnelGrade } from "./grade.mjs";
 
@@ -202,6 +202,7 @@ function paint(g, light, plan, network) {
     const ranges = [[0, len]];
     // Interrupt the wall skin at the actual display volumes. Their glazed
     // faces line up with the same collision boundary as the adjacent wall.
+    const vitrines = fronts(mid[1]);
     if (Math.abs(mid[1]) < 1.6 && Math.min(x, u) < vitrines[0] && Math.max(x, u) > vitrines[1]) {
       const [l, h] = vitrines.map((t) => Math.abs(t - x)).sort((a, b) => a - b);
       ranges.splice(0, 1, [0, l + 0.015], [h - 0.015, len]);

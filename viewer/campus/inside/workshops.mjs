@@ -7,7 +7,7 @@ const ivory = 0xf2eada,
   dark = 0x292e2e;
 const colors = [0xffb238, 0x168baf, 0xe26032, 0x58bb9b, 0x8467bb, 0x288181, 0xffeee3, 0xca3956];
 const length = 17;
-export const vitrines = [137, 137 + length];
+export const vitrines = (z) => (z < 0 ? [140, 140 + length] : [135, 135 + length]);
 export const courtWindows = [-30.5, -13.5];
 export function glassCeiling(g, light) {
   const { face, frame, box } = g;
@@ -82,7 +82,8 @@ export function workshop(g, isGlass) {
   const { face, frame, box, panel, turn, stem, tube } = g;
   // The windows of the Glass Lab face the MIT.nano side of the corridor.
   const z = isGlass ? -1.474 : 1.485;
-  frame([isGlass ? 137 : 154, z], [isGlass ? 154 : 137, z]);
+  const [lo, hi] = vitrines(z);
+  frame([isGlass ? lo : hi, z], [isGlass ? hi : lo, z]);
   const w = length;
   box(-0.025, w + 0.025, -0.16, 0.002, -6.35, 0.004, 0x8e877a);
   box(-0.025, w + 0.025, 2.88, 3.16, -6.35, 0.004, 0x91877a);
@@ -320,7 +321,10 @@ export function windows() {
       corners.push(x, y, z);
     triangles.push(n, n + 1, n + 2, n, n + 2, n + 3);
   }
-  for (const v of [-1.467, 1.47]) window([137, v], [154, v], 0.11, 2.32);
+  for (const v of [-1.467, 1.47]) {
+    const [lo, hi] = vitrines(v);
+    window([lo, v], [hi, v], 0.11, 2.32);
+  }
   window([93.999, -30.5], [93.982, -13.5], 0.795, 2.458);
   const geometry = new T.BufferGeometry();
   geometry.setAttribute("position", new T.Float32BufferAttribute(corners, 3));

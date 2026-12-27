@@ -195,7 +195,7 @@ function updateCaption() {
   const art = mural.has(a) && mural.has(b);
   const glass =
     floor === "lower" &&
-    (distance(nodes.t10e, pos) < 0.2 || (a === "t10e" && b === "t4" && distance(nodes.t10e, pos) < 16));
+    (distance(nodes.t10e, pos) < 0.2 || (a === "t10e" && b === "t4" && distance(nodes.t10e, pos) < 24.1));
   const physics = floor === "main" && inPhysics(plan, x, z);
   const garden = floor === "lower" && x > 93 && x < 98 && z < -10 && z > -34;
   const place = glass ? "4" : art ? "66 – E17" : outside || inLobby ? "7" : memorial ? "10" : building;

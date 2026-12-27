@@ -45,3 +45,11 @@ The walk is a study of the stair hall only. Walk up either side, cross the landi
 [MIT Capital Projects](https://capitalprojects.mit.edu/62-64-renovation) locates Talbot and its kitchen at the north end of the west parallel. The two MIT map marker longitudes identify 62 to the west and 64 to the east. [The Tech, September 2025](https://thetech.com/2025/09/04/east-campus-renovations) describes the renovated shared rooms, the pinball machine and changes to mural surfaces. [East Campus](https://ec.mit.edu/about) describes the hall structure.
 
 The older [student media gallery](https://ec.mit.edu/media.shtml) identifies the Fourth West blacklight image, First East dance floor, Fourth East coffee table computer and Fifth East hallway. [MIT Spectrum, fall 2023](https://betterworld.mit.edu/spectrum/issues/2023-fall/legacy-of-student-art-in-east-campus/) also describes the blacklight lounge. These are historical details, with original illustrated motifs. No private rooms or residential access routes are drawn.
+
+## N20 · Ragon Institute
+
+The [MIT campus index, page 2](https://mit.edu/facilities/maps/campusmap_index.pdf#page=2) identifies the site at 600 Main Street. [Payette](https://www.payette.com/project/ragoninstitute/) shows the ground-level entrance beneath the curved gallery and the green seating. [Simpson Gumpertz & Heger](https://www.sgh.com/project/ragon-institute/) provides the stair section and construction views spanning levels 2 to 5. The tiered classroom uses [Acentech’s photographs](https://www.acentech.com/project/ragon-institute/). Chair counts, curves, balconies and proportions are diagrammatic.
+
+## 4 and 66 · Tunnel sections
+
+See [the lower-level references](TUNNELS.md) for the Glass Lab shelving, the Forge, the sloping pedestrian passage and Borderline. The [2014 project sketch](https://news.mit.edu/sites/default/files/images/201406/GlassLab_Reno_DP.png) shows the offset between the two workshop windows. The 66 drawing follows the modeled centerline to E17. The longitudinal section exaggerates the estimated change in height. The lamps, rails and central duct come from different photographs of the passage.

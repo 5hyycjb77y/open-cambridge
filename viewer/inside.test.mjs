@@ -164,8 +164,8 @@ test("Inside MIT • each visitor plan has a directory entry, vector drawing and
   const read = (name) => readFileSync(new URL("../campus/" + name, import.meta.url), "utf8");
   const csv = read("mit-coverage.csv").split("\n");
   const codes = Object.keys(studies);
-  assert.equal(new Set([...codes, ...Object.keys(stops)]).size, 120);
-  assert.equal(codes.length, 90);
+  assert.equal(new Set([...codes, ...Object.keys(stops)]).size, 121);
+  assert.equal(codes.length, 93);
   assert(csv[0].includes("supplementary_study"));
   for (const id of codes) {
     assert(buildings.some((b) => b.id === id));
