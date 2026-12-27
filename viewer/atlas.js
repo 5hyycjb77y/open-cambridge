@@ -1305,6 +1305,8 @@ function shareScenario() {
 }
 const scenarios = scenarioPicker({
   view: "aerial",
+  junctions: JSON.parse($("trafficJunctions").textContent),
+  online,
   focus(X, Y, span) {
     [x, y, k] = [X, Y, Math.max(0.007, Math.min(11, width / span))];
     render();

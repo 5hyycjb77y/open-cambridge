@@ -1,11 +1,75 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import "../data/traffic/city.js";
-import { atlasPlace, atlasViewHash, clockPeriod, scenarioInfo, scenarioSite, trafficPeriod } from "./atlas-traffic.js";
+import { atlasPlace, atlasViewHash, clockPeriod, scenarioInfo, scenarioPicker, scenarioSite, trafficPeriod } from "./atlas-traffic.js";
 import { historicalHref } from "./intersection-links.mjs";
 import { days, hours, playKind, playLink, reportSites, viewHash } from "./traffic-links.js";
 
 const sites = globalThis.OC_TRAFFIC.junctions.filter(playKind);
+
+function pickerPanel(t) {
+  const elements = {}, scripts = [];
+  const panel = {
+    querySelector(selector) {
+      return elements[selector] ??= {
+        append() {}, replaceChildren() {}, add() {}, removeAttribute(key) { delete this[key]; },
+        querySelector: panel.querySelector,
+      };
+    },
+    scrollIntoView() {},
+  };
+  globalThis.document = {
+    getElementById: () => panel,
+    createElement: () => ({ append() {} }),
+    head: { append: script => scripts.push(script) },
+  };
+  globalThis.Option = class {};
+  t.after(() => { delete globalThis.document; delete globalThis.Option; });
+  return { panel, scripts, elements };
+}
+
+test("the standalone Atlas embeds every playable site and opens only navigation links online", t => {
+  const html = readFileSync(new URL("../Cambridge.html", import.meta.url), "utf8");
+  const junctions = JSON.parse(html.match(/id="trafficJunctions">([^<]+)<\/script>/)[1]);
+  assert.deepEqual(junctions.map(site => site.id), sites.map(site => site.id));
+  for (const [i, site] of junctions.entries()) {
+    assert.deepEqual(site.xy, sites[i].xy);
+    assert.equal(site.name, sites[i].name);
+    for (let slot = 0; slot < 12; slot++)
+      assert.deepEqual(playLink(site, slot, "aerial"), playLink(sites[i], slot, "aerial"));
+  }
+  const { panel, scripts, elements } = pickerPanel(t);
+  const online = "https://burhanazeem.github.io/open-cambridge/";
+  const picker = scenarioPicker({ view: "aerial", focus() {}, junctions, online });
+  picker.visit(new URLSearchParams("flow=1&flowPick=j%3Aj-91991_40369&day=sat&hour=13"));
+  panel.ontoggle();
+  assert.deepEqual(scripts, []);
+  assert.equal(elements["#playScenario"].href, online + "streets.html#site=j-91991_40369&view=aerial&day=sat&hour=13");
+  assert.equal(elements["#replayCounts"].href, online + "central-traffic.html#site=fawcett-concord");
+  assert.equal(elements["#otherMap"].href, online + "baseline.html#x=-9199.1&y=4036.9&w=1400&flow=1&day=sat&hour=13&flowPick=j%3Aj-91991_40369");
+  assert.ok(elements.div.innerHTML.includes(`href="${online}traffic/"`));
+  picker.visit(new URLSearchParams("flow=1&flowPick=j%3Aunknown"));
+  assert.equal(elements["#playScenario"].href, undefined);
+  assert.equal(elements["#replayCounts"].href, undefined);
+});
+
+test("a failed or empty map script can retry the original deep link without losing the period", t => {
+  const { panel, scripts, elements } = pickerPanel(t);
+  const picker = scenarioPicker({ view: "plan", focus() {} });
+  picker.visit(new URLSearchParams("flow=1&flowPick=j%3Aj-91991_40369&day=sun&hour=20"));
+  panel.ontoggle();
+  assert.equal(scripts[0].src, "data/traffic/city.js");
+  scripts[0].onerror();
+  elements.button.onclick();
+  const data = globalThis.OC_TRAFFIC;
+  delete globalThis.OC_TRAFFIC;
+  try { scripts[1].onload(); } finally { globalThis.OC_TRAFFIC = data; }
+  elements.button.onclick();
+  scripts[2].onload();
+  assert.equal(elements["#playScenario"].href, "streets.html#site=j-91991_40369&view=plan&day=sun&hour=20");
+  assert.equal(elements["#replayCounts"].href, "central-traffic.html#site=fawcett-concord");
+});
 
 test("the traffic map uses its own day and time, never the historical replay clock", () => {
   for (const [d, day] of ["weekday", "saturday", "sunday"].entries()) {
