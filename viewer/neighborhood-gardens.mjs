@@ -2,6 +2,14 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Moore Youth Center. The low hedge sits inside the fence on the return.
+  [4638, {
+    trees: [],
+    shrubs: [
+      [192.2, -5101.5, 3.4, 2.41], [189.3, -5104.9, 4.5, 2.64], [187.5, -5106.9, 3.8, 2.3],
+      [183.6, -5111.5, 3.9, 2.7], [180.7, -5114.7, 4.5, 2.9], [178.7, -5116.9, 3.91, 2.8],
+    ],
+  }],
   // Fresh Pond clubhouse. The high canopy follows the course edge.
   [9904, {
     trees: [

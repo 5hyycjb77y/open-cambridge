@@ -29,10 +29,12 @@ import { middleSchool } from "./essex-middle.mjs";
 import { annunciation } from "./annunciation.mjs";
 import { russell } from "./russell.mjs";
 import { freshPond } from "./fresh-pond.mjs";
+import { moore } from "./moore.mjs";
 
 const schedule = {
   3438: plaza,
   4557: korean,
+  4638: moore,
   5034: king,
   5478: spring,
   5636: annex,

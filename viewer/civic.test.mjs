@@ -14,6 +14,7 @@ import { studies, draw } from "./civic/index.mjs";
 import { schoolRacks } from "./district-racks.mjs";
 import { pyramids } from "./civic/school-lights.mjs";
 import { standingSeams } from "./civic/anthony-roof.mjs";
+import { mooreRoof } from "./civic/moore.mjs";
 import { solar } from "./civic/king-solar.mjs";
 import { corner } from "./civic/tobin-roofs.mjs";
 import source from "./civic/snapshot.json" with { type: "json" };
@@ -870,4 +871,26 @@ test("the clubhouse uses the walk, the roof ridge and cupola from its own solid 
     assert.deepEqual(wings.map((w) => w.glass.length).sort(), [2, 4]);
     assert.ok(wings.every((w) => w.form.some((a) => a[0].length === 17 && a[2] === 0x334746)));
   }
+});
+
+test("Hoyt Field keeps the glazed corner, three roof lights and all five surveyed stands", () => {
+  const log = trace(4638);
+  const front = log.find((q) => q.f.front);
+  assert.deepEqual(
+    front.sign.map((a) => a[5]),
+    ["MOORE", "Youth Center"],
+  );
+  assert.ok(front.glass.some((a) => a[2] < 0 && a[5] === 3));
+  assert.equal(front.glass.filter((a) => a[2] < -24 && a[5] === 5).length, 3);
+  const folds = log.filter(({ f }) => f.w > 27 && f.w < 28);
+  assert.deepEqual(
+    folds.map((a) => a.glass.length),
+    [3, 3],
+  );
+  assert.equal(schoolRacks.filter((a) => a[0] === 4638).length, 5);
+  assert.ok(front.form.filter((a) => a[2] === 0x4a5258).length > 200);
+  assert.ok(!trace(4638, 290, true).some((q) => q.form.some((a) => a[2] === 0x4a5258)));
+  const { roof } = front.f;
+  assert.equal(roof.length, 59);
+  mooreRoof({ ...front.f, roof: roof.slice(0, -1) }, {});
 });
