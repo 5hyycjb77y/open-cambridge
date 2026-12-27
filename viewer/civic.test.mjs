@@ -631,3 +631,37 @@ test("77 Columbia keeps the spire, four sets of louvers and two groups of three 
     assert.ok(others.some((r) => r.sign.some((s) => s[5] === "1903")));
   }
 });
+
+test("Hampshire separates the angled door, nave glass and bell tower from its recessed roof deck", () => {
+  const { model, display, study } = rows.get(6089),
+    size = dimensions(model);
+  assert.equal(display.index, model.index);
+  assert.equal(display.vertices.length, model.vertices.length);
+  const changed = [];
+  for (const [j, v] of model.vertices.entries())
+    if (display.vertices[j] !== v) {
+      assert.equal(j % 3, 2);
+      assert.ok(Math.abs(v - size.base - 61.257) < 0.01);
+      assert.ok(Math.abs(display.vertices[j] - size.base - 58.33) < 0.01);
+      changed.push(j);
+    }
+  assert.equal(changed.length, 4);
+  const other = { ...model, vertices: model.vertices.slice() };
+  other.vertices[changed[0] - 1] -= 4;
+  assert.equal(study.displayShape(other, size), other);
+  for (const d of [19, 338]) {
+    const [door, ...others] = trace(6089, d);
+    const towers = others.filter((r) => Math.abs(r.f.base + r.f.h - 58.33) < 0.01);
+    assert.equal(towers.length, 4);
+    for (const t of towers) {
+      assert.equal(typeof t.f.recess, "function");
+      assert.equal(t.box.filter((b) => b[2] === -0.76).length, 14);
+      assert.equal(t.box.filter((b) => Math.abs(b[1] + t.f.base - 61.26) < 0.01).length, 3);
+    }
+    const window = others.find((r) => r.f.base > 24 && r.f.w > 23);
+    assert.equal(typeof window.f.recess, "function");
+    assert.equal(typeof door.f.recess, "function");
+    assert.ok(Math.abs(door.f.bearing - window.f.bearing - 21.52) < 0.1);
+    assert.equal(door.glass.length, 3);
+  }
+});

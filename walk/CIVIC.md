@@ -110,6 +110,12 @@ The three recessed corners follow separate wall frames. Roof plates and seams ar
 
 The spire in the 2010 City model is steep enough for some of the faces to be classified as walls. A single dark finish spans all 17 triangles meeting at the 74.894 ft apex. The eaves, tower walls and roof stay in the same positions.
 
+## Massachusetts Avenue Baptist Church
+
+[6089 · 441-13](../walk.html#F_764855_2960461~row-6089) is at 146 Hampshire St, City point 24. See the [church directions](https://www.avecambridge.org/visit), [September 20, 2022 City photo](https://www.cambridgema.gov/propertydatabase/4313) and [Daderot's July 10, 2011 view](https://commons.wikimedia.org/wiki/File:Massachusetts_Avenue_Baptist_Church_-_Cambridge,_MA_-DSC00575.JPG). The City image shows red doors. The earlier photo shows the opening and a pair of small lights. The entry vestibule faces about 47°, the tall arch about 26°. The design uses the two separate 2018 wall frames.
+
+The main glass, two groups of outer arches and four pairs of tower openings follow the photographs. The exact leadwork, louver spacing, depths, rear windows and door panels are estimates. The eaves, coping and raised brickwork are based on the photographs and first returns from narrow strips along the walls. In the [illustrated tower](../viewer/civic/avenue-tower.mjs) four corners of the displayed roof drop from 61.26 ft to 58.33 ft. The perimeter walls rise to 61.26 ft with blocks reaching about 63 ft. The source model and its published height remain intact.
+
 ## Laser checks
 
 The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) predates the aerial and some photos. Run `python3 docs/audit/civic_sections.py --online` with the building-models dependencies to repeat these checks. The [script](../docs/audit/civic_sections.py) sets out the sample strips and calls the existing USGS tile reader. The reference level is the median of class 2 points 3–30 ft from the footprint. The roof sample takes class 6 first returns at least 2 ft inside. Paving samples take first returns of all classes. Heights here are medians in US survey feet.
@@ -119,6 +125,7 @@ The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) p
 | Saint Anthony court | 472 first returns on the striped structure give 21.03 ft NAVD88. 161 on the passage to the west give 10.33 ft. The illustrated slats sit about 10.7 ft above the walk. |
 | First Korean Church | 101 first returns over the capped tower give 61.78 ft above nearby ground, with a 99th percentile of 62.37 ft. The steps give 18.44 ft NAVD88 (30 returns), the sidewalk 16.63 ft (67). |
 | Pentecostal Tabernacle | 80 first returns over a 10 by 9 ft patch at the spire have a 99th percentile of 72.32 ft above ground. A steep point has very few echoes near its tip. |
+| Massachusetts Avenue Baptist Church | 74 returns inside the tower rim give a deck at 58.33 ft above ground. The strip at the front edge has 22 returns with a median of 61.63 ft and a 99th percentile of 63.11 ft. |
 | Reservoir Church | The landing measures 24.70 ft NAVD88 (185 returns), the drive 23.46 ft (72 returns). Both strips exclude points over 6 ft from the ground reference. The tower roof samples give 99th percentiles of 112.22 ft above ground to the east (215 returns) and 73.98 ft to the west (103). |
 | Spring Street classroom bays | The first returns 10–32 ft up within four 12 ft strips on the north wall give median right edges at 28.69, 58.71, 88.64 and 118.73 ft from its east end (2, 4, 4 and 1 returns). These sparse samples support the illustrated 30 ft interval. They cannot establish the depth of the windows. |
 | Haggerty entrance | 150 approach points at 43.83 and 328 terrace points at 47.74 ft NAVD88 give about 3.9 ft of rise. There were no interior roof returns on row 3438. These support the interpretation of the low terrace. The tread positions remain estimates. |

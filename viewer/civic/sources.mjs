@@ -76,4 +76,8 @@ export const sources = {
     "Entrance · Cambridge Office for Tourism",
     "https://cambridgeusa.org/listings/pentecostal-pentecostal-tabernacle/",
   ],
+  6089: [
+    "Corner view · Daderot, Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/File:Massachusetts_Avenue_Baptist_Church_-_Cambridge,_MA_-DSC00575.JPG",
+  ],
 };

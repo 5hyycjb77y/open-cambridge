@@ -21,6 +21,7 @@ import { reservoir } from "./reservoir.mjs";
 import { anthony } from "./anthony.mjs";
 import { korean } from "./magazine.mjs";
 import { tabernacle } from "./tabernacle.mjs";
+import { baptist } from "./avenue-baptist.mjs";
 
 const schedule = {
   3438: plaza,
@@ -29,6 +30,7 @@ const schedule = {
   5478: spring,
   5636: annex,
   5885: oconnell,
+  6089: baptist,
   6492: anthony,
   8517: collins,
   8998: haggerty,
