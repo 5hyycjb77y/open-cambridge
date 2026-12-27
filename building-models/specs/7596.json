@@ -1,0 +1,471 @@
+{
+ "address": "19 Oakland St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 7596,
+ "lot": "83-82",
+ "building_id": "340-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764489.035911891,
+   2961640.3355716043
+  ],
+  "x_axis_deg": 169.90537833192414,
+  "z0_navd88_ft": 11.909424999999985
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0156/IMG_0004[1]_156052.JPG",
+    "taken": "2025-04-10",
+    "server_date": null,
+    "sha256": "af610eefb24e9ced6b9efb38d3d3f118a0cd394d2551cb64569d898091784b5a"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_3956_12086.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3956",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,356"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      678.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      678.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      678.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "2ae0fea519deffef61d83800e8ffcbf2ef2100d6",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 730,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.01,
+   "within_1ft": 0.986,
+   "over_3ft": 0.011
+  },
+  "walk_today": {
+   "returns": 730,
+   "covered": 0.981,
+   "median_ft": 2.03,
+   "bias_ft": -2.03,
+   "within_1ft": 0.0,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 737,
+   "assessor_sqft": 678,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 60
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "19 Oakland St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.0,
+    11.1,
+    19.9
+   ],
+   "A.fr": [
+    -17.0,
+    -11.4,
+    20.8
+   ],
+   "A.bl": [
+    18.0,
+    11.1,
+    19.9
+   ],
+   "A.br": [
+    18.0,
+    -11.4,
+    20.8
+   ],
+   "A.r0": [
+    -17.0,
+    -0.7,
+    28.8
+   ],
+   "A.r1": [
+    18.0,
+    -0.7,
+    28.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -16.68,
+      10.58
+     ],
+     [
+      17.38,
+      10.58
+     ],
+     [
+      17.38,
+      -10.68
+     ],
+     [
+      -16.5,
+      -10.58
+     ],
+     [
+      -16.6,
+      -7.18
+     ],
+     [
+      -17.8,
+      -7.18
+     ],
+     [
+      -17.78,
+      -3.85
+     ],
+     [
+      -16.68,
+      -3.55
+     ],
+     [
+      -16.68,
+      -1.81
+     ],
+     [
+      -18.28,
+      1.09
+     ],
+     [
+      -18.28,
+      5.27
+     ],
+     [
+      -16.68,
+      7.47
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0044,
+       -0.7429,
+       28.1927
+      ],
+      [
+       -0.0001,
+       0.7531,
+       29.3937
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.76,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -18.28,
+     3.18,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     15.6,
+     20.8
+    ],
+    "turn": [
+     -18.28,
+     3.18,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.8,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.55,
+     -8.88,
+     1.68
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.8,
+    "z": [
+     14.21,
+     19.41
+    ],
+    "turn": [
+     -16.55,
+     -8.88,
+     1.68
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.29,
+     0.0,
+     11.29
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.44,
+     -10.63,
+     89.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.29,
+     0.0,
+     11.29
+    ],
+    "width": 2.9,
+    "z": [
+     14.17,
+     19.37
+    ],
+    "turn": [
+     0.44,
+     -10.63,
+     89.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 11 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.31,
+     5.31
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.3
+    ],
+    "turn": [
+     17.38,
+     -0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 11 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.31,
+     5.31
+    ],
+    "width": 2.9,
+    "z": [
+     13.7,
+     18.51
+    ],
+    "turn": [
+     17.38,
+     -0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 12 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.35,
+     0.0,
+     11.35
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.23
+    ],
+    "turn": [
+     0.35,
+     10.58,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 12 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.35,
+     0.0,
+     11.35
+    ],
+    "width": 2.9,
+    "z": [
+     13.63,
+     18.36
+    ],
+    "turn": [
+     0.35,
+     10.58,
+     -90.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcdce0",
+   "trim": "#ececec",
+   "roof": "#6c6c70"
+  },
+  "fill": false
+ }
+}
