@@ -5,6 +5,8 @@
 
 Laser returns over the footprint are compared with the top of the model, and with the shape Walk shows today.
 Misses over 2 ft are listed by place, so a missing dormer or a tree shows up as a cluster.
+The City outline often sits a foot or so outside the walls. Laser hits on those walls are not roof, so the sample
+starts 2.5 ft inside the outline. A building too narrow for that keeps the 0.75 ft edge.
 """
 
 import json, pickle, sys
@@ -52,6 +54,16 @@ def score(z, h):
     )
 
 
+def roof_returns(pts, fp, inset=2.5, narrow=0.75, least=50):
+    """Building returns over the roof, clear of the walls, and the inset used."""
+    q = pts[(pts[:, 3] == 6) & (pts[:, 4] == 1) & (pts[:, 2] > 6)][:, :3]
+    for edge in (inset, narrow):
+        inside = q[shapely.contains_xy(fp.buffer(-edge), q[:, 0], q[:, 1])]
+        if len(inside) >= least:
+            break
+    return inside, edge
+
+
 def main(d):
     d = Path(d)
     facts = json.load(open(d / "facts.json"))
@@ -59,11 +71,10 @@ def main(d):
     pts = np.load(d / "points.npy")
     fp = unary_union([Polygon(r).buffer(0) for r in facts["footprint"]])
     out = {}
-    q = pts[(pts[:, 3] == 6) & (pts[:, 4] == 1) & shapely.contains_xy(fp.buffer(-0.75), pts[:, 0], pts[:, 1])][:, :3]
-    q = q[q[:, 2] > 6]
+    q, inset = roof_returns(pts, fp)
     body = [p for p in P if p[1] != "ground"]
     z = np.max([top(V, F, q[:, :2]) for *_, V, F in body], axis=0)
-    out["model"] = score(z, q[:, 2])
+    out["model"] = score(z, q[:, 2]) | dict(inset_ft=inset)
     v, t = walk_shape(d)
     if v is not None:
         walk = top(v, t, q[:, :2])
