@@ -201,7 +201,10 @@ function fit(b, { nx, ny, d }, span, study, minH, faces) {
     cx = d * nx + mid * ny,
     cy = d * ny - mid * nx;
   const upper = study.section && base ? sectionDirection(faces, cx, cy, nx, ny, w, base, h) : undefined;
-  const sign = upper ?? wallDirection(b, cx, cy, nx, ny, w, base ? study.inset : study.groundInset);
+  let sign = upper ?? wallDirection(b, cx, cy, nx, ny, w, base ? study.inset : study.groundInset);
+  // An open porch can project entirely beyond the ground footprint.
+  // Only a drawing that checked the closed sections can use those ends.
+  if (!sign && !base && study.groundSection) sign = sectionDirection(faces, cx, cy, nx, ny, w, base, h);
   if (!sign) return;
   const u = -ny * sign,
     v = nx * sign;

@@ -25,8 +25,9 @@ import * as techArea from "./neighborhood-tech.mjs";
 import * as eastArea from "./neighborhood-east.mjs";
 import * as midArea from "./neighborhood-mid.mjs";
 import * as westArea from "./neighborhood-west.mjs";
+import * as shopfronts from "./shopfronts/index.mjs";
 
-export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea];
+export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts];
 export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
@@ -43,6 +44,7 @@ export function districtStudy(b) {
   // here. A named Avenue illustration always takes precedence.
   if (isAvenueStudy(b) && (b[4] !== 18176 || isNamedAvenueStudy(b))) return;
   if ((study.height || study.soffit) && (b[6] || study.sourceHeight !== b[1])) return;
+  if (study.sourceParcels && JSON.stringify(b[5]) !== study.sourceParcels) return;
   if (study.ring && JSON.stringify(b[3]) !== study.ring) return;
   if (study.supported && (b[2] !== "OVHD-WALKWAY" || !b[6] || study.sourcePeak == null)) return;
   // Measured clearances and artwork based on a construction-stage mesh
@@ -164,7 +166,9 @@ export function openPorch(faces, opened) {
   for (const face of faces) {
     const f = opened.get(face);
     if (f?.omit) continue;
-    kept.push(f ? face.with(0, face[0].map(([x, y, z]) => [x - f.v * f.recess, y + f.u * f.recess, z])) : face);
+    // A stepped arcade can split a face at the lintel and at each return.
+    if (typeof f?.recess === "function") kept.push(...f.recess(face));
+    else kept.push(f ? face.with(0, face[0].map(([x, y, z]) => [x - f.v * f.recess, y + f.u * f.recess, z])) : face);
   }
   faces.splice(0, faces.length, ...kept);
 }

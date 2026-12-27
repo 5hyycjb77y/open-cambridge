@@ -6,7 +6,7 @@
 
 Reads specs/*.json and walk-parts.json only. Writes walk/house-models/: tiles in the format of walk/tiles (see walk/MESHES.md) and index.json.
 Chimneys are separate models, numbered CHIMNEY + the building row. Windows, doors, porches and steps stay out: Walk draws its own.
-Buildings with their own drawing in Walk are left out, as viewer/custom-rows.mjs lists them.
+viewer/custom-rows.mjs protects existing drawings, except a storefront fitted to this exact spec.
 
 A few specs place bays and dormers by photo pixels. --read solves those from the work folder and keeps their sizes in feet in
 walk-parts.json, so packing needs no photo.
