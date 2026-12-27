@@ -1422,7 +1422,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // releases them through the same material and field cleanup as a swap.
   if (!force) {
     for (const map of [street?.field.texture ?? nextDistrict?.field.texture,
-      street?.lettering, nextDistrict?.lettering]) {
+      ...(street?.lettering ?? []), ...(nextDistrict?.lettering ?? [])]) {
       if (!map) continue;
       renderer.initTexture(map);
       yield;
