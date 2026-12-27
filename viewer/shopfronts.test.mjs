@@ -339,6 +339,47 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("the two faces above 495 Concord have daylight under them without opening the shop below", () => {
+  const { b, s, shape, frames } = cases.get(11702);
+  const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
+  const original = structuredClone(faces);
+  for (const mode of [close, { fine: false, mobile: true, dist: 320 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    assert.deepEqual(
+      walls
+        .filter((w) => w.panes.length)
+        .map((w) => Math.round(w.drawn.bearing))
+        .sort((a, b) => a - b),
+      [211, 241, 272, 300, 335],
+    );
+    assert.equal(walls[0].panes.filter((q) => q[5] === 3).length, 1);
+    const cuts = new Map();
+    for (const { f, tris } of districtFrames(b, faces, s)) {
+      const { drawn, boxes } = trace(f, s, mode);
+      if (!drawn.recess) continue;
+      if (f.base) assert.ok(boxes.some(([x, y, d, w, h]) => w > 38 && Math.abs(y + h + f.base - 30.87) < 0.001));
+      for (const tri of tris) cuts.set(tri, drawn);
+    }
+    assert.equal(new Set(cuts.values()).size, 4);
+    const kept = faces.slice();
+    openPorch(kept, cuts);
+    // Compare actual triangle areas below the cut, including the back
+    // panel that extends much farther than the sign on the same plane.
+    const area = (fs) =>
+      fs.reduce(
+        (sum, [[[a, b, c], [d, e, g], [h, i, j]]]) =>
+          sum + Math.hypot((d - a) * (j - c) - (h - a) * (g - c), (e - b) * (j - c) - (i - b) * (g - c)) / 2,
+        0,
+      );
+    const low = ([t]) => t.every((q) => q[2] < 24.03);
+    assert.ok(area(faces.filter(low)) > 4000);
+    assert.ok(Math.abs(area(kept.filter(low)) - area(faces.filter(low))) < 0.003);
+    assert.ok(kept.every((q) => low(q) || q[0].every((p) => p[2] >= 32.609)));
+    assert.ok(kept.some((q) => q[0].some((p) => p[2] > 46.98)));
+    assert.deepEqual(faces, original);
+  }
+});
+
 test("the two flights at 763 follow separate City stair polygons with a full landing over each grade", () => {
   const { s, frames, base, shape } = cases.get(12690);
   assert.ok(Math.abs(dimensions(shape).base - base) < 0.001);
