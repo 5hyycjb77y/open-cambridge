@@ -19,4 +19,13 @@ export const sources = {
     "School exterior · Perkins Eastman",
     "https://perkinseastman.com/projects/tobin-montessori-and-darby-vassall-upper-schools-complex/",
   ],
+  8998: [
+    "School exterior · Cambridge Public Schools",
+    "https://resources.finalsite.net/images/v1764113335/dy2yeficct4bfkqxciig/haggerty.pdf#page=3",
+    "110 Cushing St",
+  ],
+  3438: [
+    "School plaza · Cambridge Public Schools",
+    "https://resources.finalsite.net/images/v1764113335/dy2yeficct4bfkqxciig/haggerty.pdf#page=3",
+  ],
 };

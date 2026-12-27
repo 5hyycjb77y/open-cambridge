@@ -3785,6 +3785,7 @@ function describe(b) {
     (exterior.sourcePeak != null && exterior.peak
       ? "An illustrated upper volume reaches " + fmt(exterior.peak) +
         " ft above grade. The City model shows an earlier construction stage. " : "") +
+    (exterior.terrace ? "Entrance terrace and stair levels are illustrated. " : "") +
     (exterior.supported ? "The deck keeps its clearance above the City model’s ground level. " : "") +
     (exterior.soffit ? "Illustrated underside " + fmt(exterior.soffit) + " ft above grade. " : "") +
     "Choose Geometry to see the source shape."

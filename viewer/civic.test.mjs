@@ -30,15 +30,17 @@ async function fixture() {
         const n = b[4],
           study = studies[n],
           model = models.get(n) ?? fallback(b, study.height);
+        const size = dimensions(model);
+        const display = study.displayShape?.(model, size) ?? model;
         const roof = [],
-          { faces } = wallPlanes(model, dimensions(model), b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
+          { faces } = wallPlanes(display, size, b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
         const ground = buildingSite(b, terrain, streets).base;
         const frames = districtFrames(b, faces, study, streets).map(({ f }) => ({
           ...f,
           ...(f.front ? { roof, walls: faces } : {}),
           rise: (x, z = 0) => terrain.elevationAt(f.X + x * f.u + z * f.v, f.Y + x * f.v - z * f.u) - ground,
         }));
-        return [n, { b, study, lot: P[b[5][0][0]][2], frames }];
+        return [n, { b, study, lot: P[b[5][0][0]][2], frames, display, model }];
       }),
     );
   } finally {
@@ -203,5 +205,41 @@ test("the apparatus doors, library porches and civic inscriptions are attached t
     const sign = front(5636).sign.map((s) => s[5]);
     assert.ok(sign.includes("CITY HALL ANNEX") && sign.includes("HARVARD SCHOOL 1871"));
     assert.equal(front(15870).sign[0][5], "51");
+  }
+});
+
+test("the Cushing St landing uses only its ten vertices and the plaza needs the school", () => {
+  const { b, model, display, study } = rows.get(8998),
+    plaza = rows.get(3438).b;
+  const original = model.vertices.slice();
+  const copy = study.displayShape(model, dimensions(model));
+  assert.deepEqual(copy.vertices, display.vertices);
+  assert.deepEqual(original, model.vertices);
+  assert.equal(copy.triangles, model.triangles);
+  const diff = Array.from(original.keys()).filter((i) => original[i] !== copy.vertices[i]);
+  assert.equal(diff.length, 10);
+  for (const i of diff) {
+    assert.equal(i % 3, 2);
+    const h = original[i] - dimensions(model).base;
+    assert.ok(Math.min(Math.abs(h - 8.8068), Math.abs(h - 11.7382)) < 0.01);
+    assert.ok(original[i] > copy.vertices[i]);
+  }
+  const changed = { ...model, vertices: original.slice() };
+  changed.vertices[diff[0]] += 1;
+  assert.equal(study.displayShape(changed, dimensions(model)), changed);
+  const sites = (pair, ok = true) => districtSites(pair, b.box[0], b.box[1], false, () => ok);
+  assert.deepEqual([...sites([plaza, b]).keys()], [3438, 8998]);
+  assert.equal(sites([plaza]).size, 0);
+  assert.equal(sites([b, plaza], false).size, 0);
+  const missing = b.with(3, []);
+  missing.box = b.box;
+  assert.equal(sites([missing, plaza]).size, 0);
+  for (const terrain of [true, false]) {
+    const drawn = trace(8998, 25, false, terrain);
+    const flight = drawn.find(({ f }) => Math.abs(f.h - 1.31) < 0.01 && Math.abs(f.w - 43) < 0.01);
+    assert.equal(flight.box.filter(([, , , , h]) => h === 0.15).length, 7);
+    assert.equal(drawn[0].glass.filter((w) => w[5] === 3).length, 1);
+    assert.ok(Math.abs(drawn[0].f.base - 5.28) < 0.01);
+    assert.equal(trace(3438, 25, false, terrain).flatMap((r) => r.glass).length, 0);
   }
 });

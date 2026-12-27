@@ -8,8 +8,18 @@ import { collins } from "./collins.mjs";
 import { oconnell } from "./oconnell.mjs";
 import { annex } from "./annex.mjs";
 import { inman } from "./inman.mjs";
+import { haggerty, plaza } from "./haggerty.mjs";
 
-const schedule = { 5636: annex, 5885: oconnell, 8517: collins, 9581: lexington, 15870: inman, 18016: school };
+const schedule = {
+  3438: plaza,
+  5636: annex,
+  5885: oconnell,
+  8517: collins,
+  8998: haggerty,
+  9581: lexington,
+  15870: inman,
+  18016: school,
+};
 
 export const studies = {};
 for (const [row, { draw, ...design }] of Object.entries(schedule)) {
@@ -21,7 +31,8 @@ for (const [row, { draw, ...design }] of Object.entries(schedule)) {
     id,
     sourceHeight,
     sourceParcels: JSON.stringify(parcels),
-    ...(ring ? { ring: JSON.stringify(ring) } : { sourceDate: date, sourcePeak: top }),
+    ...(ring && { ring: JSON.stringify(ring) }),
+    ...(date && { sourceDate: date, sourcePeak: top }),
     use: "civic",
     blank: true,
     entry: false,

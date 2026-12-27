@@ -29,6 +29,12 @@ Opening positions, colors, trim depths, lettering, glazing, steps, signs, planti
 - The illustrated shell is 42 ft at its lower roof. The higher roofs are drawn at 55.5 and 56.875 ft with a high solar rack at 70.5 ft. These are drawing coordinates, including estimates for the setbacks and supports. The permits’ four stories and 57 ft do not measure the top of the solar equipment.
 - Wall 4805 crosses the completed lobby. Only an exact match of row, wall type, feature number and vertices removes that line from the active illustration. The old source path remains in the data. Some earlier driveway and curb detail is still visible near the drop-off.
 
+## Haggerty School
+
+[School 8998 · 273-23](../walk.html#F_750020_2963004~row-8998) and [plaza 3438 · 999-3366](../walk.html#F_750020_2963004~row-3438) overlap on [256-80](https://www.cambridgema.gov/propertydatabase/21109). Address point 77 places 110 Cushing St on the school, while the parcel label is 116. The five arched openings, masonry crest and glass-block strips follow the [school facilities assessment](https://resources.finalsite.net/images/v1764113335/dy2yeficct4bfkqxciig/haggerty.pdf#page=3), east elevation on PDF page 3, and Assessing’s September 16, 2025 view. The aerial shows the terrace in front of the door.
+
+The 2010 school mesh includes a sloped surface over the front steps. Its lower edge sits 8.81 ft above the mesh floor. The unmeshed 10 ft footprint also covers part of those steps. I interpret it as part of the entrance plaza. Illustrated mode lowers only the ten terrace heights on a copy of the school mesh, from 8.81 and 11.74 ft to 1.31 and 5.28 ft above the local base. The second outline forms a low 4.03 ft plinth under the paving only while the school drawing is available. The seven treads, rails and all three levels are estimates from the photos and surrounding grade. Both rows keep their own parcel links, original heights and outlines in Geometry.
+
 ## Recheck
 
 Run `node --test viewer/civic.test.mjs viewer/districts.test.mjs viewer/district-racks.test.mjs` after installing the viewer dependencies. The [architecture guide](DISTRICTS.md) describes the builds and browser checks. A different source date, peak, City ID, height, parcel list or unmeshed outline should trigger another review.

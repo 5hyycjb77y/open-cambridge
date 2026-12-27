@@ -423,8 +423,11 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         : roofTone ? roofTone.map(v => v * Math.fround(shade)) : rgb(shade);
       batch(facet?.smooth ? smooth : shade > .4 ? lowRoof : pitched).face(pts, row, [tone, tone, tone], uv);
     };
+    // A site may have a surveyed terrace referenced to a lower yard.
+    // Adjust just the drawing copy, after all measurements and only in art.
+    const display = !distant && design?.displayShape ? design.displayShape(shape, size) : shape;
     const { faces, levels } = wallPlanes(
-      shape, size, work?.stories ?? rec?.[2], b[8]?.[2], replaceFront && study.omitVertex,
+      display, size, work?.stories ?? rec?.[2], b[8]?.[2], replaceFront && study.omitVertex,
       pendingRoof ? (pts, shade) => {
         roofFaces.push(pts);
         pendingRoof.set(pts, shade);
