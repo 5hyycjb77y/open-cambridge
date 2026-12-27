@@ -746,3 +746,46 @@ test("the schools sharing 90-95 keep their separate entrances, fenestration and 
     assert.equal(essex.glass.filter(([, , , w]) => w > 20).length, 9);
   }
 });
+
+test("Norfolk gable keeps the piers between eight staggered lights and the two levels of landings", () => {
+  const { model, display, study } = rows.get(14668);
+  assert.equal(display, model);
+  assert.equal(study.address, "135 Norfolk St");
+  for (const withGrade of [false, true]) {
+    const [front, ...others] = trace(14668, 26, false, withGrade);
+    const { X, Y, u, v, w, recess } = front.f,
+      reg = { nx: v, ny: -u };
+    // A rectangle containing all openings, extended to the height of
+    // the gable. The source will already clip the two rake corners.
+    const pt = (x, h) => [X + u * x, Y + v * x, h];
+    const a = pt(0, 0),
+      b = pt(w, 0),
+      c = pt(w, 76),
+      d = pt(0, 76);
+    const faces = [
+      [[a, b, c], [], reg],
+      [[a, c, d], [], reg],
+    ];
+    const saved = structuredClone(faces);
+    let area = 0;
+    for (const [tri] of faces.flatMap(recess)) {
+      const [[i, j], [l, m], [n, o]] = tri.map(([x, y, h]) => [(x - X) * u + (y - Y) * v, h]);
+      area += Math.abs((l - i) * (o - j) - (m - j) * (n - i)) * 0.5;
+    }
+    assert.deepEqual(faces, saved);
+    const cut =
+      4 * 1.15 * (17.01 - 10.46) +
+      4 * 1.954 * (47.91 - 30.81) +
+      2 * 3.654 * (51.78 - 30.81) +
+      4 * 1.164 * (63.16 - 55.58) +
+      2 * 1.721 * (66.36 - 55.58);
+    assert.ok(Math.abs(76 * w - area - cut) < 0.01);
+    const porch = front.box.find((b) => Math.abs(b[3] - 64.68) < 0.01);
+    const steps = others.filter((r) => r.f.bearing > 116 && r.f.bearing < 117 && Math.abs(r.f.w - 13.65) < 0.37);
+    assert.equal(steps.length, 2);
+    for (const side of steps) {
+      const landing = side.box.find((b) => b[1] === -0.7 && b[3] === side.f.w);
+      assert.ok(Math.abs(landing[4] - porch[4] - 4.82) < 0.15);
+    }
+  }
+});

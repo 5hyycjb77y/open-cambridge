@@ -2,6 +2,14 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Saint Mary. The side aisle below Harvard Street.
+  [14668, {
+    trees: [[3282.4, -3787.8, 4.54], [3268.9, -3770, 5.2], [3295.3, -3779.7, 4.6]],
+    shrubs: [
+      [3295.4, -3793.1, 8, 9], [3277.9, -3776.7, 5.6, 5.4], [3284.1, -3779.8, 5.9, 6],
+      [3279.7, -3788.8, 4.5, 3.5], [3268, -3769.6, 4.3, 3],
+    ],
+  }],
   // St. Bartholomew's. Narrow beds between the wall and fence.
   [14838, {
     trees: [],

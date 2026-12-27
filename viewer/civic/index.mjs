@@ -26,6 +26,7 @@ import { paul } from "./saint-paul.mjs";
 import { bart } from "./bartholomew.mjs";
 import { highSchool } from "./essex-high.mjs";
 import { middleSchool } from "./essex-middle.mjs";
+import { annunciation } from "./annunciation.mjs";
 
 const schedule = {
   3438: plaza,
@@ -44,6 +45,7 @@ const schedule = {
   14321: tabernacle,
   14585: fletcher,
   14654: middleSchool,
+  14668: annunciation,
   14710: highSchool,
   14838: bart,
   15200: cambridgeport,
