@@ -4,7 +4,7 @@
 import * as T from "three";
 import { shaded } from "./avenue-light.mjs";
 
-export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum"];
+export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum", "shingle"];
 
 const finish = `
   vec3 grid = cameraPosition - vViewPosition * mat3(viewMatrix);
@@ -55,6 +55,15 @@ const finish = `
     float lap=fract(q);
     float rib=1.-smoothstep(.04,.14+px*.83,min(lap,1.-lap));
     color*=1.+course*(.105*(lap-.5)-rib*.39)+fine*(pore*.076+streak*.086);
+  } else if(kind>7.5) {
+    // Cedar shingles in half-foot courses with uneven widths and butts.
+    float row=floor(ft.y/.46), lap=fract(ft.y/.46);
+    float along=ft.x/.52+aveGrain(vec2(row,3.))*7.;
+    float cedar=aveGrain(vec2(floor(along),row))-.5;
+    float gap=(.5-abs(fract(along)-.5))*.52;
+    float butt=1.-smoothstep(.05,.15+px*.83,lap);
+    float slit=1.-smoothstep(.008,.022+px*.6,gap);
+    color*=1.+course*(.17*cedar+.07*(lap-.5)-.36*butt)-fine*.3*slit+fine*(pore*.07+streak*.08);
   } else if(kind>6.5) {
     // Horizontal casting lifts continue around the concrete parking ramps.
     float lift=mod(ft.y,11.94);
