@@ -123,6 +123,35 @@ class MapHistory(unittest.TestCase):
                 self.assertLess(abs(float(r["shift_east_m"])) + abs(float(r["shift_north_m"])), 20)
         self.assertEqual(len(fits["1886"]["corners"]), 20)
 
+    def test_maps_from_other_sources_fit_their_images(self):
+        guide = (HERE / "OTHER-MAPS.md").read_text(encoding="utf-8")
+        fitted = [m for m in build.all_maps() if "grid" in m]
+        self.assertEqual({m["key"] for m in fitted}, {p.stem for p in (HERE / "fits").glob("*.json")})
+        for m in fitted:
+            fit = build.read(f"fits/{m['key']}.json")
+            grid, size = fit["grid"], fit["grid"]["metres_per_pixel"]
+            data = (HERE / "scans" / f"{m['key']}.tif").read_bytes()
+            self.assertLess(len(data), 50e6, "GitHub warns about files over 50 MB")
+            self.assertIn(b"LAYOUT=IFDS_BEFORE_DATA", data[:400])
+            at, = struct.unpack("<I", data[4:8])
+            count, = struct.unpack("<H", data[at:at + 2])
+            rows = [struct.unpack("<HHI4s", data[at + 2 + i * 12:at + 14 + i * 12]) for i in range(count)]
+            tags = {tag: struct.unpack("<H2x" if kind == 3 else "<I", value)[0] for tag, kind, _, value in rows}
+            self.assertEqual((tags[256], tags[257]), (grid["width"], grid["height"]))
+            corner, scale = (struct.unpack(f"<{n}d", data[tags[t]:tags[t] + 8 * n]) for t, n in ((33922, 6), (33550, 3)))
+            self.assertEqual(corner[3:5], (grid["west_m"], grid["north_m"]))
+            self.assertAlmostEqual(scale[0], size)
+            for sheet in fit["sheets"]:
+                left, top, right, bottom = sheet["area"]
+                places = [tuple(c["at"]) for c in sheet["corners"]]
+                self.assertEqual(len(places), len(set(places)))
+                self.assertIn(f"| {sheet['name']} | {len(places)} |", guide)
+                for c in sheet["corners"]:
+                    x, y = c["pixel"]
+                    self.assertTrue(left < x < right and top < y < bottom, c)
+                    east, south = c["at"][0] - grid["west_m"], grid["north_m"] - c["at"][1]
+                    self.assertTrue(0 < east < grid["width"] * size and 0 < south < grid["height"] * size, c)
+
     def test_names_use_known_dates(self):
         keys = {d["key"] for d in self.dates["dates"]}
         for r in build.table(HERE / "places.csv"):

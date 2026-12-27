@@ -22,6 +22,8 @@ from PIL import Image  # noqa: E402
 from rasterio.windows import Window, from_bounds  # noqa: E402
 from shapely.geometry import Polygon  # noqa: E402
 
+from smooth import smooth  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 FOOT = 1200 / 3937
 CLIP = 250      # metres kept around the city
@@ -91,17 +93,10 @@ def street_fit(fit):
 
     if not fit["corners"]:
         return lambda x, y: tuple(-np.moveaxis(stretch(x, y), -1, 0))
-    at = np.array([c["at"] for c in fit["corners"]]) / 1000
-    off = np.array([c["off"] for c in fit["corners"]])
-    n, center = len(at), at.mean(0)
-    distance = lambda p: -np.linalg.norm(p[:, None] - at[None], axis=2)
-    plane = lambda p: np.c_[np.ones(len(p)), p - center]
-    system = np.block([[distance(at) + fit["damping"] * np.eye(n), plane(at)], [plane(at).T, np.zeros((3, 3))]])
-    weights = np.linalg.solve(system, np.vstack([off, np.zeros((3, 2))]))
+    bend = smooth([c["at"] for c in fit["corners"]], [c["off"] for c in fit["corners"]], fit["damping"])
 
     def shift(x, y):
-        p = np.c_[x.ravel(), y.ravel()] / 1000
-        total = stretch(x, y) + (np.c_[distance(p), plane(p)] @ weights).reshape(*x.shape, 2)
+        total = stretch(x, y) + bend(np.c_[x.ravel(), y.ravel()]).reshape(*x.shape, 2)
         return tuple(-np.moveaxis(total, -1, 0))
     return shift
 
