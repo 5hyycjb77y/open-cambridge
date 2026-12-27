@@ -115,11 +115,12 @@ const companions = new Map([
   [16718, [6963, "382-24"]],
 ]);
 
-// These three existing canopies have their own solids on the same
-// service lot. Two are OUTBLDG features and one is a secondary BLDG.
+// These existing canopies have their own solids on each service lot.
+// Two are OUTBLDG features and two are secondary BLDGs.
 const stations = new Map([
   [2408, 11618],
   [2411, 11618],
+  [7117, 7175],
   [11773, 11809],
 ]);
 const canopyRows = new Set([6897, ...stations.keys()]);
@@ -1931,10 +1932,32 @@ test("corner glazing faces both streets and roof fans only appear on the three m
   assert.equal(covers({ ...frames[0], roof: [] }).length, 0);
 });
 
+test("1001 Cambridge puts its louver on the ridge and the shop door behind the canopy", () => {
+  const { frames, s } = cases.get(7175);
+  assert.equal(survey[7175][2].length, 1);
+  const vent = ([x, y, d]) => x === 28.21 && y > 20 && d === -17.99;
+  const fascia = cases.get(7117);
+  for (const mode of [close, { fine: false, mobile: true, dist: 347 }]) {
+    const { panes, boxes } = trace(frames[0], s, mode);
+    const doors = panes.filter((a) => a[5] === 3);
+    assert.equal(doors.length, 2);
+    assert.ok(Math.abs((doors[0][0] + doors[1][0]) / 2 - 26.43) < 0.01);
+    assert.ok(boxes.some(vent));
+    assert.ok(!trace(frames[0], s, { ...mode, roof: [] }).boxes.some(vent));
+    const beams = trace(fascia.frames[0], fascia.s, mode).boxes.filter((a) => a[3] === 20.98);
+    assert.equal(beams.length, mode.fine ? 2 : 0);
+    const { X, Y, u, v } = frames[0];
+    const roof = fascia.frames[0];
+    const along = (roof.X - X) * u + (roof.Y - Y) * v;
+    assert.ok(along > 23 && along < 24 && doors.every(([x]) => x > along && x < along + roof.w));
+  }
+});
+
 test("forecourts retain the City soffits and replace only the surveyed pier blocks in Illustrated", () => {
   for (const [row, posts, pumps] of [
     [2408, 2, 2],
     [2411, 2, 1],
+    [7117, 4, 4],
     [11773, 4, 4],
   ]) {
     const { shape, b, s } = cases.get(row);

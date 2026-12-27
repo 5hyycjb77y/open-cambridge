@@ -200,8 +200,14 @@ function fit(b, { nx, ny, d }, span, study, minH, faces) {
   const mid = (a + end) / 2,
     cx = d * nx + mid * ny,
     cy = d * ny - mid * nx;
-  const upper = study.section && base ? sectionDirection(faces, cx, cy, nx, ny, w, base, h) : undefined;
-  let sign = upper ?? wallDirection(b, cx, cy, nx, ny, w, base ? study.inset : study.groundInset);
+  // A canopy footprint can enclose both sides of each narrow post.
+  // In that case take the outside of the pier itself, never the outline
+  // of the entire roof. Leave ambiguous sections undrawn.
+  const pier = !base && study.groundSection === "piers";
+  const outside =
+    pier || (study.section && base) ? sectionDirection(faces, cx, cy, nx, ny, w, base, h) : undefined;
+  if (pier && !outside) return;
+  let sign = outside ?? wallDirection(b, cx, cy, nx, ny, w, base ? study.inset : study.groundInset);
   // An open porch can project entirely beyond the ground footprint.
   // Only a drawing that checked the closed sections can use those ends.
   if (!sign && !base && study.groundSection) sign = sectionDirection(faces, cx, cy, nx, ny, w, base, h);
