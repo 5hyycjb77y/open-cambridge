@@ -6,7 +6,7 @@ import { addressesByLot, addressList, createSearch, norm, placeAddressTip } from
 import { atlasColor, names, specHeight, squareBuilding } from "./harvard-square-data.mjs";
 import square from "../walk/harvard-square.json";
 import { bindSearchKeys } from "./search-keys.mjs";
-import { bridgeAt, matchBridges, namesBridge } from "./bridge-search.mjs";
+import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { scenarioPicker } from "./atlas-traffic.js";
 const $ = (id) => document.getElementById(id),
   map = $("map"),
@@ -708,7 +708,7 @@ function details() {
   const loc = p?.[16] || (mark ? "point=" + mark.map(Math.round).join() : on && sites.length ? P[sites[0].lot][16] : "F_766939_2960510");
   const span = !p && bridgeAt(mark);
   const start = walk + (on ? "?construction=1" : "") + "#";
-  $("street-start").href = start + (span ? "massave=" + span.stop : loc);
+  $("street-start").href = start + (span ? bridgeLink(span) : loc);
   $("roof-start").href = start + loc + "~roof";
   let html = "";
   if (p) {
