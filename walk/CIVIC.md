@@ -76,12 +76,21 @@ The [architect’s photographs](https://www.perkinseastman.com/projects/martin-l
 
 The [solar drawing](../viewer/civic/king-solar.mjs) uses 256 sloping triangles in opposed pairs, four on the smaller wing and portions of eight more. The breaks follow the 2026 aerial. Filled polygons sit on their own model planes. The seams, colors and gaps are estimates. Counts refer to mesh faces and do not measure equipment or electrical capacity. The yard uses the court, field, paths and circles visible in the aerial. Its slide, climbing frames, backboards, court markings and surface colors are illustrations.
 
+## 158 Spring Street
+
+[5478 · 496-1](../walk.html#F_767892_2959912~row-5478), [33-93](https://www.cambridgema.gov/propertydatabase/1680), address point 736, is the former Kennedy-Longfellow School. [Cambridge Public Schools](https://www.cpsd.us/our-schools/158-spring-street-building) places the Amigos move in the 2028–29 school year. Walk shows the existing structure. The two signs reproduce historical wording visible in a [Cambridge Day photograph](https://www.cambridgeday.com/2026/10/14/amigos-school-158-spring-street/) and the 2022 facilities report. They do not indicate current tenants.
+
+The [CPS condition assessment](https://resources.finalsite.net/images/v1764113337/lklvik8bha8yb9ahiyo1/klo.pdf#page=37), pp. 767–778, shows the brick and exposed concrete above green columns, narrow bands of first-floor glass, concrete block, shaded entrances, west service openings and barrel skylight. The site description on [sheet 3](https://resources.finalsite.net/images/v1764113337/lklvik8bha8yb9ahiyo1/klo.pdf#page=3) identifies the three steps and ramp. The 2010 model fixes the lengths of the wings. Four roof levels carry panel groups located from the 2026 aerial. The model predates this arrangement. The [drawing](../viewer/civic/spring-roof.mjs) estimates array subdivisions, stand-off and skylight ribs.
+
+The three classroom walls each have four two-story window recesses. Their positions follow the photographs and the sparse laser check below. Jamb widths, assumed 2.17 ft reveals, the ground-floor treatment, service and stair layouts and less visible sides are illustrative. The court retains mapped planter walls 4317, 4321 and 4322. The [rack layer](../viewer/district-racks.mjs) repeats locations at 654–661, 975–978 and 979–982. Walk uses one stand per distinct point, with illustrative planting, bicycle and furniture.
+
 ## Laser checks
 
 The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) predates the aerial and some photos. Run `python3 docs/audit/civic_sections.py --online` with the building-models dependencies to repeat these checks. The [script](../docs/audit/civic_sections.py) sets out the sample strips and calls the existing USGS tile reader. The reference level is the median of class 2 points 3–30 ft from the footprint. The roof sample takes class 6 first returns at least 2 ft inside. Paving samples take first returns of all classes. Heights here are medians in US survey feet.
 
 | Location | Check |
 | --- | --- |
+| Spring Street classroom bays | The first returns 10–32 ft up within four 12 ft strips on the north wall give median right edges at 28.69, 58.71, 88.64 and 118.73 ft from its east end (2, 4, 4 and 1 returns). These sparse samples support the illustrated 30 ft interval. They cannot establish the depth of the windows. |
 | Haggerty entrance | 150 approach points at 43.83 and 328 terrace points at 47.74 ft NAVD88 give about 3.9 ft of rise. There were no interior roof returns on row 3438. These support the interpretation of the low terrace. The tread positions remain estimates. |
 | O’Neill Branch | 8,327 ground points give 22.05 ft NAVD88. The 3,984 roof returns have a median height above that reference of 16.99 ft and a 99th percentile of 18.77 ft. The corridor and reading room strips give 13.78 ft (193 returns) and 17.06 ft (1,173). |
 | Gately court | 340 court points at 16.24 and 96 east path points at 20.55 ft NAVD88 show about 4.3 ft of grade change across the wall. Walk does not model the full drop. |

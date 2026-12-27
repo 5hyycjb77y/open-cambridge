@@ -54,4 +54,8 @@ export const sources = {
     "Completed school · Perkins Eastman",
     "https://www.perkinseastman.com/projects/martin-luther-king-jr-school/",
   ],
+  5478: [
+    "Exterior photographs · Cambridge Public Schools",
+    "https://resources.finalsite.net/images/v1764113337/lklvik8bha8yb9ahiyo1/klo.pdf#page=37",
+  ],
 };

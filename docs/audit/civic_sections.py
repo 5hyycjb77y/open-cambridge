@@ -1,4 +1,4 @@
-"""Recheck the library roof, school landing and youth center court with the 2021 USGS survey."""
+"""Recheck civic roof, wall and ground sections with the 2021 USGS survey."""
 import argparse
 import csv
 import gzip
@@ -19,6 +19,7 @@ SECTIONS = {
     17074: ((-4479.4785, 5026.1104, 0.9999, -0.0112),
             {"court": (25, 10, 45, 28), "east path": (56, 20, 73, 26)}),
     3438: (None, {}),
+    5478: ((7076.8608, -3029.6733, -0.9861, 0.1661), {}),
 }
 
 
@@ -39,7 +40,7 @@ def compare():
 
     out = csv.writer(sys.stdout)
     out.writerow(["row", "building_id", "sample", "points", "median_NAVD88_ft",
-                  "median_relative_ft", "p99_relative_ft"])
+                  "median_relative_ft", "p99_relative_ft", "median_along_wall_ft"])
     for i, (wall, sections) in SECTIONS.items():
         b = rows[i]
         if b[0] != keys[str(i)][0]:
@@ -56,14 +57,15 @@ def compare():
             raise ValueError(f"Missing ground sample at row {i}")
         base = np.median(z[ground])
 
-        def report(label, mask):
+        def report(label, mask, along=None):
             count = int(mask.sum())
             if count:
                 median, high = np.percentile(z[mask], [50, 99])
                 stats = [round(median, 2), round(median - base, 2), round(high - base, 2)]
             else:
                 stats = [None, None, None]
-            out.writerow([i, b[0], label, count, *stats])
+            offset = round(np.median(along[mask]), 2) if count and along is not None else None
+            out.writerow([i, b[0], label, count, *stats, offset])
 
         report("ground", ground)
         report("roof", roof)
@@ -71,6 +73,12 @@ def compare():
             x0, y0, u, v = wall
             a, d = x - (761000 + x0), y - (2963000 + y0)
             s, t = a * u + d * v, a * v - d * u
+            if i == 5478:
+                # Very few laser echoes strike these vertical surfaces. Use
+                # broad strips around the four visible right-hand reveals.
+                face = (echo == 1) & (t >= -3) & (t <= 0.26) & (z > base + 10) & (z < base + 32)
+                for j, center in enumerate((29, 59, 89, 119), 1):
+                    report(f"Spring right jamb {j}", face & (abs(s - center) < 6), s)
             # Keep all first returns over paving, which can carry a variety of classes.
             sample = roof if i == 16945 else echo == 1
             for name, (left, back, right, front) in sections.items():
@@ -80,6 +88,6 @@ def compare():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--online", action="store_true", required=True,
-                        help="Read USGS 2021 lidar for the four footprints")
+                        help="Read USGS 2021 lidar for the illustrated building sections")
     parser.parse_args()
     compare()

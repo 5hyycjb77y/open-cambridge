@@ -2,6 +2,18 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // The three mapped planters in front of the old Kennedy-Longfellow.
+  [5478, {
+    trees: [],
+    shrubs: [
+      [6902.9, -3011.5, 5.9, 3.5], [6902.1, -3016.7, 6.3, 3.6], [6902.1, -3020.2, 5.3, 3.9],
+      [6913.8, -2994, 7, 3.6], [6907.2, -2992.8, 7.5, 4.2], [6900.4, -2991.5, 7.2, 3.9],
+      [6893.9, -2990.1, 7.1, 3.9], [6887.4, -2988.8, 7.4, 4.2], [6880.8, -2988, 7.3, 3.7],
+      [6857.2, -3011.6, 6.9, 3.7], [6837.7, -3007.3, 7, 3.8], [6858.3, -3002.9, 8, 3.9],
+      [6839.6, -2999.5, 7.2, 4.1], [6860, -2992.5, 7.1, 3.8], [6852.3, -2990, 6.4, 3.6],
+      [6845.4, -2988.9, 6.4, 3.9], [6839.5, -2987.9, 6.2, 4.1],
+    ],
+  }],
   // Courtyard planting follows the turn of wall 2069 on Putnam.
   [5034, {
     trees: [[-344.1, -4089.9, 11.7], [-328.1, -4089.1, 13.5]],

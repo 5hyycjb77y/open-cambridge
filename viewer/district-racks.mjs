@@ -36,6 +36,10 @@ export const racks = [
 // Racks on school and library property include private approaches.
 // They use the same City source as the sidewalk racks above.
 export const schoolRacks = [
+  // Spring St has repeated addresses in each group. One stand at each point.
+  [5478, 654, 6954.6, -2989.6, 100, -1],
+  [5478, 975, 6925.0, -3031.3, 10, 0],
+  [5478, 979, 6814.3, -3004.1, 10, 0],
   // Four distinct survey points by the Peabody canopy and four west
   // of O’Neill. Exclude the coincident markers at the road.
   [15899, 1217, -4392.7, 5254.6, 26, 0],

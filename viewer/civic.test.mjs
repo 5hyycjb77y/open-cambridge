@@ -462,3 +462,30 @@ test("the King solar fields follow the selected planes and disappear if that set
   assert.deepEqual(panels([], 10), []);
   assert.deepEqual(original.roof, before);
 });
+
+test("Spring Street has four deep window stacks per classroom wall, two passages and four roof levels with panels", () => {
+  for (const distance of [31, 511]) {
+    const result = trace(5478, distance);
+    const sides = result.filter((r) => !r.f.base && r.f.w > 137);
+    assert.equal(sides.length, 3);
+    for (const { f, glass } of sides) {
+      const upper = glass.filter((g) => g[1] > 12);
+      assert.equal(upper.length, 8);
+      assert.ok(upper.every((g) => g[2] < -1.71));
+      const stacks = [...new Set(upper.map((g) => g[0]))];
+      assert.equal(stacks.length, 4);
+      if (f.front)
+        for (const [i, sample] of [28.69, 58.71, 88.64, 118.73].entries())
+          assert.ok(Math.abs(stacks[i] + 3.15 - sample) < 0.13);
+    }
+    const passage = result.find((r) => Math.abs(r.f.w - 117.25) < 0.1);
+    assert.equal(passage.glass.filter((g) => g[2] < -12 && g[5] === 3).length, 4);
+    assert.equal(typeof passage.f.recess, "function");
+    const faces = result[0].form.filter((q) => q[2] === 0x2c384d);
+    assert.equal(faces.length, 30);
+    assert.equal(new Set(faces.map(([path]) => path[0][1])).size, 4);
+  }
+  const racks = schoolRacks.filter(([site]) => site === 5478);
+  assert.equal(new Set(racks.map((r) => r.slice(2, 4).join())).size, 3);
+  assert.equal(racks.length, 3);
+});
