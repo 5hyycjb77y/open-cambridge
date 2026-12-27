@@ -130,7 +130,11 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
   const cells = trimCells(trimCell),
     rounds = [],
     panes = new Panels(),
-    type = new Panels(),
+    // A single 2048 × 1536 sign sheet can block a WebKit frame while it
+    // uploads. Keep full-resolution type and let a phone submit one row
+    // per checkpoint. Desktop can still batch all 64 signs in one draw.
+    perSheet = mobile ? 4 : 64,
+    sheets = [],
     labels = new Map();
   function writer(frame) {
     const { X, Y, u, v, row, base = 0 } = frame;
@@ -174,7 +178,10 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
         labels.set(key, { i: labels.size, text, bg, fg, ratio: w / h, oval, serif });
       }
       // Store pixel coordinates until the final number of signs is known.
-      const { i } = labels.get(key),
+      const n = labels.get(key).i;
+      const sheet = Math.floor(n / perSheet);
+      const type = sheets[sheet] ??= new Panels();
+      const i = n % perSheet,
         l = (i % 4) * 512,
         t = (i >> 2) * 96;
       panel(type, x, y, z, w, h, null, turn, [l + 3, t + 93, l + 509, t + 3], roll ?? 0);
@@ -206,15 +213,17 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
       if (cubes.length) mount(cubes, shape("box", () => new T.BoxGeometry()), label + " masonry and trim");
     if (rounds.length) mount(rounds, new T.CylinderGeometry(0.5, 0.5, 1, 16), label === "Avenue" ? "Savings Bank columns" : label + " columns");
     if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile), label + " glass");
-    if (type.owner.length) {
+    const entries = [...labels.values()];
+    return sheets.map((type, index) => {
+      const page = entries.slice(index * perSheet, (index + 1) * perSheet);
       // Each label keeps its full resolution. Avoid allocating and uploading
       // a full 64-label canvas on blocks with just a handful of signs.
       const canvas = document.createElement("canvas");
-      canvas.width = Math.min(labels.size, 4) * 512;
-      canvas.height = Math.ceil(labels.size / 4) * 96;
+      canvas.width = Math.min(page.length, 4) * 512;
+      canvas.height = Math.ceil(page.length / 4) * 96;
       const ctx = canvas.getContext("2d");
-      for (const { i, text, bg, fg, ratio, oval, serif } of labels.values())
-        signFace(ctx, i, text, bg, fg, ratio, oval, serif);
+      for (const { i, text, bg, fg, ratio, oval, serif } of page)
+        signFace(ctx, i % perSheet, text, bg, fg, ratio, oval, serif);
       for (let i = 0; i < type.uv.length; i += 2) {
         type.uv[i] /= canvas.width;
         type.uv[i + 1] = 1 - type.uv[i + 1] / canvas.height;
@@ -228,7 +237,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
         label + " lettering",
       );
       return map;
-    }
+    });
   }
   return { writer, finish };
 }

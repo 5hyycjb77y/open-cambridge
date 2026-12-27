@@ -1430,7 +1430,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // releases them through the same material and field cleanup as a swap.
   if (!force) {
     for (const map of [street?.field.texture ?? nextDistrict?.field.texture,
-      street?.lettering, nextDistrict?.lettering]) {
+      ...(street?.lettering ?? []), ...(nextDistrict?.lettering ?? [])]) {
       if (!map) continue;
       renderer.initTexture(map);
       yield;
@@ -1486,7 +1486,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       yield contact.compileAsync(shore, cam, city);
     }
   }
-  const paintGround = detail ? yield* surfaces.prepare(pavement, group, x, y) : null;
+  const warmGround = !force && innerWidth < 700 ? renderer : null;
+  const paintGround = detail ? yield* surfaces.prepare(pavement, group, x, y, warmGround, g) : null;
   yield;
   if (!state.plain) {
     streetShadows(g);
