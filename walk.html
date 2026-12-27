@@ -6,7 +6,7 @@
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
     <script defer src="audio/music.js"></script>
-    <script defer src="walk/app.js?v=33dbe61828" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=f3c4ee3dd9" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -941,6 +941,16 @@
       #carPanel #carView {background:#dfe9db;color:var(--pine)}
       body:not([data-riding=car]) :is(#carOut,#carView), body[data-riding=car] #carPanel :is(#carClear,#carRail,#carNote,#carNow,small,#carsOff) {display:none}
       body[data-riding=car] #squareBar {display:none}
+      body:not([data-riding=car]) #carTake, body[data-driving] #carTake, body:not([data-driving]) #carMeter, body[data-driving] #carVents, body:not([data-driving]) #carPad {display:none}
+      #carPanel #carTake {background:var(--warm);color:#263752}
+      #carPad {display:none;position:fixed;left:10px;right:10px;bottom:max(16px,env(safe-area-inset-bottom));z-index:4;gap:7px}
+      #carPad button {flex:1;min-height:58px;border-radius:14px;background:#fcf4e5e8;color:#263752;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+      #carPad button:active {background:var(--warm)}
+      @media (any-pointer:coarse), (max-width:790px) {
+        body[data-driving] #carPad {display:flex}
+        body[data-driving] #carRows {display:none}
+      }
+      @media (max-width:790px) { body[data-driving] #map {display:none} }
       #carRig {position:fixed;left:50%;bottom:0;width:max(100vw,900px);transform:translate3d(-50%,0,0);pointer-events:none;z-index:1}
       #carRig svg {display:block;width:100%;height:clamp(150px,27dvh,250px)}
       #carRig[hidden] {display:none}
@@ -1643,7 +1653,7 @@
         <ul id="carList"></ul><p id="carNone" hidden>No cars nearby with far to go. Try a busier street or time.</p>
       </div>
       <div id="carDetail" hidden><b id="carStatus"></b><dl id="carRows"></dl>
-        <div class="carActions"><button id="carRide" type="button">Ride along</button><button id="carOut" type="button">Get out</button><button id="carView" type="button">Outside view</button><button id="carClear" type="button">Clear selection</button></div></div>
+        <div class="carActions"><button id="carRide" type="button">Ride along</button><button id="carTake" type="button">Take the wheel</button><button id="carOut" type="button">Get out</button><button id="carView" type="button">Outside view</button><button id="carClear" type="button">Clear selection</button></div></div>
       <small>Simulated from City counts, crash and tow records and Census commuting totals. Not live, and not real cars or people. <a href="traffic/" id="carMap">Traffic map →</a></small>
     </section>
     <div id="squareBar" class="card" role="group" aria-label="Harvard Square version" hidden>
@@ -1665,7 +1675,8 @@
         <text id="carMph" x="300" y="98" text-anchor="middle" fill="#fcf4e5" font-size="38" font-weight="700">0</text>
         <text x="300" y="117" text-anchor="middle" fill="#b4d3c8" font-size="15">mph</text>
         <rect x="560" y="104" width="190" height="104" rx="12" fill="#1c252e" stroke="#42525f" stroke-width="3" />
-        <path d="M578 128 H732 M578 156 H732 M578 184 H732" stroke="#42525f" stroke-width="6" stroke-linecap="round" />
+        <path id="carVents" d="M578 128 H732 M578 156 H732 M578 184 H732" stroke="#42525f" stroke-width="6" stroke-linecap="round" />
+        <g id="carMeter"><text x="572" y="133" fill="#b4d3c8" font-size="17">Boost</text><rect x="572" y="144" width="166" height="13" rx="6" fill="#42525f" /><rect id="carBoost" x="572" y="144" width="124" height="13" rx="6" fill="#ffd257" /></g>
         <rect x="900" y="126" width="210" height="62" rx="12" stroke="#42525f" stroke-width="3" />
         <g id="carWheel">
           <circle cx="300" cy="176" r="126" stroke="#11181f" stroke-width="27" />
@@ -1674,6 +1685,9 @@
           <rect x="256" y="152" width="88" height="62" rx="20" fill="#2d3943" stroke="#11181f" stroke-width="4" />
         </g>
       </svg>
+    </div>
+    <div id="carPad" role="group" aria-label="Drive the car">
+      <button type="button" data-key="a" aria-label="Steer left">◀</button><button type="button" data-key="d" aria-label="Steer right">▶</button><button type="button" data-key=" ">Boost</button><button type="button" data-key="s">Brake</button><button type="button" data-key="w">Go</button>
     </div>
     <div id="bikeRig" hidden>
       <svg viewBox="0 0 840 200" fill="none" role="group" aria-label="Bicycle handlebar, front wheel and brass bell">

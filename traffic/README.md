@@ -76,6 +76,8 @@ Cars come in six plain shapes with no badges or plates. While the switch is on, 
 
 **Drive**, beside Walk and Bike, lists nearby cars by model and destination. Pick one to sit in the driver's seat, or select a car on the street and choose **Ride along**. The car keeps to its own trip. Drag to look around, switch to the outside view, or get out anywhere. You also get out if the car leaves the map or turns into a lot.
 
+**Take the wheel** hands the car to you. `viewer/take-wheel.mjs` runs the Charles Circuit's own driving code for gas, brakes, boost and steering, and adds open streets, reverse, curbs and other cars. Top speed is 40 mph, or 60 with boost, so the city can load ahead of you. The car then leaves the simulation. Others stop behind it, and get stuck there if you do not move. Curbs come from the City's road outlines, or from lane widths where a bridge has none. It is a toy, not a driving simulator, and ignores one-way streets and signals.
+
 ## Rebuild
 
 ```

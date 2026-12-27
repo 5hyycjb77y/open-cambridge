@@ -90,7 +90,8 @@ const across = (a, b) => Math.abs(Math.sin(a - b)) > 0.6;
 export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
   const leaving = new Map();
   city.streets.forEach((s, k) => leaving.set(s.from, [...(leaving.get(s.from) ?? []), k]));
-  const setback = corners(city), cars = new Map(), curb = new Map();
+  const setback = corners(city), cars = new Map(), curb = new Map(), released = new Set();
+  const inTheWay = []; // {x, y, size} of anything in the road that the model does not drive
   let last = null, source = null, listed = -Infinity, listedAt = [0, 0], nearby = [];
 
   // Give each parked car the nearest free curb space on its block, from the parking study.
@@ -181,6 +182,13 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
         let goal = o.want;
         if (ahead) goal = Math.min(goal, leg.end - left(ahead) - (ahead.size + o.size) / 2 - GAP);
         for (const t of tails.get(k) ?? []) goal = Math.min(goal, leg.end + t.into - (t.size + o.size) / 2 - GAP);
+        if (inTheWay.length) {
+          const here = pose(o.path, o.d), sin = Math.sin(here.heading), cos = Math.cos(here.heading);
+          for (const b of inTheWay) {
+            const dx = b.x - here.x, dy = b.y - here.y, front = dx * sin + dy * cos;
+            if (front > 0 && front < 90 && Math.abs(dx * cos - dy * sin) < 6.5) goal = Math.min(goal, o.d + Math.max(0, front - (b.size + o.size) / 2 - GAP));
+          }
+        }
         if (o.fresh) { o.d = clamp(goal, 0, o.path.length); o.speed = 0; return; }
         // Wait at the curb for a gap before pulling out.
         if (o.d < 1 && !o.leg && o.car.trip.startsParked && late < PATIENCE &&
@@ -208,6 +216,7 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
   function update(carsAt, minute, x, y, range, dt) {
     const jumped = carsAt !== source || last === null || Math.abs(minute - last) > Math.max(0.12, (dt / 60) * 3) || minute < last;
     if (jumped) { cars.clear(); curb.clear(); listed = -Infinity; }
+    if (carsAt !== source) released.clear();
     source = carsAt;
     last = minute;
     // Looking through every car in the city is the slow part, so do it only now and then.
@@ -215,7 +224,7 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
       listed = minute;
       listedAt = [x, y];
       nearby = carsAt(minute, AHEAD).filter((c) => {
-        if (cars.has(c.id)) return false;
+        if (cars.has(c.id) || released.has(c.id)) return false;
         const p = locate(city, c, minute);
         return p.state !== "gone" && Math.hypot(p.x - x, p.y - y) < range;
       });
@@ -242,7 +251,9 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
     }
     return out;
   }
-  return { update, cars };
+  // Take a car out of the simulation, for someone else to drive.
+  const release = (id) => { released.add(id); if (cars.has(id)) drop(id); };
+  return { update, cars, release, inTheWay };
 }
 
 // Cars near a point with enough of their trip left to be worth riding in, nearest first.

@@ -479,7 +479,7 @@ async function showCars(on, asked) {
     return saveCars(null);
   }
   if (!cars) notice("Loading traffic…");
-  carsLoading ??= walkTraffic(city, terrain, pocket.matches);
+  carsLoading ??= walkTraffic(city, terrain, pocket.matches, streets);
   try {
     cars = await carsLoading;
   } catch (err) {
@@ -635,6 +635,24 @@ function getIn(o) {
   $("carOut").focus({ preventScroll: true });
   notice("You're along for the ride. Drag to look around. Press Esc or Get out to walk from here.", 5000);
 }
+// Take the wheel: from here the car goes where you steer it, with the Charles Circuit's driving.
+function takeTheWheel() {
+  if (!ride?.car || ride.wheel || !cars.takeOver()) return;
+  held.clear();
+  ride.wheel = true;
+  ride.orbit = ride.elevation = 0;
+  document.body.dataset.driving = "";
+  canvas.focus({ preventScroll: true });
+  carsUI = 0;
+  notice($("carPad").offsetWidth ? "Hold Go to drive. Steer with the arrows." : "W or ↑ to go, S or ↓ to brake and reverse, A and D or ← and → to steer, Space to boost.", 6500);
+}
+function steerCar(dt) {
+  if (!ride?.wheel || !carsShown()) return;
+  const has = (...keys) => keys.some((k) => held.has(k));
+  const w = cars.steer({ gas: has("w", "ArrowUp"), brake: has("s", "ArrowDown"), left: has("a", "ArrowLeft"), right: has("d", "ArrowRight"), boost: has(" ") }, dt);
+  ride.steer = w.steer;
+  $("carBoost").setAttribute("width", (166 * w.charge).toFixed(1));
+}
 function seatView(seat) {
   ride.seat = seat;
   ride.orbit = ride.elevation = 0;
@@ -651,15 +669,18 @@ function advanceDrive(dt) {
   if (!pose) return getOut(carsShown() ? "Your car left the map, so you're back on foot." : "");
   if (pose.hidden) return getOut("Your car turned into a lot or driveway, so you're back on foot.");
   const yaw = rideHeading(ride.yaw, pose.heading, dt), rate = dt ? Math.atan2(Math.sin(yaw - ride.yaw), Math.cos(yaw - ride.yaw)) / dt : 0;
-  ride.turn += (clamp(rate * 150, -200, 200) - ride.turn) * Math.min(1, dt * 7);
+  ride.turn += ((ride.wheel ? ride.steer * 110 : clamp(rate * 150, -200, 200)) - ride.turn) * Math.min(1, dt * 7);
   ride.pose = pose;
-  ride.yaw = yaw;
+  ride.yaw = ride.wheel && ride.seat ? pose.heading : yaw;
   ride.eye = pose.eye;
-  ride.target.route = pose.street;
+  if (pose.street || !ride.streetWait || performance.now() > ride.streetWait) {
+    ride.target.route = pose.street || nav.sample(nav.nearest(...pose.at, { dx: Math.sin(yaw), dy: Math.cos(yaw) })).name;
+    ride.streetWait = performance.now() + 500;
+  }
   dirty = true;
   if (ride.seat) {
     $("carWheel").setAttribute("transform", `rotate(${ride.turn.toFixed(1)} 300 176)`);
-    const mph = String(Math.round(pose.mph));
+    const mph = String(Math.abs(Math.round(pose.mph)));
     if ($("carMph").textContent !== mph) $("carMph").textContent = mph;
     // Looking away from the road moves the dashboard out of view.
     $("carRig").style.transform = `translate3d(calc(-50% - ${(ride.orbit * innerWidth * 0.7).toFixed(0)}px), ${(ride.elevation * innerHeight * 0.8).toFixed(0)}px, 0)`;
@@ -676,6 +697,7 @@ function getOut(message) {
   const { pose, yaw } = ride;
   ride = null;
   delete document.body.dataset.riding;
+  delete document.body.dataset.driving;
   cam.clearViewOffset();
   $("carRig").toggleAttribute("hidden", true);
   $("drive").setAttribute("aria-pressed", "false");
@@ -2374,6 +2396,7 @@ function frame() {
     expireTransitTip(buses, n);
     if (buses.changed) dirty = true;
   }
+  steerCar(dt);
   tickCars(dt);
   advanceRide(dt);
   if (bikes?.visible && !localView) {
@@ -3465,8 +3488,9 @@ function controls(locate) {
     if (pressMovement(held, key(e), e.repeat)) {
       e.preventDefault();
       if (ride?.car) {
+        if (ride.wheel) return;
         held.clear();
-        if (!e.repeat) notice("The car drives itself. Press Esc or Get out to walk from here.");
+        if (!e.repeat) notice("The car drives itself. Choose Take the wheel to drive.");
         return;
       }
       if (!e.repeat) {
@@ -3479,7 +3503,10 @@ function controls(locate) {
       soundBell();
     }
     if (e.key === " ") {
-      if (bikeActive() && (e.target === canvas || e.target === document.body)) {
+      if (ride?.wheel && (e.target === canvas || e.target === document.body)) {
+        e.preventDefault();
+        held.add(" ");
+      } else if (bikeActive() && (e.target === canvas || e.target === document.body)) {
         e.preventDefault();
         if (!e.repeat) held.add(" ");
       } else if (e.target === canvas) {
@@ -3693,6 +3720,17 @@ function controls(locate) {
   $("carOffersOff").onclick = () => offerCars(false);
   $("carRide").onclick = () => getIn(cars.chosen);
   $("carOut").onclick = () => getOut("Back on foot.");
+  $("carTake").onclick = takeTheWheel;
+  for (const button of $("carPad").children) {
+    const key = button.dataset.key;
+    button.onpointerdown = (e) => {
+      e.preventDefault();
+      button.setPointerCapture(e.pointerId);
+      held.add(key);
+    };
+    button.onpointerup = button.onpointercancel = button.onlostpointercapture = () => held.delete(key);
+    button.oncontextmenu = (e) => e.preventDefault();
+  }
   $("carView").onclick = () => seatView(!ride.seat);
   $("carClear").onclick = () => {
     cars.choose(null);

@@ -144,3 +144,19 @@ test("cars set off again however fast the screen refreshes", () => {
   });
   for (const share of moving) assert.ok(share > 0.5, `only ${Math.round(share * 100)}% moving`);
 });
+
+test("cars stop behind something in the road, and a released car does not come back", () => {
+  const crowd = drivers(city), carsAt = m.traffic(city, "weekday", 1, m.crashes(city, "weekday", 1));
+  const run = (from, to) => { let list; for (let i = from; i < to; i++) list = crowd.update(carsAt, 780 + i / 1800, ...central, 700, i ? 1 / 30 : 0); return list; };
+  const taken = run(0, 90).find((o) => !o.parked && o.speed > 10 && o.path.length - o.d > 600);
+  crowd.release(taken.id);
+  const block = { ...taken.pose, size: 15 };
+  crowd.inTheWay.push(block);
+  for (let i = 90; i < 1800; i++) {
+    for (const o of run(i, i + 1)) {
+      assert.notEqual(o.id, taken.id);
+      const dx = block.x - o.pose.x, dy = block.y - o.pose.y, h = o.pose.heading, front = dx * Math.sin(h) + dy * Math.cos(h);
+      if (o.speed > 12 && i > 240 && Math.abs(dx * Math.cos(h) - dy * Math.sin(h)) < 5) assert.ok(front < 0 || front > 14, "drove into it");
+    }
+  }
+});
