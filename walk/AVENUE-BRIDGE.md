@@ -30,8 +30,21 @@ The four road polygons end by station 1882, roughly 103 feet short of the last r
 * **Cambridge corner.** A concrete marker with a plaque from October 4, 2008 stands at the end of the upstream railing. A green railing with a row of rings runs west from it. The City’s wall line places the railing for 320 feet, in place of the generic wall and fence. The plaque shows its title and date. Its longer text appears only as lines.
 * The [2021 photo published with the 2022 account](https://mass.streetsblog.org/wp-content/uploads/sites/16/2022/10/MassAveBridgeConeProtectedBikeLane.jpg?w=1024) shows the stepped Prudential silhouette and a slender curved tower to its right. The 2023 view closer to Boston shows trees, red masonry, projecting bays and a traffic signal beyond the water. The far shore uses simplified silhouettes with compressed rendering depth. Building positions, crowns and window grids are artistic estimates. No Boston address or business is assigned.
 
+## Street level, river wall and underside
+
+The bare earth grid has no bridge deck. Leveling the river also pulled the last 100 ft of Massachusetts Avenue down to the water, which left deep bumps in a level street. `viewer/harvard-deck.mjs` holds the street, the paths and the deck at street level from 200 ft inland to the Back Bay. The river stays at its own level beneath. Beyond that area the measured ground is unchanged.
+
+December 26, 2026 photographs by mterwiesch, taken from the river path west of the bridge, show the rest:
+
+- Girders with curved lower edges, deepest at the piers, with upright stiffeners and brackets under the walks. A pale concrete edge runs above them.
+- Dark masonry piers almost as wide as the bridge, with a projecting ledge. Rows of short bearings stand on top, with daylight between them.
+- Gaps between piers that alternate between wide and narrow.
+- A river wall with a granite edge below the green railing, a small foot under each railing panel, and a green slatted bench on a pad with a granite border.
+
+The deck height of about 10.4 ft above the river, its 3.5 ft crown, the 105 ft and 76 ft gaps, girder depths, the number of girders, the wall's block pattern and the bench's position are estimates from these views. They are not survey or engineering measurements.
+
 ## Limits and checks
 
-All references above were checked December 25, 2026. The geometry of the water surface comes from the existing City hydrography triangles. A shader places the ripple pattern visually below the eye. It does not measure river level or model bridge clearances. The slight rise near the far edge keeps the drawing clear of the land mask. Lamps, shadows, walkers, cyclists, vehicles, greenery and signal states are illustrative. The study contains no downloaded photographs.
+All references above were checked December 25, 2026. The geometry of the water surface comes from the existing City hydrography triangles. A shader places the ripple pattern visually below the eye. It does not measure river level, and the clearance under the deck is an estimate. The slight rise near the far edge keeps the drawing clear of the land mask. Lamps, shadows, walkers, cyclists, vehicles, greenery and signal states are illustrative. The study contains no downloaded photographs.
 
-Run `node --test viewer/avenue-bridge.test.mjs` and `python3 evidence/check.py` from the repository root. To compare visually, look south toward Boston from the middle of the crossing. Turn to face Cambridge, then compare the west sidewalk at the Memorial Drive end with the 364.4 mark and the plaque. Switch to Geometry to inspect the original flat surface data.
+Run `node --test viewer/avenue-bridge.test.mjs viewer/harvard-deck.test.mjs` and `python3 evidence/check.py` from the repository root. To compare visually, look south toward Boston from the middle of the crossing. Turn to face Cambridge, then compare the west sidewalk at the Memorial Drive end with the 364.4 mark and the plaque. Switch to Geometry to inspect the original flat surface data.

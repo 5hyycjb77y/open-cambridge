@@ -71,6 +71,7 @@ import {
 } from "./bike.mjs";
 import { finishNow, runSlices } from "./slices.mjs";
 import { drawGroundSteps } from "./ground.js";
+import { nearDeck, riverWall } from "./harvard-deck.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeSquareDetails, drapeProps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { housesSteps, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
@@ -825,7 +826,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   }
   yield;
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
-  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined, finish);
+  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank || nearDeck(x, y), false, harvard ? twinGlobe : undefined, finish);
   if (finish) {
     drawTactile(g, x, y);
     yield;
@@ -900,6 +901,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield* drapeGroundSteps(pavement, terrain, x, y);
   yield;
   drapeProps(g, terrain, surfaceCount);
+  if (nearDeck(x, y)) riverWall(g, x, y, terrain);
   yield;
   if (fittings) drapeDetails(fittings, terrain);
   if (street) drapeDetails(street.life, terrain);

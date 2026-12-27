@@ -75,7 +75,7 @@ test("Water is level from bank to bank", () => {
   let checked = 0;
   for (const polygon of water) {
     const ring = polygon[0], levels = [];
-    for (let i = 0; i < ring.length; i += 2) levels.push(city.elevationAt(ring[i] / 10, ring[i + 1] / 10));
+    for (let i = 0; i < ring.length; i += 2) levels.push(city.waterAt(ring[i] / 10, ring[i + 1] / 10));
     close(Math.max(...levels), Math.min(...levels), 1e-3, "Water edge");
     checked++;
   }

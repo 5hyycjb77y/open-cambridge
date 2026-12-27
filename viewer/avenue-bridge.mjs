@@ -7,6 +7,7 @@ import { greenery } from "./green.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { createActor, poseActor, disposeActor } from "./vehicles.js";
 import { smoots, smootStation } from "./smoots.mjs";
+import { underside } from "./harvard-deck.mjs";
 
 const start = -39,
   end = 1994;
@@ -402,19 +403,21 @@ function decals(parent) {
 // Geometry and the rooftop view retain their original, level convention.
 function river(group, ground) {
   const source = ground?.children.find((m) => m.name === "Curbs, paint and water")?.geometry;
-  if (!source?.index) return;
+  // The riverside paths bring their own water surface.
+  if (!source?.index || ground.children.some((m) => m.name === "Charles River")) return;
   const a = source.getAttribute("position"),
     indices = source.index.array,
     out = [],
     ids = [],
     seen = new Map();
   for (let j = 0; j < indices.length; j += 3) {
-    if (Math.abs(a.getY(indices[j]) + 0.13) > 0.001) continue;
+    const h = a.getY(indices[j]);
+    if (Math.abs(h + 0.13) > 0.001 && Math.abs(h + 4.5) > 0.001) continue;
     for (let k = 0; k < 3; k++) {
       const n = indices[j + k];
       if (!seen.has(n)) {
         seen.set(n, out.length / 3);
-        out.push(a.getX(n), -0.052, a.getZ(n));
+        out.push(a.getX(n), h + 0.078, a.getZ(n));
       }
       ids.push(seen.get(n));
     }
@@ -605,6 +608,7 @@ const wallLine = [
   [-21.5, -238],
   [-11.5, -360.3],
 ];
+const BENCH = 24;
 function onWall(t, d) {
   if (d > -36 || d < -360.3) return false;
   const [a, b] = d > -238 ? wallLine : wallLine.slice(1);
@@ -637,6 +641,12 @@ function riverRailing(parent, box, rod, eye, mobile) {
       rod(t, d, h + 3.86, e, f, h + 3.86, 0.3, green);
       rod(t, d, h + 0.55, e, f, h + 0.55, 0.22, green);
       box((t + e) / 2, (d + f) / 2, h + 3.3, step, 0.1, 0.08, green, angle);
+      // A small foot holds up the middle of each panel.
+      const [m, n] = [(t + e) / 2, (d + f) / 2];
+      rod(m, n, h + 0.14, m, n, h + 0.5, 0.16, green);
+      rod(m, n, h + 0.14, m, n, h + 0.27, 0.34, green);
+      // Light granite lengths between the railing and the path.
+      box(m - 1.9 * v * Math.sign(-v), n + 1.9 * u * Math.sign(-v), h + 0.22, step - 0.05, 2.5, 0.3, k % 3 ? 0xaeaca4 : 0xa09e97, angle);
       const pickets = near ? 20 : 8;
       for (let j = 1; j < pickets; j++) {
         const [q, r] = at(s + (j * step) / pickets);
@@ -650,6 +660,38 @@ function riverRailing(parent, box, rod, eye, mobile) {
     }
   }
   rings.finish();
+  bench(box, rod);
+}
+
+// The slatted bench west of the bridge faces the river from a pad with a
+// granite border. Its form follows a photograph. Its place along the wall is
+// estimated by eye from that same view.
+function bench(box, rod) {
+  const [a, b] = [wallLine[1], wallLine[2]],
+    len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    u = (b[0] - a[0]) / len,
+    v = (b[1] - a[1]) / len,
+    angle = Math.atan2(v, u),
+    green = 0x2c5f4c;
+  // Along the wall, then inland from it.
+  const at = (s, i) => [a[0] + u * (BENCH + s) + v * i, a[1] + v * (BENCH + s) - u * i];
+  const put = (s, i, h, l, w, z, color) => box(...at(s, i), h, l, w, z, color, angle);
+  const bar = (s, i, h, j, z, w) => rod(...at(s, i), h, ...at(s, j), z, w, green);
+  put(0, 17, 0.36, 9, 6, 0.1, 0x9d968a);
+  for (const s of [-5.1, 5.1]) put(s, 17, 0.38, 1.3, 8.6, 0.14, 0xb3b3b0);
+  put(0, 20.6, 0.38, 9, 1.4, 0.14, 0xb3b3b0);
+  put(0, 13.4, 0.38, 9, 1.4, 0.14, 0xb3b3b0);
+  for (let k = 0; k < 5; k++) put(0, 16 + k * 0.36, 1.86 - k * 0.03, 6.2, 0.29, 0.13, green);
+  for (let k = 0; k < 4; k++) put(0, 17.75 + k * 0.13, 2.18 + k * 0.38, 6.2, 0.12, 0.3, green);
+  for (const s of [-2.8, 2.8]) {
+    bar(s, 15.9, 1.76, 15.6, 0.44, 0.2);
+    bar(s, 15.9, 1.76, 17.6, 1.64, 0.18);
+    bar(s, 17.6, 1.64, 18, 0.44, 0.2);
+    bar(s, 17.6, 1.64, 18.3, 3.55, 0.18);
+    // Scrolled ends at the feet and the top of the back.
+    for (const [i, h] of [[15.55, 0.52], [18.05, 0.52], [18.4, 3.6]])
+      rod(...at(s - 0.11, i), h, ...at(s + 0.11, i), h, 0.36, green);
+  }
 }
 
 function replaceFences(ground, axis) {
@@ -756,6 +798,7 @@ export function avenueBridge(group, streets, x, y, mats, mobile, ground) {
   markings.finish();
   rails(boxes.add, rods.rod, t, mobile);
   riverRailing(parent, boxes.add, rods.rod, [t, d], mobile);
+  underside(parent, { mid, grade, eye: t, mobile });
   boxes.finish();
   rods.finish();
   decals(parent);

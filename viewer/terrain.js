@@ -12,6 +12,7 @@
 import * as T from "three";
 import { finishNow } from "./slices.mjs";
 import { streetDirection } from "./entry.js";
+import { raisedAt, station, streetLevel } from "./harvard-deck.mjs";
 
 const LATTICE = 25;         // ft between draped vertices
 const WINDOW = 925;         // ft of ground kept around the viewer, as in ground.js
@@ -110,9 +111,23 @@ export function createTerrain(data, water = []) {
     for (let i = 0; i < cols; i++) z[j * cols + i] = sampleGrid(data, west + i * LATTICE, north - j * LATTICE);
   levelWater(z, cols, rows, west, north, water);
 
+  // Street level on and beside the Harvard Bridge. Only the city's own river
+  // needs it, so a grid without water keeps the measured ground.
+  let street = z;
+  const sample = (x, y) => surface(x, y, z);
+  if (water.length) {
+    street = z.slice();
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < cols; i++) {
+        const x = west + i * LATTICE, y = north - j * LATTICE, [t, d] = station(x, y);
+        if (t > -240 && t < 2380 && Math.abs(d) < 780) street[j * cols + i] = streetLevel(x, y, sample);
+      }
+  }
+  const levels = (x, y) => (street !== z && raisedAt(x, y) ? street : z);
+
   // The drawn surface. It matches the bilinear grid at every lattice point. Inside a cell it follows
   // the two triangles that are drawn, so an object placed with it always touches the ground.
-  function surface(x, y) {
+  function surface(x, y, z) {
     const u = Math.min(Math.max((x - west) / LATTICE, 0), cols - 1),
       v = Math.min(Math.max((north - y) / LATTICE, 0), rows - 1);
     const i = Math.min(Math.floor(u), cols - 2), j = Math.min(Math.floor(v), rows - 2),
@@ -123,26 +138,35 @@ export function createTerrain(data, water = []) {
   }
   // Rise per foot toward the east and north at each lattice point, over a street width so shading
   // has no creases.
-  const slope = new Float32Array(2 * cols * rows);
-  for (let j = 0; j < rows; j++)
-    for (let i = 0; i < cols; i++) {
-      const w = Math.max(0, i - 2), e = Math.min(cols - 1, i + 2), n = Math.max(0, j - 2), s = Math.min(rows - 1, j + 2),
-        k = j * cols + i;
-      slope[2 * k] = (z[j * cols + e] - z[j * cols + w]) / ((e - w) * LATTICE);
-      slope[2 * k + 1] = (z[n * cols + i] - z[s * cols + i]) / ((s - n) * LATTICE);
-    }
+  const slopes = (z) => {
+    const slope = new Float32Array(2 * cols * rows);
+    for (let j = 0; j < rows; j++)
+      for (let i = 0; i < cols; i++) {
+        const w = Math.max(0, i - 2), e = Math.min(cols - 1, i + 2), n = Math.max(0, j - 2), s = Math.min(rows - 1, j + 2),
+          k = j * cols + i;
+        slope[2 * k] = (z[j * cols + e] - z[j * cols + w]) / ((e - w) * LATTICE);
+        slope[2 * k + 1] = (z[n * cols + i] - z[s * cols + i]) / ((s - n) * LATTICE);
+      }
+    return slope;
+  };
+  const natural = slopes(z), paved = street === z ? natural : slopes(street);
   return {
     data,
     enabled: true,
     // Feet above the NAVD88 datum, or 0 everywhere while the level view is on.
     elevationAt(x, y) {
-      return this.enabled ? surface(x, y) : 0;
+      return this.enabled ? surface(x, y, levels(x, y)) : 0;
+    },
+    // The river itself, which runs on under the bridge.
+    waterAt(x, y) {
+      return this.enabled ? surface(x, y, z) : 0;
     },
     slopeAt(x, y, target = [0, 0]) {
       if (!this.enabled) {
         target[0] = target[1] = 0;
         return target;
       }
+      const slope = levels(x, y) === z ? natural : paved;
       const u = Math.min(Math.max((x - west) / LATTICE, 0), cols - 1),
         v = Math.min(Math.max((north - y) / LATTICE, 0), rows - 1);
       const i = Math.min(Math.floor(u), cols - 2), j = Math.min(Math.floor(v), rows - 2),
@@ -160,6 +184,11 @@ export function createTerrain(data, water = []) {
 }
 
 // ---------------------------------------------------------------- draped surfaces
+
+// Heights that ground.js gives to open water and to the plane under it. These
+// follow the river, even where a bridge or a river wall stands above.
+const wet = (h) => Math.abs(h + 0.13) < 0.004 || Math.abs(h + 4.5) < 0.004 || Math.abs(h + 4.65) < 0.004;
+const levelFor = (terrain, h, x, y) => (terrain.waterAt && wet(h) ? terrain.waterAt(x, y) : terrain.elevationAt(x, y));
 
 // Cut every triangle along the lattice and its diagonals, then lift the pieces. All attributes are
 // interpolated. With a center, ground outside the window around it is dropped.
@@ -242,7 +271,7 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
       const x = p[2], y = -p[4], at = 3 * made;
       terrain.slopeAt(x, y, slope);
       out[0][at] = x;
-      out[0][at + 1] = p[3] + terrain.elevationAt(x, y);
+      out[0][at + 1] = p[3] + levelFor(terrain, p[3], x, y);
       out[0][at + 2] = p[4];
       // Shear the normal with the surface: vertical curb faces stay vertical.
       const a = p[5] - slope[0] * p[6], b = p[6], c = p[7] + slope[1] * p[6], len = Math.sqrt(a * a + b * b + c * c) || 1;
@@ -406,10 +435,10 @@ export function drapeDetails(group, terrain) {
       mesh.geometry = drapeGeometry(mesh.geometry, terrain);
       return;
     }
-    const p = mesh.geometry.attributes.position;
+    const p = mesh.geometry.attributes.position, river = mesh.name === "Charles River" && terrain.waterAt;
     for (let i = 0; i < p.count; i++) {
       pt.fromBufferAttribute(p, i).applyMatrix4(matrix);
-      const h = terrain.elevationAt(pt.x, -pt.z);
+      const h = river ? terrain.waterAt(pt.x, -pt.z) : terrain.elevationAt(pt.x, -pt.z);
       p.setXYZ(i, p.getX(i) + h * up.x, p.getY(i) + h * up.y, p.getZ(i) + h * up.z);
     }
     p.needsUpdate = true;
