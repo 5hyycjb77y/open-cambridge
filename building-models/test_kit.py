@@ -202,6 +202,23 @@ class Kit(unittest.TestCase):
         self.assertEqual(len(sides), 2)  # one on each slanted side
         self.assertEqual([p.get("hidden", False) for p in parts[1:]], [False, True])
 
+    def test_door_glass_does_not_share_a_plane_with_the_door(self):
+        """Two faces in one plane flicker. The pane belongs between the recessed face and the front of the door."""
+        for wall, (ax, sg) in build.SIDE.items():
+            with self.subTest(wall=wall):
+                b = build.Building.__new__(build.Building)
+                b.out, b.holes, b.boxes = [], [], {}
+                b.door({"name": "door", "wall": wall, "at": 0, "box": [0, 3, 0, 7], "from": "guess"})
+                depths = {}
+                for name, _, _, m in b.out:
+                    t = build.as_mesh(m)
+                    out = t.face_normals[:, ax] * sg > 0.99
+                    depths[name] = set(np.round(t.triangles[out][:, 0, ax] * sg, 4).tolist())
+                recess, front = sorted(depths["door"])
+                (glass,) = depths["door glass"]
+                self.assertGreater(glass, recess + 0.01)
+                self.assertLess(glass, front - 0.01)
+
     def test_paint_finds_a_foundation(self):
         n = np.random.default_rng(1)
         z, u = n.uniform(0, 20, 60000), n.uniform(0, 20, 60000)
