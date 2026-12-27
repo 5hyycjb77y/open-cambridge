@@ -329,7 +329,7 @@ class Building:
             s.add(p["name"] + " hood", "roof", src, on(u0 - 1, u1 + 1, -0.1, 2.3, z1 + 0.5, z1 + 1.0))
         gl = on(u0 + 0.5, u1 - 0.5, -0.3, 0.5, z0 + (z1 - z0) * p.get("glass_from", 0.55), z1 - 0.5)
         s.add(p["name"], "door", src, on(u0, u1, -0.42, -0.2, z0, z1) - gl)
-        s.add(p["name"] + " glass", "glass", src, on(u0 + 0.4, u1 - 0.4, -0.42, -0.3, z0 + 0.5, z1 - 0.4))
+        s.add(p["name"] + " glass", "glass", src, on(u0 + 0.4, u1 - 0.4, -0.42, -0.24, z0 + 0.5, z1 - 0.4))
 
     def dormer(s, p):
         """Front face on a side; peak: triangle, arc, shed or flat."""
