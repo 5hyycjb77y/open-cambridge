@@ -3481,6 +3481,14 @@ async function jump(i, initial = false, targetRow, address) {
   }
   focusB = [x, y];
   foot = null;
+  // Only a direct link to a drawn exterior needs this sight line.
+  // Searches still approach from the named street. Keep the lot's
+  // original focus for roof mode and the existing Geometry camera.
+  const view = initial && targetRow && !address && !state.envelope && !state.roof &&
+    !state.plain && state.districts && !hasHouse(targetRow) && districtStudy(targetRow)?.streetView;
+  const street = view && nav.nearest(view[0], view[1], {
+    dx: view[2] - view[0], dy: view[3] - view[1], maxDist: 4,
+  });
   if (i === home) {
     pos = nav.advance(nav.nearest(5855, -2447, { dx: 1, dy: 1 }), -30);
     x = 5899;
@@ -3491,6 +3499,10 @@ async function jump(i, initial = false, targetRow, address) {
     const portrait = innerWidth < innerHeight;
     pos = targetPos(x - (portrait ? 32.5 : 27), y - 32, "Rogers St");
     if (portrait) x -= 4;
+  } else if (street) {
+    pos = street;
+    x = view[2];
+    y = view[3];
   } else {
     // A corner lot can have doors on two streets. Face the one that was searched.
     approach(x, y, address ? splitAddress(address).street : p[0]);
@@ -3617,6 +3629,13 @@ async function reportEvidence(panel, b, p) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
+  const section = !state.plain && district?.affected.get(b[4])?.shopSources;
+  if (section) {
+    const link = append("a", "Exterior sources · row " + b[4] + " ↗");
+    link.href = "https://github.com/burhanazeem/open-cambridge/blob/main/walk/SHOPFRONTS.md#" + section;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
   const drawing = !state.plain && solids?.userData.housingDetails?.get(b[4]);
   if (drawing?.source) {
     append("small", drawing.source.note);
@@ -3712,7 +3731,10 @@ function describe(b) {
   const notes = exterior ? clean(exterior.name) + " · Illustrated façade. Windows, finishes and entrances are approximate. " +
     (exterior.height ? "Illustrated height " + fmt(exterior.height) + " ft" +
       (exterior.peak ? " at base, with an upper volume at " + fmt(exterior.peak) + " ft" : "") + ". " : "") +
-    (exterior.sourcePeak !== undefined && exterior.peak
+    (exterior.fittedFallback && exterior.peak
+      ? "The illustrated wing rises to about " + fmt(exterior.peak) +
+        " ft using 2021 laser measurements. No City model is matched here. " : "") +
+    (exterior.sourcePeak != null && exterior.peak
       ? "An illustrated upper volume reaches " + fmt(exterior.peak) +
         " ft above grade. The City model shows an earlier construction stage. " : "") +
     (exterior.supported ? "The deck keeps its clearance above the City model’s ground level. " : "") +

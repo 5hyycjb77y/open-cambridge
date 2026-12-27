@@ -269,7 +269,8 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       homes?.outbuilding?.(b,official);
     // An extruded worker shell has no pitched eaves. Keep the fitted
     // silhouette across a block transition even beyond the trim range.
-    const ready = plain || yard?.shape ? undefined : shells?.rows.get(row);
+    const roofFit = !official && !b[6] && design?.fittedFallback?.(b);
+    const ready = plain || yard?.shape || roofFit ? undefined : shells?.rows.get(row);
     view.workDetail = view.workFront = null;
     const proposed = !official && !ready ? design?.height ?? avenue?.height(b) : undefined;
     const customHeight = proposed !== b[1] ? proposed : undefined;
@@ -277,7 +278,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const estimate = project ?? (housing && !b[1] ? residentialHeight(b) : undefined);
     const pitch = housing && !ready && !official && customHeight == null ?
       pitchedHouse(b, b[1] || estimate) : null;
-    const shape = ready ? null : official || yard?.shape || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);
+    const shape = ready ? null : official || roofFit || yard?.shape || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);
     const size = ready ?? dimensions(shape, design?.supported);
     const { h, drop } = size;
     if (drop > 0 || (!official && !b[1] && !design?.height))
@@ -394,8 +395,11 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     }
     const slopes = housing && view.detailed && distance < (detail.residential ?? detail.finish ?? 145) ? [] : null;
     const roofFaces = !distant && design?.seams ? [] : null;
+    // A surveyed envelope can close over an open frame. Only the active
+    // illustration can exchange its matching panels for the drawn beams.
+    const pendingRoof = roofFaces && design.openRoof ? new Map() : null;
     const drawRoof = (pts, shade) => {
-      roofFaces?.push(pts);
+      if (!pendingRoof) roofFaces?.push(pts);
       const color = crownColor && pts.every(p => Math.fround(p[2]) >= top[0]) ? crownColor : roofColor;
       if (color) {
         const c = color.toArray().map(v => v * Math.fround(shade));
@@ -414,12 +418,17 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       batch(facet?.smooth ? smooth : shade > .4 ? lowRoof : roof).face(pts, row, [tone, tone, tone], uv);
     };
     const { faces, levels } = wallPlanes(
-      shape, size, work?.stories ?? rec?.[2], b[8]?.[2], replaceFront && study.omitVertex, drawRoof,
+      shape, size, work?.stories ?? rec?.[2], b[8]?.[2], replaceFront && study.omitVertex,
+      pendingRoof ? (pts, shade) => {
+        roofFaces.push(pts);
+        pendingRoof.set(pts, shade);
+      } : drawRoof,
     );
     // The normal facade heuristic estimates a floor count separately
     // per wall. Keep the documented total across all tiers of a project.
     if (project) for (const [, , reg] of faces) reg.band = (project - .6) / work.stories;
-    const illustrated = design && !distant && district.draw(b, faces, roofFaces);
+    const illustrated = design && !distant && district.draw(b, faces, roofFaces, pendingRoof);
+    if (pendingRoof) for (const [pts, shade] of pendingRoof) drawRoof(pts, shade);
     const avenueFront = !illustrated && avenue?.draw(b, faces, distance);
     if (illustrated || avenueFront) view.detailed = false;
     const next = (home || yard) && (view.detailed || distance < detail.entry) ? homes.adjacent(b,models) : undefined;

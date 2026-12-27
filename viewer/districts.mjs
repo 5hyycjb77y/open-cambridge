@@ -55,7 +55,11 @@ export function districtStudy(b) {
   if (study.supported && (b[2] !== "OVHD-WALKWAY" || !b[6] || study.sourcePeak == null)) return;
   // Measured clearances and artwork based on a construction-stage mesh
   // are valid only while its acquisition date, top and footprint match.
-  if (
+  // Only a drawing made on this exact extrusion can use a missing
+  // survey. Retire it as soon as a matched model becomes available.
+  if (study.sourcePeak === null) {
+    if (b[6] || !study.ring || study.sourceDate !== null || study.sourceHeight !== b[1]) return;
+  } else if (
     study.sourcePeak !== undefined &&
     (study.sourcePeak !== b[6]?.[4] || study.sourceDate !== b[6]?.[0] || study.sourceHeight !== b[1])
   ) return;
@@ -86,7 +90,9 @@ export function districtSites(near, x, y, mobile, hasModel, owned, distantSites,
     if (!study || (study.requiresTerrain && !terrainEnabled) || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
     const [l, s, r, n] = b.box;
     const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
-    if (study.height || study.peak || study.soffit || study.supported || distance < Math.max(drawRange, mobile ? 350 : 505) + frontageOverlap(b, study, drawRange)) sites.set(b[4], study);
+    // A fitted footprint supplies its own silhouette on the distant
+    // shell too. Its ridge does not need an extra batch of trim there.
+    if (study.height || (study.peak && !study.fittedFallback) || study.soffit || study.supported || distance < Math.max(drawRange, mobile ? 350 : 505) + frontageOverlap(b, study, drawRange)) sites.set(b[4], study);
     // Keep the same palette on a distant shell without asking for facade
     // geometry or a lighting atlas. Only the active sites own custom drawings.
     else if (b[2] === "BLDG" && !study.dependsOn) distantSites?.set(b[4], study);
@@ -247,7 +253,7 @@ export function districtLayer({
     affected,
     field,
     sites,
-    draw(b, faces, roof) {
+    draw(b, faces, roof, pendingRoof) {
       const row = b[4],
         study = sites.get(row);
       if (!study) return;
@@ -258,6 +264,10 @@ export function districtLayer({
       const frames = districtFrames(b, faces, study, streets);
       const extra = frontageOverlap(b, study, drawRange);
       if (!frames.length) return;
+      // All walls and roof panels of an open structure must agree. If a
+      // tile changes, keep the complete shell, including the end walls.
+      const panels = study.openRoof?.(frames, roof);
+      if (study.openRoof && (!panels?.length || !panels.every(t => pendingRoof?.has(t)))) return;
       const paint = (tone, kind) => {
         const uv = [finishes.indexOf(kind), (row % 197) / 7];
         return { material, color: new T.Color(tone), uv: [uv, uv, uv] };
@@ -284,7 +294,7 @@ export function districtLayer({
         f.fine = distance < (fineRange ?? (mobile ? 105 : 195));
         // Keep the whole side of a tower together. One wing can face
         // the camera even when looking past the opposite corner.
-        if (!(drawRange && study.floors >= 6) && distance > Math.max(drawRange + 55, mobile ? 405 : 570) + extra && !study.peak && !study.soffit && !study.supported && !study.canopy) continue;
+        if (!(drawRange && study.floors >= 6) && distance > Math.max(drawRange + 55, mobile ? 405 : 570) + extra && !study.peak && !study.soffit && !study.supported && !study.canopy && !panels) continue;
         const pen = pens.writer(f);
         pen.form = details.writer(f);
         pen.object = loose.writer(f);
@@ -307,6 +317,7 @@ export function districtLayer({
         if (f.omit || f.recess) for (const face of tris) opened.set(face, f);
       }
       if (!covered.size) return;
+      if (panels) for (const panel of panels) pendingRoof.delete(panel);
       // The survey extrudes the Kendall canopy to grade. Only when the
       // illustrated supports and soffit were drawn, omit this block's copy
       // of those vertical triangles. Keep the roof, picking and solid
