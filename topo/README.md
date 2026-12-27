@@ -46,7 +46,7 @@ USGS sheets are often reprinted under new dates. We date each map by the survey,
 ## How the outlines were made
 
 1. Dark ink was separated from the scans, and lettering, roads, railroads and symbols were removed. Shapes were squared to their main direction. Shapes the computer got wrong were redrawn by hand. They are marked `drawn by hand` in [outlines.json](outlines.json).
-2. Each sheet was shifted east or west and north or south as a whole, using large buildings that still stand. The two oldest maps were fitted to street corners with a smooth warp.
+2. Each sheet was shifted east or west and north or south as a whole, using large buildings that still stand. The two oldest maps were fitted to streets instead: 1900 with an even stretch, and 1886 with a stretch and a smooth warp through 20 street corners.
 3. Every shape was viewed over its scan. We then looked again at every outline touching lettering, every building whose shape differed between dates, every hatched building and every building seen on one date only.
 4. [match.py](match.py) compares the dates with each other and with the City footprints from `walk/sites.dat`.
 
@@ -72,6 +72,7 @@ These buildings also helped set the shifts, so expect slightly larger errors els
 | [year-leads.csv](year-leads.csv) | Assessed years that a map calls into question |
 | [shoreline.json](shoreline.json), [filled.json](filled.json) | Water in 1885–86, and the part that is land today |
 | [places.csv](places.csv) | Names as printed, with the date and position |
+| [street-fit.json](street-fit.json) | The street fit for 1886 and 1900, with the corners used for 1886 |
 | [dates.json](dates.json), [sheets.csv](sheets.csv) | Dates, notes and the full list of sheets |
 | `scans/` | The aligned maps at 2 m per pixel, clipped to 250 m around the city. The 1977 photograph is in gray. |
 
@@ -87,4 +88,24 @@ python3 -m unittest discover -s topo
 node --test topo/history.test.mjs
 ```
 
-To correct a building, edit its ring in `outlines.json`, run the first two commands and say which sheet you checked. The scan preparation and first tracing were done outside the repository, so those steps cannot be rerun from here. The sheet numbers, download links and shifts are recorded so that others can repeat them.
+To correct a building, edit its ring in `outlines.json`, run the first two commands and say which sheet you checked. The first tracing and hand corrections were done outside the repository and cannot be rerun from here. `outlines.json` is their source.
+
+### Rebuild the scans
+
+[scans.py](scans.py) makes every image in `scans/` from the USGS sheets. You only need it to change a shift, a sheet or the image size. Use a virtual environment, since it needs packages the rest of the project does not.
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r topo/scans-requirements.txt
+.venv/bin/python topo/scans.py --check       # rebuild and compare, writing nothing
+.venv/bin/python topo/scans.py 1956 1970     # rebuild some dates, or all if none are given
+```
+
+For each date it:
+
+1. Reads the part of each sheet around Cambridge straight from USGS, using the links in `sheets.csv`. Whole sheets are not downloaded.
+2. Moves each sheet by its shift in `sheets.csv`, or by its fit in `street-fit.json` for 1886 and 1900.
+3. Joins the sheets where they meet, at 71°07'30" W, 42°22'30" N. Beyond its own edge, each sheet gives way to its neighbor.
+4. Draws the result on the grid in `dates.json`, clips it to 250 m around the city and saves it as WebP at quality 48.
+
+It needs a network connection, also for the grid that converts the older NAD 27 sheets. It stops if that grid is missing, because the maps would land about 14 m off. If you change a shift, the outlines traced from that sheet have to move with it.

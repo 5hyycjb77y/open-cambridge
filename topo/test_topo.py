@@ -89,6 +89,17 @@ class MapHistory(unittest.TestCase):
             width, height = struct.unpack("<HH", head[26:30])
             self.assertEqual((width & 0x3fff, height & 0x3fff), (grid["width"], grid["height"]))
 
+    def test_every_drawn_sheet_can_be_placed(self):
+        fits = build.read("street-fit.json")
+        for r in self.sheets:
+            if r["drawn_here"] != "yes":
+                continue
+            if r["map_date"] in fits:
+                self.assertEqual(fits[r["map_date"]]["sheet"], r["usgs_scan"])
+            else:
+                self.assertLess(abs(float(r["shift_east_m"])) + abs(float(r["shift_north_m"])), 20)
+        self.assertEqual(len(fits["1886"]["corners"]), 20)
+
     def test_names_use_known_dates(self):
         keys = {d["key"] for d in self.dates["dates"]}
         for r in build.table(HERE / "places.csv"):
