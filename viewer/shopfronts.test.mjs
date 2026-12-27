@@ -346,6 +346,33 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("the 181 Concord door is recessed between the three shades on the 183 parcel", () => {
+  const { s, frames } = cases.get(10318);
+  assert.equal(s.address, "181 Concord Ave");
+  assert.equal(s.name, "183 Concord Ave");
+  assert.equal(survey[10318][2].length, 1);
+  for (const mode of [close, { fine: false, mobile: true, dist: 320 }]) {
+    const [front, ...other] = frames.map((f) => trace(f, s, mode));
+    assert.equal(other.flatMap((q) => q.panes).length, 0);
+    const shades = front.forms.filter((q) => q[2] === 0x71808a);
+    assert.equal(shades.length, 3);
+    const windows = front.panes.filter((q) => q[2] > 0);
+    assert.equal(windows.length, 3);
+    for (const [i, [path]] of shades.entries()) {
+      const [[a, y, d], [b], [, top, edge]] = path;
+      const [x, sill, , w, h] = windows[i];
+      assert.ok(Math.abs(x - (a + b) / 2) < 1.4 && b - a > w && d > edge + 0.6);
+      assert.ok(y > sill + h - 0.1 && top > y + 2.7);
+    }
+    const pane = front.panes.find((q) => q[2] < 0);
+    assert.ok(pane[0] - pane[3] / 2 < 20.46 && pane[0] + pane[3] / 2 > 20.46);
+    assert.equal(
+      front.signs.some((q) => q[5] === "181"),
+      mode.fine,
+    );
+  }
+});
+
 test("61–67 Smith separates the loading recesses from the office windows and the two open shelters", () => {
   const { b, s, shape, frames } = cases.get(12897);
   assert.equal(survey[12897][2].length, 8);
