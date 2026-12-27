@@ -74,12 +74,14 @@
             </div>
             <button id="close" aria-label="Close tree details">×</button>
           </div>
+          <p id="names"></p>
           <p id="fact"></p>
           <p id="identifier"></p>
           <div id="shared" hidden>
             <label id="sharedCount" for="atPoint"></label>
             <select id="atPoint"></select>
           </div>
+          <p><a id="aerial" target="_blank" rel="noreferrer">City aerial · 2026 ↗</a></p>
           <div class="links">
             <a id="walk" href="../walk.html">Walk nearby in 3D →</a>
             <button id="share">Copy link</button>
@@ -106,7 +108,8 @@
     <h2 id="sourceTitle">Reading the map</h2>
     <p>Each dot marks a row in the City’s street tree inventory. The street atlas includes 31,355 tree records inside the mapped boundary. Walk uses all 31,432 tree records in the original file. Neither gives a count of every tree in Cambridge.</p>
     <div id="key" role="group" aria-label="Map colors"></div>
-    <p>The colors group the City’s short names. Some are broad, like “Oak.” The City left 6,172 names blank. Colors and leaf drawings are illustrations. At 28 points, several rows share a location. Use the row list or tap that point again to switch between records that match your filters.</p>
+    <p>Colors and filters use the City’s short labels. Of 6,172 rows without one, 6,076 still have a common or scientific name in the same file. The details show those names. “Check names” marks an unusual pairing with a genus. It may reflect a broad label or a recording error. No species was independently identified.</p>
+    <p>Leaf drawings are illustrations. At 28 points, several rows share a location. Tap a point again or use the row list to switch records. The 2026 City aerial opens a 160-foot square centered on the inventory point. The image cannot confirm species or current condition.</p>
     <p>Street searches include points within 100 feet of the mapped centerline. A tree can turn up on two streets at a corner. With filters off, the dashed circle covers a 250-foot radius. The count includes the selected record and every other row in that circle, even at shared locations. Nearby streets are estimated. The 3D walk opens on a nearby street, and its tree shapes are illustrative.</p>
     <h3>City of Cambridge GIS</h3>
     <ul id="references"></ul>

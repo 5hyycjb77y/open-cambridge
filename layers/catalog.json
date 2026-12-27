@@ -41,6 +41,20 @@
         "ENVIRONMENTAL_StreetTrees", "INFRA_StreetLights"],
       "coordinates": "Local easting and northing in tenths of a US survey foot"
     },
+    "street-atlas": {
+      "kind": "geometry", "status": "published", "optional": true, "depends": [],
+      "files": ["grid/index.json", "grid/core.json.gz", "grid/surface.json.gz", "grid/records.json.gz",
+                "grid/sources.csv", "grid/coverage.csv", "grid/README.md"],
+      "key": "Source and record identifier within the dated source extract",
+      "scope": "Mapped water, drainage and sewer assets, street features, drawing and project references. Private service laterals excluded.",
+      "vertical": "Gravity main center depths estimated at eligible endpoints only. The utility view uses level ground and illustrative fallbacks."
+    },
+    "utility-drawings": {
+      "kind": "geometry", "status": "published", "optional": true, "depends": ["street-atlas"],
+      "files": ["grid/routes.json.gz", "grid/overhead.json.gz", "grid/trace-sources.csv", "grid/wire-coverage.csv"],
+      "scope": "Selected plan traces, proposals, archive alignments, poles and overhead survey spans. No claim of current service.",
+      "vertical": "Depth, cable height and sag are illustrative."
+    },
     "building-notes": {
       "kind": "observation", "status": "published", "depends": ["overlaps"],
       "files": ["data/exterior-observations.json", "data/site-history.json", "data/assessment-notes.json",
@@ -124,13 +138,13 @@
     "service-shapes": {
       "kind": "geometry", "status": "probe", "optional": true,
       "depends": ["mbta-stations"], "files": ["layers/shapes.py", "data/service-shapes.json"],
-      "scope": "Red, Green D and E, Fitchburg and Lowell service shapes in use on one date, clipped to the City boundary plus 800 ft. No trips or times.",
+      "scope": "Red, Green D and E, Fitchburg and Lowell service shapes in use on one date, including stretches between visits to the City plus its 800 ft buffer and one extra vertex at each end where available. No trips or times.",
       "vertical": "None. A service shape is a drawing aid, not a surveyed track."
     },
     "bus-routes": {
       "kind": "geometry", "status": "probe", "optional": true,
       "depends": [], "files": ["layers/bus.py", "data/bus-routes.json"],
-      "scope": "MBTA bus routes with a stop in Cambridge, by route pattern and direction: typicality, days of the week, stops in order inside the City boundary and the service shape clipped to the boundary plus 800 ft. No trips or times. Detours and rail replacement shuttles are left out.",
+      "scope": "MBTA bus routes with a stop in Cambridge, by route pattern and direction: typicality, days of the week, stops in order inside the City boundary and the continuous service shape between visits to the City plus its 800 ft buffer, padded by one vertex where available. No trips or times. Detours and rail replacement shuttles are left out.",
       "vertical": "None. A service shape is a drawing aid, not a surveyed lane."
     },
     "storefronts": {
@@ -177,14 +191,14 @@
       "kind": "geometry", "status": "probe", "optional": true,
       "depends": ["mbta-stations"],
       "files": ["layers/history.py", "layers/rail_history_records.json", "data/rail-history.json"],
-      "time": "Years and dates of passenger service, one record per line or station, with dated events; each source marked primary or secondary and the date checked",
+      "time": "Years and dates of passenger service, one record per section or station. Source kind and last check are recorded separately. Unchecked leads remain.",
       "vertical": "None. Today's service shapes stand in for older alignments."
     },
     "rail-depth": {
       "kind": "geometry", "status": "probe", "optional": true,
       "depends": ["mbta-stations"],
       "files": ["layers/underground.py", "data/rail-depth.json"],
-      "vertical": "MassGIS grade per shape vertex. Track depth is estimated from MBTA pathway stair counts, interpolated between stations and zero at portals. Missing grades keep null depth and height."
+      "vertical": "MassGIS grade per shape vertex. Track depth is estimated from MBTA pathway stair counts, interpolated between stations and zero at portals. Missing or ambiguous grades keep null depth and height."
     }
   }
 }

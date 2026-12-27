@@ -13,7 +13,27 @@ export const palette = new Map([
   ["", "#7d8294"],
 ]);
 export const category = name => palette.has(name) ? name : others;
-export const display = name => name === others ? "Other names" : name || "No label";
+export const display = name => name === others ? "Other names" : name || "No short label";
+const named = value => value && value !== "Unknown" ? value : "";
+export function treeTitle({name, common, scientific, review}) {
+  return review ? "Check names" : name || named(common) || named(scientific) || "Name unknown";
+}
+
+export function nameNote(tree) {
+  const title = treeTitle(tree);
+  const fields = [tree.name, named(tree.common), named(tree.scientific)]
+    .filter(value => value && value !== title);
+  if (tree.review) return "Unusual pairing in the City file · " + fields.join(" · ");
+  return fields.length ? "City file · " + fields.join(" · ") : "";
+}
+
+// City orthophoto, 160 feet across. Center on the unrounded atlas point.
+export function aerialURL({x, y}) {
+  const east = 761000+x, north = 2963000+y;
+  const box = [east-80, north-80, east+80, north+80].map(n => n.toFixed(1));
+  return "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox="+
+    box.join(",")+"&bboxSR=2249&imageSR=2249&size=600,600&format=jpg&f=image";
+}
 
 export function bounds(points) {
   const box = { left: Infinity, right: -Infinity, top: -Infinity, bottom: Infinity };
@@ -35,9 +55,10 @@ function line(coordinates) {
 
 export function records(data) {
   const labels = new Map();
-  const trees = data.trees.map(([row, east, north, name, wire]) => {
+  const trees = data.trees.map(([row, east, north, name, wire, key]) => {
+    const [common, scientific, review] = data.inventoryNames?.[key] ?? ["", "", false];
     labels.set(name, (labels.get(name) || 0) + 1);
-    return {row, name, x: east / 10, y: north / 10, wire: Boolean(wire), group: category(name)};
+    return {row, name, common, scientific, review, x: east / 10, y: north / 10, wire: Boolean(wire), group: category(name)};
   });
   const streets = new Map();
   for (const [name, paths] of data.streets) {

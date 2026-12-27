@@ -29,6 +29,7 @@ LAYERS = {
     "wfittings": ("fitting", "Water fitting"),
     "gravity": ("", "gravity main"),
     "mwra": ("", "gravity main"),
+    "sections": ("", "gravity main section reference"),
     "force": ("", "force main"),
     "drains": ("trench", "trench drain"),
     "manholes": ("manhole", "manhole"),
@@ -70,7 +71,8 @@ def _read(directory, key):
     note = ("City of Cambridge GIS · public ArcGIS REST query, date accessed. "
             "XY rounded to 0.1 US survey foot. The service lists no separate license.")
     source = dict(label=f"Cambridge {department} · {meta['name']}", url=meta["source"],
-                  date=date.isoformat(), count=len(rows), sha256=meta["sha256"], note=note)
+                  date=date.isoformat(), count=len(rows), sha256=meta["sha256"], note=note,
+                  fields=meta["fields"])
     return source, rows
 
 
@@ -110,7 +112,27 @@ def _center(a, path, endpoint, holes, diameter):
     return round(depth, 2) if radius + 0.2 <= depth <= 50 else None
 
 
-def _feature(key, row, holes, regional, practices):
+SHAPES = {"CIR": "circular", "ELIP": "elliptical", "Eliptical": "elliptical", "EGG": "egg-shaped",
+          "ARCH": "arch", "REC": "rectangular", "HRSH": "horseshoe", "BOX": "box", "TD": "teardrop",
+          "OTH": "other", "UNK": "unknown", None: "unknown"}
+
+
+def _endpoint(name, path, i, holes, network):
+    candidates = holes.get(name, [])
+    if not candidates:
+        return "no in-service manhole ID match"
+    if len(candidates) != 1:
+        return "repeated manhole ID"
+    hole = candidates[0]
+    xy = [hole["geometry"]["x"], hole["geometry"]["y"]]
+    if xy != path[i]:
+        return "ID at opposite end" if xy == path[-1-i] else "ID at another position"
+    if hole["attributes"]["WATERTYPE"] != network:
+        return "different network code"
+    return "match"
+
+
+def _feature(key, row, holes, regional, practices, section=None):
     a, g = row["attributes"], row["geometry"]
     oid, status = a["OBJECTID"], a.get("LIFECYCLESTATUS")
     kind, title = LAYERS[key]
@@ -148,6 +170,28 @@ def _feature(key, row, holes, regional, practices):
     if not paths:
         paths = [[[g["x"], g["y"]]]]
     diameter = _diameter(a.get("DIAMETER", a.get("Diameter")))
+    # Retain dimensions from the drawing fields even when a circular cross
+    # section is unsupported. Never derive a radius from height or width.
+    height, width = (_diameter(a.get(k)) for k in ("HEIGHT", "WIDTH"))
+    flags = []
+    dimensions = []
+    extra = {}
+    if key == "gravity":
+        for field, n in (("height", height), ("width", width)):
+            if n:
+                dimensions.append(f"{field} {n:g} in")
+        shape = section.get("PIPESHAPE") if section else None
+        if section:
+            extra["section"] = SHAPES[shape]
+        if (diameter and any(n and n != diameter for n in (height, width))
+                or shape == "CIR" and height and width and height != width):
+            flags.append("section")
+        elif diameter and shape not in (None, "CIR", "UNK"):
+            flags.append("shape")
+        if flags or shape != "CIR":
+            if diameter:
+                dimensions.append(f"diameter field {diameter:g} in")
+            diameter = None
     material = a.get("MATERIAL", a.get("Material"))
     size = f"{diameter:g} in" if diameter else ""
     if material and material != "UNK":
@@ -159,14 +203,29 @@ def _feature(key, row, holes, regional, practices):
         for name, field in (("Upstream", "UPSTREAMINVERT"), ("Downstream", "DOWNSTREAMINVERT")):
             if _number(a.get(field)):
                 info.append(f"{name} invert {a[field]:.2f} ft.")
-        if len(paths) == 1:
+        if dimensions:
+            info.append("GIS " + ", ".join(dimensions) + ".")
+        info.append("DPW section · " + SHAPES[shape] + ".")
+        if "section" in flags:
+            info.append("Dimensions disagree. Check the section.")
+        elif "shape" in flags:
+            info.append("A nominal diameter cannot establish the radius of this section.")
+        ids = re.split(r"[_:]", a.get("FACILITYID") or "")
+        if section and ids != [section["FROMSTRID"], section["TOSTRID"]]:
+            flags.append("ends")
+            info.append("Endpoint labels differ between City fields.")
+        if status == "IS" and len(paths) == 1 and len(ids) == 2:
+            matches = [_endpoint(ids[i], paths[0], i, holes, code) for i in (0, -1)]
+            extra["ends"] = matches
+            if "ID at opposite end" in matches:
+                flags.append("order")
+                info.append("Check line direction. A manhole ID matches the opposite end.")
+        up, down = a["UPSTREAMINVERT"], a["DOWNSTREAMINVERT"]
+        if all(_number(v) and v != 0 for v in (up, down)) and down - up > 0.050001:
+            flags.append("rise")
+            info.append("Downstream invert is higher. Check the profile and flow direction.")
+        if len(paths) == 1 and not flags:
             depths = [_center(a, paths[0], i, holes, diameter) for i in (0, -1)]
-        estimates = [f"{name} ~{n:.1f} ft" for name, n in zip(("start", "end"), depths) if n]
-        if estimates:
-            info.append("Estimated center depth at " + ", ".join(estimates)
-                        + " from matching manhole surface, pipe invert and nominal radius.")
-        if None in depths:
-            info.append("Unmatched depths are schematic.")
     elif kind in ("vault", "green"):
         info.append("Mapped footprint. Vertical extent unknown.")
         if key == "structures" and _rings(g) in practices:
@@ -179,9 +238,31 @@ def _feature(key, row, holes, regional, practices):
                             ("Invert", "INVERTELEVATION")):
             if _number(a.get(field)) and a[field] != 0:
                 info.append(f"{name} elevation {a[field]:.2f} ft.")
+        rim = a.get("SURFACEELEVATION", a.get("SURFACE_ELEVATION"))
+        invert = a.get("INVERTELEVATION")
+        if all(_number(v) and v != 0 for v in (rim, invert)) and invert >= rim:
+            flags.append("rim")
+            info.append("Check elevations. The invert is at or above the surface.")
         info.append("Display depth is schematic.")
+    if "FACILITYID" in a and not str(a.get("FACILITYID") or "").strip():
+        extra["noFacilityId"] = True
+    if key == "outfalls":
+        extra["network"] = SYSTEMS.get(code, ("access",))[0]
+    if flags:
+        extra["flags"] = flags
     return dict(source="wet_" + key, id=oid, kind=kind, paths=paths, label=label,
-                info=" ".join(info), diameter=diameter, depth=depths)
+                info=" ".join(info), diameter=diameter, depth=depths, extra=extra or None)
+
+
+def depth_note(depths):
+    """Describe the final displayed ends only, after any boundary clipping."""
+    estimates = [f"{name} ~{n:.1f} ft" for name, n in zip(("start", "end"), depths) if n is not None]
+    if not estimates:
+        return "Center depth unknown. Display is schematic."
+    note = "Estimated center depth at " + ", ".join(estimates) + " from matching manhole, invert and radius."
+    if len(estimates) == 1:
+        note += " Walk draws the unknown end level."
+    return note
 
 
 def _rings(geometry):
@@ -198,6 +279,21 @@ def build(directory: Path):
                 if gravity.get(r["attributes"]["OBJECTID"]) == r["geometry"]}
     if len(regional) != len(data["mwra"]):
         raise ValueError("MWRA overlay changed. Recheck its overlap with gravity mains.")
+    # Layer 24 is another view of the same inventory. Require exact agreement
+    # before using its additional fields. Never add the extra linework.
+    mains = {r["attributes"]["OBJECTID"]: r for r in data["gravity"]}
+    sections = {}
+    for rec in data["sections"]:
+        fields = rec["attributes"]
+        oid = fields["OBJECTID"]
+        base = mains.get(oid)
+        if (not base or base["geometry"] != rec["geometry"] or
+                any(fields[k] != v for k, v in base["attributes"].items())):
+            raise ValueError(f"Check DPW overlay at gravity main {oid}")
+        sections[oid] = fields
+    sources["wet_sections"]["note"] += (
+        " Section and endpoint fields only. All shared attributes and rounded paths match layer 22."
+        " No duplicate lines are displayed.")
     holes = defaultdict(list)
     for row in data["manholes"]:
         a = row["attributes"]
@@ -208,7 +304,7 @@ def build(directory: Path):
                  if _rings(r["geometry"]) in footprints}
     features = []
     for key, rows in data.items():
-        if key == "mwra":
+        if key in ("mwra", "sections"):
             continue
         for row in rows:
             # Retain separate features when only their XY coordinates coincide.
@@ -218,13 +314,17 @@ def build(directory: Path):
                 raise ValueError("Unexpected non-hydrant lateral")
             if key == "pumps" and row["attributes"]["SUBTYPEFIELD"] == 4:
                 continue  # Standalone generators are not hydraulic structures.
-            features.append(_feature(key, row, holes, regional, practices))
+            section = sections.get(row["attributes"]["OBJECTID"]) if key == "gravity" else None
+            features.append(_feature(key, row, holes, regional, practices, section))
     sources["wet_mwra"]["note"] += f" All {len(regional)} rows match gravity mains by OBJECTID and path. Counted once."
     sources["wet_bmp"]["note"] += f" {len(practices)} exact footprint matches retained only as structures."
     sources["wet_pumps"]["note"] += f" Excluded {sum(r['attributes']['SUBTYPEFIELD'] == 4 for r in data['pumps'])} generators."
     sources["wet_whydrants"]["note"] += " Hydrant branches only. No service laterals."
     sources["wet_gravity"]["note"] += (
+        " Require a circular section and consistent endpoint labels in DPW layer 24."
         " Depth at a pipe end requires an in-service manhole with unique ID, same water type,"
         " matching rounded endpoint and invert difference at most 0.05 ft. Assumes common vertical datum."
-        " Zero elevations, cover under 0.2 ft and center depths over 50 ft fail the check.")
+        " Zero elevations, cover under 0.2 ft and center depths over 50 ft fail the check."
+        " Withhold estimates at clipped boundaries, for conflicting dimensions or when the"
+        " downstream invert exceeds the upstream invert by more than 0.05 ft.")
     return sources, features

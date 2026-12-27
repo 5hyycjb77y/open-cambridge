@@ -1,0 +1,163 @@
+"""Audit individually studied sites. Default is an offline, read-only ledger check."""
+import argparse
+import ast
+from collections import Counter, defaultdict
+import csv
+import gzip
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+from layers.records import Snapshot
+
+EDITION = "cambridge-2026-12-23"
+SITES = "0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9"
+ORTHO = "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export"
+
+
+def read(path):
+    return json.loads((ROOT / path).read_bytes())
+
+
+def table(path):
+    with (ROOT / path).open(newline="", encoding="utf-8-sig") as f:
+        yield from csv.DictReader(f)
+
+
+def require(test, detail):
+    if not test:
+        raise ValueError(detail)
+
+
+def aerial(polygons):
+    # Outer rings, local tenths of a survey foot east/north. Keep 60 ft of context.
+    spans = [[v / 10 for poly in polygons for v in poly[0][axis::2]] for axis in (0, 1)]
+    x, y = [base + round((min(a) + max(a)) / 2) for a, base in zip(spans, (761000, 2963000))]
+    r = max(125, 61 + int(max(max(a) - min(a) for a in spans) / 2))
+    return (f"{ORTHO}?bbox={x-r},{y-r},{x+r},{y+r}"
+            "&bboxSR=2249&imageSR=2249&size=768,768&format=jpg&f=image")
+
+
+def ledger():
+    city = Snapshot(ROOT)
+    data = (ROOT / "walk/sites.dat").read_bytes()
+    require(city.edition == EDITION and hashlib.sha256(data).hexdigest() == SITES,
+            "Reconcile the named studies against the new Walk snapshot")
+    walk = json.loads(gzip.decompress(data))
+    rows = {b[4]: b for b in walk["B"]}
+    parcels = walk["P"]
+    selected = defaultdict(set)
+    heights, evidence, citations = {}, defaultdict(list), defaultdict(list)
+
+    def add(row, bid, group):
+        row = int(row)
+        require(rows[row][0] == bid, f"{group} ID at {row}")
+        selected[row].add(group)
+
+    for row, bid, group, height in json.loads(subprocess.check_output(["node", HERE / "studies.mjs"])):
+        add(row, bid, group)
+        if height:
+            heights[row] = height
+    for item in table("data/building-detail.csv"):
+        if item["original_pilot"] == "1":
+            require("pilot" in selected.get(int(item["building_row"]), ()), "Pilot coverage mismatch")
+    for item in table("viewer/neighborhoods/selection.csv"):
+        require(item["snapshot"] == EDITION, "Deck edition")
+        add(item["building_row"], item["building_id"], "deck")
+    for row, obj in read("viewer/commercial-roofs.json").items():
+        add(row, obj[0], "roof")
+    for source in ("memorial-review", "memorial-buildings-studies", "memorial-buildings-supplement"):
+        for item in table(f"walk/{source}.csv"):
+            add(item["row"], item["building_id"], "waterfront-review")
+    # Read only literal schedules. Neither importing the offline mesh builder nor
+    # treating every background shell on Memorial Drive as bespoke is necessary.
+    tree = ast.parse((ROOT / "walk/memorial-buildings.py").read_text())
+    schedules = {item.targets[0].id: ast.literal_eval(item.value) for item in tree.body
+                 if isinstance(item, ast.Assign) and isinstance(item.targets[0], ast.Name)
+                 and item.targets[0].id in ("DESIGN", "EAVES", "KENDALL", "CONNECTORS", "CARLETON")}
+    design = schedules.pop("DESIGN")
+    custom = set.union(*design.values(), *schedules.values())
+    for item in read("walk/memorial-buildings.json"):
+        row = item[0]
+        if row in custom or (rows[row][2] == "BLDG" and not rows[row][1] and not rows[row][6]):
+            add(row, item[7], "waterfront-detail")
+            custom.discard(row)
+    require(not custom, f"Waterfront schedules without meshes {custom}")
+    for n in (1, 2, 3, 4, 10):
+        add({1: 17066, 2: 17068, 3: 17067, 4: 17172, 10: 17173}[n], f"668-{n}", "waterfront-review")
+
+    aliases = {(r["building_id"], r["maplot"], r["full_addr"]) for r in table("data/addresses.csv")}
+    exteriors = read("data/exterior-observations.json")
+    require(exteriors["snapshot"] == EDITION, "Exterior edition")
+    for group, notes in [("exterior", exteriors["records"]), ("event", read("data/site-history.json")),
+                         ("profile", read("data/assessment-notes.json"))]:
+        for note in notes:
+            row = note["row"]
+            add(row, note["building"], group)
+            lot = parcels[rows[row][5][0][0]]
+            address = note.get("address", lot[0])
+            alias = group == "exterior" and (note["building"], lot[1], address) in aliases
+            require(lot[2] == note["parcel"] and (lot[0] == address or alias),
+                    f"{group} primary parcel or address at {row}")
+            citations[row].append(note["source"])
+    # Independent records with explicit snapshot rows. Don't infer one from street text.
+    for path in sorted((ROOT / "evidence/records").glob("*.json")):
+        place = read(path)["place"]
+        match = re.search(r"row (\d+), building ([\d-]+)", place)
+        if match:
+            row = int(match[1])
+            add(row, match[2], "record")
+            lot = parcels[rows[row][5][0][0]]
+            require(EDITION in place and (lot[2] in place or f"primary lot {lot[1]}" in place),
+                    f"Recheck {path.name}")
+            evidence[row].append(path.stem)
+
+    output = io.StringIO()
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(["snapshot", "row", "building_id", "kind", "parcel_label", "primary_lot",
+                     "other_lots", "primary_percent", "studies", "footprint_ft", "mesh_ft",
+                     "mesh_date", "mesh_match", "architecture_or_avenue_estimate_ft",
+                     "review_flags", "evidence_records", "note_urls", "city_aerial"])
+    for row in sorted(selected):
+        b = rows[row]
+        feature = city.footprint(row, snapshot=EDITION)
+        links = feature["overlaps"]
+        lots = [parcels[i][2] for i, _ in b[5]]
+        require((b[0], b[2], next(iter(lots), None), b[6][0] if b[6] else None) ==
+                (feature["building_id"], feature["kind"], feature["primary_loc_id"],
+                 feature["model_source_date"]), f"Snapshot identity or mesh date at {row}")
+        require(lots == [p["loc_id"] for p in links] and
+                all(abs(p["footprint_share_pct"] - pct) <= .000051 for p, (_, pct) in zip(links, b[5])),
+                f"Overlap mismatch at {row}")
+        mesh = b[6] or [None] * 5
+        writer.writerow([EDITION, row, b[0], b[2], parcels[b[5][0][0]][0] if lots else "",
+                         feature["primary_loc_id"], "|".join(lots[1:]),
+                         b[5][0][1] if lots else None, "|".join(sorted(selected[row])),
+                         b[1], mesh[4], mesh[0], mesh[2], heights.get(row), "|".join(feature["flags"]),
+                         "|".join(evidence[row]), "|".join(citations[row]), aerial(b[3])])
+    print(len(selected), "rows", Counter(g for groups in selected.values() for g in groups))
+    return output.getvalue()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--online", action="store_true", help="Also recheck selected City API fields")
+    parser.add_argument("--write", action="store_true", help="Regenerate the local CSV")
+    args = parser.parse_args()
+    path = HERE / "landmarks.csv"
+    result = ledger().encode()
+    if args.write:
+        path.write_bytes(result)
+    else:
+        require(path.read_bytes() == result, "Rebuild and review landmarks.csv")
+    if args.online:
+        from city_notes import check
+        check(ROOT)

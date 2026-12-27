@@ -150,6 +150,10 @@ def survey(report_path):
                 mode = "Footprint extrusion"
                 if row in estimates:
                     mode = "Peer height estimate" if row in peers else "Shared roof estimate"
+                    if row == cache.PLATFORM:
+                        mode = "Developer height estimate"
+                        assert bid == "620-4" and render == 250 and records_by_row[row][3] == 16
+                        review.append("illustrated_height")
                     review.append("missing_footprint_peak")
                 if row in cache.EAVES:
                     mode = "Estimated extrusion"
@@ -183,6 +187,7 @@ def survey(report_path):
             address_hint=details.get(row,{}).get("address",""),
             form=mode, finish_family=finish, footprint_peak_ft=b[1],
             height_reference=(models[3476]["model_id"] if row == 16559 else
+                              "evidence/records/kendall-585-height.json" if row == cache.PLATFORM else
                               cache.COMPLEX_ID if row in cache.CARLETON else
                               cache.KENDALL_ID if row in cache.KENDALL else
                               "USGS MA Central Eastern 2021" if row in cache.CONNECTORS or row in cache.ROOF_ESTIMATES else

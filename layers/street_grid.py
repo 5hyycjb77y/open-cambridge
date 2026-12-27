@@ -168,6 +168,10 @@ class Grid:
         cells=list(self.ids(g))
         if not cells:
             return
+        if src == "wet_gravity" and (extra or {}).get("section"):
+            self.by_source["wet_sections"] += 1
+            for k in cells:
+                self.counts[k]["wet_sections"] += 1
         self.by_source[src]+=1
         for k in cells:
             self.counts[k][src]+=1
@@ -178,12 +182,16 @@ class Grid:
             if not g.is_valid:
                 g=geo.make_valid(g)
             g=g.intersection(self.city)
-            if depth and any(depth):
-                depth=[None,None]
-                info+=" Edge clipped. Depths schematic here."
+            if src.startswith("wet_"):
+                extra = {**(extra or {}), "clipped": True}
+                depth = [None, None]
+                info += " Clipped at city boundary."
         paths=pack(g.simplify(simplify) if simplify else g)
         if not paths:
             return
+        if src == "wet_gravity":
+            from layers.grid_water import depth_note
+            info += " " + depth_note(depth)
         bucket=self.packs[group]
         idx=len(bucket["rows"])
         bucket["rows"].append([kind,src,ident,clean(label),clean(info),diam,*(depth or (None,None)),paths,extra])
@@ -294,7 +302,7 @@ class Grid:
                 g=geo.build_area(geo.MultiLineString(paths))
             else:
                 g=geo.MultiLineString([p for p in paths if len(p)>1])
-            self.add(r["source"],r["id"],g,r["kind"],r["label"],r["info"],r.get("diameter"),r.get("depth"))
+            self.add(r["source"],r["id"],g,r["kind"],r["label"],r["info"],r.get("diameter"),r.get("depth"),r["extra"])
 
 
     def records(self):

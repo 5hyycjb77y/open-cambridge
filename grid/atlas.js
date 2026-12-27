@@ -1,4 +1,4 @@
-"use strict";
+import { canCheckYear, comparison, confidence, depthClass, depthClasses, imageURL, installYear, recordURL, sourceDate } from "./evidence.mjs";
 const $=id=>document.getElementById(id), canvas=$("map"), ctx=canvas.getContext("2d");
 const number=n=>n.toLocaleString("en-US");
 const sets={
@@ -48,7 +48,20 @@ const packs={
   routes:{file:"routes.json.gz",label:"Traced routes",off:new Set()},
   wires:{file:"overhead.json.gz",label:"Overhead wires",off:new Set()}
 };
-let mapped=[],routeMode="",directOnly=false;
+let mapped=[],routeMode="",directOnly=false,depthView=false;
+const depthMode=()=>tab==="mains" && depthView;
+const gravityCounts=new Map();
+function gravitySummary(key){
+  if(!gravityCounts.has(key)){
+    const counts=[0,0,0,0];
+    for(const id of core.cells[key]||[]){
+      const category=depthClass(core.rows[id]);
+      if(category>=0)counts[category]++;
+    }
+    gravityCounts.set(key,counts);
+  }
+  return gravityCounts.get(key);
+}
 const subset=()=>routeMode||(directOnly?"direct":"");
 function coverageFor(k){
   const c=packs[tab]?.data?.coverage[k];
@@ -155,12 +168,13 @@ function draw(){
   const groups=sets[tab], shown=new Set(groups.flatMap(g=>g[2].split(" ")).filter(k=>!off.has(k)));
   const isRoute=tab==="routes";
   const count=k=>{
+    if(depthMode())return gravitySummary(k).reduce((a,b)=>a+b,0);
     if(tab==="refs" && ref!=="All")return cells[k].records[ref]||0;
     const counts=pack?coverageFor(k)?.counts:cells[k].counts;
     return Array.from(shown).reduce((n,t)=>n+(counts?.[t]||0),0);
   };
   const legend=$("legend");legend.replaceChildren();
-  for(const [name,color,list] of groups.filter(g=>!off.has(g[2].split(" ")[0])).slice(0,isRoute?5:4)){
+  for(const [name,color,list] of depthMode()?depthClasses:groups.filter(g=>!off.has(g[2].split(" ")[0])).slice(0,isRoute?5:4)){
     const item=regular(legend,"span");regular(item,"i",null,list==="wire"?"spanMark":"").style.setProperty("--color",color);
     item.append(tab==="refs"?(ref==="All"?"Drawing index":ref+" references"):name.split(" &")[0]);
   }
@@ -168,7 +182,7 @@ function draw(){
   const size=[1,2,5,10,20,50,100,200,500,1000].filter(n=>n*zoom*3.280833<=78).pop()||1;
   $("scale").style.width=size*zoom*3.280833+"px";$("scale").textContent=size+" m";
   const title=routeMode==="archive"?"Archive only":routeMode==="ducts"?"Conduits":"Plan traces";
-  $("guide").textContent=pack?(!pack.data?(pack.error?pack.label+" unavailable":"Loading "+pack.label.toLowerCase()+"…"):
+  $("guide").textContent=depthMode()?"In-service gravity mains · Depths are estimates":pack?(!pack.data?(pack.error?pack.label+" unavailable":"Loading "+pack.label.toLowerCase()+"…"):
     !shown.size?"All layers hidden · Choose a layer":(isRoute?title:"Overhead wires")+
       (detail?" · Select a feature for its source":" · Select a square")):
     tab==="street" && !surface && loading?"Loading street detail…":overview?
@@ -194,21 +208,28 @@ function draw(){
   else if(tab==="street" && !detail)rows=core.rows.filter(r=>["sign","signal","shelter","overheadSign"].includes(r[0]));
   else if(tab==="mains"&&!detail)rows=core.rows.filter(r=>["water","storm","sewer","combined","retired","culvert","trench"].includes(r[0]));
   else rows=[...onScreen(core),...(tab==="street"&&surface?onScreen(surface):[])];
-  rows=rows.filter(r=>shown.has(r[0]) && (r[0]!=="drawing" || drawingMatch(r)));
-  rows.sort((a,b)=>order[tab][a[0]]-order[tab][b[0]]);
+  rows=depthMode()?rows.filter(r=>depthClass(r)>=0):rows.filter(r=>shown.has(r[0]) && (r[0]!=="drawing" || drawingMatch(r)));
+  if(depthMode())rows.sort((a,b)=>[2,1,0,3][depthClass(a)]-[2,1,0,3][depthClass(b)]);
+  else rows.sort((a,b)=>order[tab][a[0]]-order[tab][b[0]]);
   for(const row of rows){
     const k=row[0],point=row[8][0].length===2;
     const refLine=k==="project"||k==="drawing";
     const width=point?(detail?Math.min(4,1.7+zoom):1.55):refLine?(detail?4:1.5):
       tab==="street"?(k==="paint"?1.1:.9):detail?Math.min(5,1.4+zoom*1.9):overview?.7:1.15;
-    if(tab==="wires"&&point)paint(row,colors[k],detail?Math.max(3.2,width):1.05,detail?.98:.48,detail);
+    if(depthMode())paint(row,depthClasses[depthClass(row)][1],width,detail?.98:.85,detail);
+    else if(tab==="wires"&&point)paint(row,colors[k],detail?Math.max(3.2,width):1.05,detail?.98:.48,detail);
     else paint(row,colors[k],pack?Math.max(width,detail?2.4:1.75):width,pack?.97:detail?.91:refLine?.89:.69,detail);
   }
   if(tab==="plans"){
     for(const r of nearRoads)if(r[9]?.length)paint(r,"#74ecd3",detail?2.5:1.5,.94,detail);
     const mark=regular(legend,"span");regular(mark,"i").style.setProperty("--color","#74ecd3");mark.append("Traffic plans");
   }
-  if(chosen)paint(chosen,"#fff7ae",chosen[8][0].length===2?6:4.7,1,false);
+  if(chosen && depthMode() && depthClass(chosen)>=0){
+    // A yellow selection would look like a one-ended estimate.
+    paint(chosen,"#08212e",10,1,false);
+    paint(chosen,"#fffefa",8,1,false);
+    paint(chosen,depthClasses[depthClass(chosen)][1],4.8,1,false);
+  }else if(chosen)paint(chosen,"#fff7ae",chosen[8][0].length===2?6:4.7,1,false);
   ctx.restore();
   const c=cells[focus],x=X((c.i-.5)*side),y=Y((-c.j+.5)*side);
   ctx.strokeStyle="#ffc06c";ctx.lineWidth=2;ctx.strokeRect(x,y,px,px);
@@ -338,6 +359,42 @@ function loadPack(name){
   });
   packCatalog(name);
 }
+function wetEvidence(p,row,source){
+  const [,,id]=row;
+  const extra=row[9];
+  if(row[1]==="wet_gravity" && extra?.ends){
+    const [start,end]=extra.ends;
+    const label=extra.clipped?"Original ends before clipping":"Manholes at mapped ends";
+    regular(p,"p",label+" · "+(start==="match" && end==="match" ?
+      "ID, position and network agree at both ends." : "Start – "+start+". End – "+end+"."),"small");
+  }
+  const paired=comparison(row);
+  if(paired){
+    regular(p,"p",paired.text);
+    link(p,"2022 plan · EX-1.05 ↗",paired.sheet);
+  }
+  link(regular(p,"div"),"City record "+id+" ↗",recordURL(row,source));
+  if(extra?.section && info.sources.wet_sections){
+    const overlay=info.sources.wet_sections;
+    link(regular(p,"div"),"Section and endpoint IDs · "+overlay.date+" ↗",recordURL(row,overlay));
+  }
+  if(!canCheckYear(row,source))return;
+  const result=regular(p,"div",null,"lookup");
+  result.setAttribute("role","status");
+  const action=button(result,"Check City install year",async()=>{
+    action.disabled=true;
+    action.textContent="Checking City GIS…";
+    try{
+      const r=await fetch(recordURL(row,source,true),{credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(12000)});
+      if(!r.ok)throw Error();
+      result.textContent=installYear(row,await r.json());
+    }catch{
+      action.textContent="City unavailable · retry";
+      action.disabled=false;
+    }
+  });
+  action.title="Ask Cambridge GIS for this record. No date is saved.";
+}
 function inspect(row){
   const p=$("record");p.replaceChildren();p.hidden=!row;chosen=row;
   if(row){
@@ -345,18 +402,28 @@ function inspect(row){
     const source=(packs[tab]?.data||info).sources[src];
     button(p,"×",()=>inspect(null)).setAttribute("aria-label","Close feature");
     regular(p,"strong",name||source.label);
+    regular(p,"div",confidence(row),extra?.flags||comparison(row)?"caution":"finding");
     if(note)regular(p,"p",note);
-    if(a||b)regular(p,"p","Center depth · "+[a,b].map(n=>n?n.toFixed(1)+" ft":"unknown").join(" → "));
+
     if(diam)regular(p,"p","Nominal diameter · "+diam+" in");
     if(packs[tab]){
       if(extra?.archive)regular(p,"p","Archive only. Present location and use are unknown.","small");
       regular(p,"small",[extra?.status,extra?.layer,extra?.basis,id].filter(Boolean).join(" · "));
       routeSource(p,source);
-    }else link(p,source.label+" · "+id+" ↗",source.url);
+    }else{
+      regular(p,"p",source.label+" · "+sourceDate(src,source),"small");
+      if(src.startsWith("wet_"))wetEvidence(p,row,source);
+      else link(p,"Source layer · "+id+" ↗",source.url);
+    }
     if(kind==="drawing")references(p,row);
     if(kind==="project")docs(p,row[9]);
     if(kind==="street")for(const i of row[9]||[])planLinks(p,i);
-    $("sheet").scrollTop=0;
+    const sheet=$("sheet");
+    sheet.scrollTop=sheet.clientHeight<500 ? p.offsetTop-sheet.offsetTop-6 : 0;
+  }
+  if(tab==="mains"){
+    const feature=row?.[1].startsWith("wet_")?"~"+row[1]+"-"+row[2]:"";
+    history.replaceState(null,"","#"+focus+"~mains"+(depthView?"~depth":"")+feature);
   }
   repaint();
 }
@@ -417,6 +484,27 @@ function downloads(parent,files){
   const menu=regular(parent,"div",null,"downloads");
   for(const [title,url] of files)link(menu,title+" · CSV",url).download=url;
 }
+function gravityPanel(box){
+  const toggle=button(box,depthView?"← All utilities":"Check gravity main depths →",()=>{
+    depthView=!depthView;inspect(null);panel();
+  },"item depthToggle");
+  toggle.setAttribute("aria-pressed",String(depthView));
+  if(!depthView)return;
+  regular(box,"h3","Gravity mains in this cell");
+  const counts=gravitySummary(focus);
+  depthClasses.forEach(([label,color],i)=>{
+    const line=regular(box,"div",null,"item");
+    regular(line,"i").style.setProperty("--color",color);
+    line.append(label);
+    regular(line,"b",number(counts[i]));
+  });
+  regular(box,"p","In-service storm, sanitary and combined records only. An estimate pairs a pipe end with a matching manhole. Depth between ends is illustrative. Never use for excavation.","small");
+  for(const id of core.cells[focus]||[]){
+    const row=core.rows[id];
+    if(depthClass(row)===3)button(box,"Check #"+row[2]+" · "+row[3].split(" · ")[0],()=>inspect(row),"item");
+  }
+  link(box,"City diagram · combined and separate systems ↗","https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/135shermanstmultiusefacility/shermantankvirtualpublicmeetingmay2026_final.pdf#page=7");
+}
 function panel(){
   const c=cells[focus],place=$("place"),walk=$("walk"),box=$("layers"),plans=$("plans");
   for(const el of [place,walk,box,plans])el.replaceChildren();
@@ -468,6 +556,11 @@ function panel(){
   }else if(!pack)regular(walk,"small","No named street entry here. Inspect any mapped features in plan view.");
   walk.hidden=!!pack&&!anchor;
   if(focus==="1,6")link(place,"River & Pleasant · detailed pilot ↗","../walk.html#place=river~underground");
+  const images=regular(plans,"div",null,"cellImages");
+  regular(images,"h3","Surface imagery · this cell");
+  link(images,"2026 aerial ↗",imageURL(c,side));
+  link(images,"1916 atlas ↗",imageURL(c,side,true));
+  regular(images,"p","Cambridge GIS · same map bounds. Surface images cannot verify buried lines.","small");
   const records=(drawings.cells[focus]||[]).map(i=>drawings.rows[i]);
   const refs=records.filter(r=>r[0]==="drawing"&&drawingMatch(r)), projects=records.filter(r=>r[0]==="project");
   if(tab==="refs"){
@@ -495,6 +588,8 @@ function panel(){
       d.ontoggle=()=>{if(d.open){chosen=r;repaint();}};
     }
   }else{
+    if(tab==="mains")gravityPanel(box);
+    if(depthMode())return;
     regular(box,"h3",pack?(isWire?"Overhead records":"Traces")+" in this cell · "+number(recordCount(focus)):
       tab==="mains"?"Utility records in this cell":"Street records in this cell");
     for(const [label,color,list] of sets[tab]){
@@ -556,12 +651,13 @@ function panel(){
 }
 function catalog(){
   const box=$("credits");box.replaceChildren();
-  regular(box,"p","City of Cambridge, Massachusetts · "+info.date);
+  regular(box,"p","City of Cambridge, Massachusetts · Base grid "+info.date);
   regular(box,"p",keys.length+" cells of 256 × 256 m clipped to the City boundary, including water. "+keys.filter(k=>cells[k].anchor).length+" have a named street entry. Each row retains its source and record number.");
   const menus=regular(box,"div",null,"links");
   for(const [title,url] of [["Coverage CSV","coverage.csv"],["CAD archive review","route-cad.csv"],["By source CSV","audit.csv"],["Source links CSV","sources.csv"]])link(menus,title,url).download=url;
   downloads(box,[...routeDownloads,...wireDownloads]);
   regular(box,"h3","Reading the records");
+  link(box,"December 2026 evidence review · maps and sources →","../docs/audit/index.html");
   regular(box,"p","City GIS records and design plans vary in date, status and accuracy. The street model uses a flat local ground plane. Only matched gravity pipe ends have depth estimates. Other depths, symbol dimensions and some orientations are illustrative. Never use these layers for excavation.");
   regular(box,"p","The drawing index is a street locator. Electric, cable, communications, data and historical gas codes are references. Private service lines are excluded. The River & Pleasant study is separate.");
   link(box,"Explore River & Pleasant ↗","../walk.html#place=river~underground");
@@ -569,7 +665,7 @@ function catalog(){
   regular(box,"h3",Object.keys(info.sources).length+" source layers");
   regular(box,"p","Dates are source dates where provided or retrieval dates for live services. Counts below show input records before filtering. Terms vary by source. Public access alone does not establish redistribution rights.","small");
   for(const [key,m] of Object.entries(info.sources).sort((a,b)=>a[1].label.localeCompare(b[1].label))){
-    const d=details(box,m.label,number(m.count));link(d,key+" · "+(m.date||"source date unavailable")+" ↗",m.url);
+    const d=details(box,m.label,number(m.count));link(d,key+" · "+sourceDate(key,m)+" ↗",m.url);
     if(m.zip)link(d,"City shapefile ↗",m.zip);
     regular(d,"p",m.note);
   }
@@ -660,10 +756,17 @@ function events(){
   canvas.onpointerup=e=>{
     points.delete(e.pointerId);
     if(drag>4)return;
-    const [x,y]=world(e.offsetX,e.offsetY),k=coord(x,y);
+    const [x,y]=world(e.offsetX,e.offsetY);
+    let k=coord(x,y);
     if(!cells[k])return;
     if(zoom*side<=116){select(k);return;}
     const hit=nearest(x,y);
+    // The pick radius can cross a cell boundary. Anchor the shared link in
+    // a cell containing this record so reopening the URL restores the pick.
+    if(tab==="mains" && hit?.[1].startsWith("wet_") && !core.cells[k]?.some(i=>core.rows[i]===hit)){
+      const idx=core.rows.indexOf(hit);
+      k=keys.find(key=>core.cells[key]?.includes(idx))||k;
+    }
     if(k!==focus)select(k,!hit);
     inspect(hit||null);
   };
@@ -682,10 +785,23 @@ function openLocation(){
     routeMode=flags.includes("archive")?"archive":flags.includes("ducts")?"ducts":"";
     directOnly=flags.includes("direct");
   }
+  depthView=mode==="mains"&&flags.includes("depth");
   focus=cells[key]?key:"1,6";
   street="";
   if(!cells[key])reset();
   setTab(Object.hasOwn(sets,mode)?mode:"mains",!!cells[key]);
+  const id=flags.find(x=>/^wet_[a-z]+-\d+$/.test(x));
+  if(tab==="mains" && cells[key] && id){
+    const row=(core.cells[key]||[]).map(i=>core.rows[i]).find(r=>r[1]+"-"+r[2]===id);
+    if(row && (!depthView||depthClass(row)>=0)){
+      if(baseOff.has(row[0])){
+        const group=sets.mains.find(g=>g[2].split(" ").includes(row[0]));
+        for(const kind of group[2].split(" "))baseOff.delete(kind);
+        panel();
+      }
+      inspect(row);
+    }
+  }
 }
 async function init(){
   [info,core,drawings]=await Promise.all([get("index.json"),get("core.json.gz"),get("records.json.gz")]);

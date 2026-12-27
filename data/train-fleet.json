@@ -3,7 +3,15 @@
  "layer": "train-fleet",
  "checked": "2026-12-25",
  "compiled_from": "Railwayback fleet records (railwayback.com, data/fleet.json, December 2026), limited to MBTA Red Line, Green Line and commuter rail classes in service or being retired. Each record keeps its own sources. Some cite an unofficial enthusiast roster, and say so.",
- "meaning": "numbers are car-number ranges in service. A live MBTA vehicle label (the lead car number) falls in one range. The timetable does not say which cars a scheduled trip uses.",
+ "meaning": "The map looks up a class by route and car number. Ranges can include retired cars and gaps. A scheduled trip does not identify the vehicles that will run it.",
+ "source_notes": {
+  "https://roster.transithistory.org/": "NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, December 18, 2026 version cited by the original records. Current counts unconfirmed.",
+  "https://api-v3.mbta.com/vehicles": "Live labels observed December 21, 2026 in the original records.",
+  "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=MBTA+2023+Triennial+Audit+Report+%28Final%29_Redacted-Rel.pdf&ID=19306885#page=46": "2023 triennial audit, printed p. 44. Four manufacturers, third rail voltage and size of the planned CRRC fleet. Checked December 27, 2026.",
+  "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Inventory+List+Current+Fleet+Profiles-Rel.pdf&ID=18241372#page=1": "Fleet inventory, p. 1. Green Line car series, service entry and accessible boarding. Checked December 27, 2026.",
+  "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=RRD25FR007+Vehicle+Fleet_Redacted-Rel.pdf&ID=19439882#page=2": "MBTA memorandum of March 21, 2025. Type 7 pairing and distinction between available and operating vehicles. Checked December 27, 2026.",
+  "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=RRD25FR007+Mechanical+Factual+Somerville+MA-Rel.pdf&ID=19002172#page=4": "NTSB mechanical report on the Somerville collision, pp. 4–6. Car numbers and compatibility. Dimensions and seats differ across reports. The model uses representative dimensions. Checked December 27, 2026."
+ },
  "classes": [
   {
    "id": "red-1-pullman",
@@ -33,13 +41,13 @@
     ]
    ],
    "facts": [
-    "Built 1969–70, these are the oldest heavy-rail cars still carrying MBTA riders in 2026: 18 of 76 remain active.",
-    "The CRRC #4 order was originally sized to replace this fleet; delivery delays have kept the survivors running."
+    "The 1500 and 1600 series together account for 76 original car numbers. Some cars have since retired."
    ],
    "sources": [
+    "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=MBTA+2023+Triennial+Audit+Report+%28Final%29_Redacted-Rel.pdf&ID=19306885#page=46",
     "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
-    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+    "https://roster.transithistory.org/",
+    "https://api-v3.mbta.com/vehicles"
    ]
   },
   {
@@ -69,9 +77,10 @@
     "Has headlights on the non-cab end as well as the cab end."
    ],
    "sources": [
+    "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=MBTA+2023+Triennial+Audit+Report+%28Final%29_Redacted-Rel.pdf&ID=19306885#page=46",
     "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
-    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+    "https://roster.transithistory.org/",
+    "https://api-v3.mbta.com/vehicles"
    ]
   },
   {
@@ -102,9 +111,10 @@
     "Cars 1802–1803 ran seatless as \"Big Red\" standing-room cars from 2008; seats were reinstalled by 2012."
    ],
    "sources": [
+    "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=MBTA+2023+Triennial+Audit+Report+%28Final%29_Redacted-Rel.pdf&ID=19306885#page=46",
     "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
-    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+    "https://roster.transithistory.org/",
+    "https://api-v3.mbta.com/vehicles"
    ]
   },
   {
@@ -115,7 +125,7 @@
     "Red"
    ],
    "builder": "CRRC MA (CRRC Massachusetts), Springfield MA final assembly; shells from Changchun, China",
-   "builtYears": "2019–present (completion now expected after 2027)",
+   "builtYears": "from 2019",
    "inServiceSince": 2020,
    "lengthFt": "69 ft 9.75 in",
    "widthFt": "10 ft (120 in)",
@@ -135,14 +145,14 @@
     ]
    ],
    "facts": [
-    "Built at CRRC's Springfield, MA plant on the former New England Westinghouse site; final assembly in Massachusetts was a contract requirement.",
-    "As of December 2026 only 70 of 252 cars have been delivered: customs holds on car shells and supply problems pushed completion past 2027."
+    "The 2023 triennial audit describes a planned fleet of 252 new Red Line cars to replace the three older series."
    ],
    "sources": [
+    "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=MBTA+2023+Triennial+Audit+Report+%28Final%29_Redacted-Rel.pdf&ID=19306885#page=46",
     "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://roster.transithistory.org/",
     "https://www.masstransitmag.com/rail/vehicles/article/21037765/crrc-debuts-new-orange-line-rail-cars",
-    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+    "https://api-v3.mbta.com/vehicles"
    ]
   },
   {
@@ -158,7 +168,7 @@
    "builder": "Kinki Sharyo (Osaka, Japan)",
    "builtYears": "1986–1988",
    "inServiceSince": 1986,
-   "lengthFt": "74 ft 0 in",
+   "lengthFt": "about 72–74 ft",
    "widthFt": "8 ft 8 in (104 in)",
    "seats": 46,
    "power": "Overhead line, 600 V DC (pantograph)",
@@ -171,14 +181,14 @@
     ]
    ],
    "facts": [
-    "First rail vehicles Kinki Sharyo built for an American transit agency.",
-    "Since 1999 they run coupled to Type 8s; after a February 2025 crash the state DPU questioned their crashworthiness."
+    "The MBTA pairs these high-floor cars with a low-floor Type 8 for accessible boarding."
    ],
    "sources": [
+    "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=RRD25FR007+Vehicle+Fleet_Redacted-Rel.pdf&ID=19439882#page=2",
     "https://en.wikipedia.org/wiki/MBTA_Kinki_Sharyo_Type_7",
     "https://en.wikipedia.org/wiki/Green_Line_(MBTA)",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
-    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+    "https://roster.transithistory.org/",
+    "https://api-v3.mbta.com/vehicles"
    ]
   },
   {
@@ -193,7 +203,7 @@
    ],
    "builder": "Kinki Sharyo (Osaka, Japan)",
    "inServiceSince": 1997,
-   "lengthFt": "74 ft 0 in",
+   "lengthFt": "about 72–74 ft",
    "widthFt": "8 ft 8 in (104 in)",
    "seats": 46,
    "power": "Overhead line, 600 V DC (pantograph)",
@@ -206,14 +216,14 @@
     ]
    ],
    "facts": [
-    "A follow-on batch ordered in 1995 when the Type 8 program was late.",
-    "Uses Adtranz electrical gear instead of the original Westinghouse equipment."
+    "The second Type 7 series entered service in 1997. It also runs with a low-floor Type 8."
    ],
    "sources": [
+    "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Inventory+List+Current+Fleet+Profiles-Rel.pdf&ID=18241372#page=1",
     "https://en.wikipedia.org/wiki/MBTA_Kinki_Sharyo_Type_7",
     "https://en.wikipedia.org/wiki/Green_Line_(MBTA)",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
-    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+    "https://roster.transithistory.org/",
+    "https://api-v3.mbta.com/vehicles"
    ]
   },
   {
@@ -229,11 +239,11 @@
    "builder": "Breda / AnsaldoBreda (Italy)",
    "builtYears": "1998–2007",
    "inServiceSince": 1999,
-   "lengthFt": "74 ft 0 in",
+   "lengthFt": "about 74 ft",
    "widthFt": "8 ft 8 in (104 in)",
    "seats": 44,
    "power": "Overhead line, 600 V DC (pantograph)",
-   "consist": "Leads 2-car trains coupled with a Type 7",
+   "consist": "Can run with a Type 7 for accessible boarding",
    "status": "being retired",
    "numbers": [
     [
@@ -246,10 +256,11 @@
     "Pulled from service several times for braking and derailment problems; could not run on the D branch until its track was rebuilt in 2007."
    ],
    "sources": [
+    "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Inventory+List+Current+Fleet+Profiles-Rel.pdf&ID=18241372#page=1",
     "https://en.wikipedia.org/wiki/MBTA_AnsaldoBreda_Type_8",
     "https://en.wikipedia.org/wiki/Green_Line_(MBTA)",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
-    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+    "https://roster.transithistory.org/",
+    "https://api-v3.mbta.com/vehicles"
    ]
   },
   {
@@ -265,7 +276,7 @@
    "builder": "CAF USA (assembled in Elmira, NY; shells from Spain)",
    "builtYears": "2017–2019",
    "inServiceSince": 2018,
-   "lengthFt": "72 ft 0 in",
+   "lengthFt": "about 72–74 ft",
    "widthFt": "104 in",
    "seats": 44,
    "power": "Overhead line, 600 V DC (pantograph)",
@@ -278,14 +289,14 @@
     ]
    ],
    "facts": [
-    "First US light rail vehicles built with crash energy management (crumple zones).",
-    "Bought for the Green Line Extension to Union Square and Medford/Tufts, for $118 million ($4.92M per car)."
+    "The 24 cars numbered 3900–3923 have low floors. They cannot run coupled with Type 7 or 8 cars."
    ],
    "sources": [
+    "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=RRD25FR007+Mechanical+Factual+Somerville+MA-Rel.pdf&ID=19002172#page=4",
     "https://en.wikipedia.org/wiki/MBTA_CAF_USA_Type_9",
     "https://en.wikipedia.org/wiki/Green_Line_(MBTA)",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
-    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+    "https://roster.transithistory.org/",
+    "https://api-v3.mbta.com/vehicles"
    ]
   },
   {
@@ -315,8 +326,8 @@
    ],
    "sources": [
     "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
-    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+    "https://roster.transithistory.org/",
+    "https://api-v3.mbta.com/vehicles"
    ]
   },
   {
@@ -350,7 +361,7 @@
    ],
    "sources": [
     "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+    "https://roster.transithistory.org/"
    ]
   },
   {
@@ -384,8 +395,8 @@
    ],
    "sources": [
     "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
-    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)",
+    "https://roster.transithistory.org/",
+    "https://api-v3.mbta.com/vehicles",
     "https://en.wikipedia.org/wiki/Hyundai_Rotem"
    ]
   },
@@ -419,7 +430,7 @@
    ],
    "sources": [
     "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://roster.transithistory.org/",
     "https://en.wikipedia.org/wiki/Hyundai_Rotem"
    ]
   },
@@ -454,7 +465,7 @@
    ],
    "sources": [
     "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+    "https://roster.transithistory.org/"
    ]
   },
   {
@@ -484,7 +495,7 @@
    ],
    "sources": [
     "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+    "https://roster.transithistory.org/"
    ]
   },
   {
@@ -518,7 +529,7 @@
    ],
    "sources": [
     "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+    "https://roster.transithistory.org/"
    ]
   },
   {
@@ -548,7 +559,7 @@
    "sources": [
     "https://en.wikipedia.org/wiki/MPI_HSP46",
     "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+    "https://roster.transithistory.org/"
    ]
   },
   {
@@ -580,7 +591,7 @@
    "sources": [
     "https://en.wikipedia.org/wiki/EMD_F40PH",
     "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+    "https://roster.transithistory.org/"
    ]
   },
   {
@@ -611,7 +622,7 @@
    ],
    "sources": [
     "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+    "https://roster.transithistory.org/"
    ]
   },
   {
@@ -644,7 +655,7 @@
    ],
    "sources": [
     "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
-    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://roster.transithistory.org/",
     "https://en.wikipedia.org/wiki/EMD_F40PH"
    ]
   }

@@ -118,6 +118,29 @@ class HistoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, self.assertRaises(ValueError):
             history.build(feed(tmp), boundary(tmp), self.records(tmp, [far]))
 
+    def test_published_events_and_station_notes_match_source(self):
+        source = json.loads(history.RECORDS.read_text())
+        path = history.RECORDS.parents[1] / "data" / "rail-history.json"
+        release = json.loads(path.read_text())
+        for key in ("events", "meaning", "scope", "compiled_from", "not_yet_covered", "checked"):
+            self.assertEqual(release[key], source[key], key)
+        self.assertEqual(release["boundary"]["margin_ft"], schedule.MARGIN_FT)
+        by_id = {r["id"]: r for r in release["records"]}
+        self.assertEqual(len(by_id), len(release["records"]))
+        self.assertEqual(list(by_id), [r["id"] for r in source["records"]])
+        for r in source["records"]:
+            record = by_id[r["id"]]
+            with self.subTest(record=r["id"]):
+                self.assertEqual({k: v for k, v in record.items() if k not in ("lines", "shape_id", "point")},
+                                 {k: v for k, v in r.items() if k != "point_lonlat"})
+                if r["kind"] == "line":
+                    self.assertTrue(record["lines"])
+                    self.assertTrue(all(len(line) >= 2 for line in record["lines"]))
+        for event in source["events"]:
+            if event.get("record"):
+                self.assertIn(event["record"], by_id)
+            self.assertTrue(event["sources"])
+
     def test_readable_page_matches_records(self):
         page = Path(__file__).with_name("RAIL-HISTORY.md")
         self.assertEqual(page.read_text(), history.markdown(),

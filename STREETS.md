@@ -2,6 +2,8 @@
 
 The street surfaces and navigation use 11 public datasets from the City of Cambridge, Massachusetts. Each City layer carries the [Public Domain Dedication and License 1.0](https://opendatacommons.org/licenses/pddl/1-0/). Map positions come from City data. The display adds simplified forms, materials and colors. The City has not reviewed this rendering. See [the building model notes](walk/MESHES.md) for the separate sources and terms covering roofs and exteriors.
 
+The [December 27, 2026 source audit](docs/audit/streets.md) compares the shipped geometry with fresh City downloads and links to photographs and survey tables. The basemap and paint layers start with flights on April 12 and 22, 2018. Later layer revisions may include individual edits. A revision date does not date an observation at each corner.
+
 ## Read the scene
 
 - **Street names and connections** come from [centerlines](https://www.cambridgema.gov/gis/gisdatadictionary/trans/trans_centerlines). There are 2,643 named paths and 1,874 distinct endpoints shared across the network. One row lacked geometry, one lacked a street name and a two-part feature produced two paths. Only endpoints that coincide at display precision connect. The graph omits traffic rules and access restrictions. Use it for viewing, never for routing.

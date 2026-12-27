@@ -600,3 +600,19 @@ test("overhead supports follow the terrain but cables span the grade between mou
     dispose(group);
   }
 });
+
+test("every displayed outfall follows its network filter, including non-storm connections", () => {
+  const rows = core.rows.filter(r => r[0] === "outfall");
+  const group = pipeGeometry(rows);
+  const totals = {};
+  for (const child of group.children) {
+    for (const {row} of child.userData.items) {
+      const category = child.userData.category;
+      assert.equal(category, row[9].network);
+      assert.ok(row[3].startsWith({sewer:"Sanitary", combined:"Combined", storm:"Storm"}[category]));
+      totals[category] = (totals[category] || 0) + 1;
+    }
+  }
+  assert.deepEqual(totals, {storm:243, sewer:1, combined:97});
+  dispose(group);
+});

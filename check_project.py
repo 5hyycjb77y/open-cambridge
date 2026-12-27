@@ -23,6 +23,8 @@ def main():
         run(python, "-m", "unittest", "discover", "-s", folder, "-q")
     run(python, "evidence/check.py")
     run(python, "layers/check.py")
+    run(python, "docs/audit/grid_review.py")
+    run(python, "docs/audit/traffic_chart.py", "--check")
     run(python, "baseline.py", "--check")
     run(python, "envelopes.py", "--check")
     run(python, "site_checks.py", "--check")
@@ -32,7 +34,8 @@ def main():
     run(python, "check_tasks.py")
     run(python, "check_review.py", "CAM-01", "examples/112-berkshire-area.json")
     if args.viewer:
-        for script in ("examples/berkshire/block.js", "verify/review.js", "housing/app.js",
+        run(python, "docs/audit/landmarks.py")
+        for script in ("grid/atlas.js", "examples/berkshire/block.js", "verify/review.js", "housing/app.js",
                        "postcards/studio.mjs", "trees/finder.mjs"):
             run("node", "--check", script)
         run("node", "postcards/build.mjs", "--check")

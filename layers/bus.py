@@ -23,7 +23,7 @@ DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sun
 
 
 def clip(points, ring):
-    """The longest run of the path near the city, padded by one vertex at each end."""
+    """From first to last vertex near the city, including excursions and one extra vertex at each end."""
     keep = [i for i, p in enumerate(points) if near(p, ring)]
     if not keep:
         return []

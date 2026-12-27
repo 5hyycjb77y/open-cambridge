@@ -352,11 +352,22 @@ def check_carleton(raw, faces, ground, selected):
             raise ValueError("Missing Carleton roof")
 
 
+# 585 Kendall. Developer's building description, not a surveyed peak or the
+# higher proposed screen in the district drawing. See kendall-585-height.json.
+PLATFORM = 17977
+
+
 def missing_heights(selected, metadata, sites):
     """Return visual heights and the contributing row IDs, never editing Walk."""
     values, peers = dict(CARLETON), {}
     for row, (b, g, _) in selected.items():
         if row in values or b[2] != "BLDG" or b[1] or row in metadata:
+            continue
+        if row == PLATFORM:
+            if (b[0] != "620-4" or b[1] is not None or b[6] or not b[5]
+                    or sites["P"][b[5][0][0]][2] != "F_768990_2957973"):
+                raise ValueError("Recheck the 585 Kendall illustration against this snapshot")
+            values[row] = 250
             continue
         use = sites["P"][b[5][0][0]][7]
         comparable = []
@@ -418,6 +429,8 @@ def main():
             assert b[0] == expected_id, row
             finish = override
         levels = (b[7] or [None]*4)[2] or (b[8] or [None]*4)[2] or 0
+        if row == PLATFORM and row in estimated:
+            levels = 16
         records.append([row, dist, finish, levels, int(row in meshes), xyz, indices, b[0]])
     data = json.dumps(records, separators=(",", ":"), allow_nan=False) + "\n"
     CACHE.write_text(data)
