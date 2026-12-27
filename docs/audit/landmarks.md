@@ -84,7 +84,7 @@ The few high returns at Memorial Church span only 5.9 by 3.5 ft in plan, consist
 
 ## Sixteen house models
 
-This comparison covers the 16 specifications available when we checked the aerials on December 27. The 816 models added in [#170](https://github.com/burhanazeem/open-cambridge/pull/170) fall outside that sample. Both the offline and online checks use the same 16 rows.
+This comparison covers the 16 specifications available when we checked the aerials on December 27. The 816 models in [#170](https://github.com/burhanazeem/open-cambridge/pull/170) and 918 in [#196](https://github.com/burhanazeem/open-cambridge/pull/196) fall outside that sample. Both the offline and online checks use the same 16 rows.
 
 [House comparison](landmarks-houses.csv) · [Saved specifications](../../building-models/specs/) · [What the score measures](../../building-models/check.py)
 

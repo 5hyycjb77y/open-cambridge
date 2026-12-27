@@ -1,0 +1,610 @@
+{
+ "address": "901 Massachusetts Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5201,
+ "lot": "117-28",
+ "building_id": "490-32",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762013.5969019026,
+   2959514.9442852554
+  ],
+  "x_axis_deg": 54.33472592987541,
+  "z0_navd88_ft": 29.232224999999897
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/39/17.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "ad48d24b8184965c7ae0f2d6fa16c6be4985e8ed7ffd1f472db3e7829d4417db"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_8452_20506.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/8452",
+    "exterior": [
+     [
+      "Style",
+      "APARTMENTS"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "4"
+     ],
+     [
+      "Exterior Wall Type",
+      "FRAME-CLAPBD"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "7,744"
+     ],
+     [
+      "Year Built",
+      "1910"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1894.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      56.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      5850.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1894.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e782ad89f772b88cb1c6b5821dacc09ad489cb77",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1427,
+   "covered": 1.0,
+   "median_ft": 0.3,
+   "bias_ft": 0.11,
+   "within_1ft": 0.936,
+   "over_3ft": 0.053
+  },
+  "walk_today": {
+   "returns": 1427,
+   "covered": 1.0,
+   "median_ft": 1.37,
+   "bias_ft": 1.37,
+   "within_1ft": 0.184,
+   "over_3ft": 0.053
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1862,
+   "assessor_sqft": 1894,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 217
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "901 Massachusetts Ave",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.2,
+    19.8,
+    46.2
+   ],
+   "A.fr": [
+    -25.2,
+    -19.7,
+    46.2
+   ],
+   "A.bl": [
+    25.3,
+    19.8,
+    46.2
+   ],
+   "A.br": [
+    25.3,
+    -19.7,
+    46.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -24.5,
+      -19.0
+     ],
+     [
+      -24.5,
+      19.0
+     ],
+     [
+      24.5,
+      19.0
+     ],
+     [
+      24.5,
+      -19.0
+     ]
+    ],
+    "top": 46.4,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.71,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.6,
+     -9.8,
+     0.0,
+     9.8,
+     19.6
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -19.0,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.6,
+     -9.8,
+     0.0,
+     9.8,
+     19.6
+    ],
+    "width": 2.9,
+    "z": [
+     16.1,
+     21.3
+    ],
+    "turn": [
+     0.0,
+     -19.0,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.6,
+     -9.8,
+     0.0,
+     9.8,
+     19.6
+    ],
+    "width": 2.9,
+    "z": [
+     26.7,
+     31.9
+    ],
+    "turn": [
+     0.0,
+     -19.0,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 4",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.6,
+     -9.8,
+     0.0,
+     9.8,
+     19.6
+    ],
+    "width": 2.9,
+    "z": [
+     37.3,
+     42.5
+    ],
+    "turn": [
+     0.0,
+     -19.0,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.25,
+     -4.75,
+     4.75,
+     14.25
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     24.5,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.25,
+     -4.75,
+     4.75,
+     14.25
+    ],
+    "width": 2.9,
+    "z": [
+     16.1,
+     21.3
+    ],
+    "turn": [
+     24.5,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.25,
+     -4.75,
+     4.75,
+     14.25
+    ],
+    "width": 2.9,
+    "z": [
+     26.7,
+     31.9
+    ],
+    "turn": [
+     24.5,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 4",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.25,
+     -4.75,
+     4.75,
+     14.25
+    ],
+    "width": 2.9,
+    "z": [
+     37.3,
+     42.5
+    ],
+    "turn": [
+     24.5,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.6,
+     -9.8,
+     0.0,
+     9.8,
+     19.6
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     19.0,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.6,
+     -9.8,
+     0.0,
+     9.8,
+     19.6
+    ],
+    "width": 2.9,
+    "z": [
+     16.1,
+     21.3
+    ],
+    "turn": [
+     0.0,
+     19.0,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.6,
+     -9.8,
+     0.0,
+     9.8,
+     19.6
+    ],
+    "width": 2.9,
+    "z": [
+     26.7,
+     31.9
+    ],
+    "turn": [
+     0.0,
+     19.0,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 4",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.6,
+     -9.8,
+     0.0,
+     9.8,
+     19.6
+    ],
+    "width": 2.9,
+    "z": [
+     37.3,
+     42.5
+    ],
+    "turn": [
+     0.0,
+     19.0,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.25,
+     -4.75,
+     14.25
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -24.5,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.25,
+     -4.75,
+     4.75,
+     14.25
+    ],
+    "width": 2.9,
+    "z": [
+     16.1,
+     21.3
+    ],
+    "turn": [
+     -24.5,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.25,
+     -4.75,
+     4.75,
+     14.25
+    ],
+    "width": 2.9,
+    "z": [
+     26.7,
+     31.9
+    ],
+    "turn": [
+     -24.5,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 4",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.25,
+     -4.75,
+     4.75,
+     14.25
+    ],
+    "width": 2.9,
+    "z": [
+     37.3,
+     42.5
+    ],
+    "turn": [
+     -24.5,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -24.5,
+    "box": [
+     3.15,
+     6.35,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -24.5,
+    "z": 2.8,
+    "span": [
+     2.45,
+     7.05
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#dcac5c",
+   "trim": "#e8e0cc",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

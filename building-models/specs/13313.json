@@ -1,0 +1,523 @@
+{
+ "address": "95 Dudley St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13313,
+ "lot": "190-194",
+ "building_id": "33-45",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755323.5685740277,
+   2969500.6222385946
+  ],
+  "x_axis_deg": 91.73489315104693,
+  "z0_navd88_ft": 17.027524999999805
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0140/IMG_0014_140688.JPG",
+    "taken": "2021-12-13",
+    "server_date": null,
+    "sha256": "62426c8db30620f0958afe351b35d69e3549d7e1a128dec3011a595bf945b986"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15659_15713.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15659",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,502"
+     ],
+     [
+      "Year Built",
+      "1870"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      758.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      20.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      744.0
+     ],
+     [
+      "UAT",
+      "Attic, Unfinished",
+      744.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      758.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "34c1ef74cc7ce9e9b80784a2410e875492b74a5b",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1484,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.03,
+   "within_1ft": 0.848,
+   "over_3ft": 0.147
+  },
+  "walk_today": {
+   "returns": 1484,
+   "covered": 0.974,
+   "median_ft": 0.88,
+   "bias_ft": 0.86,
+   "within_1ft": 0.57,
+   "over_3ft": 0.133
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 706,
+   "assessor_sqft": 758,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 64
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "95 Dudley St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.4,
+    13.0,
+    21.9
+   ],
+   "A.fr": [
+    -16.4,
+    -13.0,
+    22.1
+   ],
+   "A.bl": [
+    16.1,
+    13.0,
+    21.9
+   ],
+   "A.br": [
+    16.1,
+    -13.0,
+    22.1
+   ],
+   "A.r0": [
+    -16.4,
+    0.0,
+    34.2
+   ],
+   "A.r1": [
+    16.1,
+    0.0,
+    34.2
+   ],
+   "c1.fl": [
+    -1.7,
+    2.8,
+    35.4
+   ],
+   "c1.fr": [
+    -1.7,
+    0.9,
+    35.4
+   ],
+   "c1.bl": [
+    0.8,
+    2.8,
+    35.4
+   ],
+   "c1.br": [
+    0.8,
+    0.9,
+    35.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -16.3,
+    "z": 2.6,
+    "span": [
+     -10.0,
+     -4.0
+    ],
+    "count": 8,
+    "run": 0.93,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 16.3,
+    "z": 2.6,
+    "span": [
+     -12.9,
+     -4.1
+    ],
+    "count": 5,
+    "run": 1.05,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 3",
+    "wall": "back",
+    "at": 16.4,
+    "z": 2.6,
+    "span": [
+     4.3,
+     9.0
+    ],
+    "count": 6,
+    "run": 1.02,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      15.16,
+      11.66
+     ],
+     [
+      15.06,
+      -11.66
+     ],
+     [
+      -15.12,
+      -11.76
+     ],
+     [
+      -15.06,
+      11.66
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0031,
+       -0.9116,
+       34.0908
+      ],
+      [
+       0.0056,
+       0.9131,
+       34.3169
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -1.9,
+     0.7,
+     0.7,
+     2.8
+    ],
+    "z": [
+     30.4,
+     35.3
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.07,
+     0.0,
+     10.07
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.05,
+     11.66,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.07,
+     0.0,
+     10.07
+    ],
+    "width": 2.9,
+    "z": [
+     15.21,
+     20.41
+    ],
+    "turn": [
+     0.05,
+     11.66,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.86
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.09,
+     -0.05,
+     -0.15
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.86,
+     5.86
+    ],
+    "width": 2.9,
+    "z": [
+     15.25,
+     20.45
+    ],
+    "turn": [
+     -15.09,
+     -0.05,
+     -0.15
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.06,
+     0.0,
+     10.06
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.03,
+     -11.71,
+     90.19
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.06,
+     0.0,
+     10.06
+    ],
+    "width": 2.9,
+    "z": [
+     15.25,
+     20.45
+    ],
+    "turn": [
+     -0.03,
+     -11.71,
+     90.19
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.83,
+     5.83
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.11,
+     0.0,
+     179.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.83,
+     5.83
+    ],
+    "width": 2.9,
+    "z": [
+     15.21,
+     20.41
+    ],
+    "turn": [
+     15.11,
+     0.0,
+     179.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.09,
+    "box": [
+     4.2,
+     7.4,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -15.09,
+    "z": 2.8,
+    "span": [
+     3.5,
+     8.1
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#8c9cb4",
+   "trim": "#e4e8ec",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

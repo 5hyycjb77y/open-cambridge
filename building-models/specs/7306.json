@@ -1,0 +1,448 @@
+{
+ "address": "38 Porter St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 7306,
+ "lot": "36-78",
+ "building_id": "367-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767202.4005338011,
+   2961364.5304161888
+  ],
+  "x_axis_deg": -99.60670962014599,
+  "z0_navd88_ft": 9.38318333333338
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/52/62.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "a7b25ebd32c34d6568ef2e17dbddd0cde41dedb234e39abe10b1f968e0feb331"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2094_11343.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2094",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,056"
+     ],
+     [
+      "Year Built",
+      "2009"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1056.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      30.0
+     ],
+     [
+      "UAT",
+      "Attic, Unfinished",
+      1056.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1056.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "fd4a04a768aa3ada8f5f63b139bb8d5306d26eb4",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1860,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.0,
+   "within_1ft": 0.984,
+   "over_3ft": 0.011
+  },
+  "walk_today": {
+   "returns": 1860,
+   "covered": 0.97,
+   "median_ft": 1.57,
+   "bias_ft": -1.4,
+   "within_1ft": 0.483,
+   "over_3ft": 0.008
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1036,
+   "assessor_sqft": 1056,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 47
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "38 Porter St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.0,
+    13.0,
+    12.2
+   ],
+   "A.fr": [
+    -23.0,
+    -13.0,
+    12.2
+   ],
+   "A.bl": [
+    23.0,
+    13.0,
+    12.2
+   ],
+   "A.br": [
+    23.0,
+    -13.0,
+    12.2
+   ],
+   "A.r0": [
+    -23.0,
+    0.0,
+    25.2
+   ],
+   "A.r1": [
+    23.0,
+    0.0,
+    25.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      22.9,
+      1.9
+     ],
+     [
+      26.6,
+      1.9
+     ],
+     [
+      26.6,
+      -4.9
+     ],
+     [
+      22.9,
+      -4.9
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 2 floor",
+    "area": [
+     [
+      -23.0,
+      2.5
+     ],
+     [
+      -22.9,
+      -4.8
+     ],
+     [
+      -26.8,
+      -4.8
+     ],
+     [
+      -26.8,
+      2.5
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "left",
+    "at": 1.9,
+    "z": 2.6,
+    "span": [
+     22.9,
+     25.8
+    ],
+    "count": 5,
+    "run": 1.05,
+    "back": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 22.9,
+    "z": 2.6,
+    "span": [
+     -10.7,
+     -6.2
+    ],
+    "count": 4,
+    "run": 0.93,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 3",
+    "wall": "left",
+    "at": 2.5,
+    "z": 2.6,
+    "span": [
+     -26.8,
+     -23.0
+    ],
+    "count": 4,
+    "run": 1.07,
+    "back": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      21.78,
+      11.88
+     ],
+     [
+      21.78,
+      -11.88
+     ],
+     [
+      -21.78,
+      -11.88
+     ],
+     [
+      -21.88,
+      2.51
+     ],
+     [
+      -21.8,
+      11.88
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0011,
+       -0.9921,
+       25.1812
+      ],
+      [
+       0.0002,
+       0.995,
+       25.2117
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.16,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -17.43,
+     -8.72,
+     0.0,
+     8.72,
+     17.43
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.01,
+     11.88,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -21.84,
+     7.2,
+     -0.49
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -21.83,
+     -4.69,
+     0.4
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -17.42,
+     -8.71,
+     0.0,
+     8.71,
+     17.42
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -11.88,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.94,
+     5.94
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     21.78,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#94887c",
+   "trim": "#e8e4dc",
+   "roof": "#7a7068"
+  },
+  "fill": false
+ }
+}

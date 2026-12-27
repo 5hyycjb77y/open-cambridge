@@ -1,0 +1,328 @@
+{
+ "address": "40 Jefferson St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 7159,
+ "lot": "36-256",
+ "building_id": "382-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766942.4040391023,
+   2961239.2398894858
+  ],
+  "x_axis_deg": -98.64448901178578,
+  "z0_navd88_ft": 9.350375000000074
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0422_143968.JPG",
+    "taken": "2022-07-18",
+    "server_date": null,
+    "sha256": "f7655e1b20f4a5d98b98917903741c5d3479e6025c4a6dd3b18345cdd96f609c"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2206_11402.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2206",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Ashalt Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,010"
+     ],
+     [
+      "Year Built",
+      "1916"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      556.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      454.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      556.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "2ae0fea519deffef61d83800e8ffcbf2ef2100d6",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 965,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.01,
+   "within_1ft": 0.994,
+   "over_3ft": 0.006
+  },
+  "walk_today": {
+   "returns": 965,
+   "covered": 0.959,
+   "median_ft": 1.13,
+   "bias_ft": 0.46,
+   "within_1ft": 0.388,
+   "over_3ft": 0.008
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 575,
+   "assessor_sqft": 556,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 25
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "40 Jefferson St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.9,
+    9.3,
+    18.8
+   ],
+   "A.fr": [
+    -17.9,
+    -9.2,
+    16.7
+   ],
+   "A.bl": [
+    18.1,
+    9.3,
+    18.8
+   ],
+   "A.br": [
+    18.1,
+    -9.2,
+    16.7
+   ],
+   "A.r0": [
+    -17.9,
+    1.4,
+    25.1
+   ],
+   "A.r1": [
+    18.1,
+    1.4,
+    25.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 17.9,
+    "z": 2.6,
+    "span": [
+     2.3,
+     6.7
+    ],
+    "count": 5,
+    "run": 0.88,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      17.2,
+      8.43
+     ],
+     [
+      17.13,
+      -8.43
+     ],
+     [
+      -17.13,
+      -8.33
+     ],
+     [
+      -17.13,
+      8.33
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0108,
+       0.7785,
+       23.9455
+      ],
+      [
+       -0.0134,
+       -0.7987,
+       26.263
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.81,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.44,
+     0.0,
+     11.44
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.75
+    ],
+    "turn": [
+     0.04,
+     8.38,
+     -89.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.44,
+     0.0,
+     11.44
+    ],
+    "width": 2.9,
+    "z": [
+     13.15,
+     17.4
+    ],
+    "turn": [
+     0.04,
+     8.38,
+     -89.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -17.13,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     17.16,
+     0.0,
+     179.76
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#5c2c2c",
+   "trim": "#dcd4c8",
+   "roof": "#6c6460"
+  },
+  "fill": false
+ }
+}

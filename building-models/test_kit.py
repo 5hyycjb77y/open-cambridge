@@ -40,6 +40,26 @@ def house(d):
 
 
 class Kit(unittest.TestCase):
+    def test_packed_decks_must_still_meet_the_wall(self):
+        from walk import fits_decks
+        # A 20 ft square roof at 25 ft. Deck rings are in tenths of a foot.
+        body = (np.array([[0, 0, 25], [20, 0, 25], [20, 20, 25], [0, 20, 25]]),
+                np.array([[0, 1, 2], [0, 2, 3]]))
+        record = {"row": 1, "building_id": "1-1"}
+        def platform(x, y=50):
+            return dict(id="1-1", height=10, ring=[x, y, x+80, y, x+80, y+80, x, y+80])
+        def fits(*decks):
+            return fits_decks(body, record, decks)
+
+        self.assertTrue(fits())
+        self.assertTrue(fits(platform(200), platform(210)))
+        self.assertFalse(fits(platform(200), platform(215)))  # gap
+        self.assertFalse(fits(platform(180)))  # overlaps the building
+        self.assertFalse(fits(platform(210, 195)))  # only a corner touches
+        self.assertFalse(fits(dict(platform(200), height=23)))
+        with self.assertRaisesRegex(ValueError, "deck identity"):
+            fits(dict(platform(200), id="2-2"))
+
     def test_porch_door_support(self):
         # Actual blocks made by shorthand, including a clipped floor and a railed top.
         spec = dict(parts=[dict(name="house", type="mass", area=[0, 25, -10, 10], top=32)],

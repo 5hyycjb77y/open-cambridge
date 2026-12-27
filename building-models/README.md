@@ -100,17 +100,20 @@ The project check runs `python3 building-models/test_records.py` without additio
 
 ## Show the models in Walk
 
-`python building-models/walk.py` packs the walls, roofs, bays, dormers and chimneys of every saved building into `walk/house-models/`, with the wall kind and the wall, roof, trim and brick colors. It reads only `specs/` and `walk-parts.json`, so it needs no photo. Then rebuild the pages that draw them:
+`python building-models/walk.py` packs the walls, roofs, bays, dormers and chimneys of every saved building into `walk/house-models/`, with the wall kind and the wall, roof, trim and brick colors. It checks the saved records and existing Walk drawings offline. No photo is required for packing. Then rebuild the pages that draw them:
 
 ```sh
 python building-models/walk.py
 python street_build.py
 (cd viewer && node circuit-build.mjs)
+node viewer/coverage.cjs
 ```
 
 - Illustrated Street, Rooftops, the street scenes and the race add finishes like those on neighboring buildings. The [postcards](../postcards/index.html) use the shapes with their own palette. **Geometry** keeps the City mesh or the original footprint fallback, including when switching back from Illustrated.
 - The City's shapes stay in `walk/tiles`. The heights and dates in Walk's building panel are still the City's, and the panel links to the saved record in Illustrated. It calls out a median roof discrepancy over 0.5 ft. Also inspect individual roof planes where they meet low walls. A small bad section may barely change the median, as at [35 Follen and 7 Foch](https://github.com/burhanazeem/open-cambridge/pull/179).
 - Walk adds its own windows, doors and front steps. The model's own openings and porches are left out, and each building has one wall finish, so a dormer takes the finish of the walls.
 - An existing drawing takes priority. `viewer/custom-rows.mjs` checks site studies and individually drawn home fronts. For a tested example of fitting a storefront to both the City and model walls, see [883 Cambridge St](../walk/SHOPFRONTS.md#combining-a-frontage-with-a-saved-model). Other defenses, including published exterior records, still apply.
+- Buildings with surveyed rooftop equipment keep the original City surfaces. Equipment locations use those roof planes. The residential exceptions in [city-walls.json](../viewer/homes/city-walls.json) also retain their City walls.
+- For an elevated deck, the packer projects the replacement triangles and repeats the [wall fit checks](../viewer/neighborhoods/host_fit.py). A deck needs more than 2 ft of clearance below the peak, at most 8% overlap, a gap of at most 1.25 ft and at least 4 ft of boundary within that distance. If any platform fails, Walk keeps the City shell for the whole building.
 - A model is used only while its building ID still matches the row.
 - Some specs place bays or dormers by photo pixels. After saving one, run `walk.py --read` while its work folder is there. It stops if a folder is missing.

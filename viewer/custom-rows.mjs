@@ -58,6 +58,13 @@ export async function customRows() {
     // A published observation about the outside outranks a model's guess.
     if (b[9]) claim(b[4], "exterior record");
   }
+  // Equipment footprints sit on specific City roof planes. A replacement
+  // shell skips commercialRoofs in houses.js, even when its height is close.
+  const equipment = JSON.parse(readFileSync(new URL("viewer/commercial-roofs.json", root)));
+  for (const row of Object.keys(equipment)) claim(row, "surveyed roof");
+  // Keep the working surfaces available for residential front drawings.
+  const cityWalls = JSON.parse(readFileSync(new URL("viewer/homes/city-walls.json", root)));
+  for (const b of B) if (Object.hasOwn(cityWalls, b[4]) && cityWalls[b[4]] === b[0]) claim(b[4], "City walls");
   return custom;
 }
 

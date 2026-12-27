@@ -1,0 +1,366 @@
+{
+ "address": "1 Bowdoin St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17579,
+ "lot": "174-84",
+ "building_id": "203-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   758691.8532185016,
+   2964543.094290854
+  ],
+  "x_axis_deg": -147.6892509524993,
+  "z0_navd88_ft": 24.50782500000009
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0159/IMG_5902[1]_159882.JPG",
+    "taken": "2022-02-10",
+    "server_date": null,
+    "sha256": "6929b8cfd4859b2ea5f45b71e465262612091ba971180fa009608d39dac98169"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_13920_14974.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/13920",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHSE-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Concrete Block"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,184"
+     ],
+     [
+      "Year Built",
+      "1961"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      728.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      208.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      104.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1456.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "9e874ac24428d05a950568ccae56808ec35cec97",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 902,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": -0.01,
+   "within_1ft": 0.984,
+   "over_3ft": 0.014
+  },
+  "walk_today": {
+   "returns": 902,
+   "covered": 1.0,
+   "median_ft": 1.07,
+   "bias_ft": -1.03,
+   "within_1ft": 0.32,
+   "over_3ft": 0.014
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 668,
+   "assessor_sqft": 728,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 43
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "1 Bowdoin St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.4,
+    12.8,
+    26.2
+   ],
+   "A.fr": [
+    -14.4,
+    -12.7,
+    26.2
+   ],
+   "A.bl": [
+    14.1,
+    12.8,
+    26.2
+   ],
+   "A.br": [
+    14.1,
+    -12.7,
+    26.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -13.8,
+      -12.1
+     ],
+     [
+      -13.8,
+      12.1
+     ],
+     [
+      13.8,
+      12.1
+     ],
+     [
+      13.8,
+      -12.1
+     ]
+    ],
+    "top": 26.2,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.55,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.05,
+     6.05
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     13.8,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.05,
+     6.05
+    ],
+    "width": 2.9,
+    "z": [
+     16.6,
+     21.8
+    ],
+    "turn": [
+     13.8,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.2,
+     0.0,
+     9.2
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     12.1,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.2,
+     0.0,
+     9.2
+    ],
+    "width": 2.9,
+    "z": [
+     16.6,
+     21.8
+    ],
+    "turn": [
+     0.0,
+     12.1,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.05
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -13.8,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.05,
+     6.05
+    ],
+    "width": 2.9,
+    "z": [
+     16.6,
+     21.8
+    ],
+    "turn": [
+     -13.8,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -13.8,
+    "box": [
+     4.45,
+     7.65,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -13.8,
+    "z": 2.8,
+    "span": [
+     3.75,
+     8.35
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#1c4474",
+   "trim": "#c8ccd4",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

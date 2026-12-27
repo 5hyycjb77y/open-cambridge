@@ -1,0 +1,597 @@
+{
+ "address": "203 Pearl St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17908,
+ "lot": "102-85",
+ "building_id": "697-23",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762079.2290288584,
+   2956401.9470666526
+  ],
+  "x_axis_deg": 141.53069667188907,
+  "z0_navd88_ft": 10.597091666666726
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0151/IMG_4986_151742.JPG",
+    "taken": "2020-05-06",
+    "server_date": null,
+    "sha256": "de37a256759145152a32476fe975e023b5b39c625344d805b55c9f7ef218d52c"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6056",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      737.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      713.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      713.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      15.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      713.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      24.0
+     ],
+     [
+      "BAS",
+      "First Floor",
+      680.0
+     ],
+     [
+      "CTH",
+      "Cathedral Ceiling",
+      204.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      355.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      680.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      21.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      843.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e70d3431a62975b10cc9917c87d8255c6b134408",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 766,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.01,
+   "within_1ft": 0.99,
+   "over_3ft": 0.009
+  },
+  "walk_today": {
+   "returns": 766,
+   "covered": 0.971,
+   "median_ft": 1.19,
+   "bias_ft": -0.32,
+   "within_1ft": 0.227,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 800,
+   "assessor_sqft": 1417,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 61
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "203 Pearl St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.8,
+    12.6,
+    22.8
+   ],
+   "A.fr": [
+    -15.8,
+    -12.9,
+    22.8
+   ],
+   "A.bl": [
+    16.7,
+    12.6,
+    22.8
+   ],
+   "A.br": [
+    16.7,
+    -12.9,
+    22.8
+   ],
+   "A.r0": [
+    -15.8,
+    -0.2,
+    31.9
+   ],
+   "A.r1": [
+    16.7,
+    -0.2,
+    31.9
+   ],
+   "c1.fl": [
+    -1.3,
+    4.4,
+    32.9
+   ],
+   "c1.fr": [
+    -1.3,
+    2.0,
+    32.9
+   ],
+   "c1.bl": [
+    1.0,
+    4.4,
+    32.9
+   ],
+   "c1.br": [
+    1.0,
+    2.0,
+    32.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -18.9,
+      -11.2
+     ],
+     [
+      -18.7,
+      -4.2
+     ],
+     [
+      -15.9,
+      -4.2
+     ],
+     [
+      -16.0,
+      -11.2
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -15.77,
+      -12.31
+     ],
+     [
+      -15.4,
+      0.37
+     ],
+     [
+      -18.2,
+      0.47
+     ],
+     [
+      -18.11,
+      4.75
+     ],
+     [
+      -15.9,
+      8.87
+     ],
+     [
+      -16.08,
+      12.11
+     ],
+     [
+      0.83,
+      12.11
+     ],
+     [
+      3.12,
+      12.31
+     ],
+     [
+      16.22,
+      12.12
+     ],
+     [
+      16.5,
+      -12.31
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.004,
+       -0.7082,
+       31.7752
+      ],
+      [
+       -0.0026,
+       0.7218,
+       32.0667
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.63,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.76,
+     0.0,
+     10.76
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.37,
+     -12.31,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.76,
+     0.0,
+     10.76
+    ],
+    "width": 2.9,
+    "z": [
+     15.07,
+     20.27
+    ],
+    "turn": [
+     0.37,
+     -12.31,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.11,
+     6.11
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.36,
+     -0.1,
+     -179.34
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.11,
+     6.11
+    ],
+    "width": 2.9,
+    "z": [
+     15.07,
+     20.27
+    ],
+    "turn": [
+     16.36,
+     -0.1,
+     -179.34
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     9.67,
+     12.21,
+     -90.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.03,
+     20.23
+    ],
+    "turn": [
+     9.67,
+     12.21,
+     -90.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -7.62,
+     12.11,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.07,
+     20.27
+    ],
+    "turn": [
+     -7.62,
+     12.11,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -17.0,
+     6.81,
+     -28.21
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     16.21,
+     21.41
+    ],
+    "turn": [
+     -17.0,
+     6.81,
+     -28.21
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -18.16,
+     2.61,
+     -1.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     17.67,
+     22.87
+    ],
+    "turn": [
+     -18.16,
+     2.61,
+     -1.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.59,
+     -5.97,
+     -1.67
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.11,
+     20.31
+    ],
+    "turn": [
+     -15.59,
+     -5.97,
+     -1.67
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#c4d8e8",
+   "trim": "#7cb0c8",
+   "roof": "#7a7c80"
+  },
+  "fill": false
+ }
+}

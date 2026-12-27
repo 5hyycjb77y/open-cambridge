@@ -1,0 +1,595 @@
+{
+ "address": "140 Garden St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 11170,
+ "lot": "229-128",
+ "building_id": "165-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755737.5026023203,
+   2965476.2189664342
+  ],
+  "x_axis_deg": -121.33221771393353,
+  "z0_navd88_ft": 28.379208333333256
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/04/59/43.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "c8d82468532a5f738f98f982a2b92af24e6a69c8db55e27ff6dfcfea20eba83d"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_19375_17361.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/19375",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,053"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      603.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      32.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      450.0
+     ],
+     [
+      "SBM",
+      "Semi-Basement Fin",
+      603.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "7905b6ef214bad6c8096337ec2b2f5982a0fa7ed",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 705,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.899,
+   "over_3ft": 0.098
+  },
+  "walk_today": {
+   "returns": 705,
+   "covered": 0.983,
+   "median_ft": 0.67,
+   "bias_ft": -0.37,
+   "within_1ft": 0.68,
+   "over_3ft": 0.107
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 588,
+   "assessor_sqft": 603,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 52
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "140 Garden St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.3,
+    5.0,
+    22.7
+   ],
+   "A.fr": [
+    -16.3,
+    -12.0,
+    22.5
+   ],
+   "A.bl": [
+    14.7,
+    5.0,
+    22.7
+   ],
+   "A.br": [
+    14.7,
+    -12.0,
+    22.5
+   ],
+   "A.r0": [
+    -16.3,
+    -3.3,
+    26.0
+   ],
+   "A.r1": [
+    14.7,
+    -3.3,
+    26.0
+   ],
+   "B.fl": [
+    -7.3,
+    14.5,
+    15.3
+   ],
+   "B.fr": [
+    -7.3,
+    5.0,
+    18.0
+   ],
+   "B.bl": [
+    11.2,
+    14.5,
+    15.3
+   ],
+   "B.br": [
+    11.2,
+    5.0,
+    18.0
+   ],
+   "B.r0": [
+    -7.3,
+    6.0,
+    18.1
+   ],
+   "B.r1": [
+    11.2,
+    6.0,
+    18.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -8.2,
+    "z": 2.6,
+    "span": [
+     8.2,
+     15.3
+    ],
+    "count": 6,
+    "run": 1.0,
+    "back": 2.0452964198432317,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -15.16,
+      3.98
+     ],
+     [
+      -6.28,
+      4.1
+     ],
+     [
+      -6.28,
+      5.23
+     ],
+     [
+      10.28,
+      5.25
+     ],
+     [
+      10.3,
+      4.01
+     ],
+     [
+      14.14,
+      3.91
+     ],
+     [
+      13.62,
+      -10.69
+     ],
+     [
+      -15.08,
+      -10.87
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0171,
+       -0.4038,
+       24.7661
+      ],
+      [
+       0.0155,
+       0.3905,
+       27.3953
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.16,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -6.28,
+      5.15
+     ],
+     [
+      -6.36,
+      13.59
+     ],
+     [
+      10.1,
+      13.68
+     ],
+     [
+      10.28,
+      5.17
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0078,
+       -0.3349,
+       20.2024
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.16,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.12,
+     -3.44,
+     0.31
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.95,
+     20.15
+    ],
+    "turn": [
+     -15.12,
+     -3.44,
+     0.31
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.57,
+     -0.0,
+     9.57
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.73,
+     -10.78,
+     90.36
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.57,
+     -0.0,
+     9.57
+    ],
+    "width": 2.9,
+    "z": [
+     14.96,
+     20.16
+    ],
+    "turn": [
+     -0.73,
+     -10.78,
+     90.36
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     13.88,
+     -3.39,
+     177.96
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.21,
+     20.41
+    ],
+    "turn": [
+     13.88,
+     -3.39,
+     177.96
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.24,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     12.22,
+     3.96,
+     -91.49
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.24,
+    "z": [
+     15.16,
+     20.36
+    ],
+    "turn": [
+     12.22,
+     3.96,
+     -91.49
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -10.72,
+     4.04,
+     -89.23
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.95,
+     20.15
+    ],
+    "turn": [
+     -10.72,
+     4.04,
+     -89.23
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     10.19,
+     9.43,
+     -178.79
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     1.87,
+     13.63,
+     -89.69
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -6.32,
+     9.37,
+     0.54
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcdcdc",
+   "trim": "#8c4c3c",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
