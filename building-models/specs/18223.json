@@ -1,0 +1,558 @@
+{
+ "address": "1560 Massachusetts Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18223,
+ "lot": "172-102",
+ "building_id": "252-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   758663.8299235597,
+   2963222.255190335
+  ],
+  "x_axis_deg": 166.4660180965952,
+  "z0_navd88_ft": 22.67055833333323
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/54/18.jpg",
+    "taken": "",
+    "server_date": "Mon, 25 Jun 2018 14:55:36 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_13607_14904.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/13607",
+    "exterior": [
+     [
+      "Style",
+      "ROW"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Slate Clay"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,966"
+     ],
+     [
+      "Year Built",
+      "1986"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      796.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      143.0
+     ],
+     [
+      "FGR",
+      "Garage",
+      16.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      780.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      24.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      780.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      637.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1006,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": -0.01,
+   "within_1ft": 0.765,
+   "over_3ft": 0.207
+  },
+  "walk_today": {
+   "returns": 1006,
+   "covered": 1.0,
+   "median_ft": 48.78,
+   "bias_ft": 48.78,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 750,
+   "assessor_sqft": 796,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 13,
+   "guess": 40
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "1560 Massachusetts Ave",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them.",
+   "A tall or wide laser cluster on the roof was left out: it may be a tree or roof equipment."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.9,
+    6.0,
+    24.3
+   ],
+   "A.fr": [
+    -14.9,
+    -12.5,
+    24.3
+   ],
+   "A.bl": [
+    1.9,
+    6.0,
+    32.3
+   ],
+   "A.br": [
+    1.9,
+    -12.5,
+    32.3
+   ],
+   "A.r0": [
+    -0.9,
+    -12.5,
+    34.2
+   ],
+   "A.r1": [
+    -0.9,
+    6.0,
+    34.2
+   ],
+   "B.fl": [
+    1.9,
+    6.0,
+    33.3
+   ],
+   "B.fr": [
+    1.9,
+    -12.5,
+    33.3
+   ],
+   "B.bl": [
+    18.6,
+    6.0,
+    33.3
+   ],
+   "B.br": [
+    18.6,
+    -12.5,
+    33.3
+   ],
+   "C.fl": [
+    -14.9,
+    15.0,
+    24.4
+   ],
+   "C.fr": [
+    -14.9,
+    6.0,
+    24.4
+   ],
+   "C.bl": [
+    7.6,
+    15.0,
+    27.2
+   ],
+   "C.br": [
+    7.6,
+    6.0,
+    27.2
+   ],
+   "C.r0": [
+    -1.7,
+    6.0,
+    34.0
+   ],
+   "C.r1": [
+    -1.7,
+    15.0,
+    34.0
+   ],
+   "d1.fl": [
+    -14.8,
+    -6.2,
+    26.0
+   ],
+   "d1.fr": [
+    -14.8,
+    -11.8,
+    29.7
+   ],
+   "d1.bl": [
+    -9.0,
+    -6.2,
+    26.0
+   ],
+   "d1.br": [
+    -9.0,
+    -11.8,
+    29.7
+   ],
+   "d1.r0": [
+    -14.8,
+    -11.5,
+    29.8
+   ],
+   "d1.r1": [
+    -9.0,
+    -11.5,
+    29.8
+   ],
+   "c2.fl": [
+    8.3,
+    -7.5,
+    36.3
+   ],
+   "c2.fr": [
+    8.3,
+    -10.1,
+    36.3
+   ],
+   "c2.bl": [
+    11.0,
+    -7.5,
+    36.3
+   ],
+   "c2.br": [
+    11.0,
+    -10.1,
+    36.3
+   ],
+   "c3.fl": [
+    -14.3,
+    15.1,
+    51.1
+   ],
+   "c3.fr": [
+    -14.3,
+    13.9,
+    51.1
+   ],
+   "c3.bl": [
+    -12.1,
+    15.1,
+    51.1
+   ],
+   "c3.br": [
+    -12.1,
+    13.9,
+    51.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -15.0,
+      -11.6
+     ],
+     [
+      -15.0,
+      7.2
+     ],
+     [
+      3.1,
+      7.2
+     ],
+     [
+      3.1,
+      -11.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.721,
+       0.0,
+       35.09
+      ],
+      [
+       -0.721,
+       0.0,
+       33.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.58 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      6.8,
+      5.1
+     ],
+     [
+      17.8,
+      5.2
+     ],
+     [
+      18.0,
+      -11.7
+     ],
+     [
+      0.6,
+      -11.7
+     ],
+     [
+      0.7,
+      7.2
+     ],
+     [
+      6.8,
+      7.2
+     ]
+    ],
+    "top": 33.27,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 1.26 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      -14.2,
+      14.4
+     ],
+     [
+      6.8,
+      14.5
+     ],
+     [
+      6.8,
+      4.8
+     ],
+     [
+      -14.2,
+      4.8
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.752,
+       0.0,
+       35.58
+      ],
+      [
+       -0.752,
+       0.0,
+       32.91
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.87 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -14.8,
+     -9.0,
+     -11.8,
+     -6.2
+    ],
+    "base": 23.5,
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.739,
+       38.46
+      ],
+      [
+       0.0,
+       -0.739,
+       21.41
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     8.3,
+     11.0,
+     -10.1,
+     -7.5
+    ],
+    "z": [
+     30.3,
+     36.3
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -13.8,
+      -3.0
+     ],
+     [
+      -13.8,
+      -12.0
+     ],
+     [
+      -18.0,
+      -12.0
+     ],
+     [
+      -18.1,
+      -5.2
+     ],
+     [
+      -14.5,
+      -5.1
+     ],
+     [
+      -14.5,
+      -3.0
+     ]
+    ],
+    "top": 20.1,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -18.4,
+      0.9
+     ],
+     [
+      -14.9,
+      0.9
+     ],
+     [
+      -14.8,
+      -4.8
+     ],
+     [
+      -18.4,
+      -4.9
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#e8c860",
+   "trim": "#eeeee8",
+   "roof": "#8a7a70"
+  },
+  "fill": true
+ }
+}
