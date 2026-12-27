@@ -78,10 +78,23 @@ def read():
     print({k: [p["name"] for p in v] for k, v in out.items()})
 
 
+def on_posts(p, parts):
+    """An upper floor over an open porch: porch posts inside its outline reach its underside."""
+    base = p.get("base") or 0
+    if p["type"] != "mass" or not base:
+        return False
+    area = p["area"]
+    outline = g.box(area[0], area[2], area[1], area[3]) if np.ndim(area[0]) == 0 else g.Polygon(area)
+    return any(q["type"] == "column" and abs(q["z"][1] - base) < 0.5 and outline.covers(g.MultiPoint(q["at"])) for q in parts)
+
+
 def model(r, extra):
     spec = r["spec"]
     porches = set(spec.get("porches", {}))
     mass = [p for p in spec["parts"] if p["type"] in ("mass", "dormer") and p["name"] not in porches] + extra
+    # Walk leaves out porches and draws its own doors. Without its posts an upper floor would float,
+    # and the front door would be lost, so carry that wall down to the ground.
+    mass = [p | {"base": 0} if on_posts(p, spec["parts"]) else p for p in mass]
     flues = [p for p in spec["parts"] if p["type"] == "block" and p["name"].startswith("chimney") and "top" not in p]
     body = mesh([solid(p) for p in mass], r["frame"])
     flue = mesh([slab(p["area"], max(0, p["z"][0] if p["z"][0] != "ground" else 0), p["z"][1]) for p in flues], r["frame"]) if flues else None
