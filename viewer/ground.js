@@ -4,6 +4,7 @@
 import * as T from "three";
 import { finishNow } from "./slices.mjs";
 import earcut from "earcut";
+import { landFloor, nearBasin } from "./river-level.mjs";
 import { reidCurbs, reidDeck, reidFinish, reidMarkings } from "./paving-reid.mjs";
 import { coverFan, roadCovers, slabAxis } from "./paving-stone.mjs";
 
@@ -321,7 +322,7 @@ export function drawGround(...args) {
   return finishNow(drawGroundSteps(...args));
 }
 
-export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null) {
+export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null, basin = null) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
@@ -364,6 +365,8 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
     [x - a, y + a, floor],
     white,
   );
+  // Land beside the basin stands above the river floor. See river-level.mjs.
+  if (river && basin && nearBasin(x, y)) grass.plane(landFloor(x, basin), -0.27, white);
   surface(streets.lawns, grass, 0.31);
   const blue = new T.Color(0x517f93);
   if (river && streets.riverWater) {

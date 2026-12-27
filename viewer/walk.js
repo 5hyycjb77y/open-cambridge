@@ -71,6 +71,8 @@ import {
 } from "./bike.mjs";
 import { finishNow, runSlices } from "./slices.mjs";
 import { drawGroundSteps } from "./ground.js";
+import { riverBank } from "./river-level.mjs";
+import { isShelter, railingRest, railingRun, riverPath } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeSquareDetails, drapeProps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { housesSteps, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
@@ -770,7 +772,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // Exclude the lot before dispatching shells or selecting the illustrated
   // facades. The Avenue skyline and Memorial's linked wings can also draw
   // buildings outside the local block.
-  const keep = (b) => cleared < 0 || b[5][0]?.[0] !== cleared;
+  const basin = bank && !state.plain && terrain.enabled;
+  const keep = (b) => (cleared < 0 || b[5][0]?.[0] !== cleared) && !(basin && isShelter(b));
   const group = B.filter((b) => near(b.box, x, y, 760) && keep(b));
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024, sharpness);
@@ -825,7 +828,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   }
   yield;
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
-  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined, finish);
+  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined, finish, terrain.enabled ? terrain.basin : null);
   if (finish) {
     drawTactile(g, x, y);
     yield;
@@ -848,9 +851,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
   yield;
+  const openings = gateOpenings(frontages, gates);
   if (!state.plain) streetscape(g, streets, x, y, fixtures,
-    (...run) => (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
-    gateOpenings(frontages, gates));
+    (id, ...run) => (foundry && oldFence(id, ...run)) || oldPlaza(id, ...run) || stationWork(frontages, id, ...run) ||
+      (basin && railingRun(id, run[0]) &&!railingRest(id, ...run)?.length),
+    basin ? (...run) => railingRest(...run) ?? openings?.(...run) : openings);
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
   if (finishGlass) {
@@ -885,7 +890,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   if (loaded) for (const row of nextBankRows) loaded.add(byRow.get(row));
   yield;
   const context = {
-    all: cleared < 0 ? B : B.filter(keep), near: loaded ? [...loaded] : group, x, y, group: h,
+    all: cleared < 0 && !basin ? B : B.filter(keep), near: loaded ? [...loaded] : group, x, y, group: h,
     mobile: innerWidth < 700, displayHeight: state.districts ? (b) => districtHeight(b, frontages) : undefined,
   };
   const street = stage.street = along
@@ -900,6 +905,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield* drapeGroundSteps(pavement, terrain, x, y);
   yield;
   drapeProps(g, terrain, surfaceCount);
+  if (bank) {
+    riverBank(g, x, y, terrain);
+    if (basin) riverPath(g, x, y, terrain, innerWidth < 700);
+  }
   yield;
   if (fittings) drapeDetails(fittings, terrain);
   if (street) drapeDetails(street.life, terrain);

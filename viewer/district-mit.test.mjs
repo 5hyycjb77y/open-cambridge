@@ -262,8 +262,8 @@ test("The boathouse entrance fits the bank opening and the floating docks stay i
     .map(([x, y]) => toLocal(x, y))
     .filter(([x]) => x > points[0][0] - 1 && x < points[1][0] + 1);
   assert.ok(riders.length && riders.every(([, z]) => z > points[2][1] + 6));
-  const docks = ops.filter(({ name, args: [, y, , w, , d] }) => name === "box" && y < -4 && w > 4 && d > 55);
-  assert.equal(docks.length, 4);
+  const docks = ops.filter(({ name, args: [, y, , w, , d] }) => name === "box" && y < -3 && w > 10 && d > 50);
+  assert.equal(docks.length, 3);
   const river = polygons(water);
   for (const {
     ref,

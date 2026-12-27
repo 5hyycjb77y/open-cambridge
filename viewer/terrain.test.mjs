@@ -75,7 +75,7 @@ test("Water is level from bank to bank", () => {
   let checked = 0;
   for (const polygon of water) {
     const ring = polygon[0], levels = [];
-    for (let i = 0; i < ring.length; i += 2) levels.push(city.elevationAt(ring[i] / 10, ring[i + 1] / 10));
+    for (let i = 0; i < ring.length; i += 2) levels.push(city.waterAt(ring[i] / 10, ring[i + 1] / 10));
     close(Math.max(...levels), Math.min(...levels), 1e-3, "Water edge");
     checked++;
   }
@@ -492,7 +492,8 @@ test("the Square lifts its actors and furniture once and leaves the kiosk with i
 test("long Charles River path triangles follow the same grid as the bank", () => {
   const root = new T.Group();
   const geometry = new T.BufferGeometry();
-  const pts = [3983,.365,8208, 4119,.365,8237, 3976,.365,8216];
+  // All three corners are on land, clear of the upright river wall.
+  const pts = [3983,.365,8208, 4119,.365,8168, 3976,.365,8216];
   geometry.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
   geometry.setAttribute("uv", new T.Float32BufferAttribute([2,0,2,12,2,16], 2));
   const mesh = new T.Mesh(geometry);
