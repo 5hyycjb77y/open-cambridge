@@ -1,0 +1,503 @@
+{
+ "address": "64 Pearl St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14124,
+ "lot": "93-32",
+ "building_id": "648-14",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763202.8404818294,
+   2957655.659694006
+  ],
+  "x_axis_deg": -38.7727107398526,
+  "z0_navd88_ft": 12.762441666666621
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0136/IMG_3618_136543.JPG",
+    "taken": "2020-02-27",
+    "server_date": "Thu, 27 Feb 2020 06:30:26 GMT"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0137/IMG_1273_137314.JPG",
+    "taken": "2020-06-08",
+    "server_date": "Mon, 08 Jun 2020 05:07:40 GMT"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4838",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      528.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      528.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      528.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      528.0
+     ],
+     [
+      "BAS",
+      "First Floor",
+      676.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      104.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      624.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1196.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1224,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.03,
+   "within_1ft": 0.773,
+   "over_3ft": 0.212
+  },
+  "walk_today": {
+   "returns": 1224,
+   "covered": 1.0,
+   "median_ft": 0.31,
+   "bias_ft": 0.17,
+   "within_1ft": 0.776,
+   "over_3ft": 0.203
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 579,
+   "assessor_sqft": 1204,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 73
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "64 Pearl St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.8,
+    13.8,
+    -0.9
+   ],
+   "A.fr": [
+    -12.8,
+    -13.7,
+    -0.9
+   ],
+   "A.bl": [
+    12.7,
+    13.8,
+    -0.9
+   ],
+   "A.br": [
+    12.7,
+    -13.7,
+    -0.9
+   ],
+   "A.r0": [
+    -12.8,
+    0.1,
+    33.5
+   ],
+   "A.r1": [
+    12.7,
+    0.1,
+    33.5
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      11.63,
+      -12.43
+     ],
+     [
+      -11.63,
+      -12.53
+     ],
+     [
+      -11.63,
+      12.43
+     ],
+     [
+      11.63,
+      12.43
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.003,
+       0.2607,
+       33.5851
+      ],
+      [
+       0.0007,
+       -0.2704,
+       33.7567
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.21,
+     6.21
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     11.63,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.21,
+     6.21
+    ],
+    "width": 2.9,
+    "z": [
+     14.29,
+     19.49
+    ],
+    "turn": [
+     11.63,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.21,
+     6.21
+    ],
+    "width": 2.9,
+    "z": [
+     23.09,
+     28.29
+    ],
+    "turn": [
+     11.63,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.82,
+     5.81
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     12.43,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.82,
+     5.81
+    ],
+    "width": 2.9,
+    "z": [
+     14.3,
+     19.5
+    ],
+    "turn": [
+     0.0,
+     12.43,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.82,
+     5.81
+    ],
+    "width": 2.9,
+    "z": [
+     23.09,
+     28.29
+    ],
+    "turn": [
+     0.0,
+     12.43,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.24
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -11.63,
+     -0.05,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.24,
+     6.24
+    ],
+    "width": 2.9,
+    "z": [
+     14.26,
+     19.46
+    ],
+    "turn": [
+     -11.63,
+     -0.05,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.24,
+     6.24
+    ],
+    "width": 2.9,
+    "z": [
+     23.02,
+     28.22
+    ],
+    "turn": [
+     -11.63,
+     -0.05,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.82,
+     5.82
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -12.48,
+     90.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.82,
+     5.82
+    ],
+    "width": 2.9,
+    "z": [
+     14.26,
+     19.46
+    ],
+    "turn": [
+     0.0,
+     -12.48,
+     90.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.82,
+     5.82
+    ],
+    "width": 2.9,
+    "z": [
+     23.02,
+     28.22
+    ],
+    "turn": [
+     0.0,
+     -12.48,
+     90.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -11.63,
+    "box": [
+     4.59,
+     7.79,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -11.63,
+    "z": 2.8,
+    "span": [
+     3.89,
+     8.49
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "metal": "#3a4250",
+   "trim": "#e6e8ea",
+   "roof": "#6d6d6d"
+  },
+  "fill": false
+ }
+}
