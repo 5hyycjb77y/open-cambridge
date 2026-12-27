@@ -21,11 +21,19 @@ The photographs were taken on foot on December 26, 2026 by mterwiesch. Phone pos
 
 ## Graffiti
 
-The painted girders follow the colors and density in the photographs. The tags are invented. No artist's work is traced or copied. Three words that are plainly legible in the photographs, KURMAKOV, MRC and CALLING, are set in simple letters near where they were seen. Graffiti changes, so this is one day's view.
+Panel colors and their order follow the photographs span by span on both outer sides. Words in plain hand-painted capitals that can be read in the photographs are set in simple letters near where they were seen: KURMAKOV with a later black S, MRC, NEYS CALLING, NUWR and the large letters on the lilac span. Some letters are partly hidden, so these are readings and not confirmed wording. The bubble-letter tags are invented. No artist's piece is traced or copied. Spans that the photographs do not show clearly use invented layers. Graffiti changes, so this is one day's view.
+
+## State arms and name tablet
+
+The downstream tower at the Boston end carries the bronze arms of Massachusetts and the 1949 tablet that names the bridge. Both are redrawn from one photograph, and their sizes are estimates. The tablet's words are transcribed. The university seal is only a plain round boss. The other three towers were not photographed from the front, so they repeat the stone shape and leave the panel blank.
+
+## Where the railway goes
+
+The Grand Junction line passes under the Boston end of the arch, crosses the river to Cambridge, runs northeast beside Vassar Street through MIT, and turns north near Kendall Square toward Somerville. In the State's track data and the City's street lines it meets Memorial Drive, Massachusetts Avenue, Main Street, Broadway, Binney Street and Cambridge Street. Only the river crossing is drawn here.
 
 ## Left out
 
-The roads under the Boston approach, the wording and seal on the bronze tablet, and the mural on a building beyond the Boston end.
+The roads under the Boston approach, the detail of the university seal, and the mural on a building beyond the Boston end.
 
 [An open proposal by another contributor](https://github.com/burhanazeem/open-cambridge/pull/113) draws the whole Grand Junction line with trains as a separate view. If both are merged, one of the two rail bridges should be switched off in that view.
 

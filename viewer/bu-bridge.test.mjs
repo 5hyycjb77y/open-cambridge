@@ -87,6 +87,7 @@ test("finite, bounded geometry with and without elevation", () => {
     });
     assert.equal(!!bridge.getObjectByName("Grand Junction rail bridge"), enabled);
     assert(bridge.getObjectByName("BU Bridge rivets").count < 9000);
+    assert(bridge.getObjectByName("BU Bridge tablet and state arms"));
     assert(triangles > 20000 && triangles < 235000, `${triangles} triangles`);
     console.log(enabled ? "with elevation" : "level", triangles);
   }

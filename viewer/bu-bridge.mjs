@@ -5,6 +5,7 @@
 // photographs. See walk/BU-BRIDGE.md.
 import * as T from "three";
 import { graffiti } from "./bu-graffiti.mjs";
+import { bronze, towerFronts } from "./bu-tablet.mjs";
 
 // Last two nodes of the City's "BU Bridge" path, extended back to its start.
 const node = [437, -9000],
@@ -322,7 +323,7 @@ function masonry({ beam, block, rod, ball }, { quad, strip }, g) {
   // Granite parapets on the approaches, with a rounded coping.
   for (const side of [-1, 1]) {
     const o = side * 30.4;
-    for (const [from, to] of [[14, a - 4], [b + 4, head], [head + 9, END]]) {
+    for (const [from, to] of [[14, a - 5], [b + 5, head], [head + 9, END]]) {
       for (let s = from; s < to - 0.01; s += 12) {
         const e = Math.min(to, s + 12);
         beam([s, g(s) + 1.5, o], [e, g(e) + 1.5, o], 1.25, 3.4, granite);
@@ -330,6 +331,8 @@ function masonry({ beam, block, rod, ball }, { quad, strip }, g) {
         beam([s + 0.04, g(s) + 3.7, o], [e - 0.04, g(e) + 3.7, o], 1.2, 0.22, coping);
       }
       for (const s of to - from > 80 ? [from, (from + to) / 2, to] : [from, to]) {
+        // The wall runs straight into a tower, without a post.
+        if (towers.some((t) => Math.abs(t - s) < 9)) continue;
         block(s, o, g(s) - 0.5, g(s) + 3.9, 4.4, 2, granite);
         block(s, o, g(s) + 3.9, g(s) + 4.6, 5, 2.5, coping);
       }
@@ -355,26 +358,21 @@ function masonry({ beam, block, rod, ball }, { quad, strip }, g) {
       const o = side * 34,
         d = g(s);
       block(s, o, -10, d + 1, 10.5, 9.5, granite);
-      block(s, o, d + 1, d + 4.6, 8.6, 7.8, granite);
-      block(s, o, d + 4.6, d + 5.3, 9.1, 8.3, coping);
-      block(s, o, d + 5.3, d + 13.4, 7.4, 6.6, granite);
-      // Bound bundles carved on the shaft.
+      block(s, o, d + 1, d + 2.7, 10.2, 7.8, granite);
+      block(s, o, d + 2.7, d + 3.1, 10, 7.4, coping);
+      block(s, o, d + 3.1, d + 13.5, 9.4, 6.6, granite);
+      block(s, o, d + 3.1, d + 5.4, 10, 5.6, granite);
+      // Bound bundles carved on the two narrow ends.
       for (const h of [6.4, 11.4]) {
-        block(s, o, d + h, d + h + 1.5, 7.9, 7.1, coping);
-        block(s, o, d + h + 0.5, d + h + 1, 8.3, 7.5, granite);
+        block(s, o, d + h, d + h + 1.5, 9.9, 5.4, coping);
+        block(s, o, d + h + 0.5, d + h + 1, 10.2, 5.6, granite);
       }
-      for (let k = -2; k <= 2; k++) {
-        for (const w of [-1, 1]) {
-          rod([s + k * 1.35, d + 7.8, o + w * 3.35], [s + k * 1.35, d + 11.5, o + w * 3.35], 1.15, coping);
-          rod([s + w * 3.75, d + 7.8, o + k * 1.2], [s + w * 3.75, d + 11.5, o + k * 1.2], 1.05, coping);
-        }
-      }
-      block(s, o, d + 13.4, d + 14.1, 8.4, 7.6, coping);
-      block(s, o, d + 14.1, d + 14.9, 9.6, 8.8, coping);
-      block(s, o, d + 14.9, d + 18.2, 6.6, 5.8, granite);
-      block(s, o, d + 18.2, d + 18.7, 7.1, 6.3, coping);
-      // Plain bronze tablet facing the sidewalk. Its text is not copied.
-      if (s === b && side > 0) block(s, o - 4, d + 1.6, d + 4.2, 3.6, 0.35, 0x4a4135);
+      for (let k = -2; k <= 2; k++)
+        for (const w of [-1, 1]) rod([s + w * 4.7, d + 7.8, o + k * 1.05], [s + w * 4.7, d + 11.5, o + k * 1.05], 1, coping);
+      block(s, o, d + 13.3, d + 14, 10.1, 6.3, granite);
+      block(s, o, d + 14, d + 14.75, 10.6, 6.4, coping);
+      block(s, o, d + 14.75, d + 18.2, 7.4, 5, granite);
+      block(s, o, d + 18.2, d + 18.7, 7.9, 5.5, coping);
     }
   // Side walls carry a masonry arch between each tower and its bank.
   const openings = [[120, 173], [491, 546]];
@@ -624,11 +622,16 @@ function railBridge(scene, terrain) {
         for (let k = 0; k <= count; k++) {
           const u = a + 0.3 + ((b - a - 0.6) * k) / count;
           for (const face of [-1, 1])
-            beam([u, low, d + face * 0.42], [u, high, d + face * 0.42], 0.5, 0.2, face === side && outer ? paint.rib(i, k, side) : rustDark);
+            beam([u, low, d + face * 0.42], [u, high, d + face * 0.42], 0.5, 0.2, paint.rib(i, k, face, face === side && outer));
+        }
+        // Two service pipes on brackets along the downstream side.
+        if (live && side < 0) {
+          for (const [h, o] of [[low + 1.5, -1.5], [low + 0.7, -1.75]]) beam([a, h, d + o], [b, h, d + o], 0.5, 0.5, 0x9b8f88, "rod");
+          for (let u = a + 3; u < b; u += 7) beam([u, low + 0.45, d], [u, low + 1.15, d - 2.1], 0.3, 0.25, 0xb59a86);
         }
         // Painted faces: both outsides, and the insides seen from the deck.
         paint.girder(i, a, b, low + 0.2, high - 0.2, d + side * 0.2, side, outer);
-        paint.girder(i + 2, a, b, low + 0.2, high - 0.2, d - side * 0.2, -side, false);
+        paint.girder(i, a, b, low + 0.2, high - 0.2, d - side * 0.2, -side, false);
       }
     }
     for (let i = 0; i < 6; i++) {
@@ -659,7 +662,7 @@ function railBridge(scene, terrain) {
     const blue = i === 2 || i === 3 || i === 4;
     beam(p(from, (m - 11) / 2), p(to, (m - 11) / 2), 8, m + 9, bank ? 0x8d8271 : blue ? 0x8f8674 : 0x9b907d);
     beam(p(from - 0.6, m - 0.7), p(to + 0.6, m - 0.7), 9.2, 1.4, 0xa89d89);
-    if (!bank) paint.pier(i, p, from, to, 0.4, m - 1.5, 4.06, e);
+    if (!bank) paint.pier(i, p, from, to, -3, m - 1.5, 4.06, e);
     // Bearing blocks under each girder.
     for (const d of [-7, 7, 10, 24]) block(u + skew(d), d, m - 0.1, m + 0.4, 3, 2, rustDark);
   });
@@ -728,6 +731,8 @@ export function buBridge(scene, terrain) {
   arch(draw, level);
   railing(draw, level);
   masonry(draw, skin, level);
+  towerFronts(road, draw, towers, level, { granite, coping });
+  bronze(road, towers[1], level(towers[1]));
   roadway(draw, skin, paint, level);
   rivets(road, level);
   if (terrain.enabled) stairs(draw, level, (x, y) => terrain.land.elevationAt(x, y));
