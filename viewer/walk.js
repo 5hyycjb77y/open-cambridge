@@ -7,6 +7,7 @@ import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { streetsideLife } from "./streetside-life.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
+import { boathouseGrove } from "./district-riverside.mjs";
 import { addDecks } from "./neighborhoods/decks.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
@@ -15,6 +16,7 @@ import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { stationWork, districtStudy, districtSites, districtLayer, districtHeight } from "./districts.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
+import { matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { stride, walkDetail, avenueRange, streetDensity, shadowTile, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
 import { avenueDistance, onAvenue, avenueLayerSteps, skylineSteps, isAvenueStudy } from "./avenue.mjs";
@@ -39,7 +41,7 @@ import { drawTactile } from "./tactile.mjs";
 import { drawApproachSigns } from "./approach-signs.mjs";
 import { afterRain, precipitation } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
-import { watchLiveWeather } from "./live-weather.js";
+import { watchLiveWeather, resolveLiveLook } from "./live-weather.js";
 import { createSkyMenu } from "./sky-menu.mjs";
 import { createTimeMachine } from "./time-machine.mjs";
 import { domeCamera, domeStop, domeViews, finishCrown, mountCruiser, showsCruiser } from "./dome-hack.mjs";
@@ -76,6 +78,9 @@ import {
 } from "./bike.mjs";
 import { finishNow, runSlices } from "./slices.mjs";
 import { drawGroundSteps } from "./ground.js";
+import { nearDeck, riverWall } from "./harvard-deck.mjs";
+import { riverBank, nearBasin } from "./river-level.mjs";
+import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeSquareDetails, drapeProps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { housesSteps, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
@@ -87,6 +92,7 @@ import { generateTreeSteps, greenery } from "./green.js";
 import { treeShapes } from "./tree-mesh.mjs";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
+import { buBridge, nearBridge, overBridge, shareRailway } from "./bu-bridge.mjs";
 import { riverPark, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
@@ -97,6 +103,7 @@ import { bikeCard } from "./bikes.js";
 import { walkTrains, CONSISTS } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
 import { walkBuses, stopStatus } from "./walk-buses.js";
+import { walkGrandJunction } from "./walk-gj.js";
 import { busCard } from "./bus.js";
 import { carFreeData, version, viewName } from "./car-free.js";
 import { furnishPlaza, nearSquare, pavePlaza, visiblePlaza } from "./walk-car-free.js";
@@ -233,6 +240,9 @@ let trains = null,
   trainsLoading = null,
   trainWait = 0,
   trainCount = 0;
+// Proposed Grand Junction rail (viewer/walk-gj.js): a what-could-be scene, loaded on first use.
+let gj = null,
+  gjLoading = null;
 // Live buses (viewer/walk-buses.js), loaded the same way.
 let buses = null,
   busesLoading = null;
@@ -480,6 +490,33 @@ async function showBuses(on, persist = true) {
     busFailure = false;
     expireTransitTip(buses, 0);
   }
+  dirty = true;
+}
+// Let the active proposal supply the rails. Use its schematic bridge only
+// while the detailed river crossing is absent (including level terrain).
+function syncRailBridge() {
+  if (!gj) return;
+  gj.plainBridge = !shareRailway(river, gj.visible);
+}
+async function showGrandJunction(on) {
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("gj", "1");
+  else url.searchParams.delete("gj");
+  history.replaceState(null, "", url);
+  if (on) {
+    gjLoading ??= walkGrandJunction(city, water, () => terrain);
+    try {
+      gj = await gjLoading;
+    } catch (err) {
+      gjLoading = null;
+      throw err;
+    }
+    if (!$("gj").checked) return;
+    gj.update();
+    notice("Proposed: passenger rail on the Grand Junction, from the 2024 Grand Junction Transit Study. Not planned or funded.", 6000);
+  }
+  if (gj) gj.visible = on;
+  syncRailBridge();
   dirty = true;
 }
 // Where to stand to look down the Brattle Street block from the Mass Ave end.
@@ -785,7 +822,20 @@ function inlandCourt(x, y) {
     Math.hypot(x - domeStop.focus[0], y - domeStop.focus[1]) < 700 && !nearMemorial(x, y);
 }
 async function buildBlock(seq, x, y, force) {
-  const bank = !state.plain && state.memorial && nearMemorial(x, y);
+  const bank = !state.plain && state.memorial && (nearMemorial(x, y) || nearBridge(x, y));
+  const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial);
+  if (changed && river) {
+    dispose(river);
+    river = null;
+  }
+  if (changed || terrain.raised !== bank) {
+    terrain.raised = bank;
+    terrainSites.clear();
+    // The selected parcel and estimate can outlive a block. Reseat both
+    // when switching the illustrated grade beneath them (e.g. 515 Memorial).
+    marked = undefined;
+    if (envelope && P[selected]) seatEnvelope();
+  }
   const station = !bank && !state.plain && state.districts && state.memorial &&
     byRow.has(17920) && near(byRow.get(17920).box, x, y, 750);
   const [missing, records] = await Promise.all([
@@ -822,6 +872,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // facades. The Avenue skyline and Memorial's linked wings can also draw
   // buildings outside the local block.
   const keep = (b) => !gone.has(b[4]) && (cleared < 0 || b[5][0]?.[0] !== cleared);
+  const basin = bank && terrain.enabled && terrain.basin && nearBasin(x, y);
+  // The same selection drives both omission and drawing. A cleared lot or
+  // approved project must never grow a second shelter from the scenery.
+  const shelters = basin ? sheltersAt(x, y, byRow, keep) : null;
+  if (shelters) for (const row of shelters.keys()) gone.add(row);
   const group = B.filter((b) => near(b.box, x, y, 760) && keep(b));
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024, sharpness);
@@ -840,9 +895,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const harvard = !state.plain && nearHarvard(x, y);
   const distantSites = new Map();
   const frontages = !state.plain && state.districts
-    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites) : null;
+    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites, terrain.enabled) : null;
   yield;
   const points = state.plain ? [] : blockTrees(x, y, along, local);
+  if (frontages?.has(3751)) boathouseGrove({ tree: (...point) => points.push(point) }, x, y);
   courtPlantings(frontages, {
     tree: (...point) => points.push(point),
     shrub: (...point) => points.push(["shrub", ...point]),
@@ -876,7 +932,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   }
   yield;
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
-  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined, finish);
+  const deck = !state.plain && state.avenue && nearDeck(x, y);
+  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null);
   if (finish) {
     drawTactile(g, x, y);
     yield;
@@ -899,9 +956,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
   yield;
-  if (!state.plain) streetscape(g, streets, x, y, fixtures,
+  const openings = gateOpenings(frontages, gates);
+  const railing = basin && matchingRailings(local.perimeters);
+  if (!state.plain) streetscape(g, local, x, y, fixtures,
     (...run) => (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
-    gateOpenings(frontages, gates));
+    railing ? (...run) => railingRest(...run) ?? openings?.(...run) : openings);
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
   if (finishGlass) {
@@ -951,6 +1010,12 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield* drapeGroundSteps(pavement, terrain, x, y);
   yield;
   drapeProps(g, terrain, surfaceCount);
+  if (deck) riverWall(g, x, y, terrain, basin);
+  if (basin) {
+    riverBank(g, x, y, terrain, deck);
+    yield;
+    riverPath(g, x, y, terrain, innerWidth < 700, shelters, railing);
+  }
   yield;
   if (fittings) drapeDetails(fittings, terrain);
   if (street) drapeDetails(street.life, terrain);
@@ -979,7 +1044,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     studyRoofs(h, byId, byRow, nextBankRows, records, x, y);
   yield;
   const aprons = nextDistrict?.finish();
-  if (aprons) aprons.geometry = yield* drapeGeometrySteps(aprons.geometry, terrain, [x, y]);
+  for (const mesh of [aprons, nextDistrict?.gravel])
+    if (mesh) mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, [x, y]);
   yield;
   street?.finish();
   yield;
@@ -1067,9 +1133,14 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // worker job. A newer camera can supersede this block while it waits.
   if (bank && !river) {
     river = riverPark(city, true);
-    drapeDetails(river, terrain);
+    drapeDetails(river, terrain.land ?? terrain);
   }
+  // Omit the steelwork until the crossing could enter the 2,200 ft
+  // view. Include a block of slack, then reuse it across block swaps.
+  if (bank && nearBridge(x, y, 2600) && !river.getObjectByName("BU Bridge"))
+    buBridge(river, terrain);
   if (river) river.visible = bank;
+  syncRailBridge();
   lighting.corridor(!state.plain);
   bankRows = nextBankRows;
   avenue = street;
@@ -1100,6 +1171,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   city.add(g, h, t);
   placed = new Set(planned.map((m) => m.id));
   if (trains?.visible && trains.xray) xrayGround(true, g);
+  if (embedGhost) ghostBuildings(true);
   anchor = [x, y];
   shadowCenter = shadowTile(...blockCenter(at()));
   shadowAt(...shadowCenter);
@@ -2055,6 +2127,15 @@ function draw() {
     // Stay clear of a hill behind the camera.
     cam.position.set(x, Math.max(range * Math.sin(angle) + level, terrain.elevationAt(x, y) + 30), -y);
     cam.lookAt(pivot[0] + dx * below, level + below * 0.35, -pivot[1] - dy * below);
+    // An eye camera on or beside the story's train replaces the orbit view.
+    if (embedFollow && embedEye && gj?.visible) {
+      const at = (q) => q && gj.heroPoint(q[0] === "len" ? -gj.heroLength + (q[3] || 0) : q[0], q[1], q[2]);
+      const from = at(embedEye.from), to = at(embedEye.to);
+      if (from && to) {
+        cam.position.set(...from);
+        cam.lookAt(...to);
+      }
+    }
   } else {
     if (cam.near !== STREET_NEAR) {
       cam.near = STREET_NEAR;
@@ -2096,6 +2177,8 @@ function draw() {
     cam.far = far;
     cam.updateProjectionMatrix();
   }
+  // The story page frames wider rooftop views, so its embedded view uses thinner haze.
+  if (state.roof && document.body.classList.contains("embed")) city.fog.density *= 0.45;
   skybox.position.copy(cam.position);
   const [cx, cy] = blockCenter(s);
   // Recalculate for a new viewpoint, even if the clock is paused.
@@ -2123,7 +2206,7 @@ function draw() {
   // The pavement mirror and the main view must share the current wire layer.
   network.syncOverhead(s, !localView && !roof && (!state.plain || network.mode) &&
     !utilities.mode && !riverDesign, avenue?.life.userData, terrain, previousMaterials);
-  const glow = wet || liveLook?.nightFactor > 0 || timedLook?.nightFactor > 0;
+  const glow = wet || (embedNight || liveLook)?.nightFactor > 0 || timedLook?.nightFactor > 0;
   // The transparent X-ray copies have no mirror sampler.
   const reflective = wet && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
   if (evening && (!glow || evening.wet !== reflective)) {
@@ -2327,8 +2410,211 @@ function animateWeather(dt) {
   weatherElapsed = dirty ? 0 : weatherElapsed % interval;
   return true;
 }
+// Embedded in another Open Cambridge page (?embed=1), such as the Grand Junction story: the menus are
+// hidden and the page steers the rooftop camera and the Grand Junction layer with window messages
+// from the same origin: {gj: "view", x, y, yaw, range, angle, ms}, {gj: "plan", id},
+// {gj: "clock", minute, rate, play}, {gj: "ride", on}. A status message goes back every half second.
+let embedTween = null, embedRide = false, embedFollow = null, embedChase = null, embedGhost = false, embedEye = null, embedNight = null, embedPass = null;
+// See-through buildings for the story page, so a train behind them stays in view. Each building mesh
+// swaps its material for a faint copy, cached per material, and swaps back when turned off.
+const ghostMats = new Map();
+function ghostBuildings(on) {
+  solids?.traverse((o) => {
+    if (!o.isMesh) return;
+    if (on) {
+      o.userData.solidMat ??= o.material;
+      const list = Array.isArray(o.userData.solidMat) ? o.userData.solidMat : [o.userData.solidMat];
+      const ghosts = list.map((m) => {
+        if (!ghostMats.has(m)) {
+          const g = m.clone();
+          Object.assign(g, { transparent: true, opacity: 0.16, depthWrite: false });
+          ghostMats.set(m, g);
+        }
+        return ghostMats.get(m);
+      });
+      o.material = Array.isArray(o.userData.solidMat) ? ghosts : ghosts[0];
+      o.castShadow = false;
+    } else if (o.userData.solidMat) {
+      o.material = o.userData.solidMat;
+      o.castShadow = true;
+    }
+  });
+  renderer.shadowMap.needsUpdate = true;
+  dirty = true;
+}
+function embedMode() {
+  document.body.classList.add("embed");
+  $("gj").checked = true;
+  const ready = showGrandJunction(true);
+  addEventListener("message", async (e) => {
+    if (e.origin !== location.origin || !e.data || typeof e.data.gj !== "string") return;
+    const m = e.data;
+    await ready;
+    if (m.gj === "view") {
+      if (!state.roof) changeView(true);
+      const to = { x: +m.x, y: +m.y, yaw: +m.yaw, range: +m.range, angle: +m.angle };
+      const from = { x: (focusB || [at().x, at().y])[0], y: (focusB || [at().x, at().y])[1], yaw: state.yaw, range: state.range, angle: state.angle };
+      // Load the city around the destination while the camera travels.
+      const keep = focusB;
+      focusB = [to.x, to.y];
+      loadBlock(true).catch(error);
+      focusB = keep || [from.x, from.y];
+      embedTween = { from, to, t0: performance.now(), ms: Math.max(1, +m.ms || 1600) };
+      embedRide = false;
+      embedFollow = embedChase = embedPass = null;
+      gj?.setHero(null);
+    } else if (m.gj === "plan") gj?.setProposal(m.id);
+    else if (m.gj === "clock") gj?.setClock({ minute: m.minute, rate: m.rate, play: m.play });
+    else if (m.gj === "ride") embedRide = !!m.on;
+    else if (m.gj === "xray") {
+      // {gj: "xray", on}: see-through buildings.
+      if (embedGhost !== !!m.on) {
+        embedGhost = !!m.on;
+        ghostBuildings(embedGhost);
+      }
+    } else if (m.gj === "passAt") {
+      if (embedPass) embedPass.k = Math.min(1, Math.max(0, +m.k || 0));
+    } else if (m.gj === "night") {
+      // {gj: "night", on}: a clear night, about two hours after sunset, with lit windows and street lamps.
+      const night = m.on ? resolveLiveLook({ elevation: -24, azimuth: 300 }, null) : null;
+      gj?.setNight(!!night);
+      if (!!night !== !!embedNight) {
+        embedNight = night;
+        applyLighting();
+      }
+    } else if (m.gj === "pass") {
+      // {gj: "pass", from, to, ms, kind, cars}: run one train past a fixed camera, over and over;
+      // {gj: "pass", off: true} stops.
+      // scrub: true holds the train still until {gj: "passAt", k} places it k of the way from `from` to `to`.
+      embedPass = m.off ? null : { from: +m.from, to: +m.to, ms: Math.max(1000, +m.ms || 12000), kind: m.kind || "freight", cars: m.cars, t0: performance.now(), scrub: !!m.scrub, k: Math.min(1, Math.max(0, +m.k || 0)) };
+      if (!embedPass) gj?.setHero(null);
+      // cam: {side, range, angle} keeps the camera beside the passing train instead of fixed.
+      // With cam.at, the camera is set once, as it would be beside a train at that distance, and stays put.
+      else if (m.cam) {
+        if (!state.roof) changeView(true);
+        embedFollow = { side: +m.cam.side || 0.9, range: +m.cam.range || 360, angle: +m.cam.angle || 0.5, shift: +m.cam.shift || 0, up: +m.cam.up || 0, cab: false, snap: true };
+        embedTween = null;
+        if (m.cam.at != null) {
+          gj?.setHero(+m.cam.at, embedPass.kind, embedPass.cars);
+          embedStep();
+          const keep = focusB;
+          focusB = keep;
+          loadBlock(true).catch(error);
+          embedFollow = null;
+        }
+      }
+    } else if (m.gj === "landmark") {
+      // {gj: "landmark", x, y, r, h, top, label}: ring and label a building; {gj: "landmark"} clears it.
+      gj?.setLandmark(m.label ? { x: +m.x, y: +m.y, r: +m.r || 180, h: +m.h || 120, top: +m.top || 260, label: String(m.label) } : null);
+    } else if (m.gj === "walkshed") {
+      // {gj: "walkshed", on}: the half-mile band around the tracks, seen from high enough to take it in.
+      gj?.setWalkshed(!!m.on);
+      cam.far = m.on ? 14000 : 1450;
+      cam.updateProjectionMatrix();
+      lighting.setFog(state.plain, state.roof);
+      if (state.roof) city.fog.density *= m.on ? 0 : 0.45;
+    }
+    else if (m.gj === "chase") {
+      // {gj: "chase", side, range, angle}: keep the camera beside whichever timetable train is
+      // nearest the middle of Cambridge; {gj: "chase", off: true} stops.
+      embedChase = m.off ? null : { side: +m.side || 1.1, range: +m.range || 300, angle: +m.angle || 0.34, shift: +m.shift || 0 };
+      if (embedChase) embedPass = null;
+      if (embedChase) {
+        if (!state.roof) changeView(true);
+        embedFollow = null;
+        gj?.setHero(null);
+        embedTween = null;
+      }
+    } else if (m.gj === "follow") {
+      // {gj: "follow", at, side, range, angle}: place the story's train and keep the camera on it;
+      // {gj: "follow", off: true} hands the train back to the timetable.
+      if (m.off) {
+        embedFollow = null;
+        embedEye = null;
+        gj?.setHero(null);
+      } else {
+        if (!state.roof) changeView(true);
+        embedPass = null;
+        gj?.setHero(+m.at, m.kind, m.cars, !!m.inside);
+        // cab: look down the track from just behind the front of the train.
+        embedFollow = { side: +m.side || 0, range: +m.range || 260, angle: +m.angle || 0.32, shift: +m.shift || 0, lead: +m.lead || 0, toward: Array.isArray(m.toward) ? m.toward.map(Number) : null, cab: !!m.cab, snap: !!m.snap };
+        // eye: {from: [off, lat, h], to: [off, lat, h]} puts the camera at a point on or beside the train
+        // (inside a car, at the track) looking at another, in feet relative to the train's front.
+        embedEye = m.eye || null;
+        embedTween = null;
+        embedRide = false;
+      }
+    }
+    dirty = true;
+  });
+  setInterval(() => {
+    if (gj && parent !== window) parent.postMessage({ gj: "status", ...gj.status() }, location.origin);
+  }, 500);
+}
+function embedStep() {
+  if ((embedFollow || embedChase) && !embedTween && gj?.visible) {
+    // Ease toward a view beside the train, so the train stays centered as it moves.
+    const cfg = embedFollow || embedChase, v = embedFollow ? gj.heroView() : gj.trainView();
+    if (v) {
+      const k = cfg.snap ? 1 : cfg.cab ? 0.35 : 0.12;
+      let point = cfg.cab && v.ahead ? v.ahead : v.mid;
+      // toward: [x, y, k] pulls the pivot part of the way to a landmark, so the train and it share the frame.
+      if (cfg.toward) point = [point[0] + (cfg.toward[0] - point[0]) * cfg.toward[2], point[1] + (cfg.toward[1] - point[1]) * cfg.toward[2]];
+      const yaw = v.heading + cfg.side, shift = cfg.shift || 0, lead = cfg.lead || 0, up = cfg.up || 0;
+      // shift (feet) moves the camera's pivot to screen-left, so the train sits right of center;
+      // lead (feet) moves it up the line ahead of the train, to bring a landmark into the frame.
+      const target = {
+        // up (feet) pulls the pivot back toward the camera, which raises the train in the frame.
+        x: point[0] - Math.cos(yaw) * shift + Math.sin(v.heading) * lead - Math.sin(yaw) * up,
+        y: point[1] + Math.sin(yaw) * shift + Math.cos(v.heading) * lead - Math.cos(yaw) * up,
+        yaw,
+      };
+      if (!focusB) focusB = [target.x, target.y];
+      focusB = [focusB[0] + (target.x - focusB[0]) * k, focusB[1] + (target.y - focusB[1]) * k];
+      let dyaw = target.yaw - state.yaw;
+      dyaw = ((dyaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+      state.yaw += dyaw * k;
+      state.range += (cfg.range - state.range) * k;
+      state.angle += (cfg.angle - state.angle) * k;
+      if (Math.hypot(focusB[0] - anchor[0], focusB[1] - anchor[1]) > 260 && !building) loadBlock(true).catch(error);
+      dirty = true;
+    }
+    return;
+  }
+  if (embedTween) {
+    const { from, to, t0, ms } = embedTween, k = Math.min(1, (performance.now() - t0) / ms);
+    const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    let dyaw = to.yaw - from.yaw;
+    dyaw = ((dyaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    focusB = [from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e];
+    state.yaw = from.yaw + dyaw * e;
+    state.range = from.range + (to.range - from.range) * e;
+    state.angle = from.angle + (to.angle - from.angle) * e;
+    if (k >= 1) {
+      embedTween = null;
+      loadBlock(true).catch(error);
+    }
+    dirty = true;
+  } else if (embedRide && gj?.visible) {
+    const lead = gj.lead();
+    if (lead) {
+      focusB = lead.ahead;
+      state.yaw = Math.atan2(lead.ahead[0] - lead.at[0], lead.ahead[1] - lead.at[1]);
+      state.range = 175;
+      state.angle = 0.1;
+      if (Math.hypot(focusB[0] - anchor[0], focusB[1] - anchor[1]) > 300 && !building) loadBlock(true).catch(error);
+      dirty = true;
+    }
+  }
+}
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
+  if (embedPass && gj?.visible) {
+    const p = embedPass, k = p.scrub ? p.k : ((performance.now() - p.t0) % (p.ms + 2500)) / p.ms;
+    gj.setHero(k <= 1 ? p.from + (p.to - p.from) * k : p.to, p.kind, p.cars, k > 1);
+    dirty = true;
+  }
+  if (embedTween || embedRide || embedFollow || embedChase) embedStep();
   if(placeBusy || $("course").open){requestAnimationFrame(frame);return}
   timeMachine.tick();
   if (cruiser?.group.visible && !localView && !document.hidden) {
@@ -2408,6 +2694,10 @@ function frame() {
       if (!$("detail").hidden) refreshPlaces($("parcel"), shopDate());
       dirty = true;
     }
+  }
+  if (gj?.visible && !localView) {
+    gj.update();
+    dirty = true;
   }
   if (buses?.visible && !localView) {
     const s = at(), target = ride && !ride.rail ? ride.target : null;
@@ -2558,7 +2848,9 @@ function applyLighting() {
       () => { dirty = true; }, () => notice("Stars unavailable. Reopen Time Machine to retry."));
   }
   updateStars?.(timedLook, renderer.getPixelRatio());
-  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, timedLook ?? liveLook);
+  renderer.shadowMap.enabled = embedNight
+    ? lighting.set("live", false, innerWidth < 700, embedNight)
+    : lighting.set(state.light, state.plain, innerWidth < 700, timedLook ?? liveLook);
   if (trees) {
     lighting.tintTrees(trees);
     if (avenue?.brookTrees) lighting.tintTrees(avenue.brookTrees);
@@ -2864,7 +3156,10 @@ async function reportEvidence(panel, b, p) {
 let doors = new Map();
 function showAddresses() {
   const el = $("lotAddresses"), p = P[chosen?.[5][0]?.[0]];
-  if (el && p) el.innerHTML = addressList(doors.get(p[2]), p[0], clean);
+  if (el && p) {
+    const door = districtStudy(chosen)?.address || p[0];
+    el.innerHTML = addressList(doors.get(p[2]), door, clean);
+  }
 }
 function describe(b) {
   trips?.close();
@@ -2873,7 +3168,9 @@ function describe(b) {
   chosen = b;
   setWalk(false);
   const p = P[b[5][0]?.[0]],
-    site = p?.[0] || "Structure " + b[0],
+    // A park parcel can hold several buildings, each with its own door number.
+    door = districtStudy(b)?.address,
+    site = door || p?.[0] || "Structure " + b[0],
     model = b[6],
     material = b[7];
   const pilot = ids.has(b[0]),
@@ -2918,7 +3215,7 @@ function describe(b) {
     (p ? '<div id="envelope"></div>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
-    (landmark || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : "") +
+    (landmark || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : door && p?.[0] ? line("Parcel address",p[0]) : "") +
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=
@@ -3236,9 +3533,9 @@ function controls(locate) {
     }
     const campus = landmarks.filter(l => !query || (query.length >= 3 && l.search.split(" ").some(name => name.startsWith(query))));
     const tunnels = !query || (query.length >= 3 && ["tunnels", "mittunnels", "statatunnels", "mit", "stata"].some(name => name.startsWith(query)));
-    const matches=matchPlaces(query);
+    const matches=matchPlaces(query), spans=matchBridges(query);
     // A named place is a real match. Skip spelling suggestions, such as State St for Stata.
-    if ((hits[0]?.corrected || hits[0]?.nearby) && (campus.length || tunnels || matches.length)) hits = [];
+    if ((hits[0]?.corrected || hits[0]?.nearby) && (campus.length || tunnels || matches.length || spans.length)) hits = [];
     found = hits;
     if (!hits.length) list.innerHTML = "<span>No match. Try another number, street or map-lot.</span>";
     else
@@ -3262,9 +3559,13 @@ function controls(locate) {
         (tunnels ? link("campus/?site=mit&view=tunnels","MIT tunnels","Cutaway") : "");
       list.innerHTML = (query ? "" : "<span>Explore a campus</span>") + items + (hits.length ? list.innerHTML : "");
     }
-    if(matches.length){
-      const items=matches.map(p=>'<button data-place="'+p.id+'">'+p.title+'<small>'+p.hint+'</small></button>').join("");
-      list.innerHTML='<span>Walk here</span>'+items+(hits.length||campus.length||tunnels?list.innerHTML:"");
+    if (matches.length || spans.length) {
+      const places = matches.map(p => '<button data-place="'+p.id+'">'+p.title+'<small>'+p.hint+'</small></button>').join("");
+      const bridges = spans.map(b => '<button data-stop="'+b.stop+'">'+b.title+'<small>'+b.hint+'</small></button>').join("");
+      const other = hits.length || campus.length || tunnels ? list.innerHTML : "";
+      const first = namesBridge(query) || !other;
+      const items = places + (first ? bridges : "");
+      list.innerHTML = (items ? '<span>Walk here</span>' + items : "") + other + (first ? "" : bridges);
     }
     fitSearch();
   }
@@ -3315,7 +3616,11 @@ function controls(locate) {
     const btn = e.target.closest("button");
     if (btn) {
       q.blur();
-      if (btn.dataset.place)goPlace(placeFor(btn.dataset.place)).catch(error);
+      if (btn.dataset.stop) {
+        q.value = "";
+        list.replaceChildren();
+        visitStop("#massave=" + btn.dataset.stop);
+      } else if (btn.dataset.place)goPlace(placeFor(btn.dataset.place)).catch(error);
       else if (btn.dataset.campus) location.assign(btn.dataset.campus);
       else {
         const { lot, label, building, point } = found[+btn.dataset.hit];
@@ -3739,6 +4044,12 @@ function controls(locate) {
       e.target.checked = !!sites;
       notice("New construction could not load.");
     });
+  $("gj").onchange = (e) =>
+    showGrandJunction(e.target.checked).catch((err) => {
+      console.error(err);
+      e.target.checked = false;
+      notice("The Grand Junction proposal could not load.");
+    });
   $("shops").onchange = (e) =>
     showShops(e.target.checked).catch((err) => {
       console.error(err);
@@ -3751,7 +4062,7 @@ function controls(locate) {
     // must not trigger the click handler that turns trains on.
     const xray = params.get("xray") === "1";
     $("xray").checked = xray;
-    for (const name of ["trains", "buses", "shops", "bikes"]) {
+    for (const name of ["trains", "buses", "shops", "bikes", "gj"]) {
       const control = $(name), on = params.get(name) === "1";
       if (control.checked === on) continue;
       control.checked = on;
@@ -3997,7 +4308,7 @@ async function start() {
   const measured = await elevation;
   if (measured) {
     try {
-      terrain = createTerrain(measured, water);
+      terrain = overBridge(createTerrain(measured, water));
     } catch (e) {
       console.warn("Invalid elevation grid. Showing level ground.", e);
     }
@@ -4088,6 +4399,7 @@ async function start() {
   if(!localView)renderer.compile(city, cam);
   clock.start();
   frame();
+  if (new URLSearchParams(location.search).get("embed") === "1") embedMode();
   $("cover").hidden = true;
   await trips.startFromUrl();
 }

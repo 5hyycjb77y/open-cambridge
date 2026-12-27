@@ -13,6 +13,7 @@ import { atlasBytes, buildingFinish } from "./memorial-buildings-finish.mjs";
 import { buildingSectors } from "./memorial-buildings.mjs";
 import { addPaths, walkExclusions } from "./memorial-paths.mjs";
 import { addWaterfront } from "./memorial-waterfront.mjs";
+import { addBeach } from "./magazine-beach.mjs";
 
 export function riverPark(scene, flat = false) {
   const bank = new T.Group();
@@ -21,6 +22,7 @@ export function riverPark(scene, flat = false) {
   addPaths(bank, route, undefined, flat);
   addRiver(bank, route);
   addWaterfront(bank, route, { flat });
+  addBeach(bank);
   scene.add(bank);
   return bank;
 }
@@ -30,9 +32,32 @@ const contains = (table) => {
 };
 const planted = contains([...inventory.trees, ...walkExclusions]),
   lit = contains([...inventory.lamps, ...walkExclusions]);
+// The park draws chain link around the pool. Keep the City's original
+// runs in Geometry and when the waterfront is off, independently of the
+// building studies. A revised survey should be reviewed before hiding it.
+const poolFences = new Map([
+  [3366, [
+    -8737,-78395,-8855,-78066,-8891,-77979,-8929,-77905,-8888,-77881,
+  ]],
+  [12794, [
+    -8939,-77789,-8913,-77836,-8875,-77902,-8663,-78266,-8642,-78291,-8609,-78312,
+    -8576,-78326,-8530,-78339,-8396,-78268,-8114,-78109,-8077,-78077,-8048,-78027,
+    -8040,-77951,-7889,-77861,-7967,-77718,-8126,-77811,-8186,-77731,-8199,-77716,
+    -8244,-77678,-8281,-77654,-8342,-77629,-8444,-77596,-8526,-77594,-8624,-77612,
+    -8718,-77658,-8941,-77790,-9051,-77599,-9315,-77155,-9550,-76751,-9645,-76582,
+    -9880,-76179,-9696,-76068,-9120,-75749,-8982,-75984,
+  ]],
+]);
+function keepFence([id, kind, , line]) {
+  const expected = kind === "FENCE" && poolFences.get(id);
+  return !expected || expected.length !== line.length || expected.some((value, i) => value !== line[i]);
+}
 export function localStreets(streets) {
   return {
     ...streets,
+    perimeters: streets.perimeters?.fences
+      ? { ...streets.perimeters, fences: streets.perimeters.fences.filter(keepFence) }
+      : streets.perimeters,
     riverWater,
     isCharles,
     lights: (streets.lights || []).filter((p) => !lit(p)),

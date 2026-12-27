@@ -121,6 +121,9 @@ function plants() {
 
 // Keep every corner of a tuft off the paved riding surface. The bank
 // comes within a few feet of the path between River and Western.
+// The gravel landing beside the Riverside Boat Club has no reeds. See
+// walk/DISTRICT-RIVERSIDE.md. Values are east, north and radius in feet.
+const landing = [-1056, -7209, 7];
 function clearOfPath() {
   const { bikePath, widths } = riding;
   const grid = new Map();
@@ -140,6 +143,7 @@ function clearOfPath() {
       }
   }
   return (x, y, r) => {
+    if (Math.hypot(x - landing[0], y - landing[1]) < landing[2] + r) return false;
     const local = grid.get(Math.floor(x / 32) * 10000 + Math.floor(y / 32));
     if (!local) return true;
     for (const { x: a, y: b, dx, dy, edge } of local) {

@@ -3,11 +3,12 @@ import test from "node:test";
 import { readCity } from "./context.js";
 import { readFileSync } from "node:fs";
 import { gateOpenings, gates } from "./neighborhood-gates.mjs";
+import { studies as dewolfe } from "./district-dewolfe.mjs";
 import { studies as harvard } from "./neighborhood-harvard.mjs";
 import { studies as mid } from "./neighborhood-mid.mjs";
 import { studies as tech } from "./neighborhood-tech.mjs";
 import { studies as west } from "./neighborhood-west.mjs";
-const studies = { ...mid, ...harvard, ...tech, ...west };
+const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe };
 
 test("break only identified fence spans and keep the original vertices and winding", () => {
   const path = Object.freeze([0, 0, 100, 0, 100, 80, 180, 80]);

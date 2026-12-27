@@ -117,7 +117,7 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
     // to Mass Ave, while the waterfront draws the other wings of Killian Court.
     const sites = addLandmarks(walls, area, false);
     const reserved = new Set(ave && bank ? area.filter(studyFor).map((b) => b[4]) : []);
-    const frontages = districtSites(sites, x, y, mobile, hasModel);
+    const frontages = districtSites(sites, x, y, mobile, hasModel, null, null, false);
     for (const row of frontages.keys()) reserved.add(row);
     const illustrated = bank && records ? illustrateBank(walls, sites, byRow, records, new Set(), reserved) : null;
     // The court can extend outside this block. Exclude the full study from

@@ -35,6 +35,19 @@ export const gates = [
   // Short front-yard breaks on Prospect where the survey joins
   // the gate to the rest of the railing. See NEIGHBORHOOD-MID.md.
   { row: 14632, id: 2256, path: [26572, -38220, 26780, -37833], segment: 0, from: 0.427, to: 0.587 },
+  // The green river railing beside DeWolfe Boathouse, drawn from
+  // photographs. See dewolfe-boathouse.md.
+  {
+    row: 5,
+    id: 18371,
+    path: [
+      7375, -89080, 7544, -89116, 7861, -89195, 8078, -89241, 8399, -89332, 8430, -89349, 8542, -89387,
+      8736, -89445, 9008, -89505, 9306, -89540, 9611, -89556, 10682, -89517, 10685, -89574, 11224, -89599,
+    ],
+    segment: 12,
+    from: 0.557,
+    to: 1,
+  },
 ];
 
 // Match each cut against an entire survey run. Adjacent lengths retain

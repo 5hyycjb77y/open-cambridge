@@ -2,10 +2,11 @@
 import earcut from "earcut-atlas";
 import { massingFor } from "./massing.mjs";
 import { groupPins, permitCard, permitLines, permitsFor, permitSites, permitSteps, permitSummary, permitURL } from "./permits.mjs";
-import { addressesByLot, addressList, createSearch, placeAddressTip } from "./addresses.mjs";
+import { addressesByLot, addressList, createSearch, norm, placeAddressTip } from "./addresses.mjs";
 import { atlasColor, names, specHeight, squareBuilding } from "./harvard-square-data.mjs";
 import square from "../walk/harvard-square.json";
 import { bindSearchKeys } from "./search-keys.mjs";
+import { bridgeAt, matchBridges, namesBridge } from "./bridge-search.mjs";
 const $ = (id) => document.getElementById(id),
   map = $("map"),
   ink = $("labels").getContext("2d"),
@@ -703,9 +704,10 @@ function details() {
     b = B[foot];
   const walk = online + "walk.html", on = mode === "sites";
   const loc = p?.[16] || (mark ? "point=" + mark.map(Math.round).join() : on && sites.length ? P[sites[0].lot][16] : "F_766939_2960510");
-  const start = walk + (on ? "?construction=1" : "") + "#" + loc;
-  $("street-start").href = start;
-  $("roof-start").href = start + "~roof";
+  const span = !p && bridgeAt(mark);
+  const start = walk + (on ? "?construction=1" : "") + "#";
+  $("street-start").href = start + (span ? "massave=" + span.stop : loc);
+  $("roof-start").href = start + loc + "~roof";
   let html = "";
   if (p) {
     const notes = p[9]
@@ -777,7 +779,8 @@ function details() {
               : "area";
   } else if (mark) {
     html = "<section><h2>" + esc(asked || "Map location") +
-      '</h2><p class="note">This is the City\'s map point for the address. No lot is linked to it.</p></section>';
+      '</h2><p class="note">' + (span ? "Massachusetts Avenue over the Charles River. Open Street view to cross it."
+        : "This is the City's map point for the address. No lot is linked to it.") + "</p></section>";
   } else if (!b) {
     html =
       '<section><h2>3D Atlas</h2><div class="cols"><div><span class="value">12,920</span><small>Lots</small></div><div><span class="value">18,234</span><small>Building footprints</small></div></div><p>Switch to 2D to see lot boundaries.</p></section>' +
@@ -839,7 +842,8 @@ function details() {
     html += '<p class="note"><a href="baseline.html#lot=' + encodeURIComponent(p[16])
       + (b ? '&amp;row=' + b[4] : '') + '">2026 imagery &amp; earlier maps →</a></p>';
   else html+='<p class="note"><a href="baseline.html#dates=1">Explore the dates of the 3D models →</a></p>';
-  $("details").innerHTML = on && !p ? siteList() : html;
+  // A bridge is a search result even though it has no associated parcel.
+  $("details").innerHTML = on && !p ? (span ? html : "") + siteList() : html;
   // A downloaded atlas can be offline, so a picture that doesn't load is left out.
   for (const img of $("details").querySelectorAll("img")) img.onerror = () => img.remove();
   if ($("permitDetails")) $("permitDetails").ontoggle = (e) => (permitsOpen = e.target.open);
@@ -1178,9 +1182,14 @@ function controls() {
       ? P.flatMap((p, i) => (p[0].replace(/[{}]/g, "").toUpperCase().startsWith(id) ? [{ lot: i, label: p[2] }] : []))
       : [];
     if (!hits.length) hits = search(typed, 32);
+    const query = norm(typed);
+    const spans = matchBridges(query).map((b) => ({ label: b.title, point: b.point, hint: b.hint }));
+    // A named bridge is a real match, so drop spelling guesses. A shorter word may mean a street.
+    if (spans.length && (hits[0]?.corrected || hits[0]?.nearby)) hits = [];
+    hits = namesBridge(query) ? [...spans, ...hits] : [...hits, ...spans];
     $("list").innerHTML =
         hits
-          .map(({ lot, label, point }, n) => {
+          .map(({ lot, label, point, hint }, n) => {
             const p = P[lot];
             return (
               '<button data-hit="' +
@@ -1188,7 +1197,7 @@ function controls() {
               '">' +
               esc(label || p[16]) +
               "<small>" +
-              (point ? "Map location" : "Map–lot " + esc(p[1]) + " · " + esc(p[7])) +
+              (point ? hint || "Map location" : "Map–lot " + esc(p[1]) + " · " + esc(p[7])) +
               "</small></button>"
             );
           })

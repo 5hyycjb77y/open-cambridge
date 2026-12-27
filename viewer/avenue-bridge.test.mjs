@@ -5,6 +5,7 @@ import { gunzipSync } from "node:zlib";
 import * as T from "three";
 import { avenueBridge } from "./avenue-bridge.mjs";
 import { dispose } from "./dispose.js";
+import { footprint, layout, marks, smootStation, SMOOT } from "./smoots.mjs";
 
 const paths = JSON.parse(gunzipSync(readFileSync(new URL("../walk/streets.json.gz", import.meta.url)))).paths;
 const streets = { paths };
@@ -44,7 +45,7 @@ test("finite, bounded batches on the long span, without owning the street map", 
     const group = new T.Group();
     const bridge = avenueBridge(group, streets, 5571.2, -8340.8, mats, mobile);
     let tris = 0;
-    assert(bridge.children.length <= 10);
+    assert(bridge.children.length <= 12);
     for (const m of bridge.children) {
       const pos = m.geometry.attributes.position;
       assert(pos.array.every(Number.isFinite), m.name);
@@ -86,4 +87,41 @@ test("only local overlapping fence instances are replaced, leaving the municipal
   assert.equal(fences.instanceMatrix.array[12], 5021);
   dispose(life);
   dispose(ground);
+});
+
+test("Smoot marks count down toward Boston at their own stations on the upstream walk", () => {
+  assert.equal(marks.length, 54);
+  assert(Math.abs(smootStation(81) - smootStation(82) - SMOOT) < 1e-9);
+  // The count reaches zero at the Boston end of the drawn deck.
+  assert(Math.abs(smootStation(0) - 1994) < 12);
+  for (let i = 1; i < marks.length; i++) assert(marks[i].at < marks[i - 1].at);
+  const group = new T.Group();
+  const bridge = avenueBridge(group, streets, 5571.2, -8340.8, mats, false);
+  const mesh = bridge.getObjectByName("Smoot marks and plaque"),
+    p = mesh.geometry.attributes.position;
+  assert.equal(p.count, 4 * (marks.length + 1));
+  marks.forEach((m, i) => {
+    const at = [0, 1, 2, 3].map((k) => new T.Vector3().fromBufferAttribute(p, 4 * i + k));
+    assert(Math.abs((at[0].x + at[1].x) / 2 - smootStation(m.at)) < 1e-3);
+    // Between the curb and the rail, reading toward Cambridge.
+    for (const v of at) assert(-v.z < -25 && -v.z > -36, `${m.at}: ${-v.z}`);
+    assert(at[0].x > at[1].x && at[3].z > at[0].z);
+  });
+  dispose(group);
+});
+
+test("no two marks share a place in the paint sheet", () => {
+  const { cells, width, height } = layout();
+  assert(width <= 28 && height <= 34);
+  for (const a of cells) {
+    assert(a.x >= 0 && a.x + a.w <= width && a.y + a.h <= height + 1e-9);
+    for (const b of cells)
+      if (a !== b) assert(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
+  }
+  // Neighboring marks keep clear of each other on the walk as well.
+  for (let i = 1; i < marks.length; i++) {
+    const gap = smootStation(marks[i].at) - smootStation(marks[i - 1].at);
+    assert(gap > 1.6, `${marks[i].at}`);
+  }
+  for (const m of marks) assert(footprint(m).every((n) => n > 0));
 });
