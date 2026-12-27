@@ -79,6 +79,8 @@ import {
 import { finishNow, runSlices } from "./slices.mjs";
 import { drawGroundSteps } from "./ground.js";
 import { nearDeck, riverWall } from "./harvard-deck.mjs";
+import { riverBank, nearBasin } from "./river-level.mjs";
+import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeSquareDetails, drapeProps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { housesSteps, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
@@ -821,17 +823,19 @@ function inlandCourt(x, y) {
 }
 async function buildBlock(seq, x, y, force) {
   const bank = !state.plain && state.memorial && (nearMemorial(x, y) || nearBridge(x, y));
-  const showAvenue = !state.plain && state.avenue;
-  if (terrain.routes && terrain.routes.avenue !== showAvenue) {
-    terrain.routes.avenue = showAvenue;
-    if (river) {
-      dispose(river);
-      river = null;
-    }
-    terrainSites.clear();
+  const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial);
+  if (changed && river) {
+    dispose(river);
+    river = null;
   }
-  if (terrain.raised !== bank) terrainSites.clear();
-  terrain.raised = bank;
+  if (changed || terrain.raised !== bank) {
+    terrain.raised = bank;
+    terrainSites.clear();
+    // The selected parcel and estimate can outlive a block. Reseat both
+    // when switching the illustrated grade beneath them (e.g. 515 Memorial).
+    marked = undefined;
+    if (envelope && P[selected]) seatEnvelope();
+  }
   const station = !bank && !state.plain && state.districts && state.memorial &&
     byRow.has(17920) && near(byRow.get(17920).box, x, y, 750);
   const [missing, records] = await Promise.all([
@@ -868,6 +872,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // facades. The Avenue skyline and Memorial's linked wings can also draw
   // buildings outside the local block.
   const keep = (b) => !gone.has(b[4]) && (cleared < 0 || b[5][0]?.[0] !== cleared);
+  const basin = bank && terrain.enabled && terrain.basin && nearBasin(x, y);
+  // The same selection drives both omission and drawing. A cleared lot or
+  // approved project must never grow a second shelter from the scenery.
+  const shelters = basin ? sheltersAt(x, y, byRow, keep) : null;
+  if (shelters) for (const row of shelters.keys()) gone.add(row);
   const group = B.filter((b) => near(b.box, x, y, 760) && keep(b));
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024, sharpness);
@@ -924,7 +933,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
   const deck = !state.plain && state.avenue && nearDeck(x, y);
-  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck);
+  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null);
   if (finish) {
     drawTactile(g, x, y);
     yield;
@@ -947,9 +956,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
   yield;
+  const openings = gateOpenings(frontages, gates);
+  const railing = basin && matchingRailings(local.perimeters);
   if (!state.plain) streetscape(g, local, x, y, fixtures,
     (...run) => (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
-    gateOpenings(frontages, gates));
+    railing ? (...run) => railingRest(...run) ?? openings?.(...run) : openings);
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
   if (finishGlass) {
@@ -999,7 +1010,12 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield* drapeGroundSteps(pavement, terrain, x, y);
   yield;
   drapeProps(g, terrain, surfaceCount);
-  if (deck) riverWall(g, x, y, terrain);
+  if (deck) riverWall(g, x, y, terrain, basin);
+  if (basin) {
+    riverBank(g, x, y, terrain, deck);
+    yield;
+    riverPath(g, x, y, terrain, innerWidth < 700, shelters, railing);
+  }
   yield;
   if (fittings) drapeDetails(fittings, terrain);
   if (street) drapeDetails(street.life, terrain);

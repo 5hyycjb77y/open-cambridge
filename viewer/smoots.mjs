@@ -1,6 +1,7 @@
 // Smoot marks on the upstream sidewalk of the Harvard Bridge, as photographed
 // on December 26, 2026. A Smoot is 5 ft 7 in, counted from the Boston end.
-// Only photographed marks are drawn. Lettering is redrawn with simple strokes.
+// Contributor transcription, with selected views in evidence/photos.
+// Lettering is redrawn with simple strokes.
 // See walk/AVENUE-BRIDGE.md.
 import * as T from "three";
 

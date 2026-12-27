@@ -24,6 +24,10 @@ const ease = (n) => ((n = clamp(n)), n * n * (3 - 2 * n));
 
 // The City's shoreline is within 2 ft of this line for 1,400 ft.
 export const shore = (d) => -38 - 0.0762 * d;
+// Sixty granite blocks west of the bridge, at the basin railing's
+// upstream joint. Both stretches meet on the same north-south cut.
+const joinOffset = -312;
+export const [joinEast, joinNorth] = place(shore(joinOffset), joinOffset);
 export const deckLevel = (t) => {
   const f = clamp((t + 40) / (BOSTON + 40));
   return LEVEL + 4 * CROWN * f * (1 - f);
@@ -56,7 +60,7 @@ export function streetLevel(x, y, ground) {
 
 // Cut the wide plane under the ground at the river wall. Land keeps its level
 // up to the wall. The rest lies below the water.
-export function splitFloor(x, y, a) {
+export function splitFloor(x, y, a, basin = false) {
   let rest = [[x - a, y - a], [x + a, y - a], [x + a, y + a], [x - a, y + a]];
   const out = [];
   function cut(poly, f) {
@@ -73,7 +77,8 @@ export function splitFloor(x, y, a) {
     return [below, above];
   }
   const keep = (poly, land) => poly.length > 2 && out.push({ poly, land });
-  for (const f of [(t, d) => -640 - d, (t, d) => d - 640]) {
+  const west = basin ? (t, d) => joinEast - place(t, d)[0] : (t, d) => -640 - d;
+  for (const f of [west, (t, d) => d - 640]) {
     const [inside, outside] = cut(rest, f);
     keep(outside, false);
     rest = inside;
@@ -87,7 +92,7 @@ export function splitFloor(x, y, a) {
 }
 
 // Granite blocks from the water to the path, with a lighter coping.
-export function riverWall(group, x, y, terrain) {
+export function riverWall(group, x, y, terrain, basin = false) {
   const [, eye] = station(x, y);
   const p = [], c = [], ix = [], tint = new T.Color();
   const tones = [0x8b867c, 0x7d796f, 0x948d80, 0x736f67, 0x88806f];
@@ -103,7 +108,7 @@ export function riverWall(group, x, y, terrain) {
   }
   const top = (d) => terrain.elevationAt(...place(shore(d) - 1.5, d)) + 0.34;
   const block = 5.2;
-  for (let k = Math.ceil(Math.max(-695, eye - 690) / block); k * block < Math.min(695, eye + 690); k++) {
+  for (let k = Math.ceil(Math.max(basin ? joinOffset : -695, eye - 690) / block); k * block < Math.min(695, eye + 690); k++) {
     const a = k * block, b = a + block, courses = 6;
     for (let j = 0; j < courses; j++) {
       const s = j % 2 ? 1.7 : 0, m = a + s, n = b + s - 0.09;

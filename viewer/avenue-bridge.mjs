@@ -606,11 +606,12 @@ function southBank(parent, mobile, eye) {
 const wallLine = [
   [-36.8, -39.3],
   [-21.5, -238],
-  [-11.5, -360.3],
+  // Match the end of the basin railing at (5025, -7757.7) ft.
+  [-15.7, -311.595],
 ];
 const BENCH = 24;
 function onWall(t, d) {
-  if (d > -36 || d < -360.3) return false;
+  if (d > -36 || d < wallLine.at(-1)[1]) return false;
   const [a, b] = d > -238 ? wallLine : wallLine.slice(1);
   return Math.abs(t - a[0] - ((d - a[1]) / (b[1] - a[1])) * (b[0] - a[0])) < 4;
 }
