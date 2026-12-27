@@ -1,6 +1,6 @@
 # Street tree models
 
-[Walk](../walk.html) grows a separate crown for each of the 31,432 trees in the City street tree inventory. Height and spread come from 2021 lidar where a crown can be matched to the trunk, and from trunk diameter otherwise.
+[Walk](../walk.html) draws 31,432 City tree records. The inventory includes street, park, campus and other sites. The following counts describe the original size file, before the planting-date check.
 
 | Size comes from | Trees |
 | --- | --- |
@@ -10,6 +10,8 @@
 | Assumed 2.5 inch trunk, because none is recorded and no crown could be matched | 4,726 |
 
 `walk/tree-shapes.json.gz` holds the sizes in inventory order. [city-fit.json](city-fit.json) holds the counts and all 46 curves. Without the sizes file, Walk falls back to its earlier generic trees. The driving views still use those.
+
+**Checked December 27, 2026.** The [USGS survey](https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/metadata/MA_CentralEastern_2021_B21/USGS_MA_CentralEastern_2021_B21_Project_Report.pdf#page=3) ended April 24, 2021. The City records a later planting at [17 of the 11,677 candidate lidar matches](../docs/audit/tree-review.csv). Walk sets those crowns aside and illustrates the trees without a height claim. The original laser samples, curves and neighbor calculations remain intact. Of the remaining 11,660 matches, 10,509 have no recorded planting date. A matching position alone cannot establish which tree grew there in 2021. [Dates, images and comparisons](../docs/audit/streets.md#tree-heights-and-planting-dates).
 
 [Compare before and after](https://burhanazeem.github.io/open-cambridge/tree-models/) in an 800 × 800 ft pilot area of 205 trees, EPSG:2249 box 761800 2956600 to 762600 2957400. The details below describe that pilot unless they say otherwise.
 
@@ -27,7 +29,7 @@
 
 ## Trees outside the inventory
 
-The City inventory covers street trees, so trees on private land are missing. [extra-trees.json](extra-trees.json) lists those added one at a time, each with its source and limits. [extra.py](extra.py) measures their crowns from the same lidar. Walk adds them after the inventory and names the source when you click one. So far it holds one tree, the Houghton Beech at 1008 Massachusetts Avenue.
+The City inventory includes some private sites and omits others. [extra-trees.json](extra-trees.json) lists those added one at a time, each with its source and limits. [extra.py](extra.py) measures their crowns from the same lidar. Walk adds them after the inventory and names the source when you click one. So far it holds one tree, the Houghton Beech at 1008 Massachusetts Avenue.
 
 ## How a tree is grown
 

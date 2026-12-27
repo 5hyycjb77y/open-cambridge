@@ -25,6 +25,15 @@ def main():
     run(python, "permits.py", "--check")
     run(python, "building-models/test_records.py")
     run(python, "layers/check.py")
+    run(python, "docs/audit/bridge_profiles.py")
+    run(python, "docs/audit/bridge_flights.py")
+    run(python, "-m", "layers.grid_stormwater")
+    run(python, "docs/audit/grid_review.py")
+    run(python, "docs/audit/sewer_plans.py")
+    run(python, "docs/audit/overflows.py")
+    run(python, "docs/audit/tree_review.py")
+    run(python, "docs/audit/traffic_inputs.py")
+    run(python, "docs/audit/traffic_chart.py", "--check")
     run(python, "baseline.py", "--check")
     run(python, "envelopes.py", "--check")
     run(python, "site_checks.py", "--check")
@@ -35,7 +44,11 @@ def main():
     run(python, "check_tasks.py")
     run(python, "check_review.py", "CAM-01", "examples/112-berkshire-area.json")
     if args.viewer:
-        for script in ("examples/berkshire/block.js", "verify/review.js", "housing/app.js",
+        run(python, "docs/audit/landmarks.py")
+        run("node", "docs/audit/traffic-rates.mjs")
+        run("node", "docs/audit/bike_review.mjs")
+        run("node", "docs/audit/river_review.mjs")
+        for script in ("grid/atlas.js", "examples/berkshire/block.js", "verify/review.js", "housing/app.js",
                        "postcards/studio.mjs", "trees/finder.mjs", "topo/app.mjs", "topo/cog.mjs"):
             run("node", "--check", script)
         run("node", "postcards/build.mjs", "--check")

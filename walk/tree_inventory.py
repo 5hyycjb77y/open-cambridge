@@ -14,8 +14,9 @@ def extract(filename):
     if hashlib.sha256(filename.read_bytes()).hexdigest() != SOURCE["sha256"]:
         raise ValueError("Wrong City export. Recheck grid/index.json before updating.")
     trees = json.load(gzip.open(HERE / "streets.json.gz"))["trees"]
-    names, records = {}, []
-    fields = ["SiteType", "diameter", "TreeID", "SpeciesSho", "CommonName", "Scientific"]
+    names, records, sites = {}, [], {}
+    fields = ["SiteType", "diameter", "TreeID", "SpeciesSho", "CommonName", "Scientific",
+              "Location", "PlantDate", "Cartegra_1", "RemovalDat", "ScheduledR"]
     with shapefile.Reader(str(filename)) as reader:
         for item in reader.iterShapeRecords(fields=fields):
             rec = item.record
@@ -27,8 +28,22 @@ def extract(filename):
                 raise ValueError(f"Tree geometry mismatch at row {rec.oid+1}")
             key = (rec.SpeciesSho, rec.CommonName, rec.Scientific)
             records.append([*point, names.setdefault(key, len(names)), rec.TreeID, rec.oid+1])
+            # Keep site history separate from the survey rows. Both planting fields
+            # are dates in the shapefile. A removal can refer to an earlier tree.
+            site = {"location": rec.Location} if rec.Location else {}
+            for name, value in (("planted", rec.PlantDate), ("cartegraph", rec.Cartegra_1),
+                                ("removed", rec.RemovalDat)):
+                if value:
+                    site[name] = value.isoformat()
+            if rec.ScheduledR not in (None, 0, 1):
+                raise ValueError(f"Unknown ScheduledRemoval value at row {rec.oid+1}")
+            if rec.ScheduledR:
+                site["scheduled"] = True
+            if site:
+                sites[str(rec.oid + 1)] = site
     assert len(records) == len(trees)
-    return dict(date=SOURCE["date"], sha256=SOURCE["sha256"], names=list(names), records=records)
+    return dict(date=SOURCE["date"], sha256=SOURCE["sha256"], names=list(names), records=records,
+                sites=sites)
 
 
 if __name__ == "__main__":

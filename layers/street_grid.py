@@ -18,6 +18,8 @@ from shapely.geometry import shape
 from shapely.affinity import translate
 from shapely.ops import transform
 
+from layers.grid_fixtures import clean, fixture_info
+
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH = 256 * 3937 / 1200
 E, N = 761000, 2963000
@@ -113,10 +115,6 @@ def key(ij):
     return f"{ij[0]},{ij[1]}"
 
 
-def clean(s):
-    return str(s or "").strip()
-
-
 class Grid:
     def __init__(self,directory,out):
         self.folder=directory
@@ -168,6 +166,10 @@ class Grid:
         cells=list(self.ids(g))
         if not cells:
             return
+        if src == "wet_gravity" and (extra or {}).get("section"):
+            self.by_source["wet_sections"] += 1
+            for k in cells:
+                self.counts[k]["wet_sections"] += 1
         self.by_source[src]+=1
         for k in cells:
             self.counts[k][src]+=1
@@ -178,12 +180,16 @@ class Grid:
             if not g.is_valid:
                 g=geo.make_valid(g)
             g=g.intersection(self.city)
-            if depth and any(depth):
-                depth=[None,None]
-                info+=" Edge clipped. Depths schematic here."
+            if src.startswith("wet_"):
+                extra = {**(extra or {}), "clipped": True}
+                depth = [None, None]
+                info += " Clipped at city boundary."
         paths=pack(g.simplify(simplify) if simplify else g)
         if not paths:
             return
+        if src == "wet_gravity":
+            from layers.grid_water import depth_note
+            info += " " + depth_note(depth)
         bucket=self.packs[group]
         idx=len(bucket["rows"])
         bucket["rows"].append([kind,src,ident,clean(label),clean(info),diam,*(depth or (None,None)),paths,extra])
@@ -248,7 +254,9 @@ class Grid:
                     kind,field=TYPES[src]
                     r=reader.record(i).as_dict()
                     label=clean(r.get(field))
-                    info=""
+                    info=fixture_info(src,r)
+                    if kind in ("lamp","extraLight") and label in ("?","`"):
+                        label=""
                     if kind=="tree":
                         if r["SiteType"]!="Tree":
                             self.add(src,i+1,g)
@@ -258,7 +266,6 @@ class Grid:
                             info="Tree inventory notes overhead wires here. No conductor alignment."
                     if kind=="hydrant" and r["LIFECYCLES"]!="ACT":
                         kind="pending"
-                        info="Hydrant status · "+clean(r["LIFECYCLES"])
                     if kind=="pole" and label!="UTILITY-POLE":
                         kind="unknownPole"
                     if kind=="meter" and r["Status"]!="In Service":
@@ -284,6 +291,8 @@ class Grid:
         from layers.grid_water import build
         sources, features = build(self.folder/"city-wet")
         self.sources.update(sources)
+        from layers.grid_surface_check import load_screen
+        load_screen(self.sources)  # also bind the screen to this boundary and terrain
         for r in features:
             paths=r["paths"]
             if not paths:
@@ -294,7 +303,7 @@ class Grid:
                 g=geo.build_area(geo.MultiLineString(paths))
             else:
                 g=geo.MultiLineString([p for p in paths if len(p)>1])
-            self.add(r["source"],r["id"],g,r["kind"],r["label"],r["info"],r.get("diameter"),r.get("depth"))
+            self.add(r["source"],r["id"],g,r["kind"],r["label"],r["info"],r.get("diameter"),r.get("depth"),r["extra"])
 
 
     def records(self):

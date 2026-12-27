@@ -89,8 +89,8 @@ def average(raster):
 
 
 def fill_pits(grid):
-    """Bridge excavations that were open on the flight dates. No Cambridge street is below the
-    river, so a point under PIT_FT marks a pit. Raise it and its rim to a grey closing."""
+    """Treat lows below PIT_FT as possible excavations on the flight dates.
+    Grey closing can also raise real depressions. Only use this surface for illustration."""
     import numpy as np
     k = PIT_REACH
 

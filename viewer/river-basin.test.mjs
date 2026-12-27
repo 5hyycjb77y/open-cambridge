@@ -145,7 +145,8 @@ test("the two studies share one uninterrupted path and street grade up to the br
     for (let x = 4500; x <= 5300; x++) {
       const [py, c] = pathAt(x);
       const h = terrain.elevationAt(x, py + o / c);
-      assert.ok(h > 5 && h < 12, "height at " + x);
+      // The path rises to meet the measured 14–15 ft Cambridge approach.
+      assert.ok(x <= EAST ? h > 5 && h < 12 : h > 10 && h < 15, "height at " + x);
       if (previous !== undefined) assert.ok(Math.abs(h - previous) < 0.08, "step at " + x);
       previous = h;
     }

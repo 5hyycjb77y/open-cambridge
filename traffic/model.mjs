@@ -8,7 +8,16 @@ const STEP = 2; // minutes of departures made at a time
 const LOOKBACK = 60; // longest time, in minutes, a car stays on the map after setting off
 export const CRUISE = 1300; // feet a driver goes on looking for a legal space before using a lot or garage
 const NEAR = 130; // feet from a crash to the streets it blocks
-export const CRASH_KINDS = { "SIDESWIPE, SAME DIRECTION": "Sideswipe", ANGLE: "Crash at an angle", "REAR-END": "Rear-end crash" };
+export const CRASH_KINDS = {
+  "SIDESWIPE, SAME DIRECTION": "Sideswipe in the same direction",
+  ANGLE: "Crash at an angle",
+  "REAR-END": "Rear-end crash",
+  UNKNOWN: "Crash type unknown",
+  "SINGLE VEHICLE CRASH": "Single-vehicle crash",
+  "SIDESWIPE, OPPOSITE DIRECTION": "Sideswipe in opposite directions",
+  "HEAD ON": "Head-on crash",
+  "REAR TO REAR": "Rear-to-rear crash",
+};
 
 export function random(...parts) {
   let h = 2166136261;
@@ -116,14 +125,13 @@ export const vehiclesPerHour = (city, k, day, minute) => {
 
 export function crashes(city, day, seed) {
   const next = random("crash", seed, day), found = [];
-  const kinds = Object.keys(CRASH_KINDS).map((k) => [k, city.crashes.kinds[k]]), all = kinds.reduce((n, [, v]) => n + v, 0);
+  const kinds = Object.entries(city.crashes.kinds);
   for (const [place, x, y, perYear] of city.crashes.places) {
     for (let h = 0; h < 24; h++) {
       if (next() >= perYear * city.crashes.clock[day][h]) continue;
       const minute = h * 60 + Math.floor(next() * 60);
-      let pick = next() * all;
-      const kind = kinds.find(([, v]) => (pick -= v) < 0) ?? kinds[0];
-      found.push({ place, x, y, perYear, minute, clear: minute + 25 + Math.floor(next() * 35), kind: CRASH_KINDS[kind[0]] });
+      const [kind] = pick(kinds, ([, n]) => n, next());
+      found.push({ place, x, y, perYear, minute, clear: minute + 25 + Math.floor(next() * 35), kind: CRASH_KINDS[kind] ?? CRASH_KINDS.UNKNOWN });
     }
   }
   found.sort((a, b) => a.minute - b.minute);
@@ -175,6 +183,15 @@ function car(city, day, seed, list, bucket, n, period) {
   return { id: `${bucket}.${n}`, key: [seed, day, bucket, n].join("|"), day, trip, start, end: clock, legs, shade: next() };
 }
 
+// Route weights sum to different numbers of trips per hour in each period.
+// Convert to departures before blending so both the rate and mix change smoothly.
+export function departureRates(city, day, minute) {
+  const h = wrap(minute, 1440) / 60 - 0.5, a = Math.floor(h), part = h - a;
+  const [left, l] = city.trips.pace[day][wrap(a, 24)], [right, r] = city.trips.pace[day][wrap(a + 1, 24)];
+  const before = l * city.sums[left].at(-1) * (1 - part), after = r * city.sums[right].at(-1) * part;
+  return { left, right, before, after, total: before + after };
+}
+
 export function traffic(city, day, seed, list) {
   const made = new Map();
   const bucket = (b) => {
@@ -185,10 +202,13 @@ export function traffic(city, day, seed, list) {
       made.set(b, cached);
       return cached;
     }
-    const hour = Math.floor(wrap(b * STEP, 1440) / 60), [period] = city.trips.pace[day][hour];
-    const rate = (eased(b * STEP, (h) => city.trips.pace[day][h][1]) * city.sums[period].at(-1) * STEP) / 60;
-    const count = Math.floor(rate + random("count", seed, day, b)());
-    const cars = Array.from({ length: count }, (_, n) => car(city, day, seed, list, b, n, period));
+    const rates = departureRates(city, day, b * STEP);
+    const count = Math.floor((rates.total * STEP) / 60 + random("count", seed, day, b)());
+    const mix = random("period", seed, day, b);
+    const cars = Array.from({ length: count }, (_, n) => {
+      const period = rates.left === rates.right || mix() * rates.total < rates.before ? rates.left : rates.right;
+      return car(city, day, seed, list, b, n, period);
+    });
     // Keep a little more than one hour of trips and ten minutes of upcoming
     // departures. A time jump can reproduce older buckets from the seed.
     if (made.size >= 42) made.delete(made.keys().next().value);

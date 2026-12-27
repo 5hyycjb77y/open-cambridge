@@ -245,7 +245,11 @@ function tables(total) {
   document.querySelectorAll("[data-total]").forEach(e => { e.textContent = round(total[e.dataset.total]); });
   for (const s of total.studies) {
     const row = make("tr"), miss = s.miss_percent;
-    [s.area, s.date, s.compared.toLocaleString("en-US"), s.central.toLocaleString("en-US"), `${miss > 0 ? "+" : miss < 0 ? "−" : ""}${Math.abs(miss).toFixed(1)}%`, `${s.low.toLocaleString("en-US")}–${s.high.toLocaleString("en-US")}`, s.role].forEach(t => row.append(make("td", t)));
+    const area = make("td");
+    area.append(s.source ? Object.assign(make("a", s.area), {href: s.source}) : s.area);
+    if (s.note) area.append(make("small", s.note, "muted"));
+    row.append(area);
+    [s.date, s.compared.toLocaleString("en-US"), s.central.toLocaleString("en-US"), `${miss > 0 ? "+" : miss < 0 ? "−" : ""}${Math.abs(miss).toFixed(1)}%`, `${s.low.toLocaleString("en-US")}–${s.high.toLocaleString("en-US")}`, s.role].forEach(t => row.append(make("td", t)));
     $("studies").tBodies[0].append(row);
   }
   const flagged = faces.filter(conflicts).length;

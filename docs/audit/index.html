@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What lies beneath Cambridge? · Open Cambridge evidence review</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Instrument;src:url(../../home/fonts/InstrumentSans-Medium.ttf)}
+@font-face{font-family:Barlow;src:url(../../home/fonts/BarlowCondensed-SemiBold.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f3;color:#102f38;font:16px/1.55 Instrument,system-ui,sans-serif}
+main,header,footer{width:min(1100px,91vw);margin:auto}
+header,footer{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:20px 0;flex-wrap:wrap}
+header{border-bottom:1px solid #bacac4}
+a{color:#00695d;text-underline-offset:.2em}
+a:hover{color:#9e411b}
+header a:first-child,h1,h2,h3{font:normal 30px/1.04 Barlow,sans-serif;text-decoration:none;margin:0}
+h1{font-size:clamp(48px,6vw,78px);letter-spacing:-.018em}
+h2{font-size:clamp(35px,4vw,48px);margin-bottom:15px}
+h3{font-size:26px}
+p{margin:.6em 0}
+.intro{max-width:840px;margin:38px 0 25px}
+.intro p{font-size:clamp(18px,2vw,22px);line-height:1.45}
+.tag{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#326b62;font-weight:bold;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:1.28fr 1fr;gap:32px;align-items:center}
+figure{margin:0}
+img{display:block;width:100%;height:auto}
+.map{background:#102c38;color:#faf9f3;border-radius:12px;overflow:hidden}
+.map figcaption{padding:12px 18px 18px;display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:8px}
+i{display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-right:7px}
+table{width:100%;font-size:15px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+td,th{padding:10px 4px;text-align:right;border-bottom:1px solid #c9d6d0}
+th:first-child,td:first-child{text-align:left}
+tfoot{font-weight:bold}
+small,figcaption,.small,footer{font-size:14px}
+small,footer{color:#415d5a}
+.cta{display:inline-block;color:#fff;background:#066b5c;text-decoration:none;border-radius:7px;font-weight:bold;padding:12px 20px;margin:10px 0 6px}
+.cta:hover{background:#16444a;color:white}
+section{margin:36px 0;padding-top:28px;border-top:1px solid #bacac4}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pair article{padding:12px 0}
+.grid img,.pair img{border-radius:8px}
+.pair .photo{height:230px;object-fit:cover;object-position:center;margin-bottom:15px}
+#images{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+#images a{border:1px solid #b7ccc4;padding:7px 10px;border-radius:6px;font-size:15px;text-decoration:none}
+#images a[aria-current],#images a:hover{background:#066b5c;color:white}
+#view{max-width:460px}
+#view img{border:1px solid #aebcb8}
+#view figcaption{margin-top:6px}
+.details{max-width:820px}
+@media(max-width:820px){.grid,.pair{grid-template-columns:1fr;gap:16px}.intro{margin-top:24px}table{font-size:14px}.map figcaption{font-size:13px;padding:12px}header a:first-child{font-size:25px}}
+#sewer-plans h3{margin:24px 0 10px}
+#sewer-filter{margin:18px 0}
+#sewer-filter label{display:inline-block;margin:0 12px 10px 0;max-width:100%}
+#sewer-filter :is(select,input,button){display:block;font:inherit;color:inherit;background:white;border:1px solid #829d96;border-radius:6px;padding:8px 10px;margin-top:4px;max-width:100%}
+#sewer-filter select{width:100%}
+#sewer-filter button{cursor:pointer}
+#sewer-filter button[hidden]{display:none}
+#sewer-filter output,#sewer-filter small{display:block;font-size:14px}
+#sewer-filter ol{padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;list-style:none}
+#sewer-filter li{background:#edf2ec;border-radius:8px;padding:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#sewer-filter li div{margin:8px 0}
+#sewer-filter summary{color:#00695d;cursor:pointer}
+</style>
+</head>
+<body>
+<header><a href="../../">Open Cambridge</a><a href="../../grid/">Street atlas ↗</a></header>
+<main>
+<div class="intro">
+<span class="tag">Evidence review · December 27, 2026</span>
+<h1>What lies beneath Cambridge?</h1>
+<p>Cambridge maps 11,223 in-service gravity mains inside the city boundary. Only <strong>1,061</strong> have enough evidence to estimate center depth at both ends. Follow a line to see which parts of the drawing you can trust.</p>
+</div>
+<div class="grid">
+<figure class="map">
+<a href="../../grid/#0,0~mains~depth~wet_gravity-128"><img src="depth.svg" width="1360" height="960" alt="Map of in-service gravity mains across Cambridge. Unknown depths predominate. The counts are in the adjoining table."></a>
+<figcaption><span><i style="background:#43e7c3"></i>Both ends estimated</span><span><i style="background:#ffcf6a"></i>One end estimated</span><span><i style="background:#809dae"></i>Depth unknown</span><span><i style="background:#ff8396"></i>Check profile</span></figcaption>
+</figure>
+<div>
+<h3>Depth evidence by system</h3>
+<table aria-label="In-service gravity main records with estimated center depths">
+<thead><tr><th>System</th><th>Both</th><th>One</th><th>Unknown</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td>Sanitary</td><td>552</td><td>958</td><td>2,536</td><td>48</td></tr>
+<tr><td>Combined</td><td>25</td><td>98</td><td>1,548</td><td>58</td></tr>
+<tr><td>Storm</td><td>484</td><td>919</td><td>3,869</td><td>128</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td>1,061</td><td>1,975</td><td>7,953</td><td>234</td></tr></tfoot>
+</table>
+<p class="small">Each record counts once. The 234 flagged mains have unknown depths. The review list also includes 21 retired mains and six structures. Force mains, abandoned lines and water pipes are outside this table.</p>
+<a class="cta" href="../../grid/#5,6~mains~depth~wet_gravity-1534">Inspect a flagged pipe →</a>
+<p class="small"><a href="utility-review.csv">Review 287 flagged records</a> · <a href="../../grid/sources.csv">64 sources</a></p>
+</div>
+</div>
+<section>
+<span class="tag">How to read the lines</span>
+<h2>How much can we trust the map?</h2>
+<div class="details">
+<p><strong>High confidence in the source match.</strong> All 19 original water and drainage extracts matched the December 25 files in a fresh download. An additional <a href="https://gisserver.cambridgema.gov/arcgis/rest/services/AxisGIS/DPW/MapServer/24">DPW layer</a> supplies pipe shapes and endpoint IDs. The map preserves the City’s system codes and rounds positions to a tenth of a foot. That precision describes storage. Actual locations and service status need field confirmation.</p>
+<p><strong>Do the ends line up?</strong> 6,555 mains match a manhole at both ends by ID, position and system. Other mains can end at fittings, outlets or structures outside this test. On <a href="../../grid/#2,10~mains~depth~wet_gravity-1747">main 1747</a>, the named manholes line up in reverse order. We kept the City’s line and flagged its direction for review.</p>
+<p><strong>Moderate confidence at matched ends.</strong> <a href="../../grid/#0,0~mains~depth~wet_gravity-128">Combined main 128</a> has matching manholes at both ends. The estimated centers are 12.0 and 12.1 feet below the respective surfaces. A line drawn between them assumes a profile. We interpret elevations as feet and assume a common reference level. The model cannot establish physical clearance or flow.</p>
+<p><strong>Unknown where values conflict.</strong> <a href="../../grid/#5,6~mains~depth~wet_gravity-1534">Storm main 1534</a> has a 32-inch diameter field alongside a height of 51 inches and width of 40 inches. DPW codes the section as elliptical. The map now withholds both depths. <a href="../../grid/#6,7~mains~depth~wet_gravity-141">Main 141</a> has a downstream bottom elevation 0.30 feet higher than the upstream one. The direction needs a profile check.</p>
+<p>Combined pipes carry both wastewater and rainwater. During heavy rain, they can overflow. Cambridge described about 45% of the city as combined in its <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/135shermanstmultiusefacility/shermantankvirtualpublicmeetingmay2026_final.pdf#page=7">May 2026 illustrated explanation</a>. Counting line segments cannot measure the area served.</p>
+<p><strong>Never use this model to locate utilities or plan excavation.</strong></p>
+</div>
+</section>
+<section id="sewer-plans">
+<span class="tag">From the original drawings · December 27, 2026 review</span>
+<h2>How deep was the pipe on Gore Street?</h2>
+<div class="grid">
+<div>
+<p>The City lists a short sewer near Seventh Street with no pipe invert at either end. The <a href="https://www.cambridgema.gov/TheWorks/documents/GoreStAsbuilt20201130-AB1.pdf">2020 as-built drawing, AB-1</a>, shows both. Follow the red 24-inch pipe between SMH 107 and 108.</p>
+<p>At SMH 108, use the incoming pipe’s 11.01 ft elevation. The outgoing pipe is lower, at 10.95 ft. Subtracting the wrong one would overstate the depth here by 0.06 ft.</p>
+<p>The <strong>invert</strong> is the inside bottom of the pipe. A center estimate subtracts half the stated diameter from the depth to that invert. Neither gives the amount of soil over the pipe today.</p>
+<a class="cta" href="../../grid/#9,2~mains~depth~wet_gravity-737853">Compare both ends on the map →</a>
+</div>
+<figure><a href="sewer-depth.svg"><img src="sewer-depth.svg" width="640" height="440" alt="From rim to pipe bottom, 11.28 feet at SMH 107 and 11.66 feet at SMH 108. The estimated centers are a foot shallower."></a>
+<figcaption>Redrawn from AB-1, revised November 30, 2020. Elevations are in feet. The horizontal distance is compressed.</figcaption></figure>
+</div>
+<div class="pair">
+<div>
+<h3>Where do the estimates disagree?</h3>
+<p>Each dot represents a pipe end with two center estimates. Negative means the pipe looks shallower on the drawing. Several pipes at one junction can share a rim, so the dots can reflect the same underlying disagreement.</p>
+<p>At <a href="../../grid/#-3,-5~mains~depth~wet_gravity-3538">Richdale Avenue</a>, the plan gives about 12.29 ft and the inventory gives 9.64 ft. The plan has no City structure ID. At <a href="../../grid/#-8,-2~mains~depth~wet_gravity-946">Granville Road</a>, the ID agrees but two ends differ by 2.08 ft each. The one-foot filter is a way to prioritize review.</p>
+</div>
+<figure><a href="sewer-comparison.svg"><img src="sewer-comparison.svg" width="700" height="350" alt="Drawing-based centers range from 2.08 ft shallower to 2.65 ft deeper than the GIS estimates."></a><figcaption>Selected locations only. Gold marks differences over one foot. Heights separate nearby dots.</figcaption></figure>
+</div>
+<p class="details"><strong>A larger gap at Reservoir and Huron.</strong> The <a href="https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_C05.jpg">2018 profile</a> puts the south inlet 12.88 ft below the finished rim. At <a href="../../grid/#-8,-1~mains~depth~wet_gravity-458123">main 458123</a>, the GIS surface minus pipe invert is 5.83 ft. A replacement is shown on the drawings. This field comparison cannot establish which depth applies now. The GIS center remains unknown, so this example has no dot above.</p>
+<h3>Find a drawing by street, main or structure</h3>
+<p class="details">These are selected public sewer records. Confidence describes the match between a drawing and a mapped pipe end. Low-confidence entries are leads. Start and end follow the map’s path order. Open the sheet details for sources and limits. A single end can have more than one dated reading. GIS installation years are separate from drawing dates. Record drawings can include proposed labels. Check the individual notes.</p>
+<div id="sewer-filter" hidden>
+<label>Search readings <input type="search" placeholder="Gore, Huron, 6590…" autocomplete="off"></label>
+<label>Show <select><option value="all">All readings</option><option value="missing">Depth where GIS lacks a pipe invert</option><option value="record">Depth on a record drawing</option><option value="invert">Invert depths over 1 ft apart</option><option value="difference">Center estimates over 1 ft apart</option><option value="review">Missing rim or match to check</option></select></label>
+<output aria-live="polite"></output>
+<ol></ol>
+<button type="button">Show six more</button>
+</div>
+<p><a href="sewer-readings.csv">Download readings</a> · <a href="sewer-sources.csv">Drawing index</a> · <a href="sewer-plans.md">Methods and confidence</a></p>
+<p class="details">Have a newer public sheet? Help check the <a href="https://github.com/burhanazeem/open-cambridge/issues/168">pipe size on Gore Street</a> or the <a href="https://github.com/burhanazeem/open-cambridge/issues/169">invert elevations on Kelly Road</a>.</p>
+</section>
+<p class="details"><strong>What happened at Alewife Brook?</strong> The City’s <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/stormwatermanagement/annualreports/annualreportsept2021/d36sewersepsummarymemofeb232016.pdf#page=14">2016 memo, photographs P8–P11</a> shows closure work between the rotary and Wheeler Street. Match both IDs on <a href="https://www.cambridgema.gov/TheWorks/documents/ConcordAve_Asbuilt201806_C32.jpg">sheet C-32</a> to <a href="../../grid/#-10,-5~mains~wet_gravity-5241">main 5241</a>. A separate downstream record starts at the retained vault. <a href="concord-status.csv">Check all seven links.</a></p>
+<section id="overflows">
+<span class="tag">Combined sewers · Calendar year 2025</span>
+<h2>Which outfalls discharged?</h2>
+<div class="pair">
+<div>
+<p>The <a href="https://www.cambridgema.gov/services/combinedseweroverflows">City lists seven open overflow sites</a>. In 2025, only three had reported discharges. The City recorded 19 activations on Alewife Brook and six on the Charles River. The daily tables show volume on 17 distinct dates. On two of those dates, all three sites reported volume.</p>
+<p>Most of the volume came from <a href="../../grid/#-10,-8~mains~wet_outfalls-131">CAM401A</a>. The City reported 17 activations there. Its hydraulic model estimated nine for the same year. The chart shows <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=25">reported results</a>. Some sites needed modeling to fill gaps in monitoring.</p>
+</div>
+<figure><a href="overflows-2025.csv"><img src="overflows.svg" width="640" height="424" alt="Monthly overflow volumes in 2025 peaked in October. Alewife Brook received 10.19 million gallons over the year and the Charles River received 0.53 million."></a>
+<figcaption>Cambridge municipal sites only. <a href="overflows-2025.csv">Daily volumes at all seven sites</a> · <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=48">Original tables</a></figcaption></figure>
+</div>
+<div class="details">
+<p><strong>In service can still mean closed.</strong> The GIS labels <a href="../../grid/#-4,3~mains~wet_outfalls-55">CAM009</a> and <a href="../../grid/#-2,4~mains~wet_outfalls-39">CAM011</a> in service. The <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=6">operating table</a> lists both as temporarily closed. An asset record alone cannot tell us whether sewage flowed.</p>
+<p><strong>A year to double-check.</strong> The report says 2024 in its <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=28">CAM401B narrative</a>. The daily tables place the two discharges on <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=56">September 6</a> and <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/combinedseweroverflows/reports/2025_cambridge_cso_annual_report_signed.pdf#page=57">October 8, 2025</a>. Their combined 40,000 gallons agree with the 2025 annual table.</p>
+<p class="small"><a href="README.md#checking-reported-overflows">Match sites to records</a> · <a href="https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting">Latest City notifications ↗</a></p>
+</div>
+</section>
+<section id="runoff">
+<span class="tag">Stormwater · Two City inventories</span>
+<h2>One footprint, two installation years</h2>
+<div class="pair">
+<div>
+<p><a href="../../grid/#7,3~mains~wet_structures-274199">Structure 274199</a> and <a href="../../evidence/records/stormwater-years.json">stormwater practice 862</a> occupy the same mapped space. One record says 2018, the other 2016. They may describe different stages of work. The atlas now links both records.</p>
+<p>At <a href="../../grid/#5,8~mains~wet_structures-769075">another site</a>, the structure record describes infiltration and the stormwater layer says detention. Twenty-eight pairs have different labels. Some are simply different names for related equipment.</p>
+</div>
+<div>
+<table aria-label="Installation years for stormwater footprints shared between two City layers">
+<thead><tr><th>Installation fields</th><th>Pairs</th></tr></thead>
+<tbody>
+<tr><td>Same year</td><td>188</td></tr>
+<tr><td>Different years</td><td>24</td></tr>
+<tr><td>Year in only one record</td><td>134</td></tr>
+<tr><td>No year recorded</td><td>14</td></tr>
+</tbody><tfoot><tr><td>Mapped once</td><td>360</td></tr></tfoot>
+</table>
+<p class="small"><a href="README.md#stormwater-footprints">How we matched the two layers</a> · <a href="../../layers/grid-references/stormwater.csv">Paired records</a></p>
+</div></div>
+</section>
+<section id="ground">
+<span class="tag">Ground elevations · 2018 to 2026</span>
+<h2>Why a 42-foot depth disappeared</h2>
+<div class="pair">
+<div>
+<p>At <a href="../../grid/#-9,-2~mains~wet_manholes-3194">manhole S61SMH7205</a>, the City’s utility record gives a surface of 54.56 ft. Two older ground models put the land nearby around 24½ ft on the City Base scale. Neither City Base nor NAVD88 explains that gap.</p>
+<p>The old estimate at the start of <a href="../../grid/#-9,-2~mains~depth~wet_gravity-2785">main 2785</a> was about 42 ft below the surface. We withdrew it. The other end still has enough evidence for an estimate of 11.6 ft. Only a profile or survey could resolve the difference.</p>
+</div>
+<figure><a href="../../grid/#-9,-2~mains~wet_manholes-3194"><img src="ground.svg" width="640" height="364" alt="Surface reported as 54.56 feet against City Base equivalents of 24.58 feet from City terrain and 24.47 feet from USGS terrain."></a>
+<figcaption>The chart assumes the utility record uses City Base. The record does not name its reference. The terrain samples cannot replace a rim survey.</figcaption></figure>
+</div>
+<div class="details">
+<p>We could compare <strong>6,489 of 7,237</strong> in-service manholes and catch basins with usable surface readings. The 2018 City and 2021 USGS elevations had to agree within a foot, with no steep change across the four USGS samples.</p>
+<p>In <strong>26 cases</strong> the reading missed both terrain values by more than five feet on both the City Base and NAVD88 scales. We withheld four endpoint estimates at two manholes. Testing an older reference changes three borderline comparisons and leaves those four estimates unresolved. Another 70 readings could reflect a difference in reference alone. We kept both groups in the <a href="ground-review.csv">ground review list</a> and marked them separately.</p>
+<p class="small"><a href="https://www.cambridgema.gov/gis/gisdatadictionary/topography/elevation_dtm_breaklines">2018 City terrain</a> · <a href="https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/metadata/MA_CentralEastern_2021_B21/MA_CentralEastern_2_2021/reports/Central_East_MA_NIR_lidar_Report_Final_Signed.pdf#page=6">2021 USGS lidar</a> · <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/floodviewer2022faqandlayerdefinitions.pdf#page=4">City elevation reference</a> · <a href="README.md#comparing-ground-elevations">Method and limits</a></p>
+</div>
+</section>
+<section id="river">
+<span class="tag">A closer look · River Street</span>
+<h2>One manhole, two elevations</h2>
+<div class="pair">
+<div>
+<p>At William Street, the <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=41">April 2022 drawing, sheet EX-1.05</a> labels the rim 27.37 ft. The <a href="../../grid/#1,6~mains~wet_manholes-821">DPW record for S23SMH2215</a> gives a surface of 27.91 ft. The difference is 0.54 ft. A survey could tell us whether the reference level or the street changed.</p>
+<p>Near Kinnaird Street the <a href="../../grid/#1,6~mains~wet_manholes-4726">second pair</a> differs by 0.43 ft. Both sets of readings remain visible. The <a href="https://www.cambridgema.gov/TheWorks/documents/RiverSt_202406_C1.05.jpg">June 2024 plan image</a> dates drain work to summer 2023. The sewer installation dates remain unresolved.</p>
+</div>
+<div>
+<h3>Compare the same block</h3>
+<p>Choose a year to load this block from Cambridge GIS. The 1916 atlas and later aerials show street context. They cannot confirm buried pipes.</p>
+<div id="images" role="group" aria-label="River Street image year">
+<a href="https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bromley_1916/MapServer/export?bbox=761419.95,2957540.69,762259.84,2958380.59&amp;bboxSR=2249&amp;imageSR=2249&amp;size=1200,1200&amp;format=jpg&amp;f=image">1916</a>
+<a href="https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_1947/MapServer/export?bbox=761419.95,2957540.69,762259.84,2958380.59&amp;bboxSR=2249&amp;imageSR=2249&amp;size=1200,1200&amp;format=jpg&amp;f=image">1947</a>
+<a href="https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_1978/MapServer/export?bbox=761419.95,2957540.69,762259.84,2958380.59&amp;bboxSR=2249&amp;imageSR=2249&amp;size=1200,1200&amp;format=jpg&amp;f=image">1978</a>
+<a href="https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2010/MapServer/export?bbox=761419.95,2957540.69,762259.84,2958380.59&amp;bboxSR=2249&amp;imageSR=2249&amp;size=1200,1200&amp;format=jpg&amp;f=image">2010</a>
+<a href="https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2018/MapServer/export?bbox=761419.95,2957540.69,762259.84,2958380.59&amp;bboxSR=2249&amp;imageSR=2249&amp;size=1200,1200&amp;format=jpg&amp;f=image">2018</a>
+<a href="https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer/export?bbox=761419.95,2957540.69,762259.84,2958380.59&amp;bboxSR=2249&amp;imageSR=2249&amp;size=1200,1200&amp;format=jpg&amp;f=image">2023</a>
+<a href="https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=761419.95,2957540.69,762259.84,2958380.59&amp;bboxSR=2249&amp;imageSR=2249&amp;size=1200,1200&amp;format=jpg&amp;f=image">2026</a>
+</div>
+<div id="status" role="status" class="small"></div>
+<figure id="view" hidden><a id="original"><img alt=""></a><figcaption></figcaption></figure>
+<small>Image layer years · <a href="../../BASELINE.md">Dates, map credits and limits</a></small>
+<p class="small"><a href="../../walk.html#place=river~underground">Explore the separate River &amp; Pleasant plan study →</a></p>
+</div>
+</div>
+<div class="pair">
+<figure><a href="river-review.svg"><img src="river-review.svg" width="650" height="654" alt="GIS surfaces range from 0.53 ft below to 1.29 ft above the corresponding plan rims."></a>
+<figcaption>Sixteen paired elevations. Positive values mean the GIS surface is higher. <a href="river-review.csv">Download all 28 readings</a>.</figcaption></figure>
+<div>
+<h3>Does a matching name identify a structure?</h3>
+<p>We read 28 callouts on ten sheets plotted April 15, 2022. We linked 24 to distinct GIS labels. At Blackstone Street one symbol is about 15 ft from its namesake. We kept that link for comparison only. Sixteen pairs include both a plan rim and a GIS surface. The median absolute difference is about three inches. These two fields may describe different physical surfaces.</p>
+<p>The largest gap is at <a href="../../grid/#2,6~mains~wet_manholes-841">S23SMH2210</a>. The GIS surface is 27.66 ft. The <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=42">River Street sheet</a> shows a 26.37 ft rim. The <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=46">Green Street sheet</a> prints the same ID at another location with a 24.22 ft rim. We left the second reading unassigned.</p>
+<p>An unopened structure is another limit. <a href="https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb1.pdf#page=39">Sheet EX-1.03</a> gives a rim for <a href="../../grid/#0,7~mains~wet_manholes-1244415">S30SMH0765</a> but says the crew could not open it. The drawing cannot confirm the invert in GIS.</p>
+</div></div>
+</section>
+<section id="bridges">
+<span class="tag">Charles River · March 20, 2021 flight</span>
+<h2>Two roads above the river</h2>
+<div class="pair">
+<figure><a href="bridge-profiles.svg"><img src="bridge-profiles.svg" width="640" height="670" alt="Two road profiles. Both previous estimates sit below the USGS elevations. The revised curves follow the intervening points closely."></a>
+<figcaption>Each graph uses its own distance scale. The earlier Harvard curve stops at the illustrated abutment. <a href="bridge-samples.csv">Download 122 samples</a>.</figcaption></figure>
+<div>
+<h3>Why were both roads too low?</h3>
+<p>The ground map leaves bridge decks out. Walk estimated their heights from photographs. The revised roads follow <a href="bridges.md">USGS laser measurements</a> of the decks themselves.</p>
+<p>We left out every other location when fitting the curves. At 56 road locations beyond the start of each crossing, the old profiles averaged about seven feet too low on BU Bridge and nine feet too low on Harvard Bridge.</p>
+<p>Both new curves come within a tenth of a foot on average at those locations. That checks the fit within one flight. It cannot tell us today’s road height or how much room a boat has underneath.</p>
+<h3>Where does the rain go?</h3>
+<p>The <a href="https://archives.lib.state.ma.us/server/api/core/bitstreams/c539510b-a525-4020-8a73-6b5243fba4e9/content#page=69">state’s 2015 plan</a> records a treatment system installed during BU Bridge’s 2009–11 deck replacement. It was designed to remove oil and sediment from runoff. We could not link it to a specific discharge point.</p>
+<p class="small"><a href="../../walk.html#point=437,-9000">Walk BU Bridge</a> · <a href="../../walk.html#massave=bridge">Walk Harvard Bridge</a> · <a href="bridges.md">Flight records and limits</a></p>
+</div>
+<figure><a href="../../evidence/photos/bu-bridge-arch.jpg"><img src="../../evidence/photos/bu-bridge-arch.jpg" alt="BU Bridge arch with overhead lattice, green bike lanes and double yellow center line."></a>
+<figcaption><a href="../../evidence/records/bu-bridge-arch.json">BU Bridge</a> opened as Cottage Farm Bridge in 1928. The <a href="https://www.bu.edu/bridge/archive/1999/05-14/features11.html">1949 ceremony</a> marked its renaming.</figcaption></figure>
+<figure><a href="../../evidence/photos/harvard-bridge-deck.jpg"><img src="../../evidence/photos/harvard-bridge-deck.jpg" alt="View toward Boston along the west sidewalk of Harvard Bridge with white flexible posts and a guardrail."></a>
+<figcaption><a href="../../evidence/records/harvard-bridge-deck.json">Harvard Bridge</a> opened on <a href="https://tile.loc.gov/storage-services/master/pnp/habshaer/ma/ma1200/ma1293/data/ma1293data.pdf#page=4">September 1, 1891</a>. The posts in this view document a much later street layout.</figcaption></figure>
+</div>
+<p class="small">Both photographs by mterwiesch · December 26, 2026 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Open each photo for a larger view.</p>
+</section>
+<section id="shore">
+<span class="tag">Historical maps · 1885–1982</span>
+<h2>How much land used to be water?</h2>
+<div class="grid">
+<figure><a href="shoreline.svg"><img src="shoreline.svg" alt="Comparison of Cambridge’s historic shoreline with modern water polygons, highlighting differences along the MIT riverfront and in East Cambridge."></a></figure>
+<div>
+<p>Twenty highlighted areas in the <a href="../../topo/#date=1886">1886 view</a> total about 127 hectares. A direct comparison of mapped water with the City layer gives about 147 hectares. The extra area includes narrow strips where map alignment matters.</p>
+<p>The old sheet dates the survey to 1885–86 and the edition to 1893. Neither comparison establishes how much land people filled or when they did it.</p>
+<a href="shoreline.md">See the eight USGS dates and the area checks ↗</a>
+</div>
+</div>
+</section>
+<section>
+<span class="tag">Beyond the sewers</span>
+<h2>What else changed?</h2>
+<div class="pair">
+<article>
+<a href="tree-lidar.svg"><img src="tree-lidar.svg" alt="Two estimates of 26 feet predate the planting records. A separate 71-foot reading is consistent with a mature beech."></a>
+<h3>Tree dates and parking counts</h3>
+<p>The viewer no longer applies 17 old canopy measurements to trees planted after the scan. An elm in <a href="../../trees/#date=2026-12-25&amp;row=40584">Carl Barron Plaza</a> has a 2024 planting entry. Its former 26 ft estimate came from 2021.</p>
+<p>6,076 tree records with no short label had a fuller name. The <a href="../../trees/">tree finder</a> now shows it and flags unusual pairings. On Cambridge Street, the corrected survey comparison is 173 spaces. The <a href="../../parking/">curb model</a> estimates 179.</p>
+<a href="streets.md">Surface checks and sources ↗</a> · <a href="README.md#places-and-permits">Permit corrections</a>
+</article>
+<article>
+<a href="bike-review.svg"><img src="bike-review.svg" alt="The City file shows 128 planned alignments. Completion reports cover the corridors containing 32 of them."></a>
+<h3>Bike lanes, lights and shelters</h3>
+<p>We added dated notes to 90 bicycle segments. Some streets listed as planned in April have later completion reports. The project limits alone cannot confirm every turn or pavement marking.</p>
+<p>We checked 42 pairs of lights at the same position. Of 67 shelter records, 36 share an ID with a bus stop within 100 ft in the December 2026 schedule.</p>
+<a href="bike-review.csv">Bike rows</a> · <a href="light-review.csv">Lights</a> · <a href="shelter-review.csv">Shelters</a>
+</article>
+<article>
+<h3>Previously improved structures</h3>
+<p>2,822 selected features were checked against the original footprint and parcel links. At 585 Kendall, the waterfront model now uses an estimated 250 ft main body. The proposed screen has a separate height. The separate review of 53 proposed structures distinguishes permit records from completed work. Most façade details remain illustrative.</p>
+<a href="landmarks.md">Building review ↗</a> · <a href="landmarks.csv">Rows and aerials</a>
+</article>
+<article>
+<a href="traffic.svg"><img src="traffic.svg" alt="Daily traffic volume by quarter hour at the 19 replay intersections. Orange gaps indicate missing intervals."></a>
+<h3>Traffic and transit</h3>
+<p>24,420 movement records matched the City. Three missing intervals remain gaps. <a href="../../baseline.html#place=city&amp;rail=history&amp;ry=2022&amp;air=0">Rail history</a> now includes both 2022 extensions from Lechmere. Rail depths remain estimates.</p>
+<a href="mobility.md">Transit checks, timetable and tunnels ↗</a>
+</article>
+<article>
+<a href="../../journey.html#harvard"><img class="photo" src="../../journey/harvard-archive.jpg" alt="Historic view of the entrance to the Harvard Square subway."></a>
+<h3>Dates and historic images</h3>
+<p>The <a href="https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/l121_kiosk_final_report_113017.pdf#page=10">Historical Commission</a> dates this Harvard Square view to 1912. <a href="https://commons.wikimedia.org/wiki/File:Entrance_to_subway,_Harvard_Square,_Cambridge,_Mass.jpg">Wikimedia Commons</a> gives about 1912–1920. The seven City map and image services tested all returned views for the same River Street block.</p>
+<small>Detroit Publishing Company · <a href="https://tile.loc.gov/storage-services/service/pnp/det/4a20000/4a24000/4a24400/4a24400v.jpg" id="loc">Library of Congress</a> · <a href="../../journey/README.md">Image notes</a></small>
+</article>
+</div>
+</section>
+</main>
+<footer><a href="README.md">Methods and limits</a><a href="../../grid/#1,6~mains">Return to the atlas →</a></footer>
+<script>
+const view=document.querySelector("#view"), statusLine=document.querySelector("#status");
+const choices=document.querySelectorAll("#images a");
+let currentImage;
+for(const link of choices)link.addEventListener("click",event=>{
+  if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button)return;
+  event.preventDefault();
+  const year=link.textContent;
+  for(const option of choices)option.removeAttribute("aria-current");
+  link.setAttribute("aria-current","true");
+  const img=new Image();
+  currentImage=img;
+  img.alt=year+" · River Street at William and Kinnaird streets, Cambridge";
+  view.hidden=true;
+  statusLine.textContent="Loading "+year+" from Cambridge GIS…";
+  img.onload=()=>{
+    if(currentImage!==img)return;
+    view.querySelector("img").replaceWith(img);
+    view.querySelector("a").href=link.href;
+    view.querySelector("figcaption").textContent=year+" · "+(year==="1916" ?
+      "G. W. Bromley & Co. · Harvard Map Collection · Cambridge GIS" : "Aerial layer · Cambridge GIS")+" · Open full size ↗";
+    view.hidden=false;
+    statusLine.textContent="";
+  };
+  img.onerror=()=>{
+    if(currentImage!==img)return;
+    statusLine.textContent="The City image did not load. ";
+    const direct=document.createElement("a");
+    direct.href=link.href;
+    direct.textContent="Open the image directly";
+    statusLine.append(direct);
+  };
+  img.referrerPolicy="no-referrer";
+  img.src=link.href;
+});
+</script>
+<script type="module" src="sewer-search.mjs"></script>
+</body>
+</html>

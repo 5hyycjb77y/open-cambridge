@@ -1,9 +1,10 @@
 // Street level where Massachusetts Avenue meets the Harvard Bridge. The bare
 // earth grid has no bridge deck, and leveling the river pulls the last 100 ft
-// of the street down to the water. December 2026 photographs show a level
-// street, a granite river wall and a deck well above the water. This module
-// holds that shape. See walk/AVENUE-BRIDGE.md.
+// of the street down to the water. The 2021 lidar supplies the road profile.
+// December 2026 photographs show the granite wall and piers.
+// See walk/AVENUE-BRIDGE.md.
 import * as T from "three";
+import { roadHeight } from "./bridge-profiles.mjs";
 
 const east = 5322.9,
   north = -7665,
@@ -15,8 +16,7 @@ export const station = (x, y) => [U * (x - east) + V * (y - north), U * (y - nor
 export const place = (t, d) => [east + U * t - V * d, north + V * t + U * d];
 
 export const BOSTON = 1842;
-const LEVEL = 10.4,
-  CROWN = 3.5,
+const BANK = 10.4,
   INLAND = -200,
   LANDFALL = 2340;
 const clamp = (n) => Math.min(1, Math.max(0, n));
@@ -28,10 +28,7 @@ export const shore = (d) => -38 - 0.0762 * d;
 // upstream joint. Both stretches meet on the same north-south cut.
 const joinOffset = -312;
 export const [joinEast, joinNorth] = place(shore(joinOffset), joinOffset);
-export const deckLevel = (t) => {
-  const f = clamp((t + 40) / (BOSTON + 40));
-  return LEVEL + 4 * CROWN * f * (1 - f);
-};
+export const deckLevel = (t) => roadHeight("harvard", t);
 export const nearDeck = (x, y) => {
   const [t, d] = station(x, y);
   return t > -1000 && t < 2900 && Math.abs(d) < 1300;
@@ -48,12 +45,20 @@ export function raisedAt(x, y) {
 export function streetLevel(x, y, ground) {
   const [t, d] = station(x, y);
   if (t < INLAND || t > LANDFALL || Math.abs(d) > 760) return ground(x, y);
-  if (t > BOSTON) {
-    const k = ease((t - BOSTON) / (LANDFALL - BOSTON));
-    return deckLevel(t) * (1 - k) + ground(...place(LANDFALL, 0)) * k;
+  // The profile continues past the modeled abutment and the final walk
+  // node. Blend only beyond the last sample on the Boston approach.
+  if (t > 2100) {
+    const k = ease((t - 2100) / (LANDFALL - 2100));
+    const local = ease((t - 2230) / 70);
+    const end = (1 - local) * ground(...place(LANDFALL, d)) + local * ground(x, y);
+    return deckLevel(t) * (1 - k) + end * k;
   }
-  const k = ease((t - INLAND) / 160);
-  const level = ground(...place(INLAND, d)) * (1 - k) + deckLevel(t) * k;
+  // Keep the old riverbank away from the crossing. The measured profile
+  // represents the roadway, not the entire waterfront at the same station.
+  const k = clamp((t - INLAND) / 100);
+  const bank = ease((Math.abs(d) - 65) / 170);
+  const height = (1 - bank) * deckLevel(t) + bank * BANK;
+  const level = ground(...place(INLAND, d)) * (1 - k) + height * k;
   const fade = ease((Math.abs(d) - 480) / 210);
   return level * (1 - fade) + ground(x, y) * fade;
 }

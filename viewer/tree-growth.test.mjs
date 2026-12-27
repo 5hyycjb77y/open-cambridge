@@ -183,6 +183,30 @@ test("the tree card says which heights were measured", () => {
   assert.equal(treeCard(data, 0).lines.at(-1), "Illustrated shape and height");
 });
 
+test("Walk sets aside only lidar crowns that predate a recorded planting, keeping the raw rows", () => {
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const find = treeShapes(inventory, shapes);
+  const rejected = [];
+  for (const [i, record] of inventory.records.entries()) {
+    const row = record[5], shape = shapes.rows[i];
+    if (find(i)) continue;
+    rejected.push(row);
+    assert.equal(shape.length, 17);
+    for (const input of [undefined, shape]) {
+      const card = treeCard(inventory, i, input).lines.join(" ");
+      assert.match(card, /2021 lidar predates the planting record/);
+      assert.doesNotMatch(card, /\d+ ft/);
+    }
+  }
+  assert.deepEqual(rejected, [28232,28235,28270,28338,28339,28507,29483,30056,30511,30632,30862,40584,40726,40728,41474,41611,42170]);
+  const at = row => inventory.records.findIndex(r => r[5] === row);
+  assert.equal(shapes.rows[at(30511)][1], 26);
+  assert.match(treeCard(inventory, at(40584)).lines.join(" "), /Cartegraph planting 2024-11-14/);
+  assert.match(treeCard(inventory, at(41737)).lines.join(" "), /removal date 2026-10-26.*status unconfirmed/);
+  assert.match(treeCard(inventory, at(321)).lines.join(" "), /Removal flagged.*status unconfirmed/);
+  assert.equal(find(at(29912)).row.length, 3); // Keep diameter estimates for later plantings.
+});
+
 test("a sourced tree outside the City inventory is added after it", () => {
   const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
   const points = inventory.records.map((r) => r.slice(0, 3)), n = points.length, first = points[0];

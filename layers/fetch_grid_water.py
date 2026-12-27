@@ -5,7 +5,7 @@ From the repository root, choose a NEW output directory, for example
     python3 -m layers.fetch_grid_water ../inputs-2027/city-wet
 
 The standard library client issues read-only queries against the City's public
-ArcGIS REST directory. It writes 19 pairs of <key>.json.gz and
+ArcGIS REST directory. It writes 20 pairs of <key>.json.gz and
 <key>.provenance.json for layers.grid_water.build(Path(...)). It never replaces
 existing snapshots. After review, use the new parent folder as the street grid
 input root alongside the other required downloads.
@@ -48,6 +48,8 @@ LAYERS = {
     "wfittings": ("Water", 27, "Fittings", PART),
     "gravity": ("DPW", 22, "Gravity Mains", f"FACILITYID MATERIAL DIAMETER HEIGHT WIDTH {INVERTS} "
                 "LIFECYCLESTATUS OBJECTID SUBTYPEFIELD WATERTYPE"),
+    "sections": ("DPW", 24, "Over / Under", f"FACILITYID MATERIAL DIAMETER HEIGHT WIDTH {INVERTS} "
+                 "LIFECYCLESTATUS OBJECTID SUBTYPEFIELD WATERTYPE PIPESHAPE FROMSTRID TOSTRID"),
     "mwra": ("DPW", 25, "MWRA Mains", f"OBJECTID SUBTYPEFIELD LIFECYCLESTATUS WATERTYPE {INVERTS} "
              "DIAMETER HEIGHT WIDTH MATERIAL FACILITYID"),
     "force": ("DPW", 20, "Force Mains", "FACILITYID MATERIAL DIAMETER OBJECTID SUBTYPEFIELD WATERTYPE"),
@@ -63,7 +65,7 @@ LAYERS = {
     "structures": ("DPW", 28, "Underground Structures", "FACILITYID Type WaterType Material OBJECTID"),
     "bmp": ("DPW", 27, "Stormwater BMP", "Type Material OBJECTID"),
 }
-LINES = {"water", "whydrants", "blowoff", "wabandon", "gravity", "mwra", "force", "drains"}
+LINES = {"water", "whydrants", "blowoff", "wabandon", "gravity", "sections", "mwra", "force", "drains"}
 POLYGONS = {"structures", "bmp"}
 
 

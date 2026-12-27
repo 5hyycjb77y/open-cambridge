@@ -1,6 +1,7 @@
 // Turn grown skeletons into wood and foliage batches for green.js, so grown
 // trees share its bark, leaf sheet, lighting and autumn color.
 import { crowd, crownTop, growTree, habitFor, habits, leafLayers, random, reach } from "./tree-growth.mjs";
+import { afterSurvey } from "../trees/history.mjs";
 const TAU = 2 * Math.PI;
 const cube = (size) => Math.cbrt((size.height - size.base) * Math.max(...size.spread) ** 2);
 
@@ -32,6 +33,9 @@ export function treeShapes(inventory, data) {
     return () => undefined;
   return (i) => {
     const record = inventory.records[i], row = data.rows[i];
+    // The vegetation sampled before a planting cannot identify that tree.
+    // Leave the lidar file intact and use Walk's illustrated shape instead.
+    if (row?.length === 17 && afterSurvey(inventory.sites?.[record[5]])) return undefined;
     return row && { row, near: data.near?.[i], seed: record[5], scientific: inventory.names[record[3]]?.[2] || "" };
   };
 }

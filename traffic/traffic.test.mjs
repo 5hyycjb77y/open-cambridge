@@ -76,6 +76,51 @@ test("cars on the street add up to the estimated traffic", () => {
   assert.ok(Math.abs(cars / estimate - 1) < 0.15, `${cars} against ${estimate}`);
 });
 
+test("period changes blend trip rates and preserve the fitted daily total for every route group", () => {
+  for (const day of city.days) {
+    const hours = city.trips.pace[day];
+    const hourly = hours.map(([p, scale]) => city.sums[p].at(-1) * scale);
+    const integrated = city.sums.map(() => 0), expected = city.sums.map(() => 0);
+    for (const [hour, [period]] of hours.entries()) {
+      const current = hourly[hour], previous = hourly[(hour + 23) % 24];
+      expected[period] += current;
+      const transition = m.departureRates(city, day, 60 * hour);
+      assert.equal(transition.total, (previous + current) / 2);
+      assert.equal(transition.before, previous / 2);
+      assert.equal(transition.after, current / 2);
+      assert.equal(m.departureRates(city, day, 60 * hour + 30).total, current);
+    }
+    for (let minute = 0; minute < 1440; minute += 2) {
+      const r = m.departureRates(city, day, minute);
+      integrated[r.left] += r.before / 30;
+      integrated[r.right] += r.after / 30;
+    }
+    for (const [period, recorded] of expected.entries()) assert.ok(Math.abs(integrated[period] - recorded) < 1e-6);
+  }
+});
+
+test("simulated starts use both adjacent periods in the same two-minute interval", () => {
+  // Two one-block routes with disjoint periods and equal expected departures at 7 AM.
+  const entries = [[0, 3000], [1, 1000]];
+  const mock = { ...city, routes: entries.map(([k]) => ({ path: [k] })), sums: [[3000, 3000], [0, 1000]],
+    trips: { pace: { weekday: Array.from({ length: 24 }, (_, h) => h < 7 ? [0, 1] : [1, 3]) } } };
+  const arrivals = m.traffic(mock, "weekday", 5, [])(422).filter((c) => c.start >= 420 && c.start < 422);
+  assert.equal(arrivals.length, 100);
+  const left = arrivals.filter((c) => c.trip === mock.routes[0]).length;
+  assert.ok(left > 30 && left < 70);
+});
+
+test("simulated crashes keep every reported category, including unknown", () => {
+  const tally = city.crashes.kinds;
+  assert.equal(Object.values(tally).reduce((sum, n) => sum + n, 0), city.crashes.reported);
+  for (const key of Object.keys(tally)) {
+    const sample = { ...city, crashes: { kinds: { [key]: 1 }, clock: { weekday: [1, ...Array(23).fill(0)] }, places: [["Test", 1, 1, 1]] } };
+    const [event] = m.crashes(sample, "weekday", 1);
+    assert.ok(event.kind);
+    assert.equal(event.kind, m.CRASH_KINDS[key]);
+  }
+});
+
 test("simulated crashes come at the recorded rate", () => {
   let n = 0;
   for (let seed = 0; seed < 400; seed++) n += m.crashes(city, "weekday", seed).length;

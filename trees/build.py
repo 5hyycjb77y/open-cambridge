@@ -1,8 +1,9 @@
-"""Extract the tree finder from the published street atlas. No network access."""
+"""Build the tree finder from the street atlas and Walk inventory. No network access."""
 
 import argparse
 import gzip
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -13,6 +14,48 @@ DEST = HERE / "map.json.gz"
 def rows(name):
     with gzip.open(GRID / f"{name}.json.gz", "rt", encoding="utf-8") as stream:
         return json.load(stream)["rows"]
+
+
+def add_inventory(data, inventory, shapes):
+    source = data["sources"][0]
+    if any(inventory[field] != source[field] or shapes[field] != source[field] for field in ("sha256", "date")):
+        raise ValueError("Walk, tree shapes and the tree finder must use the same City export")
+    by_row = {entry[-1]: entry for entry in inventory["records"]}
+    if len(by_row) != len(inventory["records"]):
+        raise ValueError("Repeated source row in Walk tree inventory")
+    lidar = set()
+    for entry, shape in zip(inventory["records"], shapes["rows"], strict=True):
+        if len(shape) not in (3, 17):
+            raise ValueError(f"Unexpected crown format at row {entry[-1]}")
+        if len(shape) == 17:
+            lidar.add(entry[-1])
+    counts = defaultdict(Counter)
+    pairs = []
+    for tree in data["trees"]:
+        row, x, y, label, _ = tree
+        east, north, _, key, _, _ = by_row[row]
+        short, common, scientific = inventory["names"][key]
+        if (x, y, label) != (east, north, short):
+            raise ValueError(f"Tree identity mismatch at City row {row}")
+        # Flag unusual pairs for review. Never overwrite either source field.
+        genus = scientific.split()[0] if scientific and scientific != "Unknown" else ""
+        keys = [(i, name.casefold()) for i, name in enumerate((label, common))
+                if name and name != "Unknown" and genus]
+        for field in keys:
+            counts[field][genus] += 1
+        pairs.append((common, scientific, genus, keys))
+    usual = {}
+    for field, genera in counts.items():
+        genus, n = genera.most_common(1)[0]
+        if genera.total() >= 50 and n / genera.total() >= 0.95:
+            usual[field] = genus
+    names = {}
+    for tree, (common, scientific, genus, keys) in zip(data["trees"], pairs, strict=True):
+        review = any(key in usual and usual[key] != genus for key in keys)
+        tree.append(names.setdefault((common, scientific, review), len(names)))
+        row = tree[0]
+        tree.extend([by_row[row][2], inventory["sites"].get(str(row)), int(row in lidar)])
+    data["inventoryNames"] = list(names)
 
 
 def build():
@@ -44,6 +87,9 @@ def build():
         totals["tree"] + totals["wireTree"], totals["street"], totals["river"]
     ):
         raise ValueError("Street atlas totals differ. Recheck the source layers.")
+    with gzip.open(HERE.parent / "walk/tree-inventory.json.gz") as inventory, \
+         gzip.open(HERE.parent / "walk/tree-shapes.json.gz") as shapes:
+        add_inventory(data, json.load(inventory), json.load(shapes))
     print(f'{len(seen):,} trees, {len(data["streets"]):,} street segments, {len(data["water"])} water features')
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 

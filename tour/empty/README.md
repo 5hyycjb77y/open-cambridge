@@ -4,9 +4,9 @@ This five-second camera study approximates the unused section of the former tran
 
 ## Public references
 
-Checked December 24, 2026.
+Checked December 27, 2026.
 
-- [Harvard Square Business Association proposal, November 2024, page 3](https://media.wbur.org/wp/2025/05/Harvard-Square-Tunnel-Proposal_Update_v11.12.24-WITHOUT-PLACER-AI-Data.pdf#page=3). The plan distinguishes the unused hall beneath Eliot Street from MBTA space farther northeast. It gives an approximate site area of 13,000 square feet. Access points on the proposal are conceptual.
+- [Harvard Square Business Association proposal, November 2024, page 3](https://media.wbur.org/wp/2025/05/Harvard-Square-Tunnel-Proposal_Update_v11.12.24-WITHOUT-PLACER-AI-Data.pdf#page=3). The plan distinguishes the unused hall beneath Eliot Street from MBTA space farther northeast. Its estimate of 13,000 square feet covers the site, including some space used for storage. The usable area for a venue remains unknown. Access points on the proposal are conceptual.
 - [Spencer Buell, The Boston Globe, May 29, 2025, published by HSBA](https://harvardsquare.com/media_room/inside-the-hidden-tunnel-under-harvard-square-that-could-be-the-regions-coolest-music-venue/). Denise Jillson estimated a length of about 300 feet, a height of 22 feet and a maximum width of 58 feet. David L. Ryan’s photographs of the open chamber and a damp adjoining space informed the concrete formwork, curved ceiling shoulders, utility lines, side openings and reflected light. The article describes daylight through a street grate.
 - [WBUR, May 28, 2025](https://www.wbur.org/news/2025/05/28/harvard-square-abandoned-mbta-tunnel-red-line-entertainment-venue-newsletter). Jillson describes the route between Brattle Square and the Kennedy School and the height of its arched ceiling.
 

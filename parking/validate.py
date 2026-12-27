@@ -12,17 +12,34 @@ Greenough Ave;Leonard Ave;Highland Ave;Highland Pk;Marie Ave;Maple Ave;Fainwood 
 BRATTLE = """Brattle St|Mason St|Eliot St;James St;Appian Way;Farwell Pl;Church St;Ash St|Brattle St|Mt Auburn St;
 Hilliard St;Story St;Mason St;Palmer St"""
 EAST_CAMBRIDGE_STREET = ["Oakland St", "Prospect St", "Tremont St", "Norfolk St", "Elm St", "Columbia St", "Windsor St", "Willow St"]
+# VHB, 18 Feb 2025, Attachment B, PDF pages 23–32. Sum the Spaces column once
+# per segment. The last 14 metered spaces are in Lot 11. Retain dual-use curb.
+EAST_BY_TYPE = {"resident": 82, "metered": 78, "loading": 26, "resident/loading": 11,
+                "accessible": 9, "unmetered": 5, "metered/loading": 2}
+EAST_CURB = sum(EAST_BY_TYPE.values()) - 14
+FIRST_STREET = "https://www.cambridgema.gov/-/media/Files/citymanagersoffice/firststreetgarage/firststreetareaparkingplanningstudy_fullreport_20190627revappb.pdf"
+REPORTS = {
+    "pearl": "https://www.cambridgema.gov/~/media/Files/publicworksdepartment/Engineering/cityprojects/pearlstreetreconstruction/Pearl%20Street%20On-Street%20Parking%20Study%20Report_2014-05-21.ashx#page=7",
+    "central": "https://www.cambridgema.gov/-/media/images/cdd/planning/centralsquarelots/appc_parkingmemo_centralsquaremunicipallotinventoryandevaluationstudy_final.pdf#page=7",
+    "garden": "https://www.cambridgema.gov/-/media/files/traffic/2022/gardenst/postinstallationdata/033023gardenstreetsafetyimprovementprojcetlocaltrafficanalysis.pdf#page=29",
+    "east-cambridge-st": "https://www.cambridgema.gov/-/media/files/traffic/2024projects/cambridgestreet/parkingstudy/1651300cambridgestreetparkingoccupancymemo_final.pdf#page=23",
+    "brattle": "https://www.cambridgema.gov/~/media/files/cdd/transportation/projects/brattlestbikefacility/brattlestreetparkingstudymemofinalt32219forweb.pdf#page=4",
+    "west-cambridge-st": "https://www.cambridgema.gov/-/media/files/cdd/transportation/projects/cambridgestreet/cambridgestreetparkingmemo.pdf#page=6",
+    "first-original": FIRST_STREET+"#page=5",
+    "first-west": FIRST_STREET+"#page=17",
+}
 # id, label, date, City count, spaces left out here, role, note. FIRST_PASS holds the misses before the rules for bike
-# lanes and metered blocks were corrected.
+# lanes and metered blocks were corrected. 188 is the only whole count yielding
+# the original +16.0% at the old 162-space denominator.
 FIRST_PASS = {"pearl": -3.3, "central": 6.8, "garden": 10.7, "west-cambridge-st": -1.8, "first-original": -1.9, "first-west": -3.7,
-              "east-cambridge-st": 16.0, "brattle": 67.5}
+              "east-cambridge-st": round(100 * (188 / (EAST_CURB - EAST_BY_TYPE["loading"]) - 1), 1), "brattle": 67.5}
 STUDIES = [
-    ("pearl", "Pearl Street, Cambridgeport", "May 2014", 1348, 33, "Used to set the space length", "Loading zones and taxi stands left out"),
-    ("central", "Central Square", "June 2023", 2288, 0, "Used to check the side rules", "The City total has no loading zones"),
+    ("pearl", "Pearl Street, Cambridgeport", "April–May 2014", 1348, 33, "Used to set the space length", "25 loading spaces and 8 taxi spaces left out"),
+    ("central", "Central Square", "June 2023", 2288, 0, "Used to check the side rules", "Includes two spaces with morning loading and daytime parking"),
     ("garden", "Garden Street", "March 2023", 717, 0, "Used to find and fix errors", "Permit and metered spaces only"),
-    ("east-cambridge-st", "Cambridge Street, Oakland to Willow", "October 2024", 182, 20, "Used to find and fix errors", "Municipal Lot 11 (31 spaces) and loading zones left out"),
+    ("east-cambridge-st", "Cambridge Street, Oakland to Willow", "October 2024", EAST_CURB, EAST_BY_TYPE["loading"], "Used to find and fix errors", "Of 213 spaces, exclude 14 in Lot 11 and 26 for loading only. Keep 13 mixed-use spaces"),
     ("brattle", "Brattle Street, Harvard Square", "March 2018", 156, 30, "Used to find and fix errors", "Loading is given only as 19% of spaces"),
-    ("west-cambridge-st", "Cambridge Street, Quincy to Fayette", "March 2017", 971, 19, "Held out", "971 is the supply after a redesign: 1,065 surveyed, less 94 planned removals. Loading is given only as 2% of spaces"),
+    ("west-cambridge-st", "Cambridge Street, Quincy to Fayette", "2017 design", 971, 19, "Held out", "1,065 surveyed less 94 planned removals. Loading estimated at 2% from the earlier inventory"),
     ("first-original", "First Street garage area", "February 2019", 650, 18, "Held out", "Loading zones left out"),
     ("first-west", "East Cambridge west of Third", "April 2019", 351, 0, "Held out", ""),
 ]
@@ -76,7 +93,7 @@ def studies(city):
         ours = {s: int(sum(v.sum() for v in city.spaces(s, mask))) for s in ("low", "central", "high")}
         out.append(dict(id=name, area=label, date=date, published=total, compared=total - left_out, **ours,
                         miss_percent=round(100 * (ours["central"] / (total - left_out) - 1), 1),
-                        first_pass_miss_percent=FIRST_PASS[name], role=role, note=note))
+                        first_pass_miss_percent=FIRST_PASS[name], role=role, note=note, source=REPORTS[name]))
     return out
 
 

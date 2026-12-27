@@ -4,6 +4,8 @@ The [illustration](../viewer/district-riverside.mjs) covers the boathouse at 769
 
 ## What is measured
 
+The [club history](https://www.riversideboatclub.com/news/2012/10/8/our-boathouses-100th-anniversary) dates completion to September 1912 and includes a newspaper photograph. It gives the original two-story building as 50 by 70 feet. [Those dimensions](../evidence/records/riverside-boathouse-completion.json) apply to the original structure. The survey below is the reference for the later footprint.
+
 The 2010-04-14 City solid supplies the outline, eaves, hipped roof, four dormers and south wing. The river side of the solid closes a covered porch down to the ground. Its outer face lies 10.65 feet in front of the house wall. The drawing moves a display copy of that face back and leaves the two ends open. The solid, parcel record, picking and walking footprint are unchanged.
 
 The [terrain](../data/terrain.json) puts the street side 5.5 feet above the river bank. The posts, ramps and outside stair follow that slope. The dock floats about a foot above the drawn water. Both also fit the flat ground used without terrain.

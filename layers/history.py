@@ -11,7 +11,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from layers.mbta import records
-from layers.shapes import (BOUNDARY_COMMIT, BOUNDARY_URL, SIMPLIFY_FT, cumulative, inside, load_boundary, local, near,
+from layers.shapes import (BOUNDARY_COMMIT, BOUNDARY_URL, MARGIN_FT, SIMPLIFY_FT, cumulative, inside, load_boundary, local, near,
                              simplify, snap)
 
 RECORDS = Path(__file__).with_name("rail_history_records.json")
@@ -58,7 +58,7 @@ def build(feed, boundary, records_path=RECORDS):
         counts = Counter((t["route_id"], t["shape_id"]) for t in records(archive, "trips")
                          if t["route_id"] in wanted and t["direction_id"] == "0")
         stops = {s["stop_id"]: s for s in records(archive, "stops")}
-        # The most frequent outbound shape stands for each route.
+        # The most frequent direction 0 shape stands for each route.
         chosen = {}
         for (route, shape), n in counts.most_common():
             chosen.setdefault(route, shape)
@@ -110,15 +110,16 @@ def build(feed, boundary, records_path=RECORDS):
         "scope": data["scope"],
         "compiled_from": data["compiled_from"],
         "meaning": data["meaning"],
-        "geometry": ("Lines follow the most frequent outbound shape in the MBTA schedule feed below, cut between "
-                     "the named stations and clipped to the City boundary. Today's shape stands in for older "
-                     "alignments. Estimated station points are marked."),
+        "geometry": ("Lines follow the most frequent direction 0 shape in the MBTA schedule feed below, cut between "
+                     "the named stations where specified. Runs retain vertices within the City or its margin_ft buffer. "
+                     "Today's shape stands in for older alignments. Estimated station points are marked."),
         "grid": {"crs": "EPSG:2249", "unit": "US survey foot", "origin_east_north": [761000, 2963000],
                  "order": ["east", "north"], "precision_ft": 0.1},
         "feed": {"url": "https://cdn.mbta.com/MBTA_GTFS.zip", "feed_version": info["feed_version"],
                  "sha256": feed_digest},
         "boundary": {"url": BOUNDARY_URL, "publisher": "City of Cambridge GIS", "license": "PDDL 1.0",
-                     "commit": BOUNDARY_COMMIT[0], "commit_date": BOUNDARY_COMMIT[1], "sha256": boundary_digest},
+                     "commit": BOUNDARY_COMMIT[0], "commit_date": BOUNDARY_COMMIT[1], "sha256": boundary_digest,
+                     "margin_ft": MARGIN_FT},
         "records": out,
         "events": data.get("events", []),
         "not_yet_covered": data["not_yet_covered"],
