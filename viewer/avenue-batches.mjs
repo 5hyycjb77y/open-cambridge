@@ -136,6 +136,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     perSheet = mobile ? 4 : 64,
     sheets = [],
     labels = new Map();
+  let atrium;
   function writer(frame) {
     const { X, Y, u, v, row, base = 0 } = frame;
     const cubes = cells.at(X + u * (frame.w ?? 0) / 2, Y + v * (frame.w ?? 0) / 2);
@@ -186,7 +187,14 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
         t = (i >> 2) * 96;
       panel(type, x, y, z, w, h, null, turn, [l + 3, t + 93, l + 509, t + 3], roll ?? 0);
     }
-    return { box, column, glass, sign };
+    // Keep transparency off the ordinary, opaque window batch. One
+    // optional draw holds all the clear panes with their picking rows.
+    function clearGlass(x, y, z, w, h) {
+      if (w < 0.25 || h < 0.25) return;
+      atrium ??= new Panels();
+      panel(atrium, x, y, z, w, h, [w, h, Math.abs(Math.sin(x * 4.83)), 5], 0);
+    }
+    return { box, column, glass, sign, clearGlass };
   }
   let mat;
   function mount(list, shape, name) {
@@ -213,6 +221,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
       if (cubes.length) mount(cubes, shape("box", () => new T.BoxGeometry()), label + " masonry and trim");
     if (rounds.length) mount(rounds, new T.CylinderGeometry(0.5, 0.5, 1, 16), label === "Avenue" ? "Savings Bank columns" : label + " columns");
     if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile), label + " glass");
+    if (atrium) atrium.mount(group, avenueGlass(T, sky, field, mobile, true), label + " atrium glass");
     const entries = [...labels.values()];
     return sheets.map((type, index) => {
       const page = entries.slice(index * perSheet, (index + 1) * perSheet);
