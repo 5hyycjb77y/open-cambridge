@@ -1,6 +1,6 @@
 // Named bridges have no parcel or address, so both search boxes list them
-// here. Each opens an existing Mass Ave stop. The atlas marks `point`, in
-// local feet east and north.
+// here. Each opens its Mass Ave stop, or else `point`, in local feet east and
+// north. The atlas marks `point`.
 export const bridges = [
   {
     id: "harvardbridge",
@@ -12,6 +12,13 @@ export const bridges = [
     // search for the street.
     names: [["harvardbridge", 3], ["massavebridge", 8], ["mitbridge", 4], ["smoots", 4]],
   },
+  {
+    id: "westernbridge",
+    title: "Western Avenue Bridge",
+    hint: "Charles River",
+    point: [-1095, -4988],
+    names: [["westernavenuebridge", 14], ["westernavebridge", 11], ["westernbridge", 8]],
+  },
 ];
 
 // `query` is already normalized by norm() in addresses.mjs.
@@ -20,5 +27,7 @@ export const matchBridges = (query) =>
 
 // "Harvard" alone may also mean the square or a street of that name.
 export const namesBridge = (query) => !"harvard".startsWith(query) && matchBridges(query).length > 0;
+// Where Walk opens for a bridge.
+export const bridgeLink = (b) => (b.stop ? "massave=" + b.stop : "point=" + b.point.join());
 export const bridgeAt = (point) =>
   bridges.find((b) => point && b.point[0] === point[0] && b.point[1] === point[1]);
