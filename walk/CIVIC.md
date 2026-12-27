@@ -124,6 +124,12 @@ The main glass, two groups of outer arches and four pairs of tower openings foll
 
 The two street faces follow separate gables. The Bishop Allen vestibule has its own measured projection of 4.83 ft. The Columbia doors share a short platform. The panes, lettering, gates, railings, step count, stone rhythm, plants and unseen elevations are estimated. The mapped corner fence and trees remain in place.
 
+## St. Bartholomew’s Episcopal Church
+
+[14838 · 520-2](../walk.html#F_764106_2959425~row-14838) has City address point 661 at 239 Harvard St. The parcel label is 241. The [parish exterior](https://www.stbartscambridge.org/) (IMG_0626, undated) shows the projecting gabled bay, round entrance, three central lights, inset brickwork and two garden strips. The east solar field and the notch around the vent follow the 2026 orthophoto on the two sloping City roof triangles. The panel grid, height of the vent and side windows are estimates.
+
+The exterior photo on [City record 4404](https://www.cambridgema.gov/propertydatabase/4404) shows the pointed doors of Saint Mary on the opposite side of Harvard Street. Compare the transept and annex there with the [third image on record 4626](https://www.cambridgema.gov/propertydatabase/4626). The parish photo and the City roof geometry agree on the front of 239.
+
 ## Laser checks
 
 The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) predates the aerial and some photos. Run `python3 docs/audit/civic_sections.py --online` with the building-models dependencies to repeat these checks. The [script](../docs/audit/civic_sections.py) sets out the sample strips and calls the existing USGS tile reader. The reference level is the median of class 2 points 3–30 ft from the footprint. The roof sample takes class 6 first returns at least 2 ft inside. Paving samples take first returns of all classes. Heights here are medians in US survey feet.

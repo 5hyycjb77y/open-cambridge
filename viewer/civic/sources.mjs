@@ -85,4 +85,9 @@ export const sources = {
     "https://www.cambridgema.gov/propertydatabase/4731",
     "37 Bishop Allen Dr",
   ],
+  14838: [
+    "Front elevation · St. Bartholomew’s Episcopal Church",
+    "https://www.stbartscambridge.org/",
+    "239 Harvard St",
+  ],
 };

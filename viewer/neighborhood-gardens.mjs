@@ -2,6 +2,15 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // St. Bartholomew's. Narrow beds between the wall and fence.
+  [14838, {
+    trees: [],
+    shrubs: [
+      [3057.6, -3606.2, 4.4, 3.25], [3061.2, -3608, 4.1, 2.9], [3071.2, -3612.7, 3.7, 4.16],
+      [3075.1, -3613.7, 3.15, 3.21], [3113.5, -3633.1, 4.5, 3.44], [3109.9, -3631.4, 4.67, 3.83],
+      [3106.3, -3629.6, 4.59, 3.5], [3098.2, -3625.7, 3.75, 2.7], [3096.2, -3624.8, 3.34, 3.8],
+    ],
+  }],
   // St Paul AME. Shrubs inside the fenced corner at Columbia.
   [14241, {
     trees: [],

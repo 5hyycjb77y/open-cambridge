@@ -23,6 +23,7 @@ import { korean } from "./magazine.mjs";
 import { tabernacle } from "./tabernacle.mjs";
 import { baptist } from "./avenue-baptist.mjs";
 import { paul } from "./saint-paul.mjs";
+import { bart } from "./bartholomew.mjs";
 
 const schedule = {
   3438: plaza,
@@ -40,6 +41,7 @@ const schedule = {
   14241: paul,
   14321: tabernacle,
   14585: fletcher,
+  14838: bart,
   15200: cambridgeport,
   15870: inman,
   15899: peabody,

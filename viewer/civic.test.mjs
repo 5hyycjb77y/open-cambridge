@@ -683,3 +683,33 @@ test("St Paul AME follows both street faces, the short raised Columbia landing a
     assert.ok(Math.abs(slab[1] + slab[4] - columbia.f.rise(25.89, 4.5) - 0.35 - 1.31) < 0.01);
   }
 });
+
+test("239 Harvard keeps the three central lights, round entrance and vent gap in the east array", () => {
+  const { model, display } = rows.get(14838);
+  assert.equal(display, model);
+  for (const dist of [30, 480]) {
+    const [front, ...other] = trace(14838, dist);
+    assert.equal(front.glass.length, 3);
+    assert.equal(typeof front.f.recess, "function");
+    const sides = other.filter(({ f }) => Math.abs(f.bearing - front.f.bearing) < 0.03 && f.w > 20);
+    assert.equal(sides.length, 2);
+    for (const side of sides) assert.equal(side.glass.length, 1);
+    const pv = front.form.filter(([, , tint]) => tint === 0x2b394c);
+    let area = 0;
+    for (const [path] of pv) {
+      const points = path.map(([x, y, z]) => [x, z]);
+      assert.ok(points.every(([x]) => x >= 11.96 && x <= 37.84));
+      for (let i = 0; i < points.length; i++) {
+        const [x, z] = points[i],
+          [a, b] = points[(i + 1) % points.length];
+        area += (x * b - a * z) * 0.5;
+      }
+      assert.ok(
+        points.every(([x]) => x <= 24.91) ||
+          points.every(([, z]) => z <= -54.14) ||
+          points.every(([, z]) => z >= -32.73),
+      );
+    }
+    assert.ok(Math.abs(Math.abs(area) - (25.86 * 78.59 - 12.93 * 21.43)) < 0.1);
+  }
+});
