@@ -339,6 +339,85 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("545 Concord clears the covered parking on all three sides and keeps the office roof", () => {
+  const { b, s, shape, frames: seated } = cases.get(11897);
+  const roof = [];
+  const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
+  const source = structuredClone(faces);
+  const frames = districtFrames(b, faces, s);
+  assert.deepEqual(frames.map(({ f }) => f.X), seated.map((f) => f.X));
+  frames.forEach(({ f }, i) => { f.rise = seated[i].rise; });
+  const low = s.openRoof(frames, roof);
+  assert.equal(low.length, 8);
+  assert.ok(low.every((t) => t.every((q) => q[2] < 18)));
+  assert.equal(survey[11897][2].length, 29);
+  assert.equal(
+    s.openRoof(
+      frames,
+      roof.filter((t) => t !== low[3]),
+    ),
+    undefined,
+  );
+  assert.equal(s.openRoof(frames, [...roof, low[3]]), undefined);
+  assert.equal(
+    s.openRoof(
+      frames.filter(({ f }) => f.w > 5),
+      roof,
+    ),
+    undefined,
+  );
+  const shift = structuredClone(roof);
+  shift[roof.indexOf(low[5])][0][0] += 0.09;
+  assert.equal(s.openRoof(frames, shift), undefined);
+  for (const mode of [close, { fine: false, mobile: true, dist: 391 }]) {
+    const runs = frames.map(({ f }) => trace(f, s, mode));
+    assert.equal(runs.filter((t) => t.drawn.omit).length, 6);
+    assert.equal(runs.filter((t) => t.drawn.base).length, 3);
+    const pair = runs.filter((t) => !t.drawn.base && t.drawn.w > 32 && t.drawn.w < 33);
+    assert.equal(pair.length, 2);
+    assert.equal(pair[0].panes.length, 16);
+    assert.equal(pair[1].panes.length, 16);
+    assert.equal(pair[0].panes.filter((t) => t[2] < -11).length, 0);
+    assert.equal(pair[1].panes.filter((t) => t[2] < -11).length, 4);
+    for (const row of pair)
+      for (const y of [13.08, 24.15, 35.14, 46.14]) assert.equal(row.panes.filter((t) => t[1] === y).length, 4);
+    const columns = pair[0].boxes.filter((q) => q[3] === 1.29);
+    assert.deepEqual(
+      columns.map((q) => Math.round((q[1] + q[4]) * 10)),
+      [79, 79, 187, 187],
+    );
+    const fabric = pair[0].forms.filter((q) => q[2] === 0x24756c);
+    assert.equal(fabric.length, 6);
+    const floor = pair[0].forms.filter((q) => q[2] === 0x716f6a);
+    assert.equal(floor.length, 13);
+    for (const [path] of floor)
+      for (const [x, y, d] of path) {
+        assert.ok(d <= 0 && d >= -73.86 && x >= -30 && x <= 93.77);
+        assert.ok(Math.abs(y - pair[0].drawn.rise(x, d) - 0.41) < 0.011);
+      }
+    assert.ok(floor.flatMap((q) => q[0]).some(([, , d]) => d < -73.8));
+    assert.equal(runs.flatMap((q) => q.boxes).filter((q) => q[6] === 0x744d47).length, mode.fine ? 12 : 0);
+    assert.equal(pair[0].boxes.filter((q) => q[6] === 0x3f5653).length, 11);
+    const opening = new Map();
+    for (const [i, { tris }] of frames.entries()) {
+      const { drawn } = runs[i];
+      if (drawn.recess || drawn.omit) for (const tri of tris) opening.set(tri, drawn);
+    }
+    const kept = faces.slice();
+    openPorch(kept, opening);
+    const { X, Y, u, v } = frames[0].f;
+    for (const [t] of kept)
+      for (const [x, y, z] of t) {
+        const a = (x - X) * u + (y - Y) * v,
+          d = (y - Y) * u - (x - X) * v;
+        assert.ok(a > -0.02 && a < 80.82 && d > -0.02 && d < 65.1);
+        if (z < 18.63 && a > 47.88) assert.ok(d > 12.2);
+        if (z < 7.85) assert.ok(d > 8.9);
+      }
+    assert.deepEqual(faces, source);
+  }
+});
+
 test("the two faces above 495 Concord have daylight under them without opening the shop below", () => {
   const { b, s, shape, frames } = cases.get(11702);
   const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
