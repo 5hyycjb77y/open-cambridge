@@ -86,6 +86,7 @@ import { finishNow, runSlices } from "./slices.mjs";
 import { drawGroundSteps } from "./ground.js";
 import { nearDeck, riverWall } from "./harvard-deck.mjs";
 import { riverBank, nearBasin } from "./river-level.mjs";
+import { downeySquare } from "./downey-square.mjs";
 import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
@@ -1379,6 +1380,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield* drapeGroundSteps(pavement, terrain, x, y);
   yield;
   yield* drapePropsSteps(g, terrain, surfaceCount);
+  if (!state.plain) downeySquare(g, x, y, terrain);
   if (deck) riverWall(g, x, y, terrain, basin);
   if (basin) {
     riverBank(g, x, y, terrain, deck);
