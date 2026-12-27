@@ -19,6 +19,7 @@ import * as squares from "./district-squares.mjs";
 import * as riverside from "./district-riverside.mjs";
 import * as magazine from "./district-magazine.mjs";
 import * as dewolfe from "./district-dewolfe.mjs";
+import * as longy from "./district-longy.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -28,7 +29,7 @@ import * as westArea from "./neighborhood-west.mjs";
 import * as shopfronts from "./shopfronts/index.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts];
-export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe, ...neighborhoods];
+export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe, longy, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
@@ -141,6 +142,11 @@ const boathouseWalls = new Map([
   [5289, [12362,-89661,12192,-89656]],
   [5290, [11645,-89625,11442,-89619]],
 ]);
+// City fences redrawn from photographs as granite posts and rails.
+const hikerFences = new Map([
+  [9955, [-32781,2753,-32454,2160,-32526,2104,-32711,2236,-33072,2503]],
+  [9956, [-33138,2551,-33362,2715,-33396,2747,-33404,2802,-33389,2856,-33263,2973,-33084,3126,-33032,3127,-32981,3105,-32945,3054,-32825,2832]],
+]);
 export function stationWork(sites, id, kind, path) {
   if (kind?.endsWith("WALL") && sites?.get(5)?.plazaWalls) {
     const wall = boathouseWalls.get(id);
@@ -152,6 +158,7 @@ export function stationWork(sites, id, kind, path) {
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
   if (id === 3903 && sites.get(17874)?.morganEntry) fence = morganFence;
   if (id === 462 && sites.get(17900)?.mobilityHub) fence = hubFence;
+  if (sites.hiker && hikerFences.has(id)) fence = hikerFences.get(id);
   if (id === 3995 && sites.get(3504)) fence = magazineFence;
   if (!fence && sites.get(17977)?.platform) fence = platformFences.get(id);
   return !!fence && path.length === fence.length && fence.every((x, i) => path[i] === x);
