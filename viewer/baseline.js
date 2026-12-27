@@ -703,6 +703,7 @@ async function enableTransit(key, moveCamera = true) {
 }
 const scenarios = scenarioPicker({
   view: "plan",
+  cameraKey: () => cameraParams().toString(),
   focus(u, v, width, saved) {
     $("where").value = "custom";
     move(u - (compare && !saved ? width * split / 2 : 0), v, width);
@@ -785,8 +786,11 @@ function note(msg) {
   $("banner").hidden = !msg;
   $("banner").textContent = msg || "";
 }
+function cameraParams() {
+  return new URLSearchParams({ x: x.toFixed(1), y: y.toFixed(1), w: Math.round(W / z) });
+}
 function share() {
-  const qs = new URLSearchParams({ x: x.toFixed(1), y: y.toFixed(1), w: Math.round(W / z) });
+  const qs = cameraParams();
   // Encode the user's choices, without the live layers added temporarily by the board.
   const saved = previousLayers || mapLayers();
   if (saved.compare) {

@@ -71,6 +71,67 @@ test("a failed or empty map script can retry the original deep link without losi
   assert.equal(elements["#replayCounts"].href, "central-traffic.html#site=fawcett-concord");
 });
 
+test("a pending deep link keeps live map layers and a new camera through retry", t => {
+  const { panel, scripts, elements } = pickerPanel(t);
+  const traffic = "flow=1&day=sat&hour=13&flowPick=j%3Aj-91991_40369";
+  let camera = "x=2800&y=-3000&w=1600";
+  const picker = scenarioPicker({ view: "plan", cameraKey: () => camera, focus: () => assert.fail("camera reset") });
+  picker.visit(new URLSearchParams(`${camera}&air=0&${traffic}`));
+  panel.ontoggle();
+  camera = "x=2964.9&y=-3000&w=1000";
+  const live = `${camera}&dates=1&lots=0&lot=F_766991_2960534`;
+  assert.equal(picker.hash(live), `${live}&${traffic}`);
+  scripts[0].onerror();
+  assert.equal(picker.hash(live), `${live}&${traffic}`);
+  elements.button.onclick();
+  scripts[1].onload();
+  assert.equal(elements["#junctions"].value, "j-91991_40369");
+  assert.equal(picker.hash(live), `${live}&${traffic}`);
+});
+
+test("an untouched study still centers after a layer change, not on the placeholder view", t => {
+  const { panel, scripts } = pickerPanel(t);
+  const camera = "x=2255&y=-4595&w=1420";
+  const focused = [];
+  const picker = scenarioPicker({ view: "plan", cameraKey: () => camera, focus: (...args) => focused.push(args) });
+  picker.visit(new URLSearchParams("traffic=broadway-prospect&day=weekday&hour=13"));
+  panel.ontoggle();
+  const shared = new URLSearchParams(picker.hash(`${camera}&dates=1&air=0`));
+  assert.equal(shared.has("x"), false);
+  assert.equal(shared.get("dates"), "1");
+  assert.equal(shared.get("air"), "0");
+  assert.equal(shared.get("traffic"), "broadway-prospect");
+  assert.equal(shared.get("hour"), "13");
+  scripts[0].onload();
+  assert.deepEqual(focused, [[2983.7, -3139.4, 1400]]);
+});
+
+test("a newer link supersedes prior movement and restores its own saved camera", t => {
+  const { panel, scripts, elements } = pickerPanel(t);
+  let camera = "first";
+  const focused = [];
+  const picker = scenarioPicker({ view: "plan", cameraKey: () => camera, focus: (...args) => focused.push(args) });
+  picker.visit(new URLSearchParams("flow=1&flowPick=j%3Aj-91991_40369"));
+  panel.ontoggle();
+  camera = "second";
+  picker.visit(new URLSearchParams("traffic=broadway-prospect&x=2800&y=-3000&w=920"));
+  assert.equal(new URLSearchParams(picker.hash("x=5&y=6&w=7")).get("w"), "920");
+  scripts[0].onload();
+  assert.deepEqual(focused, [[2800, -3000, 920, true]]);
+  assert.equal(elements["#junctions"].value, "j29837_-31394");
+});
+
+test("a pan before the debounced URL update prevents automatic site centering", t => {
+  const { panel, scripts, elements } = pickerPanel(t);
+  let camera = "first";
+  const picker = scenarioPicker({ view: "plan", cameraKey: () => camera, focus: () => assert.fail("camera reset") });
+  picker.visit(new URLSearchParams("traffic=broadway-prospect&hour=13"));
+  panel.ontoggle();
+  camera = "second";
+  scripts[0].onload();
+  assert.equal(elements["#junctions"].value, "j29837_-31394");
+});
+
 test("the traffic map uses its own day and time, never the historical replay clock", () => {
   for (const [d, day] of ["weekday", "saturday", "sunday"].entries()) {
     for (const [h, hour] of hours.entries()) {

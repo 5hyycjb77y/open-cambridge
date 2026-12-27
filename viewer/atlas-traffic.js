@@ -41,7 +41,7 @@ export function scenarioInfo(item, period, link, alternate) {
   return `${kind} · ${dayNames[period >> 2]} ${time}${nearest}` + (note ? `. ${note}` : "");
 }
 
-export function scenarioPicker({ view, focus, change, prefix = "", junctions, online = "" }) {
+export function scenarioPicker({ view, focus, change, cameraKey, prefix = "", junctions, online = "" }) {
   const panel = document.getElementById("whatIf"), controls = panel.querySelector("div");
   const $ = id => panel.querySelector("#" + id);
   const links = online || prefix;
@@ -71,20 +71,27 @@ export function scenarioPicker({ view, focus, change, prefix = "", junctions, on
     }
   }
 
-  function select(site, camera) {
+  function select(site, camera, keepView = false) {
     item = site;
     update();
-    if (camera) focus(...camera, true);
-    else if (item && focus) focus(...item.xy, 1400);
+    if (!keepView) {
+      if (camera) focus(...camera, true);
+      else if (item && focus) focus(...item.xy, 1400);
+    }
     change?.();
-    panel.scrollIntoView({ block: "nearest" });
+    if (!keepView) panel.scrollIntoView({ block: "nearest" });
+  }
+
+  function moved() {
+    return cameraKey?.() !== pending.camera;
   }
 
   function restore() {
-    const site = scenarioSite(sites, pending);
-    const camera = ["x", "y", "w"].map(key => parseFloat(pending.get(key)));
+    const site = scenarioSite(sites, pending.params);
+    const camera = ["x", "y", "w"].map(key => parseFloat(pending.params.get(key)));
+    const keepView = moved();
     pending = null;
-    select(site, camera.every(Number.isFinite) && camera[2] > 0 ? camera : null);
+    select(site, camera.every(Number.isFinite) && camera[2] > 0 ? camera : null, keepView);
   }
 
   function ready(rows) {
@@ -143,13 +150,23 @@ export function scenarioPicker({ view, focus, change, prefix = "", junctions, on
   return {
     visit(params) {
       panel.open = params.get("flow") === "1" || !!params.get("traffic") && params.get("traffic") !== "0";
-      if (!panel.open) return;
-      pending = params;
+      pending = panel.open ? { params, camera: cameraKey?.() } : null;
+      if (!pending) return;
       period = trafficPeriod(params);
       if (sites) restore();
     },
     hash(hash, camera) {
-      if (pending) return location.hash.slice(1);
+      if (pending && panel.open) {
+        if (camera) return hash;
+        const current = new URLSearchParams(hash);
+        const fields = ["flow", "day", "hour", "flowPick", "traffic"];
+        if (!moved()) fields.push("x", "y", "w");
+        for (const field of fields) {
+          if (pending.params.has(field)) current.set(field, pending.params.get(field));
+          else current.delete(field);
+        }
+        return current.toString();
+      }
       if (camera) return atlasViewHash(hash, panel.open ? camera : null, period, item);
       return trafficHash(hash, panel.open, period, item);
     },
