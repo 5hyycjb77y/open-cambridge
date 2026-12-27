@@ -713,3 +713,36 @@ test("239 Harvard keeps the three central lights, round entrance and vent gap in
     assert.ok(Math.abs(Math.abs(area) - (25.86 * 78.59 - 12.93 * 21.43)) < 0.1);
   }
 });
+
+test("the schools sharing 90-95 keep their separate entrances, fenestration and roof heights", () => {
+  const high = rows.get(14710),
+    middle = rows.get(14654);
+  assert.equal(high.lot, middle.lot);
+  assert.equal(high.study.address, "54 Essex St");
+  assert.equal(middle.study.address, "50 Essex St");
+  assert.equal(middle.model, middle.display);
+  assert.notEqual(high.model, high.display);
+  assert.equal(high.model.index, high.display.index);
+  assert.ok(Math.abs(dimensions(high.display).h - 61.06) < 0.01);
+  assert.ok(Math.abs(dimensions(high.model).h - 64.535) < 0.01);
+  for (const d of [26, 338]) {
+    const [harvard, ...ends] = trace(14710, d);
+    assert.equal(harvard.glass.filter(([, y]) => y > 47).length, 7);
+    assert.equal(harvard.glass.filter(([, y]) => Math.abs(y - 5.14) < 0.02).length, 14);
+    assert.equal(ends.filter((r) => r.f.w < 70 && r.glass.some((g) => g[5] === 3)).length, 2);
+    const top = Math.max(...harvard.box.map(([, y, , , h]) => y + h));
+    assert.ok(Math.abs(top - high.study.peak) < 0.06);
+    const [essex, ...wings] = trace(14654, d);
+    const entrance = wings.find((r) => r.glass.some((g) => g[5] === 3));
+    assert.ok(entrance && entrance.f.w < 15 && entrance.f.recess);
+    const [x, y, z, w, h] = entrance.glass.find((g) => g[5] === 3);
+    assert.equal(
+      entrance.box.some(
+        ([a, b, c, width, height, depth]) =>
+          b > y + 0.5 && b < y + h - 0.5 && c > z && c - depth / 2 < 1 && Math.abs(a - x) < (width + w) / 2,
+      ),
+      false,
+    );
+    assert.equal(essex.glass.filter(([, , , w]) => w > 20).length, 9);
+  }
+});

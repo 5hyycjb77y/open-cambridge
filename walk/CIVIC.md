@@ -130,6 +130,13 @@ The two street faces follow separate gables. The Bishop Allen vestibule has its 
 
 The exterior photo on [City record 4404](https://www.cambridgema.gov/propertydatabase/4404) shows the pointed doors of Saint Mary on the opposite side of Harvard Street. Compare the transept and annex there with the [third image on record 4626](https://www.cambridgema.gov/propertydatabase/4626). The parish photo and the City roof geometry agree on the front of 239.
 
+## Prospect Hill Academy
+
+The City links both schools and the neighboring church to 222 Harvard St. The [school directory and high window detail](https://www.phacs.org/apps/pages/contact-information), City address points 658 and 659 and [City record 4626](https://www.cambridgema.gov/propertydatabase/4626), photos 1 and 2 dated September 20, 2022, distinguish the three footprints.
+
+- [14710 · 551-2](../walk.html#F_764145_2959189~row-14710) is 54 Essex St. On the Harvard Street side, seven pairs of lower windows become seven groups of three behind the round heads above. The short wall facing the church has a narrow stair bay between the four wider arches. The middle of the opposite end and the rear are inferred. A display copy separates the lower roof, surrounding brick parapet and pale rectangular roof equipment. The City’s 2010 object remains a single solid with a flat top at 64.535 ft.
+- [14654 · 551-1](../walk.html#F_764145_2959189~row-14654) is 50 Essex St. The three teaching floors on Essex each have three groups of five windows over a smaller basement row. The round stone entrance and stair projection face the drive. Four short pitched roofs are in the City model. The additional plant is estimated from the 2026 aerial and the difference between the measured deck and equipment.
+
 ## Laser checks
 
 The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) predates the aerial and some photos. Run `python3 docs/audit/civic_sections.py --online` with the building-models dependencies to repeat these checks. The [script](../docs/audit/civic_sections.py) sets out the sample strips and calls the existing USGS tile reader. The reference level is the median of class 2 points 3–30 ft from the footprint. The roof sample takes class 6 first returns at least 2 ft inside. Paving samples take first returns of all classes. Heights here are medians in US survey feet.
@@ -141,6 +148,8 @@ The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) p
 | Pentecostal Tabernacle | 80 first returns over a 10 by 9 ft patch at the spire have a 99th percentile of 72.32 ft above ground. A steep point has very few echoes near its tip. |
 | Massachusetts Avenue Baptist Church | 74 returns inside the tower rim give a deck at 58.33 ft above ground. The strip at the front edge has 22 returns with a median of 61.63 ft and a 99th percentile of 63.11 ft. |
 | St. Paul AME | 61 first returns on the tower give 62.34 ft above ground, close to the mesh at 62.26 ft. The Columbia landing and walk give 7.71 and 6.40 ft NAVD88, 34 returns each after excluding points over 6 ft from the local ground reference. |
+| 54 Essex St | Medians above ground are 61.06 ft on the deck (307 returns), 72.90 ft on the plant room (214), 69.37 ft on the fan bank (70) and 71.23 ft on the smaller east units (9). |
+| 50 Essex St | The median over the western roof strip (155 returns) is 50.30 ft and the central equipment (58) reaches 56.79 ft. The local relief of 6.49 ft is applied to the City roof at about 52.9 ft. |
 | Reservoir Church | The landing measures 24.70 ft NAVD88 (185 returns), the drive 23.46 ft (72 returns). Both strips exclude points over 6 ft from the ground reference. The tower roof samples give 99th percentiles of 112.22 ft above ground to the east (215 returns) and 73.98 ft to the west (103). |
 | Spring Street classroom bays | The first returns 10–32 ft up within four 12 ft strips on the north wall give median right edges at 28.69, 58.71, 88.64 and 118.73 ft from its east end (2, 4, 4 and 1 returns). These sparse samples support the illustrated 30 ft interval. They cannot establish the depth of the windows. |
 | Haggerty entrance | 150 approach points at 43.83 and 328 terrace points at 47.74 ft NAVD88 give about 3.9 ft of rise. There were no interior roof returns on row 3438. These support the interpretation of the low terrace. The tread positions remain estimates. |

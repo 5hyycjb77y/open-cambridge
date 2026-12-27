@@ -90,4 +90,10 @@ export const sources = {
     "https://www.stbartscambridge.org/",
     "239 Harvard St",
   ],
+  14710: [
+    "Prospect Hill Academy · 54 Essex Street",
+    "https://www.phacs.org/apps/pages/contact-information",
+    "54 Essex St",
+  ],
+  14654: ["School exterior · City property record", city + "/propertydatabase/4626", "50 Essex St"],
 };
