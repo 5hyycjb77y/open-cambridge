@@ -7,7 +7,7 @@ import { atlasColor, names, specHeight, squareBuilding } from "./harvard-square-
 import square from "../walk/harvard-square.json";
 import { bindSearchKeys } from "./search-keys.mjs";
 import { bridgeAt, matchBridges, namesBridge } from "./bridge-search.mjs";
-import { scenarioPicker } from "./atlas-traffic.js";
+import { atlasPlace, scenarioPicker } from "./atlas-traffic.js";
 const $ = (id) => document.getElementById(id),
   map = $("map"),
   ink = $("labels").getContext("2d"),
@@ -631,7 +631,7 @@ function render() {
     requestAnimationFrame(() => {
       pending = false;
       draw();
-      if ($("whatIf").open && location.hash.startsWith("#x=")) shareScenario();
+      if ($("whatIf").open) shareScenario();
     });
   }
 }
@@ -1300,9 +1300,7 @@ async function unpack(id) {
 }
 function shareScenario() {
   const previous = location.hash.slice(1);
-  let hash = scenarios.hash(previous.split("&").filter(part => !/^(x|y|w|traffic)=/.test(part)).join("&"));
-  if ($("whatIf").open && hash.startsWith("flow="))
-    hash = `x=${x.toFixed(1)}&y=${y.toFixed(1)}&w=${Math.round(width / k)}&` + hash;
+  const hash = scenarios.hash(previous, [x, y, width / k]);
   if (hash !== previous) history.replaceState(null, "", location.pathname + location.search + (hash ? "#" + hash : ""));
 }
 const scenarios = scenarioPicker({
@@ -1347,7 +1345,7 @@ async function start() {
   controls();
   legendUpdate();
   const visitPlace = () => {
-    const [loc, kind] = location.hash.slice(1).split("&")[0].split("~");
+    const [loc, kind] = atlasPlace(location.hash.slice(1)).split("~");
     if (loc === "harvard" || loc === "central") {
       select(-1);
       [x, y] = loc === "harvard" ? [-1860, -1570] : [2255, -4595];

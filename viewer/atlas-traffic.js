@@ -14,6 +14,16 @@ export function clockPeriod(day, minute) {
   return dayNames.findIndex(name => name.toLowerCase() === day) * 4 + hours.indexOf(nearest);
 }
 
+export function atlasPlace(hash) {
+  return hash.split("&").find(part => part && (!part.includes("=") || part.startsWith("point="))) ?? "";
+}
+
+export function atlasViewHash(hash, camera, period, item) {
+  const parts = trafficHash(hash, false).split("&").filter(part => part && !/^(x|y|w|traffic)=/.test(part));
+  if (camera) parts.push(viewHash(...camera, period, item));
+  return parts.join("&");
+}
+
 export function scenarioSite(sites, params) {
   const pick = params.get("flowPick"), study = params.get("traffic");
   return sites.find(site => pick ? key(site) === pick : study && (site.study === study || reportFor(site)?.id === study));
@@ -131,8 +141,9 @@ export function scenarioPicker({ view, focus, change, prefix = "" }) {
       period = trafficPeriod(params);
       if (sites) restore();
     },
-    hash(hash) {
+    hash(hash, camera) {
       if (pending) return location.hash.slice(1);
+      if (camera) return atlasViewHash(hash, panel.open ? camera : null, period, item);
       return trafficHash(hash, panel.open, period, item);
     },
     time(day, minute) {

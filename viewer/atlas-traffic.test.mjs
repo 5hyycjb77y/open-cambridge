@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import "../data/traffic/city.js";
-import { clockPeriod, scenarioInfo, scenarioSite, trafficPeriod } from "./atlas-traffic.js";
+import { atlasPlace, atlasViewHash, clockPeriod, scenarioInfo, scenarioSite, trafficPeriod } from "./atlas-traffic.js";
 import { historicalHref } from "./intersection-links.mjs";
 import { days, hours, playKind, playLink, reportSites, viewHash } from "./traffic-links.js";
 
@@ -47,6 +47,34 @@ test("map return links select the same playable junction, not a nearby road or d
   }
   for (const hash of ["flow=1", "flowPick=r:j-91991_40369", "flowPick=j:unknown", "traffic=unknown"])
     assert.equal(scenarioSite(sites, new URLSearchParams(hash)), undefined);
+});
+
+test("Atlas links keep the place and the moved traffic camera in any field order", () => {
+  const site = sites.find(site => site.id === "j-91991_40369");
+  const camera = [-9415.7, 4016.9, 966];
+  const fields = viewHash(...site.xy, 1400, 5, site).split("&");
+  for (const place of ["F_766991_2960534~building", "harvard", "central", "point=3532,-2085"]) {
+    for (let i = 0; i <= fields.length; i++) {
+      const previous = fields.toSpliced(i, 0, place).join("&");
+      assert.equal(atlasPlace(previous), place);
+      const moved = atlasViewHash(previous, camera, 5, site);
+      assert.equal(moved, `${place}&${viewHash(...camera, 5, site)}`);
+      assert.equal(atlasViewHash(moved, null), place);
+      assert.equal(atlasViewHash(place, camera, 5, site), moved);
+    }
+  }
+});
+
+test("Atlas traffic links replace legacy fields without changing unrelated parameters", () => {
+  const place = "F_766939_2960510~area";
+  const hash = `traffic=broadway-prospect&note=a%20b&${place}&day=weekday&hour=13`;
+  const site = scenarioSite(sites, new URLSearchParams(hash));
+  assert.equal(atlasPlace(hash), place);
+  assert.equal(atlasViewHash(hash, null), `note=a%20b&${place}`);
+  assert.equal(atlasViewHash(hash, [2800, -3000, 920], 1, site),
+    `note=a%20b&${place}&${viewHash(2800, -3000, 920, 1, site)}`);
+  assert.equal(atlasPlace("flow=1&day=sun"), "");
+  assert.equal(atlasViewHash("flow=1", [0, 0, 1500], 2), viewHash(0, 0, 1500, 2));
 });
 
 test("only real weekday study windows carry an hour; estimates and sensors keep weekend profiles", () => {
