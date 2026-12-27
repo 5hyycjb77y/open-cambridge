@@ -19,9 +19,10 @@ I used destinations, campus entrances, transfers between transit and walking, st
 | [Riverside Boat Club](DISTRICT-RIVERSIDE.md) | 1 | 1 | 0 |
 | [Magazine Beach](magazine-beach.md) | 2 | 2 | 0 |
 | [DeWolfe Boathouse](dewolfe-boathouse.md) | 1 | 1 | 0 |
-| **Total** | **238** | **196** | **42** |
+| [Taylor Square Firehouse](taylor-square-firehouse.md) | 1 | 1 | 0 |
+| **Total** | **239** | **197** | **42** |
 
-The 238 entries include **234 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
+The 239 entries include **235 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
 
 ## Keeping the base intact
 
