@@ -28,26 +28,26 @@ USGS sheets are often reprinted under new dates. We date each map by the survey,
 ## What the maps can and can't tell you
 
 - **A building missing from a map may still have been there.** In the tinted, built-up areas, the 1943 to 1978 maps draw only landmark buildings: schools, churches, factories, civic buildings. Most houses are left out.
-- **The 1886 and 1900 maps don't show building shapes.** Thick black bars mark street fronts that were built up. An earlier draft of this project traced them as buildings, which was wrong. Only the scans and the 1885–86 water are used.
+- **The 1886 and 1900 maps don't show building shapes.** Thick black bars mark street fronts that were built up. They are not building outlines, so no buildings are traced from these two maps.
 - **"Same outline today" is about shape.** It means a current footprint overlaps the old outline by at least half, after sliding it up to 10 m. A replacement on the same foundation would match too.
 - **"Nothing there today"** means at least 70% of the old outline is clear of current footprints. **"Different building or shape"** is everything in between, including a building that grew or was drawn roughly.
 - **Small squares are symbols.** Below about 250 m² the maps mostly use a standard square, so size and shape mean little.
 - **Hatched shapes can be several buildings.** Cross-hatching was used for large buildings, sometimes for a whole block of them.
-- The scans, traced from 2 m pixels, show a thin blank line where two sheets meet.
+- **A thin blank line** can appear where two sheets meet.
 
 ## Things worth a look
 
-- **Land made from the Charles.** About 125 hectares of today's Cambridge was drawn as water in 1885–86. The largest pieces are the MIT riverfront (about 53 ha), the riverfront from Kendall to East Cambridge (24 ha) and the rail yards along Miller's River (16 ha). The Alewife piece (11 ha) is probably overstated, because a narrow gap between a pond and a ditch was closed. The survey itself can be off by 13 m, and in places by 30 m. Canals and creeks narrower than about 30 m are left out.
-- **The Alewife giant.** A hatched building of about 29,600 m² beside the railroad is on the sheet dated 1985. The photographs are from 1978, and the building is already on the [1970 map](https://burhanazeem.github.io/open-cambridge/topo/#building=1970-052).
+- **Land made from the Charles.** About 125 hectares of today's Cambridge was drawn as water in 1885–86. The largest pieces are the MIT riverfront (about 53 ha), the riverfront from Kendall to East Cambridge (24 ha) and the rail yards along Miller's River (16 ha). The Alewife piece (11 ha) is probably overstated, because it includes a narrow gap between a pond and a ditch. The survey itself can be off by 13 m, and in places by 30 m. Canals and creeks narrower than about 30 m are left out.
+- **The Alewife giant.** A hatched building of about 29,600 m² beside the railroad is on the [1970](https://burhanazeem.github.io/open-cambridge/topo/#building=1970-052) and [1978](https://burhanazeem.github.io/open-cambridge/topo/#building=1978-057) maps.
 - **The roundhouse.** The ring-shaped engine house of the Boston and Maine yards is on the maps of 1943, 1949 and 1956, and gone by 1970.
 - **Names.** [places.csv](places.csv) has 152 readings of 64 places, spelled as printed: the Clay Pit, the City Sanatorium, the Drive-in Theater, schools before and after they were renamed. Each point marks the printed words, not the building.
 - **Years to check.** [year-leads.csv](year-leads.csv) lists 16 current buildings whose assessed year built is later than a map that already shows a matching outline. Some will be replacements on the same spot. Treat each as a question for someone to answer with a dated photo or permit. No City record was changed.
 
 ## How the outlines were made
 
-1. Dark ink was separated from the scans, and lettering, roads, railroads and symbols were removed. Shapes were squared to their main direction. Shapes the computer got wrong were redrawn by hand. They are marked `drawn by hand` in [outlines.json](outlines.json).
-2. Each sheet was shifted east or west and north or south as a whole, using large buildings that still stand. The two oldest maps were fitted to streets instead: 1900 with an even stretch, and 1886 with a stretch and a smooth warp through 20 street corners.
-3. Every shape was viewed over its scan. We then looked again at every outline touching lettering, every building whose shape differed between dates, every hatched building and every building seen on one date only.
+1. Dark ink was separated from the scans, and lettering, roads, railroads and symbols were removed. Shapes were squared to their main direction. Some shapes are drawn by hand. They are marked `drawn by hand` in [outlines.json](outlines.json).
+2. Each sheet was shifted east or west and north or south as a whole, using large buildings that still stand. The two oldest maps are fitted to streets: 1900 with an even stretch, and 1886 with a stretch and a smooth warp through 20 street corners.
+3. Every shape was viewed over its scan. Outlines that touch lettering, hatched buildings, buildings whose shape differs between dates and buildings on one date only were each checked separately.
 4. [match.py](match.py) compares the dates with each other and with the City footprints from `walk/sites.dat`.
 
 How well do large buildings (250 m² and up) with the same outline today line up?
@@ -60,7 +60,7 @@ How well do large buildings (250 m² and up) with the same outline today line up
 | 1970 | 252 | 6.0 m | 11 m |
 | 1978 | 235 | 6.3 m | 13 m |
 
-These buildings also helped set the shifts, so expect slightly larger errors elsewhere. USGS allowed about 12 m at this scale. We tested a finer local correction. It didn't help: what remains is how each building was drawn. For the 1886 map, street corners left out of the fit were off by 13 m at the median and 31 m at the 90th percentile.
+These buildings also helped set the shifts, so expect slightly larger errors elsewhere. USGS allowed about 12 m at this scale. What remains comes from how each building was drawn, so a finer local shift does not remove it. For the 1886 map, street corners left out of the fit were off by 13 m at the median and 31 m at the 90th percentile.
 
 ## Files
 
@@ -88,7 +88,7 @@ python3 -m unittest discover -s topo
 node --test topo/history.test.mjs
 ```
 
-To correct a building, edit its ring in `outlines.json`, run the first two commands and say which sheet you checked. The first tracing and hand corrections were done outside the repository and cannot be rerun from here. `outlines.json` is their source.
+To correct a building, edit its ring in `outlines.json`, run the first two commands and say which sheet you checked. `outlines.json` is the source for every shape. The repository has no script that traces it from the scans.
 
 ### Rebuild the scans
 
