@@ -131,7 +131,7 @@ export function clearer(material) {
 }
 
 // Boxes and rods between two points in a local frame of [along, up, offset].
-function kit(parent) {
+export function kit(parent) {
   const lists = { box: [], rod: [], ball: [] };
   const X = new T.Vector3(),
     Y = new T.Vector3(),
@@ -176,7 +176,7 @@ function kit(parent) {
   };
   return { beam, block, rod, ball, finish };
 }
-function sheets(parent) {
+export function sheets(parent) {
   const pos = [],
     rgb = [],
     c = new T.Color();
