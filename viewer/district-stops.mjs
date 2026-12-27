@@ -60,6 +60,11 @@ export const districtStops = [
   ["market", "First Street Market", 15197, 9391, -3229, 262, 10],
   ["side", "CambridgeSide · First Street", 15187, 9332, -3432, 110, 13],
   ["science", "Museum of Science", 15505, 11230, -3630, 210, 15],
+  ["annex", "City Hall Annex · Broadway", 5636, 2395.82, -2792.43, -143.56, 17.75],
+  ["oconnell", "O’Connell Branch Library", 5885, 7279.20, -2695.04, 97.68, 5.71],
+  ["station9", "Station Nine · Lexington Avenue", 9581, -7854, 700, 72.90, 7.75],
+  ["collins", "Collins Branch Library", 8517, -9372.87, -461.52, -73.10, 5.17],
+  ["tobin", "Tobin and Darby Vassall · Vassal Lane", 18016, -7498, 2168, -19.12, 10.28],
 ].map(([id, name, row, x, y, bearing, tilt]) => ({
   id,
   name,

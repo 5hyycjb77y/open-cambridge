@@ -1,0 +1,35 @@
+// Individual public buildings. All dimensions and offsets are in Walk feet.
+// The site guards run in districtStudy before either the full or distant pass.
+import snapshot from "./snapshot.json" with { type: "json" };
+import { sources } from "./sources.mjs";
+import { school } from "./tobin.mjs";
+import { lexington } from "./lexington.mjs";
+import { collins } from "./collins.mjs";
+import { oconnell } from "./oconnell.mjs";
+import { annex } from "./annex.mjs";
+import { inman } from "./inman.mjs";
+
+const schedule = { 5636: annex, 5885: oconnell, 8517: collins, 9581: lexington, 15870: inman, 18016: school };
+
+export const studies = {};
+for (const [row, { draw, ...design }] of Object.entries(schedule)) {
+  const [id, sourceHeight, date, top, parcels, , ring] = snapshot[row];
+  const [label, url, address] = sources[row];
+  studies[row] = {
+    exteriorSource: { label, url },
+    address,
+    id,
+    sourceHeight,
+    sourceParcels: JSON.stringify(parcels),
+    ...(ring ? { ring: JSON.stringify(ring) } : { sourceDate: date, sourcePeak: top }),
+    use: "civic",
+    blank: true,
+    entry: false,
+    upper: true,
+    section: true,
+    ...design,
+  };
+}
+export function draw(f, p, study) {
+  return schedule[f.row].draw(f, p, study);
+}

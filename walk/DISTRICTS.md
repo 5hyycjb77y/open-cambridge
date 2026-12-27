@@ -6,6 +6,8 @@ Open [Walk](../walk.html), choose **Architecture tour** in the places menu and p
 
 A link such as `walk.html?light=day#district=sever` sets the position, direction and light. Append `~roof` or `~roof~geometry` to compare the same place from above. Use `walk.html?districts=0#district=sever` to isolate the new layer while retaining earlier illustrations. The terrain fix for the river path is independent. These public views are composed for the camera. A viewpoint or an illustrated door gives no indication of actual public access.
 
+[Civic buildings](CIVIC.md) adds individual neighborhood drawings, including the [new school on Vassal Lane](../walk.html?light=day#district=tobin) and [City Hall Annex](../walk.html?light=day#district=annex). Their source notes and count are separate from the original district groups below.
+
 ## Garden Street and Huron Avenue
 
 Follow Garden Street from [Christ Church](../walk.html?light=day#district=christ) past [First Church](../walk.html?light=day#district=first-church) and the [Sheraton Commander](../walk.html?light=day#district=commander) to [Longy](../walk.html?light=day#district=longy). On the other side of Cambridge Common, [Harvard-Epworth](../walk.html?light=day#district=epworth) faces Massachusetts Avenue.
@@ -61,7 +63,7 @@ node viewer/circuit-build.mjs
 python3 check_project.py --viewer
 ```
 
-For a browser audit, serve the checkout locally and make Playwright Core available to Node. With Chrome and the Playwright WebKit engine installed, the following exercise the public controls and center selection at all [47 stops](../viewer/district-stops.mjs).
+For a browser audit, serve the checkout locally and make Playwright Core available to Node. With Chrome and the Playwright WebKit engine installed, the following exercise the public controls and center selection at all [52 stops](../viewer/district-stops.mjs).
 
 ```sh
 node viewer/check-districts.cjs http://127.0.0.1:8000/

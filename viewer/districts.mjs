@@ -37,8 +37,9 @@ import * as eastArea from "./neighborhood-east.mjs";
 import * as midArea from "./neighborhood-mid.mjs";
 import * as westArea from "./neighborhood-west.mjs";
 import * as shopfronts from "./shopfronts/index.mjs";
+import * as civic from "./civic/index.mjs";
 
-export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts];
+export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts, civic];
 export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe,
   taylorSquare, commander, epworth, longy, downey,
   weld, boatClub, saintJohn, skatingClub, longfellow, ...neighborhoods];
@@ -200,11 +201,15 @@ const churchFences = new Map([
   [10156, [-28704,-4093,-28601,-4259,-28465,-4463,-28677,-4562]],
   [10157, [-28628,-4674,-28403,-4563,-28160,-4941,-28122,-5013,-28112,-5069,-28118,-5097,-28135,-5136,-28159,-5171,-28197,-5203,-28527,-5317,-28581,-5182]],
 ]);
+// The former schoolyard wall runs through the new lobby on Vassal Lane.
+const schoolWall = [-75857,22943,-75847,22658,-75314,22410,-75195,22497];
 export function stationWork(sites, id, kind, path) {
   if (kind?.endsWith("WALL") && sites?.park && parkWalls.has(id)) {
     const wall = parkWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
   }
+  if (kind === "WALL" && id === 4805 && sites?.get(18016) === civic.studies[18016])
+    return path.length === schoolWall.length && schoolWall.every((x, i) => path[i] === x);
   if (kind?.endsWith("WALL") && sites?.get(5)?.plazaWalls) {
     const wall = boathouseWalls.get(id);
     return !!wall && path.length === wall.length && wall.every((x, i) => path[i] === x);

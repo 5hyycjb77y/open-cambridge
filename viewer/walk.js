@@ -3725,6 +3725,13 @@ async function reportEvidence(panel, b, p) {
     source.target = "_blank";
     source.rel = "noopener noreferrer";
   }
+  const reference = !state.plain && district?.affected.get(b[4])?.exteriorSource;
+  if (reference) {
+    const link = append("a", reference.label + " ↗");
+    link.href = reference.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
   for (const photo of photoLinks(b)) {
     const link = append("a", photo.name + " ↗");
     link.href = photo.url;

@@ -1,0 +1,207 @@
+// All fixtures come from this checkout. Use the real frame selection and
+// terrain code, including the sloping north court at the new school.
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { readCity } from "./context.js";
+import { buildingSite, createTerrain } from "./terrain.js";
+import { dimensions, wallPlanes, fallback } from "./building-geometry.mjs";
+import { ensureTiles, shellInputs } from "./houses.js";
+import { districtSites, districtStudy, stationWork } from "./districts.mjs";
+import { districtFrames } from "./district-frames.mjs";
+import { studies, draw } from "./civic/index.mjs";
+import { corner } from "./civic/tobin-roofs.mjs";
+import source from "./civic/snapshot.json" with { type: "json" };
+
+const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
+const fetch = globalThis.fetch;
+async function fixture() {
+  globalThis.fetch = async (path) => new Response(read(path.split("?")[0]));
+  try {
+    const { B, P, streets, water } = await readCity();
+    const rows = B.filter((b) => studies[b[4]]);
+    await Promise.all(rows.filter((b) => b[6]).map((b) => ensureTiles(b.box[0], b.box[1])));
+    const { houses } = shellInputs(rows, 1e5, 1e5);
+    const models = new Map(houses.map((h) => [h.row, h.model]));
+    const terrain = createTerrain(JSON.parse(read("data/terrain.json")), water);
+    return new Map(
+      rows.map((b) => {
+        const n = b[4],
+          study = studies[n],
+          model = models.get(n) ?? fallback(b, study.height);
+        const roof = [],
+          { faces } = wallPlanes(model, dimensions(model), b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
+        const ground = buildingSite(b, terrain, streets).base;
+        const frames = districtFrames(b, faces, study, streets).map(({ f }) => ({
+          ...f,
+          ...(f.front ? { roof, walls: faces } : {}),
+          rise: (x, z = 0) => terrain.elevationAt(f.X + x * f.u + z * f.v, f.Y + x * f.v - z * f.u) - ground,
+        }));
+        return [n, { b, study, lot: P[b[5][0][0]][2], frames }];
+      }),
+    );
+  } finally {
+    globalThis.fetch = fetch;
+  }
+}
+const rows = await fixture();
+
+function trace(n, dist = 20, mobile = false, grade = true) {
+  const { frames, study } = rows.get(n);
+  return frames.map((wall) => {
+    const f = { ...wall, dist, mobile, fine: dist < (mobile ? 45 : 117), rise: grade ? wall.rise : undefined };
+    const result = { f };
+    const pen = {};
+    for (const key of ["glass", "sign", "box", "column", "form", "apron", "gravel"]) {
+      result[key] = [];
+      pen[key] = (...args) => result[key].push(args);
+    }
+    draw(f, pen, study);
+    return result;
+  });
+}
+
+test("civic façades require the original parcel, roof and wall", () => {
+  const addresses = read("data/addresses.csv").toString().split("\n");
+  assert.deepEqual(Object.keys(source), Object.keys(studies));
+  assert.equal(rows.size, Object.keys(studies).length);
+  for (const [n, { b, study, lot, frames }] of rows) {
+    assert.equal(lot, source[n][5]);
+    assert.equal(new URL(study.exteriorSource.url).protocol, "https:");
+    if (study.address) {
+      assert.ok(
+        addresses.some(
+          (line) => line.includes("," + study.address + ",") && line.includes("," + study.id + ",BUILDING,"),
+        ),
+      );
+    }
+    assert.equal(districtStudy(b), study);
+    assert.equal(districtStudy(b.with(5, [])), undefined);
+    assert.equal(districtStudy(b.with(1, 999)), undefined);
+    assert.equal(districtStudy(b.with(0, "other")), undefined);
+    if (b[6]) {
+      for (const asset of [null, b[6].with(0, "later"), b[6].with(4, b[6][4] + 0.1)])
+        assert.equal(districtStudy(b.with(6, asset)), undefined);
+      assert.equal(districtSites([b], ...b.box.slice(0, 2), false, () => false).size, 0);
+    } else {
+      assert.equal(districtStudy(b.with(3, [])), undefined);
+      assert.equal(districtStudy(b.with(6, ["new model"])), undefined);
+    }
+    const front = frames.find((f) => f.front);
+    assert.ok(Math.abs(front.w - study.frontWidth) < 0.1, n + " wrong span");
+    assert.ok(Math.cos(((front.bearing - study.bearing) * Math.PI) / 180) > 0.9999, n + " wrong bearing");
+    assert.equal(
+      districtSites(
+        [b],
+        ...b.box.slice(0, 2),
+        false,
+        () => true,
+        () => true,
+      ).size,
+      0,
+    );
+  }
+});
+
+test("terrain, mobile detail and distance retain valid shapes and bounded ornament", () => {
+  for (const n of rows.keys()) {
+    for (const [dist, mobile, grade] of [
+      [0, false, true],
+      [36, true, true],
+      [107, false, false],
+      [182, true, false],
+      [369, false, true],
+      [600, true, true],
+    ]) {
+      const log = trace(n, dist, mobile, grade);
+      let solids = 0,
+        glass = 0,
+        triangles = 0;
+      for (const { box, column, glass: windows, form } of log) {
+        for (const [, y, , w, h, d] of box) assert.ok(Number.isFinite(y + h) && Math.min(w, h, d) > 0, String(n));
+        for (const [, y, , d, h] of column) assert.ok(Number.isFinite(y + h) && h > 0 && d > 0, String(n));
+        solids += box.length + column.length;
+        triangles += form.reduce((s, [path]) => s + path.length - 2, 0);
+        glass += windows.length;
+      }
+      assert.ok(!!glass || !!solids, n + " empty");
+      assert.ok(solids < 4000 && glass < 800 && triangles < 15000, [n, dist, solids, glass, triangles].join(" "));
+    }
+  }
+});
+
+test("Tobin uses the unmeasured ring, separate classroom roof levels and three raised arrays", () => {
+  const { b, study } = rows.get(18016);
+  assert.equal(b[1], null);
+  assert.equal(b[6], null);
+  assert.equal(study.height, 42);
+  for (const dist of [12, 249, 668]) {
+    const log = trace(18016, dist);
+    const byCorner = new Map(log.map((r) => [corner(r.f), r]));
+    assert.ok(!byCorner.has(-1));
+    assert.equal(byCorner.size, log.length);
+    const plans = byCorner.get(0).form.filter(([, , , mode]) => mode === "plan");
+    assert.deepEqual(
+      plans.map(([path]) => path[0][1]),
+      [55.5, 56.875],
+    );
+    for (const [i, height] of [
+      [0, 69],
+      [30, 54],
+      [16, 70.5],
+    ]) {
+      const tops = byCorner.get(i).box.map(([, y, , , h]) => y + h);
+      assert.ok(Math.abs(Math.max(...tops) - height) < 0.03);
+    }
+    if (dist > 610) continue;
+    assert.equal(byCorner.get(52).column.filter(([, , , d]) => d === 0.55).length, 4);
+    for (const i of [52, 56, 16, 25]) {
+      const { glass, f } = byCorner.get(i);
+      const doors = glass.filter((a) => a[5] === 3);
+      assert.ok(doors.length);
+      for (const [x, y] of doors) assert.ok(Math.abs(y - f.rise(x) - 0.43) < 0.33);
+    }
+  }
+});
+
+test("only the former wall through Tobin disappears, and only with its own drawing", () => {
+  const { walls, fences } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const sites = new Map([[18016, studies[18016]]]);
+  const removed = [...walls, ...fences].filter(([id, kind, , path]) => stationWork(sites, id, kind, path));
+  assert.deepEqual(
+    removed.map((w) => w[0]),
+    [4805],
+  );
+  const [[id, kind, , path]] = removed;
+  for (const inactive of [null, new Map(), new Map([[18016, studies[5885]]])])
+    assert.ok(!stationWork(inactive, id, kind, path));
+  for (const test of [
+    [id, "RETWALL", path],
+    [id, "FENCE", path],
+    [id + 1, kind, path],
+    [id, kind, path.with(-1, 0)],
+  ])
+    assert.ok(!stationWork(sites, ...test));
+});
+
+test("the apparatus doors, library porches and civic inscriptions are attached to the intended walls", () => {
+  for (const mobile of [false, true]) {
+    const front = (n) => trace(n, 18, mobile)[0];
+    assert.equal(front(9581).glass.filter(([, y, , w]) => y < 2 && w > 18).length, 1);
+    assert.equal(
+      trace(9581, 18, mobile)
+        .flatMap((r) => r.sign.map((s) => s[5]))
+        .join(""),
+      "ENGINE9167",
+    );
+    const porch = trace(8517, 18, mobile);
+    assert.equal(porch.filter(({ f }) => f.omit).length, 2);
+    assert.equal(porch[0].f.recess, 3.12);
+    assert.equal(porch[0].column.filter(([, , , , h]) => h > 8).length, 2);
+    assert.equal(front(5885).glass.filter(([, , , , h]) => h > 10).length, 4);
+    const sign = front(5636).sign.map((s) => s[5]);
+    assert.ok(sign.includes("CITY HALL ANNEX") && sign.includes("HARVARD SCHOOL 1871"));
+    assert.equal(front(15870).sign[0][5], "51");
+  }
+});
