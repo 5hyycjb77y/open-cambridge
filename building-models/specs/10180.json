@@ -1,0 +1,389 @@
+{
+ "address": "111 Museum St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 10180,
+ "lot": "149-60",
+ "building_id": "999-3672",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761061.064830218,
+   2964426.070653075
+  ],
+  "x_axis_deg": 129.1502127709163,
+  "z0_navd88_ft": 14.173199999999792
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0131/IMG_0008_131844.JPG",
+    "taken": "2019-02-07",
+    "server_date": "Thu, 07 Feb 2019 16:35:38 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_11821_14516.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/11821",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,655"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      738.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      228.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      714.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      74.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      738.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      738.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1116,
+   "covered": 1.0,
+   "median_ft": 0.17,
+   "bias_ft": 0.03,
+   "within_1ft": 0.918,
+   "over_3ft": 0.055
+  },
+  "walk_today": {
+   "returns": 1116,
+   "covered": 1.0,
+   "median_ft": 8.58,
+   "bias_ft": 8.58,
+   "within_1ft": 0.011,
+   "over_3ft": 0.851
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 1036,
+   "assessor_sqft": 738,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "guess": 55
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "111 Museum St",
+  "notes": [
+   "Walls and roof come from the City outline and the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.2,
+    10.8,
+    20.9
+   ],
+   "A.fr": [
+    -24.2,
+    -12.2,
+    20.8
+   ],
+   "A.bl": [
+    14.3,
+    10.8,
+    20.9
+   ],
+   "A.br": [
+    14.3,
+    -12.2,
+    20.8
+   ],
+   "A.r0": [
+    -24.2,
+    -0.7,
+    33.9
+   ],
+   "A.r1": [
+    14.3,
+    -0.7,
+    33.9
+   ],
+   "B.fl": [
+    14.3,
+    10.3,
+    12.9
+   ],
+   "B.fr": [
+    14.3,
+    -6.2,
+    12.9
+   ],
+   "B.bl": [
+    29.3,
+    10.3,
+    12.9
+   ],
+   "B.br": [
+    29.3,
+    -6.2,
+    12.9
+   ],
+   "c1.fl": [
+    17.2,
+    8.6,
+    15.2
+   ],
+   "c1.fr": [
+    17.2,
+    3.1,
+    15.2
+   ],
+   "c1.bl": [
+    20.6,
+    8.6,
+    15.2
+   ],
+   "c1.br": [
+    20.6,
+    3.1,
+    15.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      13.5,
+      -5.5
+     ],
+     [
+      13.4,
+      -11.3
+     ],
+     [
+      -24.3,
+      -11.4
+     ],
+     [
+      -24.3,
+      10.0
+     ],
+     [
+      15.5,
+      10.0
+     ],
+     [
+      15.5,
+      -5.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       1.14,
+       34.74
+      ],
+      [
+       0.0,
+       -1.14,
+       33.17
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.35 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      13.1,
+      9.8
+     ],
+     [
+      28.5,
+      9.6
+     ],
+     [
+      28.6,
+      -5.5
+     ],
+     [
+      13.1,
+      -5.5
+     ]
+    ],
+    "top": 12.88,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 0.54 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     17.2,
+     20.6,
+     3.1,
+     8.6
+    ],
+    "z": [
+     9.9,
+     15.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -23.1,
+      -5.9
+     ],
+     [
+      -23.8,
+      -5.9
+     ],
+     [
+      -23.8,
+      -3.8
+     ],
+     [
+      -26.9,
+      -3.8
+     ],
+     [
+      -26.9,
+      10.6
+     ],
+     [
+      -23.1,
+      10.4
+     ]
+    ],
+    "top": 11.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -27.2,
+    "z": 2.6,
+    "span": [
+     1.8,
+     7.0
+    ],
+    "count": 3,
+    "run": 1.1,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#e8cc68",
+   "trim": "#eeeee4",
+   "roof": "#6a6a6a"
+  },
+  "fill": true
+ }
+}
