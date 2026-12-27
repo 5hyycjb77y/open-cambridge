@@ -1,0 +1,696 @@
+{
+ "address": "323 Huron Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 10030,
+ "lot": "233-84",
+ "building_id": "202-33",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   754277.2694170275,
+   2964267.948533598
+  ],
+  "x_axis_deg": 81.71822855953623,
+  "z0_navd88_ft": 35.761083333333254
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0157/IMG_0003[1]_157766.JPG",
+    "taken": "2025-07-24",
+    "server_date": null,
+    "sha256": "e6dfb65325841a61ccbb1ec536a96efec33e6a9f101c40173756cfc6bbfaa253"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/19694",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1089.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      60.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      1062.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      235.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1089.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      1134.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      27.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "34c1ef74cc7ce9e9b80784a2410e875492b74a5b",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1286,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.914,
+   "over_3ft": 0.075
+  },
+  "walk_today": {
+   "returns": 1286,
+   "covered": 0.974,
+   "median_ft": 0.94,
+   "bias_ft": 0.5,
+   "within_1ft": 0.542,
+   "over_3ft": 0.085
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1167,
+   "assessor_sqft": 1089,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 79
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "323 Huron Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -21.6,
+    -9.8,
+    27.5
+   ],
+   "A.fr": [
+    -21.6,
+    -16.0,
+    22.7
+   ],
+   "A.bl": [
+    21.4,
+    -9.8,
+    27.5
+   ],
+   "A.br": [
+    21.4,
+    -16.0,
+    22.7
+   ],
+   "A.r0": [
+    -21.6,
+    -10.3,
+    27.9
+   ],
+   "A.r1": [
+    21.4,
+    -10.3,
+    27.9
+   ],
+   "B.fl": [
+    -21.6,
+    15.0,
+    23.0
+   ],
+   "B.fr": [
+    -21.6,
+    -9.8,
+    28.5
+   ],
+   "B.bl": [
+    21.4,
+    15.0,
+    23.0
+   ],
+   "B.br": [
+    21.4,
+    -9.8,
+    28.5
+   ],
+   "B.r0": [
+    -21.6,
+    -0.5,
+    37.1
+   ],
+   "B.r1": [
+    21.4,
+    -0.5,
+    37.1
+   ],
+   "d1.fl": [
+    -6.9,
+    15.1,
+    30.7
+   ],
+   "d1.fr": [
+    -6.9,
+    2.9,
+    30.7
+   ],
+   "d1.bl": [
+    7.2,
+    15.1,
+    30.8
+   ],
+   "d1.br": [
+    7.2,
+    2.9,
+    30.8
+   ],
+   "d1.r0": [
+    0.3,
+    2.9,
+    36.9
+   ],
+   "d1.r1": [
+    0.3,
+    15.1,
+    36.9
+   ],
+   "d2.fl": [
+    -4.2,
+    -3.2,
+    35.3
+   ],
+   "d2.fr": [
+    -4.2,
+    -14.7,
+    30.5
+   ],
+   "d2.bl": [
+    3.9,
+    -3.2,
+    35.3
+   ],
+   "d2.br": [
+    3.9,
+    -14.7,
+    30.5
+   ],
+   "d2.r0": [
+    -4.2,
+    -3.6,
+    35.3
+   ],
+   "d2.r1": [
+    3.9,
+    -3.6,
+    35.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -5.72,
+      13.73
+     ],
+     [
+      -5.72,
+      16.02
+     ],
+     [
+      2.82,
+      16.02
+     ],
+     [
+      2.82,
+      14.55
+     ],
+     [
+      20.02,
+      14.06
+     ],
+     [
+      20.1,
+      -14.52
+     ],
+     [
+      -20.12,
+      -14.62
+     ],
+     [
+      -20.21,
+      13.63
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0065,
+       -0.9262,
+       36.8751
+      ],
+      [
+       -0.0039,
+       0.9284,
+       37.5046
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     [
+      7.04,
+      2.97
+     ],
+     [
+      -6.83,
+      2.99
+     ],
+     [
+      -6.82,
+      13.68
+     ],
+     [
+      -5.68,
+      13.69
+     ],
+     [
+      -5.68,
+      15.98
+     ],
+     [
+      2.78,
+      15.98
+     ],
+     [
+      2.78,
+      14.52
+     ],
+     [
+      7.05,
+      14.41
+     ]
+    ],
+    "base": 19.7,
+    "top": {
+     "planes": [
+      [
+       0.8849,
+       -0.0005,
+       36.8008
+      ],
+      [
+       -0.8996,
+       0.0073,
+       37.1686
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     [
+      -4.2,
+      -2.77
+     ],
+     [
+      3.86,
+      -2.78
+     ],
+     [
+      3.85,
+      -14.52
+     ],
+     [
+      -4.21,
+      -14.54
+     ]
+    ],
+    "base": 22.1,
+    "top": {
+     "planes": [
+      [
+       0.0071,
+       0.4488,
+       37.1219
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -12.96,
+     13.68,
+     -89.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.56,
+     20.76
+    ],
+    "turn": [
+     -12.96,
+     13.68,
+     -89.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.42,
+     9.42
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -20.16,
+     -0.49,
+     0.18
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.42,
+     0.0,
+     9.42
+    ],
+    "width": 2.9,
+    "z": [
+     15.5,
+     20.7
+    ],
+    "turn": [
+     -20.16,
+     -0.49,
+     0.18
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.08,
+     -5.03,
+     5.03,
+     15.08
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.01,
+     -14.57,
+     90.14
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.08,
+     -5.03,
+     5.03,
+     15.08
+    ],
+    "width": 2.9,
+    "z": [
+     15.47,
+     20.67
+    ],
+    "turn": [
+     -0.01,
+     -14.57,
+     90.14
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.53,
+     0.0,
+     9.53
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     20.06,
+     -0.23,
+     -179.84
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.53,
+     0.0,
+     9.53
+    ],
+    "width": 2.9,
+    "z": [
+     15.47,
+     20.67
+    ],
+    "turn": [
+     20.06,
+     -0.23,
+     -179.84
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     11.42,
+     14.3,
+     -91.63
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.21,
+     20.41
+    ],
+    "turn": [
+     11.42,
+     14.3,
+     -91.63
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -1.45,
+     16.02,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.5,
+     19.7
+    ],
+    "turn": [
+     -1.45,
+     16.02,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -20.16,
+    "box": [
+     -2.09,
+     1.11,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -20.16,
+    "z": 2.8,
+    "span": [
+     -2.79,
+     1.81
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#7cb0d0",
+   "trim": "#e4ecf0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
