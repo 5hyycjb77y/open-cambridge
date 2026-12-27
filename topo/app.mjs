@@ -161,7 +161,7 @@ function show(key, keep = false) {
   $("printed").textContent = date.printed;
   $("note").textContent = date.note;
   if (!keep && selected) {
-    // Follow the same building to the new date when it is drawn there.
+    // Follow a direct outline match to the new date.
     const id = selected.id.startsWith(key) ? selected.id : selected.same.find(s => s.startsWith(key));
     const next = buildings.find(b => b.id === id);
     if (next) select(next, false); else { spot = middle(selected); selected = null; notDrawn(); }
@@ -179,7 +179,7 @@ function open(title, nodes) {
 }
 function notDrawn() {
   open(`${date.label}`, [element("p", buildings.length
-    ? "The building you picked isn’t drawn on this map. The circle marks the spot."
+    ? "We found no matching outline on this map. The circle marks the spot."
     : "No buildings are traced from this map. The circle marks the spot.")]);
 }
 function select(b, center = true) {
@@ -187,7 +187,7 @@ function select(b, center = true) {
   const now = data.today[b.row], facts = describe(b, now).map(t => element("p", t));
   if (now?.[2]) {
     const p = element("p", "");
-    p.append(element("a", "Open today’s building", {href: "../baseline.html#" + now[2]}));
+    p.append(element("a", "Open the matching City footprint", {href: "../baseline.html#" + now[2]}));
     facts.push(p);
   }
   facts.push(element("p", `Record ${b.id}`, {className: "small"}));

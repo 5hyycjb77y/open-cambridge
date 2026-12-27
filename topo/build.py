@@ -50,11 +50,14 @@ def build():
     buildings, features, today = {}, [], {}
     for d in DATES:
         buildings[d] = []
-        for name, symbol, outline, area, rings in source[d]:
+        for name, symbol, outline, _, rings in source[d]:
             m = matches[name]
+            # Use the area of the stored rings for every export. The tracing
+            # file can report a slightly different area.
+            area = int(m["area_sq_m"])
             row = int(m["building_row"] or 0)
             if row:
-                if rows.get(row) != m["building_id"]:
+                if records[row]["building_id"] != m["building_id"] or rows.get(row) != m["building_id"]:
                     raise ValueError(f"{name}: footprint row {row} has a different building ID")
                 r = records[row]
                 today[row] = [m["building_id"], r["assessed_year_built"], r["inspect"].partition("#")[2]]

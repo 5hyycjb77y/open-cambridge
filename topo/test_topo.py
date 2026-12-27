@@ -60,6 +60,30 @@ class MapHistory(unittest.TestCase):
                     self.assertEqual(rows[other][f"same_{r['map_date']}"], r["id"])
             self.assertEqual(bool(r["building_row"]), r["today"] == "same", r["id"])
 
+    def test_each_link_is_a_direct_outline_match(self):
+        try:
+            import match
+        except ModuleNotFoundError as e:
+            if e.name == "shapely":
+                self.skipTest("Install requirements.txt to recompute historical outline matches")
+            raise
+        rings = {r[0]: match.polygon(r[4]) for date in DATES for r in self.outlines[date]}
+        for r in self.matches:
+            for date in DATES:
+                other = r[f"same_{date}"]
+                if other and date > r["map_date"]:
+                    self.assertGreaterEqual(match.likeness(rings[r["id"]], rings[other]), match.SAME,
+                                            (r["id"], other))
+
+    def test_exported_areas_match_the_csv_and_stored_rings(self):
+        features = {f["id"]: f["properties"] for f in build.read("buildings.geojson")["features"]}
+        sizes = {r["id"]: int(r["area_sq_m"]) for r in self.matches}
+        for date in DATES:
+            for name, _, _, _, rings in self.outlines[date]:
+                area = self.area(rings[0]) - sum(self.area(r) for r in rings[1:])
+                self.assertEqual(sizes[name], round(area), name)
+                self.assertEqual(features[name]["area_sq_m"], sizes[name], name)
+
     def test_year_leads_point_to_a_real_conflict(self):
         evidence = {"1943": 1943, "1949": 1949, "1956": 1956, "1970": 1971, "1978": 1979}
         for r in build.table(HERE / "year-leads.csv"):

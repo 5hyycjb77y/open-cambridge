@@ -66,3 +66,17 @@ test("the parcel map offers every scan, in the right place", () => {
   for (const key of Object.keys(GRID)) assert.equal(data.scan_grid[key], GRID[key]);
   assert.ok(VIEW[0] < VIEW[2] && VIEW[1] < VIEW[3]);
 });
+
+test("a poor direct match cannot be reached through another date", () => {
+  const earlier = read(data.buildings["1956"]).find(b => b.id === "1956-361");
+  const later = read(data.buildings["1970"]).find(b => b.id === "1970-380");
+  assert.ok(!earlier.same.includes(later.id));
+  assert.ok(!later.same.includes(earlier.id));
+});
+
+test("overlap categories leave room for partial coverage and sheet shifts", () => {
+  const low = read(data.buildings["1970"]).find(b => b.id === "1970-600");
+  const shifted = read(data.buildings["1949"]).find(b => b.id === "1949-157");
+  assert.match(describe(low).join(" "), /less than 30%/);
+  assert.match(describe(shifted).join(" "), /shifts of up to 10 m/);
+});

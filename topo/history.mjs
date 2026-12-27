@@ -1,8 +1,8 @@
 // Pure helpers for the map history page. No DOM here, so Node can test them.
 export const STATUS = {
-  same: {label: "Same outline today", color: "#0048c8"},
-  changed: {label: "Different building or shape", color: "#b35a00"},
-  none: {label: "Nothing there today", color: "#c2003d"},
+  same: {label: "Similar outline today", color: "#0048c8"},
+  changed: {label: "Possible overlap today", color: "#b35a00"},
+  none: {label: "Little or no overlap today", color: "#c2003d"},
 };
 
 export const flat = rings => rings.map(r => {
@@ -79,12 +79,12 @@ export function describe(b, today) {
   if (b.symbol === "hatched") lines.push("Cross-hatched on the map. One outline can cover several joined buildings.");
   if (b.symbol === "outline") lines.push("Drawn as an empty outline, which these maps use for sheds, tanks and lesser buildings.");
   lines.push(b.today === "same"
-    ? "A building with about the same outline stands here today. That could be the same building or one that replaced it."
+    ? "A nearby City footprint has a similar outline. It could be the same building or a replacement."
     : b.today === "changed"
-      ? "There are buildings here today, but none with this outline."
-      : "The City has no building here today.");
-  if (b.same.length) lines.push(`Also on the ${b.same.map(s => s.slice(0, 4)).join(", ")} ${b.same.length > 1 ? "maps" : "map"}.`);
-  if (b.assessed) lines.push(`The City lists ${b.assessed} as the year built, but a building with this outline was already on this map. Worth checking.`);
+      ? "Allowing for map shifts of up to 10 m, current footprints can cover at least 30% of this outline. No single footprint closely matches it."
+      : "Current City footprints cover less than 30% of this outline, even with the map shifts we tested up to 10 m.");
+  if (b.same.length) lines.push(`Similar outlines appear on the ${b.same.map(s => s.slice(0, 4)).join(", ")} ${b.same.length > 1 ? "maps" : "map"}.`);
+  if (b.assessed) lines.push(`The City lists ${b.assessed} as the year built, but this map already shows a similar outline. Worth checking.`);
   else if (b.today === "same" && today?.[1]) lines.push(`City records list ${today[1]} as the year built.`);
   return lines;
 }

@@ -31,8 +31,9 @@ USGS sheets are often reprinted under new dates. We date each map by the survey,
 
 - **A building missing from a map may still have been there.** In the tinted, built-up areas, the 1943 to 1978 maps draw only landmark buildings: schools, churches, factories, civic buildings. Most houses are left out.
 - **The 1886 and 1900 maps don't show building shapes.** Thick black bars mark street fronts that were built up. They are not building outlines, so no buildings are traced from these two maps.
-- **"Same outline today" is about shape.** It means a current footprint overlaps the old outline by at least half, after sliding it up to 10 m. A replacement on the same foundation would match too.
-- **"Nothing there today"** means at least 70% of the old outline is clear of current footprints. **"Different building or shape"** is everything in between, including a building that grew or was drawn roughly.
+- **"Similar outline today" is about shape.** The area shared with a current footprint is at least half their combined area at one of the tested shifts of up to 10 m. A replacement on the same foundation would match too.
+- **"Little or no overlap today"** means City footprints cover less than 30% of the old outline at every tested shift. **"Possible overlap today"** means at least 30% coverage at some shift without a close match to any single footprint. The site could have changed or the map could be imprecise.
+- **Links across historic dates** use the same shared-area test for each pair. Each outline links to at most one outline per other date, with the closest matches chosen first. A missing link leaves the history unresolved.
 - **Small squares are symbols.** Below about 250 m² the maps mostly use a standard square, so size and shape mean little.
 - **Hatched shapes can be several buildings.** Cross-hatching was used for large buildings, sometimes for a whole block of them.
 - **A thin blank line** can appear where two sheets meet.
@@ -70,7 +71,7 @@ These buildings also helped set the shifts, so expect slightly larger errors els
 | --- | --- |
 | [buildings.geojson](buildings.geojson) | Every traced building in longitude and latitude, for other map software |
 | [outlines.json](outlines.json) | The source outlines. Edit this one. |
-| [matches.csv](matches.csv) | Each outline's match today and on the other dates |
+| [matches.csv](matches.csv) | Each outline’s match today and on the other dates. Areas in all exports come from the stored rings. Scores are rounded after classification. |
 | [year-leads.csv](year-leads.csv) | Assessed years that a map calls into question |
 | [shoreline.json](shoreline.json), [filled.json](filled.json) | Water in 1885–86, and the part that is land today |
 | [places.csv](places.csv) | Names as printed, with the date and position |

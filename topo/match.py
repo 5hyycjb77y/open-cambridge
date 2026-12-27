@@ -90,8 +90,9 @@ def main():
             best = max(((likeness(p, shapes[i]), i) for i in tree.query(p.buffer(REACH))), default=(0, None))
             covered = cover(p, tree, shapes)
             result = "same" if best[0] >= SAME else "none" if covered < EMPTY else "changed"
-            today[name] = (result, round(best[0], 2), now[best[1]] if best[1] is not None else None, round(covered, 2))
-    # Link the same outline between dates, strongest pairs first, one shape per date.
+            today[name] = (result, best[0], now[best[1]] if best[1] is not None else None, round(covered, 2))
+    # Only directly scored pairs qualify. A merge or a split across decades can
+    # make two very different shapes match an intermediate shape.
     pairs = []
     for i, a in enumerate(dates):
         for b in dates[i + 1:]:
@@ -99,12 +100,11 @@ def main():
             for name, _, p in old[a]:
                 pairs += [(s, name, old[b][j][0]) for j in t.query(p.buffer(REACH))
                           if (s := likeness(p, old[b][j][2])) >= SAME]
-    group = {name: {name[:4]: name} for date in dates for name, *_ in old[date]}
-    for s, a, b in sorted(pairs, key=lambda q: (-q[0], q[1], q[2])):
-        if group[a] is not group[b] and not group[a].keys() & group[b].keys():
-            joined = group[a] | group[b]
-            for name in joined.values():
-                group[name] = joined
+    links = {name: {date: name} for date in dates for name, *_ in old[date]}
+    for _, a, b in sorted(pairs, key=lambda q: (-q[0], q[1], q[2])):
+        if b[:4] not in links[a] and a[:4] not in links[b]:
+            links[a][b[:4]] = b
+            links[b][a[:4]] = a
     with (HERE / "matches.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["id", "map_date", "symbol", "area_sq_m", "today", "covered_today", "likeness", "building_row",
@@ -113,8 +113,8 @@ def main():
             for name, symbol, p in old[date]:
                 result, score, b, covered = today[name]
                 hit = b if result == "same" else None
-                w.writerow([name, date, symbol, round(p.area), result, covered, score, hit[0] if hit else "",
-                            hit[1] if hit else "", *(group[name].get(d, "") for d in dates)])
+                w.writerow([name, date, symbol, round(p.area), result, covered, round(score, 2), hit[0] if hit else "",
+                            hit[1] if hit else "", *(links[name].get(d, "") for d in dates)])
     # A drawn building that fits today's footprint, against a later assessor year.
     first = defaultdict(list)
     for date in dates:
@@ -129,13 +129,13 @@ def main():
         seen = [s for s in seen if built > EVIDENCE[s[0]]]
         if seen:
             leads.append([row, r["building_id"], r["primary_loc_id"], r["map_lot"], r["parcel_share_pct"], built, seen[0][0],
-                          "|".join(s[1] for s in seen), max(s[2] for s in seen), r["inspect"]])
+                          "|".join(s[1] for s in seen), round(max(s[2] for s in seen), 2), r["inspect"]])
     with (HERE / "year-leads.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["building_row", "building_id", "primary_loc_id", "map_lot", "parcel_share_pct", "assessed_year_built",
                     "earliest_map_date", "map_buildings", "likeness", "inspect"])
         w.writerows(leads)
-    print(len(today), "map buildings,", len({id(g) for g in group.values()}), "separate buildings,", len(leads), "year leads")
+    print(len(today), "map buildings,", len(pairs), "candidate pairs,", len(leads), "year leads")
 
 
 if __name__ == "__main__":
