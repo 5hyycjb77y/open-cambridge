@@ -7,6 +7,15 @@ import * as m from "./model.mjs";
 const city = m.read(JSON.parse(readFileSync(new URL("data.json", import.meta.url))));
 const none = [];
 
+test("the map reports the same held-out errors as the published accuracy file", () => {
+  const accuracy = JSON.parse(readFileSync(new URL("accuracy.json", import.meta.url)));
+  assert.deepEqual(city.accuracy, accuracy);
+  assert.ok(Object.keys(accuracy.by_counter).length);
+  for (const n of [...Object.values(accuracy.by_counter), ...Object.values(accuracy.median_miss_percent)]) {
+    assert.ok(Number.isFinite(n) && n >= 0);
+  }
+});
+
 test("every trip follows joined streets and one-way rules", () => {
   for (const { path } of city.routes) {
     assert.ok(path.length);

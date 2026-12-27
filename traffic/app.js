@@ -391,8 +391,9 @@ function hover(x, y) {
 }
 
 // ---- words from the data
-const near5 = (n) => Math.round(n / 5) * 5, { median_miss_percent: miss } = city.accuracy, fit = city.trips.fit;
-$("accuracy").textContent = `When we hide a sensor and estimate its streets, the daily total is typically off by about ${near5(miss.day)}%, and the rush hours by about ${near5(miss["5 PM"])}%.`;
+const near5 = (n) => Math.round(n / 5) * 5, { median_miss_percent: miss, by_counter } = city.accuracy, fit = city.trips.fit;
+const [corner, largestMiss] = Object.entries(by_counter).sort((a, b) => b[1] - a[1])[0];
+$("accuracy").textContent = `We tested the estimates by hiding one sensor at a time. Across the streets we checked, the median error was ${miss.day}% for a weekday, ${miss["8 AM"]}% at 8 AM and ${miss["5 PM"]}% at 5 PM. The largest local median error was ${largestMiss}% for a weekday at ${corner}.`;
 $("trips").textContent = `On streets above 50 estimated vehicles per hour, the fitted trips differ from the evening estimate by about ${near5(fit.evening.typical_miss_percent)}% at the median. Actual trips are unknown.`;
 $("fleet").textContent = `Make, model and year match the mix of ${city.vehicles.used.toLocaleString()} moving vehicles in City crash records since 2023. Passengers follow the same records by time of day. Towns come from Census counts of where people live and work, limited to places that fit the car’s route.`;
 $("records").textContent = `The City recorded ${city.crashes.reported.toLocaleString()} crashes from 2021 through 2025. Places with more crashes in the past, and hours with more crashes citywide, are more likely to get one here. Few places have enough records to be sure, so quiet corners are pulled toward similar ones.`;
