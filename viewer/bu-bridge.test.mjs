@@ -132,6 +132,20 @@ test("finite, bounded geometry with and without elevation", () => {
       if (m.isInstancedMesh) assert(m.instanceMatrix.array.every(Number.isFinite), m.name);
       triangles += ((m.geometry.index?.count ?? p.count) * (m.count ?? 1)) / 3;
     });
+    // Only the bedding, soffits and end wall span the roadway. Check the
+    // spring lines as well as the arch crowns in both elevation modes.
+    const skin = bridge.getObjectByName("BU Bridge deck and walls").geometry.attributes.position;
+    let spans = 0;
+    for (let i = 0; i < skin.count; i += 3) {
+      const vertices = [i, i + 1, i + 2], offsets = vertices.map(j => skin.getZ(j));
+      if (Math.min(...offsets) > -20 || Math.max(...offsets) < 20) continue;
+      spans++;
+      for (const j of vertices) {
+        const s = skin.getX(j);
+        assert.ok(skin.getY(j) <= (enabled ? deckLevel(s) : 0) + 0.001, "deck pierced at " + s);
+      }
+    }
+    assert.ok(spans > 100);
     assert.equal(!!bridge.getObjectByName("Grand Junction rail bridge"), enabled);
     assert(bridge.getObjectByName("BU Bridge rivets").count < 9000);
     assert(bridge.getObjectByName("BU Bridge tablet and state arms"));
