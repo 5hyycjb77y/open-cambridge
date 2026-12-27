@@ -19,9 +19,11 @@ def main():
     if not __debug__:
         parser.error("Use Python without -O so validation assertions are enabled.")
     python = sys.executable
-    for folder in (".", "layers", "examples/amendment-bridge", "evidence", "lots", "housing", "parking"):
+    for folder in (".", "layers", "examples/amendment-bridge", "evidence", "addresses", "lots", "housing", "parking", "topo"):
         run(python, "-m", "unittest", "discover", "-s", folder, "-q")
     run(python, "evidence/check.py")
+    run(python, "permits.py", "--check")
+    run(python, "building-models/test_records.py")
     run(python, "layers/check.py")
     run(python, "docs/audit/grid_review.py")
     run(python, "docs/audit/traffic_chart.py", "--check")
@@ -31,23 +33,25 @@ def main():
     run(python, "capacity/build_capacity.py", "--check")
     run(python, "verify/build.py", "--check")
     run(python, "housing/build.py", "--check")
+    run(python, "topo/build.py", "--check")
     run(python, "check_tasks.py")
     run(python, "check_review.py", "CAM-01", "examples/112-berkshire-area.json")
     if args.viewer:
         run(python, "docs/audit/landmarks.py")
         for script in ("grid/atlas.js", "examples/berkshire/block.js", "verify/review.js", "housing/app.js",
-                       "postcards/studio.mjs", "trees/finder.mjs"):
+                       "postcards/studio.mjs", "trees/finder.mjs", "topo/app.mjs"):
             run("node", "--check", script)
         run("node", "postcards/build.mjs", "--check")
         run(python, "trees/build.py", "--check")
-        folders = ("viewer", "parking", "journey/central", "tour", "tour/people", "tour/then", "tour/stata",
-                   "postcards", "trees")
+        folders = ("viewer", "parking", "traffic", "journey/central", "tour", "tour/people", "tour/then", "tour/stata",
+                   "postcards", "trees", "grid", "shadow", "addresses", "evidence", "topo")
         tests = sorted(p.relative_to(ROOT) for folder in folders for p in (ROOT / folder).glob("*.test.mjs"))
-        for script in ("lots/app.js", "lots/map.js", "capacity/app.js", "parking/app.js"):
+        for script in ("lots/app.js", "lots/map.js", "capacity/app.js", "parking/app.js", "traffic/app.js"):
             run("node", "--check", script)
         workbooks = sorted(p.relative_to(ROOT) for p in (ROOT / "lots").glob("test_*.cjs"))
         run("node", "--test", *map(str, workbooks), "capacity/model.test.cjs")
         run("node", "--test", *map(str, tests), "viewer/test-streetlinks.mjs")
+        run("node", "--test", "examples/may-lawn-curb/test-checker.mjs")
         run("node", "--test", "shadow/engine.test.cjs", "shadow/neighbors.test.cjs")
         run("node", "viewer/coverage.cjs", "--check")
     print("Open Cambridge checks passed.")

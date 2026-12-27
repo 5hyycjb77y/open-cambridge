@@ -6,6 +6,8 @@
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
     <script defer src="audio/music.js"></script>
+    <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
+    <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
     <script defer src="@@APP@@" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
@@ -303,6 +305,36 @@
         text-decoration: underline;
         text-underline-offset: 2px;
       }
+      #permits { margin: 10px 0 14px; }
+      #permits:empty { display: none; }
+      .permitPicture { display: block; width: 100%; height: auto; border-radius: 10px; margin: 0 0 11px; background: #f6d691; }
+      .permitNews { margin: 0; }
+      .permitNews strong, .permitNews span { display: block; line-height: 1.4; }
+      .permitNews span { font-size: 13px; }
+      #permits .permitAction { display: block; width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 10px; background: #263752; color: white; font-size: 15px; font-weight: 600; text-align: center; }
+      #permits .permitAction:hover { background: #1a2840; }
+      .permitSwitch { display: flex; background: #e9e2cf; border-radius: 10px; padding: 3px; margin-top: 11px; }
+      .permitSwitch button { flex: 1; border: 0; background: none; padding: 9px 8px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #263752; }
+      .permitSwitch button[aria-pressed=true] { background: #263752; color: white; }
+      .permitPlans { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+      .permitPlans span { padding: 3px 10px; border: 1px solid #0000002e; border-radius: 99px; background: #fff9; font-size: 12px; line-height: 1.4; }
+      .permitChange { margin: 7px 0 0; font-size: 13px; line-height: 1.4; }
+      .permitDisclaimer { margin: 10px 0 0; padding: 8px 11px; border-radius: 9px; background: #fbe6c2; font-size: 13px; line-height: 1.4; }
+      .permitMiss { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 10px 0 0; font-size: 13px; line-height: 1.4; }
+      .permitMiss button { flex: none; padding: 8px 11px; border: 1px solid var(--edge); border-radius: 9px; background: none; font-size: 13px; font-weight: 600; }
+      .permitSteps { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; }
+      .permitSteps button { flex: 1; padding: 8px 6px; border: 1px solid var(--edge); border-radius: 9px; background: none; font-size: 13px; font-weight: 600; }
+      .permitSteps small { white-space: nowrap; }
+      #permitDetails { margin-top: 11px; }
+      #permitDetails summary { all: unset; cursor: pointer; font-size: 13px; color: var(--pine); text-decoration: underline; text-underline-offset: 3px; }
+      #permitDetails summary::before, #permitDetails summary::after { content: none; }
+      #permitDetails summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+      #permits section { margin: 10px 0; padding-bottom: 10px; border-bottom: 1px solid var(--edge); }
+      #permits h3 { margin: 0; font-size: 14px; }
+      #permits section button { padding: 8px 10px; border: 1px solid var(--edge); font-size: 13px; }
+      #permits section a { display: inline; padding: 0; color: var(--pine); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
+      /* With a building in place, the card shrinks to its switch. The details bring everything back. */
+      #detail.compact #parcel > :not(h2, #permits) { display: none; }
       #estimateNote {
         position: fixed;
         z-index: 1;
@@ -462,6 +494,16 @@
       #nav #bike.on:hover {
         background: var(--ink);
       }
+      #nav #drive {
+        border-radius: 11px;
+        min-width: 82px;
+        font-size: 15px;
+        padding: 10px 13px;
+        color: var(--ink);
+        background: #e9f1ea;
+      }
+      #nav #drive:hover { background: #d2e4dc; }
+      #nav #drive.on { background: var(--pine); color: white; }
       #nav #faster {
         padding: 10px;
         min-width: 100px;
@@ -471,6 +513,7 @@
       }
       #nav #faster:hover { background: #b4d3c8; }
       #nav :is(#pedal,#brake) { display:none }
+      #nav:has(#bikeSpeed:not([hidden])) #drive { display:none }
       @media (any-pointer:coarse), (max-width:790px) {
         #nav:has(#bikeSpeed:not([hidden])) :is(#prev,#next,#reverse,#center) { display:none }
         #nav:has(#bikeSpeed:not([hidden])) :is(#pedal,#brake) {
@@ -725,6 +768,7 @@
           padding: 8px 10px;
           gap: 4px;
         }
+        #detail.arrival { max-height: 40dvh; }
         #detail {
           top: 111px;
           left: 10px;
@@ -846,7 +890,7 @@
       }
       .strolling :is(header, #map, #detail) { visibility: hidden; }
       .strolling :is(#photos, #prev, #next, #center, #reverse) { display: none; }
-      .caution {
+      .disclaimer {
         color: #803b1c;
         font-size: 12px;
         border-left: 3px solid #e59652;
@@ -858,8 +902,8 @@
       body {font:500 14px/1.4 Instrument,Arial,sans-serif}
       #detail h2,#cover strong {font:600 30px/1.08 Barlow,Arial,sans-serif}
       #detail h2 {padding-right:26px}
-      #walkEvidence strong,.caution {color:var(--ink)}
-      .caution {border-color:var(--pine)}
+      #walkEvidence strong,.disclaimer {color:var(--ink)}
+      .disclaimer {border-color:var(--pine)}
       header {justify-content:flex-start;align-items:center;gap:10px}
       #searchbox {width:clamp(215px,24vw,340px);min-width:190px}
       #search::placeholder {color:#526678;opacity:1}
@@ -906,6 +950,63 @@
       #busJump button {padding:6px 9px;background:#dfe9db;color:var(--pine);font-size:13px}
       #resetPlace {background:#dfe9db}
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
+      #carPanel {position:fixed;left:20px;top:92px;z-index:4;display:block;width:286px;max-height:calc(100dvh - 210px);overflow:auto;padding:10px 14px 12px;font-size:13px}
+      #carPanel[hidden],body:not([data-riding=car]):has(#detail:not([hidden]),#tripPanel:not([hidden])) #carPanel {display:none}
+      #carPanel :is(.carHead,.carTime) {display:flex;align-items:center;justify-content:space-between;gap:8px}
+      #carPanel button {padding:5px 9px;min-height:30px;font-size:13px}
+      #carPanel select {font:inherit;padding:5px;border:1px solid var(--edge);border-radius:8px;background:white;color:inherit}
+      #carClock {font-size:20px;flex:1;font-variant-numeric:tabular-nums}
+      #carRail {width:100%;margin:6px 0 2px;accent-color:var(--pine)}
+      #carPanel p {margin:2px 0 6px}
+      #carDetail {border-top:1px solid var(--edge);padding-top:8px;margin-bottom:6px}
+      #carDetail #carStatus {color:#1b62c4}
+      #carLabel {display:none}
+      #carRows {display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0}
+      #carRows dt {color:#5b6675} #carRows dd {margin:0}
+      #carPanel button#carClear {padding:4px 0;color:var(--pine);text-decoration:underline;background:none}
+      #carList {list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+      #carPanel #carList button {display:block;width:100%;text-align:left;white-space:normal;padding:7px 10px;background:#e9f1ea;border-radius:9px}
+      #carPanel #carList button:is(:hover,:focus-visible) {background:#d2e4dc}
+      #carList span {display:block;font-size:12.5px;line-height:1.35;color:#475566;font-weight:400}
+      #carPanel.offering :is(#carDetail,#carNote,small) {display:none}
+      #carOffers {border-top:1px solid var(--edge);padding-top:6px}
+      .carActions {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      #carPanel :is(#carRide,#carOut) {background:var(--pine);color:white}
+      #carPanel #carView {background:#dfe9db;color:var(--pine)}
+      body:not([data-riding=car]) :is(#carOut,#carView), body[data-riding=car] #carPanel :is(#carClear,#carRail,#carNote,#carNow,small,#carsOff) {display:none}
+      body[data-riding=car] #squareBar {display:none}
+      body:not([data-riding=car]) #carTake, body[data-driving] #carTake, body:not([data-driving]) #carMeter, body[data-driving] #carVents, body:not([data-driving]) #carPad {display:none}
+      #carPanel #carTake {background:var(--warm);color:#263752}
+      #carPad {display:none;position:fixed;left:10px;right:10px;bottom:max(16px,env(safe-area-inset-bottom));z-index:4;gap:7px}
+      #carPad button {flex:1;min-height:58px;border-radius:14px;background:#fcf4e5e8;color:#263752;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+      #carPad button:active {background:var(--warm)}
+      @media (any-pointer:coarse), (max-width:790px) {
+        body[data-driving] #carPad {display:flex}
+        body[data-driving] :is(#carRows,#map) {display:none}
+      }
+      #carRig {position:fixed;left:50%;bottom:0;width:max(100vw,900px);transform:translate3d(-50%,0,0);pointer-events:none;z-index:1}
+      #carRig svg {display:block;width:100%;height:clamp(150px,27dvh,250px)}
+      #carRig[hidden] {display:none}
+      #carPanel small {display:block;color:#5b6675;line-height:1.35}
+      #carPanel small a {padding:0;display:inline;color:var(--pine);text-decoration:underline}
+      @media(max-width:790px) {
+        #carPanel {left:10px;right:10px;top:auto;bottom:84px;width:auto;max-height:42dvh;padding:8px 12px 10px}
+        /* Keep the map, intersection controls and bicycle bell reachable. */
+        #carPanel:not(.offering) {top:112px;bottom:auto}
+        body:has(#placeBar:not([hidden])):not([data-riding]) #carPanel:not(.offering) {top:166px}
+        body:has(#turns:not([hidden])) #carPanel {display:none}
+        body:has(#carPanel.offering,#carPanel:not([hidden]) #carDetail:not([hidden])) #timeMachine {display:none}
+        body:has(#timeMachine:not([hidden])) #carPanel :is(.carTime,#carRail,small) {display:none}
+        body:has(#liveWeather:not([hidden])) #carPanel:not(.offering) {top:162px}
+        body[data-riding=car] #carPanel :is(.carHead,.carTime) {display:none}
+        body[data-riding=car] #carLabel {display:inline}
+        #carPanel.offering :is(.carTime,#carRail,.carHead:has(#carsOff)) {display:none}
+        #carRig {width:900px;left:calc(50% + 150px)}
+        #nav #drive {min-width:62px;font-size:13px;padding:9px 8px;gap:4px}
+      }
+      @media(max-width:790px) and (max-height:530px) {
+        body:has(#timeMachine:not([hidden]) #skyFields:not([hidden])) #carPanel:not(.offering):has(#carDetail[hidden]) {display:none}
+      }
       #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
       #squareBar[hidden] {display:none}
       #squareBar button[aria-pressed="true"] {background:var(--pine);color:#fff}
@@ -925,7 +1026,7 @@
       #course iframe {display:block;width:100%;height:100%;border:0}
       #course > button {position:absolute;top:max(16px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));border-radius:24px;padding:12px 18px;background:#fffdf4;color:#10292c}
       #course::backdrop {background:#10292c}
-      [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings,#bike,#bikeSpeed,#bikeRig),
+      [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings,#bike,#bikeSpeed,#bikeRig,#drive),
       body:not([data-place]) #sceneSettings,
       body:has(#detail:not([hidden])) #placeBar,
       body:has(#results:not(:empty)) :is(#placeBar,#localBar),
@@ -995,6 +1096,12 @@
         #nav button {min-width:30px;padding-inline:5px}
         #nav #walk {min-width:72px;padding-inline:7px}
         #nav #bike {min-width:58px;padding-inline:6px;font-size:12px}
+        #nav #drive {min-width:0;padding-inline:6px;font-size:12px}
+        #nav #bike {min-width:0}
+        #nav button {min-width:27px;padding-inline:4px}
+        #nav #walk {min-width:66px;padding-inline:5px}
+        #nav #faster {min-width:66px;padding-inline:4px;font-size:12px}
+        #nav :is(#bike,#drive) svg {display:none}
         #nav #faster {min-width:74px;padding-inline:5px}
         #bikeSpeed {min-width:56px;padding-inline:6px;font-size:12px}
         #junction button,#photos {padding-inline:6px}
@@ -1089,6 +1196,19 @@
         #timeMachine :is(select,input:not([type=range])) {padding-inline:3px;font-size:12px}
         #timeMachine .skyBodies button {font-size:11.5px;padding-inline:3px;gap:3px}
       }
+      #domeBar {
+        position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:4;
+        padding:6px;gap:4px;max-width:calc(100vw - 16px)
+      }
+      #domeBar a {display:block;padding:0 12px;line-height:1.4}
+      #domeBar:has(#domeReturn:not([hidden])) a:first-child {display:none}
+      #domeBar small {display:block;color:var(--pine);font-weight:500}
+      #domeBar button[aria-pressed=true] {background:var(--pine);color:white}
+      body:has(#domeBar:not([hidden])) :is(#map,#nav,#placeBar,#junction) {display:none}
+      @media(max-width:650px) {
+        #domeBar {bottom:12px;gap:1px;font-size:12px}
+        #domeBar a,#domeBar button {padding-inline:7px}
+      }
       #liveWeather {
         position:absolute;
         right:0;
@@ -1180,6 +1300,11 @@
       #detail .storeLinks a{padding:0;font-size:13px;font-weight:600;color:#176e7b;text-decoration:underline;text-underline-offset:3px}
       #detail .storeMore small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#526763}
 </style>
+      <style>
+      body.embed #searchbox, body.embed #views, body.embed #level, body.embed #toolbar, body.embed #map,
+      body.embed #nav, body.embed #junction, body.embed #detail, body.embed #notice, body.embed #crosshair,
+      body.embed #bikeRig { display: none !important; }
+    </style>
     <style>
       #underStreet {background:var(--pine);color:white}
       #underStreet[aria-pressed=true] {background:var(--ink)}
@@ -1334,6 +1459,7 @@
             <option value="" disabled selected>Architecture tour</option>
           </select>
           <a href="circuit.html" id="circuit">Race the Charles Circuit <span>→</span></a>
+          <a href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">MIT dome hack · 1994 <span>→</span></a>
           <div id="places"></div>
           <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
           <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
@@ -1386,13 +1512,14 @@
               <label title="Illustrated buildings, waterfront and paths. Geometry retains the city records."><input id="memorial" type="checkbox" checked> Memorial Drive details</label>
               <label title="Interpreted storefronts, people and street fixtures. Switch to Geometry for the municipal shapes."><input id="avenue" type="checkbox" checked> Mass Ave street details</label>
               <label title="Illustrated building details near squares and campuses. Choose Geometry to see the original shapes."><input id="districts" type="checkbox" checked> Square and campus façades</label>
-              <label title="Simulated people and passing vehicles on Mass Ave and Memorial Drive. Live buses hide simulated traffic."><input id="activity" type="checkbox" checked> Simulated street life</label>
+              <label title="Simulated people and passing vehicles on Mass Ave and Memorial Drive. Live buses or simulated traffic hide the staged vehicles."><input id="activity" type="checkbox" checked> Simulated street life</label>
               <label title="City paving and paint records with estimated finishes and ramps. Choose Geometry for the original street surfaces."><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
               <div>
                 <label><input id="stopSigns" type="checkbox" aria-describedby="stopSignNote" autocomplete="off"> STOP signs (approximate)</label>
                 <small id="stopSignNote">Estimated from 2014 City records and mapped stop lines. Current signs may differ.</small>
               </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
+              <label title="Simulated cars from City traffic counts, on the streets from Harvard Square to Kendall. Not live."><input id="cars" type="checkbox"> Simulated traffic</label>
               <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
@@ -1405,6 +1532,8 @@
                 </div>
               </div>
               <label title="Live bike and dock counts, updated every minute."><input id="bikes" type="checkbox"> Bike share stations</label>
+              <label title="Put every building with a 3D model from its permit plans on its lot."><input id="construction" type="checkbox"> New construction</label>
+              <label title="What could be: two-track passenger rail every 15 minutes, from the 2024 Grand Junction Transit Study. Not planned or funded."><input id="gj" type="checkbox"> Proposed Grand Junction rail</label>
               <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
               <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>
@@ -1465,10 +1594,12 @@
               Moon <span></span><b id="skyLit"></b>
             </button>
           </div>
-          <small>Clear sky · City unchanged
+          <small>Clear sky · Modern city model
             <button id="skyAbout" aria-expanded="false" aria-controls="skyNotes">How it works</button>
           </small>
           <p id="skyNotes" hidden>
+            The <a href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">MIT dome hack</a>
+            appears May 9, 1994, from 5 to 10 am. The hours are approximate. The campus stays modern.
             Tap the Sun or Moon to look toward it. Buildings may block the view.
             The clock uses New York time rules from 1600 to 2200. Early dates use the modern calendar.
             <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
@@ -1576,6 +1707,21 @@
       <button class="pine" id="alternate" hidden></button>
       <button id="backToCity">City streets →</button>
     </div>
+    <section id="carPanel" class="card" aria-label="Simulated traffic" hidden>
+      <div class="carHead"><strong>Simulated traffic</strong><button id="carsOff" type="button" aria-label="Turn off simulated traffic">✕</button></div>
+      <div class="carTime"><b id="carClock"></b>
+        <select id="carDay" aria-label="Day"><option value="weekday">Weekday</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select>
+        <button id="carNow" type="button">Now</button></div>
+      <input id="carRail" type="range" min="0" max="1439" step="1" aria-label="Time of day for traffic">
+      <p id="carNote" role="status"></p>
+      <div id="carOffers" role="group" aria-label="Choose a simulated car to ride in" hidden>
+        <div class="carHead"><strong>Choose a simulated car</strong><button id="carOffersOff" type="button">Cancel</button></div>
+        <ul id="carList"></ul><p id="carNone" hidden>No cars nearby with far to go. Try a busier street or time.</p>
+      </div>
+      <div id="carDetail" hidden><span id="carLabel">Simulated car · </span><b id="carStatus"></b><dl id="carRows"></dl>
+        <div class="carActions"><button id="carRide" type="button">Ride along</button><button id="carTake" type="button">Take the wheel</button><button id="carOut" type="button">Get out</button><button id="carView" type="button">Outside view</button><button id="carClear" type="button">Clear selection</button></div></div>
+      <small>Simulated from City counts, crash and tow records and Census commuting totals. Not live, and not real cars or people. <a href="traffic/" id="carMap">Traffic map →</a></small>
+    </section>
     <div id="squareBar" class="card" role="group" aria-label="Harvard Square version" hidden>
       <button data-square="today" aria-pressed="true">Today</button><button data-square="brattle" aria-pressed="false">Brattle block</button><button data-square="car-free" aria-pressed="false">Car-free</button>
       <small id="squareNote" hidden>An idea, not a City plan. <span id="squareTrucks">Eastbound Route 2A uses this block, so trucks would need another path. </span><a href="baseline.html#place=harvard&amp;square=car-free">Where would cars go?</a></small>
@@ -1586,6 +1732,28 @@
     </aside>
     <div id="map" class="card" title="Click the map to move to a nearby street">
       <canvas id="mini" width="344" height="344" aria-label="Neighborhood map"></canvas>
+    </div>
+    <div id="carRig" aria-hidden="true" hidden>
+      <svg viewBox="0 0 1200 260" fill="none" preserveAspectRatio="xMidYMin slice">
+        <path d="M0 260 V118 C120 82 330 66 600 66 S1080 82 1200 118 V260 Z" fill="#26313c" />
+        <path d="M0 118 C120 82 330 66 600 66 S1080 82 1200 118" stroke="#42525f" stroke-width="5" />
+        <path d="M168 92 C190 40 410 40 432 74 L436 128 H160 Z" fill="#1c252e" stroke="#42525f" stroke-width="3" />
+        <text id="carMph" x="300" y="98" text-anchor="middle" fill="#fcf4e5" font-size="38" font-weight="700">0</text>
+        <text x="300" y="117" text-anchor="middle" fill="#b4d3c8" font-size="15">mph</text>
+        <rect x="560" y="104" width="190" height="104" rx="12" fill="#1c252e" stroke="#42525f" stroke-width="3" />
+        <path id="carVents" d="M578 128 H732 M578 156 H732 M578 184 H732" stroke="#42525f" stroke-width="6" stroke-linecap="round" />
+        <g id="carMeter"><text x="572" y="133" fill="#b4d3c8" font-size="17">Boost</text><rect x="572" y="144" width="166" height="13" rx="6" fill="#42525f" /><rect id="carBoost" x="572" y="144" width="124" height="13" rx="6" fill="#ffd257" /></g>
+        <rect x="900" y="126" width="210" height="62" rx="12" stroke="#42525f" stroke-width="3" />
+        <g id="carWheel">
+          <circle cx="300" cy="176" r="126" stroke="#11181f" stroke-width="27" />
+          <circle cx="300" cy="176" r="126" stroke="#39464f" stroke-width="15" />
+          <path d="M184 184 H416 M300 196 V296" stroke="#11181f" stroke-width="26" stroke-linecap="round" />
+          <rect x="256" y="152" width="88" height="62" rx="20" fill="#2d3943" stroke="#11181f" stroke-width="4" />
+        </g>
+      </svg>
+    </div>
+    <div id="carPad" role="group" aria-label="Drive the car">
+      <button type="button" data-key="a" aria-label="Steer left">◀</button><button type="button" data-key="d" aria-label="Steer right">▶</button><button type="button" data-key=" ">Boost</button><button type="button" data-key="s">Brake</button><button type="button" data-key="w">Go</button>
     </div>
     <div id="bikeRig" hidden>
       <svg viewBox="0 0 840 200" fill="none" role="group" aria-label="Bicycle handlebar, front wheel and brass bell">
@@ -1663,6 +1831,18 @@
         </g>
       </svg>
     </div>
+    <div id="domeBar" class="card" role="group" aria-label="Great Dome camera views" hidden>
+      <a href="https://hacks.mit.edu/Hacks/by_year/1994/cp_car/" target="_blank" rel="noopener"
+         title="Read MIT’s account of the replica cruiser. The model uses an estimated 5–10 am window.">
+        MIT Great Dome <small>May 9, 1994 ↗</small>
+      </a>
+      <a id="domeReturn" hidden href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">
+        MIT Great Dome <small>See 1994 hack →</small>
+      </a>
+      <button id="domeClose" data-dome="cruiser">Cruiser</button>
+      <button data-dome="dome">Dome</button>
+      <button data-dome="court">Court</button>
+    </div>
     <div id="nav">
       <div class="card">
         <button id="brake" title="Hold to brake">Brake</button>
@@ -1675,6 +1855,10 @@
             <circle cx="18.5" cy="16.5" r="3.5" />
             <path d="M5.5 16.5L10 9.5h5l3.5 7M10 9.5l2.5 7M9 6.5h3M15 6.5h2.5l1 3" />
           </svg>Bike</button
+        ><button id="drive" aria-pressed="false" title="Ride in a nearby simulated car">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 16v-3.5l2-1 2.2-4.5h9.6l2.2 4.5 2 1V16zM5 11.5h14" /><circle cx="7.5" cy="17" r="1.8" /><circle cx="16.5" cy="17" r="1.8" />
+          </svg>Drive</button
         ><button id="next" title="Step ahead" aria-label="Step ahead">+</button
         ><button id="center" title="Look ahead" aria-label="Look ahead">◎</button>
         <button id="faster">Faster · 1×</button>

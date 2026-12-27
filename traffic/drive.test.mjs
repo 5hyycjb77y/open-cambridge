@@ -1,0 +1,162 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import * as m from "./model.mjs";
+import { drivers, LENGTH, rides } from "./drive.mjs";
+
+const city = m.read(JSON.parse(readFileSync(new URL("data.json", import.meta.url))));
+const list = m.crashes(city, "weekday", 1), carsAt = m.traffic(city, "weekday", 1, list);
+const central = [1500, -5200], frame = 1 / 15;
+
+function watch(minute, seconds, [x, y], see, range = 900) {
+  const crowd = drivers(city, (c) => (c.shade < 0.1 ? "truck" : c.shade < 0.3 ? "pickup" : "suv"));
+  for (let i = 0; i < seconds / frame; i++) see(crowd.update(carsAt, minute + (i * frame) / 60, x, y, range, i ? frame : 0), i);
+}
+
+test("every street has a lane on its own side and parking beyond it", () => {
+  for (const s of city.streets) {
+    assert.ok(Math.abs(s.lane) <= 47 && s.parked >= s.lane - 0.01, s.street);
+    if (s.oneWay) assert.ok(Math.abs(s.lane) <= 47);
+  }
+  const both = city.streets.filter((s) => !s.oneWay), right = both.filter((s) => s.lane >= 4);
+  assert.ok(right.length / both.length > 0.97);
+});
+
+test("cars move smoothly, never jump, and never back up", () => {
+  const before = new Map();
+  let steps = 0;
+  watch(1050, 60, central, (cars) => {
+    for (const o of cars) {
+      const was = before.get(o.id);
+      if (was) {
+        assert.ok(o.d >= was.d - 1e-6, "no backing up");
+        const moved = Math.hypot(o.pose.x - was.x, o.pose.y - was.y);
+        assert.ok(moved < 60 * frame, `moved ${moved} ft in one frame`);
+        steps++;
+      }
+      before.set(o.id, { d: o.d, x: o.pose.x, y: o.pose.y });
+    }
+  });
+  assert.ok(steps > 5000);
+});
+
+test("cars in one lane keep apart, and queue instead of overlapping", () => {
+  let pairs = 0, close = 0;
+  watch(1050, 60, central, (cars, i) => {
+    if (i < 60 || i % 15) return;
+    const lanes = new Map();
+    for (const o of cars) if (!o.parked) { const k = o.path.legs[o.leg].k; lanes.set(k, [...(lanes.get(k) ?? []), o]); }
+    for (const line of lanes.values()) {
+      const left = (o) => o.path.legs[o.leg].end - o.d;
+      line.sort((a, b) => left(a) - left(b));
+      for (let j = 1; j < line.length; j++) {
+        pairs++;
+        // Cars pulling in or out are partly at the curb, so compare where they really are.
+        const a = line[j], b = line[j - 1], dx = a.pose.x - b.pose.x, dy = a.pose.y - b.pose.y, h = b.pose.heading;
+        const ahead = Math.abs(dx * Math.sin(h) + dy * Math.cos(h)), aside = Math.abs(dx * Math.cos(h) - dy * Math.sin(h));
+        if (ahead < (LENGTH[a.kind] + LENGTH[b.kind]) / 2 && aside < 5) close++;
+      }
+    }
+  });
+  assert.ok(pairs > 200);
+  assert.ok(close / pairs < 0.03, `${close} of ${pairs} pairs overlap`);
+});
+
+test("traffic keeps flowing for five minutes at rush hour", () => {
+  const stuck = new Map();
+  let worst = 0, all = 0, late = 0;
+  watch(1050, 300, central, (cars, i) => {
+    for (const o of cars) {
+      if (o.parked || o.speed || o.want - o.d < 50) { stuck.delete(o.id); continue; }
+      stuck.set(o.id, (stuck.get(o.id) ?? 0) + frame);
+      worst = Math.max(worst, stuck.get(o.id));
+    }
+    // Cars slow for corners and each other, so a few hundred feet behind is normal.
+    if (i > 1500 && !(i % 150)) for (const o of cars) if (!o.parked) { all++; if (o.want - o.d > 1000) late++; }
+  });
+  assert.ok(worst < 90, `a car sat still for ${Math.round(worst)} seconds`);
+  assert.ok(late / all < 0.05, `${late} of ${all} far behind`);
+});
+
+test("parked cars share a curb without overlapping", () => {
+  watch(780, 0.1, central, (cars) => {
+    const still = cars.filter((o) => o.parked && !o.away);
+    assert.ok(still.length > 10);
+    for (let i = 0; i < still.length; i++) for (let j = 0; j < i; j++)
+      assert.ok(Math.hypot(still[i].pose.x - still[j].pose.x, still[i].pose.y - still[j].pose.y) > 10, "two cars in one space");
+  });
+});
+
+test("a car is only dropped at the edge of the map or out of range", () => {
+  const seen = new Map();
+  watch(1050, 60, central, (cars, i) => {
+    const now = new Set(cars.map((o) => o.id));
+    for (const [id, o] of seen) if (!now.has(id)) {
+      const away = Math.hypot(o.pose.x - central[0], o.pose.y - central[1]), last = city.streets[o.car.legs.at(-1).k];
+      const edge = !o.car.trip.endsParked && Math.hypot(o.pose.x - last.points.at(-1)[0], o.pose.y - last.points.at(-1)[1]) < 60;
+      assert.ok(away > 850 || edge, `${id} vanished ${Math.round(away)} ft away`);
+      seen.delete(id);
+    }
+    for (const o of cars) seen.set(o.id, o);
+  });
+});
+
+test("every car that means to park gets there and stays", () => {
+  const arrived = new Map(), late = [];
+  let curb = 0, off = 0;
+  watch(1050, 240, central, (cars) => {
+    const minute = 1050 + (watch.at = (watch.at ?? -1) + 1) * frame / 60;
+    for (const o of cars) {
+      if (!o.car.trip.endsParked) continue;
+      if (o.d >= o.path.length - 1) { if (!arrived.has(o.id)) { arrived.set(o.id, o); o.spots[1].n === null ? off++ : curb++; } }
+      else { assert.ok(!arrived.has(o.id), "a parked car drove off again"); if (minute > o.car.end + 1.5) late.push(o.id); }
+    }
+  }, 700);
+  assert.ok(arrived.size > 40, `${arrived.size} parked`);
+  assert.equal(new Set(late).size, 0, "cars more than 90 seconds late to park");
+  assert.ok(curb > off, `${curb} at the curb, ${off} off the street`);
+});
+
+test("parked cars use the spaces in the parking study", () => {
+  const all = city.streets.reduce((n, s) => n + s.spaces.length, 0);
+  assert.ok(all > 6000 && all < 16000, `${all} spaces`);
+  for (const s of city.streets) for (const [d, off] of s.spaces) assert.ok(d > 0 && d < s.length && Math.abs(off) < 50 && (off > 0 || s.oneWay));
+});
+
+test("the cars offered for a ride are moving, near and have some way to go", () => {
+  watch(1050, 5, central, (cars, i) => {
+    if (i !== 60) return;
+    const minute = 1050 + (60 * frame) / 60, list = rides(cars, minute, ...central);
+    assert.ok(list.length > 3 && list.length <= 6);
+    list.forEach((r, n) => {
+      assert.ok(!r.o.parked && r.minutes >= 1.5);
+      if (n) assert.ok(r.feet >= list[n - 1].feet);
+    });
+  });
+});
+
+test("cars set off again however fast the screen refreshes", () => {
+  const moving = [30, 144, 240].map((rate) => {
+    const crowd = drivers(city), carsAt = m.traffic(city, "weekday", 1, m.crashes(city, "weekday", 1));
+    let driving = [];
+    for (let i = 0; i < rate * 8; i++) driving = crowd.update(carsAt, 780 + i / rate / 60, 4000, -5946, 500, i ? 1 / rate : 0).filter((o) => !o.parked);
+    return driving.filter((o) => o.speed > 1).length / driving.length;
+  });
+  for (const share of moving) assert.ok(share > 0.5, `only ${Math.round(share * 100)}% moving`);
+});
+
+test("cars stop behind something in the road, and a released car does not come back", () => {
+  const crowd = drivers(city), carsAt = m.traffic(city, "weekday", 1, m.crashes(city, "weekday", 1));
+  const run = (from, to) => { let list; for (let i = from; i < to; i++) list = crowd.update(carsAt, 780 + i / 1800, ...central, 700, i ? 1 / 30 : 0); return list; };
+  const taken = run(0, 90).find((o) => !o.parked && o.speed > 10 && o.path.length - o.d > 600);
+  crowd.release(taken.id);
+  const block = { ...taken.pose, size: 15 };
+  crowd.inTheWay.push(block);
+  for (let i = 90; i < 1800; i++) {
+    for (const o of run(i, i + 1)) {
+      assert.notEqual(o.id, taken.id);
+      const dx = block.x - o.pose.x, dy = block.y - o.pose.y, h = o.pose.heading, front = dx * Math.sin(h) + dy * Math.cos(h);
+      if (o.speed > 12 && i > 240 && Math.abs(dx * Math.cos(h) - dy * Math.sin(h)) < 5) assert.ok(front < 0 || front > 14, "drove into it");
+    }
+  }
+});

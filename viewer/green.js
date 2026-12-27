@@ -1,5 +1,6 @@
 import { finishNow } from "./slices.mjs";
 import { shapeCrown } from "./tree-records.mjs";
+import { addTree, toItem } from "./tree-mesh.mjs";
 import { barkRelief } from "./bark-relief.mjs";
 // Distances in feet. Tree caliper is the diameter at breast height, in inches.
 // Foliage, bark and shadows are generated locally. No image requests at runtime.
@@ -351,7 +352,24 @@ function treeGeometry(T, curb, castShadows) {
       last = start;
     }
   }
-  function tree(x, z, dbh = 14, distant = false, form = "", record = -1) {
+  // Inventory trees with a measured or estimated size grow their own crown.
+  // The level sets how much of it to draw. See tree-models/README.md.
+  function grown(x, z, record, shape, level) {
+    const firstWood = wood.ix.length / 3, firstLeaf = leaves.ix.length / 3;
+    leaves.off = crownVectors;
+    leaves.tone = autumnColors;
+    const item = toItem(x, z, shape);
+    addTree(wood, leaves, item, level);
+    if (record >= 0) {
+      (wood.ranges ??= []).push(firstWood, wood.ix.length / 3, record);
+      (leaves.ranges ??= []).push(firstLeaf, leaves.ix.length / 3, record);
+    }
+    if (level === 2) return;
+    const height = item.size.height, reach = Math.max(...item.size.spread);
+    shadePatch(x - height * 0.2, z - height * 0.12, reach * 2.2, reach * 2, 0.4);
+  }
+  function tree(x, z, dbh = 14, distant = false, form = "", record = -1, shape = null, level = 0) {
+    if (shape) return grown(x, z, record, shape, distant ? 2 : level);
     const stems = wood.pos.length, spraysStart = leaves.pos.length;
     const firstWood = wood.ix.length / 3, firstLeaf = leaves.ix.length / 3;
     function finishTree() {
@@ -657,7 +675,8 @@ export function* generateTreeSteps(T, points, curb = 0, castShadows = false) {
   const { tree, shrub, collect } = treeGeometry(T, curb, castShadows);
   let count = 0;
   for (const point of points) {
-    if (++count % 8 === 0) yield;
+    // Grown trees cost a few milliseconds each. Keep fallback frames short.
+    if (++count % 8 === 0 || (point[6] && !point[3])) yield;
     if (point[0] === "shrub") shrub(point[1], point[2], point[3], point[4]);
     else tree(...point);
   }

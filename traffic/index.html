@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traffic by time of day · Open Cambridge</title>
+<meta name="description" content="Estimated traffic in Cambridge, Massachusetts by time of day, with simulated cars you can follow and simulated crashes.">
+<link rel="icon" href="../home/block.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../"><img src="../home/block.svg" width="43" height="43" alt="">Open Cambridge</a>
+<nav><a href="#method">Method</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/traffic/README.md">Details</a></nav>
+</header>
+<main>
+<div class="intro">
+<h1>Cambridge traffic, hour by hour</h1>
+<p>Move the clock to see how busy each street usually gets. Follow any car from where it starts to where it ends, or jump to a simulated crash. Built from City counts and crash records. <strong>This is a simulation, not live traffic.</strong></p>
+</div>
+<div id="work">
+<div id="frame">
+<canvas id="map" tabindex="0" aria-label="Map of streets colored by estimated traffic, with simulated cars. Use arrow keys to pan and plus or minus to zoom."></canvas>
+<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Show the whole area">⤢</button></div>
+<div id="tip" hidden></div>
+<div id="status" role="status" hidden></div>
+<a id="walk" hidden>See this spot in 3D</a>
+<button id="recenter" hidden>Back to the car</button>
+<div id="legend"><span><i style="--c:#35a56c"></i>Light</span><span><i style="--c:#f2a53a"></i>Moderate</span><span><i style="--c:#df4e3c"></i>Busy</span><span><i style="--c:#8f1d2c"></i>Near full</span></div>
+</div>
+<aside id="panel">
+<section id="time" aria-label="Time of day">
+<div class="now"><b id="clock">–</b><button id="play" aria-pressed="false">Play</button></div>
+<div id="days" role="group" aria-label="Kind of day"><button data-day="weekday">Weekday</button><button data-day="saturday">Saturday</button><button data-day="sunday">Sunday</button></div>
+<div id="track"><input id="slider" type="range" min="0" max="1439" step="1" aria-label="Time of day"><div id="ticks" aria-hidden="true"></div></div>
+<div class="hours" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>12 AM</span></div>
+<label class="speed">Speed <select id="speed"><option value="1">Real time</option><option value="10" selected>10 times faster</option><option value="60">60 times faster</option></select></label>
+<p id="count" class="muted">Loading the streets…</p>
+</section>
+<section id="follow" aria-label="Follow a car"><h2>Follow a car</h2><p id="hint">Pick any car on the map, or let us choose one. Every car parks or drives off the map.</p><div id="car" hidden></div><button id="pick" class="main">Follow a car</button> <button id="stop" hidden>Stop following</button></section>
+<section id="crashes" aria-label="Simulated crashes"><h2>Simulated crashes</h2><p id="summary"></p><div id="today"></div><div class="row"><button id="next" class="main">Next crash</button> <button id="again">Try another day</button></div>
+<h3>Highest modeled crash rates</h3><p class="muted" id="odds"></p><ol id="likely"></ol></section>
+</aside>
+</div>
+<section class="text" id="method">
+<h2>How it works</h2>
+<div class="columns">
+<div><h3>Count the cars</h3><p>We use average City sensor counts by quarter hour at 19 intersections in fall 2026. We model weekdays, Saturdays and Sundays separately.</p></div>
+<div><h3>Fill in the streets between</h3><p>We fit street volumes to the sensor data, older City counts and turning counts. Even at sensors, the map shows estimates. <span id="accuracy"></span></p></div>
+<div><h3>Give every car a trip</h3><p>Each car drives a whole route on real streets and one-way rules. It starts and ends at a simulated curb space based on <a href="../parking/">Jason Furman's parking study</a>, a lot or driveway, or where a street leaves the map. <span id="trips"></span></p></div>
+<div><h3>Give every car its details</h3><p id="fleet"></p></div>
+<div><h3>Simulate crashes</h3><p id="records"></p></div>
+<div><h3>What the colors mean</h3><p>Colors compare the estimated cars per hour with a rough guess at what the street can carry. They are not measured speeds. The model omits traffic signals.</p></div>
+<div><h3>What is made up</h3><p>Individual cars, their routes and every crash shown are simulated. No real crash is replayed. Car details are drawn from totals, so no car here stands for a real vehicle or person.</p></div>
+</div>
+</section>
+</main>
+<footer>City of Cambridge open data: traffic sensors, historic counts, crash and tow records and street centerlines. U.S. Census Bureau: LODES commuting data, 2024. Independent estimate. The City has not reviewed it. Do not use it to drive.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

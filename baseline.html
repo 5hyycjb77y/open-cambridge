@@ -744,9 +744,17 @@ dialog{background:#fcf4e5}
               ><button id="compare" aria-pressed="false">Compare years</button>
             </div>
             <select id="year" aria-label="Comparison year" hidden>
-              <option value="1916">1916 · Bromley atlas</option>
+              <option value="usgs-1886">1886 · USGS survey</option>
+              <option value="usgs-1900">1900 · USGS survey</option>
+              <option value="1916" selected>1916 · Bromley atlas</option>
+              <option value="usgs-1943">1943 · USGS map</option>
               <option value="1947">1947 · Aerial</option>
+              <option value="usgs-1949">1949 · USGS map</option>
+              <option value="usgs-1956">1956 · USGS map</option>
+              <option value="usgs-1970">1970 · USGS map</option>
+              <option value="usgs-1977">1977 · USGS aerial</option>
               <option value="1978">1978 · Aerial</option>
+              <option value="usgs-1978">1978 · USGS map</option>
               <option value="2010">2010 · Aerial</option>
               <option value="2018">2018 · Aerial</option>
               <option value="2023">2023 · Aerial</option>
@@ -991,7 +999,13 @@ dialog{background:#fcf4e5}
         Old maps can be misaligned.
       </p>
       <p>
-        Imagery loads directly from Cambridge GIS for the visible map extent.
+        USGS layers are federal survey maps, dated by when the area was surveyed or photographed, not
+        by the year on the sheet. In built-up areas they draw only landmark buildings.
+        <a href="topo/">Explore the USGS maps</a> or
+        <a href="https://github.com/burhanazeem/open-cambridge/blob/main/topo/README.md">read their limits ↗</a>.
+      </p>
+      <p>
+        City imagery loads directly from Cambridge GIS for the visible map extent. USGS maps are saved with this site.
         <a href="https://github.com/burhanazeem/open-cambridge/blob/main/BASELINE.md"
           >Review layer dates and limits ↗</a
         >
@@ -1013,7 +1027,7 @@ dialog{background:#fcf4e5}
         }
       }
     </script>
-    <script type="module" src="viewer/baseline.js?v=20261226-transit"></script>
+    <script type="module" src="viewer/baseline.js?v=20261226-usgs"></script>
     <script defer src="audio/music.js"></script>
   </body>
 </html>

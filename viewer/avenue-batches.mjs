@@ -13,7 +13,9 @@ class Panels {
     this.owner = [];
     this.indices = [];
   }
-  add(frame, x, y, z, w, h, tag, uv = [0, 0, 1, 1]) {
+  add(frame, x, y, z, w, h, tag, uv = [0, 0, 1, 1], roll = 0) {
+    const c = Math.cos(roll),
+      s = Math.sin(roll);
     const i = this.p.length / 3;
     for (const [a, b] of [
       [0, 0],
@@ -22,8 +24,16 @@ class Panels {
       [0, 1],
     ]) {
       const { X, Y, u, v } = frame;
-      const d = x + (a - 0.5) * w;
-      this.p.push(X + d * u + z * v, y + b * h, -Y - d * v + z * u);
+      let d = x + (a - 0.5) * w,
+        e = y + b * h;
+      // Letters on an arched sign turn about their own center.
+      if (roll) {
+        const across = (a - 0.5) * w,
+          up = (b - 0.5) * h;
+        d = x + across * c - up * s;
+        e = y + h / 2 + across * s + up * c;
+      }
+      this.p.push(X + d * u + z * v, e, -Y - d * v + z * u);
       this.n.push(v, 0, u);
       this.uv.push(uv[2 * a], uv[1 + 2 * b]);
       if (tag) this.tag.push(...tag);
@@ -50,7 +60,7 @@ function tint(value) {
   return "#" + value.toString(16).padStart(6, "0");
 }
 
-function signFace(ctx, idx, text, bg, fg, ratio, oval) {
+function signFace(ctx, idx, text, bg, fg, ratio, oval, serif) {
   const X = (idx % 4) * 512,
     Y = (idx >> 2) * 96;
   ctx.save();
@@ -85,7 +95,8 @@ function signFace(ctx, idx, text, bg, fg, ratio, oval) {
   }
   ctx.fillStyle = tint(fg);
   const classic =
-    /Leader|TAVERN|SAVINGS|Florist|HARDWARE|PHOENIX|Eastern|SEVEN STARS|CENTRAL SQUARE|HARVARD BOOK STORE|INSTITVTE|FOVNDER|THE COOP|CAMBRIDGE CITY HALL/i.test(
+    serif ||
+    /Leader|TAVERN|SAVINGS|Florist|HARDWARE|PHOENIX|Eastern|SEVEN STARS|CENTRAL SQUARE|HARVARD BOOK STORE|INSTITVTE|FOVNDER|THE COOP|CAMBRIDGE CITY HALL|^RIVERSIDE$|^BOAT CLUB$/i.test(
       text,
     );
   ctx.font = classic ? "bold 57px Georgia" : "800 60px Helvetica Neue,Arial,sans-serif";
@@ -137,7 +148,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
     // Sign boards and angled panes turn about their own center. Rotate
     // the normal as well as the four vertices so reflections follow the
     // new plane. The frame's row still owns both triangles.
-    function panel(batch, x, y, z, w, h, tag, turn, uv) {
+    function panel(batch, x, y, z, w, h, tag, turn, uv, roll) {
       let face = frame;
       if (turn) {
         const a = Math.cos(turn),
@@ -145,24 +156,26 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
         face = { X: X + u * x + v * z, Y: Y + v * x - u * z, u: u * a - v * b, v: v * a + u * b, row };
         x = z = 0;
       }
-      batch.add(face, x, y + base, z, w, h, tag, uv);
+      batch.add(face, x, y + base, z, w, h, tag, uv, roll);
     }
     function glass(x, y, z, w, h, kind = 1, seed = null, turn = 0) {
       if (w < 0.25 || h < 0.25) return;
       const id = seed ?? Math.abs(Math.sin(row * 34.7 + x * 1.427 + y * 0.17) * 137.54) % 1;
       panel(panes, x, y, z, w, h, [w, h, id, kind], turn);
     }
-    function sign(x, y, z, w, h, text, bg, fg, turn = 0, oval = false) {
-      const key = text + "/" + bg + "/" + fg + "/" + oval;
+    // Passing a roll, even zero, selects the serif face.
+    function sign(x, y, z, w, h, text, bg, fg, turn = 0, oval = false, roll = null) {
+      const serif = roll !== null;
+      const key = text + "/" + bg + "/" + fg + "/" + oval + (serif ? "/serif" : "");
       if (!labels.has(key)) {
         if (labels.size >= 64) return;
-        labels.set(key, { i: labels.size, text, bg, fg, ratio: w / h, oval });
+        labels.set(key, { i: labels.size, text, bg, fg, ratio: w / h, oval, serif });
       }
       // Store pixel coordinates until the final number of signs is known.
       const { i } = labels.get(key),
         l = (i % 4) * 512,
         t = (i >> 2) * 96;
-      panel(type, x, y, z, w, h, null, turn, [l + 3, t + 93, l + 509, t + 3]);
+      panel(type, x, y, z, w, h, null, turn, [l + 3, t + 93, l + 509, t + 3], roll ?? 0);
     }
     return { box, column, glass, sign };
   }
@@ -195,8 +208,8 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
       canvas.width = Math.min(labels.size, 4) * 512;
       canvas.height = Math.ceil(labels.size / 4) * 96;
       const ctx = canvas.getContext("2d");
-      for (const { i, text, bg, fg, ratio, oval } of labels.values())
-        signFace(ctx, i, text, bg, fg, ratio, oval);
+      for (const { i, text, bg, fg, ratio, oval, serif } of labels.values())
+        signFace(ctx, i, text, bg, fg, ratio, oval, serif);
       for (let i = 0; i < type.uv.length; i += 2) {
         type.uv[i] /= canvas.width;
         type.uv[i + 1] = 1 - type.uv[i + 1] / canvas.height;

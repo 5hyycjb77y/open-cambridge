@@ -6,6 +6,8 @@ import * as T from "three";
 import { greenery } from "./green.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { createActor, poseActor, disposeActor } from "./vehicles.js";
+import { smoots, smootStation } from "./smoots.mjs";
+import { underside } from "./harvard-deck.mjs";
 
 const start = -39,
   end = 1994;
@@ -167,13 +169,20 @@ function lamps(t, d, side, h, rod, box) {
   const pole = 0x3c464d;
   rod(t, d, h, t, d, h + 25, 0.34, pole);
   for (const [y, w] of [
-    [0.3, 0.78],
-    [0.59, 0.59],
-    [1.8, 0.42],
     [23.75, 0.43],
     [24.78, 0.41],
   ])
     rod(t, d, h + y - 0.23, t, d, h + y + 0.15, w, pole);
+  // The old cast bases have rusted through their paint.
+  for (const [y, w] of [
+    [0.25, 1.5],
+    [0.62, 1.22],
+    [1.5, 0.92],
+    [2.5, 0.74],
+    [3.05, 0.95],
+    [3.5, 0.55],
+  ])
+    rod(t, d, h + y - 0.45, t, d, h + y, w, y > 3 ? 0x54382c : 0x6d4430);
   const b = d - side * 9;
   rod(t, d, h + 23.4, t, b, h + 23.4, 0.18, pole);
   let a = d,
@@ -191,12 +200,19 @@ function lamps(t, d, side, h, rod, box) {
   box(t, b, h + 23.21, 0.9, 2.42, 0.106, 0xfff4cc);
 }
 
+// December 2026 photographs of the upstream sidewalk: a post about every three
+// Smoots with a pale strap over its top, joints about every third of a panel,
+// some with white sealant, two steel plates and a few tread-plate hatches.
+const PANEL = 16.75;
+const sealant = [350, 337.5, 331.7, 319.3, 306, 301.7, 288, 279, 249.9, 231.5, 219.3, 213.7, 198, 180.1, 106.1, 89.8, 85];
+const plates = [196, 138.5];
+const hatches = [351.2, 288.6, 171, 121.3, 88];
+
 function rails(box, rod, eye, mobile) {
   for (const side of [-1, 1]) {
-    const step = 10;
-    for (let i = 0; i < Math.ceil((end - start) / step); i++) {
-      const a = start + i * step,
-        b = Math.min(end, a + step),
+    for (let i = 0; i < Math.ceil((end - start) / PANEL); i++) {
+      const a = start + i * PANEL,
+        b = Math.min(end, a + PANEL),
         t = (a + b) * 0.5,
         w = b - a;
       const dist = Math.abs(t - eye),
@@ -204,29 +220,65 @@ function rails(box, rod, eye, mobile) {
         c = mid(t);
       const outside = c + side * 35.65,
         inside = c + side * 26.47;
-      const count = dist < (mobile ? 120 : 245) ? 18 : dist < (mobile ? 380 : 740) ? 7 : 2;
-      // Outer fence has a narrow top rail, vertical pickets and broad posts.
-      box(t, c + side * 31, h + 0.154, w, 10.25, 0.79, i % 4 === 2 ? 0xccbfa5 : 0xd1c5ad);
+      const near = dist < (mobile ? 120 : 245);
+      const count = near ? 30 : dist < (mobile ? 380 : 740) ? 11 : 3;
+      box(t, c + side * 31, h + 0.154, w, 10.25, 0.79, 0xb9b6ad);
+      if (dist < 740)
+        for (let k = 0; k < 3; k++) box(a + (k * w) / 3, c + side * 31, h + 0.551, 0.07, 9.1, 0.012, 0x6f6a60);
       box(t, inside, h + 0.51, w, 1.05, 1.02, 0xb3a38b);
-      box(t, outside, h + 4.18, w, 0.21, 0.23, steel);
-      box(t, outside, h + 1, w, 0.12, 0.13, steel);
-      box(a, outside, h + 2.39, 0.25, 0.28, 3.86, iron);
+      // A thick round top rail, a flat bottom rail and square pickets.
+      rod(a, outside, h + 4.2, b, outside, h + 4.2, 0.36, steel);
+      box(t, outside, h + 3.78, w, 0.13, 0.13, iron);
+      box(t, outside, h + 1, w, 0.2, 0.16, iron);
       for (let k = 0; k < count; k++)
-        box(
-          a + ((k + 0.5) * w) / count,
-          outside,
-          h + 2.53,
-          count === 18 ? 0.073 : count === 7 ? 0.147 : 0.34,
-          0.102,
-          3.13,
-          steel,
-        );
+        box(a + ((k + 0.5) * w) / count, outside, h + 2.4, count === 30 ? 0.073 : count === 11 ? 0.15 : 0.34, 0.09, 2.7, iron);
+      box(a, outside, h + 2.35, 0.42, 0.34, 3.6, iron);
+      box(a, outside, h + 0.58, 0.82, 0.86, 0.06, 0x7d5038);
+      // The strap runs up the inner face of the post and over the rail.
+      if (dist < 740) {
+        box(a, outside - side * 0.25, h + 2.45, 0.4, 0.05, 3.7, 0xc9cfd3);
+        box(a, outside, h + 4.42, 0.4, 0.55, 0.06, 0xd3d8db);
+      }
       // The roadside barrier is a separate round rail over a low plinth.
-      rod(a, inside, h + 2.02, b, inside, h + 2.02, 0.27, 0xa4a6a3);
-      for (const n of [a, a + w * 0.5]) box(n, inside, h + 1.44, 0.22, 0.31, 0.99, 0x777e7d);
-      if (i % 18 === (side > 0 ? 13 : 0)) lamps(a, c + side * 27.7, side, h + 0.55, rod, box);
+      rod(a, inside, h + 2.02, b, inside, h + 2.02, 0.33, 0xa4a6a3);
+      for (const n of [a, a + w * 0.5]) {
+        box(n, inside, h + 1.44, 0.24, 0.34, 0.99, 0x5d6464);
+        if (near) box(n, inside + side * 0.2, h + 1.2, 0.24, 0.4, 0.42, 0x5d6464);
+      }
     }
+    for (let i = 0, a = start + (side > 0 ? 130 : 0); a < end; i++, a += 180)
+      lamps(a, mid(a) + side * 27.7, side, grade(a) + 0.55, rod, box);
   }
+  const walk = (n) => {
+    const t = smootStation(n);
+    return [t, mid(t) - 31, grade(t) + 0.553];
+  };
+  for (const n of sealant) {
+    const [near, d, h] = walk(n),
+      t = start + Math.round((near - start) / (PANEL / 3)) * (PANEL / 3);
+    box(t, d, h, 0.16, 9.1, 0.02, 0xe6e6e0);
+  }
+  for (const n of plates) {
+    const [t, d, h] = walk(n);
+    box(t, d, h + 0.02, 1.5, 9.1, 0.07, 0xa7acae);
+    for (const s of [-1, 1]) box(t + s * 0.7, d, h + 0.03, 0.09, 9.1, 0.08, 0x7f8587);
+  }
+  for (const n of hatches) {
+    const [t, d, h] = walk(n);
+    box(t, d + 2.9, h, 2.2, 1.6, 0.03, 0x7b7f80);
+  }
+  // The concrete marker that holds the Smoot plaque.
+  const t = -40.2,
+    d = mid(t) - 37.6,
+    h = grade(t);
+  box(t, d, h + 1.7, 1.55, 2.6, 3.4, 0xa9a59b);
+  for (const [y, w] of [
+    [3.42, 2.42],
+    [3.47, 2.1],
+    [3.52, 1.65],
+    [3.56, 1.05],
+  ])
+    box(t, d, h + y, 1.55, w, 0.07, 0xa9a59b);
 }
 
 function paint(box, run) {
@@ -284,7 +336,7 @@ function decals(parent) {
   if (typeof document === "undefined") return;
   const canvas = document.createElement("canvas");
   canvas.width = 1024;
-  canvas.height = 512;
+  canvas.height = 256;
   const c = canvas.getContext("2d");
   c.fillStyle = "#eee9d5";
   c.lineWidth = 9;
@@ -311,17 +363,6 @@ function decals(parent) {
   c.stroke();
   c.fill(new Path2D("M380 84 L380 39 L351 39 L389 4 L430 39 L399 39 L399 84Z"));
   c.fill(new Path2D("M571 236 V141 Q571 60 677 60 V20 L750 76 L677 132 V92 Q608 92 608 141 V236 Z"));
-  c.fillStyle = "#5ca470";
-  c.textAlign = "left";
-  c.font = "bold 80px sans-serif";
-  c.fillRect(259, 282, 11, 60);
-  c.fillText("364", 161, 404);
-  c.fillStyle = "#ecdb71";
-  c.fillText(".", 297, 404);
-  c.fillText("SMOOTS", 383, 404);
-  c.fillStyle = "#766bb5";
-  c.fillText("4", 326, 404);
-  c.fillText("±1 EAR", 37, 488);
   // Only one texture and one transparent batch for all stencils.
   const pos = [],
     uv = [],
@@ -334,10 +375,10 @@ function decals(parent) {
       [1, 1],
       [0, 1],
     ]) {
-      const a = side === 0 ? t + (u - 0.5) * dx : t + (v - 0.5) * dx * side;
-      const b = side === 0 ? d + (v - 0.5) * dy : d - (u - 0.5) * dy * side;
-      pos.push(a, grade(a) + (side === 0 ? 0.57 : 0.047), -b);
-      uv.push(side === 0 ? u : (kind + u) * 0.25, side === 0 ? v * 0.5 : 0.5 + v * 0.5);
+      const a = t + (v - 0.5) * dx * side;
+      const b = d - (u - 0.5) * dy * side;
+      pos.push(a, grade(a) + 0.047, -b);
+      uv.push((kind + u) * 0.25, v);
     }
     ix.push(i, i + 1, i + 2, i, i + 2, i + 3);
   }
@@ -345,7 +386,6 @@ function decals(parent) {
   for (const t of [-35, -16, 4, 24, 44, 64]) quad(t, divide(t) + 16, 12, 6, -1, 2);
   for (const t of [32, 410, 870, 1280, 1700])
     for (const side of [-1, 1]) quad(t, mid(t) + 22.38 * side, 10, 4, -side, 1);
-  quad(-32, mid(-32) + 31.4, 9, 2.7, 0, 0);
   const geometry = new T.BufferGeometry();
   geometry.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
   geometry.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
@@ -363,19 +403,21 @@ function decals(parent) {
 // Geometry and the rooftop view retain their original, level convention.
 function river(group, ground) {
   const source = ground?.children.find((m) => m.name === "Curbs, paint and water")?.geometry;
-  if (!source?.index) return;
+  // The riverside paths bring their own water surface.
+  if (!source?.index || ground.children.some((m) => m.name === "Charles River")) return;
   const a = source.getAttribute("position"),
     indices = source.index.array,
     out = [],
     ids = [],
     seen = new Map();
   for (let j = 0; j < indices.length; j += 3) {
-    if (Math.abs(a.getY(indices[j]) + 0.13) > 0.001) continue;
+    const h = a.getY(indices[j]);
+    if (Math.abs(h + 0.13) > 0.001 && Math.abs(h + 4.5) > 0.001) continue;
     for (let k = 0; k < 3; k++) {
       const n = indices[j + k];
       if (!seen.has(n)) {
         seen.set(n, out.length / 3);
-        out.push(a.getX(n), -0.052, a.getZ(n));
+        out.push(a.getX(n), h + 0.078, a.getZ(n));
       }
       ids.push(seen.get(n));
     }
@@ -559,6 +601,100 @@ function southBank(parent, mobile, eye) {
 // Generic perimeter fences conflict with the measured bridge rails on both
 // sides. Keep every other segment including the runs along Memorial Drive.
 // Only compact this block's disposable illustration instances, never the GIS.
+// The green railing on the upstream river wall, from the Smoot marker west. The
+// City's wall line places it. It takes the place of the generic wall and fence.
+const wallLine = [
+  [-36.8, -39.3],
+  [-21.5, -238],
+  // Match the end of the basin railing at (5025, -7757.7) ft.
+  [-15.7, -311.595],
+];
+const BENCH = 24;
+function onWall(t, d) {
+  if (d > -36 || d < wallLine.at(-1)[1]) return false;
+  const [a, b] = d > -238 ? wallLine : wallLine.slice(1);
+  return Math.abs(t - a[0] - ((d - a[1]) / (b[1] - a[1])) * (b[0] - a[0])) < 4;
+}
+function riverRailing(parent, box, rod, eye, mobile) {
+  const rings = parts(parent, "River railing rings", new T.TorusGeometry(0.5, 0.08, 3, 8));
+  const green = 0x2f7f6d,
+    h = 0.089;
+  for (let i = 1; i < wallLine.length; i++) {
+    const [a, b] = wallLine.slice(i - 1),
+      len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+      u = (b[0] - a[0]) / len,
+      v = (b[1] - a[1]) / len,
+      angle = Math.atan2(v, u);
+    box(a[0] + u * len * 0.5, a[1] + v * len * 0.5, h + 0.06, len, 2.3, 0.3, 0x9b968b, angle);
+    const count = Math.round(len / 8.2),
+      step = len / count;
+    for (let k = 0; k <= count; k++) {
+      const at = (s) => [a[0] + u * s, a[1] + v * s],
+        s = k * step,
+        [t, d] = at(s);
+      rod(t, d, h, t, d, h + 4.05, 0.42, green);
+      rod(t, d, h + 0.1, t, d, h + 0.75, 0.54, green);
+      rod(t, d, h + 3.62, t, d, h + 4.1, 0.54, green);
+      box(t, d, h + 0.17, 0.85, 0.85, 0.07, green, angle);
+      if (k === count) continue;
+      const [e, f] = at(s + step),
+        near = Math.hypot(t - eye[0], d - eye[1]) < (mobile ? 60 : 130);
+      rod(t, d, h + 3.86, e, f, h + 3.86, 0.3, green);
+      rod(t, d, h + 0.55, e, f, h + 0.55, 0.22, green);
+      box((t + e) / 2, (d + f) / 2, h + 3.3, step, 0.1, 0.08, green, angle);
+      // A small foot holds up the middle of each panel.
+      const [m, n] = [(t + e) / 2, (d + f) / 2];
+      rod(m, n, h + 0.14, m, n, h + 0.5, 0.16, green);
+      rod(m, n, h + 0.14, m, n, h + 0.27, 0.34, green);
+      // Light granite lengths between the railing and the path.
+      box(m - 1.9 * v * Math.sign(-v), n + 1.9 * u * Math.sign(-v), h + 0.22, step - 0.05, 2.5, 0.3, k % 3 ? 0xaeaca4 : 0xa09e97, angle);
+      const pickets = near ? 20 : 8;
+      for (let j = 1; j < pickets; j++) {
+        const [q, r] = at(s + (j * step) / pickets);
+        box(q, r, h + 1.9, 0.075, 0.075, 2.75, green, angle);
+      }
+      if (near)
+        for (let j = 0; j < 20; j++) {
+          const [q, r] = at(s + ((j + 0.5) * step) / 20);
+          rings.add(q, r, h + 3.52, 0.34, 0.34, 0.34, green, angle);
+        }
+    }
+  }
+  rings.finish();
+  bench(box, rod);
+}
+
+// The slatted bench west of the bridge faces the river from a pad with a
+// granite border. Its form follows a photograph. Its place along the wall is
+// estimated by eye from that same view.
+function bench(box, rod) {
+  const [a, b] = [wallLine[1], wallLine[2]],
+    len = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    u = (b[0] - a[0]) / len,
+    v = (b[1] - a[1]) / len,
+    angle = Math.atan2(v, u),
+    green = 0x2c5f4c;
+  // Along the wall, then inland from it.
+  const at = (s, i) => [a[0] + u * (BENCH + s) + v * i, a[1] + v * (BENCH + s) - u * i];
+  const put = (s, i, h, l, w, z, color) => box(...at(s, i), h, l, w, z, color, angle);
+  const bar = (s, i, h, j, z, w) => rod(...at(s, i), h, ...at(s, j), z, w, green);
+  put(0, 17, 0.36, 9, 6, 0.1, 0x9d968a);
+  for (const s of [-5.1, 5.1]) put(s, 17, 0.38, 1.3, 8.6, 0.14, 0xb3b3b0);
+  put(0, 20.6, 0.38, 9, 1.4, 0.14, 0xb3b3b0);
+  put(0, 13.4, 0.38, 9, 1.4, 0.14, 0xb3b3b0);
+  for (let k = 0; k < 5; k++) put(0, 16 + k * 0.36, 1.86 - k * 0.03, 6.2, 0.29, 0.13, green);
+  for (let k = 0; k < 4; k++) put(0, 17.75 + k * 0.13, 2.18 + k * 0.38, 6.2, 0.12, 0.3, green);
+  for (const s of [-2.8, 2.8]) {
+    bar(s, 15.9, 1.76, 15.6, 0.44, 0.2);
+    bar(s, 15.9, 1.76, 17.6, 1.64, 0.18);
+    bar(s, 17.6, 1.64, 18, 0.44, 0.2);
+    bar(s, 17.6, 1.64, 18.3, 3.55, 0.18);
+    // Scrolled ends at the feet and the top of the back.
+    for (const [i, h] of [[15.55, 0.52], [18.05, 0.52], [18.4, 3.6]])
+      rod(...at(s - 0.11, i), h, ...at(s + 0.11, i), h, 0.36, green);
+  }
+}
+
 function replaceFences(ground, axis) {
   const mesh = ground?.children.find((m) => m.name === "Mapped fences, hedges and walls");
   if (!mesh?.isInstancedMesh) return;
@@ -572,6 +708,7 @@ function replaceFences(ground, axis) {
     const t = axis.u * x + axis.v * y,
       d = axis.u * y - axis.v * x - mid(t);
     if (t >= start - 2 && t < end && Math.abs(Math.abs(d) - 31) < 8) continue;
+    if (onWall(t, d + mid(t))) continue;
     if (i !== count) {
       mesh.setMatrixAt(count, copy);
       if (mesh.instanceColor) {
@@ -661,9 +798,12 @@ export function avenueBridge(group, streets, x, y, mats, mobile, ground) {
   paint(boxes.add, markings.run);
   markings.finish();
   rails(boxes.add, rods.rod, t, mobile);
+  riverRailing(parent, boxes.add, rods.rod, [t, d], mobile);
+  underside(parent, { mid, grade, eye: t, mobile });
   boxes.finish();
   rods.finish();
   decals(parent);
+  smoots(parent, { mid, grade, mobile });
   passers(parent, t, mobile);
   river(group, ground);
   replaceFences(ground, axis);

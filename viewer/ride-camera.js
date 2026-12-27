@@ -30,3 +30,12 @@ export function frameRide(cam, { pose, yaw, orbit, elevation, zoom, rail }, pane
   );
   cam.lookAt(x, lift + 6, -y);
 }
+
+// Look out from the driver's seat, left of the middle. Dragging turns the head.
+export function seatRide(cam, { pose, yaw, orbit, elevation, eye }) {
+  const { at: [x, y], lift = 0, climb = 0 } = pose, look = yaw + orbit;
+  cam.clearViewOffset();
+  cam.position.set(x - Math.cos(yaw) * 1.2, lift + eye, -(y + Math.sin(yaw) * 1.2));
+  const tilt = Math.max(-1, Math.min(1, elevation + climb * Math.cos(orbit) - 0.03));
+  cam.lookAt(cam.position.x + Math.sin(look), cam.position.y + Math.tan(tilt), cam.position.z - Math.cos(look));
+}

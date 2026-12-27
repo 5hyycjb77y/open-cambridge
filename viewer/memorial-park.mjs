@@ -4,6 +4,13 @@ import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { greenery } from "./green.js";
 import inventory from "../walk/memorial-park.json" with { type: "json" };
+import beach from "../walk/magazine-beach.json" with { type: "json" };
+import { grove } from "./district-riverside.mjs";
+
+// Leave room for the photographed trees in the adjoining boat club study.
+// This only filters illustrative placements, never City inventory points.
+export const beachTrees = beach.trees.filter(([x, y]) =>
+  grove.every(([east, north]) => Math.hypot(x / 10 - east, y / 10 - north) >= 20));
 
 const pt = (x, y, z) => new T.Vector3(x, y, z);
 const radial = (theta, r, y) => pt(Math.sin(theta) * r, y, Math.cos(theta) * r);
@@ -597,7 +604,7 @@ export function addPark(scene, route) {
     matrix.elements[6] += lean * Math.sin(angle);
     bucket.get(g).draw.push([matrix, c]);
   }
-  for (const [x, y, d] of [...inventory.trees, ...inventory.illustrative]) {
+  for (const [x, y, d] of [...inventory.trees, ...inventory.illustrative, ...beachTrees]) {
     const rand = seeded(x * 13063 + y);
     const dbh = Math.min(45, d || 12 + rand() * 7);
     const kind = dbh < 12 ? 0 : dbh < 23 ? 1 : 2;
@@ -629,7 +636,7 @@ export function addPark(scene, route) {
     post(x / 10, -y / 10, a / 1000, 1, 1, 1, lamp, painted);
     post(x / 10, -y / 10, 0, 4, 1, 4, shadow, contact);
   }
-  for (const [x, y, a] of inventory.benches) post(x / 10, -y / 10, a / 1000, 1, 1, 1, seat, painted);
+  for (const [x, y, a] of [...inventory.benches, ...beach.benches]) post(x / 10, -y / 10, a / 1000, 1, 1, 1, seat, painted);
   // Near and distant versions share the silhouette and instance transforms.
   // In the distance skip fine branch tips, subdivision and ground contact.
   for (const [key, bucket] of bins) {

@@ -35,7 +35,10 @@ jobs:
         id: list
         run: |
           python3 addresses.py --fetch
+          python3 permits.py
+          python3 addresses.py
           python3 verify/build.py
+          python3 addresses/build.py
           if git diff --quiet; then
             echo "No address changes this week." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -59,7 +62,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$branch"
-          git add data/addresses.csv walk/addresses.json.gz Cambridge.html walk/app.js walk.html verify/buildings.json
+          git add data/addresses.csv walk/addresses.json.gz walk/permits.json.gz Cambridge.html walk/app.js walk.html verify/buildings.json addresses/discrepancies.json
           git commit -m "Update the City address list"
           gh auth setup-git
           git push --force origin "$branch"
