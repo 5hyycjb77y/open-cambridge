@@ -1,0 +1,655 @@
+{
+ "address": "44-46 Loomis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 12801,
+ "lot": "267C-56",
+ "building_id": "65-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   749627.342761815,
+   2968548.145632706
+  ],
+  "x_axis_deg": -80.21892112276434,
+  "z0_navd88_ft": 16.17450833333317
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/50/20.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "81b1093ef2f52efa2a433a927beff43ff6a5b67c5e6b48e3f30aee0aade6b9b3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/22497",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      2176.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      260.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      2057.0
+     ],
+     [
+      "FGR",
+      "Garage",
+      552.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      84.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      2387.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "5768cdf467baff10cc07db76a83a5cbf5b4ca9ed",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1339,
+   "covered": 0.999,
+   "median_ft": 0.06,
+   "bias_ft": -0.0,
+   "within_1ft": 0.959,
+   "over_3ft": 0.034
+  },
+  "walk_today": {
+   "returns": 1339,
+   "covered": 0.945,
+   "median_ft": 1.56,
+   "bias_ft": -1.28,
+   "within_1ft": 0.335,
+   "over_3ft": 0.417
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1233,
+   "assessor_sqft": 2176,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 79
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "44-46 Loomis St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.6,
+    14.0,
+    22.3
+   ],
+   "A.fr": [
+    -18.6,
+    -16.0,
+    22.4
+   ],
+   "A.bl": [
+    22.9,
+    14.0,
+    22.3
+   ],
+   "A.br": [
+    22.9,
+    -16.0,
+    22.4
+   ],
+   "A.r0": [
+    -18.6,
+    -1.0,
+    32.2
+   ],
+   "A.r1": [
+    22.9,
+    -1.0,
+    32.2
+   ],
+   "B.fl": [
+    -30.6,
+    13.5,
+    10.2
+   ],
+   "B.fr": [
+    -30.6,
+    -1.5,
+    10.3
+   ],
+   "B.bl": [
+    -18.6,
+    13.5,
+    10.2
+   ],
+   "B.br": [
+    -18.6,
+    -1.5,
+    10.3
+   ],
+   "B.r0": [
+    -30.6,
+    6.0,
+    15.0
+   ],
+   "B.r1": [
+    -18.6,
+    6.0,
+    15.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 27.7,
+    "z": 2.6,
+    "span": [
+     2.1,
+     9.3
+    ],
+    "count": 8,
+    "run": 0.99,
+    "back": 1.2500048218332722,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -17.15,
+      11.9
+     ],
+     [
+      -17.15,
+      12.86
+     ],
+     [
+      22.05,
+      13.04
+     ],
+     [
+      22.02,
+      0.65
+     ],
+     [
+      21.74,
+      0.65
+     ],
+     [
+      21.98,
+      -15.14
+     ],
+     [
+      -18.77,
+      -14.85
+     ],
+     [
+      -18.76,
+      -12.25
+     ],
+     [
+      -17.05,
+      -12.25
+     ],
+     [
+      -17.05,
+      -0.15
+     ],
+     [
+      -18.73,
+      -0.15
+     ],
+     [
+      -18.7,
+      11.96
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0003,
+       0.6615,
+       32.9505
+      ],
+      [
+       -0.0003,
+       -0.6685,
+       31.6133
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -18.62,
+      11.95
+     ],
+     [
+      -18.65,
+      -0.15
+     ],
+     [
+      -29.25,
+      -0.24
+     ],
+     [
+      -29.25,
+      12.3
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0109,
+       0.6412,
+       11.563
+      ],
+      [
+       0.0177,
+       -0.6605,
+       19.5211
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      26.45,
+      11.71
+     ],
+     [
+      26.35,
+      0.65
+     ],
+     [
+      21.94,
+      0.65
+     ],
+     [
+      21.97,
+      11.91
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.2044,
+       -0.007,
+       18.4855
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -17.05,
+     -6.2,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.92,
+     21.12
+    ],
+    "turn": [
+     -17.05,
+     -6.2,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.28,
+     -5.09,
+     5.09,
+     15.28
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     1.61,
+     -15.0,
+     89.59
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.28,
+     -5.09,
+     5.09,
+     15.28
+    ],
+    "width": 2.9,
+    "z": [
+     14.97,
+     20.17
+    ],
+    "turn": [
+     1.61,
+     -15.0,
+     89.59
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     21.86,
+     -7.25,
+     -179.13
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.97,
+     20.17
+    ],
+    "turn": [
+     21.86,
+     -7.25,
+     -179.13
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 11 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.7,
+     -4.9,
+     4.9,
+     14.7
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     2.45,
+     12.95,
+     -89.74
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 11 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.7,
+     -4.9,
+     4.9,
+     14.7
+    ],
+    "width": 2.9,
+    "z": [
+     14.94,
+     20.14
+    ],
+    "turn": [
+     2.45,
+     12.95,
+     -89.74
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.98
+    ],
+    "turn": [
+     -23.94,
+     12.12,
+     -91.89
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.98
+    ],
+    "turn": [
+     -29.25,
+     6.03,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.19
+    ],
+    "turn": [
+     -23.95,
+     -0.2,
+     90.49
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     24.21,
+     11.81,
+     -92.56
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     24.15,
+     0.65,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     26.4,
+     6.18,
+     179.48
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#9c9898",
+   "trim": "#e8e8e8",
+   "roof": "#5a5a5c"
+  },
+  "fill": false
+ }
+}
