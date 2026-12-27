@@ -77,7 +77,7 @@ The nine [exterior notes](../../data/exterior-observations.json) were checked ag
 
 ## Seven large height discrepancies
 
-The [tile index](../../walk/tiles/models.csv) confirms the City model ID, date, tile, match method, overlap score and both height fields wherever a mesh exists. **2,583 rows have both heights.** Of the 457 differences of 5 ft or more, 58 involve a footprint peak repeated on another feature with the same primary lot. This happens in 14 of the 28 differences of at least 20 ft and five of the seven at least 30 ft apart. Repetition alone cannot tell us which height belongs to a particular tower.
+The [tile index](../../walk/tiles/models.csv) confirms the City model ID, date, tile, match method, overlap score and both height fields wherever a mesh exists. **2,584 rows have both heights.** Of the 457 differences of 5 ft or more, 58 involve a footprint peak repeated on another feature with the same primary lot. This happens in 14 of the 28 differences of at least 20 ft and five of the seven at least 30 ft apart. Repetition alone cannot tell us which height belongs to a particular tower.
 
 For those seven, [the independent comparison](landmarks_lidar.py) used [USGS 2021 Central Eastern Massachusetts lidar](https://www.fisheries.noaa.gov/inport/item/69417), collected March 20 to April 24. Across the seven footprints it found 211,718 first returns classified as building, inset 2 ft from the edges. For each site it subtracted median ground elevation in a band 3–30 ft outside the footprint. The 99th percentile and maximum capture different features of the height distribution. The last column counts returns above the midpoint between the two City heights. All heights are US survey feet above their respective ground references.
 
