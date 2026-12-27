@@ -303,6 +303,36 @@
         text-decoration: underline;
         text-underline-offset: 2px;
       }
+      #permits { margin: 10px 0 14px; }
+      #permits:empty { display: none; }
+      .permitPicture { display: block; width: 100%; height: auto; border-radius: 10px; margin: 0 0 11px; background: #f6d691; }
+      .permitNews { margin: 0; }
+      .permitNews strong, .permitNews span { display: block; line-height: 1.4; }
+      .permitNews span { font-size: 13px; }
+      #permits .permitAction { display: block; width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 10px; background: #263752; color: white; font-size: 15px; font-weight: 600; text-align: center; }
+      #permits .permitAction:hover { background: #1a2840; }
+      .permitSwitch { display: flex; background: #e9e2cf; border-radius: 10px; padding: 3px; margin-top: 11px; }
+      .permitSwitch button { flex: 1; border: 0; background: none; padding: 9px 8px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #263752; }
+      .permitSwitch button[aria-pressed=true] { background: #263752; color: white; }
+      .permitPlans { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+      .permitPlans span { padding: 3px 10px; border: 1px solid #0000002e; border-radius: 99px; background: #fff9; font-size: 12px; line-height: 1.4; }
+      .permitChange { margin: 7px 0 0; font-size: 13px; line-height: 1.4; }
+      .permitDisclaimer { margin: 10px 0 0; padding: 8px 11px; border-radius: 9px; background: #fbe6c2; font-size: 13px; line-height: 1.4; }
+      .permitMiss { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 10px 0 0; font-size: 13px; line-height: 1.4; }
+      .permitMiss button { flex: none; padding: 8px 11px; border: 1px solid var(--edge); border-radius: 9px; background: none; font-size: 13px; font-weight: 600; }
+      .permitSteps { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; }
+      .permitSteps button { flex: 1; padding: 8px 6px; border: 1px solid var(--edge); border-radius: 9px; background: none; font-size: 13px; font-weight: 600; }
+      .permitSteps small { white-space: nowrap; }
+      #permitDetails { margin-top: 11px; }
+      #permitDetails summary { all: unset; cursor: pointer; font-size: 13px; color: var(--pine); text-decoration: underline; text-underline-offset: 3px; }
+      #permitDetails summary::before, #permitDetails summary::after { content: none; }
+      #permitDetails summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+      #permits section { margin: 10px 0; padding-bottom: 10px; border-bottom: 1px solid var(--edge); }
+      #permits h3 { margin: 0; font-size: 14px; }
+      #permits section button { padding: 8px 10px; border: 1px solid var(--edge); font-size: 13px; }
+      #permits section a { display: inline; padding: 0; color: var(--pine); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
+      /* With a building in place, the card shrinks to its switch. The details bring everything back. */
+      #detail.compact #parcel > :not(h2, #permits) { display: none; }
       #estimateNote {
         position: fixed;
         z-index: 1;
@@ -725,6 +755,7 @@
           padding: 8px 10px;
           gap: 4px;
         }
+        #detail.arrival { max-height: 40dvh; }
         #detail {
           top: 111px;
           left: 10px;
@@ -846,7 +877,7 @@
       }
       .strolling :is(header, #map, #detail) { visibility: hidden; }
       .strolling :is(#photos, #prev, #next, #center, #reverse) { display: none; }
-      .caution {
+      .disclaimer {
         color: #803b1c;
         font-size: 12px;
         border-left: 3px solid #e59652;
@@ -858,8 +889,8 @@
       body {font:500 14px/1.4 Instrument,Arial,sans-serif}
       #detail h2,#cover strong {font:600 30px/1.08 Barlow,Arial,sans-serif}
       #detail h2 {padding-right:26px}
-      #walkEvidence strong,.caution {color:var(--ink)}
-      .caution {border-color:var(--pine)}
+      #walkEvidence strong,.disclaimer {color:var(--ink)}
+      .disclaimer {border-color:var(--pine)}
       header {justify-content:flex-start;align-items:center;gap:10px}
       #searchbox {width:clamp(215px,24vw,340px);min-width:190px}
       #search::placeholder {color:#526678;opacity:1}
@@ -1088,6 +1119,19 @@
         #timeMachine .skyInputs,#timeMachine .skyActions {gap:4px}
         #timeMachine :is(select,input:not([type=range])) {padding-inline:3px;font-size:12px}
         #timeMachine .skyBodies button {font-size:11.5px;padding-inline:3px;gap:3px}
+      }
+      #domeBar {
+        position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:4;
+        padding:6px;gap:4px;max-width:calc(100vw - 16px)
+      }
+      #domeBar a {display:block;padding:0 12px;line-height:1.4}
+      #domeBar:has(#domeReturn:not([hidden])) a:first-child {display:none}
+      #domeBar small {display:block;color:var(--pine);font-weight:500}
+      #domeBar button[aria-pressed=true] {background:var(--pine);color:white}
+      body:has(#domeBar:not([hidden])) :is(#map,#nav,#placeBar,#junction) {display:none}
+      @media(max-width:650px) {
+        #domeBar {bottom:12px;gap:1px;font-size:12px}
+        #domeBar a,#domeBar button {padding-inline:7px}
       }
       #liveWeather {
         position:absolute;
@@ -1334,6 +1378,7 @@
             <option value="" disabled selected>Architecture tour</option>
           </select>
           <a href="circuit.html" id="circuit">Race the Charles Circuit <span>→</span></a>
+          <a href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">MIT dome hack · 1994 <span>→</span></a>
           <div id="places"></div>
           <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
           <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
@@ -1405,6 +1450,7 @@
                 </div>
               </div>
               <label title="Live bike and dock counts, updated every minute."><input id="bikes" type="checkbox"> Bike share stations</label>
+              <label title="Put every building with a 3D model from its permit plans on its lot."><input id="construction" type="checkbox"> New construction</label>
               <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
               <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>
@@ -1465,10 +1511,12 @@
               Moon <span></span><b id="skyLit"></b>
             </button>
           </div>
-          <small>Clear sky · City unchanged
+          <small>Clear sky · Modern city model
             <button id="skyAbout" aria-expanded="false" aria-controls="skyNotes">How it works</button>
           </small>
           <p id="skyNotes" hidden>
+            The <a href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">MIT dome hack</a>
+            appears May 9, 1994, from 5 to 10 am. The hours are approximate. The campus stays modern.
             Tap the Sun or Moon to look toward it. Buildings may block the view.
             The clock uses New York time rules from 1600 to 2200. Early dates use the modern calendar.
             <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
@@ -1662,6 +1710,18 @@
           <circle cx="590" cy="24" r="2.6" fill="#dfb05c" stroke="#263752" stroke-width="1.6" />
         </g>
       </svg>
+    </div>
+    <div id="domeBar" class="card" role="group" aria-label="Great Dome camera views" hidden>
+      <a href="https://hacks.mit.edu/Hacks/by_year/1994/cp_car/" target="_blank" rel="noopener"
+         title="Read MIT’s account of the replica cruiser. The model uses an estimated 5–10 am window.">
+        MIT Great Dome <small>May 9, 1994 ↗</small>
+      </a>
+      <a id="domeReturn" hidden href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">
+        MIT Great Dome <small>See 1994 hack →</small>
+      </a>
+      <button id="domeClose" data-dome="cruiser">Cruiser</button>
+      <button data-dome="dome">Dome</button>
+      <button data-dome="court">Court</button>
     </div>
     <div id="nav">
       <div class="card">
