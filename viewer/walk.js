@@ -860,7 +860,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
   yield;
-  if (!state.plain) streetscape(g, streets, x, y, fixtures,
+  if (!state.plain) streetscape(g, local, x, y, fixtures,
     (...run) => (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
     gateOpenings(frontages, gates));
   if (foundry) h.add(createFoundryFront());

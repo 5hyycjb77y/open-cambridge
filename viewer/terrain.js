@@ -407,9 +407,16 @@ export function drapeDetails(group, terrain) {
       return;
     }
     const p = mesh.geometry.attributes.position;
+    // An above-grade pool has one water level. Only the negative-height
+    // skirt follows the ground, down past the lowest corner.
+    let top = -Infinity;
+    if (mesh.userData.levelTop) for (let i = 0; i < p.count; i++) {
+      pt.fromBufferAttribute(p, i).applyMatrix4(matrix);
+      top = Math.max(top, terrain.elevationAt(pt.x, -pt.z));
+    }
     for (let i = 0; i < p.count; i++) {
       pt.fromBufferAttribute(p, i).applyMatrix4(matrix);
-      const h = terrain.elevationAt(pt.x, -pt.z);
+      const h = top !== -Infinity && p.getY(i) >= 0 ? top : terrain.elevationAt(pt.x, -pt.z);
       p.setXYZ(i, p.getX(i) + h * up.x, p.getY(i) + h * up.y, p.getZ(i) + h * up.z);
     }
     p.needsUpdate = true;

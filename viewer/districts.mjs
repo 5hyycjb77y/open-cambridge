@@ -17,6 +17,7 @@ import * as mit from "./district-mit.mjs";
 import * as kendall from "./district-kendall.mjs";
 import * as squares from "./district-squares.mjs";
 import * as riverside from "./district-riverside.mjs";
+import * as magazine from "./district-magazine.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -25,7 +26,7 @@ import * as midArea from "./neighborhood-mid.mjs";
 import * as westArea from "./neighborhood-west.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea];
-export const districts = [harvard, mit, kendall, squares, riverside, ...neighborhoods];
+export const districts = [harvard, mit, kendall, squares, riverside, magazine, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
@@ -115,6 +116,12 @@ const boathouseFence = [
   -10499,-73628,-10509,-73603,-10520,-73589,-10579,-73538,-10603,-73512,
   -10628,-73442,-10634,-73343,-10631,-73308,-10559,-73120,-10521,-72963,
 ];
+// A survey-time perimeter stood across the powder magazine's front door. The
+// December 2026 photographs show open paving. See walk/magazine-beach.md.
+const magazineFence = [
+  -8324,-81113,-8923,-81116,-8939,-81059,-8944,-80756,-8930,-80625,
+  -8770,-80608,-8325,-80594,-8309,-80811,-8292,-81115,-8324,-81113,
+];
 export function stationWork(sites, id, kind, path) {
   if (!sites || kind !== "FENCE") return false;
   let fence;
@@ -122,6 +129,7 @@ export function stationWork(sites, id, kind, path) {
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
   if (id === 3903 && sites.get(17874)?.morganEntry) fence = morganFence;
   if (id === 462 && sites.get(17900)?.mobilityHub) fence = hubFence;
+  if (id === 3995 && sites.get(3504)) fence = magazineFence;
   if (!fence && sites.get(17977)?.platform) fence = platformFences.get(id);
   return !!fence && path.length === fence.length && fence.every((x, i) => path[i] === x);
 }
