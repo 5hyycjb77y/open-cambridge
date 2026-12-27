@@ -1,0 +1,82 @@
+# Traffic by time of day
+
+This map shows how busy each street usually gets, from Harvard Square through Central Square to MIT, Kendall Square and East Cambridge. You can move the clock, follow a car from start to finish, and jump to predicted crashes. Open `traffic/` on the site.
+
+It is a simulation built from public records. It is not live traffic, and nobody should drive by it.
+
+## What is measured and what is estimated
+
+| Part | Basis |
+| --- | --- |
+| Cars at 19 intersections, by quarter hour | Measured by City sensors, September 8 to December 18, 2026, without holidays |
+| 25 turning movements near Harvard Square | Measured on single days, 2022 to 2025, gathered in [the car-free Harvard Square study](../examples/car-free-harvard-square/) |
+| Older daily counts | Measured 1989 to 2016, then lowered by the change that study found |
+| Every other street | Estimated |
+| Colors | Estimated cars per hour, compared with a rough guess at what the street can carry. Not speeds |
+| Single cars and their trips | Simulated |
+| Make, model, year and passengers of a car | Simulated, in the proportions of City crash records since 2023 |
+| Towns a car comes from or goes to | Simulated, from Census commuting totals for 2024 |
+| Crashes shown on the map | Simulated, at rates from City records |
+
+## Streets without a counter
+
+`build.py` looks for one set of flows that agrees with the counts, keeps cars from vanishing at corners, and changes little along one street. It solves each hour separately for weekdays, Saturdays and Sundays.
+
+`python3 traffic/build.py --test` hides each sensor in turn and compares. Typical misses are 20% for a whole weekday, 24% at 8 AM and 25% at 5 PM. The worst is Garden Street at Mass Ave, where the hidden estimate is about a tenth of the count. In an early version, older counts and street type alone missed by about 23%, so the method adds little away from the sensors. `accuracy.json` has every sensor.
+
+Sensor times are published in universal time. The daily pattern moves by exactly one hour on November 1, 2026, when clocks change, which confirms it. `fetch.py` converts them.
+
+Some sensor directions are left out because they cover more than one street or look wrong. Every one in use is listed in `LEG` in `build.py`.
+
+## Every car has a whole trip
+
+`trips.py` makes 7,000 routes that obey one-way streets. Each starts and ends at a parking place or where a street leaves the map. The number of cars on each route is fitted so that together they match each street's estimate, typically within 15%.
+
+The tests check that each car drives without jumps until it parks or leaves. A parked car stays on the map until an hour after it set off. The one you follow stays longer.
+
+Many sets of trips could explain the same traffic. These are plausible, not observed. About 42% of trip ends are parking places, and that share depends on `PARKED` and `SHORT` in `trips.py`. How many trips end on a block follows the [curb parking estimate](../parking/) by Jason Furman, plus a small allowance for driveways, lots and garages.
+
+## Where cars park
+
+Cars park in the legal curb spaces of the same [parking study](../parking/). The study counts spaces along each curb. `lanes.py` places that many evenly along it, so the number is the study's and the exact spots are ours.
+
+If a car's block has no legal space, it drives on to the nearest one that does, up to 1,300 feet of driving. `spaceMap` in `model.mjs` works outward from every space at once and records the way to the nearest one from each block, so any car can follow it. This is the "[Dijkstra map](https://web.archive.org/web/20260413011018/https://www.roguebasin.com/index.php/The_Incredible_Power_of_Dijkstra_Maps)" described by the author of the game Brogue. A car with no space in reach uses a lot, garage or driveway. The map page does not track whether a block is full.
+
+## Details of each car
+
+Select a car to see its make, model, year, color, passengers, origin and destination. `vehicles.py` makes the totals behind them, and `details` in `model.mjs` draws from those totals. The same car always gets the same details.
+
+**Make, model and year.** Police reports name the vehicles in each crash. We take the ones that were moving since 2023, leave out buses and motorcycles, and merge spellings such as CRV and CR-V. Of 6,574 vehicles, 5,566 could be matched to a model sold in the year given. Models seen fewer than three times are dropped. Cars that crash are not a perfect sample of cars that drive.
+
+**Color.** Drawn from the colors in the City's tow records, whatever the model.
+
+**Passengers.** The same reports count people in each vehicle. We use the mix for each four hours of the day. Counts above five are left out.
+
+**Origin and destination.** A car that starts or ends on the map shows that street. For the rest, the [Census LODES files](https://lehd.ces.census.gov/data/#lodes) say how many people live in one place and work in another. A pair of places is likelier when more people make that trip and when the car's route is a sensible way to go. `trips.py` also uses this to drop routes that suit nobody, such as leaving Boston only to head straight back.
+
+Limits: the Census counts jobs, not car trips, so it includes people who take the train or work from home. It does not say when people travel, so the split between going to work and going home is our guess (`toWork`). Outside commuting hours nearby places count for more, which is also a guess. Homes outside Massachusetts, or more than 45 miles away, are missing. Make, passengers and places are drawn separately, so a truck is as likely as a car to have come from any town.
+
+## Crashes
+
+City records list 7,477 crashes from 2021 through 2025. `fetch.py` places each one at a corner or block, by position or by street names, then saves only totals. The 15% that cannot be placed raise every rate evenly.
+
+A place with few crashes says little on its own, so its rate is pulled toward similar places. Hours follow the citywide pattern. About 960 crashes a year fall in this area, or 2.6 a day. A simulated crash slows nearby streets for 25 to 60 minutes, which is a guess.
+
+No ages, injuries or dates of single crashes are stored, and no crash shown is a real one. Vehicles are stored only as totals by model and year, apart from where or when they crashed. Plates are never downloaded.
+
+## Rebuild
+
+```
+python3 traffic/fetch.py          # download and total the City and Census records
+python3 traffic/build.py --test   # hide each sensor, write accuracy.json
+python3 traffic/build.py          # write data.json
+node --test traffic/*.test.mjs
+```
+
+The Python steps need `requirements.txt` plus `scipy` and `pyproj`. The page and the tests do not.
+
+A few City street lines have wrong corner numbers or are stored back to front. `rejoin` in `build.py` corrects them for this map only.
+
+## Not included yet
+
+Traffic signals (the City does not publish timing), bikes, buses, people walking, turning lanes, weather and special events.
