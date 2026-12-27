@@ -21,6 +21,18 @@ The photographs were taken on foot on December 26, 2026 by mterwiesch. Phone pos
 
 Records: [arch](../evidence/records/bu-bridge-arch.json), [sidewalk](../evidence/records/bu-bridge-sidewalk.json), [parapet](../evidence/records/bu-bridge-parapet.json), [tower](../evidence/records/bu-bridge-tower.json), [tablet](../evidence/records/bu-bridge-tablet.json), [stair](../evidence/records/bu-bridge-stair.json), [rail upstream](../evidence/records/bu-bridge-rail-upstream.json), [rail downstream](../evidence/records/bu-bridge-rail-downstream.json), [pier lettering](../evidence/records/bu-bridge-pier-lettering.json), [girder lettering](../evidence/records/bu-bridge-girder-lettering.json).
 
+## Sharing the crossing with another track layer
+
+The bridge structure and the track on it are separate, so a layer with its own track and trains can use this bridge. [#113](https://github.com/burhanazeem/open-cambridge/pull/113) proposes one for the whole Grand Junction. `viewer/bu-bridge.mjs` exports what such a layer needs:
+
+- `shareRailway(river, on)` hides the plain track here while the other layer is on, and returns whether this bridge is on screen. The other layer can hide its own bridge then.
+- `seatTrack(line, bay)` moves a track into bay 0 (downstream, in use) or bay 1 (upstream, open framing), and eases back to the original line along the approaches.
+- `railHeight(x, y, beyond)` gives the top of rail on the bridge and eases into the other layer's height beyond it.
+- `onRailBridge(x, y)` marks the open deck, where ballast should stop.
+- `terrain.land` is the ground without the raised road. A railway should read this, or it climbs onto the road where it passes below.
+
+With no other layer, or with it turned off, the plain track shows.
+
 ## Graffiti
 
 Panel colors and their order follow the photographs span by span on both outer sides. Words in plain hand-painted capitals that can be read in the photographs are set in simple letters near where they were seen: KURMAKOV with a later black S, MRC, NEYS CALLING, NUWR and the large letters on the lilac span. Some letters are partly hidden, so these are readings and not confirmed wording. The bubble-letter tags are invented. No artist's piece is traced or copied. Spans that the photographs do not show clearly use invented layers. Graffiti changes, so this is one day's view.
