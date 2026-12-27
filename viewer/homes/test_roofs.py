@@ -6,7 +6,7 @@ import numpy as np
 import shapely as geo
 
 from roof_fit import axes, extent, fit_array, plane, projections, rectangle, rectangles
-from roof_fit import grid_boxes, roof_light
+from roof_fit import grid_boxes, lights_and_stacks, observed_stack, roof_light
 from roof_colors import match
 from mansards import cap_shape, intersects, scan, seat
 
@@ -47,6 +47,55 @@ class RoofTest(unittest.TestCase):
         self.assertEqual(fit(pts, used)[0], -1)
         self.assertIsNone(fit(pts, used))
         self.assertIsNone(fit(pts[np.max(abs(xy),axis=1)<1.45], []))
+
+    def test_paired_lights_need_two_clear_seats_and_independent_observations(self):
+        a, b = [-15, 0, 0, 25, 28], [15, 0, 0, 25, 28]
+        xy = np.mgrid[-5:5:.5, -5:5:.5].reshape(2, -1).T
+        # The two curbs stand above slates on the same pitched plane.
+        # Dense returns from their glass can obscure nearby bare roof.
+        glass = xy[(np.abs(xy[:, 1]) < 1.4) & (np.abs(xy[:, 0]) < 2.7) &
+                   (np.abs(xy[:, 0]) > .22)]
+        points = np.vstack((xy, np.repeat(glass, 4, axis=0)))
+        pts = np.column_stack((points, 33+.78*points[:, 0]))
+        pts[len(xy):, 2] += .87
+        g = geo.box(-6, -6, 6, 6)
+        plane_a = slab(z=33, grade=.78)
+        self.assertIsNone(roof_light(a, plane_a, 0, pts, 0, g, []))
+        rec = dict(id="pair", lights=[a, b], pairs=[[0, 1]])
+        used = []
+        def fit(record=rec, roof=plane_a, p=pts):
+            return lights_and_stacks(record, roof, 0, p, 0, g, used)
+        self.assertEqual([k[-1] for k in fit()], [87, 87])
+        self.assertEqual(len(used), 2)
+        used.clear()
+        for pair in ([[0, 0]], [[0, 2]], [[0, 1], [0, 1]], [[-1, 0]]):
+            with self.assertRaisesRegex(ValueError, "Invalid roof light pair"):
+                fit(dict(rec, pairs=pair))
+        right = geo.contains_xy(extent(b, .08), pts[:, 0], pts[:, 1])
+        with self.assertRaisesRegex(ValueError, "Check light .*15, 0"):
+            fit(p=pts[~right])
+        self.assertEqual(used, [])
+        for other in (slab(x0=0, z=34, grade=.78), slab(x0=0, z=33, grade=.69)):
+            with self.assertRaisesRegex(ValueError, "Check light"):
+                fit(roof=np.concatenate([slab(x1=0, z=33, grade=.78), other]))
+        with self.assertRaisesRegex(ValueError, "Check stack"):
+            fit(dict(rec, stacks=[[0, 0, 0, 21, 28, 3730]]))
+        self.assertEqual(used, [])
+
+    def test_chimney_fit_requires_a_high_cluster_at_the_observed_position(self):
+        roof = slab(z=32, grade=.62)
+        g = geo.box(-6, -6, 6, 6)
+        pts = np.array([[-.6, .6, 36.4], [-.5, -.6, 36.6], [.5, .6, 36.5],
+                        [.5, -.6, 36.4], [.2, .1, 32.5]])
+        stack = [0, 0, 0, 22, 26, 3430]
+        def fit(p=pts, reading=stack, placed=None):
+            return observed_stack(reading, roof, 2, p, .16, g, [] if placed is None else placed)
+        used = []
+        self.assertEqual(fit(placed=used), [0, *stack[:5], 6200, 0, 3000, 3430, 4])
+        self.assertIsNone(fit(placed=used))
+        for bad in (pts[1:], pts+[2, 0, 0], pts+[0, 0, 2], np.vstack([pts, [0, 0, 35]])):
+            self.assertIsNone(fit(bad))
+        self.assertIsNone(fit(reading=[*stack[:5], 3200]))
 
     def test_aerial_change_missing_image_and_small_sample(self):
         dark = [70, 70, 72, 51, 84, 215, 207]

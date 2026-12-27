@@ -22,6 +22,7 @@ import { neighbors } from "./neighbors.mjs";
 import { residentialShell, residentialWing } from "./scope.mjs";
 import { exteriorSource } from "./evidence.mjs";
 import { terrace } from "./terrace.mjs";
+import { sherman } from "./sherman.mjs";
 import { outbuilding, finishOutbuilding, roofColor } from "../outbuildings/index.mjs";
 
 const eligible = new Set(rows);
@@ -70,15 +71,18 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt) {
   if (spec.gambrel && !gambrel(main,brush(main))) return;
   const ctx = { walls, use, taken, faces, floors, bearing, brush, streets, seen, caps:[], finishes:new Map() };
   if (spec.terrace) return terrace(b,ctx,spec);
-  const entry = deck ? porch(b,deck,ctx,main) : spec.noVisibleEntry ?
+  const entry = spec.sherman ? sherman(b,ctx,main) : deck ? porch(b,deck,ctx,main) : spec.noVisibleEntry ?
     {frame:main,shell:faces} : flatEntry(b,spec.entry,ctx,main);
   if (!entry) return;
   const { stair } = entry, { caps } = ctx;
   const bays=spec.bays ?? (spec.bay ? [spec.bay] : []);
   let shell = bays.length ? entry.shell.slice() : entry.shell;
   const entrances=stair ? [{stair,frame:entry.frame}] : [];
+  if (entry.second) entrances.push({stair:entry.second,frame:entry.frame});
   for (const opt of spec.moreEntries ?? []) {
-    const next=flatEntry(b,opt,{...ctx,faces:shell},main);
+    const wall=opt.wall==null ? main : use(opt.wall,opt.bearing);
+    if (!wall) return;
+    const next=flatEntry(b,opt,{...ctx,faces:shell},wall);
     if (!next) return;
     shell=next.shell;
     entrances.push({stair:next.stair,frame:next.frame});
@@ -144,10 +148,9 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt) {
       for (const y of [bottom,bottom+height-.13]) p.box(w/2,y,.14,w+.03,.141,.256,p.trim);
     }
     if (opt.base != null) {
-      const openings=i===spec.main && spec.entry?.inset ?
-        [spec.entry,...(spec.moreEntries ?? [])].map(({steps,span})=>[
-          steps[0]-span/2-.26,steps[0]+span/2+.26,
-        ]).sort(([a],[b])=>a-b) : [];
+      const openings=[spec.entry,...(spec.moreEntries ?? [])]
+        .filter(e=>e?.inset && (e.wall??spec.main)===i)
+        .map(({steps,span,x=steps[0]})=>[x-span/2-.26,x+span/2+.26]).sort(([a],[b])=>a-b);
       let start=0;
       for (const [end,next] of [...openings,[f.width,f.width]]) {
         const w=end-start, x=(start+end)/2;
@@ -171,10 +174,25 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt) {
       p.box(opt.leader,.07,.196,.218,height-.12,.238,p.trim);
       for (let y=2; y<height-.5; y+=8) p.box(opt.leader,y,.194,.277,.112,.269,0xada494);
     }
+    if (opt.screen) {
+      const [bottom,top,bays]=opt.screen, w=f.width-.53, h=top-bottom;
+      if (bays<1 || w/bays<1.2 || !supported(f,f.width/2,w,bottom-.31,top+.34)) return;
+      // A fine screen looks into a dark porch. It should not glow
+      // like a room at dusk or carry a second set of ordinary sash.
+      p.box(f.width/2,bottom,.086,w,h,.21,0x383636);
+      for (let j=0;j<=bays;j++) {
+        const x=.265+j*w/bays, edge=j===0 || j===bays;
+        p.box(x,bottom-.27,.189,edge ? .38 : .152,h+.55,.224,edge ? p.trim : 0x242329);
+      }
+      for (const y of [bottom-.21,top]) p.box(f.width/2,y,.117,w+.45,.24,.38,p.trim);
+      p.box(f.width/2,bottom+.51*h,.201,w,.115,.138,0x212023);
+      if (fine) for (let i=0;i<5;i++) p.box(f.width/2,bottom-1.21+i*.186,.093,w-.21,.114,.189,0x514d48);
+    }
     for (const [x,y,w,h,count=1,pattern=p.pattern] of openings) {
       if (!supported(f,x,w+.16,y-.18,y+h+.16)) return;
-      if (opt.shutters && !supported(f,x,w+2.27,y+.09,y+h-.08)) return;
-      if (!windowGroup(p,x,y,w,count,{ h,pattern,sill:0,z:opt.out??0,shutters:opt.shutters,
+      const shutters=opt.shutters && (opt.shutterTop==null || y<opt.shutterTop) && opt.shutters;
+      if (shutters && !supported(f,x,w+2.27,y+.09,y+h-.08)) return;
+      if (!windowGroup(p,x,y,w,count,{ h,pattern,sill:0,z:opt.out??0,shutters,
         trim:opt.trim })) return;
     }
   }
@@ -193,9 +211,16 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt) {
     }
     if (spec.masonry || w<4.5 || f.reg.lo>1.4 || h<8) continue;
     const base=run?.[3]?.base ?? Math.max(.24,stop);
-    for (const x of [.184,w-.184]) {
-      if (supported(f,x,.309,base,h-.34))
-        p.box(x,base,.065,.365,h-base-.22,.176,p.trim);
+    const width=run?.[3]?.corner ?? .365, a=width/2+.0015;
+    for (const x of [a,w-a]) {
+      if (supported(f,x,width-.056,base,h-.34)) {
+        p.box(x,base,.065,width,h-base-.22,.176,p.trim);
+        if (width>.8) {
+          p.box(x,h-2.52,.136,width+.22,.31,.346,p.trim);
+          p.box(x,h-2.21,.167,width+.39,.15,.433,p.trim);
+          p.box(x,h-2.06,.105,width,1.57,.31,p.trim);
+        }
+      }
     }
   }
   const relief = faces.filter(f => !taken.has(f[2]));

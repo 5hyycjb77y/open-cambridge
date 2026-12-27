@@ -51,12 +51,12 @@ export function windowGroup(p, x, floor, w, count, {
     at+=pane+gap;
     const light = pane - .14, full = h-.56;
     box(a, y+.2, z+.17, pane+.075, h-.4, .085, sash);
-    const slider = pattern === "picture" || (parlor && i!==1);
+    const slider = pattern === "picture" || pattern==="hopper" || (parlor && i!==1);
     const half = slider ? full : (full - .12)*.5;
     for (let j = 0; j < (slider ? 1 : 2); j++) {
       const base = .28 + (half+.12)*j;
       p.glass(a, y+base, z+.222+.012*j, light, half, glass, room, [dx, sill+base+half/2, light, half]);
-      if (fine && (pattern === "six" || (j && pattern === "three"))) {
+      if (fine && (pattern === "six" || pattern==="hopper" || (j && pattern === "three"))) {
         for (const k of [-1,1]) box(a+k*light/6, y+base, z+.259, .05, half, .052, sash);
         if (pattern === "six") box(a, y+base+half/2-.025, z+.261, light, .05, .054, sash);
       }
@@ -66,17 +66,17 @@ export function windowGroup(p, x, floor, w, count, {
   return true;
 }
 
-export function sideLights(p, x, base, span, doorWidth) {
+export function sideLights(p, x, base, span, doorWidth, z=0) {
   const w=(span-doorWidth)/2-.44;
   if (w<.58 || w>2.41) return false;
   const room=[span+2.5,9.4,p.row%793+x+base*2,HOME];
   for (const s of [-1,1]) {
     const dx=s*(doorWidth+w+.13)/2, a=x+dx;
-    p.box(a,base,.11,w+.37,7.24,.2,p.trim);
-    p.box(a,base+3.09,.214,w+.072,3.58,.08,shade);
-    p.glass(a,base+3.16,.272,w-.056,3.43,0x364959,room,[dx,4.875,w-.056,3.43]);
-    for (const h of [4.26,5.46]) p.box(a,base+h,.289,w,.072,.09,p.trim);
-    p.box(a,base+2.97,.17,w+.24,.17,.376,p.trim);
+    p.box(a,base,z+.11,w+.37,7.24,.2,p.trim);
+    p.box(a,base+3.09,z+.214,w+.072,3.58,.08,shade);
+    p.glass(a,base+3.16,z+.272,w-.056,3.43,0x364959,room,[dx,4.875,w-.056,3.43]);
+    for (const h of [4.26,5.46]) p.box(a,base+h,z+.289,w,.072,.09,p.trim);
+    p.box(a,base+2.97,z+.17,w+.24,.17,.376,p.trim);
   }
   return true;
 }
@@ -179,6 +179,15 @@ export function rail(p, a, b, z, base, side = false, paint = p.rail, h = 2.89) {
   const n = Math.floor(width / (p.fine ? .445 : .63));
   for (let i = 1; i <= n; i++)
     bar(a+width*i/(n+1), .33, .088, h-.43, .1, paint);
+}
+
+export function latticework(p, start, end, floor, ceiling, z) {
+  for (const s of [-1,1]) for (let y=floor-(end-start); y<ceiling; y+=.81) {
+    const a=Math.max(0,floor-y), d=Math.min(end-start,ceiling-y);
+    if (d-a<.1) continue;
+    const t=(d+a)/2;
+    p.box(s>0?start+t:end-t,y+t-.045,z+s*.04,d-a,.107,.084,p.trim,s);
+  }
 }
 
 // The front of each tread has a small overhanging nosing. The rake on

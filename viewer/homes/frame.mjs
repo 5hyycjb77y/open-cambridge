@@ -97,8 +97,12 @@ export function openWalls(faces, cuts, shared = []) {
       if (edge) {
         const lower = [];
         clip(face,p => height-p[2],lower);
-        for (const tri of lower)
-          clip(tri,p => -edge.depth-local(edge.front,p[0],p[1])[1],shell);
+        // A front may span both the opening and an adjacent bay.
+        // Preserve the bay in its original plane below the cut.
+        const distance=edge.left==null ?
+          p => -edge.depth-local(edge.front,p[0],p[1])[1] :
+          p => edge.left-local(edge.front,p[0],p[1])[0];
+        for (const tri of lower) clip(tri,distance,shell);
       }
     }
   }
