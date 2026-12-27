@@ -19,7 +19,7 @@ svg .drag{cursor:grab;touch-action:none;fill:#ffe29b;stroke:#2d392a;stroke-width
 .legend{display:flex;gap:13px;flex-wrap:wrap;margin:11px 0;color:var(--muted);font-size:13px}.legend span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;border:1px solid #a2b0a5;background:var(--sw);vertical-align:-1px}
 .cards{grid-template-columns:repeat(3,1fr);margin:12px 0}.stat small{display:block;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.stat strong{font-size:clamp(22px,3vw,32px);display:block}.ok{color:var(--teal)}.bad{color:var(--red)}.unknown{color:var(--gold)}.foot{grid-template-columns:1fr 1fr;margin-top:12px}.source{font-size:13px}.details{border-top:1px solid #3c4c46;margin-top:12px;padding-top:12px}.mapcaption{padding:11px 16px;min-height:50px;font-size:13px;color:var(--muted)}#error{border:2px solid var(--red);padding:14px;color:var(--red);margin-top:14px}#status{font-size:23px;line-height:1.2;margin:4px 0 9px}#certificate{font-size:13px}.hidden{display:none!important}
 @media(max-width:850px){.toolbar,.foot{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.cards .stat:first-child{grid-column:1/-1}}@media(max-width:620px){.maps{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.cards .stat:first-child{grid-column:auto}.range{gap:6px}output{min-width:94px}.maphead{padding:9px 13px}.panel,.stat{padding:12px}.foot{gap:8px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head><body><main>
+@media(max-width:900px){svg text{font-size:1.7px}svg .drag{stroke:transparent;stroke-width:20px;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 .15px #16271d)}}</style></head><body><main>
 <header><div><div class="eyebrow">Open Cambridge · engineering exchange 02</div><h1>Make room for<br>the crossing.</h1><p class="muted">Lawn Street → May Street · Corcoran Park · one fixed trial turn</p></div><span class="pill">Illustration, not traffic or design approval</span></header>
 <p>Drag the western curb into the north crossing. Both maps replay the same generic 42 ft ladder-style proxy, letting you see where shorter mapped crossing span and vehicle body separation begin to compete.</p>
 <div id="error" hidden role="alert"></div><div id="application" class="hidden">
@@ -167,9 +167,9 @@ function drawStatic(svg,proposed){
  const wheel1=node(svg,'circle',{class:'wheel',r:'.28'}),wheel2=node(svg,'circle',{class:'wheel',r:'.28'});
  if(proposed){
   const handle=node(svg,'circle',{class:'drag',r:'.7',tabindex:'-1','aria-hidden':'true'});
-  const setDrag=e=>{
+  let grabOffset=0; const setDrag=e=>{
     try{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
-    const world=[q.x,-q.y],delta=sub(world,s.extension.anchor),n=dot(delta,s.extension.depthAxis);setDepth(Math.max(0,Math.min(3,Math.round(n*20)/20)));}catch(error){/* slider remains usable */}
+    const world=[q.x,-q.y],delta=sub(world,s.extension.anchor),n=dot(delta,s.extension.depthAxis);if(e.type==='pointerdown')grabOffset=n-depth;setDepth(Math.max(0,Math.min(3,Math.round((n-grabOffset)*20)/20)));}catch(error){/* slider remains usable */}
   };
   handle.addEventListener('pointerdown',e=>{e.preventDefault();dragging=true;handle.setPointerCapture(e.pointerId);setDrag(e);});
   handle.addEventListener('pointermove',e=>{if(dragging)setDrag(e);});
@@ -177,11 +177,11 @@ function drawStatic(svg,proposed){
   maps.push({svg,patch,truck,handle,crossLine,witness,wheel1,wheel2});
  }else maps.push({svg,patch,truck,crossLine,witness,wheel1,wheel2});
  node(svg,'text',{x:-29,y:1.9,transform:'rotate(4 -29 1.9)'},'LAWN ST');
- node(svg,'text',{x:3.5,y:-22,transform:'rotate(-83 3.5 -22)'},'MAY ST');
+ node(svg,'text',{x:3.5,y:-20,transform:'rotate(-83 3.5 -20)'},'MAY ST');
  node(svg,'text',{x:-23,y:-18},'CORCORAN PARK');
  node(svg,'line',{x1:-31,x2:-26,y1:11,y2:11,stroke:'#243c30','stroke-width':'.15'});
  node(svg,'text',{x:-31,y:10.5},'5 m');
- node(svg,'text',{x:11,y:-28},'N ↑');
+ node(svg,'text',{x:9.8,y:-28},'N ↑');
 }
 function setDepth(value){
  depth=value;el('depth').value=String(value);report=evaluate(data,depth,base);

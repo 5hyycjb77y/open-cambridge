@@ -23,9 +23,9 @@ function drawStatic(svg,proposed){
  const wheel1=node(svg,'circle',{class:'wheel',r:'.28'}),wheel2=node(svg,'circle',{class:'wheel',r:'.28'});
  if(proposed){
   const handle=node(svg,'circle',{class:'drag',r:'.7',tabindex:'-1','aria-hidden':'true'});
-  const setDrag=e=>{
+  let grabOffset=0; const setDrag=e=>{
     try{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
-    const world=[q.x,-q.y],delta=sub(world,s.extension.anchor),n=dot(delta,s.extension.depthAxis);setDepth(Math.max(0,Math.min(3,Math.round(n*20)/20)));}catch(error){/* slider remains usable */}
+    const world=[q.x,-q.y],delta=sub(world,s.extension.anchor),n=dot(delta,s.extension.depthAxis);if(e.type==='pointerdown')grabOffset=n-depth;setDepth(Math.max(0,Math.min(3,Math.round((n-grabOffset)*20)/20)));}catch(error){/* slider remains usable */}
   };
   handle.addEventListener('pointerdown',e=>{e.preventDefault();dragging=true;handle.setPointerCapture(e.pointerId);setDrag(e);});
   handle.addEventListener('pointermove',e=>{if(dragging)setDrag(e);});
@@ -33,11 +33,11 @@ function drawStatic(svg,proposed){
   maps.push({svg,patch,truck,handle,crossLine,witness,wheel1,wheel2});
  }else maps.push({svg,patch,truck,crossLine,witness,wheel1,wheel2});
  node(svg,'text',{x:-29,y:1.9,transform:'rotate(4 -29 1.9)'},'LAWN ST');
- node(svg,'text',{x:3.5,y:-22,transform:'rotate(-83 3.5 -22)'},'MAY ST');
+ node(svg,'text',{x:3.5,y:-20,transform:'rotate(-83 3.5 -20)'},'MAY ST');
  node(svg,'text',{x:-23,y:-18},'CORCORAN PARK');
  node(svg,'line',{x1:-31,x2:-26,y1:11,y2:11,stroke:'#243c30','stroke-width':'.15'});
  node(svg,'text',{x:-31,y:10.5},'5 m');
- node(svg,'text',{x:11,y:-28},'N ↑');
+ node(svg,'text',{x:9.8,y:-28},'N ↑');
 }
 function setDepth(value){
  depth=value;el('depth').value=String(value);report=evaluate(data,depth,base);

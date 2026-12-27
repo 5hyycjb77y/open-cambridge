@@ -40,7 +40,9 @@ python3.13 independent-samples.py .
 python3.13 make_demo.py
 # Optional DOM controls with an existing jsdom library.
 JSDOM_PATH="$MUTINY_ROOT/node_modules/jsdom" node test-viewer.cjs
+# Optional touch regression with existing Playwright and Google Chrome.
+PLAYWRIGHT_PATH=/absolute/path/to/playwright CHROME_CHANNEL=chrome node --test browser-grab.cjs
 ```
-Local checkout does not contain a working Chromium executable (wrapper target missing); DOM tests exercise the real offline page's startup, matched truck state, presets, unknown state, witness jump, reset, play/pause, and hash refusal. They do not establish actual rendering, keyboard, touch or phone behavior. A human reviewer should open the desktop/phone view and drag the handle before release.
+The DOM tests cover startup, synchronized trucks, presets, the unknown state, witness jump, reset, playback and hash refusal. The browser test opens the standalone file and checks two off-center grabs in each phone orientation using emulated Chrome touch input. Omit `CHROME_CHANNEL` to use Playwright's bundled Chromium. Physical phone behavior still needs a device check.
 
 Michael Annable / Mutiny community contributor; agent-assisted implementation and independent QA. City of Cambridge GIS PDDL, Open Cambridge MIT, Mutiny public Civil producer external to this read-only example. A human owns review and submission.
