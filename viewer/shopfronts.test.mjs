@@ -346,6 +346,23 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("the IDEAL VIEW cap sits along the leading roof edge at 801 Cambridge", () => {
+  const { frames, s } = cases.get(6916);
+  assert.equal(survey[6916][2].length, 5);
+  for (const mode of [close, { fine: false, mobile: true, dist: 345 }]) {
+    const q = trace(frames[0], s, mode);
+    const { w, h } = q.drawn;
+    assert.equal(q.panes.length, 12);
+    assert.equal(q.panes.filter((a) => a[5] === 3).length, 1);
+    assert.ok(q.panes.every(([x, y, , width, height]) => x > width / 2 && x + width / 2 < w && y + height < h));
+    const high = q.boxes.filter(([x, y]) => y > h);
+    assert.ok(high.length && high.every(([x, y, z, width, , depth]) => z - depth / 2 > -2));
+    assert.ok(Math.abs(Math.max(...high.map((q) => q[1] + q[4])) - 40.98) < 0.01);
+    assert.ok(!trace(frames[0], s, { ...mode, roof: [] }).boxes.some(([x, y]) => y > h));
+    assert.ok(frames.slice(1).every((f) => trace(f, s, mode).panes.length === 0));
+  }
+});
+
 test("Royal Pastry has a flat display across a splayed upper bay and a separate recessed door", () => {
   const { frames, s } = cases.get(6666);
   assert.equal(survey[6666][2].length, 1);
