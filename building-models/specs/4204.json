@@ -1,0 +1,478 @@
+{
+ "address": "17-19 Decatur St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4204,
+ "lot": "94-137",
+ "building_id": "684-19",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762833.0395651828,
+   2956879.657092956
+  ],
+  "x_axis_deg": 51.39531123271096,
+  "z0_navd88_ft": 9.711266666666786
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0136/IMG_2346_136525.JPG",
+    "taken": "2016-02-17",
+    "server_date": "Thu, 18 Feb 2016 02:46:04 GMT"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5039",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1102.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      279.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      24.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1102.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1201.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "18af9cda918dbeb4d2f3ce9660877560ab3f84d8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 733,
+   "covered": 1.0,
+   "median_ft": 0.17,
+   "bias_ft": 0.08,
+   "within_1ft": 0.696,
+   "over_3ft": 0.27
+  },
+  "walk_today": {
+   "returns": 733,
+   "covered": 1.0,
+   "median_ft": 0.98,
+   "bias_ft": 0.95,
+   "within_1ft": 0.508,
+   "over_3ft": 0.266
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1099,
+   "assessor_sqft": 1102,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 87
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "17-19 Decatur St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.7,
+    20.4,
+    24.7
+   ],
+   "A.fr": [
+    -15.7,
+    -20.6,
+    24.7
+   ],
+   "A.bl": [
+    15.3,
+    20.4,
+    24.2
+   ],
+   "A.br": [
+    15.3,
+    -20.6,
+    24.2
+   ],
+   "c1.fl": [
+    -1.0,
+    13.2,
+    28.5
+   ],
+   "c1.fr": [
+    -1.0,
+    10.7,
+    28.5
+   ],
+   "c1.bl": [
+    1.6,
+    13.2,
+    28.5
+   ],
+   "c1.br": [
+    1.6,
+    10.7,
+    28.5
+   ],
+   "c2.fl": [
+    -0.9,
+    -10.6,
+    27.8
+   ],
+   "c2.fr": [
+    -0.9,
+    -13.5,
+    27.8
+   ],
+   "c2.bl": [
+    1.5,
+    -10.6,
+    27.8
+   ],
+   "c2.br": [
+    1.5,
+    -13.5,
+    27.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -17.8,
+      -5.2
+     ],
+     [
+      -17.8,
+      4.9
+     ],
+     [
+      -15.7,
+      4.9
+     ],
+     [
+      -15.5,
+      -5.2
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -15.5,
+    "z": 2.6,
+    "span": [
+     -7.8,
+     7.7
+    ],
+    "count": 6,
+    "run": 0.96,
+    "back": 0.6019602097408915,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -14.2,
+      -19.3
+     ],
+     [
+      -14.4,
+      19.2
+     ],
+     [
+      14.3,
+      19.2
+     ],
+     [
+      14.2,
+      -19.3
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.055,
+       -0.0,
+       25.17
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 1.27,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.47,
+     -0.0,
+     9.47
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -19.3,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.47,
+     -0.0,
+     9.47
+    ],
+    "width": 2.9,
+    "z": [
+     15.69,
+     20.89
+    ],
+    "turn": [
+     0.0,
+     -19.3,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.44,
+     -4.81,
+     4.81,
+     14.44
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.25,
+     -0.05,
+     179.85
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.44,
+     -4.81,
+     4.81,
+     14.44
+    ],
+    "width": 2.9,
+    "z": [
+     15.69,
+     20.89
+    ],
+    "turn": [
+     14.25,
+     -0.05,
+     179.85
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.57,
+     0.0,
+     9.57
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.05,
+     19.2,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.57,
+     0.0,
+     9.57
+    ],
+    "width": 2.9,
+    "z": [
+     15.69,
+     20.89
+    ],
+    "turn": [
+     -0.05,
+     19.2,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.44,
+     -4.81,
+     14.44
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -14.3,
+     -0.05,
+     0.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.44,
+     -4.81,
+     4.81,
+     14.44
+    ],
+    "width": 2.9,
+    "z": [
+     16.48,
+     21.68
+    ],
+    "turn": [
+     -14.3,
+     -0.05,
+     0.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -14.3,
+    "box": [
+     3.16,
+     6.36,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -14.3,
+    "z": 2.8,
+    "span": [
+     2.46,
+     7.06
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#8c8e90",
+   "trim": "#e4e6e8",
+   "roof": "#6d6d6d"
+  },
+  "fill": false
+ }
+}
