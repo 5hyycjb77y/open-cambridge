@@ -38,7 +38,7 @@ function show(){
   for(const {r} of matches.slice(shown,shown+6))addRow(r);
   shown=results.children.length;
   more.hidden=shown===matches.length;
-  count.textContent=shown ? "Showing "+shown+" of "+matches.length+" readings" :
+  count.textContent=matches.length===1 ? "One matching reading" : shown ? "Showing "+shown+" of "+matches.length+" readings" :
     "No matching readings. Try a different street or clear the filter.";
 }
 function update(){
