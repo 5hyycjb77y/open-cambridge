@@ -51,7 +51,9 @@ The [1916 survey atlas](https://www.cambridgema.gov/gis/gisdatadictionary/images
 
 Earlier images and the [2026 layer](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer) load on demand directly from [Cambridge GIS](https://gisserver.cambridgema.gov/arcgis/rest/services/Images). The repository does not redistribute those images. Service names identify years. Exact flight times and mosaic composition have not been established. The server receives a bounding box, output resolution and layer selection. A map request can reveal the area on screen. Searches use local records. If a service fails the viewer identifies the missing layer. The right side can still show saved vector data.
 
-Coordinates use EPSG 2249, Massachusetts Mainland in US survey feet. The map uses a local origin of 761000 east and 2963000 north. Both image requests use the same bounding box and pixel dimensions. No manual warping is applied. Paper-map distortion, terrain, roof displacement and subsequent street work can all produce offsets. Do not move a current lot line to match an older scan.
+**Compare years** also has eight dates marked USGS, from 1886 to 1978. These are federal survey maps and one aerial photograph, saved in this repository and shifted to fit today's footprints. Each is dated by its survey, photographs or field check, which can differ from the year on the sheet. Large buildings are typically within about 6 meters. [Dates, alignment and limits](topo/README.md). For example, [compare Kendall Square with 1970](https://burhanazeem.github.io/open-cambridge/baseline.html#place=kendall&year=usgs-1970).
+
+Coordinates use EPSG 2249, Massachusetts Mainland in US survey feet. The map uses a local origin of 761000 east and 2963000 north. Both City image requests use the same bounding box and pixel dimensions. No manual warping is applied to them. Paper-map distortion, terrain, roof displacement and subsequent street work can all produce offsets. Do not move a current lot line to match an older scan.
 
 ## Reconcile a change
 

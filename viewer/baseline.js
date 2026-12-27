@@ -2,6 +2,7 @@ import { createTrips } from "./trips.js";
 import { busLayer as loadBuses, placeOnRoute } from "./bus.js";
 import { railLayer as loadRail, staleReport } from "./rail.js";
 import { isRail, validId } from "./trip-data.js";
+import { scan } from "../topo/scans.mjs";
 
 // North-up State Plane Massachusetts Mainland, US survey feet. All overlays
 // share one transform. Reuse the last exact map extent while a new one loads.
@@ -738,9 +739,11 @@ function draw() {
     ctx.beginPath();
     ctx.rect(0, 0, W * split, H);
     ctx.clip();
-    ctx.fillStyle = "#eee9d9";
+    const historic = layers[$("year").value], old = scan($("year").value);
+    ctx.fillStyle = old ? "#fffbef" : "#eee9d9";
     ctx.fillRect(0, 0, W, H);
-    const historic = layers[$("year").value];
+    // The scans are white outside the city. Multiplying lets the paper color through.
+    if (old) ctx.globalCompositeOperation = "multiply";
     if (historic) placeRaster(historic);
     ctx.restore();
   }
@@ -803,13 +806,15 @@ async function refresh(n) {
     bbox = view.map((v, i) => +(v + (i % 2 ? 2963000 : 761000)).toFixed(4)).join(",");
   const ratio = Math.min(devicePixelRatio || 1, 1.55, 2280 / W, 1960 / H);
   const dims = [Math.round(W * ratio), Math.round(H * ratio)].join(",");
-  note("Loading city imagery…");
+  const old = compare && scan($("year").value);
+  note(old && !$("air").checked ? "Loading USGS map…" : "Loading city imagery…");
   const failures = [];
   await Promise.all(
     years.map(async (year) => {
+      const saved = scan(year);
       const name =
         year === "1916" ? "Bromley_1916" : year === "2023" ? "Bluesky_2023" : "Cambridge_" + year;
-      const url =
+      const url = saved ? saved.url :
         service +
         name +
         "/MapServer/export?bbox=" +
@@ -825,13 +830,21 @@ async function refresh(n) {
       try {
         img.src = url;
         await img.decode();
+        if (saved) {
+          // One file covers the city, so it stays valid while the map moves. Keep one: each takes about 50 MB.
+          if ($("year").value !== year) return;
+          for (const key of Object.keys(layers)) if (scan(key)) delete layers[key];
+          layers[year] = { view: saved.view, img, url };
+          paint();
+          return;
+        }
         if (n !== seq) return;
         if (!img.naturalWidth || img.naturalWidth !== Math.round(W * ratio))
           throw new Error("No image");
         layers[year] = { view, img, url };
       } catch (e) {
         if (n === seq) {
-          failures.push(year);
+          failures.push(saved ? saved.year + " " + saved.kind : year + " imagery");
           delete layers[year];
         }
       } finally {
@@ -845,7 +858,7 @@ async function refresh(n) {
     $("air").checked && layers[2026]
       ? "<strong>2026</strong> City imagery"
       : "<strong>2026</strong> Vector map";
-  note(failures.length ? failures.join(" and ") + " imagery unavailable. Move the map to retry." : "");
+  note(failures.length ? failures.join(" and ") + " unavailable. Move the map to retry." : "");
   paint();
 }
 function changed(delay = 290) {
@@ -1288,11 +1301,14 @@ function show() {
   $("guide").hidden = !$("age").checked;
   $("guide").textContent =
     "Colors show the date of the matched 3D source. Pink marks a later construction or completion year.";
-  $("left").innerHTML =
-    "<strong>" + $("year").value + "</strong> " + ($("year").value === "1916" ? "Bromley" : "Aerial");
+  const old = scan($("year").value);
+  $("left").innerHTML = old
+    ? "<strong>" + old.year + "</strong> " + old.kind
+    : "<strong>" + $("year").value + "</strong> " + ($("year").value === "1916" ? "Bromley" : "Aerial");
   $("credit").textContent =
     "City of Cambridge GIS" +
     (compare && $("year").value === "1916" ? " · Bromley / Harvard Map Collection" : "") +
+    (compare && old ? " · U.S. Geological Survey" : "") +
     (compare ? " · Modern lots on right" : " · FY2027 parcels");
   $("right").innerHTML = $("air").checked
     ? "<strong>2026</strong> City imagery"
