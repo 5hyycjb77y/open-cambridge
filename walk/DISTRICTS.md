@@ -30,9 +30,10 @@ I used destinations, campus entrances, transfers between transit and walking, st
 | [Harvard-Epworth United Methodist Church](harvard-epworth.md) | 1 | 1 | 0 |
 | [Longy School of Music and The Hiker](concord-avenue.md) | 1 | 1 | 0 |
 | [Francis T. Downey MD Square](downey-square.md) | 1 | 1 | 0 |
-| **Total** | **243** | **201** | **42** |
+| [Cambridge Skating Club](skating-club.md) | 1 | 1 | 0 |
+| **Total** | **244** | **202** | **42** |
 
-The 243 entries include **239 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
+The 244 entries include **240 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
 
 ## Keeping the base intact
 
