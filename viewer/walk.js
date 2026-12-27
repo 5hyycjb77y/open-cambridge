@@ -15,6 +15,7 @@ import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { stationWork, districtStudy, districtSites, districtLayer, districtHeight } from "./districts.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
+import { matchBridges } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { stride, walkDetail, avenueRange, streetDensity, shadowTile, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
 import { avenueDistance, onAvenue, avenueLayerSteps, skylineSteps, isAvenueStudy } from "./avenue.mjs";
@@ -2905,9 +2906,9 @@ function controls(locate) {
     }
     const campus = landmarks.filter(l => !query || (query.length >= 3 && l.search.split(" ").some(name => name.startsWith(query))));
     const tunnels = !query || (query.length >= 3 && ["tunnels", "mittunnels", "statatunnels", "mit", "stata"].some(name => name.startsWith(query)));
-    const matches=matchPlaces(query);
+    const matches=matchPlaces(query), spans=matchBridges(query);
     // A named place is a real match. Skip spelling suggestions, such as State St for Stata.
-    if ((hits[0]?.corrected || hits[0]?.nearby) && (campus.length || tunnels || matches.length)) hits = [];
+    if ((hits[0]?.corrected || hits[0]?.nearby) && (campus.length || tunnels || matches.length || spans.length)) hits = [];
     found = hits;
     if (!hits.length) list.innerHTML = "<span>No match. Try another number, street or map-lot.</span>";
     else
@@ -2931,8 +2932,9 @@ function controls(locate) {
         (tunnels ? link("campus/?site=mit&view=tunnels","MIT tunnels","Cutaway") : "");
       list.innerHTML = (query ? "" : "<span>Explore a campus</span>") + items + (hits.length ? list.innerHTML : "");
     }
-    if(matches.length){
-      const items=matches.map(p=>'<button data-place="'+p.id+'">'+p.title+'<small>'+p.hint+'</small></button>').join("");
+    if(matches.length||spans.length){
+      const items=matches.map(p=>'<button data-place="'+p.id+'">'+p.title+'<small>'+p.hint+'</small></button>').join("")+
+        spans.map(b=>'<button data-stop="'+b.stop+'">'+b.title+'<small>'+b.hint+'</small></button>').join("");
       list.innerHTML='<span>Walk here</span>'+items+(hits.length||campus.length||tunnels?list.innerHTML:"");
     }
     fitSearch();
@@ -2984,7 +2986,11 @@ function controls(locate) {
     const btn = e.target.closest("button");
     if (btn) {
       q.blur();
-      if (btn.dataset.place)goPlace(placeFor(btn.dataset.place)).catch(error);
+      if (btn.dataset.stop) {
+        q.value = "";
+        list.replaceChildren();
+        visitStop("#massave=" + btn.dataset.stop);
+      } else if (btn.dataset.place)goPlace(placeFor(btn.dataset.place)).catch(error);
       else if (btn.dataset.campus) location.assign(btn.dataset.campus);
       else {
         const { lot, label, building, point } = found[+btn.dataset.hit];
