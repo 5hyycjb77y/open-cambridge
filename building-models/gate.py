@@ -12,7 +12,7 @@ import json, pickle, sys
 from pathlib import Path
 import cv2, numpy as np
 from look import raster
-from shorthand import expand
+from shorthand import SIDE, expand, shape
 
 OFF = [o for o in range(-60, 61, 6) if abs(o) > 11]
 
@@ -67,6 +67,37 @@ def roof_issues(score):
     return issues
 
 
+def landing(spec, parts, door, box):
+    """An upstairs door must open out onto a floor at its own height.
+
+    Only consider blocks produced by the porch entry. Ignore ground slabs,
+    guessed stoops and ordinary roofs. Test the whole threshold, including
+    the part cut away where a porch meets a projecting bay.
+    """
+    lo, hi, bottom, _ = box
+    if not np.isfinite(box).all() or hi <= lo:
+        return None
+    axis, sign = SIDE[door["wall"]]
+    at = door["at"]
+    # Allow for jamb trim at each side and slight rounding at the wall.
+    inset = min(.14, (hi - lo) / 8)
+    step = sorted([at + sign * .1, at + sign * 1.5])
+    area = [lo + inset, hi - inset]
+    threshold = shape(step + area if axis == 0 else area + step)
+    for name, porch in spec.get("porches", {}).items():
+        start = 1 if porch.get("raised") else 2
+        floors = [f"{name} floor {i}" for i in range(start, len(porch.get("levels", [2.6])) + 1)]
+        if porch.get("deck") and porch.get("roof", True):
+            floors.append(f"{name} roof")
+        for key in floors:
+            p = parts.get(key)
+            if not p or p["type"] != "block" or p.get("from") != "photo":
+                continue
+            if -.2 <= bottom - p["z"][1] <= .6 and shape(p["area"]).covers(threshold):
+                return key
+    return None
+
+
 def main(d):
     d = Path(d)
     spec, facts, sol = (json.load(open(d / f)) for f in ("spec.json", "facts.json", "solved.json"))
@@ -111,7 +142,12 @@ def main(d):
                 if not 5.8 < z1 - z0 < 8.8:
                     why.append(f"a door {z1 - z0:.1f} ft tall")
                 if not -0.4 < sill < 7:
-                    why.append(f"a door sill {sill:.1f} ft above the ground")
+                    support = landing(spec, kept, kept[p["name"]], sol["boxes"][p["name"]]) if sill >= 7 else None
+                    if support:
+                        out.setdefault("upper_doors", {})[p["name"]] = dict(
+                            support=support, gap_ft=round(z0 - kept[support]["z"][1], 2))
+                    else:
+                        why.append(f"a door sill {sill:.1f} ft above the ground")
         if out["corner_px"] > 20:
             why.append(f"corners miss by {out['corner_px']} px")
         if s is not None and s < 0.58:
