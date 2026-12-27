@@ -243,3 +243,30 @@ test("the Cushing St landing uses only its ten vertices and the plaza needs the 
     assert.equal(trace(3438, 25, false, terrain).flatMap((r) => r.glass).length, 0);
   }
 });
+
+test("Fletcher Maynard keeps two round corners, the painted court, play roof and guarded gate", () => {
+  const n = 14585;
+  const { walls, fences } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const sites = new Map([[n, studies[n]]]);
+  const replaced = [...walls, ...fences].filter(([id, kind, , path]) => stationWork(sites, id, kind, path));
+  assert.deepEqual(
+    replaced.map((r) => r[0]),
+    [2394],
+  );
+  const [[id, kind, , path]] = replaced;
+  assert.ok(!stationWork(new Map(), id, kind, path));
+  assert.ok(!stationWork(sites, id, "WALL", path));
+  assert.ok(!stationWork(sites, id, kind, path.with(-1, 0)));
+  assert.ok(studies[n].paintedYard);
+  for (const grade of [true, false]) {
+    const log = trace(n, 25, false, grade);
+    const name = log[0].sign.map((s) => s[5]).join("");
+    assert.equal(name, "FLETCHERMAYNARDACADEMY".repeat(2));
+    assert.equal(log.filter((w) => w.glass.some(([, , , , h]) => h > 12)).length, 2);
+    assert.equal(log.flatMap((e) => e.glass).filter(([, , , , h]) => h > 12).length, 6);
+    assert.ok(log[0].apron.some(([, tone, mark]) => tone === 0x7ca4b2 && mark));
+    const roof = log[0].form.find(([, , , projection]) => projection === "plan")[0];
+    assert.ok(roof.every(([, y]) => y > 38.9 && y < 39.2));
+    assert.equal(log[0].box.filter(([, y, , , , , color]) => y === 48.32 && color === 0xf9f4e7).length, 3);
+  }
+});

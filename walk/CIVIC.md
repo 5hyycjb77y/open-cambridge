@@ -35,6 +35,14 @@ Opening positions, colors, trim depths, lettering, glazing, steps, signs, planti
 
 The 2010 school mesh includes a sloped surface over the front steps. Its lower edge sits 8.81 ft above the mesh floor. The unmeshed 10 ft footprint also covers part of those steps. I interpret it as part of the entrance plaza. Illustrated mode lowers only the ten terrace heights on a copy of the school mesh, from 8.81 and 11.74 ft to 1.31 and 5.28 ft above the local base. The second outline forms a low 4.03 ft plinth under the paving only while the school drawing is available. The seven treads, rails and all three levels are estimates from the photos and surrounding grade. Both rows keep their own parcel links, original heights and outlines in Geometry.
 
+## Fletcher Maynard Academy
+
+[Row 14585 · 567-6](../walk.html#F_765372_2958924~row-14585) spans [76-96](https://www.cambridgema.gov/propertydatabase/3256) and slivers of two other parcels. Point 690 gives 225 Windsor St while the parcel record says 171 Harvard St. The [school assessment](https://resources.finalsite.net/images/v1764113331/dvwyxicu05jmrk6vnyqv/fma.pdf#page=3), PDF pages 3–4, shows the yard, tall masonry arches, window detail, and play surface below the main roof. The [school’s family guide](https://resources.finalsite.net/images/v1764109292/hhz9dnvm5vqkjw6zubj2/fma_family_welcome_guide_handbook.pdf#page=1) and Assessing photograph show the blue gate, wave rail and stone portal.
+
+- The 2010 model captures two rounded corners as many short faces. The drawing follows two approximate arcs around these faces. It uses three tall panels per arc, four window levels along the classroom walls, and a stepped parapet above the doorway. The north entrance and portions of the side elevations are inferred.
+- The aerial locates the groups of solar panels on the upper roof and play markings and shades on the recessed roof. The lower deck sits about 39 ft above the model base. Court colors, climbing nets, paint and equipment are approximate.
+- Only this illustration substitutes an iron railing and painted gate for the generic rendering of fence 2394. It follows the whole survey path, including the inset opposite the entrance. The two curved planter walls remain. The gate is depicted closed. No changes were made to pedestrian routing.
+
 ## Recheck
 
 Run `node --test viewer/civic.test.mjs viewer/districts.test.mjs viewer/district-racks.test.mjs` after installing the viewer dependencies. The [architecture guide](DISTRICTS.md) describes the builds and browser checks. A different source date, peak, City ID, height, parcel list or unmeshed outline should trigger another review.

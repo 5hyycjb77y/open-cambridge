@@ -9,6 +9,7 @@ import { oconnell } from "./oconnell.mjs";
 import { annex } from "./annex.mjs";
 import { inman } from "./inman.mjs";
 import { haggerty, plaza } from "./haggerty.mjs";
+import { fletcher } from "./fletcher.mjs";
 
 const schedule = {
   3438: plaza,
@@ -17,6 +18,7 @@ const schedule = {
   8517: collins,
   8998: haggerty,
   9581: lexington,
+  14585: fletcher,
   15870: inman,
   18016: school,
 };
@@ -44,3 +46,4 @@ for (const [row, { draw, ...design }] of Object.entries(schedule)) {
 export function draw(f, p, study) {
   return schedule[f.row].draw(f, p, study);
 }
+export { schoolFence } from "./fletcher-yard.mjs";

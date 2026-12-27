@@ -55,7 +55,7 @@ function parapet(f, p, vertices, height, tone) {
 
 // Group the solar rows by rack. A continuous fascia and a few visible
 // columns preserve the raised silhouette when the inner rails drop out.
-function array(f, p, left, right, back, front, floor, top, rows, raised = true) {
+export function array(f, p, left, right, back, front, floor, top, rows, raised = true) {
   const w = right - left,
     d = front - back,
     x = (right + left) / 2,

@@ -216,6 +216,7 @@ export function stationWork(sites, id, kind, path) {
   }
   if (!sites || kind !== "FENCE") return false;
   let fence;
+  if (id === 2394 && sites.get(14585) === civic.studies[14585]) fence = civic.schoolFence;
   if (id === 3368 && sites.has(3751)) fence = boathouseFence;
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
   if (id === 3903 && sites.get(17874)?.morganEntry) fence = morganFence;
@@ -346,6 +347,10 @@ export function districtLayer({
             10 * (f.X + a * f.u + b * f.v),
             10 * (f.Y + a * f.v - b * f.u),
           ]);
+          // Tag painted school courts separately from the mapped sidewalk.
+          // A batch can include both painted and ordinary entrance slabs.
+          if (study.paintedYard) paving.types ??= Array(paving.pos.length / 3).fill(0);
+          paving.kind = study.paintedYard ? -1 : 0;
           paving.plane([ring], marking ? 0.38 : 0.357, new T.Color(tint));
         };
         pen.gravel = (...strip) => {

@@ -28,4 +28,9 @@ export const sources = {
     "School plaza · Cambridge Public Schools",
     "https://resources.finalsite.net/images/v1764113335/dy2yeficct4bfkqxciig/haggerty.pdf#page=3",
   ],
+  14585: [
+    "School survey · Cambridge Public Schools",
+    "https://resources.finalsite.net/images/v1764113331/dvwyxicu05jmrk6vnyqv/fma.pdf#page=4",
+    "225 Windsor St",
+  ],
 };
