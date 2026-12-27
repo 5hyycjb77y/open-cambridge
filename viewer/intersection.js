@@ -49,9 +49,10 @@ export function hampshirePaint() {
   return paint;
 }
 
-export function streetscape(group, streets, x, y, mats, omitRun, splitRun, overlap = 0) {
+export function streetscape(group, streets, x, y, mats, omitRun, splitRun, overlap = 0, playback = false) {
   drawPerimeters(group, streets.perimeters, x, y, mats, omitRun, splitRun, overlap);
-  const control = drawFurniture(group, objects, x, y, mats);
+  const furniture = playback ? objects.filter(([type]) => type !== "signal") : objects;
+  const control = drawFurniture(group, furniture, x, y, mats);
   if (Math.hypot(x - 3531.8, y + 2085.4) > 680) return control;
   const post = [];
   for (const [a, b, u] of [

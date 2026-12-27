@@ -1,0 +1,3457 @@
+{
+  "version": 1,
+  "as_of": "2026-12-25",
+  "coordinate_reference": "WGS84 [longitude, latitude]",
+  "local_coordinate_reference": "EPSG:2249 US survey feet minus [761000, 2963000], [east, north]",
+  "quantity": "Annual average daily motor-vehicle traffic (all classes)",
+  "interpretation": [
+    "One number per retained group; segments are a spatial footprint, never addends.",
+    "Rows with shared dependency IDs or copied inputs are not independent observations.",
+    "Route direction is the linear reference, not the AADT split. Two-way is an HPMS section convention supported by applicable physical evidence, not directional count data.",
+    "Use only as a coarse daily plausibility prior on the named reach, never as a raw sensor, hourly value, light-only count, day-type profile, or junction total.",
+    "No local-street, ramp, bridge, or grade-separated junction transfer by proximity."
+  ],
+  "sources": {
+    "massdot-traffic-inventory-2024": "https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/TrafficInventoryYearEnd/FeatureServer/1",
+    "massdot-road-inventory-2025": "https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/RoadInventoryYearEndFiles/FeatureServer/11",
+    "massdot-lrs-active-traffic": "https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/RoadInventoryLRS/FeatureServer/56",
+    "massdot-traffic-count-locations": "https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/TrafficCountLocations/FeatureServer/0",
+    "massdot-road-inventory-dictionary": "https://www.mass.gov/doc/road-inventory-data-dictionary/download",
+    "fhwa-hpms-field-manual": "https://www.fhwa.dot.gov/policyinformation/hpms/fieldmanual/page04.cfm"
+  },
+  "priors": [
+    {
+      "id": "concord-east-fresh-pond",
+      "corridor": "Concord Avenue",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        395005,
+        395006
+      ],
+      "note": "Representative reach east of Fresh Pond Parkway. The same assignment continues onto Garden at the Concord/Follen fork; do not transfer it there or count it again.",
+      "aadt": 17725,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2913014,
+          "record_id": "230062.903811.SE.16.153",
+          "street_name": "CONCORD AVENUE",
+          "route_id": "N153 EB",
+          "route_direction": "EB",
+          "from_measure": 0.3034,
+          "to_measure": 0.4003,
+          "start_lonlat": [
+            -71.1357957,
+            42.3846087
+          ],
+          "end_lonlat": [
+            -71.1340881,
+            42.3838487
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1357957,
+                42.3846087
+              ],
+              [
+                -71.1357948,
+                42.3846083
+              ],
+              [
+                -71.1346928,
+                42.3841226
+              ],
+              [
+                -71.1340881,
+                42.3838487
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -6437.0,
+                2388.1
+              ],
+              [
+                -6436.7,
+                2388.0
+              ],
+              [
+                -6138.2,
+                2212.2
+              ],
+              [
+                -5974.4,
+                2113.1
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        },
+        {
+          "object_id": 2913015,
+          "record_id": "230176.903742.SE.10.153",
+          "street_name": "CONCORD AVENUE",
+          "route_id": "N153 EB",
+          "route_direction": "EB",
+          "from_measure": 0.4003,
+          "to_measure": 0.4605,
+          "start_lonlat": [
+            -71.1340881,
+            42.3838487
+          ],
+          "end_lonlat": [
+            -71.1330378,
+            42.3833637
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1340881,
+                42.3838487
+              ],
+              [
+                -71.1340874,
+                42.3838484
+              ],
+              [
+                -71.133587,
+                42.3836183
+              ],
+              [
+                -71.1330382,
+                42.3833639
+              ],
+              [
+                -71.1330378,
+                42.3833637
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -5974.4,
+                2113.1
+              ],
+              [
+                -5974.2,
+                2113.0
+              ],
+              [
+                -5838.7,
+                2029.7
+              ],
+              [
+                -5690.0,
+                1937.7
+              ],
+              [
+                -5689.9,
+                1937.6
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "huron-east-fresh-pond",
+      "corridor": "Huron Avenue",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        411381
+      ],
+      "note": "East of Fresh Pond Parkway on N2493. The repeated value on this route also continues as Raymond and Upland; no separate anchor there.",
+      "aadt": 3926,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2939430,
+          "record_id": "229834.903482.NE.67.2493",
+          "street_name": "HURON AVENUE",
+          "route_id": "N2493 EB",
+          "route_direction": "EB",
+          "from_measure": 0.3463178,
+          "to_measure": 0.3892629,
+          "start_lonlat": [
+            -71.1381366,
+            42.3812515
+          ],
+          "end_lonlat": [
+            -71.1373188,
+            42.3813142
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1381366,
+                42.3812515
+              ],
+              [
+                -71.1373516,
+                42.381312
+              ],
+              [
+                -71.1373188,
+                42.3813142
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -7064.2,
+                1162.0
+              ],
+              [
+                -6852.2,
+                1184.9
+              ],
+              [
+                -6843.4,
+                1185.8
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 5,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "cambridge-trowbridge-roberts",
+      "corridor": "Cambridge Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        393527
+      ],
+      "note": "Trowbridge Street to Roberts Road; one mainline representative west of the 2024 City study. The same figure repeats eastward to near Lechmere; do not create several anchors.",
+      "aadt": 12458,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2910766,
+          "record_id": "232165.902777.SE.10.1480",
+          "street_name": "CAMBRIDGE STREET",
+          "route_id": "N1480 EB",
+          "route_direction": "EB",
+          "from_measure": 0.4599027,
+          "to_measure": 0.5241678,
+          "start_lonlat": [
+            -71.1100683,
+            42.3749377
+          ],
+          "end_lonlat": [
+            -71.1088479,
+            42.3747822
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1100683,
+                42.3749377
+              ],
+              [
+                -71.1094972,
+                42.3748485
+              ],
+              [
+                -71.1088479,
+                42.3747822
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                529.8,
+                -1105.5
+              ],
+              [
+                684.3,
+                -1137.3
+              ],
+              [
+                859.8,
+                -1160.7
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 4,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "mount-auburn-east-fresh-pond",
+      "corridor": "Mount Auburn Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        423692
+      ],
+      "note": "N328 mainline east of Fresh Pond Parkway. Do not propagate onto the Eliot Street continuation or Harvard Square SR2A loop.",
+      "aadt": 17754,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2959862,
+          "record_id": "229507.902812.SE.34.328",
+          "street_name": "MOUNT AUBURN STREET",
+          "route_id": "N328 EB",
+          "route_direction": "EB",
+          "from_measure": 0.1016,
+          "to_measure": 0.3189,
+          "start_lonlat": [
+            -71.1437891,
+            42.3753779
+          ],
+          "end_lonlat": [
+            -71.139717,
+            42.3749387
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1437891,
+                42.3753779
+              ],
+              [
+                -71.1433388,
+                42.3753928
+              ],
+              [
+                -71.142921,
+                42.3754005
+              ],
+              [
+                -71.1425439,
+                42.3753763
+              ],
+              [
+                -71.1419756,
+                42.3753031
+              ],
+              [
+                -71.1413018,
+                42.3751918
+              ],
+              [
+                -71.1405436,
+                42.3750662
+              ],
+              [
+                -71.139717,
+                42.3749387
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -8582.5,
+                -984.9
+              ],
+              [
+                -8460.8,
+                -979.0
+              ],
+              [
+                -8347.9,
+                -975.7
+              ],
+              [
+                -8246.0,
+                -984.1
+              ],
+              [
+                -8092.3,
+                -1010.1
+              ],
+              [
+                -7910.1,
+                -1049.9
+              ],
+              [
+                -7705.0,
+                -1094.8
+              ],
+              [
+                -7481.5,
+                -1140.4
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 4,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "brattle-west-of-fresh-pond",
+      "corridor": "Brattle Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        424102
+      ],
+      "note": "Use only the two-way N330 reach west of Fresh Pond Parkway; exclude the split approach and WB counterpart.",
+      "aadt": 14991,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2960572,
+          "record_id": "229446.902874.NE.66.330",
+          "street_name": "BRATTLE STREET",
+          "route_id": "N330 EB",
+          "route_direction": "EB",
+          "from_measure": 0.0648,
+          "to_measure": 0.1107996,
+          "start_lonlat": [
+            -71.1428596,
+            42.3757499
+          ],
+          "end_lonlat": [
+            -71.1420817,
+            42.3759004
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1428596,
+                42.3757499
+              ],
+              [
+                -71.1420817,
+                42.3759004
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -8331.9,
+                -848.3
+              ],
+              [
+                -8121.9,
+                -792.6
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "brattle-east-of-fresh-pond",
+      "corridor": "Brattle Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        393303
+      ],
+      "note": "N1463 just east of Fresh Pond Parkway, not the one-way Harvard Square end or SR2A continuation.",
+      "aadt": 9198,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2910353,
+          "record_id": "229629.902923.NE.84.1463",
+          "street_name": "BRATTLE STREET",
+          "route_id": "N1463 EB",
+          "route_direction": "EB",
+          "from_measure": 0.0,
+          "to_measure": 0.0528628,
+          "start_lonlat": [
+            -71.1407434,
+            42.3761579
+          ],
+          "end_lonlat": [
+            -71.1397488,
+            42.3763545
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1407434,
+                42.3761579
+              ],
+              [
+                -71.1397488,
+                42.3763545
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -7760.7,
+                -697.2
+              ],
+              [
+                -7492.2,
+                -624.4
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 4,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "fresh-pond-parkway-north-of-huron",
+      "corridor": "Fresh Pond Parkway",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "dependency_group": "us3-nb-interpolation-2022",
+      "road_inventory_object_ids": [
+        502835
+      ],
+      "note": "Two-way US3 section north of the Huron connector. This is interpolation, not a station or SR16 ramp count.",
+      "aadt": 16816,
+      "aadt_year": 2022,
+      "basis": "estimated",
+      "derivation_code": 6,
+      "derivation_label": "Pulled back from HPMS network estimation routine",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 3078173,
+          "record_id": "229264.903432.NE.20.3",
+          "street_name": "FRESH POND PARKWAY",
+          "route_id": "US3 NB",
+          "route_direction": "NB",
+          "from_measure": 59.4891105,
+          "to_measure": 59.6173,
+          "start_lonlat": [
+            -71.1445219,
+            42.3799722
+          ],
+          "end_lonlat": [
+            -71.1440564,
+            42.3816949
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1445219,
+                42.3799722
+              ],
+              [
+                -71.144585,
+                42.3802832
+              ],
+              [
+                -71.1446359,
+                42.3806269
+              ],
+              [
+                -71.1446513,
+                42.3807806
+              ],
+              [
+                -71.1446341,
+                42.3809373
+              ],
+              [
+                -71.1445843,
+                42.381121
+              ],
+              [
+                -71.1445797,
+                42.3811295
+              ],
+              [
+                -71.1445309,
+                42.3812202
+              ],
+              [
+                -71.1444327,
+                42.3813375
+              ],
+              [
+                -71.1443273,
+                42.3814435
+              ],
+              [
+                -71.1440771,
+                42.3816763
+              ],
+              [
+                -71.1440564,
+                42.3816949
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -8787.5,
+                688.5
+              ],
+              [
+                -8805.0,
+                801.8
+              ],
+              [
+                -8819.2,
+                927.0
+              ],
+              [
+                -8823.6,
+                983.0
+              ],
+              [
+                -8819.2,
+                1040.1
+              ],
+              [
+                -8806.1,
+                1107.1
+              ],
+              [
+                -8804.8,
+                1110.2
+              ],
+              [
+                -8791.8,
+                1143.3
+              ],
+              [
+                -8765.4,
+                1186.1
+              ],
+              [
+                -8737.1,
+                1224.9
+              ],
+              [
+                -8669.9,
+                1310.0
+              ],
+              [
+                -8664.3,
+                1316.8
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 4,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from neighbor interpolation"
+        }
+      ]
+    },
+    {
+      "id": "alewife-parkway-south-of-route-2",
+      "corridor": "Alewife Brook Parkway",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "dependency_group": "us3-nb-interpolation-2022",
+      "road_inventory_object_ids": [
+        502854,
+        502855
+      ],
+      "note": "Two-way US3 section south of Route 2. Shared interpolation series with Fresh Pond Parkway, not independent confirmation. No route 2 ramp transfer.",
+      "aadt": 14864,
+      "aadt_year": 2022,
+      "basis": "estimated",
+      "derivation_code": 6,
+      "derivation_label": "Pulled back from HPMS network estimation routine",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 3078202,
+          "record_id": "229593.905049.NW.14.3",
+          "street_name": "ALEWIFE BROOK PARKWAY",
+          "route_id": "US3 NB",
+          "route_direction": "NB",
+          "from_measure": 60.6478186,
+          "to_measure": 60.7389082,
+          "start_lonlat": [
+            -71.1405211,
+            42.3947465
+          ],
+          "end_lonlat": [
+            -71.1407205,
+            42.3960549
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1405211,
+                42.3947465
+              ],
+              [
+                -71.1405762,
+                42.3953262
+              ],
+              [
+                -71.1405717,
+                42.3954198
+              ],
+              [
+                -71.1406083,
+                42.3956312
+              ],
+              [
+                -71.1406533,
+                42.3958177
+              ],
+              [
+                -71.1407205,
+                42.3960549
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -7729.2,
+                6077.1
+              ],
+              [
+                -7745.0,
+                6288.3
+              ],
+              [
+                -7743.9,
+                6322.4
+              ],
+              [
+                -7754.1,
+                6399.4
+              ],
+              [
+                -7766.5,
+                6467.4
+              ],
+              [
+                -7785.0,
+                6553.7
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 4,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from neighbor interpolation"
+        }
+      ]
+    },
+    {
+      "id": "huron-west-near-belmont",
+      "corridor": "Huron Avenue",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        411155
+      ],
+      "note": "N2476 west reach near the Belmont line. No extension onto SR16 or N2493.",
+      "aadt": 8247,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2939047,
+          "record_id": "228361.903507.SE.39.2476",
+          "street_name": "HURON AVENUE",
+          "route_id": "N2476 EB",
+          "route_direction": "EB",
+          "from_measure": 0.0076352,
+          "to_measure": 0.2462,
+          "start_lonlat": [
+            -71.1577931,
+            42.3822203
+          ],
+          "end_lonlat": [
+            -71.1535422,
+            42.3806523
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1577931,
+                42.3822203
+              ],
+              [
+                -71.1575974,
+                42.3821596
+              ],
+              [
+                -71.1569363,
+                42.3819016
+              ],
+              [
+                -71.1565669,
+                42.3817851
+              ],
+              [
+                -71.1561717,
+                42.3816883
+              ],
+              [
+                -71.1556734,
+                42.3815776
+              ],
+              [
+                -71.1552541,
+                42.3814807
+              ],
+              [
+                -71.1549447,
+                42.3814027
+              ],
+              [
+                -71.1547043,
+                42.3812934
+              ],
+              [
+                -71.1544729,
+                42.3811329
+              ],
+              [
+                -71.1541817,
+                42.3809143
+              ],
+              [
+                -71.1539931,
+                42.3807922
+              ],
+              [
+                -71.1537869,
+                42.380715
+              ],
+              [
+                -71.1535422,
+                42.3806523
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -12376.4,
+                1493.1
+              ],
+              [
+                -12323.5,
+                1471.2
+              ],
+              [
+                -12144.5,
+                1377.9
+              ],
+              [
+                -12044.5,
+                1335.9
+              ],
+              [
+                -11937.6,
+                1301.0
+              ],
+              [
+                -11802.8,
+                1261.2
+              ],
+              [
+                -11689.3,
+                1226.4
+              ],
+              [
+                -11605.6,
+                1198.3
+              ],
+              [
+                -11540.5,
+                1158.7
+              ],
+              [
+                -11477.8,
+                1100.5
+              ],
+              [
+                -11398.8,
+                1021.1
+              ],
+              [
+                -11347.6,
+                976.8
+              ],
+              [
+                -11291.8,
+                948.9
+              ],
+              [
+                -11225.6,
+                926.3
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 5,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "rindge-west-of-mass-ave",
+      "corridor": "Rindge Avenue",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        409947
+      ],
+      "note": "One representative N2380 reach. Adjacent serial inventory rows repeat the same estimate.",
+      "aadt": 4168,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2936968,
+          "record_id": "230469.904808.SE.15.2380",
+          "street_name": "RINDGE AVENUE",
+          "route_id": "N2380 EB",
+          "route_direction": "EB",
+          "from_measure": 0.4989,
+          "to_measure": 0.5932889,
+          "start_lonlat": [
+            -71.130814,
+            42.3934085
+          ],
+          "end_lonlat": [
+            -71.1290593,
+            42.3929848
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.130814,
+                42.3934085
+              ],
+              [
+                -71.1304934,
+                42.3933399
+              ],
+              [
+                -71.129852,
+                42.393169
+              ],
+              [
+                -71.1290593,
+                42.3929848
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -5105.0,
+                5600.7
+              ],
+              [
+                -5018.2,
+                5576.1
+              ],
+              [
+                -4844.7,
+                5514.6
+              ],
+              [
+                -4630.3,
+                5448.4
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 5,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "mass-ave-southeast-central",
+      "corridor": "Massachusetts Avenue",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "dependency_group": "sr2a-eb-19584-2024",
+      "road_inventory_object_ids": [
+        491854
+      ],
+      "note": "Weak route interpolation on a two-way Central Square southeast reach; do not propagate to North Cambridge or the Brattle/Mount Auburn loop. Station 8037 excluded separately.",
+      "aadt": 19584,
+      "aadt_year": 2024,
+      "basis": "estimated",
+      "derivation_code": 6,
+      "derivation_label": "Pulled back from HPMS network estimation routine",
+      "source_code": "A",
+      "source_code_label": "State or local government agency: Actual count",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 3062591,
+          "record_id": "233074.901391.SE.11.2A",
+          "street_name": "MASSACHUSETTS AVENUE",
+          "route_id": "SR2A EB",
+          "route_direction": "EB",
+          "from_measure": 107.4147681,
+          "to_measure": 107.4875681,
+          "start_lonlat": [
+            -71.0990521,
+            42.3626596
+          ],
+          "end_lonlat": [
+            -71.0979549,
+            42.3619885
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.0990521,
+                42.3626596
+              ],
+              [
+                -71.0990516,
+                42.3626593
+              ],
+              [
+                -71.0979549,
+                42.3619885
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                3527.5,
+                -5566.1
+              ],
+              [
+                3527.6,
+                -5566.2
+              ],
+              [
+                3825.2,
+                -5809.3
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from route interpolation"
+        }
+      ]
+    },
+    {
+      "id": "hampshire-cardinal-to-broadway",
+      "corridor": "Hampshire Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "dependency_group": "n324-eb-18085-2021",
+      "road_inventory_object_ids": [
+        422565,
+        422566
+      ],
+      "note": "N324 Hampshire mainline. Same 2021 value also appears on Broadway and Main; do not transfer across the changed Broadway junction or use as a turn.",
+      "aadt": 18085,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2957934,
+          "record_id": "233540.901929.SE.10.324",
+          "street_name": "HAMPSHIRE STREET",
+          "route_id": "N324 EB",
+          "route_direction": "EB",
+          "from_measure": 1.8177,
+          "to_measure": 1.8861,
+          "start_lonlat": [
+            -71.0932502,
+            42.3675141
+          ],
+          "end_lonlat": [
+            -71.0923713,
+            42.3667846
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.0932502,
+                42.3675141
+              ],
+              [
+                -71.0932499,
+                42.3675138
+              ],
+              [
+                -71.0926332,
+                42.3670089
+              ],
+              [
+                -71.0923713,
+                42.3667846
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                5087.1,
+                -3789.6
+              ],
+              [
+                5087.2,
+                -3789.7
+              ],
+              [
+                5254.7,
+                -3972.9
+              ],
+              [
+                5325.9,
+                -4054.3
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "broadway-west-of-portland",
+      "corridor": "Broadway",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        393458
+      ],
+      "note": "N1475 west of Portland, not the Harvard Square one-way end or the downstream N324 series also on Hampshire. The redesign postdates the prior.",
+      "aadt": 10909,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2910637,
+          "record_id": "233507.901829.SE.52.1475",
+          "street_name": "BROADWAY",
+          "route_id": "N1475 EB",
+          "route_direction": "EB",
+          "from_measure": 1.3462161,
+          "to_measure": 1.3797502,
+          "start_lonlat": [
+            -71.0935012,
+            42.3663638
+          ],
+          "end_lonlat": [
+            -71.0929411,
+            42.3661332
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.0935012,
+                42.3663638
+              ],
+              [
+                -71.0929411,
+                42.3661332
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                5021.2,
+                -4209.1
+              ],
+              [
+                5173.0,
+                -4292.4
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 4,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "portland-south-of-broadway",
+      "corridor": "Portland Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        393482
+      ],
+      "note": "N1478 immediately south of Broadway. Do not extend north onto the newer Tech Square diversion or infer its impact here.",
+      "aadt": 9143,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2910679,
+          "record_id": "233577.901726.NE.11.1478",
+          "street_name": "PORTLAND STREET",
+          "route_id": "N1478 NB",
+          "route_direction": "NB",
+          "from_measure": 0.2332231,
+          "to_measure": 0.3049521,
+          "start_lonlat": [
+            -71.092629,
+            42.3648402
+          ],
+          "end_lonlat": [
+            -71.0920951,
+            42.3657993
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.092629,
+                42.3648402
+              ],
+              [
+                -71.0925544,
+                42.3649952
+              ],
+              [
+                -71.0922875,
+                42.3654714
+              ],
+              [
+                -71.0920951,
+                42.3657993
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                5259.6,
+                -4763.2
+              ],
+              [
+                5279.5,
+                -4706.6
+              ],
+              [
+                5350.8,
+                -4532.7
+              ],
+              [
+                5402.2,
+                -4413.0
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 4,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "columbia-near-main",
+      "corridor": "Columbia Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        386546
+      ],
+      "note": "Grown prior near MassDOT station 8003 (point OID 306); not a fresh station tally. Its influence also appears on Main and Webster; use once.",
+      "aadt": 3156,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": "8003",
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2899723,
+          "record_id": "232964.901524.N.23.1207",
+          "street_name": "COLUMBIA STREET",
+          "route_id": "N1207 NB",
+          "route_direction": "NB",
+          "from_measure": 0.0250028,
+          "to_measure": 0.0264702,
+          "start_lonlat": [
+            -71.099823,
+            42.3635222
+          ],
+          "end_lonlat": [
+            -71.0998229,
+            42.3635434
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.099823,
+                42.3635222
+              ],
+              [
+                -71.0998229,
+                42.3635434
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                3317.7,
+                -5252.7
+              ],
+              [
+                3317.7,
+                -5245.0
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 4,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "main-west-kendall",
+      "corridor": "Main Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        422301
+      ],
+      "note": "N323 west of the Kendall split. No extension onto divided links, state bridge or the short N1207 alias near Columbia.",
+      "aadt": 11543,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2957429,
+          "record_id": "234131.901404.SE.77.323",
+          "street_name": "MAIN STREET",
+          "route_id": "N323 EB",
+          "route_direction": "EB",
+          "from_measure": 0.7486,
+          "to_measure": 0.7991576,
+          "start_lonlat": [
+            -71.0861311,
+            42.3624382
+          ],
+          "end_lonlat": [
+            -71.0851961,
+            42.3623653
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.0861311,
+                42.3624382
+              ],
+              [
+                -71.0861305,
+                42.3624382
+              ],
+              [
+                -71.0851961,
+                42.3623653
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                7019.9,
+                -5630.1
+              ],
+              [
+                7020.1,
+                -5630.1
+              ],
+              [
+                7272.7,
+                -5655.4
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 1,
+          "opp_lanes": 1,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "binney-at-fulkerson-west",
+      "corridor": "Binney Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        467737
+      ],
+      "note": "Western N5703 through reach as far as Fulkerson. East Binney N2414 divided coverage is unresolved.",
+      "aadt": 7876,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 3030078,
+          "record_id": "233793.901950.SE.22.5703",
+          "street_name": "BINNEY STREET",
+          "route_id": "N5703 EB",
+          "route_direction": "EB",
+          "from_measure": 0.0,
+          "to_measure": 0.1370034,
+          "start_lonlat": [
+            -71.0909505,
+            42.3677489
+          ],
+          "end_lonlat": [
+            -71.0886082,
+            42.3667975
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.0909505,
+                42.3677489
+              ],
+              [
+                -71.0905593,
+                42.3676214
+              ],
+              [
+                -71.0900528,
+                42.3674497
+              ],
+              [
+                -71.0895876,
+                42.3672652
+              ],
+              [
+                -71.0891914,
+                42.3670798
+              ],
+              [
+                -71.0891748,
+                42.367072
+              ],
+              [
+                -71.0888938,
+                42.3669406
+              ],
+              [
+                -71.0886082,
+                42.3667975
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                5708.1,
+                -3701.1
+              ],
+              [
+                5814.1,
+                -3747.0
+              ],
+              [
+                5951.2,
+                -3808.9
+              ],
+              [
+                6077.3,
+                -3875.5
+              ],
+              [
+                6184.7,
+                -3942.6
+              ],
+              [
+                6189.2,
+                -3945.4
+              ],
+              [
+                6265.3,
+                -3993.0
+              ],
+              [
+                6342.8,
+                -4044.7
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 4,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "third-near-binney",
+      "corridor": "Third Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        393502
+      ],
+      "note": "Third Street near Binney. One representative N1479 reach; prefer matched local observations where available.",
+      "aadt": 11310,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2910719,
+          "record_id": "234446.901886.NE.75.1479",
+          "street_name": "THIRD STREET",
+          "route_id": "N1479 NB",
+          "route_direction": "NB",
+          "from_measure": 0.2963257,
+          "to_measure": 0.3447621,
+          "start_lonlat": [
+            -71.0819872,
+            42.3664049
+          ],
+          "end_lonlat": [
+            -71.081641,
+            42.3670378
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.0819872,
+                42.3664049
+              ],
+              [
+                -71.0819864,
+                42.3664063
+              ],
+              [
+                -71.081641,
+                42.3670378
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                8132.7,
+                -4179.1
+              ],
+              [
+                8133.0,
+                -4178.6
+              ],
+              [
+                8225.2,
+                -3948.0
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 4,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "first-north-of-binney",
+      "corridor": "First Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        410267
+      ],
+      "note": "N2413 north of Binney; not the one-way N5920 assignment or the inconsistent First Street labels on the parkway network.",
+      "aadt": 6618,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2937542,
+          "record_id": "234751.901757.NE.78.2413",
+          "street_name": "FIRST STREET",
+          "route_id": "N2413 NB",
+          "route_direction": "NB",
+          "from_measure": 0.0439,
+          "to_measure": 0.0898,
+          "start_lonlat": [
+            -71.078197,
+            42.3652039
+          ],
+          "end_lonlat": [
+            -71.0780386,
+            42.3658988
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.078197,
+                42.3652039
+              ],
+              [
+                -71.0780386,
+                42.3658988
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                9159.2,
+                -4611.7
+              ],
+              [
+                9200.7,
+                -4358.3
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 5,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "craigie-dam-southeast-two-way",
+      "corridor": "Charles River Dam / Craigie",
+      "network_name_hint": "Monsignor OBrien Hwy",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        490429,
+        490430
+      ],
+      "note": "SR28 primary two-way reach to the divided split. 2023 interpolation; do not propagate to the divided approach or count other repeated records. City network name differs only on the matched reach.",
+      "aadt": 47788,
+      "aadt_year": 2023,
+      "basis": "estimated",
+      "derivation_code": 6,
+      "derivation_label": "Pulled back from HPMS network estimation routine",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 3060739,
+          "record_id": "235315.902062.NW.96.28",
+          "street_name": "CHARLES RIVER DAM",
+          "route_id": "SR28 NB",
+          "route_direction": "NB",
+          "from_measure": 123.6944,
+          "to_measure": 123.7545078,
+          "start_lonlat": [
+            -71.0707699,
+            42.3680212
+          ],
+          "end_lonlat": [
+            -71.0717408,
+            42.3685112
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.0707699,
+                42.3680212
+              ],
+              [
+                -71.0717408,
+                42.3685112
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                11161.2,
+                -3575.0
+              ],
+              [
+                10897.9,
+                -3397.8
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 4,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from neighbor interpolation"
+        }
+      ]
+    },
+    {
+      "id": "western-ave-westbound-near-central",
+      "corridor": "Western Avenue",
+      "use": "weak_daily_prior",
+      "count_scope": "one_way",
+      "count_direction": "WB",
+      "road_inventory_object_ids": [
+        422982
+      ],
+      "note": "N325 street westbound (one-way FT, not a measured directional tally). Keep on the Cambridge street reach; no bridge or River Street transfer.",
+      "aadt": 20091,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "segments": [
+        {
+          "object_id": 2958660,
+          "record_id": "232490.901709.SW.96.325",
+          "street_name": "WESTERN AVENUE",
+          "route_id": "N325 WB",
+          "route_direction": "WB",
+          "from_measure": 0.0537,
+          "to_measure": 0.11,
+          "start_lonlat": [
+            -71.1049951,
+            42.3652617
+          ],
+          "end_lonlat": [
+            -71.1061593,
+            42.3651585
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1049951,
+                42.3652617
+              ],
+              [
+                -71.1056493,
+                42.365213
+              ],
+              [
+                -71.1061593,
+                42.3651585
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                1917.0,
+                -4625.3
+              ],
+              [
+                1740.2,
+                -4643.9
+              ],
+              [
+                1602.5,
+                -4664.4
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 1,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "putnam-cambridgeport",
+      "corridor": "Putnam Avenue",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        393386
+      ],
+      "note": "One two-way N1470 representative in Cambridgeport, not the terminal one-way continuation.",
+      "aadt": 9432,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2910499,
+          "record_id": "231853.901228.NW.18.1470",
+          "street_name": "PUTNAM AVENUE",
+          "route_id": "N1470 NB",
+          "route_direction": "NB",
+          "from_measure": 0.4746611,
+          "to_measure": 0.5903,
+          "start_lonlat": [
+            -71.1128096,
+            42.360159
+          ],
+          "end_lonlat": [
+            -71.1134627,
+            42.361706
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1128096,
+                42.360159
+              ],
+              [
+                -71.1130159,
+                42.3603034
+              ],
+              [
+                -71.1131333,
+                42.3604439
+              ],
+              [
+                -71.1132183,
+                42.3605556
+              ],
+              [
+                -71.1132661,
+                42.3606519
+              ],
+              [
+                -71.1133048,
+                42.3607376
+              ],
+              [
+                -71.1134624,
+                42.361704
+              ],
+              [
+                -71.1134627,
+                42.361706
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -186.5,
+                -6494.5
+              ],
+              [
+                -242.5,
+                -6442.2
+              ],
+              [
+                -274.4,
+                -6391.1
+              ],
+              [
+                -297.6,
+                -6350.5
+              ],
+              [
+                -310.6,
+                -6315.5
+              ],
+              [
+                -321.3,
+                -6284.3
+              ],
+              [
+                -365.4,
+                -5932.3
+              ],
+              [
+                -365.5,
+                -5931.6
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 4,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "harvard-st-west-two-way",
+      "corridor": "Harvard Street",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        410307,
+        410308
+      ],
+      "note": "N2417 two-way west reach; no transfer to the one-way continuation or short Harvard Street route N1205.",
+      "aadt": 4134,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2937600,
+          "record_id": "232105.902347.SE.10.2417",
+          "street_name": "HARVARD STREET",
+          "route_id": "N2417 EB",
+          "route_direction": "EB",
+          "from_measure": 0.2624016,
+          "to_measure": 0.3272809,
+          "start_lonlat": [
+            -71.1108138,
+            42.3711264
+          ],
+          "end_lonlat": [
+            -71.1096145,
+            42.3708151
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1108138,
+                42.3711264
+              ],
+              [
+                -71.1098194,
+                42.3708743
+              ],
+              [
+                -71.1096145,
+                42.3708151
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                334.7,
+                -2495.3
+              ],
+              [
+                603.8,
+                -2586.0
+              ],
+              [
+                659.3,
+                -2607.3
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 5,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        },
+        {
+          "object_id": 2937601,
+          "record_id": "232154.902329.SE.30.2417",
+          "street_name": "HARVARD STREET",
+          "route_id": "N2417 EB",
+          "route_direction": "EB",
+          "from_measure": 0.3272809,
+          "to_measure": 0.3273,
+          "start_lonlat": [
+            -71.1096145,
+            42.3708151
+          ],
+          "end_lonlat": [
+            -71.1096142,
+            42.370815
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1096145,
+                42.3708151
+              ],
+              [
+                -71.1096142,
+                42.370815
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                659.3,
+                -2607.3
+              ],
+              [
+                659.4,
+                -2607.3
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 5,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        },
+        {
+          "object_id": 2937602,
+          "record_id": "232265.902288.SE.23.2417",
+          "street_name": "HARVARD STREET",
+          "route_id": "N2417 EB",
+          "route_direction": "EB",
+          "from_measure": 0.3273,
+          "to_measure": 0.4743577,
+          "start_lonlat": [
+            -71.1096142,
+            42.370815
+          ],
+          "end_lonlat": [
+            -71.1069209,
+            42.3700581
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1096142,
+                42.370815
+              ],
+              [
+                -71.1086633,
+                42.3705384
+              ],
+              [
+                -71.1076779,
+                42.3702745
+              ],
+              [
+                -71.1069209,
+                42.3700581
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                659.4,
+                -2607.3
+              ],
+              [
+                916.8,
+                -2707.0
+              ],
+              [
+                1183.5,
+                -2801.9
+              ],
+              [
+                1388.5,
+                -2879.8
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 5,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "memorial-hawthorn-connector",
+      "corridor": "Memorial Drive / Hawthorn connector",
+      "network_name_hint": "Hawthorn St",
+      "use": "weak_daily_prior",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        468625
+      ],
+      "note": "N618 two-way Hawthorn connector only, near Mount Auburn. Active LRS grown value, not a new count; direction fields null. No transfer to the divided branch or to the riverside US3 mainline.",
+      "aadt": 15095,
+      "aadt_year": 2025,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-lrs-active-traffic",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 898736,
+          "record_id": null,
+          "street_name": "MEMORIAL DRIVE",
+          "route_id": "N618 NB",
+          "route_direction": "NB",
+          "from_measure": 0.0613345,
+          "to_measure": 0.085884,
+          "start_lonlat": [
+            -71.126523,
+            42.3740953
+          ],
+          "end_lonlat": [
+            -71.1264239,
+            42.3744434
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.126523,
+                42.3740953
+              ],
+              [
+                -71.1264971,
+                42.3741863
+              ],
+              [
+                -71.1264239,
+                42.3744434
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -3915.0,
+                -1432.4
+              ],
+              [
+                -3908.2,
+                -1399.2
+              ],
+              [
+                -3888.8,
+                -1305.4
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": null,
+          "qc_code": "AADT from previous year AADT and grown",
+          "live_global_id": "{AD496E2D-A3A7-4F8F-81EC-5AE7B979DA21}",
+          "event_data_date_epoch_ms": 1748736000000,
+          "aadt_primary_direction": null,
+          "aadt_opposite_direction": null
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "memorial-mass-ave-surface-east",
+      "corridor": "Memorial Drive",
+      "use": "excluded",
+      "count_scope": "unknown",
+      "road_inventory_object_ids": [
+        468808
+      ],
+      "note": "Verified surface reach east of Massachusetts Avenue, not SR3 NB underpass. Opposite path exists but count coverage is unresolved. 2024 TestDate is not the 2021 AADT vintage.",
+      "aadt": 32072,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 3031458,
+          "record_id": "233646.900886.SW.20.647",
+          "street_name": "MEMORIAL DRIVE",
+          "route_id": "N647 NB",
+          "route_direction": "NB",
+          "from_measure": 0.0,
+          "to_measure": 0.128516,
+          "start_lonlat": [
+            -71.0904752,
+            42.3581364
+          ],
+          "end_lonlat": [
+            -71.0927617,
+            42.3575469
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.0904752,
+                42.3581364
+              ],
+              [
+                -71.0910705,
+                42.3579486
+              ],
+              [
+                -71.0914372,
+                42.3578145
+              ],
+              [
+                -71.0915994,
+                42.3577531
+              ],
+              [
+                -71.0923832,
+                42.3574897
+              ],
+              [
+                -71.0925163,
+                42.3574655
+              ],
+              [
+                -71.0925872,
+                42.357469
+              ],
+              [
+                -71.0926557,
+                42.3574939
+              ],
+              [
+                -71.0927617,
+                42.3575469
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                5853.4,
+                -7203.4
+              ],
+              [
+                5692.8,
+                -7272.6
+              ],
+              [
+                5593.9,
+                -7322.0
+              ],
+              [
+                5550.2,
+                -7344.6
+              ],
+              [
+                5338.8,
+                -7441.6
+              ],
+              [
+                5302.9,
+                -7450.5
+              ],
+              [
+                5283.7,
+                -7449.4
+              ],
+              [
+                5265.2,
+                -7440.4
+              ],
+              [
+                5236.4,
+                -7421.2
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 2,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "memorial-mass-ave-underpass",
+      "corridor": "Memorial Drive",
+      "use": "excluded",
+      "count_scope": "unknown",
+      "road_inventory_object_ids": [
+        492095
+      ],
+      "note": "Grade-separated SR3 underpass; split carriageways and interpolated AADT. Never add to surface flow or assign directly to Mass Ave.",
+      "aadt": 20107,
+      "aadt_year": 2020,
+      "basis": "estimated",
+      "derivation_code": 6,
+      "derivation_label": "Pulled back from HPMS network estimation routine",
+      "source_code": "A",
+      "source_code_label": "State or local government agency: Actual count",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 3062825,
+          "record_id": "233717.900917.SW.46.3",
+          "street_name": "MEMORIAL DRIVE UNDERPASS",
+          "route_id": "SR3 NB",
+          "route_direction": "NB",
+          "from_measure": 55.4073939,
+          "to_measure": 55.4361,
+          "start_lonlat": [
+            -71.0904754,
+            42.3581363
+          ],
+          "end_lonlat": [
+            -71.0909491,
+            42.3579154
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.0904754,
+                42.3581363
+              ],
+              [
+                -71.0906622,
+                42.3580648
+              ],
+              [
+                -71.0907855,
+                42.3579992
+              ],
+              [
+                -71.0909491,
+                42.3579154
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                5853.3,
+                -7203.4
+              ],
+              [
+                5803.0,
+                -7229.8
+              ],
+              [
+                5769.8,
+                -7253.8
+              ],
+              [
+                5725.7,
+                -7284.6
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 2,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from route interpolation"
+        },
+        {
+          "object_id": 3062826,
+          "record_id": "233630.900864.SW.15.3",
+          "street_name": "MEMORIAL DRIVE UNDERPASS",
+          "route_id": "SR3 NB",
+          "route_direction": "NB",
+          "from_measure": 55.4361,
+          "to_measure": 55.5344443,
+          "start_lonlat": [
+            -71.0909491,
+            42.3579154
+          ],
+          "end_lonlat": [
+            -71.0926556,
+            42.3572696
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.0909491,
+                42.3579154
+              ],
+              [
+                -71.0910172,
+                42.3578806
+              ],
+              [
+                -71.0912809,
+                42.3577448
+              ],
+              [
+                -71.091402,
+                42.3576918
+              ],
+              [
+                -71.0917134,
+                42.3575874
+              ],
+              [
+                -71.0921228,
+                42.3574504
+              ],
+              [
+                -71.0926332,
+                42.3572772
+              ],
+              [
+                -71.0926556,
+                42.3572696
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                5725.7,
+                -7284.6
+              ],
+              [
+                5707.3,
+                -7297.4
+              ],
+              [
+                5636.3,
+                -7347.2
+              ],
+              [
+                5603.7,
+                -7366.7
+              ],
+              [
+                5519.7,
+                -7405.1
+              ],
+              [
+                5409.3,
+                -7455.5
+              ],
+              [
+                5271.6,
+                -7519.3
+              ],
+              [
+                5265.6,
+                -7522.1
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 2,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from route interpolation"
+        }
+      ]
+    },
+    {
+      "id": "memorial-us3-harvard",
+      "corridor": "Memorial Drive",
+      "use": "excluded",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        502819
+      ],
+      "note": "2013 US3 interpolation copied across materially different parkway reaches. The station 8103 assignment farther west is also 2013 in this snapshot.",
+      "aadt": 18614,
+      "aadt_year": 2013,
+      "basis": "estimated",
+      "derivation_code": 6,
+      "derivation_label": "Pulled back from HPMS network estimation routine",
+      "source_code": "A",
+      "source_code_label": "State or local government agency: Actual count",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 3078148,
+          "record_id": "231275.902216.NW.36.3",
+          "street_name": "MEMORIAL DRIVE",
+          "route_id": "US3 NB",
+          "route_direction": "NB",
+          "from_measure": 57.755,
+          "to_measure": 57.9805,
+          "start_lonlat": [
+            -71.118118,
+            42.3695916
+          ],
+          "end_lonlat": [
+            -71.1224542,
+            42.3698248
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.118118,
+                42.3695916
+              ],
+              [
+                -71.1181188,
+                42.3695919
+              ],
+              [
+                -71.1182347,
+                42.3696275
+              ],
+              [
+                -71.1186185,
+                42.3697126
+              ],
+              [
+                -71.1189547,
+                42.3697689
+              ],
+              [
+                -71.1190438,
+                42.3697838
+              ],
+              [
+                -71.1194723,
+                42.369824
+              ],
+              [
+                -71.1198011,
+                42.3698448
+              ],
+              [
+                -71.1200964,
+                42.3698447
+              ],
+              [
+                -71.1205084,
+                42.369819
+              ],
+              [
+                -71.1208559,
+                42.3697752
+              ],
+              [
+                -71.1209798,
+                42.3697593
+              ],
+              [
+                -71.121425,
+                42.3697298
+              ],
+              [
+                -71.1217108,
+                42.3697228
+              ],
+              [
+                -71.121902,
+                42.3697268
+              ],
+              [
+                -71.122196,
+                42.3697599
+              ],
+              [
+                -71.122275,
+                42.3697798
+              ],
+              [
+                -71.1224542,
+                42.3698248
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -1636.6,
+                -3063.6
+              ],
+              [
+                -1636.8,
+                -3063.5
+              ],
+              [
+                -1668.1,
+                -3050.6
+              ],
+              [
+                -1772.0,
+                -3020.1
+              ],
+              [
+                -1862.9,
+                -3000.0
+              ],
+              [
+                -1887.0,
+                -2994.6
+              ],
+              [
+                -2002.9,
+                -2980.5
+              ],
+              [
+                -2091.8,
+                -2973.3
+              ],
+              [
+                -2171.6,
+                -2973.7
+              ],
+              [
+                -2282.9,
+                -2983.6
+              ],
+              [
+                -2376.7,
+                -3000.0
+              ],
+              [
+                -2410.2,
+                -3005.9
+              ],
+              [
+                -2530.4,
+                -3017.2
+              ],
+              [
+                -2607.6,
+                -3020.1
+              ],
+              [
+                -2659.3,
+                -3018.8
+              ],
+              [
+                -2738.8,
+                -3007.1
+              ],
+              [
+                -2760.2,
+                -3000.0
+              ],
+              [
+                -2808.7,
+                -2983.8
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 4,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from route interpolation"
+        }
+      ]
+    },
+    {
+      "id": "mass-ave-station-8037-mismatch",
+      "corridor": "Massachusetts Avenue",
+      "use": "excluded",
+      "count_scope": "unknown",
+      "road_inventory_object_ids": [
+        491817
+      ],
+      "station_point_object_id": 1182,
+      "note": "MassDOT marks actual, but the station point is about 1.1 km from its assigned row on a divided corridor; no count direction or ground truth confirmed.",
+      "aadt": 19584,
+      "aadt_year": 2024,
+      "basis": "actual",
+      "derivation_code": 1,
+      "derivation_label": "Actual",
+      "source_code": "A",
+      "source_code_label": "State or local government agency: Actual count",
+      "station_id": "8037",
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 3062495,
+          "record_id": "230829.904808.SE.14.2A",
+          "street_name": "MASSACHUSETTS AVENUE",
+          "route_id": "SR2A EB",
+          "route_direction": "EB",
+          "from_measure": 104.4246681,
+          "to_measure": 104.5162681,
+          "start_lonlat": [
+            -71.1261432,
+            42.3936903
+          ],
+          "end_lonlat": [
+            -71.125017,
+            42.392659
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1261432,
+                42.3936903
+              ],
+              [
+                -71.1261423,
+                42.3936893
+              ],
+              [
+                -71.1261274,
+                42.3936747
+              ],
+              [
+                -71.1257377,
+                42.3933386
+              ],
+              [
+                -71.1253696,
+                42.3929888
+              ],
+              [
+                -71.1253474,
+                42.3929677
+              ],
+              [
+                -71.125017,
+                42.392659
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -3843.7,
+                5708.9
+              ],
+              [
+                -3843.4,
+                5708.6
+              ],
+              [
+                -3839.4,
+                5703.3
+              ],
+              [
+                -3733.6,
+                5581.3
+              ],
+              [
+                -3633.6,
+                5454.2
+              ],
+              [
+                -3627.6,
+                5446.5
+              ],
+              [
+                -3537.8,
+                5334.4
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 2,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from assigned Station"
+        }
+      ]
+    },
+    {
+      "id": "garden-sherman-obsolete-operation",
+      "corridor": "Garden Street",
+      "use": "excluded",
+      "count_scope": "unknown",
+      "road_inventory_object_ids": [
+        409965
+      ],
+      "note": "City documents eastbound-only operation since 2022 and retained in 2026, unlike the Road Inventory two-way coding on this reach. Do not copy to Sherman.",
+      "aadt": 7034,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 14,
+      "derivation_label": "Grown from Prior Year HPMS Network",
+      "source_code": "B",
+      "source_code_label": "State or local government agency: Other count method",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2937002,
+          "record_id": "230816.903457.NW.97.2382",
+          "street_name": "GARDEN STREET",
+          "route_id": "N2382 NB",
+          "route_direction": "NB",
+          "from_measure": 0.1879,
+          "to_measure": 0.2498623,
+          "start_lonlat": [
+            -71.1254852,
+            42.380651
+          ],
+          "end_lonlat": [
+            -71.126118,
+            42.3813892
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1254852,
+                42.380651
+              ],
+              [
+                -71.1256989,
+                42.3809062
+              ],
+              [
+                -71.1257958,
+                42.3810178
+              ],
+              [
+                -71.126118,
+                42.3813892
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -3645.1,
+                957.9
+              ],
+              [
+                -3703.2,
+                1050.6
+              ],
+              [
+                -3729.6,
+                1091.2
+              ],
+              [
+                -3817.2,
+                1226.2
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 5,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from previous year AADT and grown"
+        }
+      ]
+    },
+    {
+      "id": "prospect-pre-2020",
+      "corridor": "Prospect Street",
+      "use": "excluded",
+      "count_scope": "two_way",
+      "road_inventory_object_ids": [
+        423457
+      ],
+      "note": "2012 annual interpolation is stale; City's Broadway 2024 daytime movements are useful separately, not annual coverage.",
+      "aadt": 22890,
+      "aadt_year": 2012,
+      "basis": "estimated",
+      "derivation_code": 6,
+      "derivation_label": "Pulled back from HPMS network estimation routine",
+      "source_code": "A",
+      "source_code_label": "State or local government agency: Actual count",
+      "station_id": null,
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2959447,
+          "record_id": "232833.902111.NE.12.327",
+          "street_name": "PROSPECT STREET",
+          "route_id": "N327 NB",
+          "route_direction": "NB",
+          "from_measure": 0.2294,
+          "to_measure": 0.312,
+          "start_lonlat": [
+            -71.1017504,
+            42.368311
+          ],
+          "end_lonlat": [
+            -71.1010112,
+            42.3693255
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1017504,
+                42.368311
+              ],
+              [
+                -71.1010112,
+                42.3693255
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                2788.6,
+                -3510.0
+              ],
+              [
+                2986.7,
+                -3139.4
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from route interpolation"
+        }
+      ]
+    },
+    {
+      "id": "river-st-pre-2020",
+      "corridor": "River Street",
+      "use": "excluded",
+      "count_scope": "one_way",
+      "count_direction": "EB",
+      "road_inventory_object_ids": [
+        381694
+      ],
+      "note": "Stale assigned AADT on a one-way approach; no transfer from/to Western Avenue or the bridge.",
+      "aadt": 19334,
+      "aadt_year": 2017,
+      "basis": "grown",
+      "derivation_code": 3,
+      "derivation_label": "Grown",
+      "source_code": "A",
+      "source_code_label": "State or local government agency: Actual count",
+      "station_id": "S16-026-049-36",
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "segments": [
+        {
+          "object_id": 2892272,
+          "record_id": "231606.901278.NE.68.081",
+          "street_name": "RIVER STREET",
+          "route_id": "N081 EB",
+          "route_direction": "EB",
+          "from_measure": 3.6490252,
+          "to_measure": 3.6917486,
+          "start_lonlat": [
+            -71.1167186,
+            42.3612511
+          ],
+          "end_lonlat": [
+            -71.1159499,
+            42.361492
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.1167186,
+                42.3612511
+              ],
+              [
+                -71.116116,
+                42.3614333
+              ],
+              [
+                -71.1159499,
+                42.361492
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                -1244.7,
+                -6101.3
+              ],
+              [
+                -1082.2,
+                -6034.2
+              ],
+              [
+                -1037.4,
+                -6012.6
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 0,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from assigned Station"
+        }
+      ]
+    },
+    {
+      "id": "land-station-8420",
+      "corridor": "Edwin H Land Boulevard",
+      "use": "excluded",
+      "count_scope": "unknown",
+      "road_inventory_object_ids": [
+        425208
+      ],
+      "note": "Repeat assigned station across divided carriageways; volume coverage and placement not established.",
+      "aadt": 27638,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 3,
+      "derivation_label": "Grown",
+      "source_code": "A",
+      "source_code_label": "State or local government agency: Actual count",
+      "station_id": "8420",
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 2962469,
+          "record_id": "235029.901983.NE.74.337",
+          "street_name": "EDWIN H LAND BOULEVARD",
+          "route_id": "N337 NB",
+          "route_direction": "NB",
+          "from_measure": 0.7463,
+          "to_measure": 0.7924647,
+          "start_lonlat": [
+            -71.074996,
+            42.3672973
+          ],
+          "end_lonlat": [
+            -71.0744729,
+            42.3678421
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.074996,
+                42.3672973
+              ],
+              [
+                -71.074584,
+                42.3677244
+              ],
+              [
+                -71.0744729,
+                42.3678421
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                10020.4,
+                -3844.6
+              ],
+              [
+                10131.0,
+                -3688.3
+              ],
+              [
+                10160.8,
+                -3645.3
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 3,
+          "opp_lanes": 2,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from assigned Station"
+        }
+      ]
+    },
+    {
+      "id": "obrien-station-8111",
+      "corridor": "Monsignor O'Brien Highway",
+      "use": "excluded",
+      "count_scope": "unknown",
+      "road_inventory_object_ids": [
+        490433
+      ],
+      "note": "Assigned station on divided route; no validated directional split or total.",
+      "aadt": 28357,
+      "aadt_year": 2021,
+      "basis": "grown",
+      "derivation_code": 3,
+      "derivation_label": "Grown",
+      "source_code": "A",
+      "source_code_label": "State or local government agency: Actual count",
+      "station_id": "8111",
+      "source": "massdot-traffic-inventory-2024",
+      "units": "motor_vehicles_per_day",
+      "count_direction": null,
+      "segments": [
+        {
+          "object_id": 3060746,
+          "record_id": "234992.902288.NW.19.28",
+          "street_name": "MONSIGNOR OBRIEN HIGHWAY",
+          "route_id": "SR28 NB",
+          "route_direction": "NB",
+          "from_measure": 123.9096,
+          "to_measure": 124.0299,
+          "start_lonlat": [
+            -71.0742065,
+            42.3698134
+          ],
+          "end_lonlat": [
+            -71.0760412,
+            42.3708956
+          ],
+          "paths_lonlat": [
+            [
+              [
+                -71.0742065,
+                42.3698134
+              ],
+              [
+                -71.0743654,
+                42.3698897
+              ],
+              [
+                -71.0747391,
+                42.3700893
+              ],
+              [
+                -71.0752607,
+                42.3703721
+              ],
+              [
+                -71.0755415,
+                42.3705324
+              ],
+              [
+                -71.0759406,
+                42.3708122
+              ],
+              [
+                -71.0760412,
+                42.3708956
+              ]
+            ]
+          ],
+          "paths_local_ft": [
+            [
+              [
+                10229.2,
+                -2926.6
+              ],
+              [
+                10186.1,
+                -2899.0
+              ],
+              [
+                10084.8,
+                -2826.7
+              ],
+              [
+                9943.3,
+                -2724.4
+              ],
+              [
+                9867.2,
+                -2666.4
+              ],
+              [
+                9758.8,
+                -2564.9
+              ],
+              [
+                9731.5,
+                -2534.6
+              ]
+            ]
+          ],
+          "facility_code": 1,
+          "functional_class_code": 3,
+          "num_lanes": 2,
+          "opp_lanes": 2,
+          "inventory_test_date_epoch_ms": 1717200000000,
+          "qc_code": "AADT from assigned Station"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "corridor": "Memorial Drive",
+      "where": "Massachusetts Avenue interchange and Reid Rotary",
+      "why": "Do not combine surface links, overpass, ramps and underpass or assign AADT to a direction from the route suffix."
+    },
+    {
+      "corridor": "Memorial Drive",
+      "where": "US3 West Cambridge riverfront mainline",
+      "why": "2013 release series and 2017 live interpolation are stale. 2019 DCR weekday volumes and newer bridge project ADT are context, not equivalent annual observations."
+    },
+    {
+      "corridor": "Mount Auburn Street / Greenough / Eliot Bridge",
+      "where": "West of Fresh Pond Parkway and the Gerry's Landing system",
+      "why": "Old volumes and repeated/interpolated bridge station assignments; scope and location uncertain."
+    },
+    {
+      "corridor": "Garden Street / Sherman Street",
+      "where": "Concord/Follen to Huron/Sherman and north along Sherman",
+      "why": "Estimates repeat across street names; current Garden direction differs from the inventory and Sherman lacks a corroborating midblock daily count."
+    },
+    {
+      "corridor": "Route 2 / Alewife access",
+      "where": "Interchange, ramps and divided parkway reaches",
+      "why": "No accepted representative two-way mainline value or verified directional scope."
+    },
+    {
+      "corridor": "Kendall / Lechmere",
+      "where": "Longfellow Bridge, divided East Binney, O'Brien, Land Boulevard and the Lechmere Cambridge Street fork",
+      "why": "Do not use aliases, ramp rows or assigned stations as verified total or directional counts."
+    },
+    {
+      "corridor": "JFK / Eliot / Harvard Square",
+      "where": "Bridge approaches, one-way loop and connectors",
+      "why": "Stale JFK station value and reused N328/SR2A estimates do not independently constrain the square or turning flows."
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { dataFile } from "./context.js";
 import { findSite, study, describeLegs } from "./traffic-sites.mjs";
 import { geometry } from "./traffic-paths.mjs";
 import { intersectionPicker } from "./traffic-picker.js";
+import { scenarioHref } from "./intersection-links.mjs";
 
 const $ = id => document.getElementById(id);
 const count = n => n.toLocaleString("en-US");
@@ -91,6 +92,10 @@ function describe() {
   document.title = site.title + " · Traffic replay · Open Cambridge";
   $("location").textContent = site.title;
   $("walk").href = "walk.html#" + (central ? "place=central" : "point=" + site.center.map(Math.round).join(","));
+  const href = scenarioHref(site.slug);
+  $("scenario").hidden = !href;
+  if (href) $("scenario").href = href;
+  else $("scenario").removeAttribute("href");
   $("day-counts").textContent = site.title + " recorded " + count(site.motor) +
     " motor vehicle movements and " + count(site.bicycle) + " bicycle movements in " +
     (96 - site.missing.length) + " of 96 intervals.";
