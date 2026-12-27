@@ -9,6 +9,7 @@ import { streetContact } from "./street-contact.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
 import { boathouseGrove } from "./district-riverside.mjs";
 import { addDecks } from "./neighborhoods/decks.mjs";
+import { residentialFronts } from "./homes/index.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
@@ -1346,21 +1347,27 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const mine = harvard ? addHarvardSquare(h, remaining, x, y, nextMats, finished, along ? isAvenueStudy : null) : remaining;
   if (harvard) drapeSquareDetails(h, squareStart, terrain);
   yield;
+  const riseAt = terrain.enabled ? (b, east, north) => {
+    if (!terrainSites.has(b)) terrainSites.set(b, buildingSite(b, terrain, streets));
+    return terrain.elevationAt(east, north) - terrainSites.get(b).base;
+  } : undefined;
   const nextDistrict = stage.district = districtLayer({
     sites: frontages, group: h, near: group, streets, x, y, ground: g, walk: nextMats.walk, terrain,
     sky: lighting.windowSky, mobile: innerWidth < 700, fineRange: walkDetail.trim, field: street?.field,
-    riseAt: terrain.enabled ? (b, east, north) => {
-      if (!terrainSites.has(b)) terrainSites.set(b, buildingSite(b, terrain, streets));
-      return terrain.elevationAt(east, north) - terrainSites.get(b).base;
-    } : undefined,
+    riseAt,
   });
   yield;
   const appearances = new Map();
-  yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, walkDetail, appearances, distantSites);
+  const homes = !state.plain && new URLSearchParams(location.search).get("homes") !== "0"
+    ? residentialFronts(h, nextMats, streets, walkDetail, P, g, x, y,
+        (view,e,n)=>riseAt?.(byRow.get(view[4]),e,n) ?? 0,group) : null;
+  yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, walkDetail, appearances, distantSites, homes);
   yield;
   if (!state.plain && (nextBankRows || pilot.size))
     studyRoofs(h, byId, byRow, nextBankRows, records, x, y);
   yield;
+  const paths = homes?.paving.finish();
+  if (paths) paths.geometry = yield* drapeGeometrySteps(paths.geometry, terrain, [x, y]);
   const aprons = nextDistrict?.finish();
   for (const mesh of [aprons, nextDistrict?.gravel])
     if (mesh) mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, [x, y]);
@@ -3457,6 +3464,26 @@ async function reportEvidence(panel, b, p) {
     source.title = "Source checked " + e.checked;
   }
   if (unavailable.length) append("small", "Unavailable here · " + unavailable.join(" and "));
+  const drawing = !state.plain && solids?.userData.housingDetails?.get(b[4]);
+  if (drawing?.source) {
+    append("small", drawing.source.note);
+    const link = append("a", drawing.source.label + " ↗");
+    link.href = drawing.source.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  if (drawing?.roof?.banks > drawing?.roof?.recent) {
+    const link = append("a", "City solar outlines ↗");
+    link.href = "https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_rooftopsolarpanels";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  if (drawing?.roof?.recent || drawing?.aerial) {
+    const link = append("a", "City aerial survey ↗");
+    link.href = "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
   if (!state.plain && b.business?.peak) {
     for (const [label,url] of projectSources(b[4])) {
       const source = append("a", label + " ↗");
@@ -3583,7 +3610,10 @@ function describe(b) {
         .map((k) => (k === "porches" ? "porch" : k))
         .join(", "),
     );
-  if (!state.plain && !pilot && b.windows) html += line("Window layout", "Illustrative");
+  if (!state.plain && !pilot && b.windows) {
+    const source = solids?.userData.housingDetails?.get(b[4])?.source;
+    html += line("Window layout", source ? "Photo-guided front" : "Illustrative");
+  }
   if (b[9]?.completed) html += line("Project completion", String(b[9].completed));
   if (b[9]?.reviewed) html += line("Source checked", b[9].reviewed);
   if (b[9]?.name) html += line("Building", b[9].name);
@@ -3614,7 +3644,13 @@ function describe(b) {
   if (joinery && !state.plain) {
     if (joinery.pitch) flags.push("The illustrated " + joinery.pitch +
       " roof follows the assessor category. Its slopes and orientation are estimates.");
-    flags.push("Windows, woodwork and exterior colors are illustrative. Parcel use may cover multiple buildings.");
+    if (joinery.wing) flags.push("Exterior details are illustrative. This secondary structure has no separate dwelling or entrance assigned here.");
+    else if (!joinery.source) flags.push("Windows, woodwork and exterior colors are illustrative. Parcel use may cover multiple buildings.");
+    if (joinery.aerial) flags.push("Roof colors are estimated from City aerial photographs.");
+    if (joinery.roof?.recent) flags.push((joinery.roof.lights ? "Solar rows and roof lights" : "Solar rows") +
+      " follow the 2026 City aerial. Mounts and panel divisions are estimates.");
+    if (joinery.roof?.banks > joinery.roof?.recent) flags.push("Solar panels follow 2018 City outlines. Mounts and panel divisions are estimates.");
+    if (joinery.roof?.stacks) flags.push("Raised roof details follow 2021 laser returns. Their function is unknown.");
   }
   if (p && b[5][0][1] < 90)
     flags.push("Showing the largest parcel overlap (" + fmt(b[5][0][1]) + "%).");

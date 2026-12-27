@@ -158,6 +158,14 @@ function paint(hex) {
   return palette.get(hex);
 }
 const modernWall = (type) => type === "glass" || type === "metal";
+// Use the same wall family when checking a site's drawn details offline.
+export function wallKind(type,h,row) {
+  if (FACADE_KINDS.includes(type)) return type;
+  if (type === "concrete") return "stone";
+  if (type) return "wood";
+  if (h > 61) return row % 4 === 0 ? "glass" : "brick";
+  return h > 38 && row % 3 ? "brick" : "wood";
+}
 const defaultDetail = { entry: 250, windows: 210 };
 
 // Send only the relevant geometry. Source views share entire cached tiles,
@@ -209,7 +217,7 @@ export function raiseLink(shape, design) {
 export function houses(...args) {
   return finishNow(housesSteps(...args));
 }
-export function* housesSteps(group, near, skip, mats, plain, streets, x, y, study, avenue, shells, district, detail = defaultDetail, appearances, distantSites) {
+export function* housesSteps(group, near, skip, mats, plain, streets, x, y, study, avenue, shells, district, detail = defaultDetail, appearances, distantSites, homes) {
   const groups = new Map();
   // Keep display adjustments on this block, separate from the source records.
   const heightAdjustments = (group.userData.heightAdjustments = new Map());
@@ -217,7 +225,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     if (!groups.has(mat)) groups.set(mat, new Batch(mat));
     return groups.get(mat);
   }
-  const decoration = relief(group, mats, { ...detail, eye: [x, y] });
+  const decoration = relief(group, mats, { ...detail, eye: [x, y], footings: homes?.footings });
   const roofs = residentialRoofs(group);
   const attic = gableBatch(group);
   const workWalls = commercialWalls(group, mats, { ...detail, eye: [x, y] });
@@ -258,24 +266,15 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       heightAdjustments.set(row, estimate && customHeight == null
         ? { drop, peak:h, ...(project ? {commercial:true} : {housing:true}) } : { drop, peak:h });
     if (!official && !ready) raiseLink(shape, design);
+    const home = housing && !work && (official || ready) && homes?.match(b);
+    view.homeWing = !!home?.wing;
     const rec = b[7],
       type = rec?.[0] || (project ? "glass" : undefined),
       modern = modernWall(type);
-    let key = FACADE_KINDS.includes(type)
-      ? type
-      : type === "concrete"
-        ? "stone"
-        : type
-          ? "wood"
-          : h > 61
-            ? row % 4 === 0
-              ? "glass"
-              : "brick"
-            : h > 38 && row % 3
-              ? "brick"
-              : "wood";
+    let key = wallKind(type,h,row);
     if (work && !housing && !type && key === "wood")
       key = ["garage","industrial","service"].includes(work.kind) ? "stone" : "brick";
+    if (home?.spec) key = home.spec.masonry ? "brick" : "wood";
     if (FACADE_KINDS.includes(b[9]?.material)) key = b[9].material;
     const aux = b[2] !== "BLDG" || h < 7;
     const distance = distanceTo(b, x, y);
@@ -286,7 +285,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const apartment = housing && h <= 175 && span <= 290 && key !== "glass";
     const canDetail = !plain && !aux && (domestic || apartment);
     view.detailed = canDetail && distance < (domestic ? detail.windows : (detail.apartments ?? 128));
-    const style = frontageStyle(b, key);
+    const style = frontageStyle(b, key, home?.paint);
     if (housing) homePalette(b, style);
     view.entryHint = { trim: style.trim, door: style.accent, ...b[9] };
     // Choose the paint from the building alone. The anchor only controls
@@ -296,7 +295,8 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // for one frontage must not spread around its ordinary side walls.
     const painted = design?.blank;
     const body = painted ? paintedWall() : !canDetail ? null : key === "wood"
-      ? housing && type === "shingle" ? cedarShingles() : mats.boards.mat
+      ? home?.spec?.scallop ? homes.fishScaleShingles()
+        : housing && type === "shingle" && !home?.spec?.lap ? cedarShingles() : mats.boards.mat
       : key === "brick" ? mats.brick.mat : wallMaterial(key, variant, true);
     const baseTint = painted ? paint(design.tone)
       : body && paint(key === "wood" || b[9]?.wall ? style.wall : style.masonry || 0xfefefe);
@@ -311,6 +311,21 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       ((housing || work) && !aux && flatCover(b, !!project)) || mats.shingle.mat;
     const interior = (b.residential ? 0 : 2) + ((row * 0.618) % 1) * 0.4;
     const top = design?.crown;
+    // Retain the seed but use a residential window for a secondary
+    // house volume. Its source still has no separate dwelling assigned.
+    const room = home?.wing ? interior-2 : interior;
+    const aerial = home && homes.roofFinishes(b,tint);
+    const pitchTone = aerial?.pitched || tint, flatTone = aerial?.flat || tint;
+    const lowRoof = aerial?.flat ? (flatCover(b,true) || flatCover([],true)) : roof;
+    const smooth = aerial?.slope && flatCover([],true);
+    // An identified mansard can cross the wall classifier's steepness
+    // threshold. Use the same shingle courses in both rendering paths.
+    const steep = home?.steep && ((tri) => {
+      if (!home.steep(tri)) return false;
+      const c = tint.map(v => v * Math.fround(.33));
+      batch(mats.shingle.mat).face(tri, row, [c,c,c], residentialRoofUV(tri));
+      return true;
+    });
     // A nearby district can also have no eligible frames. Its crown
     // still belongs to the shell, just as in the worker pass.
     const upperWall = top && paint(top[1]);
@@ -321,13 +336,18 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       for (let i = ready.start; i < ready.end; i++) {
         const surface = shells.surfaces[i];
         const k = i * TRIANGLE_FLOATS;
+        const points = (surface === BLANK && steep || surface === ROOF && aerial?.slope) &&
+          [k,k+6,k+12].map(p => [shells.vertices[p],-shells.vertices[p+2],shells.vertices[p+1]]);
+        if (points && surface === BLANK && steep(points)) continue;
         const upper = top && shells.vertices[k + 1] >= top[0] &&
           shells.vertices[k + 7] >= top[0] && shells.vertices[k + 13] >= top[0];
         const color = surface === ROOF ? (upper && crownColor || roofColor) : upper && upperWall;
-        const material = color ? neutral : surface === ROOF ? roof : surface === BLANK
+        const flat = surface === ROOF && shells.vertices[k+5] > .4;
+        const facet = points && surface === ROOF && !flat && aerial.slope(points);
+        const material = color ? neutral : surface === ROOF ? (facet?.smooth ? smooth : flat ? lowRoof : roof) : surface === BLANK
           ? (blank ??= body ?? wallMaterial(key, variant, true)) : wall;
-        batch(material).append(shells.vertices, i, row, shells.eaves[i], surface === ROOF ? 0 : interior,
-          surface === ROOF && tint, color || (surface !== ROOF && baseTint), frame);
+        batch(material).append(shells.vertices, i, row, shells.eaves[i], surface === ROOF ? 0 : room,
+          surface === ROOF && (facet?.tint ?? (flat ? flatTone : pitchTone)), color || (surface !== ROOF && baseTint), frame);
       }
       view.shop = null;
       view.windows = 0;
@@ -346,10 +366,13 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       if (slopes && shade < .4) slopes.push(pts);
       // Match the worker's float32 inputs before quantizing roof angles.
       // A rounding difference at a half-degree boundary shifts the shingles.
-      const uv = tint ? residentialRoofUV(pts.map(p => p.map(Math.fround))) : roofUV(pts);
+      const coords = tint && pts.map(p => p.map(Math.fround));
+      const uv = coords ? residentialRoofUV(coords) : roofUV(pts);
+      const facet = shade<.4 && aerial?.slope?.(coords);
+      const roofTone = facet?.tint ?? (shade > .4 ? flatTone : pitchTone);
       const tone = plain ? official ? [0.41, 0.49, 0.53] : [0.58, 0.51, 0.39]
-        : tint ? tint.map(v => v * Math.fround(shade)) : rgb(shade);
-      batch(roof).face(pts, row, [tone, tone, tone], uv);
+        : roofTone ? roofTone.map(v => v * Math.fround(shade)) : rgb(shade);
+      batch(facet?.smooth ? smooth : shade > .4 ? lowRoof : roof).face(pts, row, [tone, tone, tone], uv);
     };
     const { faces, levels } = wallPlanes(
       shape, size, work?.stories ?? rec?.[2], b[8]?.[2], replaceFront && study.omitVertex, drawRoof,
@@ -360,6 +383,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const illustrated = design && !distant && district.draw(b, faces, roofFaces);
     const avenueFront = !illustrated && avenue?.draw(b, faces, distance);
     if (illustrated || avenueFront) view.detailed = false;
+    const next = home && (view.detailed || distance < detail.entry) ? homes.adjacent(b,models) : undefined;
+    const portrait = view.detailed && home?.spec && homes.draw(b, faces, style, home.spec, distance);
+    const ordinaryFaces = portrait?.relief ?? faces;
     // Authored Avenue fronts retain ownership of the walls. Fit surveyed
     // roof equipment only to the corresponding City mesh.
     const closeWork = work && !aux && distance < (detail.commercial ?? 240);
@@ -373,17 +399,33 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       roofs.building({...b, homeDetail:true}, shape, size, distance, style) : null;
     if (housing && !aux && distance < (detail.residential ?? 230)) {
       const profile = roofs.building(view, shape, size, distance, style);
-      const openings = view.detailed && slopes ? atticOpenings(view, faces, h, slopes) : [];
+      const small = home && view.detailed && homes.dormers(b, ordinaryFaces, style, slopes, distance,next);
+      const atticFaces = view.detailed && slopes ? atticOpenings(view, ordinaryFaces, h, slopes) : [];
+      const visible = next ? atticFaces.filter(next.visible) : atticFaces;
+      const openings = small ? visible.filter(small.keep) : visible;
       attic.add(view, openings, style, distance < 95);
       const frame = !walls && !avenueFront && !view.detailed && !domestic && !apartment && distance<175
         ? attic.frame(view,faces,modern,style) : 0;
       applied.set(row, { pitch: pitch ? b[8][0] : "", profile, frame,
-        attic: openings.length, sash: openings.filter(o=>o.sash).length });
+        source: portrait && home.source, wing: home?.wing, aerial: !!aerial,
+        attic: openings.length + (small?.count ?? 0), sash: openings.filter(o=>o.sash).length + (small?.count ?? 0) });
     }
-    wallTriangles(faces, modern, plain, aux, (tri, uv, noWindows, reg, eave) => {
+    if (portrait) for (const tri of portrait.caps) {
+      if (portrait.slate) {
+        const slate=[.171,.185,.245];
+        batch(mats.shingle.mat).face(tri,row,[slate,slate,slate],residentialRoofUV(tri));
+      } else drawRoof(tri,.33);
+    }
+    wallTriangles(portrait?.shell ?? faces, modern, plain, aux, (tri, uv, noWindows, reg, eave) => {
+      if (steep && noWindows && steep(tri)) return;
       const art = reg.district ?? reg.avenue;
       const upper = upperWall && tri.every(p => Math.fround(p[2]) >= top[0]);
-      const wallTint = upper ? upperWall : baseTint;
+      const panel = portrait?.finishes?.get(reg);
+      const accent = panel && (panel[1] && tri.every(p => p[2]>=reg.cut) ? panel[1] : panel[0]);
+      const wallTint = upper ? upperWall : accent ? paint(accent) : baseTint;
+      // Preserve one shingle size across a polygonal bay's narrow faces.
+      const tiled = portrait && home.spec.scallop ?
+        tri.map(([x,y,z])=>[(x*reg.ny-y*reg.nx)/8,z/8]) : uv;
       const finish = art?.profile
         ? (noWindows ? paintedWall() : distantWindows(paintedWall(), false, art.profile))
         : art?.material;
@@ -414,17 +456,24 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
               : [l * 0.85, l * 0.66, l * 0.4]
             : rgb(l);
         }),
-        art?.uv ?? uv,
+        art?.uv ?? tiled,
         eave,
-        interior,
+        room,
         frame || (art?.profile && paint(style.trim)),
       );
     });
     const site =
-      !plain && !illustrated && !aux && b.residential && distance < detail.entry ? planEntry({ row, faces, b: view, streets }) : null;
-    if (site) addEntry({ row, faces, b: view, group, streets, site });
+      !portrait && !plain && !illustrated && !aux && b.residential && distance < detail.entry
+        ? (home ? homes.plan : planEntry)({ row, faces, b:view, streets },next) : null;
+    const fitted = home && view.detailed;
+    if (site) addEntry({ row, faces, b: view, group, streets, site, glazing: fitted && homes.entry(row, site) });
     view.shop = null;
-    view.windows = view.detailed ? decoration.building(view, faces, levels, site, style, distance, streets) : 0;
+    if (fitted) homes.paving.add(b, portrait?.shell ?? faces, site, portrait,next);
+    const details = fitted &&
+      homes.elevations(b, ordinaryFaces, style, site, distance, portrait && home.spec,next);
+    if (details?.roof && applied.has(row)) applied.get(row).roof = details.roof;
+    view.windows = view.detailed ? decoration.building(view, details?.relief ?? ordinaryFaces, levels, site, style, distance, streets,next)
+      + (portrait?.windows ?? 0) + (details?.windows ?? 0) : 0;
     if (equipment || (closeWork && (walls || view.workFront || project || (edge && Object.values(edge).some(Boolean)))))
       workplaces.set(row, { walls, equipment, edge, front:view.workFront, project });
   }
@@ -434,6 +483,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
   workRoofs.flush();
   yield;
   yield* decoration.flushSteps();
+  if (homes) yield* homes.flush();
   yield;
   roofs.flush();
   yield;

@@ -111,14 +111,15 @@ function color(c) {
   if (!palettes.has(c)) palettes.set(c, new T.Color(c));
   return palettes.get(c);
 }
-export function frontageStyle(b, key) {
+export function frontageStyle(b, key, paint) {
   const seed = Math.imul(b[4], 2654435761) >>> 0;
   const wall = b[9]?.wall || paints[(seed >>> 10) % paints.length];
   const trim = b[9]?.trim || ["#efe8d6", "#ede6db", "#fbf8f0", "#e7e4dc"][seed % 4];
   const accent =
     b[9]?.accent || ["#3f5054", "#4f5a44", "#704738", "#354b57", "#745d50", "#454744"][seed % 6];
   const kind = key === "wood" ? "wood" : key;
-  return { wall, trim, accent, kind, seed, year: b[7]?.[3] || 0, style: b[7]?.[1] || "" };
+  const style = { wall, trim, accent, kind, seed, year: b[7]?.[3] || 0, style: b[7]?.[1] || "" };
+  return paint ? { ...style, ...paint, customPaint:true } : style;
 }
 const surfaces = new Map();
 export function finish(mat) {
@@ -183,7 +184,7 @@ export function relief(group, mats, opts = {}) {
   let entries = 0;
   const blocks = [],
     glass = [],
-    footings = [],
+    footings = opts.footings ?? [],
     profiles = new Map();
   function* flushSteps() {
     for (const [items, material, isGlass, profile] of [
@@ -226,7 +227,7 @@ export function relief(group, mats, opts = {}) {
       group.add(mesh);
     }
   }
-  function building(b, faces, levels, site, style, dist, streets) {
+  function building(b, faces, levels, site, style, dist, streets, adjoining) {
     const row = b[4],
       cx = (b.box[0] + b.box[2]) / 2,
       cy = (b.box[1] + b.box[3]) / 2;
@@ -328,8 +329,9 @@ export function relief(group, mats, opts = {}) {
         });
       let mid = center,
         bottom = low;
-      const kind = style.kind === "glass" || style.kind === "metal" || !b.residential ? OFFICE : HOME;
-      let room = null;
+      const residential = b.residential || b.homeWing;
+      const kind = style.kind === "glass" || style.kind === "metal" || !residential ? OFFICE : HOME;
+      let room = null, candidate = null;
       function put(arr, a, h, depth, width, height, thick, c) {
         if (
           width <= 0 ||
@@ -339,7 +341,7 @@ export function relief(group, mats, opts = {}) {
         )
           return;
         const t = mid - side * a;
-        arr.push([
+        const part = [
           row,
           r.nx * d + r.ny * t + nx * depth,
           r.ny * d - r.nx * t + ny * depth,
@@ -351,7 +353,9 @@ export function relief(group, mats, opts = {}) {
           thick,
           c,
           ...(arr === glass ? [room ?? [width + 4.5, bh, row + mid, kind], [room ? a : 0, h, width, height]] : []),
-        ]);
+        ];
+        if (candidate) candidate.push([arr,part]);
+        else arr.push(part);
       }
       const box = (a, z, k, u, v, w, c, profile) => {
         if (profile && !profiles.has(profile)) profiles.set(profile, []);
@@ -474,6 +478,11 @@ export function relief(group, mats, opts = {}) {
               whole(top - .65, mid - span, mid + span);
             const wide = commercial && supported(p.width * .5);
             if (!wide && !supported(Math.min(2.32, p.width * .445))) continue;
+            // Only store a bay temporarily where the wall comes close
+            // to another building. Its actual sash may still fit between
+            // the corner of a wing and the end of this run.
+            if (adjoining?.blocked(r.nx*d+r.ny*mid,r.ny*d-r.nx*mid,nx,ny,
+                p.width+.12,bottom+.75,.77)) candidate=[];
             p.seed = (style.seed + level * 109 + i * 31) >>> 0;
             room = [Math.max(slot - 0.3, p.width), bh, (p.seed % 9973) * 0.37, kind];
             const enhanced = p.quality && dist < lim.bayFt;
@@ -490,16 +499,25 @@ export function relief(group, mats, opts = {}) {
                 workBay({ ...p, height: Math.min(14,bh) }, scheme, box, pane, close);
               }
               stats.bays++;
-            } else if (b.homeDetail && p.quality) {
+            } else if (b.homeDetail && (p.quality || candidate)) {
               const [ex, ey] = opts.eye || [cx, cy];
               const range = Math.hypot(r.nx*d+r.ny*mid-ex, r.ny*d-r.nx*mid-ey, bottom);
-              homeWindow(p, style.seed, box, pane, enhanced ? lim : null, range < (opts.finish ?? (mobile ? 60 : 110)));
+              // The coarser sash can be wider than the close-up sash.
+              // Use one outline at both distances next to a party wall.
+              homeWindow(p.quality ? p : { ...p, quality:1 }, style.seed, box, pane,
+                enhanced ? lim : null, near && range < (opts.finish ?? (mobile ? 60 : 110)));
             } else {
               const deep = enhanced ? deepBay(box, pane, lim) : null;
               detailBay(p, deep ? deep.box : box, deep ? deep.pane : pane);
               deep?.flush();
             }
             room = null;
+            if (candidate) {
+              const parts=candidate;
+              candidate=null;
+              if (parts.some(([target,part])=>target===glass && adjoining.covered(part))) continue;
+              for (const [target,part] of parts) target.push(part);
+            }
             placed++;
           }
         }

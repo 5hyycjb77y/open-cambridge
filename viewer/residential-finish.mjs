@@ -8,6 +8,7 @@ const classical = palette("ece6d7/fff9ea/263d39 d6bd8d/fff6e8/393f41 c5c8c3/f7f6
 const shakes = palette("a29a88/f3f0e5/394c55 849298/efe7da/743e31 bba58b/fcf2dc/354e43 c4c2bb/fff8e9/344558 788383/eee8dd/512f2d 9d978c/f3efdd/2d4842");
 const brick = ["#f1d9ca","#dee0e2","#f0ebe0","#efd3bf","#ddc5bf","#ffe6c6"];
 export function homePalette(b, style) {
+  if (style.customPaint) return;
   const index = style.seed>>>12;
   if (style.kind === "brick") {
     style.masonry = brick[index % brick.length];
