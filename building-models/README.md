@@ -106,6 +106,7 @@ The project check runs `python3 building-models/test_records.py` without additio
 python building-models/walk.py
 python street_build.py
 (cd viewer && node circuit-build.mjs)
+node viewer/coverage.cjs
 ```
 
 - Illustrated Street, Rooftops, the street scenes and the race add finishes like those on neighboring buildings. The [postcards](../postcards/index.html) use the shapes with their own palette. **Geometry** keeps the City mesh or the original footprint fallback, including when switching back from Illustrated.
