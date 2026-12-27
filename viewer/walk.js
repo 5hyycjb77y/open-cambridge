@@ -1478,7 +1478,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       yield contact.compileAsync(shore, cam, city);
     }
   }
-  const paintGround = detail ? yield* surfaces.prepare(pavement, group, x, y) : null;
+  const warmGround = !force && innerWidth < 700 ? renderer : null;
+  const paintGround = detail ? yield* surfaces.prepare(pavement, group, x, y, warmGround, g) : null;
   yield;
   if (!state.plain) {
     streetShadows(g);
