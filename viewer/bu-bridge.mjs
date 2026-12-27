@@ -41,7 +41,7 @@ const onDeck = (s, o) => s >= START && s <= END && Math.abs(o) <= HALF;
 function fill(s, o) {
   const side = Math.max(0, Math.abs(o) - 32) * 0.55;
   const a = s - 40,
-    b = 640 - s;
+    b = (668 - s) * 2;
   const run = s < crown ? Math.max(0, a, (START - s) * 1.6) : Math.max(0, b, s - END);
   return deckLevel(s) - 1.4 - side - run * 0.5;
 }
@@ -110,6 +110,7 @@ const steel = 0xa4a996,
   coping = 0xbab5a9,
   concrete = 0x9c978c,
   green = 0x2f5144,
+  stairGreen = 0x6f8069,
   rust = 0x633c2e,
   rustDark = 0x482e26;
 
@@ -219,15 +220,17 @@ function sheets(parent) {
   return { quad, strip, finish };
 }
 
-function arch({ beam }, g) {
+function ribLines(g) {
   const [a, b] = towers,
     mid = (a + b) / 2,
     half = (b - a) / 2,
     n = 22,
     top = g(mid);
-  const lower = (s) => top + 18 - 43 * ((s - mid) / half) ** 2,
-    upper = (s) => lower(s) + 8.5;
-  const at = (i) => a + ((b - a) * i) / n;
+  const lower = (s) => top + 18 - 43 * ((s - mid) / half) ** 2;
+  return { n, lower, upper: (s) => lower(s) + 8.5, at: (i) => a + ((b - a) * i) / n };
+}
+function arch({ beam }, g) {
+  const { n, lower, upper, at } = ribLines(g);
   for (const side of [-1, 1]) {
     const o = side * 22;
     for (let i = 0; i < n; i++) {
@@ -319,14 +322,14 @@ function masonry({ beam, block, rod, ball }, { quad, strip }, g) {
   // Granite parapets on the approaches, with a rounded coping.
   for (const side of [-1, 1]) {
     const o = side * 30.4;
-    for (const [from, to] of [[14, a - 4], [b + 4, END]]) {
+    for (const [from, to] of [[14, a - 4], [b + 4, head], [head + 9, END]]) {
       for (let s = from; s < to - 0.01; s += 12) {
         const e = Math.min(to, s + 12);
         beam([s, g(s) + 1.5, o], [e, g(e) + 1.5, o], 1.25, 3.4, granite);
         beam([s + 0.04, g(s) + 3.4, o], [e - 0.04, g(e) + 3.4, o], 1.75, 0.5, coping);
         beam([s + 0.04, g(s) + 3.7, o], [e - 0.04, g(e) + 3.7, o], 1.2, 0.22, coping);
       }
-      for (const s of [from, (from + to) / 2, to]) {
+      for (const s of to - from > 80 ? [from, (from + to) / 2, to] : [from, to]) {
         block(s, o, g(s) - 0.5, g(s) + 3.9, 4.4, 2, granite);
         block(s, o, g(s) + 3.9, g(s) + 4.6, 5, 2.5, coping);
       }
@@ -400,6 +403,117 @@ function masonry({ beam, block, rod, ball }, { quad, strip }, g) {
     for (const o of [-31.4, 31.4]) strip(from, to, o, o, (s) => g(s) + 0.4, (s) => g(s) - 1.2, coping);
   }
   quad([END, g(END), -31], [END, g(END), 31], [END, -10, 31], [END, -10, -31], concrete);
+}
+
+// A green steel stair on each side of the Boston approach. It leaves a stone
+// landing outside the parapet and runs back toward the river along the wall.
+const head = 640;
+function stairs({ beam, block, rod }, g, land) {
+  for (const side of [-1, 1]) {
+    const inner = 31.9,
+      outer = 37.4,
+      mid = side * ((inner + outer) / 2),
+      top = g(head) + 0.4,
+      ground = (s) => land(...place(s, mid));
+    // Landing, its stone parapet and the wall that carries it.
+    block(head + 4.5, side * 35, ground(head + 4.5) - 3, top - 0.05, 9.6, 8.4, concrete);
+    for (const [s, o, along, across] of [[head + 4.6, 38.9, 10.6, 1.3], [head + 9.6, 35, 1.3, 7.6]]) {
+      block(s, side * o, top - 0.5, top + 3.3, along, across, granite);
+      block(s, side * o, top + 3.3, top + 3.9, along + 0.5, across + 0.5, coping);
+    }
+    block(head + 0.6, side * 38.9, top - 0.5, top + 3.5, 3.4, 2.1, granite);
+    block(head + 0.6, side * 38.9, top + 3.5, top + 4.2, 4, 2.7, coping);
+
+    const rise = 0.58,
+      run = 0.95;
+    let s = head,
+      h = top,
+      count = 0;
+    const flights = [[[s, h]]];
+    while (h - ground(s) > 0.7 && count < 90) {
+      count++;
+      h -= rise;
+      const wide = count % 16 === 0 && h - ground(s) > 4 ? 5 : run;
+      block(s - wide / 2, mid, h - 0.12, h, wide + 0.08, outer - inner, count % 2 ? stairGreen : 0x697963);
+      beam([s, h, mid], [s, h + rise, mid], outer - inner, 0.08, 0x566450);
+      if (wide > run) {
+        // An intermediate landing on two steel posts.
+        flights.at(-1).push([s, h]);
+        flights.push([[s, h], [s - wide, h]], [[s - wide, h]]);
+        for (const o of [inner + 0.5, outer - 0.3])
+          rod([s - wide / 2, ground(s) - 1, side * o], [s - wide / 2, h - 0.1, side * o], 0.6, stairGreen);
+      }
+      s -= wide;
+    }
+    flights.at(-1).push([s, h]);
+    for (const [[p, y], [q, z]] of flights) {
+      if (p - q < 0.5) continue;
+      for (const o of [inner, outer]) beam([p, y - 0.45, side * o], [q, z - 0.45, side * o], 0.25, 1.15, stairGreen);
+      const o = side * outer,
+        at = (t, up) => [p + (q - p) * t, y + (z - y) * t + up, o];
+      beam(at(0, 3.5), at(1, 3.5), 0.34, 0.3, stairGreen);
+      beam(at(0, 0.45), at(1, 0.45), 0.2, 0.2, stairGreen);
+      rod([p, y + 3, side * (inner + 0.2)], [q, z + 3, side * (inner + 0.2)], 0.17, stairGreen);
+      const pickets = Math.max(2, Math.round((p - q) / 0.55));
+      for (let k = 1; k < pickets; k++) beam(at(k / pickets, 0.45), at(k / pickets, 3.5), 0.1, 0.1, stairGreen);
+      for (const t of [0, 1]) {
+        beam(at(t, -0.6), at(t, 4.1), 0.62, 0.62, stairGreen);
+        beam(at(t, 4.1), at(t, 4.35), 0.85, 0.85, 0x82927b);
+      }
+    }
+    block(s - 2, mid, ground(s - 2) - 1, ground(s - 2) + 0.3, 5, outer - inner + 1, 0xa39d90);
+  }
+}
+
+// Round rivet heads on the plates that face the road and the sidewalks.
+function rivets(parent, g) {
+  const { n, lower, at } = ribLines(g);
+  const spots = [];
+  const slope = (s) => (lower(s + 0.5) - lower(s - 0.5));
+  for (const side of [-1, 1])
+    for (const face of [-1, 1]) {
+      const add = (s, h, out) => {
+        if (h > g(s) + 0.3) spots.push([s, h, side * 22 + face * out, face]);
+      };
+      for (let i = 0; i < n; i++) {
+        const p = at(i),
+          q = at(i + 1);
+        for (let s = p + 1.9, k = 0; s < q - 1.8; s += 0.75, k++) {
+          // The chord is straight between joints, so measure along its chord line.
+          const line = lower(p) + ((lower(q) - lower(p)) * (s - p)) / (q - p),
+            tilt = Math.hypot(1, slope(s));
+          for (const edge of [-1.08, 1.08]) add(s, line + edge * tilt, 0.96);
+          add(s, line + (k % 2 ? 0.72 : -0.72) * tilt, 0.96);
+        }
+        // Splice plate at mid-panel.
+        const m = (p + q) / 2,
+          line = (lower(p) + lower(q)) / 2;
+        for (const x of [-0.35, 0.35]) for (const y of [-0.36, 0, 0.36]) add(m + x, line + y, 0.96);
+      }
+      for (let i = 0; i <= n; i++) {
+        const s = at(i),
+          l = lower(s);
+        for (let x = -2; x <= 2; x++)
+          for (let y = -2; y <= 2; y++) if (Math.abs(x) + Math.abs(y) > 1) add(s + x * 0.62, l + 0.9 + y * 0.75, 1.035);
+        // Pairs up the post between the chords.
+        for (let y = 3.2; y < 7; y += 0.8) for (const x of [-0.5, 0.5]) add(s + x, l + y, 0.66);
+        for (const x of [-0.8, 0, 0.8]) for (const y of [-0.6, 0.6]) add(s + x, l + 8.5 + y, 0.985);
+      }
+    }
+  const shape = new T.SphereGeometry(0.5, 5, 2, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2);
+  const mesh = new T.InstancedMesh(shape, clearer(new T.MeshLambertMaterial({ color: 0x7c8272 })), spots.length);
+  const m = new T.Matrix4(),
+    turn = new T.Matrix4().makeRotationY(Math.PI),
+    size = new T.Matrix4().makeScale(0.24, 0.24, 0.22);
+  spots.forEach(([s, h, o, face], i) => {
+    // Local z runs opposite to o.
+    m.makeTranslation(s, h, -o);
+    if (face > 0) m.multiply(turn);
+    mesh.setMatrixAt(i, m.multiply(size));
+  });
+  mesh.name = "BU Bridge rivets";
+  mesh.receiveShadow = true;
+  parent.add(mesh);
 }
 
 function roadway({ beam, block, rod }, { strip, quad }, paint, g) {
@@ -615,6 +729,8 @@ export function buBridge(scene, terrain) {
   railing(draw, level);
   masonry(draw, skin, level);
   roadway(draw, skin, paint, level);
+  rivets(road, level);
+  if (terrain.enabled) stairs(draw, level, (x, y) => terrain.land.elevationAt(x, y));
   draw.finish("BU Bridge");
   skin.finish("BU Bridge deck and walls");
   paint.finish("BU Bridge lanes", true);

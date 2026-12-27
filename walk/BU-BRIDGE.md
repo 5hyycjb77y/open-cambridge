@@ -15,6 +15,8 @@ The photographs were taken on foot on December 26, 2026 by mterwiesch. Phone pos
 - Road height, arch height, tower positions, panel count and every steel size. None is a survey, a clearance or an engineering record.
 - The rail bridge's height, its six spans and the spacing of its piers.
 - The two rail bays: one still has a track. The upstream bay has open floor framing.
+- A green steel stair down each side of the Boston approach. Both tops are photographed. The number of steps, the landings and the foot are estimates. Walk does not climb them.
+- Rivet rows on the arch plates. Their pattern is simplified and is not a count.
 - Granite parapets and towers, lattice railings with ball ornaments, green lamp posts, green bike lanes, white posts and the metal rail along the curb.
 
 ## Graffiti
@@ -23,7 +25,7 @@ The painted girders follow the colors and density in the photographs. The tags a
 
 ## Left out
 
-The green stair, the roads under the Boston approach, the wording and seal on the bronze tablet, and the mural on a building beyond the Boston end.
+The roads under the Boston approach, the wording and seal on the bronze tablet, and the mural on a building beyond the Boston end.
 
 [An open proposal by another contributor](https://github.com/burhanazeem/open-cambridge/pull/113) draws the whole Grand Junction line with trains as a separate view. If both are merged, one of the two rail bridges should be switched off in that view.
 
