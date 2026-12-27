@@ -339,6 +339,7 @@ h2 {
   flex-direction: column;
   min-height: 0;
 }
+#filter,
 #search {
   min-height: 43px;
   border: 1px solid #9db3ad;
@@ -362,6 +363,7 @@ h2 {
   overflow: auto;
 }
 #results button,
+#rooms button,
 #stops button {
   display: flex;
   justify-content: flex-start;
@@ -374,6 +376,8 @@ h2 {
   background: #e4eeea;
 }
 #results span,
+#drawings span,
+#rooms span,
 #stops span {
   min-width: 44px;
   padding: 6px 4px;
@@ -385,6 +389,7 @@ h2 {
   background: #eeeee9;
   color: #6c756e;
 }
+#rooms button,
 #stops button {
   padding: 12px 5px;
   border-top: 1px solid var(--edge);
@@ -590,6 +595,8 @@ h2 {
     overflow: auto;
   }
 }
+#browse,
+#tunnelTour,
 #tour {
   margin-bottom: 12px;
   width: 100%;
@@ -598,11 +605,63 @@ h2 {
   margin-left: auto;
   margin-right: 18px;
 }
-#drawings {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+#tunnelTour {
+  background: #674520;
+  color: white;
 }
+#browse {
+  background: #f8e6bb;
+}
+#gallery,
+#highlights {
+  width: min(670px, 96vw);
+}
+#gallery[open] {
+  display: flex;
+  flex-direction: column;
+}
+#stops,
+#rooms,
+#drawings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 0 10px;
+}
+#drawings {
+  overflow: auto;
+  gap: 6px;
+  min-height: 32px;
+}
+#drawings button {
+  justify-content: flex-start;
+  text-align: left;
+}
+#studyActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+#studyActions a {
+  margin-left: auto;
+  padding: 6px;
+}
+#studyTitle {
+  font-size: clamp(17px, 3vw, 27px);
+}
+@media (max-width: 580px) {
+  #study #paper {
+    max-height: calc(94dvh - 195px);
+  }
+  #studyActions button {
+    padding-inline: 10px;
+  }
+  #studyActions {
+    font-size: 13px;
+  }
+}
+
 #drawings button,
 #sheet,
 #detail {
@@ -660,4 +719,27 @@ h2 {
   #spread {
     min-height: 455px;
   }
+}
+
+#categories {
+  display: flex;
+  margin: 4px 0 10px;
+  background: #e7eeeb;
+  border-radius: 12px;
+  padding: 4px;
+}
+#categories button {
+  flex: 1;
+  padding: 6px;
+  font-size: 13px;
+  line-height: 1.1;
+}
+#categories [aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--teal);
+  box-shadow: 0 1px 3px #102b3330;
+}
+#stops button,
+#rooms button {
+  line-height: 1.22;
 }

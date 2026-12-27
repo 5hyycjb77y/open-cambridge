@@ -1,6 +1,6 @@
 # MIT circulation atlas
 
-This optional build creates the seven-page [print atlas](../../../../campus/mit-atlas.pdf) and [coverage CSV](../../../../campus/mit-coverage.csv). It uses the same stop table and level changes as the indoor walk. Room studies outside that graph do not count as circulation drawings.
+This optional build creates the eight-page [print atlas](../../../../campus/mit-atlas.pdf) and [coverage CSV](../../../../campus/mit-coverage.csv). It uses the same stop table and level changes as the indoor walk. Room studies outside that graph do not count as circulation drawings.
 
 Run from the repository root with Python 3.13. Install the extra dependencies in a virtual environment. The build itself uses only checked-in data and fonts.
 
@@ -17,7 +17,7 @@ Use `--output-dir /tmp/mit-preview` on both commands to test outside the release
 
 Read the [campus directory](../BUILDINGS.md), [circulation sources](../ROUTES.md) and [interior references](../LOBBIES.md) for dates and limits. The CSV reports whether the simulated walk can reach a building from Lobby 7 on any sheet. Its two sheet columns distinguish connected stops and separate drawings within a building. The other status, `no circulation drawing`, means the graph contains no stop for that code.
 
-The CSV also records separate visitor plans in `supplementary_study`. These drawings can cover part of a building even where the circulation drawing is absent.
+The final page indexes visitor studies and marks the separate walkable rooms. The CSV also records drawings in `supplementary_study` and room links in `separate_3d_stop`. Append a stop as `?stop=pool`, for example, to `campus/inside.html`. These drawings can cover part of a building even where the circulation drawing is absent.
 
 The overview uses approximate campus markers. Floor sheets align the route graph, city building outlines and street data in the same metre frame as the walk. The building outlines show ground footprints. A gold badge identifies a building with a model transfer. A single destination links directly from its badge. The sidebar links list all destination sheets.
 

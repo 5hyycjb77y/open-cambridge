@@ -1,3 +1,4 @@
+import { inPhysics } from "./physics.mjs";
 import * as T from "three";
 import plan from "indoor-plan";
 import buildings from "./buildings.json" with { type: "json" };
@@ -5,8 +6,25 @@ import { graph, sheets, distance, direction, clamp, mural } from "./navigation.m
 import { interior } from "./halls.mjs";
 import { makeChapel } from "./chapel.mjs";
 import { barrierField } from "./navigation.mjs";
-import { plans, study } from "./plans.mjs";
+import { plans, study, codes } from "./plans.mjs";
 
+import { interiors } from "./places.mjs";
+import { makeMorss } from "./morss.mjs";
+import { makeAtrium } from "./atrium.mjs";
+import { makePool } from "./pool.mjs";
+import { makeComputing } from "./computing.mjs";
+import { makeKresge } from "./kresge.mjs";
+import { makeMusic } from "./music.mjs";
+const builders = {
+  music: makeMusic,
+  kresge: makeKresge,
+  computing: makeComputing,
+  chapel: makeChapel,
+  morss: makeMorss,
+  atrium: makeAtrium,
+  pool: makePool,
+};
+const separate = (id) => Object.hasOwn(interiors, id);
 const $ = (id) => document.getElementById(id);
 const { nodes, stops } = plan,
   network = graph(plan);
@@ -34,13 +52,20 @@ const highlights = [
   ["m7", "7", "Lobby 7 · Skylight"],
   ["m3", "3", "Infinite Corridor"],
   ["m10", "10", "Memorial Lobby"],
+  ["m6C", "6C", "Physics atrium"],
   ["m32", "32", "Stata Center"],
   ["t32", "32", "Beneath Stata"],
   ["t68x", "66", "Borderline mural passage"],
   ["t10e", "4", "Glass Lab passage"],
-  ["chapel", "W15", "MIT Chapel · Separate study"],
+  ["t7", "7", "Wooden doors below Lobby 7"],
+  ["t13m", "13", "East passage"],
+  ["t10a", "10", "Courtyard windows"],
+  ["t66", "66", "Exhibition passage"],
+  ["t68e", "66", "Ramp to Ames Street"],
 ];
-const tourStops = ["m7", "m10", "t10", "t32", "m32"];
+const campusTour = ["m7", "m10", "t10", "t32", "m32"];
+const tunnelTour = ["t10nw", "t10e", "t4", "t66", "t68e", "t68x", "t17s"];
+let tourStops = campusTour;
 let tourIndex = -1,
   dwell = 0;
 const openDialog = () => document.querySelector("dialog[open]");
@@ -60,13 +85,9 @@ function stop() {
 }
 function startAt(id) {
   stop();
-  if (id === "chapel") {
-    if (!chapel) {
-      const group = makeChapel(T);
-      chapel = { group, move: barrierField(group.userData.walls), dispose() {} };
-    }
-    const [x, z, yaw, pitch] = chapel.group.userData.start;
-    Object.assign(state, { pos: [x, z, "chapel"], yaw, pitch });
+  if (separate(id)) {
+    const [x, z, yaw, pitch] = roomFor(id).group.userData.start;
+    Object.assign(state, { pos: [x, z, id], yaw, pitch });
     return;
   }
   if (!Object.hasOwn(nodes, id)) id = "entry";
@@ -90,6 +111,11 @@ function startAt(id) {
     state.yaw = 0.3;
     state.pitch = 0.22;
   }
+  if (id === "m6C") {
+    state.pos = [191.37, 43.21, "main"];
+    state.yaw = -Math.PI / 2 + 0.085;
+    state.pitch = 0.045;
+  }
   if (id === "m32") {
     state.yaw = Math.PI;
     state.pitch = 0.12;
@@ -98,6 +124,11 @@ function startAt(id) {
     state.yaw = direction(pos, nodes.t4);
     state.pitch = 0.26;
   }
+  if (id === "u31") state.yaw = direction(pos, nodes.u37w);
+  if (id === "t7" || id === "t13m") state.yaw = 0;
+  if (id === "t10a") state.yaw = 1.51;
+  if (id === "t66") state.yaw = 0;
+  if (id === "t68e") state.yaw = direction(pos, nodes.t68x);
   if (id === "t68x") state.yaw = direction(pos, nodes.t17s) - 0.28;
 }
 function travel(id, jump = false, guided = false) {
@@ -111,8 +142,9 @@ function travel(id, jump = false, guided = false) {
   }
   dirty = true;
 }
-function startTour() {
-  startAt("entry");
+function startTour(tunnels = false) {
+  tourStops = tunnels ? tunnelTour : campusTour;
+  startAt(tunnels ? "t10a" : "entry");
   tourIndex = 0;
   travel(tourStops[0], false, true);
 }
@@ -120,6 +152,10 @@ function arrive() {
   if (tourIndex === tourStops.length - 1 && target === "m32") {
     state.yaw = Math.PI;
     state.pitch = 0.1;
+  }
+  if (tourIndex >= 0 && target === "t17s") {
+    state.yaw = direction(nodes.t17s, nodes.t68x) + 0.14;
+    state.pitch = 0;
   }
   if (tourIndex === -1 || tourIndex === tourStops.length - 1) {
     stop();
@@ -139,13 +175,14 @@ const ui = plans(plan, buildings, network, state, travel);
 function updateCaption() {
   const { pos, path } = state,
     [x, z, floor] = pos;
-  $("mini").hidden = floor === "chapel";
-  if (floor === "chapel") {
-    $("title").textContent = "MIT Chapel";
-    $("place").textContent = "MIT · W15  /  Separate study";
-    $("hint").textContent = "Walk the aisle · Drag to look around";
+  $("mini").hidden = separate(floor);
+  if (separate(floor)) {
+    const room = interiors[floor];
+    $("title").textContent = room.title;
+    $("place").textContent = "MIT · " + room.code + "  /  Separate study";
+    $("hint").textContent = room.hint;
     $("skip").hidden = true;
-    $("guide").textContent = "Chapel plan →";
+    $("guide").textContent = "View drawing →";
     $("change").hidden = false;
     $("change").textContent = "Back to Mass Ave";
     return;
@@ -159,53 +196,69 @@ function updateCaption() {
   const glass =
     floor === "lower" &&
     (distance(nodes.t10e, pos) < 0.2 || (a === "t10e" && b === "t4" && distance(nodes.t10e, pos) < 16));
+  const physics = floor === "main" && inPhysics(plan, x, z);
+  const garden = floor === "lower" && x > 93 && x < 98 && z < -10 && z > -34;
   const place = glass ? "4" : art ? "66 – E17" : outside || inLobby ? "7" : memorial ? "10" : building;
-  const name = outside
-    ? "77 Massachusetts Ave"
-    : inLobby
-      ? "Lobby 7"
-      : memorial
-        ? "Memorial Lobby"
-        : glass
-          ? "Glass Lab passage"
-          : art
-            ? "Borderline passage"
-            : place === "32" && floor === "main"
-              ? "Student Street"
-              : place === "32" && floor === "lower"
-                ? "Beneath Stata"
-                : infinite
-                  ? "Infinite Corridor"
-                  : names.get(place) || "Connecting passage";
+  const bridge = floor === "upper2" && z > -145 && x > 38 && x < 42 && z < -136;
+  const name = physics
+    ? "Green Center for Physics"
+    : bridge
+      ? "Bridge to Sloan Laboratories"
+      : garden
+        ? "Courtyard windows"
+        : outside
+          ? "77 Massachusetts Ave"
+          : inLobby
+            ? "Lobby 7"
+            : memorial
+              ? "Memorial Lobby"
+              : glass
+                ? "Glass Lab passage"
+                : art
+                  ? "Borderline passage"
+                  : place === "32" && floor === "main"
+                    ? "Student Street"
+                    : place === "32" && floor === "lower"
+                      ? "Beneath Stata"
+                      : infinite
+                        ? "Infinite Corridor"
+                        : names.get(place) || "Connecting passage";
   const sheet = outside ? "Entrance" : sheets[floor];
   const legend = "MIT" + (place ? " · " + place : "") + "  /  " + sheet;
   if ($("place").textContent !== legend) $("place").textContent = legend;
   if ($("title").textContent !== name) $("title").textContent = name;
   $("floor").textContent = sheet;
   const mobile = matchMedia("(pointer: coarse), (max-width:740px)").matches;
-  const hint =
-    building === "39"
-      ? "2023 drawing · Entrances closed for construction"
-      : dwell
-        ? "Guided walk · " + (tourIndex + 1) + " of " + tourStops.length
-        : path
-          ? "Walking to " +
-            (target === "t68x" ? "Borderline" : sheets[nodes[target][2]] + " · " + nodes[target][3])
-          : outside
-            ? mobile
-              ? "Hold ↑ to walk · Drag to look"
-              : "W A S D to walk · Drag to look · Shift for speed"
-            : glass
-              ? "Illustrated glass ceiling · Position estimated"
-              : art
-                ? "Original art study · Layout estimated"
-                : inLobby
-                  ? "Look up at the skylight"
-                  : floor === "lower"
-                    ? "Illustrated tunnels · Map alignment approximate"
-                    : memorial
-                      ? "Below the Great Dome"
-                      : "Illustrated passages · " + (mobile ? "Drag to look" : "M for plans");
+  const hint = physics
+    ? "Original floor study · Real access limited"
+    : bridge
+      ? "Third floor · Approximate crossing"
+      : building === "39"
+        ? "2023 drawing · Entrances closed for construction"
+        : dwell
+          ? "Guided walk · " + (tourIndex + 1) + " of " + tourStops.length
+          : path
+            ? "Walking to " +
+              (target === "t17s"
+                ? "Ames Street"
+                : target === "t68x"
+                  ? "Borderline"
+                  : sheets[nodes[target][2]] + " · " + nodes[target][3])
+            : outside
+              ? mobile
+                ? "Hold ↑ to walk · Drag to look"
+                : "W A S D to walk · Drag to look · Shift for speed"
+              : glass
+                ? "Glass Lab and Forge · Illustrated views"
+                : art
+                  ? "Original art study · Layout estimated"
+                  : inLobby
+                    ? "Look up at the skylight"
+                    : floor === "lower"
+                      ? "Illustrated tunnels · Map alignment approximate"
+                      : memorial
+                        ? "Below the Great Dome"
+                        : "Illustrated passages · " + (mobile ? "Drag to look" : "M for plans");
   $("hint").textContent = hint;
   // A switch is available only near an explicit link in the drawing.
   const link = network.near
@@ -267,18 +320,24 @@ function render(t, force = false) {
       scene.remove(active.group);
       active.dispose();
     }
-    active = k === "chapel" ? chapel : draw(k);
+    active = separate(k) ? roomFor(k) : draw(k);
     scene.add(active.group);
+    scene.background.setHex(k === "lower" ? 0x443e36 : 0x98c7e5);
     level = k;
   }
   const steps = k === "main" && x < -10 && Math.abs(z) < 10;
-  camera.position.set(x, 1.63 + (steps ? clamp((x + 15.6) * 0.45, -2.88, 0) : 0), z);
+  active.visibility?.(x, z);
+  camera.position.set(
+    x,
+    1.63 + (steps ? clamp((x + 15.6) * 0.45, -2.88, 0) : (active.grade?.(x, z) ?? 0)),
+    z,
+  );
   const { yaw, pitch } = state;
   camera.lookAt(x + Math.cos(yaw), camera.position.y + Math.tan(pitch), z + Math.sin(yaw));
   renderer.render(scene, camera);
   if (force || changed || t - lastMap >= 85) {
     updateCaption();
-    if (k !== "chapel") ui.mini();
+    if (!separate(k)) ui.mini();
     lastMap = t;
   }
   dirty = false;
@@ -286,13 +345,32 @@ function render(t, force = false) {
 function follow(dt) {
   if (dwell > 0) {
     dwell -= dt;
+    if (!pointer && tourStops === tunnelTour) {
+      const [yaw, pitch] = {
+        t10nw: [2.16, 0.06],
+        t10e: [0, 0.32],
+        t4: [Math.PI, 0.12],
+        t66: [0, 0.1],
+        t68e: [0.89, -0.08],
+        t68x: [0.26, 0.03],
+      }[target] ?? [state.yaw, 0];
+      const diff = yaw - state.yaw;
+      state.yaw += Math.atan2(Math.sin(diff), Math.cos(diff)) * Math.min(1, dt * 2);
+      state.pitch += (pitch - state.pitch) * Math.min(1, dt * 2);
+    }
     if (!pointer && target === "m7") state.pitch += (1.38 - state.pitch) * dt * 1.7;
     if (!pointer && target === "t10") state.yaw += (0 - state.yaw) * dt * 3;
     if (!pointer && target === "m10") state.yaw += (0.7 - state.yaw) * dt * 1.8;
     if (dwell <= 0) nextStop();
     return;
   }
-  let step = dt * (state.pos[2] === "main" && state.pos[0] < 0 ? 3.3 : 6.7);
+  let step =
+    dt *
+    (tourIndex >= 0 && tourStops === tunnelTour && (target === "t4" || target === "t17s" || target === "t68x")
+      ? 3.3
+      : state.pos[2] === "main" && state.pos[0] < 0
+        ? 3.3
+        : 6.7);
   while (state.path?.length && step > 0) {
     const p = state.path[0],
       from = state.pos;
@@ -309,7 +387,17 @@ function follow(dt) {
     }
     const heading = direction(from, p);
     if (!pointer) {
-      const diff = heading - state.yaw;
+      let aim = heading;
+      // Linger on the paired windows and the painted wall without steering
+      // the path off its centreline. Dragging still takes precedence.
+      if (tourIndex >= 0 && tourStops === tunnelTour) {
+        if (target === "t4") {
+          const focus = (mid) => Math.exp(-(((from[0] - mid) / 3.2) ** 2));
+          aim += 1.03 * (focus(149.5) - focus(141.5));
+        }
+        if (target === "t17s") aim -= 0.43;
+      }
+      const diff = aim - state.yaw;
       state.yaw += Math.atan2(Math.sin(diff), Math.cos(diff)) * Math.min(1, dt * 7);
       const pitch =
         from[2] === "main" && from[0] < -12 ? 0.28 : target === "m7" ? 0.45 : target === "m10" ? 0.12 : 0.01;
@@ -341,7 +429,7 @@ function tick(t) {
       const c = Math.cos(state.yaw),
         s = Math.sin(state.yaw);
       const speed =
-        ((held("ShiftLeft", "ShiftRight") ? 8 : level === "chapel" ? 1.65 : 3.25) * dt) /
+        ((held("ShiftLeft", "ShiftRight") ? 8 : separate(level) ? 1.65 : 3.25) * dt) /
         Math.max(1, Math.hypot(along, across));
       state.pos = active.move(state.pos, (along * c - across * s) * speed, (along * s + across * c) * speed);
       dirty = true;
@@ -370,10 +458,31 @@ function bind() {
       keys.clear();
       pointer = null;
     });
-  $("quick").onclick = () => $("highlights").showModal();
+  function category(rooms) {
+    $("rooms").hidden = !rooms;
+    $("stops").hidden = rooms;
+    $("roomsTab").setAttribute("aria-pressed", String(rooms));
+    $("pathsTab").setAttribute("aria-pressed", String(!rooms));
+  }
+  $("quick").onclick = () => {
+    $("highlights").showModal();
+    $("highlights").scrollTop = 0;
+  };
+  $("roomsTab").onclick = () => category(true);
+  $("pathsTab").onclick = () => category(false);
   $("about").onclick = () => $("info").showModal();
   $("guide").onclick = () =>
-    level === "chapel" ? study("W15") : state.path ? stop() : suggestion ? travel(suggestion) : ui.open();
+    separate(level)
+      ? study(interiors[level].code)
+      : state.path
+        ? stop()
+        : suggestion
+          ? travel(suggestion)
+          : ui.open();
+  $("tunnelTour").onclick = () => {
+    $("highlights").close();
+    startTour(true);
+  };
   $("tour").onclick = () => {
     $("highlights").close();
     startTour();
@@ -387,7 +496,7 @@ function bind() {
     dirty = true;
   };
   $("change").onclick = () => {
-    if (level === "chapel") startAt("entry");
+    if (separate(level)) startAt("entry");
     else if (transfer) travel(transfer);
   };
   $("scope").textContent =
@@ -395,8 +504,15 @@ function bind() {
     buildings.length +
     " campus map labels. " +
     Object.keys(stops).length +
-    " have drawn passages. Floor numbers differ between building groups. Building 39 is shown before construction closures.";
-  for (const [id, num, label] of highlights) {
+    " have drawn passages. " +
+    codes.length +
+    " visitor drawings include " +
+    Object.keys(interiors).length +
+    " separate 3D spaces. Floor numbers differ between building groups. Building 39 is shown before construction closures.";
+  for (const [id, num, label] of [
+    ...highlights,
+    ...Object.entries(interiors).map(([id, p]) => [id, p.code, p.title]),
+  ]) {
     const b = document.createElement("button"),
       badge = document.createElement("span");
     badge.textContent = num;
@@ -405,12 +521,12 @@ function bind() {
       $("highlights").close();
       startAt(id);
     };
-    $("stops").append(b);
+    $(separate(id) ? "rooms" : "stops").append(b);
   }
   $("share").onclick = async () => {
     const url = new URL(location.href);
     url.search = "";
-    url.searchParams.set("stop", level === "chapel" ? "chapel" : network.nearest(state.pos).id);
+    url.searchParams.set("stop", separate(level) ? level : network.nearest(state.pos).id);
     url.searchParams.set("look", [state.yaw, state.pitch].map((x) => x.toFixed(3)).join(","));
     if (state.pos[2] === "main" && state.pos[0] < -14) url.searchParams.set("stop", "entry");
     try {
@@ -474,7 +590,33 @@ function bind() {
   addEventListener("resize", resize);
 }
 
-let chapel;
+// Only keep one isolated study in memory. The campus drawing has its
+// own shared materials and is managed by halls.mjs.
+let room;
+function roomFor(id) {
+  if (room?.id === id) return room;
+  const group = builders[id](T);
+  const { walls, grade } = group.userData;
+  return (room = {
+    id,
+    group,
+    grade,
+    move: barrierField(walls),
+    dispose() {
+      const materials = new Set();
+      group.traverse((o) => {
+        if (!o.isMesh) return;
+        o.geometry.dispose();
+        for (const m of [o.material].flat()) materials.add(m);
+      });
+      for (const m of materials) {
+        m.map?.dispose();
+        m.dispose();
+      }
+      if (room?.id === id) room = undefined;
+    },
+  });
+}
 bind();
 const context = canvas.getContext("webgl2", { antialias: true });
 startAt(context ? params.get("stop") : "entry");
@@ -493,10 +635,12 @@ if (context) {
   render(0, true);
   $("loading").hidden = true;
   requestAnimationFrame(tick);
-  if (params.has("plan")) ui.open();
-  else if (params.has("tour")) startTour();
+  if (codes.includes(params.get("study"))) study(params.get("study"));
+  else if (params.has("plan")) ui.open();
+  else if (params.has("tour")) startTour(params.get("tour") === "tunnels");
 } else {
   $("loading").textContent = "3D needs WebGL 2. You can explore all six floor plans here.";
   $("guide").hidden = $("quick").hidden = $("mini").hidden = $("touch").hidden = true;
   ui.open();
+  if (codes.includes(params.get("study"))) study(params.get("study"));
 }

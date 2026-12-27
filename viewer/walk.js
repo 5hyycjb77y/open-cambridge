@@ -3438,6 +3438,24 @@ async function jump(i, initial = false, targetRow, address) {
 // A parcel address can describe a different entrance. Match both footprint
 // identifiers before naming an interior in the illustrated view.
 const mitEntrances = new Map([
+  [17053, {id:"668-31", title:"MIT Building 31 · Sloan Laboratories", label:"the level 3 bridge", stop:"?stop=u31",
+    source:"https://capitalprojects.mit.edu/projects/aeroastro-and-meche-building-31"}],
+  [17906, {id:"667-3", title:"MIT Building 45 · College of Computing", label:"the oak lobby", stop:"?stop=computing",
+    source:"https://computing.mit.edu/about/mit-stephen-a-schwarzman-college-of-computing-building/"}],
+  [14074, {id:"667-2", title:"MIT Building 46 · Brain and Cognitive Sciences", label:"the atrium", stop:"?stop=atrium",
+    source:"https://capitalprojects.mit.edu/projects/bcs-complex-building-46"}],
+  [3970, {id:"668-50", title:"MIT Building 50 · Walker Memorial", label:"Morss Hall", stop:"?stop=morss",
+    source:"https://listart.mit.edu/art-artists/walker-memorial-mural-1923-30"}],
+  [16938, {id:"668-57", title:"MIT Building 57 · Alumni Pool and Wang Fitness Center", label:"Alumni Pool", stop:"?stop=pool",
+    source:"https://daper.mit.edu/location/alumni-pool-and-wang-fitness-center/"}],
+  [3795, {id:"708-13", title:"MIT Kresge Auditorium · W16", label:"Kresge Auditorium", stop:"?stop=kresge",
+    source:"https://capitalprojects.mit.edu/projects/kresge-building-w16"}],
+  [17981, {id:"708-3", title:"MIT Linde Music Building · W18", label:"Thomas Tull Concert Hall", stop:"?stop=music",
+    source:"https://campusplanning.mit.edu/highlights-and-initiatives/seen-and-heard-the-new-edward-and-joyce-linde-music-building/"}],
+  [3922, {id:"708-18", sheet:true, title:"MIT Stratton Student Center · W20", label:"Student Center", stop:"?study=W20",
+    source:"https://web.mit.edu/origamit/www/assets/legacy/convention/conv25/conv_25_map.pdf"}],
+  [4006, {id:"708-20", sheet:true, title:"MIT Zesiger Center · W35", label:"Zesiger Center", stop:"?study=W35",
+    source:"https://news.mit.edu/2002/zesiger-pool-1009"}],
   [3798, {id:"708-12", title:"MIT Chapel · W15", label:"MIT Chapel", stop:"?stop=chapel",
     source:"https://capitalprojects.mit.edu/projects/mit-chapel-building-w15"}],
   [17064, {id:"668-7", title:"MIT Building 7 · Rogers", label:"Lobby 7", stop:"",
@@ -3569,8 +3587,8 @@ function describe(b) {
     clean(!state.plain && b[4] === 17977 && b.business?.peak ? "585 Kendall Street" : foundry ? "The Foundry · " + site : landmark ? landmark.title : entrance ? entrance.title : redrawn ? redrawn.name || site : site) +
     "</h2>" +
     (redrawn ? '<p class="campusLinks"><a href="' + clean(redrawn.source) + '" target="_blank" rel="noopener">See the drawings and photos ↗</a></p>' : "") +
-    (entrance ? '<p class="campusLinks"><a href="campus/inside.html' + entrance.stop + '">Enter ' +
-      entrance.label + ' →</a></p>' : "") +
+    (entrance ? '<p class="campusLinks"><a href="campus/inside.html' + entrance.stop + '">' +
+      (entrance.sheet ? 'View ' + entrance.label + ' drawing' : 'Enter ' + entrance.label) + ' →</a></p>' : "") +
     (landmark ? '<p class="campusLinks"><a href="' + landmark.url + '">Explore ' + landmark.place +
       ' in 3D →</a>' + (landmark.id === "668-32" ?
       ' <a href="campus/inside.html?stop=m32">Enter Stata →</a> <a href="campus/?site=mit&view=tunnels">See the tunnels →</a>' : '') + '</p>' : "") +
@@ -3904,7 +3922,14 @@ function controls(locate) {
       ["lobby10 mitlobby10 memoriallobby", "?stop=m10", "Memorial Lobby"],
       ["mittunnels statatunnels", "?stop=t32", "Beneath Stata"],
       ["statacenter mitstata studentst", "?stop=m32", "Student Street"],
-      ["mitchapel chapel", "?stop=chapel", "MIT Chapel"]
+      ["mitchapel chapel", "?stop=chapel", "MIT Chapel"],
+      ["tunnelwalk borderline mitmurals mitglasslab glasslab", "?tour=tunnels", "Walk from the courtyard to the murals"],
+      ["mit45 building45 schwarzman collegeofcomputing", "?stop=computing", "College of Computing"],
+      ["mit46 building46 brainandcognitivesciences", "?stop=atrium", "Brain and Cognitive Sciences atrium"],
+      ["mit50 building50 morsshall walkermemorial", "?stop=morss", "Morss Hall"],
+      ["mit57 building57 alumnipool", "?stop=pool", "Alumni Pool"],
+      ["mitw16 kresgeauditorium", "?stop=kresge", "Kresge Auditorium"],
+      ["mitw18 lindemusicbuilding thomastull", "?stop=music", "Linde Music Building"]
     ].find(([names]) => names.split(" ").some(name => name.startsWith(query)));
     const tunnels = !query || (query.length >= 3 && ["tunnels", "mittunnels", "statatunnels", "mit", "stata"].some(name => name.startsWith(query)));
     const matches=matchPlaces(query), spans=matchBridges(query);

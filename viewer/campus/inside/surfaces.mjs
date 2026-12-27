@@ -1,7 +1,6 @@
 import * as T from "three";
 
 // A small shared texture atlas. All artwork, glazing, and notices are generated.
-// The three underwater landscapes are stand-ins for the changing Borderline art.
 export function surfaceAtlas() {
   const sheet = document.createElement("canvas");
   sheet.width = sheet.height = 2048;
@@ -71,103 +70,6 @@ export function surfaceAtlas() {
     c.lineTo(135, 512);
     c.fill();
   }
-  function mural(i) {
-    rect(0, 0, 512, 512, gradient("#f8ebe2", "#b5d9dc", "#5a9ca3"));
-    for (let j = 0; j < 5; j++) {
-      c.beginPath();
-      c.moveTo(0, 512);
-      for (let x = 0; x < 514; x += 2) c.lineTo(x, 350 + j * 32 + 40 * Math.sin((x * Math.PI) / 256 + j));
-      c.lineTo(512, 512);
-      c.fillStyle = ["#558699", "#355677", "#1e6166", "#294b60", "#0e343f"][j];
-      c.fill();
-    }
-    for (let k = 0; k < 36; k++) {
-      const x = rand() * 512,
-        y = rand() * 390;
-      c.strokeStyle = "#ffffff88";
-      c.lineWidth = 1 + rand() * 2;
-      c.beginPath();
-      c.arc(x, y, rand() * 12 + 1, 0, Math.PI * 2);
-      c.stroke();
-    }
-    if (i === 13) {
-      for (let j = 0; j < 5; j++) {
-        c.save();
-        c.translate(85 + 84 * j, 250 + 85 * Math.sin(j * 2.2));
-        c.rotate(Math.sin(j * 1.9) * 0.36);
-        c.fillStyle = ["#efb045", "#f26f49", "#a5445b", "#5376b5", "#274d78"][j];
-        c.beginPath();
-        c.moveTo(-38, 0);
-        c.lineTo(-72, -30);
-        c.lineTo(-66, 22);
-        c.fill();
-        c.beginPath();
-        c.ellipse(0, 0, 51, 26, 0, 0, Math.PI * 2);
-        c.fill();
-        for (const r of [9, 5]) {
-          c.beginPath();
-          c.fillStyle = r === 9 ? "#fffddb" : "#302d54";
-          c.arc(26, -6, r, 0, Math.PI * 2);
-          c.fill();
-        }
-        c.restore();
-      }
-      return;
-    }
-    if (i === 14) {
-      for (const [x, y, r] of [
-        [149, 159, 68],
-        [338, 216, 104],
-      ]) {
-        for (let j = -3; j <= 3; j++) {
-          c.strokeStyle = j % 2 ? "#9a5974" : "#dc7868";
-          c.lineWidth = 5;
-          c.beginPath();
-          c.moveTo(x + j * 15, y);
-          c.bezierCurveTo(x + j * 15 + 65, y + 101, x + j * 15 - 82, y + 94, x + j * 15 + 13, y + 190);
-          c.stroke();
-        }
-        c.beginPath();
-        c.arc(x, y, r, Math.PI, 2 * Math.PI);
-        c.fillStyle = "#ab5177";
-        c.fill();
-        for (let j = -2; j <= 2; j++) {
-          c.beginPath();
-          c.ellipse(
-            x + j * r * 0.35,
-            y,
-            j === 0 ? r * 0.15 : r * 0.18,
-            r * (1 - j * j * 0.086),
-            0,
-            Math.PI,
-            2 * Math.PI,
-          );
-          c.fillStyle = j % 2 ? "#dc7873" : "#fcc789";
-          c.fill();
-        }
-      }
-      return;
-    }
-    c.save();
-    c.translate(256, 206);
-    c.rotate(0.5 * i - 6.9);
-    for (let j = 0; j < 13; j++) {
-      c.rotate(0.48);
-      c.fillStyle = ["#bb4b43", "#f1b845", "#4d466f", "#ede4c5"][(i + j) % 4];
-      c.beginPath();
-      c.moveTo(0, 0);
-      c.bezierCurveTo(-70, 170, 0, 140, rand() * 60, 186);
-      c.quadraticCurveTo(28, 96, 0, 0);
-      c.fill();
-    }
-    for (let j = 0; j < 6; j++) {
-      c.fillStyle = j % 2 ? "#1f4e62" : "#f6e9cc";
-      c.beginPath();
-      c.arc(0, 0, 54 - j * 9, 0, Math.PI * 2);
-      c.fill();
-    }
-    c.restore();
-  }
   for (let i = 0; i < 16; i++) {
     c.save();
     c.translate((i % 4) * 512, Math.floor(i / 4) * 512);
@@ -205,24 +107,7 @@ export function surfaceAtlas() {
     } else if (i === 10) {
       rect(0, 0, 512, 512, gradient("#4b3024", "#71422c", "#583622", "#33211c"));
       for (let j = 0; j < 500; j++) rect(rand() * 512, rand() * 512, rand() * 9, rand() * 400, "#260e0712");
-    } else if (i === 11) {
-      rect(0, 0, 512, 512, gradient("#495253", "#8f9d9b", "#719397", "#adc0b7", "#384549"));
-      for (let x = 0; x < 512; x += 64) rect(x, 80, 60, 210, "#d2e6de");
-      for (let j = 0; j < 16; j++) {
-        const x = rand() * 512,
-          y = rand() * 80 + 225;
-        rect(x, y, 45, 124, "#74817b");
-        rect(x, y, 5, 124, "#485358");
-        const glow = c.createRadialGradient(x + 21, y + 29, 0, x + 21, y + 29, 29);
-        glow.addColorStop(0, "#ffe58b");
-        glow.addColorStop(0.51, "#df7d44");
-        glow.addColorStop(1, "#843e2e00");
-        rect(x, y + 3, 45, 53, glow);
-      }
-      rect(0, 364, 512, 148, "#506060");
-      for (let j = 0; j < 24; j++) rect(rand() * 512, 0, rand() * 26, 512, "#e9f7f124");
-    } else if (i < 15) mural(i);
-    else rect(0, 0, 512, 512, "#ffffff");
+    } else rect(0, 0, 512, 512, "#ffffff");
     c.restore();
   }
   const pixels = c.getImageData(0, 0, 2048, 2048);

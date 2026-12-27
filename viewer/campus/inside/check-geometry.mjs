@@ -35,4 +35,45 @@ for (const [level, { walls }] of Object.entries(plan.levels)) {
       assert(distance(pos, plan.nodes.m7) < 0.01);
     }
 }
-console.log(checked + " directed passages clear, including both directions through the three modeled halls.");
+console.log(checked + " directed passages clear, including all paired lobby approaches.");
+
+const { tunnelGrade } = await import("./grade.mjs");
+const grade = tunnelGrade(plan.ramp);
+const {
+  start: [a, b],
+  axis: [c, s],
+  folds: [f, g, h, j],
+  offset,
+} = plan.ramp;
+const height = (d) => grade(a + d * c, b + d * s);
+for (const [d, y] of [
+  [f, 0],
+  [g, offset],
+  [h, offset],
+  [j, 0],
+]) {
+  assert(Math.abs(height(d) - y) < 1e-5);
+  assert(Math.abs(height(d - 0.01) - height(d + 0.01)) < 0.002);
+}
+assert(grade(...plan.nodes.t68e) === 0 && grade(...plan.nodes.t17s) === 0);
+assert(grade(...plan.nodes.t68x) < -0.8);
+for (const slab of plan.levels.lower.slabs) {
+  const t = slab.flat().filter(([x, z]) => grade(x, z) < -0.01);
+  if (!t.length) continue;
+  const heights = slab.flat().map(([x, z]) => grade(x, z));
+  assert(Math.min(...heights) >= offset && Math.max(...heights) <= 0);
+}
+const { makePhysics } = await import("./physics.mjs");
+const physics = makePhysics(T, plan.physics);
+physics.updateMatrixWorld();
+for (const mesh of physics.children) assert(mesh.geometry.attributes.position.array.every(Number.isFinite));
+for (const [i, k] of network.pairs.main) {
+  const p = plan.nodes[i],
+    q = plan.nodes[k];
+  if (p[3] !== "6C" && q[3] !== "6C") continue;
+  const from = new T.Vector3(p[0], 1.63, p[1]),
+    dir = new T.Vector3(q[0], 1.63, q[1]).sub(from);
+  const ray = new T.Raycaster(from, dir.clone().normalize(), 0, dir.length());
+  assert.equal(ray.intersectObject(physics).length, 0, "6C sight line: " + i + " to " + k);
+}
+console.log("Checked both tunnel ramps and all 6C approaches.");

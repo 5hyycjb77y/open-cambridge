@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#133b3a" />
     <title>Inside MIT · Open Cambridge</title>
     <link rel="icon" href="../home/block.svg" />
-    <link rel="stylesheet" href="inside.css?v=902383bb1cab" />
-    <script defer src="inside.js?v=e3937df8ca0e"></script>
+    <link rel="stylesheet" href="inside.css?v=d99b02dbf05a" />
+    <script defer src="inside.js?v=ec658cc38bdd"></script>
   </head>
   <body>
     <canvas
@@ -115,9 +115,29 @@
         <button class="close" aria-label="Close highlights">×</button>
       </div>
       <button class="primary" id="tour">Guided walk · Mass Ave to Stata →</button>
+      <button class="primary" id="tunnelTour">Tunnel walk · Courtyard to murals →</button>
+      <button id="browse">Browse visitor drawings →</button>
+      <div id="categories">
+        <button id="pathsTab" aria-controls="stops" aria-pressed="true">Along the walk</button>
+        <button id="roomsTab" aria-controls="rooms" aria-pressed="false">Separate 3D spaces</button>
+      </div>
+      <div id="rooms" hidden></div>
       <div id="stops"></div>
+
       <button id="all">All buildings and floor plans →</button>
-      <h3>Visitor drawings</h3>
+    </dialog>
+    <dialog id="gallery">
+      <div class="head">
+        <h2>Visitor drawings</h2>
+        <button class="close" aria-label="Close drawings">×</button>
+      </div>
+      <input
+        id="filter"
+        aria-label="Filter visitor drawings"
+        type="search"
+        placeholder="Building number or name"
+      />
+      <p id="found" aria-live="polite" class="note"></p>
       <div id="drawings"></div>
     </dialog>
     <dialog id="study">
@@ -126,7 +146,12 @@
         <button class="close" aria-label="Close drawing">×</button>
       </div>
       <div id="paper"><img id="plate" alt="" /></div>
-      <p><button id="detail">Enlarge</button><a id="download" download>Download SVG ↓</a></p>
+      <div id="studyActions">
+        <button id="previous" aria-label="Previous drawing">←</button><span id="counter"></span>
+        <button id="next" aria-label="Next drawing">→</button>
+        <button id="enterRoom" class="primary">Enter space</button>
+        <button id="detail">Enlarge</button><a id="download" download>Save SVG ↓</a>
+      </div>
     </dialog>
     <dialog id="info">
       <div class="head">
@@ -154,15 +179,16 @@
         <a href="https://arts.mit.edu/people/the-borderline/">Borderline tunnel</a> are interpretations.
       </p>
       <p>
-        Highlights also has a separate walk through MIT Chapel and ten visitor drawings. Dates and sources
-        vary by building. No tunnel connection is implied by a visitor drawing.
+        Highlights includes a second guided walk through the tunnels, separate 3D spaces and a searchable
+        gallery of visitor drawings. Dates and sources vary by building. No tunnel connection is implied by a
+        visitor drawing.
       </p>
       <p>
         Use this for virtual exploration only. It cannot establish current access, accessibility, a safe route
         or room locations.
       </p>
       <p>
-        <a href="mit-atlas.pdf" target="_blank" rel="noopener">Seven-page atlas ↗</a>　<a
+        <a href="mit-atlas.pdf" target="_blank" rel="noopener">Eight-page atlas ↗</a>　<a
           href="mit-coverage.csv"
           download
           >Coverage CSV ↓</a

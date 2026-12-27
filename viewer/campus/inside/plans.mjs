@@ -2,10 +2,26 @@ import { sheets, distance, clamp } from "./navigation.mjs";
 const $ = (id) => document.getElementById(id);
 const levels = Object.keys(sheets);
 import studies from "./studies.json" with { type: "json" };
+import { interiors, byCode } from "./places.mjs";
+export const codes = Object.keys(studies).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 export function study(id) {
+  const i = codes.indexOf(id);
+  const step = (delta) => study(codes[(i + codes.length + delta) % codes.length]);
+  $("previous").onclick = () => step(-1);
+  $("next").onclick = () => step(1);
+  $("counter").textContent = i + 1 + " / " + codes.length;
+  $("study").onkeydown = (e) => {
+    if ($("plate").classList.contains("large")) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      step(e.key === "ArrowLeft" ? -1 : 1);
+    }
+  };
+  $("enterRoom").hidden = !byCode.has(id) || !$("scene").getContext("webgl2");
+  $("enterRoom").dataset.id = byCode.get(id) ?? "";
   const url = document.getElementById("drawing-" + id)?.href ?? id + ".svg";
-  $("studyTitle").textContent = studies[id];
-  $("plate").alt = "Illustrated plan of " + studies[id];
+  $("studyTitle").textContent = id + " · " + studies[id];
+  $("plate").alt = "Interior drawing of " + studies[id];
   $("plate").src = url;
   $("download").href = url;
   $("download").download = id + ".svg";
@@ -15,7 +31,7 @@ export function study(id) {
   };
   size(false);
   $("detail").onclick = () => size(!$("plate").classList.contains("large"));
-  $("study").showModal();
+  if (!$("study").open) $("study").showModal();
   $("paper").scrollTo(0, 0);
 }
 const active = (el, v) => el.setAttribute("aria-current", String(v));
@@ -30,9 +46,35 @@ export function plans(plan, buildings, network, state, travel) {
     ...buildings.filter((b) => !stops[b.id] && studies[b.id]),
     ...buildings.filter((b) => !stops[b.id] && !studies[b.id]),
   ];
-  for (const [key, label] of Object.entries(studies)) {
+  $("enterRoom").onclick = () => {
+    for (const modal of document.querySelectorAll("dialog[open]")) modal.close();
+    travel($("enterRoom").dataset.id, true);
+  };
+  $("browse").onclick = () => {
+    $("gallery").showModal();
+    $("filter").value = "";
+    filter();
+  };
+  function filter() {
+    const q = $("filter").value.toLowerCase().trim();
+    let count = 0;
+    for (const b of $("drawings").children) {
+      b.hidden = !b.dataset.text.includes(q);
+      if (!b.hidden) count++;
+    }
+    $("found").textContent = count
+      ? count + " of " + codes.length + " building drawings"
+      : "No match · Try a building number or shorter name";
+    $("drawings").scrollTop = 0;
+  }
+  $("filter").oninput = filter;
+  for (const key of codes) {
+    const label = studies[key];
     const b = document.createElement("button");
-    b.textContent = key + " · " + label;
+    b.dataset.text = [key, label, find(key).name, "building " + key].join(" ").toLowerCase();
+    const badge = document.createElement("span");
+    badge.textContent = key;
+    b.append(badge, document.createTextNode(label));
     b.onclick = () => study(key);
     $("drawings").append(b);
   }
@@ -240,10 +282,10 @@ export function plans(plan, buildings, network, state, travel) {
         center = [x, y];
     } else target = null;
     $("levels").value = level;
-    path = target && state.pos[2] !== "chapel" && network.route(state.pos, target);
+    path = target && !Object.hasOwn(interiors, state.pos[2]) && network.route(state.pos, target);
     const separate = !!studies[id] && !target;
     $("sheet").hidden = !studies[id];
-    $("sheet").textContent = studies[id] + " plan ↗";
+    $("sheet").textContent = studies[id] + " ↗";
     $("sheet").onclick = () => study(id);
     $("target").querySelector("strong").textContent = id + " · " + find(id).name;
     $("floors").replaceChildren(
@@ -271,15 +313,14 @@ export function plans(plan, buildings, network, state, travel) {
     if (id === "39")
       $("message").textContent = "2023 plan · Adjoining entrances closed during 2026 construction.";
     if (separate)
-      $("message").textContent =
-        id === "W15"
-          ? "Separate 3D study and plan · No passage drawn"
-          : "Visitor drawings only · No passage drawn";
+      $("message").textContent = byCode.has(id)
+        ? "Separate 3D study and plan · No passage drawn"
+        : "Visitor drawings only · No passage drawn";
     $("follow").hidden = !target;
-    $("jump").hidden = !target && id !== "W15";
-    $("jump").textContent = id === "W15" ? "Enter chapel" : "Start here";
+    $("jump").hidden = !target && !byCode.has(id);
+    $("jump").textContent = byCode.has(id) ? "Enter space" : "Start here";
     $("follow").disabled = !path || !state.walkable;
-    $("jump").disabled = (!target && id !== "W15") || !state.walkable;
+    $("jump").disabled = (!target && !byCode.has(id)) || !state.walkable;
     for (const b of $("results").children) active(b, b.dataset.id === id);
     draw(map, false);
   }
@@ -313,13 +354,13 @@ export function plans(plan, buildings, network, state, travel) {
     }
   }
   function open() {
-    const chapel = state.pos[2] === "chapel";
-    level = chapel ? "main" : state.pos[2];
+    const place = interiors[state.pos[2]];
+    level = place ? "main" : state.pos[2];
     $("search").value = "";
     directory.showModal();
     fit();
     list();
-    if (chapel) return show("W15");
+    if (place) return show(place.code);
     const id = network.nearest(state.pos).building;
     show(stops[id]?.[level] ? id : order.find((b) => stops[b.id]?.[level]).id);
   }
@@ -342,7 +383,7 @@ export function plans(plan, buildings, network, state, travel) {
   for (const id of ["follow", "jump"])
     $(id).onclick = () => {
       directory.close();
-      travel(selected === "W15" ? "chapel" : target, id === "jump");
+      travel(byCode.get(selected) ?? target, id === "jump");
     };
   function scale(ratio) {
     zoom = clamp(zoom * ratio, 0.1, 15);

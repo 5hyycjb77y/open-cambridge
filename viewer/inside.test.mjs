@@ -47,7 +47,7 @@ test("Inside MIT • all stops have a campus code and a plan, switches stay in o
     seen = new Set();
   assert.equal(codes.size, 170);
   assert.equal(codes.size, buildings.length);
-  assert.equal(Object.keys(stops).length, 37);
+  assert.equal(Object.keys(stops).length, 38);
   const ids = Object.keys(nodes);
   for (const [a, b, source] of edges) {
     const key = [a, b].sort().join("-");
@@ -64,8 +64,8 @@ test("Inside MIT • all stops have a campus code and a plan, switches stay in o
       assert(distance(p, q) < 21);
     } else {
       assert(distance(p, q) > 1);
-      assert(["tunnel", "basement", "main"].includes(source));
-      assert.equal(p[2] === "lower", source !== "main");
+      assert(["tunnel", "basement", "main", "bridge"].includes(source));
+      assert.equal(p[2] === "lower", ["tunnel", "basement"].includes(source));
     }
   }
   for (const id of ids) assert(network.near.get(id).length > 0);
@@ -79,7 +79,7 @@ test("Inside MIT • all stops have a campus code and a plan, switches stay in o
       if (!network.route(nodes.m7, id)) isolated.push(id);
     }
   }
-  assert.deepEqual(totals, { lower: 33, main: 31, north2: 18, upper2: 32, upper3: 31, upper4: 27 });
+  assert.deepEqual(totals, { lower: 33, main: 31, north2: 18, upper2: 33, upper3: 31, upper4: 27 });
   assert.deepEqual(isolated.sort(), ["t24", "m24", "u24", "v24", "w24", "u33"].sort());
 });
 
@@ -93,6 +93,7 @@ test("Inside MIT • a continuous Infinite Corridor leads to the Stata tunnels",
     length += distance(nodes[from], nodes[to]);
   }
   assert(Math.abs(length - 775 * 0.3048) < 3);
+  assert(network.route(nodes.m7, "u31").includes(nodes.u37w));
   const route = network.route(nodes.t10, "t32");
   assert(route.every((p) => p[2] === "lower"));
   assert(route.includes(nodes.t8));
@@ -163,7 +164,8 @@ test("Inside MIT • each visitor plan has a directory entry, vector drawing and
   const read = (name) => readFileSync(new URL("../campus/" + name, import.meta.url), "utf8");
   const csv = read("mit-coverage.csv").split("\n");
   const codes = Object.keys(studies);
-  assert.equal(new Set([...codes, ...Object.keys(stops)]).size, 45);
+  assert.equal(new Set([...codes, ...Object.keys(stops)]).size, 120);
+  assert.equal(codes.length, 90);
   assert(csv[0].includes("supplementary_study"));
   for (const id of codes) {
     assert(buildings.some((b) => b.id === id));
@@ -172,5 +174,42 @@ test("Inside MIT • each visitor plan has a directory entry, vector drawing and
     assert.match(svg, /<title[ >]/);
     assert.match(svg, /<desc[ >]/);
     assert.doesNotMatch(svg, /<(?:image|script|foreignObject)\b/i);
+  }
+});
+
+import { interiors, byCode } from "./campus/inside/places.mjs";
+import { makeComputing } from "./campus/inside/computing.mjs";
+
+test("Each separate 3D scene has one drawing and a distinct stop in the exported index", () => {
+  const rows = readFileSync(new URL("../campus/mit-coverage.csv", import.meta.url), "utf8").split("\n");
+  assert.equal(byCode.size, Object.keys(interiors).length);
+  for (const [code, id] of byCode) {
+    assert(studies[code]);
+    assert(!nodes[id]);
+    assert(!stops[code]);
+    assert(rows.find((row) => row.startsWith(code + ",")).includes("," + studies[code] + "," + id + ","));
+  }
+});
+
+test("45 • Both stairs reach the upper level, the bench stays on the ground", () => {
+  const room = makeComputing(THREE),
+    { start, grade, walls } = room.userData;
+  const move = barrierField(walls),
+    startAt = [start[0], start[1], "computing"];
+  assert(room.children[0].geometry.attributes.position.array.every(Number.isFinite));
+  const bench = move(startAt, 0, -21);
+  assert(bench[1] > -2.25 && bench[1] < -1.8);
+  assert.equal(grade(...bench), 0);
+  for (const side of [-1, 1]) {
+    let p = move(startAt, side * 4.4, 0);
+    let y = 0;
+    for (let i = 0; i < 240; i++) {
+      p = move(p, 0, -0.1);
+      const h = grade(...p);
+      assert(h >= y && h - y < 0.06);
+      y = h;
+    }
+    assert(Math.abs(y - 6.8) < 0.001);
+    assert(p[1] < -12);
   }
 });

@@ -38,6 +38,9 @@ class Coverage:
     def write(self, path, codes):
         studies = json.loads((Path(__file__).resolve().parents[1] / "studies.json").read_text())
 
+        places = json.loads((Path(__file__).resolve().parents[1] / "places.json").read_text())
+        rooms = {room["code"]: key for key, room in places.items()}
+
         def sheets(b, linked):
             return " | ".join(
                 f"{NUMBER[k]:02} {name}"
@@ -55,6 +58,7 @@ class Coverage:
                     "sheets_linked_to_lobby_7",
                     "separate_sheets",
                     "supplementary_study",
+                    "separate_3d_stop",
                     "latitude",
                     "longitude",
                     "marker_source",
@@ -80,6 +84,7 @@ class Coverage:
                         sheets(code, True),
                         sheets(code, False),
                         studies.get(code, ""),
+                        rooms.get(code, ""),
                         row["lat"],
                         row["lon"],
                         source,

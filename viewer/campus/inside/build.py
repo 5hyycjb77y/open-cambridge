@@ -9,6 +9,7 @@ import tempfile
 
 from shapely import LineString, box, get_parts, union_all
 from shapely.geometry.polygon import orient
+from shapely.ops import split
 
 here = Path(__file__).resolve().parent
 viewer = here.parents[1]
@@ -62,6 +63,16 @@ def prepare():
                       for u, v in zip(r[::2], r[1::2])] for r in poly]
             plan['footprints'].append(dict(row=row, id=bid, rings=rings))
 
+    # A shallow change of grade under Ames. The two sloping runs in the
+    # pedestrian photo studies are interpreted, not surveyed elevations.
+    x, z = nodes['t68e'][:2]
+    a, b = nodes['t68x'][:2]
+    u, v = nodes['t17s'][:2]
+    theta = math.atan2(v-b, u-a)
+    c1, s1 = math.cos(theta), math.sin(theta)
+    distance = (u-x)*c1 + (v-z)*s1
+    folds = [2.5, 15.5, distance-18, distance-3]
+    plan['ramp'] = dict(start=[x, z], axis=[c1, s1], folds=folds, offset=-1.02)
     plan['rooms'] = rooms
     plan['levels'] = {}
     # Union estimated widths before tracing walls so even oblique T junctions
@@ -72,7 +83,7 @@ def prepare():
             p, q = nodes[a], nodes[b]
             if p[2] != level or q[2] != level or 'm7door' in [a, b]:
                 continue
-            width = 2.95 if level == 'lower' else 3.6
+            width = 2.95 if level == 'lower' else 2.65 if src == 'bridge' else 3.6
             runs.append(LineString([p[:2], q[:2]]).buffer(width/2, cap_style='square'))
         if level == 'main':
             for key, room in rooms.items():
@@ -80,6 +91,12 @@ def prepare():
                 z -= room['corridorZ']
                 w, d = room['width']/2, room['length']/2
                 cuts.append(box(x-w, z-d, x+w, z+d))
+            # The tall 6C atrium encloses a central infill. The four
+            # circulation axes determine the court limits. Derive the opening
+            # where the east passage meets it instead of guessing a door width.
+            outer = box(188.23, 4, 218.64, 45.84)
+            void = box(194.43, 10.22, 212.43, 39.62)
+            cuts.append(outer)
         shell = union_all(runs, grid_size=.001).difference(union_all(cuts))
         walls, slabs = [], []
         for part in get_parts(shell):
@@ -93,6 +110,28 @@ def prepare():
                         continue
                     walls.append(a+b)
             slabs.append(slab)
+        if level == 'main':
+            gaps = sorted(z for wall in walls for x, z in (wall[:2], wall[2:]) if abs(x - outer.bounds[2]) < .001 and 4 < z < 11)
+            if len(gaps) != 2:
+                raise ValueError("Check the east opening to 6C")
+            plan['physics'] = dict(outer=outer.bounds, inner=void.bounds, gap=gaps)
+            for rect in (outer, void):
+                pts = list(rect.exterior.coords)
+                for a, b in zip(pts, pts[1:]):
+                    if a[0] == b[0] == outer.bounds[2]:
+                        walls.extend([[a[0], outer.bounds[1], a[0], gaps[0]], [a[0], gaps[1], a[0], outer.bounds[3]]])
+                    else:
+                        walls.append(list(a+b))
+        if level == 'lower':
+            # Cut just the floor and ceiling across the ramp breakpoints.
+            # These seams must never become walls or collision boundaries.
+            pieces = [orient(p.simplify(.015), 1) for p in get_parts(shell)]
+            for d in folds:
+                seam = LineString([(x+c1*d-s1*t, z+s1*d+c1*t) for t in (-3, 10)])
+                pieces = [piece for p in pieces for piece in get_parts(split(p, seam))]
+            slabs = [[[[round(px, 3), round(pz, 3)] for px, pz in list(ring.coords)[:-1]]
+                      for ring in (part.exterior, *part.interiors)]
+                     for part in pieces]
         plan['levels'][level] = dict(walls=walls, slabs=slabs)
     return plan
 

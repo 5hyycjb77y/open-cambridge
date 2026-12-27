@@ -1,5 +1,7 @@
 """Draw the campus overview and six linked sheets in top-left page coordinates."""
 
+import json
+from pathlib import Path
 import math
 import re
 from collections import defaultdict
@@ -31,6 +33,10 @@ sx = 942
 
 def draw(out, fonts, plan, codes, ground, base, coverage):
     """All vector paths and fonts come from the repository."""
+    source = Path(__file__).resolve().parents[1]
+    studies = json.loads((source / "studies.json").read_text())
+    places = json.loads((source / "places.json").read_text())
+    rooms = {room["code"] for room in places.values()}
     buildings = {row["id"]: row["name"] for row in codes}
     buildings.update(
         {
@@ -406,7 +412,7 @@ def draw(out, fonts, plan, codes, ground, base, coverage):
         txt(
             left + 350,
             75,
-            "Choose a colored code to open a drawing. Gold numbers on the drawings show where you can change levels.",
+            "Choose a filled code to open a floor map, or a pale green code for the visitor drawings index.",
             12.7,
             "reg",
             mid,
@@ -451,9 +457,10 @@ def draw(out, fonts, plan, codes, ground, base, coverage):
         def markerlabel(x, y, b, size):
             has = b in stops_by_code
             cs = colors[coverage.status(b)]
-            color = white if has else cs
+            study = b in studies and not has
+            color = white if has else teal if study else cs
             wd = tw(b, "bold", size) + 3.7
-            rect(x - wd / 2, y - 5.3, wd, 10.6, cs if has else "#FFFEFC")
+            rect(x - wd / 2, y - 5.3, wd, 10.6, cs if has else "#C1E9DE" if study else "#FFFEFC")
             txt(x, y + 3.05, b, size, "bold", color, "c")
 
         places = {b["id"]: q(b["xz"]) for b in codes}
@@ -533,6 +540,9 @@ def draw(out, fonts, plan, codes, ground, base, coverage):
             circ(x, y, 1.05, ink, white, 0.4)
         for b, (x, y, sz) in fixed.items():
             markerlabel(x, y, b, sz)
+            if b in studies and b not in stops_by_code:
+                width = tw(b, "bold", sz) + 3.7
+                bookmark(x - width / 2, y - 5.3, width, 10.6, "directory")
             if b in stops_by_code:
                 target = "main" if "main" in stops_by_code[b] else min(stops_by_code[b], key=NUMBER.get)
                 width = tw(b, "bold", sz) + 3.7
@@ -543,7 +553,8 @@ def draw(out, fonts, plan, codes, ground, base, coverage):
         for x, k, lab in [
             (left + 10, "7", f"{len(coverage.connected)} linked to Lobby 7"),
             (left + 178, "24", f"{len(coverage.standalone)} drawn separately"),
-            (left + 340, "W7", f"{len(coverage.gaps)} without circulation drawings"),
+            (left + 333, "W7", f"{len(coverage.gaps & studies.keys())} visitor study only"),
+            (left + 487, "42C", f"{len(coverage.gaps - studies.keys())} gaps"),
         ]:
             markerlabel(x, 565, k, 9.2)
             txt(x + 18, 569, lab, 11.4, "bold", ink)
@@ -579,6 +590,10 @@ def draw(out, fonts, plan, codes, ground, base, coverage):
             txt(x + 26, 640, title, 13.5, "bold")
             txt(x + 26, 658, f"{n} building codes", 11, "reg", mid)
             bookmark(x, 614, span - 11, 49, level)
+        rect(944, 671, 245, 38, "#E1F4ED")
+        txt(958, 695, "08    Visitor drawings index", 13, "bold", teal)
+        txt(1176, 695, str(len(studies)), 13, "bold", teal, "r")
+        bookmark(944, 671, 245, 38, "directory")
         txt(left, 687, "How to read the floors", 11.5, "bold")
         txt(
             left + 139,
@@ -633,4 +648,31 @@ def draw(out, fonts, plan, codes, ground, base, coverage):
         legend(lev, route)
         sources(lev)
         canvas.showPage()
+    canvas.bookmarkPage("directory")
+    canvas.addOutlineEntry("Visitor drawings index", "directory")
+    txt(left, 35, "OPEN CAMBRIDGE   /   MIT INTERIORS", 13, "bold", teal)
+    txt(right, 35, "08   /   INDEX", 11, "bold", teal, "r")
+    txt(left, 83, "Visitor drawings", 43, "title")
+    txt(left + 343, 60, f"{len(studies)} drawings of selected rooms, floors and shared spaces", 16, "bold")
+    txt(left + 343, 83, "Find a code under Highlights in the viewer. A 3D tag marks a separate space you can walk through.", 12, "reg", mid)
+    count = math.ceil(len(studies) / 3)
+    stride = (right - left + 18) / 3
+    step = min(24, 601 / count)
+    for index, code in enumerate(sorted(studies, key=order)):
+        column, row = divmod(index, count)
+        x, y = left + column * stride, 115 + step * row
+        if row == 0:
+            line(x, 105, x + stride - 18, 105, teal, 1.5)
+        rect(x, y, 49, step - 3, "#DAEEE9")
+        size = min(11.6, (stride - 148) / tw(studies[code], "reg", 1))
+        txt(x + 24, y + step / 2 + 2, code, 11, "bold", teal, "c")
+        txt(x + 59, y + step / 2 + 2, studies[code], size, "reg")
+        if code in rooms:
+            txt(x + stride - 74, y + step / 2 + 2, "3D", 10, "bold", separate_color)
+        line(x + 54, y + step - 1, x + stride - 18, y + step - 1)
+    line(left, 728, right, 728, teal, 1.35)
+    txt(left, 751, "01   Campus map", 12, "bold", teal)
+    bookmark(left, 733, 132, 32, "overview")
+    txt(right, 751, "Views span different dates. Check the source notes for each drawing. No building access or current conditions implied.", 11.5, "reg", mid, "r")
+    canvas.showPage()
     canvas.save()
