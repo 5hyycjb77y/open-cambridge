@@ -1,4 +1,5 @@
 import { waterHorizon } from "./memorial-water.mjs";
+import { clearing as newellGround } from "./newell-boathouse.mjs";
 import { pavingGrain, pavingGLSL } from "./paving-grain.mjs";
 import { stoneGLSL } from "./paving-stone.mjs";
 import { plantingSteps, verge, slopeFinish } from "./memorial-shore.mjs";
@@ -624,7 +625,7 @@ function distantHaze(material, deck = false) {
   };
 }
 
-function* distantShore(scene) {
+function* distantShore(scene, open) {
   const bank = [...shores.east.slice(0, -1), ...shores.bank];
   const rand = rng(28454),
     map = yield* foliage();
@@ -640,7 +641,7 @@ function* distantShore(scene) {
       l = Math.hypot(a - x, b - y),
       u = (a - x) / l,
       v = (b - y) / l;
-    const landing = inLanding((x + a) / 2, (y + b) / 2, l / 2 + 10);
+    const landing = inLanding((x + a) / 2, (y + b) / 2, l / 2 + 10) || open?.((x + a) / 2, (y + b) / 2, l / 2);
     const lip = landing ? -0.15 : 1.1;
     // Overhanging shrubs meet an uneven band of dark wet earth.
     const p = (r, h) => [x + v * r, y - u * r, h];
@@ -681,6 +682,9 @@ function* distantShore(scene) {
           foot = inset < 0 ? -9.7 : -1;
         // A second bough at an angle prevents the high crowns turning
         // into single vertical strokes around the next bend.
+        // Draw nothing on open ground, after the same random steps, so the rest
+        // of the bank keeps its planting.
+        if (open?.(px, py, w * 0.9)) continue;
         for (let k = 0; k < (inset > 5 ? 2 : 1); k++) {
           const dx = w * Math.cos(t + k * 1.49);
           const dy = w * Math.sin(t + k * 1.49);
@@ -831,7 +835,7 @@ export function* addWaterfrontSteps(scene, route, { flat = false } = {}) {
   if (!flat) for (const crossing of crossings) bridge(scene, crossing);
   waterHorizon(scene);
   yield;
-  yield* distantShore(scene);
+  yield* distantShore(scene, flat ? newellGround : undefined);
   yield* nearShore(scene);
   yield;
   launches(scene, true);
