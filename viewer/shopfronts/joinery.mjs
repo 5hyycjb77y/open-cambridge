@@ -342,16 +342,18 @@ export function flight(f, p, x, w, top, depth, count, paint, landing = 0, handra
     p.box(x, y - 0.12, d - run / 2 + 0.037, w + 0.1, 0.12, run + 0.074, granite);
   }
   if (handrail === undefined) return;
-  const side = pivot(p, handrail, 0, -Math.PI / 2);
   const start = landing || run * 0.52,
     end = depth - run * 0.22;
   const head = top + 2.67,
     foot = grade + step + 2.67;
-  rail(side, start, head, end, foot, 0, 0.117, 0.125, iron);
-  for (let i = 0; i <= count; i++) {
-    const z = start + ((end - start) * i) / count,
-      y = head + ((foot - head) * i) / count;
-    p.box(handrail, y - 3.08, z, 0.079, 3.08, 0.085, iron);
+  for (const u of Array.isArray(handrail) ? handrail : [handrail]) {
+    const side = pivot(p, u, 0, -Math.PI / 2);
+    rail(side, start, head, end, foot, 0, 0.117, 0.125, iron);
+    for (let i = 0; i <= count; i++) {
+      const z = start + ((end - start) * i) / count,
+        y = head + ((foot - head) * i) / count;
+      p.box(u, y - 3.08, z, 0.079, 3.08, 0.085, iron);
+    }
   }
 }
 

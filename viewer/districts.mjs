@@ -247,7 +247,7 @@ export function districtLayer({
     affected,
     field,
     sites,
-    draw(b, faces, roof) {
+    draw(b, faces, roof, pendingRoof) {
       const row = b[4],
         study = sites.get(row);
       if (!study) return;
@@ -258,6 +258,10 @@ export function districtLayer({
       const frames = districtFrames(b, faces, study, streets);
       const extra = frontageOverlap(b, study, drawRange);
       if (!frames.length) return;
+      // All walls and roof panels of an open structure must agree. If a
+      // tile changes, keep the complete shell, including the end walls.
+      const panels = study.openRoof?.(frames, roof);
+      if (study.openRoof && (!panels?.length || !panels.every(t => pendingRoof?.has(t)))) return;
       const paint = (tone, kind) => {
         const uv = [finishes.indexOf(kind), (row % 197) / 7];
         return { material, color: new T.Color(tone), uv: [uv, uv, uv] };
@@ -284,7 +288,7 @@ export function districtLayer({
         f.fine = distance < (fineRange ?? (mobile ? 105 : 195));
         // Keep the whole side of a tower together. One wing can face
         // the camera even when looking past the opposite corner.
-        if (!(drawRange && study.floors >= 6) && distance > Math.max(drawRange + 55, mobile ? 405 : 570) + extra && !study.peak && !study.soffit && !study.supported && !study.canopy) continue;
+        if (!(drawRange && study.floors >= 6) && distance > Math.max(drawRange + 55, mobile ? 405 : 570) + extra && !study.peak && !study.soffit && !study.supported && !study.canopy && !panels) continue;
         const pen = pens.writer(f);
         pen.form = details.writer(f);
         pen.object = loose.writer(f);
@@ -307,6 +311,7 @@ export function districtLayer({
         if (f.omit || f.recess) for (const face of tris) opened.set(face, f);
       }
       if (!covered.size) return;
+      if (panels) for (const panel of panels) pendingRoof.delete(panel);
       // The survey extrudes the Kendall canopy to grade. Only when the
       // illustrated supports and soffit were drawn, omit this block's copy
       // of those vertical triangles. Keep the roof, picking and solid

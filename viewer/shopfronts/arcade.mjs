@@ -1,17 +1,19 @@
 // A wall that changes plane below the lintel. The upper part remains on
 // the original face. Each [left, right, setback, top] shifts the lower
-// face inward by that many feet, up to the optional top height. A null
-// setback leaves the end open. The design supplies jambs and ceiling.
+// face inward by that many feet, up to the optional top height. A fifth
+// value limits the recess to the wall above a sill, as at 625 Concord.
+// A null setback leaves the end open. The design supplies the returns.
 import { clipRect } from "./clip.mjs";
 
 export function arcade(f, height, runs) {
   const { X, Y, u, v } = f;
   const zones = [];
-  for (const [left, right, depth, top = height] of runs) {
+  for (const [left, right, depth, top = height, bottom = -Infinity] of runs) {
     if (depth === 0) zones.push([left, right, -Infinity, Infinity, 0]);
     else {
       zones.push([left, right, top, Infinity, 0]);
-      if (depth != null) zones.push([left, right, -Infinity, top, depth]);
+      if (Number.isFinite(bottom)) zones.push([left, right, -Infinity, bottom, 0]);
+      if (depth != null) zones.push([left, right, bottom, top, depth]);
     }
   }
   return ([triangle, , reg]) => {

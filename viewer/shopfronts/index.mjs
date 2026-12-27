@@ -21,6 +21,11 @@ import { service } from "./service.mjs";
 import { forecourts } from "./forecourts.mjs";
 import { medical } from "./medical.mjs";
 import { rugs } from "./rugs.mjs";
+import { offices } from "./offices.mjs";
+import { stockyard } from "./stockyard.mjs";
+import { mill } from "./mill.mjs";
+import { fawcett } from "./fawcett.mjs";
+import { lumber } from "./lumber.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -46,4 +51,9 @@ export const studies = studiesFor(
   forecourts,
   medical,
   rugs,
+  offices,
+  stockyard,
+  mill,
+  fawcett,
+  lumber,
 );

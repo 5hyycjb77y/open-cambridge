@@ -1,0 +1,95 @@
+// Sheet-metal shops. Use the individual end-wall heights. A single
+// horizontal strip on a stepped or sloping wall crosses the openings.
+import { rail } from "../district-stonework.mjs";
+import { band } from "./joinery.mjs";
+
+export const oxide = 0x7f3632,
+  steel = 0x676865,
+  zinc = 0xb8bcb6,
+  charcoal = 0x323539;
+
+export function flashing(f, p, trim, peak, apex) {
+  const { w, h } = f;
+  if (peak) {
+    rail(p, 0, h - 0.08, peak, apex, 0.06, 0.41, 0.34, trim);
+    rail(p, peak, apex, w, h - 0.08, 0.06, 0.41, 0.34, trim);
+  } else band(f, p, h - 0.28, 0.35, 0.36, trim);
+  if (!f.fine) return;
+  for (const x of [0.09, w - 0.09]) p.box(x, 0, 0.041, 0.21, h - 0.19, 0.133, trim);
+}
+
+export function lamp(f, p, x, y, z = 0) {
+  if (f.dist > 203) return;
+  p.box(x, y, z + 0.46, 0.17, 0.16, 1, charcoal);
+  p.box(x, y, z + 1.24, 1.06, 0.23, 0.85, 0x404144);
+  if (f.fine) {
+    p.box(x, y - 0.31, z + 0.08, 0.36, 0.91, 0.21, steel);
+    p.box(x, y - 0.05, z + 1.24, 0.85, 0.06, 0.68, 0xefece1);
+  }
+}
+
+// A closed sectional door. Only add glass when visible in the source.
+// The shadow at the reveal remains when the close view is culled.
+export function shutter(f, p, x, w, bottom, top, finish, trim, z = 0.21) {
+  const h = top - bottom;
+  p.box(x, bottom - 0.22, z - 0.093, w + 0.31, h + 0.34, 0.17, charcoal);
+  p.box(x, bottom - 0.13, z, w - 0.24, h - 0.08, 0.1, finish);
+  for (const end of [x - w / 2, x + w / 2]) p.box(end, bottom - 0.19, z + 0.08, 0.24, h + 0.22, 0.43, trim);
+  p.box(x, top - 0.16, z + 0.08, w + 0.36, 0.27, 0.5, trim);
+  if (f.fine) {
+    const n = Math.round(h / 1.86);
+    for (let j = 1; j < n; j++) p.box(x, bottom + h * j / n, z + 0.06, w - 0.31, 0.059, 0.056, steel);
+    p.box(x, bottom + 1.95, z + 0.09, 0.69, 0.089, 0.14, charcoal);
+  }
+}
+
+// Sample the active City triangles in the *front* frame. Depth into the
+// building is positive here. A missing or folded plane cannot take a
+// flat sheet. The caller chooses the spacing from the overhead views.
+export function roofAt(f) {
+  const planes = (f.roof || []).map((tri) =>
+    tri.map(([x, y, z]) => [
+      (x - f.X) * f.u + (y - f.Y) * f.v,
+      (y - f.Y) * f.u - (x - f.X) * f.v,
+      z - f.base,
+    ]),
+  );
+  return (x, y) => {
+    let top = -Infinity;
+    for (const [[a, b, z], [c, d, h], [e, g, k]] of planes) {
+      const det = (c - a) * (g - b) - (d - b) * (e - a);
+      if (Math.abs(det) < 1e-6) continue;
+      const u = ((x - a) * (g - b) - (y - b) * (e - a)) / det;
+      const v = ((c - a) * (y - b) - (d - b) * (x - a)) / det;
+      if (u >= -1e-6 && v >= -1e-6 && u + v <= 1.000001) top = Math.max(top, z + u * (h - z) + v * (k - z));
+    }
+    return top;
+  };
+}
+
+export function roofLight(f, p, height, x, y, w, d, color = 0x93a4a3) {
+  const a = w / 2,
+    b = d / 2;
+  const corners = [[-a, -b], [a, -b], [a, b], [-a, b]];
+  const beds = corners.map(([u, v]) => height(x + u, y + v));
+  const mid = height(x, y);
+  if (!Number.isFinite(mid) || !beds.every(Number.isFinite)) return;
+  if (Math.abs(beds[0] + beds[2] - mid * 2) > 0.06 || Math.abs(beds[1] + beds[3] - mid * 2) > 0.06) return;
+  function surface(inset, lift) {
+    return corners.map(([u, v], i) => {
+      const dx = Math.sign(u) * inset,
+        dy = Math.sign(v) * inset;
+      const h = beds[i] - (dx * (beds[1] - beds[0])) / w - (dy * (beds[3] - beds[0])) / d;
+      return [x + u - dx, h + lift, -y - v + dy];
+    });
+  }
+  const rim = surface(0, 0.17);
+  p.form(rim, 0, steel, "plan");
+  p.form(surface(0.17, 0.23), 0, color, "plan");
+  if (!f.fine) return;
+  const lower = surface(0, -0.04);
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4;
+    p.form([lower[i], lower[j], rim[j], rim[i]], 0, steel, i % 2 ? "side" : "wall");
+  }
+}
