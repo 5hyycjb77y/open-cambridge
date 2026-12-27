@@ -65,6 +65,13 @@ export const districtStops = [
   ["station9", "Station Nine · Lexington Avenue", 9581, -7854, 700, 72.90, 7.75],
   ["collins", "Collins Branch Library", 8517, -9372.87, -461.52, -73.10, 5.17],
   ["tobin", "Tobin and Darby Vassall · Vassal Lane", 18016, -7498, 2168, -19.12, 10.28],
+  ["waterhouse", "First Church of Christ, Scientist · Waterhouse St", 17004, -2312.15, -62.50, -32.86, 11.02],
+  ["oneill", "O’Neill Branch Library", 16945, -4452.81, 5411.80, -140.37, 6.16],
+  ["reservoir", "Reservoir Church · Rindge Avenue", 12741, -5312.18, 5571.28, 139.40, 13.32],
+  ["king", "Dr. Martin Luther King Jr. and Putnam Avenue schools", 5034, -399.53, -4047.21, 96.95, 5.06],
+  ["fletcher", "Fletcher Maynard Academy", 14585, 4330.59, -4243.56, 10.51, 10.87],
+  ["paul", "St. Paul AME · Bishop Allen Drive", 14241, 3419.47, -5026.90, -11.05, 13.30],
+  ["magazine", "First Korean Church · Magazine Street", 4557, 1464.00, -5447.37, -1.53, 13.44],
 ].map(([id, name, row, x, y, bearing, tilt]) => ({
   id,
   name,
