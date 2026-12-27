@@ -72,7 +72,7 @@ HTML around them.
   The City [rooftop solar layer](https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_rooftopsolarpanels)
   is checked with the source fingerprint in `../commercial-roofs.py`.
 - City GIS [2021](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2021/MapServer),
-  [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2023/MapServer)
+  [2023](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Bluesky_2023/MapServer)
   and [2026](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer)
   images use EPSG:2249. The paired sampler rejects inconsistent brightness,
   shadows, vegetation and low coverage. `evidence/finishes.json` gives

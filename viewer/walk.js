@@ -3791,7 +3791,11 @@ function describe(b) {
   }
   if (!state.plain && hasHouse(b)) flags.push(modelNote(b));
   const joinery = solids?.userData.housingDetails?.get(b[4]);
+  // An outbuilding can have its own drawing without any of the
+  // assessment history or photos attached to the main house.
+  const detached = !state.plain && b[2] === "OUTBLDG" && joinery?.source;
   if (joinery && !state.plain) {
+    if (detached) flags.push(clean(detached.note));
     if (joinery.pitch) flags.push("The illustrated " + joinery.pitch +
       " roof follows the assessor category. Its slopes and orientation are estimates.");
     if (joinery.wing) flags.push("Exterior details are illustrative. This secondary structure has no separate dwelling or entrance assigned here.");
@@ -3816,6 +3820,9 @@ function describe(b) {
     (flags.length ? '<p class="caution">' + flags.join(" ") + "</p>" : "") +
     (notes ? "<p><small>" + notes + "</small></p>" : "") +
     '<div id="refs">';
+  if (detached)
+    html += '<a href="' + clean(detached.url) + '" target="_blank" rel="noopener">' +
+      clean(detached.label) + ' ↗</a>';
   if (/^https:\/\/[^\s"<>]+$/.test(b[9]?.source || ""))
     html +=
       '<a href="' + clean(b[9].source) + '" target="_blank" rel="noopener">Exterior source ↗</a>';

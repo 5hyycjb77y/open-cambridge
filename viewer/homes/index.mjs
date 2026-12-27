@@ -22,6 +22,7 @@ import { neighbors } from "./neighbors.mjs";
 import { residentialShell, residentialWing } from "./scope.mjs";
 import { exteriorSource } from "./evidence.mjs";
 import { terrace } from "./terrace.mjs";
+import { outbuilding, finishOutbuilding, roofColor } from "../outbuildings/index.mjs";
 
 const eligible = new Set(rows);
 
@@ -231,6 +232,11 @@ export function residentialFronts(group, mats, streets, detail, lots, ground, x,
   let nearby;
   return {
     match: b => match(b,lots),
+    outbuilding: (b,model)=>outbuilding(b,lots,model),
+    roofColor,
+    finishOutbuilding(b,faces,yard,distance,next) {
+      return finishOutbuilding(b,faces,yard,batch,distance<detail.trim,riseAt,next,paving.nearby());
+    },
     roofFinishes,
     fishScaleShingles,
     footings:batch.footings,

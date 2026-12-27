@@ -1,0 +1,283 @@
+"""Reproduce the small Illustrated Walk drawings from local survey inputs."""
+
+import argparse
+import json
+import subprocess
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+
+import cv2
+import numpy as np
+import shapely as geo
+from scan_yards import HERE, ROOFS, targets
+
+# isort: split
+from aerial import WIDTH, address, group_by_cell
+from drive import Drives
+from fit import read, rectangle, rotation
+from roof_colors import match, measure, patch
+from roof_fit import models, plane, top
+
+TARGET = HERE / "drawings.json"
+
+
+def readings(selected):
+    """Review by identity. A removed structure must not gain detail again."""
+    review = json.loads((HERE / "evidence.json").read_text())
+    for key, entry in review.items():
+        row = selected.get(int(key))
+        if not row or (entry["id"], entry["lot"]) != (row[1], row[3]):
+            raise ValueError(f"Check the outbuilding and lot for {key}")
+    return {int(k): v for k, v in review.items()}
+
+
+def place(record, faces, base, center, angle):
+    """Fit the full span of a reading in the rotated roof frame."""
+    kind, x, y, count, depth, rise = record
+    # Fit all ribs together including the two outer half seams. Test the
+    # same rounded centers, widths and directions that Walk will draw.
+    if kind == "ribs":
+        length = (count - 1) * rise + 0.18
+    else:
+        length = count
+        count = 1
+    east, north = (center + [x, y]) @ rotation(angle)
+    box = [
+        round(east * 10),
+        round(north * 10),
+        round(angle / 10),
+        round(length * 10),
+        round(depth * 10),
+    ]
+    matched = plane(faces, box, base, margin=0.025)
+    if not matched:
+        raise ValueError(f"Reading crosses a roof boundary at {box}")
+    return [kind, *box, *matched, count, round(rise * 100)]
+
+
+def reviewed(b, record, frames):
+    _, (_, _, vertices, indices), base = frames
+    v = np.array(vertices).reshape(-1, 3)
+    q = v[np.array(indices).reshape(-1, 3)]
+    vector = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
+    area = abs(vector[:, 2])
+    slope = area / np.maximum(0.0001, np.linalg.norm(vector, axis=1))
+    keep = (area > 0.0001) & (q[:, :, 2].max(axis=1) > base + 3) & (slope > 0.23)
+    low = area[keep & (slope > 0.988)].sum() / area[keep].sum()
+    material = record["cover"]
+    flat = material in ("flat", "pyramid", "rim")
+    mixed = material in ("rim", "pyramid")
+    if mixed and not 0.8 < low < 0.98:
+        raise ValueError("Missing the known change in roof pitch")
+    if not mixed and abs(low - int(flat)) > 0.08:
+        raise ValueError("Cover disagrees with the rendered roof material")
+    result = [record["color"], int(flat)]
+    if mixed or material == "sheet" or "readings" in record:
+        result.append(material)
+    if "readings" in record:
+        angle, center, _ = rectangle(ROOFS["footprint"](b))
+        if angle != record["axis"]:
+            raise ValueError("Footprint axis changed")
+        result.append(
+            [place(d, q[keep], base, center, angle) for d in record["readings"]]
+        )
+    if "tones" in record:
+        # The two weathered covers have different colors on either side
+        # of the ridge. Require one unambiguous tone per drawn triangle.
+        normals = vector[keep]
+        gradient = -normals[:, :2] / normals[:, 2, None]
+        tones = record["tones"]
+        masks = np.array(
+            [np.linalg.norm(gradient - [e, n], axis=1) < 0.017 for e, n, _ in tones]
+        )
+        if (
+            len(result) != 4
+            or flat
+            or not masks.any(axis=1).all()
+            or not (masks.sum(axis=0) == 1).all()
+        ):
+            raise ValueError("Match each tone to a distinct roof slope")
+        result.append([[*tone, 1] for tone in tones])
+    return result
+
+
+def sample(b, fit, model, images, bounds):
+    core = ROOFS["footprint"](b).buffer(-2.35)
+    pts = fit.samples
+    pts = pts[geo.contains_xy(core, *pts.T)]
+    _, cells = np.unique(np.floor(pts).astype(int), axis=0, return_index=True)
+    if len(cells) < 84:
+        return
+    if model is not None:
+        v, f, _ = model
+        q = v[f]
+        normal = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0])
+        area = abs(normal[:, 2])
+        low = area / np.linalg.norm(normal, axis=1) > 0.988
+        share = area[low].sum() / area.sum()
+        if 0.08 < share < 0.92:
+            return
+        flat = share >= 0.92
+    else:
+        # Match wallPlanes' material split, including the small slopes
+        # which take Walk's roll roofing rather than the shingle finish.
+        c, s = np.cos(fit.angle / 10000), np.sin(fit.angle / 10000)
+        run = np.ptp(geo.get_coordinates(ROOFS["footprint"](b)) @ [-s, c])
+        if fit.form != "shed":
+            run /= 2
+        flat = bool(1 / np.hypot(1, fit.rise / 20 / run) > 0.988)
+    stats = [measure(*patch(im, bounds, *pts[cells].T)) for im in images]
+    value = match([len(cells), *stats], flat)
+    return [value, int(flat)] if value else None
+
+
+def colors(buildings, fits, meshes, flights):
+    digest = sha256()
+    result = {}
+    groups = group_by_cell({n: buildings[n] for n in fits})
+    for key in sorted(groups):
+        images = []
+        for year in (2026, 2021):
+            bounds, _, name = address(key, year)
+            data = (flights / name).read_bytes()
+            digest.update(name.encode() + sha256(data).digest())
+            image = cv2.imdecode(np.frombuffer(data, dtype="uint8"), cv2.IMREAD_COLOR)
+            if image is None or image.shape != (WIDTH, WIDTH, 3):
+                raise ValueError(name)
+            images.append(image)
+        for n in groups[key]:
+            value = sample(buildings[n], fits[n], meshes.get(n), images, bounds)
+            if value:
+                result[n] = value
+        del images
+    print(
+        len(groups) * 2,
+        "aerial files",
+        digest.hexdigest(),
+        len(result),
+        "paired colors",
+    )
+    return result
+
+
+def walls(records, check=False):
+    out = subprocess.check_output(
+        ["node", "viewer/outbuildings/frames.mjs", *(["--check"] if check else [])],
+        input=json.dumps(records).encode(),
+    )
+    return {int(key): value for key, value in json.loads(out).items()}
+
+
+def check_height(peak, points, drawn):
+    """Check the rendered triangles a second time, on Walk's terrain.
+
+    The smoothed street grid may be lower than the local ground returns.
+    Do not let a good relative fit move the roof away from the scan.
+    """
+    base, high, vertices, indices = drawn
+    v = np.array(vertices).reshape(-1, 3)
+    f = np.array(indices).reshape(-1, 3)
+    roof = f[v[f, 2].min(axis=1) > 0]
+    if not len(roof) or np.min(v[roof, 2]) + base - high < 4.75:
+        return
+    surface = top(v, roof, points[:, :2])
+    if not np.all(np.isfinite(surface)):
+        return
+    z = points[:, 2] - base
+    old = abs(z - peak)
+    new = abs(z - surface)
+    if np.median(new) + 0.06 <= np.median(old) and np.quantile(new, 0.9) <= np.quantile(
+        old, 0.9
+    ):
+        return [np.median(old), np.median(new)]
+
+
+def drawings(cache, flights):
+    buildings, lots, selected = targets()
+    review = readings(selected)
+    meshes = {n: (v, f, base) for n, v, f, base in models(selected)}
+    fits = {}
+    for n in selected:
+        if review.get(n, {}).get("omit"):
+            continue
+        scan = np.load(cache / "outbuildings" / f"{n}.npy")
+        fit = read(buildings[n], scan, meshes.get(n))
+        if fit:
+            fits[n] = fit
+    roof = {n: [f.form, f.angle, f.rise] for n, f in fits.items()}
+    records = walls(roof)
+    fits = {n: fits[n] for n in records}
+    accuracy = []
+    for n, (_, drawn, _) in records.items():
+        if fits[n].rise:
+            error = check_height(buildings[n][1], fits[n].returns, drawn)
+            if not error:
+                del fits[n]
+            else:
+                accuracy.append(error)
+    if accuracy:
+        print(
+            len(accuracy),
+            "pitched roofs, median error in feet",
+            np.median(accuracy, axis=0),
+        )
+    print(
+        len(selected),
+        "candidates",
+        len(fits),
+        "readings",
+        Counter(f.form for f in fits.values()),
+    )
+    print(sum(len(f.samples) for f in fits.values()), "returns within tolerance")
+    drive = Drives()
+    approaches = {}
+    for n in fits:
+        frames = records[n][0]
+        opening = drive.opening(buildings[n], lots[selected[n][2]], frames)
+        if opening:
+            approaches[n] = [*roof[n], opening]
+    doors = walls(approaches, check=True)
+    print(len(approaches), "drive approaches", len(doors), "clear panels")
+    paint = colors(buildings, fits, meshes, flights)
+    for n, record in review.items():
+        if not record.get("omit"):
+            try:
+                paint[n] = reviewed(buildings[n], record, records[n])
+            except (ValueError, KeyError) as error:
+                raise ValueError(f"Review row {n}: {error}") from error
+    print(len(paint), "roof colors after individual review")
+    rows = {}
+    for n in sorted(fits):
+        _, city, i, _, _, _, parent, _ = selected[n]
+        rows[n] = [city, i, parent, *roof[n], paint.get(n)]
+        if n in doors:
+            rows[n].append(doors[n])
+    return rows
+
+
+def serialize(rows):
+    return (
+        "{\n"
+        + ",\n".join(
+            f'  "{n}": ' + json.dumps(v, separators=(",", ":")) for n, v in rows.items()
+        )
+        + "\n}\n"
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cache", type=Path)
+    parser.add_argument("flights", type=Path)
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    cv2.setNumThreads(1)
+    result = serialize(drawings(args.cache, args.flights))
+    if args.write:
+        TARGET.write_text(result)
+    elif TARGET.read_text() != result:
+        raise SystemExit(
+            "Review the changed survey inputs before replacing drawings.json"
+        )
+    print("Drawings", sha256(result.encode()).hexdigest())
