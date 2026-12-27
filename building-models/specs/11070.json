@@ -1,0 +1,850 @@
+{
+ "address": "329 Concord Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 11070,
+ "lot": "262-122",
+ "building_id": "163-18",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   754745.5927304728,
+   2965352.9040030995
+  ],
+  "x_axis_deg": 59.442045109047896,
+  "z0_navd88_ft": 22.637749999999926
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/04/33/21.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "632d25ba2a05011b33624b94ebe7a80d04e4f0438dccaf470e2d14a11d18d084"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21529_18676.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21529",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Hip"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,208"
+     ],
+     [
+      "Year Built",
+      "1912"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1273.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      112.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      1251.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      372.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1309.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1273.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "4a0ba2d344da9017d85f14eba361c2a06929790f",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2554,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": 0.02,
+   "within_1ft": 0.823,
+   "over_3ft": 0.145
+  },
+  "walk_today": {
+   "returns": 2554,
+   "covered": 0.993,
+   "median_ft": 1.11,
+   "bias_ft": 0.2,
+   "within_1ft": 0.391,
+   "over_3ft": 0.125
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1532,
+   "assessor_sqft": 1273,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "guess": 101
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "329 Concord Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.8,
+    15.5,
+    20.8
+   ],
+   "A.fr": [
+    -24.8,
+    -16.0,
+    20.8
+   ],
+   "A.bl": [
+    25.7,
+    15.5,
+    20.8
+   ],
+   "A.br": [
+    25.7,
+    -16.0,
+    20.8
+   ],
+   "A.r0": [
+    -12.2,
+    -0.3,
+    32.9
+   ],
+   "A.r1": [
+    13.1,
+    -0.3,
+    32.9
+   ],
+   "B.fl": [
+    -29.8,
+    14.0,
+    10.9
+   ],
+   "B.fr": [
+    -29.8,
+    -14.5,
+    10.9
+   ],
+   "B.bl": [
+    -24.8,
+    14.0,
+    11.4
+   ],
+   "B.br": [
+    -24.8,
+    -14.5,
+    11.4
+   ],
+   "B.r0": [
+    -27.1,
+    -14.5,
+    14.0
+   ],
+   "B.r1": [
+    -27.1,
+    14.0,
+    14.0
+   ],
+   "C.fl": [
+    25.7,
+    12.5,
+    19.6
+   ],
+   "C.fr": [
+    25.7,
+    -8.0,
+    19.6
+   ],
+   "C.bl": [
+    31.2,
+    12.5,
+    19.6
+   ],
+   "C.br": [
+    31.2,
+    -8.0,
+    19.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -29.7,
+    "z": 2.6,
+    "span": [
+     2.9,
+     9.1
+    ],
+    "count": 4,
+    "run": 0.87,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 31.1,
+    "z": 2.6,
+    "span": [
+     1.5,
+     7.2
+    ],
+    "count": 5,
+    "run": 1.05,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      29.34,
+      -6.34
+     ],
+     [
+      23.84,
+      -6.34
+     ],
+     [
+      23.84,
+      -14.14
+     ],
+     [
+      -23.44,
+      -14.24
+     ],
+     [
+      -23.44,
+      -12.54
+     ],
+     [
+      -28.03,
+      -12.54
+     ],
+     [
+      -27.97,
+      -2.64
+     ],
+     [
+      29.34,
+      -2.68
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0014,
+       0.9828,
+       36.677
+      ],
+      [
+       1.0021,
+       -0.0139,
+       45.5479
+      ],
+      [
+       -0.9715,
+       0.0036,
+       46.1437
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -22.94,
+      12.04
+     ],
+     [
+      -22.94,
+      13.94
+     ],
+     [
+      24.04,
+      13.84
+     ],
+     [
+      24.04,
+      10.64
+     ],
+     [
+      29.34,
+      10.64
+     ],
+     [
+      29.34,
+      2.92
+     ],
+     [
+      -27.94,
+      2.96
+     ],
+     [
+      -27.94,
+      12.04
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0008,
+       -0.9928,
+       36.1324
+      ],
+      [
+       -0.9715,
+       0.0036,
+       46.1437
+      ],
+      [
+       1.0021,
+       -0.0139,
+       45.5479
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      29.34,
+      -2.76
+     ],
+     [
+      -13.54,
+      -2.73
+     ],
+     [
+      -13.54,
+      3.03
+     ],
+     [
+      29.34,
+      3.0
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       32.9888
+      ],
+      [
+       -0.9715,
+       0.0036,
+       46.1437
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     [
+      -27.94,
+      3.03
+     ],
+     [
+      -13.46,
+      3.03
+     ],
+     [
+      -13.46,
+      -2.73
+     ],
+     [
+      -27.97,
+      -2.72
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.8825,
+       -0.0317,
+       49.5883
+      ],
+      [
+       0.0416,
+       -0.8802,
+       33.5539
+      ],
+      [
+       0.0792,
+       0.8716,
+       34.6487
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.06,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     29.34,
+     -4.51,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -28.0,
+     -7.59,
+     -0.35
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -25.73,
+     -12.54,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.91,
+     -9.46,
+     0.0,
+     9.46,
+     18.91
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.2,
+     -14.19,
+     90.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.91,
+     -9.46,
+     0.0,
+     9.46,
+     18.91
+    ],
+    "width": 2.9,
+    "z": [
+     14.63,
+     19.83
+    ],
+    "turn": [
+     0.2,
+     -14.19,
+     90.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     23.84,
+     -10.24,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.87,
+     20.07
+    ],
+    "turn": [
+     23.84,
+     -10.24,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     26.59,
+     -6.34,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -25.44,
+     12.04,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -27.94,
+     7.5,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     29.34,
+     6.78,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     26.69,
+     10.64,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.79,
+     -9.4,
+     0.0,
+     9.4,
+     18.79
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.55,
+     13.89,
+     -90.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.79,
+     -9.4,
+     0.0,
+     9.4,
+     18.79
+    ],
+    "width": 2.9,
+    "z": [
+     14.64,
+     19.84
+    ],
+    "turn": [
+     0.55,
+     13.89,
+     -90.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     29.34,
+     0.12,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "D wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -27.95,
+     0.15,
+     -0.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "D wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.92,
+     21.12
+    ],
+    "turn": [
+     -27.95,
+     0.15,
+     -0.3
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#e0dcc4",
+   "trim": "#ececdc",
+   "roof": "#8c7460"
+  },
+  "fill": false
+ }
+}
