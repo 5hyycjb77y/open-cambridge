@@ -83,7 +83,7 @@ import { riverBank, nearBasin } from "./river-level.mjs";
 import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-path.mjs";
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeSquareDetails, drapeProps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
-import { housesSteps, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
+import { housesSteps, ensureTiles, hasHouse, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { dispose, disposeMaterials } from "./dispose.js";
 import { addExtraTrees, treeIndex, treeCard, treeHit } from "./tree-records.mjs";
@@ -3610,6 +3610,8 @@ function describe(b) {
     if (work.equipment)
       flags.push("Equipment follows 2018 City rooftop outlines. Heights and finishes are approximate.");
   }
+  if (hasHouse(b))
+    flags.push("The shape comes from a model built from the City footprint, the 2021 laser scan and an assessor photo. The figures above are the City's.");
   const joinery = solids?.userData.housingDetails?.get(b[4]);
   if (joinery && !state.plain) {
     if (joinery.pitch) flags.push("The illustrated " + joinery.pitch +

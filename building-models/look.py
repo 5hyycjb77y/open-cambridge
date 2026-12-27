@@ -158,7 +158,7 @@ def main(d, zoom=None):
                     interpolation=cv2.INTER_AREA,
                 ),
             )
-    print("compare.png, views.png" + (", before-after.png (top: Walk's Geometry view)" if q else ""))
+    print("compare.png, views.png" + (", before-after.png (top: the City's shape)" if q else ""))
 
 
 if __name__ == "__main__":

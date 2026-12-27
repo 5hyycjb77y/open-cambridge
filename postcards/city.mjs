@@ -68,17 +68,28 @@ export function readTile(data, tile) {
 }
 
 export async function loadCity() {
-  const [sites, streets, addresses, index] = await Promise.all(
-    ["sites.dat", "streets.json.gz", "addresses.json.gz", "tiles/index.json"].map(path => dataFile("../walk/" + path)),
+  const [sites, streets, addresses, index, houses] = await Promise.all(
+    ["sites.dat", "streets.json.gz", "addresses.json.gz", "tiles/index.json", "house-models/index.json"].map(path => dataFile("../walk/" + path)),
   );
-  return prepare(sites, streets, addresses, index, async tile => {
-    const res = await fetch("../walk/tiles/" + tile.file);
+  return prepare(sites, streets, addresses, index, async (tile, folder = "tiles") => {
+    const res = await fetch("../walk/" + folder + "/" + tile.file);
     if (!res.ok) throw Error("Unavailable mesh");
     return readTile(await res.arrayBuffer(), tile);
-  });
+  }, houses);
 }
 
-export function prepare({ P, B, water }, streets, addresses, index, load) {
+// The house model and its chimneys, as one solid.
+function whole(model, chimney) {
+  if (!chimney) return model;
+  const vertices = new Float32Array(model.vertices.length + chimney.vertices.length);
+  vertices.set(model.vertices); vertices.set(chimney.vertices, model.vertices.length);
+  const index = new Uint32Array(model.index.length + chimney.index.length), n = model.vertices.length / 3;
+  index.set(model.index); index.set(chimney.index.map(i => i + n), model.index.length);
+  return { ...model, vertices, index };
+}
+
+// Houses modeled in building-models/ replace the City's shape, as in Walk.
+export function prepare({ P, B, water }, streets, addresses, index, load, houses = { tiles: [], rows: {} }) {
   const catalog = new Map(index.tiles.map(t => [t.id, t]));
   const cache = new Map();
   function tiles(id) {
@@ -87,6 +98,11 @@ export function prepare({ P, B, water }, streets, addresses, index, load) {
       cache.set(id, promise);
     }
     return cache.get(id);
+  }
+  const drawn = new Map();
+  function houseTile(t) {
+    if (!drawn.has(t.id)) drawn.set(t.id, load(t, "house-models").catch(() => { drawn.delete(t.id); return new Map(); }));
+    return drawn.get(t.id);
   }
   const search = createMapSearch(P, B, addresses);
   const blocks = B.filter(b => b[2] !== "BORDER").map(b => ({ b, box: bounds(b[3]) }));
@@ -146,10 +162,13 @@ export function prepare({ P, B, water }, streets, addresses, index, load) {
     data.trees = streets.trees.filter(([a,b]) => Math.abs(a / 10 - x) < r && Math.abs(b / 10 - y) < r);
     const ids = new Set(local.map(({ b }) => b[6]?.[3]).filter(Boolean));
     const loaded = new Map(await Promise.all([...ids].map(async id => [id, await tiles(id)])));
+    const own = new Map((await Promise.all(houses.tiles.filter(({ bbox }) => inside({ box: bbox })).map(houseTile))).flatMap(m => [...m]));
     let missing = 0;
     data.solids = local.map(({ b }) => {
-      const model = loaded.get(b[6]?.[3])?.get(b[4]);
-      if (b[6] && !model) missing++;
+      const modeled = houses.rows[b[4]]?.[0] === b[0];
+      const house = modeled && own.get(b[4]);
+      const model = house ? whole(house, own.get(houses.chimney + b[4])) : loaded.get(b[6]?.[3])?.get(b[4]);
+      if (modeled ? !house : b[6] && !model) missing++;
       return { b, mesh: model || fallback(b) };
     });
     for (const id of cache.keys()) if (cache.size > 8 && !ids.has(id)) cache.delete(id);
