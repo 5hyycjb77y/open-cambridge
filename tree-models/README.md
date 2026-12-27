@@ -27,10 +27,10 @@
 
 ## How a tree is grown
 
-1. **Limbs, in order of age.** An old tree was once a young one, so it is grown from small to large. A limb forms as the treetop passes that height. Low limbs are therefore the oldest and longest, and high ones are young and steep. Each leaves the trunk at the angle for its genus and bends out toward the edge of the measured crown. The lowest starts at the height scanned for its genus. In the scans that height rises only with about the square root of tree height, because a limb stays where it formed.
+1. **Limbs, in order of age.** An old tree was once a young one, so it is grown from small to large. A limb forms as the treetop passes that height. Low limbs are therefore the oldest and longest, and high ones are young and steep. Each leaves the trunk at the angle for its genus and bends out toward the edge of the measured crown. The lowest starts at the height scanned for its genus. In the scans that height rises only with about the square root of tree height, because a limb stays where it formed. Under a narrow, high crown it starts up to a third higher, since a low limb there could only run up beside the trunk.
 2. **Twigs, oldest first.** Twig ends are scattered through the crown. Each is dated by when the young crown, the same shape but smaller, first reached it. It joins wood that already existed and was close enough to have grown there in time. Branches therefore run outward and cannot creep around the surface.
 3. **Shed for shade.** Every twig shades a widening patch below it. A side branch is dropped when it gathers too little light per twig, in three rounds, because each loss lets light through. Species that tolerate less shade shed more.
-4. **Shed for rubbing.** Where two branches cross and touch, the one gathering less light is dropped, if it carries under 6% of the crown. A limb that has lost most of its twigs goes too. Larger crossing limbs stay, because losing one would leave a hole that the lidar does not show.
+4. **Shed for rubbing.** Where two branches cross and touch, the one gathering less light is dropped, if it carries under 6% of the crown. A limb that has lost most of its twigs goes too, and so does a long side branch with almost none. Larger crossing limbs stay, because losing one would leave a hole that the lidar does not show.
 5. **Make room for neighbors.** Crowns that would overlap stop at a shared boundary with a one-foot gap. An estimated crown gives way to a lidar one. A touching neighbor also darkens the side facing it, so lower branches there are shed first. This affects 12,195 trees. [neighbors.py](neighbors.py) works it out for the whole city in advance, so a tree looks the same from every block.
 6. **Thicken.** Limb thickness follows the pipe model, scaled to the recorded trunk. Shed branches still count for part, because the trunk grew while it carried them.
 
@@ -46,16 +46,16 @@
 
 | Species | Scans | Leaving the trunk, scanned | grown | Whole limb, scanned | grown |
 | --- | --- | --- | --- | --- | --- |
-| Norway maple | 30 | 47 | 47 | 49 | 38 |
-| Littleleaf linden | 30 | 57 | 59 | 69 | 48 |
-| London plane | 30 | 51 | 49 | 50 | 39 |
-| Ash | 30 | 44 | 41 | 38 | 37 |
-| Horse chestnut | 30 | 39 | 44 | 38 | 39 |
-| Black locust | 40 | 45 | 49 | 58 | 37 |
-| Hornbeam | 30 | 48 | 45 | 41 | 42 |
-| Cherry | 30 | 57 | 53 | 57 | 38 |
+| Norway maple | 30 | 47 | 48 | 49 | 47 |
+| Littleleaf linden | 30 | 57 | 59 | 69 | 62 |
+| London plane | 30 | 51 | 49 | 50 | 43 |
+| Ash | 30 | 44 | 40 | 38 | 35 |
+| Horse chestnut | 30 | 39 | 40 | 38 | 37 |
+| Black locust | 40 | 45 | 49 | 58 | 45 |
+| Hornbeam | 30 | 48 | 46 | 41 | 44 |
+| Cherry | 30 | 57 | 51 | 57 | 46 |
 
-Limbs leave the trunk at close to the scanned angle, but most then climb more steeply than in the scans. Black locust and linden are furthest off, by about 20 degrees.
+Limbs leave the trunk at close to the scanned angle. Most then climb a little more steeply than in the scans. Black locust and cherry are furthest off, by 11 to 13 degrees. The grown figures are medians for the genus, from up to 24 Cambridge trees.
 
 The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, sweetgums or conifers. Those forms lean on general descriptions, such as a pin oak's straight leader and drooping lower limbs or an elm's vase shape. The table in [tree-growth.mjs](../viewer/tree-growth.mjs) gives the number of scans behind each genus.
 
@@ -68,6 +68,8 @@ The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, swee
 - The ranking of shade tolerance is published. The light level at which a branch drops, and the size limit for rubbing, are our choices.
 - Neighbors include only trees in the City street tree inventory. Yard and park trees outside it still limit lidar crowns, but not estimated ones.
 - City crews also prune for clearance, wires and safety. That is only included where it shows in the lidar crown.
+- Each of the six measured widths rests on few returns, so they are smoothed for drawing. A slice pinched between two wider ones is widened, which can hide a real gap in a crown. The stored measurements are not changed.
+- Lidar meets treetops first. Where the top two or more of the six slices are empty, the recorded height probably came from a wire or another stray return. Those 309 trees are drawn only as tall as the crown that was seen. The stored height is not changed.
 - When at most 15% of a crown's returns lie above a clear gap of 5 ft or more, they are ignored. They are probably a wire or a neighbor's branch.
 - Touching crowns are divided by a watershed, with treetops away from any inventory trunk treated as unlisted yard trees. The division between two touching crowns is a guess.
 - A tree is estimated when its trunk is under 3 inches, it has fewer than 25 returns, or its size is far from the diameter curve. An unusual but real tree can be rejected this way.
@@ -77,7 +79,7 @@ The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, swee
 - The 4,726 trees with an assumed trunk include some that are probably large. Many had canopy overhead that could not be tied to one trunk.
 - Estimated trees get a random uneven outline, so a row of young trees does not look identical.
 
-Across the 119 measured trees, the median height difference from the lidar is 9.3 ft for the earlier Walk trees and 2.0 ft for the grown trees, including their leaves. The grown trees are fitted to that lidar, so this checks the fit and is not independent evidence. Nobody has compared them with photographs or a field measurement.
+Across the 119 measured trees, the median height difference from the lidar is 9.3 ft for the earlier Walk trees and 1.8 ft for the grown trees, including their leaves. The grown trees are fitted to that lidar, so this checks the fit and is not independent evidence. Nobody has compared them with photographs or a field measurement.
 
 ## Rebuild the city
 

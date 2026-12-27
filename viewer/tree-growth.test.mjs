@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { crowd, fillProfile, growTree, habitFor, habits, treeSize } from "./tree-growth.mjs";
+import { crowd, crownTop, fillProfile, growTree, habitFor, habits, treeSize } from "./tree-growth.mjs";
 import { gunzipSync } from "node:zlib";
 import { Vector3 } from "three";
 import { generateTrees } from "./green.js";
@@ -49,7 +49,16 @@ test("rubbing removes some crossing branches without opening the crown", () => {
 });
 
 test("a thinly sampled slice takes its width from its neighbors", () => {
-  assert.deepEqual(fillProfile([0, 1, 0, 0.5, 0, 0]), [0, 1, 0.75, 0.5, 0, 0]);
+  const filled = fillProfile([0, 1, 0, 0.5, 0, 0]);
+  assert.ok(filled[0] === 0 && filled[2] > 0.6 && filled[2] < 0.9 && filled[4] === 0 && filled[5] === 0);
+  assert.ok(fillProfile([1, 1, 1, 1, 1, 0])[5] > 0.4);
+  // Stray returns far above the crown do not stretch it.
+  assert.equal(crownTop(30, 6, [1, 1, 0.8, 0, 0, 0]).height, 18);
+  assert.equal(crownTop(30, 6, [1, 1, 0.8, 0.5, 0.4, 0]).height, 30);
+  // A pinched middle opens up, and an even taper stays a taper.
+  assert.ok(fillProfile([1, 1, 0.4, 0.4, 1, 0.6])[2] > 0.65);
+  const taper = fillProfile([1, 0.9, 0.8, 0.6, 0.4, 0.2]);
+  assert.ok(taper.every((w, i) => !i || w < taper[i - 1]));
 });
 
 test("a neighbor limits a crown and thins the side facing it", () => {

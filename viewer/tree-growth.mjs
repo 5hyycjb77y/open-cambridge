@@ -97,13 +97,30 @@ export function random(seed) {
   };
 }
 
-// A zero between two measured slices means too few returns, not a bare gap.
+// Ready six measured widths for drawing. A zero between two of them means too few
+// returns, not a bare gap. Each rests on few returns, so smooth them, and keep a
+// crown from pinching in between two wide parts.
 export function fillProfile(p) {
-  return p.map((w, i) => {
+  const full = p.map((w, i) => {
     if (w > 0) return w;
     const below = p.slice(0, i).findLast((v) => v > 0), above = p.slice(i + 1).find((v) => v > 0);
     return below && above ? (below + above) / 2 : w;
   });
+  // One empty slice at the top is a thin tip.
+  const n = full.length;
+  if (!(full[n - 1] > 0) && full[n - 2] > 0) full[n - 1] = full[n - 2] * 0.6;
+  const smooth = full.map((w, i) => (w > 0 ? 0.5 * w + 0.25 * (full[i - 1] || w) + 0.25 * (full[i + 1] || w) : w));
+  return smooth.map((w, i) => (i && i < p.length - 1 ? Math.max(w, 0.92 * Math.min(Math.max(...smooth.slice(0, i)), Math.max(...smooth.slice(i + 1)))) : w));
+}
+
+// Lidar meets treetops first, so two or more empty slices at the top are not crown.
+// The height then came from a stray return, such as a wire. Draw only up to the crown
+// that was seen, with the six widths spread over that height.
+export function crownTop(height, base, p) {
+  const n = p.length, seen = p.findLastIndex((w) => w > 0) + 1;
+  if (!seen || seen > n - 2) return { height, profile: fillProfile(p) };
+  const at = (u) => p[Math.min(seen - 1, Math.floor(u))];
+  return { height: base + ((height - base) * seen) / n, profile: fillProfile(p.map((_, i) => at(((i + 0.5) * seen) / n))) };
 }
 
 // Limit a crown by its neighbours: 8 reaches x2, then the height of the tree
@@ -123,7 +140,7 @@ function ownSize(tree, curves) {
   if (tree.source === "lidar") {
     // A sector blocked by a neighbour or a building can have no returns.
     const least = tree.radius * 0.3;
-    return { dbh, height: tree.height, base: tree.base, spread: tree.spread.map((r) => Math.max(r, least)), profile: fillProfile(tree.profile) };
+    return { dbh, base: tree.base, spread: tree.spread.map((r) => Math.max(r, least)), ...crownTop(tree.height, tree.base, tree.profile) };
   }
   const height = at(curves.height);
   return { dbh, height, base: Math.min(height * 0.32, 14), spread: Array(8).fill(Math.max(1.2, at(curves.radius))), profile: null };
@@ -181,6 +198,11 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
   // Twig ends fill the whole crown. Shade then decides which of them survive.
   const ends = [], want = Math.round((170 + Math.min(170, size.dbh * 8)) * detail);
   const apart = Math.cbrt((crown * widest * widest * 2.2) / want) * 0.62;
+  // A straight leader keeps short side twigs right up to its tip.
+  if (rule.leader > 0.6) for (let i = 0; i < 6; i++) {
+    const y = size.base + crown * (0.8 + i * 0.03), a = i * 2.4 + seed, d = reach(size, profile, y, a) * 0.8;
+    ends.push([Math.cos(a) * d + cx * 0.6, y, cz * 0.6 - Math.sin(a) * d]);
+  }
   for (let tries = 0; ends.length < want && tries < want * 24; tries++) {
     const y = size.base + rand() * crown, a = rand() * TAU, d = Math.sqrt(rand()) * widest;
     const limit = reach(size, profile, y, a);
@@ -199,7 +221,9 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
   const straight = rule.leader > 0.6;
   const fork = straight
     ? Math.max(size.height * 0.1, Math.min(size.base * 0.72, size.height * 0.32))
-    : Math.min(lowest, Math.max(size.height * 0.1, size.base * 0.85));
+    : Math.min(Math.max(size.height * 0.1, size.base * 0.85), Math.max(lowest, Math.min(lowest * 1.35, size.base + crown * 0.15 - (widest * 0.9) / Math.tan((rule.low * Math.PI) / 180))));
+  // Under a narrow, high crown a low limb could only run up beside the trunk, so the
+  // last term above starts it up to a third higher.
   const top = fork + (size.height - fork) * rule.leader * 0.95;
   const limbs = Math.max(3, Math.round(rule.limbs * Math.min(1, 0.45 + size.dbh / 28)));
 
@@ -233,7 +257,8 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
   // the crown that best fits its species' slope.
   const aim = (a, slope) => {
     let best = null, miss = Infinity;
-    for (let u = 0.04; u < 0.97; u += 0.04) {
+    // A limb from well below the foliage climbs into it, not just to its lower edge.
+    for (let u = 0.04 + 0.4 * Math.max(0, 1 - Y[node] / size.base); u < 0.97; u += 0.04) {
       const y = size.base + crown * u, d = reach(size, profile, y, a) * 0.94;
       const p = [Math.cos(a) * d, y, -Math.sin(a) * d], out = Math.hypot(p[0] - X[node], p[2] - Z[node]);
       const off = Math.abs((Math.atan2(out, y - Y[node]) * 180) / Math.PI - slope);
@@ -257,13 +282,17 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     }
     return at;
   };
+  // lead marks each limb's own axis, which side branches rarely overtake.
   let limbCount = 0;
+  const lead = new Set();
   const limb = (a, leave, slope) => {
     const to = aim(a, slope), rise = Math.atan2(Math.hypot(to[0] - X[node], to[2] - Z[node]), to[1] - Y[node]);
     // Limbs bend outward with age and weight, so they never start flatter than they end.
     const l = Math.min((leave * Math.PI) / 180, rise + 0.1);
     limbNumber = ++limbCount;
+    const first = X.length;
     shoot(node, [Math.cos(a) * Math.sin(l), Math.cos(l), -Math.sin(a) * Math.sin(l)], to, 0.8, 1, 0.018);
+    for (let i = first; i < X.length; i++) lead.add(i);
     limbNumber = 0;
   };
   // The lowest limb is the oldest, and heads for the widest side of the crown.
@@ -277,12 +306,14 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     around += 2.4 + (rand() - 0.5) * 0.7;
     const up = (Y[node] - fork) / (size.height - fork);
     limb(around, rule.leave + (rand() - 0.5) * 14, rule.low + (rule.high - rule.low) * Math.min(1, up * 1.6) + (rand() - 0.5) * 12);
-    wantX = (wantX - (Math.cos(around) * crown * 0.3) / limbs) * 0.8;
-    wantZ = (wantZ + (Math.sin(around) * crown * 0.3) / limbs) * 0.8;
+    wantX = (wantX - (Math.cos(around) * Math.min(crown, widest) * 0.3) / limbs) * 0.8;
+    wantZ = (wantZ + (Math.sin(around) * Math.min(crown, widest) * 0.3) / limbs) * 0.8;
   }
   climb(top);
   // The leader carries on to the treetop. Where it gives way early, others match it.
+  const crest = X.length;
   shoot(node, [0, 1, 0], [axis(size.height)[0], size.height * 0.98, axis(size.height)[2]], 0.6, 1, 0.03);
+  for (let i = crest; i < X.length; i++) lead.add(i);
   for (let i = 1; i < crowned; i++) limb((around += 2.6), rule.high * 0.6, rule.high * 0.8);
 
   // Twigs, oldest first. An end appeared when the young crown, the same shape but
@@ -300,10 +331,10 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
   for (const { p, t } of ends.map((p) => ({ p, t: age(p) })).sort((a, b) => a.t - b.t)) {
     let at = 0, least = Infinity;
     // Which way the crown was growing here, and how far it grew in total.
-    // Straight-trunked species push out along their limb slope, others from the fork.
+    // Mostly along the species' limb slope, and partly straight out from the fork.
     const out = Math.hypot(p[0], p[2]) || 0.01, far = Math.hypot(out, p[1] - fork * 0.7) || 1;
     const slope = ((rule.low + ((rule.high - rule.low) * Math.max(0, p[1] - size.base)) / crown) * Math.PI) / 180;
-    const own = ((0.3 + 0.65 * rule.leader) * out) / (out + widest * 0.15);
+    const own = ((0.7 + 0.28 * rule.leader) * out) / (out + widest * 0.15);
     const side = ((1 - own) * out) / far + own * Math.sin(slope), f = [(p[0] / out) * side, ((1 - own) * (p[1] - fork * 0.7)) / far + own * Math.cos(slope), (p[2] / out) * side];
     for (let i = 1; i < X.length; i++) {
       if (born[i] > t || Y[i] < fork) continue;
@@ -318,7 +349,7 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
         + 0.1 * length[i] + late * far * 5 + (stem.has(i) ? step * (straight ? 0.4 : 2.5) : 0);
       // The lowest limb had the space to itself first, so it holds more of the crown,
       // except under a straight leader, which outgrows every limb.
-      const claim = main[i] === 1 && !straight ? cost * 0.82 : cost;
+      const claim = (main[i] === 1 && !straight ? cost * 0.9 : cost) * (lead.has(i) ? 0.8 : 1);
       if (claim < least) (least = claim), (at = i);
     }
     const to = [p[0] - X[at], p[1] - Y[at], p[2] - Z[at]], l = Math.hypot(...to) || 0.01;
@@ -346,8 +377,10 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
       area[P[i]] += area[i];
       kids[P[i]]++;
     }
-    // The heaviest child continues each limb.
-    for (let i = 1; i < X.length; i++) if (heir[P[i]] < 0 || area[i] > area[heir[P[i]]]) heir[P[i]] = i;
+    // The heaviest child continues each limb, with a preference for the trunk
+    // and for the limb's own axis.
+    const rank = (i) => area[i] * (stem.has(i) ? 6 : lead.has(i) ? 2.5 : 1);
+    for (let i = 1; i < X.length; i++) if (heir[P[i]] < 0 || rank(i) > rank(heir[P[i]])) heir[P[i]] = i;
     return kids;
   };
   let kids = measure();
@@ -432,13 +465,17 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     }
     rub(gone, light, live);
     // A limb that lost most of its twigs would be a bare arm. It dies back too, and
-    // so does a whip on the trunk that never found room to branch.
-    const left = new Uint16Array(X.length);
+    // so does a whip that never found room to branch. Limbs near the top are young
+    // and small by nature, so they stay.
+    const left = new Uint16Array(X.length), end = Float64Array.from(length);
     for (let i = X.length - 1; i > 0; i--) if (!gone[i]) {
       if (!kids[i]) left[i] = 1;
       left[P[i]] += left[i];
+      if (heir[P[i]] === i) end[P[i]] = end[i];
     }
-    for (let i = 1; i < X.length; i++) if (gone[P[i]] || (heir[P[i]] !== i && ((area[i] > 3 && left[i] < area[i] * 0.4) || (stem.has(P[i]) && area[i] < area[0] * 0.02)))) gone[i] = 1;
+    const whip = (i) => (stem.has(P[i]) && Y[i] < size.base + crown * 0.5 && area[i] < area[0] * (i === bottom ? 0.05 : 0.02))
+      || (left[i] <= 6 && end[i] - length[P[i]] > step * 5);
+    for (let i = 1; i < X.length; i++) if (gone[P[i]] || (heir[P[i]] !== i && ((area[i] > 3 && left[i] < area[i] * 0.4) || whip(i)))) gone[i] = 1;
     return gone;
   }
 
