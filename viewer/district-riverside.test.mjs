@@ -6,10 +6,11 @@ import { readCity } from "./context.js";
 import { dimensions, wallPlanes } from "./building-geometry.mjs";
 import { ensureTiles, shellInputs } from "./houses.js";
 import { districtFrames } from "./district-frames.mjs";
-import { openPorch } from "./districts.mjs";
+import { openPorch, stationWork } from "./districts.mjs";
+import { stripVertices } from "./district-gravel.mjs";
 import { createWalls } from "./roam.mjs";
 import { buildingSite, createTerrain } from "./terrain.js";
-import { studies, draw, dock, porchDepth, posts, ramps } from "./district-riverside.mjs";
+import { studies, draw, dock, grove, porchDepth, posts, ramps } from "./district-riverside.mjs";
 
 const read = (path) => readFileSync(new URL("../" + path.split("?")[0], import.meta.url));
 const request = globalThis.fetch;
@@ -45,7 +46,7 @@ function trace({ dist = 45, mobile = false, hills = true } = {}) {
     Object.assign(f, { dist, mobile, fine: dist < (mobile ? 105 : 195) });
     if (hills) f.rise = (x, z = 0) => terrain.elevationAt(...world(f, x, z)) - base;
     const p = {};
-    for (const name of ["box", "column", "glass", "form", "sign", "apron"])
+    for (const name of ["box", "column", "glass", "form", "object", "sign", "apron", "gravel"])
       p[name] = (...args) => ops.push({ f, name, args });
     assert.equal(draw(f, p, study), true);
   }
@@ -64,7 +65,7 @@ test("every part has a finite, positive size at each level of detail", () => {
       far = trace({ hills, dist: 380, mobile: true });
     assert.ok(far.length < close.length && close.length < 4000, String(close.length));
     for (const { name, args } of [...close, ...far]) {
-      if (name === "form" || name === "apron") {
+      if (["form", "object", "apron", "gravel"].includes(name)) {
         assert.ok(args[0].flat().every(Number.isFinite));
         continue;
       }
@@ -113,4 +114,38 @@ test("ramps clear the posts and reach a dock that floats in open water", () => {
     const deck = long.args[1] + long.args[4] + (hills ? base : 0);
     assert.ok(deck > -4.5 && deck < -3, String(deck));
   }
+});
+
+test("gravel and trees stay on dry land, clear of the building", () => {
+  const river = polygons(water),
+    house = polygons(b[3]);
+  const strips = trace().filter(({ name }) => name === "gravel");
+  assert.ok(strips.length > 8);
+  for (const { f, args } of strips) {
+    const { points, index } = stripVertices(args[0], args[2]);
+    assert.ok(index.every((i) => i >= 0 && i < points.length));
+    for (const [x, z, edge, height] of points) {
+      assert.ok(edge > -1e-9);
+      // Only the landing leaves the bank, and it ends at the drawn water.
+      assert.ok(height > -4.8);
+      if (height === 0.36 && x < 85.01) assert.ok(!river.inside(...world(f, x, z)), `${x}, ${z} is in the river`);
+    }
+  }
+  for (const [x, y] of grove) assert.ok(!river.inside(x, y) && !house.inside(x, y), `${x}, ${y}`);
+});
+
+test("the drawbridge stands alone, with open water between it and the dock", () => {
+  const river = trace().filter(({ f, name }) => name === "box" && f.h > 24 && f.h < 28 && f.bearing > 270);
+  const between = river.filter(({ args: [x, , z, w, , d] }) => Math.abs(x + 14) < w / 2 && z - d / 2 > 15 && z - d / 2 < dock.near - 1);
+  assert.equal(between.length, 0);
+});
+
+test("the City lists 769 Memorial Drive at this building, and only its absent fence is hidden", () => {
+  const rows = readFileSync(new URL("../data/addresses.csv", import.meta.url), "utf8").split("\n");
+  assert.ok(rows.some((row) => row.includes(`,${study.address},`) && row.includes(`,${study.id},`)));
+  const run = streets.perimeters.fences.find(([id]) => id === 3368),
+    sites = new Map([[3751, study]]);
+  assert.equal(stationWork(sites, run[0], run[1], run[3]), true);
+  assert.equal(stationWork(new Map(), run[0], run[1], run[3]), false);
+  assert.equal(stationWork(sites, run[0], run[1], run[3].slice(2)), false);
 });

@@ -1,5 +1,6 @@
 // Additional architecture on selected, previously generic Walk walls.
 // The catalog identifies illustrations. It never patches the city records.
+import { gravelLayer } from "./district-gravel.mjs";
 import * as T from "three";
 import { Batch } from "./ground.js";
 import { facadeBatches } from "./avenue-batches.mjs";
@@ -108,9 +109,16 @@ const morganFence = [
   105811,-25171,105837,-25133,106255,-25255,106555,-25337,106804,-25411,
   107677,-25653,107902,-25687,108052,-25688,108414,-25783,
 ];
+// The surveyed fence south of the boat club is absent from the photographs
+// of December 26, 2026. See DISTRICT-RIVERSIDE.md.
+const boathouseFence = [
+  -10499,-73628,-10509,-73603,-10520,-73589,-10579,-73538,-10603,-73512,
+  -10628,-73442,-10634,-73343,-10631,-73308,-10559,-73120,-10521,-72963,
+];
 export function stationWork(sites, id, kind, path) {
   if (!sites || kind !== "FENCE") return false;
   let fence;
+  if (id === 3368 && sites.has(3751)) fence = boathouseFence;
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
   if (id === 3903 && sites.get(17874)?.morganEntry) fence = morganFence;
   if (id === 462 && sites.get(17900)?.mobilityHub) fence = hubFence;
@@ -165,11 +173,13 @@ export function districtLayer({
     return design?.peak ?? design?.height ?? (b[6]?.[4] || b[1] || 0);
   });
   const pens = facadeBatches(group, sky, field, mobile, "District");
-  const details = ornaments(group);
+  const details = ornaments(group),
+    loose = ornaments(group, true);
   // Entry slabs and court paint sit below surveyed walks. Drape the
   // whole batch over the terrain after drawing the walls.
   const paving = ground && walk && new Batch(walk);
   if (paving) paving.alignSlabs = true;
+  const gravel = ground && gravelLayer();
   const material = districtWall(field, mobile);
   let painted = false;
   return {
@@ -210,6 +220,7 @@ export function districtLayer({
         if (f.dist > (mobile ? 405 : 570) + extra && !study.peak && !study.soffit && !study.supported && !study.canopy) continue;
         const pen = pens.writer(f);
         pen.form = details.writer(f);
+        pen.object = loose.writer(f);
         pen.apron = (path, tint = 0xf5f1ea, marking = false) => {
           if (!paving || f.base > 3 || f.dist > 315) return;
           const ring = path.flatMap(([a, b]) => [
@@ -217,6 +228,9 @@ export function districtLayer({
             10 * (f.Y + a * f.v - b * f.u),
           ]);
           paving.plane([ring], marking ? 0.38 : 0.357, new T.Color(tint));
+        };
+        pen.gravel = (...strip) => {
+          if (gravel && f.base <= 3 && f.dist <= 400) gravel.writer(f)(...strip);
         };
         const custom = draw(f, pen, study);
         if (!custom && !frontage(f, pen, study)) continue;
@@ -249,7 +263,9 @@ export function districtLayer({
       }
       this.lettering = pens.finish();
       details.finish();
+      loose.finish();
       if (!painted) material.dispose();
+      this.gravel = gravel?.mount(ground);
       if (paving?.ix.length) {
         paving.mount(ground, "Illustrated entrance paving");
         return ground.children.at(-1);

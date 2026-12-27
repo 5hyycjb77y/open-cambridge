@@ -13,7 +13,7 @@ export const bikePath = paths.bikePath;
 export const walkExclusions = paths.walkExclusions;
 const { widths } = paths;
 
-function surface(grain) {
+export function surface(grain) {
   const material = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.pvBed = { value: pavingGrain() };

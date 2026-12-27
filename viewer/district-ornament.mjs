@@ -3,7 +3,9 @@
 import * as T from "three";
 import earcut from "earcut";
 
-export function ornaments(group) {
+// Loose objects stand clear of the walls on sloping ground. An index tells
+// the terrain pass to leave out the foundation it adds below stonework.
+export function ornaments(group, loose = false) {
   const positions = [],
     colors = [],
     owners = [];
@@ -34,8 +36,9 @@ export function ornaments(group) {
     g.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
     g.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
     g.computeVertexNormals();
+    if (loose) g.setIndex(owners.flatMap((_, i) => [3 * i, 3 * i + 1, 3 * i + 2]));
     const m = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
-    m.name = "District stonework and tracery";
+    m.name = loose ? "District yard objects" : "District stonework and tracery";
     m.userData.rows = new Uint32Array(owners);
     m.castShadow = m.receiveShadow = true;
     group.add(m);

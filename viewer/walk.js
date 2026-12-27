@@ -7,6 +7,7 @@ import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { streetsideLife } from "./streetside-life.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
+import { boathouseGrove } from "./district-riverside.mjs";
 import { addDecks } from "./neighborhoods/decks.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
@@ -702,6 +703,7 @@ function blockTrees(x, y, along, local) {
     tree(p[0]/10, -p[1]/10, p[2] || 11, true, ...(treeRecords.get(p) || []));
     nearTrees.add(p);
   }
+  boathouseGrove({ tree }, x, y);
   if (along) {
     campusCanopy({ tree }, x, y, compact);
     const farTrees = local.trees.filter(p => !nearTrees.has(p) &&
@@ -928,7 +930,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     studyRoofs(h, byId, byRow, nextBankRows, records, x, y);
   yield;
   const aprons = nextDistrict?.finish();
-  if (aprons) aprons.geometry = yield* drapeGeometrySteps(aprons.geometry, terrain, [x, y]);
+  for (const mesh of [aprons, nextDistrict?.gravel])
+    if (mesh) mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, [x, y]);
   yield;
   street?.finish();
   yield;
@@ -2538,7 +2541,10 @@ async function reportEvidence(panel, b, p) {
 let doors = new Map();
 function showAddresses() {
   const el = $("lotAddresses"), p = P[chosen?.[5][0]?.[0]];
-  if (el && p) el.innerHTML = addressList(doors.get(p[2]), p[0], clean);
+  if (el && p) {
+    const door = districtStudy(chosen)?.address || p[0];
+    el.innerHTML = addressList(doors.get(p[2]), door, clean);
+  }
 }
 function describe(b) {
   trips?.close();
@@ -2546,7 +2552,9 @@ function describe(b) {
   chosen = b;
   setWalk(false);
   const p = P[b[5][0]?.[0]],
-    site = p?.[0] || "Structure " + b[0],
+    // A park parcel can hold several buildings, each with its own door number.
+    door = districtStudy(b)?.address,
+    site = door || p?.[0] || "Structure " + b[0],
     model = b[6],
     material = b[7];
   const pilot = ids.has(b[0]),
@@ -2590,7 +2598,7 @@ function describe(b) {
     (p ? '<div id="envelope"></div>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
-    (landmark || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : "") +
+    (landmark || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : door && p?.[0] ? line("Parcel address",p[0]) : "") +
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=

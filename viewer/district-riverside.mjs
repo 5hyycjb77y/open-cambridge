@@ -9,6 +9,8 @@ export const studies = {
   3751: {
     id: "721-2",
     name: "Riverside Boat Club",
+    // The City lists this building at 769. Its park parcel uses 719.
+    address: "769 Memorial Dr",
     kind: "shingle",
     tone: 0xa7b5c4,
     use: "civic",
@@ -42,7 +44,14 @@ const white = 0xf1f2ee,
   shingle = 0xa7b5c4,
   weathered = 0x99958c,
   wood = 0x8c5a3a,
-  porchRoof = 0x8d898c;
+  porchRoof = 0x8d898c,
+  concrete = 0x8f8b82,
+  brick = 0x8c4a3d,
+  bronze = 0x6d5c50,
+  bark = 0x5c5248,
+  pad = 0x5c9cc4,
+  stones = 0xa9a294,
+  earth = 0x8a745a;
 // Heights above the building's base, in feet. The base is the street side.
 const deck = 2.4,
   balcony = 15.7,
@@ -61,6 +70,25 @@ export const ramps = [
   [43.1, 9],
   [61.6, 9],
 ];
+// Trees near the boathouse that the City inventory omits, placed from the
+// photographs. Positions are [east, north, trunk inches, habit].
+export const grove = [
+  [-968, -7314, 4, "cone"],
+  [-964, -7317, 4, "cone"],
+  [-1006, -7332, 17, "airy"],
+  [-1022, -7198, 20, "spreading"],
+  // The leaning tree at the water beside the drawbridge.
+  [-1044, -7200, 30, "vase"],
+  [-1012, -7122, 19, "spreading"],
+  [-1000, -7150, 15, "airy"],
+  [-985, -7128, 22, "spreading"],
+];
+export function boathouseGrove(flora, x, y) {
+  for (const [east, north, size, habit] of grove) {
+    const away = Math.hypot(east - x, north - y);
+    if (away < 520) flora.tree(east, -north, size, away > 330, habit);
+  }
+}
 export const dock = { from: -32, to: 150, near: 20, far: 32 };
 const bays = [
   [9.2, 7.9],
@@ -141,63 +169,125 @@ function launch(p, x, z, bank) {
 }
 
 // A covered racing shell, broad amidships and fine at both ends.
-function hull(f, p, x, y, z, length, tone, tip) {
-  p.box(x, y, z, length * 0.6, 0.95, 1.25, tone);
-  if (!near(f)) return;
+const solid = (p) => p.object ?? p.form;
+// Covered shells, open skiffs and their supports. Sections are joined into one
+// tapered skin near the camera and a plain box farther away.
+function hull(f, p, x, y, z, length, tone, tip, { r = 0.95, across = false, skiff = false } = {}) {
+  if (!near(f)) {
+    p.box(x, y, z, across ? 1.6 * r : length * 0.8, 1.5 * r, across ? length * 0.8 : 1.6 * r, tone);
+    return;
+  }
+  const ring = skiff
+      ? [[-1, 0.3], [-0.72, 0], [0.72, 0], [1, 0.3], [1, 0.62], [-1, 0.62]]
+      : [[-0.62, 0.16], [0, 0], [0.62, 0.16], [1, 0.85], [0.6, 1.5], [0, 1.72], [-0.6, 1.5], [-1, 0.85]],
+    cuts = skiff ? [0, 0.3, 0.6, 0.82, 0.94, 1] : [0, 0.05, 0.16, 0.34, 0.5, 0.66, 0.84, 0.95, 1];
+  const size = (t) => (skiff ? (t < 0.55 ? 1 : Math.max(0.06, 1 - ((t - 0.55) / 0.45) ** 1.8)) : 0.16 + 0.84 * Math.sin(Math.PI * t) ** 0.55);
+  const at = (t, [a, b]) => {
+    const s = size(t),
+      along = (t - 0.5) * length,
+      side = a * r * s,
+      up = y + r * (skiff ? b + (1 - s) * 0.35 : 0.86 + (b - 0.86) * s);
+    return across ? [x + side, up, along] : [x + along, up, side];
+  };
+  for (let i = 1; i < cuts.length; i++)
+    for (let k = 0; k < ring.length; k++) {
+      const a = ring[k],
+        b = ring[(k + 1) % ring.length],
+        quad = [at(cuts[i - 1], a), at(cuts[i], a), at(cuts[i], b), at(cuts[i - 1], b)];
+      const flat = Math.abs(a[0] - b[0]) > Math.abs(a[1] - b[1]);
+      solid(p)(quad, z, !skiff && i === cuts.length - 1 ? tip : tone, flat ? "plan" : across ? "side" : "wall");
+    }
+}
+// Two posts carry long arms on both sides, over a rail with a foot at each end.
+function rack(f, p, x, z, tone, { tiers = 5, pads } = {}) {
+  const g = grade(f, x, z),
+    reach = 4.6,
+    top = 1 + tiers * 1.62;
   for (const s of [-1, 1]) {
-    p.box(x + s * length * 0.38, y + 0.14, z, length * 0.16, 0.68, 0.82, tone);
-    p.box(x + s * length * 0.48, y + 0.28, z, length * 0.06, 0.4, 0.4, tip);
+    p.box(x, g, z + s * 1.75, 0.36, top, 0.36, tone);
+    p.box(x, g, z + s * (reach - 0.3), 4.2, 0.34, 0.36, tone);
+  }
+  p.box(x, g + 0.05, z, 0.34, 0.34, 2 * reach, tone);
+  for (let k = 0; k < tiers; k++) {
+    const y = g + 1.35 + k * 1.62;
+    p.box(x + 0.05, y, z, 0.24, 0.24, 2 * reach, tone);
+    if (pads && near(f)) for (const s of [-1, 1]) p.box(x + 0.05, y - 0.04, z + s * (reach - 1.1), 0.36, 0.34, 1.6, pads);
   }
 }
-function rack(f, p, x, z, tone, tiers) {
-  const g = grade(f, x, z),
-    top = tiers * 1.9 + 1.4;
-  for (const s of [-1, 1]) p.box(x, g, z + s * 1.2, 0.34, top, 0.34, tone);
-  p.box(x, g, z, 0.5, 0.3, 5.4, tone);
-  for (let k = 0; k < tiers; k++) p.box(x, g + 1.6 + k * 1.9, z, 0.26, 0.24, 5.6, tone);
+// A folding trestle: two splayed frames and light rails for one shell each.
+function trestle(f, p, x, z) {
+  const g = grade(f, x, z);
+  for (const side of [-1.1, 1.1]) {
+    for (const s of [-1, 1]) p.box(x + s * 1.35, g, z + side, 0.2, 7.9, 0.2, bronze, s * 0.34);
+    for (const k of [2, 4.4]) p.box(x, g + k, z + side, 5.4 - k * 0.55, 0.16, 0.16, bronze);
+  }
+  for (const [s, y] of [[-1, 2], [1, 2], [-1, 4.4], [1, 4.4]]) p.box(x + s * (2.7 - y * 0.27), g + y, z, 0.3, 0.3, 3, pad);
+}
+function hoop(p, x, g, z, r, tall) {
+  for (const s of [-1, 1]) p.box(x + s * r, g, z, 0.19, tall - r, 0.19, alloy);
+  // Five short pieces carry the bend from one leg to the other.
+  for (let i = 0; i < 5; i++) {
+    const a = ((i + 0.5) * Math.PI) / 5;
+    p.box(x - Math.cos(a) * r * 0.96, g + tall - r + Math.sin(a) * r * 0.96 - 0.1, z, r * 0.68, 0.19, 0.19, alloy, Math.PI / 2 - a);
+  }
 }
 function shed(f, p, x) {
-  const g = grade(f, x, 2);
-  p.box(x, g, 1.9, 8, 7.4, 3.6, 0xc3ccd4);
-  p.box(x, g + 7.4, 2.1, 8.5, 0.4, 4.2, 0x6d6a66, 0);
-  p.box(x, g + 0.3, 3.76, 5.6, 6.4, 0.12, white);
-  p.box(x, g + 0.3, 3.85, 0.16, 6.4, 0.08, roller);
+  const g = grade(f, x, 2),
+    tone = 0xc3ccd4;
+  p.box(x, g, 1.9, 8, 6.9, 3.6, tone);
+  // A single slope sheds water away from the wall.
+  const roof = (z, y) => [[x - 4.4, y, z], [x + 4.4, y, z]];
+  solid(p)([...roof(0, g + 8.3), ...roof(4.3, g + 7).reverse()], 0, 0x77756f, "plan");
+  solid(p)([[x - 4.4, g + 6.7], [x + 4.4, g + 6.7], [x + 4.4, g + 7], [x - 4.4, g + 7]], 4.3, white);
+  for (const s of [-1, 1]) solid(p)([[x + s * 4, g + 6.8, 0.1], [x + s * 4, g + 8.2, 0.1], [x + s * 4, g + 7, 3.7], [x + s * 4, g + 6.8, 3.7]], 0, tone, "side");
+  if (!near(f)) return;
+  for (let k = 1; k < 12; k++) for (const s of [-1, 1]) p.box(x + s * 4.03, g + k * 0.58, 1.9, 0.08, 0.05, 3.5, roller);
+  for (const s of [-1, 1]) {
+    p.box(x + s * 3.8, g, 3.75, 0.42, 6.8, 0.14, white);
+    p.box(x + s * 1.7, g + 0.5, 3.76, 3.3, 6, 0.12, 0xb9c4d0);
+    for (const y of [1.2, 3.6, 5.9]) p.box(x + s * 1.7, g + y, 3.85, 3.2, 0.3, 0.06, white);
+    p.box(x + s * 1.7, g + 2.4, 3.85, 3.6, 0.26, 0.06, white, s * 0.62);
+  }
+  p.box(x, g + 0.5, 3.86, 0.08, 6, 0.06, dark);
 }
 function yard(f, pen) {
-  const p = hanging(pen);
-  const { w } = f;
+  const p = hanging(pen),
+    { w } = f;
+  p.box(w / 2 + 6, 0, 0.14, w - 12, 1.2, 0.3, white);
   shed(f, p, w - 9);
-  shed(f, p, 12);
+  shed(f, p, 14);
   // Oars stand upright against the wall between the two sheds.
-  const at = w * 0.46,
+  const at = 27,
     g = grade(f, at, 1);
-  p.box(at, g + 7.2, 0.9, 8.4, 0.3, 0.4, red);
-  for (const s of [-1, 1]) p.box(at + s * 4, g, 0.9, 0.3, 7.6, 0.3, red);
-  for (let i = 0; i < (near(f) ? 18 : 6); i++) {
-    const x = at - 3.6 + i * (near(f) ? 0.42 : 1.4);
-    p.box(x, g, 0.55, 0.14, 11.6, 0.14, dark);
-    p.box(x, g + 8.6, 0.56, 0.2, 0.5, 0.16, 0xb9cf3a);
+  p.box(at, g + 8.6, 0.9, 8.4, 0.3, 0.4, red);
+  for (const s of [-1, 1]) p.box(at + s * 4, g, 0.9, 0.3, 9, 0.3, red);
+  for (let i = 0; i < (near(f) ? 20 : 6); i++) {
+    const x = at - 3.7 + i * (near(f) ? 0.39 : 1.4),
+      up = 12.6 + ((i * 7) % 5) * 0.22;
+    p.box(x, g, 0.55, 0.14, up, 0.14, dark);
+    p.box(x, g + up - 3.3, 0.56, 0.24, 0.5, 0.18, 0xb9cf3a);
+    p.box(x, g, 0.7, 0.34, 1.7, 0.1, i % 3 ? white : yellow);
   }
-  // Galvanized hoops.
-  if (near(f))
-    for (let i = 0; i < 7; i++) {
-      const x = w - 24 + i * 1.3,
-        floor = grade(f, x, 2);
-      for (const s of [-1, 1]) p.box(x + s * 0.35, floor, 1.6, 0.14, 2.6, 0.14, alloy);
-      p.box(x, floor + 2.6, 1.6, 0.84, 0.14, 0.14, alloy);
-    }
-  // Red racks with covered shells run beside the wall.
-  for (const x of [6, 14, 22, 30, 38]) rack(f, p, x, 10.5, red, 3);
-  for (const [y, z] of [
-    [1.9, 9],
-    [3.8, 9],
-    [1.9, 12],
-  ])
-    hull(f, p, 22, grade(f, 22, z) + y, z, 40, cover, red);
-  // More red and blue racks stand farther from the building.
-  for (const x of [8, 17, 26]) rack(f, p, x, 27, red, 4);
-  for (const x of [12, 30]) rack(f, p, x, 36, blue, 4);
-  hull(f, p, 15, grade(f, 15, 27) + 9, 28, 30, yellow, red);
+  if (near(f)) for (let i = 0; i < 8; i++) hoop(p, w - 35 + i * 2.5, grade(f, w - 35 + i * 2.5, 2), 2, 0.85, 2.9);
+  // Red racks with covered eights and fours beside the wall.
+  for (const x of [22, 28, 41, 47]) rack(f, p, x, 15, red);
+  for (const [x, tier, z, length] of [[33, 1, 18.2, 46], [35, 1, 11.8, 44], [36, 2, 11.8, 46]])
+    hull(f, p, x, grade(f, 28, 15) + 1.6 + tier * 1.62, z, length, cover, tier === 1 && z > 15 ? white : red);
+  // Blue racks beyond them hold two shells in pale blue covers.
+  for (const x of [24, 38]) rack(f, p, x, 34, blue);
+  for (const tier of [1, 2]) hull(f, p, 31, grade(f, 31, 34) + 1.6 + tier * 1.62, 31, 34, 0x8fb0c4, 0x8fb0c4, { r: 0.6 });
+  rack(f, p, 53, 30, blue);
+  // Three more red racks stand toward the park, one of them empty.
+  for (const x of [25, 37]) rack(f, p, x, 50, red);
+  hull(f, p, 32, grade(f, 37, 50) + 1.6 + 4 * 1.62, 51, 32, yellow, red, { r: 0.72 });
+  rack(f, p, 58, 46, red);
+  p.box(58, grade(f, 58, 46) + 0.3, 47, 3.6, 0.5, 2.6, cover);
+  // A timber edge holds the gravel along the wall.
+  for (let x = 24; x < 66; x += 10) p.box(x + 5, grade(f, x + 5, 6.4), 6.4, 9.9, 0.42, 0.5, 0xa08f6f);
+  pen.gravel?.([[17, 0, 21], [50, 0, 21], [60, 0, 10], [72.5, 0, 9]], stones, [true, false, false, true]);
+  pen.gravel?.([[72.5, -19, 9], [78, -19, 18], [92, -17, 24]], stones, [false, true, true, true]);
+  // Bare ground under the racks, where boats are carried across the grass.
+  for (const patch of [[[18, 29, 38], [46, 28, 39]], [[20, 45, 55], [42, 45, 55]], [[52, 40, 52], [65, 41, 51]], [[62, 12, 26], [84, 20, 40]]]) pen.gravel?.(patch, earth);
 }
 
 function launchRamp(f, p, x, w, bank) {
@@ -224,16 +314,14 @@ function launchRamp(f, p, x, w, bank) {
 
 // The short drawbridge from the shore is stored upright at the end of its
 // float. Its framed underside faces the bank.
-function drawbridge(p, x, bank) {
-  const top = bank + freeboard,
-    shore = 8.5,
+function drawbridge(p, x, top) {
+  const shore = 14.4,
     wide = 6.6,
     tall = 6.2,
-    tan = 0x9c8a68,
-    length = dock.near - shore;
-  p.box(x, top - 0.7, shore + length / 2, wide, 0.7, length, 0xb3b3ae);
-  for (const s of [-1, 1]) p.box(x + (s * wide) / 2, top - 0.75, shore + length / 2, 0.24, 0.85, length, 0x8f9294);
-  const y = top - 0.1;
+    tan = 0x9c8a68;
+  const y = top - 0.8;
+  // It stands in the shallows just past the end of the gravel path.
+  for (const s of [-1, 1]) p.box(x + s * 3, y - 1.6, shore, 0.5, 1.7, 0.5, pile);
   p.box(x, y, shore + 0.1, wide, tall, 0.12, 0x46443e);
   // The walking surface faces the river.
   p.box(x, y, shore + 0.22, wide, tall, 0.1, 0xb3b3ae);
@@ -253,7 +341,7 @@ function landing(f, p, bank) {
   p.box(x, dockTop - 0.5, b + 0.08, l, 0.44, 0.2, 0x8f8778);
   const n = Math.round(l / 14);
   if (near(f)) for (let i = 1; i < n; i++) p.box(from + (l * i) / n, dockTop, z, 0.16, 0.04, b - a, plank);
-  if (f.fine) drawbridge(hanging(p), -14, bank);
+  if (f.fine) drawbridge(hanging(p), -14, bank + freeboard);
   for (const s of [-26, 17, 70]) p.column(s, bank - 7, a - 0.6, 0.95, 8.2, 0x3d443a);
   launch(p, -20, b + 3.4, bank);
   launch(p, 96, b + 3.4, bank);
@@ -309,8 +397,6 @@ function porch(f, p) {
   for (const x of [0, w]) p.box(x, soffit, z / 2, 0.4, h - soffit, porchDepth, white);
   // Boat bays and doors in the recessed wall.
   for (const [x, size] of bays) shutter(f, p, x, size, 8.5, z, deck);
-  // One white leaf of the second bay stands open in front of its opening.
-  p.box(28.4, deck, z + 0.75, 3.9, 9.3, 0.2, white);
   // The side door shares the second bay's frame.
   p.box(20.7, deck, z + 0.14, 2.3, 8.3, 0.2, 0xdfe5ea);
   p.box(21.5, deck + 3.1, z + 0.3, 0.28, 0.2, 0.2, dark);
@@ -496,9 +582,12 @@ function north(f, p) {
   cornerBoards(p, w, 0, h);
   p.box(w / 2, 0, 0.14, w + 0.2, 1.2, 0.3, white);
   eave(p, w, h);
-  for (const x of [8, 20, 32, 44, 55]) {
-    sash(f, p, x, 18, 2.6, 6.6, 0);
-    sash(f, p, x, 6.4, 2.6, 6.2, 0);
+  p.box(w / 2, 12.9, 0.12, w, 0.85, 0.26, white);
+  for (const x of [8, 20, 44, 57]) sash(f, p, x, 18, 2.6, 6.6, 0);
+  for (const x of [9, 21, 33]) sash(f, p, x, 6.2, 2.4, 5.6, 0);
+  if (f.fine) {
+    p.box(5.4, 3.6, 0.45, 1.3, 2.7, 0.7, 0x9aa4ab);
+    p.box(5.4, 0, 0.3, 0.2, 3.6, 0.2, 0x9aa4ab);
   }
   // Metal outside stair to the gallery. Its foot is toward the street.
   const top = w + 5.8,
@@ -527,15 +616,58 @@ function north(f, p) {
   }
   rail(f, p, top - 4.8, top - 0.4, level, depth);
   crossRail(f, p, top - 0.1, level, 0.6, depth - 0.3);
-  // A row of galvanized hoops stands in the grass along this wall.
+  northYard(f, p);
+}
+// North of the building a gravel path runs from the street to the drawbridge.
+// Red brick edges a narrow bed of grass and earth, with hoops down its middle.
+function northYard(f, pen) {
+  const p = hanging(pen),
+    [from, to, inner, outer] = [9, 57, 3.6, 9];
+  pen.gravel?.([[-12, 0, 22], [from, 0, 22]], stones, [true, false, false, true]);
+  pen.gravel?.([[from, 0, inner], [to, 0, inner]], stones, [false, false, false, false]);
+  pen.gravel?.([[from, outer, 22], [30, outer, 21], [to, outer, 19.5]], stones, [false, false, false, true]);
+  pen.gravel?.([[to, 3.8, 19.5], [68, 6, 19], [78, 8.5, 19], [85, 9.5, 18.5]], stones, [false, false, true, true]);
+  // The drawn river lies 4.5 feet below the bank, so the last few feet slope down.
+  pen.gravel?.([[85, 9.5, 18.5, 0.36], [86, 9.5, 18.5, 0.55], [90.4, 9.5, 18.5, 0.55], [96.4, 9.5, 18.5, -4.7]], stones, [false, false, false, false]);
+  const bank = grade(f, 90, 14);
+  for (const z of [9.5, 18.5]) solid(p)([[88, bank + 0.5], [90.4, bank + 0.5], [96.4, bank - 4.75], [88, bank - 5.2]], z, 0x5a5143);
+  pen.gravel?.([[from, 6.6, outer], [32, 6.2, outer]], earth, [true, false, true, false]);
+  pen.gravel?.([[32, inner, outer], [to, inner, outer]], earth, [false, false, false, false]);
+  if (near(f)) {
+    for (let x = from + 2; x < to; x += 2) for (const z of [inner, outer]) p.box(x, grade(f, x, z), z, 1.94, 0.5, 0.5, brick);
+    for (const s of [-1, 1]) p.box(from + 0.4, grade(f, from, 6), 6.3 + s * 1.95, 0.5, 0.5, 1.7, brick, 0, s * 0.5);
+    p.box(from - 0.1, grade(f, from, 6), 6.3, 0.5, 0.5, 2.4, brick);
+    for (let i = 0; i < 12; i++) hoop(p, 15 + i * 2.6, grade(f, 15 + i * 2.6, 6.4), 6.4, 1, 3.1);
+    // Flat timbers line the outer edge farther along.
+    for (let x = 14; x < 50; x += 8) p.box(x, grade(f, x, 21.4), 21.4 - (x - 14) * 0.035, 7.6, 0.34, 0.5, 0x7e5a4b);
+  }
+  // Timbers cross the path as shallow steps on the way down to the water.
   if (near(f))
-    for (let x = 16; x <= 34; x += 2.4) {
-      // Each hoop is two legs joined over the top.
-      const floor = grade(f, x, 7);
-      for (const s of [-1, 1]) p.box(x + s * 0.75, floor, 7, 0.22, 2.5, 0.22, alloy);
-      for (const s of [-1, 1]) p.box(x + s * 0.6, floor + 2.54, 7, 0.52, 0.22, 0.22, alloy, (-s * Math.PI) / 4);
-      p.box(x, floor + 2.68, 7, 0.96, 0.22, 0.22, alloy);
-    }
+    for (const x of [62, 68, 74, 80])
+      for (let z = 9; z < 18; z += 1.5) {
+        const [a, b] = [z, z + 1.5].map((at) => grade(f, x, at) + 0.72);
+        solid(p)([[x - 0.3, a, z], [x + 0.3, a, z], [x + 0.3, b, z + 1.5], [x - 0.3, b, z + 1.5]], 0, 0xa58f6c, "plan");
+        for (const s of [-0.3, 0.3])
+          solid(p)([[x + s, a - 0.6, z], [x + s, a, z], [x + s, b, z + 1.5], [x + s, b - 0.6, z + 1.5]], 0, 0x8d7a5b, "side");
+      }
+  // The old tree by the drawbridge has a swollen base and a sawn stub that
+  // lean over the water, and a cut log lies on the bank beside it.
+  hull(f, p, 81.5, grade(f, 79, 24) - 1, 24.4, 8, bark, 0x9b8b76, { r: 1.45 });
+  hull(f, p, 79.5, grade(f, 79, 24) - 1.3, 24.4, 6, bark, bark, { r: 1.6, across: true });
+  hull(f, p, 72, grade(f, 72, 21.5) + 0.1, 21.5, 3.4, bark, 0xa8937a, { r: 0.7 });
+  // Aluminum skiffs stored bottom up on a timber stand above the bank.
+  const at = 64,
+    low = grade(f, at, 44);
+  for (const z of [39, 48]) {
+    for (const s of [-1, 1]) p.box(at + s * 2.6, low - 0.4, z, 0.4, 8.2, 0.4, 0x9a7d52);
+    for (let k = 0; k < 4; k++) p.box(at, low + 0.9 + k * 1.9, z, 5.6, 0.34, 0.34, 0x9a7d52);
+  }
+  for (let k = 0; k < 4; k++) hull(f, p, at, low + 1.24 + k * 1.9, 43.6, 15 - (k % 2), k === 1 ? 0x9a937c : 0x7f8a86, 0, { r: 2.1, across: true, skiff: true });
+  // Two navy racks with blue padding, then two trestles, stand to the north.
+  for (const x of [34, 52]) rack(f, p, x, 66, 0x1c2536, { pads: pad });
+  for (const x of [38, 54]) trestle(f, p, x, 88);
+  pen.gravel?.([[26, 56, 61], [60, 55, 60]], stones);
+  pen.gravel?.([[27, 61, 72], [58, 61, 72]], earth);
 }
 
 // Each gabled dormer face arrives as two halves that meet at the ridge. Draw it
@@ -572,20 +704,37 @@ function wing(f, p) {
   const { w, h } = f;
   cornerBoards(p, w, Math.abs(f.bearing - 279) < 8 ? deck - 0.3 : 0, h);
   p.box(w / 2, h - 0.95, 0.2, w + 0.5, 0.95, 0.6, white);
-  if (Math.abs(f.bearing - 279) > 8) p.box(w / 2, 0, 0.14, w, 1.2, 0.3, white);
+  if (w < 40 && Math.abs(f.bearing - 279) > 8) p.box(w / 2, 0.75, 0.14, w, 1.05, 0.3, white);
   if (w > 40) return yard(f, p);
   if (f.front || Math.abs(f.bearing - 99) < 8) {
     // White double doors between two small windows with wire guards.
-    for (const s of [-1, 1]) p.box(10 + s * 1.55, 1, 0.14, 3, 7.6, 0.24, white);
-    p.box(10, 1, 0.3, 0.1, 7.6, 0.06, shade);
-    p.box(10, 8.6, 0.2, 6.9, 0.35, 0.34, white);
-    p.box(10, 0, 0.9, 7.4, 0.6, 1.6, timber);
-    for (const x of [4.6, 15.6]) {
-      sash(f, p, x, 5.6, 2.2, 3.6, 0);
-      if (f.fine) for (let k = -3; k <= 3; k++) p.box(x + k * 0.3, 5.6, 0.36, 0.05, 3.6, 0.05, white);
+    const sill = 1.5,
+      tall = 8.7;
+    p.box(w / 2, 0, 0.2, w + 0.3, 0.75, 0.5, concrete);
+    for (const s of [-1, 1]) {
+      p.box(10 + s * 1.7, sill, 0.14, 3.3, tall, 0.24, 0xf6f7f4);
+      p.box(10 + s * 3.6, 0.9, 0.22, 0.5, tall + 1, 0.4, white);
+      for (const y of [2.6, 5.6, 9]) p.box(10 + s * 3.3, y, 0.3, 0.16, 0.5, 0.1, steel);
     }
-    p.box(17.3, 13, 0.4, 2, 1.5, 0.8, steel);
-    lamp(p, 10, 10.2, 0);
+    p.box(10, sill, 0.27, 0.07, tall, 0.04, shade);
+    p.box(10, sill + tall, 0.24, 7.7, 0.5, 0.44, white);
+    p.box(10, 0.75, 0.5, 7.7, 0.75, 1, 0x8b857a);
+    p.box(9.6, 0, 1.6, 9.2, 0.45, 1.5, timber);
+    if (f.fine) {
+      p.box(11.6, 4.9, 0.29, 1.1, 0.26, 0.06, 0x39483f);
+      p.box(9.55, 5.2, 0.32, 0.16, 0.42, 0.12, steel);
+      p.box(14.1, 6.4, 0.2, 0.34, 0.44, 0.24, dark);
+    }
+    for (const x of [4.2, 16.1]) {
+      sash(f, p, x, 5.9, 1.9, 3.5, 0);
+      if (!f.fine) continue;
+      // Diamond wire, drawn as two sets of thin crossing bars.
+      for (let k = 0; k < 7; k++) for (const s of [-1, 1]) p.box(x, 5.8 + k * 0.53, 0.38, 2.2, 0.035, 0.03, 0xdfe3e2, s * 0.62);
+    }
+    p.box(17.2, 13.2, 0.5, 1.8, 1.2, 1, steel);
+    p.box(17.2, 13, 0.55, 1.5, 0.3, 0.9, dark);
+    p.column(14.9, 0.4, 0.9, 1.7, 1.5, 0x1f4a3a);
+    lamp(p, 10, 11.4, 0);
     return;
   }
   // The river end has the fourth boat bay.
