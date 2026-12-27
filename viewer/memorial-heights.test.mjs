@@ -18,7 +18,7 @@ test("The roof review preserves the Walk snapshot, IDs and footprint vertices", 
     createHash("sha256").update(siteBytes).digest("hex"),
     "0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9",
   );
-  for (const row of [15501, 17167, 17024, 17177, 17174, 16559]) {
+  for (const row of [15501, 17167, 17024, 17177, 17174, 16559, 17977]) {
     const [id, , , parts] = base.get(row);
     const [, , , , registered, xyz, , modelId] = models.get(row);
     assert.equal(registered, 0);
@@ -30,6 +30,14 @@ test("The roof review preserves the Walk snapshot, IDs and footprint vertices", 
         for (let i = 0; i < ring.length; i += 2)
           assert.ok(plan.has(ring[i] + "/" + ring[i + 1]), "lost footprint vertex for row " + row);
   }
+});
+
+test("585 Kendall uses the developer's building height and stories only on the illustrated shell", () => {
+  const [id, peak, kind, , , links, mesh] = base.get(17977);
+  assert.deepEqual([id, peak, kind, mesh], ["620-4", null, "BLDG", null]);
+  assert.equal(JSON.parse(gunzipSync(siteBytes)).P[links[0][0]][2], "F_768990_2957973");
+  assert.equal(models.get(17977)[3], 16);
+  assert.deepEqual(heights(17977), [250]);
 });
 
 test("325 Main has a low podium and stepped glass tower over two distinct footprints", () => {

@@ -21,11 +21,13 @@ USGS sheets are often reprinted under new dates. We date each map by the survey,
 | 1886 | 1893 | Surveyed 1885–86 | None. See below. |
 | 1900 | 1903 | Surveyed 1898–1900 | None. See below. |
 | 1943 | 1943, 1944 | Mapped 1943 | 246 |
-| 1949 | 1946, 1949, 1954 | Revised 1949 | 249 |
+| 1949 | 1946, 1949, 1954 | Revised 1949. Boston South and Newton give 1950 for road data. | 249 |
 | 1956 | 1956 | Photographs 1955, field check 1956 | 570 |
-| 1970 | 1970, 1971 | Photographs 1969, field check 1970–71 | 633 |
+| 1970 | 1970, 1971 | Photographs 1969, field check 1970–71. Boston South also cites 1971 charts. | 633 |
 | 1977 | 1977 | Aerial photograph, April 1, 1977 | None |
-| 1978 | 1985, 1987 | Photographs 1978, field check 1979 | 664 |
+| 1978 | 1985, 1987 | Photographs 1978, field check 1979. Both sheets use some 1982 water data. | 664 |
+
+See the [original sheets and checked margin notes](../docs/audit/shoreline.md#map-dates-and-original-images) before assigning a date to a road or water feature.
 
 [sheets.csv](sheets.csv) lists all 101 USGS sheets we found that cover Cambridge, the date group for each, a download link, and the shift applied to those shown here. US Topo sheets from 2012 on do not draw building footprints. Scales of 1:100,000 and smaller are too coarse.
 
@@ -42,7 +44,7 @@ USGS sheets are often reprinted under new dates. We date each map by the survey,
 
 ## Things worth a look
 
-- **Land made from the Charles.** About 125 hectares of today's Cambridge was drawn as water in 1885–86. The largest pieces are the MIT riverfront (about 53 ha), the riverfront from Kendall to East Cambridge (24 ha) and the rail yards along Miller's River (16 ha). The Alewife piece (11 ha) is probably overstated, because it includes a narrow gap between a pond and a ditch. The survey itself can be off by 13 m, and in places by 30 m. Canals and creeks narrower than about 30 m are left out.
+- **Where the survey showed water.** The 20 highlighted areas cover about 127 hectares. The largest are the MIT riverfront (about 53 ha), the riverfront from Kendall to East Cambridge (24 ha) and the rail yards along Miller’s River (16 ha). At Alewife the 11 ha highlight may include a narrow gap between a pond and a ditch. The alignment can be off by tens of metres. Canals and creeks narrower than about 30 m are left out. A [direct comparison with City GIS](../docs/audit/shoreline.md) also catches small patches and narrow strips. Neither method measures the total amount of landfill.
 - **The Alewife giant.** A hatched building of about 29,600 m² beside the railroad is on the [1970](https://burhanazeem.github.io/open-cambridge/topo/#building=1970-052) and [1978](https://burhanazeem.github.io/open-cambridge/topo/#building=1978-057) maps.
 - **The roundhouse.** The ring-shaped engine house of the Boston and Maine yards is on the maps of 1943, 1949 and 1956, and gone by 1970.
 - **Names.** [places.csv](places.csv) has 152 readings of 64 places, spelled as printed: the Clay Pit, the City Sanatorium, the Drive-in Theater, schools before and after they were renamed. Each point marks the printed words, not the building.

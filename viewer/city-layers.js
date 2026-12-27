@@ -1,4 +1,6 @@
 import * as T from "three";
+import { comparison, confidence, recordURL, sourceDate, utilityLocation } from "../grid/evidence.mjs";
+import { outfallEvidence } from "../grid/outfalls.mjs";
 import { dispose } from "./dispose.js";
 import { transparentStreet } from "./river-cutaway.js";
 import { nearWire, overheadGeometry } from "./overhead.js";
@@ -23,7 +25,7 @@ const networks = {
 };
 const categories = {
   ...Object.fromEntries(Object.keys(planNetworks).map(k=>[k,k])),
-  water:"water", storm:"storm", trench:"storm", culvert:"storm", outfall:"storm",
+  water:"water", storm:"storm", trench:"storm", culvert:"storm", outfall:"access",
   combined:"combined", sewer:"sewer", retired:"retired", manhole:"access",
   inlet:"access", pump:"access", vault:"access", valve:"fittings", fitting:"fittings"
 };
@@ -129,7 +131,8 @@ export function pipeGeometry(rows,baseLights=new Set(),street,park=false){
         seen.add(kind+key);
       }
     }
-    const category=categories[kind];
+    // DPW layer 14 includes sanitary and combined connections as well as drains.
+    const category=kind==="outfall" ? row[9]?.network || "access" : categories[kind];
     if(!category || (!planNetworks[kind] && row[4]?.startsWith("Proposed.")))continue;
     const depth=networks[category][2];
     for(const p of paths){
@@ -378,9 +381,19 @@ export function networkViewer(scene,redraw,switchMode,lights){
     $("networkInfo").textContent=info || (fixtures.has(kind)?"Generic symbol at a mapped location.":"Depth and size may be schematic.");
     if(planNetworks[kind] || kind==="wire" || kind==="surveyPole"){
       $("networkInfo").textContent+=" "+[meta.date,row[9].layer].filter(Boolean).join(" · ");
+    }else{
+      const evidence=comparison(row);
+      $("networkInfo").textContent+=" "+sourceDate(src,meta)+" · "+confidence(row)+".";
+      if(evidence)$("networkInfo").textContent+=" "+evidence.text;
     }
+    const cso=outfallEvidence(row,meta);
+    if(cso)$("networkInfo").textContent="GIS · "+$("networkInfo").textContent+" 2025 City report · "+cso.text;
+    const key=utilityLocation(pack,row);
+    $("networkAtlas").hidden=!key;
+    if(key)$("networkAtlas").href="grid/#"+key;
+    else $("networkAtlas").removeAttribute("href");
     $("networkSource").textContent=meta.label+" · "+id+" ↗";
-    $("networkSource").href=meta.url;
+    $("networkSource").href=recordURL(row,meta);
     return true;
   }
   return {syncOverhead,get subset(){return subset;},set subset(value){subset=value;},get mode(){return mode;},get scope(){return scope;},get selected(){return !selection.hidden;},setView,render,pick,clear};

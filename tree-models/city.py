@@ -20,7 +20,10 @@ INVENTORY = json.loads(gzip.decompress((ROOT / "walk/tree-inventory.json.gz").re
 def cache_for(inventory):
     # A tile depends on nearby trunks too. A reordered inventory, changed
     # margin or different crown algorithm must invalidate the measurements.
-    key = hashlib.sha256(json.dumps(inventory, separators=(",", ":")).encode())
+    # The viewer checks site dates after matching. They do not affect the laser
+    # returns or trunk geometry, so adding them need not invalidate every tile.
+    inputs = {k: v for k, v in inventory.items() if k != "sites"}
+    key = hashlib.sha256(json.dumps(inputs, separators=(",", ":")).encode())
     key.update(str(TILE).encode())
     key.update((HERE / "measure.py").read_bytes())
     return HERE / "work/city" / key.hexdigest()

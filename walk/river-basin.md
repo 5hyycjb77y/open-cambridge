@@ -14,7 +14,7 @@ The land now ends at the river's edge. East of the overlook at x = 3641 the edge
 
 - The six shelters stand on the City's outlines, footprint rows 6, 9, 12, 39, 46 and 55. The City's height is used for the ridge, raised to 9.6 ft where it gives less.
 - The green railing follows City fence lines 12850 and 18425. Points that fell just past the river's edge are moved in by up to 1.8 ft. Near x = 5025 the railing meets the Harvard Bridge illustration. Where that illustration is off, the ordinary fence continues. Walk checks the complete outlines of the two fence and two wall runs before replacing them.
-- The boathouse walls and roof are the City's 2018 solid, unchanged.
+- The boathouse walls and roof follow the City's 2018 solid. [MIT Athletics](https://daper.mit.edu/location/richard-j-resch-boathouse/) dates the reopening to fall 2021, after replacement of the docks and the addition of another dock exit. [The renovation gallery](https://capitalprojects.mit.edu/projects/resch-boathouse-building-w8/) shows a long balcony above five boat openings in its second photograph. The [reopening record](../evidence/records/resch-boathouse-reopening.json) documents why the earlier solid alone cannot verify the new dock.
 - Benches, pads, granite setts, the boathouse deck and its docks are placed by eye from the City's 2026 aerial, to about a foot or two. The aerial is not included here.
 
 ## What the photographs show

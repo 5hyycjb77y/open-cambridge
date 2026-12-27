@@ -15,7 +15,8 @@ The [generator](memorial-buildings.py) selects municipal footprints within 1,200
 | LiDAR connector study | 3 | 0 | Walk footprint with local 2021 scan heights and a narrow shaft on row 17177 |
 | LiDAR roof estimate | 4 | 0 | Walk footprint with an estimated upper roof height from class 6 laser returns |
 | Redevelopment roof study | 2 | 0 | Two mapped outlines and the upper roof levels of one City model at 325 Main |
-| Peer height estimate | 6 | 0 | Walk footprint with a height inferred from other buildings |
+| Developer height estimate | 1 | 585 Kendall, 250 ft body with 16 stories |
+| Peer height estimate | 5 | 0 | Walk footprint with a height inferred from other buildings |
 | Shared roof estimate | 2 | 0 | Separate Walk footprints with heights inferred from one earlier combined model |
 | [Separate MIT landmark](../viewer/memorial-landmarks.mjs) | 5 | 0 | Individually illustrated volumes at Killian Court |
 | Omitted | 0 | 279 | 237 outbuildings, 34 mobile structures, seven overhead walkways and one construction feature without registered models |
@@ -37,7 +38,9 @@ A single mapped peak can make every wing of a campus or court the height of its 
 
 The registered Mather tower remains distinct from its low wing. Dunster House retains its full registered lantern with shallow arched recesses, cornices and red clock faces inspired by a [Dunster exterior photograph in TIME](https://time.com/6302097/harvard-emphasizes-affirmative-action-ban/). The renderer colors the upper stages of the towers separately.
 
-The generator lists five illustrated estimates under `EAVES`. For six missing peaks it uses the median catalog height of the five nearest registered BLDG peers in this corridor with the same primary parcel use and between half and twice the footprint area. The CSV names the contributing rows. The two remaining footprints at 8–46 Carleton Street each overlap more than 98% of their area with a common 2020 model, `CAM_UJIE6-5BCBJ-VY1K2`. The generator estimates a separate height for each by accumulating projected roof triangles from highest to lowest mean elevation until they cover half of that footprint. These estimates, 43.6 and 315 feet, preserve the height distinction while keeping today's separate outlines. No estimate changes the base data.
+The generator lists five illustrated estimates under `EAVES`. For five missing peaks it uses the median catalog height of the five nearest registered BLDG peers in this corridor with the same primary parcel use and between half and twice the footprint area. The CSV names the contributing rows. The two remaining footprints at 8–46 Carleton Street each overlap more than 98% of their area with a common 2020 model, `CAM_UJIE6-5BCBJ-VY1K2`. The generator estimates a separate height for each by accumulating projected roof triangles from highest to lowest mean elevation until they cover half of that footprint. These estimates, 43.6 and 315 feet, preserve the height distinction while keeping today's separate outlines. No estimate changes the base data.
+
+**585 Kendall Street, row 17977.** The [developer’s description](../evidence/records/kendall-585-height.json) and [FY2027 card](https://www.cambridgema.gov/assess/PropertyDatabase/14-67) support 16 stories. The developer gives 250 ft. This replaces a 131.5 ft estimate from five unrelated nearby buildings in Memorial Drive’s single-volume illustration. The [district illustration](NEIGHBORHOOD-EAST.md#17977--620-4--585-kendall-and-the-platform) has separate tiers and shows the [proposed cladding edge](../evidence/records/kendall-585-screen.json) at 292.5 ft. Neither figure is a surveyed peak. The 2023 year on the card cannot establish when tenants moved in. [The Platform opened](../evidence/records/kendall-585-opening.json) on November 5, 2026.
 
 ### Independent roof checks
 
@@ -82,6 +85,9 @@ python3 walk/memorial-route.py
 python3 walk/memorial-buildings.py
 python3 walk/memorial-buildings-audit.py --csv Memorial-Drive-building-audit.csv
 node --test viewer/memorial-buildings.test.mjs viewer/memorial-heights.test.mjs
+python3 memorial_build.py
+python3 street_build.py
+node viewer/circuit-build.mjs
 ```
 
 The audit reads the original [municipal shapefile](../buildings.md), snaps each corridor polygon to Walk's 0.1-foot grid and compares full geometries. It checks row, building ID, type, peak, parcel links, model assignment, tile hashes, registered vertices and triangles, historical study digests, footprint overlap and estimates. It reports the station along the road, distance to the footprint, address hint where available, source IDs, dates, peak discrepancies and review flags. It does not measure the five separate landmark volumes or any decorative overlays. Visual checks of selected streets complement these data checks.

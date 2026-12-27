@@ -2,14 +2,14 @@
 
 This map shows how busy each street usually gets, from Harvard Square through Central Square to MIT, Kendall Square and East Cambridge. You can move the clock, follow a car from start to finish, and jump to simulated crashes. Open `traffic/` on the site.
 
-It is a simulation built from public records. It is not live traffic, and nobody should drive by it.
+This is simulated traffic. Do not use it for navigation. The [December 27 source check](../docs/audit/mobility.md#typical-traffic) covers all 42,048 sensor averages, the six published studies, the crash and vehicle totals, and the changes to the simulation.
 
 ## What is measured and what is estimated
 
 | Part | Basis |
 | --- | --- |
-| Cars at 19 intersections, by quarter hour | Measured by City sensors, September 8 to December 18, 2026, without holidays |
-| 25 turning movements near Harvard Square | Measured on single days, 2022 to 2025, gathered in [the car-free Harvard Square study](../examples/car-free-harvard-square/) |
+| Motor vehicle counts, by quarter hour | 20 sensors reported in the selected fall 2026 windows. The fit uses directions at 19 sites, with 13 represented on the visible map. The counts include buses and trucks. |
+| 25 directional volumes near Harvard Square | Selected hours on one or two dates per location from 2022 to 2025, gathered in [the car-free Harvard Square study](../examples/car-free-harvard-square/). Some peak hours differ from the model times. |
 | Older daily counts | Measured 1989 to 2016, then lowered by the change that study found |
 | Street volumes on this map, including sensor locations | Estimates fitted to the counts |
 | Colors | Estimated cars per hour, compared with a rough guess at what the street can carry. Not speeds |
@@ -24,9 +24,9 @@ The City of Cambridge publishes [sensor counts](https://data.cambridgema.gov/d/j
 
 `build.py` looks for one set of flows that agrees with the counts, keeps cars from vanishing at corners, and changes little along one street. It solves each hour separately for weekdays, Saturdays and Sundays. The tooltip shows a fitted estimate even at a counter. On the west approach to Garden Street at Massachusetts Avenue the average weekday count from 8 to 9 AM is about 919 vehicles. The model fits 527. The map interpolates between hourly values at half past each hour.
 
-`python3 traffic/build.py --test` hides each sensor in turn and compares. Typical misses are 20% for a whole weekday, 24% at 8 AM and 25% at 5 PM. The worst is Garden Street at Mass Ave, where the hidden estimate is about a tenth of the count. In an early version, older counts and street type alone missed by about 23%, so the method adds little away from the sensors. `accuracy.json` has every sensor.
+`python3 traffic/build.py --test` hides each of 19 sensors in turn. It calculates the median absolute percentage error across tested directions with positive counts. Errors were 20% for a whole weekday, 24% at 8 AM and 25% at 5 PM. The largest local median for a weekday was 91% at Garden Street and Mass Ave. [Results by site](accuracy.json) include six outside the visible map. This test cannot measure accuracy on streets that have no counter.
 
-Sensor times are published in universal time. The daily pattern moves by exactly one hour on November 1, 2026, when clocks change, which confirms it. `fetch.py` converts them.
+The model [infers UTC](../docs/audit/mobility.md#reading-the-sensor-clock) from identifiers and the one-hour shift in weekday profiles after November 1, 2026. The City time field has no offset. We convert to Cambridge time and use September 8 to December 18, omitting October 12, October 31–November 1, November 11 and November 25–29. Each quarter hour is averaged across days when the site reported at least one row. A missing leg can still lower its average if another leg reported.
 
 Some sensor directions are left out because they cover more than one street or look wrong. Every one in use is listed in `LEG` in `build.py`.
 
@@ -35,6 +35,8 @@ Some sensor directions are left out because they cover more than one street or l
 `trips.py` makes 7,000 routes that obey one-way streets. Each starts and ends at a parking place or where a street leaves the map. Route weights are fitted to the estimated flows. Across street directions with more than 50 estimated vehicles per hour, the median difference is about 15% depending on the period. Individual streets can differ much more.
 
 The tests check that each car drives without jumps until it parks or leaves. A parked car stays on the map until an hour after it set off. The one you follow stays longer.
+
+The route groups have different numbers of departures per hour. The model now blends expected starts from both groups as the clock crosses a period boundary. A two-minute interval near 7 PM can therefore have both evening and night trips. The [comparison chart](../docs/audit/traffic-rates.svg) shows the effect. Individual departure counts vary with the simulation seed.
 
 Many sets of trips could explain the same traffic. These are plausible, not observed. About 42% of trip ends are parking places, and that share depends on `PARKED` and `SHORT` in `trips.py`. How many trips end on a block follows the [curb parking estimate](../parking/) by Jason Furman, plus a small allowance for driveways, lots and garages.
 
@@ -48,7 +50,7 @@ If a car's block has no modeled space, it drives on to the nearest one that does
 
 Select a car to see its make, model, year, color, passengers, origin and destination. `vehicles.py` makes the totals behind them, and `details` in `model.mjs` draws from those totals. The same car always gets the same details.
 
-**Make, model and year.** Police reports name the vehicles in each crash. We take the ones that were moving since 2023, leave out buses and motorcycles, and merge spellings such as CRV and CR-V. Of 6,574 vehicles, 5,566 could be matched to a model sold in the year given. Models seen fewer than three times are dropped. Cars that crash are not a perfect sample of cars that drive.
+**Make, model and year.** The first two vehicle fields in police reports since 2023 yield 6,574 entries after filters for parked vehicles, buses, motorcycles and missing or unknown makes. A vehicle can have been stopped in traffic. The code merges spellings such as CRV and CR-V and matches 5,578 entries to a plausible model and year. Omitting models seen fewer than three times leaves 5,566 entries. Cars in crash reports can differ from the everyday fleet.
 
 **Color.** Drawn from the colors in the City's tow records, whatever the model.
 
@@ -60,9 +62,9 @@ Limits: the Census counts jobs, not car trips, so it includes people who take th
 
 ## Crashes
 
-City records list 7,477 crashes from 2021 through 2025. `fetch.py` places each one at a corner or block, by position or by street names, then saves only totals. The 15% that cannot be placed raise every rate evenly.
+City records list 7,477 crashes from 2021 through 2025, including events involving bicycles or pedestrians. The builder assigns 6,393 to a corner or block by coordinates or street names, then saves only totals. The 1,084 that could not be placed raise all modeled rates by the same factor. Individual points can be misassigned.
 
-The locations and times are random draws, with no forecast for any particular day. A place with few crashes says little on its own, so its rate is pulled toward similar places. Hours follow the citywide pattern. About 960 crashes a year fall in this area, or 2.6 a day. A simulated crash slows nearby streets for 25 to 60 minutes, which is a guess.
+The locations and times are random draws. Where reports are scarce, the model gives more weight to rates at similar places. Hours follow the citywide pattern. The model estimates 963 crashes per year within the map, or 2.6 per day. Each label is drawn separately from [all eight citywide categories](../evidence/records/cambridge-crash-categories.json), including unknown. The labels do not predict local types or identify vehicles. A simulated crash slows nearby streets for 25 to 59 minutes, an assumption.
 
 No ages, injuries or dates of single crashes are stored, and no crash shown is a real one. Vehicles are stored only as totals by model and year, apart from where or when they crashed. Plates are never downloaded.
 

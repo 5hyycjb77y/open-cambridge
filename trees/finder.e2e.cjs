@@ -40,7 +40,8 @@ async function check(browser,phone) {
   await $("#detail").waitFor();
   assert.equal(await $("#treeName").innerText(),"Maple");
   assert.equal(await $("#near").innerText(),"Near Oxford St");
-  assert.match(await $("#fact").innerText(),/36 tree records within 250 ft, 8 have this label/);
+  assert.match(await $("#fact").innerText(),/36 tree records within 250 ft, 8 have this short label/);
+  assert.match(await $("#names").innerText(),/Norway maple · Acer platanoides/);
   assert.match(page.url(),/date=2026-12-25&row=4565$/);
   assert.equal(await $("#walk").getAttribute("href"),"../walk.html#point=-1105,2544");
   await $("#share").click();
@@ -80,7 +81,7 @@ async function check(browser,phone) {
   await $("#next").click();
   assert.match(await $("#fact").innerText(),/only tree/);
   assert.match(page.url(),/row=23805$/);
-  await $("#label").selectOption({label:"No label"});
+  await $("#label").selectOption({label:"No short label"});
   assert.match(await $("#total").innerText(),/6,172/);
   await $("#next").click();
   assert.match(await $("#fact").innerText(),/blank/);
@@ -101,7 +102,8 @@ async function check(browser,phone) {
   await ready();
   assert.equal(await $("#sharedCount").innerText(),"2 records at this point");
   assert.equal(await $("#atPoint").inputValue(),"21598");
-  assert.equal(await $("#treeName").innerText(),"No label");
+  assert.equal(await $("#treeName").innerText(),"Name unknown");
+  assert.ok(await $("#names").isHidden());
   await $("#share").click();
   assert.equal(await page.evaluate(()=>window.copied),base+"#date=2026-12-25&row=21598");
   await $("#atPoint").selectOption("21599");
@@ -130,6 +132,22 @@ async function check(browser,phone) {
   await $("#next").press("Enter");
   await $("#detail").waitFor();
   assert.equal(await page.evaluate(()=>document.activeElement.id),"close");
+  await page.goto(base+"#label=&date=2026-12-25&row=1492");
+  await page.getByRole("heading",{name:"Red Maple",exact:true}).waitFor();
+  assert.match(await $("#names").innerText(),/Acer rubrum/);
+  assert.match(await $("#aerial").getAttribute("href"),/Cambridge_2026.*bbox=752531\.2,2966629\.0,752691\.2,2966789\.0/);
+  if (screenshots) await page.screenshot({path:join(screenshots,phone?"1492-phone.png":"1492-desktop.png")});
+  await page.goto(base+"#date=2026-12-25&row=29912");
+  await page.getByRole("heading",{name:"Check names",exact:true}).waitFor();
+  assert.match(await $("#names").innerText(),/Japanese tree lilac · Prunus x yedoensis/);
+  await page.goto(base+"#date=2026-12-25&row=40584");
+  await page.getByText(/Cartegraph planting 2024-11-14.*Height unknown/).first().waitFor();
+  assert.equal(await $("#earlier").getAttribute("href"),
+    (await $("#aerial").getAttribute("href")).replace("Cambridge_2026","Cambridge_2021"));
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
+  await page.goto(base+"#date=2026-12-25&row=41737");
+  await page.getByText(/Site removal date 2026-10-26.*status unconfirmed/).first().waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
   await page.goto(base+"#date=2020-01-01&row=4565");
   await page.getByText(/Link unavailable/).waitFor();
   assert.equal(await $("#detail").isVisible(),false);

@@ -71,6 +71,13 @@ class StorefrontTests(unittest.TestCase):
                            permit(1, "New Name", issue_date="2026-11-02T00:00:00.000")])
         self.assertEqual([p["name"] for p in data["places"]], ["New Name"])
 
+    def test_as_of_date_precedes_deduplication_and_private_dining_is_excluded(self):
+        data = self.build([permit(1, "Public Cafe"), permit(1, "New Cafe", issue_date="2026-12-27"),
+                           permit(2, "Harvard Faculty Club")],
+                          trucks=[dict(id="3", mobile_food_truck_name="New Truck", issue_date="2026-12-26")])
+        self.assertEqual([p["name"] for p in data["places"]], ["Public Cafe"])
+        self.assertEqual(data["trucks"], [])
+
     def test_leaves_out_places_that_are_not_storefronts(self):
         names = ["Tobin School", "Rock and Roll Daycare", "St. Paul AME Food Pantry", "HUDS Winthrop", "Fooda Inc."]
         data = self.build([permit(i, n) for i, n in enumerate(names, 1)] +
@@ -201,6 +208,8 @@ class StorefrontTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for p in data["places"]:
             self.assertGreaterEqual(p["issued"], data["current_since"])
+            self.assertLessEqual(p["issued"], data["checked"])
+            self.assertFalse(sf.NOT_PUBLIC.search(p["name"]))
             if p["osm"] is None:
                 self.assertIsNone(p["opening_hours"])
                 self.assertIsNone(p["website"])
