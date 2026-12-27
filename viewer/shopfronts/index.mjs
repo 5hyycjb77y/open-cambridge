@@ -39,6 +39,7 @@ import { reservoir } from "./reservoir.mjs";
 import { fawcettOffice } from "./fawcett-office.mjs";
 import { smithYard } from "./smith-yard.mjs";
 import { smithLobby } from "./smith-lobby.mjs";
+import { smithWarehouse } from "./smith-warehouse.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -82,4 +83,5 @@ export const studies = studiesFor(
   fawcettOffice,
   smithYard,
   smithLobby,
+  smithWarehouse,
 );

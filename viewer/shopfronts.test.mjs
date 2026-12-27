@@ -346,6 +346,48 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("61–67 Smith separates the loading recesses from the office windows and the two open shelters", () => {
+  const { b, s, shape, frames } = cases.get(12897);
+  assert.equal(survey[12897][2].length, 8);
+  const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
+  const source = structuredClone(faces);
+  const raw = districtFrames(b, faces, s);
+  for (const mode of [close, { fine: false, mobile: true, dist: 324 }]) {
+    const runs = frames.map((f) => trace(f, s, mode));
+    const front = runs[0];
+    assert.equal(front.panes.length, 3);
+    assert.ok(front.panes.every(([x, y]) => x > 130 && y > 7));
+    assert.equal(front.boxes.filter((q) => q[6] === 0xd1d2cc && q[2] < -0.8).length, 3);
+    const upper = runs.filter((q) => q.panes.some(([, y]) => q.drawn.base + y > 17));
+    assert.deepEqual(upper.map((q) => q.panes.length).sort(), [1, 2, 4]);
+    for (const { drawn: f, panes } of upper)
+      for (const [, y] of panes) assert.ok(Math.abs(f.base + y - 18.12) < 0.01);
+    const porch = runs.find((q) => Math.abs(q.drawn.w - 41.65) < 0.1);
+    assert.equal(porch.panes.length, 1);
+    assert.ok(porch.panes[0][2] < -10.5);
+    const side = runs.find((q) => Math.abs(q.drawn.w - 57.23) < 0.1);
+    assert.equal(side.panes.length, 0);
+    const filled = new Map();
+    for (const [i, { tris }] of raw.entries()) {
+      const { drawn } = runs[i];
+      if (drawn.recess) for (const t of tris) filled.set(t, drawn);
+    }
+    const copy = faces.slice();
+    openPorch(copy, filled);
+    const { X, Y, u, v } = side.drawn;
+    // At pedestrian height the two measured canopies should be clear
+    // to the office alignment, including their narrow return faces.
+    for (const [triangle] of copy)
+      for (const [x, y, h] of triangle) {
+        if (h >= 10.8) continue;
+        const a = (x - X) * u + (y - Y) * v,
+          d = (x - X) * v - (y - Y) * u;
+        if ((a > 77.32 && a < 120) || (a > 131.9 && a < 166.1)) assert.ok(d < 0.22);
+      }
+    assert.deepEqual(faces, source);
+  }
+});
+
 test("40 Smith has a level vestibule, a sloping return to the walk and a separate side porch", () => {
   const { s, frames } = cases.get(12612);
   assert.equal(survey[12612][2].length, 6);
