@@ -1,0 +1,703 @@
+{
+ "address": "38-40 Cogswell Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 12208,
+ "lot": "199-51",
+ "building_id": "93-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   757377.4397207724,
+   2967473.4297825783
+  ],
+  "x_axis_deg": -38.00007304901379,
+  "z0_navd88_ft": 17.519650000000105
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/56/25.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "7fa91799a09b5eefc13a69fe6725a3e58baf7ac0e63eb0697bae5380b308db8f"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/16773",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1767.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      132.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1395.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1767.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "5f8e2fe215503021606ba4bf68b3836de6b70e66",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1498,
+   "covered": 1.0,
+   "median_ft": 0.03,
+   "bias_ft": -0.01,
+   "within_1ft": 0.991,
+   "over_3ft": 0.007
+  },
+  "walk_today": {
+   "returns": 1498,
+   "covered": 0.988,
+   "median_ft": 1.48,
+   "bias_ft": -1.48,
+   "within_1ft": 0.111,
+   "over_3ft": 0.022
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1620,
+   "assessor_sqft": 1767,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "guess": 96
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "38-40 Cogswell Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.6,
+    23.8,
+    22.4
+   ],
+   "A.fr": [
+    -19.6,
+    -23.2,
+    22.4
+   ],
+   "A.bl": [
+    13.9,
+    23.8,
+    22.3
+   ],
+   "A.br": [
+    13.9,
+    -23.2,
+    22.3
+   ],
+   "A.r0": [
+    -2.9,
+    -23.2,
+    28.8
+   ],
+   "A.r1": [
+    -2.9,
+    23.8,
+    28.8
+   ],
+   "B.fl": [
+    13.9,
+    18.3,
+    13.3
+   ],
+   "B.fr": [
+    13.9,
+    -20.7,
+    12.8
+   ],
+   "B.bl": [
+    20.4,
+    18.3,
+    13.3
+   ],
+   "B.br": [
+    20.4,
+    -20.7,
+    12.8
+   ],
+   "c1.fl": [
+    13.7,
+    10.7,
+    25.2
+   ],
+   "c1.fr": [
+    13.7,
+    5.8,
+    25.2
+   ],
+   "c1.bl": [
+    15.9,
+    10.7,
+    25.2
+   ],
+   "c1.br": [
+    15.9,
+    5.8,
+    25.2
+   ],
+   "c2.fl": [
+    -4.0,
+    16.8,
+    31.8
+   ],
+   "c2.fr": [
+    -4.0,
+    14.7,
+    31.8
+   ],
+   "c2.bl": [
+    -1.9,
+    16.8,
+    31.8
+   ],
+   "c2.br": [
+    -1.9,
+    14.7,
+    31.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      7.1,
+      -25.7
+     ],
+     [
+      0.7,
+      -25.8
+     ],
+     [
+      -1.3,
+      -23.2
+     ],
+     [
+      8.6,
+      -23.2
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      7.3,
+      -26.1
+     ],
+     [
+      0.5,
+      -26.2
+     ],
+     [
+      -2.1,
+      -22.8
+     ],
+     [
+      9.3,
+      -22.8
+     ]
+    ],
+    "z": [
+     12.7,
+     13.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      -0.8,
+      -23.7
+     ],
+     [
+      8.1,
+      -23.7
+     ]
+    ],
+    "z": [
+     2.6,
+     12.8
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 2 floor",
+    "area": [
+     [
+      -1.2,
+      23.7
+     ],
+     [
+      0.5,
+      26.2
+     ],
+     [
+      7.1,
+      26.3
+     ],
+     [
+      8.9,
+      23.7
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -23.2,
+    "z": 2.6,
+    "span": [
+     -2.5,
+     1.7
+    ],
+    "count": 8,
+    "run": 0.93,
+    "back": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      13.0,
+      -19.65
+     ],
+     [
+      12.7,
+      -21.95
+     ],
+     [
+      -18.35,
+      -21.95
+     ],
+     [
+      -18.35,
+      22.45
+     ],
+     [
+      12.45,
+      22.45
+     ],
+     [
+      12.45,
+      16.85
+     ],
+     [
+      14.24,
+      16.85
+     ],
+     [
+      14.24,
+      -19.65
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.3829,
+       0.0007,
+       27.6844
+      ],
+      [
+       0.388,
+       0.0001,
+       29.9692
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      19.35,
+      -19.65
+     ],
+     [
+      14.16,
+      -19.65
+     ],
+     [
+      14.16,
+      16.85
+     ],
+     [
+      19.35,
+      16.85
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0947,
+       0.0,
+       15.2234
+      ],
+      [
+       0.0298,
+       0.2954,
+       17.5603
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     12.45,
+     19.65,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.96,
+     20.16
+    ],
+    "turn": [
+     12.45,
+     19.65,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.27,
+     0.0,
+     10.27
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -2.95,
+     22.45,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.27,
+     0.0,
+     10.27
+    ],
+    "width": 2.9,
+    "z": [
+     14.93,
+     20.13
+    ],
+    "turn": [
+     -2.95,
+     22.45,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -17.76,
+     -8.88,
+     8.88,
+     17.76
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -18.35,
+     0.25,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -17.76,
+     -8.88,
+     0.0,
+     8.88,
+     17.76
+    ],
+    "width": 2.9,
+    "z": [
+     14.92,
+     20.12
+    ],
+    "turn": [
+     -18.35,
+     0.25,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.35,
+     0.0,
+     10.35
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -2.83,
+     -21.95,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.35,
+     0.0,
+     10.35
+    ],
+    "width": 2.9,
+    "z": [
+     14.9,
+     20.1
+    ],
+    "turn": [
+     -2.83,
+     -21.95,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.69,
+     -4.56,
+     4.56,
+     13.69
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.43
+    ],
+    "turn": [
+     19.35,
+     -1.4,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.76,
+     16.85,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.28
+    ],
+    "turn": [
+     16.76,
+     -19.65,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -18.35,
+    "box": [
+     -1.35,
+     1.85,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -18.35,
+    "z": 2.8,
+    "span": [
+     -2.05,
+     2.55
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#94a484",
+   "trim": "#dcdcd0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
