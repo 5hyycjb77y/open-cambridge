@@ -19,6 +19,9 @@ SECTIONS = {
     17074: ((-4479.4785, 5026.1104, 0.9999, -0.0112),
             {"court": (25, 10, 45, 28), "east path": (56, 20, 73, 26)}),
     3438: (None, {}),
+    12741: ((-5233.603, 5500.0171, -0.9994, -0.0354),
+            {"landing": (0, 1, 39, 7), "drive": (0, 11, 39, 13),
+             "east tower": (-16, -26, -2, -9), "west tower": (43, -17, 54, -4)}),
     5478: ((7076.8608, -3029.6733, -0.9861, 0.1661), {}),
 }
 
@@ -82,6 +85,8 @@ def compare():
             # Keep all first returns over paving, which can carry a variety of classes.
             sample = roof if i == 16945 else echo == 1
             for name, (left, back, right, front) in sections.items():
+                if i == 12741:
+                    sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
                 report(name, sample & (s >= left) & (s < right) & (t >= back) & (t < front))
 
 

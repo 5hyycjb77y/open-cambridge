@@ -58,4 +58,9 @@ export const sources = {
     "Exterior photographs · Cambridge Public Schools",
     "https://resources.finalsite.net/images/v1764113337/lklvik8bha8yb9ahiyo1/klo.pdf#page=37",
   ],
+  12741: [
+    "Building and grounds · Reservoir Church",
+    "https://www.reservoirchurch.org/visit/directions-parking/",
+    "170 Rindge Ave",
+  ],
 };

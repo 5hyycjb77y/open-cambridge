@@ -84,12 +84,21 @@ The [CPS condition assessment](https://resources.finalsite.net/images/v176411333
 
 The three classroom walls each have four two-story window recesses. Their positions follow the photographs and the sparse laser check below. Jamb widths, assumed 2.17 ft reveals, the ground-floor treatment, service and stair layouts and less visible sides are illustrative. The court retains mapped planter walls 4317, 4321 and 4322. The [rack layer](../viewer/district-racks.mjs) repeats locations at 654–661, 975–978 and 979–982. Walk uses one stand per distinct point, with illustrative planting, bicycle and furniture.
 
+## Reservoir Church
+
+[12741 · 67-3](../walk.html#F_755751_2968271~row-12741) faces Rindge Avenue. [Parcel 195-143](https://www.cambridgema.gov/propertydatabase/16377) also includes buildings on Middlesex Street. Point 26232, the [church directions](https://www.reservoirchurch.org/visit/directions-parking/) and the [existing site plan](https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/d1876_plans.pdf#page=6) identify 170 Rindge Ave. No proposed buildings are drawn here.
+
+The [2015 front view by CaribDigita](https://commons.wikimedia.org/wiki/File:Our_Lady_of_Pity_Church_(Cambridge,_Massachusetts).jpg) shows three recessed portals, fourteen blind arches, sixteen lights around the rose window and small arches under the gable. The [2017 view by Beyond My Ken](https://commons.wikimedia.org/wiki/File:Reservoir_Church_170_Rindge_Ave_North_Cambridge_Massachusetts.jpg) and August 2017 City Assessing photo show the differing towers and long aisle windows. Projecting the photograph back onto the 41.23 ft central wall suggested a rose about 14 ft across with its center about 43 ft above grade. The [opening routine](../viewer/civic/open-arches.mjs) cuts only the illustrated wall triangles and draws the curved reveals. The east tower has three openings per side, the west tower two. The chamber interior, door depths, cross heights, secondary façades, rear addition and landscape details are estimates.
+
+The arched caps, valley walls and small curved chapels use the 2018 model. Its recorded peak is 114.675 ft and the footprint height is 120.1 ft. City parking polygon 957 already includes the semicircular drive, confirmed by a dark band of low return intensity in the USGS point cloud. The side paths, hedges and low sign are estimates.
+
 ## Laser checks
 
 The [2021 USGS laser survey](https://www.fisheries.noaa.gov/inport/item/69417) predates the aerial and some photos. Run `python3 docs/audit/civic_sections.py --online` with the building-models dependencies to repeat these checks. The [script](../docs/audit/civic_sections.py) sets out the sample strips and calls the existing USGS tile reader. The reference level is the median of class 2 points 3–30 ft from the footprint. The roof sample takes class 6 first returns at least 2 ft inside. Paving samples take first returns of all classes. Heights here are medians in US survey feet.
 
 | Location | Check |
 | --- | --- |
+| Reservoir Church | The landing measures 24.70 ft NAVD88 (185 returns), the drive 23.46 ft (72 returns). Both strips exclude points over 6 ft from the ground reference. The tower roof samples give 99th percentiles of 112.22 ft above ground to the east (215 returns) and 73.98 ft to the west (103). |
 | Spring Street classroom bays | The first returns 10–32 ft up within four 12 ft strips on the north wall give median right edges at 28.69, 58.71, 88.64 and 118.73 ft from its east end (2, 4, 4 and 1 returns). These sparse samples support the illustrated 30 ft interval. They cannot establish the depth of the windows. |
 | Haggerty entrance | 150 approach points at 43.83 and 328 terrace points at 47.74 ft NAVD88 give about 3.9 ft of rise. There were no interior roof returns on row 3438. These support the interpretation of the low terrace. The tread positions remain estimates. |
 | O’Neill Branch | 8,327 ground points give 22.05 ft NAVD88. The 3,984 roof returns have a median height above that reference of 16.99 ft and a 99th percentile of 18.77 ft. The corridor and reading room strips give 13.78 ft (193 returns) and 17.06 ft (1,173). |

@@ -2,6 +2,17 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // The Rindge Avenue drive loops around the grass and hedge.
+  [12741, {
+    trees: [[-5222.1, 5503.9, 5.6], [-5284.6, 5502.2, 4.42]],
+    shrubs: [
+      [-5218.5, 5565.6, 6.1, 4.8], [-5224.6, 5566.4, 6.6, 4.1], [-5231.3, 5566.6, 6.2, 4.2],
+      [-5238, 5567.4, 7.81, 5], [-5244.9, 5567.9, 7.3, 4.7], [-5250.6, 5568.9, 5.81, 3.8],
+      [-5261.8, 5569.6, 6.71, 3.6], [-5269.5, 5569.9, 7.71, 4.4], [-5275.9, 5569.7, 6.93, 4.5],
+      [-5281.8, 5571.1, 7.5, 4.11], [-5292.2, 5572.6, 9.17, 4.56],
+      [-5235.5, 5545.1, 8.42, 7.1], [-5276.2, 5544, 8.7, 6.9], [-5227, 5505.9, 6.9, 5], [-5278.8, 5500, 5.7, 3.9], [-5288.2, 5502.4, 6.81, 4.3],
+    ],
+  }],
   // The three mapped planters in front of the old Kennedy-Longfellow.
   [5478, {
     trees: [],

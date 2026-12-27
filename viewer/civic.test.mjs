@@ -489,3 +489,40 @@ test("Spring Street has four deep window stacks per classroom wall, two passages
   assert.equal(new Set(racks.map((r) => r.slice(2, 4).join())).size, 3);
   assert.equal(racks.length, 3);
 });
+
+test("Reservoir's two bell chambers are open on all eight sides and the entrances sit behind the stone", () => {
+  const n = 12741;
+  for (const d of [35, 590]) {
+    const [front, ...others] = trace(n, d);
+    const petals = front.form.filter(([path, z]) => z === 0.76 && path.length === 13);
+    assert.equal(petals.length, 16);
+    assert.equal(front.glass.filter((g) => g[2] < -5 && g[5] === 3).length, 3);
+    const opened = others.filter((r) => r.f.recess);
+    assert.equal(opened.length, 8);
+    // Check the area removed from each mesh plane before the arched
+    // spandrels go in. The upper return walls start well above grade.
+    for (const { f } of opened) {
+      const { X, Y, u, v, base, w, h } = f;
+      const reg = { nx: v, ny: -u };
+      const pt = (x, y) => [X + u * x, Y + v * x, base + y];
+      const [a, b, c, e] = [pt(0, 0), pt(w, 0), pt(w, h), pt(0, h)];
+      const faces = [
+        [[a, b, c], [], reg],
+        [[a, c, e], [], reg],
+      ];
+      const copy = structuredClone(faces);
+      let sum = 0;
+      for (const [tri, coord, r] of faces.flatMap(f.recess)) {
+        assert.equal(r, reg);
+        assert.ok(coord.every(Number.isFinite));
+        const [[p, q], [s, t], [j, k]] = tri.map(([x, y, z]) => [(x - X) * u + (y - Y) * v, z]);
+        const area = ((s - p) * (k - q) - (t - q) * (j - p)) * 0.5;
+        assert.ok(area > 0);
+        sum += area;
+      }
+      const cut = h + base > 96 ? 3 * 3.28 * (22.46 - 8.87 + 1.64) : 2 * 3.08 * (15.18 - 6.74 + 1.54);
+      assert.ok(Math.abs(w * h - sum - cut) < 0.0001);
+      assert.deepEqual(faces, copy);
+    }
+  }
+});
