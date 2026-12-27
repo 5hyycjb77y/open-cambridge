@@ -346,6 +346,33 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("699 Mt Auburn opens both canopies, with doors only behind the short one", () => {
+  const { frames, base, ordinary, s } = cases.get(8058);
+  assert.equal(s.address, "699 Mt Auburn St");
+  assert.equal(base, 26.18);
+  assert.ok(ordinary.base - base > 4.82 && ordinary.base - base < 4.85);
+  assert.equal(survey[8058][2].length, 8);
+  for (const mode of [close, { fine: false, mobile: true, dist: 357 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const shop = walls.find((q) => q.drawn.front),
+      entry = walls.find((q) => Math.abs(q.drawn.w - 21.47) < 0.02);
+    assert.equal(walls.filter((q) => q.drawn.recess).length, 9);
+    assert.equal(shop.panes.length, 5);
+    assert.ok(shop.panes.every(([x, y, z]) => z < -8 && x > 118 && y > 11));
+    assert.ok(entry.panes.every(([x, y, z]) => z < -7 && x < 8 && Math.abs(y - 9.45) < 0.01));
+    const doors = walls.flatMap((q) => q.panes).filter((a) => a[5] === 3);
+    assert.equal(doors.length, 2);
+    assert.deepEqual(doors, entry.panes.slice(0, 2));
+    const ends = walls.filter((q) => !q.drawn.base && q.drawn.w > 7 && q.drawn.w < 8.4);
+    assert.equal(ends.length, 4);
+    assert.ok(ends.every((q) => q.drawn.recess && !q.panes.length));
+    const low = walls.find((q) => Math.abs(q.drawn.w - 119.72) < 0.02);
+    assert.equal(low.panes.length, 8);
+    assert.ok(low.panes.every(([, y, , , h]) => y + h < 6.13));
+    assert.ok(low.panes[0][1] > low.panes.at(-1)[1] + 1.38);
+  }
+});
+
 test("625 Mt Auburn separates the elevated bridge and the open parking entrance", () => {
   const { frames, base, ordinary, s } = cases.get(8198);
   assert.equal(s.address, "625 Mt Auburn St");
@@ -1283,7 +1310,8 @@ test("the selected wall receives its own storefront and panes stay on the origin
           const stairDoor = row === 12690 && (f.front ? x > 97 : Math.abs(f.w - 52.7) < 0.12);
           const lobby = f.front && ((row === 12316 && z < -4) || [12471, 12231, 12612].includes(row));
           const auburnLanding = row === 8198 && (f.front || f.h > 44 || (f.h > 24 && f.h < 25));
-          if (lobby || row === 12807 || stairDoor || auburnLanding) {
+          const marketLanding = row === 8058 && Math.abs(f.w - 21.47) < 0.02 && z < -7;
+          if (lobby || row === 12807 || stairDoor || auburnLanding || marketLanding) {
             // The lobbies, raised workshops and steel flights have
             // separate landing heights above their local sidewalks.
             // Both jambs and the first two feet outside must have a floor.
