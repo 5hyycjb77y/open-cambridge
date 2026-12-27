@@ -303,6 +303,9 @@ async function start() {
     document.body.classList.toggle("section", dark);
     $("labels").hidden = $("ghost").hidden = !dark;
     $("sun").hidden = dark;
+    $("inside").hidden = harvard;
+    $("inside").href = "inside.html?stop=" + (dark ? "t32" : "m32");
+    $("inside").textContent = dark ? "Walk the tunnels →" : "Enter Stata →";
     $("title").textContent = dark ? "Beneath Stata" : title;
     $("where").textContent = harvard
       ? "Harvard Yard"

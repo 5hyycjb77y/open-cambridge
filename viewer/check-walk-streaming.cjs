@@ -11,18 +11,22 @@ const samples = [
   ["Hancock", "1117,-3212"],
 ];
 
-async function open(browser, link, reducedMotion) {
+async function open(browser, link, reducedMotion, delayTrees = false) {
   const page = await browser.newPage({ viewport, reducedMotion });
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("response", r => { if (r.status() >= 400) errors.push(r.status() + " " + r.url()); });
+  if (delayTrees) await page.route("**/walk/tree-worker.js*", async route => {
+    await new Promise(resolve => setTimeout(resolve, 420));
+    await route.continue();
+  });
   await page.goto(new URL("walk.html?light=day" + link, base).href);
   await page.locator("#cover").waitFor({ state: "hidden" });
   return { page, errors };
 }
 
-async function fixedView(browser, street, point) {
-  const { page, errors } = await open(browser, "#point=" + point, "reduce");
+async function fixedView(browser, street, point, delayTrees) {
+  const { page, errors } = await open(browser, "#point=" + point, "reduce", delayTrees);
   try {
     const click = id => page.locator("#nav #" + id).click();
     const settle = async () => {
@@ -68,7 +72,7 @@ async function fixedView(browser, street, point) {
     assert.deepEqual(errors, []);
     console.log(street, changed.toFixed(2) + "% changed");
     // The seven regressions originally changed 11–34% of the scene in Chrome.
-    assert.ok(changed < 8, street + " changed too much at the same camera");
+    assert.ok(changed < (delayTrees ? 1 : 8), street + " changed too much at the same camera");
   } finally { await page.close(); }
 }
 
@@ -102,6 +106,9 @@ async function timeCentral(browser) {
   const browser = await chromium.launch({ channel: "chrome", args: ["--enable-gpu"] });
   try {
     for (const sample of samples) await fixedView(browser, ...sample);
+    // Repeated taps can outrun the independent tree worker. Capture
+    // immediately when the scene reports ready, with no extra settling.
+    await fixedView(browser, "Union with delayed trees", "4422,-3245", true);
     await timeCentral(browser);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

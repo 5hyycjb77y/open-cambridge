@@ -11,6 +11,7 @@ import { uploadSteps } from "./walk-upload.mjs";
 
 const margin = 36;
 const refresh = 21;
+const follow = margin - 3;
 export const canopySizes = [32, 96, 448];
 const grids = new WeakMap();
 function grid(points) {
@@ -183,6 +184,11 @@ export function streetCanopy(points, describe, compact) {
       dispose(temp);
     }
   }
+  // Several 28 ft taps may arrive before the previous refill finishes.
+  // Check the last complete window, not the length of the last tap.
+  function stepTo(x, y) {
+    jump = Math.hypot(x - center[0], y - center[1]) > follow;
+  }
   function move(x, y, terrain, renderer, current, publish) {
     const dx = x - center[0], dy = y - center[1], d = Math.hypot(dx, dy);
     // A jump, fast vehicle or a slow worker must not outrun the detail
@@ -191,8 +197,8 @@ export function streetCanopy(points, describe, compact) {
     // for one frame. Ordinary steps and rides keep drawing during refill.
     if (Math.hypot(x - last.x, y - last.y) > 112) jump = true;
     last.set(x, y);
-    if (d <= margin) jump = false;
-    const k = d > refresh + 12 ? (refresh + 12) / d : 1;
+    if (d <= follow) jump = false;
+    const k = d > follow ? follow / d : 1;
     eye.set(center[0] + k * dx, -center[1] - k * dy);
     // Skip entire cells outside the blend. Retain the middle layer for
     // the cached shadow map, including trees behind the camera.
@@ -204,5 +210,5 @@ export function streetCanopy(points, describe, compact) {
     }
     if (d >= refresh && !pending) return extend(x, y, terrain, renderer, current, publish);
   }
-  return { points, initial, attach, move, get center() { return center; }, get jumping() { return jump; } };
+  return { points, initial, attach, move, stepTo, get center() { return center; }, get jumping() { return jump; } };
 }
