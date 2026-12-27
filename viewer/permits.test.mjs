@@ -156,20 +156,20 @@ test("every 2026 permit with a height has a model, a massing or a reason, and st
 
 test("the card names the project in one line and never adds up homes", () => {
   const r = { status: "Active", issued: "2026-05-01", homes: 55, stories: 6 };
-  assert.deepEqual(permitSummary([r]), { title: "New construction coming", line: "55 homes · Permitted 2026" });
+  assert.deepEqual(permitSummary([r]), { title: "Active construction permit", line: "55 homes · Permitted 2026" });
   assert.equal(permitSummary([r, r]).line, "55 homes · Permitted 2026");
   assert.equal(permitSummary([r, { ...r, homes: 3 }]).line, "Permitted 2026 · 2 permits");
   assert.equal(permitSummary([{ ...r, homes: 1 }, { ...r, homes: 1 }]).line, "Permitted 2026 · 2 permits");
   assert.equal(permitSummary([{ ...r, homes: 0 }]).line, "Permitted 2026");
   // Earlier permits can stay active after the building is finished.
-  assert.equal(permitSummary([{ ...r, issued: "2022-05-01" }]).title, "New construction permit");
+  assert.equal(permitSummary([{ ...r, issued: "2022-05-01" }]).title, "Active construction permit");
   assert.equal(permitSummary([{ ...r, status: "Complete" }]).title, "New construction permit");
 });
 
 test("an active permit speaks for its lot before a completed one", () => {
   const done = { record: "2", address: "117 Walden St", status: "Complete", issued: "2021-06-21", homes: 1 };
   const open = { record: "1", address: "121 Walden St", status: "Active", issued: "2026-03-09", homes: 4 };
-  assert.deepEqual(permitSummary([done, open]), { title: "New construction coming", line: "4 homes · Permitted 2026" });
+  assert.deepEqual(permitSummary([done, open]), { title: "Active construction permit", line: "4 homes · Permitted 2026" });
   assert.deepEqual(permitsFor({ A: [done, open] }, "A").map((r) => r.record), ["1", "2"]);
   assert.equal(permitSites({ A: [done, open] }, ["A"])[0].address, "121 Walden St");
   // 121 Walden St is active and shares its lot with 117 Walden St, which is complete.
@@ -198,7 +198,7 @@ test("the card shows the plans' own label, any approved change and any disclaime
 test("the card leads with the picture and the 3D view, and keeps the details in a disclosure", () => {
   const list = [{ status: "Active", issued: "2026-05-01", homes: 2 }];
   const card = permitCard(list, { picture: "a.webp", action: "<button>See it in 3D</button>", body: "BODY" });
-  const order = ['src="a.webp"', "New construction coming", "See it in 3D", "<details", "BODY"].map((part) => card.indexOf(part));
+  const order = ['src="a.webp"', "Active construction permit", "See it in 3D", "<details", "BODY"].map((part) => card.indexOf(part));
   assert.ok(order.every((n, i) => n >= 0 && (!i || n > order[i - 1])), order.join());
   assert.match(card, /<details id="permitDetails"><summary>Permit details<\/summary>/);
   assert.match(permitCard(list, { open: true }), /<details id="permitDetails" open>/);

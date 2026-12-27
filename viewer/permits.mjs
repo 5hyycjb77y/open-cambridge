@@ -34,10 +34,9 @@ export function permitSummary(list) {
   const open = list.filter(active), lead = open.length ? open : list;
   const year = (lead[0].issued || "").slice(0, 4), now = lead.filter((r) => (r.issued || "").slice(0, 4) === year);
   const homes = now[0].homes, known = homes > 0 && now.every((r) => r.homes === homes) && (now.length === 1 || homes > 1);
-  // An active permit from an earlier year may already be a finished building.
-  const coming = year >= "2026" && open.length > 0;
+  // Active is a City record status. Work may not have started, or may already be done.
   return {
-    title: coming ? "New construction coming" : "New construction permit" + (list.length === 1 ? "" : "s"),
+    title: (open.length ? "Active construction permit" : "New construction permit") + (lead.length === 1 ? "" : "s"),
     line: [
       known ? count(homes) + (homes === 1 ? " home" : " homes") : "",
       year ? "Permitted " + year : "",
