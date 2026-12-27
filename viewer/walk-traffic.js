@@ -3,7 +3,7 @@
 // cars in lanes, apart from each other and at the curb. A car never affects walking or loading.
 import * as T from "three";
 import { clockText, crashes, details, read, story, traffic } from "../traffic/model.mjs";
-import { drivers, LENGTH } from "../traffic/drive.mjs";
+import { drivers, LENGTH, rides } from "../traffic/drive.mjs";
 import { bodyGeometry, PAINT_MARK } from "./vehicles.js";
 import avenue from "../walk/avenue-life.json" with { type: "json" };
 
@@ -124,7 +124,7 @@ export async function walkTraffic(scene, terrain, phone) {
   group.add(marker);
   scene.add(group);
 
-  let day = "weekday", minute = 0, seed = 1, carsAt, list, chosen = null, shown = [], held = 0;
+  let day = "weekday", minute = 0, seed = 1, carsAt, list, chosen = null, shown = [], held = 0, aboard = null, seated = false;
   const pose = new T.Object3D(), paint = new T.Color(), level = new T.Color(), ray = new T.Raycaster();
 
   function setTime(nextDay, nextMinute) {
@@ -154,8 +154,8 @@ export async function walkTraffic(scene, terrain, phone) {
       if (i >= MAX || n >= MAX * 2 || away > range) continue;
       // Keep the walker's own space clear, even for someone standing in the road.
       const along = Math.abs(dx * Math.sin(heading) + dy * Math.cos(heading)), side = Math.abs(dx * Math.cos(heading) - dy * Math.sin(heading));
-      const clear = above ? 9 : Math.max(along - o.size / 2 - 0.5, side - (o.kind === "truck" ? 4.6 : 3.5));
-      const fade = o.age * (1 - o.away) * T.MathUtils.smoothstep(clear, 0.42, 1.95) * (1 - T.MathUtils.smoothstep(away, range * 0.85, range));
+      const mine = o.id === aboard?.id, clear = above || mine ? 9 : Math.max(along - o.size / 2 - 0.5, side - (o.kind === "truck" ? 4.6 : 3.5));
+      const fade = mine ? (seated ? 0 : 1) : o.age * (1 - o.away) * T.MathUtils.smoothstep(clear, 0.42, 1.95) * (1 - T.MathUtils.smoothstep(away, range * 0.85, range));
       const [east, north] = terrain.enabled ? terrain.slopeAt(cx, cy) : [0, 0];
       pose.position.set(cx, terrain.elevationAt(cx, cy) + 0.03, -cy);
       pose.rotation.set(Math.atan(east * Math.sin(heading) + north * Math.cos(heading)), -heading, 0, "YXZ");
@@ -166,7 +166,7 @@ export async function walkTraffic(scene, terrain, phone) {
       mesh.geometry.attributes.tint.setXYZW(i, paint.r, paint.g, paint.b, fade);
       mesh.geometry.attributes.roll.setXY(i, o.d, !o.parked && o.speed < 1 ? 1 : 0);
       mesh.userData.cars[i] = o;
-      if (o.id === chosen?.id) {
+      if (o.id === chosen?.id && !mine) {
         marker.visible = true;
         marker.position.set(cx, pose.position.y + (o.kind === "truck" ? 14 : 10), -cy);
       }
@@ -199,6 +199,24 @@ export async function walkTraffic(scene, terrain, phone) {
     return hit.object.userData.cars[hit.instanceId] ?? null;
   }
 
+  // Nearby cars to get into, described for a list.
+  const offers = (x, y) => rides(shown, minute, x, y).map(({ o, feet, minutes }) => {
+    const d = detail(o.car);
+    return { o, name: `${d.year} ${d.make} ${d.model}`, color: d.color, to: d.destination, feet, minutes };
+  });
+
+  // Where the car you are in is now, or null once it has left the map.
+  function ridden() {
+    const o = aboard && crowd.cars.get(aboard.id);
+    if (!o) return null;
+    const { x, y, heading } = o.pose, [east, north] = terrain.enabled ? terrain.slopeAt(x, y) : [0, 0];
+    return {
+      at: [x, y], heading, lift: terrain.elevationAt(x, y), climb: Math.atan(east * Math.sin(heading) + north * Math.cos(heading)),
+      eye: o.kind === "truck" ? 7.4 : ["suv", "pickup", "van"].includes(o.kind) ? 5 : 4.1, mph: o.speed / 1.467,
+      street: city.streets[o.path.legs[o.leg].k].street, arrived: o.parked && minute >= o.car.end, hidden: o.away >= 1 && minute >= o.car.end,
+    };
+  }
+
   // Rows for the panel about the selected car.
   function card() {
     if (!chosen) return null;
@@ -225,6 +243,9 @@ export async function walkTraffic(scene, terrain, phone) {
     get chosen() { return chosen; },
     set night(v) { material.userData.night.value = v; },
     choose(o) { chosen = o; },
+    offers, ridden,
+    board(o, seat) { aboard = o; seated = seat; if (o) chosen = o; },
+    ended: () => !!chosen && minute >= chosen.car.end,
     // A selected car that has left the area is forgotten.
     settle() { if (chosen && !crowd.cars.has(chosen.id)) chosen = null; },
     covers: (x, y) => x > x0 - HOLD && x < x1 + HOLD && y > y0 - HOLD && y < y1 + HOLD,

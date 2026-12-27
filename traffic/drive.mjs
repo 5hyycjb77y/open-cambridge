@@ -244,3 +244,10 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
   }
   return { update, cars };
 }
+
+// Cars near a point with enough of their trip left to be worth riding in, nearest first.
+export function rides(cars, minute, x, y, most = 6, least = 1.5) {
+  const far = (o) => Math.hypot(o.pose.x - x, o.pose.y - y);
+  return cars.filter((o) => !o.parked && !o.away && o.car.end - minute >= least).sort((a, b) => far(a) - far(b)).slice(0, most)
+    .map((o) => ({ o, feet: far(o), minutes: o.car.end - minute }));
+}

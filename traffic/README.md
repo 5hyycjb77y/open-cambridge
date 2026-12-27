@@ -72,6 +72,10 @@ No ages, injuries or dates of single crashes are stored, and no crash shown is a
 
 Cars come in six plain shapes with no badges or plates. While the switch is on, Walk hides its staged vehicles on Memorial Drive and in Harvard Square.
 
+### Drive
+
+**Drive**, beside Walk and Bike, lists nearby cars by model and destination. Pick one to sit in the driver's seat, or select a car on the street and choose **Ride along**. The car keeps to its own trip. Drag to look around, switch to the outside view, or get out anywhere. You also get out if the car leaves the map or turns into a lot.
+
 ## Rebuild
 
 ```

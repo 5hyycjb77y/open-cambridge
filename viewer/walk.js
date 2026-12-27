@@ -84,7 +84,7 @@ import { riverPark, nearMemorial, memorialDistance, memorialRecords, illustrateB
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
-import { frameRide, rideHeading } from "./ride-camera.js";
+import { frameRide, rideHeading, seatRide } from "./ride-camera.js";
 import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
 import { bikeCard } from "./bikes.js";
 import { walkTrains, CONSISTS } from "./walk-trains.js";
@@ -212,7 +212,8 @@ let cars = null,
   carsLoading = null,
   carsRequest = 0,
   carsMoved = false,
-  carsUI = 0;
+  carsUI = 0,
+  offered = 0;
 const carsShown = () => !!cars && $("cars").checked && !localView && !state.plain && !utilities.mode && !network.mode;
 // The card for the train car under the pointer, as on the parcel map (viewer/rail.js trainCard).
 function trainAt(x, y) {
@@ -471,6 +472,8 @@ async function showCars(on, asked) {
   const request = ++carsRequest;
   dirty = true;
   if (!on) {
+    getOut();
+    offerCars(false);
     $("carPanel").hidden = true;
     if (cars) cars.choose(null);
     return saveCars(null);
@@ -494,6 +497,7 @@ async function showCars(on, asked) {
   $("carPanel").hidden = false;
 }
 function setCarTime(day, minute, keep = false) {
+  getOut();
   cars.setTime(day, minute);
   cars.choose(null);
   if (keep) saveCars(day + "-" + Math.floor(minute));
@@ -502,7 +506,8 @@ function setCarTime(day, minute, keep = false) {
 }
 function tickCars(dt) {
   if (!carsShown()) return;
-  const still = reducedMotion.matches, machine = state.light === "time";
+  // Someone who asks for a ride wants to move, even if other motion is turned down.
+  const still = reducedMotion.matches && !ride?.car, machine = state.light === "time";
   if (machine) {
     const clock = cambridgeClock(timeMachine.instant);
     if (clock.day !== cars.day || Math.abs(clock.minute - cars.minute) > 0.0005) {
@@ -531,14 +536,16 @@ function carPanel(machine) {
   put("carClock", cars.clock());
   $("carDay").value = cars.day;
   if (document.activeElement !== $("carRail")) $("carRail").value = cars.minute;
-  for (const id of ["carDay", "carRail", "carNow"]) $(id).disabled = machine;
+  for (const id of ["carDay", "carRail", "carNow"]) $(id).disabled = machine || !!ride?.car;
   put("carNote", !cars.covers(s.x, s.y) ? "No simulated traffic here. It covers Harvard Square to Kendall Square."
     : (machine ? "Following the Time Machine, " + DAY_NAMES[cars.day].toLowerCase() + ". " : "") +
       (cars.moving === 1 ? "1 car driving nearby." : cars.moving + " cars driving nearby.") + (cars.chosen ? "" : " Select one for its details."));
+  if (!$("carOffers").hidden && performance.now() - offered > 4000 && !$("carOffers").matches(":hover,:focus-within")) listOffers();
   const card = cars.card();
   $("carDetail").hidden = !card;
   if (!card) return;
   put("carStatus", card.status);
+  $("carRide").hidden = !!ride?.car || cars.ended();
   const rows = card.rows.flat().join("|");
   if ($("carRows").dataset.rows === rows) return;
   $("carRows").dataset.rows = rows;
@@ -556,6 +563,141 @@ function chooseCar(x, y) {
   carsMoved = true;
   carsUI = 0;
   return true;
+}
+// Drive: sit in one of the simulated cars. It keeps to its own trip. You look around, and get out
+// where you like, or where it parks or leaves the map.
+async function drive() {
+  if (!$("carOffers").hidden) return offerCars(false);
+  if (localView) releasePlace();
+  if (network.mode) setNetwork("");
+  if (utilities.mode) setUnderground("");
+  if (state.plain) $("art").click();
+  if (state.roof) changeView(false);
+  setWalk(false);
+  if (state.bike) setBike(false, false);
+  if (!$("cars").checked) {
+    $("cars").checked = true;
+    await showCars(true);
+    if (!$("cars").checked || !cars) return;
+  }
+  const s = at();
+  if (!cars.covers(s.x, s.y)) return notice("No simulated cars here. Drive works from Harvard Square to Kendall Square.", 5000);
+  cars.choose(null);
+  carsMoved = true;
+  tickCars(0);
+  offerCars(true);
+}
+function offerCars(on) {
+  $("carOffers").hidden = !on;
+  $("carPanel").classList.toggle("offering", on);
+  $("drive").setAttribute("aria-pressed", String(on || !!ride?.car));
+  $("drive").classList.toggle("on", on);
+  if (!on) return;
+  listOffers();
+  $("carOffers").querySelector("button")?.focus({ preventScroll: true });
+}
+function listOffers() {
+  offered = performance.now();
+  const s = at(), list = cars.offers(s.x, s.y);
+  $("carNone").hidden = list.length > 0;
+  $("carList").replaceChildren(...list.map(({ o, name, color, to, feet, minutes }) => {
+    const item = document.createElement("li"), button = document.createElement("button"), title = document.createElement("b"), more = document.createElement("span");
+    title.textContent = name;
+    more.textContent = `${color}, to ${to}. ${Math.round(minutes)} min left, ${Math.max(10, Math.round(feet / 10) * 10)} ft away`;
+    button.type = "button";
+    button.append(title, more);
+    button.onclick = () => getIn(o);
+    item.append(button);
+    return item;
+  }));
+}
+function getIn(o) {
+  if (!o || !cars || ride) return;
+  releasePlace();
+  if (document.pointerLockElement) document.exitPointerLock();
+  trips?.close();
+  setWalk(false);
+  if (state.bike) setBike(false, false);
+  if (state.roof) changeView(false);
+  closeDetails();
+  hideTreeCard();
+  clearTurn();
+  showTrainCard(null);
+  offerCars(false);
+  cars.board(o, true);
+  if (!cars.ridden()) { cars.board(null); return notice("That car has gone. Choose another."); }
+  ride = { car: true, target: { route: "" }, seat: true, orbit: 0, elevation: 0, zoom: 0.55, turn: 0 };
+  document.body.dataset.riding = "car";
+  updateBikeUI();
+  clearBike();
+  seatView(true);
+  advanceDrive(0);
+  $("carOut").focus({ preventScroll: true });
+  notice("You're along for the ride. Drag to look around. Press Esc or Get out to walk from here.", 5000);
+}
+function seatView(seat) {
+  ride.seat = seat;
+  ride.orbit = ride.elevation = 0;
+  cars.board(cars.chosen, seat);
+  cam.clearViewOffset();
+  $("carRig").toggleAttribute("hidden", !seat);
+  $("carView").textContent = seat ? "Outside view" : "Driver's seat";
+  carsMoved = true;
+  carsUI = 0;
+  dirty = true;
+}
+function advanceDrive(dt) {
+  const pose = carsShown() ? cars.ridden() : null;
+  if (!pose) return getOut(carsShown() ? "Your car left the map, so you're back on foot." : "");
+  if (pose.hidden) return getOut("Your car turned into a lot or driveway, so you're back on foot.");
+  const yaw = rideHeading(ride.yaw, pose.heading, dt), rate = dt ? Math.atan2(Math.sin(yaw - ride.yaw), Math.cos(yaw - ride.yaw)) / dt : 0;
+  ride.turn += (clamp(rate * 150, -200, 200) - ride.turn) * Math.min(1, dt * 7);
+  ride.pose = pose;
+  ride.yaw = yaw;
+  ride.eye = pose.eye;
+  ride.target.route = pose.street;
+  dirty = true;
+  if (ride.seat) {
+    $("carWheel").setAttribute("transform", `rotate(${ride.turn.toFixed(1)} 300 176)`);
+    const mph = String(Math.round(pose.mph));
+    if ($("carMph").textContent !== mph) $("carMph").textContent = mph;
+    // Looking away from the road moves the dashboard out of view.
+    $("carRig").style.transform = `translate3d(calc(-50% - ${(ride.orbit * innerWidth * 0.7).toFixed(0)}px), ${(ride.elevation * innerHeight * 0.8).toFixed(0)}px, 0)`;
+  }
+  if (pose.arrived && !ride.arrived) {
+    ride.arrived = true;
+    notice("You've arrived. Get out to look around.", 5000);
+  }
+  if (needsBlock(pose.at, anchor, pendingCenter)) loadBlock().catch(error);
+}
+// Step out beside the car. Without a message, something else is about to move the visitor.
+function getOut(message) {
+  if (!ride?.car) return;
+  const { pose, yaw } = ride;
+  ride = null;
+  delete document.body.dataset.riding;
+  cam.clearViewOffset();
+  $("carRig").toggleAttribute("hidden", true);
+  $("drive").setAttribute("aria-pressed", "false");
+  cars.board(null, false);
+  cars.choose(null);
+  held.clear();
+  carsMoved = true;
+  carsUI = lastUI = 0;
+  if (pose) {
+    pos = nav.nearest(...pose.at, { dx: Math.sin(yaw), dy: Math.cos(yaw) });
+    foot = null;
+    focusB = null;
+    selected = -1;
+    state.yaw = yaw;
+    state.tilt = 5 * rad;
+    const s = at();
+    history.replaceState(null, "", viewLink("point=" + Math.round(s.x) + "," + Math.round(s.y), state));
+    if (Math.hypot(s.x - anchor[0], s.y - anchor[1]) > stride) loadBlock().catch(error);
+  }
+  updateBikeUI();
+  if (message) notice(message, 4500);
+  dirty = true;
 }
 // Where to stand to look down the Brattle Street block from the Mass Ave end.
 const brattleEnd = () => ({ id: "brattle", title: "Brattle Street", position: nav.nearest(-2056, -1670, { dx: -1, dy: -0.24 }), look: [-2012, -1662, -1.81, 0.02] });
@@ -677,6 +819,7 @@ async function followRide(target) {
 // Match against the vehicle layer's own latest frame after it has applied the
 // age, service area, track and road checks. Never chase a raw GPS coordinate.
 function advanceRide(dt) {
+  if (ride?.car) return advanceDrive(dt);
   if (!ride?.ready) return;
   const layer = ride.rail ? trains : buses;
   if (!layer?.visible || layer.error) return trips.stopFollowing("Live vehicle position unavailable.");
@@ -1632,6 +1775,7 @@ function syncTerrain(rebuild = false) {
   dirty = true;
 }
 function setNetwork(next,update=true,scope){
+  if (next) getOut();
   if (next) trips?.close();
   if(next){
     if(utilities.mode)setUnderground("");
@@ -1664,6 +1808,7 @@ function setNetwork(next,update=true,scope){
   dirty=true;
 }
 function setUnderground(next,update=true){
+  if (next) getOut();
   if (next) trips?.close();
   if(next && network?.mode)setNetwork("",false);
   if(!utilities)return;
@@ -1710,6 +1855,7 @@ function stepRiver(feet) {
 async function goPlace(place,onStreet=false,initial=false,stop="pleasant",view){
   if(network?.mode)setNetwork("",false);
   if(placeBusy)return;
+  getOut();
   setWalk(false);clearBike();clearTurn();
   showTrainCard(null);
   const same=localView?.place.id===place.id;
@@ -1841,7 +1987,15 @@ function draw() {
   const s = at(),
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
-  if (ride?.pose) {
+  if (ride?.pose && ride.car) {
+    if (cam.near !== STREET_NEAR) {
+      cam.near = STREET_NEAR;
+      cam.updateProjectionMatrix();
+    }
+    cam.up.set(0, 1, 0);
+    if (ride.seat) seatRide(cam, ride);
+    else frameRide(cam, ride, null, innerWidth, innerHeight);
+  } else if (ride?.pose) {
     cam.near = STREET_NEAR;
     cam.up.set(0, 1, 0);
     if (!document.body.dataset.riding) document.body.dataset.riding = ride.rail ? "train" : "bus";
@@ -2272,6 +2426,7 @@ function updateLink() {
   }
 }
 function changeView(roof) {
+  getOut();
   if (ride) trips.stopFollowing();
   if(roof && network?.mode)setNetwork("");
   if (state.roof === roof) return;
@@ -2443,6 +2598,7 @@ function approach(x, y, street) {
 }
 // Some doors have no lot, such as a park or kiosk in the street. Show the City's point alone.
 async function goPoint(x, y, { address = "", building, riverbend = false, stop, transitStop = false } = {}) {
+  getOut();
   if (!transitStop) trips?.close();
   else {
     riverRoute = null;
@@ -2493,6 +2649,7 @@ async function goPoint(x, y, { address = "", building, riverbend = false, stop, 
   dirty = true;
 }
 async function jump(i, initial = false, targetRow, address) {
+  getOut();
   trips?.close();
   if(network?.mode)setNetwork("",false);
   releasePlace(false);
@@ -3223,7 +3380,7 @@ function controls(locate) {
     dirty = true;
   };
   canvas.onpointerup = (e) => {
-    if (pointer && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
+    if (pointer && !ride?.car && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
       setWalk(false);
       immediate();
       pauseRide();
@@ -3289,6 +3446,11 @@ function controls(locate) {
     )
       return;
     if (e.key === "Escape") {
+      if (ride?.car) return getOut("Back on foot.");
+      if (!$("carOffers").hidden) {
+        offerCars(false);
+        return $("drive").focus();
+      }
       if (trips.visible) return trips.close();
       if(network.selected){network.clear();return;}
       if(network.mode){setNetwork("");return;}
@@ -3302,6 +3464,11 @@ function controls(locate) {
     if (e.key === "Shift" && !e.repeat) held.add("Shift");
     if (pressMovement(held, key(e), e.repeat)) {
       e.preventDefault();
+      if (ride?.car) {
+        held.clear();
+        if (!e.repeat) notice("The car drives itself. Press Esc or Get out to walk from here.");
+        return;
+      }
       if (!e.repeat) {
         if (ride) trips.stopFollowing();
         setWalk(false);
@@ -3517,6 +3684,16 @@ function controls(locate) {
   };
   $("carDay").onchange = () => setCarTime($("carDay").value, cars.minute, true);
   $("carRail").oninput = () => setCarTime(cars.day, +$("carRail").value, true);
+  $("drive").onclick = () => drive().catch((err) => {
+    console.error(err);
+    $("cars").checked = false;
+    showCars(false);
+    notice("Realistic traffic could not load.");
+  });
+  $("carOffersOff").onclick = () => offerCars(false);
+  $("carRide").onclick = () => getIn(cars.chosen);
+  $("carOut").onclick = () => getOut("Back on foot.");
+  $("carView").onclick = () => seatView(!ride.seat);
   $("carClear").onclick = () => {
     cars.choose(null);
     carsMoved = true;
@@ -3726,6 +3903,7 @@ function controls(locate) {
         goPlace(site).catch(error);return;
       }
     }
+    getOut();
     releasePlace();
     foot = null;
     pos = nav.nearest(x, y, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });

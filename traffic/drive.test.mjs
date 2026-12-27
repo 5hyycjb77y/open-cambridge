@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as m from "./model.mjs";
-import { drivers, LENGTH } from "./drive.mjs";
+import { drivers, LENGTH, rides } from "./drive.mjs";
 
 const city = m.read(JSON.parse(readFileSync(new URL("data.json", import.meta.url))));
 const list = m.crashes(city, "weekday", 1), carsAt = m.traffic(city, "weekday", 1, list);
@@ -121,6 +121,18 @@ test("parked cars use the spaces in the parking study", () => {
   const all = city.streets.reduce((n, s) => n + s.spaces.length, 0);
   assert.ok(all > 6000 && all < 16000, `${all} spaces`);
   for (const s of city.streets) for (const [d, off] of s.spaces) assert.ok(d > 0 && d < s.length && Math.abs(off) < 50 && (off > 0 || s.oneWay));
+});
+
+test("the cars offered for a ride are moving, near and have some way to go", () => {
+  watch(1050, 5, central, (cars, i) => {
+    if (i !== 60) return;
+    const minute = 1050 + (60 * frame) / 60, list = rides(cars, minute, ...central);
+    assert.ok(list.length > 3 && list.length <= 6);
+    list.forEach((r, n) => {
+      assert.ok(!r.o.parked && r.minutes >= 1.5);
+      if (n) assert.ok(r.feet >= list[n - 1].feet);
+    });
+  });
 });
 
 test("cars set off again however fast the screen refreshes", () => {
