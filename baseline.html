@@ -744,6 +744,7 @@ dialog{background:#fcf4e5}
               ><button id="compare" aria-pressed="false">Compare years</button>
             </div>
             <select id="year" aria-label="Comparison year" hidden>
+              <option value="1854">1854 · Walling map</option>
               <option value="usgs-1886">1886 · USGS survey</option>
               <option value="usgs-1900">1900 · USGS survey</option>
               <option value="1916" selected>1916 · Bromley atlas</option>
@@ -989,6 +990,12 @@ dialog{background:#fcf4e5}
         shows the project’s vector map.
       </p>
       <p>
+        The 1854 map by H. F. Walling shows houses, lot lines and owners’ names. It comes from the
+        <a href="https://nrs.lib.harvard.edu/URN-3:FHCL:1204989">Harvard Map Collection</a> and was stretched to fit
+        today’s streets.
+        <a href="https://github.com/burhanazeem/open-cambridge/blob/main/topo/OTHER-MAPS.md#walling-1854">How well it fits ↗</a>.
+      </p>
+      <p>
         The
         <a
           href="https://www.cambridgema.gov/gis/gisdatadictionary/images/historical_cambridge_maps/bromley1916"
@@ -1001,11 +1008,11 @@ dialog{background:#fcf4e5}
       <p>
         USGS layers are federal survey maps, dated by when the area was surveyed or photographed, not
         by the year on the sheet. In built-up areas they draw only landmark buildings.
-        <a href="topo/">Explore the USGS maps</a> or
+        <a href="topo/">Explore the old maps</a> or
         <a href="https://github.com/burhanazeem/open-cambridge/blob/main/topo/README.md">read their limits ↗</a>.
       </p>
       <p>
-        City imagery loads directly from Cambridge GIS for the visible map extent. USGS maps are saved with this site.
+        City imagery loads directly from Cambridge GIS for the visible map extent. The 1854 and USGS maps are saved with this site.
         <a href="https://github.com/burhanazeem/open-cambridge/blob/main/BASELINE.md"
           >Review layer dates and limits ↗</a
         >
@@ -1027,7 +1034,7 @@ dialog{background:#fcf4e5}
         }
       }
     </script>
-    <script type="module" src="viewer/baseline.js?v=20261226-usgs"></script>
+    <script type="module" src="viewer/baseline.js?v=20261227-tiles"></script>
     <script defer src="audio/music.js"></script>
   </body>
 </html>
