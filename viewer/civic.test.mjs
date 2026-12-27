@@ -59,7 +59,7 @@ function trace(n, dist = 20, mobile = false, grade = true) {
     const f = { ...wall, dist, mobile, fine: dist < (mobile ? 45 : 117), rise: grade ? wall.rise : undefined };
     const result = { f };
     const pen = {};
-    for (const key of ["glass", "sign", "box", "column", "form", "apron", "gravel"]) {
+    for (const key of ["glass", "clearGlass", "sign", "box", "column", "form", "apron", "gravel"]) {
       result[key] = [];
       pen[key] = (...args) => result[key].push(args);
     }
@@ -787,5 +787,60 @@ test("Norfolk gable keeps the piers between eight staggered lights and the two l
       const landing = side.box.find((b) => b[1] === -0.7 && b[3] === side.f.w);
       assert.ok(Math.abs(landing[4] - porch[4] - 4.82) < 0.15);
     }
+  }
+});
+
+test("Huron glazing stays over the folded stair, and the three panel banks follow eight tilted faces", () => {
+  const { model, display, study } = rows.get(9703);
+  const size = dimensions(model);
+  const original = model.vertices;
+  const upper = [];
+  let signed = 0;
+  for (let i = 0; i < original.length; i++) {
+    const h = original[i] - size.base;
+    if (i % 3 !== 2 || h < 0.15) {
+      assert.equal(display.vertices[i], original[i]);
+      continue;
+    }
+    upper.push(i);
+    if (Math.abs(h - 43.332) < 0.01) {
+      assert.ok(Math.abs(display.vertices[i] - size.base - 27.46) < 0.001);
+      signed++;
+    } else assert.ok(Math.abs(original[i] - display.vertices[i] - 14.93) < 0.001);
+  }
+  assert.equal(upper.length, 96);
+  assert.equal(signed, 17);
+  const altered = { ...model, vertices: original.slice() };
+  altered.vertices[upper[0]] = size.base + 29.3;
+  assert.equal(study.displayShape(altered, size), altered);
+  for (const [distance, mobile, clear] of [
+    [27, false, true],
+    [267, true, true],
+    [412, true, false],
+    [600, false, false],
+  ]) {
+    const log = trace(9703, distance, mobile);
+    assert.deepEqual(
+      log.filter((r) => r.clearGlass.length).map((r) => r.clearGlass.length),
+      clear ? [4, 4, 4] : [],
+    );
+    for (const [, , , w, h] of log.flatMap((r) => r.clearGlass)) assert.ok(w > 4 && w < 5 && h > 30);
+    const front = log.find(({ f }) => f.front);
+    assert.equal(front.box.filter((a) => a[6] === 0x7f6f56).length, clear ? 24 : 0);
+    const panels = front.form.filter((a) => a[2] === 0x27384a);
+    assert.equal(panels.length, 8);
+    const area = panels.reduce(
+      (s, [path]) =>
+        s +
+        Math.abs(
+          path.reduce((sum, [x, , z], i) => {
+            const [a, , b] = path[(i + 1) % path.length];
+            return sum + x * b - z * a;
+          }, 0),
+        ) /
+          2,
+      0,
+    );
+    assert.ok(Math.abs(area - 830.05) < 0.03);
   }
 });

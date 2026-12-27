@@ -295,7 +295,7 @@ const fragmentShader = `
     // Draw the reflected street over an actual modeled staircase.
     // Only outward faces of this convex corner receive the clear coating.
     vec3 view = cityMirror(point-vec3(0.,floorY,0.),n,normalize(reflected),pixel);
-    float opacity = mix(.24+.067*variation,.86,pow(1.-clamp(ray.z,0.,1.),2.8));
+    float opacity = mix(.14+.061*variation,.78,pow(1.-clamp(ray.z,0.,1.),2.8));
     vec3 glass = view*vec3(.62,.86,.99)+vec3(.012,.035,.048)*(1.-dark);
     gl_FragColor = vec4(glass,opacity);
     #else

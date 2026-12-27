@@ -36,6 +36,8 @@ export const racks = [
 // Racks on school and library property include private approaches.
 // They use the same City source as the sidewalk racks above.
 export const schoolRacks = [
+  [9703, 1309, -11259.5, 898.9, 105, 1],
+  [9703, 1310, -11258.6, 901.6, 105, 0],
   // Spring St has repeated addresses in each group. One stand at each point.
   [5478, 654, 6954.6, -2989.6, 100, -1],
   [5478, 975, 6925.0, -3031.3, 10, 0],

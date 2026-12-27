@@ -97,4 +97,9 @@ export const sources = {
   ],
   14654: ["School exterior · City property record", city + "/propertydatabase/4626", "50 Essex St"],
   14668: ["Church exterior · City property record", city + "/propertydatabase/4626", "135 Norfolk St"],
+  9703: [
+    "Youth center exterior · Nitsch Engineering",
+    "https://www.nitscheng.com/project/west-cambridge-youth-center/",
+    "680 Huron Ave",
+  ],
 };
