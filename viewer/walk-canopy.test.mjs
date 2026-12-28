@@ -37,7 +37,7 @@ test("overlap includes every crown in the next step, across negative grid lines 
 test("the worker transfers whole-tree heights and root positions on both wood and leaves", () => {
   const points = [[-11223.9, 17.3, 8, false, "rounded", 0, null, 1, 39.25],
     [6245.3, -8931.5, 11, true, "cone", 189, null, 2, -4]];
-  const ground = generateTrees(T, points, 0, true);
+  const ground = generateTrees(T, points.map((p) => [...p.slice(0, 8), 0]), 0, true, true);
   const patch = generateTrees(T, points, 0, true, true);
   const moved = structuredClone(patch, { transfer: treeTransfers(patch) });
   for (const part of ["wood", "leaves"]) {
@@ -46,7 +46,7 @@ test("the worker transfers whole-tree heights and root positions on both wood an
     assert.deepEqual(a.ix, b.ix);
     assert.deepEqual(a.ranges, b.ranges);
     assert.equal(b.root.length, (b.pos.length / 3) * 2);
-    assert.ok(b.col.byteLength <= a.col.byteLength);
+    assert.equal(b.col.byteLength, a.col.byteLength);
     for (let r = 0; r < points.length; r++) {
       const [x, z, , , , record, , , base] = points[r];
       const [start, end, id] = b.ranges.slice(3 * r, 3 * r + 3);

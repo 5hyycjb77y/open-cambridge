@@ -1,8 +1,8 @@
 import { finishNow } from "./slices.mjs";
 import { shapeCrown } from "./tree-records.mjs";
-import { addTree, fade, scatter, toItem } from "./tree-mesh.mjs";
-import { columns, sheetUV } from "./leaf-shapes.mjs";
-import { leafSpray } from "./leaf-sheet.mjs";
+import { addTree, fade, toItem } from "./tree-mesh.mjs";
+import { cellBox, columns, groups, kinds, rows, sheetUV } from "./leaf-shapes.mjs";
+import { leafGroup, leafSpray } from "./leaf-sheet.mjs";
 import { barkRelief } from "./bark-relief.mjs";
 // Distances in feet. Tree caliper is the diameter at breast height, in inches.
 // Foliage, bark and shadows are generated locally. No image requests at runtime.
@@ -96,12 +96,14 @@ function bark(T) {
 function foliage(T) {
   // Phones get the same sheet at the size they had before the extra leaf shapes.
   const cell = typeof innerWidth !== "undefined" && innerWidth < 700 ? 384 : 512;
-  const map = sheet(T, cell * columns, cell * columns, (g) => {
-    for (let k = 0; k < columns * columns; k++) {
+  const map = sheet(T, cell * columns, cell * rows, (g) => {
+    for (let k = 0; k < kinds.length + groups.length; k++) {
+      const [x, y, w] = cellBox(k);
       g.save();
-      g.translate((k % columns) * cell, Math.floor(k / columns) * cell);
-      g.scale(cell / 512, cell / 512);
-      leafSpray(g, k);
+      g.translate(x * cell, y * cell);
+      g.scale((w * cell) / 512, (w * cell) / 512);
+      if (k < kinds.length) leafSpray(g, k);
+      else leafGroup(g, k);
       g.restore();
     }
   });
@@ -181,6 +183,8 @@ function treeGeometry(T, curb, castShadows, canopy) {
   let crown, level = 0;
   function card(c, w, h, az, tilt, roll, tone, variant, palette) {
     variant = crown?.spray ?? variant;
+    // Past the first level a tree's cards are flat, for half the triangles.
+    const flat = fades && crown && level;
     const a = pt(Math.cos(az), 0, -Math.sin(az));
     const b = pt(Math.sin(az) * Math.sin(tilt), Math.cos(tilt), Math.cos(az) * Math.sin(tilt));
     const side = a
@@ -212,8 +216,9 @@ function treeGeometry(T, curb, castShadows, canopy) {
     const a0 = corner(0, 0),
       a1 = corner(1, 0),
       a2 = corner(1, 1),
-      a3 = corner(0, 1),
-      m = corner(0.5, 0.5);
+      a3 = corner(0, 1);
+    if (flat) return quad(leaves, a0, a1, a2, a3);
+    const m = corner(0.5, 0.5);
     leaves.ix.push(a0, a1, m, a1, a2, m, a2, a3, m, a3, a0, m);
   }
   // Join uneven rings along each limb, including a flared root collar. Bake
@@ -224,6 +229,12 @@ function treeGeometry(T, curb, castShadows, canopy) {
       along = r();
     const phase = r() * TAU;
     const widths = Array.from({ length: n }, () => 0.89 + 0.19 * r());
+    // Far off in Walk, a trunk and its main limbs need fewer sides, and twigs do not show.
+    // The random draws above still happen, so the leaves stay where they were.
+    if (fades && level === 2) {
+      if (n < 7 && !main) return;
+      n = main ? 5 : 3;
+    }
     for (let i = 0; i < path.length; i++) {
       const p = path[i],
         radius = radii[i];
@@ -274,6 +285,7 @@ function treeGeometry(T, curb, castShadows, canopy) {
     level = distant ? 2 : detail;
     if (starts) starts.push({ x, z, base, wood: wood.pos.length / 3, leaves: leaves.pos.length / 3 });
     if (shape) return grown(x, z, record, shape, level);
+    if (fades) distant = false;
     const stems = wood.pos.length, spraysStart = leaves.pos.length;
     const firstWood = wood.ix.length / 3, firstLeaf = leaves.ix.length / 3;
     function finishTree() {
@@ -281,12 +293,8 @@ function treeGeometry(T, curb, castShadows, canopy) {
         shapeCrown(wood, stems, x, z, bottom, size, form, false);
         shapeCrown(leaves, spraysStart, x, z, bottom, size, form, true);
       }
-      if (fades) for (let i = spraysStart; i < leaves.pos.length; i += 15) {
-        // Each spray draws in to its own center. These trees are the same at the first
-        // two levels, so nothing changes there.
-        const c = [0, 1, 2].map((k) => (leaves.pos[i + k] + leaves.pos[i + 6 + k]) / 2);
-        fade(fades, leaves.pos, ...c, level ? -scatter(...c) : 1, i);
-      }
+      // These trees have few enough sprays to keep every one at any distance.
+      if (fades) fade(fades, leaves.pos, spraysStart, level ? 4 : 5);
       if (record < 0) return;
       (wood.ranges ??= []).push(firstWood, wood.ix.length / 3, record);
       (leaves.ranges ??= []).push(firstLeaf, leaves.ix.length / 3, record);
@@ -317,7 +325,7 @@ function treeGeometry(T, curb, castShadows, canopy) {
       // shared by the near geometry and the inexpensive distant sprays.
       const base = bottom*.47, top = bottom + size*1.99;
       const leader = (y) => pt(x + sx*y/top, y, z + sz*y/top);
-      limb([leader(center),leader(top)], [radius*.22,.025], 5, r);
+      limb([leader(center),leader(top)], [radius*.22,.025], 5, r, true);
       const levels = distant ? 5 : 10;
       for (let k=0; k<levels; k++) {
         const t=k/(levels-1), y=base+(top-base)*t;

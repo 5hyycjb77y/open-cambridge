@@ -103,7 +103,7 @@ python3 street_build.py               # needs atlas.b64, see the main README
 
 The measurement cache depends on the ordered inventory, tile size and measurement code. Run `measure` after changing any of them. Packing checks each cached trunk position and diameter before attaching a shape to its City record. Test these checks offline with `python3 -m unittest discover -s tree-models`.
 
-Walk draws each tree at one of three levels: full branching up to 78 ft away (58 ft on phones), a lighter version of the same skeleton up to 209 ft (165 ft), and 52 large sprays inside the same outline beyond that. The lighter version keeps some of the full tree's sprays in the same places, enlarged to cover for the rest. Before each boundary, some sprays shrink into their twigs while others grow, so a crown keeps its outline and density as you walk. Wood is still exchanged through a dotted mask.
+Walk draws each tree at one of three levels. Distance costs triangles, not leaves. Up to 78 ft away (58 ft on phones) a tree has full branching, and each spray is a slightly raised card of four triangles. Up to 300 ft (210 ft) it keeps every spray in the same place and at the same size, flattened to two triangles, on a lighter version of the same skeleton. The raised middles settle flat before the change, so the two levels meet without a visible step. Beyond that, 96 cards inside the same outline each show a whole group of sprays. Each card grows into place between 190 and 300 ft (130 and 210 ft) before the sprays near it draw in. Trees without a measured or estimated size keep every spray at any distance. Wood is still exchanged through a dotted mask.
 
 ## Rebuild the pilot
 

@@ -8,7 +8,7 @@ import { generateTrees } from "./green.js";
 import { addExtraTrees, treeCard, treeIndex } from "./tree-records.mjs";
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
 import { joint, shapeSize, treeBuffers, treeShapes } from "./tree-mesh.mjs";
-import { cells, columns, kinds, leafKind, sheetUV, stemHeight } from "./leaf-shapes.mjs";
+import { cellBox, cells, columns, groupCells, groups, kinds, leafKind, rows, sheetUV, stemHeight } from "./leaf-shapes.mjs";
 
 const pilot = JSON.parse(readFileSync(new URL("../tree-models/pilot.json", import.meta.url)));
 const oak = pilot.trees.find((t) => t.row === 1061);
@@ -161,13 +161,15 @@ test("every inventory record has a usable shape", () => {
   assert.equal(treeShapes(inventory, { ...shapes, sha256: "old" })(5), undefined);
 });
 
-test("Walk draws less of a tree with distance and keeps its record selectable", () => {
+test("Walk draws a tree with fewer triangles at a distance and keeps its record selectable", () => {
   const row = [337, 63, 18, 56, 56, 50, 50, 52, 54, 56, 58, 20, 18, 16, 14, 13, 12];
   const shape = { row, seed: 1061, scientific: "Quercus palustris" };
   const draw = (far, level) => generateTrees({ Vector3 }, [[100, -50, 33.7, far, "spreading", 9, shape, level]], 0, true);
   const triangles = (b) => (b.wood.ix.length + b.leaves.ix.length) / 3;
   const near = draw(false, 0), across = draw(false, 1), far = draw(true);
   assert.ok(triangles(near) > 2 * triangles(across) && triangles(across) > 5 * triangles(far));
+  // The lighter level halves the triangles of every spray and drops none.
+  assert.equal(near.leaves.ix.length, 2 * across.leaves.ix.length);
   assert.ok(triangles(far) < 240);
   for (const b of [near, across, far]) {
     assert.deepEqual([...b.leaves.ranges], [0, b.leaves.ix.length / 3, 9]);
@@ -188,10 +190,18 @@ test("each tree carries its own kind of leaf", () => {
   // Every cell of the sheet is painted once, and each sits inside the sheet.
   assert.equal(kinds.length, columns * columns);
   assert.deepEqual(Object.values(cells).flat().sort((a, b) => a - b), kinds.map((_, i) => i));
-  for (let i = 0; i < kinds.length; i++) for (const uv of [sheetUV(i, 0, 0), sheetUV(i, 1, 1)]) assert.ok(uv.every((v) => v > 0 && v < 1));
+  // Each kind also has cells that show a whole group of sprays, and no two cells overlap.
+  const boxes = Array.from({ length: kinds.length + groups.length }, (_, i) => cellBox(i));
+  for (const kind of new Set(kinds)) if (kind !== "shrub") for (const i of groupCells(kind)) assert.equal(groups[i - kinds.length], kind);
+  boxes.forEach(([x, y, w], i) => {
+    assert.ok(x >= 0 && y >= 0 && x + w <= columns && y + w <= rows);
+    for (const [u, v, q] of boxes.slice(0, i)) assert.ok(x >= u + q || u >= x + w || y >= v + q || v >= y + w, `cell ${i}`);
+  });
+  for (let i = 0; i < boxes.length; i++) for (const uv of [sheetUV(i, 0, 0), sheetUV(i, 1, 1)]) assert.ok(uv.every((v) => v > 0 && v < 1));
 });
 
-// Five corners to a spray: two along the bottom, two along the top, then the middle.
+// Corners of a spray: two along the bottom, two along the top, then a raised middle close up.
+const corners = (level) => (level ? 4 : 5);
 const canopyLeaves = (scientific, level) => {
   const row = [200, 50, 15, 40, 40, 40, 40, 40, 40, 40, 40, 20, 20, 18, 16, 14, 12];
   return generateTrees({ Vector3 }, [[0, 0, 20, level === 2, "", 9, { row, seed: 5, scientific }, level]], 0, true, true).leaves;
@@ -201,7 +211,7 @@ test("leaves hang below their twig on every kind of tree", () => {
     let sum = 0;
     for (const level of [0, 1, 2]) {
       const { pos } = canopyLeaves(name, level);
-      for (let i = 0; i < pos.length; i += 15) {
+      for (let i = 0; i < pos.length; i += 3 * corners(level)) {
         // The painted leaves point toward the bottom edge, so it must stay below the top.
         assert.ok(pos[i + 1] < pos[i + 10] && pos[i + 4] < pos[i + 7], `${name} level ${level}`);
         // How far the twig line falls from the wood to its end, for its length.
@@ -217,32 +227,43 @@ test("leaves hang below their twig on every kind of tree", () => {
   drop("Pinus strobus");
 });
 
-test("a close tree ends exactly where the simpler one begins", () => {
+test("the lighter level keeps every spray of a close tree in place", () => {
   for (const name of ["Acer rubrum", "Quercus palustris", "Pinus strobus", "Ginkgo biloba"]) {
-    const near = canopyLeaves(name, 0), next = canopyLeaves(name, 1), kept = [];
-    for (let i = 0; i < near.pos.length / 3; i++) {
-      const code = near.leafFade[4 * i + 3];
-      assert.ok(code > 0 || (code < 0 && code >= -1));
-      if (code > 0) kept.push(...[0, 1, 2].map((k) => near.pos[3 * i + k] + near.leafFade[4 * i + k] * (code - 1)));
-      // A spray that leaves shrinks to a point on the tree, not to the ground.
-      else assert.ok(near.pos[3 * i + 1] - near.leafFade[4 * i + 1] > 1);
+    const near = canopyLeaves(name, 0), next = canopyLeaves(name, 1), sprays = near.pos.length / 15;
+    assert.equal(next.pos.length / 12, sprays, name);
+    for (let i = 0; i < sprays; i++) {
+      const at = (n, k) => near.pos[15 * i + 3 * n + k], flat = (n, k) => next.pos[12 * i + 3 * n + k];
+      for (let n = 0; n < 4; n++) for (let k = 0; k < 3; k++) {
+        assert.equal(at(n, k), flat(n, k));
+        assert.equal(near.leafFade[20 * i + 4 * n + k], 0);
+      }
+      for (let n = 0; n < 8; n++) assert.equal(near.uv[10 * i + n], next.uv[8 * i + n]);
+      // The raised middle settles onto the flat card. Offsets are good to a tenth of an inch.
+      for (let k = 0; k < 3; k++) {
+        const middle = [0, 1, 2, 3].reduce((sum, n) => sum + flat(n, k) / 4, 0);
+        assert.ok(Math.abs(at(4, k) - near.leafFade[20 * i + 16 + k] - middle) < 0.03, name);
+      }
     }
-    assert.equal(kept.length, next.pos.length, name);
-    assert.ok(kept.length < near.pos.length);
-    // Half-precision offsets are good to about a tenth of an inch.
-    kept.forEach((v, i) => assert.ok(Math.abs(v - next.pos[i]) < 0.03, `${name} ${i}: ${v} ${next.pos[i]}`));
   }
 });
 
-test("sprays on trees without a measured shape also shrink to a point", () => {
-  for (const form of ["", "vase", "cone", "plane"]) for (const level of [0, 1, 2]) {
-    const { pos, leafFade } = generateTrees({ Vector3 }, [[30, -20, 20, level === 2, form, 9, null, level]], 0, true, true).leaves;
-    assert.equal(leafFade.length / 4, pos.length / 3);
-    for (let i = 0; i < pos.length / 3; i += 5) {
-      assert.ok(level ? leafFade[4 * i + 3] < 0 : leafFade[4 * i + 3] === 1);
-      const pivot = (n) => [0, 1, 2].map((k) => pos[3 * n + k] - leafFade[4 * n + k]), first = pivot(i);
-      for (let n = i + 1; n < i + 5; n++) pivot(n).forEach((v, k) => assert.ok(Math.abs(v - first[k]) < 0.03, `${form} level ${level}`));
-    }
+test("a group's card is in place before its sprays go", () => {
+  const near = canopyLeaves("Acer rubrum", 1), far = canopyLeaves("Acer rubrum", 2);
+  const turns = (b) => new Set(b.leafFade.filter((_, i) => i % 4 === 3)), cards = turns(far);
+  for (const v of cards) assert.ok(v > 0 && v <= 1);
+  // Every spray follows the turn of one distant card, and most cards have some.
+  const used = turns(near);
+  for (const v of used) assert.ok(cards.has(v));
+  assert.ok(used.size > 0.6 * cards.size, `${used.size} of ${cards.size}`);
+});
+
+test("trees without a measured shape keep every spray at any distance", () => {
+  for (const form of ["", "vase", "cone", "plane"]) {
+    const [near, next, far] = [0, 1, 2].map((level) => generateTrees({ Vector3 }, [[30, -20, 20, level === 2, form, 9, null, level]], 0, true, true));
+    assert.equal(near.leaves.pos.length / 15, next.leaves.pos.length / 12);
+    assert.deepEqual(next.leaves.pos, far.leaves.pos, form);
+    for (const b of [next, far]) assert.ok(b.leaves.leafFade.every((v) => v === 0));
+    assert.ok(far.wood.ix.length < 0.2 * near.wood.ix.length && far.wood.ix.length + far.leaves.ix.length < 3 * 500, form);
   }
 });
 

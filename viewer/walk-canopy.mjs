@@ -66,11 +66,12 @@ const generate = geometryJobs(
 );
 let serial = 0;
 
-// Leaves pass between the three levels of a tree without a swap. Near the end of a level
-// some sprays shrink into their twig while the rest grow, until the tree matches the next
-// level exactly. Wood follows the same lines at each level, so complementary screen-door
-// masks are enough there. They also fade whole trees at the far edge. The middle level
-// supplies stable shadows, even while walking through a transition.
+// Distance costs triangles, not leaves. The first two levels hold the same sprays, and the
+// raised middle of each settles flat before the lighter level takes over. Much farther out,
+// each group of sprays shares one card. It grows into place before its sprays draw in, so
+// that part of the crown is always covered. Wood follows the same lines at each level, so
+// complementary screen-door masks are enough there. They also fade whole trees at the far
+// edge. The middle level supplies stable shadows, even while walking through a transition.
 function blend(mesh, level, ranges, eye) {
   const material = mesh.material, compile = material.onBeforeCompile, leaves = !!mesh.geometry.attributes.leafFade;
   // Leaves change over a long stretch. Wood keeps its dotted mask to a short one.
@@ -85,13 +86,13 @@ function blend(mesh, level, ranges, eye) {
     : level === 0 ? "treeCoverage = vec2(1., step(treeBand.w, treeDistance));"
     : level === 1 ? "treeCoverage = step(treeBand.yw, vec2(treeDistance));"
     : "treeCoverage = vec2(step(treeBand.x, treeDistance), smoothstep(treeBand.z, treeBand.w, treeDistance));";
-  const change = !leaves ? "" : `
-        float treeTurn = clamp((treeDistance - ${level === 2 ? "treeBand.x) / (treeBand.y - treeBand.x)" : "treeBand.z) / (treeBand.w - treeBand.z)"}, 0., 1.);
-        // Far sprays arrive a little before the ones they replace go, so no gap opens.
-        float treeStart = ${level === 1 ? ".2 + .4" : level === 2 ? ".45" : ".6"} * -leafFade.w;
-        float treeDone = smoothstep(treeStart, treeStart + .4, treeTurn);
-        float treeScale = leafFade.w > 0. ? mix(1., leafFade.w, treeTurn) : ${level === 2 ? "treeDone" : "1. - treeDone"};
-        transformed += leafFade.xyz * (treeScale - 1.);`;
+  const turn = (a, b) => `clamp((treeDistance - treeBand.${a}) / (treeBand.${b} - treeBand.${a}), 0., 1.)`;
+  const change = !leaves ? "" : level === 0 ? `
+        transformed -= leafFade.xyz * ${turn("z", "w")};`
+    : `
+        float treeStart = .5 * leafFade.w${level === 1 ? " + .25" : ""};
+        float treeDone = smoothstep(treeStart, treeStart + .25, ${level === 1 ? turn("z", "w") : turn("x", "y")});
+        transformed -= leafFade.xyz * ${level === 1 ? "treeDone" : "(1. - treeDone)"};`;
   material.onBeforeCompile = (shader) => {
     compile(shader);
     shader.uniforms.treeEye = { value: eye };
@@ -116,7 +117,7 @@ function blend(mesh, level, ranges, eye) {
 // Each level, in feet: where its leaves start to change, where the level ends, and
 // where its wood starts to fade.
 export function streetCanopy(points, describe, compact) {
-  const ranges = compact ? [[14, 58, 32], [72, 165, 113], [555, 730]] : [[18, 78, 48], [96, 209, 148], [720, 1050]];
+  const ranges = compact ? [[14, 58, 32], [130, 210, 158], [555, 730]] : [[18, 78, 48], [190, 300, 235], [720, 1050]];
   const eye = new T.Vector2(), here = new T.Vector2(), last = new T.Vector2();
   let live = new Map(), center, pending = false, jump = false;
   let behind = false, settling = false;
@@ -145,8 +146,6 @@ export function streetCanopy(points, describe, compact) {
       for (const mesh of meshes) {
         blend(mesh, level, ranges, eye);
         mesh.geometry.computeBoundingSphere();
-        // Close-up leaves grow a little before the simpler tree takes over.
-        if (level === 0) mesh.geometry.boundingSphere.radius += 6;
       }
       yield;
     }

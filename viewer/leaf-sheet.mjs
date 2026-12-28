@@ -1,6 +1,6 @@
 // Paint one spray of leaves in a 512 x 512 cell. The twig enters at the left edge and
 // runs right. Down on the sheet is down in the scene, so leaves hang from it.
-import { kinds, stemHeight } from "./leaf-shapes.mjs";
+import { groups, kinds, stemHeight } from "./leaf-shapes.mjs";
 
 const TAU = 2 * Math.PI, size = 512;
 const clamp = (x, a, b) => Math.min(Math.max(a, x), b);
@@ -90,59 +90,80 @@ export function leafSpray(g, cell) {
   for (const p of leaves) {
     // Leaves behind are in the shade of those in front. Undersides below are darker.
     const light = (0.26 + 0.42 * p.depth + 0.2 * (1 - p.y / size)) * (0.76 + 0.42 * r()) + r() ** 8 * 0.45;
-    paint(p, light);
+    paint(g, r, kind, p, light);
   }
+}
 
-  function paint({ x, y, angle, long, wide }, light) {
-    const hue = r() * 15 - 7, c = Math.cos(angle), s = Math.sin(angle);
-    const color = (l) => `rgb(${clamp(7 + 108 * l + hue, 14, 230) | 0},${clamp(26 + 124 * l + hue * 0.28, 32, 235) | 0},${clamp(15 + 51 * l - hue * 0.3, 16, 136) | 0})`;
-    const at = (u, v) => [x + c * u * long - s * v * wide, y + s * u * long + c * v * wide];
-    if (kind === "needles") {
-      g.strokeStyle = color(light);
-      g.lineWidth = 2.1;
-      g.beginPath();
-      for (let i = 0; i < 9; i++) for (const side of [-1, 1]) {
-        g.moveTo(...at(i * 0.09, 0));
-        g.lineTo(...at(i * 0.09 + 0.3, side * (0.75 + 0.25 * r())));
-      }
-      g.stroke();
-      return;
+// One leaf, or one short row of needles or leaflets.
+function paint(g, r, kind, { x, y, angle, long, wide }, light) {
+  const look = looks[kind];
+  const hue = r() * 15 - 7, c = Math.cos(angle), s = Math.sin(angle);
+  const color = (l) => `rgb(${clamp(7 + 108 * l + hue, 14, 230) | 0},${clamp(26 + 124 * l + hue * 0.28, 32, 235) | 0},${clamp(15 + 51 * l - hue * 0.3, 16, 136) | 0})`;
+  const at = (u, v) => [x + c * u * long - s * v * wide, y + s * u * long + c * v * wide];
+  if (kind === "needles") {
+    g.strokeStyle = color(light);
+    g.lineWidth = 2.1;
+    g.beginPath();
+    for (let i = 0; i < 9; i++) for (const side of [-1, 1]) {
+      g.moveTo(...at(i * 0.09, 0));
+      g.lineTo(...at(i * 0.09 + 0.3, side * (0.75 + 0.25 * r())));
     }
-    if (kind === "leaflets") {
-      // Paired leaflets along one stalk leave more daylight through a fine crown.
-      g.fillStyle = color(light);
-      g.beginPath();
-      for (let i = 0; i < 8; i++) for (const side of [-1, 1]) {
-        const u = 0.08 + i * 0.115, reach = side * (i > 5 ? 0.8 : 1);
-        g.moveTo(...at(u, 0));
-        g.quadraticCurveTo(...at(u - 0.02, reach * 0.62), ...at(u + 0.075, reach));
-        g.quadraticCurveTo(...at(u + 0.1, reach * 0.4), ...at(u, 0));
-      }
-      g.fill();
-      return;
+    g.stroke();
+    return;
+  }
+  if (kind === "leaflets") {
+    // Paired leaflets along one stalk leave more daylight through a fine crown.
+    g.fillStyle = color(light);
+    g.beginPath();
+    for (let i = 0; i < 8; i++) for (const side of [-1, 1]) {
+      const u = 0.08 + i * 0.115, reach = side * (i > 5 ? 0.8 : 1);
+      g.moveTo(...at(u, 0));
+      g.quadraticCurveTo(...at(u - 0.02, reach * 0.62), ...at(u + 0.075, reach));
+      g.quadraticCurveTo(...at(u + 0.1, reach * 0.4), ...at(u, 0));
     }
-    const stalk = look.stalk, half = outlines[kind], tip = kind === "fan" ? [0.88, 0] : [1, 0];
-    const place = ([u, v], side) => at(stalk + u * (1 - stalk * 0.4), v * side);
-    if (stalk > 0.3) {
-      g.strokeStyle = color(light * 0.8 + 0.1);
-      g.lineWidth = 1.2;
-      g.beginPath();
-      g.moveTo(x, y);
-      g.lineTo(...place([0, 0], 1));
-      g.stroke();
-    }
-    // Fold each leaf a little along the midrib, so its halves catch different light.
-    const fold = (r() - 0.5) * 0.17;
-    for (const side of [-1, 1]) {
-      g.fillStyle = color(light + side * fold);
-      g.beginPath();
-      g.moveTo(...place([0, 0], side));
-      for (const p of half) g.lineTo(...place(p, side));
-      g.lineTo(...place(tip, side));
-      // Overlap the midrib so no gap shows between the halves.
-      g.lineTo(...place([0.5, -0.05], side));
-      g.fill();
-    }
+    g.fill();
+    return;
+  }
+  const stalk = look.stalk, half = outlines[kind], tip = kind === "fan" ? [0.88, 0] : [1, 0];
+  const place = ([u, v], side) => at(stalk + u * (1 - stalk * 0.4), v * side);
+  if (stalk > 0.3) {
+    g.strokeStyle = color(light * 0.8 + 0.1);
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(...place([0, 0], 1));
+    g.stroke();
+  }
+  // Fold each leaf a little along the midrib, so its halves catch different light.
+  const fold = (r() - 0.5) * 0.17;
+  for (const side of [-1, 1]) {
+    g.fillStyle = color(light + side * fold);
+    g.beginPath();
+    g.moveTo(...place([0, 0], side));
+    for (const p of half) g.lineTo(...place(p, side));
+    g.lineTo(...place(tip, side));
+    // Overlap the midrib so no gap shows between the halves.
+    g.lineTo(...place([0.5, -0.05], side));
+    g.fill();
+  }
+}
+
+// Many sprays seen from far off, for a card that stands in for all of them. Each one is a
+// clump of leaves, lit on top and dark beneath, with a little sky between clumps.
+export function leafGroup(g, cell) {
+  const kind = groups[cell - kinds.length], r = random(9371 + 433 * cell), look = looks[kind], level = kind === "needles";
+  g.beginPath();
+  g.rect(4, 4, size - 8, size - 8);
+  g.clip();
+  const count = 34, clumps = Array.from({ length: count }, (_, i) => {
+    const a = i * 2.4 + r() * 0.5, d = Math.sqrt((i + 0.5) / count) * (0.86 + 0.16 * r());
+    return { x: size / 2 + Math.cos(a) * d * 192, y: size / 2 + Math.sin(a) * d * 182, depth: r() };
+  }).sort((a, b) => a.depth - b.depth);
+  for (const c of clumps) for (let i = 0; i < 30; i++) {
+    const a = r() * TAU, d = Math.sqrt(r()), x = c.x + Math.cos(a) * d * 58, y = c.y + Math.sin(a) * d * 44;
+    const long = look.long * 0.5 * (0.75 + 0.5 * r()), side = Math.cos(a) * (level ? 1 : 0.7);
+    const light = (0.35 + 0.4 * c.depth - 0.2 * Math.sin(a) * d + 0.12 * (1 - y / size)) * (0.78 + 0.4 * r());
+    paint(g, r, kind, { x, y, angle: Math.atan2(level ? 0.15 : 0.9, side), long, wide: look.wide * (long / look.long) * 0.95 }, light);
   }
 }
 
