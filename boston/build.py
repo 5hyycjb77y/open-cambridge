@@ -244,7 +244,10 @@ def main(folder):
         for path in f["geometry"]["paths"]:
             line = [((x - OX - WEST) / PIXEL * S, (NORTH - y + OY) / PIXEL * S) for x, y in path]
             draw.line(line, fill="#6f7173", width=max(3, round(wide.get(a["ROAD_CLASS"], 26) / PIXEL * S)), joint="curve")
-    for p in polygons(water.difference(river)):
+    # The Charles River Dam carries a road. The City's river outline leaves it out, so it is not open water.
+    dam = box(10600, -3900, 11330, -3250)
+    fill(water.difference(river).intersection(dam), "#6f7173")
+    for p in polygons(water.difference(river).difference(dam)):
         if p.area > 1500:
             fill(p, "#5b8599")
     image = image.resize((W, H), Image.LANCZOS)
