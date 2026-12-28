@@ -1547,6 +1547,7 @@ const requestBuildings = geometryJobs(
     shells.vertices instanceof Float32Array && shells.surfaces instanceof Uint8Array &&
     shells.vertices.length === shells.surfaces.length * TRIANGLE_FLOATS &&
     shells.eaves instanceof Float32Array && shells.eaves.length === shells.surfaces.length &&
+    shells.finishes instanceof Uint8Array && shells.finishes.length === shells.surfaces.length &&
     Array.isArray(pilot) && !!pilot.length === !!input.sites.length,
 );
 const previousMaterials = new Set();
