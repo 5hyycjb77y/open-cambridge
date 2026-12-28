@@ -60,6 +60,10 @@ import { createLighting, lightName } from "./lighting.js";
 import { watchLiveWeather, resolveLiveLook } from "./live-weather.js";
 import { createSkyMenu } from "./sky-menu.mjs";
 import { createTimeMachine } from "./time-machine.mjs";
+import { westNear, westBuilding, replacedFence, towerBarrier, world as mitWorld } from "./campus/west-plan.mjs";
+import { drawWestWalk, groves } from "./campus/west-site.mjs";
+import { eastNear, eastBuilding } from "./campus/east-plan.mjs";
+import { drawEastWalk } from "./campus/east-site.mjs";
 import { domeCamera, domeStop, domeViews, finishCrown, mountCruiser, showsCruiser } from "./dome-hack.mjs";
 import { createTimedSky } from "./timed-sky.mjs";
 import { createStarField } from "./sky-stars.mjs";
@@ -118,7 +122,7 @@ import { buBridge, bridgeDistance, nearBridge, shareRailway } from "./bu-bridge.
 import { eliotUnderpass } from "./eliot-bridge.mjs";
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
-import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtWingHeight, localStreets } from "./memorial-layer.mjs";
+import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtBuildings, courtWingHeight, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
@@ -1578,7 +1582,22 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // boxes once, before either pass does model or frontage lookups. Keep
   // the source order for picking, overlap and material batches.
   const nearby = B.filter(b => near(b.box, x, y, walkDetail.skyline) && keep(b));
-  const group = nearby.filter(b => inBlock(b, x, y));
+  const localRows = nearby.filter(b => inBlock(b, x, y));
+  const west = !state.plain && westNear(x, y);
+  const east = !state.plain && eastNear(x, y);
+  // Reserve each illustrated footprint once, before pilot and worker selection.
+  // Keep Mass Ave studies and the linked Killian Court wings with their renderers.
+  const campusRows = west || east ? localRows.filter(b => {
+    const westSpec = west && westBuilding(b);
+    if (!westSpec && !(east && eastBuilding(b))) return false;
+    if (state.avenue && isNamedAvenueStudy(b)) return false;
+    if (records && courtBuildings.get(b[4]) === b[0]) return false;
+    // The east schedule uses a repeating facade for most labs and offices.
+    // Retain newer district drawings there. The Kendall headhouse has its own model.
+    return westSpec || b[4] === 17920 || !state.districts || !districtStudy(b, terrain.enabled);
+  }) : [];
+  const campus = new Set(campusRows);
+  const group = campus.size ? localRows.filter(b => !campus.has(b)) : localRows;
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024, sharpness);
   const along = !state.plain && state.avenue && onAvenue(streets, x, y, avenueRange);
@@ -1609,6 +1628,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   }
   yield;
   const points = state.plain ? [] : blockTrees(x, y);
+  if (west) groves((u, v, h) => {
+    const [e, n] = mitWorld(u, v);
+    if (Math.hypot(e - x, n - y) < 1050) points.push([e, -n, h]);
+  });
   const reuseCanopy = !force && canopy?.points === local.trees && !outsideOverlap([x, y], canopy.center);
   const nextCanopy = state.plain ? null : reuseCanopy ? canopy : streetCanopy(local.trees, describeTree, innerWidth < 700);
   if (frontages?.has(3751)) boathouseGrove({ tree: (...point) => points.push(point) }, x, y, stride);
@@ -1633,7 +1656,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     if (((!b[6] && b[1] >= 55) || b[6]?.[4] >= 120) && byId.get(b[0]) === b) retain.add(b[0]);
   const sites = state.plain ? [] : selectPilot(x, y, 485 + stride, omit, retain).filter(({ id }) => {
     const b = byId.get(id);
-    return !b || keep(b);
+    return !b || (keep(b) && !campus.has(b));
   });
   // Nearby and distant views must agree about who draws each shell.
   // Retain the waterfront studies for authored wings, towers and terraces.
@@ -1679,7 +1702,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const openings = showHomes ? houseOpenings(group, P, hasModel, frontages, districtGates) : districtGates;
   const railing = basin && matchingRailings(local.perimeters);
   if (!state.plain) yield* streetscapeSteps(g, local, x, y, fixtures,
-    (...run) => (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
+    (...run) => (foundry && oldFence(...run)) || (west && replacedFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
     railing ? (...run) => railingRest(...run) ?? openings?.(...run) : openings, stride);
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
@@ -1713,10 +1736,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       worker.postMessage(ids);
       return worker;
     }, courtInView(x, y), solids) : null;
-  const drawnRows = [...group.map((b) => b[4]), ...gone, ...(cleared < 0 ? [] : B.filter((b) => !keep(b)).map((b) => b[4]))];
+  const drawnRows = [...localRows.map((b) => b[4]), ...gone, ...(cleared < 0 ? [] : B.filter((b) => !keep(b)).map((b) => b[4]))];
   // Killian Court can span the edge of the loaded block. Keep its far wings
   // out of the background wall batch as well.
-  const loaded = nextBankRows || pilot.size ? new Set(group) : null;
+  const loaded = nextBankRows || pilot.size || campus.size ? new Set(localRows) : null;
   if (nextBankRows) for (const row of nextBankRows) loaded.add(byRow.get(row));
   for (const id of pilot) loaded.add(byId.get(id));
   yield;
@@ -1842,6 +1865,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield* seatBuildingsSteps(h, terrain, { find: (row) => byRow.get(row), byId: (id) => byId.get(id),
     streets, mats: nextMats, plain: state.plain, appearances, sites: terrainSites, seats, previous: solids });
   // These seat themselves, so they join after the City's buildings have moved onto the ground.
+  if (east) drawEastWalk(g, h, campusRows, terrain, x, y);
+  if (west) drawWestWalk(g, h, campusRows, terrain, x, y);
   for (const m of planned)
     h.add(m.shape ? massingModel(m.shape, m.lot, terrain) : permitModel(m, finishGlass, terrain));
   yield;
@@ -1984,6 +2009,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   }
   footing.newBlock(force);
   ground = g;
+  h.userData.mitBuildings = campus;
   h.userData.drawn = [...drawnRows, ...(nextBankRows ?? [])];
   // Keep the URL preference when a plan or Geometry hides estimates.
   $("stopSigns").disabled = !illustratedStreet;
@@ -4442,7 +4468,10 @@ function describe(b) {
   const redrawn = !state.plain && !avenue?.affected.has(b[4]) && squareBuilding(b);
   const facade = !state.plain && avenue?.affected.get(b[4]);
   const exterior = !state.plain && district?.affected.get(b[4]);
-  const notes = exterior ? clean(exterior.name) + " · Illustrated façade. Windows, finishes and entrances are approximate. " +
+  const mit = !state.plain && solids?.userData.mitBuildings?.has(b) && (eastBuilding(b) || westBuilding(b));
+  const notes = mit ? "MIT illustration · Approximate height " + fmt(mit[1]) +
+    " ft. Finishes and landscaping are illustrative. Choose Geometry for the city record."
+    : exterior ? clean(exterior.name) + " · Illustrated façade. Windows, finishes and entrances are approximate. " +
     (exterior.exteriorNote ? exterior.exteriorNote + " " : "") +
     (exterior.height ? "Illustrated height " + fmt(exterior.height) + " ft" +
       (exterior.peak ? " at base, with an upper volume at " + fmt(exterior.peak) + " ft" : "") + ". " : "") +
@@ -4473,7 +4502,7 @@ function describe(b) {
       : "A registered city mesh is unavailable here.";
   let html =
     "<h2>" +
-    clean(!state.plain && b[4] === 17977 && b.business?.peak ? "585 Kendall Street" : foundry ? "The Foundry · " + site : landmark ? landmark.title : entrance ? entrance.title : redrawn ? redrawn.name || site : site) +
+    clean(!state.plain && b[4] === 17977 && b.business?.peak ? "585 Kendall Street" : foundry ? "The Foundry · " + site : landmark ? landmark.title : entrance ? entrance.title : mit ? mit[4] : redrawn ? redrawn.name || site : site) +
     "</h2>" +
     (redrawn ? '<p class="campusLinks"><a href="' + clean(redrawn.source) + '" target="_blank" rel="noopener">See the drawings and photos ↗</a></p>' : "") +
     (entrance ? '<p class="campusLinks"><a href="campus/inside.html' + entrance.stop + '">' +
@@ -4486,7 +4515,7 @@ function describe(b) {
     (p ? '<div id="envelope"></div>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
-    (landmark || entrance || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : door && p?.[0] ? line("Parcel address",p[0]) : "") +
+    (landmark || entrance || mit || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : door && p?.[0] ? line("Parcel address",p[0]) : "") +
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=
@@ -5377,7 +5406,7 @@ function controls(locate) {
     showMode();
     setWalk(false);
     await loadBlock(true);
-    if (chosen && (landmarkFor(chosen) || mitEntrance(chosen) || isFoundry(chosen) || squareBuilding(chosen) || districtStudy(chosen))) describe(chosen);
+    if (chosen && (landmarkFor(chosen) || eastBuilding(chosen) || westBuilding(chosen) || mitEntrance(chosen) || isFoundry(chosen) || squareBuilding(chosen) || districtStudy(chosen))) describe(chosen);
     else if (!$("detail").hidden) showPermits();
     trees.visible = !state.roof;
   }
@@ -5835,7 +5864,15 @@ async function start() {
     },
     view: () => state.roof ? null : [(state.yaw / rad) % 360, state.tilt / rad],
   });
-  walls = createWalls(B);
+  const cityWalls = createWalls(B), annex = createWalls([towerBarrier()]);
+  walls = {
+    inside: (x, y) => cityWalls.inside(x, y) || (!state.plain && annex.inside(x, y)),
+    reach: (...line) => state.plain ? cityWalls.reach(...line) : Math.min(cityWalls.reach(...line), annex.reach(...line)),
+    move(x, y, dx, dy) {
+      const end = cityWalls.move(x, y, dx, dy);
+      return state.plain || !westNear(x, y) ? end : annex.move(x, y, end[0] - x, end[1] - y);
+    },
+  };
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
   $("loading").textContent = "Matching roof geometry to building footprints…";
   async function locate() {
