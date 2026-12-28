@@ -18,6 +18,7 @@ import { addDecks } from "./neighborhoods/decks.mjs";
 import { houseOpenings, residentialFronts } from "./homes/index.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
+import { exteriorSource } from "./district-sources.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
 import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { stationWork, districtStudy, districtSites, districtSeats, districtLayer, terraceLift, districtHeight } from "./districts.mjs";
@@ -3798,7 +3799,7 @@ async function reportEvidence(panel, b, p) {
     source.target = "_blank";
     source.rel = "noopener noreferrer";
   }
-  const reference = !state.plain && district?.affected.get(b[4])?.exteriorSource;
+  const reference = !state.plain && exteriorSource(b[4], district?.affected.get(b[4]));
   if (reference) {
     const link = append("a", reference.label + " ↗");
     link.href = reference.url;
