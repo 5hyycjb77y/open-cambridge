@@ -10,7 +10,7 @@ import { addLandmarks } from "./memorial-landmarks.mjs";
 import { finishNow } from "./slices.mjs";
 import { oneShotWorker } from "./one-shot-worker.mjs";
 import { atlasBytes, layerBytes, paintAtlas, facadeAtlas, buildingFinish } from "./memorial-buildings-finish.mjs";
-import { buildingSectors } from "./memorial-buildings.mjs";
+import { sectorPlan, sectorSteps } from "./memorial-buildings.mjs";
 import { addPathsSteps, walkExclusions } from "./memorial-paths.mjs";
 import { addWaterfrontSteps } from "./memorial-waterfront.mjs";
 import { addBeachSteps } from "./magazine-beach.mjs";
@@ -249,11 +249,39 @@ function bankLandmarks(group, renderer, court, walker, avenueFront) {
   material.addEventListener("dispose", release);
 }
 
+// The survey records are immutable. Consecutive blocks can share the
+// unseated sector for the same records, in the same picking order.
+// A renderer may raise and cut its own copy during terrain seating.
+const bankShapes = new WeakMap();
+function* prepareBank(selection, previous) {
+  const { sectors, hasPavilion } = sectorPlan(selection);
+  const last = bankShapes.get(previous), current = new Map();
+  for (const [key, records] of sectors) {
+    const cached = last?.get(key);
+    if (cached && cached.hasPavilion === hasPavilion && cached.records.length === records.length &&
+        records.every((r, i) => r === cached.records[i])) {
+      current.set(key, cached);
+      continue;
+    }
+    const steps = sectorSteps(route, records, hasPavilion);
+    const batch = previous ? yield* steps : finishNow(steps);
+    const geometry = batch.geometry();
+    const rows = new Uint32Array(geometry.index.count / 3);
+    batch.rows.forEach(([start, id], i) => rows.fill(id, start, batch.rows[i + 1]?.[0] ?? rows.length));
+    current.set(key, {
+      records, hasPavilion, geometry, rows, buildingRows: batch.rows,
+      layer: new Set(geometry.attributes.surfaceIndex.array),
+    });
+    if (previous) yield;
+  }
+  return current;
+}
+
 export function illustrateBank(group, nearby, byRow, records, skip, reserved) {
   return finishNow(illustrateBankSteps(group, nearby, byRow, records, skip, reserved));
 }
 
-export function* illustrateBankSteps(group, nearby, byRow, records, skip, reserved = new Set(), renderer, launch, skylineCourt = false) {
+export function* illustrateBankSteps(group, nearby, byRow, records, skip, reserved = new Set(), renderer, launch, skylineCourt = false, previous) {
   const rows = new Set(),
     selection = [];
   const eligible = (b) => b && !skip.has(b[0]) && !reserved.has(b[4]);
@@ -264,13 +292,16 @@ export function* illustrateBankSteps(group, nearby, byRow, records, skip, reserv
     selection.push(data);
   }
   if (selection.length) {
-    const sectors = buildingSectors(route, selection);
+    const sectors = yield* prepareBank(selection, renderer && previous);
+    if (renderer) bankShapes.set(group, sectors);
     const material = renderer ? yield* streetFinish(sectors, renderer, launch) : bankFinish();
     for (const sector of sectors.values()) {
-      const mesh = sector.finish(material);
-      const ids = (mesh.userData.rows = new Uint32Array(mesh.geometry.index.count / 3));
-      sector.rows.forEach(([start, id], i) => ids.fill(id, start, sector.rows[i + 1]?.[0] ?? ids.length));
+      const mesh = new T.Mesh(renderer ? sector.geometry.clone() : sector.geometry, material);
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.userData.buildingRows = sector.buildingRows;
+      mesh.userData.rows = sector.rows;
       group.add(mesh);
+      if (previous) yield;
     }
   }
   // Building 1 has a separate Mass Ave facade. In the overlap keep the

@@ -21,7 +21,7 @@ import {
 } from "./building-geometry.mjs";
 export { fallback };
 import { chimneyRow, houseLook, paintOver, tiles as houseTiles } from "./house-models.mjs";
-import { detailFor, detailsNear, drawDetail, isMeasured } from "./house-details.mjs";
+import { detailFor, detailsNear, drawDetailSteps, isMeasured } from "./house-details.mjs";
 import manifest from "../walk/tiles/index.json" with { type: "json" };
 const tiles = new Map(),
   models = new Map(),
@@ -79,7 +79,8 @@ export async function ensureTiles(x, y, plain = false) {
 export const hasModel = (row) => models.has(row);
 export const modelFor = (row) => models.get(row);
 // The openings are drawn as measured, not laid out by Walk.
-export const hasOpenings = (b) => isMeasured(b) && !!detailFor(b);
+export const hasOpenings = (b, group) => group ? !!group.userData.measuredHouses?.has(b[4])
+  : isMeasured(b) && !!detailFor(b);
 export const hasHouse = (b, group) =>
   !group?.userData.fallbackHouses?.has(b[4]) && drawn.has(b[4]) && !!houseLook(b);
 // The finish is part of the index. Keep it on the fallback shape
@@ -171,6 +172,27 @@ class Batch {
     m.castShadow = m.receiveShadow = true;
     group.add(m);
   }
+}
+// Give each measured house its own frustum and keep the fine carving
+// independent of the block's changing wall and roof batches.
+const paintData = new WeakMap();
+function paintedHouse(group, list, row) {
+  const { xyz, cols, uv } = list;
+  if (!paintData.has(list)) paintData.set(list, {
+    normals: flatNormals(xyz).array, rows: new Uint32Array(xyz.length / 9).fill(row),
+  });
+  const { normals, rows } = paintData.get(list);
+  const g = new T.BufferGeometry();
+  g.setAttribute("position", new T.BufferAttribute(xyz, 3));
+  g.setAttribute("normal", new T.BufferAttribute(normals, 3));
+  g.setAttribute("color", new T.BufferAttribute(cols, 3));
+  g.setAttribute("uv", new T.BufferAttribute(uv, 2));
+  const mesh = new T.Mesh(g, neutral);
+  mesh.name = "Measured house trim";
+  mesh.userData.rows = rows;
+  mesh.userData.measuredRow = row;
+  mesh.castShadow = mesh.receiveShadow = true;
+  group.add(mesh);
 }
 const neutral = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
 neutral.userData.shared = true;
@@ -288,7 +310,7 @@ export function raiseLink(shape, design) {
 export function houses(...args) {
   return finishNow(housesSteps(...args));
 }
-export function* housesSteps(group, near, skip, mats, plain, streets, x, y, study, avenue, shells, district, detail = defaultDetail, appearances, distantSites, homes) {
+export function* housesSteps(group, near, skip, mats, plain, streets, x, y, study, avenue, shells, district, detail = defaultDetail, appearances, distantSites, homes, previous) {
   const groups = new Map();
   // Keep display adjustments on this block, separate from the source records.
   const heightAdjustments = (group.userData.heightAdjustments = new Map());
@@ -336,6 +358,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // to the end of the block. Fine trim still follows the usual range.
     const measured = !!(official && home?.spec);
     const ready = measured ? undefined : shell;
+    // A distant shell must not inherit a measured footing via the
+    // appearance prototype after an earlier close-up.
+    if (view.footing) view.footing = null;
     view.workDetail = view.workFront = null;
     const proposed = !official && !ready ? design?.height ?? avenue?.height(b) : undefined;
     const customHeight = proposed !== b[1] ? proposed : undefined;
@@ -423,8 +448,10 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         paint: { batch: batch(neutral) },
       };
       const dark = paint("#374754").toArray();
-      view.windows = drawDetail(finished, row, {
-        surfaces,
+      (group.userData.measuredHouses ??= new Set()).add(row);
+      view.windows = yield* drawDetailSteps(finished, row, {
+        surfaces, group, previous,
+        paintMesh: (list, row) => paintedHouse(group, list, row),
         linear: (hex) => paint(hex).toArray(),
         pane({ X, Y, u, v, low, width, height }) {
           // Seat the room behind the glass on the floor under the window.

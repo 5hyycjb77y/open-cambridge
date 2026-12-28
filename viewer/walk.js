@@ -16,7 +16,7 @@ import { streetFigure } from "./streetside-figure.mjs";
 import { RANGE, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
 import { walkerPanel } from "./walker-panel.mjs";
 import { parkTrees } from "./memorial-park.mjs";
-import { levelSurfaces, levelSurfaceSteps } from "./walker-footing.mjs";
+import { createFooting } from "./walker-footing.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { nearBrook } from "./avenue-brook.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
@@ -44,7 +44,7 @@ import { bearing as riverYaw, grid as riverGrid, onBlock, sidewalk, stops } from
 import { placeView } from "./place-view.js";
 import { addHarvardSquare, drawnHere, oldPlaza, paveSquare, squareLamps, squareTrees, twinGlobe, yieldTraffic } from "./harvard-square.js";
 import { nearHarvard, squareBuilding, specHeight } from "./harvard-square-data.mjs";
-import { addLandmarks, prepareStata, publishLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
+import { addLandmarks, prepareStata, landmarkFor, landmarks } from "./campus/landmarks.mjs";
 import { createFoundryFront, foundryDoor, foundryLot, foundryPhoto, foundryRow, oldFence,
   isFoundry, oldVestibule } from "./foundry.mjs";
 import { reflectSky } from "./window-sky.js";
@@ -107,7 +107,7 @@ import { materials, sky, clamp } from "./finishes.js";
 import { modelNote } from "./house-models.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
-import { blockRetirement, dispose, disposeMaterials } from "./dispose.js";
+import { blockRetirement, dispose, disposeMaterials, publishReused } from "./dispose.js";
 import { addExtraTrees, treeIndex, treeCard, treeHit } from "./tree-records.mjs";
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
 import { generateTreeSteps, greenery } from "./green.js";
@@ -219,7 +219,7 @@ let state = {
 // The visitor's character (walker.mjs). First person hides it.
 const embedded = new URLSearchParams(location.search).get("embed") === "1",
   walker = loadWalker(() => localStorage, new URLSearchParams(location.search)),
-  footing = { x: Infinity, y: Infinity, ground: null, surface: null, search: null, height: -Infinity, lift: 0, to: 0 };
+  footing = createFooting();
 let dressing = null, // the wardrobe form
   swing = 0, // radians the camera trails a turning bicycle
   orbit = 0, // radians the visitor has turned the camera around a bicycle
@@ -1601,7 +1601,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       const worker = new Worker("walk/finish-worker.js?v=@@FINISH@@");
       worker.postMessage(ids);
       return worker;
-    }, courtInView(x, y)) : null;
+    }, courtInView(x, y), solids) : null;
   const drawnRows = [...group.map((b) => b[4]), ...gone, ...(cleared < 0 ? [] : B.filter((b) => !keep(b)).map((b) => b[4]))];
   // Killian Court can span the edge of the loaded block. Keep its far wings
   // out of the background wall batch as well.
@@ -1704,7 +1704,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // or an explicit view change always takes the latest available models.
   const keepFallback = !force && solids?.userData.fallbackHouses;
   const houseDetail = keepFallback ? { ...walkDetail, keepFallback } : walkDetail;
-  yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, houseDetail, appearances, distantSites, homes);
+  yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, houseDetail, appearances, distantSites, homes, solids);
   yield;
   if (!state.plain && (nextBankRows || pilot.size))
     studyRoofs(h, byId, byRow, nextBankRows, records, x, y, stride);
@@ -1729,7 +1729,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     }
   }
   yield* seatBuildingsSteps(h, terrain, { find: (row) => byRow.get(row), byId: (id) => byId.get(id),
-    streets, mats: nextMats, plain: state.plain, appearances, sites: terrainSites, seats });
+    streets, mats: nextMats, plain: state.plain, appearances, sites: terrainSites, seats, previous: solids });
   // These seat themselves, so they join after the City's buildings have moved onto the ground.
   for (const m of planned)
     h.add(m.shape ? massingModel(m.shape, m.lot, terrain) : permitModel(m, finishGlass, terrain));
@@ -1837,7 +1837,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   if (detail) nearestFirst(g, h);
   disposeMaterials(previousMaterials);
   evening?.dispose(previousMaterials);
-  publishLandmarks(h);
+  publishReused(h);
   evening = null;
   district?.dispose();
   district = nextDistrict;
@@ -1871,6 +1871,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   } else {
     retiring.detach(ground, solids, trees);
   }
+  footing.newBlock(force);
   ground = g;
   h.userData.drawn = [...drawnRows, ...(nextBankRows ?? [])];
   // Keep the URL preference when a plan or Geometry hides estimates.
@@ -3037,34 +3038,11 @@ const thirdPerson = () => walker.view === "third" && onFoot();
 const cycling = () => bikeActive() && !embedded && !utilities?.mode && !network?.mode;
 const cameraReach = (...line) => Math.min(walls.reach(...line), state.plain ? 1 : trunks(...line));
 const chasing = () => walker.view === "third" && (onFoot() || cycling());
-// Sidewalks, stairs and terraces are drawn above the height field. Gather the
-// level surfaces nearby once, then set the shoes on the one underfoot.
-function findFooting(x, y, base, dt) {
-  const fresh = footing.ground !== ground || Math.hypot(x - footing.x, y - footing.y) > 30;
-  if (fresh) {
-    footing.surface = levelSurfaces([ground, solids], x, y, base);
-    footing.search = null;
-  } else if (!footing.surface.covers(x, y)) footing.search ??= levelSurfaceSteps([ground, solids], x, y, base);
-  // Keep using the last patch, which reaches well past here, until the next is ready.
-  for (const until = performance.now() + 1.5; footing.search && performance.now() < until; ) {
-    const next = footing.search.next();
-    if (next.done) Object.assign(footing, { surface: next.value, search: null });
-  }
-  if (fresh || Math.hypot(x - footing.x, y - footing.y) > 0.4) {
-    // A walker climbs one drawn stair at a time, but not a wall, bench or planter.
-    const top = fresh ? base + 1.4 : Math.max(base, footing.height, motion.feet ?? base) + 0.95;
-    Object.assign(footing, { x, y, ground, height: footing.surface.under(x, y, top) ?? -Infinity });
-  }
-  footing.to = Math.max(0, footing.height - base);
-  if (fresh) footing.lift = footing.to;
-  const gap = footing.to - footing.lift;
-  footing.lift = Math.abs(gap) < 0.01 ? footing.to : footing.lift + gap * (1 - Math.exp(-14 * dt));
-  return footing.lift;
-}
 function followWalker(s) {
   motion = stepMotion(motion, { ...s, yaw: state.yaw, dt: 0 });
   const riding = cycling(), yaw = state.yaw + (riding ? swing + orbit : 0);
-  const base = standingHeight(s.x, s.y), lift = findFooting(s.x, s.y, base, walkerDt);
+  const base = standingHeight(s.x, s.y);
+  const lift = footing.step({ ground, solids, east: s.x, north: s.y, base, feet: motion.feet, dt: walkerDt });
   // Dress the character above the phone sheet, or beside the desktop panel.
   const sheet = wardrobe && innerWidth < 791;
   motion = trail(motion, { height: base + lift, inside: walls.inside, dt: walkerDt });
@@ -3074,7 +3052,7 @@ function followWalker(s) {
   });
   walkerDt = 0;
   motion = { ...motion, range: view.range };
-  cameraSettling = view.settling || motion.trailing || footing.lift !== footing.to;
+  cameraSettling = view.settling || motion.trailing || footing.settling;
   const eye = Math.max(motion.eye + view.height, standingHeight(view.x, view.y) + 1.4);
   cam.position.set(view.x, eye, -view.y);
   cam.lookAt(view.x + Math.sin(yaw), eye + Math.tan(view.tilt), -view.y - Math.cos(yaw));
@@ -4438,7 +4416,7 @@ function describe(b) {
     if (work.equipment)
       flags.push("Equipment follows 2018 City rooftop outlines. Heights and finishes are approximate.");
   }
-  if (!state.plain && hasHouse(b, solids)) flags.push(modelNote(b, hasOpenings(b)));
+  if (!state.plain && hasHouse(b, solids)) flags.push(modelNote(b, hasOpenings(b, solids)));
   const joinery = solids?.userData.housingDetails?.get(b[4]);
   // An outbuilding can have its own drawing without any of the
   // assessment history or photos attached to the main house.
