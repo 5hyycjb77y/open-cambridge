@@ -34,7 +34,13 @@ another measured hip. The gaps from the house exceed 3.5 and
 axis-aligned boxes on 206-82 overlap.
 
 `select.mjs` requires one residential lot, at least 94% overlap, one
-exterior ring and a separate eligible main house. Reconcile new claims
+exterior ring and a separate eligible main house.
+Two checked exceptions in `measured.json` retain the existing drawings
+behind 69 Vassal Lane and 59 Granville Road. Each lot contains only those
+two structures. The outbuilding roofs clear the measured house bounds
+by more than 23 ft and 5 ft respectively on the north–south axis. The
+test compares the full roof to the packed house bounds. Review a changed
+house spec, detail file, lot or building ID before renewing either pair. Reconcile new claims
 against [the work notes](https://github.com/burhanazeem/open-cambridge/issues/173)
 and [building ledger](../../docs/audit/landmarks.csv) before extending this set.
 

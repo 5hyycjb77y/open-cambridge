@@ -85,7 +85,8 @@ test("Another building ID or a failed request keeps Walk's own openings, then re
 
 test("The building panel separates measured openings from Walk's estimates", () => {
   const b = [id, , , , +row];
-  assert.match(modelNote(b, true), /measured from photographs/);
+  assert.match(modelNote(b, true), /Street details use photo measurements/);
+  assert.match(modelNote(b, true), /Hidden openings.*estimates/);
   assert.doesNotMatch(modelNote(b, true), /Walk estimates/);
   assert.match(modelNote(b), /Walk estimates the openings/);
 });

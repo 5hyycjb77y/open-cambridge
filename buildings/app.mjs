@@ -96,7 +96,7 @@ function study(r) {
     r.groups.has("protected") ? "Special drawing in Walk" : r.date ? "City mesh" : "Footprint only"));
   if (r.model) {
     const m = r.model;
-    const note = m.passed ? "Photo reading" : m.camera ? "Partial photo fit" : "Estimated openings";
+    const note = r.groups.has("measured") ? "Photo-measured street details" : m.passed ? "Photo reading" : m.camera ? "Partial photo fit" : "Estimated openings";
     box.append(el("small", (r.front ? (m.drawn ? "Paired model" : "Separate model") + " · " : "") + note));
     box.append(el("small", "Median roof difference " + (m.median == null ? "unknown" : m.median + " ft"),
       r.roofCheck ? "alert" : ""));
@@ -282,7 +282,7 @@ function draft(list) {
   const r = plan[0];
   const saved = drafts.get(plan.map(r => r.n).join(","));
   $("part").value = saved ? saved.part : shared && Object.hasOwn(parts,params.get("part")) ? params.get("part") :
-    r.roofCheck ? "roof" : r.type === "OUTBLDG" ? "entrance" : r.front || r.model?.passed ? "check" : "front";
+    r.roofCheck ? "roof" : r.type === "OUTBLDG" ? "entrance" : r.front || r.groups.has("measured") || r.model?.passed ? "check" : "front";
   $("note").value = saved ? saved.text : workNote(plan, $("part").value, snapshot);
   $("note").scrollTop = 0;
   $("feedback").textContent = "";
