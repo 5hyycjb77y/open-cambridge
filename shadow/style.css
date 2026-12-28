@@ -1382,3 +1382,32 @@ dialog h3 {
   width: 100%;
   min-width: 0;
 }
+
+/* Time bands share a Cambridge civil-time axis, 04:00 to 21:00. */
+.impactDetail { margin: 24px 0; border-top: 1px solid #bdc6c8; padding: 20px 0; }
+.impactDetail p { max-width: 80ch; }
+.impactDetail details { margin-top: 18px; }
+.impactDetail summary { color: #00654d; font-weight: 700; cursor: pointer; }
+.impactBars { --lead: 8em; --tail: 5em; font-variant-numeric: tabular-nums; margin: 14px 0; }
+.impactLine { display: grid; grid-template-columns: var(--lead) 1fr var(--tail); align-items: center; margin: 4px 0; }
+.impactLine span { text-align: right; }
+.impactTrack { position: relative; background: #e1e6e9; height: 16px; border-radius: 2px; }
+.impactTrack i { position: absolute; height: 100%; min-width: 1px; background: #008b91; }
+.lossBar i { background: repeating-linear-gradient(-45deg,#cf4814 0 5px,#ffac7c 5px 7px); }
+.impactAxis { position: relative; margin: 5px var(--tail) 0 var(--lead); height: 1.6em; }
+.impactAxis span { position: absolute; font-size: .82em; white-space: nowrap; }
+.impactAxis span:nth-child(2) { left: 23.529%; transform: translateX(-50%); }
+.impactAxis span:nth-child(3) { left: 47.059%; transform: translateX(-50%); }
+.impactAxis span:nth-child(4) { left: 70.588%; transform: translateX(-50%); }
+.impactAxis span:last-child { right: 0; }
+.impactLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.impactLinks b { min-width: 7.5em; }
+@media screen and (max-width: 580px) {
+  .impactBars { --lead: 6.9em; --tail: 4.4em; font-size: 13px; }
+  .impactLinks b { width: 100%; }
+  .impactLinks button { font-size: 14px; }
+  .impactAxis span:nth-child(even) { display: none; }
+}
+#projection { margin: 9px 0; font-size: 14px; line-height: 1.45; }
+#projection summary { cursor: pointer; color: #00654d; font-weight: 700; }
+#projection p { margin: 7px 0; }

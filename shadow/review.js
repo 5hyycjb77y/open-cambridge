@@ -112,7 +112,7 @@ function updateMoment(s, current) {
   $('play').disabled = !days[season] || !!tool;
   $('mapInfo').textContent = daily
     ? 'Daily loss · ' + cfg.target.z + ' ft'
-    : 'Ground plan · North up';
+    : cfg.target.z ? cfg.target.z + ' ft plane · North up' : 'Ground plan · North up';
   $('pointKey').hidden = daily || night || !$('points').checked;
   $('pointKey').textContent =
     'Points at ' +
@@ -130,6 +130,22 @@ function updateMoment(s, current) {
   document
     .querySelectorAll('#ticks button')
     .forEach((b) => b.setAttribute('aria-pressed', !daily && minute === +b.dataset.time));
+  const trace = $('projection');
+  trace.hidden = daily || night || !study;
+  if (!trace.hidden) {
+    const high = mode === 'old' ? Math.max(0, ...model.old.map(o => o.h || 0))
+      : mode === 'alt' ? Math.min(cfg.cap, tall()) : tall();
+    const delta = Math.max(0, high - cfg.target.z);
+    const reach = delta / s.slope;
+    $('projectionText').textContent =
+      'Highest edited roof in this view · ' + high + ' ft above common grade. ' +
+      (delta ? 'At ' + s.altitude.toFixed(2) + '° solar altitude, the ' +
+        Number(delta.toFixed(2)) + ' ft height above the study plane projects about ' +
+        int(reach) + ' ft ' + direction(s.gridAzimuth + 180) + ' from the roof edge. ' +
+        'Horizontal distance equals height divided by the tangent of the altitude, adjusted for map scale.'
+        : 'No edited roof in this view rises above the study plane.') +
+      ' The change map counts only additional shade beyond the existing shadows.';
+  }
   const result = $('instant');
   const quick = $('quickResult');
   if (!study) return;
@@ -190,6 +206,50 @@ function describeResults() {
     ' ft' +
     ' · Mean direct sunlight per point. ¹ Share with at least five continuous hours, existing → proposed.';
 }
+// The export and screen read the same two-minute series as the timeline CSV.
+function timing(d, i, print = false) {
+  const n = study.pts.length;
+  const lost = E.exposure(d, 4), gained = E.exposure(d, 5);
+  const net = (gained.total - lost.total) / n;
+  const peak = (data) => data.peak
+    ? ratio(data.peak, n) + ' at ' + formatTime(data.at) : 'None';
+  const bar = (key, label, data) => {
+    const bands = data.runs.map(({ start, end }) => {
+      const left = (start - d.step / 2 - 240) / 10.2;
+      const width = (end - start + d.step) / 10.2;
+      return '<i style="left:' + left + '%;width:' + width + '%"></i>';
+    }).join('');
+    const a = data.runs[0], b = data.runs.at(-1);
+    const span = a ? formatTime(a.start) + ' – ' + formatTime(b.end) : 'None';
+    const description = label + ' · ' + span + ' · ' + duration(data.minutes) + ' total';
+    return '<div class="impactLine ' + key + '"><b>' + label + '</b><div class="impactTrack" role="img" aria-label="' +
+      description + '">' + bands + '</div><span>' + duration(data.minutes) + '</span></div>';
+  };
+  const axis = '<div class="impactAxis"><span>4 am</span><span>8 am</span><span>Noon</span><span>4 pm</span><span>9 pm</span></div>';
+  const tracks = '<div class="impactBars">' + bar('lossBar','New shade',lost) +
+    bar('gainBar','Sun regained',gained) + axis + '</div>';
+  if (print) return '<div class="impactDay"><div><h3>' + labels[i] + ' · ' + zone(i) + '</h3>' +
+    '<p>Peak new shade · ' + peak(lost) + '</p><p>Peak recovery · ' + peak(gained) + '</p></div>' + tracks + '</div>';
+  const controls = (label, data) => {
+    if (!data.peak) return '<div><b>' + label + '</b> · None during sampled daylight</div>';
+    const moments = new Map();
+    for (const [key, t] of [['First',data.runs[0].start],['Peak',data.at],['Last',data.runs.at(-1).end]])
+      moments.set(t, moments.has(t) ? moments.get(t) + ' / ' + key : key);
+    return '<div class="impactLinks"><b>' + label + '</b>' +
+      [...moments].map(([t,key]) => '<button data-moment="' + t + '">' + key + ' · ' + formatTime(t) +
+      (t === data.at ? ' (' + ratio(data.peak,n) + ')' : '') + ' ↗</button>').join('') + '</div>';
+  };
+  return '<section class="impactDetail"><h3>When does sunlight change? · ' + labels[i] + ' ' + zone(i) + '</h3>' +
+    '<p>Each band marks times when at least one sample changes. Gaps mean no change of that kind. Choose a time to see where.</p>' +
+    tracks + controls('New shade',lost) + controls('Sun regained',gained) +
+    '<details><summary>How the daily change is calculated</summary><p>Every ' + d.step +
+    ' minutes, count points that go from sun to shade and from shade to sun. Multiply each count by ' +
+    d.step + ' minutes and add across daylight. Divide by all ' + int(n) + ' points at ' + cfg.target.z +
+    ' ft to get the mean change per point.</p><p><b>(' + int(gained.total) + ' regained − ' + int(lost.total) +
+    ' lost) ÷ ' + int(n) + ' = ' + net.toFixed(2) + ' min</b> of direct sun per point.</p>' +
+    '<p>Both counts can be positive at the same time on different parts of the site. Times are sampled midpoints in Cambridge local time.</p>' +
+    '<button id="traceCSV">Download all four days of counts ↓</button></details></section>';
+}
 function updateReading() {
   const d = days[season];
   $('reading').innerHTML = `<div class="row"><h3>Share of the area in direct sun</h3>
@@ -199,6 +259,10 @@ function updateReading() {
     <p>On average, the proposal adds ${int(d.lost)} minutes of shade and restores ${int(d.gain)} minutes of sun. ${ratio(d.affected, study.pts.length)} of points experience new shade. The largest loss at one point is ${duration(d.worst)}.</p>
     <p>The ${cfg.cap} ft cap changes mean sunlight by ${signed(d.mean[2] - d.mean[1])} compared with the proposal.</p>
     <button id="seeDay">View ${d.peak ? 'peak new shade' : 'noon'} on map →</button></div></div>`;
+  $('reading').insertAdjacentHTML('beforeend', timing(d, season));
+  for (const button of $('reading').querySelectorAll('[data-moment]'))
+    button.onclick = () => jumpTo(season, Number(button.dataset.moment), 'diff');
+  $('traceCSV').onclick = timesCSV;
   $('readDate').onchange = (e) => {
     changeTime(+e.target.value, minute);
     updateReading();
@@ -221,7 +285,7 @@ function renderPanels() {
     cfg.target.name +
     ' · Grid north up. ' +
     (cfg.target.z
-      ? 'Shadows are at ground level. Percentages measure the outlined area at ' +
+      ? 'Shadows and percentages use a horizontal plane at ' +
         cfg.target.z +
         ' ft.'
       : 'Percentages measure the green outline at ground level.') +

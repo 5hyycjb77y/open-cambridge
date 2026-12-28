@@ -287,3 +287,10 @@
     font: 14px/1.35 monospace;
   }
 }
+@media print {
+  .timingGrid { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .impactDay { background: #f4f7f8; padding: 15px 20px 9px; border-top: 2px solid #203752; }
+  .impactDay h3 { font-size: 23px; margin-bottom: 5px; }
+  .impactDay p { display: inline-block; margin-right: 19px; font-size: 16px; }
+  .impactDay .impactBars { margin: 9px 0 0; }
+}

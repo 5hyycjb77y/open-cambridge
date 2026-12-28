@@ -43,7 +43,7 @@ function square(east, north, r) {
     v = y + north;
   return [[[u - r, v - r, u + r, v - r, u + r, v + r, u - r, v + r]]];
 }
-function scene(before, after) {
+function scene(before, after, z = 0) {
   const city = {
     streets: [],
     roads: [],
@@ -55,7 +55,7 @@ function scene(before, after) {
       { row: 2, h: 20, polys: square(12, 39, 5) },
     ],
   };
-  const cfg = { changes: [{ row: 1, h: after }], cap: 35, target: { polys: square(0, 0, 100) } };
+  const cfg = { changes: [{ row: 1, h: after }], cap: 35, target: { z, polys: square(0, 0, 100) } };
   const study = E.prepare(E.dataset(city), cfg);
   const map = makeMap(E, city);
   const view = { x, y, scale: 2 };
@@ -113,4 +113,15 @@ test('one comparison extent contains the study area and all seasonal shadow ends
       }
     }
   }
+});
+
+test('raised plans match rays and use only the height above the receiving plane', () => {
+  const raised = scene(20, 50, 30);
+  const clear = raised.sample(9, 20, -15)[1];
+  assert.deepEqual(raised.sample(9, -12, 30), [2, palette.added]);
+  assert.deepEqual(raised.sample(9, -70, 57), [0, clear]);
+  assert.deepEqual(scene(50, 20, 30).sample(9, -12, 30), [1, palette.removed]);
+  assert.deepEqual(scene(20, 50, 50).sample(9, -12, 30), [0, clear]);
+  const bounds = raised.map.sweptBounds(raised.model, raised.cfg, [{ altitude: 30, dx: -9, dy: 0 }]);
+  assert.equal(bounds.l, x + 10 - 9 * 20);
 });

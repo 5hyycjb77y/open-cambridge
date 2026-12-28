@@ -351,7 +351,29 @@ function shadowEngine() {
       snaps: [540, 720, 900, 1080].map((t) => instant(study, date, t)),
     };
   }
+  // Each observation is at the midpoint of an equal daylight interval.
+  // A run means at least one point is affected, not necessarily the same point.
+  function exposure(day, column) {
+    const runs = [];
+    let total = 0, minutes = 0, peak = 0, at = null;
+    for (const row of day.series) {
+      const count = row[column];
+      if (!count) continue;
+      const t = row[0];
+      const last = runs[runs.length - 1];
+      if (last && last.end + day.step === t) last.end = t;
+      else runs.push({ start: t, end: t });
+      if (count > peak) {
+        at = t;
+        peak = count;
+      }
+      total += day.step * count;
+      minutes += day.step;
+    }
+    return { runs, total, minutes, peak, at };
+  }
   return {
+    exposure,
     dates,
     sun,
     location,
