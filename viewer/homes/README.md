@@ -108,8 +108,8 @@ Another 46 entries, for 39 houses and seven outbuildings, keep their drawings
 beside the models. The smallest gap is 1.63 feet, at outbuilding 16554. Five
 neighbors lose theirs. The models come within 1.31 feet of 6068, 0.83 of
 7483 and 0.39 of 16556. The doorless wings 3811 and 3860 stand less than
-eight feet from the model on their lot. Walk has not been packed with
-these models yet.
+eight feet from the model on their lot. Model 3880 keeps Walk's own
+openings, because its measured trim comes within a foot of 16554.
 
 ## Overlapping walls
 
