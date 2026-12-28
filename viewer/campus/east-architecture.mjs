@@ -1,6 +1,7 @@
 import { axis, V, edges, dist, glazing, panes, glass, metal, brick } from "./west-geometry.mjs";
 import { arc, rect, unit, mix } from "./west-plan.mjs";
 import { domeProfiles, site4 } from "./east-plan.mjs";
+import { bushBuilding } from "./east-bush.mjs";
 import { rogers } from "../avenue-south.mjs";
 import { bosworth, leeBuilding } from "../avenue-campus.mjs";
 import roofLevels from "./east-roofs.json" with { type: "json" };
@@ -547,6 +548,7 @@ export function eastArchitecture(g, row, rings, s, fine) {
     h = ft / unit;
   if (row === 17173 || row === 17064) return main(g, row === 17064, fine);
   if (row === 4091) return green(g);
+  if (row === 15722) return bushBuilding(g, ft, fine);
   if (row === 17920) return station(g, rings);
   if (row === 15492) return museum(g, rings);
   if (row === 18213) {
