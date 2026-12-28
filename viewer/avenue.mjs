@@ -15,7 +15,7 @@ import { design, hasReturns } from "./avenue-design.mjs";
 import { avenueBrook } from "./avenue-brook.mjs";
 import { avenueTransit } from "./avenue-transit.mjs";
 import { avenuePaint } from "./avenue-paint.mjs";
-import { avenueBridge } from "./avenue-bridge.mjs";
+import { avenueBridgeSteps } from "./avenue-bridge.mjs";
 import { avenueLifeSteps } from "./avenue-life.mjs";
 
 const cache = new WeakMap();
@@ -421,7 +421,7 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
     avenuePaint(life, x, y, mobile, streets, lines, overlap);
     avenueTransit(life, streets, x, y, mats, mobile, overlap);
     yield;
-    bridge = avenueBridge(life, streets, x, y, mats, mobile, ground);
+    bridge = yield* avenueBridgeSteps(life, streets, x, y, mats, mobile, ground);
     yield;
   }
   brookTrees = avenueBrook(life ?? skyline, streets, x, y, mats, mobile, facadesOnly);
