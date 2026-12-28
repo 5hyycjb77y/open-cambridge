@@ -355,7 +355,9 @@ function enableReview() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopPlay();
   });
+  let metadataEdited = false;
   $('export').onclick = () => {
+    metadataEdited = false;
     stopPlay();
     $('titleEdit').value = cfg.title;
     $('author').value = cfg.author || '';
@@ -370,7 +372,12 @@ function enableReview() {
     ['notes', 'notes'],
   ]) {
     $(field).oninput = () => {
-      cfg[key] = $(field).value.trim() || (key === 'title' ? 'Untitled study' : '');
+      const value = $(field).value.trim() || (key === 'title' ? 'Untitled study' : '');
+      if (value === (cfg[key] || '')) return;
+      // Treat all the report fields in one visit as a single undoable edit.
+      if (!metadataEdited) remember();
+      metadataEdited = true;
+      cfg[key] = value;
       $('project').textContent = cfg.title;
       $('sheets').replaceChildren();
     };
