@@ -5,7 +5,7 @@
 // panel, lettering and wear are drawn to resemble City photos of the stamps and are not a scan.
 // Outdoor works get a small plaque that says where the City maps them, never a stand-in sculpture.
 // Walk passes in the few Three.js classes used here, so this file has no copy of the library.
-import { printed, CATEGORIES, artLinks, artStyles, drawIcon, existed, filterItems, lead, loadPublicArt, mapItems, showArt } from "./public-art.js?v=20261228-art";
+import { CATEGORIES, artLinks, artStyles, drawIcon, existed, filterItems, lead, loadPublicArt, mapItems, showArt } from "./public-art.js?v=20261228-art";
 
 export const RANGE = 300;
 // Signs over the markers, nearest first. Plain plaques stay visible for the full range.
@@ -75,7 +75,7 @@ const settle = (g) => g.getImageData(0, 0, 1, 1);
 // Height field and color share one layout, so grooves in the light match grooves in the paint.
 function letterMask(poem, w, h, ft) {
   const c = canvasOf(w, h), g = c.getContext("2d", { willReadFrequently: true });
-  const rows = stampRows(poem).map((r) => r && printed(r));
+  const rows = stampRows(poem);
   g.font = "500 100px " + FONT;
   const type = setType(poem.slab.size, rows, (r) => g.measureText(r).width / 100);
   g.fillStyle = "#fff";
@@ -367,9 +367,9 @@ function paintSign(T, { category, name, by, more }) {
   const big = poem ? "400 40px Georgia, serif" : "700 37px Instrument, system-ui, sans-serif";
   const small = "500 27px Instrument, system-ui, sans-serif", suffix = more ? "  +" + more : "";
   g.font = big;
-  const title = short(g, printed(name), 360 - g.measureText(suffix).width) + suffix, first = g.measureText(title).width;
+  const title = short(g, name, 360 - g.measureText(suffix).width) + suffix, first = g.measureText(title).width;
   g.font = small;
-  const maker = short(g, printed(by), 360), second = g.measureText(maker).width;
+  const maker = short(g, by, 360), second = g.measureText(maker).width;
   c.width = 118 + Math.ceil(Math.max(first, second)) + 34;
   c.height = 162;
   g.strokeStyle = g.fillStyle = INK;

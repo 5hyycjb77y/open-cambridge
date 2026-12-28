@@ -78,9 +78,6 @@ const CITY = /^https:\/\/www\.cambridgema\.gov\/[^\s"'<>\\]+$/;
 const cityLink = (url) => (CITY.test(url || "") ? url : null);
 const feet = (n) => (n < 1 ? "less than a foot" : n < 1.5 ? "1 foot" : Math.round(n) + " feet");
 
-// Source strings stay intact in the download. Use short dashes on screen.
-export const printed = (s) => String(s).replace(/[\u2013\u2014]/g, "-");
-
 function poemCard(p, data) {
   const other = p.photo_shows && data.poems.find((q) => q.poem_id === p.photo_shows), photo = cityLink(p.photo);
   const rows = [["Poem", p.poem_id], ["Contest", p.contest_year], ["Stamped", longDate(p.poem_installed_date)],
@@ -147,7 +144,7 @@ export function artLinks(item, toWalk) {
 
 function put(parent, tag, text, className) {
   const el = document.createElement(tag);
-  if (text != null) el.textContent = printed(text);
+  if (text != null) el.textContent = String(text);
   if (className) el.className = className;
   parent.append(el);
   return el;
@@ -196,7 +193,7 @@ export function renderCard(box, card, links = []) {
   }
   if (card.photo?.picture) {
     const figure = put(root, "figure"), a = anchor(figure, [null, card.photo.page]), img = put(a, "img");
-    img.alt = printed(card.photo.alt);
+    img.alt = card.photo.alt;
     img.decoding = "async";
     img.referrerPolicy = "no-referrer";
     // The photo stays on the City's site. If it fails or takes too long, the card simply has no

@@ -133,6 +133,18 @@ test("cards are built as text, a missing photo leaves no gap, and neighbors are 
   assert.ok(words(box).includes("Callings"));
 });
 
+test("the printed verse keeps the punctuation of every mapped City poem", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const make = fakePage(t);
+  for (const item of items.filter(i => i.poem)) {
+    const box = make("div");
+    renderCard(box, cardFor(item, data));
+    const verse = all(box).find(n => n.className === "artVerse");
+    const lines = all(verse).filter(n => n.tag === "span").map(n => n.textContent);
+    assert.deepEqual(lines, item.record.poem_text.split("\n").filter(line => line.trim()), item.key);
+  }
+});
+
 test("nothing newer than the Time Machine's date is shown", () => {
   const on = (text) => new Date(text + "T17:00:00Z");
   assert.ok(existed(poem("031"), null));
