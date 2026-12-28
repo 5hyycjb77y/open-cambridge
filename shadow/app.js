@@ -43,7 +43,8 @@ const int = (n) => Math.round(n).toLocaleString('en-US'),
   pct = (n) => Math.round(100 * n) + '%';
 const duration = (m) =>
   Math.floor(Math.round(m) / 60) + 'h ' + String(Math.round(m) % 60).padStart(2, '0') + 'm';
-const signed = (m) => (Math.abs(m) < 0.5 ? '0 min' : (m < 0 ? '−' : '+') + int(Math.abs(m)) + ' min');
+const signed = (m) =>
+  Math.abs(m) < 0.5 ? '0 min' : (m < 0 ? '−' : '+') + int(Math.abs(m)) + ' min';
 function formatTime(m) {
   return (
     (Math.floor(m / 60) % 12 || 12) +
@@ -122,10 +123,12 @@ function nearest(q) {
     .sort((a, b) => a[1] - b[1])
     .map((a) => a[0]);
 }
-function fit() {
+function fit(reach = false) {
   const { clientWidth: w, clientHeight: h } = $('plan');
   if (!w || !h) return;
-  view = maps.fit(E.union(model.box, E.bounds(cfg.target.polys)), w, h, w < 500 ? 1.5 : 1.44);
+  const s = E.sun(model.loc, E.dates[season], minute);
+  const box = maps.sweptBounds(model, cfg, reach && mode !== 'hours' ? [s] : []);
+  view = maps.fit(box, w, h, w < 500 ? 1.4 : 1.32);
   paint();
 }
 function paint() {
@@ -137,6 +140,12 @@ function paint() {
         h = c.clientHeight;
       if (!w || !h) return;
       const s = E.sun(model.loc, E.dates[season], minute);
+      const stamp = job + '/' + season + '/' + minute;
+      if (study && requested !== stamp && mode !== 'hours') {
+        requested = stamp;
+        worker.postMessage({ id: job, stamp, index: season, minute });
+      }
+      const current = snapshot?.stamp === stamp ? snapshot : null;
       maps.render(
         c,
         w,
@@ -150,15 +159,10 @@ function paint() {
         study,
         days[season],
         sketch,
+        false,
+        $('points').checked ? current?.samples : null,
       );
-      $('sun').textContent =
-        mode === 'hours'
-          ? 'Full day · ' + labels[season]
-          : s.altitude <= 0
-            ? 'Below horizon'
-            : s.altitude.toFixed(1) + '° high · ' + s.azimuth.toFixed(1) + '° az';
-      $('minute').disabled = mode === 'hours';
-      $('clock').textContent = mode === 'hours' ? 'New shade' : formatTime(minute) + ' ' + zone(season);
+      updateMoment(s, current);
       $('legend').innerHTML = legend(mode);
       document
         .querySelectorAll('#modes button')
@@ -170,11 +174,9 @@ function paint() {
         'aria-description',
         cfg.title + ' / ' + cfg.target.name + ', ' + labels[season] + ', ' + $('clock').textContent,
       );
-      if (days[season])
-        $('chart').innerHTML = chart(days[season], study.pts.length, mode === 'hours' ? null : minute);
     });
 }
-function chart(d, n, mark) {
+function chart(d, n) {
   const X = (t) => 36 + ((t - 300) / 940) * 398,
     Y = (f) => 98 - f * 84;
   const line = (k) =>
@@ -189,11 +191,11 @@ function chart(d, n, mark) {
     .join(' ')}" fill="#ffd6b3"/>
   <polyline points="${line(1)}" fill="none" stroke="#617697" stroke-width="4"/>
   <polyline points="${line(2)}" fill="none" stroke="#cf4f1c" stroke-width="2.5" stroke-dasharray="5 2"/>
-  ${mark ? `<path stroke="#1a3451" stroke-width="1.5" d="M${X(mark)} 9V99"/>` : ''}</svg>`;
+  </svg>`;
 }
 function summaryTable(ds, pts) {
   return `<table><thead><tr><th>2026 · local date</th><th>Existing sun</th><th>Proposed sun</th><th>Change</th><th>Lower option</th><th>Peak new shade</th><th>5h straight¹</th></tr></thead><tbody>
-  ${ds.map((d, i) => `<tr><th>${labels[i]} · ${seasons[i]}</th><td>${duration(d.mean[0])}</td><td>${duration(d.mean[1])}</td><td><b>${signed(d.mean[1] - d.mean[0])}</b></td><td>${duration(d.mean[2])}</td><td>${d.peak ? pct(d.peak / pts) + ' at ' + formatTime(d.peakAt) : '0%'}</td><td>${pct(d.five[0])} → ${pct(d.five[1])}</td></tr>`).join('')}
+  ${ds.map((d, i) => `<tr><th>${labels[i]} · ${seasons[i]}</th><td>${duration(d.mean[0])}</td><td>${duration(d.mean[1])}</td><td><b>${signed(d.mean[1] - d.mean[0])}</b></td><td>${duration(d.mean[2])}</td><td>${d.peak ? ratio(d.peak, pts) + ' at ' + formatTime(d.peakAt) : '0%'}</td><td>${pct(d.five[0])} → ${pct(d.five[1])}</td></tr>`).join('')}
   </tbody></table>`;
 }
 function lotTable(rows, links = false) {
@@ -208,19 +210,17 @@ function display() {
   const d = days[season],
     n = study?.pts.length;
   if (!d) return;
-  $('report').innerHTML =
-    `<div class="impact"><div><b>${signed(d.mean[1] - d.mean[0])}</b><span>mean sun change</span></div><div><b>${pct(d.peak / n)}</b><span>peak new shade</span></div></div>
-  <div class="row key"><span>Share in sun</span><span class="blue">━ Existing</span><span class="red">┄ Proposed</span></div>
-  <div id="chart">${chart(d, n, minute)}</div>
-  <div class="row metrics">${['Existing', 'Proposed', 'Lower'].map((t, i) => `<div>${t}<b>${duration(d.mean[i])}</b></div>`).join('')}</div>`;
+  const recovery = d.mean[2] - d.mean[1];
+  $('report').innerHTML = `
+  <div class="row key"><b>${labels[season]} · Mean daily sun</b><strong>${signed(d.mean[1] - d.mean[0])} net</strong></div>
+  <div class="metrics">${['Existing', 'Proposed', 'Capped'].map((t, i) => `<div>${t}<b>${duration(d.mean[i])}</b></div>`).join('')}</div>
+  <div class="finding">${recovery >= 0.5 ? 'The ' + cfg.cap + ' ft cap restores ' + int(recovery) + ' minutes on average.' : 'The cap makes less than a minute of difference on average.'}</div>
+  ${d.peak ? `<button id="peak" class="text">Peak new shade · ${ratio(d.peak, n)} at ${formatTime(d.peakAt)} →</button>` : 'No added shade at the sampled points.'}`;
+  if ($('peak')) $('peak').onclick = () => jumpTo(season, d.peakAt, 'diff');
   $('grid').textContent = int(n) + ' points · ' + study.spacing + ' ft grid';
-  $('note').textContent =
-    labels[season] +
-    ' · ' +
-    (d.peak
-      ? `New shade peaks at ${formatTime(d.peakAt)}. At the most affected point it totals ${duration(d.worst)}.`
-      : 'No added shade at the sampled points.') +
-    (cfg.target.z ? ' Map shadows remain at ground level.' : '');
+  $('note').textContent = cfg.target.z
+    ? 'Points at ' + cfg.target.z + ' ft above grade. The plan shows ground shadows.'
+    : '';
   $('sourceStatus').textContent =
     study.missing.length + ' missing heights near the study area · Flat terrain';
   if (n < 30 || study.spacing > 15)
@@ -230,20 +230,32 @@ function display() {
     `Within 1,000 ft of the study area’s bounding box, ${study.missing.length} of ${study.local} mapped buildings have no usable height. Their footprints are excluded from ground samples and they cast no modeled shade. ${study.missing.length ? 'Source rows include ' + study.missing.slice(0, 16).join(', ') + '.' : ''} Building revision Oct 28, 2026. Open space revision Jun 16, 2026. The citywide model has 18,235 footprints. Each street address is a parcel label.`;
 }
 function ready(active) {
-  for (const id of ['print', 'print2', 'csv', 'timeline', 'lotsCSV']) $(id).disabled = !active;
+  for (const id of ['print', 'print2', 'csv', 'timeline', 'lotsCSV', 'exportLots'])
+    $(id).disabled = !active;
 }
 function compute() {
   model = E.model(data, cfg);
+  $('caseType').textContent = isDemo() ? 'Hypothetical example' : 'Hypothetical study';
   $('sub').textContent =
     cfg.changes.length +
     ' edited ' +
     (cfg.changes.length === 1 ? 'footprint' : 'footprints') +
+    (cfg.changes.length === 1 && cfg.changes[0].row ? ' · GIS row ' + cfg.changes[0].row : '') +
     ' · ' +
     int(E.area(model.add[0].polys)) +
     (cfg.changes.length === 1 ? ' ft²' : ' ft² first footprint');
   for (const key of ['multi', 'draw']) $(key).disabled = cfg.changes.length >= 50;
   const id = ++job;
-  if (mode === 'hours') mode = 'diff';
+  stopPlay();
+  snapshot = null;
+  $('instant').replaceChildren();
+  $('quickResult').textContent = 'Calculating sunlight…';
+  $('quickResult').hidden = false;
+  $('play').disabled = true;
+  $('panels').replaceChildren();
+  $('reading').replaceChildren();
+  $('compareCaption').textContent = 'Calculating four seasonal plans…';
+  $('compareLegend').replaceChildren();
   clearTimeout(timer);
   days = [];
   study = null;
@@ -259,13 +271,28 @@ function compute() {
 }
 function respond({ data: r }) {
   if (r.id !== job) return;
+  if (r.stamp) {
+    if (r.stamp === requested) {
+      snapshot = r;
+      if ($('points').checked) paint();
+      else if (r.index === season && r.minute === minute)
+        updateMoment(E.sun(model.loc, E.dates[season], minute), r);
+    }
+    return;
+  }
   if (r.error) {
     $('report').textContent = r.error;
     $('grid').textContent = 'Check area';
-    $('description').textContent = r.error;
+    $('quickResult').textContent = 'No exposed samples · Review area ↓';
+    $('quickResult').hidden = false;
+    $('description').textContent = $('compareCaption').textContent = r.error;
+    $('exportStatus').textContent = r.error;
     return;
   }
-  if (r.study) study = r.study;
+  if (r.study) {
+    study = r.study;
+    paint();
+  }
   if (r.day) {
     days[r.index] = r.day;
     display();
@@ -273,31 +300,32 @@ function respond({ data: r }) {
   }
   if (r.lots) {
     lots = r.lots;
-    $('description').textContent =
-      cfg.target.name +
-      ' · Mean direct sunlight per point. ¹ Share with at least five continuous hours, existing → proposed.';
+    describeResults();
     $('table').innerHTML = summaryTable(days, study.pts.length);
     $('nearby').innerHTML =
-      (lots.length
-        ? lotTable(lots.slice(0, 8), true)
-        : '<p>No change detected at the tested times.</p>') +
-      `<p>Showing ${Math.min(lots.length, 8)} of ${lots.length} lots with changes, including the project parcel if affected. Areas use a separate 10 ft grid within 600 ft of the project bounds. ² First peak of new shade, or regained sun if no new shade. Overlapping areas should be counted only once.</p>`;
+      (lots.length ? lotTable(lots, true) : '<p>No change detected at the tested times.</p>') +
+      `<p>Showing ${lots.length} lots with changes, including the project parcel if affected. Areas use a separate 10 ft grid within 600 ft of the project bounds. ² First peak of new shade, or regained sun if no new shade. Overlapping areas should be counted only once.</p>`;
     $('nearby')
       .querySelectorAll('button')
       .forEach(
         (b) =>
           (b.onclick = () => {
+            remember();
+            openPage('studio');
             cfg.target = lotRef(city.parcels.find((p) => p.gid === lots[+b.dataset.lot].gid));
             refresh();
             window.scrollTo(0, 0);
           }),
       );
     ready(true);
+    updateReading();
+    if (!$('compare').hidden) renderPanels();
+    exportStatus();
   }
 }
 function analyze() {
   const E = shadowEngine();
-  let data, parcels, pending;
+  let data, parcels, pending, full;
   self.onmessage = ({ data: r }) => {
     if (r.buildings) {
       data = E.dataset(r);
@@ -305,10 +333,17 @@ function analyze() {
       return;
     }
     const { id, cfg, season } = r;
+    if (r.stamp) {
+      if (id !== pending || !full) return;
+      const samples = new Uint8Array(full.pts.length);
+      const counts = E.instant(full, E.dates[r.index], r.minute, samples);
+      self.postMessage({ ...r, counts, samples }, [samples.buffer]);
+      return;
+    }
     pending = id;
     try {
-      const full = E.prepare(data, cfg),
-        { pts, spacing, local, missing } = full;
+      full = E.prepare(data, cfg);
+      const { pts, spacing, local, missing } = full;
       self.postMessage({ id, study: { pts, spacing, local, missing } });
       let i = 0;
       function next() {
@@ -335,7 +370,11 @@ function refresh(recenter = true) {
   endTool();
   model = E.model(data, cfg);
   $('project').textContent = cfg.title;
+  $('restore').disabled = !past.length;
+  $('points').checked = cfg.target.z > 0;
   const opts = nearest(model.box).slice(0, 14);
+  $('areaName').hidden = !!(cfg.target.join || cfg.target.gid);
+  $('areaName').value = cfg.target.name;
   $('target').innerHTML =
     '<option value="">' +
     esc(cfg.target.name) +
@@ -347,14 +386,18 @@ function refresh(recenter = true) {
   $('edits').innerHTML = cfg.changes
     .map((o, i) => {
       const item = data.dict.get(o.row);
-      return `<div class="edit"><div class="row"><label for="h${i}">${item ? 'Row ' + item.row + ' · ' + (item.h ? item.h + ' ft mapped' : 'height unknown') : 'Drawn volume ' + (i + 1)}</label><span><input type="number" value="${o.h}" id="h${i}" min="0" max="1000" step="any" aria-label="Proposed height ${i + 1}"> ft</span></div>
+      return `<div class="edit" title="${item ? 'City GIS row ' + item.row : 'User-drawn building'}"><div class="row"><label for="h${i}">${item ? 'Proposed <small>· ' + (item.h ? item.h + ' ft existing' : 'height unknown') + '</small>' : 'Drawn volume ' + (i + 1)}</label><span><input type="number" value="${o.h}" id="h${i}" min="0" max="1000" step="any" aria-label="Proposed height ${i + 1}"> ft</span></div>
     <input id="bar${i}" type="range" min="0" max="${Math.max(300, Math.ceil(o.h))}" step="1" value="${o.h}" aria-label="Change proposed height ${i + 1}"></div>`;
     })
     .join('');
   cfg.changes.forEach((o, i) => {
     const b = $('bar' + i),
       h = $('h' + i);
+    let adjusting = false;
+    b.onchange = () => (adjusting = false);
     b.oninput = () => {
+      if (!adjusting) remember();
+      adjusting = true;
       o.h = +b.value;
       h.value = o.h;
       compute();
@@ -364,6 +407,7 @@ function refresh(recenter = true) {
         h.value = o.h;
         return;
       }
+      remember();
       o.h = +h.value;
       b.max = Math.max(300, Math.ceil(o.h));
       b.value = o.h;
@@ -373,10 +417,11 @@ function refresh(recenter = true) {
   $('remove').disabled = cfg.changes.length === 1;
   $('z').value = cfg.target.z;
   $('cap').value = cfg.cap;
-  if (recenter) fit();
+  if (recenter) fit(E.sun(model.loc, E.dates[season], minute).altitude > 15);
   compute();
 }
 function chooseBuilding(a, parcel) {
+  remember();
   const [x, y] = E.center(a);
   const lot =
     parcel || city.parcels.find((o) => o.addr && distance(o, a) === 0 && E.inside(x, y, o.polys));
@@ -392,11 +437,13 @@ function chooseBuilding(a, parcel) {
   refresh();
 }
 function focusPlace(p) {
+  openPage('studio');
   if (p.join) {
     if (p.code === 43) {
       alert('This open space is a rooftop. Draw a receiving area and set its verified height.');
       return;
     }
+    remember();
     cfg.target = parkRef(p);
     refresh();
     return;
@@ -418,6 +465,8 @@ function startTool(name, msg, p = null) {
     alert('Up to 50 volumes per study.');
     return;
   }
+  $('pickBar').hidden = true;
+  $('mapPane').scrollIntoView({ block: 'nearest' });
   tool = name;
   sketch = [];
   newLot = p;
@@ -425,10 +474,15 @@ function startTool(name, msg, p = null) {
   $('drawBar').hidden = false;
   $('undo').hidden = $('finish').hidden = tool === 'multi';
   $('plan').classList.add('drawing');
-  if (mode === 'hours' || mode === 'old') mode = 'diff';
+  $('export').disabled = true;
+  stopPlay();
+  mode = 'diff';
   paint();
 }
 function endTool() {
+  if (tool === 'first' && view) fit();
+  $('export').disabled = false;
+  $('pickBar').hidden = true;
   tool = '';
   sketch = [];
   newLot = null;
@@ -441,6 +495,7 @@ function finish() {
     alert('Draw a simple outline of at least three corners without crossing an edge.');
     return;
   }
+  remember();
   if (tool === 'area') cfg.target = { name: 'Custom area', polys: [[sketch]], z: 0 };
   if (tool === 'first')
     cfg = {
@@ -450,7 +505,12 @@ function finish() {
       target: parkRef(nearest(newLot)[0]),
     };
   if (tool === 'new')
-    cfg = { title: 'New building', changes: [{ ring: sketch, h: 100 }], cap: 75, target: cfg.target };
+    cfg = {
+      title: 'New building',
+      changes: [{ ring: sketch, h: 100 }],
+      cap: 75,
+      target: cfg.target,
+    };
   if (tool === 'draw') cfg.changes.push({ ring: sketch, h: tall() || 100 });
   refresh();
 }
@@ -458,8 +518,10 @@ function pick(x, y) {
   const q = { l: x, r: x, b: y, t: y };
   const contains = (a) => E.intersects(a, q) && E.inside(x, y, a.polys);
   if (tool && tool !== 'multi') {
-    if (sketch.length >= 6 && Math.hypot(x - sketch[0], y - sketch[1]) * view.scale < 9) return finish();
-    if (sketch.length >= 2 && Math.hypot(x - sketch.at(-2), y - sketch.at(-1)) * view.scale < 3) return;
+    if (sketch.length >= 6 && Math.hypot(x - sketch[0], y - sketch[1]) * view.scale < 9)
+      return finish();
+    if (sketch.length >= 2 && Math.hypot(x - sketch.at(-2), y - sketch.at(-1)) * view.scale < 3)
+      return;
     if (x <= 745000 || x >= 776000 || y <= 2950000 || y >= 2976000) {
       alert('Choose a point within the Cambridge map.');
       return;
@@ -474,24 +536,29 @@ function pick(x, y) {
       $('instruction').textContent = 'Select another mapped building.';
       return;
     }
+    remember();
     cfg.changes.push({ row: b.row, h: tall() || 100 });
     refresh(false);
     return;
   }
-  if (b) {
-    chooseBuilding(b);
-    return;
-  }
   const park = city.parks.find((a) => filterParks(a) && contains(a)),
     lot = city.parcels.find(contains);
-  if (park || lot) {
-    cfg.target = park ? parkRef(park) : lotRef(lot);
-    refresh(false);
-  }
+  inspect(b, park, lot);
 }
 function enableMap() {
   const c = $('plan');
-  let down = null;
+  let down = null,
+    pinch = null;
+  const touches = new Map();
+  function fingers() {
+    const [a, b] = touches.values();
+    const rect = c.getBoundingClientRect();
+    return {
+      x: (a.x + b.x) / 2 - rect.left - rect.width / 2,
+      y: (a.y + b.y) / 2 - rect.top - rect.height / 2,
+      span: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+    };
+  }
   function zoom(f, x = 0, y = 0) {
     const prev = view.scale;
     view.scale = Math.max(0.022, Math.min(24, prev * f));
@@ -501,7 +568,8 @@ function enableMap() {
   }
   $('plus').onclick = () => zoom(1.4);
   $('minus').onclick = () => zoom(1 / 1.4);
-  $('fit').onclick = fit;
+  $('fit').onclick = () => fit();
+  $('reach').onclick = () => fit(true);
   c.onwheel = (e) => {
     e.preventDefault();
     zoom(
@@ -511,12 +579,27 @@ function enableMap() {
     );
   };
   c.onpointerdown = (e) => {
-    if (e.isPrimary) {
+    c.setPointerCapture(e.pointerId);
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touches.size === 1) {
       down = { x: e.clientX, y: e.clientY, v: { ...view } };
-      c.setPointerCapture(e.pointerId);
+    } else {
+      down = null; // No tap or drawing vertex at the end of a pinch.
+      pinch = { ...fingers(), v: { ...view } };
     }
   };
   c.onpointermove = (e) => {
+    if (!touches.has(e.pointerId)) return;
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && touches.size === 2) {
+      const { x, y, span } = fingers(),
+        v = pinch.v;
+      view.scale = Math.max(0.022, Math.min(24, (v.scale * span) / pinch.span));
+      view.x = v.x + pinch.x / v.scale - x / view.scale;
+      view.y = v.y - pinch.y / v.scale + y / view.scale;
+      paint();
+      return;
+    }
     if (!down || !e.isPrimary) return;
     const x = e.clientX - down.x,
       y = e.clientY - down.y;
@@ -527,8 +610,12 @@ function enableMap() {
       paint();
     }
   };
-  c.onpointercancel = () => (down = null);
+  c.onpointercancel = c.onlostpointercapture = (e) => {
+    if (touches.delete(e.pointerId)) down = pinch = null;
+  };
   c.onpointerup = (e) => {
+    touches.delete(e.pointerId);
+    pinch = null;
     if (!down || !e.isPrimary) return;
     const tapped = !down.moved;
     down = null;
@@ -548,8 +635,16 @@ function enableMap() {
       paint();
     }
   };
+  let w = 0,
+    h = 0;
   new ResizeObserver(() => {
-    if (view) fit();
+    if (!c.clientWidth || !c.clientHeight || (w === c.clientWidth && h === c.clientHeight)) return;
+    const widthChanged = w !== c.clientWidth;
+    w = c.clientWidth;
+    h = c.clientHeight;
+    if (!view) return;
+    if (widthChanged && !tool) fit(E.sun(model.loc, E.dates[season], minute).altitude > 15);
+    else paint(); // A sidebar or legend changing height must not undo a user's zoom.
   }).observe(c);
 }
 function saveFile(file, content, mime) {
@@ -565,7 +660,11 @@ function csv(rows, file) {
     (typeof item === 'string' && /^[=+\-@\t\r]/.test(item) ? "'" : '') +
     String(item ?? '').replaceAll('"', '""') +
     '"';
-  saveFile(file, rows.map((row) => row.map(quote).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+  saveFile(
+    file,
+    rows.map((row) => row.map(quote).join(',')).join('\r\n'),
+    'text/csv;charset=utf-8',
+  );
 }
 function outputData() {
   const rows = [
@@ -669,6 +768,8 @@ function scenario() {
     crs: 'EPSG:2249',
     sources: city.meta.layers,
     title: cfg.title,
+    author: cfg.author,
+    notes: cfg.notes,
     cap: cfg.cap,
     changes: cfg.changes,
     target: {
@@ -683,7 +784,8 @@ function scenario() {
 function loadCase(o) {
   const height = (h) => Number.isFinite(h) && h >= 0 && h <= 1000;
   const outline = (r) =>
-    E.valid(r) && r.every((v, i) => (i % 2 ? v > 2950000 && v < 2976000 : v > 745000 && v < 776000));
+    E.valid(r) &&
+    r.every((v, i) => (i % 2 ? v > 2950000 && v < 2976000 : v > 745000 && v < 776000));
   const name = (s) => typeof s === 'string' && s.trim() && s.length <= 150;
   if (
     o.version !== 1 ||
@@ -720,25 +822,39 @@ function loadCase(o) {
         : null;
   if (!target) throw Error('Unknown study area.');
   target.z = a.z;
-  return { title: o.title, changes, cap: o.cap, target };
+  const author = typeof o.author === 'string' ? o.author.slice(0, 54) : '';
+  const notes = typeof o.notes === 'string' ? o.notes.slice(0, 350) : '';
+  return { title: o.title, changes, cap: o.cap, target, author, notes };
 }
 function controls() {
   enableMap();
   $('cap').onchange = () => {
     if ($('cap').value && $('cap').validity.valid) {
+      remember();
       cfg.cap = +$('cap').value;
       compute();
     } else $('cap').value = cfg.cap;
   };
   $('z').onchange = () => {
     if ($('z').value && $('z').validity.valid) {
+      remember();
       cfg.target.z = +$('z').value;
+      $('points').checked = cfg.target.z > 0;
       compute();
     } else $('z').value = cfg.target.z;
+  };
+  $('areaName').onchange = () => {
+    const name = $('areaName').value.trim();
+    if (name && name !== cfg.target.name) {
+      remember();
+      cfg.target.name = name;
+      refresh(false);
+    } else $('areaName').value = cfg.target.name;
   };
   $('target').onchange = () => {
     const p = city.parks.find((p) => p.join === +$('target').value);
     if (p) {
+      remember();
       cfg.target = parkRef(p);
       refresh();
     }
@@ -754,51 +870,20 @@ function controls() {
   };
   $('remove').onclick = () => {
     if (cfg.changes.length > 1) {
+      remember();
       cfg.changes.pop();
       refresh();
     }
   };
-  $('cancel').onclick = () => {
-    endTool();
-    fit();
-  };
+  $('cancel').onclick = endTool;
   $('finish').onclick = finish;
-  document.querySelectorAll('#seasons button').forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        season = i;
-        if (days[i]) display();
-        else $('report').textContent = 'Calculating…';
-        paint();
-      }),
-  );
-  document.querySelectorAll('#modes button').forEach(
-    (b) =>
-      (b.onclick = () => {
-        mode = b.dataset.view;
-        paint();
-      }),
-  );
-  $('minute').oninput = (e) => {
-    minute = +e.target.value;
-    paint();
-  };
-  for (const h of [6, 9, 12, 15, 18, 20]) {
-    const b = document.createElement('button');
-    b.textContent = (h % 12 || 12) + (h < 12 ? 'a' : 'p');
-    b.style.left = ((h * 60 - 300) / 920) * 100 + '%';
-    b.onclick = () => {
-      minute = $('minute').value = h * 60;
-      if (mode === 'hours') mode = 'diff';
-      paint();
-    };
-    $('ticks').appendChild(b);
-  }
+  enableReview();
   $('example').onclick = () => {
+    remember();
     cfg = demo();
-    mode = 'diff';
-    minute = $('minute').value = 720;
-    season = 3;
+    $('points').checked = false;
+    openPage('studio');
+    changeTime(3, 720, 'diff');
     refresh();
   };
   $('save').onclick = () =>
@@ -809,7 +894,10 @@ function controls() {
     if (!f) return;
     try {
       if (f.size > 2000000) throw Error('File too large.');
-      cfg = loadCase(JSON.parse(await f.text()));
+      const loaded = loadCase(JSON.parse(await f.text()));
+      remember();
+      openPage('studio');
+      cfg = loaded;
       refresh();
       window.scrollTo(0, 0);
     } catch (err) {
@@ -817,18 +905,12 @@ function controls() {
     }
     e.target.value = '';
   };
-  $('titleEdit').onclick = () => {
-    const t = prompt('Study title', cfg.title)?.trim();
-    if (t) {
-      cfg.title = t.slice(0, 65);
-      $('project').textContent = cfg.title;
-      $('sheets').replaceChildren();
-    }
-  };
   $('csv').onclick = outputData;
   $('timeline').onclick = timesCSV;
-  $('lotsCSV').onclick = outputLots;
-  $('print').onclick = $('print2').onclick = () => {
+  $('exportLots').onclick = $('lotsCSV').onclick = outputLots;
+  $('print2').onclick = () => $('export').click();
+  $('print').onclick = () => {
+    $('files').close();
     makeReport();
     window.print();
   };
@@ -878,7 +960,7 @@ function controls() {
     if (!e.target.closest('.search')) $('suggest').replaceChildren();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
+    if (e.key === 'Escape' && !$('files').open) {
       endTool();
       $('suggest').replaceChildren();
     }
