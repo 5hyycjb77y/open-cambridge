@@ -184,3 +184,39 @@ test("Walk links carry the chosen minute and simulated day across midnight", () 
   assert.deepEqual(m.cambridgeClock(Date.parse("2026-12-27T04:55:00Z")), { day: "saturday", minute: 1435 });
   assert.deepEqual(m.cambridgeClock(Date.parse("2026-06-22T04:00:00Z")), { day: "weekday", minute: 0 });
 });
+
+test("local departures cover parking approaches and restore identical citywide trips after a jump", () => {
+  const road = (from, to, x, y, spaces) => [
+    from + " St", "0", 480, "", from, to, true, [x * 10, 0, y * 10, 0],
+    [Array(24).fill(120)], 6, 14, spaces ? [70, 130] : [],
+  ];
+  // On the first trip the central block has no legal curb. A departing
+  // car starts on A and the same car ultimately parks on C.
+  const sample = m.read({
+    days: ["weekday"],
+    streets: [
+      road("A", "B", -1000, 0, true), road("B", "C", 0, 2000, false),
+      road("C", "D", 2000, 3000, true), road("E", "F", 7000, 8800, true),
+    ],
+    trips: {
+      periods: ["morning", "midday"],
+      pace: { weekday: Array.from({ length: 24 }, (_, h) => [h % 2, 1]) },
+      routes: [[1, 1, [90, 150], [1]], [1, 1, [180, 60], [3]]],
+    },
+  });
+  const all = m.traffic(sample, "weekday", 17, []);
+  const local = m.traffic(sample, "weekday", 17, []);
+  for (const [minute, x] of [[480, -700], [481, 2720], [481, 1010], [481, 7240], [1438, -700], [2, 2620], [480, 7480]]) {
+    const here = c => {
+      const p = m.locate(sample, c, minute);
+      return p.state !== "gone" && Math.hypot(p.x - x, p.y) < 250;
+    };
+    const whole = all(minute, 10), candidates = local(minute, 10, x, 0, 250);
+    assert.ok(candidates.length < whole.length);
+    assert.deepEqual(candidates.filter(here), whole.filter(here));
+    if (x < 0 || x > 2200) assert.ok(candidates.some(here), String(x));
+  }
+  assert.deepEqual(local(480, 10), all(480, 10));
+  // A previous unbounded call must not limit a later search either.
+  assert.deepEqual(local(728, 10, 1000, 0, 10000), all(728, 10));
+});
