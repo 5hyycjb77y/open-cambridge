@@ -8,11 +8,12 @@ import { facadeBatches } from "./avenue-batches.mjs";
 import { roofField } from "./avenue-light.mjs";
 import { illustrationHeight } from "./avenue-catalog.mjs";
 import { isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
-import { districtFrames, faceDistance } from "./district-frames.mjs";
+import { districtFrames, faceDistance, openWallRuns } from "./district-frames.mjs";
 import { districtWall, finishes } from "./district-wall.mjs";
 import { cycleParking } from "./district-racks.mjs";
 import { ornaments } from "./district-ornament.mjs";
 import { frontage } from "./district-frontage.mjs";
+import { wallSections } from "./shopfronts/arcade.mjs";
 import * as harvard from "./district-harvard.mjs";
 import * as mit from "./district-mit.mjs";
 import * as kendall from "./district-kendall.mjs";
@@ -256,6 +257,21 @@ export function openPorch(faces, opened) {
   faces.splice(0, faces.length, ...kept);
 }
 
+// Fit the upper and lower finishes to the same surveyed wall. Preserve
+// the existing surface between the non-overlapping bands, including at
+// the foot of any part of the wall that meets a neighbouring wing.
+export function returnBands(f, bands) {
+  const zones = [];
+  let edge = -Infinity;
+  for (const [left, right, top, finish] of bands) {
+    if (left > edge) zones.push([edge, left, -Infinity, Infinity, 0]);
+    zones.push([left, right, top, Infinity, 0], [left, right, -Infinity, top, 0, finish]);
+    edge = right;
+  }
+  zones.push([edge, Infinity, -Infinity, Infinity, 0]);
+  return wallSections(f, zones);
+}
+
 // Use the same height for shadows and distant silhouettes as at the curb.
 export function districtHeight(b, active) {
   const study = districtStudy(b);
@@ -399,7 +415,21 @@ export function districtLayer({
           if (gravel && f.base <= 3 && f.dist <= 400) gravel.writer(f)(...strip);
         };
         const custom = draw(f, pen, study);
-        if (!custom && !frontage(f, pen, study)) continue;
+        if (!custom && study.returns) {
+          // Some studies suppress the standard wall grid but describe
+          // their own secondary elevations. Clip these at adjoining
+          // wings before fitting the bays to the remaining width.
+          const bands = [];
+          for (const side of openWallRuns(b, f, near)) {
+            const wall = pens.writer(side);
+            wall.form = details.writer(side);
+            const offset = (side.X - f.X) * f.u + (side.Y - f.Y) * f.v;
+            for (const [left, right, top, tone] of study.returns(side, wall) ?? []) {
+              bands.push([offset + left, offset + right, side.base + top, paint(tone, study.kind)]);
+            }
+          }
+          if (bands.length) f.recess = returnBands(f, bands);
+        } else if (!custom && !frontage(f, pen, study)) continue;
         if (f.walkLevel) {
           const { X, Y, u, v } = f;
           const base = f.rise ? terrain.elevationAt(X, Y) - f.rise(0, 0) : 0;

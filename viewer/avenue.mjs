@@ -7,7 +7,7 @@ import * as T from "three";
 import { dimensions, wallTone } from "./building-geometry.mjs";
 import { shadeArchitecture } from "./architecture.js";
 import { wallSupports } from "./entry.js";
-import { districtFrames, wallDirection } from "./district-frames.mjs";
+import { districtFrames, insideRing as within, openWallRuns, wallDirection } from "./district-frames.mjs";
 import { closest, axisSegments, studyFor, illustrationHeight } from "./avenue-catalog.mjs";
 import { roofField, shaded, streetShade } from "./avenue-light.mjs";
 import { facadeBatches } from "./avenue-batches.mjs";
@@ -30,14 +30,7 @@ export function onAvenue(streets, x, y, radius = 325) {
   return avenueDistance(streets, x, y) < radius;
 }
 
-function within(r, x, y) {
-  let inside = false;
-  for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
-    if (r[i + 1] > y !== r[j + 1] > y && x < r[i] + ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1]))
-      inside = !inside;
-  }
-  return inside;
-}
+export { openWallRuns };
 
 export function frontFrame(b, r, tris, lines, wrap = false) {
   // Straus Hall has a small notch next to the gabled end. Stop before it.
@@ -117,52 +110,6 @@ export function exposedReturn(b, side, front, near) {
     }
   }
   return true;
-}
-
-// A deep courtyard can face away from the road or meet a second wing
-// halfway along a side. Keep the supported plane and split the ornament
-// wherever a wall (including a return of this building) meets it.
-export function openWallRuns(b, f, near) {
-  const { X, Y, u, v, w } = f;
-  if (w < 12 || wallDirection(b, X + u * w / 2, Y + v * w / 2, v, -u, w) !== 1) return [];
-  const endX = X + u * w, endY = Y + v * w;
-  const lowX = Math.min(X, endX) - 4, lowY = Math.min(Y, endY) - 4;
-  const highX = Math.max(X, endX) + 4, highY = Math.max(Y, endY) + 4;
-  const polygons = [];
-  for (const other of near) {
-    if (other[2] !== "BLDG") continue;
-    const [l, s, r, n] = other.box;
-    if (l <= highX && r >= lowX && s <= highY && n >= lowY)
-      for (const polygon of other[3]) polygons.push(polygon);
-  }
-  function blocked(d, offset) {
-    const x = 10 * (X + u * d + v * offset), y = 10 * (Y + v * d - u * offset);
-    for (const polygon of polygons) {
-      if (!within(polygon[0], x, y)) continue;
-      let hole = false;
-      for (let j = 1; j < polygon.length; j++)
-        if (within(polygon[j], x, y)) { hole = true; break; }
-      if (!hole) return true;
-    }
-    return false;
-  }
-  const parts = [], n = Math.ceil(w), step = w / n;
-  let start = 0;
-  for (let i = 0; i <= n; i++) {
-    const sample = (i + .5) * step;
-    if (i < n && !blocked(sample, 1.25) && !blocked(sample, 4)) continue;
-    const length = (i - start) * step;
-    if (length >= 12) {
-      // Keep the existing end caps at MIT and the continuous corners
-      // of City Hall. Other drawings stop at the first and last clear samples.
-      const mainGroup = f.row === 17064 || f.row === 17065 || f.row === 17066;
-      const inset = f.row === 5030 ? 0 : mainGroup ? .35 : step / 2;
-      const d = start * step + inset;
-      parts.push({ ...f, X: X + u * d, Y: Y + v * d, w: length - 2 * inset });
-    }
-    start = i + 1;
-  }
-  return parts;
 }
 
 // Only footprints that reach the actual wall survey can interrupt a

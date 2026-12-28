@@ -2,7 +2,7 @@
 // north, height and drawing dimensions are all in US survey feet.
 import { streetDirection } from "./entry.js";
 
-function inside(r, x, y) {
+export function insideRing(r, x, y) {
   let hit = false;
   for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
     if (r[i + 1] > y !== r[j + 1] > y && x < r[i] + ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1]))
@@ -17,7 +17,7 @@ export function wallDirection(b, X, Y, nx, ny, w, inset) {
     b[3].some((poly) => {
       const x = (X + nx * t + ny * s) * 10,
         y = (Y + ny * t - nx * s) * 10;
-      return inside(poly[0], x, y) && !poly.slice(1).some((r) => inside(r, x, y));
+      return insideRing(poly[0], x, y) && !poly.slice(1).some((r) => insideRing(r, x, y));
     });
   // Footprints and roof models can be from different years. A centre sample
   // alone can land inside a porch. Never guess which side of an interior
@@ -29,6 +29,52 @@ export function wallDirection(b, X, Y, nx, ny, w, inset) {
     for (const s of [0, -w * 0.32, w * 0.32]) score += +test(s, -depth) - +test(s, depth);
     if (score) return Math.sign(score);
   }
+}
+
+// A deep courtyard can face away from the road or meet a second wing
+// halfway along a side. Keep the supported plane and split the ornament
+// wherever a wall (including a return of this building) meets it.
+export function openWallRuns(b, f, near) {
+  const { X, Y, u, v, w } = f;
+  if (w < 12 || wallDirection(b, X + u * w / 2, Y + v * w / 2, v, -u, w) !== 1) return [];
+  const endX = X + u * w, endY = Y + v * w;
+  const lowX = Math.min(X, endX) - 4, lowY = Math.min(Y, endY) - 4;
+  const highX = Math.max(X, endX) + 4, highY = Math.max(Y, endY) + 4;
+  const polygons = [];
+  for (const other of near) {
+    if (other[2] !== "BLDG") continue;
+    const [l, s, r, n] = other.box;
+    if (l <= highX && r >= lowX && s <= highY && n >= lowY)
+      for (const polygon of other[3]) polygons.push(polygon);
+  }
+  function blocked(d, offset) {
+    const x = 10 * (X + u * d + v * offset), y = 10 * (Y + v * d - u * offset);
+    for (const polygon of polygons) {
+      if (!insideRing(polygon[0], x, y)) continue;
+      let hole = false;
+      for (let j = 1; j < polygon.length; j++)
+        if (insideRing(polygon[j], x, y)) { hole = true; break; }
+      if (!hole) return true;
+    }
+    return false;
+  }
+  const parts = [], n = Math.ceil(w), step = w / n;
+  let start = 0;
+  for (let i = 0; i <= n; i++) {
+    const sample = (i + .5) * step;
+    if (i < n && !blocked(sample, 1.25) && !blocked(sample, 4)) continue;
+    const length = (i - start) * step;
+    if (length >= 12) {
+      // Keep the existing end caps at MIT and the continuous corners
+      // of City Hall. Other drawings stop at the first and last clear samples.
+      const mainGroup = f.row === 17064 || f.row === 17065 || f.row === 17066;
+      const inset = f.row === 5030 ? 0 : mainGroup ? .35 : step / 2;
+      const d = start * step + inset;
+      parts.push({ ...f, X: X + u * d, Y: Y + v * d, w: length - 2 * inset });
+    }
+    start = i + 1;
+  }
+  return parts;
 }
 
 // Refit drawing spans separately from wall UV regions. Keep the original
