@@ -122,7 +122,7 @@ import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorial
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
-import { frameRide, rideHeading, seatRide } from "./ride-camera.js";
+import { frameBoat, frameRide, rideHeading, seatRide } from "./ride-camera.js";
 import { column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
@@ -134,6 +134,8 @@ import { staleReport, trainCard } from "./rail.js";
 import { walkBuses, stopStatus } from "./walk-buses.js";
 import { walkGrandJunction } from "./walk-gj.js";
 import { riverCrews } from "./walk-crews.mjs";
+import { quadOuting } from "./quad-outing.mjs";
+import { dockApproach, landingHeight, landingStep } from "./riverside-landing.mjs";
 import { techDinghies } from "./tech-dinghies.mjs";
 import { moored } from "./memorial-river.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
@@ -659,7 +661,7 @@ function tickCars(dt) {
   // Accelerated sky playback can skip hours in one frame. Rebuild the
   // matching traffic once on pause, never on each intermediate frame.
   const paused = machine && timeMachine.fastForwarding;
-  const s = at(), show = available && !paused && (ride?.car || cars.covers(s.x, s.y));
+  const s = at(), show = available && !paused && ((ride?.car && !ride.boat) || cars.covers(s.x, s.y));
   if (show !== carsShown()) {
     cars.group.visible = show;
     cars.choose(null);
@@ -702,7 +704,7 @@ function carPanel(machine, paused = false) {
   put("carClock", paused ? "Paused" : cars.clock());
   $("carDay").value = cars.day;
   if (document.activeElement !== $("carRail")) $("carRail").value = Math.floor(cars.minute % 1440);
-  for (const id of ["carDay", "carRail", "carNow"]) $(id).disabled = machine || !!ride?.car;
+  for (const id of ["carDay", "carRail", "carNow"]) $(id).disabled = machine || (!!ride?.car && !ride.boat);
   $("carRail").setAttribute("aria-valuetext", cars.clock());
   put("carNote", paused ? "Pause the Time Machine to show simulated cars at the selected time."
     : !cars.covers(s.x, s.y) ? "No simulated traffic here. It covers Harvard Square to Kendall Square."
@@ -748,7 +750,7 @@ function toStreet() {
 async function drive() {
   if (!$("carOffers").hidden) return offerCars(false);
   if (carScenario()) return notice("Switch to today’s streets to ride in a simulated car.");
-  if (ride?.drone) getOut();
+  if (ride?.drone || ride?.boat) getOut();
   timeMachine.pause();
   toStreet();
   if (state.bike) clearBike(); // coast to a stop, and stay on the bike until a car is chosen
@@ -768,7 +770,7 @@ async function drive() {
 function offerCars(on) {
   $("carOffers").hidden = !on;
   $("carPanel").classList.toggle("offering", on);
-  $("drive").setAttribute("aria-pressed", String(on || !!ride?.car));
+  $("drive").setAttribute("aria-pressed", String(on || (!!ride?.car && !ride.boat)));
   $("drive").classList.toggle("on", on);
   if (!on) return;
   listOffers();
@@ -845,7 +847,92 @@ function seatView(seat) {
   carsUI = 0;
   dirty = true;
 }
+// The quad at Riverside Boat Club. It counts as a car for the view and the exits:
+// `ride.boat` marks what differs. quad-outing.mjs moves it.
+const quad = quadOuting();
+const dockHint = "The drawbridge is down. Tap + or walk forward to take the free seat.";
+let quadNear = false, quadHint = false, quadUI = 0;
+const riverOpen = () => !!river?.visible && !state.roof && !state.plain && !utilities.mode && !network.mode && $("activity").checked;
+function tickQuad(dt) {
+  if (ride?.boat) return;
+  const afoot = !!crews?.group.visible && riverOpen() && onFoot(), s = afoot ? at() : null;
+  const near = !!s && quad.beside(s.x, s.y);
+  if (near !== quadNear) {
+    quadNear = near;
+    $("quadPrompt").hidden = !near;
+    if (near && $("notice").textContent === dockHint) $("notice").hidden = true;
+  }
+  if (near) quadHint = true;
+  if (s && !quadHint && Math.hypot(s.x + 1052, s.y + 7215) < 60) {
+    quadHint = true;
+    notice(dockHint, 5500);
+  }
+}
+function boardQuad() {
+  if (!quadNear || ride) return;
+  const { look } = walker;
+  if (document.pointerLockElement) document.exitPointerLock();
+  trips?.close();
+  setWalk(false);
+  closeDetails();
+  hideTreeCard();
+  clearTurn();
+  showTrainCard(null);
+  offerCars(false);
+  openWardrobe(false);
+  held.clear();
+  quadNear = false;
+  $("quadPrompt").hidden = true;
+  quad.board({ kit: look.topColor, legwear: look.bottomColor, skin: look.skin, locks: look.hairColor, long: ["long", "ponytail", "bun"].includes(look.hair) });
+  ride = { car: true, boat: true, target: { route: "Charles River" }, seat: walker.view === "first", orbit: 0, elevation: 0, zoom: 0.62, duck: 0 };
+  document.body.dataset.riding = "boat";
+  $("quadPanel").hidden = false;
+  $("quadView").textContent = ride.seat ? "Outside view" : "Bow seat";
+  updateBikeUI();
+  advanceQuad(0);
+  canvas.focus({ preventScroll: true });
+  notice($("quadPad").offsetWidth ? "Hold Row to go. Steer with the arrows." : "W to row, Shift to sprint, S to stop and back up, A and D to steer. V changes the view.", 7500);
+}
+function quadView() {
+  if (!ride?.boat) return;
+  ride.seat = !ride.seat;
+  ride.orbit = ride.elevation = 0;
+  $("quadView").textContent = ride.seat ? "Outside view" : "Bow seat";
+  dirty = true;
+}
+// F steps out at the dock. Away from it, say how to finish.
+function leaveQuad() {
+  if (quad.home()) getOut("Back on the dock. Nice row.");
+  else notice("Row back to Riverside's dock to step out, or press Esc to finish here.", 4500);
+}
+function advanceQuad(dt) {
+  if (dt && !riverOpen()) return getOut("The river is turned off, so you're back on the dock.");
+  const has = (...keys) => keys.some((k) => held.has(k));
+  const said = dt ? quad.step({ row: has("w", "ArrowUp"), back: has("s", "ArrowDown"), left: has("a", "ArrowLeft"), right: has("d", "ArrowRight"), sprint: has("Shift") },
+    Math.min(dt, 0.1), crews?.drive ?? 0.317, crews?.shown) : "";
+  if (said && performance.now() > (ride.said ?? 0)) {
+    ride.said = performance.now() + 5000;
+    notice(said);
+  }
+  const { boat } = quad;
+  ride.pose = { at: [boat.x, boat.y], lift: -4.5, heading: boat.heading, reach: 6.9 };
+  ride.yaw = ride.seat ? boat.heading : rideHeading(ride.yaw, boat.heading, dt * 0.45);
+  // Come down to the water to follow the boat under a bridge.
+  ride.duck += ((quad.bridge < 150 ? 1 : 0) - ride.duck) * (1 - Math.exp(-dt * 1.6));
+  if ((quadUI -= dt) <= 0) {
+    quadUI = 0.2;
+    const now = quad.reading();
+    $("quadSplit").textContent = now.split;
+    $("quadRate").textContent = now.rate;
+    $("quadMeters").textContent = now.meters.toLocaleString("en-US");
+    const call = quad.clock < 0 ? "Shoving off" : quad.call || (quad.home() && boat.distance > 150 ? "At the dock. Press F to step out" : "");
+    if ($("quadCall").textContent !== call) $("quadCall").textContent = call;
+  }
+  dirty = true;
+  if (needsBlock(ride.pose.at, anchor, pendingCenter)) loadBlock().catch(error);
+}
 function advanceDrive(dt) {
+  if (ride.boat) return advanceQuad(dt);
   const pose = carsShown() ? cars.ridden() : null;
   if (!pose) return getOut(carsShown() ? "Your car left the map, so you're back on foot." : "");
   if (pose.hidden) return getOut("Your car turned into a lot or driveway, so you're back on foot.");
@@ -1049,6 +1136,7 @@ function stepOut(spot, yaw) {
 function getOut(message, dropOff = true) {
   if (ride?.drone) return landDrone(message, dropOff);
   if (!ride?.car) return;
+  if (ride.boat) return stepAshore(message, dropOff);
   const { pose, yaw } = ride;
   ride = null;
   delete document.body.dataset.riding;
@@ -1062,6 +1150,29 @@ function getOut(message, dropOff = true) {
   carsMoved = true;
   carsUI = lastUI = 0;
   if (pose && dropOff) stepOut(pose.at, yaw);
+  updateBikeUI();
+  if (message) notice(message, 4500);
+  dirty = true;
+}
+function stepAshore(message, dropOff) {
+  ride = null;
+  delete document.body.dataset.riding;
+  cam.clearViewOffset();
+  $("quadPanel").hidden = true;
+  held.clear();
+  lastUI = 0;
+  const [x, y] = quad.land();
+  if (dropOff) {
+    foot = [x, y];
+    pos = nav.nearest(x, y);
+    focusB = null;
+    selected = -1;
+    motion = createMotion();
+    state.yaw = -1.2;
+    state.tilt = 0;
+    history.replaceState(null, "", viewLink("point=" + Math.round(x) + "," + Math.round(y), state));
+    if (Math.hypot(x - anchor[0], y - anchor[1]) > stride) loadBlock().catch(error);
+  }
   updateBikeUI();
   if (message) notice(message, 4500);
   dirty = true;
@@ -2861,7 +2972,8 @@ function draw() {
       cam.updateProjectionMatrix();
     }
     cam.up.set(0, 1, 0);
-    if (ride.seat) seatRide(cam, ride);
+    if (ride.boat) frameBoat(cam, ride);
+    else if (ride.seat) seatRide(cam, ride);
     else frameRide(cam, ride, null, innerWidth, innerHeight);
   } else if (ride?.pose) {
     cam.near = STREET_NEAR;
@@ -2933,9 +3045,11 @@ function draw() {
     // The same clock holds the water still during reduced-motion redraws.
     riverStreets.riverWater().uniforms.time.value = streetTime;
   }
-  const rowing = !!river?.visible && !roof && !state.plain && !utilities.mode && !network.mode && $("activity").checked;
+  const rowing = riverOpen();
   if (rowing) {
-    crews ??= riverCrews(city, pocket.matches);
+    crews ??= Object.assign(riverCrews(city, pocket.matches), { guest: quad.guest });
+    // From the bow seat, draw the oars without the rower the eye belongs to.
+    quad.guest.first = !!ride?.boat && ride.seat;
     sails ??= techDinghies(city, moored, pocket.matches);
     const dim = Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.6 : 0);
     crews.update(cam, riverClock(), dim);
@@ -3027,6 +3141,8 @@ function draw() {
 // Keep the river comparison at one elevation. Use a drawn landing
 // only in the block and mode in which the walker can see it.
 function standingHeight(x, y) {
+  const boards = !state.plain && state.districts ? landingHeight(x, y) : null;
+  if (boards !== null) return boards;
   const ground = terrain.elevationAt(x, y);
   return ground + (((riverDesign && !state.plain) || onRiverWalk()) ? walkingHeight(x, y)
     : !state.plain && state.districts && district?.terraces?.length
@@ -3315,10 +3431,20 @@ function turnToPath() {
   focusB = null;
   dirty = true;
 }
+function towardDock(feet) {
+  return foot && onFoot() && state.districts && riverOpen() && !pendingTurn && dockApproach(foot, state.yaw, feet);
+}
 function step(feet) {
   if(placeBusy||localStep(feet))return;
   if (!$("turns").hidden) closeTurnMenu();
   if(onRiverWalk()&&!pendingTurn&&!state.roof)return stepRiver(feet);
+  const approach = towardDock(feet);
+  if (approach) {
+    const before = foot;
+    roam(approach.dir, approach.feet);
+    if (approach.arrived || foot === before) setWalk(false);
+    return;
+  }
   const prev = at();
   if (state.roof) foot = null;
   if (foot) {
@@ -3368,7 +3494,8 @@ function roam(dir, feet) {
   const s = at(),
     from = state.roof && focusB ? focusB : [s.x, s.y],
     step = [dir[0] * feet, dir[1] * feet];
-  const next = state.roof ? [from[0] + step[0], from[1] + step[1]] : walls.move(...from, ...step);
+  let next = state.roof ? [from[0] + step[0], from[1] + step[1]] : walls.move(...from, ...step);
+  if (!state.roof && !state.plain && state.districts) next = landingStep(from, next);
   if (Math.hypot(next[0] - from[0], next[1] - from[1]) < 0.0001) return;
   motion.arriving = false;
   // Keep the nearest street current for its name, turns and guided travel.
@@ -3702,6 +3829,7 @@ function frame() {
   }
   steerCar(dt);
   tickCars(dt);
+  tickQuad(dt);
   advanceRide(dt);
   if (bikes?.visible && !localView) {
     const s = at();
@@ -5034,7 +5162,7 @@ function controls(locate) {
     )
       return;
     if (e.key === "Escape") {
-      if (ride?.car || ride?.drone) return getOut("Back on foot.");
+      if (ride?.car || ride?.drone) return getOut(ride.boat ? "Back on Riverside's dock." : "Back on foot.");
       if (!$("carOffers").hidden) {
         offerCars(false);
         return $("drive").focus();
@@ -5058,7 +5186,7 @@ function controls(locate) {
       e.preventDefault();
       if (ride?.drone) return;
       if (ride?.car) {
-        if (ride.wheel) return;
+        if (ride.wheel || ride.boat) return;
         held.clear();
         if (!e.repeat) notice("The car drives itself. Choose Take the wheel to drive.");
         return;
@@ -5074,6 +5202,11 @@ function controls(locate) {
         }
       }
     }
+    if (key(e) === "f" && !e.repeat) {
+      if (ride?.boat) leaveQuad();
+      else if (quadNear) boardQuad();
+    }
+    if (key(e) === "v" && !e.repeat && ride?.boat) quadView();
     if (ride?.drone && key(e) === "v" && !e.repeat) return droneView();
     if (key(e) === "v" && !e.repeat && (onFoot() || cycling())) setWalkerView(walker.view === "third" ? "first" : "third");
     if (bikeActive() && key(e) === "b" && !e.repeat) {
@@ -5081,7 +5214,9 @@ function controls(locate) {
       soundBell();
     }
     if (e.key === " ") {
-      if (ride?.wheel && (e.target === canvas || e.target === document.body)) {
+      if (ride?.boat) {
+        if (e.target === canvas || e.target === document.body) e.preventDefault();
+      } else if (ride?.wheel && (e.target === canvas || e.target === document.body)) {
         e.preventDefault();
         held.add(" ");
       } else if (bikeActive() && (e.target === canvas || e.target === document.body)) {
@@ -5128,7 +5263,7 @@ function controls(locate) {
     if (ride) trips.stopFollowing();
     if (state.roof) changeView(false);
     if (state.bike) setBike(false, false);
-    if (!localView && !state.auto && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
+    if (!localView && !state.auto && !towardDock(1) && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
     setWalk(!state.auto);
   };
   $("walkerView").onclick = () => setWalkerView(walker.view === "third" ? "first" : "third");
@@ -5380,8 +5515,14 @@ function controls(locate) {
   $("carOffersOff").onclick = () => offerCars(false);
   $("carRide").onclick = () => getIn(cars.chosen);
   $("carOut").onclick = () => getOut("Back on foot.");
+  $("quadBoard").onclick = boardQuad;
+  $("quadOut").onclick = () => getOut("Back on Riverside's dock.");
+  $("quadView").onclick = () => {
+    quadView();
+    canvas.focus({ preventScroll: true });
+  };
   $("carTake").onclick = takeTheWheel;
-  for (const button of $("carPad").children) {
+  for (const button of [...$("carPad").children, ...$("quadPad").children]) {
     const key = button.dataset.key;
     button.onpointerdown = (e) => {
       e.preventDefault();

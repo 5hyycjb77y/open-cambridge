@@ -3,6 +3,7 @@
 // photographs taken on December 26, 2026, and their dimensions are
 // estimates. Sources and limits are in walk/DISTRICT-RIVERSIDE.md.
 
+import { float, gangway } from "./riverside-landing.mjs";
 import { archedBoard, porchBoard, schoolBoards } from "./district-riverside-signs.mjs";
 
 export const studies = {
@@ -90,7 +91,7 @@ export function boathouseGrove(flora, x, y, overlap = 0) {
     if (away < 520 + overlap) flora.tree(east, -north, size, !overlap && away > 330, habit);
   }
 }
-export const dock = { from: -32, to: 150, near: 20, far: 32 };
+export const dock = float;
 const bays = [
   [9.2, 7.9],
   [26.2, 8.4],
@@ -313,23 +314,29 @@ function launchRamp(f, p, x, w, bank) {
   p.box(x, dockTop, run + 1, w + 4.4, 0.8, 3, weathered);
 }
 
-// The short drawbridge from the shore is stored upright at the end of its
-// float. Its framed underside faces the bank.
-function drawbridge(p, x, top) {
-  const shore = 14.4,
-    wide = 6.6,
-    tall = 6.2,
-    tan = 0x9c8a68;
-  const y = top - 0.8;
-  // It stands in the shallows just past the end of the gravel path.
-  for (const s of [-1, 1]) p.box(x + s * 3, y - 1.6, shore, 0.5, 1.7, 0.5, pile);
-  p.box(x, y, shore + 0.1, wide, tall, 0.12, 0x46443e);
-  // The walking surface faces the river.
-  p.box(x, y, shore + 0.22, wide, tall, 0.1, 0xb3b3ae);
-  // The wall plane faces the river, so the bank is toward smaller z.
-  for (const k of [0, 0.5, 0.9]) p.box(x, y + k * tall, shore - 0.08, wide, k === 0.9 ? 0.62 : 0.34, 0.24, tan);
-  for (let i = 0; i <= 5; i++) p.box(x + (i / 5 - 0.5) * (wide - 0.24), y, shore - 0.06, 0.24, tall, 0.2, tan);
-  for (let i = 1; i < 20; i++) p.box(x, y + (i * tall * 0.9) / 20, shore + 0.02, wide - 0.3, 0.05, 0.06, 0x6f6a5e);
+// The short drawbridge, lowered from a timber approach on the bank to the float.
+// Its frame shows along both sides and under the boards.
+function drawbridge(f, p, rise) {
+  const { x, wide, line } = gangway, tan = 0x9c8a68;
+  const slab = ([a, p0], [b, q0], y, at, w, thick, tone) => {
+    const run = b - a, drop = p0 - q0;
+    p.box(at, (p0 + q0) / 2 + rise + y - thick / 2, (a + b) / 2, Math.hypot(run, drop), thick, w, tone, -Math.atan2(drop, run), -Math.PI / 2);
+  };
+  line.slice(1).forEach((end, i) => {
+    const start = line[i], n = i ? 13 : 15;
+    slab(start, end, 0, x, wide - 0.3, 0.16, i ? 0xb3b3ae : timber);
+    for (const s of [-1, 1]) slab(start, end, 0.1, x + s * (wide / 2 - 0.08), 0.24, 0.62, i ? tan : weathered);
+    if (!f.fine) return;
+    for (let k = 1; k < n; k++) {
+      const t = k / n, y = start[1] + (end[1] - start[1]) * t;
+      p.box(x, y + rise - 0.02, start[0] + (end[0] - start[0]) * t, wide - 0.5, 0.05, i ? 0.06 : 0.1, i ? 0x6f6a5e : plank);
+    }
+    for (let k = 0; k < 4; k++) slab(start, end, -0.16, x + (k / 3 - 0.5) * (wide - 1.4), 0.2, 0.34, tan);
+  });
+  // Two posts in the shallows carry the hinge, and a short sill the bank end.
+  const [z, y] = line[1];
+  for (const s of [-1, 1]) p.box(x + s * 3, y + rise - 4.6, z, 0.5, 4.5, 0.5, pile);
+  p.box(x, y + rise - 0.75, z, wide, 0.4, 0.5, pile);
 }
 
 function landing(f, p, bank) {
@@ -342,7 +349,7 @@ function landing(f, p, bank) {
   p.box(x, dockTop - 0.5, b + 0.08, l, 0.44, 0.2, 0x8f8778);
   const n = Math.round(l / 14);
   if (near(f)) for (let i = 1; i < n; i++) p.box(from + (l * i) / n, dockTop, z, 0.16, 0.04, b - a, plank);
-  if (f.fine) drawbridge(hanging(p), -14, bank + freeboard);
+  if (near(f)) drawbridge(f, hanging(p), dockTop - float.top);
   for (const s of [-26, 17, 70]) p.column(s, bank - 7, a - 0.6, 0.95, 8.2, 0x3d443a);
   // The coaching launches lie inside the float, which leaves its long edge to the crews.
   launch(p, 92, a - 3.4, bank);
