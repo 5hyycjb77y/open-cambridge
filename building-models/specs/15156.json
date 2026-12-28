@@ -1,0 +1,473 @@
+{
+ "address": "37 Plymouth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 15156,
+ "lot": "40-182",
+ "building_id": "499-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766396.0220250749,
+   2959781.367015645
+  ],
+  "x_axis_deg": 66.94076259770954,
+  "z0_navd88_ft": 10.53147500000012
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0160/IMG_5968[1]_160167.JPG",
+    "taken": "2022-03-09",
+    "server_date": null,
+    "sha256": "352cf8f63fa09e9f34fda6fdd35150f7916112e3bc6ffb5fc50d90cce32b0b05"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2470_11588.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2470",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Hip"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,947"
+     ],
+     [
+      "Year Built",
+      "1986"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      957.0
+     ],
+     [
+      "DKM",
+      "Deck Masonry",
+      24.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      55.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      717.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      990.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      240.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "703cfa3a809d005e46127b5e467436949136c350",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 778,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.03,
+   "within_1ft": 0.978,
+   "over_3ft": 0.021,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 778,
+   "covered": 1.0,
+   "median_ft": 0.52,
+   "bias_ft": -0.5,
+   "within_1ft": 0.949,
+   "over_3ft": 0.021
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 928,
+   "assessor_sqft": 957,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 74
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "37 Plymouth St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.9,
+    15.8,
+    23.3
+   ],
+   "A.fr": [
+    -17.9,
+    -15.7,
+    23.5
+   ],
+   "A.bl": [
+    18.1,
+    15.8,
+    23.3
+   ],
+   "A.br": [
+    18.1,
+    -15.7,
+    23.5
+   ],
+   "A.r0": [
+    -2.6,
+    -0.3,
+    29.9
+   ],
+   "A.r1": [
+    2.8,
+    -0.3,
+    29.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -17.9,
+    "z": 2.6,
+    "span": [
+     -1.8,
+     11.3
+    ],
+    "count": 4,
+    "run": 0.87,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -16.37,
+      -14.17
+     ],
+     [
+      -16.37,
+      14.17
+     ],
+     [
+      16.37,
+      14.17
+     ],
+     [
+      16.37,
+      -14.17
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0005,
+       -0.4135,
+       29.9089
+      ],
+      [
+       -0.0028,
+       0.4059,
+       30.0881
+      ],
+      [
+       0.4185,
+       0.0005,
+       30.9215
+      ],
+      [
+       -0.4101,
+       -0.0006,
+       31.0976
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.91,
+     0.0,
+     10.91
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -14.17,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.91,
+     0.0,
+     10.91
+    ],
+    "width": 2.9,
+    "z": [
+     15.53,
+     20.73
+    ],
+    "turn": [
+     0.0,
+     -14.17,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.45,
+     0.0,
+     9.45
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.37,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.45,
+     0.0,
+     9.45
+    ],
+    "width": 2.9,
+    "z": [
+     15.52,
+     20.72
+    ],
+    "turn": [
+     16.37,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.91,
+     0.0,
+     10.91
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     14.17,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.91,
+     0.0,
+     10.91
+    ],
+    "width": 2.9,
+    "z": [
+     15.52,
+     20.72
+    ],
+    "turn": [
+     0.0,
+     14.17,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.45,
+     9.45
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.37,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.45,
+     0.0,
+     9.45
+    ],
+    "width": 2.9,
+    "z": [
+     15.53,
+     20.73
+    ],
+    "turn": [
+     -16.37,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -16.37,
+    "box": [
+     -1.6,
+     1.6,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -16.37,
+    "z": 2.8,
+    "span": [
+     -2.3,
+     2.3
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#a4644c",
+   "trim": "#dcdcdc",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

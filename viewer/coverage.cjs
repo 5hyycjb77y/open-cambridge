@@ -366,6 +366,9 @@ function aggregate(street, rows) {
   const added = all.filter((r) => !r.original_pilot);
   const count = (f) => sum(all, (r) => num(f(r)));
   const newer = (f) => sum(added, (r) => num(f(r)));
+  // Measured layouts supply their own walls and trim, even on a blank
+  // elevation. Do not infer regular window bays or extra doors from them.
+  const hasDetail = (r) => r.close_layout === "measured" || r.entry_added || r.window_bays || r.trim_instances;
   return {
     street,
     bldg: all.length,
@@ -397,8 +400,8 @@ function aggregate(street, rows) {
     new_canopies: newer((r) => r.hood_or_canopy),
     new_with_posts: newer((r) => r.porch_posts),
     new_with_bay_trim: newer((r) => r.bay_trim_count),
-    new_either_detail: newer((r) => r.entry_added || r.window_bays || r.trim_instances),
-    new_without_detail: newer((r) => !r.entry_added && !r.window_bays && !r.trim_instances),
+    new_either_detail: newer(hasDetail),
+    new_without_detail: newer((r) => !hasDetail(r)),
     site_hints: newer((r) => r.site_hint),
     batch_candidates: newer((r) => r.batch_candidate),
   };

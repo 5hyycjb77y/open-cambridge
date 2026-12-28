@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 4,429 are eligible and 4,292 emit a detail,
+December 23, 2026 snapshot, 3,931 are eligible and 3,801 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -83,6 +83,19 @@ retain eligibility, including secondary structures. Run the selector,
 pair check and opening checks together after changing a model or parcel.
 The 2,193 saved records use estimated openings. Compare the roof and
 floor area with the source records before relying on the shape.
+
+For [#274](https://github.com/burhanazeem/open-cambridge/pull/274),
+Walk uses 867 of 930 additional models with estimated openings. The deck
+check retains 51 City shapes. Another 12 stay on City walls to protect
+four close neighbors, three dependent wings and three shopfronts, and to
+exclude two roofs extending past their walls (6047 and 13598). Of 33 homes
+sharing parcels with the new records, all remain eligible. The 26 additional
+clearance checks include six doorless wings on the same lot as a new model.
+Their gaps exceed eight feet. The smallest gap across all 26 is 2.507 feet.
+
+[73–75 Otis Street](../../walk.html?light=day#F_769423_2960370~row-5972)
+is a separate measured drawing from [#249](https://github.com/burhanazeem/open-cambridge/pull/249).
+Its 41 panes come from the saved detail, outside the automatic window count.
 
 The [Granville Road study](../../building-models/granville-road/README.md)
 subsequently replaced 13 of those models and added 12. Row 10154 has

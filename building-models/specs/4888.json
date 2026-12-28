@@ -1,0 +1,583 @@
+{
+ "address": "57 Howard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4888,
+ "lot": "122-105",
+ "building_id": "553-39",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761255.3103448187,
+   2958608.4611933897
+  ],
+  "x_axis_deg": -173.17864912767664,
+  "z0_navd88_ft": 8.333316666666548
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0151/IMG_4994_151802.JPG",
+    "taken": "2020-05-19",
+    "server_date": null,
+    "sha256": "c6a7d3ee84a1bbc144e438d17edc6f670bc7852152caafe1f168800a7097f7d8"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9379",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      992.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      224.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      16.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      464.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1024.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      992.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      992.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "56ea93df9c8842bbf7c811a465f40e30b9523b96",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 877,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.01,
+   "within_1ft": 0.993,
+   "over_3ft": 0.006,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 877,
+   "covered": 1.0,
+   "median_ft": 0.47,
+   "bias_ft": -0.3,
+   "within_1ft": 0.835,
+   "over_3ft": 0.018
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 994,
+   "assessor_sqft": 992,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 78
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "57 Howard St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.0,
+    12.7,
+    24.6
+   ],
+   "A.fr": [
+    -22.0,
+    -12.3,
+    24.5
+   ],
+   "A.bl": [
+    23.0,
+    12.7,
+    24.6
+   ],
+   "A.br": [
+    23.0,
+    -12.3,
+    24.5
+   ],
+   "A.r0": [
+    -22.0,
+    0.2,
+    34.1
+   ],
+   "A.r1": [
+    23.0,
+    0.2,
+    34.1
+   ],
+   "d1.fl": [
+    -3.7,
+    -3.0,
+    30.8
+   ],
+   "d1.fr": [
+    -3.7,
+    -12.1,
+    30.8
+   ],
+   "d1.bl": [
+    10.3,
+    -3.0,
+    30.8
+   ],
+   "d1.br": [
+    10.3,
+    -12.1,
+    30.8
+   ],
+   "d1.r0": [
+    3.1,
+    -12.1,
+    33.2
+   ],
+   "d1.r1": [
+    3.1,
+    -3.0,
+    33.2
+   ],
+   "d2.fl": [
+    -4.0,
+    10.2,
+    30.9
+   ],
+   "d2.fr": [
+    -4.0,
+    3.7,
+    30.9
+   ],
+   "d2.bl": [
+    8.8,
+    10.2,
+    30.7
+   ],
+   "d2.br": [
+    8.8,
+    3.7,
+    30.7
+   ],
+   "d2.r0": [
+    2.2,
+    3.7,
+    33.2
+   ],
+   "d2.r1": [
+    2.2,
+    10.2,
+    33.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -23.5,
+      -11.21
+     ],
+     [
+      -23.41,
+      -4.89
+     ],
+     [
+      -21.11,
+      -4.89
+     ],
+     [
+      -21.11,
+      11.51
+     ],
+     [
+      21.82,
+      11.51
+     ],
+     [
+      21.94,
+      -11.31
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0009,
+       -0.7791,
+       34.3578
+      ],
+      [
+       -0.002,
+       0.7906,
+       33.9321
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.03,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     [
+      -3.71,
+      -2.81
+     ],
+     [
+      10.33,
+      -2.82
+     ],
+     [
+      10.32,
+      -11.24
+     ],
+     [
+      -3.71,
+      -11.21
+     ]
+    ],
+    "base": 23.1,
+    "top": {
+     "planes": [
+      [
+       -0.3541,
+       -0.0152,
+       34.3002
+      ],
+      [
+       0.3655,
+       -0.0131,
+       32.0682
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     [
+      8.78,
+      3.36
+     ],
+     [
+      -4.02,
+      3.37
+     ],
+     [
+      -4.02,
+      10.18
+     ],
+     [
+      8.78,
+      10.17
+     ]
+    ],
+    "base": 25.1,
+    "top": {
+     "planes": [
+      [
+       -0.3729,
+       0.013,
+       33.9741
+      ],
+      [
+       0.3862,
+       -0.0012,
+       32.4693
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.18,
+     -9.09,
+     0.0,
+     9.09,
+     18.18
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.78,
+     -11.26,
+     89.87
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.18,
+     -9.09,
+     0.0,
+     9.09,
+     18.18
+    ],
+    "width": 2.9,
+    "z": [
+     15.97,
+     21.17
+    ],
+    "turn": [
+     -0.78,
+     -11.26,
+     89.87
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.71,
+     5.71
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     21.88,
+     0.1,
+     -179.7
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.71,
+     5.71
+    ],
+    "width": 2.9,
+    "z": [
+     15.97,
+     21.17
+    ],
+    "turn": [
+     21.88,
+     0.1,
+     -179.7
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -16.1,
+     -5.37,
+     5.37,
+     16.1
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.36,
+     11.51,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -16.1,
+     -5.37,
+     5.37,
+     16.1
+    ],
+    "width": 2.9,
+    "z": [
+     16.19,
+     21.39
+    ],
+    "turn": [
+     0.36,
+     11.51,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -21.11,
+     3.31,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.2,
+     21.4
+    ],
+    "turn": [
+     -21.11,
+     3.31,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -23.45,
+     -8.05,
+     -0.82
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.06,
+     21.26
+    ],
+    "turn": [
+     -23.45,
+     -8.05,
+     -0.82
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcc474",
+   "trim": "#ece8d8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

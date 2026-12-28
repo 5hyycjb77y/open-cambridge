@@ -1,0 +1,394 @@
+{
+ "address": "14 James Way",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17634,
+ "lot": "39-159",
+ "building_id": "417-7",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767326.8660543498,
+   2960269.7780553973
+  ],
+  "x_axis_deg": 90.38482614001396,
+  "z0_navd88_ft": 10.039349999999821
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/69/38.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "ea9af60b42e52787cc879475313f2da943dffd78949f02e425784c678f229c51"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2370_11508.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2370",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHOUSE"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,296"
+     ],
+     [
+      "Year Built",
+      "1984"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      624.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      672.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "06161c4215e95804d4287188f1a2e3bbefe5b254",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 817,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.01,
+   "within_1ft": 0.994,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 817,
+   "covered": 1.0,
+   "median_ft": 0.27,
+   "bias_ft": -0.27,
+   "within_1ft": 0.994,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 686,
+   "assessor_sqft": 624,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 26
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "14 James Way",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.7,
+    11.3,
+    18.5
+   ],
+   "A.fr": [
+    -15.7,
+    -11.2,
+    18.5
+   ],
+   "A.bl": [
+    15.8,
+    11.3,
+    18.3
+   ],
+   "A.br": [
+    15.8,
+    -11.2,
+    18.3
+   ],
+   "A.r0": [
+    0.1,
+    -11.2,
+    27.3
+   ],
+   "A.r1": [
+    0.1,
+    11.3,
+    27.3
+   ],
+   "c1.fl": [
+    1.3,
+    -7.2,
+    29.2
+   ],
+   "c1.fr": [
+    1.3,
+    -8.9,
+    29.2
+   ],
+   "c1.bl": [
+    3.5,
+    -7.2,
+    29.2
+   ],
+   "c1.br": [
+    3.5,
+    -8.9,
+    29.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -15.6,
+    "z": 2.6,
+    "span": [
+     -3.6,
+     1.9
+    ],
+    "count": 3,
+    "run": 0.8,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -15.14,
+      -11.33
+     ],
+     [
+      -15.34,
+      11.35
+     ],
+     [
+      -10.0,
+      11.44
+     ],
+     [
+      15.34,
+      10.85
+     ],
+     [
+      15.54,
+      -11.04
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5656,
+       -0.0026,
+       27.417
+      ],
+      [
+       -0.5697,
+       0.0042,
+       27.341
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.47,
+     5.47
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.44,
+     -0.09,
+     -179.48
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.46
+    ],
+    "turn": [
+     -12.67,
+     11.39,
+     -89.03
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     12.86,
+     16.81
+    ],
+    "turn": [
+     -12.67,
+     11.39,
+     -89.03
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.67
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.46
+    ],
+    "turn": [
+     -15.24,
+     0.01,
+     0.51
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.67,
+     5.67
+    ],
+    "width": 2.9,
+    "z": [
+     12.86,
+     16.81
+    ],
+    "turn": [
+     -15.24,
+     0.01,
+     0.51
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.24,
+    "box": [
+     4.08,
+     7.28,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -15.24,
+    "z": 2.8,
+    "span": [
+     3.38,
+     7.98
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d4c4a4",
+   "trim": "#e4e4e0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
