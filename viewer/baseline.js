@@ -250,6 +250,7 @@ function liveMap() {
   }
   previousLayers = mapLayers();
   closeShopCard();
+  closeArtCard();
   $("railTip").hidden = true;
   $("rail").checked = $("bus").checked = true;
   if (compare) { compare = false; show(); }
@@ -406,6 +407,92 @@ async function enableShops() {
     if (!shopLayer.state.date) shopTick = setTimeout(tick, 60000 - Date.now() % 60000);
   }
   tick();
+}
+// Sidewalk poems and public art (viewer/public-art.js).
+let artLayer, artModule, artLoading, artRequest = 0;
+function closeArtCard() {
+  $("artCard").hidden = true;
+  if (artLayer) artLayer.state.selected = null;
+}
+const artFilter = () => ({
+  group: document.querySelector("#artKey [data-art][aria-pressed=true]")?.dataset.art || "all",
+  outdoors: $("artOutdoors").getAttribute("aria-pressed") === "true",
+});
+function setArtFilter({ group, outdoors }) {
+  document.querySelectorAll("#artKey [data-art]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.art === group)));
+  $("artOutdoors").setAttribute("aria-pressed", String(outdoors));
+}
+function changeArtFilter(filter) {
+  setArtFilter({ ...artFilter(), ...filter });
+  if (artLayer) Object.assign(artLayer.state, artFilter());
+  closeArtCard();
+  artText();
+  paint();
+  share();
+}
+function artText() {
+  if (!artLayer) return;
+  const count = artLayer.counts(), { group } = artLayer.state;
+  $("artDetail").textContent = count.total + (count.total === 1 ? " record" : " records") +
+    (count.indoors ? ", " + count.indoors + " of them indoors" : ", all outdoors");
+  $("artNote").textContent = "Hollow markers are indoors. " + artLayer.data.counts.poems_unmapped +
+    " more poems are not stamped yet, so they have no spot on the map.";
+  $("artLegend").replaceChildren(...Object.entries(artModule.CATEGORIES).map(([key, c]) => {
+    const row = document.createElement("li"), number = document.createElement("span");
+    number.textContent = count.category[key] || 0;
+    row.append(artModule.icon(key, 22), c.name, number);
+    row.classList.toggle("off", group !== "all" && c.group !== group);
+    return row;
+  }));
+}
+function openArtCard(items) {
+  closeShopCard();
+  artModule.showArt($("artCardBody"), items, artLayer.data, { links: (item) => artModule.artLinks(item, true),
+    choose(item) {
+      artLayer.state.selected = item.key;
+      paint();
+      share();
+    } });
+  $("artCard").hidden = false;
+  $("artCard").scrollTop = 0;
+}
+// wanted is a poem or work named in the link. Its card opens once the layer is ready.
+async function enableArt(wanted) {
+  const request = ++artRequest;
+  $("artKey").hidden = !$("art").checked;
+  if (!$("art").checked) {
+    closeArtCard();
+    $("railTip").hidden = true;
+    return paint();
+  }
+  try {
+    artLoading ??= import("./public-art.js").then(async (m) => [m, await m.artLayer()]);
+    const loaded = await artLoading;
+    if (request !== artRequest || !$("art").checked) return;
+    [artModule, artLayer] = loaded;
+  } catch {
+    // A failed load must be retried even if the layer was switched off while waiting.
+    artLoading = undefined;
+    if (request !== artRequest) return;
+    $("art").checked = false;
+    $("artKey").hidden = true;
+    $("artError").hidden = false;
+    share();
+    return;
+  }
+  $("artError").hidden = true;
+  Object.assign(artLayer.state, artFilter());
+  artText();
+  paint();
+  const item = wanted && artLayer.find(wanted);
+  if (item) openArtCard(artLayer.at(item));
+}
+function artHover(a, b) {
+  const items = $("art").checked && artLayer?.hit(a, b);
+  if (!items) return null;
+  const [first] = items, more = items.length - 1;
+  return { card: { title: first.name + (more ? " and " + more + " more" : ""),
+    lines: [more ? "Select to see each one." : first.by + ", " + first.year] } };
 }
 let busRequest = 0;
 async function enableBus(route) {
@@ -634,7 +721,7 @@ function railHover(e) {
   const tip = $("railTip");
   if (e.pointerType !== "mouse" || (compare && e.offsetX < W * split)) return void (tip.hidden = true);
   const live = transitHit(e.offsetX, e.offsetY);
-  const found = live?.found || shopHover(e.offsetX, e.offsetY) ||
+  const found = live?.found || shopHover(e.offsetX, e.offsetY) || artHover(e.offsetX, e.offsetY) ||
     ($("square").checked && squareLayer?.hit(e.offsetX, e.offsetY));
   if (!found) return void (tip.hidden = true);
   tip.dataset.live = found.vehicleId || found.stationId ? live.id + "Pick" : "";
@@ -734,6 +821,7 @@ function draw() {
   if ($("evidence").checked) drawEvidence(view);
   if ($("transit").checked) transitLayer?.draw(ctx, W, H, x, y, z, transitKey);
   if ($("square").checked) squareLayer?.draw(ctx, W, H, x, y, z);
+  if ($("art").checked) artLayer?.draw(ctx, W, H, x, y, z);
   if ($("shops").checked) shopLayer?.draw(ctx, W, H, x, y, z);
   if ($("bikes").checked) bikesLayer?.draw(ctx, W, H, x, y, z);
   // Keep station names and route numbers legible above the selection ring.
@@ -804,6 +892,11 @@ function share() {
   }
   if ($("shops").checked) qs.set("shops",
     [shopGroup() === "all" ? "" : shopGroup(), shopOpenOnly() ? "open" : ""].filter(Boolean).join(".") || "1");
+  if ($("art").checked) {
+    const { group, outdoors } = artFilter();
+    qs.set("art", [group === "all" ? "" : group, outdoors ? "outdoors" : ""].filter(Boolean).join(".") || "1");
+    if (artLayer?.state.selected) qs.set("work", artLayer.state.selected);
+  }
   if (P[selected]) qs.set("lot", P[selected][2]);
   if (foot) qs.set("row", foot[4]);
   if ($("age").checked) qs.set("dates", "1");
@@ -1252,6 +1345,7 @@ function pick(a, b) {
     if (validId(found.vehicle?.tripId) && !staleReport(found.vehicle)) return trips.select(found.vehicle);
     trips.close();
     closeShopCard();
+    closeArtCard();
     if (!$(id).checked || (id === "rail" && found.vehicle && railMode() !== "live")) return;
     setTransitPick($(id + "Pick"), found);
     $(id + "Key").scrollIntoView({ block: "nearest" });
@@ -1262,8 +1356,17 @@ function pick(a, b) {
   if (scenarios.pick(a, b)) return;
   if ($("shops").checked && shopLayer) {
     const items = shopLayer.hit(a, b);
-    if (items) return openShopCard(items);
+    if (items) {
+      closeArtCard();
+      return openShopCard(items);
+    }
     closeShopCard();
+  }
+  if ($("art").checked && artLayer) {
+    const items = artLayer.hit(a, b);
+    if (items) return openArtCard(items);
+    closeArtCard();
+    share();
   }
   const street = $("square").checked && squareLayer?.hit(a, b);
   if (street) {
@@ -1380,6 +1483,19 @@ function bind() {
   };
   $("shopCard").onkeydown = (e) => {
     if (e.key === "Escape") $("shopClose").click();
+  };
+  $("art").onchange = () => { enableArt(); share(); };
+  document.querySelectorAll("#artKey [data-art]").forEach(b => {
+    b.onclick = () => changeArtFilter({ group: b.dataset.art });
+  });
+  $("artOutdoors").onclick = () => changeArtFilter({ outdoors: !artFilter().outdoors });
+  $("artClose").onclick = () => {
+    closeArtCard();
+    paint();
+    share();
+  };
+  $("artCard").onkeydown = (e) => {
+    if (e.key === "Escape") $("artClose").click();
   };
   $("rail").onchange = () => { enableRail(); share(); };
   $("bus").onchange = () => { enableBus(); share(); };
@@ -1617,6 +1733,13 @@ async function init() {
     const wanted = params.get("shops").split(".");
     setShopFilter(["food", "shops"].find(g => wanted.includes(g)) || "all", wanted.includes("open"));
     enableShops();
+  }
+  if (params.has("art")) {
+    $("art").checked = true;
+    const wanted = params.get("art").split(".");
+    setArtFilter({ group: ["poetry", "sculpture", "murals", "other"].find(g => wanted.includes(g)) || "all",
+      outdoors: wanted.includes("outdoors") });
+    enableArt(params.get("work"));
   }
   if (params.has("square")) {
     $("square").checked = true;
