@@ -6,7 +6,7 @@ import * as T from "three";
 import { createTerrain } from "./terrain.js";
 import { cellAt, vicinity } from "./city-layers.js";
 import { overheadGeometry } from "./overhead.js";
-import { GAP, HEIGHT, LANE, huron, inner, outer, pairs, trolleyLayout, trolleyWires } from "./trolley-wires.mjs";
+import { GAP, HEIGHT, LANE, TURN, WIDE, huron, inner, outer, pairs, trolleyLayout, trolleyWires } from "./trolley-wires.mjs";
 
 const read = (p) => readFileSync(new URL("../" + p, import.meta.url));
 const aerial = JSON.parse(gunzipSync(read("grid/overhead.json.gz")));
@@ -18,35 +18,39 @@ const above = (p) => p.y - terrain.elevationAt(p.x, -p.z);
 const corner = [2164, 1688, 1689, 2156];
 
 test("each span joins two City utility poles facing each other across the road", () => {
-  const all = [...pairs, huron].filter(([, south]) => south !== null);
-  assert.equal(all.length, pairs.length); // one crossing hangs from a single pole
-  assert.equal(new Set(all.flat()).size, all.length * 2);
+  const every = [...pairs, ...huron], all = every.filter((pair) => !pair.includes(null));
+  assert.ok(every.flat().filter((id) => id !== null).every(pole));
+  assert.equal(new Set(every.flat().filter((id) => id !== null)).size, every.length + all.length);
   for (const pair of all) {
     const [a, b] = pair.map(pole);
     for (const p of [a, b]) assert.equal(p[3], "UTILITY-POLE");
     const [[x, y], [u, v]] = [a[8][0], b[8][0]];
     const width = Math.hypot(u - x, v - y) / 10;
-    assert.ok(width > 34 && width < 60, `${pair} ${width}`);
+    assert.ok(width > 34 && width < 74, `${pair} ${width}`);
     assert.ok(y > v, `${pair} runs north to south`);
   }
 });
 
 test("the wires clear the road and hang below the cross wire", () => {
   const { spans, runs, held, lines } = trolleyLayout(aerial.rows, terrain);
-  assert.equal(spans.length, pairs.length + 1);
-  assert.equal(runs.length, (pairs.length - 1) * 4 + (outer.length + 1) * 2 + (inner.length + 1) * 2);
+  assert.equal(spans.length, pairs.length + huron.length);
+  assert.equal(runs.length, (pairs.length + huron.length - 2) * 4 + (outer.length + 1) * 2 + (inner.length + 1) * 2);
   // Walk's terrain grid smooths the road, so the drawn clearance varies.
   for (const run of runs) {
     for (const p of run) assert.ok(above(p) > 15 && above(p) < 19, `${above(p)}`);
-    assert.ok(flat(run[0], run.at(-1)) < 160);
   }
-  for (const { ends, contacts } of spans) {
+  // Two gaps on Huron Avenue near Fayerweather Street have no mapped pole at all.
+  const long = runs.filter((run) => flat(run[0], run.at(-1)) > 165);
+  assert.equal(long.length, 8);
+  for (const run of long) assert.ok(flat(run[0], run.at(-1)) < 235);
+  for (const [i, { ends, contacts }] of spans.entries()) {
+    const lane = i < pairs.length ? LANE : i === pairs.length ? TURN : WIDE;
     for (const p of contacts) assert.ok(Math.abs(above(p) - HEIGHT) < 1e-6);
-    if (ends[1]) assert.equal(ends[0].y, ends[1].y);
+    if (ends[0] && ends[1]) assert.equal(ends[0].y, ends[1].y);
     // The poles are drawn 31 ft tall.
     for (const p of ends.filter(Boolean)) assert.ok(p.y > Math.max(...contacts.map((q) => q.y)) + 2 && above(p) > 15 && above(p) < 30, `${above(p)}`);
     assert.ok(Math.abs(flat(contacts[0], contacts[1]) - GAP) < 1e-6);
-    assert.ok(Math.abs(flat(contacts[1], contacts[2]) - (2 * LANE - GAP)) < 1e-6);
+    assert.ok(Math.abs(flat(contacts[1], contacts[2]) - (2 * lane - GAP)) < 1e-6);
   }
   for (const [a, b] of held) assert.ok(Math.abs(flat(a, b) - GAP) < 1e-6);
   for (const { from, to, poles } of lines) for (const [i, p] of [from, to].entries()) {
@@ -79,7 +83,7 @@ test("one mesh, drawn only where its poles are loaded and apart from surveyed wi
   assert.equal(mesh.userData.items, undefined);
   mesh.dispose();
   const near = (x, y) => vicinity(aerial, ...cellAt(x, y, aerial.width));
-  for (const at of [[-4360, 980], [-5137, 1593]]) assert.ok(trolleyWires(near(...at), terrain));
+  for (const at of [[-4360, 980], [-5137, 1593], [-8400, 800]]) assert.ok(trolleyWires(near(...at), terrain));
   assert.equal(trolleyWires(near(2000, -4000), terrain), null);
   // A missing pole leaves a gap. It never moves the wire to another pole.
   const whole = trolleyLayout(aerial.rows, terrain);
@@ -88,10 +92,10 @@ test("one mesh, drawn only where its poles are loaded and apart from surveyed wi
   assert.equal(without(1678).runs.length, whole.runs.length - 8);
   for (const id of corner) {
     assert.equal(without(id).lines.length, 0);
-    assert.equal(without(id).runs.length, (pairs.length - 1) * 4);
+    assert.equal(without(id).runs.length, (pairs.length + huron.length - 2) * 4);
   }
   // Every support is a pole Walk actually draws.
-  const drawn = new Set([[-4360, 980], [-5137, 1593]].flatMap((at) => overheadGeometry(near(...at), null, terrain).children)
+  const drawn = new Set([[-4360, 980], [-5137, 1593], [-6300, 1250], [-7200, 1150], [-8000, 930], [-8500, 800]].flatMap((at) => overheadGeometry(near(...at), null, terrain).children)
     .flatMap((m) => m.userData.items ?? []).filter(({ row }) => row[0] === "pole").map(({ row }) => row[2]));
-  for (const id of [...pairs.flat().filter(Boolean), ...huron, ...corner]) assert.ok(drawn.has(id), `${id}`);
+  for (const id of [...pairs.flat().filter(Boolean), ...huron.flat().filter(Boolean), ...corner]) assert.ok(drawn.has(id), `${id}`);
 });

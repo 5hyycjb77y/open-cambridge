@@ -1,18 +1,25 @@
-// Illustrative trackless trolley wires on Concord Avenue, from Huron Avenue to
-// just past Bond Street. The City's utility poles give the supports. Returns
+// Illustrative trackless trolley wires on Huron Avenue, from Larch Road to
+// Concord Avenue, then on Concord to just past Bond Street. The City's utility poles give the supports. Returns
 // in the 2021 laser scan place the curves at Huron Avenue, and photographs
-// taken there on December 28, 2026 show the hardware. East of the junction the
-// line and sag are assumed. Surveyed utility wires stay in overhead.js. See
+// taken there on December 28, 2026 show the hardware. Away from the junction
+// the line and sag are assumed. Surveyed utility wires stay in overhead.js. See
 // walk/concord-avenue.md.
 import * as T from "three";
 
-// Facing INFRA_UtilityPoles rows, north side then south, from west to east.
+// Facing INFRA_UtilityPoles rows on Concord, north side then south, west to east.
 // The City maps no pole across from 1675, so that end is left open.
 export const pairs = [[1680, 2152], [1681, 2153], [1682, 2154], [1683, 2151], [1684, 2155],
   [1675, null], [1676, 2148], [1677, 2149], [1678, 2150], [1671, 2146], [1670, 2145]];
-export const huron = [2163, 2162]; // facing pair southwest of the junction
+// The same on Huron Avenue, from the junction west to Larch Road. Where only
+// one side has a mapped pole, the other end is left open.
+export const huron = [[2163, 2162], [2161, null], [2160, 2159], [2158, 2157], [2188, 2189], [2194, 2190],
+  [2193, 2191], [2206, 2192], [2203, 2198], [2202, 2201], [2200, 2197], [1402, null], [1404, null], [null, 1379],
+  [1405, null], [1371, 1378], [1377, null], [1380, null], [1382, 1381], [null, 1383], [1386, 1385], [2409, null],
+  [1387, 1388], [1390, 1389], [2431, 1391], [1392, 2440], [2432, 2439], [1393, 1394]];
 export const HEIGHT = 17.5, // contact wire over the road at each support, ft
-  LANE = 3, // each direction's wires from the middle of the span
+  LANE = 3, // each direction's wires from the middle of the span, on Concord
+  WIDE = 8, // on Huron, a wider road
+  TURN = 5, // at the first Huron pair, between the two
   GAP = 2, // between the two wires of a pair
   HANGER = 0.45,
   RISE = 3; // cross wire at the poles, above the highest contact wire
@@ -34,29 +41,35 @@ export function trolleyLayout(rows, terrain) {
   const ground = (x, y) => terrain?.elevationAt(x, y) ?? 0;
   const over = (x, y) => new T.Vector3(x, ground(x, y) + HEIGHT, -y);
   // Four contact wires across a facing pair: north to south, or outer to inner.
-  const crossing = ([north, south], i) => {
-    const a = at.get(north);
-    let b = at.get(south);
-    if (a && south === null) {
-      // Square to the road, from the crossings on either side.
-      const beside = [pairs[i - 1], pairs[i + 1]].map((pair) => pair.map((id) => at.get(id)));
-      if (beside.flat().every(Boolean)) b = a.map((v, k) => v + (beside[0][1][k] - beside[0][0][k] + beside[1][1][k] - beside[1][0][k]) / 2);
+  const crossing = (list, i, lane) => {
+    const [north, south] = list[i];
+    let a = at.get(north), b = at.get(south);
+    if (north === null || south === null) {
+      // Square to the road, from the nearest facing pairs on either side.
+      const full = (pair) => pair[0] !== null && pair[1] !== null;
+      const beside = [list.slice(0, i).findLast(full), list.slice(i + 1).find(full)].map((pair) => pair.map((id) => at.get(id)));
+      if ((a || b) && beside.flat().every(Boolean)) {
+        const across = [0, 1].map((k) => (beside[0][1][k] - beside[0][0][k] + beside[1][1][k] - beside[1][0][k]) / 2);
+        if (a) b = a.map((v, k) => v + across[k]);
+        else a = b.map((v, k) => v - across[k]);
+      }
     }
     if (!a || !b) return null;
     const width = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const to = (d) => [0, 1].map((i) => a[i] + ((b[i] - a[i]) * d) / width);
-    const contacts = [-1, 1].flatMap((side) => [-0.5, 0.5].map((k) => over(...to(width / 2 + side * LANE + k * GAP))));
+    const contacts = [-1, 1].flatMap((side) => [-0.5, 0.5].map((k) => over(...to(width / 2 + side * lane + k * GAP))));
     // Level across the road, whatever the ground does at each pole. Start at
     // the face of the drawn pole, not its center.
     const top = Math.max(...contacts.map((p) => p.y)) + RISE;
-    const ends = [0.37, width - 0.37].map((d) => {
+    const ends = [0.37, width - 0.37].map((d, side) => {
+      if (list[i][side] === null) return null;
       const [x, y] = to(d);
       return new T.Vector3(x, top, -y);
     });
-    if (south === null) ends[1] = null;
     return { ends, contacts };
   };
-  const spans = pairs.map(crossing), west = crossing(huron);
+  const spans = pairs.map((_, i) => crossing(pairs, i, LANE));
+  const far = huron.map((_, i) => crossing(huron, i, i ? WIDE : TURN)), west = far[0];
   const runs = [];
   const run = (a, b) => {
     const sag = Math.min(MAXSAG, SAG * a.distanceTo(b) ** 2), n = 8;
@@ -66,8 +79,9 @@ export function trolleyLayout(rows, terrain) {
       return p;
     }));
   };
-  for (let i = 1; i < spans.length; i++)
-    if (spans[i - 1] && spans[i]) for (let k = 0; k < 4; k++) run(spans[i - 1].contacts[k], spans[i].contacts[k]);
+  for (const line of [spans, far])
+    for (let i = 1; i < line.length; i++)
+      if (line[i - 1] && line[i]) for (let k = 0; k < 4; k++) run(line[i - 1].contacts[k], line[i].contacts[k]);
 
   // The curves need every pole at the junction. None is ever substituted.
   const held = {}, lines = [];
@@ -94,7 +108,7 @@ export function trolleyLayout(rows, terrain) {
     const rough = (id) => (typeof id === "string" ? held[id][0].clone().lerp(held[id][1], 0.5) : new T.Vector3(at.get(id)[0], top, -at.get(id)[1]));
     for (const [a, b] of pulls) lines.push({ from: near(a, rough(b)), to: near(b, rough(a)), poles: [a, b].map((id) => typeof id === "number") });
   }
-  return { spans: spans.concat(west).filter(Boolean), runs, held: Object.values(held), lines };
+  return { spans: spans.concat(far).filter(Boolean), runs, held: Object.values(held), lines };
 }
 
 export function trolleyWires(rows, terrain) {
@@ -129,7 +143,7 @@ export function trolleyWires(rows, terrain) {
   for (const run of runs) for (let i = 1; i < run.length; i++) bar(run[i - 1], run[i], 0.045, dark);
   for (const { ends: [a, b], contacts } of spans) {
     const top = contacts.map((p) => p.clone().addScaledVector(up, HANGER));
-    support(a, top[0], true, false);
+    if (a) support(a, top[0], true, false);
     bar(top[1], top[2], 0.035, steel);
     if (b) support(top[3], b, false, true);
     hold(contacts.slice(0, 2));
@@ -145,6 +159,6 @@ export function trolleyWires(rows, terrain) {
     mesh.setMatrixAt(i, m.compose(a.clone().lerp(b, 0.5), turn, new T.Vector3(r, length, r)));
     mesh.setColorAt(i, color.set(c));
   });
-  mesh.name = "Concord Avenue · illustrative trolley wires";
+  mesh.name = "Huron and Concord avenues · illustrative trolley wires";
   return mesh;
 }
