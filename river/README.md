@@ -1,6 +1,6 @@
 # The living Charles
 
-Wind and flow on the water, and rowing crews in Walk. Everything that moves is **simulated**: no real boat, crew or person is tracked.
+Wind and flow on the water, rowing crews and sailing dinghies in Walk. Everything that moves is **simulated**: no real boat, crew or person is tracked.
 
 ## Water
 
@@ -17,6 +17,10 @@ To rebuild the two files (needs numpy): `python river/build.py usgs.json boston-
 - `../viewer/rowing-stroke.mjs` works out each body from the oar: legs, then back, then arms on the drive, and the reverse on the way forward.
 - Blade colors are simple new drawings from written descriptions. No club's badge or artwork is used. Corrections and photographs are welcome.
 
+## Sailing
+
+`sailing.mjs` sails MIT's Tech Dinghies from the Sailing Pavilion. Each boat picks the heading that gains most on its next mark, so it tacks upwind by itself. Nobody sails in the dark, in a calm or above about 23 mph. The speed curve and fleet size are estimates.
+
 ## Sources
 
 | What | Source | Terms |
@@ -29,5 +33,6 @@ To rebuild the two files (needs numpy): `python river/build.py usgs.json boston-
 | Knee and back angles | [2025 study in Int J Exerc Sci](https://pmc.ncbi.nlm.nih.gov/articles/PMC12289236/) and the [2024 review by Legge and others](https://pmc.ncbi.nlm.nih.gov/articles/PMC11436553/) | Facts only; CC BY |
 | Lanes and arches | The Charles River Alliance of Boaters traffic pattern | Rules only, redrawn |
 | Clubs and blades | [Harvard Crimson, October 2026](https://www.thecrimson.com/article/2026/10/15/blades-beasts-and-boathouses-of-boston/) and club descriptions | Facts only |
+| Tech Dinghy size | [Tech Dinghy specifications](https://sailboat.guide/tech-dinghy) | Facts only |
 
 Estimated by eye: boat speeds and stroke rates at a steady pace, time spent on the drive, kit colors, hull colors, and where each crew turns.

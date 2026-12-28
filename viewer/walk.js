@@ -125,6 +125,8 @@ import { staleReport, trainCard } from "./rail.js";
 import { walkBuses, stopStatus } from "./walk-buses.js";
 import { walkGrandJunction } from "./walk-gj.js";
 import { riverCrews } from "./walk-crews.mjs";
+import { techDinghies } from "./tech-dinghies.mjs";
+import { moored } from "./memorial-river.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
 import { DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
 import { busCard } from "./bus.js";
@@ -307,10 +309,13 @@ function stationAt(x, y) {
 }
 const vehicleAt = (x, y) => trainAt(x, y) || busAt(x, y) || stationAt(x, y) || crewAt(x, y);
 function crewAt(x, y) {
-  if (!crews?.group.visible || localView) return null;
+  if (!(crews?.group.visible || sails?.group.visible) || localView) return null;
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
-  const boat = crews.pick(ray, solids);
-  return boat && { boat };
+  for (const boats of [crews, sails]) {
+    const boat = boats.pick(ray, solids);
+    if (boat) return { boat, boats };
+  }
+  return null;
 }
 // Only expire the visible card when its own feed changes or the report ages out.
 let transitTip;
@@ -327,7 +332,7 @@ function showTrainCard(info, x, y) {
   }
   if (info?.boat) {
     transitTip = null;
-    return showCard(crews.card(info.boat), x, y);
+    return showCard(info.boats.card(info.boat), x, y);
   }
   const layer = info?.bus ? buses : trains;
   transitTip = info && { layer, retrieved: layer.retrieved, vehicle: info.vehicle };
@@ -1569,7 +1574,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     const shore = stage.river = new T.Group();
     shore.userData.boathouses = state.districts;
     const decks = terrain.enabled && terrain.raised ? terrain.decks : [];
-    const park = yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: newellGround });
+    const park = yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: newellGround, sails: false });
     shore.userData.updateGrove = parkFade(park, shore.getObjectByName("Riverbend canopy"));
     yield* drapeDetailsSteps(shore, terrain.land ?? terrain);
     streetShadows(shore);
@@ -2723,8 +2728,11 @@ function draw() {
   const rowing = !!river?.visible && !roof && !state.plain && !utilities.mode && !network.mode && $("activity").checked;
   if (rowing) {
     crews ??= riverCrews(city, pocket.matches);
-    crews.update(cam, riverClock(), Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.6 : 0));
-  } else if (crews) crews.group.visible = false;
+    sails ??= techDinghies(city, moored, pocket.matches);
+    const dim = Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.6 : 0);
+    crews.update(cam, riverClock(), dim);
+    sails.update(cam, riverClock(), riverNow, dim);
+  } else if (crews) crews.group.visible = sails.group.visible = false;
   const pool = district?.poolTime;
   if (pool) {
     pool.value = streetTime;
@@ -3308,7 +3316,7 @@ function frame() {
   // a menu, a hidden tab or any of the analytical layers.
   if (!localView && (streetMotion || poolMotion) && !document.hidden && !reducedMotion.matches) {
     // An empty frustum must still advance until the next passer-by arrives.
-    const afloat = crews?.group.visible ? crews.nearest : Infinity;
+    const afloat = Math.min(crews?.group.visible ? crews.nearest : Infinity, sails?.group.visible ? sails.nearest : Infinity);
     const interval = afloat < 400 ? 1 / 30 : poolMotion || life?.active || traffic?.group.visible || afloat < Infinity ? 1 / 18 : .4;
     streetTime += dt;
     streetWait += dt;
@@ -3424,7 +3432,7 @@ function syncPrecipitation(kind) {
 // Time Machine its own month and hour, and Live the weather and the USGS gauge.
 let riverNow, riverKey, riverGauge, riverAsked = 0;
 // Crews follow the same clock, running on from the hour of the chosen light.
-let crews = null, riverLight, riverHour, riverSeconds = 0, riverSince = 0;
+let crews = null, sails = null, riverLight, riverHour, riverSeconds = 0, riverSince = 0;
 const riverClock = () => riverSeconds + streetTime - riverSince;
 function syncRiver() {
   const isLive = state.light === "live";
