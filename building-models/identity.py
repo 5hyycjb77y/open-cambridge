@@ -8,9 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CITY_PHOTOS = "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/"
-# A contributor's copies of the City's assessor photos, named by property ID.
-MIRROR = "https://housing.crschmidt.net/"
-MIRRORED = re.compile(re.escape(MIRROR) + "(prop-images|cambma-images-2021)/[0-9]+[.]jpg")
+# Other photo collections the project has agreed to use. Adding one is a reviewed change to this file.
+COLLECTIONS = json.loads((Path(__file__).resolve().parent / "photo-sources.json").read_text())
+PHOTO_NAME = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*[.](jpg|jpeg|png)", re.I)
 
 
 def source_rows(repo=ROOT):
@@ -30,18 +30,22 @@ def require_row(record, source):
         raise ValueError(f"Building ID or primary lot changed for row {row}. Check the source footprint.")
 
 
-def is_mirrored(url):
-    return MIRRORED.fullmatch(url) is not None
+def collection_path(url):
+    """Local path, collection name then file name, of a photo in a listed collection. None for any other address."""
+    for c in COLLECTIONS:
+        if url.startswith(c["url"]) and PHOTO_NAME.fullmatch(url[len(c["url"]):]):
+            return f"{c['name']}/{url[len(c['url']):]}"
+    return None
 
 
 def require_photo_source(photo):
-    """A saved camera needs a City photo, or a mirrored copy whose checksum shows if it ever changes."""
+    """A saved camera needs a City photo, or one from a listed collection whose checksum shows if it ever changes."""
     if photo["url"].startswith(CITY_PHOTOS):
         return
-    if not is_mirrored(photo["url"]):
-        raise ValueError(f"Unknown source for {photo['file']}: {photo['url']}")
+    if not collection_path(photo["url"]):
+        raise ValueError(f"{photo['file']} is not from the City or a collection in photo-sources.json: {photo['url']}")
     if not re.fullmatch("[0-9a-f]{64}", photo.get("sha256") or ""):
-        raise ValueError(f"Mirrored photo {photo['file']} needs its SHA-256 checksum.")
+        raise ValueError(f"Photo {photo['file']} needs its SHA-256 checksum.")
 
 
 def require_sources(record, facts, source):

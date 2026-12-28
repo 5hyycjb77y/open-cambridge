@@ -54,16 +54,17 @@ def property_file(path, directory):
     return file.read_bytes(), None
 
 
-def mirrored_file(photo, directory):
-    """Read a mirrored photo named in a saved record. Its checksum must match."""
+def collection_file(photo, directory):
+    """Read a photo from a listed collection, as named in a saved record. Its checksum must match."""
     url = photo["url"]
-    if not identity.is_mirrored(url):
+    path = identity.collection_path(url)
+    if not path:
         sys.exit(f"Unexpected photo source: {url}")
     if directory is None:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
             raw, when = r.read(), r.headers.get("Last-Modified")
     else:
-        file = Path(directory) / url.removeprefix(identity.MIRROR)
+        file = Path(directory) / path
         if not file.is_file():
             sys.exit(f"Missing local photo: {file}. Check --assessor-dir.")
         raw, when = file.read_bytes(), None
@@ -231,7 +232,7 @@ def main():
     a.add_argument("--out", default="building-models/work")
     a.add_argument("--assessor-dir", type=Path, help="Local PID.html pages and Photos/ and Sketches/ folders")
     a.add_argument("--property-id", help="Assessor account to use when a lot has several")
-    a.add_argument("--record", type=Path, help="Saved record to rebuild. Mirrored photos come from here")
+    a.add_argument("--record", type=Path, help="Saved record to rebuild. Photos from listed collections come from here")
     a = a.parse_args()
     repo = Path(a.repo).resolve()
     row, lot, pid, info = find_row(repo, a.target)
@@ -264,17 +265,17 @@ def main():
     seen = set()
     assessment, ph, sk = page(selected, a.assessor_dir)
     facts["assessor"].append(assessment)
-    # A record can use mirrored photos the property page does not list. Then take all of its photos in order.
+    # A record can use collection photos the property page does not list. Then take all of its photos in order.
     saved = json.loads(a.record.read_text())["sources"]["photos"] if a.record else []
-    mirrored = {p["url"]: p for p in saved if identity.is_mirrored(p["url"])}
-    if mirrored:
+    collected = {p["url"]: p for p in saved if identity.collection_path(p["url"])}
+    if collected:
         ph = [p["url"].removeprefix(CITY) for p in saved]
     for kind, urls in (("photos", ph[:3]), ("sketches", sk[:2])):
         for u in urls:
             if u in seen:
                 continue
             seen.add(u)
-            raw, when = (mirrored_file(mirrored[u], a.assessor_dir) if u in mirrored
+            raw, when = (collection_file(collected[u], a.assessor_dir) if u in collected
                          else property_file(u, a.assessor_dir))
             im = Image.open(io.BytesIO(raw))
             ex = im.getexif()
@@ -296,7 +297,7 @@ def main():
                 facts["photos"].append(
                     dict(
                         file=name + ".png",
-                        url=u if u in mirrored else CITY + u,
+                        url=u if u in collected else CITY + u,
                         size=im.size,
                         full=full,
                         taken=str(sub.get(0x9003) or "")[:10].replace(":", "-"),

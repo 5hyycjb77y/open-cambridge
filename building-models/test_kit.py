@@ -426,18 +426,18 @@ class Kit(unittest.TestCase):
                 gather.page("222", root)
             request.assert_not_called()
 
-    def test_mirrored_photo_must_match_its_checksum(self):
+    def test_collection_photo_must_match_its_checksum(self):
         with tempfile.TemporaryDirectory() as t, patch.object(gather, "city") as request:
             root = Path(t)
             (root / "prop-images").mkdir()
             (root / "prop-images/5995.jpg").write_bytes(b"local")
-            photo = dict(url=identity.MIRROR + "prop-images/5995.jpg", sha256=hashlib.sha256(b"local").hexdigest())
-            self.assertEqual(gather.mirrored_file(photo, root), (b"local", None))
+            photo = dict(url="https://housing.crschmidt.net/prop-images/5995.jpg", sha256=hashlib.sha256(b"local").hexdigest())
+            self.assertEqual(gather.collection_file(photo, root), (b"local", None))
             for bad in (dict(photo, sha256="0a" * 32), dict(photo, sha256=None),
-                        dict(photo, url=identity.MIRROR + "prop-images/1.jpg"),
+                        dict(photo, url="https://housing.crschmidt.net/prop-images/1.jpg"),
                         dict(photo, url="https://example.com/prop-images/5995.jpg")):
                 with self.subTest(bad=bad), self.assertRaises(SystemExit):
-                    gather.mirrored_file(bad, root)
+                    gather.collection_file(bad, root)
             request.assert_not_called()
 
     def test_property_id_and_address_must_match_one_building(self):
