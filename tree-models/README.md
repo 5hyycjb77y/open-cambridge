@@ -31,6 +31,17 @@
 
 The City inventory includes some private sites and omits others. [extra-trees.json](extra-trees.json) lists those added one at a time, each with its source and limits. [extra.py](extra.py) measures their crowns from the same lidar. Walk adds them after the inventory and names the source when you click one. So far it holds one tree, the Houghton Beech at 1008 Massachusetts Avenue.
 
+### Yard trees near Granville Road
+
+[yard-trees.json](yard-trees.json) is a first sample of trees that no inventory lists: 126 crowns in an 800 × 800 ft area around Granville Road, EPSG:2249 box 754039 2964265 to 754839 2965065. [yard.py](yard.py) finds them in the same 2021 lidar, where the split between touching crowns already set them aside. A crown must stand on a parcel, be at least 15 ft high and 5 ft in radius, and lie 10 ft or more from every inventory trunk. Of the 186 that passed, 60 were left out after comparing the City's 2021 and 2026 aerials, each with a reason in the file. The comparison was made by an AI assistant and still needs a person to confirm it.
+
+- **Species is unknown.** Every one is drawn as a generic broadleaf tree, including evergreens.
+- **Trunks are estimated.** The position is the middle of the crown. With the known trunks near Granville Road hidden, the nearest crown middle was a median of 4.3 ft from the real trunk. A trunk that would land on a building or pavement is moved up to 6 ft to open ground, or the tree is left out. Its thickness comes from the city size curves.
+- **Some trees are missing or merged.** Trees planted since 2021, small trees, and trees over sheds or garages are absent. Two touching trees can appear as one.
+- **Heights are from 2021.** The 2026 aerial shows only that a tree was still there.
+
+To add an area, append its name, `box` and an empty `left_out` list, run `python3 tree-models/yard.py` with the packages below, compare every crown with the aerials, list the ones to leave out and run it again.
+
 ## How a tree is grown
 
 1. **Limbs, in order of age.** An old tree was once a young one, so it is grown from small to large. A limb forms as the treetop passes that height. Low limbs are therefore the oldest and longest, and high ones are young and steep. Each leaves the trunk at the angle for its genus and bends out toward the edge of the measured crown. The lowest starts at the height scanned for its genus. In the scans that height rises only with about the square root of tree height, because a limb stays where it formed. Under a narrow, high crown it starts up to a third higher, since a low limb there could only run up beside the trunk.
@@ -77,7 +88,7 @@ The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, swee
 - Scanned models exaggerate the thickness of small branches, so the share of wood in the trunk was matched only loosely.
 - Leaf weight, how much old wood keeps bending under a steady load, and how fast limbs thin between forks are our estimates. Real limbs also straighten themselves by growing stronger wood on one side, which is left out.
 - The ranking of shade tolerance is published. The light level at which a branch drops, and the size limit for rubbing, are our choices.
-- Neighbors include only trees in the City street tree inventory. Yard and park trees outside it, including those in `extra-trees.json`, still limit lidar crowns, but not estimated ones.
+- Neighbors include only trees in the City street tree inventory. Yard and park trees outside it, including those in `extra-trees.json` and `yard-trees.json`, still limit lidar crowns, but not estimated ones.
 - City crews also prune for clearance, wires and safety. That is only included where it shows in the lidar crown.
 - Each of the six measured widths rests on few returns, so they are smoothed for drawing. A slice pinched between two wider ones is widened, which can hide a real gap in a crown. The stored measurements are not changed.
 - Lidar meets treetops first. Where the top two or more of the six slices are empty, the recorded height probably came from a wire or another stray return. For those 309 trees the drawing and the tree card use the height of the crown that was seen. The original lidar height stays in the data file.

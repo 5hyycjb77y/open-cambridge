@@ -5,8 +5,9 @@ import { crowd, crownTop, fillProfile, growTree, habitFor, habits, treeSize } fr
 import { gunzipSync } from "node:zlib";
 import { DataUtils, Vector3 } from "three";
 import { generateTrees } from "./green.js";
-import { addExtraTrees, treeCard, treeIndex } from "./tree-records.mjs";
+import { addExtraTrees, treeCard, treeIndex, yardTrees } from "./tree-records.mjs";
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
+import yards from "../tree-models/yard-trees.json" with { type: "json" };
 import { coreFaces, coreSpots } from "./tree-core.mjs";
 import { joint, shapeSize, treeBuffers, treeShapes } from "./tree-mesh.mjs";
 import { cellBox, cells, columns, groupCells, groups, kinds, leafKind, rows, sheetUV, stemHeight } from "./leaf-shapes.mjs";
@@ -354,6 +355,36 @@ test("a sourced tree outside the City inventory is added after it", () => {
   const lone = [];
   addExtraTrees(lone, inventory, shapes, extraTrees.trees);
   assert.equal(lone.length, 0);
+});
+
+test("yard trees stay apart from the inventory and claim no species", () => {
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const points = inventory.records.map((r) => r.slice(0, 3)), n = points.length, extra = yardTrees(yards);
+  assert.ok(extra.length > 0);
+  for (const { box, trees, left_out } of yards.areas) {
+    const out = new Set(left_out.map((o) => o.at.join()));
+    for (const [e, north, row] of trees) {
+      assert.ok(e > box[0] - 6 && e < box[2] + 6 && north > box[1] - 6 && north < box[3] + 6);
+      assert.ok(!out.has([Math.round(e), Math.round(north)].join()), "a tree left out in review is back");
+      assert.equal(row.length, 17);
+      assert.ok(row.every(Number.isFinite) && row[1] >= 15 && row[2] < row[1]);
+      const gap = Math.min(...points.slice(0, n).map((p) => Math.hypot(761000 + p[0] / 10 - e, 2963000 + p[1] / 10 - north)));
+      assert.ok(gap > 4, `a yard tree at ${e}, ${north} stands ${gap.toFixed(1)} ft from an inventory trunk`);
+    }
+  }
+  addExtraTrees(points, inventory, shapes, extra);
+  assert.equal(points.length, n + extra.length);
+  const index = treeIndex(points, inventory), find = treeShapes(inventory, shapes);
+  for (let i = n; i < points.length; i++) {
+    assert.equal(index.get(points[i])[1], i);
+    const { row, seed, scientific } = find(i), size = shapeSize(row, seed);
+    assert.equal(scientific, "");
+    assert.ok(size.height > 0 && size.spread.every((v) => v > 0));
+  }
+  const card = treeCard(inventory, n, find(n).row);
+  assert.match(card.title, /outside the City inventory/);
+  assert.match(card.lines.join(" "), /Species unrecorded.*2021 lidar.*estimated/);
+  assert.ok(!card.lines.some((l) => /Cambridge GIS|Trunk diameter/.test(l)));
 });
 
 test("every branch starts inside the wood it grows from", () => {

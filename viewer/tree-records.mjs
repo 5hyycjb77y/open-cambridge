@@ -97,6 +97,10 @@ export function addExtraTrees(points, inventory, shapes, extra) {
     shapes.rows.push(t.row);
   }
 }
+// Trees seen only from the air. They have a place and a crown, but no recorded
+// species or trunk, so the crown row's estimated trunk stands in for a diameter.
+export const yardTrees = (data) =>
+  data.areas.flatMap(({ trees }) => trees.map(([e, n, row]) => ({ e, n, row, dbh: row[0] / 10, name: ["", "", ""], yard: true })));
 export function treeCard(data, i, shape) {
   const [, , diameter, key, id, row, extra] = data.records[i];
   const site = data.sites?.[row];
@@ -107,6 +111,11 @@ export function treeCard(data, i, shape) {
     : !shape ? "Illustrated shape and height"
     : height === null ? (diameter > 0 ? "Height estimated from trunk diameter" : "Height estimated with an assumed trunk") + " · branches illustrated"
     : `About ${Math.round(height)} ft in spring 2021 · ${height < shape[1] ? "filtered " : ""}USGS lidar estimate · branches illustrated`;
+  if (extra?.yard)
+    return {
+      title: "Tree outside the City inventory",
+      lines: ["Species unrecorded · drawn as a generic tree", "Seen in 2021 lidar and the 2026 City aerial", "Trunk position and size estimated", note],
+    };
   if (extra)
     return {
       title: extra.title,
