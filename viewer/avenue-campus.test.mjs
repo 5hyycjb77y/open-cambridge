@@ -92,3 +92,24 @@ test("additional campus trees stay on mapped lawns, away from traffic and buildi
   campusCanopy(flora, 5000, -6850, false);
   assert.equal(count, 16);
 });
+
+test("City Hall has distinct street, side, chamber and court elevations without extra entrances", () => {
+  const front = elevation(5030, 65.4, 50.76);
+  const side = elevation(5030, 94.67, 50.76, { front: false, u: .62 });
+  const back = elevation(5030, 61.5, 50.76, { front: false });
+  const court = elevation(5030, 32.26, 50.76, { front: false });
+  const arches = face => face.glass.filter(([, y, , , h]) => y === 21 && h === 11.5);
+  assert.equal(arches(front).length, 5);
+  assert.equal(arches(side).length, 3);
+  assert.equal(side.glass.filter(([, , , , h]) => h > 16).length, 3);
+  assert.equal(back.glass.filter(([, y]) => y > 18 && y < 39).length, 0);
+  assert.equal(court.glass.filter(([, y]) => y === 22).length, 2);
+  for (const face of [front, side, back, court]) {
+    assert.equal(face.sign.length, 0);
+    assert.ok(face.glass.every(([, y]) => y >= 6));
+  }
+  const tower = elevation(5030, 27.71, 127.26);
+  const dials = tower.box.filter(([, y]) => y === 90.96);
+  assert.equal(new Set(dials.map(([, , z]) => Math.round(z))).size, 3);
+  assert.equal(dials.length, 4 * 32);
+});

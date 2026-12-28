@@ -1,6 +1,7 @@
 // Geometry and finishes for the river route. Inputs, accuracy and credits in
 // walk/memorial-buildings.md. No changes to the factual atlas or its picking.
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import { buildingFinish, profiles, layers } from "./memorial-buildings-finish.mjs";
 import { isMetal, isPowerStation, powerStation, wallColor } from "./memorial-power-station.mjs";
 
@@ -102,23 +103,22 @@ class Sector {
     this.vertex(d, 0, 1, layers.paint, tint, shade);
     this.index.push(offset, offset + 1, offset + 2, offset + 2, offset + 3, offset);
   }
-  finish(material) {
+  geometry() {
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(this.xyz, 3));
     g.setAttribute("surfaceIndex", new T.Uint8BufferAttribute(this.layer, 1));
-    g.setAttribute(
-      "color",
-      new T.Uint8BufferAttribute(
-        this.color.map((c) => Math.round(255 * clamp(c, 0, 1))),
-        3,
-        true,
-      ),
-    );
+    const colors = new Uint8Array(this.color.length);
+    for (let i = 0; i < colors.length; i++)
+      colors[i] = Math.round(255 * clamp(this.color[i], 0, 1));
+    g.setAttribute("color", new T.BufferAttribute(colors, 3, true));
     g.setAttribute("uv", new T.Float32BufferAttribute(this.uv, 2));
     g.setIndex(this.index);
     g.computeVertexNormals();
     g.computeBoundingSphere();
-    const mesh = new T.Mesh(g, material);
+    return g;
+  }
+  finish(material) {
+    const mesh = new T.Mesh(this.geometry(), material);
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.userData.buildingRows = this.rows;
     return mesh;
@@ -855,29 +855,39 @@ function building(batch, record, route, vertices, peak) {
   }
 }
 
-export function buildingSectors(route, data) {
+// Plan before drawing. Each 570 ft sector keeps its original order and
+// can be checked against the last block before rebuilding any surfaces.
+export function sectorPlan(data) {
   const sectors = new Map();
   // Two current IDs once shared the Hyatt model. Draw the registered
   // hotel's low vault only if its separately selectable successor is absent.
   const hasPavilion = data.some((r) => r[0] === 16559 && r[7] === "999-4974");
   for (const record of data) {
-    const xyz = record[5],
-      vertices = [];
-    let x = 0,
-      y = 0,
-      h = 0;
+    const xyz = record[5], n = xyz.length / 3;
+    let x = 0, y = 0;
+    for (let i = 0; i < xyz.length; i += 3) {
+      x += xyz[i] / 10;
+      y += xyz[i + 1] / 10;
+    }
+    const key = Math.floor(x / n / 570) + "," + Math.floor(y / n / 570);
+    if (!sectors.has(key)) sectors.set(key, []);
+    sectors.get(key).push(record);
+  }
+  return { sectors, hasPavilion };
+}
+
+export function* sectorSteps(route, records, hasPavilion) {
+  const sector = new Sector();
+  for (const record of records) {
+    const xyz = record[5], vertices = [];
+    let h = 0;
     for (let i = 0; i < xyz.length; i += 3) {
       const a = xyz[i] / 10,
         b = xyz[i + 1] / 10,
         c = xyz[i + 2] / 10;
       vertices.push([a, b, c, Math.round(xyz[i] * 10) * 1e6 + Math.round(xyz[i + 1] * 10)]);
-      x += a;
-      y += b;
       h = Math.max(h, c);
     }
-    const key = Math.floor(x / vertices.length / 570) + "," + Math.floor(y / vertices.length / 570);
-    let sector = sectors.get(key);
-    if (!sector) sectors.set(key, (sector = new Sector()));
     sector.rows.push([sector.index.length / 3, record[0]]);
     if (hasPavilion && record[0] === 3476 && record[7] === "750-5") {
       const indices = record[6],
@@ -892,8 +902,17 @@ export function buildingSectors(route, data) {
       hotel[6] = kept;
       building(sector, hotel, route, vertices, h);
     } else building(sector, record, route, vertices, h);
+    yield;
   }
-  return sectors;
+  return sector;
+}
+
+export function buildingSectors(route, data) {
+  const { sectors, hasPavilion } = sectorPlan(data);
+  const result = new Map();
+  for (const [key, records] of sectors)
+    result.set(key, finishNow(sectorSteps(route, records, hasPavilion)));
+  return result;
 }
 
 export function addBuildings(scene, route, data) {

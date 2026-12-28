@@ -1,3 +1,23 @@
+// A block may be cancelled at any yield. Keep the live model in the
+// previous block until the replacement and its terrain are both ready.
+// Only the temporary stand-in can be disposed on cancellation.
+const retained = new WeakMap();
+
+export function stageReuse(staged, model) {
+  retained.set(staged, model);
+}
+
+export function publishReused(group) {
+  for (const staged of group.children.slice()) {
+    const model = retained.get(staged);
+    if (!model) continue;
+    model.position.copy(staged.position);
+    group.remove(staged);
+    group.add(model);
+    retained.delete(staged);
+  }
+}
+
 export function dispose(group, deferred) {
   if (!group) return;
   group.removeFromParent();

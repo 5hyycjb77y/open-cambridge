@@ -16,7 +16,7 @@ viewer = here.parents[1]
 root = viewer.parent
 out = root / 'campus'
 rooms = {
-    'm7': dict(width=20, length=20, corridorZ=0, openings=dict(east=3.6, west=2.4, north=3.6, south=3.6)),
+    'm7': dict(width=20, length=20, corridorZ=0, openings=dict(east=3.6, west=3.4, north=3.6, south=3.6)),
     'm32': dict(width=46, length=11, corridorZ=0, openings=dict(east=3.6, west=3.6, north=0, south=3.6)),
     'm10': dict(width=24, length=9, corridorZ=-2.1, openings=dict(east=3.6, west=3.6, north=3.6, south=0)),
 }

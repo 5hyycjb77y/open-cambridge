@@ -123,5 +123,16 @@ export function createWalls(footprints, cell = 100) {
     for (let i = 0; i < n; i++) [x, y] = stride(x, y, dx / n, dy / n);
     return [x, y];
   }
-  return { move, inside: (x, y) => probe(x, y).inside };
+  // How much of a straight line stays a foot clear of every building, from 0 to 1.
+  // Streets that run beneath a building start inside its footprint and are not blocked.
+  function reach(x, y, dx, dy) {
+    if (probe(x, y).inside) return 1;
+    const n = Math.ceil(Math.hypot(dx, dy) / 0.5);
+    for (let i = 1; i <= n; i++) {
+      const hit = probe(x + (dx * i) / n, y + (dy * i) / n);
+      if (hit.inside || hit.dist < 1) return (i - 1) / n;
+    }
+    return 1;
+  }
+  return { move, reach, inside: (x, y) => probe(x, y).inside };
 }

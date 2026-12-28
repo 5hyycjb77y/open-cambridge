@@ -27,15 +27,21 @@ function returnRoof(p) {
   p.box(18.3, 40.83, -45.13, 31.15, 0.716, 29.04, 0xa39381);
   for (const x of [5.27, 31.31]) p.box(x, 31.69, -35.73, 1.14, 9.73, 10.28, 0x91513b);
 }
+// On the short offsets, use only the wall clear of the adjoining
+// building. Keep the tall second-storey window line of the long return.
+export function officeSide(f, p) {
+  const { w, h } = f;
+  if (f.base || h < 26) return;
+  p.box(w / 2, h - 1.09, 0.187, w, 0.61, 0.68, stone);
+  const n = Math.max(1, Math.floor(w / 11));
+  for (let j = 0; j < n; j++) sash(f, p, ((j + 0.5) * w) / n, 17.61, 3.13, 7.21, bronze, white, 1);
+}
+
 function adjacent(f, p) {
-  const { w, h, front } = f,
+  const { w, front } = f,
     x = w / 2;
   if (!front) {
-    if (w > 32) {
-      p.box(x, h - 1.09, 0.187, w, 0.61, 0.68, stone);
-      const n = Math.floor(w / 11);
-      for (let j = 0; j < n; j++) sash(f, p, ((j + 0.5) * w) / n, 17.61, 3.13, 7.21, bronze, white, 1);
-    }
+    officeSide(f, p);
     return;
   }
   returnRoof(p);
@@ -153,6 +159,48 @@ function corner(f, p) {
   if (front) p.sign(w * 0.749, 10.33, 0.685, 5.22, 1.36, "2107", null, chalk);
 }
 
+function massWindow(f, p, a, y, width, lights) {
+  p.glass(a, y, 0.136, width, 5.36, 0);
+  for (const s of [-1, 1]) p.box(a + (s * width) / 2, y, 0.125, 0.122, 5.44, 0.218, white);
+  p.box(a, y - 0.184, 0.162, width + 0.46, 0.231, 0.33, stone);
+  if (f.fine) {
+    p.box(a, y + 2.57, 0.163, width, 0.112, 0.122, white);
+    p.box(a, y + 5.33, 0.131, width + 0.344, 0.184, 0.261, white);
+    for (let i = 1; i < lights; i++)
+      p.box(a + width * (i / lights - 0.5), y, 0.19, 0.162, 5.41, 0.239, white);
+  }
+}
+
+// From the Walden Street lot a plain brick end meets the long garden
+// elevation. Broad units sit beside narrow lights above red lower bays.
+// The footprint steps out into the garden between two runs of windows.
+export function massGarden(f, p) {
+  const { w, h } = f;
+  if (f.base || h < 50 || f.bearing < 200 || f.bearing > 220) return;
+  const bands = [], n = Math.max(1, Math.round(w / 21.4)), bay = w / n;
+  for (let j = 0; j < n; j++) {
+    const a = (j + 0.5) * bay, sign = j % 2 ? -1 : 1;
+    const red = j % 2 === 0;
+    if (red) {
+      bands.push([j * bay, (j + 1) * bay, 38.92, 0xa8624b]);
+      p.box(a, 38.87, 0.148, bay, 0.23, 0.371, bronze);
+    }
+    for (let i = 1; i < 6; i++) {
+      const y = 3.68 + i * 9.73, x = a + sign * bay * 0.167;
+      massWindow(f, p, a - sign * bay * 0.279, y, 2.32, 1);
+      massWindow(f, p, x, y, 6.19, 3);
+      if (f.fine) p.box(x - 2.09, y - 1.139, 0.22, 1.84, 0.95, 0.424, 0x7d8992);
+    }
+    // Paired lights by the garden.
+    massWindow(f, p, a, 3.16, 4.36, 2);
+    if (f.fine) {
+      p.box(a, 9.06, 0.126, 1.682, 1.154, 0.232, bronze);
+      for (const y of [9.18, 9.52, 9.86]) p.box(a, y, 0.261, 1.612, 0.128, 0.181, stone);
+    }
+  }
+  return bands;
+}
+
 function mass(f, p) {
   const { w, h, bearing } = f;
   if (f.base) {
@@ -160,7 +208,10 @@ function mass(f, p) {
     return true;
   }
   p.box(w / 2, h - 0.516, 0.269, w, 0.528, 0.69, 0xb7b1a7);
-  if (bearing > 111 && bearing < 131) return true;
+  // The end by 2072 Mass Ave is uninterrupted brick. See the two
+  // views from Walden Street in the 2072 context photographs.
+  if ((bearing > 111 && bearing < 131) || (bearing > 291 && bearing < 311)) return true;
+  if (bearing > 200 && bearing < 220) f.tone = 0xb59474;
   if (bearing > 39 || bearing < 19) return false;
   const n = Math.round(h / 9.91),
     wide = w > 40,
@@ -171,16 +222,11 @@ function mass(f, p) {
     for (let j = 0; j < count; j++) {
       const a = (span * (j + 0.5)) / count,
         two = j % 2 === 1 || (j === 0 && w < 24);
-      const width = two ? 4.36 : 2.32;
-      if (wide && i <= 3 && j === 1) continue;
-      p.glass(a, y, 0.136, width, 5.36, 0);
-      for (const s of [-1, 1]) p.box(a + (s * width) / 2, y, 0.125, 0.122, 5.44, 0.218, white);
-      p.box(a, y - 0.184, 0.162, width + 0.46, 0.231, 0.33, stone);
-      if (f.fine) {
-        p.box(a, y + 2.57, 0.163, width, 0.112, 0.122, white);
-        p.box(a, y + 5.33, 0.131, width + 0.344, 0.184, 0.261, white);
-        if (two) p.box(a, y, 0.19, 0.162, 5.41, 0.239, white);
-      }
+      massWindow(f, p, a, y, two ? 4.36 : 2.32, two ? 2 : 1);
+    }
+    if (wide) {
+      massWindow(f, p, w - 12.15, y, 5.55, 3);
+      massWindow(f, p, w - 5.32, y, 2.32, 1);
     }
   }
   if (wide) {
@@ -195,11 +241,13 @@ function mass(f, p) {
         p.box(a, y + 3.06, 0.397, 10.45, 0.288, 1.09, stone);
       }
     }
-    p.sign(a + 14, 10.22, 0.26, 4.22, 1.64, "2060", null, white);
+    // Building 87-3 has street number 2050 and parcel number 2060.
+    p.sign(w - 3.64, 11.73, 0.26, 3.17, 1.28, "2050", null, white);
+    p.sign(w - 3.64, 10.72, 0.26, 3.26, 0.72, "MASS AVE", null, white);
   }
-  for (let j = 0; j < (wide ? 2 : 1); j++) {
-    const a = wide ? (j ? 26.44 : 4.32) : w / 2,
-      len = wide ? (j ? 11.42 : 7.43) : w - 3.37;
+  for (let j = 0; j < (wide ? 3 : 1); j++) {
+    const a = wide ? [4.32, 26.44, w - 10.43][j] : w / 2,
+      len = wide ? [7.43, 11.42, 10.31][j] : w - 3.37;
     p.glass(a, 2.68, 0.171, len, 5.72, 1, 0.188);
     const count = Math.max(2, Math.round(len / 3.58));
     p.box(a, 2.44, 0.207, len + 0.31, 0.26, 0.476, stone);
@@ -211,6 +259,7 @@ function mass(f, p) {
 export function russell(f, p) {
   switch (f.row) {
     case 16833:
+      if (!f.front && f.w <= 32) return false;
       adjacent(f, p);
       return true;
     case 18176:
