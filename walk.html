@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=f917bc7061" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=40d8df754d" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -1593,7 +1593,7 @@
             <label><input id="mouseLook" type="checkbox"> Capture mouse on click (Esc to exit)</label>
             <div id="citySettings">
               <div id="layerLinks"><button id="networkShow" type="button">Street layers</button><a href="grid/">City grid ↗</a></div>
-              <label><input id="showWires" type="checkbox" checked> Utility poles and surveyed wires</label>
+              <label><input id="showWires" type="checkbox" checked> Utility poles and wires</label>
               <label><input id="grade" type="checkbox" checked> Film contrast</label>
               <label><input id="textures" type="checkbox" checked> Brick and clapboard detail</label>
               <label title="Illustrated buildings, waterfront and paths. Geometry retains the city records."><input id="memorial" type="checkbox" checked> Memorial Drive details</label>

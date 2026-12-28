@@ -1,6 +1,6 @@
-# Concord Avenue at Garden Street
+# Concord Avenue
 
-Two landmarks where Concord Avenue meets Garden Street: the Longy School of Music building and The Hiker.
+Two landmarks where Concord Avenue meets Garden Street, the Longy School of Music building and The Hiker, and a sample of the trolley wires farther west.
 
 ## Longy School of Music
 
@@ -21,3 +21,15 @@ The bronze soldier stands on the small green between the two streets. The drawin
 - **Estimated:** the height of the figure and pedestal. The figure is simplified, and the lettering on the plaque is only suggested.
 
 Photos by mterwiesch under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped and stripped of location metadata. See [Longy](../evidence/records/concord-avenue-longy.json), [The Hiker](../evidence/records/concord-avenue-hiker.json).
+
+## Trolley wires, Huron Avenue to Bond Street
+
+Trackless trolleys on route 72 ran under wires on Concord Avenue and turned at Huron Avenue. This sample hangs two pairs of contact wires, one for each direction, from the Huron Avenue junction to just past Bond Street. The drawing is in [trolley-wires.mjs](../viewer/trolley-wires.mjs). It is an illustration, hidden in Geometry and in the City GIS views.
+
+- **Mapped:** the supports are [City utility poles](https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles), rows 1670, 1671, 1675–1678, 1680–1684, 1688, 1689, 2145, 2146, 2148–2156 and 2162–2164, dated June 9, 2020. The City does not say which poles carry trolley wire. It maps no pole across from 1675, so the drawing leaves that end open.
+- **Measured at Huron Avenue:** the USGS scan of March 20 to April 24, 2021 has a thin line of returns along each curve, 17.2–18.6 ft above the road. The drawn wires pass within 2 ft of the 19 returns used in the [test](../viewer/trolley-wires.test.mjs). Where both wires of a pair show, they are about 2 ft apart. For the first 120 ft along Concord Avenue the two directions are about 6 ft apart.
+- **Photographed at Huron Avenue on December 28, 2026:** both pairs still in place, wires strung between poles instead of arms, pull-off wires to the poles at the corners, a stiff bar between the two hangers, a long clamp on each contact wire, dark insulators near the poles and pale loops beside the pairs. See the [spans](../evidence/records/concord-trolley-spans.json), [junction](../evidence/records/concord-trolley-junction.json) and [hangers](../evidence/records/concord-trolley-hangers.json), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Estimated:** which pole holds which point of the curve, the height at the poles, the sag, and the size of the hardware. East of the first 120 ft the scan shows no clear wire, so the height and spacing there repeat those at the junction. Wire thickness is exaggerated so that it stays visible.
+- **Unresolved:** the other wires in the photographs that cross the junction, and any trolley wire beyond Bond Street. A photograph from the middle of the block would show whether the spacing holds there.
+
+[OpenStreetMap](https://www.openstreetmap.org/way/8615756) has tagged this stretch with trolley wire since June 2021. In [September 2022](https://www.cambridgema.gov/departments/publicworks/news/2022/09/overheadwireremovalbeginningoct,-d-,1) the City reported that the MBTA was planning to remove the whole system in phases.
