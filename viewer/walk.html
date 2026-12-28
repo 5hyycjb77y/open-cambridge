@@ -1069,6 +1069,7 @@
       #walkerPanel .swatch input:checked + span {box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--pine)}
       #walkerPanel input:focus-visible + span {outline:2px solid #1b62c4;outline-offset:3px}
       #walkerPanel .swatch {margin:2px}
+      #walkerPanel #tim {margin-top:10px;background:#981b37;color:white}
       #walkerPanel form {margin-bottom:12px}
       #walkerPanel small {display:block;margin-top:8px;color:#5b6675;line-height:1.35}
       #walkerCard[hidden], #walkerLook[hidden] {display:none}
@@ -1975,9 +1976,11 @@
     </div>
     <section id="walkerPanel" class="card" aria-label="Customize your character" hidden>
       <div class="walkerHead"><strong>Your character</strong><button type="button" data-done>Done</button></div>
+      <button type="button" id="tim" aria-pressed="false" hidden>Walk as Tim the Beaver</button>
       <form></form>
       <div class="walkerHead"><button type="button" data-random>Surprise me</button><button type="button" data-reset>Undo changes</button></div>
-      <small>Saved in this browser only. Drag the scene to turn around.</small>
+      <small id="timNote" hidden>Tim stays on campus. Leave MIT or switch modes to get your own outfit back.</small>
+      <small data-saved>Saved in this browser only. Drag the scene to turn around.</small>
     </section>
     <div id="junction">
       <div id="walkerCard" class="card" role="group" aria-label="Your character" hidden>

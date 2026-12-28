@@ -1,3 +1,5 @@
+import { covers } from "./walk-parcel.mjs";
+import { campusGate, beaver } from "./mit-beaver.mjs";
 import { walkWaterfront, waterfrontProfile } from "./walk-waterfront.mjs";
 import { setRiverConditions } from "./memorial-water.mjs";
 import { describe as describeRiver, gauge, live as liveRiver, lookConditions } from "../river/conditions.mjs";
@@ -3078,6 +3080,7 @@ function draw() {
     cam.zoom = zoom;
     cam.updateProjectionMatrix();
   }
+  if (onCampus && (wardrobe || costumed)) syncCostume();
   if(localView){
     disposeMaterials(previousMaterials);
     localView.render(state);
@@ -3326,7 +3329,21 @@ function standingHeight(x, y) {
     : !state.plain && state.districts && district?.terraces?.length
       ? terraceLift(district.terraces, x, y, ground) : 0);
 }
-// The underground layers, rides, the bicycle and other pages' embeds have cameras of their own.
+let onCampus, costumed = false;
+function syncCostume() {
+  const button = $("tim");
+  const { x, y } = at();
+  const available = onCampus(thirdPerson() && !state.plain, x, y);
+  if (!available) costumed = false;
+  if (button.hidden === !available && button.getAttribute("aria-pressed") === String(costumed)) return;
+  button.hidden = !available;
+  button.setAttribute("aria-pressed", String(costumed));
+  button.textContent = costumed ? "Return to my character" : "Walk as Tim the Beaver";
+  $("timNote").hidden = !costumed;
+  for (const control of $("walkerPanel").querySelectorAll("form, [data-random], [data-reset], [data-saved]"))
+    control.hidden = costumed;
+}
+// The underground layers, rides, the bicycle and embeds have cameras of their own.
 const onFoot = () => !embedded && !state.roof && !localView && !ride && !state.bike && !utilities?.mode && !network?.mode;
 const thirdPerson = () => walker.view === "third" && onFoot();
 const cycling = () => bikeActive() && !embedded && !utilities?.mode && !network?.mode;
@@ -3358,9 +3375,10 @@ function followWalker(s) {
     person = { group, draws: figureBatch(group, true, "Your character") };
   }
   const role = riding ? "bike" : "walk";
-  if (person.look !== walker.look || person.role !== role) {
+  const look = costumed && !riding ? beaver : walker.look;
+  if (person.look !== look || person.role !== role) {
     person.figure?.geometry.dispose();
-    Object.assign(person, { look: walker.look, role, figure: streetFigure(role, 0, true, false, walker.look) });
+    Object.assign(person, { look, role, figure: streetFigure(role, 0, true, false, look) });
   }
   person.group.visible = view.fade > 0;
   // Figures turn counterclockwise, the reverse of a compass heading.
@@ -4828,15 +4846,6 @@ function describeLot(i) {
   showEnvelope().catch(error);
   dirty = true;
 }
-// Even-odd test, so a ring inside a polygon counts as a hole. Lots use tenths of a foot.
-function covers(p, x, y) {
-  let inside = false;
-  if (near(p.box, x / 10, y / 10, 0))
-    for (const r of p[8].flat())
-      for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2)
-        if (r[i + 1] > y !== r[j + 1] > y && x < ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1]) + r[i]) inside = !inside;
-  return inside;
-}
 function pick(x, y) {
   if (domeOrbit()) return;
   if(localView){
@@ -5474,6 +5483,11 @@ function controls(locate) {
     url.searchParams.delete("character");
     history.replaceState(history.state, "", url);
   }
+  $("tim").onclick = () => {
+    costumed = !costumed;
+    syncCostume();
+    dirty = true;
+  };
   dressing = walkerPanel($("walkerPanel"), {
     look: walker.look,
     change(look) {
@@ -5562,7 +5576,6 @@ function controls(locate) {
   $("street").onclick = () => {if(network.mode)setNetwork("");if(utilities.mode)setUnderground("");changeView(false)};
   $("roof").onclick = () => {if(utilities.mode)setUnderground("");changeView(true)};
   const selector = $("hackSelect");
-  for (const h of hacks) selector.add(new Option(h.date.slice(-4) + " · " + h.title, h.id));
   selector.onchange = () => chooseHack(hacks.find(h => h.id === selector.value));
   for (const button of $("domeBar").querySelectorAll("[data-step]")) {
     button.onclick = () => {
@@ -6014,6 +6027,7 @@ async function start() {
     supplement("walk/tree-shapes.json.gz?v=@@TREE_SHAPES@@"),
   ]);
   ({ P, B, water, streets } = cityData);
+  onCampus = campusGate(P);
   distanceToWater = riverDistance(water);
   addExtraTrees(streets.trees, inventory, shapeData, extraTrees.trees);
   treeRecords = treeIndex(streets.trees, inventory);
@@ -6139,6 +6153,10 @@ async function start() {
     else if (token) notice("This footprint could not be matched to the selected lot.");
     else if (state.envelope && P[selected]?.main) describe(P[selected].main);
   }
+  // A shared Dome link selects its story during the first block build.
+  // Adding options afterwards leaves the picker on Follow the clock.
+  const selector = $("hackSelect");
+  for (const h of hacks) selector.add(new Option(h.date.slice(-4) + " · " + h.title, h.id));
   await locate();
   controls(locate);
   updateBikeUI();
