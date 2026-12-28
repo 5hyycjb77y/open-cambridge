@@ -2,6 +2,8 @@
 
 These present-day illustrations use the building rows in `cambridge-2026-12-23`. Checked December 25, 2026 against the [building index](../data/building-detail.csv), [parcel overlaps](../data/building-parcel-overlaps.csv), [address points](../data/addresses.csv) and Walk wall triangles. The same drawing module handles two places where separate walls line up in a single plane.
 
+The rear of Fairfax uses paired windows above a solid sill. At Beech Street the glass grid wraps without a second entrance core. Both are [illustrative continuations](MASS-AVE.md#what-carries-around-the-corner). The sources below document the public frontages.
+
 | Frontage and City building | What the pictures support |
 | --- | --- |
 | 1270 · 16721 / 395-1 | [Photographs in the March 2021 filing](../evidence/records/avenue-1270-bank.json) show green signs on two faces, a pale rusticated base, a balcony over the entrance and a brick upper wall divided by pale pilasters. [TD lists its branch at 1270](https://locations.td.com/us/1270-massachusetts-avenue-harvard-square). The Plympton Street return is partly visible in the filing. Its bay spacing is approximate. |

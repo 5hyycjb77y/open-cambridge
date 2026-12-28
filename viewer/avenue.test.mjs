@@ -12,7 +12,7 @@ import { finishNow } from "./slices.mjs";
 import { avenueLayer, frontFrame, onAvenue, openWallRuns, skylineSteps } from "./avenue.mjs";
 import { dimensions, wallPlanes } from "./building-geometry.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
-import { design } from "./avenue-design.mjs";
+import { design, hasReturns } from "./avenue-design.mjs";
 import { createLighting, lightName } from "./lighting.js";
 
 const read = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name, import.meta.url))));
@@ -373,7 +373,7 @@ test("low wide buildings keep an outline across the river without another tile",
   mesh.material.dispose();
 });
 
-test("City Hall and Building 7 carry the study past the street on their actual survey walls", async t => {
+test("street, courtyard and stepped wings keep the same painted survey planes across block changes", async t => {
   const { fetch, document } = globalThis;
   globalThis.fetch = async url => new Response(readFileSync(new URL("../" + url.split("?")[0], import.meta.url)));
   globalThis.document = { createElement: () => ({ getContext: () => ({ setTransform() {}, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, fill() {} }) }) };
@@ -386,6 +386,11 @@ test("City Hall and Building 7 carry the study past the street on their actual s
   for (const [row, x, y, widths] of [
     [5030, 1710, -3980, [27.7, 27.7, 28, 28, 32.3, 32.3, 35.1, 61.5, 61.6, 65.1, 65.4, 94.7, 94.7]],
     [17064, 5080, -6800, [62.9, 63.1, 68.8, 80.7, 96.8, 113.5]],
+    [3922, 4690, -6876, [149.3, 149.3, 265.9, 265.9]], // Stratton Student Center
+    [4069, 4346, -6596, [13.3, 17.2, 18.5, 26.7, 69.5, 89.1, 90, 211.6, 217.7]],
+    [4955, 1633, -4225, [17.4, 17.4, 24.9, 44.8, 45.9, 73.5, 97.2, 97.6, 157.1, 160.1]],
+    [11891, -1845, 3678, [13.9, 50, 50, 94.1, 105.2]], // Porter
+    [14508, 2232, -4336, [12.9, 13.1, 13.4, 69.2, 89.7, 90, 90, 119.2, 131.5]], // both tower sides
   ]) {
     assert.equal(await ensureTiles(x, y, true), 0);
     const b = B.find(item => item[4] === row), shape = modelFor(row);
@@ -403,6 +408,29 @@ test("City Hall and Building 7 carry the study past the street on their actual s
       }
       layer.field.texture.dispose();
     }
+    if (row !== 3922) continue;
+    // Keep the site identity. Change just the neighbor, then the survey
+    // vertices. Neither may inherit the previous exposed wall layout.
+    const [l, s, r, n] = b.box;
+    const neighbor = Object.assign([null, 0, "BLDG", [[
+      [l-8, s-8, r+8, s-8, r+8, n+8, l-8, n+8].map(v => v * 10),
+    ]]], { box: [l-8, s-8, r+8, n+8] });
+    let originalFaceCount;
+    function painted(sites, model) {
+      const layer = avenueLayer({ all: [], near: sites, streets, x: 1e5, y: -1e5, group: new T.Group(), mobile: true, drawRange: 810 });
+      const { faces } = wallPlanes(model, dimensions(model), 4, null, null, () => {});
+      originalFaceCount ??= faces.length;
+      assert.equal(faces.length, originalFaceCount);
+      layer.draw(b, faces, 30);
+      layer.field.texture.dispose();
+      return new Set(faces.map(t => t[2]).filter(r => r.avenue)).size;
+    }
+    assert.equal(painted([...near, neighbor], shape), 1);
+    assert.equal(painted(near, shape), 4);
+    const { base } = dimensions(shape);
+    const low = { ...shape, vertices: shape.vertices.map((v, i) => i % 3 === 2 ? base + (v - base) * .1 : v) };
+    assert.equal(painted(near, low), 0);
+    assert.equal(painted(near, shape), 4);
   }
 });
 
@@ -416,4 +444,44 @@ test("a courtyard return stops at each party wall and rejects a reversed plane",
   assert.ok(runs[0].X + runs[0].w < 26 && runs[1].X > 50 && runs[1].X + runs[1].w < 80);
   assert.deepEqual(openWallRuns(b, { ...f, X: 80, u: -1 }, [b]), []);
   assert.deepEqual(openWallRuns(b, f, [b, block(0, -5, 80, 0)]), []);
+});
+
+test("shop, campus and office returns fit their own walls without repeating a street entrance", () => {
+  for (const [row, w, h] of [
+    [4069, 217, 61], [11126, 111, 18], [6459, 86, 71], [9529, 150, 55],
+    [4286, 64, 91], [14052, 302, 56], [17062, 21, 74], [17060, 243, 65],
+    [3922, 265, 59], [3741, 17, 21], [11802, 29, 59], [7110, 40, 109],
+    [16838, 37, 28], [13202, 47, 14], [12992, 36, 23], [5325, 59, 25],
+    [14508, 118, 33], [17034, 47, 43], [12501, 114, 67], [16995, 37, 53],
+    [16736, 55, 39], [16981, 86, 59], [16878, 187, 31], [16868, 83, 60],
+  ]) {
+    const entry = studyFor(rows.get(row)).slice();
+    assert.ok(hasReturns(row, entry[1]), String(row));
+    entry[4] = "";
+    for (const fine of [true, false]) {
+      for (const [u, v] of [[0, 1], [-1, 0]]) {
+        const frame = { row, X: 0, Y: 0, u, v, w, h, front: false, fine, returnWall: u < 0 ? "rear" : "side" };
+        let windows = 0, ornament = 0;
+        const pen = {
+          box(x, y, z, width, high, depth) {
+            assert.ok([x, y, z, width, high, depth].every(Number.isFinite), String(row));
+            assert.ok(width > 0 && high > 0 && depth > 0, String(row));
+            ornament++;
+          },
+          glass(x, y, z, width, high, kind) {
+            assert.ok([x, y, z, width, high].every(Number.isFinite), String(row));
+            assert.ok(width > 0 && high > 0, String(row));
+            assert.ok(x - width / 2 >= -.01 && x + width / 2 <= w + .01, String(row));
+            assert.ok(y >= 0 && y + high <= h + .01, String(row));
+            windows++;
+          },
+          sign() { assert.fail("repeated lettering on " + row); },
+          column() { assert.fail("repeated entrance on " + row); },
+        };
+        design(frame, pen, entry, false);
+        assert.ok(ornament && windows, "missing detail on " + row);
+      }
+    }
+  }
+  assert.ok(!hasReturns(16721, catalog[16721][1]));
 });

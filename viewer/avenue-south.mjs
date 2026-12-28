@@ -141,7 +141,7 @@ function stairs(p, x, w, h, n, run, landing) {
 function riverBrick(f, p) {
   const { w, h, fine } = f,
     { box, glass } = p;
-  const tall = 7,
+  const tall = f.front ? 7 : Math.max(1, Math.min(7, Math.floor((h - 4) / 8.5))),
     level = (h - 4.75) / tall;
   const count = Math.max(1, Math.round(w / 13.4)),
     span = w / count;
@@ -168,12 +168,12 @@ function riverBrick(f, p) {
   }
   for (const y of [0.78, h - 0.9]) box(w / 2, y, 0.41, w, 0.43, 0.89, sand);
   {
-    for (const y of [2.07 + level, 2.07 + 4 * level]) box(w / 2, y, 0.46, w, 0.45, 0.91, sand);
+    for (const k of [1, 4]) if (k < tall) box(w / 2, 2.07 + k * level, .46, w, .45, .91, sand);
     for (let j = 0; j < h - 1.68; j += 1.74) {
       const a = fine && j % 3.48 < 1 ? 1.22 : 0.72;
       for (const x of [a / 2, w - a / 2]) box(x, j, 0.27, a, 1.69, 0.64, limestone);
     }
-    if (w < 20) for (let k = 0; k < 4; k++) box(((k + 0.5) * w) / 4, h, 0.02, w * 0.115, 1.91, 0.98, 0x904d3f);
+    if (f.front && w < 20) for (let k = 0; k < 4; k++) box(((k + 0.5) * w) / 4, h, 0.02, w * 0.115, 1.91, 0.98, 0x904d3f);
   }
 }
 
@@ -580,7 +580,7 @@ function association(f, p) {
 function stratton(f, p) {
   const { w, h } = f,
     { glass, box } = p;
-  const n = Math.max(4, Math.round(w / 7.35)),
+  const n = Math.max(2, Math.round(w / 7.35)),
     step = w / n;
   for (let i = 0; i < n; i++) {
     const x = step * (i + 0.5);
@@ -591,18 +591,21 @@ function stratton(f, p) {
     ])
       glass(x, y, 0.32, step - 0.27, wh, y > 38 ? 1 : 4);
     box(x, 22.44, 0.53, step, 0.3, 0.47, iron);
-    box(x, 50, 0.22, 0.32, 2.06, 0.83, 0x68645b);
+    // The narrow upper ribbon turns the corner beneath a slotted frieze.
+    box(x, 50, f.front ? 0.22 : 2.25, 0.32, 2.06, 0.83, 0x68645b);
     box(x - step / 2, 46.17, 0.08, 0.085, 12.48, 0.21, 0x938978);
   }
-  for (const [y, t, d] of [
+  for (const [y, t, depth] of [
     [6.92, 5.61, 5.47],
     [31.29, 9.1, 8.21],
     [46.3, h - 46.3, 3.2],
   ]) {
+    const d = f.front ? depth : Math.min(depth, 2.2);
     box(w / 2, y, d / 2, w, t, d, 0xbfb49f);
     box(w / 2, y, 0.15 + d, w, 0.46, 0.43, limestone);
     for (let x = 2; x < w; x += 6) box(x, y, d, 0.066, t, 0.14, 0x8b8174);
   }
+  if (!f.front) return;
   for (let x = 1.21; x < w; x += 22.34) box(x, 0.21, 2.6, 2.53, 31.17, 3.15, sand);
   const cx = w * 0.44;
   box(cx, 7.2, 8.1, 32, 21, 15.4, iron);
@@ -635,7 +638,7 @@ function modern(f, p, kind, stories, label) {
   }
   if (lab) {
     box(w / 2, step - 1, 0.69, w, 0.61, 3.43, 0xb6b7ae);
-    if (f.row === 4216 && f.X < 4100) box(w * 0.19, 0, 1.04, w * 0.32, h, 2.22, 0xd4a66f);
+    if (!f.returnWall && f.row === 4216 && f.X < 4100) box(w * 0.19, 0, 1.04, w * 0.32, h, 2.22, 0xd4a66f);
   }
   if (label) {
     const badge = label === "220";
@@ -741,7 +744,7 @@ function masonry(f, p, base, floors) {
   box(w / 2, h - 0.92, 0.53, w + 0.2, 0.72, 1.5, limestone);
 }
 
-export function southDesign(f, pen, study, shops, { storefront, arch }) {
+export function southDesign(f, pen, study, shops, { storefront, arch, shopReturn }) {
   if (!southCatalog[f.row]) return false;
   const [, kind, color, , text, floors] = study;
   const { w, h, front, row } = f,
@@ -766,7 +769,7 @@ export function southDesign(f, pen, study, shops, { storefront, arch }) {
   else if (kind === "maseeh") riverBrick(f, pen);
   else if (kind === "rogers") rogers(f, pen);
   else if (kind === "institute" && h > 50) bosworth(f, pen);
-  else if (kind === "stratton" && front && w > 90 && h > 51) stratton(f, pen);
+  else if (kind === "stratton" && w > 90 && h > 51) stratton(f, pen);
   else if (kind === "hall" && front && w > 26 && w < 29 && h > 120) hallTower(f, pen);
   else if (kind === "hall" && h > 50 && h < 52 && w > 30) hallWing(f, pen);
   else if (kind === "engine" && front && w > 54) firehouse(f, pen);
@@ -798,8 +801,9 @@ export function southDesign(f, pen, study, shops, { storefront, arch }) {
       arch(box, x, h - 0.4, 2.57, 1.31, 0.96, 0.84, sand);
     }
     box(w / 2, h - 1.79, 0.81, w, 0.49, 1.74, limestone);
-  } else if (shops && kind === "panels") {
-    storefront(f, pen, 13.7, text.split("|"), "shop");
+  } else if (kind === "panels" && (shops || (f.returnWall && h > 18))) {
+    if (shops) storefront(f, pen, 13.7, text.split("|"), "shop");
+    else shopReturn(f, pen, 13.7, kind);
     const pitch = w / Math.max(1, Math.round(w / 10.5));
     for (let x = pitch / 2; x < w; x += pitch) {
       box(x, 14.1, 0.25, pitch - 1.31, h - 16.45, 0.35, 0x989584);

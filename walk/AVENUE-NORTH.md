@@ -2,6 +2,8 @@
 
 Street-level reference notes for the **present-day** walk, checked 25 December 2026. The [drawing schedule](../viewer/avenue-north.mjs) uses one-based building rows in `cambridge-2026-12-23`, with a second check on the City's building ID. These illustrations have no effect on the 1916 scene.
 
+The [side and rear drawings](MASS-AVE.md#what-carries-around-the-corner) carry the materials of each street study onto exposed sections. Porter's older envelope keeps its concrete panels without extra elevator signs. The brick window groups on the Coop, Read Block and Henderson Carriage Repository and the smaller shop windows are illustrative. A street photograph alone cannot establish a rear tenant, door or window count.
+
 To check a place, look up its row in [building detail](../data/building-detail.csv), compare the primary parcel and the [other overlaps](../data/building-parcel-overlaps.csv), then look up the building ID in the [address points](../data/addresses.csv). The [snapshot notes](AVENUE-REFERENCES.md) identify the source ZIP. Each scheduled row was checked against the building ID, structure class, overlaps and walk data. A long frontage can span multiple assessed addresses. The renderer fits the detail to supported wall planes, so the labeled face may occupy only part of a block. An unsupported wall keeps the usual building treatment.
 
 ## Photograph comparisons

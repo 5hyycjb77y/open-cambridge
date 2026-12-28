@@ -9,58 +9,72 @@ import { finishNow } from "./slices.mjs";
 import { fadeTrim } from "./window-mask.mjs";
 import { trimCells, trimShapes } from "./trim-cells.mjs";
 
+// Record a quad once, then write its four corners directly to the final
+// GPU buffers. Otherwise the large glass batch grows six temporary JS
+// arrays and copies each one again before it can be uploaded.
+const fullUV = [0, 0, 1, 1];
 class Panels {
   constructor() {
-    this.p = [];
-    this.n = [];
-    this.uv = [];
-    this.tag = [];
-    this.owner = [];
-    this.indices = [];
+    this.quads = [];
   }
-  add(frame, x, y, z, w, h, tag, uv = [0, 0, 1, 1], roll = 0) {
-    const c = Math.cos(roll),
-      s = Math.sin(roll);
-    const i = this.p.length / 3;
-    for (const [a, b] of [
-      [0, 0],
-      [1, 0],
-      [1, 1],
-      [0, 1],
-    ]) {
-      const { X, Y, u, v } = frame;
-      let d = x + (a - 0.5) * w,
-        e = y + b * h;
-      // Letters on an arched sign turn about their own center.
-      if (roll) {
-        const across = (a - 0.5) * w,
-          up = (b - 0.5) * h;
-        d = x + across * c - up * s;
-        e = y + h / 2 + across * s + up * c;
-      }
-      this.p.push(X + d * u + z * v, e, -Y - d * v + z * u);
-      this.n.push(v, 0, u);
-      this.uv.push(uv[2 * a], uv[1 + 2 * b]);
-      if (tag) this.tag.push(...tag);
-    }
-    this.indices.push(i, i + 1, i + 2, i, i + 2, i + 3);
-    this.owner.push(frame.row, frame.row);
+  add({ X, Y, u, v, row }, x, y, z, w, h, tag, uv = fullUV, roll = 0) {
+    this.quads.push({ X, Y, u, v, row, x, y, z, w, h, tag, uv, roll });
   }
   mount(group, material, name) {
+    const count = this.quads.length;
+    const position = new Float32Array(count * 12), normal = new Float32Array(count * 12);
+    const tex = new Float32Array(count * 8), owner = new Uint32Array(count * 2);
+    const indices = count * 4 > 65535 ? new Uint32Array(count * 6) : new Uint16Array(count * 6);
+    // Glass has a room tag. Lettering uses separate batches and UVs.
+    const room = this.quads[0].tag ? new Float32Array(count * 16) : null;
+    for (let i = 0; i < count; i++) {
+      const { X, Y, u, v, row, x, y, z, w, h, tag, uv, roll } = this.quads[i];
+      const c = Math.cos(roll), s = Math.sin(roll);
+      const first = i * 4;
+      for (let j = 0; j < 4; j++) {
+        const right = j === 1 || j === 2, top = j >= 2;
+        const across = right ? w / 2 : -w / 2;
+        let d = x + across, e = top ? y + h : y;
+        if (roll) {
+          // Letters on an arched sign turn about their own center.
+          const up = top ? h / 2 : -h / 2;
+          d = x + across * c - up * s;
+          e = y + h / 2 + across * s + up * c;
+        }
+        const k = first + j;
+        position[3 * k] = X + d * u + z * v;
+        position[3 * k + 1] = e;
+        position[3 * k + 2] = -Y - d * v + z * u;
+        normal[3 * k] = v;
+        normal[3 * k + 2] = u;
+        tex[2 * k] = uv[right ? 2 : 0];
+        tex[2 * k + 1] = uv[top ? 3 : 1];
+        if (room) {
+          room[4 * k] = tag[0];
+          room[4 * k + 1] = tag[1];
+          room[4 * k + 2] = tag[2];
+          room[4 * k + 3] = tag[3];
+        }
+      }
+      const k = i * 6;
+      indices[k] = indices[k + 3] = first;
+      indices[k + 1] = first + 1;
+      indices[k + 2] = indices[k + 4] = first + 2;
+      indices[k + 5] = first + 3;
+      owner[2 * i] = owner[2 * i + 1] = row;
+    }
+    this.quads.length = 0;
     const g = new T.BufferGeometry();
-    g.setAttribute("position", new T.Float32BufferAttribute(this.p, 3));
-    g.setAttribute("normal", new T.Float32BufferAttribute(this.n, 3));
-    g.setAttribute("uv", new T.Float32BufferAttribute(this.uv, 2));
-    if (this.tag.length) g.setAttribute("room", new T.Float32BufferAttribute(this.tag, 4));
-    g.setIndex(this.indices);
+    g.setAttribute("position", new T.BufferAttribute(position, 3));
+    g.setAttribute("normal", new T.BufferAttribute(normal, 3));
+    g.setAttribute("uv", new T.BufferAttribute(tex, 2));
+    if (room) g.setAttribute("room", new T.BufferAttribute(room, 4));
+    g.setIndex(new T.BufferAttribute(indices, 1));
     const mesh = new T.Mesh(g, material);
     mesh.name = name;
-    mesh.userData.rows = new Uint32Array(this.owner);
+    mesh.userData.rows = owner;
     mesh.receiveShadow = true;
     group.add(mesh);
-    // The typed buffers now own the panel data. The live street keeps
-    // its drawing methods, so release their scratch arrays.
-    for (const a of [this.p, this.n, this.uv, this.tag, this.owner, this.indices]) a.length = 0;
   }
 }
 
@@ -291,7 +305,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
       yield;
     }
     if (rounds.length) mount(rounds, new T.CylinderGeometry(0.5, 0.5, 1, 16), label === "Avenue" ? "Savings Bank columns" : label + " columns");
-    if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile, false, finishes), label + " glass");
+    if (panes.quads.length) panes.mount(group, avenueGlass(T, sky, field, mobile, false, finishes), label + " glass");
     if (atrium) atrium.mount(group, avenueGlass(T, sky, field, mobile, true), label + " atrium glass");
     // An extra sign at one end of the block needn't shift every
     // other page. Keep complete live pages together, then pack the
@@ -312,9 +326,11 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
       const page = entries.slice(index * perSheet, (index + 1) * perSheet);
       const material = signSheet(page, !!trimCell);
       const { map } = material;
-      for (let i = 0; i < type.uv.length; i += 2) {
-        type.uv[i] /= map.image.width;
-        type.uv[i + 1] = 1 - type.uv[i + 1] / map.image.height;
+      for (const { uv } of type.quads) {
+        uv[0] /= map.image.width;
+        uv[2] /= map.image.width;
+        uv[1] = 1 - uv[1] / map.image.height;
+        uv[3] = 1 - uv[3] / map.image.height;
       }
       type.mount(group, material, label + " lettering");
       maps.push(map);
