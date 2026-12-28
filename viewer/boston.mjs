@@ -15,7 +15,8 @@ import { riverCrossings } from "./walk-surface.mjs";
 
 const TILE = 2600;
 
-const NEWELL_DOCK = [[-3617, -3074], [-3531, -3033], [-3623, -2839], [-3726, -2889]];
+// Newell's dock, then the corner under the Grand Junction rail bridge, as in boston/build.py.
+const WATER_TOO = [[[-3617, -3074], [-3531, -3033], [-3623, -2839], [-3726, -2889]], [[200, -9350], [470, -9350], [470, -9410], [200, -9410]]];
 
 // Newell Boathouse and the river bridges are drawn by hand from photographs. Scenery stays off them,
 // and off any bridge added to riverCrossings later.
@@ -159,13 +160,13 @@ function wholeRiver(poly) {
   g.setIndex(earcut(flat, holes));
   const mesh = new T.Mesh(g, riverWater());
   mesh.name = "Far river";
-  // The outline leaves a gap at Newell's dock.
-  const gap = new T.BufferGeometry();
-  gap.setAttribute("position", new T.Float32BufferAttribute(NEWELL_DOCK.flatMap(([x, y]) => [x, -4.95, -y]), 3));
-  gap.setIndex([0, 1, 2, 0, 2, 3]);
-  const patch = new T.Mesh(gap, mesh.material);
-  patch.name = "Far river at Newell";
-  mesh.add(patch);
+  // The City's outline leaves gaps where these hand-drawn places stand over water.
+  for (const corners of WATER_TOO) {
+    const gap = new T.BufferGeometry();
+    gap.setAttribute("position", new T.Float32BufferAttribute(corners.flatMap(([x, y]) => [x, -4.95, -y]), 3));
+    gap.setIndex(corners === WATER_TOO[0] ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]);
+    mesh.add(new T.Mesh(gap, mesh.material));
+  }
   return mesh;
 }
 
