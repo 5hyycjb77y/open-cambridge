@@ -1,19 +1,20 @@
 import { Draw, turf } from "./west-geometry.mjs";
 import { world } from "./west-plan.mjs";
-import { drawWestWalk } from "./west-site.mjs";
+import { drawWestWalk, westWalkSteps, seatFixtures } from "./west-site.mjs";
 import { eastBuilding, paintEast } from "./east-plan.mjs";
 import { eastArchitecture } from "./east-architecture.mjs";
-import { drapeGeometry } from "../terrain.js";
+import { drapeGeometrySteps } from "../terrain.js";
 
-function details(group, mat, terrain, center) {
+function* details(group, mat, terrain, center) {
   const near = (x, z, r) => !center || Math.hypot(x - center[0], z - center[1]) < r + 265;
   const g = new Draw(group, mat, terrain);
   paintEast((ring, col, level) => {
     if (!near(...ring[0], 230)) return;
     g.flat(ring, 0.17 + level * 0.012, col, level < 4 || level === 6 ? turf : 0);
   });
+  yield;
   const lawns = g.build("MIT · Courts, quads and paths", 0, false);
-  if (terrain && lawns) lawns.geometry = drapeGeometry(lawns.geometry, terrain, world(...center));
+  if (terrain && lawns) lawns.geometry = yield* drapeGeometrySteps(lawns.geometry, terrain, world(...center));
   const iron = 0x303c3b;
   function lamp(x, z) {
     g.pole(x, z, 0.14, 0, 4.53, iron, 7);
@@ -42,13 +43,14 @@ function details(group, mat, terrain, center) {
       }
     for (let i = 0; i < 5; i++) lamp(2538 + i * 6, 956 - i * 10.6);
   }
+  yield;
   const props = g.build("MIT · Benches and lamps");
-  if (terrain?.enabled && props) {
-    const p = props.geometry.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + terrain.elevationAt(p.getX(i), -p.getZ(i)));
-  }
+  yield* seatFixtures(props, terrain);
 }
 
 const east = { building: eastBuilding, draw: eastArchitecture, details };
 export const drawEastWalk = (ground, solids, rows, terrain, e, n) =>
   drawWestWalk(ground, solids, rows, terrain, e, n, east);
+
+export const eastWalkSteps = (ground, solids, rows, terrain, e, n, previous) =>
+  westWalkSteps(ground, solids, rows, terrain, e, n, previous, east);

@@ -64,9 +64,9 @@ import { createSkyMenu } from "./sky-menu.mjs";
 import { createTimeMachine } from "./time-machine.mjs";
 import { useCampusModel } from "./campus/walk-priority.mjs";
 import { westNear, westBuilding, replacedFence, towerBarrier, world as mitWorld } from "./campus/west-plan.mjs";
-import { drawWestWalk, groves } from "./campus/west-site.mjs";
+import { westWalkSteps, groves } from "./campus/west-site.mjs";
 import { eastNear, eastBuilding } from "./campus/east-plan.mjs";
-import { drawEastWalk } from "./campus/east-site.mjs";
+import { eastWalkSteps } from "./campus/east-site.mjs";
 import { hacks, linkedHack } from "./dome-stories.mjs";
 import { galleryView, mountGallery } from "./dome-gallery.mjs";
 import { domeCamera, domeStop, domeViews, finishCrown, mountCruiser, showsCruiser } from "./dome-hack.mjs";
@@ -1994,8 +1994,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield* seatBuildingsSteps(h, terrain, { find: (row) => byRow.get(row), byId: (id) => byId.get(id),
     streets, mats: nextMats, plain: state.plain, appearances, sites: terrainSites, seats, previous: solids });
   // These seat themselves, so they join after the City's buildings have moved onto the ground.
-  if (east) drawEastWalk(g, h, campusRows, terrain, x, y);
-  if (west) drawWestWalk(g, h, campusRows, terrain, x, y);
+  if (east) yield* eastWalkSteps(g, h, campusRows, terrain, x, y, solids);
+  if (west) yield* westWalkSteps(g, h, campusRows, terrain, x, y, solids);
   for (const m of planned)
     h.add(m.shape ? massingModel(m.shape, m.lot, terrain) : permitModel(m, finishGlass, terrain));
   yield;
