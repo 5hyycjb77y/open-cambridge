@@ -13,6 +13,7 @@ To rebuild the two files (needs numpy): `python river/build.py usgs.json boston-
 ## Rowing
 
 - `crews.mjs` has the clubs, docks, lanes, bridge arches and outings. Newell launches Harvard men. Weld launches Radcliffe, Harvard's women, and recreational scullers.
+- Crews passing another club's dock swing out around it and any boat waiting there.
 - Before each outing the crew shoves off: everyone leans to starboard, puts a hand on the float and pushes. The motion is drawn by eye, not from a study.
 - `timetable.mjs` fills a day so that no two boats come close, and writes `timetable.json`. Run `node river/timetable.mjs` after changing an outing, lane or dock. The number of crews at each hour is an estimate. The same timetable is used all year, though real crews leave the river in deep winter.
 - `../viewer/rowing-stroke.mjs` works out each body from the oar: legs, then back, then arms on the drive, and the reverse on the way forward.
