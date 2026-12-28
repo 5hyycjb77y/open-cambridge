@@ -1,0 +1,106 @@
+// Ground for the view from the air. Walk draws pavement and lawns about 900 ft out, which is as far
+// as anyone on the street can see. From above, the same mapped streets, paths, parking, water and
+// trees continue here as flat drawings laid over the hills: a sharper one that follows the drone,
+// and one of the whole city beneath it.
+import * as T from "three";
+import { runSlices } from "./slices.mjs";
+
+const MOVE = 420;
+const LAYERS = [["parking", "#7d7f80"], ["drives", "#85868a"], ["roads", "#717477"], ["footpaths", "#a9a69c"], ["walks", "#a9a69c"], ["islands", "#a9a69c"]];
+
+export function bounds(ring) {
+  let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < ring.length; i += 2) {
+    w = Math.min(w, ring[i]);
+    e = Math.max(e, ring[i]);
+    s = Math.min(s, ring[i + 1]);
+    n = Math.max(n, ring[i + 1]);
+  }
+  return [w, s, e, n];
+}
+
+function sheet(terrain, across, down, size, under, cell) {
+  const canvas = document.createElement("canvas"), k = size / Math.max(across, down);
+  canvas.width = Math.round(across * k);
+  canvas.height = Math.round(down * k);
+  const ctx = canvas.getContext("2d"), map = new T.CanvasTexture(canvas);
+  map.colorSpace = T.SRGBColorSpace;
+  map.anisotropy = 8;
+  const geometry = new T.PlaneGeometry(across, down, Math.round(across / cell), Math.round(down / cell)).rotateX(-Math.PI / 2);
+  const mesh = new T.Mesh(geometry, new T.MeshLambertMaterial({ map }));
+  mesh.frustumCulled = mesh.visible = false;
+  function* draw(layers, trees, x, y) {
+    const X = x * 10, Y = y * 10, w = across * 5, h = down * 5;
+    let count = 0;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#6c8450";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(k / 10, 0, 0, -k / 10, canvas.width / 2 - (k * X) / 10, canvas.height / 2 + (k * Y) / 10);
+    for (const [shapes, color] of layers) {
+      for (const [b, poly] of shapes) {
+        if (b[0] > X + w || b[2] < X - w || b[1] > Y + h || b[3] < Y - h) continue;
+        if (++count % 100 === 0) yield;
+        ctx.fillStyle = color;
+        ctx.beginPath(); // One at a time, so shapes that overlap do not cut holes in each other
+        for (const ring of poly) {
+          ctx.moveTo(ring[0], ring[1]);
+          for (let i = 2; i < ring.length; i += 2) ctx.lineTo(ring[i], ring[i + 1]);
+          ctx.closePath();
+        }
+        ctx.fill("evenodd");
+      }
+    }
+    ctx.fillStyle = "#55753c";
+    for (const [a, b, r] of trees) {
+      if (Math.abs(a - X) > w || Math.abs(b - Y) > h) continue;
+      if (++count % 400 === 0) yield;
+      ctx.beginPath();
+      ctx.arc(a, b, Math.min(24, r || 11) * 9, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+    const p = geometry.attributes.position, level = terrain.waterAt ?? terrain.elevationAt, heights = new Float32Array(p.count);
+    for (let i = 0; i < p.count; i++) {
+      if (i % 2000 === 1999) yield;
+      heights[i] = level.call(terrain, x + p.getX(i), y - p.getZ(i)) - under;
+    }
+    // Publish the picture, its heights and its place together.
+    for (let i = 0; i < p.count; i++) p.setY(i, heights[i]);
+    p.needsUpdate = true;
+    geometry.computeVertexNormals();
+    map.needsUpdate = true;
+    mesh.position.set(x, 0, -y);
+    mesh.visible = true;
+  }
+  return { mesh, draw };
+}
+
+export function farGround(streets, water, terrain, compact = false) {
+  // Measure every shape once, then skip whatever is outside the picture.
+  const layers = [...LAYERS.map(([key, color]) => [streets[key] ?? [], color]), [water, "#5b8599"]]
+    .map(([shapes, color]) => [shapes.map((poly) => [bounds(poly[0]), poly]), color]);
+  const trees = streets.trees ?? [], group = new T.Group();
+  const [west, south, east, north] = [-15500, -11500, 14500, 11500];
+  const near = sheet(terrain, 4800, 4800, 2048, 5.6, 60), all = sheet(terrain, east - west, north - south, compact ? 2048 : 4096, 9, 150);
+  group.name = "Ground from the air";
+  group.add(near.mesh, all.mesh);
+  let at = null, busy = false, whole = false;
+  return {
+    group,
+    async update(x, y) {
+      if (busy || (at && whole && Math.hypot(x - at[0], y - at[1]) <= MOVE)) return;
+      busy = true;
+      const close = !at || Math.hypot(x - at[0], y - at[1]) > MOVE;
+      try {
+        if (close) {
+          await runSlices(near.draw(layers, trees, x, y), () => true);
+          at = [x, y];
+        } else {
+          await runSlices(all.draw(layers, trees, (west + east) / 2, (south + north) / 2), () => true);
+          whole = true;
+        }
+      } finally {
+        busy = false;
+      }
+    },
+  };
+}
