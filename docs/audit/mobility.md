@@ -14,6 +14,8 @@ Checked December 27, 2026. The City’s traffic records match the replay. Rail h
 
 ## Typical traffic
 
+**The map has grown since this check.** On December 28, 2026 it was extended from the Harvard Square to East Cambridge area to the whole city. The counts, the hidden sensor results and the street estimates below did not change. The area, route, trip start, parking and yearly crash totals below describe the smaller map. [The traffic notes](../../traffic/README.md) give the current ones.
+
 The [traffic map](../../traffic/) estimates a typical fall day across part of Cambridge. The [December 16 replay](../../central-traffic.html) preserves counts for one published day. The two clocks and the units differ. Counts describe crossings. Simulated starts describe whole trips that can pass several counters.
 
 ![Expected trip starts around 7 AM and 7 PM before and after correcting the rate calculation. The revised line connects the fitted rates without a sudden jump.](traffic-rates.svg)

@@ -21,6 +21,7 @@ import { fleetPaint, fleetNumber } from "./fleet-glass.mjs";
 //   drawing aid rather than a surveyed track.
 import { railGeometry } from "./fleet-detail.mjs";
 import { riding } from "./ride-camera.js";
+import { seatTrack } from "./longfellow-bridge.mjs";
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { classForLabel, measure, along, liveSession, matchTrack, staleReport } from "./rail.js";
@@ -238,9 +239,14 @@ export async function walkTrains(scene, water, terrain, environment) {
   const fleet = fleetResponse?.ok ? await fleetResponse.json() : null;
   const byId = new Map((depthData?.shapes || []).map(s => [s.id, s]));
   const shapes = data.shapes.map(s => {
-    const cum = measure(s.line);
-    return { route: s.route, direction: s.direction, line: s.line, cum, depth: displayProfile(byId.get(s.id), cum) };
+    const seat = s.route === "Red" ? seatTrack(s.line) : null;
+    if (seat) s.line = seat.line;
+    const cum = measure(s.line), depth = displayProfile(byId.get(s.id), cum);
+    // Raised ground already includes the Longfellow deck.
+    const seated = seat && depth?.height_ft?.map((h, k) => (seat.onDeck[k] ? 0 : h));
+    return { route: s.route, direction: s.direction, line: s.line, cum, depth, seated };
   });
+  const heightsOf = (i) => (terrain?.enabled && terrain.raised && shapes[i].seated) || shapes[i].depth?.height_ft;
   // Underground stretches: MassGIS grade 7 where known; otherwise Red Line away from mapped water.
   const under = data.shapes.map((s, i) => {
     const known = shapes[i].depth?.grade;
@@ -255,7 +261,7 @@ export async function walkTrains(scene, water, terrain, environment) {
     return a == null || b == null ? null : a || b;
   };
   const heightAt = (i, d) => {
-    const h = shapes[i].depth?.height_ft;
+    const h = heightsOf(i);
     return h ? Math.max(0, seriesAt(h, shapes[i].cum, d) ?? 0) : 0;
   };
   const depthAt = (i, d) => {
@@ -349,7 +355,7 @@ export async function walkTrains(scene, water, terrain, environment) {
     });
     tunnelGeometry.setAttribute("position", new T.Float32BufferAttribute(tunnelPoints, 3));
     data.shapes.forEach((s, i) => {
-      const h = shapes[i].depth?.height_ft;
+      const h = heightsOf(i);
       let sincePost = 0;
       for (let k = 1; k < s.line.length; k++) {
         if (under[i][k] !== false || under[i][k - 1] !== false) continue;

@@ -1,3 +1,4 @@
+import { clear } from "./river-haze.mjs";
 import { waterHorizon } from "./memorial-water.mjs";
 import { pavingGrain, pavingGLSL } from "./paving-grain.mjs";
 import { stoneGLSL } from "./paving-stone.mjs";
@@ -75,7 +76,9 @@ const raised = [
       section: [spans[0], spans[3]],
     })),
   // Longfellow's two roadways and flanking walkways fan out on the east.
-  { start: [8966.12, -5856.77], axis: [0.99519, -0.09797], width: 220, section: [164, 1580] },
+  { name: "Longfellow", start: [8966.12, -5856.77], axis: [0.99519, -0.09797], width: 220, section: [164, 1580],
+    // Walk raises the whole crossing, from Main Street to the far abutment.
+    walk: { width: 84, section: [-58, 1880] } },
   // At Harvard the wall cap would otherwise cross the sloping asphalt.
   { start: [5322.9, -7665], axis: [0.3448, -0.9387], width: 86, section: [-28, 1850], clipBank: true },
 ];
@@ -92,7 +95,7 @@ export function clipFlatDecks({ p, c, uv, ix, kind }, decks) {
     width,
     section: [a, b],
     clipBank,
-  } of decks ? raised.filter(({ name }) => decks.includes(name)) : raised) {
+  } of decks ? raised.filter(({ name }) => decks.includes(name)).map((r) => ({ ...r, ...r.walk })) : raised) {
     // The raised decks reach past the course's simpler widths.
     const w = width / 2 + (decks ? 14 : 4),
       pad = w + 14;
@@ -599,7 +602,8 @@ function distantHaze(material, deck = false) {
           "diffuseColor.a *= smoothstep(.09,.41,facing);\n#include <alphatest_fragment>",
         );
     }
-    shader.vertexShader = shader.vertexShader.replace(
+    shader.uniforms.riverClear = clear;
+    shader.vertexShader = "uniform float riverClear;\n" + shader.vertexShader.replace(
       "#include <fog_vertex>",
       `
       #ifdef USE_FOG
@@ -609,17 +613,20 @@ function distantHaze(material, deck = false) {
         #else
           float reach = 2180.;
         #endif
+        // Boston is drawn at its true distance, so its bank must be too.
+        reach = mix(reach,60000.,riverClear);
         float over = max(0.,vFogDepth-reach);
         float depth = min(vFogDepth,reach+reach*.31*(1.-exp(-over/(reach*.31))));
         gl_Position = projectionMatrix * vec4(mvPosition.xyz*depth/max(1.,vFogDepth),1.);
       #endif`,
     );
-    shader.fragmentShader = shader.fragmentShader.replace(
+    shader.fragmentShader = "uniform float riverClear;\n" + shader.fragmentShader.replace(
       "#include <fog_fragment>",
       `
       #ifdef USE_FOG
         float haze = .54*smoothstep(130.,1800.,vFogDepth)
                    + .37*smoothstep(1010.,3500.,vFogDepth);
+        haze = mix(haze,1.-exp(-1.8e-8*vFogDepth*vFogDepth),riverClear);
         gl_FragColor.rgb = mix(gl_FragColor.rgb,fogColor,haze);
       #endif`,
     );
