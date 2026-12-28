@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { BoxGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial, Texture } from "three";
-import { blockRetirement } from "./dispose.js";
+import { fences } from "./chain-link.mjs";
+import { blockRetirement, dispose } from "./dispose.js";
 
 function block() {
   const parent = new Group(), ground = new Group(), houses = new Group();
@@ -51,4 +52,23 @@ test("a jump drains the last block and its timer cannot free a new block before 
   retiring.afterDraw();
   t.mock.timers.tick(50);
   for (const { events } of [a, b, c]) assert.equal(events.length, 4);
+});
+
+test("retiring a fence releases its material but keeps the next block’s texture", () => {
+  const b = { bar() {}, post() {} };
+  const runs = [[[[0, 0], [4, 0]], 6]];
+  for (const fine of [false, true]) {
+    const old = fences(b, runs, { fine });
+    const next = fences(b, runs, { fine });
+    const map = old.material.map;
+    assert.equal(next.material.map, map);
+    const released = [];
+    const mark = () => released.push("map");
+    map.addEventListener("dispose", mark);
+    old.material.addEventListener("dispose", () => released.push("material"));
+    dispose(old);
+    dispose(next);
+    map.removeEventListener("dispose", mark);
+    assert.deepEqual(released, ["material"]);
+  }
 });

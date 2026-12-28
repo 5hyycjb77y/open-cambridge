@@ -150,6 +150,9 @@ export function prepare({ P, B, water }, streets, addresses, index, load, houses
       return { ...hit, ...center, label: cityHall ? "Cambridge City Hall" : label || "Lot " + p[1],
         mapLot: p?.[1], loc: p?.[2], row: chosen?.[4], title: cityHall ? "City Hall" : title, walk };
     });
+    // City Hall has its own address alias. A longer tour stop such as
+    // City Hall Annex is still a suggestion after the exact match.
+    if (hall && hits[0]?.row === 5030) return [hits[0], ...named, ...hits.slice(1)].slice(0, 7);
     return [...named, ...hits].slice(0, 7);
   }
   async function nearby(x, y, span) {

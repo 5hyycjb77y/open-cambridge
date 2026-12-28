@@ -450,7 +450,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       if (!pendingRoof) roofFaces?.push(pts);
       const color = crownColor && pts.every(p => Math.fround(p[2]) >= top[0]) ? crownColor : roofColor;
       if (color) {
-        const c = color.toArray().map(v => v * Math.fround(shade));
+        // A single membrane can cross the flat/pitched threshold. Let
+        // the face normals light that continuous surface without a stripe.
+        const c = color.toArray().map(v => v * Math.fround(design?.roofShade ?? shade));
         batch(neutral).face(pts, row, [c, c, c], roofUV(pts));
         return;
       }
@@ -465,8 +467,11 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         : roofTone ? roofTone.map(v => v * Math.fround(shade)) : rgb(shade);
       batch(facet?.smooth ? smooth : shade > .4 ? lowRoof : pitched).face(pts, row, [tone, tone, tone], uv);
     };
+    // A surveyed entrance may start below grade or include a lost tower.
+    // Adjust just the drawing copy, after all measurements and only in art.
+    const display = !distant && design?.displayShape ? design.displayShape(shape, size) : shape;
     const { faces, levels } = wallPlanes(
-      shape, size, work?.stories ?? rec?.[2], b[8]?.[2], replaceFront && study.omitVertex,
+      display, size, work?.stories ?? rec?.[2], b[8]?.[2], replaceFront && study.omitVertex,
       pendingRoof ? (pts, shade) => {
         roofFaces.push(pts);
         pendingRoof.set(pts, shade);

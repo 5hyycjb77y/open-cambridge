@@ -20,7 +20,7 @@ import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
 import { gateOpenings, gates } from "./neighborhood-gates.mjs";
-import { stationWork, districtStudy, districtSites, districtSeats, districtLayer, districtHeight } from "./districts.mjs";
+import { stationWork, districtStudy, districtSites, districtSeats, districtLayer, terraceLift, districtHeight } from "./districts.mjs";
 import { studyFor, illustrationHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
@@ -152,7 +152,7 @@ const city = new T.Scene(),
 let district, avenue, skyline, river, riverStreets, bankRows;
 const pavingWeight = { value: 1 };
 let contact, life, traffic;
-let streetMotion = false, streetTime = 0, streetWait = 0;
+let streetMotion = false, poolMotion = false, streetTime = 0, streetWait = 0;
 const pocket = matchMedia("(max-width:760px), (pointer:coarse)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let renderer,
@@ -2678,10 +2678,14 @@ function draw() {
       cam.updateProjectionMatrix();
     }
     const riding = bikeActive();
-    const eyeY = terrain.elevationAt(s.x, s.y) + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT);
+    const groundY = terrain.elevationAt(s.x, s.y);
+    const eyeY = groundY + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT);
     cam.up.set(0, 1, 0);
-    // Keep the eye at the same elevation when comparing the two views.
-    const floor = ((riverDesign&&!state.plain) || onRiverWalk()) ? walkingHeight(s.x,s.y) : 0;
+    // Keep the river comparison at one elevation. Use a drawn landing
+    // only in the block and mode in which the walker can see it.
+    const floor = ((riverDesign&&!state.plain) || onRiverWalk()) ? walkingHeight(s.x,s.y)
+      : !state.plain && state.districts && district?.terraces?.length
+        ? terraceLift(district.terraces, s.x, s.y, groundY) : 0;
     cam.position.set(s.x, eyeY+floor, -s.y);
     const dip = riding ? bike.brakeDip * 0.012 : 0;
     cam.lookAt(s.x + dx, eyeY + floor + Math.tan(state.tilt - dip), -s.y - dy);
@@ -2700,6 +2704,11 @@ function draw() {
     river.userData.autumn.value = state.light === "autumn";
     // The same clock holds the water still during reduced-motion redraws.
     riverStreets.riverWater().uniforms.time.value = streetTime;
+  }
+  const pool = district?.poolTime;
+  if (pool) {
+    pool.value = streetTime;
+    pool.active = false;
   }
   const leaves = ground.userData.leaves;
   if (leaves) leaves.visible = !!avenue?.life && !roof && state.light === "autumn" &&
@@ -2735,8 +2744,9 @@ function draw() {
   }
   const { x: eastFt, z: southFt } = cam.position, y0 = terrain.elevationAt(eastFt, -southFt);
   if (drops) drops.material.uniforms.street.value.set(y0, ...terrain.slopeAt(eastFt, -southFt));
-  streetMotion = !!longView && !state.plain && !utilities.mode && !network.mode &&
+  const moving = !!(longView || pool) && !roof && !state.plain && !utilities.mode && !network.mode &&
     !(trains?.visible && trains.xray) && $("activity").checked;
+  streetMotion = !!longView && moving;
   if (streetMotion) {
     const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible };
     life ??= streetsideLife(city, pocket.matches);
@@ -2766,6 +2776,7 @@ function draw() {
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
   else contact.draw(city, cam, !roof && state.grade && !state.plain &&
     !pocket.matches && !wet && state.light !== "live" && !timedLook);
+  poolMotion = moving && !!pool?.active;
   disposeMaterials(previousMaterials);
   retiring.afterDraw();
   refreshHUD(s);
@@ -3275,9 +3286,9 @@ function frame() {
   }
   // Keep idle views cheap. Resume with the same stride when returning from
   // a menu, a hidden tab or any of the analytical layers.
-  if (!localView && streetMotion && !document.hidden && !reducedMotion.matches) {
+  if (!localView && (streetMotion || poolMotion) && !document.hidden && !reducedMotion.matches) {
     // An empty frustum must still advance until the next passer-by arrives.
-    const interval = life.active || traffic?.group.visible ? 1 / 18 : .4;
+    const interval = poolMotion || life?.active || traffic?.group.visible ? 1 / 18 : .4;
     streetTime += dt;
     streetWait += dt;
     if (streetWait >= interval) dirty = true;
@@ -3787,6 +3798,13 @@ async function reportEvidence(panel, b, p) {
     source.target = "_blank";
     source.rel = "noopener noreferrer";
   }
+  const reference = !state.plain && district?.affected.get(b[4])?.exteriorSource;
+  if (reference) {
+    const link = append("a", reference.label + " ↗");
+    link.href = reference.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
   for (const photo of photoLinks(b)) {
     const link = append("a", photo.name + " ↗");
     link.href = photo.url;
@@ -3838,8 +3856,12 @@ function describe(b) {
       ? "The illustrated wing rises to about " + fmt(exterior.peak) +
         " ft using 2021 laser measurements. No City model is matched here. " : "") +
     (exterior.sourcePeak != null && exterior.peak
-      ? "An illustrated upper volume reaches " + fmt(exterior.peak) +
-        " ft above grade. The City model shows an earlier construction stage. " : "") +
+      ? exterior.shapeNote
+        ? "The illustrated peak is " + fmt(exterior.peak) + " ft above grade. "
+        : "An illustrated upper volume reaches " + fmt(exterior.peak) +
+          " ft above grade. The City model shows an earlier construction stage. " : "") +
+    (exterior.shapeNote ? clean(exterior.shapeNote) + " " : "") +
+    (exterior.terrace ? "Entrance terrace and stair levels are illustrated. " : "") +
     (exterior.supported ? "The deck keeps its clearance above the City model’s ground level. " : "") +
     (exterior.soffit ? "Illustrated underside " + fmt(exterior.soffit) + " ft above grade. " : "") +
     "Choose Geometry to see the source shape."

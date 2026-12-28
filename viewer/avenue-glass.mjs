@@ -4,6 +4,8 @@
 // and cityFinish.js (glass response). See BOSTON-DRIVE-LICENSE.
 // The room artwork is original to this viewer.
 import { streetSkyGLSL } from "./street-sky.js";
+import { glassBlock, glassBlockGLSL } from "./glass-blocks.mjs";
+import { smokedBlinds, screenedGlass, screenedGlassGLSL } from "./screened-glass.mjs";
 import { roomAtlas } from "./avenue-rooms.mjs";
 
 // Keep room contents consistent across a shop, but let the glazing vary.
@@ -271,6 +273,8 @@ const fragmentShader = `
   ${streetSkyGLSL}
   ${projection}
   ${mirror}
+  ${glassBlockGLSL}
+  ${screenedGlassGLSL}
   void main() {
     vec3 eye = normalize(point-cameraPosition);
     vec3 n = normalize(outward);
@@ -291,6 +295,24 @@ const fragmentShader = `
     float twilight = (1.-smoothstep(.06,.33,towardSun.y))*.58;
     dark = max(nightFactor,max(twilight,dusk*.78));
 
+    #ifdef SCREENED_GLASS
+    if (pane.w==${screenedGlass}.||pane.w==${smokedBlinds}.) {
+      gl_FragColor = vec4(screenedPane(pane.w==${smokedBlinds}.,n,reflected,ray,at,size,id,pixel),1.);
+    } else {
+    #endif
+    #ifdef BLOCK_GLASS
+    if (pane.w==${glassBlock}.) {
+      gl_FragColor = vec4(blockLight(eye,n,tangent,id,pixel),1.);
+    } else {
+    #endif
+    #ifdef CLEAR_ATRIUM
+    // Draw the reflected street over an actual modeled staircase.
+    // Only outward faces of this convex corner receive the clear coating.
+    vec3 view = cityMirror(point-vec3(0.,floorY,0.),n,normalize(reflected),pixel);
+    float opacity = mix(.14+.061*variation,.78,pow(1.-clamp(ray.z,0.,1.),2.8));
+    vec3 glass = view*vec3(.62,.86,.99)+vec3(.012,.035,.048)*(1.-dark);
+    gl_FragColor = vec4(glass,opacity);
+    #else
     // Commercial displays are illuminated even in daylight. Upper rooms
     // stay quieter, with separate blinds and a stable night occupancy seed.
     float lit = step(.64,fract(id*13.274+.517));
@@ -327,6 +349,13 @@ const fragmentShader = `
     glass *= .63+.37*depth;
     glass = mix(glass,vec3(.015,.019,.023),bead*(1.-smoothstep(.025,.086,pixel)));
     gl_FragColor = vec4(glass,1.);
+    #endif
+    #ifdef BLOCK_GLASS
+    }
+    #endif
+    #ifdef SCREENED_GLASS
+    }
+    #endif
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     #include <fog_fragment>
@@ -336,15 +365,18 @@ const fragmentShader = `
 // The geometry is a batch of vertical, world-space quads. Its room attribute
 // stores width and height in feet, a stable [0,1] seed, and a pane class
 // (0 home, 1 office, 2 shop, 3 door, 4 smoked office, 5 reflective curtain wall,
-// 6 additional street display, 7 matching door, 8 library / gallery, 9 its door).
+// 6 additional street display, 7 matching door, 8 library / gallery, 9 its door,
+// 10 translucent glass block).
 // The caller owns the shared roof field.
-export function avenueGlass(T, sky, field, mobile = false) {
-  const atlas = roomAtlas(T, mobile);
+export function avenueGlass(T, sky, field, mobile = false, clear = false, finishes = {}) {
+  const atlas = clear ? null : roomAtlas(T, mobile);
   const material = new T.ShaderMaterial({
     name: "Mass Ave • room and street glazing",
-    side: T.DoubleSide,
+    side: clear ? T.FrontSide : T.DoubleSide,
+    transparent: clear,
+    depthWrite: !clear,
     fog: true,
-    defines: mobile ? { COMPACT_GLASS: 1 } : {},
+    defines: { ...(mobile && { COMPACT_GLASS: 1 }), ...(clear && { CLEAR_ATRIUM: 1 }), ...finishes },
     uniforms: {
       ...T.UniformsUtils.clone(T.UniformsLib.fog),
       high: sky.high,
@@ -353,7 +385,7 @@ export function avenueGlass(T, sky, field, mobile = false) {
       nightFactor: sky.nightFactor,
       dusk: sky.dusk,
       cloudBias: sky.cloudBias,
-      bwInterior: { value: atlas.map },
+      bwInterior: { value: atlas?.map ?? null },
       roof: { value: field.texture },
       fieldCenter: { value: field.center },
       fieldSpan: { value: field.span },
@@ -365,6 +397,6 @@ export function avenueGlass(T, sky, field, mobile = false) {
   // shared reflection field remain relative to the foot of the building.
   material.userData.architecture = true;
   material.defaultAttributeValues.wallBase = [0];
-  material.addEventListener("dispose", atlas.release);
+  if (atlas) material.addEventListener("dispose", atlas.release);
   return material;
 }
