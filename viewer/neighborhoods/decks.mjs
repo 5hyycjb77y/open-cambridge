@@ -52,11 +52,10 @@ function boards(points, angle, stroke) {
   }
 }
 
-function drawDeck(deck, b, base, terrain, batch) {
+function drawDeck(deck, trim, base, terrain, batch) {
   const { row, height, rails, legs, ties } = deck;
   const z = base+height, points = [];
   for (let i=0; i<deck.ring.length; i+=2) points.push([deck.ring[i]/10,deck.ring[i+1]/10]);
-  const trim = b.entryHint?.trim ?? 0xeee7d9;
   const iron = row%4 === 0;
   const rail = iron ? 0x354344 : trim;
   const cedar = [0x947460, 0xa7866f, 0x977962, 0x937865][row%4];
@@ -127,7 +126,7 @@ function drawDeck(deck, b, base, terrain, batch) {
 
 // Pass ordinary (before waterfront filtering) after seatBuildings. Keep the
 // two batches pickable and attached to the same block for disposal and shadows.
-export function addDecks(group, buildings, terrain, streets, x, y, overlap = 0) {
+export function addDecks(group, buildings, terrain, streets, x, y, overlap = 0, appearances) {
   const xyz = [], rgb = [], owners = [], boxes = [], color = new T.Color(), levels = new Map();
   const batch = {
     box(...box) { boxes.push(box); },
@@ -146,6 +145,10 @@ export function addDecks(group, buildings, terrain, streets, x, y, overlap = 0) 
   for (const b of buildings) {
     const decks = hosts.get(b[4]);
     if (!decks) continue;
+    // During a walk the live building still carries the previous block's
+    // finish. Read from the same staged view as the walls and entrances.
+    const view = appearances ? appearances.get(b) : b;
+    const trim = view?.entryHint?.trim ?? 0xeee7d9;
     let base;
     for (const deck of decks) {
       if (positioned ? Math.hypot(deck.ring[0]/10-x, deck.ring[1]/10-y) > 250 + overlap : !b.detailed) continue;
@@ -154,7 +157,7 @@ export function addDecks(group, buildings, terrain, streets, x, y, overlap = 0) 
         base = buildingSite(b, terrain, streets).base;
         levels.set(deck.row, base);
       }
-      drawDeck(deck, b, base, terrain, batch);
+      drawDeck(deck, trim, base, terrain, batch);
     }
   }
   if (!owners.length) return;

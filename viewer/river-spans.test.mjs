@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createTerrain } from "./terrain.js";
+import { walkSurface } from "./walk-surface.mjs";
 import { overBridge, place } from "./bu-bridge.mjs";
 import { eliot, tunnels } from "./eliot-bridge.mjs";
 import { weeks } from "./weeks-bridge.mjs";
@@ -78,6 +79,28 @@ test("level ground or disabling the waterfront restores the original surface and
         assert.equal(terrain.elevationAt(...xy), bu.elevationAt(...xy));
         assert.deepEqual(terrain.slopeAt(...xy), bu.slopeAt(...xy));
         assert.ok(!terrain.covers(...xy));
+      }
+    }
+  }
+});
+
+test("skipping distant crossings leaves the full deck, approach, land and fence profiles intact", () => {
+  const fast = walkSurface(ground);
+  for (const enabled of [false, true]) for (const raised of [true, false]) {
+    terrain.enabled = fast.enabled = enabled;
+    terrain.raised = fast.raised = raised;
+    for (const span of spans) {
+      const [l, s, r, n] = span.box;
+      const check = (x, y) => {
+        assert.equal(fast.elevationAt(x, y), terrain.elevationAt(x, y));
+        assert.equal(fast.land.elevationAt(x, y), terrain.land.elevationAt(x, y));
+        assert.equal(fast.covers(x, y), terrain.covers(x, y));
+        assert.deepEqual(fast.slopeAt(x, y), terrain.slopeAt(x, y));
+      };
+      for (const x of [l - 1, l, r, r + 1]) for (const y of [s - 1, (s + n) / 2, n + 1]) check(x, y);
+      for (let t = span.from - 175; t < span.to + 176; t += 25) {
+        const [a, b] = span.edges(t);
+        for (const d of [a - 70, a - 14, a, 0, b, b + 14, b + 70]) check(...span.place(t, d));
       }
     }
   }

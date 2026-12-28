@@ -53,6 +53,7 @@ def main():
         worker.write_bytes(('/*! ' + notice + ' */\n').encode() + worker.read_bytes())
         return hashlib.sha256(worker.read_bytes()).hexdigest()[:12]
 
+    ground_version = bundle_worker('ground-worker.js', ['THREE-LICENSE'], '--alias:three=three/src/Three.Core.js')
     worker_version = bundle_worker('tree-worker.js', ['THREE-LICENSE'])
     finish_version = bundle_worker('finish-worker.js', ['THREE-LICENSE'], '--alias:three=three/src/Three.Core.js')
     stata_version = bundle_worker('stata-worker.js', ['THREE-LICENSE'], '--alias:three=three/src/Three.Core.js')
@@ -86,6 +87,7 @@ def main():
     bundle.write_bytes(('/*! '+license_text+' */\n').encode()+bundle.read_bytes())
     bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode())
         .replace(b'@@WORKER@@',worker_version.encode())
+        .replace(b'@@GROUND@@',ground_version.encode())
         .replace(b'@@FINISH@@',finish_version.encode())
         .replace(b'@@STATA@@',stata_version.encode())
         .replace(b'@@WATERFRONT@@',hashlib.sha256(cache).hexdigest()[:12].encode())

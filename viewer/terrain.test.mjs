@@ -4,6 +4,10 @@ import { readFileSync } from "node:fs";
 import * as T from "three";
 import { BURY, LIFT, MARGIN, buildingSite, createTerrain, drapeDetails, drapeSquareDetails, drapeGeometry, drapeGround, drapeProps, drapeTrees,
   sampleGrid, seatBuildings } from "./terrain.js";
+import { riverCrossings, walkSurface } from "./walk-surface.mjs";
+import { serializeGround } from "./ground-buffers.mjs";
+import { groundJobs } from "./walk-ground.mjs";
+import { runSlices } from "./slices.mjs";
 import { seatDrop } from "./building-seats.mjs";
 import { clipBelowStreet, precipitation, reflectCamera } from "./rain.js";
 import { onRoad, walkTrains } from "./walk-trains.js";
@@ -81,6 +85,30 @@ test("Water is level from bank to bank", () => {
     checked++;
   }
   assert.ok(checked > 0);
+});
+
+test("river fill stays below every mapped shore and leaves dry lots at the street grade", () => {
+  // Two samples on opposite corners can miss the cell that the
+  // shoreline traverses between them. Check the intervening edges.
+  for (const polygon of water)
+    for (const ring of polygon)
+      for (let j = 0, i = ring.length - 2; j < ring.length; i = j, j += 2) {
+        const x = ring[i] / 10, y = ring[i + 1] / 10;
+        const dx = ring[j] / 10 - x, dy = ring[j + 1] / 10 - y;
+        const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy)));
+        for (let k = 0; k < steps; k++) {
+          const e = x + dx * k / steps, n = y + dy * k / steps;
+          close(city.floorAt(e, n), city.waterAt(e, n) - 4.65, .001, "Water bed");
+        }
+      }
+  // Fifth Street crosses the waterfront loading boundary. Neither
+  // block should reveal the foundation through a gap in the pavement.
+  const ground = h => drapeGeometry(pavement(7465, -4509, "Ground and verges", h).geometry, city);
+  const dry = ground(-.27), bank = ground(-4.65);
+  assert.deepEqual(bank.index.array, dry.index.array);
+  const a = bank.attributes.position.array, b = dry.attributes.position.array;
+  assert.equal(a.length, b.length);
+  for (let i = 0; i < a.length; i++) close(a[i], b[i], .0001, "Dry ground");
 });
 
 test("The level view returns zero everywhere and moves nothing", () => {
@@ -606,4 +634,110 @@ test("split rails on either axis retain colors after a covered section is remove
   rail.dispose();
   rail.geometry.dispose();
   rail.material.dispose();
+});
+
+// Cross lattice diagonals and the edge of the clipping window. Include
+// paving, a river surface and a normalized color attribute in the same test.
+function pavement(x, y, name, height) {
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute("position", new T.Float32BufferAttribute([
+    x - 41, height, -y, x + 2, height, -y - 22, x + 61, height, -y + 13,
+  ], 3));
+  geometry.setAttribute("uv", new T.Float32BufferAttribute([0, 0, 0, 1, 1, 0], 2));
+  geometry.setAttribute("color", new T.Uint8BufferAttribute([0, 0, 255, 66, 0, 0, 145, 255, 0], 3, true));
+  geometry.setIndex([0, 1, 2]);
+  geometry.computeVertexNormals();
+  const mesh = new T.Mesh(geometry);
+  mesh.name = name;
+  return mesh;
+}
+
+test("the bundled pavement worker preserves the full lattice at bridges, map edges and after route changes", async t => {
+  const before = globalThis.self;
+  t.after(() => {
+    if (before === undefined) delete globalThis.self;
+    else globalThis.self = before;
+  });
+  const calls = [];
+  globalThis.self = {
+    postMessage(data, transfer) {
+      calls.push(structuredClone(data, { transfer }));
+      assert.ok(transfer.every(buffer => !buffer.byteLength));
+    },
+  };
+  await import("../walk/ground-worker.js");
+  self.onmessage({ data: { setup: { water } } });
+  const worker = {
+    postMessage(data) {
+      self.onmessage({ data: structuredClone(data) });
+      queueMicrotask(() => this.onmessage({ data: calls.shift() }));
+    },
+    terminate() { assert.fail("valid pavement should run in the worker"); },
+  };
+  const request = groundJobs(() => worker);
+  const terrain = walkSurface(createTerrain(data, water));
+  let id = 0;
+  for (const [x, y, avenue, memorial] of [
+    [2109.2, -4444.1, true, true], [437, -9000, true, true], [5375, -7875, true, false],
+    [-13500, 9750, false, false], [12250, -9970, false, true], [5200, -8000, true, true],
+    ...riverCrossings.flatMap(([span]) => [
+      [...span.place((span.from + span.to) / 2, 0), true, true],
+      [...span.place(span.to + 25, 0), true, true],
+    ]),
+  ]) {
+    terrain.setRoutes(avenue, memorial);
+    terrain.raised = memorial;
+    const group = new T.Group();
+    group.add(pavement(x, y, "Ground and verges", 0), pavement(x, y, "Roads, parking and driveways", .1),
+      pavement(x + 925, y, "Sidewalks and footpaths", .3), pavement(x - 925, y, "Curbs, paint and water", -.13),
+      pavement(x, y, "Paths below bridges", .365), pavement(x, y, "Charles River", -4.5),
+      pavement(x, y, "Ground and verges", -4.65),
+      pavement(x, y, "Street lights", 1));
+    const expected = group.clone();
+    for (const mesh of expected.children) mesh.geometry = mesh.geometry.clone();
+    drapeGround(expected, terrain, x, y);
+    const pending = request(++id, group, terrain, x, y);
+    assert.deepEqual(pending.other.children.map(m => m.name), ["Street lights"]);
+    drapeGround(pending.other, terrain, x, y);
+    await runSlices(pending.finish(), () => true);
+    for (const [i, mesh] of group.children.entries()) {
+      if (mesh.name !== "Street lights") {
+        expected.children[i].geometry.computeBoundingSphere();
+        assert.deepEqual(mesh.geometry.boundingSphere, expected.children[i].geometry.boundingSphere);
+      }
+      const actual = serializeGround(mesh.geometry);
+      assert.deepEqual(actual, serializeGround(expected.children[i].geometry));
+      assert.ok(actual.attributes.position.array.every(Number.isFinite));
+    }
+  }
+  assert.equal(calls.length, 0);
+});
+
+test("a failed or cancelled pavement job retains intact source buffers and never double-lifts the lights", async () => {
+  for (const cancel of [false, true]) {
+    let stopped = false;
+    const request = groundJobs(() => ({
+      postMessage({ id }) { queueMicrotask(() => this.onmessage({ data: { id, output: [{}] } })); },
+      terminate() { stopped = true; },
+    }));
+    const group = new T.Group(), x = 2200, y = -4500;
+    const road = pavement(x, y, "Curbs, paint and water", .2), original = road.geometry;
+    const lamp = { x, y: 4, z: -y };
+    group.add(road);
+    group.userData.lampHeads = [lamp];
+    assert.equal(request(1, group, { enabled: false }, x, y), undefined);
+    const pending = request(2, group, city, x, y);
+    drapeGround(pending.other, city, x, y);
+    const steps = pending.finish();
+    let current = true;
+    const run = runSlices(steps, () => current);
+    current = !cancel;
+    await run;
+    assert.ok(stopped);
+    assert.equal(lamp.y, 4 + city.elevationAt(x, y));
+    assert.ok(original.attributes.position.array.byteLength);
+    if (cancel) assert.equal(road.geometry, original);
+    else assert.deepEqual(serializeGround(road.geometry), serializeGround(drapeGeometry(original, city, [x, y])));
+    assert.equal(request(3, group, city, x, y), undefined);
+  }
 });

@@ -631,3 +631,40 @@ test("Batched half steps project outward and retain the correct pick row",()=>{
   }
   solid.mat.dispose();
 });
+
+test("Distant carpentry can be culled without changing paint, placement or picking", () => {
+  function draw(cellSize) {
+    const batch = houseBatch(cellSize);
+    const parent = new Group(), solid = { mat: new MeshBasicMaterial() };
+    for (let i = 0; i < 1024; i++) {
+      // Alternate sides, crossing a negative cell boundary with a sloped panel.
+      const p = batch.at(1000 + i, { X: i % 2 ? -201 : 201, Y: 22, u: 1, v: 0 });
+      p.box(i % 20, i % 13, 0, 2, 1, .5, i % 3 ? 0x886544 : 0xc1aca0, i % 5 / 4, .1, true);
+      if (i < 2) {
+        p.lamp(2, 9, .6, .3, .8, .2);
+        p.halfStep(4, 0, 0, 8, 1, 4, 0x928871);
+      }
+    }
+    Array.from(batch.flush(parent, { solid }));
+    const items = [], panels = [];
+    for (const m of parent.children) {
+      if (m.name === "House carpentry" && m.geometry.attributes.position.count === 24) panels.push(m);
+      assert.equal(m.userData.instances.length, m.count);
+      assert.equal(m.receiveShadow, true);
+      for (let j = 0; j < m.count; j++) {
+        items.push([m.userData.instances[j], m.name, m.castShadow, m.geometry.index.count,
+          ...m.instanceMatrix.array.subarray(16*j, 16*j+16), ...m.instanceColor.array.subarray(3*j, 3*j+3)]);
+      }
+    }
+    items.sort((a, b) => a[0]-b[0] || a[3]-b[3]);
+    return { items, panels, meshes: parent.children.length };
+  }
+  const single = draw(), cells = draw(200);
+  assert.deepEqual(cells.items, single.items);
+  assert.equal(single.panels.length, 1);
+  assert.equal(cells.panels.length, 2);
+  assert.equal(cells.meshes, single.meshes + 1);
+  const [left, right] = cells.panels.map(mesh => mesh.geometry);
+  assert.notEqual(left, right);
+  assert.equal(left.attributes.position, right.attributes.position);
+});

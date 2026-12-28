@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as T from "three";
+import { flatNormals } from "./flat-normals.mjs";
 import { buildShells, ROOF, WALL, BLANK } from "./building-geometry.mjs";
 import { ensureTiles, hasModel, houses, shellInputs } from "./houses.js";
 import { setCanvasFactory } from "./facades.js";
@@ -198,4 +199,19 @@ test("the published worker builds both types of mesh without a document", async 
   assert.deepEqual(reply.output.shells, buildShells(houses));
   assert.deepEqual(reply.output.pilot, buildPilot(sites));
   assert.ok(pilotTransfers(reply.output.pilot).every(buffer => buffer.byteLength > 0));
+});
+
+test("the fast flat normals match Three exactly for both windings, survey coordinates and collapsed faces", () => {
+  const positions = new Float32Array([
+    -9267.9, 0, 3928.3, -9273.1, 0, 3929.4, -9267.9, 14.82, 3928.3,
+    -9267.9, 0, 3928.3, -9267.9, 14.82, 3928.3, -9273.1, 0, 3929.4,
+    1.3, 4.6, 5.44, 1.5, 4.5, 5.01, 3.2, 4.97, 6.7,
+    9, 1, -4, 9, 1, -4, -4, 1, -4,
+  ]);
+  const reference = new T.BufferGeometry();
+  reference.setAttribute("position", new T.BufferAttribute(positions, 3));
+  reference.computeVertexNormals();
+  const actual = flatNormals(positions);
+  assert.equal(actual.itemSize, 3);
+  assert.deepEqual(actual.array, reference.attributes.normal.array);
 });

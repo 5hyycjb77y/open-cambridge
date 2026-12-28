@@ -453,8 +453,8 @@ function wind(build) {
 }
 
 // Pass square when viewer/harvard-square.js draws the kiosk and the plaza around it.
-export function station(group, x, y, mobile = false, square = false) {
-  const near = (a, b, d = 390) => Math.hypot(x - a, y - b) < d;
+export function station(group, x, y, mobile = false, square = false, overlap = 0) {
+  const near = (a, b, d = 390) => Math.hypot(x - a, y - b) < d + overlap;
   const solid = [],
     screens = [],
     faces = [];

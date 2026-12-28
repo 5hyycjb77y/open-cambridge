@@ -2,16 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as T from "three";
+import { setCanvasFactory } from "./facades.js";
 import { readCity } from "./context.js";
 import { houses, housesSteps, shellInputs, ensureTiles, hasModel } from "./houses.js";
 import { districtSites, districtLayer } from "./districts.mjs";
 import { buildShells } from "./building-geometry.mjs";
 import { distantWindows, projectedTrim, visibleTrim, flatWindowDistance } from "./window-mask.mjs";
+import { residentialFronts } from "./homes/index.mjs";
+import { studies } from "./homes/studies.mjs";
 import { cedarShingles } from "./residential-finish.mjs";
 import { stride, walkDetail } from "./walk-visibility.mjs";
 import { runSlices } from "./slices.mjs";
 
-const mats = Object.fromEntries(["boards", "brick", "glass", "solid", "shingle"]
+const mats = Object.fromEntries(["boards", "brick", "glass", "solid", "shingle", "walk", "pave", "grass"]
   .map(name => [name, { mat: new T.MeshLambertMaterial({ name, map: new T.Texture() }) }]));
 
 // Distant windowed and blank faces may be split into separate batches.
@@ -142,14 +145,16 @@ test("district walls, crowns and roofs retain the illustrated palette beyond the
     assert.ok(colors.length);
     return colors.sort();
   }
-  // Walk requests more overlap, but the standalone district default below
-  // still exercises the distant painted shell and the worker handoff.
+  // The cached survey can still be in Walk's block at a diagonal.
+  // Circuit and the fallback below retain the shorter radial budget.
   for (const mobile of [true, false]) {
-    const at = d => districtSites([b], x - d, y, mobile, hasModel, null, null, true, walkDetail.district);
+    const limit = walkDetail.district;
+    const at = (dx, dy = 0) => districtSites([b], x - dx, y - dy, mobile, hasModel, null, null, true, limit);
     assert.ok(at(510).has(row));
-    assert.ok(at(750).has(row), "keep the tall facade one more block");
-    assert.ok(at(walkDetail.district + 224).has(row));
-    assert.ok(!at(walkDetail.district + 225).has(row));
+    assert.ok(at(750).has(row));
+    assert.ok(at(limit, limit).has(row), "retain the facade through the last corner of its block");
+    assert.ok(!at(limit + 1).has(row));
+    assert.ok(!at(0, limit + 1).has(row));
   }
   const near = draw(0);
   assert.deepEqual(draw(490, false, true), near, "retain the crown even if no frames are drawn");
@@ -274,4 +279,49 @@ test("only trim with matching painted openings leaves the street view", () => {
   visibleTrim(group, camera, false);
   assert.equal(all.visible, true);
   assert.equal(trim.uniforms.streetWindows.value, false);
+});
+
+test("distant home accents and shingle courses stay on the same survey planes with or without a worker", async t => {
+  // Some wall finishes draw a texture in addition to the vertex paint.
+  // This comparison needs its identity, color and UVs, not a browser.
+  const noop = () => {}, gradient = () => ({ addColorStop: noop });
+  const pixels = () => ({ data: new Uint8ClampedArray(384 * 512 * 4) });
+  const ctx = new Proxy({ createImageData: pixels, getImageData: pixels, createLinearGradient: gradient, createRadialGradient: gradient },
+    { get: (o, k) => o[k] ?? noop, set: () => true });
+  setCanvasFactory((width, height) => ({ width, height, getContext: () => ctx }));
+  t.after(() => setCanvasFactory(null));
+  t.mock.method(globalThis, "fetch", async file =>
+    new Response(readFileSync(new URL("../" + file.split("?")[0], import.meta.url))));
+  const { B, P, streets } = await readCity();
+  const targets = Object.keys(studies);
+  assert.ok(targets.some(id => studies[id].colors));
+  assert.ok(targets.some(id => studies[id].scallop));
+  for (const id of targets) {
+    const row = Number(id), b = B.find(q => q[4] === row), [x, y] = b.box;
+    assert.equal(b[0], studies[id].id);
+    assert.equal(await ensureTiles(x, y), 0);
+    function draw(distance, useWorker) {
+      const east = x - distance, group = new T.Group(), appearances = new Map();
+      const homes = residentialFronts(group, mats, streets, walkDetail, P, new T.Group(), east, y, () => 0, [b]);
+      const shells = useWorker ? buildShells(shellInputs([b], east, y, undefined, walkDetail).houses) : null;
+      if (useWorker) assert.ok(shells.rows.has(row));
+      houses(group, [b], new Set(), mats, false, streets, east, y, null, null,
+        shells, null, walkDetail, appearances, null, homes);
+      assert.equal(appearances.get(b).detailed, true);
+      const result = new Map();
+      for (const mesh of group.children) {
+        const { position, color, uv, wallInfo } = mesh.geometry.attributes;
+        if (!wallInfo || mesh.material === mats.shingle.mat || mesh.material.name.startsWith("Flat roof ")) continue;
+        for (let i = 0; i < position.count; i += 3) {
+          const key = position.array.slice(i * 3, i * 3 + 9).join(",");
+          result.set(key, [mesh.material.map?.uuid, color.array.slice(3 * i, 3 * i + 9), uv.array.slice(2 * i, 2 * i + 6)]);
+        }
+      }
+      return result;
+    }
+    const close = draw(0, false), far = draw(505, false);
+    assert.deepEqual(draw(505, true), far);
+    assert.ok(close.size, "No measured walls on row " + id);
+    assert.deepEqual(far, close, "Wall changed on row " + id);
+  }
 });

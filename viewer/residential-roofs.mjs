@@ -2,6 +2,7 @@
 // are in feet. See residential-roofs.md for source dates and design limits.
 import * as T from "three";
 import { shadeArchitecture } from "./architecture.js";
+import { trimCells, trimShapes } from "./trim-cells.mjs";
 import { roofUV } from "./building-geometry.mjs";
 
 // Linear multipliers for Walk's common shingle wash. Preserve the separate
@@ -160,8 +161,8 @@ function overrun(a, b, reach, rakeReach) {
   return reach * Math.min(1.1, turn / Math.max(0.001, a.run * b.run + dx * ex + dy * ey));
 }
 
-export function residentialRoofs(group) {
-  const matrices = [], colors = [], owners = [];
+export function residentialRoofs(group, cellSize) {
+  const batches = trimCells(cellSize, () => ({ matrices: [], colors: [], owners: [] }));
   const mobile = (globalThis.innerWidth ?? 1024) < 700;
 
   function building(b, shape, size, distance, style, plates) {
@@ -169,10 +170,14 @@ export function residentialRoofs(group) {
     // bypass that pass and come directly from the housing selection.
     if (!(b.homeDetail ?? b.housing ?? b.residential) || b[2] !== "BLDG" || b.sharedSite || !shape ||
         size.h < 7 || distance >= 230) return;
-    const form = b[8]?.[0], close = distance < (mobile ? 90 : 140);
+    const form = b[8]?.[0], close = distance < (cellSize ? 180 : mobile ? 90 : 140);
     // A few very large blocks have hundreds of individual coping segments.
     // Keep their silhouette and omit secondary mouldings even at close range.
     const fine = close && shape.index.length < 3 * (mobile ? 450 : 900);
+    // Keep the strips of one roof together, including both legs of a hip.
+    // The original pass had to submit every roof behind the walker too.
+    const [west, south, east, north] = b.box ?? [0, 0, 0, 0];
+    const { matrices, colors, owners } = batches.at((west + east) / 2, (south + north) / 2);
     const wood = style.kind === "wood", tall = size.h > 56;
     const trim = new T.Color(style.trim);
     if (!wood) trim.lerp(new T.Color(0xafa99d), 0.56);
@@ -268,15 +273,18 @@ export function residentialRoofs(group) {
   }
 
   function flush() {
-    if (!owners.length) return;
-    const mesh = new T.InstancedMesh(new T.BoxGeometry(), material, owners.length);
-    mesh.name = "Residential roof trim";
-    mesh.instanceMatrix.array.set(matrices);
-    mesh.instanceColor = new T.InstancedBufferAttribute(new Float32Array(colors), 3);
-    mesh.userData.instances = new Uint32Array(owners);
-    mesh.castShadow = mesh.receiveShadow = true;
-    group.add(mesh);
-    matrices.length = colors.length = owners.length = 0;
+    const shape = trimShapes();
+    for (const { matrices, colors, owners } of batches.lists()) {
+      if (!owners.length) continue;
+      const mesh = new T.InstancedMesh(shape("box", () => new T.BoxGeometry()), material, owners.length);
+      mesh.name = "Residential roof trim";
+      mesh.instanceMatrix.array.set(matrices);
+      mesh.instanceColor = new T.InstancedBufferAttribute(new Float32Array(colors), 3);
+      mesh.userData.instances = new Uint32Array(owners);
+      mesh.castShadow = mesh.receiveShadow = true;
+      group.add(mesh);
+      matrices.length = colors.length = owners.length = 0;
+    }
   }
   return { building, flush };
 }

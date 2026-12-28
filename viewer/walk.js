@@ -1,6 +1,8 @@
-import { walkWaterfront } from "./walk-waterfront.mjs";
+import { walkWaterfront, waterfrontProfile } from "./walk-waterfront.mjs";
+import { campusFade, parkFade, parkRange, parkWeight } from "./walk-groves.mjs";
 import { streetCanopy } from "./walk-canopy.mjs";
 import { visibleTrim } from "./window-mask.mjs";
+import { groundJobs } from "./walk-ground.mjs";
 import { uploadSteps } from "./walk-upload.mjs";
 import { seatEnvelopeGround } from "./envelope-ground.mjs";
 import { showChecks } from "./site-checks.mjs";
@@ -25,7 +27,7 @@ import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search
 import { photoLinks } from "./avenue-sources.mjs";
 import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
 import { bridgeBackdrop } from "./avenue-bridge.mjs";
-import { avenueDistance, onAvenue, avenueLayerSteps, skylineSteps, isAvenueStudy } from "./avenue.mjs";
+import { avenueDistance, onAvenue, avenueLayerSteps, skylineSteps, isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
 import { networkViewer, modes as gridModes } from "./city-layers.js";
 import { utilityViewer, transparentStreet } from "./river-cutaway.js";
@@ -54,7 +56,7 @@ import { domeCamera, domeStop, domeViews, finishCrown, mountCruiser, showsCruise
 import { createTimedSky } from "./timed-sky.mjs";
 import { createStarField } from "./sky-stars.mjs";
 import { skyURL, skyView } from "./sky-clock.mjs";
-import { streetscape } from "./intersection.js";
+import { streetscapeSteps } from "./intersection.js";
 import { courtPlantings } from "./neighborhood-gardens.mjs";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
@@ -95,23 +97,20 @@ import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-pa
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { modelNote } from "./house-models.mjs";
-import { housesSteps, ensureTiles, hasHouse, hasModel, modelFor, setFacadeSharpness, shellInputs } from "./houses.js";
+import { housesSteps, ensureTiles, hasHouse, hasModel, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
-import { dispose, disposeMaterials } from "./dispose.js";
+import { blockRetirement, dispose, disposeMaterials } from "./dispose.js";
 import { addExtraTrees, treeIndex, treeCard, treeHit } from "./tree-records.mjs";
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
 import { generateTreeSteps, greenery } from "./green.js";
 import { treeShapes } from "./tree-mesh.mjs";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
-import { buBridge, nearBridge, overBridge, shareRailway } from "./bu-bridge.mjs";
-import { eliot, eliotBridge, eliotUnderpass } from "./eliot-bridge.mjs";
-import { weeks, weeksBridge } from "./weeks-bridge.mjs";
-import { western, westernBridge } from "./western-bridge.mjs";
-import { riverStreet, riverStreetBridge } from "./river-street-bridge.mjs";
-import { anderson, andersonBridge } from "./anderson-bridge.mjs";
+import { buBridge, bridgeDistance, nearBridge, shareRailway } from "./bu-bridge.mjs";
+import { eliotUnderpass } from "./eliot-bridge.mjs";
+import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
-import { riverParkSteps, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
+import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtWingHeight, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
@@ -214,9 +213,9 @@ let sharpness = 4,
   dirty = true,
   lastDraw = 0,
   held = new Set(),
-  mapRoads = [],
-  mapShapes = [],
-  mapLots = [],
+  mapRoads = new Path2D(),
+  mapShapes = new Path2D(),
+  mapLots = new Map(),
   statusTimer,
   lastStreet = "",
   lastUI = 0,
@@ -225,7 +224,7 @@ let sharpness = 4,
 // Created with the other controls, after the opening view.
 let skyMenu, timeMachine, timedSky, timedLook, updateStars;
 let trips, ride, vehicleColor, bikes, bikesFailure = false;
-let courtMesh, cruiser, beaconLeft, inland = false;
+let courtMesh, cruiser, beaconLeft;
 const domePose = { ...domeViews.cruiser };
 const domeOrbit = () => !ride && state.roof && focusB === domeStop.focus && !state.plain && state.memorial && !!courtMesh;
 const hackMorning = () => !!timeMachine?.active && showsCruiser(timeMachine.instant);
@@ -1072,6 +1071,11 @@ function nearestFirst(ground, buildings) {
   for (const mesh of ground.children)
     if (mesh.isMesh && !mesh.renderOrder && !mesh.material.transparent) mesh.renderOrder = 3;
 }
+const requestGround = groundJobs(() => {
+  const worker = new Worker("walk/ground-worker.js?v=@@GROUND@@");
+  worker.postMessage({ setup: { water } });
+  return worker;
+});
 const requestTrees = geometryJobs(
   () => new Worker("walk/tree-worker.js?v=@@WORKER@@"),
   (output) => output.wood && output.leaves,
@@ -1086,6 +1090,7 @@ const requestBuildings = geometryJobs(
     Array.isArray(pilot) && !!pilot.length === !!input.sites.length,
 );
 const previousMaterials = new Set();
+const retiring = blockRetirement();
 let inventory, treeRecords, treeShape = () => undefined, shapeData;
 let canopy, sceneBusy = false;
 // A block and its tree window can finish in either order. A manual
@@ -1105,12 +1110,13 @@ function describeTree(p, level) {
 function blockTrees(x, y) {
   const ordered = [];
   // The MIT lawns are visible from cross streets outside the Avenue.
-  if (state.avenue) campusCanopy({ tree: (...point) => ordered.push(point) }, x, y, innerWidth < 700, stride * 2);
+  if (state.avenue) campusCanopy({ tree: (...point) => ordered.push(point) }, x, y, innerWidth < 700, stride * 3);
   return ordered;
 }
 async function loadBlock(force = false) {
   const center = blockCenter(at());
   if (!force && !needsBlock(center, anchor, pendingCenter)) return;
+  retiring.flush();
   pendingCenter = center;
   const [x, y] = center;
   const seq = ++stamp;
@@ -1139,33 +1145,43 @@ const carleton = new Map((typeof OC_CARLETON === "undefined" ? [] : OC_CARLETON)
 // its existing five-row ownership checks without loading the whole river.
 const courtOnly = new Map();
 const bankPeaks = new Map(typeof OC_BANK_PEAKS === "undefined" ? [] : OC_BANK_PEAKS);
-let waterfrontBuildings;
+let waterfrontBuildings, distanceToWater;
 // Tall, stepped roofs are especially visible when a single-height skyline
 // extrusion takes over. Keep them on the existing 1,050 ft tile budget.
 function inBlock(b, x, y) {
   const tall = !state.plain && (b[1] >= 55 || b[6]?.[4] >= 55 ||
     (state.memorial && !b[1] && bankPeaks.get(b[4]) >= 55));
   if (near(b.box, x, y, tall ? 1000 : 760)) return true;
+  // A low mill, arcade or storefront can still span the view across
+  // a park. Keep it with its neighbors inside the same survey tiles.
+  if (!state.plain && !tall && near(b.box, x, y, 1000)) {
+    if (state.avenue && isAvenueStudy(b)) return true;
+    if (state.districts && (b[1] >= 32 || b[6]?.[4] >= 32) && districtStudy(b)) return true;
+  }
+  // Tall illustrated fronts on footprints without a survey mesh cost no
+  // tile fetch. Keep those roofs and their openings with the skyline. A
+  // taller municipal height can describe a whole multi-wing complex.
+  if (!state.plain && !b[6] && near(b.box, x, y, walkDetail.skyline)) {
+    if (state.avenue && studyFor(b)?.[3] >= 50) return true;
+    const site = state.districts && districtStudy(b);
+    if ((site?.peak ?? site?.height) >= 50) return true;
+  }
   // Keep the lightweight, painted wall just past the edge of its tile
   // window when the neighborhood study and the survey are both present.
   // Reuse cached models only. A missing tile keeps the skyline fallback.
-  return tall && state.districts && near(b.box, x, y, 1210) &&
-    hasModel(b[4]) && !!districtStudy(b)?.blank;
+  if (state.plain || !near(b.box, x, y, walkDetail.district) || !hasModel(b[4])) return false;
+  return (state.avenue && isNamedAvenueStudy(b)) ||
+    ((tall || b[1] >= 32) && state.districts && !!districtStudy(b)?.blank);
 }
-function inlandCourt(x, y) {
-  return !state.plain && state.memorial && (focusB === domeStop.focus || hackMorning()) &&
-    Math.hypot(x - domeStop.focus[0], y - domeStop.focus[1]) < 700 && !nearMemorial(x, y, 960);
+// The dome and five connected wings are visible over the river well
+// beyond the first survey tile. Use the same limit as the skyline.
+function courtInView(x, y) {
+  return !state.plain && state.memorial &&
+    Math.hypot(x - domeStop.focus[0], y - domeStop.focus[1]) < walkDetail.skyline;
 }
-const riverCrossings = [
-  [eliot, eliotBridge],
-  [weeks, weeksBridge],
-  [western, westernBridge],
-  [riverStreet, riverStreetBridge],
-  [anderson, andersonBridge],
-];
 async function buildBlock(seq, x, y, force) {
-  const bank = !state.plain && state.memorial && (nearMemorial(x, y, 960) || nearBridge(x, y, 960) ||
-    nearNewell(x, y, 960) || riverCrossings.some(([span]) => span.near(x, y, 960)));
+  const bank = !state.plain && state.memorial && (nearMemorial(x, y, parkRange) || nearBridge(x, y, parkRange) || distanceToWater(x, y, parkRange) < parkRange ||
+    nearNewell(x, y, parkRange) || riverCrossings.some(([span]) => span.near(x, y, parkRange)));
   const changed = terrain.setRoutes?.(!state.plain && state.avenue, !state.plain && state.memorial);
   // Walk uses the district facades instead of the park's simplified boat bays.
   // Rebuild the cached landings when the user switches those facades on or off.
@@ -1194,7 +1210,7 @@ async function buildBlock(seq, x, y, force) {
     waterfrontBuildings.some(b => inBlock(b, x, y) && waterfront.incomplete(b[4]))
     ? await memorialRecords() : null;
   if (seq !== stamp) return;
-  const fallback = station ? carleton : inlandCourt(x, y) ? courtOnly : null;
+  const fallback = station ? carleton : courtInView(x, y) ? courtOnly : null;
   const records = backup ?? waterfront ?? fallback;
   // Planned buildings take the place of today's footprints. A lot cleared for a zoning
   // estimate shows the estimate alone.
@@ -1232,7 +1248,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // approved project must never grow a second shelter from the scenery.
   const shelters = basin ? sheltersAt(x, y, byRow, keep) : null;
   if (shelters) for (const row of shelters.keys()) gone.add(row);
-  const group = B.filter((b) => inBlock(b, x, y) && keep(b));
+  // Only the skyline reaches beyond the detailed block. Reject distant
+  // boxes once, before either pass does model or frontage lookups. Keep
+  // the source order for picking, overlap and material batches.
+  const nearby = B.filter(b => near(b.box, x, y, walkDetail.skyline) && keep(b));
+  const group = nearby.filter(b => inBlock(b, x, y));
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024, sharpness);
   const along = !state.plain && state.avenue && onAvenue(streets, x, y, avenueRange);
@@ -1305,7 +1325,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
   const deck = !state.plain && state.avenue && nearDeck(x, y);
-  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null);
+  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled);
   if (finish) {
     drawTactile(g, x, y);
     yield;
@@ -1332,7 +1352,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const districtGates = gateOpenings(frontages, gates);
   const openings = showHomes ? houseOpenings(group, P, hasModel, frontages, districtGates) : districtGates;
   const railing = basin && matchingRailings(local.perimeters);
-  if (!state.plain) streetscape(g, local, x, y, fixtures,
+  if (!state.plain) yield* streetscapeSteps(g, local, x, y, fixtures,
     (...run) => (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
     railing ? (...run) => railingRest(...run) ?? openings?.(...run) : openings, stride);
   if (foundry) h.add(createFoundryFront());
@@ -1366,7 +1386,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       const worker = new Worker("walk/finish-worker.js?v=@@FINISH@@");
       worker.postMessage(ids);
       return worker;
-    }) : null;
+    }, courtInView(x, y)) : null;
   // Killian Court can span the edge of the loaded block. Keep its far wings
   // out of the background wall batch as well.
   const loaded = nextBankRows || pilot.size ? new Set(group) : null;
@@ -1374,16 +1394,23 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   for (const id of pilot) loaded.add(byId.get(id));
   yield;
   const context = {
-    all: cleared < 0 && !gone.size ? B : B.filter(keep), near: loaded ? [...loaded] : group, x, y, group: h,
-    mobile: innerWidth < 700, trimCell: walkDetail.facadeCell, skylineRange: walkDetail.skyline, modelFor,
-    displayColor(b) {
+    all: nearby, near: loaded ? [...loaded] : group, x, y, group: h,
+    mobile: innerWidth < 700, trimCell: walkDetail.facadeCell, skylineRange: walkDetail.skyline,
+    modelFor(row) {
+      const model = modelFor(row);
+      if (model || !state.memorial || !bankPeaks.has(row)) return model;
+      return waterfrontProfile(records, byRow.get(row));
+    },
+    displayColor(b, height) {
       const study = state.districts && districtStudy(b);
       // A color for one front must not cover the rest of the shell.
-      return study?.blank ? study.tone : b[9]?.wall;
+      return study?.blank ? study.tone : skylinePaint(b, height, state.textures);
     },
     displayHeight(b) {
       const square = squareBuilding(b);
       if (square && !isAvenueStudy(b)) return specHeight(square);
+      const wing = state.memorial && courtWingHeight(b);
+      if (wing) return wing;
       const h = state.districts ? districtHeight(b, frontages) : illustrationHeight(b);
       // Where the waterfront study supplies the illustrated shell,
       // its roof must meet the skyline even outside the downloaded area.
@@ -1396,15 +1423,21 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const street = stage.street = avenueFronts
     ? yield* avenueLayerSteps({
         ...context, streets, ground: g, mats: fixtures, facadesOnly: !along,
-        sky: lighting.windowSky, fineRange: walkDetail.windows, drawRange: walkDetail.avenue, textured: detail, square: harvard,
+        sky: lighting.windowSky, fineRange: walkDetail.windows + 90, drawRange: walkDetail.avenue, overlap: stride, textured: detail, square: harvard,
       })
     : null;
   if (detail && (bank || along)) blendPaving(street?.mats ?? nextMats, surfaces.mats, pavingWeight);
   const nextSkyline = street ? street.skyline :
     state.plain || !state.avenue ? null : yield* skylineSteps(context);
-  if (nextSkyline && !street?.bridge) bridgeBackdrop(nextSkyline, streets, x, y, innerWidth < 700);
+  if (nextSkyline && !street?.bridge) {
+    const supports = bridgeBackdrop(nextSkyline, streets, x, y, innerWidth < 700);
+    if (supports) yield* drapeDetailsSteps(supports, terrain);
+  }
   // The bridge reads flat water and fence heights before the block moves onto terrain.
-  yield* drapeGroundSteps(pavement, terrain, x, y);
+  // Drape the independent pavement and river layers alongside the
+  // incoming buildings. Forced moves never wait for a worker.
+  const draping = !force && requestGround(seq, pavement, terrain, x, y);
+  yield* drapeGroundSteps(draping?.other ?? pavement, terrain, x, y);
   yield;
   yield* drapePropsSteps(g, terrain, surfaceCount);
   if (frontages) {
@@ -1443,7 +1476,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   } : undefined;
   const nextDistrict = stage.district = districtLayer({
     sites: frontages, group: h, near: group, streets, x, y, ground: g, walk: nextMats.walk, terrain,
-    sky: lighting.windowSky, mobile: innerWidth < 700, fineRange: walkDetail.residential, trimCell: walkDetail.facadeCell, drawRange: walkDetail.district, overlap: stride + 65, field: street?.field,
+    sky: lighting.windowSky, mobile: innerWidth < 700, fineRange: walkDetail.residential + 60, trimCell: walkDetail.facadeCell, drawRange: walkDetail.district, overlap: stride + 125, field: street?.field,
     riseAt,
   });
   yield;
@@ -1451,18 +1484,22 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const homes = showHomes
     ? residentialFronts(h, nextMats, streets, walkDetail, P, g, x, y,
         (view,e,n)=>riseAt?.(byRow.get(view[4]),e,n) ?? 0,group) : null;
-  yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, walkDetail, appearances, distantSites, homes);
+  // Carry only the published block's fallback shapes. A new destination
+  // or an explicit view change always takes the latest available models.
+  const keepFallback = !force && solids?.userData.fallbackHouses;
+  const houseDetail = keepFallback ? { ...walkDetail, keepFallback } : walkDetail;
+  yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, houseDetail, appearances, distantSites, homes);
   yield;
   if (!state.plain && (nextBankRows || pilot.size))
-    studyRoofs(h, byId, byRow, nextBankRows, records, x, y);
+    studyRoofs(h, byId, byRow, nextBankRows, records, x, y, stride);
   yield;
   const paths = homes?.paving.finish();
   if (paths) paths.geometry = yield* drapeGeometrySteps(paths.geometry, terrain, [x, y]);
-  const aprons = nextDistrict?.finish();
+  const aprons = nextDistrict ? yield* nextDistrict.finishSteps() : null;
   for (const mesh of [aprons, nextDistrict?.gravel])
     if (mesh) mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, [x, y]);
   yield;
-  street?.finish();
+  if (street) yield* street.finishSteps();
   yield;
   // The roof heights and painted signs are private to this block. Submit
   // each texture while the previous block is still visible. Cancellation
@@ -1482,10 +1519,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     h.add(m.shape ? massingModel(m.shape, m.lot, terrain) : permitModel(m, finishGlass, terrain));
   yield;
   if (!state.plain) {
-    addDecks(h, ordinary, terrain, streets, x, y, stride);
+    addDecks(h, ordinary, terrain, streets, x, y, stride, appearances);
     yield;
     const flora = greenery(T, t, 0, { castShadows: true });
     flora.finish(buffers ?? (yield* generateTreeSteps(T, points, 0, true)));
+    const campusEnd = t.children.length;
     if (plaza) {
       const added = greenery(T, t, 0, { castShadows: true });
       if (harvard && finished) for (const [east, north] of squareTrees()) added.tree(east, -north, 8);
@@ -1497,6 +1535,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     yield;
     yield* drapeTreeSteps(t, terrain);
     canopyLight(t);
+    // Keep Harvard Plaza independent of the supplemental campus trees.
+    // The measured inventory has its own overlapping cells.
+    for (let i = 0; i < campusEnd; i++) campusFade(t.children[i], innerWidth < 700);
     if (nextCanopy !== canopy) yield* nextCanopy.initial(t, x, y, terrain, force ? null : renderer);
     yield;
     if (along) {
@@ -1514,7 +1555,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     const shore = stage.river = new T.Group();
     shore.userData.boathouses = state.districts;
     const decks = terrain.enabled && terrain.raised ? terrain.decks : [];
-    yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: newellGround });
+    const park = yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: newellGround });
+    shore.userData.updateGrove = parkFade(park, shore.getObjectByName("Riverbend canopy"));
     yield* drapeDetailsSteps(shore, terrain.land ?? terrain);
     streetShadows(shore);
     if (!force) {
@@ -1528,6 +1570,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     }
   }
   const warmGround = !force && innerWidth < 700 ? renderer : null;
+  if (draping) yield* draping.finish();
   const paintGround = detail ? yield* surfaces.prepare(pavement, group, x, y, warmGround, g) : null;
   yield;
   if (!state.plain) {
@@ -1560,6 +1603,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     // Rooftop panning hides the trees. A transit ride still uses street level.
     yield* uploadSteps(renderer, visible);
   }
+  // Build the map paths privately so publication only swaps references.
+  const overview = yield* mapPaths(group, x, y);
+  yield;
   // The AO canvas and the active materials are shared with the visible
   // block. From here through publication never give up the main thread.
   // Sky or weather can change while the geometry is being prepared.
@@ -1602,18 +1648,18 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   skyline = nextSkyline;
   transparentStreet(ground,null);
   xrayGround(false,ground);
-  // Three releases a shader program when its last material is disposed.
-  // Drop old geometry now, but let the next draw reuse matching programs.
-  // A second swap before that draw still retains at most one block.
-  dispose(ground, previousMaterials);
-  dispose(solids, previousMaterials);
-  dispose(trees, previousMaterials);
+  if (force) {
+    dispose(ground, previousMaterials);
+    dispose(solids, previousMaterials);
+    dispose(trees, previousMaterials);
+  } else {
+    retiring.detach(ground, solids, trees);
+  }
   ground = g;
   // Keep the URL preference when a plan or Geometry hides estimates.
   $("stopSigns").disabled = !illustratedStreet;
   $("stopSigns").checked = illustratedStreet && state.stopSigns;
   solids = h;
-  inland = inlandCourt(x, y);
   courtMesh = nextBankRows?.has(domeStop.row) ? h.getObjectByName("MIT · Killian Court") : null;
   if (courtMesh) courtMesh.geometry.computeBoundingBox();
   if (domeOrbit()) finishCrown(courtMesh);
@@ -1631,15 +1677,39 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   anchor = [x, y];
   shadowCenter = shadowTile(...blockCenter(at()));
   shadowAt(...shadowCenter);
-  mapRoads = streets.paths.filter((r) => near(r.box, x, y, 555));
-  mapShapes = group.filter((b) => near(b.box, x, y, 555));
-  mapLots = P.filter((p) => near(p.box, x, y, 555));
+  mapRoads = overview.roads;
+  mapShapes = overview.shapes;
+  mapLots = overview.lots;
   dirty = true;
   lastUI = 0;
   if (missing) notice(tileNotice);
   else if ($("notice").textContent === tileNotice) $("notice").hidden = true;
   if (!$("detail").hidden && chosen) describe(chosen);
   else if (!$("detail").hidden) showPermits();
+}
+// The mini-map pans about a dozen times per second. Keep the local
+// outlines in map coordinates until this block retires. Only individual
+// lots need their own path, since the selection can change while panning.
+function* mapPaths(group, x, y) {
+  function line(path, ring) {
+    path.moveTo(ring[0], ring[1]);
+    for (let i = 2; i < ring.length; i += 2) path.lineTo(ring[i], ring[i + 1]);
+  }
+  function outline(path, polygons) {
+    for (const poly of polygons) for (const ring of poly) {
+      line(path, ring);
+      path.closePath();
+    }
+    return path;
+  }
+  const roads = new Path2D(), shapes = new Path2D(), lots = new Map();
+  for (const r of streets.paths) if (near(r.box, x, y, 555)) line(roads, r[1]);
+  yield;
+  for (const b of group) if (near(b.box, x, y, 555)) outline(shapes, b[3]);
+  yield;
+  for (const p of P) if (near(p.box, x, y, 555))
+    lots.set(p, mapLots.get(p) ?? outline(new Path2D(), p[8]));
+  return { roads, shapes, lots };
 }
 function updateMap(s) {
   const size = 344,
@@ -1651,30 +1721,18 @@ function updateMap(s) {
   ctx.save();
   ctx.translate(center - k * s.x, center + k * s.y);
   ctx.scale(k / 10, -k / 10);
-  function path(r, close) {
-    ctx.moveTo(r[0], r[1]);
-    for (let i = 2; i < r.length; i += 2) ctx.lineTo(r[i], r[i + 1]);
-    if (close) ctx.closePath();
-  }
-  ctx.fillStyle = "#dfe5d7";
   ctx.strokeStyle = "#bccbbd";
   ctx.lineWidth = 10;
-  for (const p of mapLots) {
-    ctx.beginPath();
-    for (const poly of p[8]) for (const r of poly) path(r, true);
+  for (const [p, path] of mapLots) {
     ctx.fillStyle = P[selected] === p ? "#ffcf86" : "#dfe5d7";
-    ctx.fill("evenodd");
-    ctx.stroke();
+    ctx.fill(path, "evenodd");
+    ctx.stroke(path);
   }
-  ctx.beginPath();
-  for (const p of mapShapes) for (const poly of p[3]) for (const r of poly) path(r, true);
   ctx.fillStyle = "#9faeac";
-  ctx.fill("evenodd");
-  ctx.beginPath();
-  for (const p of mapRoads) path(p[1], false);
+  ctx.fill(mapShapes, "evenodd");
   ctx.strokeStyle = "#fffef7";
   ctx.lineWidth = 152;
-  ctx.stroke();
+  ctx.stroke(mapRoads);
   ctx.restore();
   ctx.save();
   ctx.translate(center, center);
@@ -2524,9 +2582,6 @@ function refreshHUD(s) {
 }
 function draw() {
   const orbit = domeOrbit() && !localView;
-  // A time edit in an ordinary inland street can enter or leave the one
-  // morning that calls for the illustrated court. Never rebuild per tick.
-  if (!localView && !building && inland !== inlandCourt(...anchor)) loadBlock(true).catch(error);
   if ($("domeBar").hidden === orbit) $("domeBar").hidden = !orbit;
   const framing = orbit ? domeCamera(domePose.range, cam.aspect) : null;
   const zoom = framing?.zoom ?? 1;
@@ -2537,6 +2592,7 @@ function draw() {
   if(localView){
     disposeMaterials(previousMaterials);
     localView.render(state);
+    retiring.afterDraw();
     refreshHUD(localView.sample());
     if (sceneBusy) sceneStatus();
     dirty=false;
@@ -2650,8 +2706,13 @@ function draw() {
     !state.plain && !utilities.mode && !network.mode;
   if (!state.plain) {
     // A vehicle can enter the blend while the corridor model is still loading.
-    const distance = Math.min(state.avenue ? avenueDistance(streets, cx, cy) : Infinity,
-      state.memorial ? memorialDistance(cx, cy) : Infinity);
+    const bank = state.memorial ? memorialDistance(cx, cy) : Infinity;
+    if (river?.visible) {
+      const d = Math.min(bank, bridgeDistance(cx, cy));
+      const weight = roof ? 1 : parkWeight(d);
+      river.userData.updateGrove(cam, weight === 1 ? 1 : Math.max(weight, parkWeight(distanceToWater(cx, cy, parkRange))));
+    }
+    const distance = Math.min(state.avenue ? avenueDistance(streets, cx, cy) : Infinity, bank);
     pavingWeight.value = corridorWeight(distance);
     if (!roof && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light))
       city.fog.density = streetDensity(city.fog.density, distance, state.light === "springAfterRain");
@@ -2706,9 +2767,10 @@ function draw() {
   else contact.draw(city, cam, !roof && state.grade && !state.plain &&
     !pocket.matches && !wet && state.light !== "live" && !timedLook);
   disposeMaterials(previousMaterials);
+  retiring.afterDraw();
   refreshHUD(s);
   if (sceneBusy) sceneStatus();
-  dirty = false;
+  dirty = !roof && !!canopy?.settling;
 }
 function bikeActive() {
   return state.bike && !state.roof && !localView && !ride;
@@ -3657,7 +3719,7 @@ async function reportEvidence(panel, b, p) {
     source.title = "Source checked " + e.checked;
   }
   if (unavailable.length) append("small", "Unavailable here · " + unavailable.join(" and "));
-  if (!state.plain && hasHouse(b)) {
+  if (!state.plain && hasHouse(b, solids)) {
     const link = append("a", "Model sources and checks ↗");
     link.href = "https://github.com/burhanazeem/open-cambridge/blob/main/building-models/specs/" + b[4] + ".json";
     link.target = "_blank";
@@ -3866,7 +3928,7 @@ function describe(b) {
     if (work.equipment)
       flags.push("Equipment follows 2018 City rooftop outlines. Heights and finishes are approximate.");
   }
-  if (!state.plain && hasHouse(b)) flags.push(modelNote(b));
+  if (!state.plain && hasHouse(b, solids)) flags.push(modelNote(b));
   const joinery = solids?.userData.housingDetails?.get(b[4]);
   // An outbuilding can have its own drawing without any of the
   // assessment history or photos attached to the main house.
@@ -5007,15 +5069,15 @@ async function start() {
     supplement("walk/tree-shapes.json.gz?v=@@TREE_SHAPES@@"),
   ]);
   ({ P, B, water, streets } = cityData);
+  distanceToWater = riverDistance(water);
   addExtraTrees(streets.trees, inventory, shapeData, extraTrees.trees);
   treeRecords = treeIndex(streets.trees, inventory);
   treeShape = treeShapes(inventory, shapeData);
   const measured = await elevation;
   if (measured) {
     try {
-      terrain = overBridge(createTerrain(measured, water));
+      terrain = walkSurface(createTerrain(measured, water));
       streets.passesBelow = eliotUnderpass;
-      for (const [span] of riverCrossings) terrain = span.over(terrain);
     } catch (e) {
       console.warn("Invalid elevation grid. Showing level ground.", e);
     }

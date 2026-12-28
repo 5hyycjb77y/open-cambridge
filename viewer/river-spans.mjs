@@ -47,6 +47,17 @@ export function crossing({ name, course, start, axis, level, right, left, open, 
     return deckLevel(s) - 0.9 - out * 0.4 - Math.max(0, 24 - gap) * 0.5 * Math.min(1, out / 12);
   };
 
+  // Broad bounds for repeated terrain samples. Include the sloping banks,
+  // flared ends, and the full blend into each approach road.
+  const taper = 150;
+  const width = Math.max(Math.abs(left), Math.abs(right),
+    ...[...(flare?.left ?? []), ...(flare?.right ?? [])].map(([, o]) => Math.abs(o)));
+  const [x, y] = place((from + to) / 2, 0);
+  const along = (to - from) / 2 + taper;
+  const dx = Math.abs(U) * along + Math.abs(V) * (width + 60) + 1;
+  const dy = Math.abs(V) * along + Math.abs(U) * (width + 60) + 1;
+  const box = [x - dx, y - dy, x + dx, y + dy];
+
   // Pavement, people and vehicles use the returned terrain. Water, lawns and
   // the riverbank use its .land, which stays below the deck. Settings pass
   // through, so several crossings can wrap the same ground.
@@ -56,7 +67,6 @@ export function crossing({ name, course, start, axis, level, right, left, open, 
     // The last River Street sample stands over nine feet above bare earth.
     // Ease the pavement back to grade over six 25 ft terrain cells. Keep
     // the measured deck, banks, water and paths below it unchanged.
-    const taper = 150;
     const lifted = (x, y) => {
       if (!terrain.enabled || !terrain.raised) return null;
       const [s, o] = station(x, y);
@@ -130,7 +140,7 @@ export function crossing({ name, course, start, axis, level, right, left, open, 
     scene.add(group);
     return group;
   }
-  return { name, from, to, right, left, edges, station, place, deckLevel, near, over, build };
+  return { name, from, to, right, left, edges, station, place, deckLevel, near, over, build, box };
 }
 
 // Offset at station s on a line of corner points.

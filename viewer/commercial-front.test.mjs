@@ -208,3 +208,68 @@ test("local geometry stays inside each bay and the pedestrian clearance envelope
           if (width >= 7 && height >= 9.25) fittedShop(p, f, box, stats);
         }
 });
+
+test("a low connecting roof carries windows only above continuous backing", () => {
+  const draw = base => {
+    const { reg, faces, render } = sample(null, { residential: true, workDetail: null });
+    Object.assign(reg, { min: -24, max: 24, hi: 21.5, cut: 21.5, band: 15 });
+    faces.length = 0;
+    for (const [a, b, z, top] of [[-24, -9, 0, 21.5], [-9, 9, base, 12.7], [9, 24, 0, 21.4]]) {
+      faces.push([[[a, 0, z], [b, 0, z], [b, 0, top]], [a, b, b], reg],
+        [[[a, 0, z], [b, 0, top], [a, 0, top]], [a, b, a], reg]);
+    }
+    const { panes } = render();
+    const positions = [];
+    for (let i = 0; i < panes.count; i++) {
+      const m = new T.Matrix4();
+      panes.getMatrixAt(i, m);
+      if (Math.abs(m.elements[12]) < 9) positions.push(m.elements[13]);
+    }
+    return positions;
+  };
+  const middle = draw(0);
+  assert.ok(middle.length > 0 && middle.every(z => z > 0 && z < 12.7));
+  assert.deepEqual(draw(10), []);
+});
+
+test("a shallow residential eave still supports bays below its low end", () => {
+  const { reg, faces, render } = sample(null, { residential: true, workDetail: null });
+  Object.assign(reg, { min: -22, max: 22, hi: 20.86, cut: 20.86, band: 15 });
+  const a = [-22, 0, 0], b = [22, 0, 0], c = [10, 0, 16.02];
+  faces.length = 0;
+  faces.push([[a, c, [-22, 0, 15.91]], [-22, 10, -22], reg],
+    [[a, b, c], [-22, 22, 10], reg],
+    [[b, [10, 0, 20.86], c], [22, 10, 10], reg]);
+  const { panes } = render();
+  assert.ok(panes.count >= 6);
+  for (let i = 0; i < panes.count; i++) {
+    const m = new T.Matrix4();
+    panes.getMatrixAt(i, m);
+    assert.ok(m.elements[13] + m.elements[5] / 2 < 15.91);
+    assert.ok(m.elements[12] + m.elements[0] / 2 < 11);
+  }
+});
+
+test("nearby door reveals survive a full batch across the street", () => {
+  function layers(others, x) {
+    const group = new T.Group();
+    const item = { mat: new T.MeshLambertMaterial() };
+    const r = relief(group, { solid: item, glass: item, brick: item }, { mobile: true, trimCell: 135 });
+    const style = { kind: "brick", trim: "#eee6db", accent: "#553030", seed: 41, year: 1925 };
+    for (let i = 0; i <= others; i++) {
+      const { b, reg, faces, streets } = sample(null, { workDetail: null });
+      b[4] = i === others ? 1 : i + 2;
+      const dx = i === others ? x : 0;
+      b.box = [-16 + dx, 0, 16 + dx, 32];
+      for (const pt of new Set(faces.flatMap(([points]) => points))) pt[0] += dx;
+      const site = { reg, u: 0, v: -1, center: 0, radius: 2.1, base: 0.4, top: 8 };
+      r.building(b, faces, 2, site, style, 20, streets);
+    }
+    r.flush();
+    return group.children.reduce((sum, mesh) =>
+      sum + mesh.userData.instances.filter(row => row === 1).length, 0);
+  }
+  const alone = layers(0, 0);
+  assert.equal(layers(16, 0), alone - 6);
+  assert.equal(layers(16, -36), alone);
+});

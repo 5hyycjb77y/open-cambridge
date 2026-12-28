@@ -47,7 +47,7 @@ async function loadRenderer() {
       resolveDir: viewer,
       contents: `
       export * as T from 'three';
-      export {houses,ensureTiles,hasModel} from './houses.js';
+      export {houses,ensureTiles,hasModel,hasHouse} from './houses.js';
       export {readCity} from './context.js';
       export {addPilot} from './pilot.js';`,
     },
@@ -70,10 +70,13 @@ async function loadRenderer() {
                 ? `
           export {FACADE_KINDS} from './facades.js';
           export function facadeCanvas(){return null}
+          export function* facadeCanvasSteps(){return facadeCanvas()}
         `
                 : `
           import {planEntry as plan,addEntry} from './entry.js';
           export {addEntry};
+          // --root can also point at a renderer with the synchronous entry API.
+          export function* planEntrySteps(params){return planEntry(params)}
           export function planEntry(params){
             const site=plan(params);
             if(site)params.b.auditEntry={
@@ -106,14 +109,22 @@ async function loadSnapshot(api) {
     };
     const data = await api.readCity();
     const { tiles } = JSON.parse(read("walk/tiles/index.json"));
+    // The two tile grids have different bounds. Loading only at City
+    // tile centers leaves some illustrated houses on their fallback.
+    const models = JSON.parse(read("walk/house-models/index.json"));
     for (const {
       bbox: [a, b, c, d],
-    } of tiles)
+    } of [...tiles, ...models.tiles])
       assert.equal(await api.ensureTiles((a + c) / 2, (b + d) / 2), 0, "Missing or corrupt mesh tile");
     assert.equal(
       sum(data.B, (b) => api.hasModel(b[4])),
       sum(tiles, (t) => t.count),
       "Unmatched mesh rows",
+    );
+    assert.equal(
+      sum(data.B, (b) => api.hasHouse(b)),
+      Object.keys(models.rows).length,
+      "Unmatched illustrated house rows",
     );
     return data;
   } finally {

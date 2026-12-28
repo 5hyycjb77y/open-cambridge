@@ -323,7 +323,8 @@ test("neighborhood fabric, trim and glazing survive projection onto the wall", (
       if (study.soffit) raiseLink(shape, study);
       const { faces } = wallPlanes(shape, size, b[7]?.[2], b[8]?.[2], null, (triangle) => roof.push(triangle));
       for (const { f: wall } of districtFrames(b, faces, study, streets)) {
-        for (const [fine, mobile, dist] of [[true, false, 36], [false, true, 173]]) {
+        let finish;
+        for (const [fine, mobile, dist] of [[true, false, 36], [false, true, 173], [false, true, 660]]) {
           const f = { ...wall, fine, mobile, dist };
           if (f.front) Object.assign(f, { roof, walls: faces });
           const boxes = [], windows = [];
@@ -343,6 +344,11 @@ test("neighborhood fabric, trim and glazing survive projection onto the wall", (
             column() {}, apron() {}, sign() {},
           };
           if (!draw(f, pen, study)) frontage(f, pen, study);
+          // A detail cutoff can retire trim, but not recolor the wall.
+          const paint = [f.tone ?? study.tone, f.kind ?? study.kind];
+          finish ??= paint;
+          if (finish[0] !== paint[0] || finish[1] !== paint[1])
+            failed.push([row, "changed finish", finish, paint, dist]);
           // Restrict this test to axis-aligned panes and solid trim in
           // the same local frame. Allow slim gaps around the edges.
           for (const [x, y, z, w, h] of windows) {

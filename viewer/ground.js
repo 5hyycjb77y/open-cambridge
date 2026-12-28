@@ -99,7 +99,7 @@ export class Batch {
     }
     for (const i of idx) this.ix.push(base + i);
   }
-  mount(group, name, cast = false) {
+  mount(group, name, cast = false, drape = false) {
     if (!this.ix.length) return;
     const geo = new T.BufferGeometry();
     geo.setAttribute("position", new T.Float32BufferAttribute(this.pos, 3));
@@ -107,7 +107,9 @@ export class Batch {
     geo.setAttribute("color", new T.Float32BufferAttribute(this.rgb, 3));
     if (this.types) geo.setAttribute("pavingType", new T.Float32BufferAttribute(this.types, 1));
     geo.setIndex(this.ix);
-    geo.computeVertexNormals();
+    // The terrain pass supplies these after ramp cuts, on the worker
+    // when available. Avoid calculating and copying a throwaway buffer.
+    if (!drape) geo.computeVertexNormals();
     const mesh = new T.Mesh(geo, this.f.mat);
     mesh.name = name;
     mesh.receiveShadow = true;
@@ -323,7 +325,7 @@ export function drawGround(...args) {
   return finishNow(drawGroundSteps(...args));
 }
 
-export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null, harvardDeck = nearDeck(x, y), basin = null) {
+export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null, harvardDeck = nearDeck(x, y), basin = null, drape = false) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
@@ -474,13 +476,13 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   }
   yield;
   const fittings = study?.build(group, {grass, road, walk, solid});
-  grass.mount(group, "Ground and verges");
+  grass.mount(group, "Ground and verges", false, drape);
   yield;
-  road.mount(group, "Roads, parking and driveways");
+  road.mount(group, "Roads, parking and driveways", false, drape);
   yield;
-  walk.mount(group, "Sidewalks and footpaths");
+  walk.mount(group, "Sidewalks and footpaths", false, drape);
   yield;
-  solid.mount(group, "Curbs, paint and water");
+  solid.mount(group, "Curbs, paint and water", false, drape);
   yield;
   hardware.mount(group, "Street lights", true);
   yield;

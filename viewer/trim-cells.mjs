@@ -3,12 +3,12 @@ import { Sphere, BufferGeometry } from "three";
 // The renderer culls an InstancedMesh as a whole. A single batch for a
 // dense block would submit over a million triangles of trim in every
 // direction. Group nearby walls, retaining the original row on each piece.
-export function trimCells(size) {
+export function trimCells(size, create = () => []) {
   const cells = new Map();
   return {
     at(x, y) {
       const key = size ? Math.floor(x / size) * 65536 + Math.floor(y / size) : 0;
-      if (!cells.has(key)) cells.set(key, []);
+      if (!cells.has(key)) cells.set(key, create());
       return cells.get(key);
     },
     lists() {

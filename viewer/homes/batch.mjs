@@ -1,9 +1,10 @@
-// Batch by material across the block. Share the Walk lighting, room
+// Batch by material and location. Share the Walk lighting, room
 // shader, terrain seating and picking. Lanterns add no point lights.
 import * as T from "three";
 import { finish } from "../frontage.js";
 import { instanceRooms, HOME } from "../rooms.js";
 import { art } from "../architecture.js";
+import { trimCells, trimShapes } from "../trim-cells.mjs";
 
 // Opal porch glass picks up the same evening cue as the rooms.
 const opal = new T.MeshBasicMaterial({toneMapped:false});
@@ -21,7 +22,7 @@ function color(c) {
   return colors.get(c);
 }
 
-export function houseBatch() {
+export function houseBatch(cellSize) {
   const trim = [], panes = [], lamps = [], footings = [];
   function at(row, { X, Y, u, v }) {
     // Width, height and thickness. The base height is measured at the
@@ -80,6 +81,7 @@ export function houseBatch() {
   }
 
   function* flush(group, mats) {
+    const shape = trimShapes();
     for (const all of [trim, panes, lamps]) {
       if (!all.length) continue;
       const shaped=all.some(item=>item.round || item.shaft || item.step);
@@ -93,12 +95,22 @@ export function houseBatch() {
     }
     function* render(items,glazing,light,kind) {
       if (!items.length) return;
+      // Walk may have thousands of boards and railings spread across
+      // both sides of a street. Only split large batches of boxes. The
+      // glass, lights and occasional curved parts stay in single draws.
+      if (cellSize && !glazing && !light && !kind && items.length >= 800) {
+        const cells = trimCells(cellSize);
+        for (const item of items) cells.at(item[1], item[2]).push(item);
+        for (const cell of cells.lists()) yield* mount(cell, false, false);
+      } else yield* mount(items, glazing, light, kind);
+    }
+    function* mount(items,glazing,light,kind) {
       yield;
-      const shape=kind==="round" ? new T.CircleGeometry(.5,32) :
+      const geometry=kind==="round" ? new T.CircleGeometry(.5,32) :
         kind==="shaft" ? new T.CylinderGeometry(.433,.5,1,12) :
         kind==="step" ? new T.CylinderGeometry(.5,.5,1,28,1,false,-Math.PI/2,Math.PI) :
-        glazing ? new T.PlaneGeometry() : new T.BoxGeometry();
-      const mesh = new T.InstancedMesh(shape,
+        glazing ? new T.PlaneGeometry() : shape("box", () => new T.BoxGeometry());
+      const mesh = new T.InstancedMesh(geometry,
         light ? opal : finish(glazing ? mats.glass.mat : mats.solid.mat), items.length);
       const rows = mesh.userData.instances = new Uint32Array(items.length);
       const matrix = new T.Matrix4(), tint = new T.Color();
@@ -132,7 +144,8 @@ export function houseBatch() {
       mesh.name = glazing ? "Glazing" : light ? "Porch lanterns" : "House carpentry";
       mesh.castShadow = !glazing && !light;
       mesh.receiveShadow = true;
-      mesh.computeBoundingSphere();
+      // In Walk, terrain seating supplies the final bounds.
+      if (!cellSize) mesh.computeBoundingSphere();
       group.add(mesh);
     }
   }

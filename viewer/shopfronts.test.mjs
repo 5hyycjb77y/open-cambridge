@@ -2027,3 +2027,25 @@ test("777 Concord connects both recessed doors to the downhill walk with support
     assert.ok(top[0][2]+top[0][5]/2 >= top[1][2]-top[1][5]/2);
   }
 });
+
+test("a block change on Fawcett keeps the concrete under the solar canopy", () => {
+  const { b, s, shape } = cases.get(12923);
+  function pavement(x, y) {
+    const roof = [];
+    const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, t => roof.push(t));
+    const layer = districtLayer({
+      sites: new Map([[b[4], s]]), group: new Group(), field: {}, sky: {}, mobile: true,
+      x, y, near: [b], overlap: 280, drawRange: 610, fineRange: 485,
+      ground: new Group(), walk: { w: 9, h: 9 },
+    });
+    assert.ok(layer.draw(b, faces, roof));
+    const apron = layer.finish();
+    assert.ok(apron, "missing entrance paving");
+    layer.dispose();
+    return apron.geometry.attributes.position.array;
+  }
+  // The phone can see the same canopy from both of these loading points.
+  const first = pavement(-9567.5, 5463.8);
+  assert.ok(first.length);
+  assert.deepEqual(first, pavement(-9721.1, 5490.8));
+});

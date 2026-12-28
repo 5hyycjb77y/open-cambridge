@@ -6,6 +6,8 @@ import { housingShare, pitchedHouse, residentialHeight } from "./residential.mjs
 import { atticOpenings, gableBatch } from "./residential-gables.mjs";
 import { studyRoofs, useHouseShell } from "./residential-studies.mjs";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
+import { walkDetail, stride } from "./walk-visibility.mjs";
+import { flatWindowDistance } from "./window-mask.mjs";
 import { districtStudy } from "./districts.mjs";
 import { readCity } from "./context.js";
 import { setCanvasFactory } from "./facades.js";
@@ -254,6 +256,12 @@ test("waterfront and pilot detailing leaves the two source shells in place", () 
   distant.add(farRoof);
   draw(distant, record, 300);
   assert.equal(distant.children.length, 1);
+  const crossing = new T.Group(), pilotRoof = roof.clone();
+  pilotRoof.geometry = geometry.clone();
+  crossing.add(pilotRoof);
+  const retained = studyRoofs(crossing, byId, byRow, [b[4]], new Map([[b[4], record]]), 300, 0, 155);
+  assert.deepEqual(retained, new Set([b[4], pilot[4]]));
+  assert.ok(crossing.children.some(m => m.name === "Residential roof trim"));
   const before = position.array.slice(), index = geometry.index.array.slice();
   const group = new T.Group();
   group.add(roof);
@@ -306,6 +314,35 @@ function materials(t) {
   return Object.fromEntries(["boards","brick","solid","shingle","glass"]
     .map(k => [k, { mat: new T.MeshLambertMaterial() }]));
 }
+
+test("large apartments keep projecting bands across a block change without fading attic openings", t => {
+  const mats = materials(t);
+  const b = home("flat", rectangle(310, 120));
+  b.box = [0, 0, 310, 120];
+  b[1] = 163;
+  b[7] = ["brick", "APARTMENT", 15, 1960];
+  assert.ok(walkDetail.residential >= stride + flatWindowDistance);
+  function at(distance) {
+    const group = new T.Group();
+    houses(group, [b], new Set(), mats, false, {}, -distance, 20, null, null, null, null, walkDetail);
+    const trim = group.getObjectByName("Residential wall trim");
+    assert.ok(trim?.count > 0);
+    assert.ok(trim.geometry.getAttribute("projected").array.every(v => v === 1));
+    return trim.instanceMatrix.array;
+  }
+  assert.deepEqual(at(238 + stride), at(238));
+
+  const shell = fallback(b, b[1]);
+  const { faces } = wallPlanes(shell, dimensions(shell), 15, null, null, () => {});
+  const group = new T.Group(), batch = gableBatch(group, true);
+  const style = { kind: "brick", trim: "#eeeedd", accent: "#393939" };
+  const bands = batch.frame(b, faces, false, style);
+  batch.add({ 4: 90002 }, [{ x: 0, y: 0, u: 1, v: 0, w: 3, low: 22, high: 26, sash: true }], style, true);
+  batch.flush();
+  const flags = group.children[0].geometry.getAttribute("projected").array;
+  assert.ok(bands > 0 && flags.length > bands);
+  assert.ok(flags.every((value, i) => value === Number(i < bands)));
+});
 
 test("geometry view retains the original flat extrusion after an illustrated pass", t => {
   const mats = materials(t);

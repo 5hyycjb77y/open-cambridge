@@ -381,11 +381,13 @@ function platform(f, p) {
   const third = facing(f, 293.55) && w > 90;
   const service = facing(f, 8, 10) && w > 38;
   if (front) for (let i = 0; i < 3; i++) fans(f, p, i);
-  if (f.dist > (f.mobile ? 411 : 546)) return true;
-  const copper = 0xaf5f39;
   if (service) {
     f.kind = "metal";
     f.tone = 0x595d59;
+  }
+  if (f.dist > (f.mobile ? 411 : 546)) return true;
+  const copper = 0xaf5f39;
+  if (service) {
     const n = Math.max(1, Math.round(w / 19.41));
     for (let i = 0; i < n; i++) {
       const x = ((i + 0.5) * w) / n;

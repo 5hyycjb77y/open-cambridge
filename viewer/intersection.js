@@ -1,6 +1,7 @@
 import * as T from "three";
 import { drawFurniture } from "./furniture.js";
-import { drawPerimeters } from "./perimeters.js";
+import { finishNow } from "./slices.mjs";
+import { drawPerimeterSteps } from "./perimeters.js";
 import objects from "../walk/furniture.json" with { type: "json" };
 // Local station and leftward offset in feet from the centerline junction.
 export const atH = (s, t) => [3531.8 + 0.674 * s + 0.739 * t, -2085.4 - 0.739 * s + 0.674 * t];
@@ -49,9 +50,14 @@ export function hampshirePaint() {
   return paint;
 }
 
-export function streetscape(group, streets, x, y, mats, omitRun, splitRun, overlap = 0, playback = false) {
-  drawPerimeters(group, streets.perimeters, x, y, mats, omitRun, splitRun, overlap);
+export function streetscape(...args) {
+  return finishNow(streetscapeSteps(...args));
+}
+
+export function* streetscapeSteps(group, streets, x, y, mats, omitRun, splitRun, overlap = 0, playback = false) {
+  yield* drawPerimeterSteps(group, streets.perimeters, x, y, mats, omitRun, splitRun, overlap);
   const furniture = playback ? objects.filter(([type]) => type !== "signal") : objects;
+  yield;
   const control = drawFurniture(group, furniture, x, y, mats);
   if (Math.hypot(x - 3531.8, y + 2085.4) > 680) return control;
   const post = [];

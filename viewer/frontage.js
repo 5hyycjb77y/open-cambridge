@@ -146,12 +146,36 @@ function reliefRuns(b, planes, entry, shop, lobby) {
     if (Math.round((cut - .65) / r.band) === 1) {
       // A wide horizontal edge identifies the lower roof line. Require
       // the nominal top to lack enough backing for a standard bay.
-      let ledge = 0;
+      let ledge = 0, middle;
       for (const [pts, s] of tris) for (let i = 0; i < 3; i++) {
         const j = (i + 1) % 3, z = pts[i][2];
-        if (z <= cut - .65 && z >= Math.max(7, cut * .65) &&
-            Math.abs(z - pts[j][2]) < .02 && Math.abs(s[i] - s[j]) >= 7)
-          ledge = Math.max(ledge, Math.min(z, pts[j][2]));
+        const lower = Math.min(z, pts[j][2]), width = Math.abs(s[i] - s[j]);
+        if (z > cut - .65 || lower < 7 || width < 7) continue;
+        // A long residential eave can slope a few inches. Use its
+        // lower end, and only if the full bay is backed by wall below.
+        const rise = Math.abs(z - pts[j][2]);
+        if (rise >= .02 && !(b.residential && width >= 15 &&
+            rise <= Math.min(.2, width * .01))) continue;
+        if (lower >= cut * .65) ledge = Math.max(ledge, lower);
+        if (rise >= .02) continue;
+        // A low eave between two taller ends can suppress all the
+        // middle windows. Only split at a measured horizontal edge.
+        const l = Math.min(s[i], s[j]), h = Math.max(s[i], s[j]);
+        if (b.residential && l - r.min >= 7 && r.max - h >= 7)
+          middle = [l, h, lower];
+      }
+      if (middle) {
+        const [l, h, eave] = middle;
+        const ends = supportedRuns(tris, .5, cut - .35);
+        const base = supportedRuns(tris, .5, eave - .05);
+        if (ends.length === 2 && base.length === 1 &&
+            Math.abs(ends[0][1] - l) < .05 && Math.abs(ends[1][0] - h) < .05 &&
+            base[0][0] <= l && base[0][1] >= h) {
+          planes.delete(r);
+          for (const [min, max] of ends) additions.push([{ ...r, min, max }, tris]);
+          additions.push([{ ...r, min: l, max: h, cut: eave }, tris]);
+          continue;
+        }
       }
       if (ledge && !supportedRuns(tris, .5, cut - .65).some(([a, b]) => b - a >= 5))
         cut = ledge;
@@ -183,7 +207,10 @@ export function relief(group, mats, opts = {}) {
   // Near-wall depth (heads, sills, entrance reveals). Mobile limits follow walk.js's 700 px rule.
   const mobile = opts.mobile ?? (globalThis.innerWidth ?? 1024) < 700;
   const lim = depthLimits(mobile);
-  let entries = 0;
+  // A new block brings different neighbors. An entrance across the street
+  // must not displace the trim on a door directly in front of the camera.
+  // Keep the reveal budget local to the wall batch (one batch off Walk).
+  const reveals = trimCells(opts.trimCell, () => ({ count: 0 }));
   const projected = opts.windowBlend && new Set();
   const cells = trimCells(opts.trimCell),
     glass = [],
@@ -201,7 +228,13 @@ export function relief(group, mats, opts = {}) {
   // Large commercial walls and small frontages use the same transform,
   // trim material and room attributes. Keep their ownership per instance.
   function include(metal, panes) {
-    for (const item of metal) cells.at(item[1], item[2]).push(item);
+    // Commercial relief projects over an already painted window grid.
+    // Fade those added parts on the same schedule as residential trim.
+    let previous;
+    for (const item of metal) {
+      if (projected && item[0] !== previous) projected.add(previous = item[0]);
+      cells.at(item[1], item[2]).push(item);
+    }
     for (const item of panes) glass.push(item);
   }
   function* flushSteps() {
@@ -224,15 +257,31 @@ export function relief(group, mats, opts = {}) {
       if (profile === "canvas" || profile === "opal") mesh.userData.workProfile = profile;
       else if (profile) mesh.userData.windowProfile = profile;
       const rows = (mesh.userData.instances = new Uint32Array(items.length));
-      const m = new T.Matrix4();
+      // The new instances are identity matrices. Place each face in its
+      // wall's tangent frame without constructing a matrix or a new color
+      // for each sash. Keep the same column order as Matrix4.set().
+      const matrix = mesh.instanceMatrix.array;
+      const rgb = new Float32Array(items.length * 3);
+      const sky = isGlass && color("#eaf1f2"), tint = isGlass && new T.Color();
       for (let i = 0; i < items.length; i++) {
         if (i && i % 1024 === 0) yield;
         const [row, X, Y, H, nx, ny, w, h, d, c] = items[i];
-        m.set(-ny * w, 0, nx * d, X, 0, h, 0, H, -nx * w, 0, -ny * d, -Y, 0, 0, 0, 1);
-        mesh.setMatrixAt(i, m);
-        mesh.setColorAt(i, isGlass ? color(c).clone().lerp(color("#eaf1f2"), 0.67) : color(c));
+        const j = i * 16;
+        matrix[j] = -ny * w;
+        matrix[j + 2] = -nx * w;
+        matrix[j + 5] = h;
+        matrix[j + 8] = nx * d;
+        matrix[j + 10] = -ny * d;
+        matrix[j + 12] = X;
+        matrix[j + 13] = H;
+        matrix[j + 14] = -Y;
+        const col = isGlass ? tint.copy(color(c)).lerp(sky, .67) : color(c);
+        rgb[3 * i] = col.r;
+        rgb[3 * i + 1] = col.g;
+        rgb[3 * i + 2] = col.b;
         rows[i] = row;
       }
+      mesh.instanceColor = new T.InstancedBufferAttribute(rgb, 3);
       if (projected && items !== footings) projectedTrim(group, mesh, rows, projected);
       if (isGlass) {
         // Every pane knows which room it looks into. Both sashes of a window share one.
@@ -432,10 +481,13 @@ export function relief(group, mats, opts = {}) {
           continue;
         }
       }
-      if (site && r === site.reg && near && dist < lim.entryFt + (opts.overlap ?? 0) && entries < lim.maxEntries) {
-        mid = site.center;
-        bottom = 0;
-        if (entryReveal(site, box, style.trim, lim)) entries++;
+      if (site && r === site.reg && near && dist < lim.entryFt + (opts.overlap ?? 0)) {
+        const bucket = reveals.at(cx, cy);
+        if (bucket.count < lim.maxEntries) {
+          mid = site.center;
+          bottom = 0;
+          if (entryReveal(site, box, style.trim, lim)) bucket.count++;
+        }
       }
       const p = {
         ...style,

@@ -100,9 +100,12 @@ export function overBridge(terrain) {
   });
   return top;
 }
-export function nearBridge(x, y, radius = 525) {
+export function bridgeDistance(x, y) {
   const [s, o] = station(x, y);
-  return Math.hypot(Math.max(0, -s, s - END), o) < radius;
+  return Math.hypot(Math.max(0, -s, s - END), o);
+}
+export function nearBridge(x, y, radius = 525) {
+  return bridgeDistance(x, y) < radius;
 }
 
 const steel = 0xa4a996,
