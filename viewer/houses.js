@@ -443,14 +443,16 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // A surveyed envelope can close over an open frame. Only the active
     // illustration can exchange its matching panels for the drawn beams.
     const pendingRoof = roofFaces && design.openRoof ? new Map() : null;
-    // An open residential balcony may have been sealed to rail height.
-    // Buffer this one study until every part of its elevation fits.
-    const balconies = view.detailed && home?.spec?.balconies ? new Map() : null;
+    // Keep the original roof until the entire drawing fits. Some
+    // plates have a balcony rail or chimney cap in place of eaves.
+    const balconies = view.detailed && (home?.spec?.balconies || home?.spec?.roofCaps) ? new Map() : null;
     const drawRoof = (pts, shade) => {
       if (!pendingRoof) roofFaces?.push(pts);
       const color = crownColor && pts.every(p => Math.fround(p[2]) >= top[0]) ? crownColor : roofColor;
       if (color) {
-        const c = color.toArray().map(v => v * Math.fround(shade));
+        // A single membrane can cross the flat/pitched threshold. Let
+        // the face normals light that continuous surface without a stripe.
+        const c = color.toArray().map(v => v * Math.fround(design?.roofShade ?? shade));
         batch(neutral).face(pts, row, [c, c, c], roofUV(pts));
         return;
       }
@@ -465,8 +467,11 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         : roofTone ? roofTone.map(v => v * Math.fround(shade)) : rgb(shade);
       batch(facet?.smooth ? smooth : shade > .4 ? lowRoof : pitched).face(pts, row, [tone, tone, tone], uv);
     };
+    // A surveyed entrance may start below grade or include a lost tower.
+    // Adjust just the drawing copy, after all measurements and only in art.
+    const display = !distant && design?.displayShape ? design.displayShape(shape, size) : shape;
     const { faces, levels } = wallPlanes(
-      shape, size, work?.stories ?? rec?.[2], b[8]?.[2], replaceFront && study.omitVertex,
+      display, size, work?.stories ?? rec?.[2], b[8]?.[2], replaceFront && study.omitVertex,
       pendingRoof ? (pts, shade) => {
         roofFaces.push(pts);
         pendingRoof.set(pts, shade);
@@ -485,7 +490,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const portrait = view.detailed && home?.spec && homes.draw(b, faces, style, home.spec, distance, balconies?.keys());
     if (balconies) for (const [pts, shade] of balconies) drawRoof(portrait?.plates?.get(pts) ?? pts, shade);
     const ordinaryFaces = portrait?.relief ?? faces;
-    const mask = home && !home.spec && view.detailed ? homes.windowMask?.(b,official,faces) : undefined;
+    // Keep the overlap check on untreated sides of a fitted porch.
+    // The study owns the removed faces and its own arched openings.
+    const mask = home && view.detailed ? homes.windowMask?.(b,official,ordinaryFaces) : undefined;
     // Authored Avenue fronts retain ownership of the walls. Fit surveyed
     // roof equipment only to the corresponding City mesh.
     // Match the roof, attic and wall detail available from the closest
@@ -555,7 +562,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         tri.map(([x,y,z])=>[(x*reg.ny-y*reg.nx)/8,z/8]) : uv;
       // White boards on a dormer or a porch need their own material.
       // A tint alone would leave the brick courses showing through.
-      const finish = panel?.[2]==="boards" ? mats.boards.mat : art?.profile
+      const finish = panel?.[2]==="boards" ? mats.boards.mat :
+        panel?.[2]==="cedar" ? cedarShingles() :
+        panel?.[2]==="brick" ? mats.brick.mat : art?.profile
         ? (noWindows ? paintedWall() : distantWindows(paintedWall(), false, art.profile))
         : art?.material;
       const projected = detail.windowBlend && view.detailed && !noWindows && !finish && !upper &&

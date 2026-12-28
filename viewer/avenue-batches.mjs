@@ -1,6 +1,8 @@
 // Render many fronts with a single window mesh, instanced trim and a type atlas.
 // All positions are in feet. Preserve row ownership even on projecting signs.
 import * as T from "three";
+import { smokedBlinds, screenedGlass } from "./screened-glass.mjs";
+import { glassBlock } from "./glass-blocks.mjs";
 import { avenueGlass } from "./avenue-glass.mjs";
 import { shaded } from "./avenue-light.mjs";
 import { finishNow } from "./slices.mjs";
@@ -182,6 +184,8 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
   const euler = new T.Euler(0, 0, 0, "YXZ");
   const matrix = new T.Matrix4();
   const pos = new T.Vector3(), scale = new T.Vector3(), colors = new Map();
+  const finishes = {};
+  let atrium;
   function writer(frame) {
     const { X, Y, u, v, row, base = 0 } = frame;
     const yaw = Math.atan2(v, u);
@@ -218,6 +222,8 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     function glass(x, y, z, w, h, kind = 1, seed = null, turn = 0) {
       if (w < 0.25 || h < 0.25) return;
       const id = seed ?? Math.abs(Math.sin(row * 34.7 + x * 1.427 + y * 0.17) * 137.54) % 1;
+      if (kind === glassBlock) finishes.BLOCK_GLASS = 1;
+      if (kind === screenedGlass || kind === smokedBlinds) finishes.SCREENED_GLASS = 1;
       panel(panes, x, y, z, w, h, [w, h, id, kind], turn);
     }
     // Passing a roll, even zero, selects the serif face.
@@ -238,7 +244,14 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
         panel(type, x, y, z, w, h, null, turn, [l + 3, t + 93, l + 509, t + 3], roll ?? 0);
       });
     }
-    return { box, column, glass, sign, detailBox: trimEnd ? detailBox : box };
+    // Keep transparency off the ordinary, opaque window batch. One
+    // optional draw holds all the clear panes with their picking rows.
+    function clearGlass(x, y, z, w, h) {
+      if (w < 0.25 || h < 0.25) return;
+      atrium ??= new Panels();
+      panel(atrium, x, y, z, w, h, [w, h, Math.abs(Math.sin(x * 4.83)), 5], 0);
+    }
+    return { box, column, glass, sign, clearGlass, detailBox: trimEnd ? detailBox : box };
   }
   let mat;
   function mount(list, shape, name) {
@@ -278,7 +291,8 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
       yield;
     }
     if (rounds.length) mount(rounds, new T.CylinderGeometry(0.5, 0.5, 1, 16), label === "Avenue" ? "Savings Bank columns" : label + " columns");
-    if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile), label + " glass");
+    if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile, false, finishes), label + " glass");
+    if (atrium) atrium.mount(group, avenueGlass(T, sky, field, mobile, true), label + " atrium glass");
     // An extra sign at one end of the block needn't shift every
     // other page. Keep complete live pages together, then pack the
     // remaining labels tightly. Geometry still follows the new rows.

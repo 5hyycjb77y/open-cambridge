@@ -194,6 +194,10 @@ export function sidewalkStone(shader) {
       } else {
         vec3 concrete = pvConcrete(pAve.xz,vMapUv);
         diffuseColor.rgb = mix(concrete,pvClay(pAve.xz,st),clay);
+        #ifdef USE_COLOR
+          // Painted school courts retain the surface grain and their own pigment.
+          if (pvKind < -.5) diffuseColor.rgb = vColor.rgb * (.66 + .68 * concrete);
+        #endif
       }
     `,
     );

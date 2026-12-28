@@ -183,3 +183,35 @@ test("fine trim keeps its wall transform and fades without the permanent frame o
   assert.equal(shader.uniforms.bsPlan.value.x, 30);
   dispose(group);
 });
+
+test("only modeled atriums add a clear glass draw, with no room canvas", () => {
+  for (const mobile of [true, false]) {
+    const group = new Group();
+    const sky = {},
+      field = { texture: {}, center: {}, span: 500 };
+    const empty = facadeBatches(group, sky, field, mobile, "District");
+    empty.finish();
+    assert.equal(group.children.length, 0);
+    const layer = facadeBatches(group, sky, field, mobile, "District");
+    for (const row of [9703, 317]) {
+      const pen = layer.writer({ X: -3, Y: 7, base: 2, w: 15, row, u: 1, v: 0 });
+      pen.clearGlass(6, 1, 0.11, 3.6, 8);
+      pen.clearGlass(6, 1, 0.11, 0.1, 8);
+    }
+    assert.equal(layer.finish().length, 0);
+    assert.equal(group.children.length, 1);
+    const [mesh] = group.children;
+    assert.deepEqual([...mesh.userData.rows], [9703, 9703, 317, 317]);
+    assert.equal(mesh.geometry.index.count, 12);
+    assert.equal(mesh.geometry.attributes.position.getY(0), 3);
+    const { material } = mesh;
+    assert.equal(material.uniforms.roof.value, field.texture);
+    assert.equal(material.uniforms.bwInterior.value, null);
+    assert.equal(material.defines.CLEAR_ATRIUM, 1);
+    assert.equal(!!material.defines.COMPACT_GLASS, mobile);
+    assert.equal(material.depthWrite, false);
+    assert.equal(material.transparent, true);
+    material.dispose();
+    mesh.geometry.dispose();
+  }
+});

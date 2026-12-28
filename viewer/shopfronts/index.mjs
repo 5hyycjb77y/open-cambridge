@@ -44,6 +44,13 @@ import { dental } from "./concord-dental.mjs";
 import { oldSchool } from "./concord-school.mjs";
 import { auburnOffice } from "./auburn-office.mjs";
 import { auburnMarket } from "./auburn-market.mjs";
+import { prospectCorner } from "./prospect-corner.mjs";
+import { rogers } from "./rogers.mjs";
+import { royalPastry } from "./royal-pastry.mjs";
+import { idealView } from "./ideal-view.mjs";
+import { cambridgeCorner } from "./cambridge-corner.mjs";
+import { mills } from "./mills.mjs";
+import { tremont } from "./tremont.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -92,4 +99,11 @@ export const studies = studiesFor(
   oldSchool,
   auburnOffice,
   auburnMarket,
+  prospectCorner,
+  rogers,
+  royalPastry,
+  idealView,
+  cambridgeCorner,
+  mills,
+  tremont,
 );

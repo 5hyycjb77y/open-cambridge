@@ -22,9 +22,9 @@ from roof_fit import models, top
 # The low entrance at 329 Harvard and the rear roof at 182 Brattle have
 # different support and stay exactly where they were.
 REVIEWED = {
-    5513: 20, 5775: 20, 5867: 10, 5960: 20, 6354: 20, 6543: 20,
+    3987: 8, 5513: 20, 5775: 20, 5867: 10, 5960: 20, 6354: 20, 6543: 20,
     6708: 15, 6749: 15, 8086: 8, 8259: 18, 8400: 23, 9569: 10,
-    10863: 20, 10917: 17, 11232: 20, 12649: 20, 12695: 10,
+    10863: 20, 10917: 17, 11159: 19.5, 11232: 20, 12649: 20, 12695: 10, 13297: 19,
     14285: 15, 17547: 14,
 }
 
@@ -51,6 +51,29 @@ def canopy(v, faces, base, seat, points):
         raise ValueError("Uncertain canopy at 329 Harvard")
     return dict(source=round(float(plate[0, 0, 2] - base), 3),
                 top=round(float(np.median(low)), 2), count=len(low))
+
+
+def meacham_porch(v, faces, base, seat, points):
+    """Separate the low balcony floor from the open railing above it."""
+    q = v[faces]
+    plate = q[(np.ptp(q[:, :, 2], axis=1) < .02) & (abs(q[:, 0, 2] - base - 17.68) < .02)]
+    if len(plate) != 3:
+        raise ValueError("Check the 24 Meacham porch")
+    # Only these three triangles receive the separate offset. There
+    # must be a continuous strip between this floor and the main roof.
+    z = v[:, 2] - base
+    if np.any((z > 17.70) & (z < 19)):
+        raise ValueError("Review the Meacham deck edge")
+    outline = geo.union_all(geo.polygons(plate[:, :, :2])).buffer(-.38)
+    hits = points[geo.contains_xy(outline, points[:, 0], points[:, 1]), 2] - seat
+    if len(hits) < 18:
+        raise ValueError("Not enough balcony returns")
+    level = hits[abs(hits - np.median(hits)) < .35]
+    if len(level) < .75 * len(hits) or not 11.7 < np.median(level) < 12.5:
+        raise ValueError("Uncertain balcony at 24 Meacham")
+    return dict(source=round(float(plate[0, 0, 2] - base), 3),
+                top=round(float(np.median(level)), 2), count=len(level),
+                at=[round(x, 3) for x in outline.centroid.coords[0]])
 
 
 def fit(v, faces, base, seat, points, cut):
@@ -119,6 +142,8 @@ def build(cache):
         if result:
             if row == 5960:
                 result["hood"] = canopy(v, faces, base, seat, p)
+            if row == 13297:
+                result["hood"] = meacham_porch(v, faces, base, seat, p)
             output[row] = dict(link=link, signature=signature(v, indices), base=base,
                                seat=round(seat, 3), cut=REVIEWED[row], **result)
     if missing := REVIEWED.keys() - output.keys():

@@ -38,8 +38,9 @@ import * as eastArea from "./neighborhood-east.mjs";
 import * as midArea from "./neighborhood-mid.mjs";
 import * as westArea from "./neighborhood-west.mjs";
 import * as shopfronts from "./shopfronts/index.mjs";
+import * as civic from "./civic/index.mjs";
 
-export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts];
+export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts, civic];
 export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe,
   taylorSquare, commander, epworth, longy, downey,
   weld, boatClub, saintJohn, skatingClub, longfellow, ...neighborhoods];
@@ -97,7 +98,7 @@ export function districtSites(near, x, y, mobile, hasModel, owned, distantSites,
     const dx = Math.max(l - x, x - r, 0), dy = Math.max(s - y, y - n, 0);
     const active = drawRange ? Math.max(dx, dy) <= drawRange
       : Math.hypot(dx, dy) < (mobile ? 350 : 505) + frontageOverlap(b, study);
-    if (active || study.height || (study.peak && !study.fittedFallback) || study.soffit || study.supported) sites.set(b[4], study);
+    if (active || study.height || (study.peak && !study.fittedFallback) || study.soffit || study.supported || study.keepSilhouette) sites.set(b[4], study);
     // Keep the same palette on a distant shell without asking for facade
     // geometry or a lighting atlas. Only the active sites own custom drawings.
     else if (b[2] === "BLDG" && !study.dependsOn) distantSites?.set(b[4], study);
@@ -197,17 +198,30 @@ const churchFences = new Map([
   [10156, [-28704,-4093,-28601,-4259,-28465,-4463,-28677,-4562]],
   [10157, [-28628,-4674,-28403,-4563,-28160,-4941,-28122,-5013,-28112,-5069,-28118,-5097,-28135,-5136,-28159,-5171,-28197,-5203,-28527,-5317,-28581,-5182]],
 ]);
+// The former schoolyard wall runs through the new lobby on Vassal Lane.
+const schoolWall = [-75857,22943,-75847,22658,-75314,22410,-75195,22497];
 export function stationWork(sites, id, kind, path) {
   if (kind?.endsWith("WALL") && sites?.park && parkWalls.has(id)) {
     const wall = parkWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
   }
+  if (kind === "WALL" && civic.courtWalls.has(id) && sites?.get(17483) === civic.studies[17483]) {
+    const wall = civic.courtWalls.get(id);
+    return path.length === wall.length && wall.every((x, i) => path[i] === x);
+  }
+  if (kind === "WALL" && id === 6052 && sites?.get(14885) === civic.studies[14885])
+    return path.length === civic.mosesWall.length && civic.mosesWall.every((x, i) => path[i] === x);
+  if (kind === "WALL" && id === 4805 && sites?.get(18016) === civic.studies[18016])
+    return path.length === schoolWall.length && schoolWall.every((x, i) => path[i] === x);
   if (kind?.endsWith("WALL") && sites?.get(5)?.plazaWalls) {
     const wall = boathouseWalls.get(id);
     return !!wall && path.length === wall.length && wall.every((x, i) => path[i] === x);
   }
   if (!sites || kind !== "FENCE") return false;
   let fence;
+  if (id === 15994 && sites.get(13067) === civic.studies[13067]) fence = civic.poolFence;
+  if (id === 18041 && sites.get(14885) === civic.studies[14885]) fence = civic.mosesFence;
+  if (id === 2394 && sites.get(14585) === civic.studies[14585]) fence = civic.schoolFence;
   if (id === 3368 && sites.has(3751)) fence = boathouseFence;
   if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
   if (id === 3903 && sites.get(17874)?.morganEntry) fence = morganFence;
@@ -246,6 +260,19 @@ export function districtHeight(b, active) {
   return study?.peak ?? study?.height ?? illustrationHeight(b);
 }
 
+// Small walkable terraces can stand several feet above the interpolated
+// terrain. Keep camera height local to the same frames that drew them.
+// Wall collision, underlying terrain and the Geometry view stay intact.
+export function terraceLift(terraces, x, y, ground) {
+  let lift = 0;
+  for (const { X, Y, u, v, level, base } of terraces) {
+    const a = x - X, b = y - Y;
+    const surface = level(a * u + b * v, a * v - b * u);
+    if (surface != null) lift = Math.max(lift, base + surface - ground - 0.36);
+  }
+  return lift;
+}
+
 export function districtLayer({
   fineRange,
   drawRange = 0,
@@ -267,6 +294,7 @@ export function districtLayer({
 }) {
   if (!sites?.size) return;
   const affected = new Map();
+  const terraces = [];
   group.userData.districtWalls = affected;
   const ownField = !field;
   field ??= roofField(near, x, y, mobile, (b) => {
@@ -286,6 +314,7 @@ export function districtLayer({
   let painted = false;
   return {
     affected,
+    terraces,
     field,
     sites,
     draw(b, faces, roof, pendingRoof) {
@@ -294,7 +323,7 @@ export function districtLayer({
       if (!study) return;
       // Distant extrusions still use these heights even when the window
       // batches have been culled. Disclose that on the parcel too.
-      if (study.height || study.peak || study.soffit || study.supported) affected.set(row, study);
+      if (study.height || study.peak || study.soffit || study.supported || study.keepSilhouette) affected.set(row, study);
       const draw = drawings.get(row).draw;
       const frames = districtFrames(b, faces, study, streets);
       const extra = drawRange ? 0 : frontageOverlap(b, study);
@@ -338,6 +367,14 @@ export function districtLayer({
         // the rest of the building, changing its color in a single frame.
         if (!drawRange && distance > (mobile ? 405 : 570) + extra && !study.peak && !study.soffit && !study.supported && !study.canopy && !panels) continue;
         const pen = pens.writer(f);
+        // Only an active bathhouse drawing supplies a basin. Ground has
+        // already been draped, so seat the water once at the building base.
+        if (f.front && ground && sky && study.poolSurface) {
+          const base = f.rise ? terrain.elevationAt(f.X, f.Y) - f.rise(0, 0) : 0;
+          const pool = study.poolSurface(f, base, sky, pen);
+          ground.add(pool);
+          this.poolTime = pool.userData.clock;
+        }
         pen.form = details.writer(f);
         pen.object = loose.writer(f);
         pen.apron = (path, tint = 0xf5f1ea, marking = false) => {
@@ -348,6 +385,10 @@ export function districtLayer({
             10 * (f.X + a * f.u + b * f.v),
             10 * (f.Y + a * f.v - b * f.u),
           ]);
+          // Tag painted school courts separately from the mapped sidewalk.
+          // A batch can include both painted and ordinary entrance slabs.
+          if (study.paintedYard) paving.types ??= Array(paving.pos.length / 3).fill(0);
+          paving.kind = study.paintedYard ? -1 : 0;
           paving.plane([ring], marking ? 0.38 : 0.357, new T.Color(tint));
         };
         pen.gravel = (...strip) => {
@@ -355,6 +396,11 @@ export function districtLayer({
         };
         const custom = draw(f, pen, study);
         if (!custom && !frontage(f, pen, study)) continue;
+        if (f.walkLevel) {
+          const { X, Y, u, v } = f;
+          const base = f.rise ? terrain.elevationAt(X, Y) - f.rise(0, 0) : 0;
+          terraces.push({ X, Y, u, v, level: f.walkLevel, base });
+        }
         if (custom && study.canopy && f.front && roof?.length) openCanopy = true;
         const surface = f.tone != null || f.kind ? paint(f.tone ?? study.tone, f.kind ?? study.kind) : art;
         for (const face of tris) if (!covered.has(face)) covered.set(face, surface);

@@ -23,6 +23,9 @@ const city = prepare(sites, streets, addresses, index, async meta => tile(meta))
 test("citywide door, point, landmark and ambiguous address search", () => {
   const first = s => city.find(s)[0];
   assert.equal(first("City Hall").walk, "F_762736_2959059~row-5030");
+  assert.equal(first("Cambridge City Hall").walk, first("City Hall").walk);
+  assert.equal(first("City Hall Annex").walk, "district=annex");
+  assert.equal(city.find("City Hall")[1].walk, "district=annex");
   assert.equal(first("795 Mass Ave").walk, first("City Hall").walk);
   assert.equal(first("795 Massachusetts Ave").title, "Massachusetts Ave");
   assert.equal(first("112 Berkshire St").row, 6156);

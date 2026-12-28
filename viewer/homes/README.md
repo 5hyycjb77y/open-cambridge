@@ -13,10 +13,10 @@ December 23, 2026 snapshot, 6,130 are eligible and 5,982 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
-- 117 elevations in `studies.mjs` refer to exterior photographs. 58 include
+- 120 elevations in `studies.mjs` refer to exterior photographs. 61 include
   porch studies. The balconies and lower landing at 85 Sherman have
   their own drawing. `openings.mjs` gives façade coordinates in
-  feet for 77 of the studies. Sill elevations are relative to the Walk
+  feet for 80 of the studies. Sill elevations are relative to the Walk
   building seat. Materials, unseen faces and small details are estimates.
 - Other homes use estimates constrained by actual wall triangles, neighbor
   roofs, grade, steps, decks, perimeters and the street. A wing gets no
@@ -26,10 +26,10 @@ The groups below overlap.
 - 3,747 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
-  estimated from major joints or rail spacing in newer images. 50
+  estimated from major joints or rail spacing in newer images. 52
   openings are drawn as roof lights. Lidar projections are capped shapes
   of uncertain purpose. Neither installations nor capacities are certified.
-- 19 upper roofs have a measured height correction in Illustrated.
+- 22 upper roofs have a measured height correction in Illustrated.
   `roof-levels.json` identifies the exact mesh, parcel links, original
   height cutoff, seated base and change in feet. Geometry keeps the
   source triangles. See [Roof heights](#roof-heights) below.
@@ -84,10 +84,12 @@ For a fully backed wall the trim can go with the inner grid. On partial
 overlaps, test each opening against the triangles in front of it. Keep
 both sashes, their frames and the original head where a higher sill
 clears a lower roof and still leaves at least three feet and half the
-height. Check both near and distant views. On these rows the near-view
-checks cover 5,735 panes, down from 6,901. All 40 entrances, 17 mapped
-stairs and 30 dormer lights remain. These totals measure visual clearance. The actual window counts
-remain estimates.
+height. Check both near and distant views. The first clearance pass
+reduced the near-view pane count from 6,901 to 5,735. The three porch
+studies below bring the count to 5,645. On those houses, replace the
+estimated entrance and use the filter on the remaining sides only.
+The other 37 entrances and all 30 dormer lights remain. Window counts
+on faces without photographs are estimates.
 
 ## Checking a photograph
 
@@ -125,6 +127,9 @@ buildings and some scans include several camera positions.
 
 | Row | Place | What to compare |
 | --- | --- | --- |
+| 3987 | 38–40 Speridakis Ter | [124507](https://cdash.cambridgema.gov/s/cdash/item/124507) shows the canopy, braces and rail. Check the two short, opposing flights against the mapped steps and sidewalk. The left doorway is in shadow. Both door leaves and the dark siding color are estimates. |
+| 11159 | 36–40 Huron Ave | [182795](https://cdash.cambridgema.gov/s/cdash/item/182795) and [182796](https://cdash.cambridgema.gov/s/cdash/item/182796) show the portico at 40, the bent rail, the arched centre light and the round attic window. Preserve the two City chimney bodies. The third stack and side terrace lengths are estimated. |
+| 13297 | 24 Meacham Rd | [63876](https://cdash.cambridgema.gov/s/cdash/item/63876) and [63875](https://cdash.cambridgema.gov/s/cdash/item/63875) show the three-light and two-light bays and the upper shingles. The lowest side bay, doors, colors and stair dimensions are inferred. The aerial path and first ground returns locate the approach. |
 | 9427 | 29 Reservoir St | [196796](https://cdash.cambridgema.gov/s/cdash/item/196796) shows the stepped porch, unlike the earlier survey. The two mapped stair runs land on separate faces. Check the paired posts around the large flight and the balusters on the connecting span. |
 | 11226 | 37 Huron Ave | Use [181248](https://cdash.cambridgema.gov/s/cdash/item/181248) for the two tripartite windows, blind arch and open portico. The upper window over the portico is shortened to fit the City roof. |
 | 5960 | 329 Harvard St | Four rows of sliding windows on either side of the stair strip. Check the separate canopy with terrain both on and off. |
@@ -154,11 +159,16 @@ The entrance canopy at 329 Harvard has its own returns. Its clearance
 also has a lower bound when the terrain is level.
 
 `roof_levels.py` uses alternate five-foot grid cells to fit and check
-the offset. For these 19 selected roofs the median of the per-roof
-median absolute errors fell from 2.20 to 0.20 ft on 30,100 held-out
+the offset. For these 22 selected roofs the median of the per-roof
+median absolute errors fell from 2.18 to 0.22 ft on 32,909 held-out
 returns. This checks the vertical correction on these sites only.
 Selection included visual review of the surveys. It does not validate
 the whole building or tell us what changed after the flight.
+
+At Meacham the low surface has its own support. Seventeen returns on
+the porch give a median of 12.11 ft above the seated base. Keep the
+three triangles together at that level and draw the railing above
+them. This separate fit is excluded from the upper roof score.
 
 Upper roof details use the same correction once. A missing or stale
 mesh disables the correction and dependent details. At 19–21 Agassiz
@@ -176,7 +186,7 @@ HTML around them.
 - `evidence/sources.json` stores kind, public record number, capture date
   if known and SHA-256 by row. `evidence.mjs` builds the links. The 81
   City of Cambridge [assessor](https://www.cambridgema.gov/propertydatabase)
-  readings used saved exterior material. Another 33 readings use
+  readings used saved exterior material. Another 36 readings use
   [Historical Commission](https://cdash.cambridgema.gov/s/cdash) survey
   views. Older photos can predate changes. No claim of current paint color.
 - [HRI](https://www.homeownersrehab.org/properties/columbia-terrace)

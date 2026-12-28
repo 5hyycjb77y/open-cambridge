@@ -6,7 +6,7 @@ import { seatedRoof, signature } from "./roof-levels.mjs";
 import { windowMask } from "./overlap.mjs";
 import { readings } from "./openings.mjs";
 import { chimney, fanPanel } from "./masonry.mjs";
-import { flatEntry } from "./entrance.mjs";
+import { crossLanding, flatEntry } from "./entrance.mjs";
 import { paths } from "./paths.mjs";
 import rows from "./rows.json" with { type:"json" };
 import { studies } from "./studies.mjs";
@@ -15,6 +15,8 @@ import { planes, wallFrame, supported } from "./frame.mjs";
 import { elevations, gambrel } from "./elevations.mjs";
 import { porch } from "./porch.mjs";
 import { reservoir } from "./reservoir.mjs";
+import { huron } from "./huron.mjs";
+import { meacham } from "./meacham.mjs";
 import { windowGroup } from "./joinery.mjs";
 import { cantedBay } from "./bay.mjs";
 import { dormers } from "./dormers.mjs";
@@ -92,10 +94,13 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt, panels) {
   if (spec.gambrel && !gambrel(main,brush(main))) return;
   const ctx = { walls, use, taken, faces, floors, bearing, brush, streets, seen, caps:[], finishes:new Map() };
   if (spec.balconies) return mainStreet(ctx,main,spec.balconies,panels);
+  if (spec.huron) return huron(b,ctx,main,spec.porch,panels);
+  if (deck?.meacham) return meacham(b,ctx,main,spec,panels);
   if (spec.bolton) return bolton(ctx,main,spec);
   if (spec.terrace) return terrace(b,ctx,spec);
   const entry = spec.unionHouse ? unionHouse(b,ctx,main,spec.unionHouse) :
     deck?.reservoir ? reservoir(b,ctx,main,deck) :
+    deck?.crossLanding ? crossLanding(b,ctx,main,deck) :
     spec.arch ? brattle(b,ctx,main,spec.arch,spec.garden) :
     spec.dana ? dana(ctx,main,spec.dana) :
     spec.lobby ? glassLobby(b,ctx,main,spec.lobby) :
