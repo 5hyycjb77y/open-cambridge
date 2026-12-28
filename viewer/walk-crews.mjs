@@ -78,7 +78,7 @@ export function riverCrews(scene, mobile = false) {
       c.phase = phase;
       c.level = LEVEL + 0.02 * sin(seconds * 0.9 + c.id);
       // The boat tips toward the dock as everyone leans out.
-      c.roll = 0.008 * sin(seconds * 1.3 + c.id * 2) - (off.shoving ? 0.05 * Math.sin(Math.PI * Math.min(1, off.u * 1.4)) : 0);
+      c.roll = 0.008 * sin(seconds * 1.3 + c.id * 2) - (off.shoving ? 0.018 * Math.sin(Math.PI * Math.min(1, off.u * 1.4)) : 0);
       c.pitch = c.still ? 0 : 0.003 * sin(2 * PI * phase);
       shown.push(c);
       if (c.still) continue;
