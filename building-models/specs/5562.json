@@ -1,0 +1,562 @@
+{
+ "address": "169 Spring St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5562,
+ "lot": "33-23",
+ "building_id": "474-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767936.9295426862,
+   2960079.4392820806
+  ],
+  "x_axis_deg": 79.62403747828392,
+  "z0_navd88_ft": 9.022291666666666
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0139/IMG_0006%20(2)_139854.JPG",
+    "taken": "2021-05-03",
+    "server_date": null,
+    "sha256": "c39cb39d5c95c62df7505ad25c5f177e9fb24cb1c7f2ece3baa3753487e2f7b4"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_1646_11191.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1646",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Stone-Veneer"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,076"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      615.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      64.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      615.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      615.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "cec1968df65e2c87345a0f976b3c316358926de5",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 382,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.997,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 382,
+   "covered": 1.0,
+   "median_ft": 0.87,
+   "bias_ft": -0.87,
+   "within_1ft": 0.631,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 563,
+   "assessor_sqft": 615,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "guess": 38
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "169 Spring St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.6,
+    7.5,
+    15.6
+   ],
+   "A.fr": [
+    -20.6,
+    -7.5,
+    15.7
+   ],
+   "A.bl": [
+    8.4,
+    7.5,
+    15.6
+   ],
+   "A.br": [
+    8.4,
+    -7.5,
+    15.7
+   ],
+   "A.r0": [
+    -20.6,
+    -0.2,
+    20.9
+   ],
+   "A.r1": [
+    8.4,
+    -0.2,
+    20.9
+   ],
+   "B.fl": [
+    8.4,
+    7.5,
+    18.9
+   ],
+   "B.fr": [
+    8.4,
+    -7.5,
+    17.1
+   ],
+   "B.bl": [
+    20.9,
+    7.5,
+    18.9
+   ],
+   "B.br": [
+    20.9,
+    -7.5,
+    17.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -8.0,
+      -11.3
+     ],
+     [
+      -8.0,
+      -7.5
+     ],
+     [
+      8.3,
+      -7.4
+     ],
+     [
+      8.3,
+      -11.3
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      -8.4,
+      -11.7
+     ],
+     [
+      -8.4,
+      -7.1
+     ],
+     [
+      8.7,
+      -7.0
+     ],
+     [
+      8.7,
+      -11.7
+     ]
+    ],
+    "z": [
+     9.9,
+     10.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      -7.5,
+      -10.8
+     ],
+     [
+      -7.5,
+      -7.9
+     ],
+     [
+      7.8,
+      -10.8
+     ],
+     [
+      7.8,
+      -7.9
+     ]
+    ],
+    "z": [
+     2.6,
+     10.0
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -20.13,
+      7.03
+     ],
+     [
+      8.34,
+      6.96
+     ],
+     [
+      8.34,
+      -6.93
+     ],
+     [
+      -20.03,
+      -7.03
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0036,
+       0.7508,
+       21.0415
+      ],
+      [
+       0.0068,
+       -0.7064,
+       20.9735
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.51,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      8.26,
+      6.96
+     ],
+     [
+      20.33,
+      6.93
+     ],
+     [
+      20.24,
+      -6.93
+     ],
+     [
+      8.26,
+      -6.93
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0202,
+       0.1267,
+       18.4619
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.51,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     [
+      -8.87,
+      -3.71
+     ],
+     [
+      -3.22,
+      -3.71
+     ],
+     [
+      -3.22,
+      -6.96
+     ],
+     [
+      -8.0,
+      -6.99
+     ],
+     [
+      -8.87,
+      -6.99
+     ]
+    ],
+    "base": 14.5,
+    "top": {
+     "planes": [
+      [
+       0.0294,
+       0.4842,
+       21.2165
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -20.08,
+     0.0,
+     0.41
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.46,
+     -0.0,
+     9.46
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -5.85,
+     -6.98,
+     90.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.49,
+     0.0,
+     9.49
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -5.89,
+     7.0,
+     -90.14
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.25,
+     -6.93,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     20.28,
+     0.0,
+     179.63
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.56
+    ],
+    "turn": [
+     14.29,
+     6.95,
+     -90.14
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     12.96,
+     17.03
+    ],
+    "turn": [
+     14.29,
+     6.95,
+     -90.14
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d0d0d4",
+   "trim": "#e4e4e4",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

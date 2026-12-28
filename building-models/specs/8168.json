@@ -1,0 +1,530 @@
+{
+ "address": "35 Hovey Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8168,
+ "lot": "140-67",
+ "building_id": "302-20",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762142.0040667317,
+   2962214.312904591
+  ],
+  "x_axis_deg": 170.31232218353375,
+  "z0_navd88_ft": 15.944850000000045
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/04/07/49.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "0105b4c5ee0781ad8af6078d247a3d0a15185f6a0dd95f50b76578264d8b059f"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_11244_22558.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/11244",
+    "exterior": [
+     [
+      "Style",
+      "APARTMENTS"
+     ],
+     [
+      "Occupancy",
+      "AFFORDABLE APT"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "RUBBER-MEMBRAN"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "12,960"
+     ],
+     [
+      "Year Built",
+      "1970"
+     ]
+    ],
+    "areas": [
+     [
+      "FBM",
+      "Basement, Finished",
+      4320.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      32.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      8640.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "d63eaaaa566716b944e1c19bdbf24b43ea43b624",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2189,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.05,
+   "within_1ft": 0.99,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2189,
+   "covered": 1.0,
+   "median_ft": 1.11,
+   "bias_ft": 1.11,
+   "within_1ft": 0.245,
+   "over_3ft": 0.007
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 4161,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 182
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "35 Hovey Ave",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.9,
+    40.1,
+    24.1
+   ],
+   "A.fr": [
+    -26.9,
+    -39.9,
+    24.1
+   ],
+   "A.bl": [
+    27.1,
+    40.1,
+    24.1
+   ],
+   "A.br": [
+    27.1,
+    -39.9,
+    24.1
+   ],
+   "c1.fl": [
+    -6.2,
+    6.1,
+    30.1
+   ],
+   "c1.fr": [
+    -6.2,
+    1.2,
+    30.1
+   ],
+   "c1.bl": [
+    -2.5,
+    6.1,
+    30.1
+   ],
+   "c1.br": [
+    -2.5,
+    1.2,
+    30.1
+   ],
+   "c2.fl": [
+    -1.1,
+    -5.1,
+    27.0
+   ],
+   "c2.fr": [
+    -1.1,
+    -7.8,
+    27.0
+   ],
+   "c2.bl": [
+    2.1,
+    -5.1,
+    27.0
+   ],
+   "c2.br": [
+    2.1,
+    -7.8,
+    27.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -26.9,
+      4.7
+     ],
+     [
+      -31.2,
+      4.7
+     ],
+     [
+      -31.2,
+      13.7
+     ],
+     [
+      -26.9,
+      13.7
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      26.4,
+      39.4
+     ],
+     [
+      26.4,
+      -39.4
+     ],
+     [
+      -26.4,
+      -39.4
+     ],
+     [
+      -26.4,
+      39.4
+     ]
+    ],
+    "top": 24.1,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.51,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -6.2,
+     -2.5,
+     1.2,
+     6.1
+    ],
+    "z": [
+     23.1,
+     30.0
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -22.0,
+     -13.2,
+     -4.4,
+     4.4,
+     13.2,
+     22.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     39.4,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -22.0,
+     -13.2,
+     -4.4,
+     4.4,
+     13.2,
+     22.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.55,
+     20.75
+    ],
+    "turn": [
+     0.0,
+     39.4,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -35.02,
+     -26.27,
+     -17.51,
+     -8.76,
+     8.76,
+     17.51,
+     26.27,
+     35.02
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -26.4,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -35.02,
+     -26.27,
+     -17.51,
+     -8.76,
+     0.0,
+     8.76,
+     17.51,
+     26.27,
+     35.02
+    ],
+    "width": 2.9,
+    "z": [
+     15.55,
+     20.75
+    ],
+    "turn": [
+     -26.4,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -22.0,
+     -13.2,
+     -4.4,
+     4.4,
+     13.2,
+     22.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -39.4,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -22.0,
+     -13.2,
+     -4.4,
+     4.4,
+     13.2,
+     22.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.55,
+     20.75
+    ],
+    "turn": [
+     0.0,
+     -39.4,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -35.02,
+     -26.27,
+     -17.51,
+     -8.76,
+     0.0,
+     8.76,
+     17.51,
+     26.27,
+     35.02
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     26.4,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -35.02,
+     -26.27,
+     -17.51,
+     -8.76,
+     0.0,
+     8.76,
+     17.51,
+     26.27,
+     35.02
+    ],
+    "width": 2.9,
+    "z": [
+     15.55,
+     20.75
+    ],
+    "turn": [
+     26.4,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -26.4,
+    "box": [
+     -1.6,
+     1.6,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -26.4,
+    "z": 2.8,
+    "span": [
+     -2.3,
+     2.3
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#9c4838",
+   "trim": "#dcd4c0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

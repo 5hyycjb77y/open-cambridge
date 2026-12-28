@@ -1,0 +1,470 @@
+{
+ "address": "144 Harvey St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13565,
+ "lot": "190-59",
+ "building_id": "31-7",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   754870.3829367504,
+   2970009.9813372353
+  ],
+  "x_axis_deg": -88.79483415298596,
+  "z0_navd88_ft": 16.141699999999865
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0149/IMG_1890_149810.JPG",
+    "taken": "2024-01-10",
+    "server_date": null,
+    "sha256": "32fb37f875f2ba9fe1752479bb5ea8c54933e80739342fd0a73006473520b018"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15569_15662.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15569",
+    "exterior": [
+     [
+      "Style",
+      "RANCH"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,222"
+     ],
+     [
+      "Year Built",
+      "1965"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1222.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      24.0
+     ],
+     [
+      "SBU",
+      "Semi Basement Unfin",
+      1222.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "232b383c5734c9008a1032d6775242c3e9836732",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1670,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.01,
+   "within_1ft": 0.992,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1670,
+   "covered": 1.0,
+   "median_ft": 0.38,
+   "bias_ft": -0.05,
+   "within_1ft": 0.631,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 978,
+   "assessor_sqft": 1222,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 38
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "144 Harvey St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.4,
+    13.5,
+    9.8
+   ],
+   "A.fr": [
+    -23.4,
+    -13.5,
+    10.0
+   ],
+   "A.bl": [
+    23.6,
+    13.5,
+    9.8
+   ],
+   "A.br": [
+    23.6,
+    -13.5,
+    10.0
+   ],
+   "A.r0": [
+    -23.4,
+    0.0,
+    17.8
+   ],
+   "A.r1": [
+    23.6,
+    0.0,
+    17.8
+   ],
+   "c1.fl": [
+    9.7,
+    -0.7,
+    19.9
+   ],
+   "c1.fr": [
+    9.7,
+    -2.9,
+    19.9
+   ],
+   "c1.bl": [
+    12.3,
+    -0.7,
+    19.9
+   ],
+   "c1.br": [
+    12.3,
+    -2.9,
+    19.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -13.7,
+    "z": 2.6,
+    "span": [
+     1.5,
+     5.7
+    ],
+    "count": 5,
+    "run": 0.9,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -10.28,
+      12.68
+     ],
+     [
+      -10.28,
+      15.08
+     ],
+     [
+      -8.42,
+      15.08
+     ],
+     [
+      -8.42,
+      12.68
+     ],
+     [
+      22.68,
+      12.68
+     ],
+     [
+      22.68,
+      -12.68
+     ],
+     [
+      -7.12,
+      -12.68
+     ],
+     [
+      -7.12,
+      -14.98
+     ],
+     [
+      -9.18,
+      -14.98
+     ],
+     [
+      -9.18,
+      -12.78
+     ],
+     [
+      -22.38,
+      -12.78
+     ],
+     [
+      -22.38,
+      12.68
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0025,
+       -0.5861,
+       17.7899
+      ],
+      [
+       -0.0,
+       0.5906,
+       17.9399
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.06,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     9.7,
+     12.3,
+     -2.9,
+     -0.7
+    ],
+    "z": [
+     15.0,
+     19.9
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.4
+    ],
+    "turn": [
+     -16.33,
+     12.68,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.37
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.4
+    ],
+    "turn": [
+     -22.38,
+     -0.05,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.49
+    ],
+    "turn": [
+     -15.78,
+     -12.78,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.93,
+     0.0,
+     9.93
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.55
+    ],
+    "turn": [
+     7.78,
+     -12.68,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.34,
+     6.34
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.51
+    ],
+    "turn": [
+     22.68,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.37,
+     0.0,
+     10.37
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.44
+    ],
+    "turn": [
+     7.13,
+     12.68,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -22.38,
+    "box": [
+     4.71,
+     7.91,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -22.38,
+    "z": 2.8,
+    "span": [
+     4.01,
+     8.61
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#ccc8b4",
+   "trim": "#3c4c5c",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 6,130 are eligible and 5,982 emit a detail,
+December 23, 2026 snapshot, 4,284 are eligible and 4,170 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -23,7 +23,7 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 3,747 buildings have roof color estimates from paired flights or
+- 2,597 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52

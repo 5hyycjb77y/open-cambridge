@@ -1,0 +1,364 @@
+{
+ "address": "45-4 Cogswell Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17514,
+ "lot": "199-124",
+ "building_id": "77-46",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   757191.7531693621,
+   2967435.3610182866
+  ],
+  "x_axis_deg": 142.5030731431307,
+  "z0_navd88_ft": 17.84773333333314
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/16/42.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "bed3ffe21570d1f37202fed2296012e71608c76bb20bc929f79e74e80d3c2993"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_16852_16348.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/16852",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHOUSE"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "735"
+     ],
+     [
+      "Year Built",
+      "1982"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      420.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      15.0
+     ],
+     [
+      "FGR",
+      "Garage",
+      210.0
+     ],
+     [
+      "SBM",
+      "Semi-Basement Fin",
+      210.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      420.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "fa0c7ccda0df1cc331600ecb30478bd556171cc8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 295,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 295,
+   "covered": 1.0,
+   "median_ft": 0.24,
+   "bias_ft": 0.16,
+   "within_1ft": 0.692,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 397,
+   "assessor_sqft": 420,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 18
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "45-4 Cogswell Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.2,
+    12.7,
+    27.8
+   ],
+   "A.fr": [
+    -10.2,
+    -12.3,
+    23.3
+   ],
+   "A.bl": [
+    9.8,
+    12.7,
+    27.8
+   ],
+   "A.br": [
+    9.8,
+    -12.3,
+    23.3
+   ],
+   "A.r0": [
+    -10.2,
+    2.7,
+    35.9
+   ],
+   "A.r1": [
+    9.8,
+    2.7,
+    35.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -8.84,
+      -11.08
+     ],
+     [
+      -8.67,
+      11.52
+     ],
+     [
+      8.41,
+      11.17
+     ],
+     [
+      9.05,
+      -2.52
+     ],
+     [
+      8.88,
+      -11.44
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0135,
+       0.8315,
+       33.6377
+      ],
+      [
+       -0.0082,
+       -0.8505,
+       38.5069
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.02,
+     -11.26,
+     88.84
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.62,
+     20.82
+    ],
+    "turn": [
+     0.02,
+     -11.26,
+     88.84
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     8.96,
+     -6.98,
+     178.91
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.62,
+     20.82
+    ],
+    "turn": [
+     8.96,
+     -6.98,
+     178.91
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.13,
+     11.34,
+     -91.17
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     17.89,
+     23.09
+    ],
+    "turn": [
+     -0.13,
+     11.34,
+     -91.17
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d4b87c",
+   "trim": "#6c5444",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

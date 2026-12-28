@@ -1,0 +1,528 @@
+{
+ "address": "115 Reed St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13465,
+ "lot": "191-32",
+ "building_id": "34-30",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755558.2124858658,
+   2969774.5726308525
+  ],
+  "x_axis_deg": 1.6778290332767716,
+  "z0_navd88_ft": 19.586575000000092
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0138/IMG_2776_138660.JPG",
+    "taken": "2017-02-08",
+    "server_date": null,
+    "sha256": "5573ce7c768718800427563c8befd33fb5a6198382bdb44f543a55dc4c9d520e"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15788_15782.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15788",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,317"
+     ],
+     [
+      "Year Built",
+      "1895"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      750.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      18.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      567.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      750.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "543f8815f8f13900e7ae3fcdad5bfbe56325d54e",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 942,
+   "covered": 1.0,
+   "median_ft": 0.13,
+   "bias_ft": 0.04,
+   "within_1ft": 0.896,
+   "over_3ft": 0.097,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 942,
+   "covered": 1.0,
+   "median_ft": 0.58,
+   "bias_ft": 0.48,
+   "within_1ft": 0.731,
+   "over_3ft": 0.104
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 684,
+   "assessor_sqft": 750,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 35
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "115 Reed St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.6,
+    10.9,
+    16.6
+   ],
+   "A.fr": [
+    -16.6,
+    -12.1,
+    16.2
+   ],
+   "A.bl": [
+    11.4,
+    10.9,
+    16.6
+   ],
+   "A.br": [
+    11.4,
+    -12.1,
+    16.2
+   ],
+   "A.r0": [
+    -16.6,
+    -0.3,
+    27.1
+   ],
+   "A.r1": [
+    11.4,
+    -0.3,
+    27.1
+   ],
+   "B.fl": [
+    11.4,
+    10.9,
+    11.3
+   ],
+   "B.fr": [
+    11.4,
+    -6.1,
+    11.3
+   ],
+   "B.bl": [
+    20.9,
+    10.9,
+    10.7
+   ],
+   "B.br": [
+    20.9,
+    -6.1,
+    10.7
+   ],
+   "c1.fl": [
+    11.0,
+    2.7,
+    27.0
+   ],
+   "c1.fr": [
+    11.0,
+    -3.3,
+    27.0
+   ],
+   "c1.bl": [
+    14.4,
+    2.7,
+    27.0
+   ],
+   "c1.br": [
+    14.4,
+    -3.3,
+    27.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -6.2,
+    "z": 2.6,
+    "span": [
+     13.7,
+     18.3
+    ],
+    "count": 4,
+    "run": 1.0,
+    "back": 1.2999999999999998,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 20.9,
+    "z": 2.6,
+    "span": [
+     4.5,
+     9.3
+    ],
+    "count": 5,
+    "run": 0.88,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -15.44,
+      -8.67
+     ],
+     [
+      -18.53,
+      -8.57
+     ],
+     [
+      -18.35,
+      7.94
+     ],
+     [
+      -15.54,
+      7.94
+     ],
+     [
+      -15.54,
+      9.94
+     ],
+     [
+      11.53,
+      9.84
+     ],
+     [
+      11.5,
+      -5.14
+     ],
+     [
+      10.54,
+      -5.14
+     ],
+     [
+      10.54,
+      -10.94
+     ],
+     [
+      -15.44,
+      -11.04
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0009,
+       -0.9779,
+       27.191
+      ],
+      [
+       -0.001,
+       0.953,
+       27.7683
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.1,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      19.84,
+      9.75
+     ],
+     [
+      19.93,
+      -5.14
+     ],
+     [
+      11.42,
+      -5.14
+     ],
+     [
+      11.45,
+      9.84
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.1185,
+       -0.0141,
+       13.0721
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.1,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.5,
+     6.5
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -2.45,
+     -10.99,
+     90.22
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     10.54,
+     -8.04,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.02,
+     0.0,
+     9.02
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -2.0,
+     9.89,
+     -90.21
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.8
+    ],
+    "turn": [
+     -18.44,
+     -0.31,
+     -0.62
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.2,
+     17.51
+    ],
+    "turn": [
+     -18.44,
+     -0.31,
+     -0.62
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.68
+    ],
+    "turn": [
+     15.64,
+     9.79,
+     -90.61
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.88
+    ],
+    "turn": [
+     15.68,
+     -5.14,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.68
+    ],
+    "turn": [
+     19.88,
+     2.31,
+     -179.65
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#2c4c74",
+   "trim": "#e4e8ec",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

@@ -1,0 +1,447 @@
+{
+ "address": "72-74 Hampshire St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14708,
+ "lot": "77-48",
+ "building_id": "550-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765926.1960281768,
+   2959309.4624399864
+  ],
+  "x_axis_deg": -137.7699342017213,
+  "z0_navd88_ft": 8.562975000000046
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/72/51.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "a34b5b5ef07be9f2e149e933a24851b913e350854ea1278863c23936b7906a6d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3337",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1032.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      48.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      1064.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      32.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1064.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1032.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "02ac2acbeabb6cdcab92e30b5a5fe922872b6d67",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 797,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.03,
+   "within_1ft": 0.995,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 797,
+   "covered": 1.0,
+   "median_ft": 1.15,
+   "bias_ft": -1.14,
+   "within_1ft": 0.438,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1097,
+   "assessor_sqft": 1032,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 87
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "72-74 Hampshire St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.1,
+    19.2,
+    26.2
+   ],
+   "A.fr": [
+    -15.1,
+    -19.3,
+    26.2
+   ],
+   "A.bl": [
+    14.9,
+    19.2,
+    26.1
+   ],
+   "A.br": [
+    14.9,
+    -19.3,
+    26.1
+   ],
+   "A.r0": [
+    -0.1,
+    -19.3,
+    35.4
+   ],
+   "A.r1": [
+    -0.1,
+    19.2,
+    35.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 15.1,
+    "z": 2.6,
+    "span": [
+     6.8,
+     12.2
+    ],
+    "count": 4,
+    "run": 1.1,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 15.1,
+    "z": 2.6,
+    "span": [
+     -11.7,
+     -6.7
+    ],
+    "count": 5,
+    "run": 0.85,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      14.59,
+      18.79
+     ],
+     [
+      14.59,
+      -18.79
+     ],
+     [
+      -14.59,
+      -18.79
+     ],
+     [
+      -14.59,
+      18.79
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.6134,
+       -0.0035,
+       35.3232
+      ],
+      [
+       0.6216,
+       -0.0024,
+       35.5402
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.55,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.73,
+     -0.0,
+     9.73
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     18.79,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.73,
+     -0.0,
+     9.73
+    ],
+    "width": 2.9,
+    "z": [
+     16.65,
+     21.85
+    ],
+    "turn": [
+     0.0,
+     18.79,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.09,
+     -4.7,
+     14.09
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -14.59,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.09,
+     -4.7,
+     4.7,
+     14.09
+    ],
+    "width": 2.9,
+    "z": [
+     16.71,
+     21.91
+    ],
+    "turn": [
+     -14.59,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.73,
+     -0.0,
+     9.73
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -18.79,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.73,
+     -0.0,
+     9.73
+    ],
+    "width": 2.9,
+    "z": [
+     16.72,
+     21.92
+    ],
+    "turn": [
+     0.0,
+     -18.79,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.09,
+     -4.7,
+     4.7,
+     14.09
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.59,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.09,
+     -4.7,
+     4.7,
+     14.09
+    ],
+    "width": 2.9,
+    "z": [
+     16.65,
+     21.85
+    ],
+    "turn": [
+     14.59,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -14.59,
+    "box": [
+     3.1,
+     6.3,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -14.59,
+    "z": 2.8,
+    "span": [
+     2.4,
+     7.0
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#a44838",
+   "trim": "#5c4c44",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
