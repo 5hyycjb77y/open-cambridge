@@ -21,7 +21,8 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
       other = new Set(pairs.map(([n]) => n));
     assert.equal(b[0], id);
     assert.equal(other.size, pairs.length);
-    assert.ok(selected.has(+key) && separateBuildings(b, other, digest, parts));
+    // A detached outbuilding has no residential drawing of its own.
+    assert.ok((selected.has(+key) || b[2] === "OUTBLDG") && separateBuildings(b, other, digest, parts));
     assert.ok(!separateBuildings(b, other, () => "changed", parts));
     assert.ok(!separateBuildings(b, new Set([...other, -1]), digest, parts));
     assert.ok(!separateBuildings(b, new Set([b[4]]), digest, parts));

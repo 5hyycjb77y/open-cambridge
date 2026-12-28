@@ -2,14 +2,22 @@
 
 Run python viewer/homes/check_neighbors.py from the repository root in the
 building-models environment. Reads saved models and City tiles only.
+Add --missing ROW... to list buildings which share a lot with those saved
+models, clear them by 1.5 feet (1 foot from their packed steps and trim) and
+have no entry yet. Without an entry Walk drops a drawing there. Give no rows
+to check every saved model.
 """
 
+import argparse
+import gzip
 from hashlib import sha256
 import json
 import sys
 
+import numpy as np
 import shapely as geo
 
+from laser import ROOFS
 from roof_fit import HERE, models
 
 sys.path.insert(0, str(HERE.parents[1] / "building-models"))
@@ -21,10 +29,62 @@ def projection(points, faces):
     return geo.union_all(rings[geo.area(rings) > 1e-7])
 
 
+def outlines(rows):
+    """Use the City roof, or the footprint of a building without a solid."""
+    found = {n: projection(v, f) for n, v, f, _ in models(rows)}
+    if rows - found.keys():
+        for b in json.loads(gzip.decompress((HERE.parents[1] / "walk/sites.dat").read_bytes()))["B"]:
+            if b[4] in rows and b[4] not in found:
+                found[b[4]] = ROOFS["footprint"](b)
+    return found
+
+
+def details(row):
+    """The packed steps, porches and trim, which reach past the roof of some models."""
+    index = json.loads((HERE.parents[1] / "walk/house-details/index.json").read_text())
+    entry = index["rows"].get(str(row))
+    if not entry:
+        return geo.Polygon()
+    data = (HERE.parents[1] / f"walk/house-details/{row}.bin").read_bytes()
+    n, m = entry["vertices"], sum(group[2] for group in entry["groups"])
+    points = np.frombuffer(data, "<i2", 3*n).reshape(-1, 3)[:, :2] / index["scale"] + entry["origin"]
+    faces = np.frombuffer(data, "<u4", 3*m, (6*n + 3) // 4 * 4).reshape(-1, 3)
+    return projection(points, faces)
+
+
+def missing(chosen):
+    pairs = json.loads((HERE / "evidence/neighbors.json").read_text())
+    extras = json.loads(PARTS.read_bytes())
+    saved = {int(p.stem): p.read_bytes() for p in (PARTS.parent / "specs").glob("*.json")}
+    buildings = json.loads(gzip.decompress((HERE.parents[1] / "walk/sites.dat").read_bytes()))["B"]
+    lots, beside = {}, {}
+    for b in buildings:
+        if b[4] in saved:
+            for i, _ in b[5]:
+                lots.setdefault(i, set()).add(b[4])
+    for b in buildings:
+        near = set().union(*(lots.get(i, set()) for i, _ in b[5]))
+        if near and (not chosen or near & chosen) and b[4] not in saved and str(b[4]) not in pairs:
+            beside[b[4]] = b[0], sorted(near)
+    city, bodies = outlines(set(beside)), {}
+    for key, (name, near) in sorted(beside.items()):
+        entry = [name]
+        for row in near:
+            if row not in bodies:
+                body, _, _ = model(json.loads(saved[row]), extras.get(str(row), []))
+                bodies[row] = projection(*body)
+            gap = city[key].distance(bodies[row])
+            if gap < 1.5 or city[key].distance(details(row)) < 1 or extras.get(str(row)):
+                break
+            entry.append([row, round(gap, 3), sha256(saved[row]).hexdigest()])
+        else:
+            print(f'  "{key}": {json.dumps(entry, separators=(",", ":"))},')
+
+
 def check():
     pairs = json.loads((HERE / "evidence/neighbors.json").read_text())
     extras = json.loads(PARTS.read_bytes())
-    city = {n: projection(v, f) for n, v, f, _ in models(set(map(int, pairs)))}
+    city = outlines(set(map(int, pairs)))
     checked = 0
     for key, (_, *neighbors) in pairs.items():
         for row, gap, fingerprint in neighbors:
@@ -41,4 +101,7 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--missing", nargs="*", type=int, metavar="ROW")
+    rows = parser.parse_args().missing
+    check() if rows is None else missing(set(rows))
