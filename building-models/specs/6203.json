@@ -1,0 +1,425 @@
+{
+ "address": "177 Elm St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6203,
+ "lot": "85-102",
+ "building_id": "385-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765119.3716526777,
+   2960569.6791188307
+  ],
+  "x_axis_deg": 155.60985428137215,
+  "z0_navd88_ft": 13.385800000000135
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0152/IMG_5020_152157.JPG",
+    "taken": "2020-05-25",
+    "server_date": null,
+    "sha256": "ff47c6d09f1dcfae4bdf6dabce58e50501e9d136646ef71fadb6b1ce02c8f3f1"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4098",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      736.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      624.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      736.0
+     ],
+     [
+      "BAS",
+      "First Floor",
+      558.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      558.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      558.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "d63eaaaa566716b944e1c19bdbf24b43ea43b624",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 481,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.0,
+   "within_1ft": 0.975,
+   "over_3ft": 0.025,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 481,
+   "covered": 1.0,
+   "median_ft": 1.29,
+   "bias_ft": -1.28,
+   "within_1ft": 0.191,
+   "over_3ft": 0.017
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 599,
+   "assessor_sqft": 1294,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 33
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "177 Elm St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.8,
+    8.2,
+    16.9
+   ],
+   "A.fr": [
+    -22.8,
+    -8.3,
+    17.0
+   ],
+   "A.bl": [
+    14.0,
+    8.2,
+    16.9
+   ],
+   "A.br": [
+    14.0,
+    -8.3,
+    17.0
+   ],
+   "A.r0": [
+    -22.8,
+    -0.1,
+    23.5
+   ],
+   "A.r1": [
+    14.0,
+    -0.1,
+    23.5
+   ],
+   "B.fl": [
+    14.0,
+    8.2,
+    13.2
+   ],
+   "B.fr": [
+    14.0,
+    -8.3,
+    13.2
+   ],
+   "B.bl": [
+    23.2,
+    8.2,
+    13.2
+   ],
+   "B.br": [
+    23.2,
+    -8.3,
+    13.2
+   ],
+   "d1.fl": [
+    13.6,
+    7.9,
+    17.3
+   ],
+   "d1.fr": [
+    13.6,
+    -7.0,
+    18.1
+   ],
+   "d1.bl": [
+    16.6,
+    7.9,
+    17.3
+   ],
+   "d1.br": [
+    16.6,
+    -7.0,
+    18.1
+   ],
+   "d1.r0": [
+    13.6,
+    -0.1,
+    23.3
+   ],
+   "d1.r1": [
+    16.6,
+    -0.1,
+    23.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -21.88,
+      -6.89
+     ],
+     [
+      -21.58,
+      6.81
+     ],
+     [
+      -15.09,
+      6.89
+     ],
+     [
+      16.14,
+      6.99
+     ],
+     [
+      16.14,
+      -6.89
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.007,
+       0.7582,
+       23.38
+      ],
+      [
+       0.0007,
+       -0.8274,
+       23.5738
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      16.06,
+      6.99
+     ],
+     [
+      21.6,
+      6.99
+     ],
+     [
+      21.68,
+      -6.89
+     ],
+     [
+      16.06,
+      -6.89
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.1524,
+       0.0064,
+       16.0542
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.26,
+     -4.75,
+     4.75,
+     14.26
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -2.87,
+     -6.89,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.41,
+     0.0,
+     10.41
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.53,
+     6.94,
+     -89.82
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -18.34,
+     6.85,
+     -89.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -21.73,
+     -0.04,
+     -1.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     18.87,
+     -6.89,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     18.83,
+     6.99,
+     -90.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#ccc4a4",
+   "trim": "#e4e0d0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

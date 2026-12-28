@@ -1,0 +1,479 @@
+{
+ "address": "136 Pine St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14469,
+ "lot": "75-162",
+ "building_id": "583-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764988.9789370012,
+   2958774.7966397554
+  ],
+  "x_axis_deg": -15.760122407342841,
+  "z0_navd88_ft": 9.940924999999911
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0154/IMG_5168_154078.JPG",
+    "taken": "2024-11-14",
+    "server_date": null,
+    "sha256": "90aa2383b2b97417381c81aadcbfdff8f0189a78e2fe46a54165ad6a40243cd1"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3190",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      780.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      18.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      780.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      780.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "95c658b2ff3b27350543d8cb851c41e8f8edca68",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "unknown",
+    "date": "2026-12-27"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1414,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.02,
+   "within_1ft": 0.953,
+   "over_3ft": 0.043,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1414,
+   "covered": 1.0,
+   "median_ft": 0.99,
+   "bias_ft": 0.97,
+   "within_1ft": 0.513,
+   "over_3ft": 0.043
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1822,
+   "assessor_sqft": 780,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 99
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "136 Pine St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -21.7,
+    21.8,
+    23.2
+   ],
+   "A.fr": [
+    -21.7,
+    -21.7,
+    22.9
+   ],
+   "A.bl": [
+    21.8,
+    21.8,
+    23.2
+   ],
+   "A.br": [
+    21.8,
+    -21.7,
+    22.9
+   ],
+   "A.r0": [
+    0.1,
+    0.1,
+    34.3
+   ],
+   "A.r1": [
+    0.1,
+    1.1,
+    34.3
+   ],
+   "c1.fl": [
+    -19.7,
+    21.5,
+    36.3
+   ],
+   "c1.fr": [
+    -19.7,
+    19.0,
+    36.3
+   ],
+   "c1.bl": [
+    -16.1,
+    21.5,
+    36.3
+   ],
+   "c1.br": [
+    -16.1,
+    19.0,
+    36.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -21.7,
+    "z": 2.6,
+    "span": [
+     2.4,
+     9.7
+    ],
+    "count": 3,
+    "run": 0.9,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 21.7,
+    "z": 2.6,
+    "span": [
+     10.0,
+     13.4
+    ],
+    "count": 4,
+    "run": 0.8,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -21.34,
+      -21.34
+     ],
+     [
+      -21.34,
+      21.34
+     ],
+     [
+      21.34,
+      21.34
+     ],
+     [
+      21.34,
+      -21.34
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0042,
+       0.5229,
+       34.2519
+      ],
+      [
+       0.5356,
+       0.0038,
+       34.7367
+      ],
+      [
+       -0.5231,
+       -0.0076,
+       34.5369
+      ],
+      [
+       -0.0053,
+       -0.5348,
+       34.9949
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -16.0,
+     -5.34,
+     5.34,
+     16.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -21.34,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -16.0,
+     -5.34,
+     5.34,
+     16.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.0,
+     20.2
+    ],
+    "turn": [
+     0.0,
+     -21.34,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -16.0,
+     -5.34,
+     5.34,
+     16.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     21.34,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -16.0,
+     -5.34,
+     5.34,
+     16.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.0,
+     20.2
+    ],
+    "turn": [
+     21.34,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -16.0,
+     -5.34,
+     5.34,
+     16.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     21.34,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -16.0,
+     -5.34,
+     5.34,
+     16.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.11,
+     20.31
+    ],
+    "turn": [
+     0.0,
+     21.34,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -16.0,
+     -5.34,
+     16.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -21.34,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -16.0,
+     -5.34,
+     5.34,
+     16.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.09,
+     20.29
+    ],
+    "turn": [
+     -21.34,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -21.34,
+    "box": [
+     3.74,
+     6.94,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -21.34,
+    "z": 2.8,
+    "span": [
+     3.04,
+     7.64
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#9ca49c",
+   "trim": "#5c8c9c",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

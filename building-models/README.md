@@ -4,6 +4,8 @@ Turn one Cambridge building into a GLB model and a small JSON file with the meas
 
 ## Ask for a building
 
+[Find the building](https://burhanazeem.github.io/open-cambridge/buildings/) and look for the same row on [the work board](https://github.com/burhanazeem/open-cambridge/issues/173). A roof can have a saved model while the windows still need checking. Add the side and date of your observation to the existing thread if you find one.
+
 [Open a request](https://github.com/burhanazeem/open-cambridge/issues/new?template=building-model.md) with the address or [property page link](https://www.cambridgema.gov/propertydatabase). No code needed. The most useful thing you can add is what the street photo cannot show: back porches, side windows, bays, and anything that has changed.
 
 ## Make one yourself
@@ -106,6 +108,7 @@ The project check runs `python3 building-models/test_records.py` without additio
 
 ```sh
 python building-models/walk.py
+python buildings/build.py
 python street_build.py
 (cd viewer && node circuit-build.mjs)
 node viewer/coverage.cjs

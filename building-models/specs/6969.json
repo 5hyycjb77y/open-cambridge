@@ -1,0 +1,526 @@
+{
+ "address": "16 Marion St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6969,
+ "lot": "36-237",
+ "building_id": "390-7",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767309.5892132953,
+   2961106.1306287856
+  ],
+  "x_axis_deg": -8.10549020328753,
+  "z0_navd88_ft": 9.5800333333332
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0137/IMG_1323_137466.JPG",
+    "taken": "2020-06-08",
+    "server_date": null,
+    "sha256": "33c73db5935a21852f0eee7ed3094364a55716cdbc4e8b7b82f53a1debdd4060"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2195_11397.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2195",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHSE-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,160"
+     ],
+     [
+      "Year Built",
+      "1983"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      560.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      16.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      600.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      560.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "de3678188f6105eb159e831d80c6ba6ac4335eeb",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1896,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.01,
+   "within_1ft": 0.987,
+   "over_3ft": 0.013,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1896,
+   "covered": 1.0,
+   "median_ft": 0.44,
+   "bias_ft": 0.0,
+   "within_1ft": 0.765,
+   "over_3ft": 0.013
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1127,
+   "assessor_sqft": 560,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 85
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "16 Marion St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.5,
+    19.6,
+    19.6
+   ],
+   "A.fr": [
+    -17.5,
+    -19.4,
+    19.6
+   ],
+   "A.bl": [
+    17.5,
+    19.6,
+    19.6
+   ],
+   "A.br": [
+    17.5,
+    -19.4,
+    19.6
+   ],
+   "A.r0": [
+    0.0,
+    -19.4,
+    27.0
+   ],
+   "A.r1": [
+    0.0,
+    19.6,
+    27.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      15.74,
+      17.94
+     ],
+     [
+      15.74,
+      -17.74
+     ],
+     [
+      7.97,
+      -17.74
+     ],
+     [
+      -2.22,
+      -18.14
+     ],
+     [
+      -15.74,
+      -17.87
+     ],
+     [
+      -15.74,
+      17.85
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.4151,
+       -0.0049,
+       26.9304
+      ],
+      [
+       -0.4206,
+       0.0008,
+       26.9691
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.49,
+     0.0,
+     10.49
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.25
+    ],
+    "turn": [
+     0.0,
+     17.9,
+     -89.84
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.49,
+     0.0,
+     10.49
+    ],
+    "width": 2.9,
+    "z": [
+     13.65,
+     18.41
+    ],
+    "turn": [
+     0.0,
+     17.9,
+     -89.84
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.39,
+     -4.46,
+     13.39
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.25
+    ],
+    "turn": [
+     -15.74,
+     -0.01,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.39,
+     -4.46,
+     4.46,
+     13.39
+    ],
+    "width": 2.9,
+    "z": [
+     13.65,
+     18.41
+    ],
+    "turn": [
+     -15.74,
+     -0.01,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.34
+    ],
+    "turn": [
+     -8.98,
+     -18.01,
+     88.86
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.74,
+     18.58
+    ],
+    "turn": [
+     -8.98,
+     -18.01,
+     88.86
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     2.88,
+     -17.94,
+     92.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.3,
+     20.5
+    ],
+    "turn": [
+     2.88,
+     -17.94,
+     92.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.27
+    ],
+    "turn": [
+     11.86,
+     -17.74,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.67,
+     18.43
+    ],
+    "turn": [
+     11.86,
+     -17.74,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.38,
+     -4.46,
+     4.46,
+     13.38
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.27
+    ],
+    "turn": [
+     15.74,
+     0.1,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.38,
+     -4.46,
+     4.46,
+     13.38
+    ],
+    "width": 2.9,
+    "z": [
+     13.67,
+     18.43
+    ],
+    "turn": [
+     15.74,
+     0.1,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.74,
+    "box": [
+     2.85,
+     6.05,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -15.74,
+    "z": 2.8,
+    "span": [
+     2.16,
+     6.75
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#c4702c",
+   "trim": "#b46428",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

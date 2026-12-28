@@ -118,7 +118,9 @@ function shadowEngine() {
     return c;
   }
   function inside(x, y, polys) {
-    return polys.some((poly) => inRing(x, y, poly[0]) && !poly.slice(1).some((r) => inRing(x, y, r)));
+    return polys.some(
+      (poly) => inRing(x, y, poly[0]) && !poly.slice(1).some((r) => inRing(x, y, r)),
+    );
   }
   function area(polys) {
     return polys.reduce(
@@ -152,12 +154,14 @@ function shadowEngine() {
       if (Math.hypot(s[i + 2] - s[i], s[i + 3] - s[i + 1]) < 0.01) return false;
       if (
         Math.abs(side(i, i + 4)) < 1e-8 &&
-        (s[i] - s[i + 2]) * (s[i + 4] - s[i + 2]) + (s[i + 1] - s[i + 3]) * (s[i + 5] - s[i + 3]) > 0
+        (s[i] - s[i + 2]) * (s[i + 4] - s[i + 2]) + (s[i + 1] - s[i + 3]) * (s[i + 5] - s[i + 3]) >
+          0
       )
         return false;
       for (let j = i + 4; j < r.length; j += 2) {
         if (!i && j === r.length - 2) continue;
-        if (outside(i, j) || outside(j, i) || outside(i + 1, j + 1) || outside(j + 1, i + 1)) continue;
+        if (outside(i, j) || outside(j, i) || outside(i + 1, j + 1) || outside(j + 1, i + 1))
+          continue;
         if (side(i, j) * side(i, j + 2) <= 0 && side(j, i) * side(j, i + 2) <= 0) return false;
       }
     }
@@ -233,7 +237,10 @@ function shadowEngine() {
       (a) => intersects(a, box) && (a.h > z || !z),
     );
     const pts = [];
-    let spacing = Math.max(minSpacing, Math.ceil(Math.sqrt(((box.r - box.l) * (box.t - box.b)) / 1300)));
+    let spacing = Math.max(
+      minSpacing,
+      Math.ceil(Math.sqrt(((box.r - box.l) * (box.t - box.b)) / 1300)),
+    );
     for (let x = (Math.floor(box.l / spacing) + 0.5) * spacing; x < box.r; x += spacing)
       for (let y = (Math.floor(box.b / spacing) + 0.5) * spacing; y < box.t; y += spacing)
         if (inside(x, y, q.polys) && !solids.some((o) => inside(x, y, o.polys))) pts.push([x, y]);
@@ -262,12 +269,14 @@ function shadowEngine() {
       missing: local.filter((b) => !b.h).map((b) => b.row),
     };
   }
-  function instant(study, date, minute) {
+  function instant(study, date, minute, samples = null) {
     const s = sun(study.m.loc, date, minute);
     if (s.altitude <= 0) return null;
     const counts = [0, 0, 0, 0, 0];
+    let i = 0;
     for (const pt of study.pts) {
       const h = study.shade(s, pt);
+      if (samples) samples[i++] = h;
       counts[0] += h & 1;
       counts[1] += (h >> 1) & 1;
       counts[2] += (h >> 2) & 1;

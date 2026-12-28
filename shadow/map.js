@@ -1,12 +1,12 @@
 'use strict';
 const palette = {
   ink: '#203752',
-  existing: '#71829d',
-  added: '#ee6938',
-  removed: '#0f9c93',
-  proposal: '#183f62',
-  edge: '#19694f',
-  unknown: '#e3c999',
+  existing: '#728398',
+  added: '#ef652f',
+  removed: '#008b91',
+  proposal: '#263e74',
+  edge: '#00654d',
+  unknown: '#e9cb91',
   old: '#536980',
 };
 function makeMap(E, city) {
@@ -18,13 +18,32 @@ function makeMap(E, city) {
     city.water.map((polys) => ({ polys })),
   ];
   layers.forEach((a) => a.forEach(E.prep));
-  function fit(q, w, h, factor = 1.46) {
+  function fit(q, w, h, factor = 1.46, minSpan = 210) {
     const [x, y] = E.center(q);
     return {
       x,
       y,
-      scale: Math.min(w / Math.max(210, q.r - q.l), h / Math.max(210, q.t - q.b)) / factor,
+      scale: Math.min(w / Math.max(minSpan, q.r - q.l), h / Math.max(minSpan, q.t - q.b)) / factor,
     };
+  }
+  // Include the full sweep of each changed solid, before nearby buildings
+  // obscure parts of it. Keep a single extent across the comparison panels.
+  function sweptBounds(model, cfg, suns) {
+    let box = E.union(model.box, E.bounds(cfg.target.polys));
+    for (const sun of suns) {
+      if (sun.altitude <= 0) continue;
+      for (const a of [...model.old, ...model.add]) {
+        if (!a.h) continue;
+        const x = sun.dx * a.h,
+          y = sun.dy * a.h;
+        box = E.union(box, { l: a.l + x, r: a.r + x, b: a.b + y, t: a.t + y });
+      }
+    }
+    return box;
+  }
+  function fitComparison(model, cfg, w, h, minutes = [540, 720, 900]) {
+    const suns = E.dates.flatMap((date) => minutes.map((m) => E.sun(model.loc, date, m)));
+    return fit(sweptBounds(model, cfg, suns), w, h, 1.12);
   }
   function render(
     canvas,
@@ -40,6 +59,7 @@ function makeMap(E, city) {
     day,
     sketch = [],
     compact = false,
+    samples = null,
   ) {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -76,23 +96,23 @@ function makeMap(E, city) {
         }
       }
     }
-    ctx.fillStyle = '#f4f0e5';
+    ctx.fillStyle = '#f3f1e8';
     ctx.fillRect(0, 0, w, h);
-    for (const a of layers[1]) if (visible(a)) poly(ctx, a.polys, '#c8dec6');
-    for (const a of layers[0]) if (visible(a)) poly(ctx, a.polys, null, '#d2cdbf', 0.7);
-    for (const a of layers[2]) if (visible(a)) poly(ctx, a.polys, '#fffdfa');
+    for (const a of layers[1]) if (visible(a)) poly(ctx, a.polys, '#cce3ce');
+    for (const a of layers[0]) if (visible(a)) poly(ctx, a.polys, null, '#d2d4cb', 0.7);
+    for (const a of layers[2]) if (visible(a)) poly(ctx, a.polys, '#ffffff');
     for (const a of layers[3]) if (visible(a)) poly(ctx, a.polys, '#c6dfe8');
     const target = cfg.target;
-    poly(ctx, target.polys, '#85cd9c66');
+    poly(ctx, target.polys, '#69c59566');
     const common = model.context.filter(visible);
     const base = mode === 'old',
       lower = mode === 'alt',
-      delta = mode === 'diff',
+      delta = mode === 'diff' || mode === 'samples',
       cumulative = mode === 'hours';
     // Opaque masks use the base plus every swept edge, including interior rings.
     // Boolean differences compare common exposed ground only. Measurements use
     // independent point-to-sun rays and never rely on raster colors.
-    if (!cumulative && s.altitude > 0) {
+    if (!cumulative && mode !== 'samples' && s.altitude > 0) {
       function buffer() {
         const a = document.createElement('canvas');
         a.width = canvas.width;
@@ -163,12 +183,25 @@ function makeMap(E, city) {
         added.drawImage(mask.canvas, 0, 0, w, h);
         added.drawImage(shade.canvas, 0, 0, w, h);
         shade.drawImage(mask.canvas, 0, 0, w, h);
-        blend(shade, palette.existing, 0.52);
-        blend(added, palette.added, 0.92);
+        blend(shade, palette.existing, 0.46);
+        // The hatch distinguishes new shade when a sheet is photocopied.
+        added.globalCompositeOperation = 'source-in';
+        added.fillStyle = palette.added;
+        added.fillRect(0, 0, w, h);
+        added.globalCompositeOperation = 'source-atop';
+        added.beginPath();
+        for (let x = -h; x < w; x += 8) {
+          added.moveTo(x, h);
+          added.lineTo(x + h, 0);
+        }
+        added.lineWidth = 1.4;
+        added.strokeStyle = '#fff7e857';
+        added.stroke();
+        ctx.drawImage(added.canvas, 0, 0, w, h);
         blend(removed, palette.removed, 0.9);
       } else {
         for (const o of base ? model.old : lower ? model.alt : model.add) sweep(shade, o);
-        blend(shade, palette.existing, 0.56);
+        blend(shade, palette.existing, 0.54);
       }
     }
     function paintHours() {
@@ -185,7 +218,8 @@ function makeMap(E, city) {
       ctx.restore();
     }
     if (cumulative && day && study && !target.z) paintHours();
-    for (const a of common) poly(ctx, a.polys, a.h ? '#fffdf8' : palette.unknown, '#7e8790', 0.85);
+    for (const a of common)
+      poly(ctx, a.polys, a.h ? '#fffef9' : palette.unknown, '#818995', compact ? 0.75 : 1);
     for (const a of model.old) poly(ctx, a.polys, base ? palette.old : '#e7e4dc', '#526782', 1.3);
     if (!base)
       for (const a of lower ? model.alt : model.add)
@@ -195,9 +229,14 @@ function makeMap(E, city) {
       for (const o of model.add) if (o.h === 0) poly(ctx, o.polys, null, '#833715', 2);
       ctx.setLineDash([]);
     }
-    poly(ctx, target.polys, null, '#fff', 3.8);
-    poly(ctx, target.polys, null, palette.edge, 2.2);
-    const used = [];
+    poly(ctx, target.polys, null, '#fff', compact ? 3 : 5);
+    poly(ctx, target.polys, null, palette.edge, compact ? 1.8 : 2.8);
+    const small = compact && (h < 245 || w < 380);
+    const used = [
+      [w - 34, 35, 58, 64],
+      [65, h - 24, 130, 42],
+    ];
+    if (!compact) used.push([w - 36, h - 85, 62, 175]);
     function label(t, x, y, f, color, bg, angle = 0, pad = 3) {
       ctx.save();
       ctx.translate(x, y);
@@ -221,23 +260,67 @@ function makeMap(E, city) {
       ctx.restore();
       return width;
     }
-    if (!compact && !cumulative) {
-      const [u, v] = E.center(E.bounds(target.polys));
-      if (X(u) > 50 && X(u) < w - 50 && Y(v) > 65 && Y(v) < h - 38) {
-        const name = short(target.name, 32);
-        const size = label(name, X(u), Y(v), 12, 'white', palette.edge, 0, 6);
-        used.push([X(u), Y(v), size, 24]);
+    if (!compact && !cumulative && !samples && !sketch.length) {
+      // Label outside a small site so the caption cannot cover the change.
+      function callout(box, title, color, side) {
+        const [u, v] = E.center(box),
+          x = X(u),
+          y = Y(v);
+        if (x < 8 || x > w - 8 || y < 16 || y > h - 16) return;
+        const f = w < 500 ? 11 : 12;
+        ctx.font = '600 ' + f + 'px Instrument,Arial';
+        const width = ctx.measureText(title).width + 12;
+        const dx = ((box.r - box.l) * scale) / 2;
+        const anchor = dx + 14 + width / 2;
+        for (const sign of [side, -side, 0]) {
+          const cx = x + sign * anchor;
+          if (
+            cx < width / 2 + 5 ||
+            cx > w - width / 2 - 5 ||
+            used.some(
+              ([u, v, s, t]) =>
+                Math.abs(cx - u) < (s + width) / 2 + 5 && Math.abs(y - v) < t / 2 + 15,
+            )
+          )
+            continue;
+          if (sign) {
+            const start = x + sign * Math.min(dx * 0.48, 34);
+            ctx.beginPath();
+            ctx.moveTo(start, y);
+            ctx.lineTo(cx, y);
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(start, y, 3, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.strokeStyle = '#fff';
+            ctx.stroke();
+          }
+          label(title, cx, y, f, 'white', color, 0, 6);
+          used.push([cx, y, width, 24], [x, y, Math.min(dx * 2, 90), 24]);
+          return;
+        }
       }
-      const [x, y] = E.center(model.box);
       const height = Math.max(
         0,
         ...(base ? model.old : lower ? model.alt : model.add).map((a) => a.h || 0),
       );
-      const txt = height ? height + ' ft' : base ? 'Existing' : 'Removed';
-      if (!used.some(([u, v, s]) => Math.abs(X(x) - u) < s / 2 + 30 && Math.abs(Y(y) - v) < 28)) {
-        const size = label(txt, X(x), Y(y), 13, 'white', base ? palette.old : palette.proposal, 0, 6);
-        used.push([X(x), Y(y), size, 22]);
-      }
+      const txt = height
+        ? (w < 500 ? '' : base ? 'Existing · ' : lower ? 'Capped · ' : 'Proposal · ') +
+          height +
+          ' ft'
+        : base
+          ? model.old.length
+            ? 'Height unknown'
+            : 'Site'
+          : 'Removed';
+      callout(model.box, txt, base ? palette.old : palette.proposal, -1);
+      callout(E.bounds(target.polys), short(target.name, w < 500 ? 21 : 32), palette.edge, 1);
     }
     const names = new Set(),
       segments = [];
@@ -256,7 +339,7 @@ function makeMap(E, city) {
                 ? [1, 0]
                 : [0, 1];
           const [u, v] = clamp(x, dx, 10, w - 10),
-            [b, t] = clamp(y, dy, compact ? 10 : 54, h - 12);
+            [b, t] = clamp(y, dy, 12, h - 12);
           const start = Math.max(u, b, 0),
             end = Math.min(v, t, 1);
           if (start >= end) continue;
@@ -273,10 +356,13 @@ function makeMap(E, city) {
       }
     for (let { name, len, x, y, angle } of segments.sort((a, b) => b.len - a.len)) {
       if (names.has(name)) continue;
-      const f = compact ? 12 : 13;
+      const f = small ? 10.5 : compact || w < 500 ? 12 : 13;
       ctx.font = '600 ' + f + 'px Instrument,Arial';
       const d = ctx.measureText(name).width;
       if (len < d * 0.95) continue;
+      // Normalize to upright text. Nearly vertical labels read from bottom to top.
+      if (Math.abs(angle) > Math.PI / 2) angle += Math.PI;
+      if (Math.abs(Math.sin(angle)) > 0.995) angle = -Math.PI / 2;
       const a = Math.abs(Math.cos(angle)) * d + 12,
         b = Math.abs(Math.sin(angle)) * d + 12;
       if (
@@ -285,14 +371,37 @@ function makeMap(E, city) {
         )
       )
         continue;
-      if (Math.abs(angle) > Math.PI / 2) angle += Math.PI;
       label(name, x, y, f, '#4b5969', null, angle);
       used.push([x, y, a, b]);
       names.add(name);
     }
     if (cumulative && study && day && target.z > 0) {
       paintHours();
-      poly(ctx, target.polys, null, palette.edge, 2.2);
+      poly(ctx, target.polys, null, palette.edge, compact ? 1.8 : 2.8);
+    }
+    if (samples && study && !cumulative && s.altitude > 0) {
+      // Samples come from the worker's geometric rays at the selected elevation.
+      // The contextual shadow plan underneath remains on the ground.
+      const r = Math.max(1, Math.min(5, scale * study.spacing * 0.37));
+      study.pts.forEach(([x, y], i) => {
+        const bits = samples[i],
+          pair = bits & 3;
+        const shaded = bits & (base ? 1 : lower ? 4 : 2);
+        ctx.fillStyle =
+          delta && pair === 2
+            ? palette.added
+            : delta && pair === 1
+              ? palette.removed
+              : shaded
+                ? palette.ink
+                : '#fff';
+        ctx.strokeStyle = shaded ? '#fff' : palette.ink;
+        ctx.lineWidth = Math.min(1, r * 0.45);
+        ctx.beginPath();
+        ctx.arc(X(x), Y(y), r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
     }
     if (sketch.length) {
       ctx.strokeStyle = '#aa4224';
@@ -325,38 +434,36 @@ function makeMap(E, city) {
     ctx.fillRect(20.5 + size, h - 24, 1.5, 6);
     label(unit + ' ft', 22 + size / 2, h - 31, 11, palette.ink, null);
     ctx.save();
-    ctx.translate(w - 34, compact ? 36 : 88);
+    // A fixed north arrow is independent of the sun indicator in the clock.
+    ctx.translate(w - (small ? 21 : 34), small ? 24 : 37);
+    if (small) ctx.scale(0.68, 0.68);
     ctx.beginPath();
     ctx.arc(0, 0, 26, 0, Math.PI * 2);
-    ctx.fillStyle = '#fffdf8eb';
+    ctx.fillStyle = '#fffffbf5';
     ctx.fill();
-    if (s.altitude > 0 && !cumulative) {
-      ctx.beginPath();
-      ctx.arc(s.x * 22, -s.y * 22, 5, 0, Math.PI * 2);
-      ctx.fillStyle = '#f6af24';
-      ctx.fill();
-    }
+    ctx.strokeStyle = '#c1c9c6';
+    ctx.lineWidth = 1;
+    ctx.stroke();
     ctx.fillStyle = palette.ink;
     ctx.beginPath();
-    ctx.moveTo(0, -7);
-    ctx.lineTo(7, 14);
-    ctx.lineTo(0, 9);
-    ctx.lineTo(-7, 14);
+    ctx.moveTo(0, -6);
+    ctx.lineTo(8, 16);
+    ctx.lineTo(0, 11);
+    ctx.lineTo(-8, 16);
+    ctx.closePath();
     ctx.fill();
-    label('N', 0, -14, 11, palette.ink, null);
+    ctx.strokeStyle = palette.ink;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, -4);
+    ctx.lineTo(7, 15);
+    ctx.lineTo(0, 10);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    label('N', 0, -14, 12, palette.ink, null);
     ctx.restore();
-    if (!compact) {
-      const text =
-        'Cambridge GIS  /  ' + (cumulative ? 'Daily loss' : 'Ground  ·  ' + formatTime(s.minute));
-      ctx.font = '500 11px Instrument,Arial';
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#fffdf7eb';
-      ctx.fillRect(w - ctx.measureText(text).width - 24, h - 32, ctx.measureText(text).width + 16, 22);
-      ctx.fillStyle = palette.ink;
-      ctx.fillText(text, w - 16, h - 17);
-    }
   }
-  return { fit, render };
+  return { fit, render, fitComparison, sweptBounds };
 }
 const bins = ['#d4e9df', '#ffdd93', '#f6a24e', '#e16b37', '#ad422f', '#6c253b'];
 function lossColor(t) {
@@ -368,20 +475,31 @@ function legend(mode) {
       ? ['0', '<30', '30–59', '60–89', '90–119', '120+ min'].map((t, i) => [bins[i], t])
       : mode === 'diff'
         ? [
-            ['#afb5bd', 'Existing shade'],
+            ['#b8bfc6', 'Existing shade'],
             [palette.added, 'New shade'],
             [palette.removed, 'Sun regained'],
           ]
-        : [['#afb5bd', 'Shade']];
+        : [['#abb5c1', 'Shade']];
   marks.push(
     [
       mode === 'old' ? palette.old : palette.proposal,
-      mode === 'old' ? 'Current building' : mode === 'alt' ? 'Lower option' : 'Test building',
+      mode === 'old' ? 'Current building' : mode === 'alt' ? 'Capped design' : 'Proposal',
     ],
     [palette.edge, 'Study area'],
     [palette.unknown, 'Unknown height'],
   );
   return marks
-    .map(([color, t]) => '<span><i style="background:' + color + '"></i>' + t + '</span>')
+    .map(
+      ([color, t]) =>
+        '<span><i class="' +
+        (color === palette.edge ? 'outline' : color === palette.added ? 'hatch' : '') +
+        '" style="background-color:' +
+        color +
+        '"></i>' +
+        t +
+        '</span>',
+    )
     .join('');
 }
+
+if (typeof module !== 'undefined') module.exports = { makeMap, palette };

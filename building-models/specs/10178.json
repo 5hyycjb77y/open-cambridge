@@ -1,0 +1,522 @@
+{
+ "address": "15 Royal Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 10178,
+ "lot": "230-137",
+ "building_id": "198-36",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755364.9190283887,
+   2964432.599491597
+  ],
+  "x_axis_deg": 150.85566284316263,
+  "z0_navd88_ft": 40.616716666666655
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/96/73.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "86d04928a17c0fd22ee1e94248019eec6e03cc80bb96c96f284b23a0144978b4"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_19546_17437.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/19546",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,344"
+     ],
+     [
+      "Year Built",
+      "1939"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      672.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      240.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      492.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      29.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      672.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      180.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "fc928343865d7ad6d122afa211f0fadec3a0e475",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 851,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.991,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 851,
+   "covered": 1.0,
+   "median_ft": 0.74,
+   "bias_ft": -0.02,
+   "within_1ft": 0.934,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 693,
+   "assessor_sqft": 672,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 62
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "15 Royal Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.9,
+    13.0,
+    20.0
+   ],
+   "A.fr": [
+    -14.9,
+    -13.0,
+    20.4
+   ],
+   "A.bl": [
+    14.6,
+    13.0,
+    20.0
+   ],
+   "A.br": [
+    14.6,
+    -13.0,
+    20.4
+   ],
+   "A.r0": [
+    -14.9,
+    -0.3,
+    28.6
+   ],
+   "A.r1": [
+    14.6,
+    -0.3,
+    28.6
+   ],
+   "c1.fl": [
+    0.2,
+    3.2,
+    29.8
+   ],
+   "c1.fr": [
+    0.2,
+    0.7,
+    29.8
+   ],
+   "c1.bl": [
+    2.6,
+    3.2,
+    29.8
+   ],
+   "c1.br": [
+    2.6,
+    0.7,
+    29.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -19.0,
+      -8.8
+     ],
+     [
+      -18.9,
+      -1.8
+     ],
+     [
+      -14.9,
+      -1.8
+     ],
+     [
+      -14.7,
+      -8.8
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -18.9,
+    "z": 2.6,
+    "span": [
+     -7.6,
+     -2.7
+    ],
+    "count": 4,
+    "run": 0.83,
+    "back": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -14.09,
+      12.29
+     ],
+     [
+      14.09,
+      12.29
+     ],
+     [
+      14.09,
+      -12.29
+     ],
+     [
+      -13.99,
+      -12.29
+     ],
+     [
+      -14.19,
+      -1.79
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0006,
+       -0.6471,
+       28.595
+      ],
+      [
+       0.0015,
+       0.6559,
+       29.0611
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.75,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.43
+    ],
+    "turn": [
+     -14.14,
+     5.25,
+     -0.41
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.83,
+     18.75
+    ],
+    "turn": [
+     -14.14,
+     5.25,
+     -0.41
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.59
+    ],
+    "turn": [
+     -14.09,
+     -7.04,
+     1.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.99,
+     19.08
+    ],
+    "turn": [
+     -14.09,
+     -7.04,
+     1.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.36,
+     0.0,
+     9.36
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.59
+    ],
+    "turn": [
+     0.05,
+     -12.29,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.36,
+     0.0,
+     9.36
+    ],
+    "width": 2.9,
+    "z": [
+     13.99,
+     19.08
+    ],
+    "turn": [
+     0.05,
+     -12.29,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.14,
+     6.14
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.42
+    ],
+    "turn": [
+     14.09,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.14,
+     6.14
+    ],
+    "width": 2.9,
+    "z": [
+     13.82,
+     18.73
+    ],
+    "turn": [
+     14.09,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.39,
+     -0.0,
+     9.39
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.42
+    ],
+    "turn": [
+     0.0,
+     12.29,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.39,
+     -0.0,
+     9.39
+    ],
+    "width": 2.9,
+    "z": [
+     13.82,
+     18.73
+    ],
+    "turn": [
+     0.0,
+     12.29,
+     -90.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#94747c",
+   "trim": "#e4dce0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

@@ -1,0 +1,391 @@
+{
+ "address": "29 Winter St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6975,
+ "lot": "21-122",
+ "building_id": "379-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769430.0001037804,
+   2961112.3021631935
+  ],
+  "x_axis_deg": 80.65158179157496,
+  "z0_navd88_ft": 11.089216666666651
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/00/00/13.JPG",
+    "taken": "",
+    "server_date": null,
+    "sha256": "3447bf7cb2fe77fe3bd6e864459aa09583bb0a534c4ef07bda3a0269d239b553"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/01/76/97.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "e5ee63fe9de87d594beee90fd503e57363d3df00f504af7dc6d2c6e13617b7af"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0142/2_142824.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "d366b3d6116be058c6d2380594276e50f3ae0e38b1438d7676400b8a158b8d16"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_185811_25436.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/185811",
+    "exterior": [
+     [
+      "Style",
+      "CAPE-COD"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "768"
+     ],
+     [
+      "Year Built",
+      "1840"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      512.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      16.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      512.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      512.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "62eb718599579ba04d559e66e0087fadfa85719c",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 666,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.998,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 666,
+   "covered": 1.0,
+   "median_ft": 0.86,
+   "bias_ft": -0.78,
+   "within_1ft": 0.616,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 527,
+   "assessor_sqft": 512,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 4,
+   "guess": 26
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "29 Winter St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.5,
+    8.7,
+    15.1
+   ],
+   "A.fr": [
+    -16.5,
+    -8.8,
+    14.9
+   ],
+   "A.bl": [
+    16.5,
+    8.7,
+    15.1
+   ],
+   "A.br": [
+    16.5,
+    -8.8,
+    14.9
+   ],
+   "A.r0": [
+    -16.5,
+    0.2,
+    22.3
+   ],
+   "A.r1": [
+    16.5,
+    0.2,
+    22.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -5.7,
+      -12.0
+     ],
+     [
+      -5.7,
+      -8.7
+     ],
+     [
+      -0.1,
+      -8.7
+     ],
+     [
+      -0.1,
+      -12.0
+     ]
+    ],
+    "z": [
+     "ground",
+     2.8
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -5.7,
+    "z": 2.8,
+    "span": [
+     -12.1,
+     -8.7
+    ],
+    "count": 3,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": -0.1,
+    "z": 2.8,
+    "span": [
+     -12.1,
+     -8.7
+    ],
+    "count": 3,
+    "run": 1.0,
+    "back": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -16.02,
+      8.32
+     ],
+     [
+      15.92,
+      8.22
+     ],
+     [
+      15.92,
+      -8.32
+     ],
+     [
+      -15.92,
+      -8.22
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.018,
+       0.8318,
+       22.3001
+      ],
+      [
+       -0.025,
+       -0.8915,
+       22.6771
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.52,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.97,
+     0.05,
+     0.35
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.61,
+     0.0,
+     10.61
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -8.27,
+     89.82
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.92,
+     -0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.65,
+     0.0,
+     10.65
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.05,
+     8.27,
+     -90.18
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#5c5c6c",
+   "trim": "#b4b8c0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

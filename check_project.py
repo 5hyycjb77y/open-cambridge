@@ -45,16 +45,18 @@ def main():
     run(python, "check_review.py", "CAM-01", "examples/112-berkshire-area.json")
     if args.viewer:
         run(python, "docs/audit/landmarks.py")
+        run(python, "buildings/build.py", "--check")
         run("node", "docs/audit/traffic-rates.mjs")
         run("node", "docs/audit/bike_review.mjs")
         run("node", "docs/audit/river_review.mjs")
         for script in ("grid/atlas.js", "examples/berkshire/block.js", "verify/review.js", "housing/app.js",
-                       "postcards/studio.mjs", "trees/finder.mjs", "topo/app.mjs", "topo/cog.mjs"):
+                       "postcards/studio.mjs", "trees/finder.mjs", "topo/app.mjs", "topo/cog.mjs",
+                       "buildings/app.mjs"):
             run("node", "--check", script)
         run("node", "postcards/build.mjs", "--check")
         run(python, "trees/build.py", "--check")
         folders = ("viewer", "viewer/higher-ed", "parking", "traffic", "journey/central", "tour", "tour/people", "tour/then", "tour/stata",
-                   "postcards", "trees", "grid", "shadow", "addresses", "evidence", "topo")
+                   "postcards", "trees", "grid", "shadow", "addresses", "evidence", "topo", "buildings")
         tests = sorted(p.relative_to(ROOT) for folder in folders for p in (ROOT / folder).glob("*.test.mjs"))
         for script in ("lots/app.js", "lots/map.js", "capacity/app.js", "parking/app.js", "traffic/app.js"):
             run("node", "--check", script)
@@ -62,7 +64,7 @@ def main():
         run("node", "--test", *map(str, workbooks), "capacity/model.test.cjs")
         run("node", "--test", *map(str, tests), "viewer/test-streetlinks.mjs")
         run("node", "--test", "examples/may-lawn-curb/test-checker.mjs")
-        run("node", "--test", "shadow/engine.test.cjs", "shadow/neighbors.test.cjs")
+        run("node", "--test", "shadow/engine.test.cjs", "shadow/map.test.cjs", "shadow/neighbors.test.cjs")
         run("node", "viewer/coverage.cjs", "--check")
     print("Open Cambridge checks passed.")
 

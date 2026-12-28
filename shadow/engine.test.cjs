@@ -102,7 +102,11 @@ const winter = '2026-12-21';
 const wall = site(-30, -20, 30, -10);
 const building = (row, h, ring) => ({ row, h, polys: [[ring]] });
 function scene(buildings, changes, cap = 100, ring = site(-5, 0, 5, 5), z = 0) {
-  return engine.prepare(engine.dataset({ buildings }), { changes, cap, target: { polys: [[ring]], z } });
+  return engine.prepare(engine.dataset({ buildings }), {
+    changes,
+    cap,
+    target: { polys: [[ring]], z },
+  });
 }
 
 test('demolition reverses new shade, and below-horizon hours are absent', () => {
@@ -232,4 +236,13 @@ test('digitized rings reject invalid shapes and allow concave and collinear outl
     [0, 0, 8, 0, 8, 8, 4, 0, 0, 8], // non-adjacent touching
   ])
     assert.equal(engine.valid(ring), false, String(ring));
+});
+
+test('instant samples retain the exact before, after and capped states for each point', () => {
+  const pts = [0, 1, 2, 3, 4, 5, 6, 7];
+  const study = { m: { loc }, pts, shade: (_, i) => i };
+  const bits = new Uint8Array(pts.length);
+  assert.deepEqual(engine.instant(study, winter, 720, bits), [4, 4, 4, 2, 2]);
+  assert.deepEqual([...bits], pts);
+  assert.equal(engine.instant(study, winter, 1080, bits), null);
 });

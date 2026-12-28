@@ -1,0 +1,535 @@
+{
+ "address": "7 Cottage St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4450,
+ "lot": "106-12",
+ "building_id": "649-22",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762792.7484094326,
+   2957364.826342591
+  ],
+  "x_axis_deg": 50.314279008310706,
+  "z0_navd88_ft": 12.631208333333408
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0137/IMG_2412_137227.JPG",
+    "taken": "2016-05-24",
+    "server_date": "Wed, 25 May 2016 01:06:00 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_6495_13132.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6495",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,785"
+     ],
+     [
+      "Year Built",
+      "1835"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1020.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      28.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      1020.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1020.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "43bce37895ef9ba1c39e2bb8eb756d950bfa5aa6",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1247,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.04,
+   "within_1ft": 0.982,
+   "over_3ft": 0.013,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1247,
+   "covered": 1.0,
+   "median_ft": 2.61,
+   "bias_ft": 2.61,
+   "within_1ft": 0.006,
+   "over_3ft": 0.184
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1043,
+   "assessor_sqft": 1020,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 52
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "7 Cottage St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.1,
+    16.0,
+    13.1
+   ],
+   "A.fr": [
+    -16.1,
+    -16.0,
+    13.5
+   ],
+   "A.bl": [
+    18.4,
+    16.0,
+    13.1
+   ],
+   "A.br": [
+    18.4,
+    -16.0,
+    13.5
+   ],
+   "A.r0": [
+    -16.1,
+    -0.4,
+    25.9
+   ],
+   "A.r1": [
+    18.4,
+    -0.4,
+    25.9
+   ],
+   "c1.fl": [
+    -10.7,
+    1.3,
+    28.3
+   ],
+   "c1.fr": [
+    -10.7,
+    -1.9,
+    28.3
+   ],
+   "c1.bl": [
+    -7.6,
+    1.3,
+    28.3
+   ],
+   "c1.br": [
+    -7.6,
+    -1.9,
+    28.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -16.0,
+    "z": 2.6,
+    "span": [
+     -1.0,
+     2.9
+    ],
+    "count": 3,
+    "run": 1.1,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -15.41,
+      -4.01
+     ],
+     [
+      -20.76,
+      -4.01
+     ],
+     [
+      -20.81,
+      -3.08
+     ],
+     [
+      -20.74,
+      3.81
+     ],
+     [
+      -16.21,
+      3.81
+     ],
+     [
+      -16.21,
+      15.01
+     ],
+     [
+      17.41,
+      15.01
+     ],
+     [
+      17.41,
+      -15.21
+     ],
+     [
+      -15.41,
+      -15.21
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0152,
+       0.8042,
+       26.4041
+      ],
+      [
+       0.0048,
+       -0.7905,
+       25.918
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.83,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -10.7,
+     -7.6,
+     -1.9,
+     1.3
+    ],
+    "z": [
+     23.6,
+     28.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.41,
+     -9.61,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.94,
+     0.0,
+     10.94
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     1.0,
+     -15.21,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.07,
+     0.0,
+     10.07
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     17.41,
+     -0.1,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.21,
+     0.0,
+     11.21
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.6,
+     15.01,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.21,
+     9.41,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -18.48,
+     3.81,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     14.9,
+     20.1
+    ],
+    "turn": [
+     -18.48,
+     3.81,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -20.77,
+     0.36,
+     -0.58
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.9,
+     20.1
+    ],
+    "turn": [
+     -20.77,
+     0.36,
+     -0.58
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -18.09,
+     -4.01,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.21,
+     20.41
+    ],
+    "turn": [
+     -18.09,
+     -4.01,
+     90.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#c3c79e",
+   "trim": "#e4e6d8",
+   "roof": "#6d6d6d"
+  },
+  "fill": false
+ }
+}

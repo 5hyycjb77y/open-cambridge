@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Draw your block · Open Cambridge</title>
+  <meta name="description" content="Find a Cambridge building, check what’s been drawn and share one detail about a door, window, porch or roof.">
+  <link rel="icon" href="../home/block.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#find">Skip to buildings</a>
+<header>
+  <a class="brand" href="../"><img src="../home/block.svg" alt="" width="38" height="38">Open Cambridge</a>
+  <nav aria-label="Contributing"><a href="../verify/">Check a record</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/building-models/WORKFLOW.md">Model guide</a>
+    <a href="https://github.com/burhanazeem/open-cambridge/issues/173">Work board ↗</a></nav>
+</header>
+<main>
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">Community drawings &nbsp; / &nbsp; Walk</p>
+      <h1 id="title">Draw your block</h1>
+      <p class="pitch">Which side is the door on? How many windows face the street? One detail can improve a building. No code needed.</p>
+      <p>Pick a roof, a porch or one wall. Check what’s here and <a href="https://github.com/burhanazeem/open-cambridge/issues/173">compare notes on GitHub</a>. Two people can work on the same place.</p>
+    </div>
+    <figure aria-label="Compare the same view in Illustrated Walk">
+      <div class="image">
+        <img id="photo" width="850" height="468" src="views/6984-after.webp" alt="883 Cambridge Street in Illustrated Walk after the storefront and roof work">
+        <div class="switch" role="group" aria-label="Illustrated Walk comparison">
+          <button type="button" id="before" aria-pressed="false">Before</button>
+          <button type="button" id="after" aria-pressed="true">After</button>
+        </div>
+      </div>
+      <figcaption>
+        <span aria-live="polite"><a href="?q=%236984#find" id="example">883 Cambridge St</a> <span id="feature">Roof and storefront</span></span>
+        <span class="arrows"><button id="back" aria-label="Previous example">←</button><button id="forward" aria-label="Next example">→</button></span>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="find" aria-labelledby="finder">
+    <div class="sectionHead"><h2 id="finder">Find a building</h2><p id="snapshot"></p></div>
+    <form id="filters" role="search">
+      <label class="query">Address, lot, building ID or #row
+        <input type="search" id="q" name="q" placeholder="Try 286 Concord Ave or #16813" autocomplete="off">
+      </label>
+      <label>Work to explore<select id="filter" name="filter"><option value="all">All structures</option></select></label>
+      <label>House numbers<select id="side" name="side"><option value="">Odd and even</option><option value="odd">Odd only</option><option value="even">Even only</option></select></label>
+      <button class="clear" type="reset">Reset</button>
+    </form>
+    <div id="shortcuts" aria-label="Suggested searches"></div>
+    <div class="toolbar">
+      <span id="status" role="status">Loading footprints…</span>
+      <button id="draft" class="primary" disabled>Plan a group</button>
+    </div>
+    <div id="selection" aria-label="Selected buildings"></div>
+    <p class="help" id="hint">Use the boxes to group up to five structures. Outlines point north.</p>
+    <div id="activity-box">
+      <button id="activity" class="inline" disabled>Check GitHub mentions</button>
+      <span id="where" role="status">Look for matching rows in public issues, PRs and work board comments. Searches and drafts stay here.</span>
+    </div>
+    <noscript>The directory needs JavaScript. <a href="https://github.com/burhanazeem/open-cambridge/issues/173">See the starter tasks on GitHub</a>.</noscript>
+    <div id="rows"></div>
+    <nav class="paging" aria-label="Building results">
+      <button id="prev" disabled>← Previous</button>
+      <span id="page"></span>
+      <button id="next" disabled>Next →</button>
+    </nav>
+  </section>
+  <details id="about"><summary>What counts as a study?</summary>
+    <p>The <a href="https://github.com/burhanazeem/open-cambridge/blob/main/docs/audit/landmarks.md">study ledger</a> covers recorded research and individual drawings. The <a href="https://github.com/burhanazeem/open-cambridge/tree/main/building-models/specs">model collection</a> also has starting shapes with estimated windows. Some places appear in both. Photo readings and estimated openings describe the saved model. Illustrated Walk estimates window positions separately unless a drawing supplies them.</p>
+    <p>“Good first checks” are numbered buildings with one primary structure, at least 85% on the main lot and no linked permit, individual study, roof correction or saved model in this index. A home eligible for estimated details may show fewer or no details after clearance checks. This page reads the bundled snapshot, including a fringe outside Cambridge. Check GitHub for newer work. Nothing on this page assigns a building.</p>
+    <p>The heading shows the primary lot’s label. An additional street address only appears if the City lists it on both this lot and building ID. Odd and even searches use the first number in the lot label.</p>
+    <p>Roof differences compare the model with the 2021 laser scan. The roof filter flags a missing comparison or a median difference above half a foot. Check the edges even when the median is small. The floor area filter flags differences above 20% against the assessor’s figure. Surveys may cover different dates, parts or levels.</p>
+    <p>To split a block, choose “This street” and filter by odd or even numbers. Compare notes on <a href="https://github.com/burhanazeem/open-cambridge/issues/173">the work board</a> before starting. Two people can check different walls or dates on the same building. A shared list includes only the row numbers, snapshot and part.</p>
+    <p>The comparisons show <a href="https://github.com/burhanazeem/open-cambridge/pull/174">before</a> and <a href="https://github.com/burhanazeem/open-cambridge/pull/180">after</a> in Illustrated Walk with the same camera and daylight. The Geometry links show the original City mesh or footprint.</p>
+  </details>
+</main>
+<footer><a href="../">Open Cambridge</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/CONTRIBUTING.md">How to contribute</a><a href="https://github.com/burhanazeem/open-cambridge/pulls">Open pull requests ↗</a></footer>
+<dialog id="plan" aria-labelledby="plan-title">
+  <form method="dialog"><button class="close" aria-label="Close work note">×</button></form>
+  <h2 id="plan-title">Share a work note</h2>
+  <div id="picked"></div>
+  <label>Part to check<select id="part"></select></label>
+  <label>Your note<textarea id="note" rows="9"></textarea></label>
+  <p class="help">Mention the side and date. Link to a public source. Keep original photos, faces, plates and personal details private.</p>
+  <div class="controls"><button id="copy" class="primary">Copy note</button><button id="share">Copy list link</button></div>
+  <div id="feedback" role="status"></div>
+  <p>Paste into <a href="https://github.com/burhanazeem/open-cambridge/issues/173#issuecomment-8126211321" target="_blank" rel="noopener">the shared thread ↗</a> or <a id="github" target="_blank" rel="noopener">draft a work note ↗</a>. You review and post it on GitHub.</p>
+</dialog>
+</body>
+</html>

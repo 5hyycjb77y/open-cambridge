@@ -6,7 +6,10 @@ labels: building-model
 ---
 
 **Which building?**
-Address, or its link from https://www.cambridgema.gov/propertydatabase
+Address or property link. [Look up the building](https://burhanazeem.github.io/open-cambridge/buildings/) to include its snapshot, row, ID and lot or paste a list link. A shared address can have more than one building.
+
+**Which part could someone help with?**
+Check [the building work board](https://github.com/burhanazeem/open-cambridge/issues/173) for related work. A roof, one wall, a porch or another view of a saved model is enough to start.
 
 **What would a street photo miss?**
 Back or side porches, bays, windows, steps, recent changes. Say how you know and roughly when you saw it. "Four steps to the back porch, lattice below it, seen in 2026" is perfect.
