@@ -307,37 +307,91 @@ function rogers(f, p) {
 
 // Both wings are split away from the tower in the City mesh. In the tower
 // frame their planes are 0.9 ft behind the face, 65.1 and 65.4 ft wide.
-function hall(f, p) {
-  const { w } = f,
-    c = w / 2,
-    { box, glass } = p,
-    brown = 0x795442,
-    granite = 0xc4b9a7;
-  for (const dir of [-1, 1]) {
-    const mid = c + dir * (c + 32.5);
-    box(mid, 0.05, -0.8, 64.97, 49.7, 0.46, granite);
-    for (const y of [1, 4, 18.6, 20, 38.9, 49]) box(mid, y, -0.39, 65, 0.99, 1.4, brown);
-    if (f.fine) for (let j = 0; j < 37; j++) box(mid, j * 1.34, -0.54, 65, 0.063, 0.14, 0x918479);
+// The clock has its own narrow plane. Use the real wing planes for
+// the arches, rather than drawing a second facade behind the tower.
+const brown = 0x795442;
+function hallWing(f, p) {
+  const { w, h, front } = f;
+  const { box } = p, c = w / 2;
+  const outer = w > 90;
+  const rear = w > 56 && w < 64;
+  const court = w < 34;
+  box(c, .02, .09, w, 4.61, .65, brown);
+  for (const y of [1, 4, 18.6, 20, 38.9, 49]) box(c, y, .43, w + .08, .99, 1.4, brown);
+  box(c, h - .71, .51, w + .52, .59, 1.48, iron);
+  for (const x of [.8, w - .8]) box(x, 1.85, .39, .29, h - 2.62, .42, 0x574d45);
+
+  function lower(x, width) {
+    light(p, x, 6, width, 10.92, .47, brown);
+    box(x, 13.33, .76, width + .66, .54, .73, brown);
+    for (const s of [-1, 1]) box(x + s * (width / 2 + .37), 5.6, .38, .74, 11.94, .57, brown);
+  }
+  function arch(x) {
+    light(p, x, 21, 6.53, 11.5, .47, brown);
+    vault(box, x, 32.5, .78, 7.02, 3.95, brown);
+    vault(box, x, 32.5, .59, 8.21, 4.74, brown);
+    for (const s of [-1, 1]) box(x + s * 3.79, 20.98, .76, 1.03, 11.54, 1.23, brown);
+    box(x, 21, 1, .25, 14, .34, brown);
+  }
+  function pair(x) {
+    for (const s of [-1, 1]) light(p, x + 1.61 * s, 41, 2.5, 6.38, .55, brown, 4);
+    box(x, 40.65, .79, .62, 7.26, .6, brown);
+  }
+  if (front) {
     for (let j = 0; j < 5; j++) {
-      const x = c + dir * (c + 9.2 + j * 11.56);
-      light(p, x, 6, 6.27, 10.92, -0.37, brown, 1);
-      light(p, x, 21, 6.53, 11.5, -0.37, brown, 1);
-      vault(box, x, 32.5, -0.1, 7.02, 3.95, brown);
-      vault(box, x, 32.5, -0.29, 8.21, 4.74, brown);
-      for (let a of [-1, 1]) box(x + a * 3.79, 20.98, -0.12, 1.03, 11.54, 1.23, brown);
-      box(x, 21, 0.12, 0.25, 14, 0.34, brown);
-      for (const a of [-1, 1]) light(p, x + 1.61 * a, 41, 2.5, 6.38, -0.29, brown, 4);
+      const x = c + (j - 2) * 11.56;
+      lower(x, 6.27);
+      arch(x);
+      pair(x);
     }
-    for (const offset of [34.7, 54.6]) {
-      const x = c + dir * offset;
-      box(x, 51, -2.4, 8.77, 11, 0.94, brown);
-      for (const a of [-1, 1]) {
-        light(p, x + a * 1.69, 53.1, 2.72, 7.31, -1.76, brown, 4);
-        box(x + a * 2.3, 65.61, -2.29, 10.1, 0.83, 1.74, brown, -a * 1.09);
+    // Fit the two dormers per wing to the roof tile, measured from
+    // the tower end of the wall. Keep the gable filled at a low angle.
+    for (const offset of [21.2, 41.1]) {
+      const x = f.X < 1700 ? w - offset : offset;
+      box(x, 50.2, -1.82, 8.94, 11.8, .94, brown);
+      for (let i = 0; i < 12; i++)
+        box(x, 61.8 + .69 * i, -1.79, 8.89 - .74 * i, .73, .84, brown);
+      for (const dir of [-1, 1]) {
+        light(p, x + dir * 1.69, 53.1, 2.72, 7.31, -1.18, brown, 4);
+        box(x + dir * 2.25, 65.61, -1.52, 10.12, .87, 1.74, brown, -dir * 1.09);
+      }
+      box(x, 61.2, -1.15, 9.6, .5, .97, brown);
+      box(x, 70.1, -1.92, .63, 1.57, .63, brown);
+    }
+  } else if (outer) {
+    // From the street to the chambers. Three arches give way to
+    // tall square-headed bays under the paired attic lights.
+    const at = t => w * (f.u > 0 ? t : 1 - t);
+    const east = f.u > 0;
+    const first = east ? [.106, .206, .307, .405, .603, .895] : [.1, .227, .357, .5, .635, .776, .898];
+    for (const t of first) lower(at(t), 5.76);
+    for (let i = 0; i < 6; i++) {
+      const x = at((i + .68) / 6.36);
+      pair(x);
+      if (i < 3) arch(x);
+      else {
+        light(p, x, 21, 6.4, 16.91, .41, brown);
+        box(x, 21, .78, .77, 17.53, .64, brown);
+        box(x, 32.03, .78, 7.15, .78, .64, brown);
+        for (const s of [-1, 1]) box(x + s * 3.62, 20.99, .61, .83, 17.86, 1.03, brown);
       }
     }
+    box(at(.51), 2, .59, .45, h - 3, .49, 0x574d45);
+  } else {
+    // The historic plan has two high chambers at the back, with
+    // high lights in the frieze. Keep the lower wall between them solid.
+    const n = rear ? 5 : court ? 2 : 3;
+    for (let j = 0; j < n; j++) {
+      const x = w * (j + .5) / n;
+      lower(x, 5.56);
+      if (!rear) light(p, x, 22, 5.32, 14.02, .49, brown);
+      pair(x);
+    }
   }
-  if (f.fine) for (let j = 0; j < 77; j++) box(c, j * 1.34, 0.06, w, 0.065, 0.14, 0x918479);
+}
+
+function hallTower(f, p) {
+  const { w } = f, c = w / 2, { box } = p;
   stairs(p, c, 18.1, 5.4, 10, 12, 5.58);
   light(p, c, 5.44, 9.43, 8.85, 0.55, brown, 4);
   for (const dir of [-1, 1]) {
@@ -364,13 +418,16 @@ function hall(f, p) {
     for (const j of [-1, 1]) light(p, x + j * 2.47, 101.41, 4.17, 14.6, 0.31, brown, 4);
     box(x, 101.4, 0.84, 0.6, 18, 0.64, brown);
   }
-  // The tower extends 28 feet behind the street face. Turn the same dial
-  // and paired openings onto the two sides visible along the avenue.
+  // The 28 ft tower has four dials. Leave its lower section behind the roof.
   dial(box, c);
-  for (const dir of [-1, 1]) {
-    const side = (x, y, z, width, height, depth, color, tilt = 0) =>
-      box(c + dir * (c + z), y, -14 - dir * x, width, height, depth, color, tilt, dir * half);
-    side(0, 73, 0.15, 27.9, 54, 0.51, granite);
+  for (const dir of [-1, 0, 1]) {
+    const side = (x, y, z, width, height, depth, color, tilt = 0) => dir
+      ? box(c + dir * (c + z), y, -14 - dir * x, width, height, depth, color, tilt, dir * half)
+      : box(c - x, y, -28 - z, width, height, depth, color, tilt, Math.PI);
+    if (dir) for (const y of [56, 66.91, 77.82]) for (const x of [-2.49, 2.49]) {
+      side(x, y, .22, 2.51, 5.84, .62, brown);
+      side(x, y + .31, .55, 1.86, 5.11, .22, iron);
+    }
     for (const y of [99, 100.38, 124, 126]) side(0, y, 0.48, 28.2, 0.98, 1.51, brown);
     for (const x of [-5.63, 5.63]) {
       side(x, 101.4, 0.45, 9.15, 14.61, 0.41, iron);
@@ -710,7 +767,8 @@ export function southDesign(f, pen, study, shops, { storefront, arch }) {
   else if (kind === "rogers") rogers(f, pen);
   else if (kind === "institute" && h > 50) bosworth(f, pen);
   else if (kind === "stratton" && front && w > 90 && h > 51) stratton(f, pen);
-  else if (kind === "hall" && front && w > 26 && w < 29 && h > 120) hall(f, pen);
+  else if (kind === "hall" && front && w > 26 && w < 29 && h > 120) hallTower(f, pen);
+  else if (kind === "hall" && h > 50 && h < 52 && w > 30) hallWing(f, pen);
   else if (kind === "engine" && front && w > 54) firehouse(f, pen);
   else if (kind === "post" && front && w > 145) post(f, pen);
   else if (kind === "ymca" && front && w > 110) association(f, pen);
