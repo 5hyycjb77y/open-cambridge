@@ -31,6 +31,19 @@ Routes are found in the browser. Addresses are not sent anywhere, stored or put 
 - Walkers and bikes never use Concord Turnpike (Route 2) or the Memorial Drive overpass. They avoid a few other highway-type roads when there is a reasonable alternative.
 - `viewer/commute-path.mjs` then moves the line to a lane, the right edge of the road or a sidewalk, and rounds the corners.
 
+## Where the code is
+
+| File | What it does |
+| --- | --- |
+| `commute_graph.py` | Writes the street network, `walk/commute-graph.json.gz`, from the City centerlines |
+| `viewer/commute-route.mjs` | Finds the route |
+| `viewer/commute-path.mjs` | Turns the route into a smooth trip with a position for every moment |
+| `viewer/commute.mjs` | Keeps the trip's clock, speeds and block loading |
+| `viewer/commute-panel.mjs` | The panel for the addresses, mode, time and playback |
+| `viewer/walk.js`, `viewer/walk-traffic.js` | Draw the trip in Walk, and move simulated traffic with its clock |
+
+Where Memorial Drive passes under the Longfellow Bridge, a trip follows the road below the deck and the camera ducks under it.
+
 ## Repairs to the street lines
 
 `commute_graph.py` starts from the repaired network in `traffic/build.py` and changes three more things. The City file and the traffic simulation are untouched.
