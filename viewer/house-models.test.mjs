@@ -106,6 +106,16 @@ test("A model never replaces a protected drawing", async () => {
     assert.ok(custom.has(+row), "City walls " + row);
     assert.ok(ordinary.includes(+row), "Keep the residential frontage available on row " + row);
   }
+  // These holds protect another building. A held model itself may be ineligible.
+  const held = JSON.parse(readFileSync(new URL("viewer/homes/neighbor-walls.json", root)));
+  for (const [row, id] of Object.entries(held)) {
+    assert.ok(custom.has(+row), "Protect the neighboring home beside " + row);
+    const saved = JSON.parse(readFileSync(new URL("building-models/specs/" + row + ".json", root)));
+    assert.equal(saved.building_id, id);
+    assert.equal(index.rows[row], undefined);
+  }
+  // 5093 needs the primary homes on both overlapping lots to remain eligible.
+  for (const row of [5093, 5086, 5117]) assert.ok(ordinary.includes(row), "Green Street wing " + row);
   assert.ok(ordinary.some(row => !custom.has(row)), "defaults remain open to a model");
   assert.deepEqual(Object.keys(index.rows).filter((row) => custom.has(+row)).map((row) => [row, custom.get(+row)]), []);
 });

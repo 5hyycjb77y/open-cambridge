@@ -1,0 +1,605 @@
+{
+ "address": "6 King St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 12066,
+ "lot": "200-3",
+ "building_id": "87-36",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   757709.6609531649,
+   2967185.8457592255
+  ],
+  "x_axis_deg": -116.79572223015742,
+  "z0_navd88_ft": 26.870024999999806
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0141/IMG_3384_141581.JPG",
+    "taken": "2018-02-14",
+    "server_date": null,
+    "sha256": "16f7719e4e088f3d4002c810bf1c4da93efee63cc683d5573f7300392d8881a1"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_16903_16389.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/16903",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,373"
+     ],
+     [
+      "Year Built",
+      "1898"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      955.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      925.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      144.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      925.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      955.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      30.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "d443516c3a7b7ddee112537d9eb0983bcd070353",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 760,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.0,
+   "within_1ft": 0.999,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 760,
+   "covered": 1.0,
+   "median_ft": 1.06,
+   "bias_ft": 1.05,
+   "within_1ft": 0.454,
+   "over_3ft": 0.021
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 981,
+   "assessor_sqft": 955,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 4,
+   "guess": 79
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "6 King St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.9,
+    13.8,
+    23.6
+   ],
+   "A.fr": [
+    -17.9,
+    -13.7,
+    24.1
+   ],
+   "A.bl": [
+    20.6,
+    13.8,
+    23.6
+   ],
+   "A.br": [
+    20.6,
+    -13.7,
+    24.1
+   ],
+   "A.r0": [
+    -17.9,
+    -0.3,
+    37.1
+   ],
+   "A.r1": [
+    20.6,
+    -0.3,
+    37.1
+   ],
+   "B.fl": [
+    -20.9,
+    12.3,
+    23.1
+   ],
+   "B.fr": [
+    -20.9,
+    -10.2,
+    24.4
+   ],
+   "B.bl": [
+    -17.9,
+    12.3,
+    23.1
+   ],
+   "B.br": [
+    -17.9,
+    -10.2,
+    24.4
+   ],
+   "c1.fl": [
+    -7.6,
+    13.4,
+    33.0
+   ],
+   "c1.fr": [
+    -7.6,
+    11.0,
+    33.0
+   ],
+   "c1.bl": [
+    -1.4,
+    13.4,
+    33.0
+   ],
+   "c1.br": [
+    -1.4,
+    11.0,
+    33.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -24.6,
+      -3.4
+     ],
+     [
+      -24.6,
+      12.3
+     ],
+     [
+      -20.9,
+      12.3
+     ],
+     [
+      -20.9,
+      -3.4
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      -25.0,
+      12.7
+     ],
+     [
+      -20.5,
+      12.7
+     ],
+     [
+      -20.5,
+      -3.8
+     ],
+     [
+      -25.0,
+      -3.8
+     ]
+    ],
+    "z": [
+     22.2,
+     23.0
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      -24.1,
+      -2.9
+     ],
+     [
+      -24.1,
+      11.8
+     ],
+     [
+      -21.4,
+      -2.9
+     ],
+     [
+      -21.4,
+      11.8
+     ]
+    ],
+    "z": [
+     2.6,
+     22.3
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -24.6,
+    "z": 2.6,
+    "span": [
+     1.7,
+     6.6
+    ],
+    "count": 5,
+    "run": 0.92,
+    "back": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -19.85,
+      11.25
+     ],
+     [
+      -17.05,
+      11.25
+     ],
+     [
+      -17.05,
+      12.55
+     ],
+     [
+      19.45,
+      12.55
+     ],
+     [
+      19.45,
+      -12.65
+     ],
+     [
+      -17.25,
+      -12.65
+     ],
+     [
+      -17.25,
+      -11.28
+     ],
+     [
+      -19.85,
+      -9.28
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0044,
+       0.9858,
+       37.5728
+      ],
+      [
+       -0.0013,
+       -0.9912,
+       37.2285
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.09,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.13
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -19.85,
+     0.99,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.13,
+     5.13
+    ],
+    "width": 2.9,
+    "z": [
+     16.55,
+     21.75
+    ],
+    "turn": [
+     -19.85,
+     0.99,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.76,
+     -4.59,
+     4.59,
+     13.76
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     1.1,
+     -12.65,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.76,
+     -4.59,
+     4.59,
+     13.76
+    ],
+    "width": 2.9,
+    "z": [
+     16.01,
+     21.21
+    ],
+    "turn": [
+     1.1,
+     -12.65,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.3,
+     6.3
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     19.45,
+     -0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.3,
+     6.3
+    ],
+    "width": 2.9,
+    "z": [
+     15.88,
+     21.08
+    ],
+    "turn": [
+     19.45,
+     -0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.69,
+     -4.56,
+     4.56,
+     13.69
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     1.2,
+     12.55,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.69,
+     -4.56,
+     4.56,
+     13.69
+    ],
+    "width": 2.9,
+    "z": [
+     15.88,
+     21.08
+    ],
+    "turn": [
+     1.2,
+     12.55,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -19.85,
+    "box": [
+     4.52,
+     7.72,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -19.85,
+    "z": 2.8,
+    "span": [
+     3.82,
+     8.42
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#9ca4ac",
+   "trim": "#e4e8e8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

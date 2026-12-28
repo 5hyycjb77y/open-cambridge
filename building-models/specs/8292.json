@@ -1,0 +1,593 @@
+{
+ "address": "25 Thingvalla Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8292,
+ "lot": "255-101",
+ "building_id": "267-48",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   749996.8617882493,
+   2962348.494131523
+  ],
+  "x_axis_deg": 100.75316112632869,
+  "z0_navd88_ft": 28.280783333333346
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0140/IMG_0017_140602.JPG",
+    "taken": "2021-12-09",
+    "server_date": null,
+    "sha256": "123844eec0f09a420196c74a5dfe18ff12d7e60126739025df281c95acd0fa7f"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21065_18413.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21065",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Hip"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,073"
+     ],
+     [
+      "Year Built",
+      "1909"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1097.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      71.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      976.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      875.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "d63eaaaa566716b944e1c19bdbf24b43ea43b624",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1032,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.01,
+   "within_1ft": 0.976,
+   "over_3ft": 0.023,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1032,
+   "covered": 1.0,
+   "median_ft": 0.72,
+   "bias_ft": -0.64,
+   "within_1ft": 0.541,
+   "over_3ft": 0.016
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1139,
+   "assessor_sqft": 1097,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 77
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "25 Thingvalla Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.6,
+    14.0,
+    21.5
+   ],
+   "A.fr": [
+    -24.6,
+    -15.0,
+    21.6
+   ],
+   "A.bl": [
+    18.4,
+    14.0,
+    21.5
+   ],
+   "A.br": [
+    18.4,
+    -15.0,
+    21.6
+   ],
+   "A.r0": [
+    -10.6,
+    -0.9,
+    28.4
+   ],
+   "A.r1": [
+    4.4,
+    -0.9,
+    28.5
+   ],
+   "B.fl": [
+    18.4,
+    11.5,
+    13.3
+   ],
+   "B.fr": [
+    18.4,
+    -5.0,
+    13.3
+   ],
+   "B.bl": [
+    28.4,
+    11.5,
+    11.7
+   ],
+   "B.br": [
+    28.4,
+    -5.0,
+    11.7
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -24.6,
+    "z": 2.6,
+    "span": [
+     -8.8,
+     -1.1
+    ],
+    "count": 4,
+    "run": 1.03,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      16.54,
+      -3.47
+     ],
+     [
+      16.54,
+      -13.24
+     ],
+     [
+      -22.84,
+      -13.14
+     ],
+     [
+      -22.84,
+      12.34
+     ],
+     [
+      16.54,
+      12.34
+     ],
+     [
+      16.54,
+      9.76
+     ],
+     [
+      18.74,
+      9.74
+     ],
+     [
+      18.74,
+      -3.43
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0033,
+       -0.4893,
+       28.3338
+      ],
+      [
+       0.0018,
+       0.4877,
+       28.9904
+      ],
+      [
+       -0.5072,
+       -0.0019,
+       30.782
+      ],
+      [
+       0.4807,
+       -0.0013,
+       33.5721
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      18.66,
+      -3.43
+     ],
+     [
+      18.66,
+      9.74
+     ],
+     [
+      26.71,
+      9.66
+     ],
+     [
+      26.74,
+      -3.27
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.1834,
+       -0.0042,
+       17.0126
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.77,
+     -4.92,
+     4.92,
+     14.77
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -3.15,
+     12.34,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.77,
+     -4.92,
+     4.92,
+     14.77
+    ],
+    "width": 2.9,
+    "z": [
+     14.62,
+     19.82
+    ],
+    "turn": [
+     -3.15,
+     12.34,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.37
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -22.84,
+     -0.4,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.37,
+     6.37
+    ],
+    "width": 2.9,
+    "z": [
+     14.69,
+     19.89
+    ],
+    "turn": [
+     -22.84,
+     -0.4,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.77,
+     -4.92,
+     4.92,
+     14.77
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -3.15,
+     -13.19,
+     89.85
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.77,
+     -4.92,
+     4.92,
+     14.77
+    ],
+    "width": 2.9,
+    "z": [
+     14.71,
+     19.91
+    ],
+    "turn": [
+     -3.15,
+     -13.19,
+     89.85
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.54,
+     -8.36,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.7,
+     19.9
+    ],
+    "turn": [
+     16.54,
+     -8.36,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.22
+    ],
+    "turn": [
+     22.7,
+     -3.35,
+     91.13
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.17
+    ],
+    "turn": [
+     26.73,
+     3.2,
+     -179.87
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.17
+    ],
+    "turn": [
+     22.69,
+     9.7,
+     -90.57
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -22.84,
+    "box": [
+     4.37,
+     7.57,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -22.84,
+    "z": 2.8,
+    "span": [
+     3.67,
+     8.27
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#b09c84",
+   "trim": "#e4e0d8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

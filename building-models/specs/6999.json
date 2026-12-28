@@ -1,0 +1,455 @@
+{
+ "address": "17 Marion St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6999,
+ "lot": "36-198",
+ "building_id": "382-22",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767235.7860834601,
+   2961132.114560837
+  ],
+  "x_axis_deg": 170.46120541660594,
+  "z0_navd88_ft": 9.514416666666591
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/45/62.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "aaa357f085ed63cdc122f8951f30e0021ed2578353cbb15e809b77b8661e991f"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2176_11392.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2176",
+    "exterior": [
+     [
+      "Style",
+      "STACK"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,640"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      820.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      820.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      820.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ca6f9714e3eda7715b4df141f43209b5fdbab8e8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 155,
+   "covered": 1.0,
+   "median_ft": 0.17,
+   "bias_ft": -0.17,
+   "within_1ft": 0.974,
+   "over_3ft": 0.006,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 155,
+   "covered": 1.0,
+   "median_ft": 0.75,
+   "bias_ft": -0.75,
+   "within_1ft": 0.923,
+   "over_3ft": 0.013
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 753,
+   "assessor_sqft": 820,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 74
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "17 Marion St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.8,
+    10.9,
+    9.6
+   ],
+   "A.fr": [
+    -20.8,
+    -11.1,
+    9.6
+   ],
+   "A.bl": [
+    -12.5,
+    10.9,
+    17.8
+   ],
+   "A.br": [
+    -12.5,
+    -11.1,
+    17.8
+   ],
+   "A.r0": [
+    -15.1,
+    -11.1,
+    24.5
+   ],
+   "A.r1": [
+    -15.1,
+    10.9,
+    24.5
+   ],
+   "B.fl": [
+    -12.5,
+    10.9,
+    22.7
+   ],
+   "B.fr": [
+    -12.5,
+    -11.1,
+    22.5
+   ],
+   "B.bl": [
+    20.7,
+    10.9,
+    22.7
+   ],
+   "B.br": [
+    20.7,
+    -11.1,
+    22.5
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 20.8,
+    "z": 2.6,
+    "span": [
+     2.4,
+     6.1
+    ],
+    "count": 6,
+    "run": 0.98,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      19.4,
+      9.7
+     ],
+     [
+      19.4,
+      -9.7
+     ],
+     [
+      -19.4,
+      -9.7
+     ],
+     [
+      -19.4,
+      9.7
+     ]
+    ],
+    "top": 22.7,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.44,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.55,
+     -4.85,
+     4.85,
+     14.55
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     9.7,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.55,
+     -4.85,
+     4.85,
+     14.55
+    ],
+    "width": 2.9,
+    "z": [
+     14.85,
+     20.05
+    ],
+    "turn": [
+     0.0,
+     9.7,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.85
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -19.4,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.85,
+     4.85
+    ],
+    "width": 2.9,
+    "z": [
+     14.85,
+     20.05
+    ],
+    "turn": [
+     -19.4,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.55,
+     -4.85,
+     4.85,
+     14.55
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -9.7,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.55,
+     -4.85,
+     4.85,
+     14.55
+    ],
+    "width": 2.9,
+    "z": [
+     14.85,
+     20.05
+    ],
+    "turn": [
+     0.0,
+     -9.7,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.85,
+     4.85
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     19.4,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.85,
+     4.85
+    ],
+    "width": 2.9,
+    "z": [
+     14.85,
+     20.05
+    ],
+    "turn": [
+     19.4,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -19.4,
+    "box": [
+     3.25,
+     6.45,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -19.4,
+    "z": 2.8,
+    "span": [
+     2.55,
+     7.15
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dce0e4",
+   "trim": "#b4bcc4",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

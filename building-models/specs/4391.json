@@ -1,0 +1,449 @@
+{
+ "address": "2 Cottage Ct",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4391,
+ "lot": "103-62",
+ "building_id": "660-28",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762709.4953354151,
+   2957245.469308665
+  ],
+  "x_axis_deg": -39.13416003036019,
+  "z0_navd88_ft": 13.320183333333153
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/58/11.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "c432173e6f6f6945258c42c4979cf7ebcda9e8901d263ec6d645b8cd2dca2db1"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_6184_12998.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6184",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "623"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      435.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      48.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      375.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      375.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "17ed41b5a593133b8e35e5ec518a538184dd716b",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 388,
+   "covered": 1.0,
+   "median_ft": 0.13,
+   "bias_ft": -0.01,
+   "within_1ft": 0.966,
+   "over_3ft": 0.026,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 388,
+   "covered": 0.972,
+   "median_ft": 0.49,
+   "bias_ft": -0.33,
+   "within_1ft": 0.976,
+   "over_3ft": 0.016
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 354,
+   "assessor_sqft": 435,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 27
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "2 Cottage Ct",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.4,
+    7.5,
+    16.7
+   ],
+   "A.fr": [
+    -14.4,
+    -8.0,
+    16.7
+   ],
+   "A.bl": [
+    11.1,
+    7.5,
+    16.7
+   ],
+   "A.br": [
+    11.1,
+    -8.0,
+    16.7
+   ],
+   "A.r0": [
+    -14.4,
+    -0.1,
+    21.7
+   ],
+   "A.r1": [
+    11.1,
+    -0.1,
+    21.7
+   ],
+   "B.fl": [
+    11.1,
+    6.5,
+    12.4
+   ],
+   "B.fr": [
+    11.1,
+    -3.5,
+    12.4
+   ],
+   "B.bl": [
+    16.1,
+    6.5,
+    11.6
+   ],
+   "B.br": [
+    16.1,
+    -3.5,
+    11.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      10.7,
+      -2.9
+     ],
+     [
+      10.7,
+      -7.3
+     ],
+     [
+      -13.7,
+      -7.3
+     ],
+     [
+      -13.7,
+      7.0
+     ],
+     [
+      10.3,
+      7.0
+     ],
+     [
+      10.3,
+      5.7
+     ],
+     [
+      11.34,
+      5.7
+     ],
+     [
+      11.34,
+      -2.9
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0021,
+       -0.6505,
+       21.6724
+      ],
+      [
+       -0.0002,
+       0.6692,
+       21.9929
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.74,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      15.3,
+      -2.9
+     ],
+     [
+      11.26,
+      -2.9
+     ],
+     [
+      11.26,
+      5.7
+     ],
+     [
+      15.3,
+      5.7
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.2034,
+       0.0194,
+       14.8146
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.74,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.0,
+     6.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -1.7,
+     7.0,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -13.7,
+     -0.15,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.1,
+     6.1
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -1.5,
+     -7.3,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     10.7,
+     -5.1,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.75
+    ],
+    "turn": [
+     15.3,
+     1.4,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     9.91
+    ],
+    "turn": [
+     13.28,
+     5.7,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     9.75
+    ],
+    "turn": [
+     13.28,
+     -2.9,
+     90.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#84bce0",
+   "trim": "#e4ecf0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

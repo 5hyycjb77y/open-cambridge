@@ -1,0 +1,418 @@
+{
+ "address": "136 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17721,
+ "lot": "26-72",
+ "building_id": "507-20",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768705.8670918277,
+   2959747.305274222
+  ],
+  "x_axis_deg": -10.292131080278045,
+  "z0_navd88_ft": 14.041966666666577
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0136/IMG_1178_136737.JPG",
+    "taken": "2020-04-21",
+    "server_date": null,
+    "sha256": "8a4732f99269e4a3997bfa50988131d0aea7323a0137d3625ef3b643caa6fd51"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_1435_11091.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1435",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,173"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      663.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      68.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      510.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      663.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "93650f0e69196221a247cbd90b1765d25a493b53",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 507,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.0,
+   "within_1ft": 0.945,
+   "over_3ft": 0.051,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 507,
+   "covered": 1.0,
+   "median_ft": 0.91,
+   "bias_ft": -0.91,
+   "within_1ft": 0.718,
+   "over_3ft": 0.057
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 667,
+   "assessor_sqft": 663,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 30
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "136 Fifth St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.0,
+    8.7,
+    28.9
+   ],
+   "A.fr": [
+    -22.0,
+    -8.3,
+    22.1
+   ],
+   "A.bl": [
+    9.1,
+    8.7,
+    28.9
+   ],
+   "A.br": [
+    9.1,
+    -8.3,
+    22.1
+   ],
+   "A.r0": [
+    -22.0,
+    8.1,
+    29.0
+   ],
+   "A.r1": [
+    9.1,
+    8.1,
+    29.0
+   ],
+   "B.fl": [
+    9.1,
+    8.7,
+    14.4
+   ],
+   "B.fr": [
+    9.1,
+    -8.3,
+    14.4
+   ],
+   "B.bl": [
+    22.5,
+    8.7,
+    12.7
+   ],
+   "B.br": [
+    22.5,
+    -8.3,
+    12.7
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -20.89,
+      -8.19
+     ],
+     [
+      -20.89,
+      7.98
+     ],
+     [
+      8.64,
+      7.85
+     ],
+     [
+      8.64,
+      -7.19
+     ],
+     [
+      7.49,
+      -7.19
+     ],
+     [
+      7.49,
+      -8.19
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0022,
+       0.4339,
+       25.6496
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.15,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      21.31,
+      7.79
+     ],
+     [
+      21.57,
+      -7.19
+     ],
+     [
+      8.56,
+      -7.19
+     ],
+     [
+      8.56,
+      7.85
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.1678,
+       -0.0058,
+       16.4801
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.15,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.46,
+     0.0,
+     9.46
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -6.7,
+     -8.19,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.46,
+     0.0,
+     9.46
+    ],
+    "width": 2.9,
+    "z": [
+     14.54,
+     19.74
+    ],
+    "turn": [
+     -6.7,
+     -8.19,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -20.89,
+     -0.1,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.57,
+     19.77
+    ],
+    "turn": [
+     -20.89,
+     -0.1,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.07,
+     -7.19,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     21.44,
+     0.3,
+     -179.01
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#5c6068",
+   "trim": "#dcdcdc",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
