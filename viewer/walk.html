@@ -1268,17 +1268,26 @@
         #timeMachine .skyBodies button {font-size:11.5px;padding-inline:3px;gap:3px}
       }
       #domeBar {
-        position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:4;
-        padding:6px;gap:4px;max-width:calc(100vw - 16px)
+        position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:4;
+        width:min(480px,calc(100vw - 24px));padding:13px 16px;display:block;max-height:43dvh;overflow:auto;
+        overscroll-behavior:contain;color:var(--ink)
       }
-      #domeBar a {display:block;padding:0 12px;line-height:1.4}
-      #domeBar:has(#domeReturn:not([hidden])) a:first-child {display:none}
-      #domeBar small {display:block;color:var(--pine);font-weight:500}
+      #domeBar .domeRow {display:flex;align-items:center;gap:6px}
+      #domeBar .domeHead {justify-content:space-between;letter-spacing:.06em;font-size:12px;font-weight:750;color:#8e1c35}
+      #domeBar button {min-height:35px;padding:5px 11px;background:#e3ebe2;color:var(--pine);font-size:14px}
       #domeBar button[aria-pressed=true] {background:var(--pine);color:white}
-      body:has(#domeBar:not([hidden])) :is(#map,#nav,#placeBar,#junction) {display:none}
-      @media(max-width:650px) {
-        #domeBar {bottom:12px;gap:1px;font-size:12px}
-        #domeBar a,#domeBar button {padding-inline:7px}
+      #domeBar button[data-step] {font-size:21px;width:42px;min-height:40px}
+      #domeBar select {width:100%;min-width:0;font:inherit;font-size:16px;font-weight:700;color:var(--ink);
+        border:1px solid #c9cbbd;background:#fffaf1;border-radius:9px;min-height:40px;padding:4px 8px}
+      #domeBar #hackInfo {font-size:14px;line-height:1.38;margin:9px 0;white-space:normal}
+      #hackDate {color:#8e1c35;font-weight:700}
+      #domeBar a {margin-left:auto;color:var(--pine);font-size:13px;font-weight:600}
+      #domeBar .domeSelect {margin:8px 0}
+      body:has(#domeBar:not([hidden])) :is(#map,#nav,#placeBar,#junction,#carPanel,#walkerCard) {display:none}
+      @media(max-width:520px),(max-height:600px) {
+        #domeBar {bottom:max(8px,env(safe-area-inset-bottom));padding:10px 12px}
+        #domeBar #hackInfo {font-size:13px}
+        #domeBar button {padding-inline:8px}
       }
       #liveWeather {
         position:absolute;
@@ -1530,6 +1539,7 @@
             <option value="" disabled selected>Architecture tour</option>
           </select>
           <a href="circuit.html" id="circuit">Race the Charles Circuit <span>→</span></a>
+          <a href="#dome~roof~hack=cruiser">MIT Great Dome hacks <span>→</span></a>
           <a href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">MIT dome hack · 1994 <span>→</span></a>
           <div id="places"></div>
           <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
@@ -1921,18 +1931,21 @@
         </g>
       </svg>
     </div>
-    <div id="domeBar" class="card" role="group" aria-label="Great Dome camera views" hidden>
-      <a href="https://hacks.mit.edu/Hacks/by_year/1994/cp_car/" target="_blank" rel="noopener"
-         title="Read MIT’s account of the replica cruiser. The model uses an estimated 5–10 am window.">
-        MIT Great Dome <small>May 9, 1994 ↗</small>
-      </a>
-      <a id="domeReturn" hidden href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">
-        MIT Great Dome <small>See 1994 hack →</small>
-      </a>
-      <button id="domeClose" data-dome="cruiser">Cruiser</button>
-      <button data-dome="dome">Dome</button>
-      <button data-dome="court">Court</button>
-    </div>
+    <section id="domeBar" class="card" aria-label="MIT Great Dome hacks" hidden>
+      <div class="domeRow domeHead"><span>MIT · GREAT DOME HACKS</span><span id="hackCount"></span></div>
+      <div class="domeRow domeSelect">
+        <button type="button" data-step="-1" aria-label="Previous hack">‹</button>
+        <select id="hackSelect" aria-label="Choose a Great Dome hack"><option value="">Follow the clock</option></select>
+        <button type="button" data-step="1" aria-label="Next hack">›</button>
+      </div>
+      <p id="hackInfo" aria-live="polite" aria-atomic="true"><span id="hackDate"></span> <span id="hackStory"></span></p>
+      <div class="domeRow">
+        <button id="domeClose" data-dome="cruiser">Detail</button>
+        <button data-dome="dome">Dome</button>
+        <button data-dome="court">Court</button>
+        <a id="hackSource" href="https://hacks.mit.edu/Hacks/by_location/great_dome.html" target="_blank" rel="noopener">Archive ↗</a>
+      </div>
+    </section>
     <div id="nav">
       <div class="card">
         <button id="brake" title="Hold to brake">Brake</button>
