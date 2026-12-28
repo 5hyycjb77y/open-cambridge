@@ -172,7 +172,10 @@ function fairfax(f, p) {
     display(p, 9.1, 18.2, "", true);
     display(p, 34.6, 32.8, "Tatte");
   } else if (low) display(p, w / 2, w, "SEE");
-  else {
+  else if (f.returnWall === "rear") {
+    box(w / 2, .48, .14, w, 1.68, .39, 0xbba583);
+    for (let i = 0; i < n; i++) windowPair(p, (i + .5) * b, 4.1, b * .55, 6.4, fine);
+  } else {
     const doors = Math.round(w / 22);
     for (let i = 0; i < doors; i++) display(p, (w * (i + 0.5)) / doors, w / doors, "");
   }

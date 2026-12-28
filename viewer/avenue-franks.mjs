@@ -326,18 +326,26 @@ export function restaurant(f, pen, shops) {
   else if (!f.front && f.w < 30) {
     pen.box(f.w / 2, 0.33, 0.15, f.w, 14.2, 0.4, navy);
     pen.box(f.w / 2, 14.45, 0.25, f.w, 0.18, 0.65, brass);
+  } else if (!f.front) {
+    // Carry just the plinth and coping across the service wall. The
+    // corner profile and entrance belong to the street drawing above.
+    pen.box(f.w / 2, .33, .13, f.w, 1.48, .35, navy);
+    pen.box(f.w / 2, f.h - .77, .18, f.w, .71, .47, navy);
+    pen.box(f.w / 2, f.h - .89, .23, f.w, .16, .55, brass);
   }
   // Suppress default residential windows on the extra two parallel planes.
 }
 
 // Two different neighbors. 2322 abuts the restaurant. Across Rice Street,
 // 2298–2304 is a low commercial addition in front of a mansard house.
-export function wineBar({ w, h, fine }, { box, glass, sign }) {
+export function wineBar({ w, h, fine, front = true }, { box, glass, sign }) {
   const cream = 0xebe9db,
     stone = 0xb99b72;
-  // Street-facing pairs under the photographed heavy white cornice.
-  for (let i = 0; i < 7; i++) {
-    const x = (w * (i + 0.5)) / 7;
+  // Seven street-facing pairs under the photographed heavy white
+  // cornice. Keep the same spacing on shorter returns.
+  const count = front ? 7 : h > 25 ? Math.floor(w / 8) : 0;
+  for (let i = 0; i < count; i++) {
+    const x = (w * (i + 0.5)) / count;
     box(x, 16.4, 0.18, 5.33, 7.59, 0.48, cream);
     for (const k of [-1, 1]) {
       glass(x + 1.23 * k, 16.64, 0.45, 2.31, 7.11, 1, 0.665);
@@ -347,8 +355,10 @@ export function wineBar({ w, h, fine }, { box, glass, sign }) {
   }
   box(w / 2, h - 0.95, 0.35, w, 0.87, 0.9, cream);
   box(w / 2, h - 0.51, 0.62, w + 0.15, 0.55, 1.24, cream);
+  if (h < 14.4) return;
   box(w / 2, 13.63, 0.29, w, 0.67, 0.68, stone);
   box(w / 2, 10.61, 0.13, w, 2.96, 0.47, 0x875044);
+  if (!front) return;
   for (const [x, width] of [
     [9.46, 17.38],
     [24.73, 7.99],
@@ -378,11 +388,22 @@ export function wineBar({ w, h, fine }, { box, glass, sign }) {
   sign(7.15, 5.91, 0.71, 8.04, 1.65, "Zusammen", null, chalk);
 }
 
-export function riceShops({ w, h, fine }, { box, glass, sign }) {
+export function riceShops({ w, h, fine, front = true }, { box, glass, sign }) {
   const scale = w / 81.66,
     cream = 0xe7e6df,
     red = 0xbc3528;
   box(w / 2, 9.76, 0.66, w, h - 9.76, 1.46, cream);
+  if (!front) {
+    box(w / 2, .43, .11, w, 1.24, .31, 0x753f31);
+    box(w / 2, 9.47, .22, w, .29, .67, red);
+    const count = Math.max(1, Math.round(w / 13));
+    for (let i = 0; i < count; i++) {
+      const x = w * (i + .5) / count;
+      box(x, 2.46, .15, 7.14, 6.39, .33, 0x753f31);
+      for (const dx of [-1.65, 1.65]) glass(x + dx, 2.77, .35, 3.08, 5.73, 1);
+    }
+    return;
+  }
   for (let i = 0; i < 7; i++) box(w / 2, 10.13 + i * 0.52, 1.41, w, 0.057, 0.063, 0xbcb6ab);
   box(w / 2, h - 0.31, 0.83, w, 0.37, 1.78, 0x433c38);
   box(w / 2, 9.66, 0.72, w, 0.15, 1.79, 0x862921);

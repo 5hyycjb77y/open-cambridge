@@ -7,11 +7,11 @@ import * as T from "three";
 import { dimensions, wallTone } from "./building-geometry.mjs";
 import { shadeArchitecture } from "./architecture.js";
 import { wallSupports } from "./entry.js";
-import { wallDirection } from "./district-frames.mjs";
+import { districtFrames, wallDirection } from "./district-frames.mjs";
 import { closest, axisSegments, studyFor, illustrationHeight } from "./avenue-catalog.mjs";
 import { roofField, shaded, streetShade } from "./avenue-light.mjs";
 import { facadeBatches } from "./avenue-batches.mjs";
-import { design } from "./avenue-design.mjs";
+import { design, hasReturns } from "./avenue-design.mjs";
 import { avenueBrook } from "./avenue-brook.mjs";
 import { avenueTransit } from "./avenue-transit.mjs";
 import { avenuePaint } from "./avenue-paint.mjs";
@@ -126,13 +126,15 @@ export function openWallRuns(b, f, near) {
   const { X, Y, u, v, w } = f;
   if (w < 12 || wallDirection(b, X + u * w / 2, Y + v * w / 2, v, -u, w) !== 1) return [];
   const endX = X + u * w, endY = Y + v * w;
-  const neighbors = near.filter(other => {
-    if (other[2] !== "BLDG") return false;
+  const lowX = Math.min(X, endX) - 4, lowY = Math.min(Y, endY) - 4;
+  const highX = Math.max(X, endX) + 4, highY = Math.max(Y, endY) + 4;
+  const polygons = [];
+  for (const other of near) {
+    if (other[2] !== "BLDG") continue;
     const [l, s, r, n] = other.box;
-    return l <= Math.max(X, endX) + 4 && r >= Math.min(X, endX) - 4 &&
-      s <= Math.max(Y, endY) + 4 && n >= Math.min(Y, endY) - 4;
-  });
-  const polygons = neighbors.flatMap(other => other[3]);
+    if (l <= highX && r >= lowX && s <= highY && n >= lowY)
+      for (const polygon of other[3]) polygons.push(polygon);
+  }
   function blocked(d, offset) {
     const x = 10 * (X + u * d + v * offset), y = 10 * (Y + v * d - u * offset);
     for (const polygon of polygons) {
@@ -151,12 +153,150 @@ export function openWallRuns(b, f, near) {
     if (i < n && !blocked(sample, 1.25) && !blocked(sample, 4)) continue;
     const length = (i - start) * step;
     if (length >= 12) {
-      // Leave room for the stone caps at each end of an MIT bay.
-      const inset = f.row === 5030 ? 0 : .35;
+      // Keep the existing end caps at MIT and the continuous corners
+      // of City Hall. Other drawings stop at the first and last clear samples.
+      const mainGroup = f.row === 17064 || f.row === 17065 || f.row === 17066;
+      const inset = f.row === 5030 ? 0 : mainGroup ? .35 : step / 2;
       const d = start * step + inset;
       parts.push({ ...f, X: X + u * d, Y: Y + v * d, w: length - 2 * inset });
     }
     start = i + 1;
+  }
+  return parts;
+}
+
+// Only footprints that reach the actual wall survey can interrupt a
+// return. Compute the search rectangle once per building, including
+// changes to a wing that extends beyond the parcel's ground footprint.
+function adjoining(faces, near) {
+  let left = Infinity, bottom = Infinity, right = -Infinity, top = -Infinity;
+  for (const [pts] of faces) for (const p of pts) {
+    left = Math.min(left, p[0]);
+    bottom = Math.min(bottom, p[1]);
+    right = Math.max(right, p[0]);
+    top = Math.max(top, p[1]);
+  }
+  return near.filter(other => {
+    if (other[2] !== "BLDG") return false;
+    const [l, s, r, n] = other.box;
+    return l <= right + 4 && r >= left - 4 && s <= top + 4 && n >= bottom - 4;
+  });
+}
+
+// The survey and adjoining footprints normally repeat from one block
+// to the next. Keep just the last plan per site. Its triangle indices
+// refer to the new draw, never to old render objects or their materials.
+const plans = new WeakMap();
+function wallLayout(b, faces, lines, near, named, wrap) {
+  if (!wrap) return fitWalls(b, faces, lines, near, named, false);
+  const neighbors = adjoining(faces, near);
+  const last = plans.get(b);
+  if (last && last.lines === lines && last.foot === b[3] &&
+      last.shapes.length === neighbors.length && neighbors.every((p, i) => p[3] === last.shapes[i]) &&
+      sameWalls(last.positions, faces)) return last.parts;
+  const parts = fitWalls(b, faces, lines, neighbors, named, true);
+  const positions = new Float64Array(faces.length * 9);
+  let i = 0;
+  for (const [pts] of faces) for (const point of pts) {
+    positions[i++] = point[0];
+    positions[i++] = point[1];
+    positions[i++] = point[2];
+  }
+  plans.set(b, { lines, foot: b[3], shapes: neighbors.map(p => p[3]), positions, parts });
+  return parts;
+}
+
+function sameWalls(positions, faces) {
+  if (positions.length !== faces.length * 9) return false;
+  let i = 0;
+  for (const [pts] of faces) for (const point of pts) {
+    if (positions[i++] !== point[0] || positions[i++] !== point[1] || positions[i++] !== point[2]) return false;
+  }
+  return true;
+}
+
+function fitWalls(b, faces, lines, neighbors, named, wrap) {
+  const planes = new Map();
+  for (const face of faces) {
+    if (!planes.has(face[2])) planes.set(face[2], []);
+    planes.get(face[2]).push(face);
+  }
+  if (named && (b[4] === 6931 || b[4] === 12181)) splitHarvard(planes);
+  // At 13950 and 16838 the two triangles share a diagonal but fall into different
+  // normal bins. Project onto a common basis before checking coverage.
+  if (named && (b[4] === 13950 || b[4] === 16838)) {
+    for (const [reg, tris] of planes) {
+      if (tris.length !== 1) continue;
+      const [points] = tris[0];
+      const level = ([x, y]) => x * reg.nx + y * reg.ny;
+      for (const [other, pair] of planes) {
+        if (reg === other || pair.length !== 1) continue;
+        const [pts] = pair[0];
+        if (!pts.every((p) => Math.abs(level(p) - level(points[0])) < 0.01)) continue;
+        if (pts.filter((p) => points.some((v) => p.every((q, i) => q === v[i]))).length !== 2) continue;
+        tris.push([pts, pts.map(([x, y]) => x * reg.ny - y * reg.nx), other]);
+        planes.delete(other);
+        break;
+      }
+    }
+  }
+  const candidates = [], stepped = [];
+  // The landmark courtyards already follow the footprint. Three shop
+  // designs previously left their non-street elevations empty.
+  const clipSides = [5030, 17064, 17065, 17066].includes(b[4]) ||
+    named && ["rice", "winebar", "restaurant"].includes(named[1]);
+  // Deep side walls can extend beyond the street setback. Keep the
+  // original test for the front, including split shop elevations.
+  for (const [reg, tris] of planes) {
+    const f = frontFrame(b, reg, tris, lines, wrap);
+    if (!f) {
+      if (wrap && reg.max - reg.min >= 12 && reg.hi >= 10 && reg.lo <= .46)
+        stepped.push(...tris);
+      continue;
+    }
+    // A low adjoining wing can hide the ground floor of a tower and
+    // leave all its upper floors visible. Preserve fitted street returns.
+    // Apply ground-footprint clipping to newly reached walls and to the
+    // courtyard studies that already use it.
+    const dorm = b[4] === 3800;
+    const extra = !f.front && (!named || f.dist > (dorm || b[4] === 5235 ? 125 : 102) || f.w < (dorm ? 4 : 16));
+    if (wrap && !f.front && (extra || clipSides)) {
+      const runs = openWallRuns(b, f, neighbors);
+      for (const side of runs) candidates.push({ f: side, reg, score: 0 });
+      if (!runs.length && f.w >= 12) stepped.push(...tris);
+      continue;
+    }
+    candidates.push({ f, reg, extra, street: true, score: f.w - Math.abs(f.dist - 50) * 1.6 });
+  }
+  candidates.sort((a, b) => b.score - a.score);
+  const best = candidates.find((c) => c.f.front);
+  if (!best) return;
+  const limit = b[4] === 5235 ? Infinity : best.f.dist + (named && b[4] === 17064 ? 25 : 14);
+  if (wrap) {
+    for (const { f, reg } of candidates)
+      if (f.front && f.dist > limit)
+        stepped.push(...planes.get(reg));
+    // A coplanar wing can end below the main roof or break at a gap.
+    // Recover only ground-supported sections of rejected side planes.
+    if (stepped.length) {
+      for (const { f, tris } of districtFrames(b, stepped, { minW: 12, minH: 10 })) {
+        if (f.u * best.f.u + f.v * best.f.v > .5) continue;
+        f.front = false;
+        for (const side of openWallRuns(b, f, neighbors)) candidates.push({ f: side, tris });
+      }
+    }
+  }
+  // Adjacent normal bins can share an axis for the drawing. Keep
+  // ownership on the original triangle in the survey.
+  const index = new Map(faces.map(([points], i) => [points, i]));
+  const parts = [];
+  for (const candidate of candidates) {
+    const { reg, f } = candidate;
+    if (f.front && f.dist > limit) continue;
+    if (candidate.extra && !exposedReturn(b, f, best.f, neighbors)) continue;
+    const tris = candidate.tris ?? planes.get(reg);
+    if (!candidate.street) f.returnWall = f.u * best.f.u + f.v * best.f.v < -.5 ? "rear" : "side";
+    parts.push({ frame: f, indices: tris.map(([pts]) => index.get(pts)), main: candidate === best, extra: candidate.extra });
   }
   return parts;
 }
@@ -396,52 +536,10 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       // run of survey walls. Use flat windows on distant generic façades.
       const tower = drawRange && (b[6]?.[4] ?? b[1]) >= 90;
       const distant = !tower && !(named && drawRange) && distance > Math.max(drawRange, mobile ? 395 : 540);
-      const planes = new Map();
-      for (const face of faces) {
-        if (!planes.has(face[2])) planes.set(face[2], []);
-        planes.get(face[2]).push(face);
-      }
-      if (named && (b[4] === 6931 || b[4] === 12181)) splitHarvard(planes);
-      // At 13950 and 16838 the two triangles share a diagonal but fall into different
-      // normal bins. Project onto a common basis before checking coverage.
-      if (named && (b[4] === 13950 || b[4] === 16838)) {
-        for (const [reg, tris] of planes) {
-          if (tris.length !== 1) continue;
-          const [points] = tris[0];
-          const level = ([x, y]) => x * reg.nx + y * reg.ny;
-          for (const [other, pair] of planes) {
-            if (reg === other || pair.length !== 1) continue;
-            const [pts] = pair[0];
-            if (!pts.every((p) => Math.abs(level(p) - level(points[0])) < 0.01)) continue;
-            if (pts.filter((p) => points.some((v) => p.every((q, i) => q === v[i]))).length !== 2) continue;
-            tris.push([pts, pts.map(([x, y]) => x * reg.ny - y * reg.nx), other]);
-            planes.delete(other);
-            break;
-          }
-        }
-      }
-      const candidates = [];
-      // The rear court at City Hall and the MIT Main Group extend
-      // beyond the street setback. Keep the usual test for the front.
-      const wrap = !!named && [5030, 17064, 17065, 17066].includes(b[4]);
+      const wrap = named && hasReturns(b[4], study[1]);
+      const parts = wallLayout(b, faces, lines, near, named, wrap);
+      if (!parts) return;
       const fine = distance < Math.max((fineRange ?? 0) + (tower ? 100 : 0), mobile ? 145 : 247);
-      for (const [reg, tris] of planes) {
-        const f = frontFrame(b, reg, tris, lines, wrap);
-        if (!f) continue;
-        if (wrap && !f.front) {
-          f.fine = fine;
-          for (const side of openWallRuns(b, f, near)) candidates.push({ f: side, reg, score: 0 });
-          continue;
-        }
-        // Keep side returns close to the street. The drawing decides which signs wrap.
-        const dorm = b[4] === 3800;
-        const extra = !f.front && (!named || f.dist > (dorm || b[4] === 5235 ? 125 : 102) || f.w < (dorm ? 4 : 16));
-        f.fine = !extra && fine;
-        candidates.push({ f, reg, extra, score: f.w - Math.abs(f.dist - 50) * 1.6 });
-      }
-      candidates.sort((a, b) => b.score - a.score);
-      const best = candidates.find((c) => c.f.front);
-      if (!best) return;
       // Use the same supported wall planes on both sides of the drawing
       // limit. Beyond it, share flat windows and skip the projecting trim.
       const color = new T.Color(study[2]);
@@ -453,35 +551,21 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
           field, mobile, "granite");
         // The tower emerges part way up the roof. Its upper walls
         // lack a street-level rectangle but share the entrance stone.
-        for (const reg of planes.keys())
+        for (const [, , reg] of faces)
           if (reg.hi > 120 && reg.max - reg.min > 26 && reg.max - reg.min < 29) reg.avenue = finish;
       }
-      const limit = b[4] === 5235 ? Infinity : best.f.dist + (named && b[4] === 17064 ? 25 : 14);
-      // The MIT wings turn at secondary street faces. Continue the
-      // campus windows only from a front that is actually drawn.
-      const wings = study[1] === "institute"
-        ? candidates.filter(c => c.f.front && c.f.dist <= limit)
-        : null;
-      for (const candidate of candidates) {
-        const { reg } = candidate;
-        let { f } = candidate;
-        if (f.front && f.dist > limit) continue;
-        if (candidate.extra && wings) {
-          if (!wings.some(c => exposedReturn(b, f, c.f, near))) continue;
-          // The pier caps extend .24 ft past the edge. Leave room at
-          // each seam, including slightly angled adjoining wings.
-          const inset = .35;
-          f = { ...f, X: f.X + inset * f.u, Y: f.Y + inset * f.v, w: f.w - 2 * inset };
-        } else if (candidate.extra && !exposedReturn(b, f, best.f, near)) continue;
-        for (const [, , plane] of planes.get(reg)) plane.avenue = finish;
+      for (const { frame, indices, main, extra } of parts) {
+        for (const i of indices) faces[i][2].avenue = finish;
         if (distant) continue;
-        const useShops = candidate === best && (!!named || b.use !== "Office");
+        const f = { ...frame, fine: !extra && fine };
+        const useShops = main && (!!named || b.use !== "Office");
         const art = study.slice();
-        if (candidate !== best) art[4] = "";
-        if (!f.front && ["savings", "dowse", "essex", "station", "frieze"].includes(art[1])) art[1] = "shop";
+        if (!main) art[4] = "";
+        if (!f.front && !f.returnWall && ["savings", "dowse", "essex", "station", "frieze"].includes(art[1]))
+          art[1] = "shop";
         // Generic returns share the front's finish but never repeat a
         // named storefront, door, sign or other site-specific drawing.
-        if (candidate.extra && !wings) {
+        if (extra) {
           art[1] = study[1] === "office" ? "office" : "shop";
           design({ ...f, row: 0 }, pens.writer(f), art, false);
         } else design(f, pens.writer(f), art, useShops);

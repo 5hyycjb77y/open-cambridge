@@ -171,3 +171,49 @@ test("glass finishes share the pane mesh and only compile on the blocks that nee
     mesh.material.dispose();
   }
 });
+
+test("opaque glass keeps the wall basis, room seed and triangle owners through an angled return", t => {
+  canvasMock(t);
+  const group = new T.Group(), field = { center: { x: 0, y: 0 }, span: 1200 };
+  const layer = facadeBatches(group, {}, field, true, "District");
+  const wall = { X: 10, Y: -4, base: 3, u: 1, v: 0, row: 27 };
+  const pen = layer.writer(wall);
+  pen.glass(5, 1, .5, 2, 4, 1, .25);
+  pen.glass(5, 1, .5, .12, 4, 1, .25); // Too thin to draw.
+  layer.writer({ ...wall, row: 91 }).glass(6, 2, .25, 4, 3, 2, .75, Math.PI / 2);
+  layer.finish();
+  assert.equal(group.children.length, 1);
+  const [mesh] = group.children;
+  const { position, normal, uv, room } = mesh.geometry.attributes;
+  assert.deepEqual([...mesh.userData.rows], [27, 27, 91, 91]);
+  assert.deepEqual(mesh.geometry.index.array, new Uint16Array([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]));
+  assert.deepEqual([...position.array], [
+    14, 4, 4.5, 16, 4, 4.5, 16, 8, 4.5, 14, 8, 4.5,
+    16, 5, 6.25, 16, 5, 2.25, 16, 8, 2.25, 16, 8, 6.25,
+  ]);
+  for (let i = 0; i < 8; i++) {
+    assert.deepEqual([...room.array.slice(4 * i, 4 * i + 4)], i < 4 ? [2, 4, .25, 1] : [4, 3, .75, 2]);
+    assert.equal(normal.getX(i), i < 4 ? 0 : 1);
+    assert.equal(normal.getY(i), 0);
+    assert.ok(Math.abs(normal.getZ(i) - (i < 4 ? 1 : 0)) < 1e-6);
+  }
+  for (let i = 0; i < 2; i++) assert.deepEqual([...uv.array.slice(i * 8, i * 8 + 8)], [0, 0, 1, 0, 1, 1, 0, 1]);
+  dispose(group);
+});
+
+test("glass reserves the primitive restart index at 16,384 panes", () => {
+  const field = { center: { x: 0, y: 0 }, span: 1200 };
+  for (const [count, Index] of [[16383, Uint16Array], [16384, Uint32Array]]) {
+    const group = new T.Group();
+    const layer = facadeBatches(group, {}, field, false);
+    const pen = layer.writer({ X: 0, Y: 0, u: 1, v: 0, row: 22 });
+    for (let i = 0; i < count; i++) pen.clearGlass(i % 128, i >> 7, .3, .8, .8);
+    layer.finish();
+    const mesh = group.children[0], indices = mesh.geometry.index.array;
+    assert.ok(indices instanceof Index);
+    assert.equal(indices.length, count * 6);
+    assert.equal(indices.at(-1), count * 4 - 1);
+    assert.equal(mesh.userData.rows.at(-1), 22);
+    dispose(group);
+  }
+});

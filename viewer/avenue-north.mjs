@@ -131,7 +131,7 @@ function college(f, pen, label, floors, arch) {
   for (let i = 0; i < n; i++) {
     const x = bw * (i + 0.5);
     for (let k = 0; k < floors; k++) {
-      if (i === (n - 1) / 2 && k === 0) {
+      if (f.front && i === (n - 1) / 2 && k === 0) {
         const door = Math.min(bw * 0.67, 6.4),
           high = Math.min(dh - 0.85, 9.05);
         box(x, 0.42, 0.16, door + 1.41, high, 0.58, stone);
@@ -244,7 +244,7 @@ function exchange(f, pen, label) {
     entry = Math.floor(n * 0.63);
   for (let i = 0; i < n; i++) {
     const x = (i + 0.5) * bw;
-    box(i * bw, 0.56, 0.61, 1.52, h - 0.55, 1.08, 0xc6ab77);
+    box(i * bw, 0.56, 0.61, f.front || i ? 1.52 : .68, h - 0.55, 1.08, 0xc6ab77);
     for (let k = 0; k < 3; k++) {
       const y = h * [0.04, 0.377, 0.747][k],
         height = h * [0.24, 0.285, 0.149][k];
@@ -280,7 +280,7 @@ function exchange(f, pen, label) {
 function henderson(f, pen, labels, helpers) {
   const { w, h, fine } = f,
     { box } = pen;
-  const bays = Math.max(4, Math.round(w / 25)),
+  const bays = Math.max(f.front ? 4 : 1, Math.round(w / 25)),
     bw = w / bays;
   const base = 14.3,
     sh = (h - base - 1.63) / 4;
@@ -288,12 +288,15 @@ function henderson(f, pen, labels, helpers) {
   labels.forEach((label, i) => {
     tenants[Math.floor(((i + 0.5) * bays) / labels.length)] = label;
   });
-  helpers.storefront(f, pen, base, tenants, "shop");
+  if (f.front) helpers.storefront(f, pen, base, tenants, "shop");
+  else helpers.shopReturn(f, pen, base, "shop");
   for (let i = 0; i < bays; i++) {
     const x = bw * (i + 0.5);
-    box(i * bw, 0.4, 0.37, 0.95, h - 0.6, 0.83, 0x9c4e3c);
-    box(x, base - 4.38, 1.91, bw - 1.13, 0.28, 3, i === 1 ? 0xc5944b : green);
-    box(x, base - 4.98, 3.35, bw - 1.13, 0.64, 0.15, i === 1 ? 0xc5944b : green);
+    box(i * bw + (f.front ? 0 : .48), 0.4, 0.37, 0.95, h - 0.6, 0.83, 0x9c4e3c);
+    if (f.front) {
+      box(x, base - 4.38, 1.91, bw - 1.13, 0.28, 3, i === 1 ? 0xc5944b : green);
+      box(x, base - 4.98, 3.35, bw - 1.13, 0.64, 0.15, i === 1 ? 0xc5944b : green);
+    }
     for (let j = -1; j <= 1; j++) {
       const a = x + j * bw * 0.286;
       for (let k = 0; k < 4; k++) {
@@ -472,13 +475,14 @@ function straus(f, pen) {
   if (fine) for (let x = 0.81; x < w; x += 1.65) box(x, h - 0.94, 0.46, 0.44, 0.43, 0.57, stone);
 }
 
-function readBlock(f, pen, labels, storefront) {
+function readBlock(f, pen, labels, helpers) {
   const { w, h } = f,
     { box } = pen;
   const n = Math.max(2, Math.round(w / 8.3)),
     bw = w / n,
     base = 14;
-  storefront(f, pen, base, labels.length ? labels : Array(Math.max(1, Math.round(w / 17))).fill(""), "shop");
+  if (!f.returnWall) helpers.storefront(f, pen, base, labels.length ? labels : Array(Math.max(1, Math.round(w / 17))).fill(""), "shop");
+  else helpers.shopReturn(f, pen, base, "shop");
   for (let i = 0; i < n; i++) {
     const x = bw * (i + 0.5);
     for (let k = 0; k < 2; k++) {
@@ -557,7 +561,7 @@ export function northDesign(f, pen, study, shops, helpers) {
     label = shops ? study[4] : "";
   if (!northCatalog[f.row]) return false;
   if (kind === "rice" || kind === "winebar") {
-    if (f.front && shops && f.w > 50) (kind === "rice" ? riceShops : wineBar)(f, pen);
+    if (!f.front || (shops && f.w > 50)) (kind === "rice" ? riceShops : wineBar)(f, pen);
     return true;
   }
   if (kind === "restaurant") {
@@ -565,18 +569,36 @@ export function northDesign(f, pen, study, shops, helpers) {
     return true;
   }
   if (kind === "read" && f.h > 26) {
-    readBlock(f, pen, shops ? label.split("|") : [], helpers.storefront);
+    readBlock(f, pen, shops ? label.split("|") : [], helpers);
     return true;
   }
   if (kind === "straus" && f.h > 26) {
     straus(f, pen);
     return true;
   }
-  if (!f.front) return false;
+  if (!f.front && !f.returnWall) return false;
+  if (!f.front && kind === "college" && f.w > 18 && f.h > 23) {
+    college(f, pen, "", Math.min(study[5], Math.floor(f.h / 7)), helpers.arch);
+    return true;
+  }
   const { w, h } = f;
   if (kind === "exchange" && h > 29) exchange(f, pen, label);
-  else if (kind === "smith" || kind === "pavilion") smith(f, pen, kind === "pavilion", label);
+  else if ((kind === "smith" && (f.front || h > 24)) || (kind === "pavilion" && f.front)) smith(f, pen, kind === "pavilion", label);
   else if (kind === "porter") station(f, pen, label);
+  else if (!f.front && kind === "henderson" && h > 41) henderson(f, pen, [], helpers);
+  else if (!f.front && (kind === "coop" || kind === "cambridge-bank") && h > 29) {
+    const floors = study[5], pitch = (h - 3.3) / floors;
+    const count = Math.max(1, Math.round(w / (kind === "coop" ? 10.8 : 13.2))), bay = w / count;
+    for (let i = 0; i < count; i++) {
+      const x = (i + .5) * bay;
+      for (let j = 0; j < floors; j++) {
+        const y = 1.1 + (j + .18) * pitch;
+        sash(pen, x, y, bay * .56, pitch * .61, f.fine);
+        if (j === 0) helpers.arch(pen.box, x, y + pitch * .61 + .34, bay * .66, 1.15, .43, .73, stone);
+      }
+    }
+    for (const y of [1, pitch + 1, h - 2.33, h - .65]) lintel(pen, w / 2, y, w);
+  } else if (!f.front) return false;
   else if (!shops) return false;
   else if (kind === "cambridge-bank" && w > 27 && h > 35) cambridgeBank(f, pen, label, helpers);
   else if (kind === "coop" && w > 24 && h > 34) coop(f, pen, label, helpers.arch);
