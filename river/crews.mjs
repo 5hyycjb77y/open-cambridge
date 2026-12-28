@@ -35,7 +35,7 @@ export const TYPES = {
 export const DOCKS = {
   newell: [{ at: [-3564.3, -3012.8], way: [0.4305, -0.9026], join: 250 }, { at: [-3592.3, -2954.1], way: [0.4305, -0.9026], join: 315 }],
   weld: [{ at: [-2740.6, -3242.3], way: [-0.9877, -0.1564], join: 150 }, { at: [-2661.6, -3229.8], way: [-0.9877, -0.1564], join: 226 }],
-  riverside: [{ at: [-1087.9, -7228.5], way: [0.1615, 0.9869] }, { at: [-1103.2, -7322.3], way: [0.1615, 0.9869] }],
+  riverside: [{ at: [-1106.6, -7342.7], way: [0.1615, 0.9869], join: 85 }],
   cambridge: [{ at: [-5842.7, -2119.9], way: [-0.12, -0.9928], join: 140 }],
   bu: [{ at: [1165.6, -9095.9], way: [-0.9987, 0.0507] }],
   mit: [{ at: [4041.3, -8338.6], way: [-0.9098, -0.415] }],
@@ -190,6 +190,14 @@ export function course(dock, type, high, low) {
 }
 
 export const WAIT = 80; // Seconds a crew sits at the dock before it leaves and after it lands.
+// The last seconds at the dock. Everyone leans out, puts a hand on the float and
+// pushes; the boat slides out and the crew comes up to its first catch. `u` runs
+// 0 to 1 through the shove, and `out` is how many feet the boat has moved off.
+export const SHOVE = 6;
+export function shoveOff(t, far = 5) {
+  const u = clamp((t + SHOVE) / SHOVE);
+  return { u: t < 0 ? u : 1, shoving: t > -SHOVE && t < 0, out: far * ease(u, 0.24, 0.92) * (1 - ease(t, 10, 45)) };
+}
 export const REST = 0.47; // Sitting easy: just past the finish, blades flat.
 // Where the boat is, `t` seconds after it leaves the dock.
 export function along(c, t) {

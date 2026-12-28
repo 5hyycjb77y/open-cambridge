@@ -3,7 +3,8 @@
 // from one small table of poses made with rowing-stroke.mjs. All geometry here
 // is original. Boat sizes are the usual ones for each class, in feet.
 import * as T from "three";
-import { BODY, driveShare, pose, RIG } from "./rowing-stroke.mjs";
+import { shoveOff, SHOVE } from "../river/crews.mjs";
+import { BODY, driveShare, pose, RIG, shove } from "./rowing-stroke.mjs";
 
 const { sin, cos, PI } = Math;
 export const FRAMES = 72;
@@ -219,11 +220,14 @@ export function hullGeometry(type) {
 
 // Each pose as rows of a texture: three texels hold one bone's matrix.
 function poseTable(drive) {
-  const width = BONES * 3, data = new Float32Array(width * FRAMES * KINDS.length * 4), m = new T.Matrix4();
+  // The first rows hold the stroke, and as many again the shove off a dock.
+  const moves = [...KINDS.map((kind) => [kind, (f) => pose(kind, f / FRAMES, drive)]),
+    ...KINDS.map((kind) => [kind, (f) => { const u = f / (FRAMES - 1); return shove(kind, u, drive, shoveOff((u - 1) * SHOVE).out); }])];
+  const width = BONES * 3, data = new Float32Array(width * FRAMES * moves.length * 4), m = new T.Matrix4();
   const X = new T.Vector3(), Y = new T.Vector3(), Z = new T.Vector3();
-  KINDS.forEach((kind, row) => {
+  moves.forEach(([kind, at], row) => {
     for (let f = 0; f < FRAMES; f++) {
-      const q = pose(kind, f / FRAMES, drive);
+      const q = at(f);
       const put = (bone) => {
         const e = m.elements, k = ((row * FRAMES + f) * width + bone * 3) * 4;
         for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) data[k + r * 4 + c] = e[c * 4 + r];
@@ -268,7 +272,7 @@ function poseTable(drive) {
       put(FIXED);
     }
   });
-  const t = new T.DataTexture(data, width, FRAMES * KINDS.length, T.RGBAFormat, T.FloatType);
+  const t = new T.DataTexture(data, width, FRAMES * moves.length, T.RGBAFormat, T.FloatType);
   t.needsUpdate = true;
   return t;
 }
@@ -407,7 +411,7 @@ export function crewFleet(scene, rate = 20) {
   }
   return {
     group, drive, material, meshes,
-    // Each crew: { type, x, y, heading, level, phase, still, pitch, roll, seen, club, id }.
+    // Each crew: { type, x, y, heading, level, phase, shove, pitch, roll, seen, club, id }.
     update(crews) {
       for (const m of meshes) { m.count = 0; m.userData.crews.length = 0; m.boundingSphere = null; }
       for (const c of crews) {
@@ -421,7 +425,8 @@ export function crewFleet(scene, rate = 20) {
           out.multiplyMatrices(boat, local.makeTranslation(0, 0, s.z));
           // People are not machines: up to one frame apart.
           const off = (((h >>> 4) % 100) / 100 - 0.5) * 0.012;
-          put(rowers[s.kind], c, [c.phase + off, KINDS.indexOf(s.kind), DESIGNS.indexOf(blade), women ? 1 : 0], {
+          const shoving = c.shove !== undefined, beat = shoving ? Math.min(0.985, Math.max(0, c.shove * (1 - 1 / FRAMES) + off * 2)) : c.phase + off;
+          put(rowers[s.kind], c, [beat, KINDS.indexOf(s.kind) + (shoving ? KINDS.length : 0), DESIGNS.indexOf(blade), women ? 1 : 0], {
             kit, legwear: legs, skin: SKIN_TONES[h % SKIN_TONES.length], locks: HAIR_TONES[(h >>> 9) % HAIR_TONES.length],
           });
         });
