@@ -438,4 +438,3 @@ export function crewFleet(scene, rate = 20) {
     },
   };
 }
-

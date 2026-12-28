@@ -508,7 +508,7 @@
       #nav #flyDrone:hover {background:#d2e4dc}
       #nav #flyDrone.on {background:var(--pine);color:white}
       #nav:has(#bikeSpeed:not([hidden])) #flyDrone {display:none}
-      body[data-riding=drone] :is(#squareBar,#crosshair) {display:none}
+      body[data-riding=drone] :is(#squareBar,#crosshair,#carPanel) {display:none}
       #droneBar {position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:9px 14px;max-width:min(560px,calc(100vw - 20px))}
       #droneBar[hidden] {display:none}
       #droneBar dl {display:flex;gap:16px;margin:0}

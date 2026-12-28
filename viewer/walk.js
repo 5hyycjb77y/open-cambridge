@@ -3192,6 +3192,7 @@ function showWalkerControls() {
 function setWalkerView(view) {
   walker.view = view;
   if (view === "first") openWardrobe(false);
+  showWalkerControls();
   motion = createMotion();
   stepsAhead = yawAhead = swing = orbit = 0;
   updateBikeUI();
