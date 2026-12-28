@@ -33,6 +33,14 @@ another measured hip. The gaps from the house exceed 3.5 and
 24.2 ft respectively. The test checks vertices because the
 axis-aligned boxes on 206-82 overlap.
 
+A saved model's outline can slightly overlap a neighboring lot without
+touching the outbuilding there. The outbuilding keeps its drawing if every
+building on its lot has been measured at least 1.5 ft from each model it
+shares a lot with. [neighbors.json](../homes/evidence/neighbors.json) lists
+those gaps. The same rule covers an outbuilding behind a modeled house. After adding models, run
+`python viewer/homes/check_neighbors.py --missing ROW...` with their rows to
+list the entries to review.
+
 `select.mjs` requires one residential lot, at least 94% overlap, one
 exterior ring and a separate eligible main house.
 Two checked exceptions in `measured.json` retain the existing drawings

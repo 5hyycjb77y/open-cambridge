@@ -5,6 +5,8 @@ import * as T from "three";
 import index from "../walk/house-models/index.json" with { type: "json" };
 import { averageColor, chimneyRow, houseLook, modelNote, paintOver, tiles } from "./house-models.mjs";
 import { ensureTiles, hasHouse, houses, shellInputs } from "./houses.js";
+import { readCity } from "./context.js";
+import { BLANK, buildShells, dimensions, ROOF, TRIANGLE_FLOATS, wallPlanes } from "./building-geometry.mjs";
 import { eastSchedule } from "./campus/east-plan.mjs";
 import { schedule as westSchedule } from "./campus/west-plan.mjs";
 import { customRows } from "./custom-rows.mjs";
@@ -82,6 +84,22 @@ test("Every packed building has a shape, a finish and a chimney numbered after i
   for (const [row, { at, index: faces }] of packed) {
     assert.ok(row in index.rows || row - index.chimney in index.rows, String(row));
     assert.ok(faces.every((i) => i * 3 < at.length) && at.every(Number.isFinite), String(row));
+  }
+});
+
+const mixed = Object.keys(index.rows).filter((row) => index.rows[row].length > 8);
+test("Extra wall finishes split the triangles of a building in order", () => {
+  assert.ok(mixed.length);
+  for (const [row, entry] of Object.entries(index.rows)) {
+    const more = entry[8], { more: listed } = houseLook([entry[0], , , , +row]);
+    if (!more) { assert.equal(entry.length, 8, row); assert.deepEqual(listed, [], row); continue; }
+    let last = 0;
+    for (const [i, [kind, wall, start]] of more.entries()) {
+      assert.ok([...FACADE_KINDS, "shingle"].includes(listed[i].kind) || kind === "roof" && i === more.length - 1, row + " " + kind);
+      assert.match(wall, /^#[0-9a-f]{6}$/i, row);
+      assert.ok(start >= last && start * 3 < packed.get(+row).index.length, row);
+      last = start;
+    }
   }
 });
 
@@ -217,4 +235,133 @@ test("Paint averages out to the chosen color", () => {
   const mat = new T.MeshLambertMaterial({ map }), tint = paintOver("#6b6b6d", mat);
   const got = averageColor(mat).clone().multiply(tint), want = new T.Color("#6b6b6d");
   for (const k of ["r", "g", "b"]) assert.ok(Math.abs(got[k] - want[k]) < 1e-6);
+});
+
+test("A building with two wall finishes shows both, near and far, with the same openings", async (t) => {
+  fakeCanvas(t);
+  const row = 9544, [id, , main, , , , , , [[, wall, start]]] = index.rows[row], [x, y] = centerOf(row);
+  await ensureTiles(x, y);
+  // Painted wall area by finish, from the vertex colors. This model's walls and trim have no such color otherwise.
+  const hue = (hex) => { const { r, g, b } = new T.Color(hex); return [g / r, b / r]; };
+  function paintedArea(b, far) {
+    const mats = {}, group = new T.Group(), shells = far && buildShells(shellInputs([b], x + 400, y).houses);
+    for (const key of ["shingle", "boards", "brick", "solid", "glass"]) mats[key] = { mat: new T.MeshLambertMaterial() };
+    houses(group, [b], new Set(), mats, false, {}, x + (far ? 400 : 60), y, null, null, shells);
+    const sum = { main: 0, wall: 0 }, a = new T.Vector3(), c = new T.Vector3(), d = new T.Vector3();
+    for (const mesh of group.children) {
+      const { position: p, color } = mesh.geometry.attributes;
+      if (!mesh.userData.rows || !color) continue;
+      for (let i = 0; i < p.count; i += 3) {
+        a.fromBufferAttribute(p, i); c.fromBufferAttribute(p, i + 1).sub(a); d.fromBufferAttribute(p, i + 2).sub(a);
+        const area = c.cross(d).length() / 2, seen = [color.getY(i) / color.getX(i), color.getZ(i) / color.getX(i)];
+        for (const [name, hex] of [["main", main], ["wall", wall]])
+          if (hue(hex).every((v, k) => Math.abs(v - seen[k]) < 1e-3)) sum[name] += area;
+      }
+    }
+    return { ...sum, windows: b.windows, shells };
+  }
+  // The finish belongs to the walls. Compare with the packed triangles.
+  const { at, index: f } = packed.get(row), want = [0, 0];
+  for (let i = 0; i < f.length; i += 3) {
+    const [p, q, r] = [0, 1, 2].map((k) => new T.Vector3().fromArray(at, f[i + k] * 3));
+    const n = q.sub(p).cross(r.sub(p)), size = n.length();
+    if (Math.abs(n.z) <= .23 * size) want[+(i / 3 >= start)] += size / 2;
+  }
+  const near = paintedArea(lot(row, id, [x, y])), far = paintedArea(lot(row, id, [x, y]), true);
+  for (const got of [near, far]) {
+    assert.ok(Math.abs(got.wall / want[1] - 1) < .02, `${got.wall} of ${want[1]} sq ft in the second finish`);
+    assert.ok(got.main > want[0] * .98);
+  }
+  const { surfaces, finishes, vertices } = far.shells;
+  assert.equal(finishes.length * TRIANGLE_FLOATS, vertices.length);
+  assert.deepEqual(new Set(finishes.filter((_, i) => surfaces[i] !== ROOF)), new Set([0, 1]));
+
+  // The same model in one finish has the same wall runs, UVs and openings.
+  const look = houseLook(lot(row, id, [x, y])), more = look.more;
+  look.more = [];
+  t.after(() => { look.more = more; });
+  const one = paintedArea(lot(row, id, [x, y]));
+  assert.equal(one.windows, near.windows);
+  assert.ok(near.windows > 0);
+  assert.equal(one.wall, 0);
+  const [{ model, ...rest }] = shellInputs([lot(row, id, [x, y])], x + 400, y).houses, { starts, ...single } = model;
+  assert.deepEqual(starts, [start]);
+  const plain = buildShells([{ ...rest, model: single }]);
+  assert.deepEqual(plain.vertices, vertices);
+  assert.deepEqual(plain.surfaces, surfaces);
+  assert.ok(plain.finishes.every((n) => n === 0) && surfaces.includes(BLANK));
+});
+
+test("A building with one finish carries no finish data to the worker", async () => {
+  const row = 13103, [x, y] = centerOf(row);
+  await ensureTiles(x, y);
+  const { houses } = shellInputs([lot(row, index.rows[row][0], [x, y])], x + 400, y);
+  assert.deepEqual(Object.keys(houses[0].model).sort(), ["floor", "index", "vertices"]);
+  assert.ok(buildShells(houses).finishes.every((n) => n === 0));
+});
+
+test("the mapped stair at 2 Washington Court keeps its entrance below the mansard", async (t) => {
+  fakeCanvas(t);
+  const { B, streets } = await readCity();
+  const b = B.find(b => b[4] === 14347);
+  const [x, y] = centerOf(b[4]);
+  assert.equal(b.entryFeatures.steps.length, 1);
+  await ensureTiles(x, y);
+  const mats = {};
+  for (const key of ["shingle", "boards", "brick", "solid", "glass"])
+    mats[key] = { mat: new T.MeshLambertMaterial() };
+  const group = new T.Group();
+  houses(group, [b], new Set(), mats, false, streets, x, y);
+  const entries = group.children.filter(m => m.name === "Illustrated entry");
+  assert.equal(entries.length, 1);
+  const box = new T.Box3().setFromObject(entries[0]);
+  assert.ok(box.max.y < 13 && box.max.y > 7);
+});
+
+test("The steep sides of a mansard are roof, near and far, with no openings", async (t) => {
+  fakeCanvas(t);
+  const row = 10509, [id, , , , , , , , more] = index.rows[row], [x, y] = centerOf(row), [kind, hex, start] = more.at(-1);
+  assert.equal(kind, "roof");
+  await ensureTiles(x, y);
+  const [{ model }] = shellInputs([lot(row, id, [x, y])], x + 400, y).houses;
+  assert.deepEqual([model.starts.at(-1), model.steep], [start, more.length]);
+  const size = dimensions(model), steep = [];
+  const { faces } = wallPlanes(model, size, null, null, null, (pts, shade, n) => n && steep.push(pts));
+  const { steep: _, ...unmarked } = model;
+  const before = wallPlanes(unmarked, size, null, null, null, () => {}).faces;
+  assert.equal(steep.length, model.index.length / 3 - start);
+  const lean = ([p, q, r]) => {
+    const n = new T.Vector3(...q).sub(new T.Vector3(...p)).cross(new T.Vector3(...r).sub(new T.Vector3(...p)));
+    return n.length() < 1 ? .1 : Math.abs(n.z) / n.length(); // rounding can tip a sliver either way
+  };
+  assert.ok(steep.every((pts) => lean(pts) > .02));
+  // Some sit just past the limit and were roof already.
+  const listed = new Set(steep.map(String));
+  const left = new Set(faces.map(([pts]) => String(pts)));
+  const moved = before.filter(([pts]) => !left.has(String(pts)));
+  assert.ok(moved.length > 0 && moved.every(([pts]) => listed.has(String(pts))), "Only the listed faces leave the walls");
+
+  // Both drawing paths put them in the shingle batch, in the packed color.
+  // The upper slopes share it, so count by angle and pass over the slivers.
+  const sheer = (pts) => {
+    const n = new T.Vector3(...pts[1]).sub(new T.Vector3(...pts[0])).cross(new T.Vector3(...pts[2]).sub(new T.Vector3(...pts[0])));
+    return n.length() > 1 && Math.abs(n.z) < .25 * n.length();
+  };
+  const sides = steep.filter(sheer).length;
+  assert.ok(sides > 50);
+  const area = (far) => {
+    const b = lot(row, id, [x, y]), mats = {}, group = new T.Group();
+    for (const key of ["shingle", "boards", "brick", "solid", "glass"]) mats[key] = { mat: new T.MeshLambertMaterial() };
+    houses(group, [b], new Set(), mats, false, {}, x + (far ? 400 : 60), y, null, null,
+      far ? buildShells(shellInputs([b], x + 400, y).houses) : null);
+    const want = paintOver(hex, mats.shingle.mat, .45).toArray().map((v) => v * Math.fround(.33));
+    let n = 0;
+    for (const mesh of group.children) if (mesh.material === mats.shingle.mat && mesh.userData.rows) {
+      const { color, position } = mesh.geometry.attributes;
+      for (let i = 0; i < color.count; i += 3)
+        if (sheer([0, 1, 2].map((k) => [position.getX(i + k), -position.getZ(i + k), position.getY(i + k)])) && want.every((v, k) => Math.abs(v - color.array[i * 3 + k]) < 1e-4)) n++;
+    }
+    return n;
+  };
+  assert.deepEqual([area(false), area(true)], [sides, sides]);
 });

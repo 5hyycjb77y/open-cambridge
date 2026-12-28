@@ -358,11 +358,17 @@ function layout(opt, faces, b, streets, hint, guard, fit) {
   if (end - landing < 0.73 && landing > 2.35) landing -= 0.85;
   if (landing < 1.9) posts = canopy = false;
   let count = clamp(Math.round((end - landing) / 0.94), 0, 5);
-  const maxTop = Math.min(reg.hi - 0.18, 0.46 + 1.17 * band);
+  // A mansard can include the upper storey. Dividing only the wall
+  // below it by the full storey count can erase a mapped entrance.
+  // Allow the lowest landing and minimum door under that estimate,
+  // still requiring the whole surround to fit the solid wall.
+  const minDoor = 6.93;
+  const mappedTop = step && hint.steepRoof ? 0.35 + 0.528 + minDoor : 0;
+  const maxTop = Math.min(reg.hi - 0.18, Math.max(mappedTop, 0.46 + 1.17 * band));
   while (count && 0.35 + (count + 1) * 0.528 + 7.04 > maxTop) count--;
   const base = 0.35 + (count + 1) * 0.528,
     top = Math.min(maxTop, Math.max(opt.top, base + 7.31));
-  if (top < base + 6.93 || !backed(opt.tris, center, width, top)) return;
+  if (top < base + minDoor || !backed(opt.tris, center, width, top)) return;
   const run = count ? Math.min(1.17, (end - landing) / count) : 0;
   if (count && run < 0.65) return;
   const depth = landing + run * count;

@@ -33,18 +33,18 @@ The City inventory includes some private sites and omits others. [extra-trees.js
 
 ### Yard trees
 
-Walk also draws 27,935 trees on parcels that no inventory lists. They come from the City's [2024 tree canopy map](https://www.cambridgema.gov/GIS/gisdatadictionary/Environmental/ENVIRONMENTAL_TreeCanopy2024), made by the University of Vermont Spatial Analysis Lab and released under the [PDDL](https://opendatacommons.org/licenses/pddl/1.0/). It outlines 60,347 crowns with a height for each, drawn by computer from lidar and imagery with some manual editing. The City asks that it be used for general mapping only. [yard.py](yard.py) picks the crowns and writes `walk/yard-trees.json.gz`. [yard-fit.json](yard-fit.json) counts what each rule removed:
+Walk also draws 27,928 trees on parcels that no inventory lists. They come from the City's [2024 tree canopy map](https://www.cambridgema.gov/GIS/gisdatadictionary/Environmental/ENVIRONMENTAL_TreeCanopy2024), made by the University of Vermont Spatial Analysis Lab and released under the [PDDL](https://opendatacommons.org/licenses/pddl/1.0/). It outlines 60,347 crowns with a height for each, drawn by computer from lidar and imagery with some manual editing. The City asks that it be used for general mapping only. [yard.py](yard.py) picks the crowns and writes `walk/yard-trees.json.gz`. [yard-fit.json](yard-fit.json) counts what each rule removed:
 
 | Rule | Crowns |
 | --- | --- |
 | Under 15 ft tall or 5 ft in radius | 12,080 |
-| Holds a tree Walk already draws, from the inventory or a hand-set scene | 16,151 |
+| Holds a tree Walk already draws, from the inventory, a hand-set scene or a neighboring town | 16,158 |
 | Middle outside every parcel | 3,076 |
 | Gone in the 2026 aerial, checked near Granville Road only ([yard-gone.json](yard-gone.json)) | 5 |
 | No open ground for a trunk | 1,100 |
-| **Drawn** | **27,935** |
+| **Drawn** | **27,928** |
 
-Height and reach in eight directions are from the 2024 map. The height of the lowest leaves and the width at six heights are from the 2021 lidar for the 23,172 crowns where the two heights agree within 35%. The others use the usual proportions.
+Height and reach in eight directions are from the 2024 map. The height of the lowest leaves and the width at six heights are from the 2021 lidar for the 23,165 crowns where the two heights agree within 35%. The others use the usual proportions.
 
 - **Species is unknown.** Every one is drawn as a generic broadleaf tree, including evergreens.
 - **Trunks are estimated.** Each starts at the middle of the crown and moves to open ground if a building, pavement or water is there, by up to half the crown's radius. In 9,848 crowns that hold one recorded trunk, the trunk was a median of 4.2 ft from the middle and 74% were within half a radius. Thickness comes from the city size curves, reduced by a factor of 1.26 to match those same trees.
