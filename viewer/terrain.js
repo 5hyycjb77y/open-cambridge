@@ -757,7 +757,9 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
     if (duplicate(b[4], x, z, X, Z)) return;
     const { base, bottom } = site(b);
     const [batch, color] = footing(b);
-    batch.quad(b[4], x, z, X, Z, bottom, base + top, color, base);
+    // Walls darken toward the ground in architecture.js. The steps and posts of a measured house do
+    // not, so measure its skirt from far below to match them.
+    batch.quad(b[4], x, z, X, Z, bottom, base + top, color, own(b) ? bottom - 40 : base);
   }
   // Instanced trim comes first, because it names the footing finish that the walls reuse.
   const sunk = plain ? new Map() : sunkenPanes();
@@ -959,6 +961,9 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
         for (let c = 0; c < 3; c++) {
           const a = first + c, e = first + (c + 1) % 3, o = first + (c + 2) % 3;
           if (p.getY(a) >= 0.6 || p.getY(e) >= 0.6 || !upright(p, a, e, o)) continue;
+          // A measured house has steps and post bases lower than this. Only their bottom edges go
+          // down to the ground. A skirt from the top edge would lie on the face itself.
+          if (own(b) && p.getY(o) <= Math.max(p.getY(a), p.getY(e))) continue;
           skirt(b, p.getX(a), p.getZ(a), p.getX(e), p.getZ(e), Math.min(p.getY(a), p.getY(e)));
           if (windows && !(appearances?.get(b) ?? b).detailed) blankWall(b, blank, p, uv, color, a, e, o);
         }
