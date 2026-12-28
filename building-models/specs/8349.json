@@ -1,0 +1,551 @@
+{
+ "address": "211 Brattle St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8349,
+ "lot": "247-189",
+ "building_id": "246-96",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753446.4196607518,
+   2962415.8101048833
+  ],
+  "x_axis_deg": 104.83577278924346,
+  "z0_navd88_ft": 33.03799166666646
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/27/59.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "cc9a3fba764aee666421fd76904369bd118bd3616bfcb16a491ff0c1217d9e7e"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_20450_18012.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20450",
+    "exterior": [
+     [
+      "Style",
+      "COLONIAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Brick"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,570"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      844.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      100.0
+     ],
+     [
+      "FGR",
+      "Garage",
+      210.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      726.0
+     ],
+     [
+      "UAT",
+      "Attic, Unfinished",
+      716.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      826.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "25b7132b6e19948c007bb2dcd8aeba91a2d92e73",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 457,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 457,
+   "covered": 1.0,
+   "median_ft": 0.53,
+   "bias_ft": 0.53,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 735,
+   "assessor_sqft": 844,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 49
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "211 Brattle St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.4,
+    10.0,
+    20.0
+   ],
+   "A.fr": [
+    -12.4,
+    -15.5,
+    20.0
+   ],
+   "A.bl": [
+    14.1,
+    10.0,
+    17.9
+   ],
+   "A.br": [
+    14.1,
+    -15.5,
+    17.9
+   ],
+   "A.r0": [
+    -1.1,
+    -15.5,
+    25.9
+   ],
+   "A.r1": [
+    -1.1,
+    10.0,
+    25.9
+   ],
+   "B.fl": [
+    -12.4,
+    18.5,
+    19.5
+   ],
+   "B.fr": [
+    -12.4,
+    10.0,
+    19.5
+   ],
+   "B.bl": [
+    5.1,
+    18.5,
+    22.4
+   ],
+   "B.br": [
+    5.1,
+    10.0,
+    22.4
+   ],
+   "B.r0": [
+    -1.2,
+    10.0,
+    26.1
+   ],
+   "B.r1": [
+    -1.2,
+    18.5,
+    26.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -0.06,
+      -14.94
+     ],
+     [
+      -0.06,
+      -16.24
+     ],
+     [
+      -2.54,
+      -16.24
+     ],
+     [
+      -2.54,
+      -14.94
+     ],
+     [
+      -11.64,
+      -14.94
+     ],
+     [
+      -11.64,
+      17.54
+     ],
+     [
+      4.24,
+      17.54
+     ],
+     [
+      4.24,
+      9.04
+     ],
+     [
+      13.24,
+      9.04
+     ],
+     [
+      13.24,
+      -14.94
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.4934,
+       0.0015,
+       25.1141
+      ],
+      [
+       0.6699,
+       -0.0008,
+       27.4864
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     6.59,
+     -14.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.99,
+     6.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     13.24,
+     -2.95,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     8.74,
+     9.04,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     4.24,
+     13.29,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.02,
+     20.22
+    ],
+    "turn": [
+     4.24,
+     13.29,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.94
+    ],
+    "turn": [
+     -3.7,
+     17.54,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.34,
+     17.77
+    ],
+    "turn": [
+     -3.7,
+     17.54,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.83,
+     10.83
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.94
+    ],
+    "turn": [
+     -11.64,
+     1.3,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.83,
+     0.0,
+     10.83
+    ],
+    "width": 2.9,
+    "z": [
+     13.34,
+     17.77
+    ],
+    "turn": [
+     -11.64,
+     1.3,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.95
+    ],
+    "turn": [
+     -7.09,
+     -14.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.35,
+     17.8
+    ],
+    "turn": [
+     -7.09,
+     -14.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -11.64,
+    "box": [
+     -0.3,
+     2.9,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -11.64,
+    "z": 2.8,
+    "span": [
+     -1.0,
+     3.6
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#8c4c50",
+   "trim": "#7c4448",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
