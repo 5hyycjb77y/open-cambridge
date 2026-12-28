@@ -16,6 +16,7 @@ function makeReport() {
   const subject = cfg.target.z
     ? 'Receiver ' + cfg.target.z + ' ft above common grade'
     : 'Ground-level receiver';
+  const plane = cfg.target.z ? 'Shadows at ' + cfg.target.z + ' ft' : 'Ground shadows';
   const height = tall(),
     old = model.old[0]?.h;
   const variant =
@@ -69,7 +70,7 @@ function makeReport() {
     `<h2 class="${cfg.title.length > 32 ? 'long-title' : ''}">Shadow study  /  ${title}</h2>
     <div class="spread">
       <div>${img(idx, t, 'diff', 800, 416, maps.fit(maps.sweptBounds(model, cfg, [E.sun(model.loc, E.dates[idx], t)]), 800, 416, 1.16))}
-        <p class="small">Ground shadows · ${labels[idx]}, 2026 at ${formatTime(t)} ${zone(idx)} · Grid north up</p>
+        <p class="small">${plane} · ${labels[idx]}, 2026 at ${formatTime(t)} ${zone(idx)} · Grid north up</p>
       </div>
       <div>
         <div class="eyebrow">Mean daily sun change at ${name}</div>
@@ -98,7 +99,7 @@ function makeReport() {
   }
   add(
     'Seasonal comparison',
-    `<div class="row"><h2>Ground shadows through the year</h2><strong>${heading}</strong></div>
+    `<div class="row"><h2>${plane} through the year</h2><strong>${heading}</strong></div>
     <div class="legend">${legend('diff')}</div>
     <div class="matrix">
       <b>2026</b>
@@ -116,7 +117,7 @@ function makeReport() {
         )
         .join('')}
     </div>
-    <p class="small">Same scale and extent · Grid north up · Cambridge local time. Captions measure change only at sampled points in ${name}, ${cfg.target.z} ft above grade. Ground shadows can extend beyond the frame.</p>`,
+    <p class="small">Same scale and extent · Grid north up · Cambridge local time. Captions measure change only at sampled points in ${name}, ${cfg.target.z} ft above grade. Shadows can extend beyond the frame.</p>`,
   );
 
   const counts = worst.peakAt ? worst.series.find((r) => r[0] === t) : [720, ...worst.snaps[1]];
@@ -129,7 +130,7 @@ function makeReport() {
   add(
     'Design comparison',
     `<div class="row"><h2>Existing, proposed and capped heights</h2><strong>${name}  /  ${labels[idx]}, ${formatTime(counts[0])} ${zone(idx)}</strong></div>
-  <p>${worst.peak ? 'Ground shadows at the first peak of new shade on this date.' : 'Ground shadows near noon on this date.'} Percentages give the share of points in sunlight in the outlined area at ${cfg.target.z} ft.</p>
+  <p>${plane} ${worst.peak ? 'at the first peak of new shade on this date.' : 'near noon on this date.'} Percentages give the share of points in sunlight in the outlined area at ${cfg.target.z} ft.</p>
   <div class="triptych">${['old', 'add', 'alt'].map((m, j) => `<div><div class="row"><h3>${planNames[j]}</h3><b>${share(n - counts[j + 1])} in sun</b></div>${img(idx, counts[0], m, 500, notes ? 302 : 370)}</div>`).join('')}</div>
   <div class="legend">${legend('add')}<span><i style="background:${palette.old}"></i>Existing project footprint</span></div>
   <table><thead><tr><th>Daily sunlight</th><th>Existing</th><th>Proposed</th><th>Lower option</th><th>Recovered vs. proposal</th><th>5 continuous hours · existing / proposed / lower</th></tr></thead>
@@ -153,7 +154,7 @@ function makeReport() {
           return `<div><div class="row"><b>${formatTime(m)} ${zone(i)}</b><span>${stats}</span></div>${img(i, m, 'diff', 756, 310)}</div>`;
         })
         .join('')}</div>
-      <p class="small">Grid north up · Sun azimuth clockwise from true north. Ground shadows may extend beyond this detail. Percentages refer to ${name} at ${cfg.target.z} ft. Existing → proposed shade, newly shaded points and points regaining sun are shown separately.</p>`,
+      <p class="small">Grid north up · Sun azimuth clockwise from true north. Shadows may extend beyond this detail. Percentages refer to ${name} at ${cfg.target.z} ft. Existing → proposed shade, newly shaded points and points regaining sun are shown separately.</p>`,
     );
   }
   add(
@@ -195,9 +196,24 @@ function makeReport() {
           ${img(i, minute, 'samples', 756, 310, frame)}</div>`;
         })
         .join('')}</div>
-      <p class="small">Only the points measure sunlight at this elevation. Ground shadows are hidden. Each plan shows the first peak of new shade or noon if none is added. Confirm the elevation and roof geometry. These samples cannot predict solar energy production.</p>`,
+      <p class="small">These points isolate the measured plane. Buildings at or below this height are outlines. Each plan shows the first peak of new shade or noon if none is added. Confirm the elevation and roof geometry. These samples cannot predict solar energy production.</p>`,
     );
   }
+  add(
+    'Timing and calculation',
+    `<div class="row"><h2>When does sunlight change?</h2><strong>${name} / ${subject}</strong></div>
+    <p>Each band marks intervals when at least one of ${int(n)} points changes. Gaps indicate no such change. Different parts of the site can lose and regain sun at once. Times are local, with the first peak shown for ties.</p>
+    <div class="timingGrid">${days.map((d,i) => timing(d,i,true)).join('')}</div>
+    <h3>From point counts to mean minutes of direct sunlight</h3>
+    <table><thead><tr><th>2026</th><th>Existing sun</th><th>Proposed sun</th><th>Lost point-min</th><th>Regained point-min</th><th>Mean change</th><th>Capped vs. proposed</th></tr></thead>
+    <tbody>${days.map((d,i) => {
+      const loss = E.exposure(d,4).total, gain = E.exposure(d,5).total;
+      return '<tr><th>' + labels[i] + '</th>' + d.mean.slice(0,2).map(m => '<td>' + m.toFixed(2) + ' min</td>').join('') +
+        '<td>' + int(loss) + '</td><td>' + int(gain) + '</td><td>' + ((gain-loss)/n).toFixed(2) +
+        ' min</td><td>' + (d.mean[2]-d.mean[1]).toFixed(2) + ' min</td></tr>';
+    }).join('')}</tbody></table>
+    <p>At each two-minute midpoint count the points newly shaded or back in sun. Multiply by two and sum across daylight. Mean change = (regained − lost point-minutes) ÷ ${int(n)}. Compare the unrounded sums in the timeline CSV. Band duration measures time anywhere on site, not the loss at one location.</p>`,
+  );
   const groups = Math.max(1, Math.ceil(lots.length / 16));
   for (let j = 0; j < groups; j++) {
     const pageSize = Math.ceil(lots.length / groups);
@@ -240,7 +256,7 @@ function makeReport() {
     </div><div>
       <h3>Sun and shadow</h3>
       <p>Solar origin ${model.loc.lat.toFixed(6)}° N, ${(-model.loc.lon).toFixed(6)}° W. The calculation uses the <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">Meeus equations described by NOAA</a>, geometric solar center, no refraction. Grid azimuth subtracts ${model.loc.convergence.toFixed(3)}° convergence. Local time is EDT in March, June and September and EST in December.</p>
-      <p>Every two minutes, a ray from each point toward the sun tests all mapped solids that could intersect it. A point is in sun if the solar center is above the horizon and no solid blocks that ray. Maps sweep each wall in the opposite direction. The daily results use the entire daylight period.</p>
+      <p>Every two minutes, a ray from each point toward the sun tests all mapped solids that could intersect it. A point is in sun if the solar center is above the horizon and no solid blocks that ray. Maps sweep the part of each wall above the study plane in the opposite direction. The daily results use the entire daylight period.</p>
       <p>Open ground excludes structures in either layout. New shadow counts only existing sun lost. The difference in mean hours also credits any sunlight regained. These are clear-sky opportunities, independent of cloud cover.</p>
     </div><div>
       <h3>Evidence and uncertainty</h3>
