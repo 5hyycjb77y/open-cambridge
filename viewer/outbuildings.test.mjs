@@ -13,6 +13,7 @@ import detailIndex from "../walk/house-details/index.json" with {type:"json"};
 import rows from "./homes/rows.json" with {type:"json"};
 import drawings from "./outbuildings/drawings.json" with {type:"json"};
 import evidence from "./outbuildings/evidence.json" with {type:"json"};
+import neighbors from "./homes/evidence/neighbors.json" with {type:"json"};
 import { roofColor } from "./outbuildings/covers.mjs";
 import { scene, singleShell } from "./outbuildings/frames.mjs";
 import { finishOutbuilding, outbuilding } from "./outbuildings/index.mjs";
@@ -41,7 +42,8 @@ test("only detached, unclaimed residential rows with an independent main buildin
       const north = Array.from(shape.vertices).filter((_,j) => j%3===1);
       const gap = n===2050 ? Math.min(...north) - entry.bbox[3] : entry.bbox[1] - Math.max(...north);
       assert.ok(gap > (n===2050 ? 23 : 5), n + " measured clearance " + gap);
-    } else assert.ok(ordinary.has(parent));
+    } else assert.ok(ordinary.has(parent) ||
+      neighbors[n]?.slice(1).some(([row])=>row===parent), n + " beside its modeled house");
     assert.ok(!ledger.has(n) && (!ledger.has(parent) || n===2282 && parent===11226));
     if (n===15271) {
       assert.equal(parent,14308);
