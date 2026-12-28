@@ -44,6 +44,8 @@ python3 -m buses.report --check
 node --test buses/map.test.mjs
 ```
 
+For optional layout and keyboard checks, serve the repository with `python3 -m http.server 8000 --bind 127.0.0.1`. With `playwright-core` and its browser installed, run `node buses/ui.e2e.cjs` in another terminal. Set `BROWSER=webkit` to check WebKit or `BROWSER_PATH` to point to a local browser executable.
+
 | File | What it does |
 |---|---|
 | `fetch.py` | Pins the dates, then reads the Cambridge routes from the archive with DuckDB 2.0.1 |

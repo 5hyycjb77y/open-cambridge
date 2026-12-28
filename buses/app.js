@@ -324,7 +324,18 @@ function routeReport(r) {
 }
 
 // ---------- Scorecard and week ----------
-const COLUMNS = [["route", "Route"], ["mph", "Speed", "slowest first"], [null, "Speed through the day"], ["on_time", "On time", "least punctual first"], ["bunched", "Bunched", "most first"], ["extra", "Extra wait", "longest first"], ["seen", "Trips seen", "fewest first"]];
+const COLUMNS = [["route", "Route"], [null, "Endpoints"], ["mph", "Speed", "slowest first"], [null, "Speed through the day"], ["on_time", "On time", "least punctual first"], ["bunched", "Bunched", "most first"], ["extra", "Extra wait", "longest first"], ["seen", "Trips seen", "fewest first"]];
+function focusSelection(event) {
+  // Pointer selections show the map. Keyboard users land on the text report.
+  if (event.detail) {
+    canvas.focus({preventScroll: true});
+    $("work").scrollIntoView({block: "start"});
+    return;
+  }
+  const panel = $("panel");
+  panel.focus({preventScroll: true});
+  panel.scrollIntoView({block: "start"});
+}
 function scorecard() {
   const weekday = DAYS[0];
   const rows = routes.map(r => {
@@ -337,9 +348,13 @@ function scorecard() {
   $("routes").tHead.replaceChildren(el("tr", {}, COLUMNS.map(([k, name]) => el("th", {scope: "col", "aria-sort": k === key ? (way > 0 ? "ascending" : "descending") : null},
     k ? el("button", {onclick: () => { sort = [k, k === key ? -way : ["bunched", "extra"].includes(k) ? -1 : 1]; scorecard(); $("routes").tHead.querySelector("[aria-sort] button").focus(); }}, name) : name))));
   $("routes").tBodies[0].replaceChildren(...rows.map(({r, on, mph, bunched, extra, wait, seen}) => {
-    const open = () => { go({route: r.id, stop: null, street: null}, true); $("work").scrollIntoView({block: "start"}); };
+    const open = event => {
+      go({route: r.id, stop: null, street: null}, true);
+      focusSelection(event);
+    };
     return el("tr", {onclick: open},
-      el("th", {scope: "row"}, el("button", {onclick: e => { e.stopPropagation(); open(); $("panel").focus({preventScroll: true}); }}, badge(r.id), r.name)),
+      el("th", {scope: "row"}, el("button", {class: "badge", "aria-label": `Route ${r.id}, ${r.name}`}, r.id)),
+      el("td", {}, r.name),
       el("td", {}, el("div", {class: "pair"}, el("b", {}, mph.toFixed(1), el("small", {}, " mph")))),
       el("td", {}, el("div", {class: "ribbon"}, series("speed", [r], weekday).map((m, i) => el("i", {style: {"--c": shade("speed", m.value)}, "data-tip": `Route ${r.id}, ${span(FIRST + i)}\n${sentence("speed", m.value)}`})))),
       el("td", {}, on.value == null ? "–" : el("div", {class: "pair"}, el("b", {}, on.value.toFixed(0) + "%"), stack(on).bar)),
@@ -360,7 +375,7 @@ function weeks() {
     }));
     return el("div", {}, el("h3", {}, SHOWS[show].name), el("p", {class: "muted"}, `${titles[show](LONG[worst.d])}, ${span(worst.h)}: ${figure(show, worst.v)}`),
       el("div", {class: "cells"}, grid.flatMap((row, d) => [el("b", {}, WEEK[d]), ...row.map((m, i) => el("i", {style: {"--c": shade(show, m.value)}, "data-tip": `${LONG[d]}, ${span(FIRST + i)}\n${sentence(show, m.value)}`}))]),
-        el("b"), HOURS.map(h => el("b", {}, h % 6 === 0 ? clock(h) : ""))));
+        el("b"), HOURS.map(h => el("b", {class: "hour"}, h % 6 === 0 ? clock(h) : ""))));
   }));
 }
 function figures() {
@@ -403,11 +418,11 @@ function tip(text, x, y) {
 }
 function match() {
   const words = $("query").value, found = search(things, words), box = $("matches");
-  box.replaceChildren(...found.map(t => el("button", {type: "button", onclick: () => {
+  box.replaceChildren(...found.map(t => el("button", {type: "button", onclick: event => {
     box.hidden = true; $("query").value = "";
     go(t.kind === "route" ? {route: t.id, stop: null, street: null} : t.kind === "stop" ? {stop: t.id, street: null, route: null} : {street: "b" + t.id, stop: null, route: null}, true);
     if (t.kind === "street") fit(union(blocks.filter(b => b.street === t.name)), 1.2);
-    $("panel").focus({preventScroll: true});
+    focusSelection(event);
   }}, t.kind === "route" && badge(t.id), el("span", {}, t.kind === "route" ? t.note : t.name, t.kind !== "route" && el("small", {}, t.note)))));
   if (words.trim() && !found.length) box.append(el("p", {class: "muted"}, "Nothing by that name"));
   box.hidden = !words.trim();

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6da">
 <title>Bus performance · Open Cambridge</title>
 <meta name="description" content="How fast, how punctual and how evenly spaced buses are on every Cambridge street, stop and route, hour by hour.">
 <link rel="icon" href="../home/block.svg">
@@ -11,7 +12,7 @@
 <body>
 <header>
 <a class="brand" href="../"><img src="../home/block.svg" width="43" height="43" alt="">Open Cambridge</a>
-<nav><a href="#scorecard">Routes</a><a href="#week">Week</a><a href="#method">Method</a></nav>
+<nav aria-label="Bus performance"><a href="#scorecard">Routes</a><a href="#week">Week</a><a href="#method">Method</a></nav>
 </header>
 <main>
 <div class="intro">
@@ -28,10 +29,12 @@
 <div class="pick" role="group" aria-label="Days" id="days"></div>
 <label class="route">Route <select id="route"><option value="">All routes</option></select></label>
 </div>
+<div id="stage">
 <div id="frame">
 <canvas id="map" tabindex="0" aria-label="Map of bus performance in Cambridge. Use arrow keys to pan and plus or minus to zoom. Search for a street, stop or route for the same information as text."></canvas>
-<form id="search" role="search" autocomplete="off"><input id="query" type="search" aria-controls="matches" aria-label="Find a street, stop or route" placeholder="Find a street, stop or route…"><div id="matches" aria-label="Suggestions" role="group" hidden></div></form>
+<form id="search" role="search" autocomplete="off"><input id="query" type="search" aria-controls="matches" aria-label="Find a street, stop or route" placeholder="Street, stop or route…"><div id="matches" aria-label="Suggestions" role="group" hidden></div></form>
 <div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Show the whole city">⤢</button><oc-music mix="city" manual></oc-music></div>
+</div>
 <div id="legend"></div>
 </div>
 <div id="hours">
