@@ -301,6 +301,7 @@ export function districtLayer({
   sites,
   group,
   near,
+  roofRows = near,
   x,
   y,
   streets,
@@ -317,7 +318,7 @@ export function districtLayer({
   const terraces = [];
   group.userData.districtWalls = affected;
   const ownField = !field;
-  field ??= roofField(near, x, y, mobile, (b) => {
+  field ??= roofField(roofRows, x, y, mobile, (b) => {
     const design = sites.get(b[4]);
     return design?.peak ?? design?.height ?? (b[6]?.[4] || b[1] || 0);
   });

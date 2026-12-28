@@ -62,7 +62,7 @@ import { createLighting, lightName } from "./lighting.js";
 import { watchLiveWeather, resolveLiveLook } from "./live-weather.js";
 import { createSkyMenu } from "./sky-menu.mjs";
 import { createTimeMachine } from "./time-machine.mjs";
-import { useCampusModel } from "./campus/walk-priority.mjs";
+import { useCampusModel, inTowerRange } from "./campus/walk-priority.mjs";
 import { westNear, westBuilding, replacedFence, towerBarrier, world as mitWorld } from "./campus/west-plan.mjs";
 import { westWalkSteps, groves } from "./campus/west-site.mjs";
 import { eastNear, eastBuilding } from "./campus/east-plan.mjs";
@@ -1712,19 +1712,23 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // boxes once, before either pass does model or frontage lookups. Keep
   // the source order for picking, overlap and material batches.
   const nearby = B.filter(b => near(b.box, x, y, walkDetail.skyline) && keep(b));
-  const localRows = nearby.filter(b => inBlock(b, x, y));
   const west = !state.plain && westNear(x, y);
   const east = !state.plain && eastNear(x, y);
   // Reserve each illustrated footprint once, before pilot and worker selection.
   // Keep Mass Ave studies and the linked Killian Court wings with their renderers.
-  const campusRows = west || east ? localRows.filter(b => {
+  const campusOwns = b => {
     const westSpec = west && westBuilding(b);
     if (!westSpec && !(east && eastBuilding(b))) return false;
     if (state.avenue && isNamedAvenueStudy(b)) return false;
     if (records && courtBuildings.get(b[4]) === b[0]) return false;
     const study = state.districts && districtStudy(b, terrain.enabled);
     return useCampusModel(b[4], westSpec, study);
-  }) : [];
+  };
+  // Retain the silhouette past the survey tile edge only for self-contained
+  // towers. A district, Court or named avenue drawing still takes precedence.
+  const localRows = nearby.filter(b => inBlock(b, x, y) ||
+    (east && inTowerRange(b, x, y) && campusOwns(b)));
+  const campusRows = west || east ? localRows.filter(campusOwns) : [];
   const campus = new Set(campusRows);
   const group = campus.size ? localRows.filter(b => !campus.has(b)) : localRows;
   const detail = !state.plain && state.textured;
@@ -1954,7 +1958,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     return terrain.elevationAt(east, north) - terrainSites.get(b).base;
   } : undefined;
   const nextDistrict = stage.district = districtLayer({
-    sites: frontages, group: h, near: group, streets, x, y, ground: g, walk: nextMats.walk, terrain,
+    // Reflections need the campus roofs even when a district does not draw
+    // their walls. Otherwise leaving the Avenue batch changes nearby glass.
+    sites: frontages, group: h, near: group, roofRows: localRows, streets, x, y, ground: g, walk: nextMats.walk, terrain,
     sky: lighting.windowSky, mobile: innerWidth < 700, fineRange: walkDetail.residential + 60, trimCell: walkDetail.facadeCell, drawRange: walkDetail.district, overlap: stride + 125, field: street?.field,
     riseAt,
   });

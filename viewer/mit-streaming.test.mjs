@@ -9,6 +9,8 @@ import { eastWalkSteps } from "./campus/east-site.mjs";
 import { westWalkSteps } from "./campus/west-site.mjs";
 import { architecture } from "./campus/west-architecture.mjs";
 import { plan, westBuilding } from "./campus/west-plan.mjs";
+import { inTowerRange } from "./campus/walk-priority.mjs";
+import { districtLayer } from "./districts.mjs";
 import { Draw, glass } from "./campus/west-geometry.mjs";
 
 const { B } = JSON.parse(gunzipSync(readFileSync(new URL("../walk/sites.dat", import.meta.url))));
@@ -137,4 +139,37 @@ test("indexed panels preserve every corner of the flat-shaded triangles, includi
   assert.deepEqual(attr.normal.array, normals);
   assert.ok(attr.normal.normalized && attr.color.normalized);
   for (const geo of [full, geometry, expanded, source]) geo.dispose();
+});
+
+test("the First Street block handoff keeps 165 Main within the illustrated skyline", () => {
+  const tower = byRow.get(17471).slice();
+  const ring = tower[3][0][0];
+  const xs = ring.filter((_, i) => i % 2 === 0).map(x => x / 10);
+  const ys = ring.filter((_, i) => i % 2 === 1).map(y => y / 10);
+  tower.box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  assert.ok(inTowerRange(tower, 8981, -5698));
+  assert.ok(inTowerRange(tower, 9001, -5543));
+  assert.ok(!inTowerRange(tower, 9800, -5543));
+  tower[0] = "other";
+  assert.ok(!inTowerRange(tower, 9001, -5543));
+});
+
+test("the district reflection field includes campus roofs without drawing their walls", t => {
+  const doc = globalThis.document;
+  t.after(() => {
+    if (doc === undefined) delete globalThis.document;
+    else globalThis.document = doc;
+  });
+  const starts = [];
+  const ctx = { setTransform() {}, beginPath() {}, lineTo() {}, closePath() {}, fill() {},
+    moveTo(x, y) { starts.push([x, y]); } };
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  const luke = byRow.get(14062), tower = byRow.get(17471);
+  const sites = new Map([[14062, { height: 79.1 }]]);
+  const layer = districtLayer({ sites, group: new Group(), near: [luke], roofRows: [luke, tower],
+    x: 8008, y: -5763, mobile: true });
+  const [x, y] = tower[3][0][0];
+  assert.ok(starts.some(([u, v]) => u === x / 10 && v === y / 10));
+  assert.ok(!layer.sites.has(17471));
+  layer.field.texture.dispose();
 });
