@@ -121,7 +121,6 @@ def download(name):
 def commutes(view, project):
     """Homes and jobs by town, for pairs whose straight line passes near the map."""
     x0, y0, x1, y1 = view
-    inside = lambda p: x0 <= p[0] <= x1 and y0 <= p[1] <= y1
     middle = (x0 + x1) / 2, (y0 + y1) / 2
     blocks, places = {}, collections.defaultdict(list)
     for r in download("ma_xwalk.csv.gz"):
@@ -131,8 +130,7 @@ def commutes(view, project):
             continue
         town = re.sub(r"( Town)? (city|town)( \(.*)?$", "", r["ctycsubname"].split(" (")[0])
         if town == "Cambridge":
-            p = project(lon, lat)
-            zone = "map" if inside(p) else "North Cambridge" if r["zcta"] == "02140" else "West Cambridge" if p[0] < x0 else "Cambridge"
+            zone = "map"
         elif town == "Boston":
             part = BOSTON.get(r["zcta"], "Boston")
             zone = part if "Boston" in part else f"{part}, Boston"

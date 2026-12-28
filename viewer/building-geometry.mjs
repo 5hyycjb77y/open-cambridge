@@ -119,9 +119,15 @@ function wallRuns({ nx, ny, triangles }, runs) {
   }
 }
 
+// The number of the finish on a packed triangle, 0 for the main one.
+const finishAt = (starts, i) => starts ? starts.filter((start) => start * 3 <= i).length : 0;
+// A mansard can be as steep as a wall. The packer lists those faces.
+export const steepRoof = ({ starts, steep }, i) => !!steep && i >= starts[steep - 1] * 3;
+
 // The street studies and entrances rely on all faces in one plane sharing
 // the same region object. Keep these objects local to one building.
-export function wallPlanes({ vertices: v, index: f }, { base, h }, stories, estimate, omitVertex, roof) {
+export function wallPlanes(shape, { base, h }, stories, estimate, omitVertex, roof) {
+  const { vertices: v, index: f, starts } = shape;
   const verts = [];
   for (let n = 0; n < v.length; n += 3)
     verts.push([v[n], v[n + 1], Math.max(-0.15, v[n + 2] - base)]);
@@ -156,9 +162,10 @@ export function wallPlanes({ vertices: v, index: f }, { base, h }, stories, esti
     nx /= len;
     ny /= len;
     nz /= len;
-    if (Math.abs(nz) > 0.23) {
+    const steep = steepRoof(shape, i);
+    if (Math.abs(nz) > 0.23 || steep) {
       if (Math.max(p[2], q[2], r[2]) < 0.5 && h > 1) continue;
-      roof(pts, Math.abs(nz) > 0.988 ? 0.53 : 0.33);
+      roof(pts, Math.abs(nz) > 0.988 ? 0.53 : 0.33, steep ? shape.steep : 0);
       continue;
     }
     const xy = Math.hypot(nx, ny);
@@ -194,6 +201,9 @@ export function wallPlanes({ vertices: v, index: f }, { base, h }, stories, esti
       r[0] * plane.ny - r[1] * plane.nx,
     ];
     const face = [pts, s, Math.min(s[0], s[1], s[2])];
+    // A wall run can cross finishes. Carry the number of the finish on
+    // the triangle, so the paint never divides the openings.
+    if (starts) face.push(finishAt(starts, i));
     faces.push(face);
     plane.triangles.push(face);
   }
@@ -222,7 +232,7 @@ export function wallPlanes({ vertices: v, index: f }, { base, h }, stories, esti
 }
 
 export function wallTriangles(faces, modern, plain, aux, emit) {
-  for (const [pts, s, reg] of faces) {
+  for (const [pts, s, reg, finish = 0] of faces) {
     const w = reg.max - reg.min,
       count = Math.max(1, Math.round(w / (modern ? 6.4 : 8.3)));
     const blank = w < 4.5 || reg.hi - reg.lo < 6 || reg.lo > 4;
@@ -233,7 +243,7 @@ export function wallTriangles(faces, modern, plain, aux, emit) {
       ]);
       // A clipped gable has no horizontal overhang above the upper triangle.
       // The window cutoff is an eave for the lower face only.
-      emit(tri, uv, noWindows, reg, noWindows && reg.cut < reg.hi ? 0 : reg.cut);
+      emit(tri, uv, noWindows, reg, noWindows && reg.cut < reg.hi ? 0 : reg.cut, finish);
     }
     if (plain || blank || aux || reg.cut >= reg.hi) {
       paint(pts, blank);
@@ -263,8 +273,9 @@ export const roofUV = (pts) => pts.map((p) => [p[0] / 10, p[1] / 8]);
 // consecutive triangle ranges so the viewer can preserve the exact material
 // and picking order when interleaving these rows with nearby houses.
 export function buildShells(input) {
-  const rows = new Map(), vertices = [], surfaces = [], eaves = [];
-  function emit(tri, uv, surface, shade, eave = 0) {
+  const rows = new Map(), vertices = [], surfaces = [], eaves = [], finishes = [];
+  function emit(tri, uv, surface, shade, eave = 0, finish = 0) {
+    finishes.push(finish);
     eaves.push(eave);
     surfaces.push(surface);
     for (let i = 0; i < 3; i++) {
@@ -272,8 +283,8 @@ export function buildShells(input) {
       vertices.push(x, z, -y, uv[i][0], uv[i][1], shade ?? wallTone(z));
     }
   }
-  const roof = (pts, shade) => emit(pts, roofUV(pts), ROOF, shade);
-  const wall = (pts, uv, blank, reg, eave) => emit(pts, uv, blank ? BLANK : WALL, undefined, eave);
+  const roof = (pts, shade, finish) => emit(pts, roofUV(pts), ROOF, shade, 0, finish);
+  const wall = (pts, uv, blank, reg, eave, finish) => emit(pts, uv, blank ? BLANK : WALL, undefined, eave, finish);
   for (const { row, model, footprint, height, stories, estimate, modern, building } of input) {
     const shape = model ?? extrude(footprint, height);
     const size = dimensions(shape);
@@ -282,5 +293,6 @@ export function buildShells(input) {
     wallTriangles(faces, modern, false, !building || size.h < 7, wall);
     rows.set(row, { ...size, start, end: surfaces.length });
   }
-  return { rows, vertices: new Float32Array(vertices), surfaces: new Uint8Array(surfaces), eaves: new Float32Array(eaves) };
+  return { rows, vertices: new Float32Array(vertices), surfaces: new Uint8Array(surfaces), eaves: new Float32Array(eaves),
+    finishes: new Uint8Array(finishes) };
 }

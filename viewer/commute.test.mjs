@@ -8,7 +8,10 @@ import { buildPath, createSurfaces } from "./commute-path.mjs";
 import { createRouter } from "./commute-route.mjs";
 import { Group, PerspectiveCamera } from "three";
 import { walkTraffic } from "./walk-traffic.js";
-import { allowance, createCommute, drawnSpeed, nextBlock, RATES, rollBike, substeps, tripInstant, tripStatus, turnRate } from "./commute.mjs";
+import { allowance, createCommute, drawnSpeed, nextBlock, RATES, rollBike, substeps, tripInstant, tripStatus, turnRate, duck, underBridge } from "./commute.mjs";
+import { HALF, longfellow } from "./longfellow-bridge.mjs";
+import { createTerrain } from "./terrain.js";
+import { walkSurface } from "./walk-surface.mjs";
 
 // North along one street for 400 s, then east along another, at a steady speed.
 function corner(speed = 20, duration = 800) {
@@ -197,4 +200,35 @@ test("simulated cars stop behind the traveler, at 5x too, and drive on afterward
   cars.yieldTo(null);
   for (let i = 0; i < 120; i++) frame();
   assert.ok(car.d > stopped + 20, "and goes on once the traveler has left");
+});
+
+test("Memorial Drive goes under the Longfellow Bridge, not over it", () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url)), unpack = (path) => JSON.parse(gunzipSync(read(path)));
+  const surface = walkSurface(createTerrain(JSON.parse(read("../data/terrain.json"))));
+  surface.enabled = surface.raised = true;
+  const { edges, names } = unpack("../walk/commute-graph.json.gz");
+  const ground = (street, x, y) => (underBridge({ street }, x, y) ? surface.land : surface).elevationAt(x, y);
+  let below = 0;
+  for (const [name, , , , , , line] of edges) {
+    const street = names[name];
+    if (!["Memorial Dr", "Longfellow Bridge", "Main St"].includes(street)) continue;
+    let before = null;
+    for (let i = 2; i < line.length; i += 2) {
+      const [ax, ay, bx, by] = line.slice(i - 2, i + 2).map((v) => v / 10), steps = Math.ceil(Math.hypot(bx - ax, by - ay) / 2) || 1;
+      for (let j = 0; j <= steps; j++) {
+        const x = ax + ((bx - ax) * j) / steps, y = ay + ((by - ay) * j) / steps, [s, o] = longfellow.station(x, y);
+        if (s < -100 || s > 400 || Math.abs(o) > 300) { before = null; continue; }
+        const height = ground(street, x, y);
+        if (street !== "Memorial Dr") assert(!underBridge({ street }, x, y), "the deck and Main St stay on top");
+        // The road has a two-foot step of its own where the dip below the bridge begins.
+        else if (before !== null) assert(Math.abs(height - before) < 2.5, `a ${Math.abs(height - before).toFixed(1)} ft jump ${s.toFixed()} ft along, ${o.toFixed()} ft across`);
+        if (surface.elevationAt(x, y) - height > 12) below++;
+        before = height;
+      }
+    }
+  }
+  assert(below > 40, "both roadways pass well below the deck");
+  const at = (s, o, street = "Memorial Dr") => duck({ street }, ...longfellow.place(s, o));
+  assert.deepEqual([at(18, 0), at(137, -HALF - 10), at(18, 200), at(18, 0, "Main St")], [1, 1, 0, 0]);
+  assert(at(18, 100) > 0 && at(18, 100) < 1, "the camera eases down");
 });

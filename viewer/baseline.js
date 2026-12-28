@@ -307,10 +307,21 @@ const trips = createTrips({
   onChange() {
     if (trips.visible && !previousLayers) liveMap();
     trackPosition();
+    linkStopReport();
     if (zoomReady) share();
   },
   onClose: restoreMap,
 });
+// The board shows the next buses. This links a bus stop to how they usually run.
+const stopReport = Object.assign(document.createElement("a"), { id: "stopReport", textContent: "How buses usually run here →" });
+document.querySelector("#tripPanel .tp-head").append(stopReport);
+function linkStopReport() {
+  const params = new URLSearchParams();
+  trips.writeParams(params);
+  const stop = params.get("departures");
+  stopReport.hidden = params.has("trip") || !/^\d+$/.test(stop || "");
+  stopReport.href = "buses/#stop=" + stop + "&show=ontime";
+}
 
 function busText() {
   if (!busLayer) return;
@@ -539,7 +550,34 @@ async function enableBus(route) {
     paint();
   };
   busLayer.start();
+  showSpeeds();
   busText();
+  paint();
+}
+// Measured speeds are a separate file, requested only when chosen.
+let speedLoading;
+async function showSpeeds() {
+  const on = $("busSpeed").checked;
+  $("busSpeedKey").hidden = !on;
+  if (on) {
+    try {
+      speedLoading ??= import("./bus-speed.js").then(async m => {
+        const draw = await m.loadSpeeds();
+        $("busSpeedKey").replaceChildren(...m.speedKey.map(([color, label]) => {
+          const e = document.createElement("span");
+          e.style.setProperty("--c", color);
+          e.textContent = label;
+          return e;
+        }));
+        return draw;
+      });
+      const draw = await speedLoading;
+      if (busLayer) busLayer.state.speeds = $("busSpeed").checked ? draw : null;
+    } catch {
+      speedLoading = undefined;
+      $("busSpeedKey").textContent = "Speeds unavailable. Select the option again to retry.";
+    }
+  } else if (busLayer) busLayer.state.speeds = null;
   paint();
 }
 // Request Bluebikes data only while the bike share layer is enabled.
@@ -884,6 +922,7 @@ function share() {
   if ($("evidence").checked) qs.set("evidence", "1");
   if ($("transit").checked) qs.set("transit", transitKey || "1");
   if (saved.bus) qs.set("bus", saved.route || "all");
+  if (saved.bus && $("busSpeed").checked) qs.set("busspeed", "1");
   if ($("bikes").checked) qs.set("bikes", "1");
   if ($("square").checked) qs.set("square", squareView());
   if (saved.rail) {
@@ -1499,6 +1538,7 @@ function bind() {
   };
   $("rail").onchange = () => { enableRail(); share(); };
   $("bus").onchange = () => { enableBus(); share(); };
+  $("busSpeed").onchange = () => { showSpeeds(); share(); };
   $("bikes").onchange = () => { enableBikes(); share(); };
   $("square").onchange = () => { enableSquare(); share(); };
   document.querySelectorAll("#squareKey [data-square]").forEach(b => (b.onclick = () => { setSquare(b.dataset.square); share(); }));
@@ -1722,6 +1762,7 @@ async function init() {
   else place(Object.hasOwn(plan, params.get("place")) ? params.get("place") : "central");
   if (params.has("bus")) {
     $("bus").checked = true;
+    $("busSpeed").checked = params.get("busspeed") === "1";
     enableBus(params.get("bus") === "all" ? "" : params.get("bus"));
   }
   if (params.get("bikes") === "1") {

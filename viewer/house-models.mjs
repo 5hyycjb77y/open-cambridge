@@ -12,8 +12,9 @@ export function houseLook(b) {
   const entry = index.rows[b[4]];
   if (!entry || entry[0] !== b[0]) return null;
   if (!looks.has(b[4])) {
-    const [, kind, wall, roof, trim, brick, passed, roofError] = entry;
-    looks.set(b[4], { kind: kinds[kind] ?? kind, wall, roof, trim, brick, passed: !!passed, roofError });
+    const [, kind, wall, roof, trim, brick, passed, roofError, more = []] = entry;
+    looks.set(b[4], { kind: kinds[kind] ?? kind, wall, roof, trim, brick, passed: !!passed, roofError,
+      more: more.map(([kind, wall]) => ({ kind: kinds[kind] ?? kind, wall })) });
   }
   return looks.get(b[4]);
 }
@@ -28,6 +29,16 @@ export function modelNote(b, measured = false) {
     " Street details use photo measurements. Hidden openings, including some doors, and colors are estimates. Choose Geometry for the City reference.";
   return "Illustrated shape from the City footprint and 2021 laser scan." + caution +
     " Walk estimates the openings. Choose Geometry for the City reference.";
+}
+// The first triangle in each finish after the main one. Most buildings
+// have a single finish and nothing listed. Steep roof sides come last,
+// and "steep" is their number in the list.
+export function finishParts(row) {
+  const more = index.rows[row]?.[8];
+  if (!more) return null;
+  const parts = { starts: more.map(([, , start]) => start) };
+  if (more.at(-1)[0] === "roof") parts.steep = more.length;
+  return parts;
 }
 export const chimneyRow = (row) => index.chimney + row;
 

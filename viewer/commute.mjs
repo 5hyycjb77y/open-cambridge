@@ -2,12 +2,26 @@
 // No drawing here. Positions are local feet, headings radians clockwise from north.
 import { clockText } from "../traffic/model.mjs";
 import { CRUISE_SPEED, MAX_LEAN, MAX_STEER_ANGLE, WHEEL_RADIUS } from "./bike.mjs";
+import { HALF, longfellow } from "./longfellow-bridge.mjs";
 import { dayBounds, instants, localFields } from "./sky-clock.mjs";
 
 export const RATES = { walk: [1, 2, 5, 10], bike: [1, 2, 5, 10], drive: [1, 2, 5] };
 const DAY = 1440, MPH = 22 / 15;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+
+// Memorial Drive passes under the Longfellow Bridge, where Walk's surface is the deck above.
+export function underBridge({ street }, x, y) {
+  if (street !== "Memorial Dr") return false;
+  const [s, o] = longfellow.station(x, y);
+  return s > -52 && s < 260 && Math.abs(o) < HALF + 12;
+}
+// How far a camera at x, y has to duck for that deck: 0 well clear of it, 1 beneath it.
+export function duck({ street }, x, y) {
+  if (street !== "Memorial Dr") return 0;
+  const [s, o] = longfellow.station(x, y), t = s > -52 && s < 260 ? clamp((HALF + 90 - Math.abs(o)) / 70, 0, 1) : 0;
+  return t * t * (3 - 2 * t);
+}
 
 // The path depends only on time, so a faster rate moves the clock and nothing else.
 export function createCommute(path, { mode, day = "weekday", minute = 0, rate = 1 }) {

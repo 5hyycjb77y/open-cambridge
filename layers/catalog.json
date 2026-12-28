@@ -147,6 +147,13 @@
       "scope": "MBTA bus routes with a stop in Cambridge, by route pattern and direction: typicality, days of the week, stops in order inside the City boundary and the continuous service shape between visits to the City plus its 800 ft buffer, padded by one vertex where available. No trips or times. Detours and rail replacement shuttles are left out.",
       "vertical": "None. A service shape is a drawing aid, not a surveyed lane."
     },
+    "bus-performance": {
+      "kind": "observation", "status": "probe", "optional": true,
+      "depends": [], "files": ["buses/build.py", "buses/network.json", "buses/routes.json", "buses/stops.json", "buses/summary.json", "viewer/bus-speed.js"],
+      "time": "Service days from November 15 to December 19, 2026, without November 26 and 27, added up by day type and hour",
+      "scope": "Bus speed by street block, and on-time performance and bunching by stop and route, inside Cambridge. Estimated from reported positions and timetables. No positions, trips or vehicles are kept. No passenger counts.",
+      "vertical": "None"
+    },
     "storefronts": {
       "kind": "observation", "status": "probe", "optional": true,
       "depends": [], "files": ["layers/storefronts.py", "data/storefronts.json"],

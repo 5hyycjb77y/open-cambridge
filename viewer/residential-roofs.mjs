@@ -3,7 +3,7 @@
 import * as T from "three";
 import { shadeArchitecture } from "./architecture.js";
 import { trimCells, trimShapes } from "./trim-cells.mjs";
-import { roofUV } from "./building-geometry.mjs";
+import { roofUV, steepRoof } from "./building-geometry.mjs";
 
 // Linear multipliers for Walk's common shingle wash. Preserve the separate
 // pitched and flat brightnesses. The combined slate/clay class is ambiguous.
@@ -59,7 +59,8 @@ shadeArchitecture(material);
 // Each edge remembers which way the roof slopes *into* each incident plane.
 // A boundary needs a wall dropping away from it; the foot of a dormer or
 // terrace wall must not acquire a projecting eave.
-function edgesOf({ vertices: v, index }, base, minRun, plates) {
+function edgesOf(shape, base, minRun, plates) {
+  const { vertices: v, index } = shape;
   // A fitted balcony supplies its own rail and skirt. Skip its exact
   // original triangles before resolving eaves, including split edges.
   // Other roofs can meet the same wall at the same elevation.
@@ -106,7 +107,7 @@ function edgesOf({ vertices: v, index }, base, minRun, plates) {
     const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
     const length = Math.hypot(nx, ny, nz);
     if (length < 0.0001 || Math.max(p.z, q.z, r.z) < 6) continue;
-    const roof = Math.abs(nz) > 0.23 * length; // wallPlanes in building-geometry.mjs
+    const roof = Math.abs(nz) > 0.23 * length || steepRoof(shape, i); // wallPlanes in building-geometry.mjs
     if (roof && decks && decks.some(t => same(p,t[0]) && same(q,t[1]) && same(r,t[2]))) continue;
     const gx = roof ? -nx / nz : 0, gy = roof ? -ny / nz : 0;
     if (nz < 0) [q, r] = [r, q];

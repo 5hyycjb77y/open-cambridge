@@ -20,7 +20,7 @@ Routes are found in the browser. Addresses are not sent anywhere, stored or put 
 | Position on the street | Estimated from the City's road, sidewalk and path outlines |
 | Speeds | Assumed: walk 3 mph, bike 12 mph, drive 16, 22 or 25 mph by street type, slower at corners |
 | Trip time | Follows from those speeds. No stops or delays, so driving times are short |
-| Other cars | The [traffic simulation](../traffic/README.md) for that hour, from Harvard Square to Kendall Square only |
+| Other cars | The [traffic simulation](../traffic/README.md) for that hour, on every City street in Cambridge |
 | Light | Calculated sun position for the nearest matching weekday, Saturday or Sunday |
 
 ## How a route is chosen

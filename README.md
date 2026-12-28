@@ -24,6 +24,8 @@ Try the [79-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yar
 
 [**Explore curb parking estimates**](parking/) by street and block, with three scenarios and comparisons to City counts. [Method, checks and limits](parking/README.md).
 
+[**See how well the buses run**](buses/): speed on every bus street, on-time performance and bunching at every stop, and a scorecard for 26 routes, from five weeks of MBTA bus positions. [Method, checks and limits](buses/README.md).
+
 [**Cambridge on old maps**](topo/) lines up eleven maps from 1854 to 1978 with today’s streets. Pick a building to see it on every date, or see where the Charles used to be. [Dates, method and limits](topo/README.md). The oldest is [H. F. Walling's map of 1854](https://burhanazeem.github.io/open-cambridge/topo/#date=1854), with houses and owners' names. [Source and fit](topo/OTHER-MAPS.md#walling-1854). The most detailed is the [Sanborn atlas of 1900](https://burhanazeem.github.io/open-cambridge/topo/#date=1900-sanborn), with the outline, material and height of each building. [Source and fit](topo/OTHER-MAPS.md#sanborn-1900).
 
 ## Help get a block right
@@ -50,7 +52,7 @@ This independent volunteer project uses a December 23, 2026 snapshot with 12,920
 
 [Replay traffic at 19 Cambridge intersections](https://burhanazeem.github.io/open-cambridge/central-traffic.html) using a day of City counts. Each 15-minute interval preserves the recorded mix and directions. [See the sources and simulation limits](docs/traffic-counts.md).
 
-[See typical traffic by time of day](https://burhanazeem.github.io/open-cambridge/traffic/) from Harvard Square to Kendall Square. Follow a simulated car until it parks or leaves the map, and explore simulated crashes based on historical rates. [What is measured and what is estimated](traffic/README.md).
+[See typical traffic by time of day](https://burhanazeem.github.io/open-cambridge/traffic/) across Cambridge. Follow a simulated car until it parks or leaves the map, and explore simulated crashes based on historical rates. [What is measured and what is estimated](traffic/README.md).
 
 [Walk along the Charles](https://burhanazeem.github.io/open-cambridge/walk.html?light=morning#point=-1613,-3439) to see simulated crews row from each boathouse and MIT's dinghies sail, on water that follows typical or live wind and flow. [Sources and limits](river/README.md).
 
