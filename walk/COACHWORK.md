@@ -45,3 +45,9 @@ in Walk. Serve the project locally and visit
 the sidewalk, select one, then try Drive and the rooftop view. Compare
 /central-traffic.html for the intersection actors. The original GLBs and
 their materials remain untouched.
+
+## Matched render
+
+![Original on the left and updated cars on the right](cars-comparison.jpg)
+
+Illustration rendered from the two versions with the same camera, actor ID and lighting. This is a studio comparison, not a survey photograph.
