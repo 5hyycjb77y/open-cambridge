@@ -1156,14 +1156,14 @@ function inBlock(b, x, y) {
   // a park. Keep it with its neighbors inside the same survey tiles.
   if (!state.plain && !tall && near(b.box, x, y, 1000)) {
     if (state.avenue && isAvenueStudy(b)) return true;
-    if (state.districts && (b[1] >= 32 || b[6]?.[4] >= 32) && districtStudy(b)) return true;
+    if (state.districts && (b[1] >= 32 || b[6]?.[4] >= 32) && districtStudy(b, terrain.enabled)) return true;
   }
   // Tall illustrated fronts on footprints without a survey mesh cost no
   // tile fetch. Keep those roofs and their openings with the skyline. A
   // taller municipal height can describe a whole multi-wing complex.
   if (!state.plain && !b[6] && near(b.box, x, y, walkDetail.skyline)) {
     if (state.avenue && studyFor(b)?.[3] >= 50) return true;
-    const site = state.districts && districtStudy(b);
+    const site = state.districts && districtStudy(b, terrain.enabled);
     if ((site?.peak ?? site?.height) >= 50) return true;
   }
   // Keep the lightweight, painted wall just past the edge of its tile
@@ -1171,7 +1171,7 @@ function inBlock(b, x, y) {
   // Reuse cached models only. A missing tile keeps the skyline fallback.
   if (state.plain || !near(b.box, x, y, walkDetail.district) || !hasModel(b[4])) return false;
   return (state.avenue && isNamedAvenueStudy(b)) ||
-    ((tall || b[1] >= 32) && state.districts && !!districtStudy(b)?.blank);
+    ((tall || b[1] >= 32) && state.districts && !!districtStudy(b, terrain.enabled)?.blank);
 }
 // The dome and five connected wings are visible over the river well
 // beyond the first survey tile. Use the same limit as the skyline.
@@ -1402,7 +1402,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       return waterfrontProfile(records, byRow.get(row));
     },
     displayColor(b, height) {
-      const study = state.districts && districtStudy(b);
+      const study = state.districts && districtStudy(b, terrain.enabled);
       // A color for one front must not cover the rest of the shell.
       return study?.blank ? study.tone : skylinePaint(b, height, state.textures);
     },
@@ -1416,7 +1416,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       // its roof must meet the skyline even outside the downloaded area.
       const peak = state.memorial && bankPeaks.get(b[4]);
       if (peak && !b.business?.peak && !(state.avenue && studyFor(b)) &&
-          !(state.districts && districtStudy(b))) return peak;
+          !(state.districts && districtStudy(b, terrain.enabled))) return peak;
       return h || peak || 0;
     },
   };

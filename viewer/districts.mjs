@@ -52,8 +52,11 @@ for (const district of districts)
     drawings.set(+row, { study, draw: district.draw });
   }
 
-export function districtStudy(b) {
+// Metadata lookups can still read the study with terrain switched off.
+// Renderers pass the terrain setting for both the skyline and nearby walls.
+export function districtStudy(b, terrainEnabled = true) {
   const study = drawings.get(b[4])?.study;
+  if (!terrainEnabled && study?.requiresTerrain) return;
   // An exterior record keeps its name and source beside a study that allows it.
   if (!study || study.id !== b[0] || b[2] !== (study.type ?? "BLDG") || (b[9] && (!study.recorded || study.recorded !== b[9].name))) return;
   // Russell Street's corner shop shares an 83-foot fallback with its
@@ -91,8 +94,8 @@ function frontageOverlap(b, study) {
 export function districtSites(near, x, y, mobile, hasModel, owned, distantSites, terrainEnabled = true, drawRange = 0) {
   const sites = new Map();
   for (const b of near) {
-    const study = districtStudy(b);
-    if (!study || (study.requiresTerrain && !terrainEnabled) || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
+    const study = districtStudy(b, terrainEnabled);
+    if (!study || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
     const [l, s, r, n] = b.box;
     // Walk loads rectangular blocks. Keep each fitted study with its mesh
     // even at a corner of that block. Circuit uses its own distance budget.
