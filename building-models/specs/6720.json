@@ -1,0 +1,371 @@
+{
+ "address": "655 Cambridge St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6720,
+ "lot": "35-59",
+ "building_id": "375-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767705.3279953756,
+   2960904.7702321997
+  ],
+  "x_axis_deg": 70.8372097749358,
+  "z0_navd88_ft": 9.087908333333274
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0132/IMG_1518_132559.JPG",
+    "taken": "2018-12-03",
+    "server_date": null,
+    "sha256": "432d647186336306da308cfdb4297acdc9b0e8cbd50310338c4335b0e5ca9fea"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_1913_19552.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1913",
+    "exterior": [
+     [
+      "Style",
+      "DAY-CARE-CTR"
+     ],
+     [
+      "Occupancy",
+      "CHILD-CARE"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,050"
+     ],
+     [
+      "Year Built",
+      "1927"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1050.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      1000.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      50.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "d37b83ba377b69c1662f859940d5413e43bc5da1",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "unknown",
+    "date": "2026-12-27"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 766,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.986,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 766,
+   "covered": 1.0,
+   "median_ft": 0.42,
+   "bias_ft": -0.42,
+   "within_1ft": 0.932,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1072,
+   "assessor_sqft": 1050,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 45
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "655 Cambridge St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them.",
+   "The City maps a porch or steps 6 ft from these walls. They may belong to an entry that is not modeled or to a neighbor, and are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.8,
+    10.7,
+    16.0
+   ],
+   "A.fr": [
+    -25.8,
+    -10.8,
+    16.0
+   ],
+   "A.bl": [
+    26.2,
+    10.7,
+    14.1
+   ],
+   "A.br": [
+    26.2,
+    -10.8,
+    14.1
+   ],
+   "c1.fl": [
+    16.2,
+    7.1,
+    17.0
+   ],
+   "c1.fr": [
+    16.2,
+    3.6,
+    17.0
+   ],
+   "c1.bl": [
+    19.0,
+    7.1,
+    17.0
+   ],
+   "c1.br": [
+    19.0,
+    3.6,
+    17.0
+   ],
+   "c2.fl": [
+    23.2,
+    0.6,
+    16.6
+   ],
+   "c2.fr": [
+    23.2,
+    -1.9,
+    16.6
+   ],
+   "c2.bl": [
+    25.3,
+    0.6,
+    16.6
+   ],
+   "c2.br": [
+    25.3,
+    -1.9,
+    16.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -24.9,
+      -9.8
+     ],
+     [
+      -27.9,
+      10.0
+     ],
+     [
+      26.2,
+      10.3
+     ],
+     [
+      25.4,
+      -11.0
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.04,
+       0.001,
+       15.03
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     16.3,
+     18.9,
+     3.7,
+     7.1
+    ],
+    "z": [
+     13.3,
+     17.0
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -20.13,
+     -10.06,
+     0.0,
+     10.06,
+     20.13
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.25,
+     -10.4,
+     88.63
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.33,
+     5.33
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     25.8,
+     -0.35,
+     177.85
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -22.54,
+     -13.53,
+     -4.51,
+     4.51,
+     13.53,
+     22.54
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.85,
+     10.15,
+     -89.68
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.01,
+     5.01
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -26.4,
+     0.1,
+     8.62
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#a44838",
+   "trim": "#a42c2c",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
