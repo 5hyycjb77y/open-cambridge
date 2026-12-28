@@ -73,7 +73,7 @@ import { streetscapeSteps } from "./intersection.js";
 import { courtPlantings } from "./neighborhood-gardens.mjs";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
-import { bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 import { envelopeMesh, envelopeNotes, envelopeSources } from "./envelope.mjs";
 import { permitCard, permitLines, permitNamed, permitsFor, permitSites, permitSteps, permitURL } from "./permits.mjs";
 import { permitModel } from "./permit-model.mjs";
@@ -148,7 +148,8 @@ import { DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
 import { busCard } from "./bus.js";
 import { carFreeData, version, viewName } from "./car-free.js";
 import { furnishPlaza, nearSquare, pavePlaza, visiblePlaza } from "./walk-car-free.js";
-import { walkStorefronts } from "./walk-storefronts.js";
+import { clearView, walkStorefronts } from "./walk-storefronts.js";
+import { labelMaterials } from "./label-materials.mjs";
 import { fromCambridge, placeLinks, refreshPlaces, showPlaces } from "./storefronts.js";
 const $ = (id) => document.getElementById(id),
   canvas = $("scene"),
@@ -227,6 +228,12 @@ let state = {
 const embedded = new URLSearchParams(location.search).get("embed") === "1",
   walker = loadWalker(() => localStorage, new URLSearchParams(location.search)),
   footing = createFooting();
+// A pavement close-up can run before controls() saves the initial character.
+// Keep that temporary camera out of the saved walking preference.
+let preferredView = walker.view;
+function saveCharacter() {
+  saveWalker(() => localStorage, { view: preferredView, look: walker.look });
+}
 let dressing = null, // the wardrobe form
   swing = 0, // radians the camera trails a turning bicycle
   orbit = 0, // radians the visitor has turned the camera around a bicycle
@@ -495,6 +502,99 @@ async function showShops(on) {
     if ($("parcel").querySelector(".storeClock")) closeDetails();
   }
   dirty = true;
+}
+// Sidewalk poems and public art. The module, its styles and its records are fetched the first time
+// the option is turned on, so this bundle carries only the switch.
+const artModule = "../viewer/walk-public-art.js?v=20261228-art";
+let publicArt = null, artLoading = null, artRequest = 0;
+const artShown = () => $("publicArt").checked && !(state.roof && !ride?.pose) && !network?.mode && !utilities?.mode;
+function loadArt() {
+  const { Group, Mesh, InstancedMesh, Object3D, Sprite, SpriteMaterial, CanvasTexture, BufferGeometry, BoxGeometry,
+    PlaneGeometry, CylinderGeometry, Float32BufferAttribute, MeshBasicMaterial, MeshLambertMaterial,
+    MeshStandardMaterial, SRGBColorSpace, DataTexture, LinearFilter, LinearMipmapLinearFilter, Vector3, AlwaysDepth } = T;
+  artLoading ??= import(artModule).then((m) => m.walkPublicArt({ Group, Mesh, InstancedMesh, Object3D, Sprite,
+    SpriteMaterial, CanvasTexture, BufferGeometry, BoxGeometry, PlaneGeometry, CylinderGeometry,
+    Float32BufferAttribute, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, SRGBColorSpace,
+    DataTexture, LinearFilter, LinearMipmapLinearFilter, Vector3, AlwaysDepth }, city, {
+    drape: (geometry) => drapeGeometry(geometry, terrain),
+    level: (p) => terrain.elevationAt(...p), street: (p) => shopStreet(p, ""), inside: (p) => walls.inside(...p),
+    clear: (from, to) => clearView(from, to, B), labels: labelMaterials, soften: streetShadows, warm: warmArt, phone: innerWidth < 650,
+    anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()),
+    date: () => (state.light === "time" && timeMachine?.active ? new Date(timeMachine.instant) : null),
+  })).then((layer) => (publicArt = layer), (err) => {
+    // A failed load must be retried even if the layer was switched off while waiting.
+    artLoading = null;
+    throw err;
+  });
+  return artLoading;
+}
+// Compile the layer's shaders off the main thread, for both ways Walk draws: straight to the screen
+// and through the contact shading pass.
+async function warmArt(layer) {
+  const target = new T.WebGLRenderTarget(4, 4);
+  for (const into of [target, null]) {
+    const before = renderer.getRenderTarget();
+    renderer.setRenderTarget(into);
+    const ready = renderer.compileAsync(layer, cam, city);
+    renderer.setRenderTarget(before);
+    await ready;
+  }
+  target.dispose();
+}
+function artAt(x, y) {
+  if (!publicArt?.visible || localView) return null;
+  ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
+  return publicArt.pick(ray, () => ray.intersectObject(solids, true)[0]?.distance);
+}
+function showArtCard(items) {
+  trips?.close();
+  closeDetails();
+  setWalk(false);
+  showTrainCard(null);
+  $("detail").classList.remove("compact", "arrival");
+  publicArt.show($("parcel"), items);
+  $("detail").hidden = false;
+  $("detail").scrollTop = 0;
+}
+async function showPublicArt(on) {
+  const request = ++artRequest;
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("art", "1");
+  else {
+    url.searchParams.delete("art");
+    // A work hash would turn the layer back on when reopening the link.
+    if (publicArt && url.hash.startsWith("#art=")) {
+      const { x, y } = at();
+      url.hash = viewLink("point=" + Math.round(x) + "," + Math.round(y), state);
+    }
+  }
+  history.replaceState(null, "", url);
+  if (on) {
+    await loadArt();
+    if (request !== artRequest || !$("publicArt").checked) return;
+  } else if (publicArt) {
+    publicArt.visible = false;
+    if ($("parcel").querySelector(".artRecord")) closeDetails();
+  }
+  dirty = true;
+}
+const switchArt = (on) => showPublicArt(on).catch((err) => {
+  console.error(err);
+  $("publicArt").checked = false;
+  showPublicArt(false);
+  notice("Public art could not load.");
+});
+// The poem or work a link names, with the place to stand, or null with a word about why.
+async function askedArt(id) {
+  let item = null;
+  try {
+    item = (await loadArt()).find(decodeURIComponent(id));
+  } catch {
+    return null; // The switch has already said that it could not load.
+  }
+  if (item && !item.indoors) return { item, stop: publicArt.stop(item) };
+  notice(item ? item.name + " is indoors, so it isn't on the street map." : "That poem or work isn't on the street map.");
+  return null;
 }
 let trainRequest = 0, trainFailure = false;
 let busRequest = 0, busFailure = false;
@@ -2740,6 +2840,7 @@ function syncTerrain(rebuild = false) {
   marked = -1;
   trains?.layTrack();
   if (shops) shops.visible = false;
+  publicArt?.reground();
   if (river) {
     dispose(river);
     river = null;
@@ -2980,6 +3081,10 @@ function draw() {
   }
   if (!ride?.pose) fitEnvelope();
   if (shops) shops.visible = $("shops").checked && !roof;
+  if (publicArt) {
+    publicArt.visible = artShown();
+    if (!$("detail").hidden && !publicArt.current() && $("parcel").querySelector(".artRecord")) closeDetails();
+  }
   const s = at(),
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
@@ -3149,9 +3254,15 @@ function draw() {
     evening.dispose();
     evening = null;
   }
+  if (glow) evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox, reflective);
+  if (publicArt?.visible) {
+    publicArt.look({ geometry: state.plain, rain: reflective ? evening : null });
+    publicArt.frame(cam);
+  }
   if (glow) {
-    evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox, reflective);
-    evening.beforeDraw(cam, y0, terrain.enabled ? terrain.normalAt(eastFt, -southFt) : undefined);
+    const reflect = () => evening.beforeDraw(cam, y0, terrain.enabled ? terrain.normalAt(eastFt, -southFt) : undefined);
+    if (reflective && publicArt?.visible) publicArt.reflect(reflect);
+    else reflect();
   }
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life?.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
@@ -3309,20 +3420,22 @@ function showWalkerControls() {
     $("walkerView").title = `Switch to ${label.toLowerCase()} (V)`;
   }
 }
-function setWalkerView(view) {
+function setWalkerView(view, remember = true) {
   walker.view = view;
   if (view === "first") openWardrobe(false);
   showWalkerControls();
   motion = createMotion();
   stepsAhead = yawAhead = swing = orbit = 0;
   updateBikeUI();
-  saveWalker(() => localStorage, walker);
+  dirty = true;
+  if (!remember) return;
+  preferredView = view;
+  saveCharacter();
   const url = new URL(location.href);
   if (url.searchParams.has("view")) {
     url.searchParams.delete("view");
     history.replaceState(null, "", url);
   }
-  dirty = true;
 }
 function openWardrobe(open) {
   if (open === !!wardrobe) return;
@@ -3838,6 +3951,11 @@ function frame() {
       if (!$("detail").hidden) refreshPlaces($("parcel"), shopDate());
       dirty = true;
     }
+  }
+  if (publicArt && !localView && artShown()) {
+    const s = at();
+    publicArt.visible = true;
+    if (publicArt.update(s.x, s.y)) dirty = true;
   }
   if (gj?.visible && !localView) {
     gj.update();
@@ -5050,9 +5168,11 @@ function controls(locate) {
             selectVehicle(vehicleAt(innerWidth / 2, innerHeight / 2), innerWidth / 2, innerHeight / 2)) return;
         if (chooseCar(innerWidth / 2, innerHeight / 2)) return;
         const sign = !utilities.mode && !network.mode && shopAt(innerWidth / 2, innerHeight / 2);
+        const work = !sign && !utilities.mode && !network.mode && artAt(innerWidth / 2, innerHeight / 2);
         if (sign) showShopCard(sign);
+        else if (work) showArtCard(work);
         else pick(innerWidth / 2, innerHeight / 2);
-        if (sign || chosen) notice("Press Esc to use the panel.");
+        if (sign || work || chosen) notice("Press Esc to use the panel.");
       }
       return;
     }
@@ -5115,10 +5235,12 @@ function controls(locate) {
       pauseRide();
       const car = !utilities.mode && !network.mode && vehicleAt(e.clientX, e.clientY);
       const sign = !utilities.mode && !network.mode && !car && shopAt(e.clientX, e.clientY);
+      const work = !utilities.mode && !network.mode && !car && !sign && !ride && artAt(e.clientX, e.clientY);
       if (car) selectVehicle(car, e.clientX, e.clientY);
       else if (!ride && chooseCar(e.clientX, e.clientY)) { /* shown in its panel */ }
       else if (ride) trips.stopFollowing();
       else if (sign) showShopCard(sign);
+      else if (work) showArtCard(work);
       else {
         showTrainCard(null);
         pick(e.clientX, e.clientY);
@@ -5298,7 +5420,7 @@ function controls(locate) {
   $("walkerView").onclick = () => setWalkerView(walker.view === "third" ? "first" : "third");
   $("walkerLook").onclick = () => openWardrobe(!wardrobe);
   // Keep the first visit's random character, or one that arrived in a link.
-  saveWalker(() => localStorage, walker);
+  saveCharacter();
   if (new URLSearchParams(location.search).has("character")) {
     const url = new URL(location.href);
     url.searchParams.delete("character");
@@ -5308,7 +5430,7 @@ function controls(locate) {
     look: walker.look,
     change(look) {
       walker.look = look;
-      saveWalker(() => localStorage, walker);
+      saveCharacter();
       dirty = true;
     },
     close() {
@@ -5578,13 +5700,15 @@ function controls(locate) {
       showShops(false);
       notice("Local places could not load.");
     });
+  $("publicArt").onchange = (e) => switchArt(e.target.checked);
   function restoreLayers(params) {
     // X-ray is also a saved preference when trains are off. Restoring it
     // must not trigger the click handler that turns trains on.
     const xray = params.get("xray") === "1";
     $("xray").checked = xray;
-    for (const name of ["trains", "buses", "shops", "bikes", "gj"]) {
-      const control = $(name), on = params.get(name) === "1";
+    // "art" was already the Illustrated button, so its checkbox has a longer name than its parameter.
+    for (const name of ["trains", "buses", "shops", "art", "bikes", "gj"]) {
+      const control = $(name === "art" ? "publicArt" : name), on = params.get(name) === "1";
       if (control.checked === on) continue;
       control.checked = on;
       control.onchange({ target: control });
@@ -5884,6 +6008,13 @@ async function start() {
     }
   }
   async function locateStreet() {
+    if (walker.view !== preferredView) setWalkerView(preferredView, false);
+    const withArt = artLink(location.href);
+    if (withArt) {
+      history.replaceState(null, "", withArt);
+      $("publicArt").checked = true;
+      switchArt(true);
+    }
     const requestedHash = location.hash;
     await readPermitLink(new URLSearchParams(location.search));
     if (location.hash !== requestedHash) return;
@@ -5905,6 +6036,18 @@ async function start() {
     if (crossing) return goPoint(crossing.x, crossing.y, { stop: crossing });
     const view = loc.startsWith("district=") && districtStop(loc.slice(9));
     if (view && byRow.has(view.row)) return goPoint(view.x, view.y, { stop: view });
+    const asked = loc.startsWith("art=") && await askedArt(loc.slice(4));
+    if (location.hash !== requestedHash) return;
+    if (asked) {
+      if (!state.roof && !state.plain && pavementCloseup(asked.item, new URLSearchParams(location.search))) {
+        setWalkerView("first", false);
+      }
+      await goPoint(asked.stop.x, asked.stop.y, { stop: asked.stop });
+      if (location.hash !== requestedHash) return;
+      if (publicArt.there(asked.item)) showArtCard(publicArt.withNeighbors(asked.item));
+      else notice("Not here yet on the date you chose.");
+      return;
+    }
     if (loc === "riverbend") return goPoint(-3716.99, -1971.95, { riverbend: true });
     const point = /^point=(-?\d{1,5}),(-?\d{1,5})$/.exec(loc);
     if (point) {

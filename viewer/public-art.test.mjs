@@ -1,0 +1,418 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import * as T from "three";
+import { createTerrain, drapeGeometry } from "./terrain.js";
+import { artLinks, cardFor, CATEGORIES, existed, family, filterItems, lead, longDate, mapItems, poemStatus, renderCard,
+  showArt } from "./public-art.js";
+import { artStop, groupMarkers, plateShape, short, seeded, setType, slabPoint, slabShape, stampRows, walkPublicArt, wear }
+  from "./walk-public-art.js";
+import { labelMaterials } from "./label-materials.mjs";
+import { artLink, pavementCloseup, pointViewLink } from "./links.mjs";
+
+const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+const data = JSON.parse(read("data/public-art.json")), items = mapItems(data);
+const poem = (n) => items.find((i) => i.key === "CAC.POEM." + n);
+const inCity = ([x, y]) => x > -12500 && x < 11500 && y > -9500 && y < 9500;
+
+test("every mapped record becomes one item inside the city, and unmapped poems are left out", () => {
+  assert.equal(items.length, 37 + 423);
+  assert.equal(new Set(items.map((i) => i.key)).size, items.length);
+  assert.ok(items.every((i) => CATEGORIES[i.category] && inCity(i.at) && inCity(i.stand) && i.name && i.by && i.year));
+  assert.equal(items.filter((i) => i.drawn).length, 35);
+  assert.equal(poem("038"), undefined);
+  // The two that the City filled in keep a marker and a card, but have no panel to draw.
+  assert.deepEqual(items.filter((i) => i.poem && !i.drawn).map((i) => i.key), ["CAC.POEM.002", "CAC.POEM.018"]);
+});
+
+test("filters split the records by group and by indoors or outdoors", () => {
+  const count = (state) => filterItems(items, state).length, groups = ["poetry", "sculpture", "murals", "other"];
+  assert.equal(count({}), 460);
+  assert.equal(count({ group: "poetry" }), 37);
+  assert.equal(groups.reduce((n, group) => n + count({ group }), 0), 460);
+  assert.equal(count({ outdoors: true }), 37 + 354);
+  assert.ok(filterItems(items, { group: "murals" }).every((i) => ["mural", "mosaic"].includes(i.category)));
+  // The page's buttons name exactly these groups.
+  const buttons = [...read("baseline.html").matchAll(/data-art="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(buttons, ["all", ...groups]);
+  assert.deepEqual([...new Set(Object.values(CATEGORIES).map((c) => c.group))], groups);
+});
+
+test("a poem card carries the whole poem and the City's own account of its condition", () => {
+  const card = cardFor(poem("031"), data);
+  assert.equal(card.title, "Double Walker");
+  assert.equal(card.byline, "Laura Deford, 2020");
+  assert.deepEqual(card.verse, data.poems.find((p) => p.poem_id === "CAC.POEM.031").poem_text.split("\n"));
+  assert.equal(card.status, "Excellent condition at the City's last visit, May 21, 2025.");
+  assert.match(card.photo.page, /^https:\/\/www\.cambridgema\.gov\//);
+  assert.equal(poemStatus({ condition: "Gone/Filled in by DPW", status: "Retired", date_of_last_visit: "2022-05-02" }),
+    "No longer here. The City recorded it filled in, May 2, 2022.");
+  assert.match(cardFor(poem("002"), data).status, /^No longer here/);
+  assert.equal(longDate("2022-13-02x"), null);
+});
+
+test("a photo link that shows another poem is labeled and never shown as this one", () => {
+  for (const key of ["012", "020"]) {
+    const card = cardFor(poem(key), data);
+    assert.equal(card.photo.picture, null);
+    assert.equal(card.photo.label, "City photo of another stamp");
+    assert.ok(card.more.notes.some((n) => n.startsWith("The City's photo link for this record")));
+  }
+});
+
+test("a work's card says the marker is a spot, not the work, and keeps the record in the drawer", () => {
+  const work = items.find((i) => i.key === "CAC.80.09"), card = cardFor(work, data);
+  assert.equal(card.title, "Beat the Belt");
+  assert.equal(card.status, "Outdoors, permanent collection");
+  assert.match(card.note, /not the work itself/);
+  assert.ok(card.more.rows.some(([k, v]) => k === "Accession" && v === "CAC.80.09"));
+  assert.ok(card.more.notes.some((n) => n.includes("beside the nearest wall")));
+  const indoor = items.find((i) => i.indoors);
+  assert.match(cardFor(indoor, data).note, /^This work is inside/);
+  assert.deepEqual(artLinks(indoor, true), []);
+  assert.deepEqual(artLinks(work, true), [["Walk here", "walk.html?art=1#art=CAC.80.09"]]);
+  assert.match(artLinks(work, false)[0][1], /^baseline\.html#x=-439\.8&y=-7638\.3&w=520&art=1&work=CAC\.80\.09$/);
+});
+
+// Enough of a page to render a card and paint a canvas.
+function fakePage(t) {
+  const make = (tag) => ({
+    tag, children: [], attributes: {}, style: {},
+    setAttribute(k, v) { this.attributes[k] = v; },
+    removeAttribute(k) { delete this[k]; },
+    append(...nodes) { this.children.push(...nodes); },
+    replaceChildren(...nodes) { this.children = nodes; },
+    replaceWith() {}, remove() { this.removed = true; }, querySelector: () => null,
+    getContext: () => pen,
+  });
+  const pixels = (w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h });
+  const pen = new Proxy({ measureText: (s) => ({ width: 55 * s.length }), getImageData: (_x, _y, w, h) => pixels(w, h),
+    createImageData: pixels, createRadialGradient: () => ({ addColorStop() {} }) }, { get: (o, k) => o[k] ?? (() => {}), set: () => true });
+  const head = make("head");
+  head.append = (link) => { head.children.push(link); link.onload(); };
+  globalThis.document = { createElement: make, createElementNS: (_ns, tag) => make(tag), getElementById: () => null, head };
+  globalThis.Path2D = class {};
+  globalThis.ImageData = class { constructor(w, h) { Object.assign(this, pixels(w, h)); } };
+  t.after(() => { delete globalThis.document; delete globalThis.Path2D; delete globalThis.ImageData; });
+  return make;
+}
+const all = (node) => [node, ...node.children.filter((c) => c?.children).flatMap(all)];
+const words = (node) => all(node).map((n) => n.textContent).filter(Boolean);
+
+test("cards are built as text, a missing photo leaves no gap, and neighbors are one tap away", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const make = fakePage(t), box = make("div"), hostile = { ...cardFor(poem("031"), data), title: "<img src=x>" };
+  renderCard(box, hostile, [["Open on Atlas", "baseline.html#art=1"]]);
+  assert.equal(all(box).find((n) => n.tag === "h2").textContent, "<img src=x>");
+  assert.ok(all(box).every((n) => !("innerHTML" in n)));
+  const figure = all(box).find((n) => n.tag === "figure"), img = all(box).find((n) => n.tag === "img");
+  assert.match(img.alt, /^City photo of the poem Double Walker/);
+  // The space is held until the photo arrives, then given back if it never does.
+  assert.ok(img.src && figure.className !== "ready");
+  t.mock.timers.tick(12001);
+  assert.ok(figure.removed && !img.src);
+  box.children = [];
+  renderCard(box, hostile);
+  const [shown, picture] = ["figure", "img"].map((tag) => all(box).find((n) => n.tag === tag));
+  picture.onload();
+  t.mock.timers.tick(60000);
+  assert.ok(shown.className === "ready" && !shown.removed);
+  const links = all(box).filter((n) => n.tag === "a" && /^https:/.test(n.href));
+  assert.ok(links.length >= 3 && links.every((a) => a.rel === "noopener noreferrer"));
+  // Each stanza is a paragraph and each printed line keeps its row.
+  box.children = [];
+  renderCard(box, cardFor(poem("036"), data));
+  const verse = all(box).find((n) => n.className === "artVerse");
+  assert.deepEqual(verse.children.map((p) => p.children.length), [4, 4]);
+  box.children = [];
+  let chosen;
+  showArt(box, [poem("031"), poem("036")], data, { choose: (item) => (chosen = item) });
+  assert.equal(chosen, poem("031"));
+  all(box).find((n) => n.tag === "button").onclick();
+  assert.equal(chosen, poem("036"));
+  assert.ok(words(box).includes("Callings"));
+});
+
+test("nothing newer than the Time Machine's date is shown", () => {
+  const on = (text) => new Date(text + "T17:00:00Z");
+  assert.ok(existed(poem("031"), null));
+  const installed = poem("031").record.poem_installed_date;
+  assert.ok(!existed(poem("031"), on("2010-06-01")));
+  assert.ok(existed(poem("031"), on("2027-01-01")) && installed > "2015");
+  const belt = items.find((i) => i.key === "CAC.80.09");
+  assert.ok(!existed(belt, on("1979-12-30")) && existed(belt, on("1980-07-01")));
+  assert.equal(items.filter((i) => existed(i, on("1900-01-01"))).filter((i) => i.poem).length, 0);
+});
+
+test("stamped rows keep the poem's own lines and leave out the word Untitled", () => {
+  const rows = stampRows(poem("031").record);
+  assert.equal(rows[0], "Double Walker");
+  assert.deepEqual(rows.slice(-3), ["Laura Deford", null, "2020"]);
+  assert.equal(rows.filter(Boolean).length, 5 + 3);
+  assert.ok(!stampRows(poem("001").record).includes("Untitled"));
+});
+
+test("the lettering of every poem fits inside its panel at a size a walker can read", () => {
+  for (const item of items.filter((i) => i.drawn)) {
+    const { size } = item.record.slab, rows = stampRows(item.record);
+    const type = setType(size, rows, (r) => r.length * 0.56);
+    assert.ok(type.left + type.wide <= size[0] - 0.2, item.key + " across");
+    assert.ok(type.top + type.tall <= size[1] - 0.2, item.key + " along");
+    assert.ok(type.em >= 0.13, item.key + " lettering is " + type.em.toFixed(3) + " ft");
+  }
+});
+
+test("wear follows the City's condition and a panel is the same on every visit", () => {
+  const by = (condition, status = "Displayed") => wear({ condition, status });
+  assert.ok(by("Excellent Condition") < by("Good Condition"));
+  assert.ok(by("Mild Degradation") < by("Poor Condition"));
+  assert.ok(by("Poor Condition", "Retired") <= 0.8);
+  const [a, b] = [seeded("CAC.POEM.031"), seeded("CAC.POEM.031")];
+  assert.deepEqual([a(), a(), a()], [b(), b(), b()]);
+  assert.notEqual(seeded("CAC.POEM.031")(), seeded("CAC.POEM.036")());
+});
+
+test("a panel follows the hill under it at sidewalk height, facing the way it was placed", () => {
+  const { slab } = poem("031").record, level = ([x, y]) => 12 + 0.06 * (x - slab.at[0]) - 0.03 * (y - slab.at[1]);
+  const { position, uv, index } = slabShape(slab, level);
+  assert.equal(position.length / 3, uv.length / 2);
+  for (let i = 0; i < position.length; i += 3) {
+    const above = position[i + 1] - level([position[i], -position[i + 2]]);
+    assert.ok(above > 0.39 && above < 0.43, "panel sits " + above);
+  }
+  // Seen from above, triangles turn counterclockwise, so the panel is lit and visible.
+  const [a, b, c] = index.slice(0, 3).map((i) => position.slice(3 * i, 3 * i + 3));
+  assert.ok((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) > 0);
+  // From the last line to the title is the panel's full length in the direction of slab.up.
+  const foot = slabPoint(slab, 0.5, 0), head = slabPoint(slab, 0.5, 1), up = (slab.up * Math.PI) / 180;
+  const along = (head[0] - foot[0]) * Math.sin(up) + (head[1] - foot[1]) * Math.cos(up);
+  assert.ok(Math.abs(along - slab.size[1]) < 1e-6);
+});
+
+test("a link stands the reader below the last line, looking up the page", () => {
+  const { slab } = poem("031").record;
+  for (const phone of [false, true]) {
+    const stop = artStop(poem("031"), { phone }), dx = slab.at[0] - stop.x, dy = slab.at[1] - stop.y;
+    const ahead = dx * Math.sin(stop.yaw) + dy * Math.cos(stop.yaw), reach = Math.hypot(dx, dy);
+    assert.ok(ahead > reach * 0.999 && reach > slab.size[1] / 2 + 3 && reach < (phone ? 14 : 9));
+    assert.ok(stop.tilt < -0.5 && stop.tilt > -1.05);
+  }
+  const work = items.find((i) => i.key === "CAC.15.03");
+  // Blocked everywhere but one side, the view comes from that side and faces the marker.
+  const stop = artStop(work, { street: [work.stand[0], work.stand[1] + 40], clear: ([x]) => x < work.stand[0] - 5 });
+  assert.ok(stop.x < work.stand[0] - 5);
+  const dx = work.stand[0] - stop.x, dy = work.stand[1] - stop.y;
+  assert.ok(Math.abs(Math.sin(stop.yaw) - dx / Math.hypot(dx, dy)) < 1e-9);
+});
+
+test("the 390px portrait camera frames all four corners above the poem sheet", () => {
+  const terrain = createTerrain(JSON.parse(read("data/terrain.json")));
+  const cam = new T.PerspectiveCamera(73, 390/844, 0.1, 1450);
+  for (const item of items.filter((i) => i.drawn)) {
+    const { x, y, yaw, tilt } = artStop(item, { phone: true });
+    const eye = terrain.elevationAt(x, y) + 5.75;
+    cam.position.set(x, eye, -y);
+    cam.lookAt(x + Math.sin(yaw), eye + Math.tan(tilt), -y - Math.cos(yaw));
+    cam.updateMatrixWorld();
+    for (const u of [0,1]) for (const v of [0,1]) {
+      const [a,b] = slabPoint(item.record.slab, u, v);
+      const p = new T.Vector3(a, terrain.elevationAt(a,b)+0.399, -b).project(cam);
+      assert.ok(Math.abs(p.x)<0.99 && p.y>0.065 && p.y<1, item.key + " " + p.toArray());
+    }
+  }
+});
+
+test("parts of one work share a family, and a whole work leads its marker", () => {
+  const spiral = items.filter((i) => i.name.startsWith("Spiral") && i.by === "David Phillips");
+  assert.ok(spiral.length > 20);
+  assert.equal(new Set(spiral.map(family)).size, 1);
+  const group = groupMarkers(spiral).find((g) => g.items.some((i) => i.key === "CAC.97.02"));
+  assert.equal(group.items[0].name, "Spiral");
+  assert.ok(lead(poem("031"), spiral[0]) < 0);
+  const outdoors = filterItems(items, { outdoors: true });
+  assert.equal(groupMarkers(outdoors).reduce((n, g) => n + g.items.length, 0), outdoors.length);
+});
+
+test("Walk draws nearby panels and markers, keeps indoor works off the street and frees them when off", async (t) => {
+  fakePage(t);
+  t.mock.method(globalThis, "fetch", async () => Response.json(data));
+  const scene = new T.Scene(), slab = poem("031").record.slab;
+  let when = null, solid = Infinity;
+  const art = await walkPublicArt(T, scene, { level: () => 20, street: ([x, y]) => [x + 20, y], labels: labelMaterials, date: () => when });
+  art.visible = true;
+  for (let i = 0; i < 2000 && !art.counts.fine; i++) art.update(...slab.at);
+  assert.ok(art.counts.panels >= 1 && art.counts.fine >= 1 && art.counts.markers >= 1);
+  const mesh = art.group.children[0].children.find((m) => m.userData.item);
+  const mat = mesh.material;
+  assert.equal(mat.normalMap, mat.map);
+  assert.equal(mat.roughnessMap, mat.map);
+  assert.ok(mat.map.image.data.byteLength * 4/3 < 6.1 * 1024**2);
+  assert.ok(mat.map.image.data.some((v, i) => i % 4 === 0 && v !== 128));
+  const shader = { fragmentShader: T.ShaderLib.standard.fragmentShader };
+  mat.onBeforeCompile(shader);
+  for (const part of ["stampTexel.b", "stampTexel.rg", "stampTexel.a"]) assert.ok(shader.fragmentShader.includes(part));
+  const rain = { pavement: (m) => m.clone() };
+  art.look({ rain });
+  assert.equal(mesh.material.map, mat.map);
+  assert.throws(() => art.reflect(() => {
+    assert.equal(art.group.children[0].visible, false);
+    throw Error("mirror interrupted");
+  }), /mirror interrupted/);
+  assert.equal(art.group.children[0].visible, true);
+  art.look({});
+  assert.equal(mesh.material, mat);
+  let freed = 0;
+  mesh.geometry.addEventListener("dispose", () => freed++);
+  mesh.material.map.addEventListener("dispose", () => freed++);
+  // Looking straight down at the panel finds the poem, unless a wall is nearer.
+  scene.updateMatrixWorld(true);
+  const ray = new T.Raycaster(new T.Vector3(slab.at[0], 26, -slab.at[1]), new T.Vector3(0, -1, 0));
+  assert.equal(art.pick(ray, () => solid)[0], art.find("CAC.POEM.031"));
+  solid = 1;
+  assert.equal(art.pick(ray, () => solid), null);
+  // Geometry shows the City's shapes without the illustration. Markers stay.
+  art.look({ geometry: true });
+  assert.equal(art.group.children[0].visible, false);
+  art.look({ geometry: false });
+  // Before the poem was stamped, neither its panel nor its marker is there.
+  when = new Date("2005-06-01T12:00:00Z");
+  for (let i = 0; i < 4; i++) art.update(...slab.at);
+  assert.equal(art.counts.panels, 0);
+  assert.equal(art.pick(ray), null);
+  assert.equal(freed, 2);
+  when = null;
+  art.update(...slab.at);
+  art.visible = false;
+  assert.deepEqual(art.counts, { panels: 0, fine: 0, markers: 0, signs: 0 });
+  assert.equal(art.pick(ray), null);
+  // Standing at an indoor work never puts a marker there.
+  art.visible = true;
+  for (const item of items.filter((i) => i.indoors)) {
+    art.update(...item.at);
+    assert.ok(!art.withNeighbors(item).some((i) => i !== item && i.indoors));
+  }
+  assert.equal(art.items.filter((i) => i.indoors).length, 69);
+});
+
+test("all inserts sit just above the same measured triangles as the paving", () => {
+  const terrain = createTerrain(JSON.parse(read("data/terrain.json")));
+  let cut = 0;
+  for (const { record, key } of items) {
+    if (!record.slab && !record.plate) continue;
+    const shape = record.slab ? slabShape(record.slab, () => 0, 1, 1) : plateShape(record.plate, () => 0);
+    const geometry = new T.BufferGeometry();
+    geometry.setAttribute("position", new T.Float32BufferAttribute(shape.position, 3));
+    geometry.setAttribute("uv", new T.Float32BufferAttribute(shape.uv, 2));
+    geometry.setIndex(shape.index);
+    const draped = drapeGeometry(geometry, terrain);
+    const pos = draped.attributes.position, index = draped.index.array;
+    if (pos.count > shape.position.length/3) cut++;
+    // Test triangle interiors as well as vertices. A panel spanning a crease
+    // can otherwise touch all four corners and still disappear in the middle.
+    for (let i = 0; i < index.length; i += 3) {
+      const mean = (axis) => (pos[axis](index[i]) + pos[axis](index[i+1]) + pos[axis](index[i+2]))/3;
+      const above = mean("getY") - terrain.elevationAt(mean("getX"), -mean("getZ")) - 0.39;
+      assert.ok(above > 0.002 && above < 0.014, key + " clearance " + above);
+    }
+    draped.dispose();
+  }
+  assert.ok(cut > 0);
+});
+
+test("plate footprints keep the recorded diameter and follow sloping ground", () => {
+  const item = items.find((i) => i.record.plate);
+  const plate = item.record.plate, grade = ([x, y]) => 12 + 0.03*x + 0.12*y;
+  const { position } = plateShape(plate, grade);
+  let radius = 0;
+  for (let i = 0; i < position.length; i += 3) {
+    const x = position[i], y = -position[i+2];
+    radius = Math.max(radius, Math.hypot(x-plate.at[0], y-plate.at[1]));
+    const lift = position[i+1] - grade([x, y]);
+    assert.ok(lift > 0.39 && lift < 0.405);
+  }
+  assert.ok(Math.abs(radius*24 - 8) < 1e-8);
+  assert.deepEqual(artStop(item).focus, plate.at);
+  assert.match(cardFor(item, data).note, /recorded diameter/);
+  assert.equal(items.find((i) => i.name === "Quake").record.plate, undefined);
+});
+
+test("the bronze finish is loaded near a plate and released on departure", async (t) => {
+  fakePage(t);
+  t.mock.method(globalThis, "fetch", async () => Response.json(data));
+  const art = await walkPublicArt(T, new T.Scene(), { level: () => 0, street: () => null, labels: labelMaterials });
+  const item = items.find((i) => i.key === "CAC.02.01h");
+  art.visible = true;
+  art.update(...item.record.plate.at);
+  const disk = art.group.children[0].children.find((m) => m.userData.item?.key === item.key);
+  const { map } = disk.material;
+  assert.equal(map.colorSpace, T.SRGBColorSpace);
+  assert.ok(map.image.data.length < 150000);
+  let disposed = 0;
+  map.addEventListener("dispose", () => disposed++);
+  art.update(30000, 30000);
+  assert.equal(disposed, 1);
+  assert.equal(disk.material.map, null);
+});
+
+test("street signs keep words whole and at most one fits the camera", async (t) => {
+  const pen = { measureText: (s) => ({ width: s.length }) };
+  assert.equal(short(pen, "Untitled (Bollard with arms crossed)", 15), "Bollard with…");
+  fakePage(t);
+  t.mock.method(globalThis, "fetch", async () => Response.json(data));
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(61, 1, 0.1, 500);
+  const art = await walkPublicArt(T, scene, { level: () => 0, street: () => null, labels: labelMaterials });
+  art.visible = true;
+  const [x, y] = poem("030").stand;
+  camera.position.set(x, 5, -y+40);
+  art.update(x, y-40);
+  art.frame(camera);
+  assert.equal(art.counts.signs, 1);
+  camera.rotation.x = Math.PI/2;
+  art.frame(camera);
+  assert.equal(art.counts.signs, 0);
+  art.update(x+1000, y+1000);
+  assert.equal(art.counts.fine, 0);
+});
+
+test("a street link can carry the layer the way the parcel map writes it", () => {
+  const to = (hash, search = "") => artLink("https://example.org/walk.html" + search + hash)?.href.split("/").pop();
+  assert.equal(to("#F_A~row-7&art=1"), "walk.html?art=1#F_A~row-7");
+  assert.equal(to("#art=CAC.POEM.031"), "walk.html?art=1#art=CAC.POEM.031");
+  assert.equal(to("#art=CAC.POEM.031", "?art=1"), undefined);
+  assert.equal(to("#F_A"), undefined);
+  assert.ok(pointViewLink("#art=CAC.POEM.031", {}).startsWith("#art=CAC.POEM.031"));
+});
+
+test("pavement links frame all stamps and plates unless a third-person view is requested", () => {
+  const ordinary = new URLSearchParams(), third = new URLSearchParams("view=third");
+  assert.equal(items.filter(i => pavementCloseup(i, ordinary)).length, 35 + 14);
+  assert.equal(pavementCloseup(poem("031"), ordinary), true);
+  assert.equal(pavementCloseup(poem("002"), ordinary), false);
+  assert.equal(pavementCloseup(items.find(i => i.record.plate), ordinary), true);
+  assert.ok(items.every(i => !pavementCloseup(i, third)));
+});
+
+test("the street view fetches the layer only when it is asked for", () => {
+  const source = read("viewer/walk.js"), bundle = read("walk/app.js"), page = read("walk.html");
+  assert.ok(!/^import[^;]*public-art/m.test(source));
+  const [, module] = /artModule = "([^"]+)"/.exec(source);
+  assert.ok(bundle.includes(module), "the bundle names the same module");
+  // The records and the drawing code stay out of the bundle and the page.
+  assert.ok(!bundle.includes("public-art.json") && !bundle.includes("artVerse") && !page.includes("public-art"));
+  assert.ok(page.includes('id="publicArt"'));
+  assert.ok(!/from "three"/.test(read("viewer/walk-public-art.js")));
+});
+
+test("plain copy and quiet styles", () => {
+  const css = read("viewer/public-art.css");
+  assert.ok(!/border-left|gradient|text-shadow|box-shadow:[^n]/.test(css));
+  for (const file of ["viewer/public-art.css", "viewer/public-art.js", "viewer/walk-public-art.js", "viewer/public-art.test.mjs"])
+    assert.ok(!/[\u2013\u2014\r]/.test(read(file)), file);
+  // Poems and City titles are quotations. Everything written here is plain.
+  const quoted = new Set([...data.poems.flatMap((p) => [p.poem_text, p.title, p.author, p.location_description]),
+    ...data.works.flatMap((w) => Object.values(w))].map(String));
+  for (const item of items) {
+    const card = cardFor(item, data), own = [card.kicker, card.status, card.note, card.more.footer, ...card.more.notes];
+    for (const text of own) assert.ok(!text || quoted.has(text) || !/[\u2013\u2014]|undefined|null|NaN/.test(text), text);
+  }
+});

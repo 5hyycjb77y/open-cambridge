@@ -153,6 +153,12 @@
       "scope": "City food establishment and food truck permits issued in the 15 months before the check date, with a parcel and footprint where City records agree, and OpenStreetMap opening_hours and website where one listing clearly matches. Shops, bookstores and arts venues without a food permit come from OpenStreetMap alone and are kept apart in listings.",
       "time": "Permit issue date, date the sources were read and, where OpenStreetMap records it, the date the hours were checked"
     },
+    "public-art": {
+      "kind": "observation", "status": "probe", "optional": true,
+      "depends": ["footprints", "streets"], "files": ["layers/public_art.py", "data/public-art.json"],
+      "scope": "The City's 42 Sidewalk Poetry records, 37 of them mapped, and the 423 works in its public art layer, 354 outdoors and 69 indoors. Fields are kept as listed and blank ones left out. The sidewalk panel, its direction and the moved markers are drawing positions worked out from the City's sidewalks, streets and footprints, each kept beside the City's own point.",
+      "time": "Date the sources were read, 2026-12-28. Poems carry the City's installation date and the date of its last visit. Works carry a year only, and their layer was last updated on 2022-12-06."
+    },
     "vehicle-positions": {
       "kind": "observation", "status": "probe", "optional": true,
       "depends": [], "files": ["viewer/rail.js"],
@@ -174,6 +180,11 @@
     "storefront-display": {
       "kind": "presentation", "status": "probe", "optional": true, "depends": ["storefronts"],
       "files": ["viewer/storefronts.js", "viewer/walk-storefronts.js"]
+    },
+    "public-art-display": {
+      "kind": "presentation", "status": "probe", "optional": true, "depends": ["public-art"],
+      "files": ["viewer/public-art.js", "viewer/public-art.css", "viewer/walk-public-art.js"],
+      "scope": "Lettering, concrete and wear on the drawn poems resemble City photos and are not a scan of any stamp. A plaque marks an outdoor work. Bronze disks show recorded valve plate diameters with illustrative rims and placement. Indoor works appear on the parcel map only."
     },
     "live-departures": {
       "kind": "presentation", "status": "probe", "optional": true,
