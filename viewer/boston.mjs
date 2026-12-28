@@ -12,13 +12,13 @@ import shores from "../walk/memorial-waterfront.json" with { type: "json" };
 import { landmarks, REPLACED } from "./boston-landmarks.mjs";
 
 const TILE = 2600;
-const BRICK = [0x9b6a59, 0x8c5e50, 0xa67663, 0x7f584c, 0x96685a, 0xa98570], WOOD = [0xcfc8b8, 0xb9bfc0, 0xc9b48f, 0xa9b19d, 0xd8d3c8, 0x9fb0ba];
-const STONE = [0xb7aea0, 0xa59c90, 0xc3bcb0, 0x9c948b, 0xb39d86], GLASS = [0x5f7d8f, 0x6d8894, 0x4f6d7f, 0x7b939c, 0x58727a];
+export const BRICK = [0x9b6a59, 0x8c5e50, 0xa67663, 0x7f584c, 0x96685a, 0xa98570], WOOD = [0xcfc8b8, 0xb9bfc0, 0xc9b48f, 0xa9b19d, 0xd8d3c8, 0x9fb0ba];
+export const STONE = [0xb7aea0, 0xa59c90, 0xc3bcb0, 0x9c948b, 0xb39d86], GLASS = [0x5f7d8f, 0x6d8894, 0x4f6d7f, 0x7b939c, 0x58727a];
 const ROOF = [0x8d8c88, 0x7f8083, 0xa09d95, 0x74736f], PITCHED = [0x5f5e61, 0x6d655f, 0x55585d, 0x6b5a52];
 
 // A steady number from 0 to 1 for each building, so its paint never changes between visits.
-const chance = (n) => { const s = Math.sin(n * 12.9898 + 4.1414) * 43758.5453; return s - Math.floor(s); };
-const pick = (list, n) => list[Math.floor(chance(n) * list.length)];
+export const chance = (n) => { const s = Math.sin(n * 12.9898 + 4.1414) * 43758.5453; return s - Math.floor(s); };
+export const pick = (list, n) => list[Math.floor(chance(n) * list.length)];
 
 // What a wall is likely made of, from its height and neighborhood. A guess, not a survey.
 export function material(i, x, y, height, area) {
@@ -29,10 +29,10 @@ export function material(i, x, y, height, area) {
   return [pick(STONE, i), 0];
 }
 
-export function hazy(mat, key, more = (shader) => shader) {
+export function hazy(mat, key, more = (shader) => shader, air = haze) {
   mat.customProgramCacheKey = () => "oc-boston-" + key;
   mat.onBeforeCompile = (shader) => {
-    shader.uniforms.bostonHaze = haze;
+    shader.uniforms.bostonHaze = air;
     shader.fragmentShader = "uniform float bostonHaze;\n" + shader.fragmentShader.replace("#include <fog_fragment>", `
       #ifdef USE_FOG
         gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, 1. - exp(-bostonHaze * bostonHaze * vFogDepth * vFogDepth));
@@ -58,7 +58,7 @@ function crownShape(compact) {
   g.computeVertexNormals();
   return g;
 }
-function foliage() {
+function foliage(air) {
   return hazy(new T.MeshLambertMaterial({ vertexColors: true }), "trees", (shader) => {
     shader.vertexShader = "varying vec3 leafAt;\n" + shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nleafAt = (instanceMatrix * vec4(position, 1.)).xyz;");
     shader.fragmentShader = "varying vec3 leafAt;\n" + shader.fragmentShader.replace("#include <color_fragment>", `
@@ -66,11 +66,11 @@ function foliage() {
       vec3 q = leafAt * .55;
       float speck = .5 + .25 * sin(q.x + 2.1 * sin(q.y * 1.3)) * sin(q.z + 1.7 * sin(q.x * .9)) + .25 * sin(q.y * 1.9 + 2.3 * sin(q.z * 1.1));
       diffuseColor.rgb *= mix(.68 + .64 * speck, 1., smoothstep(900., 2600., vViewPosition.z));`);
-  });
+  }, air);
 }
 
 // Painted walls with a grid of windows, glass that takes the color of the sky, and lights at night.
-function facades() {
+function facades(air) {
   const mat = new T.MeshLambertMaterial({ vertexColors: true });
   mat.defines = { USE_UV: "" };
   return hazy(mat, "walls", (shader) => {
@@ -101,7 +101,7 @@ function facades() {
         float dark = smoothstep(.5, 1., lamps), row = fract(sin(room.y * 7.13 + floor(diffuseColor.g * 61.)) * 91.7);
         float on = mix(step(.66, tone), step(.68, .5 * tone + .5 * row), glassy);
         totalEmissiveRadiance += dark * mix(pane, wall * (1. - .6 * frame), glassy) * mix(on, .27, blur) * mix(vec3(1., .6, .27), vec3(1., .8, .54), tone) * mix(.62, .5, glassy);`);
-  });
+  }, air);
 }
 
 // Collects triangles in the layout that shell() emits.
@@ -149,6 +149,71 @@ function wholeRiver(poly) {
   const mesh = new T.Mesh(g, riverWater());
   mesh.name = "Far river";
   return mesh;
+}
+
+// Every building as a light shell in tiles, plus an index of roofs that keeps the drone out of them.
+export function* raise({ buildings, paintOf, skip = () => false }) {
+  const tiles = new Map(), roofs = new Map(), tile = (x, y) => {
+    const key = Math.floor(x / TILE) + "," + Math.floor(y / TILE);
+    if (!tiles.has(key)) tiles.set(key, { walls: batch(), trees: [] });
+    return tiles.get(key);
+  };
+  let count = 0;
+  for (const [i, [base, steps]] of buildings.entries()) {
+    if (++count % 60 === 0) yield;
+    const ring = steps[0][1][0];
+    let x = 0, y = 0, area = 0, box = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let k = 0, j = ring.length - 2; k < ring.length; j = k, k += 2) {
+      x += ring[k] / ring.length;
+      y += ring[k + 1] / ring.length;
+      area += (ring[j] * ring[k + 1] - ring[k] * ring[j + 1]) / 8;
+      box = [Math.min(box[0], ring[k] / 2), Math.min(box[1], ring[k + 1] / 2), Math.max(box[2], ring[k] / 2), Math.max(box[3], ring[k + 1] / 2)];
+    }
+    if (skip(ring)) continue;
+    const top = steps.at(-1)[0], [paint, glass] = paintOf(i, x, y, top, Math.abs(area)), into = tile(x, y).walls;
+    const flat = pick(ROOF, i), pitched = pick(PITCHED, i);
+    for (const [height, rings] of steps) {
+      shell(rings.map((r) => [r.map((v) => v * 5)]), height, (a, up, z, normal, part, u, v) =>
+        into.add(a, base + up, z, normal, part === "wall" ? paint : part === "hip" ? pitched : flat, part === "wall" && glass, u, v, part === "wall" && up <= 0 ? 0.75 : 1));
+    }
+    // A coarse index of roofs keeps the drone out of the buildings.
+    for (let a = Math.floor(box[0] / 200); a <= box[2] / 200; a++)
+      for (let b = Math.floor(box[1] / 200); b <= box[3] / 200; b++) {
+        const key = a + "," + b;
+        if (!roofs.has(key)) roofs.set(key, []);
+        roofs.get(key).push([base, steps]);
+      }
+  }
+  return {
+    tile, tiles,
+    roofAt(x, y) {
+      let top = -Infinity;
+      for (const [base, steps] of roofs.get(Math.floor(x / 200) + "," + Math.floor(y / 200)) ?? [])
+        for (const [height, rings] of steps) if (base + height > top && rings.some((r) => inside(r, 2 * x, 2 * y))) top = base + height;
+      return top;
+    },
+  };
+}
+
+// Meshes for those tiles, with trees given as x, y, height.
+export function* fill(group, { tiles, trees: planted, groundAt, compact, air = haze }) {
+  const walls = facades(air), leaf = foliage(air);
+  const crown = crownShape(compact), matrix = new T.Matrix4(), spin = new T.Quaternion(), up = new T.Vector3(0, 1, 0), color = new T.Color();
+  for (const { walls: made, trees } of tiles.values()) {
+    if (made.size) group.add(made.mesh(walls));
+    if (trees.length) {
+      const mesh = new T.InstancedMesh(crown, leaf, trees.length);
+      for (const [k, i] of trees.entries()) {
+        const x = planted[i], y = planted[i + 1], h = planted[i + 2], w = Math.min(27, 6 + h * 0.27), shade = 0.8 + 0.5 * chance(i), warm = chance(i + 0.4);
+        mesh.setMatrixAt(k, matrix.compose(new T.Vector3(x, groundAt(x, y) + h * 0.58, -y), spin.setFromAxisAngle(up, i), new T.Vector3(w, h * 0.43, w * (0.85 + 0.3 * chance(i + 0.2)))));
+        mesh.setColorAt(k, color.setRGB((0.13 + 0.07 * warm) * shade, 0.215 * shade, 0.062 * shade));
+      }
+      mesh.computeBoundingSphere();
+      group.add(mesh);
+    }
+    yield;
+  }
+  return { walls, leaf };
 }
 
 export function* bostonSteps({ data, map = null, river = null, compact = false }) {
@@ -201,37 +266,7 @@ export function* bostonSteps({ data, map = null, river = null, compact = false }
     const i = Math.floor(u), j = Math.floor(v), s = u - i, t = v - j, k = j * cols + i;
     return ((values[k] * (1 - s) + values[k + 1] * s) * (1 - t) + (values[k + cols] * (1 - s) + values[k + cols + 1] * s) * t) / 10;
   };
-  const tiles = new Map(), roofs = new Map(), tile = (x, y) => {
-    const key = Math.floor(x / TILE) + "," + Math.floor(y / TILE);
-    if (!tiles.has(key)) tiles.set(key, { walls: batch(), trees: [] });
-    return tiles.get(key);
-  };
-  let count = 0;
-  for (const [i, [base, steps]] of data.buildings.entries()) {
-    if (++count % 60 === 0) yield;
-    const ring = steps[0][1][0];
-    let x = 0, y = 0, area = 0, box = [Infinity, Infinity, -Infinity, -Infinity];
-    for (let k = 0, j = ring.length - 2; k < ring.length; j = k, k += 2) {
-      x += ring[k] / ring.length;
-      y += ring[k + 1] / ring.length;
-      area += (ring[j] * ring[k + 1] - ring[k] * ring[j + 1]) / 8;
-      box = [Math.min(box[0], ring[k] / 2), Math.min(box[1], ring[k + 1] / 2), Math.max(box[2], ring[k] / 2), Math.max(box[3], ring[k + 1] / 2)];
-    }
-    if (REPLACED.some(([a, b]) => inside(ring, 2 * a, 2 * b))) continue;
-    const top = steps.at(-1)[0], [paint, glass] = material(i, x, y, top, Math.abs(area)), into = tile(x, y).walls;
-    const flat = pick(ROOF, i), pitched = pick(PITCHED, i);
-    for (const [height, rings] of steps) {
-      shell(rings.map((r) => [r.map((v) => v * 5)]), height, (a, up, z, normal, part, u, v) =>
-        into.add(a, base + up, z, normal, part === "wall" ? paint : part === "hip" ? pitched : flat, part === "wall" && glass, u, v, part === "wall" && up <= 0 ? 0.75 : 1));
-    }
-    // A coarse index of roofs keeps the drone out of the buildings.
-    for (let a = Math.floor(box[0] / 200); a <= box[2] / 200; a++)
-      for (let b = Math.floor(box[1] / 200); b <= box[3] / 200; b++) {
-        const key = a + "," + b;
-        if (!roofs.has(key)) roofs.set(key, []);
-        roofs.get(key).push([base, steps]);
-      }
-  }
+  const { tile, tiles, roofAt } = yield* raise({ buildings: data.buildings, paintOf: material, skip: (ring) => REPLACED.some(([a, b]) => inside(ring, 2 * a, 2 * b)) });
   // The riverbank already has its own detailed trees where the river parks were drawn.
   const planted = new Set(), spot = (x, y) => Math.round(x / 60) + "," + Math.round(y / 60);
   for (const line of [shores.east, shores.bank])
@@ -241,22 +276,7 @@ export function* bostonSteps({ data, map = null, river = null, compact = false }
         for (const u of [-90, -30, 30, 90]) for (const v of [-90, -30, 30, 90]) planted.add(spot(x + (a - x) * k / n + u, y + (b - y) * k / n + v));
     }
   for (let i = 0; i < data.trees.length; i += 3) if (!planted.has(spot(data.trees[i], data.trees[i + 1]))) tile(data.trees[i], data.trees[i + 1]).trees.push(i);
-  const walls = facades(), leaf = foliage();
-  const crown = crownShape(compact), matrix = new T.Matrix4(), spin = new T.Quaternion(), up = new T.Vector3(0, 1, 0), color = new T.Color();
-  for (const { walls: made, trees } of tiles.values()) {
-    if (made.size) group.add(made.mesh(walls));
-    if (trees.length) {
-      const mesh = new T.InstancedMesh(crown, leaf, trees.length);
-      for (const [k, i] of trees.entries()) {
-        const x = data.trees[i], y = data.trees[i + 1], h = data.trees[i + 2], w = Math.min(27, 6 + h * 0.27), shade = 0.8 + 0.5 * chance(i), warm = chance(i + 0.4);
-        mesh.setMatrixAt(k, matrix.compose(new T.Vector3(x, groundAt(x, y) + h * 0.58, -y), spin.setFromAxisAngle(up, i), new T.Vector3(w, h * 0.43, w * (0.85 + 0.3 * chance(i + 0.2)))));
-        mesh.setColorAt(k, color.setRGB((0.13 + 0.07 * warm) * shade, 0.215 * shade, 0.062 * shade));
-      }
-      mesh.computeBoundingSphere();
-      group.add(mesh);
-    }
-    yield;
-  }
+  const { walls, leaf } = yield* fill(group, { tiles, trees: data.trees, groundAt, compact });
   const special = yield* landmarks({ walls, groundAt, compact });
   group.add(special);
   group.updateMatrixWorld(true);
@@ -279,10 +299,7 @@ export function* bostonSteps({ data, map = null, river = null, compact = false }
     },
     // The highest thing under the drone.
     topAt(x, y) {
-      let top = groundAt(x, y);
-      for (const [base, steps] of roofs.get(Math.floor(x / 200) + "," + Math.floor(y / 200)) ?? [])
-        for (const [height, rings] of steps) if (base + height > top && rings.some((r) => inside(r, 2 * x, 2 * y))) top = base + height;
-      return Math.max(top, special.userData.topAt(x, y));
+      return Math.max(groundAt(x, y), roofAt(x, y), special.userData.topAt(x, y));
     },
     // Clear air shows the skyline from the far side of the basin. Rain and mist still close in.
     update(density, bright) {

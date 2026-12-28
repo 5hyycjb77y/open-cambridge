@@ -25,6 +25,17 @@ def walk_notes(notes, styles):
     return packed
 
 
+def neighbors(output):
+    """Towns past the city line that Walk can draw as scenery. Each has its own file in neighbors/."""
+    towns = []
+    for config in sorted((output.parent/'neighbors').glob('*.json')):
+        found = [output/'neighbors'/(config.stem + end) for end in ('.json.gz', '-ground.webp')]
+        data, picture = ['walk/neighbors/%s?v=%s' % (f.name, hashlib.sha256(f.read_bytes()).hexdigest()[:12]) for f in found]
+        near = json.loads(gzip.decompress(found[0].read_bytes()))['near']
+        town = json.loads(config.read_text())
+        towns.append({'name': town['name'], 'across': town.get('across', False), 'near': near, 'data': data, 'picture': picture})
+    return towns
+
 def main():
     if not (root / "atlas.b64").is_file():
         raise SystemExit("Missing atlas.b64. Follow README.md → Rebuild the snapshot. "
@@ -77,6 +88,7 @@ def main():
     subprocess.run([str(viewer/'node_modules/.bin/esbuild'), 'walk.js', '--minify',
                     '--bundle', '--platform=browser', '--outfile=../walk/app.js',
                     '--define:OC_BANK_PEAKS=' + json.dumps(peaks),
+                    '--define:OC_NEIGHBORS=' + json.dumps(neighbors(output), separators=(',', ':')),
                     '--define:OC_BANK_ROWS=' + json.dumps([b[0] for b in bank]),
                     '--define:OC_CARLETON=' + json.dumps(carleton, separators=(',', ':'))],
                    cwd=viewer, check=True)

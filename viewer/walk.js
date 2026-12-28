@@ -137,7 +137,8 @@ import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { farCitySteps } from "./far-city.mjs";
 import { bostonSteps } from "./boston.mjs";
-import { clear } from "./river-haze.mjs";
+import { neighborhood, neighborSteps } from "./neighbors.mjs";
+import { clear, haze } from "./river-haze.mjs";
 import { isCharles } from "./memorial-water.mjs";
 import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
 import { bikeCard } from "./bikes.js";
@@ -1132,6 +1133,15 @@ function acrossTheRiver(cx, cy, roof) {
   if (!on) clear.value = 0;
   return on;
 }
+// The other towns past the city line (viewer/neighbors.mjs). street_build.py lists whichever are built.
+const neighbors = neighborhood(OC_NEIGHBORS, (town, air) => Promise.all([
+  dataFile(town.data),
+  new T.TextureLoader().loadAsync(town.picture).then((map) => {
+    map.colorSpace = T.SRGBColorSpace;
+    map.anisotropy = 8;
+    return map;
+  }, () => null),
+]).then(([data, map]) => runSlices(neighborSteps({ data, map, terrain, air, compact: innerWidth < 700 }), () => true)).finally(() => { dirty = true; }));
 // Drone: the visitor becomes a small camera drone over the same streets (viewer/drone.mjs).
 let drone = null, roofs = null, below = null, beyond = null, shownBlock = null;
 const droneRange = () => innerWidth < 700 ? 4500 : 9000;
@@ -1140,9 +1150,9 @@ const survey = (x, y) => {
   const land = terrain.elevationAt(x, y);
   if (boston?.on(x, y)) {
     const ground = boston.groundAt(x, y);
-    return { land: ground, water: ground, top: boston.topAt(x, y) };
+    return neighbors.survey(x, y, { land: ground, water: ground, top: boston.topAt(x, y) });
   }
-  return { land, water: terrain.waterAt?.(x, y) ?? land, top: roofs.top(x, y) };
+  return neighbors.survey(x, y, { land, water: terrain.waterAt?.(x, y) ?? land, top: roofs.top(x, y) });
 };
 // Arches and piers leave gaps that a height alone cannot describe. Near a bridge, test the short
 // path against the stonework as it is drawn.
@@ -3323,6 +3333,11 @@ function draw() {
     city.fog.density += (Math.min(city.fog.density, thin) - city.fog.density) * out;
   }
   if (overRiver) boston.update(city.fog.density, airy);
+  neighbors.update({
+    x: cx, y: cy, scene: city, show: !roof && !state.plain && !localView && !utilities.mode && !network.mode,
+    reach: ride?.drone ? droneRange() : overRiver ? (innerWidth < 700 ? 1500 : 4500) : 900,
+    density: city.fog.density, river: airy ? haze.value : city.fog.density, leaves: state.light === "autumn" ? 0xffb060 : 0xffffff,
+  });
   visibleTrim(solids, cam, shadowFade.value);
   skybox.position.copy(cam.position);
   // Recalculate for a new viewpoint, even if the clock is paused.
