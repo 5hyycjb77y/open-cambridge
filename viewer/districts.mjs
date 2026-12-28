@@ -31,6 +31,7 @@ import * as saintJohn from "./district-st-john.mjs";
 import * as longfellow from "./district-longfellow.mjs";
 import * as skatingClub from "./district-skating-club.mjs";
 import { fences as parkFences, walls as parkWalls } from "./jfk-park.mjs";
+import { higherEd } from "./higher-ed/index.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
 import * as techArea from "./neighborhood-tech.mjs";
@@ -42,7 +43,7 @@ import * as shopfronts from "./shopfronts/index.mjs";
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts];
 export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe,
   taylorSquare, commander, epworth, longy, downey,
-  weld, boatClub, saintJohn, skatingClub, longfellow, ...neighborhoods];
+  weld, boatClub, saintJohn, skatingClub, longfellow, ...higherEd, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
@@ -241,7 +242,7 @@ export function openPorch(faces, opened) {
 // Use the same height for shadows and distant silhouettes as at the curb.
 export function districtHeight(b, active) {
   const study = districtStudy(b);
-  if (study?.dependsOn && !active?.has(b[4])) return illustrationHeight(b);
+  if ((study?.dependsOn || study?.activeHeightOnly) && !active?.has(b[4])) return illustrationHeight(b);
   if (study?.supported) return study.sourcePeak;
   return study?.peak ?? study?.height ?? illustrationHeight(b);
 }
