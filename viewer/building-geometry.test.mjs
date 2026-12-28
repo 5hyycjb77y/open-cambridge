@@ -26,7 +26,7 @@ function roundTrip({ houses, transfer }) {
   return shells;
 }
 
-function compareMeshes(t, rows, shells, x = 0, y = 0) {
+function compareMeshes(t, rows, shells, x = 0, y = 0, plain = false) {
   const noop = () => {};
   const gradient = () => ({ addColorStop: noop });
   const pixels = () => ({ data: new Uint8ClampedArray(384 * 512 * 4) });
@@ -43,7 +43,7 @@ function compareMeshes(t, rows, shells, x = 0, y = 0) {
     mats[key] = { mat: new T.MeshLambertMaterial() };
   function draw(input, ready) {
     const group = new T.Group();
-    houses(group, input, new Set(), mats, false, {}, x, y, null, null, ready);
+    houses(group, input, new Set(), mats, plain, {}, x, y, null, null, ready);
     return group;
   }
   const reference = structuredClone(rows);
@@ -63,8 +63,11 @@ function compareMeshes(t, rows, shells, x = 0, y = 0) {
     if (mesh.userData.rows) {
       const {wallInfo, position} = mesh.geometry.attributes;
       assert.equal(mesh.userData.rows.length * 3, position.count);
-      assert.equal(wallInfo.count, position.count);
-      assert.ok(wallInfo.array.every(Number.isFinite));
+      if (plain) assert.equal(wallInfo, undefined);
+      else {
+        assert.equal(wallInfo.count, position.count);
+        assert.ok(wallInfo.array.every(Number.isFinite));
+      }
       for (const id of mesh.userData.rows) owners.add(id);
     }
     assert.deepEqual(mesh.instanceMatrix?.array, other.instanceMatrix?.array);
@@ -142,16 +145,21 @@ test("transferring two models from one City tile leaves the cached geometry inta
     Object.assign(["65-33", 84.2, "BLDG", [], 12483], { box: [-11842, 4813, -11594, 5067] }),
   ];
   assert.ok(rows.every(b => hasModel(b[4])));
-  const input = shellInputs(rows, x, y);
-  assert.equal(input.transfer.length, 1);
-  const snapshot = structuredClone(input);
-  const shells = roundTrip(input);
-  assert.equal(await ensureTiles(x, y), 0);
-  assert.equal(fetch.mock.callCount(), count);
-  assert.deepEqual(shellInputs(rows, x, y), snapshot);
-  assert.deepEqual(new Set(shells.surfaces), new Set([ROOF, WALL, BLANK]));
-  const heights = compareMeshes(t, rows, shells, x, y);
-  for (const b of rows) assert.ok(heights.get(b[4]).drop > 0);
+  // 12455 has a replacement in Illustrated. Verify both transfers against
+  // their inline paths and check the raised City bases in Geometry.
+  for (const plain of [false, true]) {
+    const inputs = () => shellInputs(rows, x, y, undefined, undefined, plain);
+    const input = inputs();
+    assert.equal(input.transfer.length, 1);
+    const snapshot = structuredClone(input);
+    const shells = roundTrip(input);
+    assert.equal(await ensureTiles(x, y), 0);
+    assert.equal(fetch.mock.callCount(), count);
+    assert.deepEqual(inputs(), snapshot);
+    assert.deepEqual(new Set(shells.surfaces), new Set([ROOF, WALL, BLANK]));
+    const heights = compareMeshes(t, rows, shells, x, y, plain);
+    if (plain) for (const b of rows) assert.ok(heights.get(b[4]).drop > 0);
+  }
 });
 
 test("a gable clipped at the window line takes shade below its eave only", () => {
