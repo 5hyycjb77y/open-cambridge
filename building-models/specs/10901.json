@@ -1,0 +1,506 @@
+{
+ "address": "11 Alpine St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 10901,
+ "lot": "260-70",
+ "building_id": "133-24",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753827.9993942142,
+   2965167.565343928
+  ],
+  "x_axis_deg": 149.01746417999482,
+  "z0_navd88_ft": 13.024908333333423
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0140/IMG_0020_140848.JPG",
+    "taken": "2021-12-22",
+    "server_date": null,
+    "sha256": "e08a0c0870bc21e5c4404b610862ee98ca97b32e29965298d1ac8a6308b2dd3d"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21339_18554.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21339",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,831"
+     ],
+     [
+      "Year Built",
+      "1946"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      880.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      36.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      27.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      880.0
+     ],
+     [
+      "OVH",
+      "Over Hang",
+      71.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      880.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "22808eea73d95d02f295a1551b1162bef01ed086",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 745,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 745,
+   "covered": 1.0,
+   "median_ft": 0.68,
+   "bias_ft": -0.68,
+   "within_1ft": 0.662,
+   "over_3ft": 0.009
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 981,
+   "assessor_sqft": 880,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 64
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "11 Alpine St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.8,
+    20.6,
+    19.2
+   ],
+   "A.fr": [
+    -12.8,
+    -20.4,
+    19.2
+   ],
+   "A.bl": [
+    13.2,
+    20.6,
+    19.3
+   ],
+   "A.br": [
+    13.2,
+    -20.4,
+    19.3
+   ],
+   "A.r0": [
+    0.5,
+    -20.4,
+    26.6
+   ],
+   "A.r1": [
+    0.5,
+    20.6,
+    26.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -15.1,
+    "z": 2.6,
+    "span": [
+     -3.2,
+     2.2
+    ],
+    "count": 6,
+    "run": 1.02,
+    "back": 1.251931964421643,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -14.45,
+      -4.39
+     ],
+     [
+      -14.29,
+      3.49
+     ],
+     [
+      -11.99,
+      3.49
+     ],
+     [
+      -11.99,
+      19.59
+     ],
+     [
+      12.59,
+      19.59
+     ],
+     [
+      12.59,
+      -19.59
+     ],
+     [
+      -11.9,
+      -19.59
+     ],
+     [
+      -12.0,
+      -4.39
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5794,
+       0.0018,
+       26.5888
+      ],
+      [
+       -0.5828,
+       -0.0027,
+       26.9611
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.85,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.91
+    ],
+    "turn": [
+     -11.95,
+     -11.99,
+     0.38
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.31,
+     17.73
+    ],
+    "turn": [
+     -11.95,
+     -11.99,
+     0.38
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.12,
+     6.12
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.93
+    ],
+    "turn": [
+     0.34,
+     -19.59,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.12,
+     6.12
+    ],
+    "width": 2.9,
+    "z": [
+     13.33,
+     17.76
+    ],
+    "turn": [
+     0.34,
+     -19.59,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.69,
+     -4.9,
+     4.9,
+     14.69
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.89
+    ],
+    "turn": [
+     12.59,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.69,
+     -4.9,
+     4.9,
+     14.69
+    ],
+    "width": 2.9,
+    "z": [
+     13.29,
+     17.67
+    ],
+    "turn": [
+     12.59,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.14,
+     6.14
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.89
+    ],
+    "turn": [
+     0.3,
+     19.59,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.14,
+     6.14
+    ],
+    "width": 2.9,
+    "z": [
+     13.29,
+     17.67
+    ],
+    "turn": [
+     0.3,
+     19.59,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.92
+    ],
+    "turn": [
+     -11.99,
+     11.54,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.32,
+     17.75
+    ],
+    "turn": [
+     -11.99,
+     11.54,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -14.37,
+     -0.45,
+     -1.16
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcd44c",
+   "trim": "#e8e8dc",
+   "roof": "#5c5c5c"
+  },
+  "fill": false
+ }
+}
