@@ -120,3 +120,11 @@ test("the shove moves each boat away from its float before the first stroke", ()
     assert.ok(Math.abs(moved) < Math.abs(here) - 3);
   }
 });
+
+test("shoulders tilt with the body, so no arm comes away from it", () => {
+  for (const kind of kinds) for (let u = 0; u <= 1; u += 0.05) {
+    const q = shove(kind, u, drive), across = q.arms.left.shoulder.map((v, i) => v - q.arms.right.shoulder[i]), up = q.neck.map((v, i) => v - q.hip[i]);
+    const square = (across[0] * up[0] + across[1] * up[1]) / Math.hypot(...across) / Math.hypot(...up);
+    assert.ok(Math.abs(square) < 0.03, `${kind} ${u.toFixed(2)}: ${square}`);
+  }
+});

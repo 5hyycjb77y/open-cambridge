@@ -111,7 +111,7 @@ export function pose(kind, phase, drive = driveShare(20), push = 0, edge = 2.9, 
     const c = [hip[0] + up[0], hip[1] + up[1], hip[2] + up[2]];
     // Shoulder blades come forward at full reach.
     const give = 0.16 * (1 - swing);
-    const at = (s) => [c[0] + s * BODY.shoulder * cos(yaw), c[1] - 0.05, c[2] - s * BODY.shoulder * sin(yaw) + give];
+    const at = (s) => [c[0] + s * BODY.shoulder * cos(yaw) * cos(roll), c[1] - 0.05 - s * BODY.shoulder * sin(roll), c[2] - s * BODY.shoulder * sin(yaw) + give];
     return { neck: c, left: at(1), right: at(-1) };
   };
   const arm = BODY.upper + BODY.fore;
