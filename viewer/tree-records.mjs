@@ -87,20 +87,30 @@ export function treeIndex(points, data) {
 // the end of all three lists, so inventory rows keep their numbers.
 export function addExtraTrees(points, inventory, shapes, extra) {
   if (!inventory?.sha256 || inventory.records?.length !== points.length || shapes?.rows?.length !== points.length || shapes.sha256 !== inventory.sha256) return;
+  const named = new Map();
   for (const t of extra) {
     const x = Math.round((t.e - 761000) * 10), y = Math.round((t.n - 2963000) * 10), i = points.length;
     points.push([x, y, t.dbh]);
-    inventory.names.push(t.name);
+    if (!named.has(t.name)) named.set(t.name, inventory.names.push(t.name) - 1);
     // City source rows are positive. A separate seed keeps the extra
     // tree out of the inventory's skeleton cache even when its size agrees.
-    inventory.records.push([x, y, t.dbh, inventory.names.length - 1, "", -1 - i, t]);
+    inventory.records.push([x, y, t.dbh, named.get(t.name), "", -1 - i, t]);
     shapes.rows.push(t.row);
   }
 }
-// Trees seen only from the air. They have a place and a crown, but no recorded
-// species or trunk, so the crown row's estimated trunk stands in for a diameter.
-export const yardTrees = (data) =>
-  data.areas.flatMap(({ trees }) => trees.map(([e, n, row]) => ({ e, n, row, dbh: row[0] / 10, name: ["", "", ""], yard: true })));
+// Trees from the City's canopy map. They have a place, height and outline, but no
+// recorded species or trunk. The crown row's estimate stands in for a diameter.
+const unnamed = ["", "", ""];
+export function yardTrees(data) {
+  if (!data?.columns?.length) return [];
+  const { columns, usual } = data;
+  return columns[0].map((x, i) => {
+    const row = columns.slice(2).map((c) => c[i]);
+    // Zeros mean the 2021 lidar did not agree, so use the usual outline.
+    if (!row.slice(11).some(Boolean)) row.splice(11, 6, ...usual);
+    return { e: 761000 + x / 10, n: 2963000 + columns[1][i] / 10, dbh: row[0] / 10, row, name: unnamed, yard: true };
+  });
+}
 export function treeCard(data, i, shape) {
   const [, , diameter, key, id, row, extra] = data.records[i];
   const site = data.sites?.[row];
@@ -114,7 +124,11 @@ export function treeCard(data, i, shape) {
   if (extra?.yard)
     return {
       title: "Tree outside the City inventory",
-      lines: ["Species unrecorded · drawn as a generic tree", "Seen in 2021 lidar and the 2026 City aerial", "Trunk position and size estimated", note],
+      lines: [
+        "Species unrecorded · drawn as a generic tree",
+        `About ${shape[1]} ft · City tree canopy map, 2024`,
+        "Trunk position and size estimated · branches illustrated",
+      ],
     };
   if (extra)
     return {

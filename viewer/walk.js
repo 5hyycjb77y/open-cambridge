@@ -119,7 +119,6 @@ import { art } from "./architecture.js";
 import { blockRetirement, dispose, disposeMaterials, publishReused } from "./dispose.js";
 import { addExtraTrees, treeIndex, treeCard, treeHit, yardTrees } from "./tree-records.mjs";
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
-import yards from "../tree-models/yard-trees.json" with { type: "json" };
 import { generateTreeSteps, greenery } from "./green.js";
 import { treeShapes } from "./tree-mesh.mjs";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
@@ -6026,12 +6025,13 @@ async function start() {
     console.warn("Street detail unavailable", e);
     return null;
   });
-  let cityData;
-  [cityData, sidewalkData, inventory, paintData, shapeData] = await Promise.all([
+  let cityData, yards;
+  [cityData, sidewalkData, inventory, paintData, shapeData, yards] = await Promise.all([
     readCity(), supplement("walk/sidewalks.json.gz?v=@@SIDEWALKS@@"),
     supplement("walk/tree-inventory.json.gz?v=@@TREE_INVENTORY@@"),
     supplement("walk/neighborhood-paint.json.gz?v=@@PAINT@@"),
     supplement("walk/tree-shapes.json.gz?v=@@TREE_SHAPES@@"),
+    supplement("walk/yard-trees.json.gz?v=@@YARD_TREES@@"),
   ]);
   ({ P, B, water, streets } = cityData);
   onCampus = campusGate(P);

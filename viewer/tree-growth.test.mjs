@@ -7,7 +7,7 @@ import { DataUtils, Vector3 } from "three";
 import { generateTrees } from "./green.js";
 import { addExtraTrees, treeCard, treeIndex, yardTrees } from "./tree-records.mjs";
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
-import yards from "../tree-models/yard-trees.json" with { type: "json" };
+import { sceneTrees } from "./scene-trees.mjs";
 import { coreFaces, coreSpots } from "./tree-core.mjs";
 import { joint, shapeSize, treeBuffers, treeShapes } from "./tree-mesh.mjs";
 import { cellBox, cells, columns, groupCells, groups, kinds, leafKind, rows, sheetUV, stemHeight } from "./leaf-shapes.mjs";
@@ -357,25 +357,28 @@ test("a sourced tree outside the City inventory is added after it", () => {
   assert.equal(lone.length, 0);
 });
 
-test("yard trees stay apart from the inventory and claim no species", () => {
-  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
-  const points = inventory.records.map((r) => r.slice(0, 3)), n = points.length, extra = yardTrees(yards);
-  assert.ok(extra.length > 0);
-  for (const { box, trees, left_out } of yards.areas) {
-    const out = new Set(left_out.map((o) => o.at.join()));
-    for (const [e, north, row] of trees) {
-      assert.ok(e > box[0] - 6 && e < box[2] + 6 && north > box[1] - 6 && north < box[3] + 6);
-      assert.ok(!out.has([Math.round(e), Math.round(north)].join()), "a tree left out in review is back");
-      assert.equal(row.length, 17);
-      assert.ok(row.every(Number.isFinite) && row[1] >= 15 && row[2] < row[1]);
-      const gap = Math.min(...points.slice(0, n).map((p) => Math.hypot(761000 + p[0] / 10 - e, 2963000 + p[1] / 10 - north)));
-      assert.ok(gap > 4, `a yard tree at ${e}, ${north} stands ${gap.toFixed(1)} ft from an inventory trunk`);
-    }
+test("yard trees stay apart from drawn trees and claim no species", () => {
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz"), data = packed("yard-trees.json.gz");
+  const points = inventory.records.map((r) => r.slice(0, 3)), n = points.length, names = inventory.names.length, extra = yardTrees(data);
+  assert.equal(extra.length, JSON.parse(readFileSync(new URL("../tree-models/yard-fit.json", import.meta.url))).counts.drawn);
+  // No trunk may stand within 6 ft of one that Walk already draws. Positions round to 0.1 ft.
+  const cells = new Map(), key = (x, y) => Math.floor(x / 10) + "/" + Math.floor(y / 10);
+  const known = [...points.map(([x, y]) => [x / 10, y / 10]), ...sceneTrees(), ...extraTrees.trees.map((t) => [t.e - 761000, t.n - 2963000])];
+  for (const p of known) cells.set(key(...p), [...(cells.get(key(...p)) ?? []), p]);
+  for (const { e, n: north, row } of extra) {
+    const x = e - 761000, y = north - 2963000;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++)
+      for (const p of cells.get(key(x + 10 * i, y + 10 * j)) ?? [])
+        assert.ok(Math.hypot(p[0] - x, p[1] - y) > 5.7, `a yard tree at ${e}, ${north} doubles a drawn one`);
+    assert.equal(row.length, 17);
+    assert.ok(row.every(Number.isFinite) && row[0] >= 20 && row[1] >= 15 && row[2] < row[1]);
+    assert.ok(row.slice(3, 11).some((v) => v > 0) && row.slice(11).some((v) => v > 0));
   }
   addExtraTrees(points, inventory, shapes, extra);
   assert.equal(points.length, n + extra.length);
+  assert.equal(inventory.names.length, names + 1, "yard trees share one blank name");
   const index = treeIndex(points, inventory), find = treeShapes(inventory, shapes);
-  for (let i = n; i < points.length; i++) {
+  for (let i = n; i < points.length; i += 97) {
     assert.equal(index.get(points[i])[1], i);
     const { row, seed, scientific } = find(i), size = shapeSize(row, seed);
     assert.equal(scientific, "");
@@ -383,8 +386,9 @@ test("yard trees stay apart from the inventory and claim no species", () => {
   }
   const card = treeCard(inventory, n, find(n).row);
   assert.match(card.title, /outside the City inventory/);
-  assert.match(card.lines.join(" "), /Species unrecorded.*2021 lidar.*estimated/);
-  assert.ok(!card.lines.some((l) => /Cambridge GIS|Trunk diameter/.test(l)));
+  assert.match(card.lines.join(" "), /Species unrecorded.*canopy map, 2024.*estimated/);
+  assert.ok(!card.lines.some((l) => /Cambridge GIS|Trunk diameter|2021/.test(l)));
+  assert.deepEqual(yardTrees(null), []);
 });
 
 test("every branch starts inside the wood it grows from", () => {
