@@ -1,0 +1,478 @@
+{
+ "address": "19A Fairmont St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4271,
+ "lot": "104-153",
+ "building_id": "682-20",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761564.1687848133,
+   2957016.96007636
+  ],
+  "x_axis_deg": 51.89965100059971,
+  "z0_navd88_ft": 15.387108333333138
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/60/26.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "bb9dac07333e260f0c077c5d23bde0327277d381e85d79829ba689b54d00b2ab"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_6377_13099.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6377",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Ashalt Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,566"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      783.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      372.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      783.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      783.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "2c7bd949786635585b86386443b8c3439a6a9bcd",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 640,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.0,
+   "within_1ft": 0.994,
+   "over_3ft": 0.006,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 640,
+   "covered": 1.0,
+   "median_ft": 0.57,
+   "bias_ft": 0.32,
+   "within_1ft": 0.866,
+   "over_3ft": 0.023
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 794,
+   "assessor_sqft": 783,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 73
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "19A Fairmont St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.0,
+    14.8,
+    20.1
+   ],
+   "A.fr": [
+    -15.0,
+    -14.7,
+    20.2
+   ],
+   "A.bl": [
+    15.0,
+    14.8,
+    20.1
+   ],
+   "A.br": [
+    15.0,
+    -14.7,
+    20.2
+   ],
+   "A.r0": [
+    -15.0,
+    0.1,
+    24.8
+   ],
+   "A.r1": [
+    15.0,
+    0.1,
+    24.8
+   ],
+   "c1.fl": [
+    -2.0,
+    -4.3,
+    28.6
+   ],
+   "c1.fr": [
+    -2.0,
+    -8.0,
+    28.6
+   ],
+   "c1.bl": [
+    2.5,
+    -4.3,
+    28.6
+   ],
+   "c1.br": [
+    2.5,
+    -8.0,
+    28.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -14.24,
+      13.94
+     ],
+     [
+      14.24,
+      13.94
+     ],
+     [
+      14.24,
+      -13.94
+     ],
+     [
+      -14.24,
+      -13.94
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0083,
+       -0.323,
+       24.9016
+      ],
+      [
+       -0.0078,
+       0.3257,
+       24.9783
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -2.0,
+     2.5,
+     -8.0,
+     -4.3
+    ],
+    "z": [
+     21.0,
+     28.5
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.29,
+     9.29
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.36
+    ],
+    "turn": [
+     -14.24,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.29,
+     0.0,
+     9.29
+    ],
+    "width": 2.9,
+    "z": [
+     13.76,
+     18.62
+    ],
+    "turn": [
+     -14.24,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.49,
+     0.0,
+     9.49
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.26
+    ],
+    "turn": [
+     0.0,
+     -13.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.49,
+     0.0,
+     9.49
+    ],
+    "width": 2.9,
+    "z": [
+     13.66,
+     18.43
+    ],
+    "turn": [
+     0.0,
+     -13.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.29,
+     0.0,
+     9.29
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.24
+    ],
+    "turn": [
+     14.24,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.29,
+     0.0,
+     9.29
+    ],
+    "width": 2.9,
+    "z": [
+     13.64,
+     18.38
+    ],
+    "turn": [
+     14.24,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.49,
+     0.0,
+     9.49
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.24
+    ],
+    "turn": [
+     0.0,
+     13.94,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.49,
+     0.0,
+     9.49
+    ],
+    "width": 2.9,
+    "z": [
+     13.64,
+     18.38
+    ],
+    "turn": [
+     0.0,
+     13.94,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -14.24,
+    "box": [
+     -1.6,
+     1.6,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -14.24,
+    "z": 2.8,
+    "span": [
+     -2.3,
+     2.3
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcdcdc",
+   "trim": "#e8e8e8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
