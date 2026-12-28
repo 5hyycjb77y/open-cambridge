@@ -1,13 +1,15 @@
+import { Group } from "three";
+import { stageReuse } from "../dispose.js";
+import { finishNow } from "../slices.mjs";
 import { Draw, finish, glazing, dist, turf } from "./west-geometry.mjs";
 import { paintWest, world, plan, rect, arc, tennis, mix, westBuilding } from "./west-plan.mjs";
 import { architecture } from "./west-architecture.mjs";
-import { drapeGeometry } from "../terrain.js";
-
+import { drapeGeometrySteps } from "../terrain.js";
 
 const fence = 0x354644,
   white = 0xf5f4eb,
   light = 0xb8bcb8;
-function fixtures(g, near) {
+function* fixtures(g, near) {
   function barrier(a, b, height, spacing, open = false) {
     const n = Math.ceil(dist(a, b) / spacing);
     g.beam(a, b, 0.078, height, height + 0.086, fence);
@@ -28,6 +30,7 @@ function fixtures(g, near) {
     for (let i = 0; i < 5; i++)
       for (const side of [-1, 1]) g.pole(x - 1.6 + i * 0.8, z + side * 0.33, 0.28, h - 1.32, h - 0.25, 0xe9e7d7);
   }
+  yield;
   if (near(1301, 962, 130)) {
     // The Vassar grandstand faces the field. Keep an open channel at each stair.
     for (let j = 0; j < 15; j++) {
@@ -71,6 +74,7 @@ function fixtures(g, near) {
     for (const x of [1228, 1380]) g.box(x, 906.2, 12.5, 0.64, -0.18, 1.36, 0x722430);
     for (const z of [950, 957, 964, 971]) g.pole(1404, z, 0.096, 0, 4.8, 0xaaaeb1);
   }
+  yield;
   if (near(1320, 1095, 140)) {
     for (const [x, z] of tennis) {
       for (const p of [-1, 1]) g.pole(x + p * 7.2, z, 0.079, 0.1, 1.48, fence);
@@ -87,6 +91,7 @@ function fixtures(g, near) {
     }
     for (const x of [1308, 1361, 1419]) for (const z of [1019, 1100]) lights(x, z, 18.8);
   }
+  yield;
   if (near(1010, 1041, 225)) {
     barrier([796, 1137], [1186, 1137], 2.21, 5.6);
     for (const [x, z, r] of [
@@ -114,6 +119,7 @@ function fixtures(g, near) {
     g.pole(x, z, 0.22, 4.3, 4.73, 0xf3f0d2);
     g.pole(x, z, 0.31, 4.74, 4.83, 0x425055);
   };
+  yield;
   if (near(1110, 1146, 490)) {
     for (let x = 728; x < 1496; x += 27) {
       const z = x < 1209 ? 1143.6 : 1154.4;
@@ -124,6 +130,7 @@ function fixtures(g, near) {
       if (near(x, z, 5)) bench(x, z + 1.33);
     }
   }
+  yield;
   if (near(1556, 1023, 172)) {
     for (let i = 0; i < 9; i++) {
       const x = 1466 + i * 11;
@@ -231,39 +238,84 @@ export function groves(put) {
       put(x, 1217 - (i % 3), 10 + ((i * 5) % 13));
   }
 }
-function details(ground, mat, terrain, center) {
+function* details(ground, mat, terrain, center) {
   const near = (x, z, r) => !center || Math.hypot(x - center[0], z - center[1]) < r + 263;
   const g = new Draw(ground, mat, terrain);
   paintWest((ring, col, level) => {
     g.flat(ring, 0.174 + 0.009 * level, col, level < 4 ? turf : 0);
   }, near);
+  yield;
   const pitch = g.build("MIT · athletic surfaces and walks", 0, false);
-  if (terrain && pitch) pitch.geometry = drapeGeometry(pitch.geometry, terrain, world(...center));
-  fixtures(g, near);
+  if (terrain && pitch) pitch.geometry = yield* drapeGeometrySteps(pitch.geometry, terrain, world(...center));
+  yield* fixtures(g, near);
+  yield;
   const props = g.build("MIT · sports equipment, seating and lighting");
-  if (terrain?.enabled && props) {
-    const p = props.geometry.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + terrain.elevationAt(p.getX(i), -p.getZ(i)));
+  yield* seatFixtures(props, terrain);
+}
+
+export function* seatFixtures(props, terrain) {
+  if (!terrain?.enabled || !props) return;
+  const p = props.geometry.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    if (i && i % 4096 === 0) yield;
+    p.setY(i, p.getY(i) + terrain.elevationAt(p.getX(i), -p.getZ(i)));
   }
 }
-function drawOne(group, mat, terrain, row, spec, rings, fine, draw = architecture) {
-  const [x, z] = rings[0].reduce(([x, z], [u, v]) => [x + u / rings[0].length, z + v / rings[0].length], [0, 0]);
-  const g = new Draw(group, mat, terrain, terrain ? terrain.elevationAt(...world(x, z)) : 0);
-  draw(g, row, rings, spec, fine);
-  return g.build(spec[4], row);
+
+// Details in the previous block stay visible until Walk publishes its
+// replacement. Cancelling a build can only dispose the staged group.
+const buildings = new WeakMap();
+let material;
+
+function sameRings(a, b) {
+  return a.length === b.length && a.every((ring, i) => ring.length === b[i].length &&
+    ring.every(([x, z], j) => x === b[i][j][0] && z === b[i][j][1]));
 }
-export function drawWestWalk(ground, solids, rows, terrain, e, n, district = null) {
-  const mat = finish(),
-    center = plan(e, n);
-  (district?.details ?? details)(ground, mat, terrain, center);
+
+export function* westWalkSteps(ground, solids, rows, terrain, e, n, previous, district = null) {
+  // Retained buildings, fresh buildings and ground fixtures share a finish.
+  if (!material) {
+    material = finish();
+    material.userData.shared = true;
+  }
+  const prior = buildings.get(previous);
+  let current = buildings.get(solids);
+  if (!current) buildings.set(solids, current = new Map());
+  yield* (district?.details ?? details)(ground, material, terrain, plan(e, n));
+  yield;
+  const lookup = district?.building ?? westBuilding;
+  const draw = district?.draw ?? architecture;
+  const local = !terrain;
+  const g = new Draw(solids, material, terrain);
   for (const b of rows) {
-    const spec = (district?.building ?? westBuilding)(b);
+    const spec = lookup(b);
     if (!spec) continue;
     for (const poly of b[3]) {
-      const rings = poly.map((r) =>
-        Array.from({ length: r.length / 2 }, (_, i) => plan(r[2 * i] / 10, r[2 * i + 1] / 10)),
+      const rings = poly.map((ring) =>
+        Array.from({ length: ring.length / 2 }, (_, i) => plan(ring[2 * i] / 10, ring[2 * i + 1] / 10)),
       );
-      drawOne(solids, mat, terrain, b[4], spec, rings, dist(center, rings[0][0]) < 150, district?.draw);
+      const [x, z] = rings[0].reduce(([x, z], [u, v]) => [x + u / rings[0].length, z + v / rings[0].length], [0, 0]);
+      const base = terrain ? terrain.elevationAt(...world(x, z)) : 0;
+      const old = prior?.get(poly);
+      if (old && old.mesh.parent === previous && old.mesh.userData.landmarkRow === b[4] &&
+          old.draw === draw && old.spec === spec && old.local === local && old.base === base && sameRings(old.rings, rings)) {
+        const staged = new Group();
+        stageReuse(staged, old.mesh);
+        solids.add(staged);
+        current.set(poly, old);
+      } else {
+        g.base = base;
+        // The first corner of a long wing may be far from the wall in
+        // front of the camera. Keep its sills and mullions on every block.
+        draw(g, b[4], rings, spec, true);
+        const mesh = g.build(spec[4], b[4]);
+        if (mesh) current.set(poly, { mesh, spec, rings, draw, local, base });
+      }
+      yield;
     }
   }
+}
+
+export function drawWestWalk(ground, solids, rows, terrain, e, n, district = null) {
+  finishNow(westWalkSteps(ground, solids, rows, terrain, e, n, null, district));
 }

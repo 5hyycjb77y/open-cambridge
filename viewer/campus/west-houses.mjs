@@ -521,48 +521,160 @@ function steppedHouse(g, ring, ks, detail) {
   });
 }
 function numberSix(g, ring, detail) {
-  g.mass(ring, -2, 13.58, 0xa4593e, slate, brick);
-  const top = rect(1083.76, 1172.64, 12.49, 37.2);
-  mansard(g, rect(1083.4, 1172.14, 13.3, 38.36), top, 13.58, 16.92, 0x6d6358);
-  g.ring(ring, 0.27, 0.04, 1.16, granite);
-  g.ring(ring, 0.46, 4.39, 4.84, limestone);
-  g.ring(ring, 0.63, 13.05, 13.67, ivory);
-  for (const x of [1083.36, 1096.77])
-    sideWindows(g, [x, x < 1090 ? 1172.14 : 1210.54], [x, x < 1090 ? 1210.54 : 1172.14], 4, 3.26, detail);
-  const f = face(g, [1083.37, 1210.6], [1096.8, 1210.5]);
-  for (let i = 0; i < 5; i++) {
-    const x = 1.32 + 2.68 * i;
-    if (i === 2) {
-      f.stairs(x, 2.62, 0.8, 2.9, 5);
-      f.door(x, 0.8, 1.58, 3.16, 0.049);
-      f.block(x, 2.85, 4.14, 0.39, 0, 1.14, ivory);
-      f.panel(x, 1.64, 4.72, 3.2, 0.15, iron);
-      f.block(x, 2.81, 5.65, 0.084, 1.07, 0.09, iron);
-      for (let k = -6; k <= 6; k++) f.panel(x + k * 0.203, 0.058, 4.53, 1.12, 1.09, iron);
-      for (let k = 0; k < 2; k++) f.block(x, 1.13 - 0.22 * k, 8.16 + k * 0.32, 0.32, 0, 0.27, limestone);
-    } else {
-      f.sash(x, 1.35, 1.15, 2.27, 0.052, iron, detail);
-      f.arch(x, 1.59, 5.06, 8.45, 0.052, 0x2d454f, 0x744637);
-      f.block(x, 0.46, 9.14, 0.54, 0, 0.21, limestone);
+  // 742-4. Follow the existing setback even when a ring starts at a different
+  // vertex. The annex roof is lower and the east wall meets Burton-Conner.
+  const corner = (x, z) => {
+    const gap = ([u, v]) => Math.hypot(x - u, z - v);
+    return ring.reduce((a, b) => (gap(a) <= gap(b) ? a : b));
+  };
+  const nw = corner(1083.38, 1182.14), sw = corner(1083.33, 1210.57),
+    se = corner(1096.83, 1210.55), ne = corner(1096.84, 1182.9);
+  const back = corner(1083.78, 1172.08), far = corner(1096.76, 1172.06);
+  const clay = 0xa14f38, ash = 0x655044, steel = 0x283137;
+  const main = [nw, sw, se, ne];
+  const step = corner(1083.77, 1181.21), flank = corner(1096.78, 1181.05);
+  const extension = [back, far, flank, ne, nw, corner(1083.83, 1182.03), step];
+  g.mass(extension, -1.6, 14.07, ash, slate, brick);
+  g.mass(main, -1.6, 16.91, clay, slate, brick);
+  g.ring(main, 0.26, 16.71, 16.91, limestone);
+  g.box(1089.14, 1179.1, 2.47, 3.27, 14.06, 16.02, ash, slate, brick);
+
+  function railing(f, x, w) {
+    f.block(x, w + 0.19, 4.47, 0.23, 0, 0.92, limestone);
+    f.block(x, w, 5.66, 0.076, 0.8, 0.08, iron);
+    for (const k of [-1, 1]) {
+      f.block(x + k * (w / 2 - 0.04), 0.08, 4.7, 1.04, 0.79, 0.11, iron);
+      f.block(x + k * (w / 2 - 0.04), 0.08, 5.66, 0.076, 0, 0.81, iron);
     }
-    f.sash(x, 10.51, 1.23, 1.98, 0.052, iron, detail);
-    f.block(x, 1.87, 13.85, 2.85, -0.54, 0.58, 0xa45b43, limestone, brick);
-    f.sash(x, 14.18, 1.22, 2.04, 0.089, iron, detail);
+    const n = Math.ceil(w / 0.24);
+    for (let i = 1; i < n; i++) f.panel(x + w * (i / n - 0.5), 0.045, 4.7, 0.97, 0.83, iron);
+    if (detail) for (const y of [4.81, 5.52]) f.panel(x, w, y, 0.055, 0.85, iron);
   }
-  for (let x = 0.14; x < 13.45; x += 0.32) f.block(x, 0.133, 12.79, 0.33, 0, 0.298, limestone);
-  for (const x of [0.19, 13.19])
-    for (let j = 0; j < 7; j++) f.block(x, 0.37 + (j % 2) * 0.39, 1.16 + j * 0.44, 0.335, 0, 0.16, limestone);
+
+  function bays(f, parking) {
+    const mid = f.len / 2;
+    // The west courses project past the corner to meet the south return.
+    const band = (lo, h, depth, col, cap = col) => {
+      const end = parking ? depth : 0;
+      f.block(mid + end / 2, f.len + end, lo, h, 0, depth, col, cap);
+    };
+    band(-0.46, 1.17, 0.14, granite, limestone);
+    for (let j = 0; j < 8; j++) f.panel(mid, f.len, 0.93 + 0.45 * j, 0.044, 0.049, 0x6a362b);
+    band(4.36, 0.49, 0.15, limestone, ivory);
+    band(13.76, 0.23, 0.44, limestone, white);
+    band(13.99, 0.16, 0.56, ivory);
+    if (detail)
+      for (let x = 0.18; x < f.len; x += 0.39) f.block(x, 0.16, 13.53, 0.23, 0, 0.32, limestone);
+    for (const u of parking ? [0.14, 0.35, 0.5, 0.65, 0.86] : [0.21, 0.5, 0.79]) {
+      const x = f.len * u;
+      if (parking && u === 0.5) {
+        f.stairs(x, 2.8, 0.66, 1.54, 4);
+        f.block(x, 2.6, 0.62, 3.84, 0, 0.21, limestone);
+        f.door(x, 0.66, 1.43, 3.07, 0.21, 0x27374c);
+        railing(f, x, 3.35);
+      } else {
+        f.sash(x, 1.18, 1.55, 2.6, 0.073, steel, detail);
+      }
+      f.arch(x, 1.91, 4.91, 8.26, 0.079, 0x354f58, steel);
+      f.block(x, 0.47, 9.26, 0.54, 0, 0.22, limestone);
+      f.sash(x, 10.46, 1.62, 2.27, 0.065, steel, detail);
+      f.block(x, 2.03, 12.85, 0.18, 0, 0.21, limestone);
+      f.sash(x, 14.45, 1.68, 1.91, 0.06, steel, detail);
+    }
+    if (parking) {
+      f.block(mid, 2.83, 9.48, 0.34, 0, 0.26, limestone);
+      for (const u of [0.267, 0.733]) f.block(f.len * u, 0.105, 0.52, 13.2, 0, 0.21, iron);
+    } else railing(f, mid, f.len * 0.78);
+  }
+
+  // The door and single balcony face the parking lot. The return facing
+  // Memorial Drive has a continuous railing across three arched openings.
+  const west = face(g, nw, sw);
+  const joint = 1.88;
+  west.panel(joint / 2, joint, 0.66, 13.35, 0.072, steel);
+  for (let j = 0; j < 4; j++) west.panel(joint / 2, joint - 0.22, 0.84 + j * 3.31, 3.12, 0.12, 0x425964, glass);
+  bays(face(g, west.at(joint), sw), true);
+  bays(face(g, sw, se), false);
+  const annex = face(g, back, step);
+  const rear = face(g, far, back);
+  const east = face(g, flank, far);
+  for (const wall of [annex, rear, east]) {
+    wall.block(wall.len / 2, wall.len, -0.33, 0.87, 0, 0.09, granite);
+    wall.block(wall.len / 2, wall.len, 13.88, 0.21, 0, 0.19, granite);
+  }
+  // The exposed strip between the annex and the east neighbor is a
+  // service edge. Keep the much longer shared wall free of glazing.
+  east.block(east.len - 0.67, 0.14, 0.32, 13.58, 0, 0.21, iron);
+  east.panel(2.06, 1.61, 2.36, 0.93, 0.05, iron);
+  if (detail) for (let j = 0; j < 5; j++) east.panel(2.06, 1.6, 2.45 + j * 0.18, 0.052, 0.093, granite);
+  for (let j = 0; j < 4; j++) {
+    const y = 0.94 + j * 3.39;
+    annex.sash(annex.len - 2.07, y, 1.54, 1.98, 0.06, steel, detail);
+    for (const u of [0.19, 0.41, 0.75]) rear.sash(rear.len * u, y, 1.33, 1.89, 0.047, steel, detail);
+  }
+  rear.block(1.05, 0.11, 0.47, 13.44, 0, 0.16, iron);
 }
 
 function thetaDeltaChi(g, detail) {
   const dark = 0x805143,
     light = 0xb07657,
     trim = 0xc7b99f;
-  g.box(1321.1, 1185.84, 9.27, 8.88, -2, 7.3, dark, slate, brick);
-  g.box(1330.37, 1188.3, 11.33, 6.42, -2, 15.61, dark, slate, brick);
-  g.box(1321.1, 1194.72, 20.6, 15.2, -2, 15.8, dark, slate, brick);
-  sideWindows(g, [1321.1, 1194.72], [1321.1, 1209.92], 4, 3.84, detail);
-  sideWindows(g, [1341.7, 1209.92], [1341.7, 1194.72], 4, 3.84, detail);
+  // The Endicott Street wing steps back at the low annex. Only the east
+  // ridge continues all the way to the back of the taller service wing.
+  g.box(1321.51, 1185.86, 8.86, 8.86, -2, 7.25, dark, slate, brick);
+  g.box(1330.37, 1188.3, 4.36, 6.42, -2, 15.58, dark, slate, brick);
+  for (const [x, z, w, d] of [[1334.73, 1188.3, 6.97, 6.42], [1321.1, 1194.72, 20.6, 15.2]]) {
+    g.box(x, z, w, d, -2, 12.07, dark, slate, brick);
+    g.box(x, z, w, d, 12.07, 15.8, light, slate, brick);
+  }
+  g.mass([[1321.1, 1194.72], [1334.73, 1194.72], [1334.73, 1206.68], [1328.07, 1206.68],
+    [1328.07, 1201.23], [1321.1, 1201.23]], 15.8, 18.41, light, slate, brick);
+  const west = face(g, [1321.1, 1194.72], [1321.1, 1209.92]);
+  const east = face(g, [1341.7, 1209.92], [1341.7, 1188.3]);
+  const low = face(g, [1321.51, 1185.86], [1321.51, 1194.72]);
+  const rear = face(g, [1341.7, 1188.3], [1330.37, 1188.3]);
+  const returnWall = face(g, [1330.37, 1194.72], [1321.1, 1194.72]);
+  const service = face(g, [1330.37, 1185.86], [1321.51, 1185.86]);
+  for (const wall of [west, low, service, rear, east])
+    wall.block(wall.len / 2, wall.len, -0.52, 1.31, -0.06, 0.17, granite, limestone);
+
+  for (const x of [4.12, 12.27]) {
+    west.panel(x, 1.21, -0.2, 0.73, 0.14, iron);
+    for (const [y, h] of [[1.37, 2.28], [5.46, 2.24], [9.89, 1.69], [14.99, 1.99]]) {
+      west.sash(x, y, 1.23, h, 0.066, ivory, detail);
+      west.block(x, 0.42, y + h + 0.12, 0.31, 0, 0.13, trim);
+    }
+    if (detail) for (let k = -2; k <= 2; k++) west.panel(x + k * 0.32, 0.092, 12.63, 0.56, 0.08, trim);
+  }
+  for (const [y, h, depth] of [[9.39, 0.17, 0.18], [11.99, 0.25, 0.42], [13.29, 0.12, 0.13], [18.19, 0.23, 0.22]])
+    west.block(west.len / 2, west.len, y, h, 0, depth, y > 18 ? slate : trim);
+  for (const wall of [low, service]) {
+    wall.block(wall.len / 2, wall.len, 5.84, 0.33, 0, 0.27, trim);
+    wall.block(wall.len / 2, wall.len, 7.03, 0.22, 0, 0.16, slate);
+  }
+  for (const x of [1.53, 4.44, 7.35]) {
+    low.sash(x, 1.04, 1.29, 4.25, 0.062, ivory, detail);
+    service.sash(x, 1.45, 1.36, 3.09, 0.056, ivory, detail);
+  }
+
+  // Leave broad brick panels on the alley. The small service openings
+  // away from the street are an interpretation, not a window count.
+  east.block(east.len / 2, east.len, 18.71, 0.23, 0, 0.17, slate);
+  east.block(3.26, 0.22, 0.75, 17.96, 0, 0.21, bronze);
+  rear.block(rear.len / 2, rear.len, 9.39, 0.17, 0, 0.16, trim);
+  rear.block(9.08, 4.39, 15.39, 0.21, 0, 0.13, slate);
+  for (const y of [1.39, 5.42, 9.93, 14.75]) {
+    east.sash(16.48, y, 1.05, 1.75, 0.047, ivory, detail);
+    rear.sash(3.55, y, 1.29, 2.05, 0.056, ivory, detail);
+    rear.sash(8.97, y > 14 ? 13.31 : y, 1.17, y > 14 ? 1.61 : 2.05, 0.056, ivory, detail);
+  }
+  east.sash(8.61, 14.94, 1.14, 1.75, 0.051, ivory, detail);
+  for (const x of [2.42, 6.73])
+    for (const y of [9.96, 14.92]) returnWall.sash(x, y, 1.33, 1.87, 0.065, ivory, detail);
+  for (const [x, z] of [[1321.69, 1201.89], [1340.31, 1203.66]]) {
+    g.box(x, z, 0.84, 1.08, 18.32, 22.08, dark, slate, brick);
+    g.box(x - 0.07, z - 0.07, 0.98, 1.22, 22.08, 22.32, trim, slate);
+  }
   const f = face(g, [1321.1, 1209.92], [1341.7, 1209.92]);
   f.block(10.3, 20.75, 12, 0.26, 0, 0.44, trim);
   f.block(10.3, 20.68, 9.4, 0.15, 0, 0.23, limestone);
@@ -574,21 +686,32 @@ function thetaDeltaChi(g, detail) {
   f.sash(10.26, 5.43, 2.13, 2.82, 0.058, white, detail);
   f.block(10.38, 6.69, 12.91, 0.15, 0.1, 0.83, trim);
   for (let k = 0; k < 20; k++) f.panel(7.23 + 0.33 * k, 0.148, 12.23, 0.76, 0.79, trim);
-  f.door(11.81, 0.72, 1.67, 2.83, 0.15, 0x88412b);
+  f.door(11.81, 0.72, 1.67, 2.83, 0.15, 0x982f23);
   f.stairs(11.81, 2.44, 0.72, 1.92, 4);
   f.stroke(arc(11.81, 3.79, 1.33, 0, Math.PI, 14, 0.86), 0.31, 0.27, trim);
   for (const x of [10.71, 12.89]) f.block(x, 0.254, 0.6, 3.15, 0, 0.28, limestone);
   f.block(8.63, 3.16, 0, 4.25, 0, 1.14, dark, copper, brick);
-  f.arch(8.63, 1.58, 1.01, 2.94, 1.21, 0x42515b, trim);
+  function fanlight(wall, x, d) {
+    wall.sash(x, 1.07, 1.49, 2.09, d, white, detail);
+    const curve = arc(x, 3.33, 0.84, 0, Math.PI, 14);
+    const at = ([u, v]) => V(wall.at(u, d + 0.042), v);
+    for (let i = 1; i < curve.length; i++) g.tri(at([x, 3.33]), at(curve[i - 1]), at(curve[i]), 0xd4a65c);
+    wall.stroke(curve, 0.098, d + 0.086, trim);
+    wall.block(x, 0.26, 4.12, 0.28, d - 0.08, 0.23, trim);
+  }
+  fanlight(f, 8.63, 1.18);
   for (const x of [3.49, 17.11]) {
-    const wing = rect(1321.1 + x - 3.48, 1194.71, 6.96, 15.21);
-    g.mass(wing, 15.8, 18.73, light, slate, brick);
+    const start = x < 10 ? 1201.23 : 1188.3;
+    const ridgeHeight = x < 10 ? 22.31 : 22.49;
+    const eaves = x < 10 ? 18.59 : 18.94;
+    const wing = rect(1321.1 + x - 3.48, start, 6.96, 1209.92 - start);
+    g.mass(wing, 15.8, eaves, light, slate, brick);
     const ridge = [1321.1 + x, 1209.92],
-      back = [1321.1 + x, 1194.71];
-    g.tri(V(wing[3], 18.73), V(wing[2], 18.73), V(ridge, 22.5), light, brick);
-    g.tri(V(wing[0], 18.73), V(wing[1], 18.73), V(back, 22.5), light, brick);
+      back = [1321.1 + x, start];
+    g.tri(V(wing[3], eaves), V(wing[2], eaves), V(ridge, ridgeHeight), light, brick);
+    g.tri(V(wing[0], eaves), V(wing[1], eaves), V(back, ridgeHeight), light, brick);
     for (const i of [0, 1])
-      g.quad(V(wing[i], 18.73), V(wing[3 - i], 18.73), V(ridge, 22.5), V(back, 22.5), slate, metal);
+      g.quad(V(wing[i], eaves), V(wing[3 - i], eaves), V(ridge, ridgeHeight), V(back, ridgeHeight), slate, metal);
     const bay = [f.at(x - 2.63), f.at(x - 1.26, 1.42), f.at(x + 1.26, 1.42), f.at(x + 2.63)];
     for (const [y, h, c] of [
       [-0.6, 9.5, dark],
@@ -599,7 +722,7 @@ function thetaDeltaChi(g, detail) {
     for (const y of [0.75, 4.8, 8.78, 11.82, 14.45, 17.87]) g.ring(bay, 0.31, y, y + 0.234, trim);
     for (let j = 0; j < 3; j++) {
       const b = face(g, bay[j], bay[j + 1]);
-      if (j === 1) b.arch(b.len / 2, 1.54, 1.08, 3.23, 0.087, 0x364955, trim);
+      if (j === 1) fanlight(b, b.len / 2, 0.049);
       else b.sash(b.len / 2, 1.15, 0.8, 2.42, 0.06, white, detail);
       for (const y of [5.42, 9.67, 15.11]) b.sash(b.len / 2, y, j === 1 ? 1.79 : 0.98, 2.17, 0.06, white, detail);
       g.tri(V(bay[j], 18.1), V(bay[j + 1], 18.1), V(f.at(x), 20.35), 0x619384, metal);

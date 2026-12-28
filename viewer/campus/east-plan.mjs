@@ -42,7 +42,6 @@ buildings("stone", [
   [17931, "668-14", 71, 4, "Hayden Library · Building 14"],
 ]);
 buildings("sandstone", [
-  [15722, "668-13", 105, 7, "Bush Building · 13"],
   [17055, "668-24", 99, 6, "Building 24"],
   [17070, "668-26", 95, 6, "Building 26"],
   [17053, "668-31", 69, 4, "Building 31"],
@@ -77,6 +76,7 @@ buildings("lab", [
   [17073, "668-16", 127, 8, "Building 16"],
 ]);
 buildings("grid", [
+  [15722, "668-13", 76.28, 5, "Bush Building · 13"],
   [17906, "667-3", 142, 8, "Schwarzman College of Computing · 45"],
   [14074, "667-2", 159, 8, "Brain and Cognitive Sciences · 46"],
   [14069, "667-1", 66, 4, "Building 48"],
@@ -214,6 +214,15 @@ export const domeProfiles = [
     ],
   ],
 ];
+// Building 13. Plan coordinates for the outlines, feet above grade for elevations.
+export const bushPlan = {
+  roof: 70.37,
+  headhouse: rect(1897.95, 942.67, 13.35, 3.53),
+  passage: rect(1792.97, 924.28, 11.34, 3.16),
+  sill: 35.68,
+  top: 56.6,
+};
+
 export const site4 = [
   [2615, 936],
   [2631, 946],

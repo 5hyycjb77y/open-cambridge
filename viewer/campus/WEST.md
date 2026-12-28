@@ -32,11 +32,20 @@ At 400 Memorial Drive, map–lot 59-35, both public elevations, the roof deck, c
 | Address | Building and row | Map–lots, largest overlap first | Exterior interpretation |
 | --- | --- | --- | --- |
 | 350 Memorial | 737-1 · 16937 | 58-157, 58-158 | Green Hall, Kappa Alpha Theta. Brick wing with stone courses. |
-| 372 Memorial | 737-3 · 3557 | 58-163 | [Theta Delta Chi](https://www.mitifc.com/theta-delta-chi). Twin gables and polygonal bays follow the [MIT Student Life exterior view](https://studentlife.mit.edu/campus-communities/community-stories/creating-a-culture-of-opportunity-and-growth/). |
+| 372 Memorial | 737-3 · 3557 | 58-163 | [Theta Delta Chi](https://www.mitifc.com/theta-delta-chi). Two gables and polygonal bays on Memorial, paired lights above tall openings along Endicott. |
 | 403 Memorial | 742-3 · 15700 | 59-34, 59-40 | [Delta Kappa Epsilon](https://www.dke.mit.edu/summer-housing/). Distinct sloped roof at the party wall. Entry and window pattern estimated. |
 | 405 Memorial | 742-7 · 17185 | 59-40, 59-39, 59-34 | Pi Beta Phi. Stepped outline with a raised service core. |
 | 407 Memorial | 742-2 · 15697 | 59-39, 59-40, 59-41, 59-37 | [Kappa Sigma](https://kappasigma.mit.edu/about). The stepped elevations use estimated openings and a simplified [chapter sign](https://kappasigma.mit.edu/static/img/ks.jpg). The 405 and 407 mesh divisions disagree with today’s footprint edges. Their lower shells follow the mapped footprints. |
-| 428 Memorial | 742-4 · 15698 | 59-32, 59-37 | [Number Six Club](https://no6.scripts.mit.edu/chapter). High arches, balcony and dormers based on an [undated exterior reference](https://en-academic.com/pictures/enwiki/78/No6Club_House.jpg) of uncertain credit. Height estimated. |
+| 428 Memorial | 742-4 · 15698 | 59-32, 59-37 | [Number Six Club](https://no6.scripts.mit.edu/chapter). Five arches on the parking side, three toward Memorial. The newer rear wing follows a separate roofline. |
+
+### Endicott and the parking court, checked December 28, 2026
+
+These illustrated elevations use two CyberCity 3D objects in the City’s [F-4 archive](https://www.cambridgema.gov/gis/3d/3ddata/3ddatadownloadmap), pinned in the [Walk source list](../../walk/mesh_sources.json). Heights in feet are relative to each model base. The overlap values compare the projected model footprint with the snapshot using intersection over union.
+
+- **372 Memorial.** `CAM_4L9XA-F4NLD-A94ZB` (Infotech, April 14, 2010, 91% overlap) reaches 62.47 ft. The two gables extend different distances. Lower volumes step to 51.16, 43.28 and 20.15 ft. The [Cambridge Historical Commission’s 2018 record](https://cdash.cambridgema.gov/s/cdash/item/112403) credits Google Street View. It shows the sills and openings on Endicott. [Beyond My Ken’s August 12, 2017 photograph](https://commons.wikimedia.org/wiki/File:Theta_Delta_Chi_(MIT),_372_Memorial_Drive,_Cambridge,_Massachusetts.jpg) and the [MIT Student Life exterior](https://studentlife.mit.edu/campus-communities/community-stories/creating-a-culture-of-opportunity-and-growth/) inform the bays and trim. The IFC’s renovation plans are outside this study.
+- **428 Memorial.** `CAM_PK23B-SXN5A-LOU1I` (WSP, April 12, 2018, 89% overlap) reaches 46.97 ft on the main house and 39.09 ft at the annex, with a raised block at 44.51 ft. The 71.2 ft snapshot value remains in Geometry. The [Commission’s two 2018 views](https://cdash.cambridgema.gov/s/cdash/item/112428) show the side entry, arches and return. The [Number Six Club photograph](https://commons.wikimedia.org/wiki/File:No6Club_House.jpg) is credited to the club, CC BY-SA 2.0. The file page lists March 17, 2010 and the camera metadata March 10, 2011. The [club history](https://no6.scripts.mit.edu/chapter) describes the 1975 addition and replacement of the older rear annex.
+
+The 2026 City aerial helps distinguish roof breaks. The service openings, partly obscured east sides, individual dormers, pane widths and surface colors are estimates. Adjoining walls have no invented window pattern. These are original drawings. No photographs are bundled.
 
 ## Residence halls
 
@@ -73,7 +82,7 @@ python3 viewer/campus/mit_data.py
 
 python3 street_build.py
 python3 atlas.py --ui-only
-node --test viewer/mit-west.test.mjs
+node --test viewer/mit-west.test.mjs viewer/mit-illustrations.test.mjs
 python3 check_project.py --viewer
 ```
 

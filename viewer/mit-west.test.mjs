@@ -85,7 +85,10 @@ test("the walk builds each illustrated footprint once with finite geometry and i
   assert.equal(ground.children.length, 2);
   for (const mesh of [...ground.children, ...solids.children]) {
     const attr = mesh.geometry.attributes;
-    assert.ok(attr.position.count >= 3 && attr.position.count % 3 === 0, mesh.name);
+    const { index } = mesh.geometry;
+    const vertices = index?.count ?? attr.position.count;
+    assert.ok(vertices >= 3 && vertices % 3 === 0, mesh.name);
+    if (index) assert.ok(index.array.every((i) => i < attr.position.count), mesh.name);
     for (const a of Object.values(attr)) {
       assert.equal(a.count, attr.position.count, mesh.name);
       assert.ok(a.array.every(Number.isFinite), mesh.name);
@@ -111,10 +114,11 @@ test("Endicott addition stands clear of the original shell, with its own illustr
   architecture(g, b[4], rings, westBuilding(b), true);
   let crown = 0,
     shutters = 0;
-  for (let i = 0; i < g.pos.length; i += 3) {
-    const [x, z] = [g.pos[i] / metres + 1180, g.pos[i + 2] / metres + 1030];
-    if (z < 1178 && x > 1287 && x < 1295) crown = Math.max(crown, g.pos[i + 1] / metres);
-    if (x > 1299.35 && z > 1182 && g.rgb[i + 2] > g.rgb[i] * 4) shutters++;
+  const { position, color } = g.build("Study").geometry.attributes;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i) / metres + 1180, z = position.getZ(i) / metres + 1030;
+    if (z < 1178 && x > 1287 && x < 1295) crown = Math.max(crown, position.getY(i) / metres);
+    if (x > 1299.35 && z > 1182 && color.getZ(i) > color.getX(i) * 4) shutters++;
   }
   assert.ok(crown > 22 && crown < 23);
   assert.ok(shutters > 100);

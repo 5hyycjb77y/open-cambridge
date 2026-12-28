@@ -63,29 +63,108 @@ export function axis(a, b) {
     u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
   return { len, at: (t, d = 0) => [a[0] + u[0] * t - u[1] * d, a[1] + u[1] * t + u[0] * d] };
 }
+// Draw emits separate vertices for each triangle. Match Three's float
+// rounding before and after normalization, but do the work once per face.
+// The three vertices use the same packed normal, including on a flat roof.
+function faceNormals(positions, count) {
+  const normals = new Int8Array(count);
+  const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
+  for (let i = 0; i < count; i += 9) {
+    b.fromArray(positions, i + 3);
+    a.fromArray(positions, i).sub(b);
+    c.fromArray(positions, i + 6).sub(b).cross(a);
+    c.set(Math.fround(c.x), Math.fround(c.y), Math.fround(c.z)).normalize();
+    normals[i] = normals[i + 3] = normals[i + 6] = Math.round(Math.fround(c.x) * 127);
+    normals[i + 1] = normals[i + 4] = normals[i + 7] = Math.round(Math.fround(c.y) * 127);
+    normals[i + 2] = normals[i + 5] = normals[i + 8] = Math.round(Math.fround(c.z) * 127);
+  }
+  return normals;
+}
+
+// Quads arrive as ABC and ACD. Reuse their shared corners only when
+// every attribute is identical, including the packed normal and finish.
+function panels(pos, detail, rgb, normal, count) {
+  const indices = count < 65535 ? new Uint16Array(count) : new Uint32Array(count);
+  let size = 0;
+  for (let i = 0; i < count; i++) {
+    const prior = i % 3 === 0 ? i - 3 : i - 2;
+    const a = i * 3, b = prior * 3;
+    if (i >= 3 && i % 3 !== 2 && same(pos, a, b) && same(detail, a, b) &&
+        same(rgb, a, b) && same(normal, a, b)) {
+      indices[i] = indices[prior];
+    } else indices[i] = size++;
+  }
+  if ((count - size) * 30 <= indices.byteLength) return;
+  return { indices, size };
+}
+
+function same(a, i, j) {
+  return a[i] === a[j] && a[i + 1] === a[j + 1] && a[i + 2] === a[j + 2];
+}
+
+function compact(array, { size, indices }) {
+  const dst = new array.constructor(size * 3);
+  let j = 0;
+  for (let i = 0; i < indices.length; i++) {
+    if (indices[i] < j) continue;
+    dst[j * 3] = array[i * 3];
+    dst[j * 3 + 1] = array[i * 3 + 1];
+    dst[j * 3 + 2] = array[i * 3 + 2];
+    j++;
+  }
+  return dst;
+}
+
+function expand(array, length) {
+  const larger = new array.constructor(length);
+  larger.set(array);
+  return larger;
+}
+
 export class Draw {
   constructor(group, mat, terrain = null, base = 0) {
     this.group = group;
     this.mat = mat;
     this.terrain = terrain;
     this.base = base;
-    this.pos = [];
-    this.rgb = [];
-    this.detail = [];
+    this.count = 0;
+    this.pos = new Float32Array(0);
+    this.detail = new Float32Array(0);
+    this.rgb = new Uint8Array(0);
   }
   tri(a, b, c, color, mode = 0) {
-    const col = tint(color);
-    const wall = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 0.00001;
-    const horizontal =
-      Math.abs(b[0] - a[0]) + Math.abs(c[0] - a[0]) > Math.abs(b[1] - a[1]) + Math.abs(c[1] - a[1]);
-    for (const [x, z, h] of [a, b, c]) {
-      if (this.terrain) {
-        const [e, n] = world(x, z);
-        this.pos.push(e, h * unit + this.base, -n);
-      } else this.pos.push((x - centre[0]) * metres, h * metres, (z - centre[1]) * metres);
-      this.rgb.push(col.r, col.g, col.b);
-      this.detail.push((wall && !horizontal ? z : x) * metres, (wall ? h : z) * metres, mode);
+    let i = this.count;
+    if (i === this.pos.length) {
+      const length = i ? 2 * i : 9 * 256;
+      this.pos = expand(this.pos, length);
+      this.detail = expand(this.detail, length);
+      this.rgb = expand(this.rgb, length);
     }
+    const { pos, detail, rgb, terrain, base } = this;
+    const col = tint(color);
+    rgb[i] = rgb[i + 3] = rgb[i + 6] = Math.round(col.r * 255);
+    rgb[i + 1] = rgb[i + 4] = rgb[i + 7] = Math.round(col.g * 255);
+    rgb[i + 2] = rgb[i + 5] = rgb[i + 8] = Math.round(col.b * 255);
+    const wall = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 0.00001;
+    const alongZ = wall &&
+      Math.abs(b[0] - a[0]) + Math.abs(c[0] - a[0]) <= Math.abs(b[1] - a[1]) + Math.abs(c[1] - a[1]);
+    for (const [x, z, h] of [a, b, c]) {
+      if (terrain) {
+        const [e, n] = world(x, z);
+        pos[i] = e;
+        pos[i + 1] = h * unit + base;
+        pos[i + 2] = -n;
+      } else {
+        pos[i] = (x - centre[0]) * metres;
+        pos[i + 1] = h * metres;
+        pos[i + 2] = (z - centre[1]) * metres;
+      }
+      detail[i] = (alongZ ? z : x) * metres;
+      detail[i + 1] = (wall ? h : z) * metres;
+      detail[i + 2] = mode;
+      i += 3;
+    }
+    this.count = i;
   }
   quad(a, b, c, d, color, mode) {
     this.tri(a, b, c, color, mode);
@@ -129,29 +208,27 @@ export class Draw {
     edges(r, (a, b) => this.beam(a, b, w, lo, hi, c));
   }
   build(name, row, shadow = true) {
-    if (!this.pos.length) return;
+    const { pos, rgb, detail, count } = this;
+    if (!count) return;
     const geo = new T.BufferGeometry();
-    // Keep the survey coordinates and procedural UVs at full precision.
-    // Normalized bytes suffice for unit normals and linear surface colours.
-    geo.setAttribute("position", new T.Float32BufferAttribute(this.pos, 3));
-    geo.setAttribute("detail", new T.Float32BufferAttribute(this.detail, 3));
-    const colors = new Uint8Array(this.rgb.length);
-    for (let i = 0; i < colors.length; i++) colors[i] = Math.round(this.rgb[i] * 255);
-    geo.setAttribute("color", new T.BufferAttribute(colors, 3, true));
-    geo.computeVertexNormals();
-    const normals = geo.attributes.normal.array,
-      packed = new Int8Array(normals.length);
-    for (let i = 0; i < normals.length; i++) packed[i] = Math.round(normals[i] * 127);
-    geo.setAttribute("normal", new T.BufferAttribute(packed, 3, true));
+    const normals = faceNormals(pos, count);
+    const index = this.terrain && row && panels(pos, detail, rgb, normals, count / 3);
+    const add = (name, array, normalized = false) => {
+      const data = index ? compact(array, index) : array === normals ? array : array.slice(0, count);
+      geo.setAttribute(name, new T.BufferAttribute(data, 3, normalized));
+    };
+    add("position", pos);
+    add("detail", detail);
+    add("color", rgb, true);
+    add("normal", normals, true);
+    if (index) geo.setIndex(new T.BufferAttribute(index.indices, 1));
     const mesh = new T.Mesh(geo, this.mat);
     mesh.castShadow = shadow;
     mesh.receiveShadow = true;
     mesh.name = name;
     if (row) mesh.userData.landmarkRow = row;
     this.group?.add(mesh);
-    this.pos = [];
-    this.rgb = [];
-    this.detail = [];
+    this.count = 0;
     return mesh;
   }
 }
