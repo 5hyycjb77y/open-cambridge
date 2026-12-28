@@ -17,6 +17,36 @@ The links open the relevant PDF pages. Sources checked December 27, 2026.
 | [161 First Street, 2019, p. 22](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp243/sp243_appgraphics_161firstst_20190724.pdf#page=22) | Four seasonal columns share three time rows. The legend separates the roof access addition from the existing building and its neighbors, making a small change visible. |
 | [325 Binney Street, 2020, pp. 84–85](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp367/sp367_appgraphics2_2020812.pdf#page=34) | Two sheets repeat the same view at 9 am, noon and 3 pm. Read across to see the shadow move and down to compare seasons. |
 
+The [June 2026 Birch Street and Bay State Road filing, p. 29](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp412/sp412_appvol3_20260608.pdf#page=29)
+also uses a seasonal comparison. The older Ames Street drawings combine the
+equinoxes. This app separates them and uses the 2026 Cambridge civil dates.
+Check project-specific schedules before comparing shadows across studies.
+
+## Checking a result
+
+1. In **Change**, read the north arrow, solar altitude and direction at a
+   particular time. The shadow runs away from the sun. For a horizontal
+   plane, divide the roof height above that plane by the tangent of the
+   solar altitude and multiply by local grid scale. A 50 ft roof above
+   grade projects 20 ft before the scale adjustment onto a 30 ft plane
+   when the sun is 45° high. Structures at or below the plane cast no shadow.
+2. The area calculation independently traces rays from the same exposed points
+   in each design. Count sun-to-shade and shade-to-sun transitions separately.
+   A net percentage alone can hide simultaneous gains and losses.
+3. Open **Results** and select the first, peak or last sample. The bands count
+   two-minute intervals with change anywhere, allowing gaps. To reproduce the
+   daily result from **Time steps**, sum `sun_regained − new_shade` for that
+   date, multiply by `step_min` and divide by `points`. The hypothetical
+   December park example has 43,336 lost point-minutes, no gains and 445
+   points, giving −97.38 minutes per point. Some part is newly shaded for
+   296 minutes. Those are two different questions.
+4. The parcel appendix screens exposed ground at fixed hours. Select each
+   sensitive parcel or outline a verified solar array for a full-day study.
+   Compare the capped alternative and document any setback or mitigation.
+   The historical drawings inform presentation and scope. Their original
+   architectural models are unavailable here, so this is not a numerical
+   reproduction of an applicant’s study.
+
 ## What reviewers asked to change
 
 At **605 Concord Avenue**, the [2016 plans, sheet A-27](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp319/sp319_app_drawings2.pdf#page=23)
