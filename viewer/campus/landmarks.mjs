@@ -4,6 +4,7 @@ import { createWidener, widenerSite } from "./widener.mjs";
 import { createStata, stataSite } from "./stata.mjs";
 import { isStataData, unpackStata } from "./stata-transfer.mjs";
 import { oneShotWorker } from "../one-shot-worker.mjs";
+import { stageReuse } from "../dispose.js";
 import { environment } from "./skyline.mjs";
 
 export const landmarks = [
@@ -54,7 +55,7 @@ export function addLandmarks(group, rows, plain, previous, stata) {
     const model = existing ? existing.clone(false)
       : stata && site === stataSite ? unpackStata(stata) : build();
     model.userData.landmarkRow = site.row;
-    if (existing) model.userData.reuse = existing;
+    if (existing) stageReuse(model, existing);
     model.scale.setScalar(3937 / 1200);
     model.rotation.y = site.yaw;
     model.position.set(site.origin[0] - 761000, 0.35, 2963000 - site.origin[1]);
@@ -69,14 +70,4 @@ export function addLandmarks(group, rows, plain, previous, stata) {
     group.add(model);
   }
   return rows.filter((b) => !found.includes(b));
-}
-
-export function publishLandmarks(group) {
-  for (const staged of group.children.slice()) {
-    const model = staged.userData.reuse;
-    if (!model) continue;
-    model.position.copy(staged.position);
-    group.remove(staged);
-    group.add(model);
-  }
 }

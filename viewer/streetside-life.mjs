@@ -3,6 +3,7 @@
 import * as T from "three";
 import tracks from "../walk/streetside-life.json" with { type: "json" };
 import { streetFigure, sequence } from "./streetside-figure.mjs";
+import { poseWalker } from "./walker-gait.mjs";
 
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const smooth = (x) => x * x * (3 - 2 * x);
@@ -95,7 +96,7 @@ export function streetPose(index, seconds) {
 
 // Dynamic geometry and index buffers are allocated once. Upload only the
 // occupied prefix. All moving figures use one lit draw plus one contact pass.
-function batch(group, mobile) {
+export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail users") {
   const max = mobile ? 12288 : 24576;
   const geometry = new T.BufferGeometry();
   const attribute = (a, size) => new T.BufferAttribute(a, size).setUsage(T.DynamicDrawUsage);
@@ -127,7 +128,7 @@ function batch(group, mobile) {
       );
   };
   const mesh = new T.Mesh(geometry, cloth);
-  mesh.name = "Cambridge sidewalk and trail users";
+  mesh.name = name;
   mesh.receiveShadow = true;
   mesh.frustumCulled = false;
   group.add(mesh);
@@ -200,15 +201,18 @@ function batch(group, mobile) {
         .clampLength(0, 1.98);
     } else drop.set(0, 0);
   };
-  function add(point, id, detail) {
+  // Pass `chosen` to draw one dressed figure instead of a seeded passer-by.
+  function add(point, id, detail, chosen) {
     const { x, y, h, yaw, role, travel, effort } = point;
     const seed = (id * 37) % 31,
       key = role + seed + detail;
-    if (!templates.has(key)) templates.set(key, streetFigure(role, seed + 97, detail));
-    const model = templates.get(key),
+    if (!chosen && !templates.has(key)) templates.set(key, streetFigure(role, seed + 97, detail));
+    const model = chosen ?? templates.get(key),
       g = model.geometry;
     if (vertices + g.attributes.position.count > max || count >= feet.count) return;
-    model.pose(travel / model.stride, effort);
+    if (point.gait) poseWalker(chosen.rig, point.gait);
+    else if (point.ride) model.pose(point.ride.crank, 1, point.ride.wheel);
+    else model.pose(travel / model.stride, effort);
     const pos = g.attributes.position.array,
       nor = g.attributes.normal.array;
     const u = Math.cos(yaw),
@@ -217,13 +221,27 @@ function batch(group, mobile) {
     let j = vertices * 3;
     c.set(g.attributes.color.array, j);
     coverage.array.fill(point.fade, vertices, vertices + g.attributes.position.count);
+    const start = j;
     for (let i = 0; i < pos.length; i += 3, j += 3) {
       p[j] = x + (u * pos[i] + v * pos[i + 2]) * r;
-      p[j + 1] = point.ground + h + 0.008 + pos[i + 1] * r;
+      p[j + 1] = point.ground + h + (point.air ?? 0) + 0.008 + pos[i + 1] * r;
       p[j + 2] = -y + (u * pos[i + 2] - v * pos[i]) * r;
       n[j] = u * nor[i] + v * nor[i + 2];
       n[j + 1] = nor[i + 1];
       n[j + 2] = u * nor[i + 2] - v * nor[i];
+    }
+    if (point.lean) {
+      // Tip a rider into a corner about the line where the tires touch.
+      const a = Math.cos(point.lean), b = Math.sin(point.lean), floor = point.ground + h;
+      for (let k = start; k < j; k += 3) {
+        for (const [q, ox, oy, oz] of [[p, x, floor, -y], [n, 0, 0, 0]]) {
+          const across = (q[k] - ox) * u - (q[k + 2] - oz) * v, up = q[k + 1] - oy;
+          const shift = across * a + up * b - across;
+          q[k] += u * shift;
+          q[k + 2] -= v * shift;
+          q[k + 1] = oy + up * a - across * b;
+        }
+      }
     }
     const index = g.index.array;
     for (let i = 0; i < index.length; i++) ix[indices++] = vertices + index[i];
@@ -265,7 +283,7 @@ export function streetsideLife(scene, mobile = false) {
   group.name = "Illustrated street life";
   group.visible = false;
   scene.add(group);
-  const draws = batch(group, mobile),
+  const draws = figureBatch(group, mobile),
     view = new T.Matrix4(),
     frustum = new T.Frustum(),
     sphere = new T.Sphere();

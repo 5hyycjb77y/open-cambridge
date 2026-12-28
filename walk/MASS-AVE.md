@@ -57,6 +57,12 @@ Across the route, 52 illustrated heights fill gaps in the City mesh coverage. Th
 | 17162, 16876, 16874, 17800, 16878 | 34, 28, 33, 36, 31 |
 | 16885, 16884, 16883, 16882, 16881, 16880 | 41, 38, 38, 39, 37, 31 |
 
+### What carries around the corner
+
+Walk can continue a named drawing along a side or into a rear court. It uses the original wall triangles, including separate runs below a stepped roof. For new sections it samples the surrounding footprints at most a foot apart, checks 1.25 and 4 feet out from the wall and stops at blocked intervals. A clear run needs at least 12 feet of width. A low wing may cover the base of an already illustrated tower. Its upper windows stay in place.
+
+Side and rear bays, service sills, masonry courses and repeated trim are illustrative unless an individual reference says more. Entrances and business names stay on their existing elevations. A solid station panel, grille or brick service wall can be intentional. Switch to **Geometry** to inspect the source building.
+
 The source arrays and model tiles stay intact. Both row and City ID have to match before an override applies. A registered model takes precedence. Four buildings also occur in the older architectural pilot. Only one version is drawn at a time, with the pilot returning when Mass Ave detail is off. Recheck the schedule, photos, parcel overlaps and tests after changing snapshots. A later roof survey, sections or a reliable 3D match would be better evidence.
 
 ## Rendering and reuse

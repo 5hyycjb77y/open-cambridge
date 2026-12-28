@@ -68,6 +68,21 @@ function atlas() {
       c.lineWidth = 0.8;
       c.strokeRect(x, j * 32, 64, 32);
     }
+  // The glass-block skylight uses a free square below the limestone.
+  // Its fine grid sits under a coarser steel frame and blue outer glass.
+  const glass = c.createLinearGradient(520, 404, 720, 748);
+  glass.addColorStop(0, "#95c1d1");
+  glass.addColorStop(.53, "#476d84");
+  glass.addColorStop(1, "#223e4b");
+  c.fillStyle = glass;
+  c.fillRect(520, 396, 360, 360);
+  for (let i = 0; i <= 32; i++) {
+    const shift = i * 360 / 32;
+    c.fillStyle = i % 8 ? "#b1cbd380" : "#213948";
+    const w = i % 8 ? 1.5 : 5;
+    c.fillRect(520, 396 + shift - w / 2, 360, w);
+    c.fillRect(520 + shift - w / 2, 396, w, 360);
+  }
   const label = (s, x, y, w, h, size) => {
     c.fillStyle = "#d8ceba";
     c.fillRect(x, y, w, h);
@@ -202,7 +217,7 @@ function stair(f, width, rise, steps) {
   }
 }
 
-function wing(f, span, count) {
+function wing(f, span, count, passage = -1) {
   const { box, panel } = f;
   const pitch = span / count;
   box(0, 3, 0.2, span, 6, 0.55, inset);
@@ -219,9 +234,16 @@ function wing(f, span, count) {
     const x = (i + 0.5 - count / 2) * pitch;
     const v = (i * 7 + Math.round(span)) % 4;
     panel(x, 24, 0.1, pitch, 33, limestone, [514, 1, 506, 378]);
-    glazing(f, x, 8, 0.2, pitch * 0.63, 31, v);
+    const bottom = i === passage ? 14 : 8;
+    glazing(f, x, bottom, 0.2, pitch * 0.63, 39 - bottom, v);
     glazing(f, x, 45, 0.2, pitch * 0.42, 9, (v + 2) % 4);
-    panel(x, 3, 0.55, pitch * 0.49, 3.4, 0x565858);
+    if (i !== passage) {
+      // Two rows of lights from the same steel sash as the upper bays.
+      const w = pitch * 0.49;
+      panel(x, 3, 0.54, w + 0.56, 3.9, 0x565858);
+      panel(x, 3, 0.64, w, 3.4, 0xb4b2ac, [v * 128, 461, 128, 154]);
+      box(x, 1, 0.67, w + 0.76, 0.43, 0.56, limestone);
+    }
     if (i) {
       box(x - pitch / 2, 23.3, 0.48, pitch * 0.28, 32.6, 0.86, limestone);
       box(x - pitch / 2, 39.6, 0.72, pitch * 0.32, 0.8, 1.26, bright);
@@ -289,6 +311,7 @@ function campusSide(root, sign, rearOnly = false) {
       box(x, h + 9.3, z, r - l - 12, 0.6, front - back - 12, patina);
     }
   }
+  courtReturns(root, s, rearOnly);
   wing(shift(s * 129.5, 103), 91, 6);
   wing(shift(s * 177, 250.5, -s * half), 295, 20);
   if (!rearOnly) {
@@ -304,7 +327,75 @@ function campusSide(root, sign, rearOnly = false) {
   }
 }
 
+// Return into the courts behind the colonnade. All runs are in the
+// local plan above. Stop before the connecting buildings, even where
+// the exterior line of a wing continues behind the shared wall.
+function courtReturns({ shift }, s, rearOnly) {
+  if (s < 0) {
+    // Row 3954 is a low link at x = -159..-147. The raised bay
+    // clears its 11.7 ft roof. Stop at the full-height block to the west.
+    wing(shift(-129, 38, Math.PI), 92, 6, 4);
+  } else {
+    wing(shift(162, 38, Math.PI), 157, 11);
+  }
+  wing(shift(s * 82, 48, -s * half), 17, 1);
+  // The west range clears Building 7 after z = 100. On the east,
+  // two adjoining buildings cover the wall as far as z = 235.
+  const from = s < 0 ? 103 : 240;
+  const to = 382;
+  wing(shift(s * 242, (from + to) / 2, s * half), to - from, s < 0 ? 19 : 10);
+  if (!rearOnly) {
+    const end = s < 0 ? 333 : 318;
+    wing(shift(s * (244 + end) / 2, 384, Math.PI), end - 244, s < 0 ? 6 : 5);
+    if (s > 0) {
+      // Building 6 has a narrower end in the waterfront illustration
+      // than in plan. Carry the stone courses to its end without adding
+      // windows where the two footprints meet.
+      const face = shift(333, 384, Math.PI);
+      face.box(0, 3, .2, 30, 6, .55, inset);
+      for (const y of [6.6, 41.95, 58.6, 61.3])
+        face.box(0, y, .52, 30, 1, 1.1, bright);
+      for (const x of [-7.5, 7.5]) {
+        face.panel(x, 24, .1, 15, 33, limestone, [514, 1, 506, 378]);
+        face.box(x + 7.5, 23.3, .48, 3.6, 32.6, .86, limestone);
+        face.panel(x, 49.5, .1, 9, 10.5, inset);
+        face.panel(x, 49.5, .19, 8.35, 9.84, limestone);
+      }
+    }
+  }
+}
+
+function domeReturns({ shift }) {
+  function cornice(f, width) {
+    for (const [y, depth, h, tint] of [
+      [63.1, 1.09, 1.3, bright], [76.9, .81, .76, seam],
+      [78.3, 2.12, 1.95, bright], [81.2, 1.14, 1.1, inset],
+    ]) f.box(0, y, depth / 2, width, h, depth, tint);
+  }
+  for (const s of [-1, 1]) {
+    const side = shift(s * 62.5, -2.25, s * half);
+    wing(side, 118, 8);
+    wing(shift(s * 72, 58, Math.PI), 16, 1);
+    // The square drum support rises above the lower ranges.
+    cornice(side, 120.5);
+    for (let i = 0; i < 8; i++) {
+      const x = (i - 3.5) * 118 / 8;
+      side.panel(x, 70, .08, 13.5, 10.6, inset);
+      side.panel(x, 70, .17, 12.9, 10.08, limestone, [514, 1, 506, 378]);
+    }
+  }
+  // Building 13 covers the middle of the north wall.
+  const back = shift(0, -62.5, Math.PI);
+  for (const s of [-1, 1]) {
+    for (const y of [6.6, 41.8, 58.6])
+      back.box(s * 59.6, y, .36, 5.8, 1.07, 1.2, bright);
+  }
+  // The parapet can still be seen above the roof of Building 13.
+  cornice(back, 125);
+}
+
 function greatDome(root) {
+  domeReturns(root);
   const { box, panel, round, shift, part } = root;
   box(0, 41, 0, 125, 82, 125, limestone);
   box(0, 41, 81.5, 168, 82, 47, limestone);
@@ -364,20 +455,15 @@ function greatDome(root) {
     [14, 148],
     [0, 148],
   ];
-  part(
-    new T.LatheGeometry(
-      profile.map(([r, h]) => new T.Vector2(r, h)),
-      64,
-    ),
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
-    0xe0d6c6,
-  );
-  round(0, 148.5, 0, 14, 1.2, patina, 13, 48);
+  // Repeat the existing stone tile around the same 64-sided profile.
+  // Each sector has its own UV seam, with the same normals at both ends.
+  const sector = new T.LatheGeometry(profile.map(([r, h]) => new T.Vector2(r, h)), 8, 0, Math.PI / 4);
+  for (let i = 0; i < 8; i++)
+    shift(0, 0, i * Math.PI / 4).part(sector, 0, 0, 0, 1, 1, 1, 0xe0d6c6, [514, 1, 506, 378]);
+  part(new T.CylinderGeometry(14, 14, 1.2, 64, 1, true), 0, 148.5, 0, 1, 1, 1, patina);
+  // A 27 ft oculus inside the existing rim. Preserve the measured crest.
+  part(new T.CircleGeometry(13.5, 64), 0, 149.1, 0, 1, 1, 1, 0xffffff, [520, 396, 360, 360], -half);
+  part(new T.RingGeometry(13.5, 14, 64), 0, 149.1, 0, 1, 1, 1, patina, null, -half);
 }
 
 function grounds({ box, round }) {

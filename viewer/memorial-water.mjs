@@ -1,12 +1,14 @@
-// Illustrated Charles River. Wave scales and the depth of the scattering
-// layer are artistic choices in local feet, independent of the Water layer.
+// Illustrated Charles River. Wave speeds, the reach of the wind and the current
+// follow river/conditions.mjs. Colors and the depth of the scattering layer are
+// artistic choices in local feet, independent of the Water layer.
 import * as T from "three";
 import earcut from "earcut";
 import ground from "../walk/memorial-ground.json" with { type: "json" };
 import shores from "../walk/memorial-waterfront.json" with { type: "json" };
 import park from "../walk/memorial-park.json" with { type: "json" };
+import { currentScale, downwind, grid, lookConditions, surfaceField } from "../river/conditions.mjs";
 
-let slopes, mask, local;
+let slopes, mask, local, surface;
 
 // Sum travelling wave trains into one periodic slope field. Integer
 // wavenumbers and a phase table give matching derivatives across the seam.
@@ -144,7 +146,10 @@ const fragmentShader = `
   #include <fog_pars_fragment>
   uniform sampler2D slopes, shore, mirrored;
   uniform mat4 mirrorVP;
-  uniform float reflection, time;
+  uniform sampler2D surfaceMap;
+  uniform vec4 surfaceBox;
+  uniform vec3 breeze; // Downwind in x and z, then speed in meters a second.
+  uniform float reflection, time, current;
   varying vec3 waterPosition;
   vec2 shoreAt(vec2 p) {
     return texture2D(shore,(p+vec2(6144.,0.))/vec2(18432.,10752.)).rg;
@@ -154,13 +159,34 @@ const fragmentShader = `
     float range = max(.25, length(eye));
     eye /= range;
     vec2 p = waterPosition.xz;
-    vec2 wind = mat2(.82,-.572,.572,.82)*p;
-    vec3 a = texture2D(slopes,wind/82.+vec2(.0075,-.034)*time).rgb;
-    vec3 b = texture2D(slopes,mat2(.83,-.56,.56,.83)*wind/27.-vec2(.021,.086)*time).rgb;
-    vec3 c = texture2D(slopes,wind/9.5+vec2(-.032,.133)*time).rgb;
-    float gust = texture2D(slopes,p*.002+time*.003).b;
-    vec2 slope = ((a.rg-.5)*.154+(b.rg-.5)*.224+(c.rg-.5)*.14) * (.57+.76*gust);
-    slope = mat2(.82,.572,-.572,.82)*slope;
+    // The current, and the open water upwind of this point.
+    vec4 here = texture2D(surfaceMap,(p-surfaceBox.xy)/surfaceBox.zw);
+    vec2 flow = vec2(here.r-.50196,.50196-here.g)*current*step(.1,here.a);
+    float open = mix(.55,here.b,step(.1,here.a));
+    // Gusts cross the water with the wind and leave darker, rougher patches.
+    vec2 along = breeze.xy, across = vec2(along.y,-along.x);
+    vec2 blown = p-along*breeze.z*2.3*time;
+    float gust = texture2D(slopes,vec2(dot(blown,across)*.0017,dot(blown,along)*.0027)).b;
+    float paw = smoothstep(.42,.8,gust);
+    // A sheltered bank stays smooth. Waves grow with the wind and the distance it has to work.
+    float air = breeze.z*mix(.3,1.,open)*(.72+.6*gust);
+    float chop = clamp(sqrt((.0012+.0051*air)/.0265),.1,1.75);
+    float swell = clamp(air*.2*(.25+.95*open),.04,2.1);
+    // Each layer keeps the speed that gravity gives waves of its length. Two copies
+    // of the short waves take turns riding the current, so neither stretches.
+    vec2 wind = vec2(dot(p,across),dot(p,along));
+    float beat = time*.0625, u = fract(beat), v = fract(beat+.5);
+    vec2 drift = vec2(dot(flow,across),dot(flow,along))*16.;
+    vec2 cross = mat2(.93,-.36,.36,.93)*wind;
+    vec2 crossDrift = mat2(.93,-.36,.36,.93)*drift;
+    vec3 a = texture2D(slopes,wind/82.-vec2(-.0075,.073)*time).rgb;
+    vec3 b = mix(texture2D(slopes,(cross-crossDrift*u)/27.-vec2(.012,.087)*time).rgb,
+                 texture2D(slopes,(cross-crossDrift*v)/27.+vec2(.37,.61)-vec2(.012,.087)*time).rgb,abs(2.*u-1.));
+    vec3 c = texture2D(slopes,wind/9.5-vec2(-.032,.139)*time).rgb;
+    vec2 tilt = (b.rg-.5)*.224;
+    tilt = mat2(.93,.36,-.36,.93)*tilt;
+    vec2 slope = (a.rg-.5)*.19*swell+(tilt+(c.rg-.5)*.14*(.7+.6*paw))*chop;
+    slope = across*slope.x+along*slope.y;
     vec3 N = normalize(vec3(slope.x,1.,slope.y));
     vec3 ray = reflect(eye,N);
     float mu = clamp(-dot(N,eye),0.,1.);
@@ -180,6 +206,8 @@ const fragmentShader = `
     vec3 water = mix(vec3(.016,.078,.092),vec3(.034,.145,.174),
                      clamp(.32+(a.b-.5)*.44+(b.b-.5)*.23+slope.y*1.6,0.,1.));
     water *= daylight * (.53+.47*lit) * (1.-.43*edge);
+    // Crests break here and there once the wind passes about 15 mph.
+    float crest = smoothstep(6.6,12.,air)*smoothstep(.63,.8,a.g*.6+b.g*.4)*smoothstep(.5,.68,c.b*.5+c.g*.5);
     // Nearby wave crests hide the view below a grazing horizon.
     vec3 skyRay = vec3(ray.x,max(.013,abs(ray.y)),ray.z);
     vec3 sky = mix(mix(vec3(.40,.63,.82),vec3(1.,.62,.35),.75*smoothstep(.35,.95,warm.r-warm.b)*(1.-smoothstep(.12,.49,sun.y))),vec3(.088,.274,.52),smoothstep(.02,.58,skyRay.y));
@@ -210,10 +238,12 @@ const fragmentShader = `
       cover *= 1.-smoothstep(380.,1650.,length(stepRay)*11.);
       light = mix(light,vec3(.049,.118,.097)*daylight,cover*(1.-mirrorWeight));
     }
-    vec3 pigment = mix(water,light*vec3(.51,.63,.71),.22+.54*fresnel);
+    // Rough patches show more of the dark water and less of the low sky.
+    vec3 pigment = mix(water,light*vec3(.51,.63,.71),(.22+.54*fresnel)*(1.-.2*paw*min(1.,chop)));
+    pigment = mix(pigment,vec3(.72,.79,.8)*daylight*(.45+.55*lit),crest*.62);
     // Broad diffuse shimmer under the sun and broken pinprick reflections.
     float glint = max(0.,dot(ray,sun));
-    pigment += warm*lit*(.32*pow(glint,88.)+3.8*pow(glint,1250.));
+    pigment += warm*lit*(.32*pow(glint,mix(150.,60.,min(1.,chop)))+3.8*pow(glint,1250.));
     gl_FragColor = vec4(pigment,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -228,12 +258,39 @@ const fragmentShader = `
   }
 `;
 
+// Wind and current are shared by every river surface on the page.
+function riverSurface() {
+  const map = new T.DataTexture(new Uint8Array(grid.width * grid.height * 4), grid.width, grid.height);
+  map.minFilter = map.magFilter = T.LinearFilter;
+  const s = {
+    surfaceMap: { value: map },
+    surfaceBox: { value: new T.Vector4(grid.west, -grid.north, grid.width * grid.cell, grid.height * grid.cell) },
+    breeze: { value: new T.Vector3() },
+    current: { value: 0 },
+  };
+  setSurface(s, lookConditions("day"));
+  return s;
+}
+function setSurface(s, { wind, from, flow }) {
+  const [east, north] = downwind(from);
+  s.breeze.value.set(east, -north, wind);
+  s.current.value = currentScale(flow);
+  s.surfaceMap.value.image.data.set(surfaceField(from));
+  s.surfaceMap.value.needsUpdate = true;
+}
+// Takes the result of typical(), lookConditions() or live().
+export function setRiverConditions(conditions) {
+  surface ??= riverSurface();
+  setSurface(surface, conditions);
+}
+
 export function riverWater(view) {
   if (!view && local) return local;
   const uniforms = T.UniformsUtils.merge([T.UniformsLib.fog, T.UniformsLib.lights]);
   uniforms.slopes = { value: (slopes ??= waveSlopes()) };
   uniforms.shore = { value: (mask ??= shoreMask()) };
   uniforms.time = view?.time ?? { value: 0 };
+  Object.assign(uniforms, (surface ??= riverSurface()));
   uniforms.reflection = view?.reflection ?? { value: 0 };
   uniforms.mirrored = view?.mirrored ?? { value: null };
   uniforms.mirrorVP = view?.mirrorVP ?? { value: new T.Matrix4() };
