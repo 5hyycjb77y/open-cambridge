@@ -1,0 +1,535 @@
+{
+ "address": "11 Cedar St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13532,
+ "lot": "191-41",
+ "building_id": "34-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755829.01374072,
+   2969908.911474465
+  ],
+  "x_axis_deg": -178.43584920629246,
+  "z0_navd88_ft": 20.570824999999942
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/35/36.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "89abb528884d84ee6eeb81cedeb431ac24158aa4c8e852b6334349ef1886a58a"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15797_15791.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15797",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,143"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      733.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      96.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      93.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      546.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      546.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "26c6649a46585dd82f9d0c464196eff2c8af9f01",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 543,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.01,
+   "within_1ft": 0.921,
+   "over_3ft": 0.079,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 543,
+   "covered": 1.0,
+   "median_ft": 0.77,
+   "bias_ft": 0.75,
+   "within_1ft": 0.796,
+   "over_3ft": 0.07
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 580,
+   "assessor_sqft": 733,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 37
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "11 Cedar St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.6,
+    10.8,
+    10.3
+   ],
+   "A.fr": [
+    -20.6,
+    -9.7,
+    10.3
+   ],
+   "A.bl": [
+    -12.6,
+    10.8,
+    10.3
+   ],
+   "A.br": [
+    -12.6,
+    -9.7,
+    10.3
+   ],
+   "B.fl": [
+    -12.6,
+    10.8,
+    16.1
+   ],
+   "B.fr": [
+    -12.6,
+    -9.7,
+    15.6
+   ],
+   "B.bl": [
+    19.4,
+    10.8,
+    16.1
+   ],
+   "B.br": [
+    19.4,
+    -9.7,
+    15.6
+   ],
+   "B.r0": [
+    -12.6,
+    0.8,
+    25.6
+   ],
+   "B.r1": [
+    19.4,
+    0.8,
+    25.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "left",
+    "at": 11.0,
+    "z": 2.6,
+    "span": [
+     4.2,
+     15.8
+    ],
+    "count": 6,
+    "run": 0.9,
+    "back": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      11.74,
+      10.74
+     ],
+     [
+      11.74,
+      9.74
+     ],
+     [
+      13.74,
+      9.74
+     ],
+     [
+      13.74,
+      -12.94
+     ],
+     [
+      12.46,
+      -12.94
+     ],
+     [
+      12.46,
+      -9.84
+     ],
+     [
+      -14.34,
+      -9.84
+     ],
+     [
+      -14.34,
+      9.64
+     ],
+     [
+      -14.24,
+      9.64
+     ],
+     [
+      -14.24,
+      10.74
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.9626,
+       25.0324
+      ],
+      [
+       0.0044,
+       -0.9941,
+       26.7642
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      18.24,
+      9.74
+     ],
+     [
+      18.24,
+      -12.94
+     ],
+     [
+      13.66,
+      -12.94
+     ],
+     [
+      13.66,
+      9.74
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.3959,
+       0.0043,
+       16.1061
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      -19.34,
+      -8.34
+     ],
+     [
+      -19.34,
+      9.64
+     ],
+     [
+      -14.26,
+      9.64
+     ],
+     [
+      -14.26,
+      -8.34
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.1889,
+       -0.0089,
+       13.0577
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.5,
+     6.49
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -1.25,
+     10.74,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.93,
+     0.0,
+     8.93
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.94,
+     -9.84,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     7.03
+    ],
+    "turn": [
+     15.95,
+     9.74,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     6.93
+    ],
+    "turn": [
+     15.95,
+     -12.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.67,
+     5.67
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     6.93
+    ],
+    "turn": [
+     18.24,
+     -1.6,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     7.58
+    ],
+    "turn": [
+     -16.8,
+     -8.34,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     7.42
+    ],
+    "turn": [
+     -16.8,
+     9.64,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     7.42
+    ],
+    "turn": [
+     -19.34,
+     0.65,
+     0.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcb044",
+   "trim": "#e8e4d8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
