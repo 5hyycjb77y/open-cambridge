@@ -40,3 +40,9 @@ test("no tree grows through anything drawn by hand", () => {
     }
   });
 });
+
+test("the Museum of Science and the bank under the rail bridge are left to their own models", () => {
+  for (const [x, y] of [[11072, -3702], [11151, -3759], [11163, -3767], [11130, -3746], [11222, -3737], [11277, -4139]])
+    assert.equal(boston.roofAt(x, y), -Infinity, `${x}, ${y}`);
+  assert.ok(!boston.on(300, -9390) && boston.on(300, -9440));
+});
