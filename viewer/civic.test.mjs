@@ -11,6 +11,7 @@ import { ensureTiles, shellInputs } from "./houses.js";
 import { districtSites, districtStudy, stationWork, terraceLift } from "./districts.mjs";
 import { createWalls } from "./roam.mjs";
 import { districtFrames } from "./district-frames.mjs";
+import { drawnOnFootprint } from "./shared-peak.mjs";
 import { studies, draw } from "./civic/index.mjs";
 import { schoolRacks } from "./district-racks.mjs";
 import { pyramids } from "./civic/school-lights.mjs";
@@ -38,7 +39,7 @@ async function fixture() {
       rows.map((b) => {
         const n = b[4],
           study = studies[n],
-          model = models.get(n) ?? fallback(b, study.height);
+          model = (drawnOnFootprint(b, study) ? undefined : models.get(n)) ?? fallback(b, study.height);
         const size = dimensions(model);
         const display = study.displayShape?.(model, size) ?? model;
         const roof = [],
@@ -91,7 +92,7 @@ test("civic façades require the original parcel, roof and wall", () => {
     assert.equal(districtStudy(b.with(5, [])), undefined);
     assert.equal(districtStudy(b.with(1, 999)), undefined);
     assert.equal(districtStudy(b.with(0, "other")), undefined);
-    if (b[6]) {
+    if (b[6] && !drawnOnFootprint(b, study)) {
       for (const asset of [null, b[6].with(0, "later"), b[6].with(4, b[6][4] + 0.1)])
         assert.equal(districtStudy(b.with(6, asset)), undefined);
       assert.equal(districtSites([b], ...b.box.slice(0, 2), false, () => false).size, 0);
@@ -330,7 +331,7 @@ test("the Elm Street entrance is under the gym, leaving the upper brick wall int
 test("three Rindge buildings share a lot while retaining separate addresses, doors and roofs", () => {
   const branch = rows.get(16945);
   assert.equal(branch.b[1], 39.4);
-  assert.equal(branch.b[6], null);
+  assert.ok(drawnOnFootprint(branch.b, branch.study));
   assert.equal(branch.study.height, 13.79);
   assert.equal(branch.study.peak, 17.09);
   assert.equal(rows.get(15899).study.address, "70 Rindge Ave");

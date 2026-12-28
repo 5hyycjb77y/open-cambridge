@@ -31,7 +31,8 @@ import { exteriorSource } from "./district-sources.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
 import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { stationWork, districtStudy, districtSites, districtSeats, districtLayer, terraceLift, districtHeight } from "./districts.mjs";
-import { studyFor, illustrationHeight } from "./avenue-catalog.mjs";
+import { drawnOnFootprint } from "./shared-peak.mjs";
+import { studyFor, estimatedHeight, illustrationHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
@@ -1688,10 +1689,10 @@ function inBlock(b, x, y) {
   // Tall illustrated fronts on footprints without a survey mesh cost no
   // tile fetch. Keep those roofs and their openings with the skyline. A
   // taller municipal height can describe a whole multi-wing complex.
-  if (!state.plain && !b[6] && near(b.box, x, y, walkDetail.skyline)) {
-    if (state.avenue && studyFor(b)?.[3] >= 50) return true;
+  if (!state.plain && near(b.box, x, y, walkDetail.skyline)) {
+    if (state.avenue && estimatedHeight(b) >= 50) return true;
     const site = state.districts && districtStudy(b, terrain.enabled);
-    if ((site?.peak ?? site?.height) >= 50) return true;
+    if ((!b[6] || drawnOnFootprint(b, site)) && (site?.peak ?? site?.height) >= 50) return true;
   }
   // Keep the lightweight, painted wall just past the edge of its tile
   // window when the neighborhood study and the survey are both present.
@@ -1947,6 +1948,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     all: nearby, near: loaded ? [...loaded] : group, x, y, group: h,
     mobile: innerWidth < 700, trimCell: walkDetail.facadeCell, skylineRange: walkDetail.skyline,
     modelFor(row) {
+      const b = byRow.get(row);
+      if (state.districts && drawnOnFootprint(b, districtStudy(b, terrain.enabled))) return;
+      if (state.avenue && estimatedHeight(b)) return;
       const model = modelFor(row);
       if (model || !state.memorial || !bankPeaks.has(row)) return model;
       return waterfrontProfile(records, byRow.get(row));

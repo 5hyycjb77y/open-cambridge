@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
+import { sharedPeak } from "./shared-peak.mjs";
 import { ensureTiles, fallback, houses, modelFor, skylinePaint } from "./houses.js";
 import { readCity } from "./context.js";
 import { northCatalog } from "./avenue-north.mjs";
@@ -38,18 +39,23 @@ test("every illustrated shop has its original snapshot row, structure class and 
 });
 
 test("only unmatched buildings use a drawn height, and the roof stays on the walls", () => {
-  let count = 0;
+  let count = 0, modeled = 0;
   for (const b of studies) {
     const suggested = studyFor(b)[3];
     if (!suggested) continue;
     if (centralCatalog[b[4]]) count++;
-    assert.equal(b[6], null, "City mesh now available for " + b[4]);
+    // The drawing stays beside a City model kept despite a shared peak.
+    if (b[6]) {
+      assert.ok(sharedPeak(b), "City mesh now available for " + b[4]);
+      modeled++;
+    }
     const snapshot = structuredClone(b);
     const projected = illustrationHeight(b);
     assert.equal(projected, suggested);
     const matched = b.slice();
-    matched[6] = ["", 0, "", "", 87.15];
-    assert.equal(illustrationHeight(matched), 87.15);
+    // A model that agrees with the mapped peak retires the estimate.
+    matched[6] = ["", 0, "", "", b[1] + 1];
+    assert.equal(illustrationHeight(matched), b[1] + 1);
     for (const [arg, expected] of [
       [undefined, b[1]],
       [projected, projected],
@@ -64,6 +70,7 @@ test("only unmatched buildings use a drawn height, and the roof stays on the wal
   }
   assert.equal(count, 20);
   assert.equal(rows.get(17034)[1], 193.6);
+  assert.equal(modeled, 43);
   assert.equal(illustrationHeight(rows.get(17034)), 42.65);
 });
 

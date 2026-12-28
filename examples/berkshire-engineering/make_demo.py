@@ -6,7 +6,7 @@ from exchange import *
 from rerun_bridge import adapt_dynamic, verify_dynamic
 ROOT=P
 def build_data(scenarios):
-    ib,tb=read(P.parent/"berkshire/index.json"),read(P.parent/"berkshire/7_3.json")
+    ib,tb=read(P/"fixtures/block-index.json"),read(P.parent/"berkshire/7_3.json")
     q=raw(context(ib,tb))
     data={"tile":strict(tb),"tile_text":tb.decode(),"index_text":ib.decode(),"request":strict(q),"request_text":q.decode(),"results":{},"checks":{},"result_texts":{},"evidence_texts":{},"receipt_hashes":{},"scenario_labels":{},"withheld_reasons":{}}
     for label,eb,pin in scenarios:

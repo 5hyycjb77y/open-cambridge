@@ -83,7 +83,7 @@ def building_dates():
                   for b in data['B'] if b[2] == 'BLDG'}
     observed = exteriors(DATA / 'exterior-observations.json', 'cambridge-' + EDITION, identities)
     models = {int(r['row']):r for r in csv.DictReader((WALK/'tiles'/'models.csv').open())}
-    assert len(data['P'])==12920 and len(data['B'])==18234 and len(models)==13567
+    assert len(data['P'])==12920 and len(data['B'])==18234 and len(models)==13793
     rows=[]
     for bid, peak, kind, _, key, lots, mesh, assessment, _, _ in data['B']:
         p = data['P'][lots[0][0]] if lots else None
@@ -103,6 +103,9 @@ def building_dates():
                 flags.append('later_project_completion')
             if peak and abs(peak-mesh[4]) >= 5:
                 flags.append('peak_gap_5ft')
+                # make_meshes.py keeps these only where the mapped peak is shared.
+                if abs(peak-mesh[4]) > max(14, .3*peak):
+                    flags.append('shared_footprint_peak')
         else:
             flags.append('no_model')
         if not lots:

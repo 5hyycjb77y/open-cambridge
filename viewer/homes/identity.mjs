@@ -2,7 +2,7 @@
 // in the browser bundle. A rebuilt snapshot must be reconciled offline
 // before its row numbers can be used for these finishes.
 export const footprint = "d79a6d197a657c5c5712a8131b430b26da6c5b4e03161162f187555a3acc3296";
-export const sites = "0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9";
+export const sites = "12099d029356052c91af0eef8224fe8fa08248dc96ab2bf01aa84012201e0c5b";
 const revision = "@@SITES@@";
 export const current = revision.startsWith("@@") || revision === sites.slice(0,12);
 

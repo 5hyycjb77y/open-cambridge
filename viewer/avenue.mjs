@@ -8,7 +8,7 @@ import { dimensions, wallTone } from "./building-geometry.mjs";
 import { shadeArchitecture } from "./architecture.js";
 import { wallSupports } from "./entry.js";
 import { districtFrames, insideRing as within, openWallRuns, wallDirection } from "./district-frames.mjs";
-import { closest, axisSegments, studyFor, illustrationHeight } from "./avenue-catalog.mjs";
+import { closest, axisSegments, studyFor, estimatedHeight, illustrationHeight } from "./avenue-catalog.mjs";
 import { roofField, shaded, streetShade } from "./avenue-light.mjs";
 import { facadeBatches } from "./avenue-batches.mjs";
 import { design, hasReturns } from "./avenue-design.mjs";
@@ -441,7 +441,7 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
     brookTrees,
     mats: textured && !facadesOnly ? streetShade(ground, mats, field, mobile) : mats,
     height(b) {
-      const estimate = !b[6] && studyFor(b)?.[3];
+      const estimate = estimatedHeight(b);
       if (estimate) affected.set(b[4], { named: true, estimate });
       return estimate || b[1];
     },
@@ -481,7 +481,7 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       if (!study) return;
       // Keep named shopfronts and tower piers consistent over the full
       // run of survey walls. Use flat windows on distant generic façades.
-      const tower = drawRange && (b[6]?.[4] ?? b[1]) >= 90;
+      const tower = drawRange && ((!estimatedHeight(b) && b[6]?.[4]) || b[1]) >= 90;
       const distant = !tower && !(named && drawRange) && distance > Math.max(drawRange, mobile ? 395 : 540);
       const wrap = named && hasReturns(b[4], study[1]);
       const parts = wallLayout(b, faces, lines, near, named, wrap);
@@ -517,7 +517,7 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
           design({ ...f, row: 0 }, pens.writer(f), art, false);
         } else design(f, pens.writer(f), art, useShops);
       }
-      if (!distant) affected.set(b[4], { named: !!named, estimate: (!b[6] && study[3]) || 0 });
+      if (!distant) affected.set(b[4], { named: !!named, estimate: estimatedHeight(b) });
       return true;
     },
     finish() {

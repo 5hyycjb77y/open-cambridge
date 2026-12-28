@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { Group } from "three";
+import { sharedPeak } from "./shared-peak.mjs";
 import { Draw } from "./campus/west-geometry.mjs";
 import { architecture } from "./campus/west-architecture.mjs";
 import roofs from "./campus/west-roofs.json" with { type: "json" };
@@ -142,7 +143,7 @@ test("the modeled dorms retain their stepped roofs and original mesh identities"
   assert.equal(roofs[3666][1][1][1].length, 2); // McCormick
   assert.equal(roofs[3659][1][2][1].length, 3); // Simmons
   assert.ok(roofs[17186][1].find(([h]) => h === 54.1)[1][0][0].every(([, z]) => z < 1176));
-  assert.equal(byRow.get(16847)[6], null);
+  assert.ok(sharedPeak(byRow.get(16847)));
 });
 
 import { useCampusModel } from "./campus/walk-priority.mjs";

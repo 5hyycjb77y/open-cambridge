@@ -3,7 +3,7 @@
 Run after buildings.py. Built with Python 3.13, NumPy 2.5.5 and Shapely 2.1.2.
 Supply --buildings to use a buildings.json outside the repository root.
 """
-import argparse, collections, csv, hashlib, io, json, math, struct, urllib.request, zipfile
+import argparse, collections, csv, hashlib, io, json, math, struct, sys, urllib.request, zipfile
 from pathlib import Path
 import numpy as np
 import shapely as sh
@@ -14,6 +14,7 @@ ORIGIN = (761000, 2963000)
 OBJ_ORIGIN = (731100, 2902900)
 TEMPLATE = "https://cambmagisdata.blob.core.windows.net/camb3d/Camb3D_{}_2023_Bulding_Models_OBJ.zip"
 ROOT = Path(__file__).resolve().parent
+ELEVATIONS = ("BASE_ELEV", "ELEV_SL", "TOP_SL", "ELEV_GL", "TOP_GL")
 TILES = sorted("C-1 C-2 C-3 D-1 D-2 D-3 E-1 E-2 E-3 E-4 F-2 F-3 F-4 G-3 G-4 H-3".split())
 
 
@@ -68,7 +69,34 @@ def shape_of(parts):
     return MultiPolygon([Polygon(p[0], p[1:]) for p in pp])
 
 
-def evaluate(path, data, geometries, tree, stats):
+def elevations(archive):
+    """City elevation fields by source row, from the archive buildings.py pins."""
+    sys.path.insert(0, str(ROOT.parent/'vendor'))
+    import shapefile
+    with shapefile.Reader(str(archive)) as reader:
+        return {rec.oid+1:tuple(rec[k] for k in ELEVATIONS)
+                for rec in reader.iterRecords(fields=list(ELEVATIONS))}
+
+
+def shared_peaks(data, geometries, tree, levels):
+    """Rows whose five elevation values all repeat on a footprint within one foot.
+
+    The City layer often gives every part of a connected complex one set of values.
+    Its peak then describes the tallest part, so it cannot rule out a lower model.
+    """
+    a, b = tree.query(geometries, predicate='dwithin', distance=1)
+    return {data[i][4] for i, j in zip(a, b)
+            if i != j and data[i][1] and levels[data[i][4]] == levels[data[j][4]]}
+
+
+def peak_check(height, top, shared):
+    """Compare a model with the mapped peak: agrees, shared (keep and flag) or conflict."""
+    if not top or abs(height - top) <= max(14, .30 * top):
+        return 'agrees'
+    return 'shared' if shared and height < top else 'conflict'
+
+
+def evaluate(path, data, geometries, tree, shared, stats):
     tile = path.stem
     with zipfile.ZipFile(path) as z:
         objects = {n.split('/')[1].removesuffix('_OBJ'):n for n in z.namelist() if n.endswith('.obj')}
@@ -124,7 +152,8 @@ def evaluate(path, data, geometries, tree, stats):
                 continue
             gap = base.centroid.distance(geometries[index].centroid)
             height = v[:,2].max() - ground
-            if top and abs(height - top) > max(14, .30 * top):
+            peak = peak_check(height, top, row in shared)
+            if peak == 'conflict':
                 stats['peak_conflict'] += 1
                 continue
             if gap > max(8, .10 * math.sqrt(geometries[index].area)):
@@ -134,7 +163,8 @@ def evaluate(path, data, geometries, tree, stats):
                         method="id+overlap" if named else "overlap",iou=round(iou,5),centroid_gap_ft=round(gap,3),
                         ground_ft=round(ground,4),peak_above_ground_ft=round(float(height),3),
                         footprint_peak_ft=top,credit=meta['Model_Credit'],source=meta['Model_Source'])
-            yield row, (int(bool(named)),iou,meta['Model_Date'],mid), info, v, f, ground
+            # A model that agrees with the mapped peak always wins over one that does not.
+            yield row, (int(peak == 'agrees'),int(bool(named)),iou,meta['Model_Date'],mid), info, v, f, ground
 
 
 def write_tiles(folder, winners, stats):
@@ -154,6 +184,7 @@ def write_tiles(folder, winners, stats):
                 stats['vertices'] += len(v)
                 stats['triangles'] += len(f)
                 stats[info['method']] += 1
+                stats['shared_peak'] += int(peak_check(info['peak_above_ground_ft'], info['footprint_peak_ft'], True) == 'shared')
                 all_info.append(info)
                 v = v.astype('<f4')
                 low = np.minimum(low, v[:,:2].min(axis=0))
@@ -175,6 +206,8 @@ def write_tiles(folder, winners, stats):
 
 
 def main():
+    sys.path.insert(0, str(ROOT.parent))
+    from buildings import BUILDINGS, get_archive
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--buildings',type=Path,default=ROOT.parent/'buildings.json')
     parser.add_argument('--output',type=Path,default=ROOT/'tiles')
@@ -187,12 +220,13 @@ def main():
     data = json.loads(args.buildings.read_text())
     geoms = np.asarray([shape_of(b[3]) for b in data],dtype=object)
     tree = sh.STRtree(geoms)
+    shared = shared_peaks(data,geoms,tree,elevations(get_archive(BUILDINGS)))
     stats = collections.Counter()
     winners = {}
     for tile in TILES:
         path = args.cache/(tile+'.zip')
         ensure(path,TEMPLATE.format(tile),pins['tiles'][tile]['sha256'])
-        for row,rank,info,v,f,ground in evaluate(path,data,geoms,tree,stats):
+        for row,rank,info,v,f,ground in evaluate(path,data,geoms,tree,shared,stats):
             if row in winners:
                 stats['same_footprint'] += 1
                 if rank <= winners[row][0]:

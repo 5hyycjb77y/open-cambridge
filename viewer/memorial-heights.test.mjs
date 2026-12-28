@@ -16,7 +16,7 @@ const heights = (row) => {
 test("The roof review preserves the Walk snapshot, IDs and footprint vertices", () => {
   assert.equal(
     createHash("sha256").update(siteBytes).digest("hex"),
-    "0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9",
+    "12099d029356052c91af0eef8224fe8fa08248dc96ab2bf01aa84012201e0c5b",
   );
   for (const row of [15501, 17167, 17024, 17177, 17174, 16559, 17977]) {
     const [id, , , parts] = base.get(row);
