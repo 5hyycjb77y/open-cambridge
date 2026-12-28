@@ -108,3 +108,14 @@ test("a shared plan restores the selected order or rejects the entire link", () 
     assert.throws(() => readPlan(params, rows, coverage.snapshot));
   }
 });
+
+test("measured openings match the packed details and stay separate from estimated openings", () => {
+  const measured = selected("measured");
+  assert.deepEqual(measured, new Set(Object.keys(json("../walk/house-details/index.json").rows).map(Number)));
+  const estimated = selected("openings");
+  for (const n of measured) {
+    assert.ok(byRow.get(n).model.drawn);
+    assert.ok(!estimated.has(n));
+  }
+  for (const n of [2050, 2078]) assert.ok(byRow.get(n).groups.has("outbuilding-drawing"));
+});

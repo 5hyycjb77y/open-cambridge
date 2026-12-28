@@ -4,6 +4,8 @@ import { pathToFileURL } from "node:url";
 import { availableForDrawing, localCity } from "../homes/select.mjs";
 import { districtStudy } from "../districts.mjs";
 import { sameHouse } from "../homes/identity.mjs";
+import measured from "./measured.json" with { type: "json" };
+import details from "../../walk/house-details/index.json" with { type: "json" };
 import rows from "../homes/rows.json" with { type: "json" };
 import studies from "../homes/links.json" with { type: "json" };
 
@@ -47,6 +49,17 @@ export function candidates(B,P) {
     const [[i,share]]=links, lot=P[i], main=lot?.main;
     if (partial.has(i) && !(row===15271 && id==="999-3887" && share===100 && !mesh &&
         main?.[4]===14308 && main[0]==="602-22" && lot[1]==="91-16" && lot[2]==="F_764504_2958397")) continue;
+    // Keep the two surveyed detached drawings on otherwise reserved lots.
+    // Require the exact parent, geometry, and two-building lot checked for clearance.
+    const pair = measured[row], entry = details.rows[main?.[4]];
+    if (pair && id === pair[0] && i === pair[1] && main?.[4] === pair[2] &&
+        main[0] === pair[3] && entry?.id === main[0] && entry.spec === pair[4] &&
+        entry.file === pair[5] && main.residential && !main.business &&
+        main[5].length === 1 && main[5][0][0] === i && share === 100 &&
+        B.filter(o => o[5].some(link => link[0] === i)).length === 2) {
+      found.push([row,id,i,lot[1],lot[2],share,main[4],mesh?.[0] ?? null]);
+      continue;
+    }
     if (share<94 || held.has(i) || (drawn.has(i) && !retained(b,P,drawn.get(i))) || main===b || !main?.residential ||
         !ordinary.has(main[4]) || main[5][0][0] !== i || ordinary.has(row)) continue;
     found.push([row,id,i,lot[1],lot[2],share,main[4],mesh?.[0] ?? null]);

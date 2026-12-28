@@ -219,7 +219,7 @@ function display() {
   if ($('peak')) $('peak').onclick = () => jumpTo(season, d.peakAt, 'diff');
   $('grid').textContent = int(n) + ' points · ' + study.spacing + ' ft grid';
   $('note').textContent = cfg.target.z
-    ? 'Points at ' + cfg.target.z + ' ft above grade. The plan shows ground shadows.'
+    ? 'Points at ' + cfg.target.z + ' ft above grade. Lower buildings appear as outlines.'
     : '';
   $('sourceStatus').textContent =
     study.missing.length + ' missing heights near the study area · Flat terrain';

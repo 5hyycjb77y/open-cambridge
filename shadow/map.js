@@ -33,9 +33,10 @@ function makeMap(E, city) {
     for (const sun of suns) {
       if (sun.altitude <= 0) continue;
       for (const a of [...model.old, ...model.add]) {
-        if (!a.h) continue;
-        const x = sun.dx * a.h,
-          y = sun.dy * a.h;
+        const height = a.h - (cfg.target.z || 0);
+        if (!(height > 0)) continue;
+        const x = sun.dx * height,
+          y = sun.dy * height;
         box = E.union(box, { l: a.l + x, r: a.r + x, b: a.b + y, t: a.t + y });
       }
     }
@@ -102,7 +103,7 @@ function makeMap(E, city) {
     for (const a of layers[0]) if (visible(a)) poly(ctx, a.polys, null, '#d2d4cb', 0.7);
     for (const a of layers[2]) if (visible(a)) poly(ctx, a.polys, '#ffffff');
     for (const a of layers[3]) if (visible(a)) poly(ctx, a.polys, '#c6dfe8');
-    const target = cfg.target;
+    const target = cfg.target, plane = target.z || 0;
     poly(ctx, target.polys, '#69c59566');
     const common = model.context.filter(visible);
     const base = mode === 'old',
@@ -122,9 +123,11 @@ function makeMap(E, city) {
         return c;
       }
       function sweep(c, a) {
-        if (!(a.h > 0)) return;
-        const dx = s.dx * a.h,
-          dy = s.dy * a.h;
+        // Only the portion above the horizontal receiver can cast onto it.
+        const height = a.h - plane;
+        if (!(height > 0)) return;
+        const dx = s.dx * height,
+          dy = s.dy * height;
         if (
           a.r + Math.max(0, dx) < q.l ||
           a.l + Math.min(0, dx) > q.r ||
@@ -219,11 +222,11 @@ function makeMap(E, city) {
     }
     if (cumulative && day && study && !target.z) paintHours();
     for (const a of common)
-      poly(ctx, a.polys, a.h ? '#fffef9' : palette.unknown, '#818995', compact ? 0.75 : 1);
-    for (const a of model.old) poly(ctx, a.polys, base ? palette.old : '#e7e4dc', '#526782', 1.3);
+      poly(ctx, a.polys, plane && !(a.h > plane) ? null : a.h ? '#fffef9' : palette.unknown, '#818995', compact ? 0.75 : 1);
+    for (const a of model.old) poly(ctx, a.polys, plane && !(a.h > plane) ? null : base ? palette.old : '#e7e4dc', '#526782', 1.3);
     if (!base)
       for (const a of lower ? model.alt : model.add)
-        if (a.h > 0) poly(ctx, a.polys, palette.proposal, '#113351', 1.25);
+        if (a.h > 0) poly(ctx, a.polys, a.h > plane ? palette.proposal : null, '#113351', 1.25);
     if (!base) {
       ctx.setLineDash([4, 3]);
       for (const o of model.add) if (o.h === 0) poly(ctx, o.polys, null, '#833715', 2);
@@ -381,7 +384,7 @@ function makeMap(E, city) {
     }
     if (samples && study && !cumulative && s.altitude > 0) {
       // Samples come from the worker's geometric rays at the selected elevation.
-      // The contextual shadow plan underneath remains on the ground.
+      // The swept masks use the same plane but are independent of these points.
       const r = Math.max(1, Math.min(5, scale * study.spacing * 0.37));
       study.pts.forEach(([x, y], i) => {
         const bits = samples[i],

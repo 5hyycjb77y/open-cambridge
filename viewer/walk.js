@@ -103,7 +103,7 @@ import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-pa
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { modelNote } from "./house-models.mjs";
-import { housesSteps, ensureTiles, hasHouse, hasModel, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
+import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { blockRetirement, dispose, disposeMaterials } from "./dispose.js";
 import { addExtraTrees, treeIndex, treeCard, treeHit } from "./tree-records.mjs";
@@ -4192,7 +4192,7 @@ function describe(b) {
     if (work.equipment)
       flags.push("Equipment follows 2018 City rooftop outlines. Heights and finishes are approximate.");
   }
-  if (!state.plain && hasHouse(b, solids)) flags.push(modelNote(b));
+  if (!state.plain && hasHouse(b, solids)) flags.push(modelNote(b, hasOpenings(b)));
   const joinery = solids?.userData.housingDetails?.get(b[4]);
   // An outbuilding can have its own drawing without any of the
   // assessment history or photos attached to the main house.

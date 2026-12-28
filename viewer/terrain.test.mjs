@@ -598,6 +598,28 @@ test("a lowered doorway seats its jambs while its rail and handle keep their dim
   }
 });
 
+test("a low step of a measured house gets its skirt from the bottom edges only", () => {
+  const terrain = slope(), b = box(0, 0), finish = { mat: new T.MeshBasicMaterial(), w: 1, h: 1 };
+  // A granite step from 2.6 ft below the floor to half a foot above it.
+  const tops = (appearances) => {
+    const group = new T.Group();
+    const box = new T.BoxGeometry(7, 3.1, 2).translate(10, -1.05, -10);
+    // Start each triangle one corner back, so that the top edge of a side comes first.
+    const order = [...box.index.array];
+    box.setIndex(order.map((_, i) => order[i % 3 ? i - 1 : i + 2]));
+    const step = new T.Mesh(box.toNonIndexed(), finish.mat);
+    step.userData.rows = new Uint32Array(12).fill(7);
+    group.add(step);
+    const { base } = seatBuildings(group, terrain, { find: () => b, streets: null, mats: { brick: finish, solid: finish }, appearances }).get(b);
+    const p = group.children.find((m) => m.name === "Foundations").geometry.attributes.position;
+    return Array.from({ length: p.count / 4 }, (_, i) => p.getY(4 * i + 2) - base);
+  };
+  const measured = tops(new Map([[b, { footing: new T.Color() }]]));
+  assert.equal(measured.length, 4);
+  for (const top of measured) close(top, -2.6, .001);
+  assert.ok(tops().some((top) => top > .4), "Other buildings keep their skirts");
+});
+
 test("packed paving retains its linear colors across the terrain grid", () => {
   const g = new T.PlaneGeometry(94, 81).rotateX(-Math.PI / 2).translate(-4100,0,-1500);
   const rgb = Array.from({length:g.attributes.position.count},()=>[64,128,170]).flat();

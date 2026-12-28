@@ -79,7 +79,17 @@ const { readFile } = require('node:fs/promises');
     assert.equal(await at('[data-view=alt]').getAttribute('aria-pressed'), 'true');
     assert.equal(await at('#minute').inputValue(), '703');
     await at('[data-page=summary]').click();
+    await at('#readDate').selectOption('3');
+    assert.match(await at('.impactDetail').textContent(), /43,336 lost.*445 = -97.38 min/);
+    assert.match(await at('.lossBar').innerText(), /4h 56m/);
+    await at('.impactLinks button').filter({ hasText: 'Peak' }).first().click();
+    await waitForMoment();
+    assert.equal(await at('#minute').inputValue(), '703');
+    await page.waitForFunction(() => document.querySelector("[data-view=diff]").getAttribute("aria-pressed") === "true");
+    assert.match(await at('#projectionText').textContent(), /140 ft.*projects about/);
+    await at('[data-page=summary]').click();
     await at('#readDate').selectOption('1');
+    assert.equal(await at('[data-moment]').count(), 0);
     await at('[data-page=studio]').click();
     await waitForMoment();
     assert.match(await at('#instant').innerText(), /Jun 21/);
@@ -89,6 +99,15 @@ const { readFile } = require('node:fs/promises');
     await at('#buildingTools summary').click();
     await page.waitForFunction(() => $('buildingTools').open);
     assert.deepEqual(await page.evaluate(() => view), v);
+    await at('#z').fill('30');
+    await at('#z').blur();
+    await ready();
+    await waitForMoment();
+    assert.match(await at('#mapInfo').innerText(), /30 ft plane/);
+    assert.match(await at('#projectionText').textContent(), /110 ft height/);
+    await at('#compareLink').click();
+    assert.match(await at('#compareCaption').innerText(), /horizontal plane at 30 ft/);
+    await at('[data-page=studio]').click();
     await at('#example').click();
     await ready();
     const before = await page.evaluate(() => scenario());
@@ -149,7 +168,7 @@ const { readFile } = require('node:fs/promises');
     await at('#print').click();
     await page.emulateMedia({ media: 'print' });
     await page.evaluate(() => document.fonts.ready);
-    assert.equal(await at('.sheet').count(), 11);
+    assert.equal(await at('.sheet').count(), 12);
     assert.equal(await at('.matrix img').count(), 12);
     assert.match(await at('#sheets').innerText(), /Try moving upper floors/);
     const overflow = await page.evaluate(() =>
@@ -167,7 +186,7 @@ const { readFile } = require('node:fs/promises');
     assert.deepEqual(overflow, []);
     assert.deepEqual(issues, []);
     console.log(
-      'Passed: 16 snapshots, design panels, dates, zoom, downloads, search, restore, widths and 11 print sheets.',
+      'Passed: 16 snapshots, design panels, dates, zoom, downloads, search, restore, widths and 12 print sheets.',
     );
   } finally {
     await browser.close();
