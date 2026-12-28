@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 4,284 are eligible and 4,170 emit a detail,
+December 23, 2026 snapshot, 4,441 are eligible and 4,304 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -23,7 +23,7 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 2,597 buildings have roof color estimates from paired flights or
+- 2,627 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52
@@ -70,6 +70,19 @@ doorless wings stand beside models on their own lots. No modeled
 building gets a second drawing. Selection drops the exception for a new neighbor,
 a changed spec or any extra mass or dormer in `walk-parts.json`. Recheck
 entry, stair and trim clearance in both views before restoring it.
+
+### Additional house models
+
+For [#233](https://github.com/burhanazeem/open-cambridge/pull/233), the
+same clearance check accepts 74 new pairs across 65 neighboring homes.
+The smallest accepted gap is 1.526 feet. Another 52 saved models keep
+City walls to protect tight overlaps and dependent wings. The deck fit
+check also keeps 63 of the new models out of Walk. The remaining 2,078
+new shapes appear in Illustrated. All 112 neighbors without a new model
+retain eligibility, including secondary structures. Run the selector,
+pair check and opening checks together after changing a model or parcel.
+The 2,193 saved records use estimated openings. Compare the roof and
+floor area with the source records before relying on the shape.
 
 ## Overlapping walls
 
