@@ -63,29 +63,86 @@ const generate = geometryJobs(
   () => new Worker("walk/tree-worker.js?v=@@WORKER@@"),
   (result, input) => result.patches?.length === input.patches.length &&
     result.patches.every(p => p.wood && p.leaves),
+  // A fast move can request an entire crown layer. Give the worker time
+  // to finish before falling back to rebuilding that layer on the UI thread.
+  5000,
 );
 let serial = 0;
 
-// Complementary screen-door masks let the three levels of a tree exchange
-// coverage gradually without depth sorting translucent leaves. The middle
-// level supplies stable shadows, even while walking through a transition.
+// Three calls getVertexPosition when raycasting. Match the vertex shader below
+// so that a collapsed core or a spray that has drawn in cannot take a tap
+// from the next tree. The source buffers stay unchanged for the shadow pass.
+function leafVertex(i, target) {
+  const { treeRoot, leafFade, position } = this.geometry.attributes;
+  const { level, from, to, eye } = this.userData.canopy;
+  const dx = treeRoot.getX(i) - eye.x, dz = treeRoot.getY(i) - eye.y;
+  const d = Math.sqrt(dx * dx + dz * dz);
+  if (d >= to[1] || d < (level === 1 ? from[1] : from[0])) return target.set(0, 0, 0);
+  const [lo, hi] = level === 2 ? from : to;
+  const t = T.MathUtils.clamp((d - lo) / (hi - lo), 0, 1);
+  const code = leafFade.getW(i);
+  let shift;
+  if (level === 0) {
+    shift = code < 0 ? 1 - T.MathUtils.smoothstep(t, .25, .8)
+      : code > 0 ? T.MathUtils.smoothstep(t, .65, 1) : t;
+  } else {
+    // Trees without a measured shape keep the same flat cards throughout.
+    if (!code) return target.fromBufferAttribute(position, i);
+    const start = .5 * code + (level === 1 ? .25 : 0);
+    const done = T.MathUtils.smoothstep(t, start, start + .25);
+    shift = level === 1 ? done : 1 - done;
+  }
+  if (shift === 1) return target.set(0, 0, 0);
+  target.fromBufferAttribute(position, i);
+  if (shift) {
+    target.x -= leafFade.getX(i) * shift;
+    target.y -= leafFade.getY(i) * shift;
+    target.z -= leafFade.getZ(i) * shift;
+  }
+  return target;
+}
+
+// Distance costs triangles, not leaves. The first two levels hold the same sprays, and the
+// raised middle of each settles flat before the lighter level takes over. By then a solid,
+// dark core fills a deep crown, and only the sprays buried in it are left out. Farther out,
+// each group of sprays shares one card. It grows into place before its sprays draw in, so
+// that part of the crown is always covered. Wood follows the same lines at each level, so
+// complementary screen-door masks are enough there. They also fade whole trees at the far
+// edge. The middle level supplies stable shadows, even while walking through a transition.
 function blend(mesh, level, ranges, eye) {
-  const from = ranges[level - 1] ?? [-2, -1], to = ranges[level];
-  const material = mesh.material, compile = material.onBeforeCompile;
+  const material = mesh.material, compile = material.onBeforeCompile, leaves = !!mesh.geometry.attributes.leafFade;
+  // Leaves change over a long stretch. Wood keeps its dotted mask to a short one.
+  const band = (k) => ranges[k] && [ranges[k][leaves ? 0 : 2] ?? ranges[k][0], ranges[k][1]];
+  const from = band(level - 1) ?? [-2, -1], to = band(level);
   mesh.castShadow = level === 1;
-  const key = material.customProgramCacheKey() + "-walk";
+  const key = material.customProgramCacheKey() + "-walk" + (leaves ? "-" + level : "");
   material.customProgramCacheKey = () => key;
-  mesh.userData.canopy = { from, to, eye };
+  mesh.userData.canopy = { from, to, eye, level };
+  if (leaves) mesh.getVertexPosition = leafVertex;
+  // The first two levels meet at one distance, where both are drawn the same.
+  const cover = !leaves ? "treeCoverage = smoothstep(treeBand.xz, treeBand.yw, vec2(treeDistance));"
+    : level === 0 ? "treeCoverage = vec2(1., step(treeBand.w, treeDistance));"
+    : level === 1 ? "treeCoverage = step(treeBand.yw, vec2(treeDistance));"
+    : "treeCoverage = vec2(step(treeBand.x, treeDistance), smoothstep(treeBand.z, treeBand.w, treeDistance));";
+  const turn = (a, b) => `clamp((treeDistance - treeBand.${a}) / (treeBand.${b} - treeBand.${a}), 0., 1.)`;
+  const change = !leaves ? "" : level === 0 ? `
+        float treeTurn = ${turn("z", "w")};
+        // The core fills out, then the sprays inside it draw in. Other cards settle flat.
+        transformed -= leafFade.xyz * (leafFade.w < 0. ? 1. - smoothstep(.25, .8, treeTurn) : leafFade.w > 0. ? smoothstep(.65, 1., treeTurn) : treeTurn);`
+    : `
+        float treeStart = .5 * leafFade.w${level === 1 ? " + .25" : ""};
+        float treeDone = smoothstep(treeStart, treeStart + .25, ${level === 1 ? turn("z", "w") : turn("x", "y")});
+        transformed -= leafFade.xyz * ${level === 1 ? "treeDone" : "(1. - treeDone)"};`;
   material.onBeforeCompile = (shader) => {
     compile(shader);
     shader.uniforms.treeEye = { value: eye };
     shader.uniforms.treeBand = { value: new T.Vector4(...from, ...to) };
     const vary = "varying vec2 treeCoverage;\n";
-    shader.vertexShader = vary + "attribute vec2 treeRoot; uniform vec2 treeEye; uniform vec4 treeBand;\n" +
+    shader.vertexShader = vary + (leaves ? "attribute vec4 leafFade;\n" : "") + "attribute vec2 treeRoot; uniform vec2 treeEye; uniform vec4 treeBand;\n" +
       shader.vertexShader.replace("#include <begin_vertex>", `
         #include <begin_vertex>
         float treeDistance = distance(treeRoot, treeEye);
-        treeCoverage = smoothstep(treeBand.xz, treeBand.yw, vec2(treeDistance));`)
+        ${cover}${change}`)
       .replace("#include <project_vertex>", `
         #include <project_vertex>
         // Reject entire invisible crowns before paying for leaf fragments.
@@ -97,8 +154,10 @@ function blend(mesh, level, ranges, eye) {
   };
 }
 
+// Each level, in feet: where its leaves start to change, where the level ends, and
+// where its wood starts to fade.
 export function streetCanopy(points, describe, compact) {
-  const ranges = compact ? [[32, 58], [113, 165], [555, 730]] : [[48, 78], [148, 209], [720, 1050]];
+  const ranges = compact ? [[14, 58, 32], [130, 210, 158], [555, 730]] : [[18, 78, 48], [190, 300, 235], [720, 1050]];
   const eye = new T.Vector2(), here = new T.Vector2(), last = new T.Vector2();
   let live = new Map(), center, pending = false, jump = false;
   let behind = false, settling = false;
