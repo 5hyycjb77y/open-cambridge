@@ -1,0 +1,454 @@
+{
+ "address": "25 Loomis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 12855,
+ "lot": "267C-61",
+ "building_id": "55-25",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   749488.1081444545,
+   2968672.990154762
+  ],
+  "x_axis_deg": 95.14228331862206,
+  "z0_navd88_ft": 20.144316666666622
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0135/IMG_3475_135920.JPG",
+    "taken": "2019-12-26",
+    "server_date": null,
+    "sha256": "e282e2aa25acadd8812b30ad8f0ed144410b8317f4350c724e9501574b65ffca"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_22499_19160.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/22499",
+    "exterior": [
+     [
+      "Style",
+      "GARRISON"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,530"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      750.0
+     ],
+     [
+      "DKM",
+      "Deck Masonry",
+      24.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      140.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      780.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      750.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ed71bbacf6ab3ee3339484ef3bb857ee97a803cb",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 500,
+   "covered": 1.0,
+   "median_ft": 0.03,
+   "bias_ft": -0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 500,
+   "covered": 1.0,
+   "median_ft": 0.19,
+   "bias_ft": -0.19,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 763,
+   "assessor_sqft": 750,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 62
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "25 Loomis St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.9,
+    15.1,
+    19.1
+   ],
+   "A.fr": [
+    -13.9,
+    -15.4,
+    19.1
+   ],
+   "A.bl": [
+    13.6,
+    15.1,
+    19.5
+   ],
+   "A.br": [
+    13.6,
+    -15.4,
+    19.5
+   ],
+   "A.r0": [
+    0.2,
+    -15.4,
+    26.8
+   ],
+   "A.r1": [
+    0.2,
+    15.1,
+    26.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -13.9,
+    "z": 2.6,
+    "span": [
+     4.0,
+     11.2
+    ],
+    "count": 8,
+    "run": 0.97,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -13.14,
+      14.63
+     ],
+     [
+      13.05,
+      14.45
+     ],
+     [
+      13.24,
+      -14.45
+     ],
+     [
+      -13.04,
+      -14.63
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.552,
+       -0.0023,
+       27.0075
+      ],
+      [
+       0.5641,
+       0.0049,
+       26.9709
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.75,
+     9.75
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.87
+    ],
+    "turn": [
+     -13.09,
+     0.0,
+     0.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.75,
+     0.0,
+     9.75
+    ],
+    "width": 2.9,
+    "z": [
+     13.27,
+     17.64
+    ],
+    "turn": [
+     -13.09,
+     0.0,
+     0.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.57,
+     6.57
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.87
+    ],
+    "turn": [
+     0.1,
+     -14.54,
+     90.39
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.57,
+     6.57
+    ],
+    "width": 2.9,
+    "z": [
+     13.27,
+     17.64
+    ],
+    "turn": [
+     0.1,
+     -14.54,
+     90.39
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.63,
+     -0.0,
+     9.63
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.97
+    ],
+    "turn": [
+     13.14,
+     0.0,
+     -179.62
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.63,
+     -0.0,
+     9.63
+    ],
+    "width": 2.9,
+    "z": [
+     13.37,
+     17.83
+    ],
+    "turn": [
+     13.14,
+     0.0,
+     -179.62
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.55,
+     6.55
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.92
+    ],
+    "turn": [
+     -0.04,
+     14.54,
+     -90.39
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.55,
+     6.55
+    ],
+    "width": 2.9,
+    "z": [
+     13.32,
+     17.73
+    ],
+    "turn": [
+     -0.04,
+     14.54,
+     -90.39
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -13.09,
+    "box": [
+     -1.6,
+     1.6,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -13.09,
+    "z": 2.8,
+    "span": [
+     -2.3,
+     2.3
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#ece0b8",
+   "trim": "#6c3c34",
+   "roof": "#6a625a"
+  },
+  "fill": false
+ }
+}
