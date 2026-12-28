@@ -1,0 +1,137 @@
+// Drone flight for Walk. Positions are local east/north feet, z is feet on the scene's height scale,
+// and yaw runs clockwise from grid north. The sticks follow the usual Mode 2 layout: the left stick
+// climbs and turns, the right stick flies forward, back and sideways. Let go and it holds its place.
+export const CEILING = 400; // ft above the ground, the usual U.S. limit for small drones
+export const GEAR = 0.4; // ft from the middle of the drone to its feet
+const RADIUS = 2, DECK = 4, G = 32.2;
+const PACE = {
+  normal: { fly: 34, climb: 16, sink: 14, turn: 1.7 },
+  sport: { fly: 62, climb: 26, sink: 20, turn: 2.3 },
+};
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = (rate, dt) => 1 - Math.exp(-rate * dt);
+
+export function launch(x, y, ground, yaw) {
+  return { x, y, z: ground + GEAR, vx: 0, vy: 0, vz: 0, yaw, turn: 0, pitch: 0, roll: 0, spin: 0, landed: false, rise: ground + 13, home: [x, y] };
+}
+
+// Two on-screen sticks, a gamepad and the keyboard add up. Each axis stays within -1 to 1.
+export function sticks(held, pads = {}, gamepad = null) {
+  const on = (...keys) => (keys.some((k) => held.has(k)) ? 1 : 0);
+  const axis = (i) => {
+    const v = gamepad?.axes?.[i] ?? 0;
+    return Math.abs(v) < 0.12 ? 0 : v;
+  };
+  const sum = (...v) => clamp(v.reduce((a, b) => a + b, 0), -1, 1);
+  return {
+    climb: sum(on("w"), -on("s"), -(pads.left?.[1] ?? 0), -axis(1)),
+    turn: sum(on("d"), -on("a"), pads.left?.[0] ?? 0, axis(0)),
+    ahead: sum(on("ArrowUp"), -on("ArrowDown"), -(pads.right?.[1] ?? 0), -axis(3)),
+    side: sum(on("ArrowRight"), -on("ArrowLeft"), pads.right?.[0] ?? 0, axis(2)),
+    sport: held.has("Shift") || !!gamepad?.buttons?.[5]?.pressed,
+  };
+}
+
+// What is above and below one spot. land is the walking surface, including a bridge deck. water is
+// the river, which carries on under it. top is the drawn building, or -Infinity where there is none.
+export function column({ land, water = land, top = -Infinity }, z) {
+  let floor = land, ceiling = Infinity;
+  if (land - water > 7 && z < land - DECK / 2) [floor, ceiling] = [water, land - DECK];
+  if (top > floor + 1) {
+    if (z >= top - 0.5) floor = top;
+    else return { floor, ceiling, solid: true };
+  }
+  return { floor, ceiling, solid: false };
+}
+
+export function flyDrone(from, stick, dt, survey) {
+  const d = { ...from }, pace = stick.sport ? PACE.sport : PACE.normal;
+  const here = (x, y) => column(survey(x, y), d.z);
+  const active = !!(stick.climb || stick.turn || stick.ahead || stick.side);
+  if (d.rise !== null && (stick.climb || d.z >= d.rise - 0.1)) d.rise = null;
+  if (d.landed && stick.climb > 0) d.landed = false;
+
+  d.spin += (d.landed ? 14 : 62 + 10 * Math.abs(stick.climb)) * dt;
+  d.turn += ((d.landed ? 0 : stick.turn * pace.turn) - d.turn) * ease(7, dt);
+  if (Math.abs(d.turn) < 1e-4) d.turn = 0;
+  d.yaw += d.turn * dt;
+
+  const s = Math.sin(d.yaw), c = Math.cos(d.yaw), n = Math.max(1, Math.hypot(stick.ahead, stick.side));
+  const reach = d.landed ? 0 : pace.fly / n;
+  const wx = (stick.ahead * s + stick.side * c) * reach, wy = (stick.ahead * c - stick.side * s) * reach;
+  let ax = (wx - d.vx) * 2, ay = (wy - d.vy) * 2;
+  const hard = Math.hypot(ax, ay) / 30;
+  if (hard > 1) { ax /= hard; ay /= hard; }
+  d.vx += ax * dt;
+  d.vy += ay * dt;
+  if (!wx && !wy && Math.hypot(d.vx, d.vy) < 0.05) d.vx = d.vy = 0;
+  const lift = d.landed ? 0 : d.rise !== null ? Math.min(12, (d.rise - d.z) * 2.2 + 0.5)
+    : stick.climb * (stick.climb > 0 ? pace.climb : pace.sink);
+  d.vz += (lift - d.vz) * ease(4.5, dt);
+  if (!lift && Math.abs(d.vz) < 0.02) d.vz = 0;
+
+  // It leans into the push needed to speed up, and to hold its speed against the air.
+  const px = ax + d.vx * 0.3, py = ay + d.vy * 0.3, tilt = ease(9, dt);
+  d.pitch += ((d.landed ? 0 : Math.atan((px * s + py * c) / G)) - d.pitch) * tilt;
+  d.roll += ((d.landed ? 0 : Math.atan((px * c - py * s) / G)) - d.roll) * tilt;
+
+  // Small steps, so a fast pass cannot jump through a wall. East and north are separate, so it
+  // slides along a wall instead of sticking to it.
+  d.bumped = false;
+  const steps = Math.max(1, Math.ceil(Math.hypot(d.vx, d.vy, d.vz) * dt));
+  for (let i = 0, h = dt / steps; i < steps; i++) {
+    const inside = here(d.x, d.y).solid;
+    for (const [axis, speed] of [["x", "vx"], ["y", "vy"]]) {
+      if (!d[speed]) continue;
+      const next = { x: d.x, y: d.y };
+      next[axis] += d[speed] * h;
+      const probe = { ...next };
+      probe[axis] += Math.sign(d[speed]) * RADIUS;
+      const wall = here(probe.x, probe.y);
+      if (!inside && (wall.solid || wall.floor > d.z + 1.5 || wall.ceiling < d.z + GEAR)) {
+        d[speed] = 0;
+        d.bumped = true;
+      } else d[axis] = next[axis];
+    }
+    const land = survey(d.x, d.y).land, { floor, ceiling } = here(d.x, d.y);
+    d.z += d.vz * h;
+    const high = Math.min(land + CEILING, ceiling - GEAR);
+    if (d.z > high) {
+      d.z = Math.max(floor + GEAR, high);
+      d.vz = Math.min(0, d.vz);
+      d.capped = ceiling === Infinity;
+    } else if (d.z < high - 1) d.capped = false;
+    if (d.z <= floor + GEAR) {
+      d.z = floor + GEAR;
+      if (stick.climb < 0) {
+        d.landed = true;
+        d.vx = d.vy = 0;
+      }
+      d.vz = Math.max(0, d.vz);
+    }
+  }
+  d.moving = active || !d.landed;
+  return d;
+}
+
+export const mph = (d) => Math.hypot(d.vx, d.vy, d.vz) * 0.681818;
+
+// Orbit behind the drone, or look out through its camera. The camera is steadied, so the horizon
+// stays level while the drone leans. blocked(x, y, z) keeps the view out of buildings.
+export function droneCamera(d, { yaw, orbit, elevation, zoom, seat }, blocked = () => false) {
+  const look = yaw + orbit, s = Math.sin(look), c = Math.cos(look);
+  if (seat) {
+    const tilt = clamp(-0.1 - elevation, -1.55, 0.5), h = Math.cos(tilt);
+    const eye = [d.x + Math.sin(d.yaw) * 0.9, d.y + Math.cos(d.yaw) * 0.9, d.z - 0.05];
+    return { eye, target: [eye[0] + s * h, eye[1] + c * h, eye[2] + Math.sin(tilt)] };
+  }
+  const pitch = clamp(0.27 + elevation, -0.35, 1.5), range = 8.5 * zoom, h = Math.cos(pitch), v = Math.sin(pitch);
+  const target = [d.x, d.y, d.z + 1.1 * h];
+  let r = range;
+  for (let t = 1.5; t <= range; t += 0.75)
+    if (blocked(target[0] - s * h * t, target[1] - c * h * t, target[2] + v * t)) {
+      r = Math.max(1.5, t - 0.75);
+      break;
+    }
+  return { eye: [target[0] - s * h * r, target[1] - c * h * r, target[2] + v * r], target };
+}
