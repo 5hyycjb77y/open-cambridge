@@ -50,7 +50,7 @@ This independent volunteer project uses a December 23, 2026 snapshot with 12,920
 
 [Replay traffic at 19 Cambridge intersections](https://burhanazeem.github.io/open-cambridge/central-traffic.html) using a day of City counts. Each 15-minute interval preserves the recorded mix and directions. [See the sources and simulation limits](docs/traffic-counts.md).
 
-[See typical traffic by time of day](https://burhanazeem.github.io/open-cambridge/traffic/) from Harvard Square to Kendall Square. Follow a simulated car until it parks or leaves the map, and explore simulated crashes based on historical rates. [What is measured and what is estimated](traffic/README.md).
+[See typical traffic by time of day](https://burhanazeem.github.io/open-cambridge/traffic/) across Cambridge. Follow a simulated car until it parks or leaves the map, and explore simulated crashes based on historical rates. [What is measured and what is estimated](traffic/README.md).
 
 [Walk along the Charles](https://burhanazeem.github.io/open-cambridge/walk.html?light=morning#point=-1613,-3439) to see simulated crews row from each boathouse and MIT's dinghies sail, on water that follows typical or live wind and flow. [Sources and limits](river/README.md).
 

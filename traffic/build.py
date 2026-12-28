@@ -13,7 +13,7 @@ INPUTS = HERE / "inputs"
 OX, OY = 761000, 2963000  # the project's local origin, US survey feet, EPSG:2249
 DAYS = ("weekday", "saturday", "sunday")
 # Harvard Square, Mass Ave through Central to MIT, Kendall and East Cambridge.
-VIEW = (-71.1250, 42.3570, -71.0725, 42.3785)
+VIEW = (-71.1610, 42.3515, -71.0630, 42.4045)
 COMPASS = dict(N=0, NE=45, E=90, SE=135, S=180, SW=225, W=270, NW=315)
 # Counter leg to the bearing of the street it watches. "i" arrivals, "o" departures.
 # Left out: legs that cover several streets, and readings that look wrong, such as
@@ -70,7 +70,7 @@ Cambridge St westbound west of Prospect 2024|Cambridge|Prospect|W|from"""
 FIT = dict(prior=0.5, corner=0.01, block=0.4, along=0.22)  # chosen with --test; results barely depend on them
 # Rough vehicles per hour one lane can carry in a city, then lanes each way on the few wide roads.
 LANE = {"1": 750, "2": 700, "0": 400}
-WIDE = {"Memorial Dr": 2.3, "Land Blvd": 2, "Edwin H Land Blvd": 2, "Monsignor OBrien Hwy": 2.3, "Longfellow Bridge": 1.5,
+WIDE = {"Galilei Way": 2, "Alewife Brook Pkwy": 2, "Fresh Pond Pkwy": 2, "Charlestown Ave": 2, "BU Bridge": 2, "Memorial Dr": 2.3, "Land Blvd": 2, "Edwin H Land Blvd": 2, "Monsignor OBrien Hwy": 2.3, "Longfellow Bridge": 1.5,
         "River Street Bridge": 2.3, "Western Avenue Bridge": 2.3}
 
 
@@ -451,9 +451,11 @@ def main():
             q = "weekend" if d != "weekday" else next(p for p, (_, hs) in trips.PERIODS.items() if h in hs)
             pace[d].append([list(trips.PERIODS).index(q), round(share(d, h) / float(hourly[q].sum()), 4)])
     print("trips", len(routes), "exits", len(gates), "streets without a trip", len(unused), [rows[k][0] for k in unused][:12], fit)
-    for row, beside, curb in zip(rows, lanes.measure(rows), lanes.spaces(rows, ids, project)):
-        row += [*beside, curb]
-    print("curb spaces", sum(len(r[-1]) // 2 for r in rows), "on", sum(bool(r[-1]) for r in rows), "street directions")
+    for row, beside, curb in zip(rows, lanes.measure(rows, WIDE), lanes.spaces(rows, ids, project)):
+        *beside, inner = beside
+        row += [*beside, curb] + ([inner] if inner is not None else [])
+    print("street directions with two lanes", sum(len(r) > 12 for r in rows))
+    print("curb spaces", sum(len(r[11]) // 2 for r in rows), "on", sum(bool(r[11]) for r in rows), "street directions")
     rates, c = expected_crashes(model.streets)
     spots = sorted(([label, round(p[0]), round(p[1]), round(r, 3)] for r, p, label in rates.values() if inside(*p)), key=lambda t: -t[3])
     calendar = {"weekday": 5 * 52.18, "saturday": 52.18, "sunday": 52.18}
@@ -465,7 +467,7 @@ def main():
     parts = getattr(water, "geoms", [water])
     out = {"about": "Typical vehicles per hour by street and direction, fall 2026. Coordinates are tenths of a foot east and north of (761000, 2963000) in EPSG:2249.",
            "view": [round(v) for v in (x0, y0, x1, y1)], "days": DAYS,
-           "fields": ["street", "class", "rough_capacity", "basis", "from", "to", "one_way", "line", "vehicles", "lane", "parked", "spaces"], "streets": rows,
+           "fields": ["street", "class", "rough_capacity", "basis", "from", "to", "one_way", "line", "vehicles", "lane", "parked", "spaces", "inner_lane"], "streets": rows,
            "crashes": {"from": c["from"], "through": c["through"], "clock": clock, "per_year": round(sum(s[3] for s in spots)),
                        "kinds": c["kinds"], "places": spots, "reported": c["reported"]},
            "trips": {"fields": ["starts_parked", "ends_parked", "per_hour", "streets"], "periods": list(trips.PERIODS), "pace": pace, "fit": fit, "routes": routes},

@@ -152,7 +152,9 @@ function place(c, at, px, wide) {
   return [at.x + at.dy * off, at.y - at.dx * off];
 }
 function cars(px, wide, left, right, bottom, top) {
-  const long = Math.max(4.6, Math.min(16, 15 * view.scale)), broad = Math.max(2.8, Math.min(7, 6.5 * view.scale));
+  // Smaller when the whole city is on a phone, so cars do not hide the streets.
+  const small = Math.max(0.6, Math.min(1, view.scale / 0.045));
+  const long = Math.max(4.6 * small, Math.min(16, 15 * view.scale)), broad = Math.max(2.8 * small, Math.min(7, 6.5 * view.scale));
   for (const c of carsAt(minute)) {
     if (c.id === car?.id) continue;
     const at = m.locate(city, c, minute);

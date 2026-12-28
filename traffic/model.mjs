@@ -92,11 +92,11 @@ function downhill({ feet, next }, k) {
 }
 
 export function read(data) {
-  const streets = data.streets.map(([street, major, capacity, basis, from, to, oneWay, line, vehicles, lane = 6, parked = 14, curb = []]) => {
+  const streets = data.streets.map(([street, major, capacity, basis, from, to, oneWay, line, vehicles, lane = 6, parked = 14, curb = [], inner = null]) => {
     const points = [], along = [0];
     for (let i = 0; i < line.length; i += 2) points.push([line[i] / 10, line[i + 1] / 10]);
     for (let i = 1; i < points.length; i++) along.push(along[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
-    return { street, major, capacity, basis, from, to, oneWay: !!oneWay, points, along, length: along.at(-1) || 1, vehicles, lane, parked, spaces: curb.flatMap((d, i) => (i % 2 ? [] : [[d, curb[i + 1]]])) };
+    return { street, major, capacity, basis, from, to, oneWay: !!oneWay, points, along, length: along.at(-1) || 1, vehicles, lane, inner, parked, spaces: curb.flatMap((d, i) => (i % 2 ? [] : [[d, curb[i + 1]]])) };
   });
   const into = new Map(), busy = new Set(), corner = new Map();
   streets.forEach((s, k) => {

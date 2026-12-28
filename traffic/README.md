@@ -1,14 +1,14 @@
 # Traffic by time of day
 
-This map shows how busy each street usually gets, from Harvard Square through Central Square to MIT, Kendall Square and East Cambridge. You can move the clock, follow a car from start to finish, and jump to simulated crashes. Open `traffic/` on the site.
+This map shows how busy each street usually gets, on every City street in Cambridge, from Alewife to East Cambridge. You can move the clock, follow a car from start to finish, and jump to simulated crashes. Open `traffic/` on the site.
 
-This is simulated traffic. Do not use it for navigation. The [December 27 source check](../docs/audit/mobility.md#typical-traffic) covers all 42,048 sensor averages, the six published studies, the crash and vehicle totals, and the changes to the simulation.
+This is simulated traffic. Do not use it for navigation. The [December 27 source check](../docs/audit/mobility.md#typical-traffic) covers all 42,048 sensor averages, the six published studies, the crash and vehicle totals, and earlier changes to the simulation. The map then stopped at Harvard Square. It now covers the whole city, with the same counts and the same street estimates.
 
 ## What is measured and what is estimated
 
 | Part | Basis |
 | --- | --- |
-| Motor vehicle counts, by quarter hour | 20 sensors reported in the selected fall 2026 windows. The fit uses directions at 19 sites, with 13 represented on the visible map. The counts include buses and trucks. |
+| Motor vehicle counts, by quarter hour | 20 sensors reported in the selected fall 2026 windows. The fit uses directions at 19 sites, all on the map. The counts include buses and trucks. |
 | 25 directional volumes near Harvard Square | Selected hours on one or two dates per location from 2022 to 2025, gathered in [the car-free Harvard Square study](../examples/car-free-harvard-square/). Some peak hours differ from the model times. |
 | Older daily counts | Measured 1989 to 2016, then lowered by the change that study found |
 | Street volumes on this map, including sensor locations | Estimates fitted to the counts |
@@ -24,7 +24,7 @@ The City of Cambridge publishes [sensor counts](https://data.cambridgema.gov/d/j
 
 `build.py` looks for one set of flows that agrees with the counts, keeps cars from vanishing at corners, and changes little along one street. It solves each hour separately for weekdays, Saturdays and Sundays. The tooltip shows a fitted estimate even at a counter. On the west approach to Garden Street at Massachusetts Avenue the average weekday count from 8 to 9 AM is about 919 vehicles. The model fits 527. The map interpolates between hourly values at half past each hour.
 
-`python3 traffic/build.py --test` hides each of 19 sensors in turn. It calculates the median absolute percentage error across tested directions with positive counts. Errors were 20% for a whole weekday, 24% at 8 AM and 25% at 5 PM. The largest local median for a weekday was 91% at Garden Street and Mass Ave. [Results by site](accuracy.json) include six outside the visible map. This test cannot measure accuracy on streets that have no counter.
+`python3 traffic/build.py --test` hides each of 19 sensors in turn. It calculates the median absolute percentage error across tested directions with positive counts. Errors were 20% for a whole weekday, 24% at 8 AM and 25% at 5 PM. The largest local median for a weekday was 91% at Garden Street and Mass Ave. All sites in the [results](accuracy.json) are on the map. This test cannot measure accuracy on streets that have no counter.
 
 The model [infers UTC](../docs/audit/mobility.md#reading-the-sensor-clock) from identifiers and the one-hour shift in weekday profiles after November 1, 2026. The City time field has no offset. We convert to Cambridge time and use September 8 to December 18, omitting October 12, October 31–November 1, November 11 and November 25–29. Each quarter hour is averaged across days when the site reported at least one row. A missing leg can still lower its average if another leg reported.
 
@@ -32,13 +32,13 @@ Some sensor directions are left out because they cover more than one street or l
 
 ## Every car has a whole trip
 
-`trips.py` makes 7,000 routes that obey one-way streets. Each starts and ends at a parking place or where a street leaves the map. Route weights are fitted to the estimated flows. Across street directions with more than 50 estimated vehicles per hour, the median difference is about 15% depending on the period. Individual streets can differ much more.
+`trips.py` makes 11,000 routes that obey one-way streets. Each starts and ends at a parking place or where a street leaves the map. Route weights are fitted to the estimated flows. Across street directions with more than 50 estimated vehicles per hour, the median difference is about 15% depending on the period. Individual streets can differ much more.
 
 The tests check that each car drives without jumps until it parks or leaves. A parked car stays on the map until an hour after it set off. The one you follow stays longer.
 
 The route groups have different numbers of departures per hour. The model now blends expected starts from both groups as the clock crosses a period boundary. A two-minute interval near 7 PM can therefore have both evening and night trips. The [comparison chart](../docs/audit/traffic-rates.svg) shows the effect. Individual departure counts vary with the simulation seed.
 
-Many sets of trips could explain the same traffic. These are plausible, not observed. About 42% of trip ends are parking places, and that share depends on `PARKED` and `SHORT` in `trips.py`. How many trips end on a block follows the [curb parking estimate](../parking/) by Jason Furman, plus a small allowance for driveways, lots and garages.
+Many sets of trips could explain the same traffic. These are plausible, not observed. About 61% of trip ends are parking places, and that share depends on `PARKED` and `SHORT` in `trips.py`. How many trips end on a block follows the [curb parking estimate](../parking/) by Jason Furman, plus a small allowance for driveways, lots and garages. `room` caps how many cars an hour can start or end on one block, so none set off from a parkway with nowhere to park. That cap is our rough guess.
 
 ## Where cars park
 
@@ -64,17 +64,17 @@ Limits: the Census counts jobs, not car trips, so it includes people who take th
 
 City records list 7,477 crashes from 2021 through 2025, including events involving bicycles or pedestrians. The builder assigns 6,393 to a corner or block by coordinates or street names, then saves only totals. The 1,084 that could not be placed raise all modeled rates by the same factor. Individual points can be misassigned.
 
-The locations and times are random draws. Where reports are scarce, the model gives more weight to rates at similar places. Hours follow the citywide pattern. The model estimates 963 crashes per year within the map, or 2.6 per day. Each label is drawn separately from [all eight citywide categories](../evidence/records/cambridge-crash-categories.json), including unknown. The labels do not predict local types or identify vehicles. A simulated crash slows nearby streets for 25 to 59 minutes, an assumption.
+The locations and times are random draws. Where reports are scarce, the model gives more weight to rates at similar places. Hours follow the citywide pattern. The model estimates 1,495 crashes per year, or 4.1 per day. That matches the City's 7,477 reports over five years. Each label is drawn separately from [all eight citywide categories](../evidence/records/cambridge-crash-categories.json), including unknown. The labels do not predict local types or identify vehicles. A simulated crash slows nearby streets for 25 to 59 minutes, an assumption.
 
 No ages, injuries or dates of single crashes are stored, and no crash shown is a real one. Vehicles are stored only as totals by model and year, apart from where or when they crashed. Plates are never downloaded.
 
 ## In Walk
 
-In [Walk](../walk.html), enable **Display > Simulated traffic** to see trips on today's illustrated streets from Harvard Square to Kendall Square. Traffic is off by default. Walk loads the simulation data only when you turn it on, choose **Drive**, or open a traffic link. Geometry, underground, network and alternative street designs hide these cars.
+In [Walk](../walk.html), enable **Display > Simulated traffic** to see trips on today's illustrated streets anywhere in Cambridge. Traffic is off by default. Walk loads the simulation data only when you turn it on, choose **Drive**, or open a traffic link. Geometry, underground, network and alternative street designs hide these cars.
 
 `walk.html?cars=weekday-1050` opens a weekday at 5:30 PM. `?cars=1` uses Cambridge's current time. An optional third field, as in `?cars=weekday-1050-2`, preserves a day generated by **Try another day**. Traffic follows the Time Machine's local clock. During fast sky playback cars disappear until playback stops. Taking a ride pauses the sky and advances traffic in real time.
 
-`lanes.py` measures where each lane runs from Walk's road outlines. `drive.mjs` keeps cars in those lanes, queues them, has them give way at corners, and parks them one to a space. This can put a car some seconds behind its place on the map page, or on a nearby block when its own is full. A car that falls more than 220 feet behind stops waiting at corners, so nothing locks up. That is a shortcut, not how people drive.
+`lanes.py` measures where each lane runs from Walk's road outlines. Streets listed as `WIDE` in `build.py`, such as Memorial Drive and Alewife Brook Parkway, get two lanes each way where the pavement has room. `drive.mjs` keeps cars in those lanes, queues them, has them give way at corners, and parks them one to a space. This can put a car some seconds behind its place on the map page, or on a nearby block when its own is full. A car that falls more than 220 feet behind stops waiting at corners, so nothing locks up. That is a shortcut, not how people drive.
 
 Cars come in six plain shapes with no badges or plates. While the simulation is visible, Walk hides its staged vehicles on Memorial Drive and in Harvard Square.
 
@@ -83,6 +83,10 @@ Cars come in six plain shapes with no badges or plates. While the simulation is 
 **Drive**, beside Walk and Bike, lists nearby cars by model and destination. Pick one to sit in the driver's seat, or select a car on the street and choose **Ride along**. The car keeps to its own trip. Drag to look around, switch to the outside view, or get out anywhere. You also get out if the car leaves the map or turns into a lot.
 
 **Take the wheel** hands the car to you. `viewer/take-wheel.mjs` runs the Charles Circuit's own driving code for gas, brakes, boost and steering, and adds open streets, reverse, curbs and other cars. Top speed is 40 mph, or 60 with boost, so the city can load ahead of you. The car then leaves the simulation. Others stop behind it, and get stuck there if you do not move. Curbs come from the City's road outlines, or from lane widths where a bridge has none. It is a toy, not a driving simulator, and ignores one-way streets and signals.
+
+## Where the estimate is weakest
+
+Sensors cluster around Kendall Square and along Massachusetts Avenue. Of 4,329 street directions, 120 have a sensor, 25 a recent count and 361 an older one. The other 3,823 are estimated from their neighbors, and the tooltip says so. North and West Cambridge side streets depend most on this. State roads at the edge, such as Route 2 at Alewife, have no City count and are probably too quiet here.
 
 ## Rebuild
 

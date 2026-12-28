@@ -705,7 +705,7 @@ function carPanel(machine, paused = false) {
   for (const id of ["carDay", "carRail", "carNow"]) $(id).disabled = machine || !!ride?.car;
   $("carRail").setAttribute("aria-valuetext", cars.clock());
   put("carNote", paused ? "Pause the Time Machine to show simulated cars at the selected time."
-    : !cars.covers(s.x, s.y) ? "No simulated traffic here. It covers Harvard Square to Kendall Square."
+    : !cars.covers(s.x, s.y) ? "No simulated traffic here. It covers Cambridge."
     : (machine ? "Following the Time Machine, " + DAY_NAMES[cars.day].toLowerCase() + ". " : "") +
       (cars.moving === 1 ? "1 car driving nearby." : cars.moving + " cars driving nearby.") + (cars.chosen ? "" : " Select one for its details."));
   if (!$("carOffers").hidden && performance.now() - offered > 4000 && !$("carOffers").matches(":hover,:focus-within")) listOffers();
@@ -759,7 +759,7 @@ async function drive() {
   // Loading may finish after the visitor has chosen another mode.
   if (!$("cars").checked || !cars || state.auto || state.roof || localView || ride || trips?.visible) return;
   const s = at();
-  if (!cars.covers(s.x, s.y)) return notice("No simulated cars here. Drive works from Harvard Square to Kendall Square.", 5000);
+  if (!cars.covers(s.x, s.y)) return notice("No simulated cars here. Drive works across Cambridge.", 5000);
   cars.choose(null);
   carsMoved = true;
   tickCars(0);
