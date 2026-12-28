@@ -109,7 +109,7 @@ def coverage():
         score = record["check"]["model"]
         passed = int(record["gate"]["pass"])
         if visible:
-            require(visible[0] == b[0] and visible[-2:] == [passed, score.get("median_ft")],
+            require(visible[0] == b[0] and visible[6:8] == [passed, score.get("median_ft")],
                     f"Stale Walk model {row}")
         floor = record["check"].get("first_floor") or {}
         area = floor.get("assessor_sqft")
