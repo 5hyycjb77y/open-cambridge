@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,931 are eligible and 3,801 emit a detail,
+December 23, 2026 snapshot, 3,798 are eligible and 3,672 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -23,7 +23,7 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 2,624 buildings have roof color estimates from paired flights or
+- 2,535 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52
@@ -92,6 +92,17 @@ exclude two roofs extending past their walls (6047 and 13598). Of 33 homes
 sharing parcels with the new records, all remain eligible. The 26 additional
 clearance checks include six doorless wings on the same lot as a new model.
 Their gaps exceed eight feet. The smallest gap across all 26 is 2.507 feet.
+
+For rows 4000–4999 in [#243](https://github.com/burhanazeem/open-cambridge/issues/243),
+Walk uses 184 of 199 additional models read from saved assessor photos.
+Eight keep City walls in `city-walls.json` because their surveyed solar
+panels or rooftop shapes use those roof planes. Seven more in
+`neighbor-walls.json` protect six neighbors closer than 1.5 feet and one
+dependent wing. 157 additional clearance checks cover 101 neighbors, with a
+smallest gap of 1.579 feet. Two doorless wings, 4162 and 4917, clear the
+new models beside them by more than ten feet. The wing on row 252 loses
+its automatic detail because its lots overlap two of the new models. Its
+gaps stay on file so that the shed on 246 keeps its drawing.
 
 [73–75 Otis Street](../../walk.html?light=day#F_769423_2960370~row-5972)
 is a separate measured drawing from [#249](https://github.com/burhanazeem/open-cambridge/pull/249).

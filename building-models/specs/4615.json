@@ -1,0 +1,1505 @@
+{
+ "address": "12 Howard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4615,
+ "lot": "125-16",
+ "building_id": "629-24",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761459.5545229999,
+   2957887.023799205
+  ],
+  "x_axis_deg": 6.703619645575391,
+  "z0_navd88_ft": 14.960599999999822
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9684.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:29:52 GMT",
+    "sha256": "75ca04e5ee67cf27928dd7bb3375bee0d5718d71e7a7ace973955f0baf69a4f2"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9684",
+    "exterior": [
+     [
+      "Style",
+      "GEN-OFFICE"
+     ],
+     [
+      "Occupancy",
+      "Church"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "RUBBER-MEMBRAN"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "6080"
+     ],
+     [
+      "Year Built",
+      "1930"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 2652,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.03,
+   "within_1ft": 0.994,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2652,
+   "covered": 1.0,
+   "median_ft": 1.48,
+   "bias_ft": 1.46,
+   "within_1ft": 0.28,
+   "over_3ft": 0.003
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 3090,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 25,
+   "photo": 58,
+   "guess": 117
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8504277572951194,
+    -1.2232748671064606,
+    1.4386482796557123,
+    -67.68547141568767,
+    12.743075009865002,
+    3.6854880445701967,
+    1188.667745660538
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.9982856312680168,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "12 Howard St",
+  "notes": [
+   "The number 12 on the middle door matches the record address. The recessed middle, the parapet that rises to the center and the wide stair with two solid side walls all show in both the photo and the laser.",
+   "The photo was solved on window sills the laser hit at 9.6 and 19.3 ft, both building corners and the edges of the recess. The door sill then read 7.4 ft and the parapet 28.2 ft, against 7.3 and 28.0 ft in the laser, which were not used in the solve.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/9684.jpg (SHA-256 75ca04e5ee67cf27928dd7bb3375bee0d5718d71e7a7ace973955f0baf69a4f2, date unknown), corners missed by a median 2.0 px of 1600.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "A tree hides half of each left front window. Their width copies the right side. The right basement door is mostly behind the stair wall and is a guess.",
+   "No photo shows the sides or rear. Their windows are guesses.",
+   "The laser shows a landing near 6.8 ft and an outside stair that climbs to about 18 ft at the rear. Both are simple shapes with no railings, and more returns near 9 ft at the right rear corner are not modeled.",
+   "The boxed shape on the left side of the roof near the rear is from the laser. What it is, is unknown."
+  ],
+  "colors": {
+   "brick": "#70443b",
+   "trim": "#e3e5e3",
+   "frame": "#e3e5e3",
+   "door": "#c2c8a6",
+   "deck": "#9b4235",
+   "panel": "#26282b",
+   "concrete": "#b5b5ab",
+   "roof": "#77746f"
+  },
+  "blank": [
+   "front main block",
+   "front left front section",
+   "front right front section",
+   "right left front section",
+   "left right front section",
+   "left left front section",
+   "right right front section",
+   "back left front section",
+   "back right front section",
+   "front middle parapet",
+   "left middle parapet",
+   "right middle parapet",
+   "back middle parapet",
+   "front raised parapet",
+   "left raised parapet",
+   "right raised parapet",
+   "back raised parapet",
+   "front left stair wall",
+   "left left stair wall",
+   "right left stair wall",
+   "back left stair wall",
+   "front right stair wall",
+   "left right stair wall",
+   "right right stair wall",
+   "back right stair wall"
+  ],
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      410,
+      306,
+      -38.150000000000006,
+      14.6,
+      19.3
+     ],
+     [
+      703,
+      327,
+      -36.95,
+      7.1,
+      19.5
+     ],
+     [
+      1019,
+      334,
+      -36.95,
+      -3.1,
+      19.45
+     ],
+     [
+      1146,
+      337,
+      -36.95,
+      -7.5,
+      19.5
+     ],
+     [
+      1500,
+      617,
+      -38.150000000000006,
+      -17.1,
+      9.7
+     ],
+     [
+      418,
+      670,
+      -38.150000000000006,
+      14.6,
+      9.7
+     ],
+     [
+      716,
+      971,
+      -47.6,
+      9.5,
+      2.5
+     ]
+    ],
+    "edges": [
+     [
+      167,
+      15,
+      148,
+      753,
+      -37.95,
+      20.6
+     ],
+     [
+      1487,
+      246,
+      1595,
+      644,
+      -37.95,
+      -20.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -1.6,
+     0.8,
+     -1.7,
+     0.6
+    ],
+    "z": [
+     26.2,
+     32.3
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     18.9,
+     24.3,
+     11.8,
+     20.0
+    ],
+    "base": 25.3,
+    "top": {
+     "planes": [
+      [
+       0.568,
+       0.0,
+       17.79
+      ],
+      [
+       -0.568,
+       0.0,
+       42.35
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "main block",
+    "area": [
+     -36.75,
+     38.3,
+     -20.6,
+     20.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.234,
+       30.93
+      ],
+      [
+       0,
+       -0.234,
+       30.92
+      ],
+      [
+       0,
+       0,
+       29.15
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.2,
+     0.2,
+     0.2
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left front section",
+    "area": [
+     -37.95,
+     -36.6,
+     10.9,
+     20.6
+    ],
+    "top": 28.0,
+    "material": "brick",
+    "roof": "concrete",
+    "overhang": 0.12,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right front section",
+    "area": [
+     -37.95,
+     -36.6,
+     -20.6,
+     -11.3
+    ],
+    "top": 27.95,
+    "material": "brick",
+    "roof": "concrete",
+    "overhang": 0.12,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "middle parapet",
+    "area": [
+     -36.75,
+     -35.7,
+     -11.3,
+     10.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.19,
+       30.95
+      ],
+      [
+       0,
+       -0.19,
+       30.95
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "concrete",
+    "overhang": 0.12,
+    "from": "laser",
+    "base": 25.5
+   },
+   {
+    "type": "mass",
+    "name": "raised parapet",
+    "area": [
+     -36.75,
+     -35.8,
+     -3.8,
+     3.8
+    ],
+    "top": 31.0,
+    "material": "brick",
+    "roof": "concrete",
+    "overhang": 0.12,
+    "from": "laser",
+    "base": 29.5
+   },
+   {
+    "type": "window",
+    "name": "left upper window",
+    "wall": "front",
+    "at": -37.95,
+    "box": [
+     14.8,
+     16.9,
+     19.35,
+     24.85
+    ],
+    "from": "photo",
+    "trim": "none",
+    "grid": [
+     3,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left lower window",
+    "wall": "front",
+    "at": -37.95,
+    "box": [
+     14.8,
+     16.9,
+     9.75,
+     15.25
+    ],
+    "from": "photo",
+    "trim": "none"
+   },
+   {
+    "type": "window",
+    "name": "right upper window",
+    "wall": "front",
+    "at": -37.95,
+    "box": [
+     -16.85,
+     -14.8,
+     19.35,
+     24.5
+    ],
+    "from": "photo",
+    "trim": "none",
+    "grid": [
+     3,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right lower window",
+    "wall": "front",
+    "at": -37.95,
+    "box": [
+     -16.85,
+     -14.8,
+     9.75,
+     15.3
+    ],
+    "from": "photo",
+    "trim": "none",
+    "grid": [
+     3,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "middle left window",
+    "wall": "front",
+    "at": -36.75,
+    "box": [
+     3.75,
+     6.8,
+     19.55,
+     25.2
+    ],
+    "from": "photo",
+    "trim": "none",
+    "grid": [
+     4,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "middle right window",
+    "wall": "front",
+    "at": -36.75,
+    "box": [
+     -7.05,
+     -4.1,
+     19.55,
+     25.05
+    ],
+    "from": "photo",
+    "trim": "none",
+    "grid": [
+     4,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left basement window",
+    "wall": "front",
+    "at": -37.95,
+    "box": [
+     13.1,
+     15.25,
+     1.0,
+     5.7
+    ],
+    "from": "photo",
+    "trim": "none",
+    "grid": [
+     2,
+     2
+    ],
+    "both": true
+   },
+   {
+    "type": "dormer",
+    "name": "arched window frame",
+    "wall": "front",
+    "at": -36.85,
+    "center": 0,
+    "width": 5.35,
+    "depth": 0.20000000000000143,
+    "z0": 19.45,
+    "eave": 25.0,
+    "peak": 28.0,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "trim",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "arched window glass",
+    "wall": "front",
+    "at": -36.9,
+    "center": 0,
+    "width": 4.65,
+    "depth": 0.24999999999999858,
+    "z0": 19.8,
+    "eave": 25.0,
+    "peak": 27.65,
+    "head": "arc",
+    "material": "glass",
+    "cheeks": "glass",
+    "roof": "glass",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arched window bar 0.8",
+    "area": [
+     -37.0,
+     -36.75,
+     0.66,
+     0.9400000000000001
+    ],
+    "z": [
+     19.6,
+     24.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arched window bar -1.0",
+    "area": [
+     -37.0,
+     -36.75,
+     -1.1400000000000001,
+     -0.86
+    ],
+    "z": [
+     19.6,
+     24.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arched window rail",
+    "area": [
+     -37.0,
+     -36.75,
+     -2.6,
+     2.6
+    ],
+    "z": [
+     24.8,
+     25.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left upper sill",
+    "area": [
+     -38.17,
+     -37.85,
+     14.6,
+     17.1
+    ],
+    "z": [
+     18.8,
+     19.3
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left lower sill",
+    "area": [
+     -38.17,
+     -37.85,
+     14.6,
+     17.1
+    ],
+    "z": [
+     9.2,
+     9.7
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right upper sill",
+    "area": [
+     -38.17,
+     -37.85,
+     -17.1,
+     -14.5
+    ],
+    "z": [
+     18.8,
+     19.3
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right lower sill",
+    "area": [
+     -38.17,
+     -37.85,
+     -17.1,
+     -14.5
+    ],
+    "z": [
+     9.2,
+     9.7
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle left sill",
+    "area": [
+     -36.97,
+     -36.65,
+     3.4,
+     7.1
+    ],
+    "z": [
+     19.0,
+     19.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arched sill",
+    "area": [
+     -36.97,
+     -36.65,
+     -3.1,
+     2.9
+    ],
+    "z": [
+     18.95,
+     19.45
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle right sill",
+    "area": [
+     -36.97,
+     -36.65,
+     -7.5,
+     -3.8
+    ],
+    "z": [
+     19.0,
+     19.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "basement sill",
+    "area": [
+     -38.17,
+     -37.85,
+     12.9,
+     15.4
+    ],
+    "z": [
+     0.44999999999999996,
+     0.95
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle left lintel",
+    "area": [
+     -36.85,
+     -36.65,
+     2.7,
+     7.0
+    ],
+    "z": [
+     25.3,
+     26.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle right lintel",
+    "area": [
+     -36.85,
+     -36.65,
+     -7.1,
+     -3.0
+    ],
+    "z": [
+     25.2,
+     26.25
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel over doors",
+    "area": [
+     -36.87,
+     -36.65,
+     -10.5,
+     10.0
+    ],
+    "z": [
+     15.9,
+     16.85
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "raised middle of door lintel",
+    "area": [
+     -36.87,
+     -36.65,
+     -2.3,
+     2.4
+    ],
+    "z": [
+     16.8,
+     17.3
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left boarded doorway",
+    "area": [
+     -36.87,
+     -36.65,
+     4.1,
+     9.5
+    ],
+    "z": [
+     7.35,
+     15.7
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left doorway rail",
+    "area": [
+     -36.95,
+     -36.75,
+     4.1,
+     9.5
+    ],
+    "z": [
+     14.05,
+     14.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left doorway left jamb",
+    "area": [
+     -36.95,
+     -36.75,
+     9.260000000000002,
+     9.5
+    ],
+    "z": [
+     7.35,
+     15.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left doorway right jamb",
+    "area": [
+     -36.95,
+     -36.75,
+     4.1,
+     4.34
+    ],
+    "z": [
+     7.35,
+     15.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right boarded doorway",
+    "area": [
+     -36.87,
+     -36.65,
+     -9.75,
+     -4.35
+    ],
+    "z": [
+     7.35,
+     15.7
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right doorway rail",
+    "area": [
+     -36.95,
+     -36.75,
+     -9.75,
+     -4.35
+    ],
+    "z": [
+     14.05,
+     14.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right doorway left jamb",
+    "area": [
+     -36.95,
+     -36.75,
+     -4.59,
+     -4.35
+    ],
+    "z": [
+     7.35,
+     15.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right doorway right jamb",
+    "area": [
+     -36.95,
+     -36.75,
+     -9.75,
+     -9.510000000000002
+    ],
+    "z": [
+     7.35,
+     15.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle door transom board",
+    "area": [
+     -36.87,
+     -36.65,
+     -2.8,
+     2.6
+    ],
+    "z": [
+     14.1,
+     15.7
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "middle door left leaf",
+    "wall": "front",
+    "at": -36.75,
+    "box": [
+     -0.12,
+     2.35,
+     7.4,
+     14.0
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "middle door right leaf",
+    "wall": "front",
+    "at": -36.75,
+    "box": [
+     -2.6,
+     -0.16,
+     7.4,
+     14.0
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right basement door",
+    "wall": "front",
+    "at": -37.95,
+    "box": [
+     -18.3,
+     -15.3,
+     -2.2,
+     4.6
+    ],
+    "glass_from": 0.92,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left upper vent",
+    "area": [
+     -38.0,
+     -37.85,
+     18.95,
+     20.0
+    ],
+    "z": [
+     7.4,
+     8.55
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right upper vent",
+    "area": [
+     -38.0,
+     -37.85,
+     -20.2,
+     -19.1
+    ],
+    "z": [
+     7.5,
+     8.55
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -38.05,
+     -36.75,
+     -10.1,
+     9.6
+    ],
+    "z": [
+     "ground",
+     7.35
+    ],
+    "material": "concrete",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "front stair",
+    "wall": "front",
+    "at": -38.05,
+    "z": 7.35,
+    "span": [
+     -10.0,
+     9.5
+    ],
+    "count": 13,
+    "run": 0.73,
+    "material": "concrete",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left stair wall",
+    "area": [
+     -44.5,
+     -36.75,
+     9.5,
+     10.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       7.5
+      ],
+      [
+       0.83,
+       0,
+       39.55
+      ]
+     ]
+    },
+    "material": "deck",
+    "roof": "deck",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left stair wall end",
+    "area": [
+     -47.6,
+     -44.4,
+     9.5,
+     10.88
+    ],
+    "z": [
+     "ground",
+     2.5
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right stair wall",
+    "area": [
+     -44.5,
+     -36.75,
+     -11.28,
+     -9.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       7.5
+      ],
+      [
+       0.83,
+       0,
+       39.55
+      ]
+     ]
+    },
+    "material": "deck",
+    "roof": "deck",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right stair wall end",
+    "area": [
+     -47.6,
+     -44.4,
+     -11.28,
+     -9.95
+    ],
+    "z": [
+     "ground",
+     2.5
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "stair handrail 1",
+    "line": [
+     [
+      -37.4,
+      3.2,
+      7.35
+     ],
+     [
+      -47.0,
+      3.2,
+      0.2
+     ]
+    ],
+    "h": 2.7,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair handrail 2",
+    "line": [
+     [
+      -37.4,
+      -3.9,
+      7.35
+     ],
+     [
+      -47.0,
+      -3.9,
+      0.2
+     ]
+    ],
+    "h": 2.7,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair gate left",
+    "line": [
+     [
+      -47.0,
+      9.4,
+      0.25
+     ],
+     [
+      -47.0,
+      -0.5,
+      0.25
+     ]
+    ],
+    "h": 2.75,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair gate right",
+    "line": [
+     [
+      -47.0,
+      -4.0,
+      0.25
+     ],
+     [
+      -47.0,
+      -9.8,
+      0.25
+     ]
+    ],
+    "h": 2.75,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear landing",
+    "area": [
+     38.2,
+     42.8,
+     -16.1,
+     -11.5
+    ],
+    "z": [
+     6.3,
+     6.8
+    ],
+    "material": "concrete",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rear outside stair",
+    "area": [
+     38.4,
+     42.5,
+     0,
+     17.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.66,
+       7.5
+      ]
+     ]
+    },
+    "thick": 0.8,
+    "material": "panel",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "back main block 0",
+    "wall": "back",
+    "at": 38.3,
+    "centers": [
+     -15.0,
+     -4.9,
+     5.2,
+     15.3
+    ],
+    "width": 2.8,
+    "z": [
+     5.0,
+     9.6
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back main block 1",
+    "wall": "back",
+    "at": 38.3,
+    "centers": [
+     -15.0,
+     -4.9,
+     5.2,
+     15.3
+    ],
+    "width": 2.8,
+    "z": [
+     14.5,
+     19.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left main block 2",
+    "wall": "left",
+    "at": 20.6,
+    "centers": [
+     -31.6,
+     -22.3,
+     -13.0,
+     -3.7,
+     5.7,
+     15.0,
+     24.3,
+     33.6
+    ],
+    "width": 2.8,
+    "z": [
+     5.0,
+     9.6
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left main block 3",
+    "wall": "left",
+    "at": 20.6,
+    "centers": [
+     -31.6,
+     -22.3,
+     -13.0,
+     -3.7,
+     5.7,
+     15.0,
+     24.3,
+     33.6
+    ],
+    "width": 2.8,
+    "z": [
+     14.5,
+     19.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right main block 4",
+    "wall": "right",
+    "at": -20.6,
+    "centers": [
+     -31.8,
+     -23.0,
+     -14.2,
+     -5.3,
+     3.5,
+     12.3
+    ],
+    "width": 2.8,
+    "z": [
+     5.0,
+     9.6
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right main block 5",
+    "wall": "right",
+    "at": -20.6,
+    "centers": [
+     -31.8,
+     -23.0,
+     -14.2,
+     -5.3,
+     3.5,
+     12.3
+    ],
+    "width": 2.8,
+    "z": [
+     14.5,
+     19.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right main block 6",
+    "wall": "right",
+    "at": -20.6,
+    "centers": [
+     34.0
+    ],
+    "width": 2.8,
+    "z": [
+     5.0,
+     9.6
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right main block 7",
+    "wall": "right",
+    "at": -20.6,
+    "centers": [
+     34.0
+    ],
+    "width": 2.8,
+    "z": [
+     14.5,
+     19.1
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -38.6,
+    20.8,
+    26.0
+   ],
+   "A.fr": [
+    -38.6,
+    -20.8,
+    26.0
+   ],
+   "A.bl": [
+    38.5,
+    20.8,
+    26.0
+   ],
+   "A.br": [
+    38.5,
+    -20.8,
+    26.0
+   ],
+   "A.r0": [
+    -38.6,
+    0.0,
+    29.1
+   ],
+   "A.r1": [
+    38.5,
+    0.0,
+    29.1
+   ],
+   "c1.fl": [
+    -1.6,
+    0.6,
+    32.3
+   ],
+   "c1.fr": [
+    -1.6,
+    -1.7,
+    32.3
+   ],
+   "c1.bl": [
+    0.8,
+    0.6,
+    32.3
+   ],
+   "c1.br": [
+    0.8,
+    -1.7,
+    32.3
+   ],
+   "d2.fl": [
+    18.9,
+    20.0,
+    28.5
+   ],
+   "d2.fr": [
+    18.9,
+    11.8,
+    28.5
+   ],
+   "d2.bl": [
+    24.3,
+    20.0,
+    28.5
+   ],
+   "d2.br": [
+    24.3,
+    11.8,
+    28.5
+   ]
+  }
+ }
+}

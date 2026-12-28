@@ -1,0 +1,1241 @@
+{
+ "address": "35 Howard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4785,
+ "lot": "122-173",
+ "building_id": "615-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761306.985544652,
+   2958297.137644572
+  ],
+  "x_axis_deg": -173.48448633814084,
+  "z0_navd88_ft": 9.219141666666488
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/183788.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:34:03 GMT",
+    "sha256": "a707c54732c1dc28d9d36c68cc1cb68b1ee6fd58310c0ce94a42d7912d728728"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/183788",
+    "exterior": [
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1212"
+     ],
+     [
+      "Year Built",
+      "1986"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 678,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.03,
+   "within_1ft": 0.991,
+   "over_3ft": 0.007,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 678,
+   "covered": 0.948,
+   "median_ft": 0.37,
+   "bias_ft": 0.37,
+   "within_1ft": 0.922,
+   "over_3ft": 0.033
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 888,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "photo": 65,
+   "guess": 64
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "window boxes do not sit on edges in the photo"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -0.9883654075972488,
+    2.286353348918315,
+    -2.952810000255848,
+    -33.7878350404254,
+    24.660650785759355,
+    5.024472728741533,
+    1180.5974632145196
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.0684162871611713,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "35 Howard St",
+  "notes": [
+   "Photo match: the 30 ft square plan, the flat eave at 25.6 ft, both front wall corners and the far left corner land in one camera. The numbers 33 and 35 beside the two front doors are the two City address points on this building.",
+   "Two attached homes, mirrored about the middle of the front: a garage door at each end and two recessed entry doors between them.",
+   "The front is gray clapboard over a white ground floor. The left wall is cream vertical siding with two gray bands.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/183788.jpg (SHA-256 a707c54732c1dc28d9d36c68cc1cb68b1ee6fd58310c0ce94a42d7912d728728, date unknown), corners missed by a median 3.1 px of 1600.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The back and right walls are not in the photo. Their windows are guesses copied from the front.",
+   "The right garage door is mostly behind a tree. Its left edge is measured and its width copies the left one.",
+   "Shrubs hide the foot of the left wall, and leaves hide the tops of its two upper windows nearest the street.",
+   "The laser and the City outline show a deck along the back at about 8.5 ft. Its posts and rails are guesses. The City also maps stairs at its left end and a small porch outline about 6 ft off the left wall; neither can be seen and both are left out.",
+   "The check flags the front window boxes as weak on photo edges (0.54, limit 0.60). In the overlay they sit on the trim. Leaves cross the two upper windows and dappled sun breaks up the pale trim.",
+   "The laser shows a sloped bump on the roof near the street, 4 ft high. It may be a skylight or roof hatch. The photo cannot show it."
+  ],
+  "colors": {
+   "wood": "#747b7d",
+   "trim": "#d9dadb",
+   "frame": "#d5d6d4",
+   "door": "#3f3438",
+   "roof": "#8a8884",
+   "band": "#a3a7b0",
+   "panel": "#cfd1d3",
+   "deck": "#8a7d6c"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     7,
+     8.65
+    ],
+    "wall": "front",
+    "color": "#d9dadb"
+   },
+   {
+    "on": "A",
+    "z": [
+     7,
+     26
+    ],
+    "wall": "left",
+    "color": "#dad7c9"
+   },
+   {
+    "on": "ground floor",
+    "z": [
+     -5,
+     8
+    ],
+    "wall": "left",
+    "color": "#dad7c9"
+   }
+  ],
+  "blank": [
+   "left A",
+   "left ground floor",
+   "front ground floor",
+   "left front strip",
+   "right front strip",
+   "front front strip",
+   "back front strip"
+  ],
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1279,
+      334,
+      -15.5,
+      -15.4,
+      25.6
+     ],
+     [
+      172,
+      430,
+      15.0,
+      15.6,
+      25.5
+     ],
+     [
+      1099,
+      1134,
+      -14.8,
+      0,
+      0.17
+     ]
+    ],
+    "edges": [
+     [
+      534,
+      49,
+      506,
+      1182,
+      -14.8,
+      15.2
+     ],
+     [
+      1268,
+      357,
+      1337,
+      708,
+      -14.8,
+      -15.2
+     ],
+     [
+      176,
+      449,
+      138,
+      905,
+      14.6,
+      15.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -9.8,
+     -3.7,
+     -3.5,
+     4.5
+    ],
+    "base": 24.8,
+    "top": {
+     "planes": [
+      [
+       0.633,
+       0.0,
+       36.01
+      ],
+      [
+       -0.633,
+       0.0,
+       24.54
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -14.8,
+     14.6,
+     -15.2,
+     15.2
+    ],
+    "base": 7.2,
+    "top": 25.85,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.5,
+     0.4,
+     0.4
+    ],
+    "thick": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "ground floor",
+    "area": [
+     -13.4,
+     14.6,
+     -15.2,
+     15.2
+    ],
+    "top": 7.4,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave box front",
+    "area": [
+     -15.4,
+     -14.700000000000001,
+     -15.5,
+     15.5
+    ],
+    "z": [
+     25.05,
+     25.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -14.9,
+     -14.5,
+     14.5,
+     15.3
+    ],
+    "z": [
+     "ground",
+     25.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -14.9,
+     -14.5,
+     -15.3,
+     -14.8
+    ],
+    "z": [
+     "ground",
+     25.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left band low",
+    "area": [
+     -14.5,
+     14.6,
+     15.1,
+     15.28
+    ],
+    "z": [
+     7.7,
+     8.55
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left band high",
+    "area": [
+     -14.5,
+     14.6,
+     15.1,
+     15.28
+    ],
+    "z": [
+     16.6,
+     17.35
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 1",
+    "area": [
+     -14.850000000000001,
+     -14.600000000000001,
+     5.8,
+     13.85
+    ],
+    "z": [
+     0.1,
+     7.1
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 1 seam 1",
+    "area": [
+     -14.870000000000001,
+     -14.700000000000001,
+     5.8,
+     13.85
+    ],
+    "z": [
+     1.47,
+     1.53
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 1 seam 2",
+    "area": [
+     -14.870000000000001,
+     -14.700000000000001,
+     5.8,
+     13.85
+    ],
+    "z": [
+     2.87,
+     2.9299999999999997
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 1 seam 3",
+    "area": [
+     -14.870000000000001,
+     -14.700000000000001,
+     5.8,
+     13.85
+    ],
+    "z": [
+     4.269999999999999,
+     4.329999999999999
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 1 seam 4",
+    "area": [
+     -14.870000000000001,
+     -14.700000000000001,
+     5.8,
+     13.85
+    ],
+    "z": [
+     5.669999999999999,
+     5.7299999999999995
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage 1 casing 1",
+    "area": [
+     -14.92,
+     -14.700000000000001,
+     5.35,
+     5.8
+    ],
+    "z": [
+     "ground",
+     7.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage 1 casing 2",
+    "area": [
+     -14.92,
+     -14.700000000000001,
+     13.85,
+     14.299999999999999
+    ],
+    "z": [
+     "ground",
+     7.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 2",
+    "area": [
+     -14.850000000000001,
+     -14.600000000000001,
+     -14.2,
+     -6.2
+    ],
+    "z": [
+     0.1,
+     7.1
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 2 seam 1",
+    "area": [
+     -14.870000000000001,
+     -14.700000000000001,
+     -14.2,
+     -6.2
+    ],
+    "z": [
+     1.47,
+     1.53
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 2 seam 2",
+    "area": [
+     -14.870000000000001,
+     -14.700000000000001,
+     -14.2,
+     -6.2
+    ],
+    "z": [
+     2.87,
+     2.9299999999999997
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 2 seam 3",
+    "area": [
+     -14.870000000000001,
+     -14.700000000000001,
+     -14.2,
+     -6.2
+    ],
+    "z": [
+     4.269999999999999,
+     4.329999999999999
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 2 seam 4",
+    "area": [
+     -14.870000000000001,
+     -14.700000000000001,
+     -14.2,
+     -6.2
+    ],
+    "z": [
+     5.669999999999999,
+     5.7299999999999995
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage 2 casing 1",
+    "area": [
+     -14.92,
+     -14.700000000000001,
+     -14.649999999999999,
+     -14.2
+    ],
+    "z": [
+     "ground",
+     7.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage 2 casing 2",
+    "area": [
+     -14.92,
+     -14.700000000000001,
+     -6.2,
+     -5.75
+    ],
+    "z": [
+     "ground",
+     7.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry 1 sill",
+    "area": [
+     -14.850000000000001,
+     -13.4,
+     0.5,
+     4.2
+    ],
+    "z": [
+     "ground",
+     0.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door 1",
+    "wall": "front",
+    "at": -13.5,
+    "box": [
+     0.85,
+     3.85,
+     0.5,
+     6.9
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry 2 sill",
+    "area": [
+     -14.850000000000001,
+     -13.4,
+     -4.4,
+     -0.65
+    ],
+    "z": [
+     "ground",
+     0.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door 2",
+    "wall": "front",
+    "at": -13.5,
+    "box": [
+     -4.050000000000001,
+     -1.0,
+     0.5,
+     6.9
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window upper back",
+    "wall": "left",
+    "at": 15.2,
+    "box": [
+     2.8,
+     4.8,
+     20.5,
+     23.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window upper middle",
+    "wall": "left",
+    "at": 15.2,
+    "box": [
+     -0.9,
+     0.8,
+     22.6,
+     24.2
+    ],
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "left window upper front",
+    "wall": "left",
+    "at": 15.2,
+    "box": [
+     -6.3,
+     -4.7,
+     20.5,
+     23.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window middle",
+    "wall": "left",
+    "at": 15.2,
+    "box": [
+     -3.6,
+     -0.5,
+     9.4,
+     15.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back deck",
+    "area": [
+     14.5,
+     19.1,
+     -14.4,
+     12.7
+    ],
+    "z": [
+     7.8,
+     8.5
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail back",
+    "line": [
+     [
+      19.0,
+      -14.3,
+      8.5
+     ],
+     [
+      19.0,
+      12.6,
+      8.5
+     ]
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail right",
+    "line": [
+     [
+      14.7,
+      -14.3,
+      8.5
+     ],
+     [
+      19.0,
+      -14.3,
+      8.5
+     ]
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck post 1",
+    "area": [
+     18.55,
+     19.0,
+     -14.22,
+     -13.78
+    ],
+    "z": [
+     "ground",
+     7.9
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck rail post 1",
+    "area": [
+     18.85,
+     19.1,
+     -14.15,
+     -13.85
+    ],
+    "z": [
+     8.3,
+     11.5
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck post 2",
+    "area": [
+     18.55,
+     19.0,
+     -5.42,
+     -4.98
+    ],
+    "z": [
+     "ground",
+     7.9
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck rail post 2",
+    "area": [
+     18.85,
+     19.1,
+     -5.3500000000000005,
+     -5.05
+    ],
+    "z": [
+     8.3,
+     11.5
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck post 3",
+    "area": [
+     18.55,
+     19.0,
+     3.38,
+     3.8200000000000003
+    ],
+    "z": [
+     "ground",
+     7.9
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck rail post 3",
+    "area": [
+     18.85,
+     19.1,
+     3.45,
+     3.75
+    ],
+    "z": [
+     8.3,
+     11.5
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck post 4",
+    "area": [
+     18.55,
+     19.0,
+     12.08,
+     12.520000000000001
+    ],
+    "z": [
+     "ground",
+     7.9
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "deck rail post 4",
+    "area": [
+     18.85,
+     19.1,
+     12.15,
+     12.450000000000001
+    ],
+    "z": [
+     8.3,
+     11.5
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "front strip",
+    "area": [
+     [
+      -14.82,
+      15.18
+     ],
+     [
+      -14.82,
+      4.2
+     ],
+     [
+      -13.5,
+      4.2
+     ],
+     [
+      -13.5,
+      0.5
+     ],
+     [
+      -14.82,
+      0.5
+     ],
+     [
+      -14.82,
+      -0.65
+     ],
+     [
+      -13.5,
+      -0.65
+     ],
+     [
+      -13.5,
+      -4.4
+     ],
+     [
+      -14.82,
+      -4.4
+     ],
+     [
+      -14.82,
+      -15.18
+     ],
+     [
+      -13.3,
+      -15.18
+     ],
+     [
+      -13.3,
+      15.18
+     ]
+    ],
+    "top": 7.4,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry soffit",
+    "area": [
+     -14.8,
+     -13.5,
+     -4.4,
+     4.2
+    ],
+    "z": [
+     7.15,
+     7.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "right low",
+    "wall": "right",
+    "at": -15.2,
+    "centers": [
+     -9.5,
+     0,
+     9.5
+    ],
+    "width": 2.9,
+    "z": [
+     11.8,
+     15.8
+    ],
+    "style": "casement"
+   },
+   {
+    "type": "fill",
+    "name": "right high",
+    "wall": "right",
+    "at": -15.2,
+    "centers": [
+     -9.5,
+     0,
+     9.5
+    ],
+    "width": 2.9,
+    "z": [
+     20.2,
+     24.2
+    ],
+    "style": "casement"
+   },
+   {
+    "type": "fill",
+    "name": "back low",
+    "wall": "back",
+    "at": 14.6,
+    "centers": [
+     -9.5,
+     0,
+     9.5
+    ],
+    "width": 2.9,
+    "z": [
+     11.8,
+     15.8
+    ],
+    "style": "casement"
+   },
+   {
+    "type": "fill",
+    "name": "back high",
+    "wall": "back",
+    "at": 14.6,
+    "centers": [
+     -9.5,
+     0,
+     9.5
+    ],
+    "width": 2.9,
+    "z": [
+     20.2,
+     24.2
+    ],
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -14.8,
+    "from": "photo",
+    "panes": 3,
+    "post": 0.14,
+    "style": "casement",
+    "px": [
+     "photo-0",
+     697,
+     91,
+     917,
+     342
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -14.8,
+    "from": "photo",
+    "panes": 3,
+    "post": 0.14,
+    "style": "casement",
+    "px": [
+     "photo-0",
+     1079,
+     266,
+     1222,
+     452
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -14.8,
+    "from": "photo",
+    "panes": 2,
+    "post": 0.14,
+    "style": "casement",
+    "px": [
+     "photo-0",
+     658,
+     407,
+     823,
+     622
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 4",
+    "wall": "front",
+    "at": -14.8,
+    "from": "photo",
+    "panes": 2,
+    "post": 0.14,
+    "style": "casement",
+    "px": [
+     "photo-0",
+     1193,
+     548,
+     1284,
+     688
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 5",
+    "wall": "front",
+    "at": -14.8,
+    "from": "photo",
+    "style": "casement",
+    "px": [
+     "photo-0",
+     910,
+     474,
+     1003,
+     647
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 6",
+    "wall": "front",
+    "at": -14.8,
+    "from": "photo",
+    "style": "casement",
+    "px": [
+     "photo-0",
+     1072,
+     517,
+     1151,
+     668
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back ground floor 0",
+    "wall": "back",
+    "at": 14.6,
+    "centers": [
+     -9.8,
+     0.1,
+     9.9
+    ],
+    "width": 2.8,
+    "z": [
+     2.1,
+     6.2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right ground floor 1",
+    "wall": "right",
+    "at": -15.2,
+    "centers": [
+     -8.4,
+     0.6,
+     9.6
+    ],
+    "width": 2.8,
+    "z": [
+     2.1,
+     6.2
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -14.8,
+    15.2,
+    25.8
+   ],
+   "A.fr": [
+    -14.8,
+    -15.3,
+    25.8
+   ],
+   "A.bl": [
+    14.7,
+    15.2,
+    25.8
+   ],
+   "A.br": [
+    14.7,
+    -15.3,
+    25.8
+   ],
+   "d1.fl": [
+    -9.8,
+    4.5,
+    29.8
+   ],
+   "d1.fr": [
+    -9.8,
+    -3.5,
+    29.8
+   ],
+   "d1.bl": [
+    -3.7,
+    4.5,
+    26.9
+   ],
+   "d1.br": [
+    -3.7,
+    -3.5,
+    26.9
+   ],
+   "d1.r0": [
+    -9.0,
+    -3.5,
+    30.2
+   ],
+   "d1.r1": [
+    -9.0,
+    4.5,
+    30.2
+   ]
+  }
+ }
+}
