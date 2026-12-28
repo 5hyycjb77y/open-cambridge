@@ -98,6 +98,7 @@ def main():
         .replace(b'@@TREE_SHAPES@@',hashlib.sha256((output/'tree-shapes.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@SIDEWALKS@@',hashlib.sha256((output/'sidewalks.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@PAINT@@',hashlib.sha256((output/'neighborhood-paint.json.gz').read_bytes()).hexdigest()[:12].encode())
+        .replace(b'@@COMMUTE@@',hashlib.sha256((output/'commute-graph.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@ADDRESSES@@',hashlib.sha256((output/'addresses.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@CHECKS@@',hashlib.sha256((output/'site-checks.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@ENVELOPES@@',hashlib.sha256((output/'envelopes.json.gz').read_bytes()).hexdigest()[:12].encode()))
