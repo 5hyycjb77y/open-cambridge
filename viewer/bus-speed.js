@@ -6,7 +6,7 @@ export const speedKey = INK.map((color, i) => [color, SHOWS.speed.legend[i]]);
 
 export function speedLines(network) {
   const blocks = network.blocks.map(shape);
-  for (const b of blocks) b.color = shade("speed", measure("speed", [b], [0], null, 3 * network.days[0]).value);
+  for (const b of blocks) b.color = shade("speed", measure("speed", [b], [0], null, network.days[0]).value);
   return (ctx, screen, z, route) => {
     const width = Math.max(3, Math.min(12, 1.2 + z * 60));
     for (const casing of [true, false]) for (const b of blocks) {

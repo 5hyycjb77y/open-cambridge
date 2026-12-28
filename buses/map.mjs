@@ -60,7 +60,9 @@ export function measure(show, list, days, hour = null, needed = 1) {
 
 // Average wait for someone who just turns up, against the wait the timetable plans.
 export function waits(list, days, hour = null) {
-  const add = (group, key) => over(list, group, key, days, hour), n = add("headways", "n");
+  const hours = Array.isArray(hour) ? hour : [hour];
+  const add = (group, key) => hours.reduce((total, h) => total + over(list, group, key, days, h), 0);
+  const n = add("headways", "n");
   if (n < ENOUGH) return null;
   const wait = add("headways", "s2") / 2 / add("headways", "s1"), planned = add("plan", "p2") / 2 / add("plan", "p1");
   return {wait, planned, extra: wait - planned};

@@ -15,6 +15,18 @@ test("the page and the build work out the same headline figures", () => {
   const w = waits(routes, DAYS[0]);
   near(w.wait, summary.weekday.wait, .051);
   near(w.planned, summary.weekday.planned_wait, .051);
+  const hourly = (group, k) => routes.reduce((a, r) => a + (r[group]?.[k].slice(0, 5)
+    .reduce((n, day) => n + day.slice(11, 14).reduce((s, v) => s + v, 0), 0) || 0), 0);
+  const peak = hourly("headways", "s2") / (2 * hourly("headways", "s1")) - hourly("plan", "p2") / (2 * hourly("plan", "p1"));
+  near(waits(routes, DAYS[0], [16, 17, 18]).extra, peak, 1e-8);
+});
+
+test("the live map colors each block at the study's one-bus-per-day threshold", () => {
+  const colors = [];
+  const pen = {beginPath() {}, moveTo() {}, lineTo() {}, stroke() { colors.push(this.strokeStyle); }};
+  speedLines(network)(pen, p => p, .05, "");
+  assert.deepEqual(colors.slice(network.blocks.length), network.blocks.map(b =>
+    shade("speed", measure("speed", [b], [0], null, network.days[0]).value)));
 });
 
 test("rust always means worse", () => {

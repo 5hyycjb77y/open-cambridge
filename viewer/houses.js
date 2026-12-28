@@ -389,6 +389,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       if (key === "wood") style.wall = look.wall;
     }
     view.entryHint = { trim: style.trim, door: style.accent, ...b[9] };
+    if (own?.steep) view.entryHint.steepRoof = true;
     // Choose the paint from the building alone. The anchor only controls
     // whether a window projects or is drawn on the same wall.
     const variant = b[9]?.tone ?? row % 4;

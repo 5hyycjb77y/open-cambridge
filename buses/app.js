@@ -78,7 +78,7 @@ function render(move) {
 
 // ---------- Map ----------
 function value(thing) {
-  return state.show === "speed" ? measure("speed", [thing], [state.days], state.hour, dayCounts[state.days] * (state.hour == null ? 3 : 1)).value
+  return state.show === "speed" ? measure("speed", [thing], [state.days], state.hour, dayCounts[state.days]).value
     : measure(state.show, stopRows(thing), [state.days], state.hour).value;
 }
 const showing = () => state.show === "speed" ? blocks : stops;
@@ -207,7 +207,7 @@ function under(cx, cy, reach) {
 // ---------- Hour chart, legend ----------
 function legend() {
   const s = SHOWS[state.show];
-  const title = {speed: "Average speed in miles per hour, stops included", ontime: "Percent of buses on time at each stop", bunching: "Percent of buses bunched at each stop"}[state.show];
+  const title = {speed: "All buses on each block, in mph, stops included", ontime: "Percent of buses on time at each stop", bunching: "Percent of buses bunched at each stop"}[state.show];
   $("legend").replaceChildren(title, el("div", {}, s.legend.map((t, i) => el("span", {}, el("i", {style: {"--c": INK[i]}}), t))));
 }
 const barHeight = (show, value) => value == null ? "2px" : Math.min(100, 100 * value / SHOWS[show].top) + "%";
@@ -251,7 +251,9 @@ function stack(m) {
 const back = () => el("button", {class: "back", onclick: () => go({route: null, stop: null, street: null}, true)}, "All of Cambridge");
 function panel() {
   const street = chosenBlocks(), stop = state.stop && stops.find(s => s.id === state.stop), box = $("panel");
-  const parts = stop ? stopReport(stop) : street ? streetReport(street) : state.route ? routeReport(route(state.route)) : cityReport();
+  const parts = state.stop && !stop
+    ? [back(), el("h2", {}, "Stop " + state.stop), el("p", {}, "This study has no report for this stop. Choose another stop on the map or search by name.")]
+    : stop ? stopReport(stop) : street ? streetReport(street) : state.route ? routeReport(route(state.route)) : cityReport();
   const same = box.dataset.for === [state.route, state.stop, state.street, state.show].join();
   box.dataset.for = [state.route, state.stop, state.street, state.show].join();
   box.replaceChildren(...parts.filter(Boolean));
@@ -379,7 +381,9 @@ function weeks() {
   }));
 }
 function figures() {
-  const w = summary.weekday, peak = summary.periods["evening peak"], extra = w.wait - w.planned_wait, late = peak.wait - peak.planned_wait;
+  const w = summary.weekday, peak = summary.periods["evening peak"];
+  // Subtract the unrounded waits before formatting the difference.
+  const extra = waits(routes, DAYS[0]).extra, late = waits(routes, DAYS[0], [16, 17, 18]).extra;
   $("figures").replaceChildren(...[["Weekday speed", w.mph.toFixed(1), "mph", `${peak.mph.toFixed(1)} from 4 to 7 pm`], ["On time", Math.round(w.on_time), "%", `${Math.round(peak.on_time)}% from 4 to 7 pm`],
     ["Bunched", Math.round(w.bunched), "%", `${Math.round(peak.bunched)}% from 4 to 7 pm`], ["Extra wait", "+" + extra.toFixed(1), "min", `+${late.toFixed(1)} from 4 to 7 pm`]]
     .map(([name, value, small, note]) => el("div", {class: "figure"}, el("span", {}, name), unit(value, small), el("span", {}, note))));
@@ -487,7 +491,8 @@ function restore() {
   const next = readHash(location.hash);
   if (!next) return;
   if (!route(next.route)) next.route = null;
-  if (!stops.some(s => s.id === next.stop)) next.stop = null;
+  // The live departures board also links to numeric IDs outside this study.
+  if (!/^\d{1,12}$/.test(next.stop || "") && !stops.some(s => s.id === next.stop)) next.stop = null;
   Object.assign(state, next);
   if (!chosenBlocks()) state.street = null;
   render(true);

@@ -71,7 +71,7 @@ def missing(chosen):
         entry = [name]
         for row in near:
             if row not in bodies:
-                body, _, _ = model(json.loads(saved[row]), extras.get(str(row), []))
+                body = model(json.loads(saved[row]), extras.get(str(row), []))[0]
                 bodies[row] = projection(*body)
             gap = city[key].distance(bodies[row])
             if gap < 1.5 or city[key].distance(details(row)) < 1 or extras.get(str(row)):
@@ -92,10 +92,12 @@ def check():
             if sha256(data).hexdigest() != fingerprint or extras.get(str(row)):
                 raise ValueError(f"Review the new model at {row} beside {key}")
             record = json.loads(data)
-            body, _, _ = model(record, extras.get(str(row), []))
+            body = model(record, extras.get(str(row), []))[0]
             distance = city[int(key)].distance(projection(*body))
             if record["row"] != row or distance < 1.5 or abs(distance - gap) > .001:
                 raise ValueError(f"Check {key} beside {row} at {distance:.3f} feet")
+            if city[int(key)].distance(details(row)) < 1:
+                raise ValueError(f"Check {key} beside the steps and trim of {row}")
             checked += 1
     print(checked, "separate pairs")
 

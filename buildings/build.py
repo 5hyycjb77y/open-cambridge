@@ -131,14 +131,16 @@ def coverage():
     layers["measured"] = set(map(int, measured))
     detached = read("viewer/outbuildings/measured.json")
     beside = read("viewer/homes/evidence/neighbors.json")
+    extra_parts = read("building-models/walk-parts.json")
 
     def measured_gap(row, house):
         """Whether neighbors.json lists this outbuilding's gap to the current model of its house."""
         path = ROOT / f"building-models/specs/{house}.json"
-        if not path.exists():
+        pair = beside.get(row)
+        if not pair or pair[0] != rows[int(row)][0] or extra_parts.get(str(house)) or not path.exists():
             return False
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        return any(model == house and saved == digest for model, _, saved in beside.get(row, [])[1:])
+        return any(model == house and gap >= 1.5 and saved == digest for model, gap, saved in pair[1:])
 
     for row, data in read("viewer/outbuildings/drawings.json").items():
         b = check(row, data[0])

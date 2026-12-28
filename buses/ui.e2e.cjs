@@ -55,6 +55,10 @@ async function check(browser, width) {
   await route.click();
   assert.equal(await page.evaluate(() => document.activeElement.id), "map");
   assert.ok((await box("#map")).y < 844);
+  await page.goto(url + "#stop=999999999&show=ontime");
+  await page.getByText("This study has no report", {exact: false}).waitFor();
+  await page.getByRole("button", {name: "All of Cambridge"}).click();
+  await page.getByRole("heading", {name: "Least punctual stops"}).waitFor();
   assert.deepEqual(errors, []);
   await page.close();
   console.log("Passed at", width);

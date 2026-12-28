@@ -5,6 +5,7 @@ import * as T from "three";
 import index from "../walk/house-models/index.json" with { type: "json" };
 import { averageColor, chimneyRow, houseLook, modelNote, paintOver, tiles } from "./house-models.mjs";
 import { ensureTiles, hasHouse, houses, shellInputs } from "./houses.js";
+import { readCity } from "./context.js";
 import { BLANK, buildShells, dimensions, ROOF, TRIANGLE_FLOATS, wallPlanes } from "./building-geometry.mjs";
 import { eastSchedule } from "./campus/east-plan.mjs";
 import { schedule as westSchedule } from "./campus/west-plan.mjs";
@@ -297,6 +298,24 @@ test("A building with one finish carries no finish data to the worker", async ()
   const { houses } = shellInputs([lot(row, index.rows[row][0], [x, y])], x + 400, y);
   assert.deepEqual(Object.keys(houses[0].model).sort(), ["floor", "index", "vertices"]);
   assert.ok(buildShells(houses).finishes.every((n) => n === 0));
+});
+
+test("the mapped stair at 2 Washington Court keeps its entrance below the mansard", async (t) => {
+  fakeCanvas(t);
+  const { B, streets } = await readCity();
+  const b = B.find(b => b[4] === 14347);
+  const [x, y] = centerOf(b[4]);
+  assert.equal(b.entryFeatures.steps.length, 1);
+  await ensureTiles(x, y);
+  const mats = {};
+  for (const key of ["shingle", "boards", "brick", "solid", "glass"])
+    mats[key] = { mat: new T.MeshLambertMaterial() };
+  const group = new T.Group();
+  houses(group, [b], new Set(), mats, false, streets, x, y);
+  const entries = group.children.filter(m => m.name === "Illustrated entry");
+  assert.equal(entries.length, 1);
+  const box = new T.Box3().setFromObject(entries[0]);
+  assert.ok(box.max.y < 13 && box.max.y > 7);
 });
 
 test("The steep sides of a mansard are roof, near and far, with no openings", async (t) => {
