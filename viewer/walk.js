@@ -116,7 +116,7 @@ import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { buBridge, bridgeDistance, nearBridge, shareRailway } from "./bu-bridge.mjs";
 import { eliotUnderpass } from "./eliot-bridge.mjs";
-import { belowLongfellow, clearing as longfellowGround } from "./longfellow-bridge.mjs";
+import { besideTracks, belowLongfellow, clearing as longfellowGround } from "./longfellow-bridge.mjs";
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtWingHeight, localStreets } from "./memorial-layer.mjs";
@@ -5709,7 +5709,7 @@ async function start() {
   // boundary. Only the row numbers ship with Walk, not the optional meshes.
   const bankRows = typeof OC_BANK_ROWS === "undefined" ? [] : OC_BANK_ROWS;
   waterfrontBuildings = bankRows.map(row => byRow.get(row)).filter(Boolean);
-  nav = createNavigator(streets.paths);
+  nav = createNavigator(besideTracks(streets.paths));
   timeMachine = createTimeMachine($("timeMachine"), {
     change: applyLighting, aim: aimSky,
     live: () => {

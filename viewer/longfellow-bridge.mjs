@@ -113,6 +113,29 @@ export function seatTrack(line) {
   return { line: seated, onDeck };
 }
 
+// The City's street line follows the tracks. Guided walks take the roadway beside
+// them instead. Moving the shared corner also stops a turn from the deck onto
+// Memorial Drive, which passes below without a junction.
+export const ROADWAY = 27;
+export function besideTracks(paths) {
+  return paths.map((path) => {
+    const [name, line] = path;
+    if (name !== "Longfellow Bridge" && name !== "Main St") return path;
+    const at = [];
+    for (let i = 0; i < line.length; i += 2) at.push(longfellow.station(line[i] / 10, line[i + 1] / 10));
+    if (!at.some(([s, o]) => s > 0 && s < longfellow.to && Math.abs(o) < HALF)) return path;
+    const out = [];
+    at.forEach(([s, o], i) => {
+      // The line leaves the middle of Main Street just before the tracks begin.
+      const near = s < 0 && at[i - 1]?.[0] > 0;
+      if (near) out.push(...longfellow.place(s + 12, ROADWAY));
+      out.push(...(s > 0 ? longfellow.place(s, ROADWAY) : [line[2 * i] / 10, line[2 * i + 1] / 10]));
+      if (s < 0 && at[i + 1]?.[0] > 0) out.push(...longfellow.place(s + 12, ROADWAY));
+    });
+    return path.with(1, out.map((v) => Math.round(v * 10)));
+  });
+}
+
 const WEST = -57.5,
   EAST = 1900;
 // Splits a mapped surface into the part on the deck and the part on Memorial

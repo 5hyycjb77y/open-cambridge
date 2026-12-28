@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
-import { HALF, TRACK, abutments, arches, belowLongfellow, clearing, longfellow, longfellowBridge, piers, seatTrack } from "./longfellow-bridge.mjs";
+import { createNavigator } from "./navigation.mjs";
+import { HALF, ROADWAY, TRACK, abutments, arches, belowLongfellow, besideTracks, clearing, longfellow, longfellowBridge, piers, seatTrack } from "./longfellow-bridge.mjs";
 
 // Level banks beside the Cambridge abutment, then level water.
 const bank = () => ({
@@ -86,6 +87,26 @@ test("each train keeps right on its own track and rides the deck", () => {
     assert(Math.abs(longfellow.station(...back.line[i])[1] - TRACK) < 1e-6);
   }
   assert.equal(out.line[0], line[0]);
+});
+
+test("guided walks keep off the tracks and off the road below", () => {
+  const line = (...points) => points.flatMap(([s, o]) => longfellow.place(s, o).map((v) => Math.round(v * 10)));
+  const paths = [
+    ["Longfellow Bridge", line([1234, 3], [138, 1]), 2, 1, 2],
+    ["Longfellow Bridge", line([138, 1], [18, 1]), 2, 2, 3],
+    ["Main St", line([18, 1], [-158, 2]), 1, 3, 4],
+    ["Memorial Dr", line([138, 1], [138, -86]), 1, 2, 5],
+    ["Main St", line([-298, 1], [-577, 1]), 1, 6, 7],
+  ];
+  const nav = createNavigator(besideTracks(paths));
+  const start = nav.nearest(...longfellow.place(900, 0), { dx: -1, dy: 0 });
+  for (const feet of [0, 500, 850, 960]) {
+    const at = nav.sample(nav.advance(start, feet)), [s, o] = longfellow.station(at.x, at.y);
+    assert(Math.abs(s - (900 - feet)) < 2 && Math.abs(o - ROADWAY) < 0.2, [s, o].join());
+  }
+  const [, , , road, main] = besideTracks(paths);
+  assert.equal(road, paths[3]);
+  assert.equal(main, paths[4]);
 });
 
 test("the drawn woods leave the deck clear", () => {
