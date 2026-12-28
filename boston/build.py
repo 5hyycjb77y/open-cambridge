@@ -22,8 +22,10 @@ OX, OY = 761000, 2963000
 WEST, SOUTH, EAST, NORTH = -9800, -13500, 16400, -1300
 STEP, PIXEL = 200, 8  # feet between ground heights, feet per pixel of the ground picture
 BOSTON, BROOKLINE = 35, 46  # MassGIS town numbers
-# The City's river outline cuts around Newell Boathouse's dock. Walk draws that dock by hand, over water.
-NEWELL_DOCK = Polygon([(-3617, -3074), (-3531, -3033), (-3623, -2839), (-3726, -2889)])
+# The City's river outline cuts around Newell Boathouse's dock and juts out under the Grand Junction
+# rail bridge. Walk draws both by hand, over water.
+WATER_TOO = [Polygon([(-3617, -3074), (-3531, -3033), (-3623, -2839), (-3726, -2889)]),
+             Polygon([(200, -9350), (470, -9350), (470, -9410), (200, -9410)])]
 
 
 def shape(f):
@@ -118,7 +120,7 @@ def main(folder):
     charles = river.intersection(water.buffer(1))
     land = towns.buffer(60).buffer(-1).intersection(frame).difference(charles).difference(box(7000, -3150, EAST, NORTH))
     land = max(polygons(land), key=lambda p: p.area).union(unary_union([p for p in polygons(land) if p.area > 20000 and p.distance(river) < 5]))
-    land = unary_union([p for p in polygons(land.difference(NEWELL_DOCK)) if p.area > 5000]).simplify(3)
+    land = unary_union([p for p in polygons(land.difference(unary_union(WATER_TOO))) if p.area > 5000]).simplify(3)
     shapely.prepare(land)
 
     lidar = {k: np.load(folder / (k + ".npz")) for k in ("b6", "g2", "t5")}
@@ -158,9 +160,14 @@ def main(folder):
     bz, by, bx = lidar["b6"]["z"], lidar["b6"]["y"], lidar["b6"]["x"]
     shapely.prepare(river)
     out, tall, taken = [], 0, []
+    # The City also maps the Museum of Science. Leave out what Cambridge's own data already draws.
+    mine = [Polygon(np.array(p[0]).reshape(-1, 2) - (OX, OY)).buffer(0) for b in json.loads((ROOT / "buildings.json").read_text()) for p in b[3]]
+    known = shapely.STRtree(mine)
     # Some buildings have two outlines. Keep the first of the largest.
     for a, p in sorted(roofs, key=lambda r: -r[1].area):
         if p.is_empty or p.area < 180 or not land.contains(p.representative_point()):
+            continue
+        if any(mine[k].intersection(p).area > 0.3 * p.area for k in known.query(p)):
             continue
         far = p.distance(river)
         if (far > 1500 and p.area < 500) or (far > 6500 and p.area < 1500):
