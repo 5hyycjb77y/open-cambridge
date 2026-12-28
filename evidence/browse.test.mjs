@@ -74,8 +74,10 @@ test("full-text search and filters narrow the library", () => {
   const hall = filterRecords(records, "row 5030", {period: "all", place: "all", source: "all", footprint: "yes"});
   assert.ok(hall.every(record => record.row === 5030));
   const cityHall = filterRecords(records, "City Hall", {period: "all", place: "all", source: "all", footprint: "all"});
-  assert.equal(cityHall.length, 6);
-  assert.ok(cityHall.every(record => /city hall/i.test([record.place, record.claim, record.locator, record.limits, record.credit, record.period].join(" "))));
+  const mentionsHall = records.filter(record =>
+    /city hall/i.test([record.place, record.claim, record.locator, record.limits, record.credit, record.period].join(" ")));
+  assert.ok(cityHall.some(record => record.id === "avenue-795-hall"));
+  assert.deepEqual(cityHall.map(r => r.id).sort(), mentionsHall.map(r => r.id).sort());
   assert.equal(filterRecords(records, "Olympia theater", {period: "all", place: "all", source: "all", footprint: "all"}).length, 3);
   assert.equal(filterRecords(records, "Fairfax Hall", {period: "all", place: "all", source: "all", footprint: "all"}).some(record => record.id === "avenue-1290-fairfax"), true);
   assert.equal(matchesQuery(records[0], "zzzz-not-a-record"), false);

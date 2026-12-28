@@ -29,7 +29,9 @@ async function open(browser, link, reducedMotion, delayTrees = false) {
 }
 
 async function fixedView(browser, street, point, delayTrees) {
-  const { page, errors } = await open(browser, "#point=" + point, "reduce", delayTrees);
+  // Each first-person tap moves 28 ft immediately. In third person the
+  // character jogs to the target and queues at most four such steps.
+  const { page, errors } = await open(browser, "&view=first#point=" + point, "reduce", delayTrees);
   try {
     const click = id => {
       const button = page.locator("#nav #" + id);
@@ -95,21 +97,28 @@ async function fixedView(browser, street, point, delayTrees) {
 async function timeCentral(browser) {
   const { page, errors } = await open(browser, "&pace=4#street=central", "no-preference");
   try {
-    const gaps = await page.evaluate(() => new Promise(done => {
+    // Exercise actual movement in the default third-person view as well.
+    assert.equal(await page.locator("#walkerView").textContent(), "First person");
+    const { gaps, crossed } = await page.evaluate(() => new Promise(done => {
       const button = document.querySelector("#nav #walk");
       const times = [];
+      let crossed = false;
+      const observer = new MutationObserver(() => { crossed = true; });
+      observer.observe(document.querySelector("#scene"), { attributeFilter: ["aria-busy"] });
       function sample() {
         const t = performance.now();
         times.push(t);
         if (t - times[0] < 18000) return requestAnimationFrame(sample);
         button.click();
-        done(times.slice(1).map((v, i) => v - times[i]));
+        observer.disconnect();
+        done({ crossed, gaps: times.slice(1).map((v, i) => v - times[i]) });
       }
       button.click();
       requestAnimationFrame(sample);
     }));
     assert.deepEqual(errors, []);
-    // Report timing rather than failing slower or heavily loaded machines.
+    assert.ok(crossed, "the third-person Central walk must cross a loading boundary");
+    // Frame timing depends on the device and current load.
     gaps.sort((a, b) => a - b);
     const percentile = p => gaps[Math.ceil(p * gaps.length) - 1].toFixed(1);
     console.log("Central 4×", gaps.length, "intervals, p95", percentile(.95), "ms, p99", percentile(.99),

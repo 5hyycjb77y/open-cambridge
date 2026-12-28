@@ -6,6 +6,12 @@ I checked the [address points](../data/addresses.csv), [building details](../dat
 
 ## At MIT
 
+Walk checks the depth of the returns at City Hall and MIT Buildings 7, 5 and 1 against the survey triangles and the surrounding footprints. Where the ground plans join, the drawing stops. Window spacing away from the avenue is approximate.
+
+At 795 Massachusetts Avenue, the [east elevation](../evidence/records/avenue-795-east.json) guides the transition from arches to rectangular windows. The [historic building description](../evidence/records/avenue-795-masonry.json) informs the granite, brownstone, paired belfry openings and high rear lights. The opposite side and rear court use estimated bays. The tower carries [four dials](../evidence/records/avenue-795-dials.json) with static hands.
+
+MIT’s [limestone walls and steel sashes](../evidence/records/mit-main-group-windows.json) continue around the exposed returns. The lettering and large entrances stay on the avenue. [Killian Court](memorial-landmarks.md) meets the same group of buildings from the river.
+
 | Row and building ID | What the drawing follows |
 | --- | --- |
 | 17064 · 668-7 | [Building 7 in August 2017](../evidence/records/avenue-77-rogers.json) has four round fluted shafts between two square piers, three dark entry bays, two inscriptions and a broad stair. The 2018 model gives an approximately 80.75-foot street face with a 79-foot eave. The attached 113.55-foot wing sits farther back. The [2023 MIT News view](../evidence/records/avenue-77-grille.json) guides the revised diagonal grille behind the shafts, the three pairs of doors, outer sidelights and dark hanging lamps. The stair rises 10.6 illustrated feet in 18 steps. The grille, capitals, stair dimensions and lettering are approximations. The solid mesh remains behind the dark glazing. |

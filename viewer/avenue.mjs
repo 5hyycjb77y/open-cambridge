@@ -39,7 +39,7 @@ function within(r, x, y) {
   return inside;
 }
 
-export function frontFrame(b, r, tris, lines) {
+export function frontFrame(b, r, tris, lines, wrap = false) {
   // Straus Hall has a small notch next to the gabled end. Stop before it.
   let min = b[4] === 7623 && studyFor(b) && r.max - r.min > 165 ? r.min + 3.2 : r.min;
   // Porter's lower elevator wall ends at a step in the same plane as
@@ -69,7 +69,7 @@ export function frontFrame(b, r, tris, lines) {
   const campus = row === 17061 || row === 17174;
   // A deep side wall can meet the sidewalk even with its centre well
   // behind the front. The front itself must still meet the same setback.
-  if (!road || road.dist > (campus ? 166 : 140) + Math.min(w / 2, 100)) return;
+  if (!road || (!wrap && road.dist > (campus ? 166 : 140) + Math.min(w / 2, 100))) return;
   // Stored normals can have either sign. Test both sides of the plane, using
   // the footprint only for orientation, never as the wall itself.
   const inside = (delta) =>
@@ -117,6 +117,48 @@ export function exposedReturn(b, side, front, near) {
     }
   }
   return true;
+}
+
+// A deep courtyard can face away from the road or meet a second wing
+// halfway along a side. Keep the supported plane and split the ornament
+// wherever a wall (including a return of this building) meets it.
+export function openWallRuns(b, f, near) {
+  const { X, Y, u, v, w } = f;
+  if (w < 12 || wallDirection(b, X + u * w / 2, Y + v * w / 2, v, -u, w) !== 1) return [];
+  const endX = X + u * w, endY = Y + v * w;
+  const neighbors = near.filter(other => {
+    if (other[2] !== "BLDG") return false;
+    const [l, s, r, n] = other.box;
+    return l <= Math.max(X, endX) + 4 && r >= Math.min(X, endX) - 4 &&
+      s <= Math.max(Y, endY) + 4 && n >= Math.min(Y, endY) - 4;
+  });
+  const polygons = neighbors.flatMap(other => other[3]);
+  function blocked(d, offset) {
+    const x = 10 * (X + u * d + v * offset), y = 10 * (Y + v * d - u * offset);
+    for (const polygon of polygons) {
+      if (!within(polygon[0], x, y)) continue;
+      let hole = false;
+      for (let j = 1; j < polygon.length; j++)
+        if (within(polygon[j], x, y)) { hole = true; break; }
+      if (!hole) return true;
+    }
+    return false;
+  }
+  const parts = [], n = Math.ceil(w), step = w / n;
+  let start = 0;
+  for (let i = 0; i <= n; i++) {
+    const sample = (i + .5) * step;
+    if (i < n && !blocked(sample, 1.25) && !blocked(sample, 4)) continue;
+    const length = (i - start) * step;
+    if (length >= 12) {
+      // Leave room for the stone caps at each end of an MIT bay.
+      const inset = f.row === 5030 ? 0 : .35;
+      const d = start * step + inset;
+      parts.push({ ...f, X: X + u * d, Y: Y + v * d, w: length - 2 * inset });
+    }
+    start = i + 1;
+  }
+  return parts;
 }
 
 // Away from the individual studies, only
@@ -379,13 +421,22 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
         }
       }
       const candidates = [];
+      // The rear court at City Hall and the MIT Main Group extend
+      // beyond the street setback. Keep the usual test for the front.
+      const wrap = !!named && [5030, 17064, 17065, 17066].includes(b[4]);
+      const fine = distance < Math.max((fineRange ?? 0) + (tower ? 100 : 0), mobile ? 145 : 247);
       for (const [reg, tris] of planes) {
-        const f = frontFrame(b, reg, tris, lines);
+        const f = frontFrame(b, reg, tris, lines, wrap);
         if (!f) continue;
+        if (wrap && !f.front) {
+          f.fine = fine;
+          for (const side of openWallRuns(b, f, near)) candidates.push({ f: side, reg, score: 0 });
+          continue;
+        }
         // Keep side returns close to the street. The drawing decides which signs wrap.
         const dorm = b[4] === 3800;
         const extra = !f.front && (!named || f.dist > (dorm || b[4] === 5235 ? 125 : 102) || f.w < (dorm ? 4 : 16));
-        f.fine = !extra && distance < Math.max((fineRange ?? 0) + (tower ? 100 : 0), mobile ? 145 : 247);
+        f.fine = !extra && fine;
         candidates.push({ f, reg, extra, score: f.w - Math.abs(f.dist - 50) * 1.6 });
       }
       candidates.sort((a, b) => b.score - a.score);
@@ -397,6 +448,14 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       const finish = distant
         ? { color, profile: study[1] === "office" ? "modern" : "single" }
         : { color, material: wall };
+      if (named && study[1] === "hall" && !distant) {
+        finish.material = shaded(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }),
+          field, mobile, "granite");
+        // The tower emerges part way up the roof. Its upper walls
+        // lack a street-level rectangle but share the entrance stone.
+        for (const reg of planes.keys())
+          if (reg.hi > 120 && reg.max - reg.min > 26 && reg.max - reg.min < 29) reg.avenue = finish;
+      }
       const limit = b[4] === 5235 ? Infinity : best.f.dist + (named && b[4] === 17064 ? 25 : 14);
       // The MIT wings turn at secondary street faces. Continue the
       // campus windows only from a front that is actually drawn.
