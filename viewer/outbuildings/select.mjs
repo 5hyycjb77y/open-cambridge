@@ -2,6 +2,7 @@
 // opening. It cannot establish a garage use or an address.
 import { pathToFileURL } from "node:url";
 import { availableForDrawing, localCity } from "../homes/select.mjs";
+import { districtStudy } from "../districts.mjs";
 import { sameHouse } from "../homes/identity.mjs";
 import rows from "../homes/rows.json" with { type: "json" };
 import studies from "../homes/links.json" with { type: "json" };
@@ -22,11 +23,16 @@ function retained(b,P,house) {
 export function candidates(B,P) {
   const clear = availableForDrawing(B,P);
   const ordinary = new Set(rows);
-  const held = new Set(), drawn = new Map();
+  const held = new Set(), drawn = new Map(), partial = new Set();
   for (const b of B) {
     const blocked=b.business || !clear(b);
     for (const [i] of b[5]) {
-      if (blocked) held.add(i);
+      // 77 Columbia extends 4.613% onto 75 Columbia. Keep the normal
+      // exclusion for both lots except for the existing detached shed
+      // behind 75. A second blocked row still holds the whole lot.
+      if (blocked && i===8749 && b[4]===14321 && b[0]==="602-16" && districtStudy(b))
+        partial.add(i);
+      else if (blocked) held.add(i);
       if (!studies[b[4]]) continue;
       if (drawn.has(i)) held.add(i);
       drawn.set(i,b);
@@ -39,6 +45,8 @@ export function candidates(B,P) {
         links.length !== 1 || rings.length !== 1 || rings[0].length !== 1 ||
         !(height >= 5 && height <= 21) || (mesh && (mesh[1] < 78 || mesh[4] > 22))) continue;
     const [[i,share]]=links, lot=P[i], main=lot?.main;
+    if (partial.has(i) && !(row===15271 && id==="999-3887" && share===100 && !mesh &&
+        main?.[4]===14308 && main[0]==="602-22" && lot[1]==="91-16" && lot[2]==="F_764504_2958397")) continue;
     if (share<94 || held.has(i) || (drawn.has(i) && !retained(b,P,drawn.get(i))) || main===b || !main?.residential ||
         !ordinary.has(main[4]) || main[5][0][0] !== i || ordinary.has(row)) continue;
     found.push([row,id,i,lot[1],lot[2],share,main[4],mesh?.[0] ?? null]);

@@ -32,6 +32,15 @@ test("only detached, unclaimed residential rows with an independent main buildin
     const n=+key,{b,model,walls,shape}=inspect(n);
     assert.ok(city.eligible.has(n) && !ordinary.has(n) && ordinary.has(parent));
     assert.ok(!ledger.has(n) && (!ledger.has(parent) || n===2282 && parent===11226));
+    if (n===15271) {
+      assert.equal(parent,14308);
+      assert.match(records.find(line=>+line.split(",")[1]===14321),
+        /,602-16,BLDG,77 Columbia St,F_764534_2958426,F_764504_2958397,/);
+      // The church crosses the parcel line. Its westernmost wall still
+      // clears the shed's easternmost roof vertex by over 22 feet.
+      const eastings=solid=>Array.from(solid.vertices).filter((_,j)=>j%3===0);
+      assert.ok(Math.min(...eastings(city.solids.get(14321)))-Math.max(...eastings(shape))>22);
+    }
     if (n===2282 || n===2288) {
       assert.match(records.find(line=>+line.split(",")[1]===11226),
         /,141-41,BLDG,37 Huron Ave,F_756731_2965538,F_756768_2965560,99\.9895,residential-front,/);

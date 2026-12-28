@@ -116,6 +116,8 @@ The three recessed corners follow separate wall frames. Roof plates and seams ar
 
 The spire in the 2010 City model is steep enough for some of the faces to be classified as walls. A single dark finish spans all 17 triangles meeting at the 74.894 ft apex. The eaves, tower walls and roof stay in the same positions.
 
+This footprint overlaps 91-16 at 75 Columbia by 4.613%. The detached roof on row 15271 remains on that lot. Its eastern edge clears the church mesh by more than 22 ft.
+
 ## Massachusetts Avenue Baptist Church
 
 [6089 · 441-13](../walk.html#F_764855_2960461~row-6089) is at 146 Hampshire St, City point 24. See the [church directions](https://www.avecambridge.org/visit), [September 20, 2022 City photo](https://www.cambridgema.gov/propertydatabase/4313) and [Daderot's July 10, 2011 view](https://commons.wikimedia.org/wiki/File:Massachusetts_Avenue_Baptist_Church_-_Cambridge,_MA_-DSC00575.JPG). The City image shows red doors. The earlier photo shows the opening and a pair of small lights. The entry vestibule faces about 47°, the tall arch about 26°. The design uses the two separate 2018 wall frames.
