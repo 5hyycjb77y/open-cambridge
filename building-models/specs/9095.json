@@ -1,0 +1,424 @@
+{
+ "address": "11 Locust Ter",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 9095,
+ "lot": "258-21",
+ "building_id": "254-35",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   750305.1288996838,
+   2963140.08556713
+  ],
+  "x_axis_deg": 9.855059222533205,
+  "z0_navd88_ft": 48.228249999999775
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0134/IMG_3139_134240.JPG",
+    "taken": "2019-07-01",
+    "server_date": null,
+    "sha256": "2ebc1a2d5e4edf9b86069553cc9f02ab976c7c19a74e3055a0a1f1c8f30783d5"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21233_18494.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21233",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,108"
+     ],
+     [
+      "Year Built",
+      "1875"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      669.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      21.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      585.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      585.0
+     ],
+     [
+      "UST",
+      "Utility, Storage, Unfinished",
+      24.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "5f8e2fe215503021606ba4bf68b3836de6b70e66",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 495,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.0,
+   "within_1ft": 0.949,
+   "over_3ft": 0.048,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 495,
+   "covered": 1.0,
+   "median_ft": 0.86,
+   "bias_ft": 0.81,
+   "within_1ft": 0.521,
+   "over_3ft": 0.042
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 596,
+   "assessor_sqft": 669,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 33
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "11 Locust Ter",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.1,
+    7.7,
+    15.0
+   ],
+   "A.fr": [
+    -23.1,
+    -8.3,
+    14.4
+   ],
+   "A.bl": [
+    23.9,
+    7.7,
+    15.0
+   ],
+   "A.br": [
+    23.9,
+    -8.3,
+    14.4
+   ],
+   "A.r0": [
+    -23.1,
+    0.3,
+    19.6
+   ],
+   "A.r1": [
+    23.9,
+    0.3,
+    19.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      18.37,
+      -7.12
+     ],
+     [
+      3.59,
+      -7.46
+     ],
+     [
+      -21.76,
+      -7.46
+     ],
+     [
+      -21.76,
+      7.56
+     ],
+     [
+      15.66,
+      7.56
+     ],
+     [
+      15.66,
+      6.16
+     ],
+     [
+      18.32,
+      6.16
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0103,
+       0.6263,
+       19.733
+      ],
+      [
+       0.0001,
+       -0.6392,
+       19.961
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      22.46,
+      -7.0
+     ],
+     [
+      18.29,
+      -7.12
+     ],
+     [
+      18.24,
+      6.16
+     ],
+     [
+      22.46,
+      6.16
+     ]
+    ],
+    "top": 9.2,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.03,
+     -4.68,
+     4.68,
+     14.03
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -3.05,
+     7.56,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -21.76,
+     0.05,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.34,
+     6.34
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -9.09,
+     -7.46,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     10.98,
+     -7.29,
+     91.32
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     7.3
+    ],
+    "turn": [
+     22.46,
+     -0.42,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     7.3
+    ],
+    "turn": [
+     20.35,
+     6.16,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     7.3
+    ],
+    "turn": [
+     20.38,
+     -7.06,
+     91.65
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcdcd0",
+   "trim": "#6c6860",
+   "roof": "#7a7a78"
+  },
+  "fill": false
+ }
+}

@@ -21,6 +21,7 @@ import history from "../../data/site-history.json" with { type: "json" };
 import exterior from "../../data/exterior-observations.json" with { type: "json" };
 import cityWalls from "./city-walls.json" with { type: "json" };
 import reserved from "./reserved.json" with { type: "json" };
+import neighborWalls from "./neighbor-walls.json" with { type: "json" };
 import reviewed from "./evidence/neighbors.json" with { type:"json" };
 import bank from "../../walk/memorial-buildings.json" with { type: "json" };
 import decks from "../neighborhoods/decks.json" with { type: "json" };
@@ -50,7 +51,7 @@ export function savedModelRows() {
     const { row, building_id } = JSON.parse(readFileSync("building-models/specs/" + file));
     // Match the packing exception by ID too. Keep adjoining wings on the
     // same parcel eligible when the saved shell won't be installed.
-    if (cityWalls[row] !== building_id) rows.add(row);
+    if (cityWalls[row] !== building_id && neighborWalls[row] !== building_id) rows.add(row);
   }
   return rows;
 }

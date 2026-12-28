@@ -1,0 +1,528 @@
+{
+ "address": "22 Plymouth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14974,
+ "lot": "40-133",
+ "building_id": "529-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766520.2272548557,
+   2959605.4944870374
+  ],
+  "x_axis_deg": -112.25790354579948,
+  "z0_navd88_ft": 10.53147500000012
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0139/IMG_0004_139042.JPG",
+    "taken": "2021-03-17",
+    "server_date": null,
+    "sha256": "8ac985e1a6dc97c755b851a3640410958e28571d916b0f5c19177b49f531f5c0"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2438_11564.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2438",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,044"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      666.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      32.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      281.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      50.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      504.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      223.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "020d4a1c83d5e1c4ecf11ce2775835d7129ccad7",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "unknown",
+    "date": "2026-12-27"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 820,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.972,
+   "over_3ft": 0.027,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 820,
+   "covered": 1.0,
+   "median_ft": 0.61,
+   "bias_ft": -0.37,
+   "within_1ft": 0.744,
+   "over_3ft": 0.012
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 639,
+   "assessor_sqft": 666,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "22 Plymouth St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them.",
+   "The City maps a porch or steps 4 ft from these walls. They may belong to an entry that is not modeled or to a neighbor, and are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.8,
+    10.3,
+    17.3
+   ],
+   "A.fr": [
+    -18.8,
+    -10.2,
+    17.2
+   ],
+   "A.bl": [
+    11.2,
+    10.3,
+    17.3
+   ],
+   "A.br": [
+    11.2,
+    -10.2,
+    17.2
+   ],
+   "A.r0": [
+    -18.8,
+    0.1,
+    24.8
+   ],
+   "A.r1": [
+    11.2,
+    0.1,
+    24.8
+   ],
+   "B.fl": [
+    11.2,
+    10.3,
+    12.2
+   ],
+   "B.fr": [
+    11.2,
+    -10.2,
+    10.9
+   ],
+   "B.bl": [
+    18.7,
+    10.3,
+    12.2
+   ],
+   "B.br": [
+    18.7,
+    -10.2,
+    10.9
+   ],
+   "B.r0": [
+    11.2,
+    3.1,
+    13.6
+   ],
+   "B.r1": [
+    18.7,
+    3.1,
+    13.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 2 floor",
+    "area": [
+     [
+      -18.8,
+      -8.7
+     ],
+     [
+      -22.2,
+      -8.7
+     ],
+     [
+      -22.2,
+      1.1
+     ],
+     [
+      -21.3,
+      1.1
+     ],
+     [
+      -21.3,
+      5.8
+     ],
+     [
+      -18.7,
+      5.8
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 18.9,
+    "z": 2.6,
+    "span": [
+     4.4,
+     7.5
+    ],
+    "count": 5,
+    "run": 0.93,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -17.74,
+      -9.14
+     ],
+     [
+      -17.64,
+      9.14
+     ],
+     [
+      10.88,
+      9.06
+     ],
+     [
+      10.8,
+      -9.01
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0003,
+       -0.7051,
+       24.7784
+      ],
+      [
+       0.0017,
+       0.719,
+       24.6595
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.1,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      17.84,
+      9.04
+     ],
+     [
+      17.76,
+      -8.95
+     ],
+     [
+      10.72,
+      -9.01
+     ],
+     [
+      10.8,
+      9.06
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0065,
+       0.1805,
+       12.8679
+      ],
+      [
+       0.0229,
+       -0.4696,
+       15.8673
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.1,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.51,
+     0.0,
+     9.51
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -3.47,
+     -9.07,
+     90.26
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.51,
+     0.0,
+     9.51
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -3.38,
+     9.1,
+     -90.16
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.57
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -17.69,
+     0.0,
+     -0.31
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.96
+    ],
+    "turn": [
+     14.32,
+     9.05,
+     -90.16
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.41
+    ],
+    "turn": [
+     14.24,
+     -8.98,
+     90.49
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.47
+    ],
+    "turn": [
+     17.8,
+     0.04,
+     179.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -17.69,
+    "box": [
+     2.97,
+     6.17,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -17.69,
+    "z": 2.8,
+    "span": [
+     2.27,
+     6.87
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#8c8870",
+   "trim": "#dcdcc8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

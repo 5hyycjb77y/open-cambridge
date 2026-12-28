@@ -1,0 +1,555 @@
+{
+ "address": "220 Hamilton St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4037,
+ "lot": "102-141",
+ "building_id": "704-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761707.2308385827,
+   2956490.786494384
+  ],
+  "x_axis_deg": -129.17235125071895,
+  "z0_navd88_ft": 8.59578333333335
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0135/IMG-2065_135673.jpg",
+    "taken": "2019-11-19",
+    "server_date": null,
+    "sha256": "147c519bcdbda21553400b9bb553bdac3e8ec4ff90986a125a0fa3b5ee491a6a"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_6129_20307.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6129",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "STUCCO"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,708"
+     ],
+     [
+      "Year Built",
+      "1950"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1708.0
+     ],
+     [
+      "DKM",
+      "Deck Masonry",
+      30.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1708.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "d443516c3a7b7ddee112537d9eb0983bcd070353",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1582,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.01,
+   "within_1ft": 0.997,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1582,
+   "covered": 1.0,
+   "median_ft": 0.99,
+   "bias_ft": 0.99,
+   "within_1ft": 0.518,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1801,
+   "assessor_sqft": 1708,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 66
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "220 Hamilton St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -31.5,
+    15.1,
+    11.7
+   ],
+   "A.fr": [
+    -31.5,
+    -14.9,
+    11.7
+   ],
+   "A.bl": [
+    32.0,
+    15.1,
+    11.7
+   ],
+   "A.br": [
+    32.0,
+    -14.9,
+    11.7
+   ],
+   "A.r0": [
+    -15.6,
+    0.1,
+    18.0
+   ],
+   "A.r1": [
+    16.1,
+    0.1,
+    18.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 31.9,
+    "z": 2.6,
+    "span": [
+     5.2,
+     10.8
+    ],
+    "count": 8,
+    "run": 0.96,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "left",
+    "at": 15.4,
+    "z": 2.6,
+    "span": [
+     11.7,
+     20.3
+    ],
+    "count": 4,
+    "run": 0.87,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 3",
+    "wall": "back",
+    "at": 31.9,
+    "z": 2.6,
+    "span": [
+     -10.5,
+     -4.4
+    ],
+    "count": 8,
+    "run": 0.96,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 4",
+    "wall": "right",
+    "at": -14.8,
+    "z": 2.6,
+    "span": [
+     11.2,
+     19.9
+    ],
+    "count": 3,
+    "run": 1.15,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 5",
+    "wall": "left",
+    "at": 15.5,
+    "z": 2.6,
+    "span": [
+     -22.8,
+     -13.5
+    ],
+    "count": 3,
+    "run": 0.95,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 6",
+    "wall": "front",
+    "at": -31.5,
+    "z": 2.6,
+    "span": [
+     2.2,
+     7.2
+    ],
+    "count": 7,
+    "run": 0.88,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 7",
+    "wall": "right",
+    "at": -15.2,
+    "z": 2.6,
+    "span": [
+     -22.5,
+     -14.3
+    ],
+    "count": 3,
+    "run": 1.05,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 8",
+    "wall": "front",
+    "at": -31.5,
+    "z": 2.6,
+    "span": [
+     -7.3,
+     -2.5
+    ],
+    "count": 6,
+    "run": 1.02,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -22.79,
+      14.74
+     ],
+     [
+      31.14,
+      14.64
+     ],
+     [
+      31.14,
+      -14.04
+     ],
+     [
+      -0.36,
+      -14.04
+     ],
+     [
+      -0.36,
+      -16.64
+     ],
+     [
+      -10.04,
+      -16.64
+     ],
+     [
+      -10.04,
+      -14.44
+     ],
+     [
+      -30.74,
+      -14.44
+     ],
+     [
+      -30.74,
+      14.56
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0021,
+       0.4134,
+       17.9192
+      ],
+      [
+       0.0024,
+       -0.4129,
+       18.0561
+      ],
+      [
+       -0.4211,
+       0.0005,
+       25.093
+      ],
+      [
+       0.4051,
+       -0.0013,
+       24.5437
+      ]
+     ]
+    },
+    "material": "stucco",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.02
+    ],
+    "turn": [
+     -26.77,
+     14.65,
+     -88.7
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.67,
+     9.67
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.07
+    ],
+    "turn": [
+     -30.74,
+     0.06,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.17,
+     5.17
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.07
+    ],
+    "turn": [
+     -20.39,
+     -14.44,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.14
+    ],
+    "turn": [
+     -5.2,
+     -16.64,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.5,
+     0.0,
+     10.5
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.07
+    ],
+    "turn": [
+     15.39,
+     -14.04,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.56,
+     -0.0,
+     9.56
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.07
+    ],
+    "turn": [
+     31.14,
+     0.3,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -22.47,
+     -13.48,
+     -4.49,
+     4.49,
+     13.48,
+     22.47
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.02
+    ],
+    "turn": [
+     4.18,
+     14.69,
+     -90.11
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -30.74,
+    "box": [
+     -1.54,
+     1.66,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -30.74,
+    "z": 2.8,
+    "span": [
+     -2.24,
+     2.36
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "stucco": "#e0d8c0",
+   "trim": "#e4e4e0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

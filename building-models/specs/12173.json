@@ -1,0 +1,587 @@
+{
+ "address": "12 Regent St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 12173,
+ "lot": "178-16",
+ "building_id": "100-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   758366.7899684453,
+   2967402.2721297564
+  ],
+  "x_axis_deg": -32.65481517056181,
+  "z0_navd88_ft": 26.345091666666576
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0133/IMG_0434_133175.JPG",
+    "taken": "2019-04-17",
+    "server_date": null,
+    "sha256": "9df8f69217fab7351aef40c24b2c0c79511b92db5a59ae87a6aaa2790137985e"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_14469_15093.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/14469",
+    "exterior": [
+     [
+      "Style",
+      "STACK"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Brick"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,784"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1392.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      156.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      156.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1392.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1392.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "95c658b2ff3b27350543d8cb851c41e8f8edca68",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 575,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.01,
+   "within_1ft": 0.997,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 575,
+   "covered": 1.0,
+   "median_ft": 0.54,
+   "bias_ft": 0.54,
+   "within_1ft": 0.583,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1381,
+   "assessor_sqft": 1392,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 121
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "12 Regent St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -30.6,
+    11.8,
+    22.9
+   ],
+   "A.fr": [
+    -30.6,
+    -11.7,
+    22.9
+   ],
+   "A.bl": [
+    32.9,
+    11.8,
+    22.9
+   ],
+   "A.br": [
+    32.9,
+    -11.7,
+    22.9
+   ],
+   "A.r0": [
+    -19.5,
+    0.1,
+    27.4
+   ],
+   "A.r1": [
+    21.8,
+    0.1,
+    27.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -11.7,
+    "z": 2.6,
+    "span": [
+     -18.3,
+     -14.3
+    ],
+    "count": 4,
+    "run": 0.93,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      31.83,
+      -10.73
+     ],
+     [
+      -30.13,
+      -10.83
+     ],
+     [
+      -30.13,
+      -8.64
+     ],
+     [
+      -33.73,
+      -6.14
+     ],
+     [
+      -33.73,
+      0.69
+     ],
+     [
+      -29.93,
+      5.29
+     ],
+     [
+      -29.93,
+      10.93
+     ],
+     [
+      31.83,
+      10.93
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0013,
+       -0.3933,
+       27.5809
+      ],
+      [
+       0.0011,
+       0.4015,
+       27.6672
+      ],
+      [
+       0.4044,
+       -0.0037,
+       35.5599
+      ],
+      [
+       -0.3735,
+       -0.0048,
+       35.2168
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.91,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.42,
+     5.42
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     31.83,
+     0.1,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.42,
+     5.42
+    ],
+    "width": 2.9,
+    "z": [
+     15.14,
+     20.34
+    ],
+    "turn": [
+     31.83,
+     0.1,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -26.47,
+     -17.65,
+     -8.82,
+     0.0,
+     8.82,
+     17.65,
+     26.47
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.95,
+     10.93,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -26.47,
+     -17.65,
+     -8.82,
+     0.0,
+     8.82,
+     17.65,
+     26.47
+    ],
+    "width": 2.9,
+    "z": [
+     15.12,
+     20.32
+    ],
+    "turn": [
+     0.95,
+     10.93,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -29.93,
+     8.11,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.12,
+     20.32
+    ],
+    "turn": [
+     -29.93,
+     8.11,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -31.83,
+     2.99,
+     -39.56
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.46,
+     19.66
+    ],
+    "turn": [
+     -31.83,
+     2.99,
+     -39.56
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -33.73,
+     -2.72,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.46,
+     19.66
+    ],
+    "turn": [
+     -33.73,
+     -2.72,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -31.93,
+     -7.39,
+     55.22
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     14.47,
+     19.67
+    ],
+    "turn": [
+     -31.93,
+     -7.39,
+     55.22
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -26.55,
+     -17.7,
+     -8.85,
+     0.0,
+     8.85,
+     17.7,
+     26.55
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.85,
+     -10.78,
+     90.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -26.55,
+     -17.7,
+     -8.85,
+     0.0,
+     8.85,
+     17.7,
+     26.55
+    ],
+    "width": 2.9,
+    "z": [
+     15.14,
+     20.34
+    ],
+    "turn": [
+     0.85,
+     -10.78,
+     90.09
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#94503c",
+   "trim": "#dcdcd8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
