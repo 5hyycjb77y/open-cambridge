@@ -1,6 +1,7 @@
 // Turn grown skeletons into wood and foliage batches for green.js, so grown
 // trees share its bark, leaf sheet, lighting and autumn color.
 import { crowd, crownTop, growTree, habitFor, habits, leafLayers, random, reach } from "./tree-growth.mjs";
+import { cells, leafHang, leafKind, sheetUV, stemHeight } from "./leaf-shapes.mjs";
 import { afterSurvey } from "../trees/history.mjs";
 const TAU = 2 * Math.PI;
 const cube = (size) => Math.cbrt((size.height - size.base) * Math.max(...size.spread) ** 2);
@@ -250,72 +251,116 @@ const fall = {
 };
 const autumn = (name) => fall[name.split(" ").slice(0, 2).join(" ")] ?? fall[name.split(" ")[0]] ?? 0.52;
 
-// One tilted leaf card. The raised middle vertex keeps it from looking flat.
+// Leaves change with distance one spray at a time. For each corner, store its offset from
+// the point where the spray grows or shrinks, then a code. Above 0, the spray stays and
+// ends the level at this scale. Below 0, it leaves or arrives, in this order (-1 is last).
+export function fade(list, pos, x, y, z, code, start = pos.length - 15) {
+  for (let i = start; i < start + 15; i += 3) list.push(pos[i] - x, pos[i + 1] - y, pos[i + 2] - z, code);
+}
+// A steady value from 0.01 to 1 for a place, so an order never changes between visits.
+export function scatter(x, y, z) {
+  const v = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453;
+  return 0.01 + 0.99 * (v - Math.floor(v));
+}
+
+// One spray of leaves on a card. It starts on the wood, runs along the twig and sinks
+// under its own weight. The leaves painted on it hang down, so the card never turns over.
 function painter(b, { x: ox, z: oz, size, habit, seed, scientific }) {
-  const rand = random(seed * 31 + 7);
+  const own = random(seed * 31 + 7), needles = habits[habit].needles;
   const crown = size.height - size.base, cy = size.base + crown / 2;
   const scale = Math.max(1, crown / 2, ...size.spread);
-  const flat = habits[habit].needles;
-  const spray = flat ? 7 : /^Ginkgo/.test(scientific) ? 6 : /^(Gleditsia|Robinia|Gymnocladus|Styphnolobium)/.test(scientific) ? 8 : -1;
-  const tone = habits[habit].needles && habit !== "Redwood" ? 1 : Math.max(0, autumn(scientific) + (rand() - 0.5) * 0.14);
+  const sheet = cells[leafKind(scientific, needles)], hang = leafHang(scientific, needles);
+  const evergreen = needles && habit !== "Redwood";
+  const tone = evergreen ? 1 : Math.max(0, autumn(scientific) + (own() - 0.5) * 0.14);
   // Evergreen needles are darker and bluer than summer leaves.
-  const tint = habits[habit].needles && habit !== "Redwood" ? [0.66, 0.84, 0.88] : [[1.04, 1.02, 0.82], [0.84, 1, 0.87], [1.12, 1.07, 0.82], [0.86, 0.94, 0.8]][Math.floor(rand() * 4)];
-  return (x, y, z, w, jitter) => {
-    w *= 0.8 + 0.5 * rand();
-    const h = w * (0.85 + 0.35 * rand());
-    // Needles lie in flat layers along the bough. Broad leaves face every way.
-    const az = rand() * TAU, tilt = flat ? 1.05 + rand() * 0.45 : 0.25 + rand() * 1.2, roll = (rand() - 0.5) * (flat ? 0.5 : 1.2);
-    const A = [Math.cos(az), 0, -Math.sin(az)];
-    const B = [Math.sin(az) * Math.sin(tilt), Math.cos(tilt), Math.cos(az) * Math.sin(tilt)];
-    const cr = Math.cos(roll), sr = Math.sin(roll);
-    const S = A.map((v, n) => (v * cr - B[n] * sr) * w), U = A.map((v, n) => (v * sr + B[n] * cr) * h);
-    const N = [S[1] * U[2] - S[2] * U[1], S[2] * U[0] - S[0] * U[2], S[0] * U[1] - S[1] * U[0]];
-    const nl = Math.hypot(...N) || 1;
-    const c = [x + (rand() - 0.5) * jitter, y + (rand() - 0.5) * jitter, z + (rand() - 0.5) * jitter];
-    const variant = spray >= 0 ? spray : Math.floor(rand() * 4);
-    const shade = 1.3 * (0.82 + 0.34 * rand()) * (0.9 + (0.32 * (c[1] - size.base)) / Math.max(1, crown));
+  const tint = evergreen ? [0.66, 0.84, 0.88] : [[1.04, 1.02, 0.82], [0.84, 1, 0.87], [1.12, 1.07, 0.82], [0.86, 0.94, 0.8]][Math.floor(own() * 4)];
+  // Steepest climb of a spray, as a slope. Firm twigs hold theirs up.
+  const climb = 0.75 - 0.6 * hang;
+  // at: a point on the wood. way: the direction the twig grows. held: the share of the
+  // spray that lies back along its twig. code: see fade(). Each spray has its own random
+  // numbers, by its number n, so it looks the same at every level that draws it. tip: the
+  // most it leans.
+  return (n, at, way, wide, { held, grow = 1, code, tip = 1.05 }) => {
+    const rand = random(seed * 31 + 7919 * (n + 1));
+    const w = wide * (0.85 + 0.35 * rand()), h = w * (0.88 + 0.24 * rand());
+    let dx = way[0], dz = way[2], flat = Math.hypot(dx, dz);
+    if (flat < 0.15) {
+      // A twig that points straight up flops over to some side.
+      const a = rand() * TAU;
+      (dx = Math.cos(a)), (dz = Math.sin(a)), (flat = 1);
+    }
+    dx /= flat; dz /= flat;
+    const slope = Math.max(-1, Math.min(climb, way[1] / Math.max(0.3, flat)) - 0.55 * hang), m = Math.hypot(1, slope);
+    const A = [dx / m, slope / m, dz / m], up = [-dx * A[1], 1 / m, -dz * A[1]], side = [-dz, 0, dx];
+    // Lean to either side, so crowns look full from below. Needles lie almost level.
+    const lean = (rand() < 0.5 ? -1 : 1) * (needles ? 1.1 + rand() * 0.35 : 0.25 + (tip - 0.35 * hang) * rand());
+    const B = up.map((v, k) => v * Math.cos(lean) + side[k] * Math.sin(lean)), N = side.map((v, k) => v * Math.cos(lean) - up[k] * Math.sin(lean));
+    const cell = sheet[Math.floor(rand() * sheet.length)], sink = w * (0.06 + 0.2 * hang), bulge = w * 0.13 * (rand() < 0.5 ? -1 : 1);
+    const place = (u, v) => {
+      const bow = u === 0.5 ? bulge : 0, fall = sink * u * u;
+      return at.map((q, k) => q + A[k] * w * (u - held) + B[k] * h * (v - stemHeight) + N[k] * bow - (k === 1 ? fall : 0));
+    };
+    // A spray that stays grows about its middle. One that leaves draws back into its twig.
+    const middle = place(0.5, 0.5), pivot = code > 0 ? middle : at;
+    const shade = 1.3 * (0.82 + 0.34 * rand()) * (0.9 + (0.32 * (middle[1] - size.base)) / Math.max(1, crown));
     const start = b.pos.length / 3;
     for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0.5]]) {
-      const lift = v === 0.5 ? (w * 0.16) / nl : 0;
-      const p = c.map((q, n) => q + S[n] * (u - 0.5) + U[n] * (v - 0.5) + N[n] * lift);
-      b.pos.push(ox + p[0], Math.max(0.2, p[1]), oz + p[2]);
-      b.uv.push(((variant % 3) + 0.005 + u * 0.99) / 3, (2 - Math.floor(variant / 3) + 0.005 + v * 0.99) / 3);
+      const p = place(u, v).map((q, k) => middle[k] + (q - middle[k]) * grow);
+      p[1] = Math.max(0.2, p[1]);
+      b.pos.push(ox + p[0], p[1], oz + p[2]);
+      b.uv.push(...sheetUV(cell, u, v));
       // Measured crowns are tall. Soften the dark-to-gold fade from bottom to top.
       b.off.push(p[0] / scale, 0.1 + (0.62 * (p[1] - cy)) / scale, p[2] / scale);
       b.tone.push(tone);
       const l = shade * (0.68 + v * 0.54);
       b.col.push(l * tint[0], l * tint[1], l * tint[2]);
     }
+    if (b.fade) fade(b.fade, b.pos, ox + pivot[0], pivot[1], oz + pivot[2], code);
     b.ix.push(start, start + 1, start + 4, start + 1, start + 2, start + 4, start + 2, start + 3, start + 4, start + 3, start, start + 4);
   };
 }
 
+// The simpler tree keeps some sprays of the full one, in the same places and enlarged to
+// cover for the rest. Crossing from one to the other therefore changes no outlines.
+const across = 480;
 function foliage(b, g, item, level) {
-  const { size } = item, card = painter(b, item), step = cube(size) / 23;
+  const { size } = item, step = cube(size) / 23, card = painter(b, item), rand = random(item.seed + 77);
   // Beech and maple crowns are dense, honeylocust and birch airy. 1 is a middling tree.
   const dense = leafLayers(habits[item.habit]) / 3.7;
-  // Every twig end carries three tips. Across the street fewer, larger cards cover them.
-  if (level) return g.tips.forEach((i, n) => n % 2 || card(g.x[i], g.y[i], g.z[i], step * 5.8 * Math.sqrt(dense), step));
-  // Close up, a spray is a few feet wide on any tree, so a big crown gets more of
-  // them. Most sit along the shoots, so that leaves do not bunch at the twig ends.
-  const wide = Math.min(step * 3.4, 2.7 + step * 0.45), more = Math.min(4.5, dense ** 1.5 * ((step * 3.4) / wide) ** 1.9), rand = random(item.seed + 77);
-  const spray = (i, share, loose) => {
-    for (let n = more * share, first = true; n > 0; n--, first = false)
-      if (n >= 1 || rand() < n) card(g.x[i], g.y[i], g.z[i], wide, step * (first ? loose : loose + 1.3));
+  // Close up, a spray is a few feet wide on any tree, so a big crown gets more of them.
+  const wide = Math.min(step * 3.6, 2.9 + step * 0.45), more = Math.min(5.5, 1.25 * dense ** 1.3 * ((step * 3.6) / wide) ** 1.9);
+  const list = [];
+  const spray = (i, share, tip) => {
+    const p = g.parent[i], way = [g.x[i] - g.x[p], g.y[i] - g.y[p], g.z[i] - g.z[p]], l = Math.hypot(...way) || 1;
+    for (let n = more * share, k = 0; n > 0; n--, k++) {
+      if (n < 1 && rand() >= n) break;
+      // The first spray carries a twig on past its end. The others branch off it, on
+      // alternate sides, from points back along the wood.
+      const first = tip && !k, turn = first ? (rand() - 0.5) * 0.5 : ((k + i) % 2 ? 1 : -1) * (0.5 + 0.8 * rand()), back = first ? 0 : rand();
+      const c = Math.cos(turn), s = Math.sin(turn), x = way[0] / l, z = way[2] / l;
+      list.push([[g.x[i] - way[0] * back, g.y[i] - way[1] * back, g.z[i] - way[2] * back], [x * c - z * s, way[1] / l + (rand() - 0.5) * 0.3, x * s + z * c], first ? 0.3 : 0.1]);
+    }
   };
-  for (const i of g.tips) spray(i, 0.85, 0.5);
-  for (const i of g.shoots) spray(i, 0.8, 1);
+  for (const i of g.tips) spray(i, 0.85, true);
+  for (const i of g.shoots) spray(i, 0.8, false);
+  // Sprays from one twig are listed together, so every nth is spread through the crown.
+  const nth = Math.max(2, Math.round(list.length / across)), grow = nth ** 0.44;
+  list.forEach(([at, way, held], n) => {
+    const stays = n % nth === 0, order = -scatter(at[0], at[1], at[2]);
+    if (!level) return card(n, at, way, wide, { held, code: stays ? grow : order });
+    if (stays) card(n, at, way, wide, { held, grow, code: order });
+  });
 }
 
-// A trunk and a few large sprays inside the same measured outline.
+// A trunk and enlarged sprays inside the same measured outline.
 function distant(wood, leaves, item) {
   const { size, habit } = item, rand = random(item.seed), crown = size.height - size.base;
   const profile = size.profile || habits[habit].profile, card = painter(leaves, item);
   tube(wood, item, [{ x: 0, y: 0, z: 0, r: size.dbh / 24, root: true }, { x: 0, y: size.base + crown * 0.55, z: 0, r: size.dbh / 60 }], size.dbh / 24, 5, 0, 1);
-  const width = cube(size) * 0.7;
-  for (let i = 0; i < 16; i++) {
-    const y = size.base + crown * (0.12 + (0.76 * (i + 0.5)) / 16), a = i * 2.4 + rand();
-    const d = reach(size, profile, y, a) * (i % 4 === 3 ? 0.15 : 0.62);
-    card(Math.cos(a) * d, y, -Math.sin(a) * d, width, 0);
+  const width = cube(size) * (habits[habit].needles ? 0.46 : 0.6), count = 52;
+  for (let i = 0; i < count; i++) {
+    const y = size.base + crown * (0.15 + (0.8 * (i + 0.5)) / count), a = i * 2.4 + rand();
+    const d = reach(size, profile, y, a) * (i % 5 === 4 ? 0.25 : 0.55 + 0.3 * rand()), at = [Math.cos(a) * d, y, -Math.sin(a) * d];
+    card(i, at, [Math.cos(a), 0.4, -Math.sin(a)], width, { held: 0.45, code: -scatter(...at), tip: 0.7 });
   }
 }

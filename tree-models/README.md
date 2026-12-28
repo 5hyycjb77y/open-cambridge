@@ -25,7 +25,7 @@
 | Limb count, limb angles and how high the trunk continues, by genus | Tuned to 443 laser-scanned street trees in Munich where the genus was scanned. Otherwise from published descriptions of the tree's form |
 | Which inner branches are missing | Self-pruning, from published shade tolerance and from branches rubbing |
 | Individual branches | Grown by an algorithm. They are not a survey of the real limbs |
-| Bark, leaves and autumn color | Illustration. Autumn color follows what is usual for the species. Leaves are denser on species that tolerate more shade, such as beech and maple, than on birch or honeylocust. The amount is our choice |
+| Bark, leaves and autumn color | Illustration. Autumn color follows what is usual for the species. Leaves are denser on species that tolerate more shade, such as beech and maple, than on birch or honeylocust. The amount is our choice, and so are the leaf shapes and how far each species' leaves hang |
 
 ## Trees outside the inventory
 
@@ -41,6 +41,7 @@ The City inventory includes some private sites and omits others. [extra-trees.js
 6. **Thicken.** Limb thickness follows the pipe model, scaled to the recorded trunk. Shed branches still count for part, because the trunk grew while it carried them. Between forks a limb also thins steadily toward its tip, for the many small side twigs that are not drawn. Halfway out, a main limb is a little under half as thick as at its base.
 7. **Bend under the load.** Each limb bends as a beam held at the trunk, under its own wood and leaves. Green wood weight and stiffness are by genus. Main limbs drop by a median of about 3% of their length, and long thin ones by up to about a third. The trunk does not bend. A limb cannot swing wider than the measured crown, which was already hanging when it was scanned.
 8. **Draw the wood.** Each limb starts inside its parent, running along the grain, then bends away. It is widest at the joint, where the two surfaces are merged so the crease between them is rounded. Limbs are drawn as smooth curves that taper between forks. This step is illustration.
+9. **Hang the leaves.** Leaves are painted in sprays. Each spray starts on a twig, runs the way the twig grows and sinks under its own weight, and the leaves on it point down. Birch and linden trail the most, and ginkgo and pear the least. Conifer needles stay in nearly level layers. There are eight kinds: plain oval, toothed (elm, zelkova, birch, hornbeam, hackberry), maple, oak, plane (also sweetgum), ginkgo fan, small paired leaflets (honeylocust, black locust, coffeetree, pagoda tree) and needles. Other species get the plain oval. [leaf-shapes.mjs](../viewer/leaf-shapes.mjs) lists them and [leaf-sheet.mjs](../viewer/leaf-sheet.mjs) paints them. This step is illustration.
 
 | Step | Source |
 | --- | --- |
@@ -89,7 +90,7 @@ The scans hold few or no elms, zelkovas, oaks, honeylocusts, callery pears, swee
 - The 4,726 trees with an assumed trunk include some that are probably large. Many had canopy overhead that could not be tied to one trunk.
 - Estimated trees get a random uneven outline, so a row of young trees does not look identical.
 
-Across the 119 measured trees, the median height difference from the lidar is 9.3 ft for the earlier Walk trees and 1.8 ft for the grown trees, including their leaves. The grown trees are fitted to that lidar, so this checks the fit and is not independent evidence. Nobody has compared them with photographs or a field measurement.
+Across the 119 measured trees, the median height difference from the lidar is 9.3 ft for the earlier Walk trees and 0.9 ft for the grown trees, including their leaves. The grown trees are fitted to that lidar, so this checks the fit and is not independent evidence. Nobody has compared them with photographs or a field measurement.
 
 ## Rebuild the city
 
@@ -102,7 +103,7 @@ python3 street_build.py               # needs atlas.b64, see the main README
 
 The measurement cache depends on the ordered inventory, tile size and measurement code. Run `measure` after changing any of them. Packing checks each cached trunk position and diameter before attaching a shape to its City record. Test these checks offline with `python3 -m unittest discover -s tree-models`.
 
-Walk draws full branching for the nearest 20 trees (8 on phones), a lighter version of the same skeletons for the next group, and a few large sprays inside the same outline in the distance.
+Walk draws each tree at one of three levels: full branching up to 78 ft away (58 ft on phones), a lighter version of the same skeleton up to 209 ft (165 ft), and 52 large sprays inside the same outline beyond that. The lighter version keeps some of the full tree's sprays in the same places, enlarged to cover for the rest. Before each boundary, some sprays shrink into their twigs while others grow, so a crown keeps its outline and density as you walk. Wood is still exchanged through a dotted mask.
 
 ## Rebuild the pilot
 

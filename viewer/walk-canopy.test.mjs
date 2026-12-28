@@ -68,7 +68,7 @@ function mockCanvas(t) {
   const ctx = {
     createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
     putImageData: noop, save: noop, translate: noop, scale: noop, restore: noop,
-    beginPath: noop, moveTo: noop, quadraticCurveTo: noop, lineTo: noop, fill: noop, stroke: noop,
+    beginPath: noop, moveTo: noop, quadraticCurveTo: noop, lineTo: noop, fill: noop, stroke: noop, rect: noop, clip: noop,
   };
   globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
   t.after(() => { delete globalThis.document; });

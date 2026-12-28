@@ -66,26 +66,42 @@ const generate = geometryJobs(
 );
 let serial = 0;
 
-// Complementary screen-door masks let the three levels of a tree exchange
-// coverage gradually without depth sorting translucent leaves. The middle
-// level supplies stable shadows, even while walking through a transition.
+// Leaves pass between the three levels of a tree without a swap. Near the end of a level
+// some sprays shrink into their twig while the rest grow, until the tree matches the next
+// level exactly. Wood follows the same lines at each level, so complementary screen-door
+// masks are enough there. They also fade whole trees at the far edge. The middle level
+// supplies stable shadows, even while walking through a transition.
 function blend(mesh, level, ranges, eye) {
-  const from = ranges[level - 1] ?? [-2, -1], to = ranges[level];
-  const material = mesh.material, compile = material.onBeforeCompile;
+  const material = mesh.material, compile = material.onBeforeCompile, leaves = !!mesh.geometry.attributes.leafFade;
+  // Leaves change over a long stretch. Wood keeps its dotted mask to a short one.
+  const band = (k) => ranges[k] && [ranges[k][leaves ? 0 : 2] ?? ranges[k][0], ranges[k][1]];
+  const from = band(level - 1) ?? [-2, -1], to = band(level);
   mesh.castShadow = level === 1;
-  const key = material.customProgramCacheKey() + "-walk";
+  const key = material.customProgramCacheKey() + "-walk" + (leaves ? "-" + level : "");
   material.customProgramCacheKey = () => key;
   mesh.userData.canopy = { from, to, eye };
+  // The first two levels meet at one distance, where both are drawn the same.
+  const cover = !leaves ? "treeCoverage = smoothstep(treeBand.xz, treeBand.yw, vec2(treeDistance));"
+    : level === 0 ? "treeCoverage = vec2(1., step(treeBand.w, treeDistance));"
+    : level === 1 ? "treeCoverage = step(treeBand.yw, vec2(treeDistance));"
+    : "treeCoverage = vec2(step(treeBand.x, treeDistance), smoothstep(treeBand.z, treeBand.w, treeDistance));";
+  const change = !leaves ? "" : `
+        float treeTurn = clamp((treeDistance - ${level === 2 ? "treeBand.x) / (treeBand.y - treeBand.x)" : "treeBand.z) / (treeBand.w - treeBand.z)"}, 0., 1.);
+        // Far sprays arrive a little before the ones they replace go, so no gap opens.
+        float treeStart = ${level === 1 ? ".2 + .4" : level === 2 ? ".45" : ".6"} * -leafFade.w;
+        float treeDone = smoothstep(treeStart, treeStart + .4, treeTurn);
+        float treeScale = leafFade.w > 0. ? mix(1., leafFade.w, treeTurn) : ${level === 2 ? "treeDone" : "1. - treeDone"};
+        transformed += leafFade.xyz * (treeScale - 1.);`;
   material.onBeforeCompile = (shader) => {
     compile(shader);
     shader.uniforms.treeEye = { value: eye };
     shader.uniforms.treeBand = { value: new T.Vector4(...from, ...to) };
     const vary = "varying vec2 treeCoverage;\n";
-    shader.vertexShader = vary + "attribute vec2 treeRoot; uniform vec2 treeEye; uniform vec4 treeBand;\n" +
+    shader.vertexShader = vary + (leaves ? "attribute vec4 leafFade;\n" : "") + "attribute vec2 treeRoot; uniform vec2 treeEye; uniform vec4 treeBand;\n" +
       shader.vertexShader.replace("#include <begin_vertex>", `
         #include <begin_vertex>
         float treeDistance = distance(treeRoot, treeEye);
-        treeCoverage = smoothstep(treeBand.xz, treeBand.yw, vec2(treeDistance));`)
+        ${cover}${change}`)
       .replace("#include <project_vertex>", `
         #include <project_vertex>
         // Reject entire invisible crowns before paying for leaf fragments.
@@ -97,8 +113,10 @@ function blend(mesh, level, ranges, eye) {
   };
 }
 
+// Each level, in feet: where its leaves start to change, where the level ends, and
+// where its wood starts to fade.
 export function streetCanopy(points, describe, compact) {
-  const ranges = compact ? [[32, 58], [113, 165], [555, 730]] : [[48, 78], [148, 209], [720, 1050]];
+  const ranges = compact ? [[14, 58, 32], [72, 165, 113], [555, 730]] : [[18, 78, 48], [96, 209, 148], [720, 1050]];
   const eye = new T.Vector2(), here = new T.Vector2(), last = new T.Vector2();
   let live = new Map(), center, pending = false, jump = false;
   let behind = false, settling = false;
@@ -127,6 +145,8 @@ export function streetCanopy(points, describe, compact) {
       for (const mesh of meshes) {
         blend(mesh, level, ranges, eye);
         mesh.geometry.computeBoundingSphere();
+        // Close-up leaves grow a little before the simpler tree takes over.
+        if (level === 0) mesh.geometry.boundingSphere.radius += 6;
       }
       yield;
     }

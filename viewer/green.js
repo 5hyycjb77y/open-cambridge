@@ -1,6 +1,8 @@
 import { finishNow } from "./slices.mjs";
 import { shapeCrown } from "./tree-records.mjs";
-import { addTree, toItem } from "./tree-mesh.mjs";
+import { addTree, fade, scatter, toItem } from "./tree-mesh.mjs";
+import { columns, sheetUV } from "./leaf-shapes.mjs";
+import { leafSpray } from "./leaf-sheet.mjs";
 import { barkRelief } from "./bark-relief.mjs";
 // Distances in feet. Tree caliper is the diameter at breast height, in inches.
 // Foliage, bark and shadows are generated locally. No image requests at runtime.
@@ -90,124 +92,21 @@ function bark(T) {
   );
 }
 
-// A leafy bough rendered into one cell of an atlas. The leaf clusters overlap
-// their twigs. Backlit edges, dark undersides and veins survive at eye level.
-function bough(g, variant) {
-  const r = random(5733 + 617 * variant),
-    bush = variant === 4 || variant === 5;
-  const branch = (x, y, u, v, w, color) => {
-    g.strokeStyle = color;
-    g.lineWidth = w;
-    g.beginPath();
-    g.moveTo(x, y);
-    g.quadraticCurveTo(x * 0.47 + u * 0.53 + (r() - 0.5) * 23, (y + v) / 2 + 5, u, v);
-    g.stroke();
-  };
-  const leaf = (x, y, angle, len, w, l) => {
-    const d = Math.cos(angle),
-      e = Math.sin(angle);
-    const dx = len * d,
-      dy = len * e,
-      wx = w * -e,
-      wy = w * d;
-    const hue = r() * 15 - 7;
-    const R = clamp(7 + 108 * l + hue, 14, 230) | 0,
-      G = clamp(26 + 124 * l + hue * 0.28, 32, 235) | 0,
-      B = clamp(15 + 51 * l - hue * 0.3, 16, 136) | 0;
-    g.fillStyle = "rgb(" + R + "," + G + "," + B + ")";
-    g.beginPath();
-    g.moveTo(x, y);
-    if (variant === 6) {
-      // A short petiole and two lobes with a shallow central notch.
-      g.lineTo(x+dx*.36,y+dy*.36);
-      for (const [u,v] of [[.76,.87],[1,.65],[1.09,.2],[.86,0],[1.09,-.2],[1,-.65],[.76,-.87],[.36,0]])
-        g.lineTo(x+dx*u+wx*v,y+dy*u+wy*v);
-      g.fill();
-      return;
-    }
-    if (variant === 7) {
-      // Needled spray on a short woody shoot.
-      for (let i=0; i<7; i++) {
-        const u=i*.1, side=i%2 ? 1 : -1;
-        g.moveTo(x+u*dx,y+u*dy);
-        g.lineTo(x+(u+.51)*dx+side*wx*.52,y+(u+.51)*dy+side*wy*.52);
-        g.lineTo(x+(u+.18)*dx,y+(u+.18)*dy);
-      }
-      g.fill();
-      return;
-    }
-    if (variant === 8) {
-      // Smaller, paired leaflets leave more daylight through a fine crown.
-      for (const side of [-1,1]) for (let i=0;i<3;i++) {
-        const u=.32*i, ox=x+u*dx, oy=y+u*dy;
-        g.moveTo(ox,oy);
-        g.quadraticCurveTo(ox+dx*.055+wx*.44*side,oy+dy*.055+wy*.44*side,ox+dx*.37+wx*.48*side,oy+dy*.37+wy*.48*side);
-        g.quadraticCurveTo(ox+dx*.29+wx*.04*side,oy+dy*.29+wy*.04*side,ox,oy);
-      }
-      g.fill();
-      return;
-    }
-    g.quadraticCurveTo(x + dx * 0.45 + wx, y + dy * 0.45 + wy, x + dx, y + dy);
-    g.quadraticCurveTo(x + dx * 0.61 - wx * 0.85, y + dy * 0.61 - wy * 0.85, x, y);
-    g.fill();
-    if (r() < 0.65) {
-      g.fillStyle = r() < 0.8 ? "rgba(254,244,165,.15)" : "rgba(30,30,24,.25)";
-      g.beginPath();
-      g.moveTo(x, y);
-      g.quadraticCurveTo(x + dx * 0.45 + wx, y + dy * 0.45 + wy, x + dx, y + dy);
-      g.lineTo(x + dx * 0.45, y + dy * 0.45);
-      g.fill();
-    }
-  };
-  const sprays = [];
-  for (let i = 0; i < (bush ? 28 : 20); i++) {
-    const phase = i * 2.39996 + variant * 4.5;
-    const rad = Math.sqrt((i + 0.25) / (bush ? 28 : 20)) * (0.83 + 0.19 * r());
-    const x = 256 + Math.cos(phase) * rad * (bush ? 188 : 180);
-    const y =
-      (bush ? 272 : 236) + Math.sin(phase) * rad * (bush ? 155 : 160) + Math.abs(x - 256) * 0.14;
-    branch(255, 398 + r() * 43, x, y, 1 + r() * 2, "#544833");
-    sprays.push({ x, y, v: r(), rad });
-  }
-  sprays.sort((a, b) => b.y - a.y);
-  for (const s of sprays) {
-    const base = 0.24 + s.v * 0.33 + (1 - s.y / 512) * 0.37;
-    for (let j = 0; j < (bush ? 16 : 12); j++) {
-      const angle = r() * TAU,
-        d = Math.sqrt(r()) * (bush ? 52 : 50);
-      const x = s.x + Math.cos(angle) * d,
-        y = s.y + Math.sin(angle) * d;
-      const a = angle + (r() - 0.5) * 1.6;
-      branch(s.x, s.y, x, y, 1.35, "#484329");
-      const ambient = base * (0.65 + 0.53 * r()) + (s.y - y) * 0.002;
-      const L = (bush ? 13 : 16) + r() * 8;
-      for (let i = 0; i < 11; i++) {
-        let theta = (i % 2 ? -1 : 1) * (0.45 + r() * 1.2) + a;
-        const sh = i * 0.081;
-        let l = ambient * (0.74 + 0.48 * r()) + Math.pow(r(), 8) * 0.55;
-        leaf(
-          x + (sh - 0.5) * L * Math.cos(a) * 2,
-          y + (sh - 0.5) * L * Math.sin(a) * 2,
-          theta,
-          L * (0.7 + 0.5 * r()),
-          L * (bush ? 0.53 : 0.64),
-          l,
-        );
-      }
-    }
-  }
-}
+// Every spray of leaves on one sheet. See leaf-shapes.mjs for what each cell holds.
 function foliage(T) {
-  return sheet(T, 1536, 1536, (g) => {
-    for (let k = 0; k < 9; k++) {
+  // Phones get the same sheet at the size they had before the extra leaf shapes.
+  const cell = typeof innerWidth !== "undefined" && innerWidth < 700 ? 384 : 512;
+  const map = sheet(T, cell * columns, cell * columns, (g) => {
+    for (let k = 0; k < columns * columns; k++) {
       g.save();
-      g.translate((k % 3) * 512 + 256, Math.floor(k / 3) * 512 + 256);
-      g.scale(0.93, 0.93);
-      g.translate(-256, -256);
-      bough(g, k);
+      g.translate((k % columns) * cell, Math.floor(k / columns) * cell);
+      g.scale(cell / 512, cell / 512);
+      leafSpray(g, k);
       g.restore();
     }
   });
+  map.premultiplyAlpha = true;
+  return map;
 }
 function shade(T) {
   return sheet(T, 512, 256, (g) => {
@@ -277,7 +176,9 @@ function treeGeometry(T, curb, castShadows, canopy) {
   // Axes are intentionally oblique so crown texture remains visible from below.
   // Signed position within the tree, independent of sprite orientation.
   const crownVectors = [], autumnColors = [];
-  let crown;
+  // How each leaf card changes with distance. Only Walk's canopy blends levels.
+  const fades = canopy ? [] : null;
+  let crown, level = 0;
   function card(c, w, h, az, tilt, roll, tone, variant, palette) {
     variant = crown?.spray ?? variant;
     const a = pt(Math.cos(az), 0, -Math.sin(az));
@@ -302,8 +203,7 @@ function treeGeometry(T, curb, castShadows, canopy) {
       return vert(
         leaves,
         p,
-        ((variant % 3) + 0.005 + u * 0.99) / 3,
-        ((2 - Math.floor(variant / 3)) + 0.005 + v * 0.99) / 3,
+        ...sheetUV(variant, u, v),
         l * palette[0],
         l * palette[1],
         l * palette[2],
@@ -359,6 +259,7 @@ function treeGeometry(T, curb, castShadows, canopy) {
     const firstWood = wood.ix.length / 3, firstLeaf = leaves.ix.length / 3;
     leaves.off = crownVectors;
     leaves.tone = autumnColors;
+    leaves.fade = fades;
     const item = toItem(x, z, shape);
     addTree(wood, leaves, item, level);
     if (record >= 0) {
@@ -369,15 +270,24 @@ function treeGeometry(T, curb, castShadows, canopy) {
     const height = item.size.height, reach = Math.max(...item.size.spread);
     shadePatch(x - height * 0.2, z - height * 0.12, reach * 2.2, reach * 2, 0.4);
   }
-  function tree(x, z, dbh = 14, distant = false, form = "", record = -1, shape = null, level = 0, base = 0) {
+  function tree(x, z, dbh = 14, distant = false, form = "", record = -1, shape = null, detail = 0, base = 0) {
+    level = distant ? 2 : detail;
     if (starts) starts.push({ x, z, base, wood: wood.pos.length / 3, leaves: leaves.pos.length / 3 });
-    if (shape) return grown(x, z, record, shape, distant ? 2 : level);
+    if (shape) return grown(x, z, record, shape, level);
     const stems = wood.pos.length, spraysStart = leaves.pos.length;
     const firstWood = wood.ix.length / 3, firstLeaf = leaves.ix.length / 3;
     function finishTree() {
+      if (record >= 0) {
+        shapeCrown(wood, stems, x, z, bottom, size, form, false);
+        shapeCrown(leaves, spraysStart, x, z, bottom, size, form, true);
+      }
+      if (fades) for (let i = spraysStart; i < leaves.pos.length; i += 15) {
+        // Each spray draws in to its own center. These trees are the same at the first
+        // two levels, so nothing changes there.
+        const c = [0, 1, 2].map((k) => (leaves.pos[i + k] + leaves.pos[i + 6 + k]) / 2);
+        fade(fades, leaves.pos, ...c, level ? -scatter(...c) : 1, i);
+      }
       if (record < 0) return;
-      shapeCrown(wood, stems, x, z, bottom, size, form, false);
-      shapeCrown(leaves, spraysStart, x, z, bottom, size, form, true);
       (wood.ranges ??= []).push(firstWood, wood.ix.length / 3, record);
       (leaves.ranges ??= []).push(firstLeaf, leaves.ix.length / 3, record);
     }
@@ -658,6 +568,10 @@ function treeGeometry(T, curb, castShadows, canopy) {
       data.crownOffset = new Channel(crownVectors);
       data.leafTone = new Channel(autumnColors);
       crownVectors.length = autumnColors.length = 0;
+      if (fades?.length) {
+        data.leafFade = new Channel(fades);
+        fades.length = 0;
+      }
     }
     if (starts && b !== shadows) {
       // Every vertex on a tree uses the same distance to the viewer. Keep
@@ -734,6 +648,7 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       if (b === leaves) {
         g.setAttribute("crownOffset", new Attribute(b.crownOffset.buffer, 3));
         g.setAttribute("leafTone", new Attribute(b.leafTone.buffer, 1));
+        if (b.leafFade) g.setAttribute("leafFade", new Attribute(b.leafFade.buffer, 4));
         const light = new T.Vector3(205,150,90).normalize();
         const autumn = m.userData.autumn = {value: false};
         m.userData.crownSun = light;
@@ -743,7 +658,18 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
           shader.uniforms.crownDim = dim;
           shader.uniforms.autumn = autumn;
           shader.fragmentShader = "uniform bool autumn; varying float season;\n" +
-            shader.fragmentShader.replace("#include <color_fragment>", `
+            shader.fragmentShader.replace("#include <map_fragment>", `
+              #include <map_fragment>
+              // The sheet is premultiplied, so distant leaves keep their color instead of
+              // blending with the empty pixels around them.
+              diffuseColor.rgb /= max(diffuseColor.a, .02);
+              // Smaller mip levels blur leaves below the alpha cutoff. Make up for it, or
+              // crowns would thin out with distance.
+              vec2 texel = vMapUv * vec2(textureSize(map, 0));
+              vec2 across = dFdx(texel), down = dFdy(texel);
+              float mip = max(0., .5 * log2(max(dot(across,across), dot(down,down))));
+              diffuseColor.a *= 1. + min(mip, 3.) * .2;`)
+            .replace("#include <color_fragment>", `
               #include <color_fragment>
               if (autumn && season < .87) {
                 float l = dot(diffuseColor.rgb,vec3(.27,.64,.09));

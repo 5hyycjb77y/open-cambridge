@@ -25,6 +25,15 @@ export function canopyLight(group) {
         );
         shader.fragmentShader = shader.fragmentShader
           .replace(
+            "#include <alphatest_fragment>",
+            `
+          // A spray seen edge-on would smear into a long blade. Thin it out.
+          vec3 card = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
+          diffuseColor.a *= smoothstep(.04, .3, abs(dot(card, normalize(vViewPosition))));
+          #include <alphatest_fragment>
+        `,
+          )
+          .replace(
             "#include <opaque_fragment>",
             `
           // Use a softened shadow on both faces. Keep the diffuse light
