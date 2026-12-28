@@ -39,8 +39,8 @@ export const moorings = [
   [5200, 500, 23, 1.74, true],
   [5350, 430, 24, 1.79, true],
   [5460, 390, 19, 1.82, true],
-  [6000, 525, 21, -2, true],
-  [6280, 365, 18, -1.74, true],
+  [6000, 760, 21, -2, true],
+  [6280, 640, 18, -1.74, true],
 ];
 
 // Cross sections from the transom to the bow of a 12½-foot hull. Scale

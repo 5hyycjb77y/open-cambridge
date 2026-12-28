@@ -1,6 +1,6 @@
 # The living Charles
 
-Wind and flow on the water in Walk.
+Wind and flow on the water, and rowing crews in Walk. Everything that moves is **simulated**: no real boat, crew or person is tracked.
 
 ## Water
 
@@ -10,6 +10,13 @@ Wind and flow on the water in Walk.
 
 To rebuild the two files (needs numpy): `python river/build.py usgs.json boston-wind.csv`. The inputs are not in the repository.
 
+## Rowing
+
+- `crews.mjs` has the clubs, docks, lanes, bridge arches and outings. Newell launches Harvard men. Weld launches Radcliffe, Harvard's women, and recreational scullers.
+- `timetable.mjs` fills a day so that no two boats come close, and writes `timetable.json`. Run `node river/timetable.mjs` after changing an outing, lane or dock. The number of crews at each hour is an estimate. The same timetable is used all year, though real crews leave the river in deep winter.
+- `../viewer/rowing-stroke.mjs` works out each body from the oar: legs, then back, then arms on the drive, and the reverse on the way forward.
+- Blade colors are simple new drawings from written descriptions. No club's badge or artwork is used. Corrections and photographs are welcome.
+
 ## Sources
 
 | What | Source | Terms |
@@ -18,3 +25,9 @@ To rebuild the two files (needs numpy): `python river/build.py usgs.json boston-
 | Wind | Boston Logan hourly observations 2023 to 2025, from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/download.phtml?network=MA_ASOS) | Public domain observations |
 | Waves | JONSWAP growth with wind and open water (Hasselmann and others, 1973); surface slopes from Cox and Munk (1954) | Published formulas |
 | Current drawn on water | The two-phase flow map method, as in [three.js Water2](https://threejs.org/examples/#webgl_water_flowmap). No code copied | Method only |
+| Oar angles | [Holt and others, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7739831/) | CC BY; numbers only |
+| Knee and back angles | [2025 study in Int J Exerc Sci](https://pmc.ncbi.nlm.nih.gov/articles/PMC12289236/) and the [2024 review by Legge and others](https://pmc.ncbi.nlm.nih.gov/articles/PMC11436553/) | Facts only; CC BY |
+| Lanes and arches | The Charles River Alliance of Boaters traffic pattern | Rules only, redrawn |
+| Clubs and blades | [Harvard Crimson, October 2026](https://www.thecrimson.com/article/2026/10/15/blades-beasts-and-boathouses-of-boston/) and club descriptions | Facts only |
+
+Estimated by eye: boat speeds and stroke rates at a steady pace, time spent on the drive, kit colors, hull colors, and where each crew turns.

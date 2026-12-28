@@ -124,6 +124,7 @@ import { walkTrains, CONSISTS } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
 import { walkBuses, stopStatus } from "./walk-buses.js";
 import { walkGrandJunction } from "./walk-gj.js";
+import { riverCrews } from "./walk-crews.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
 import { DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
 import { busCard } from "./bus.js";
@@ -304,7 +305,13 @@ function stationAt(x, y) {
   if (!found || ray.intersectObject(solids, true)[0]?.distance < found.distance) return null;
   return found;
 }
-const vehicleAt = (x, y) => trainAt(x, y) || busAt(x, y) || stationAt(x, y);
+const vehicleAt = (x, y) => trainAt(x, y) || busAt(x, y) || stationAt(x, y) || crewAt(x, y);
+function crewAt(x, y) {
+  if (!crews?.group.visible || localView) return null;
+  ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
+  const boat = crews.pick(ray, solids);
+  return boat && { boat };
+}
 // Only expire the visible card when its own feed changes or the report ages out.
 let transitTip;
 function expireTransitTip(layer, count) {
@@ -317,6 +324,10 @@ function showTrainCard(info, x, y) {
   if (info?.station) {
     transitTip = { layer: bikes, id: info.station.id, x, y };
     return showCard(bikeCard(info.station), x, y);
+  }
+  if (info?.boat) {
+    transitTip = null;
+    return showCard(crews.card(info.boat), x, y);
   }
   const layer = info?.bus ? buses : trains;
   transitTip = info && { layer, retrieved: layer.retrieved, vehicle: info.vehicle };
@@ -2709,6 +2720,11 @@ function draw() {
     // The same clock holds the water still during reduced-motion redraws.
     riverStreets.riverWater().uniforms.time.value = streetTime;
   }
+  const rowing = !!river?.visible && !roof && !state.plain && !utilities.mode && !network.mode && $("activity").checked;
+  if (rowing) {
+    crews ??= riverCrews(city, pocket.matches);
+    crews.update(cam, riverClock(), Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.6 : 0));
+  } else if (crews) crews.group.visible = false;
   const pool = district?.poolTime;
   if (pool) {
     pool.value = streetTime;
@@ -3292,7 +3308,8 @@ function frame() {
   // a menu, a hidden tab or any of the analytical layers.
   if (!localView && (streetMotion || poolMotion) && !document.hidden && !reducedMotion.matches) {
     // An empty frustum must still advance until the next passer-by arrives.
-    const interval = poolMotion || life?.active || traffic?.group.visible ? 1 / 18 : .4;
+    const afloat = crews?.group.visible ? crews.nearest : Infinity;
+    const interval = afloat < 400 ? 1 / 30 : poolMotion || life?.active || traffic?.group.visible || afloat < Infinity ? 1 / 18 : .4;
     streetTime += dt;
     streetWait += dt;
     if (streetWait >= interval) dirty = true;
@@ -3406,9 +3423,18 @@ function syncPrecipitation(kind) {
 // Wind and flow on the Charles. The fixed lights use a typical October hour, the
 // Time Machine its own month and hour, and Live the weather and the USGS gauge.
 let riverNow, riverKey, riverGauge, riverAsked = 0;
+// Crews follow the same clock, running on from the hour of the chosen light.
+let crews = null, riverLight, riverHour, riverSeconds = 0, riverSince = 0;
+const riverClock = () => riverSeconds + streetTime - riverSince;
 function syncRiver() {
   const isLive = state.light === "live";
   riverNow = timedLook ? liveRiver(timeMachine.instant) : isLive ? liveRiver(new Date(), liveLook?.wind, riverGauge) : lookConditions(state.light);
+  if (riverLight !== state.light || (timedLook ? Math.abs(riverNow.hour - riverHour) > 0.02 : isLive && Math.abs(riverNow.hour * 3600 - riverClock()) > 90)) {
+    riverHour = riverNow.hour;
+    riverSeconds = riverHour * 3600;
+    riverSince = streetTime;
+  }
+  riverLight = state.light;
   const key = [riverNow.wind.toFixed(1), Math.round(riverNow.from), riverNow.flow].join();
   if (key !== riverKey) setRiverConditions(riverNow);
   riverKey = key;
