@@ -109,7 +109,7 @@ def coverage():
         score = record["check"]["model"]
         passed = int(record["gate"]["pass"])
         if visible:
-            require(visible[0] == b[0] and visible[-2:] == [passed, score.get("median_ft")],
+            require(visible[0] == b[0] and visible[6:8] == [passed, score.get("median_ft")],
                     f"Stale Walk model {row}")
         floor = record["check"].get("first_floor") or {}
         area = floor.get("assessor_sqft")
@@ -130,13 +130,30 @@ def coverage():
               "outbuilding-drawing": set(), "roof-level": set()}
     layers["measured"] = set(map(int, measured))
     detached = read("viewer/outbuildings/measured.json")
+    beside = read("viewer/homes/evidence/neighbors.json")
+    extra_parts = read("building-models/walk-parts.json")
+
+    def measured_gap(row, house):
+        """Whether neighbors.json lists this outbuilding's gap to the current model of its house."""
+        path = ROOT / f"building-models/specs/{house}.json"
+        pair = beside.get(row)
+        if not pair or pair[0] != rows[int(row)][0] or extra_parts.get(str(house)) or not path.exists():
+            return False
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        return any(model == house and gap >= 1.5 and saved == digest for model, gap, saved in pair[1:])
+
     for row, data in read("viewer/outbuildings/drawings.json").items():
         b = check(row, data[0])
         lot, parent = data[1:3]
         detail = measured.get(str(parent))
         retained = detail and detached.get(row) == [data[0], lot, parent, detail["id"], detail["spec"], detail["file"]]
-        require(b[2] == "OUTBLDG" and len(b[5]) == 1 and b[5][0][0] == lot and b[5][0][1] >= 94
-                and (parent in eligible or retained) and rows[parent][5][0][0] == lot, f"Check detached drawing at row {row}")
+        # A building's lots are [lot, percent of its footprint on that lot], largest first.
+        own_lot, percent = b[5][0]
+        house_lot, _ = rows[parent][5][0]
+        on_lot = len(b[5]) == 1 and own_lot == lot and percent >= 94
+        house_ok = parent in eligible or retained or measured_gap(row, parent)
+        require(b[2] == "OUTBLDG" and on_lot and house_ok and house_lot == lot,
+                f"Check detached drawing at row {row}")
         layers["outbuilding-drawing"].add(int(row))
     for row, data in read("viewer/homes/roof-levels.json").items():
         check_house(row, data["link"])

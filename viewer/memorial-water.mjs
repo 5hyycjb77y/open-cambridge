@@ -1,6 +1,7 @@
 // Illustrated Charles River. Wave speeds, the reach of the wind and the current
 // follow river/conditions.mjs. Colors and the depth of the scattering layer are
 // artistic choices in local feet, independent of the Water layer.
+import { clear } from "./river-haze.mjs";
 import * as T from "three";
 import earcut from "earcut";
 import ground from "../walk/memorial-ground.json" with { type: "json" };
@@ -149,7 +150,7 @@ const fragmentShader = `
   uniform sampler2D surfaceMap;
   uniform vec4 surfaceBox;
   uniform vec3 breeze; // Downwind in x and z, then speed in meters a second.
-  uniform float reflection, time, current;
+  uniform float reflection, time, current, riverClear;
   varying vec3 waterPosition;
   vec2 shoreAt(vec2 p) {
     return texture2D(shore,(p+vec2(6144.,0.))/vec2(18432.,10752.)).rg;
@@ -253,7 +254,7 @@ const fragmentShader = `
       #else
         float haze = smoothstep(300.,2560.,range);
       #endif
-      gl_FragColor.rgb = mix(gl_FragColor.rgb,fogColor,haze*.74);
+      gl_FragColor.rgb = mix(gl_FragColor.rgb,fogColor,haze*.74*(1.-.8*riverClear));
     #endif
   }
 `;
@@ -291,6 +292,7 @@ export function riverWater(view) {
   uniforms.shore = { value: (mask ??= shoreMask()) };
   uniforms.time = view?.time ?? { value: 0 };
   Object.assign(uniforms, (surface ??= riverSurface()));
+  uniforms.riverClear = clear;
   uniforms.reflection = view?.reflection ?? { value: 0 };
   uniforms.mirrored = view?.mirrored ?? { value: null };
   uniforms.mirrorVP = view?.mirrorVP ?? { value: new T.Matrix4() };
@@ -357,7 +359,7 @@ export function waterHorizon(scene) {
   geometry.setAttribute("position", new T.Float32BufferAttribute(p, 3));
   geometry.setIndex(ix);
   const material = new T.ShaderMaterial({
-    uniforms: T.UniformsUtils.clone(T.UniformsLib.fog),
+    uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.fog), riverClear: clear },
     fog: true,
     side: T.FrontSide,
     vertexShader: `
@@ -370,6 +372,7 @@ export function waterHorizon(scene) {
     `,
     fragmentShader: `
       #include <fog_pars_fragment>
+      uniform float riverClear;
       varying vec3 groundPoint;
       void main(){
         vec3 mist=vec3(.70,.80,.89);
@@ -379,6 +382,8 @@ export function waterHorizon(scene) {
         float distanceFt=distance(cameraPosition,groundPoint);
         float fade=smoothstep(1800.,6300.,distanceFt);
         vec3 tint=mix(vec3(.846,.912,.952),vec3(.986,.989,.99),fade);
+        // With Boston behind it, distant water keeps the color of the nearer river.
+        tint=mix(tint,mix(vec3(.27,.5,.64),vec3(.66,.8,.88),smoothstep(1200.,9000.,distanceFt)),riverClear);
         gl_FragColor=vec4(mist*tint,1.);
       }
     `,

@@ -35,7 +35,7 @@ import { studyFor, illustrationHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
-import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
+import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap, farDensity, farReach } from "./walk-visibility.mjs";
 import { bridgeBackdrop } from "./avenue-bridge.mjs";
 import { avenueDistance, onAvenue, avenueLayerSteps, skylineSteps, isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
@@ -125,6 +125,7 @@ import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { buBridge, bridgeDistance, nearBridge, shareRailway } from "./bu-bridge.mjs";
 import { eliotUnderpass } from "./eliot-bridge.mjs";
+import { besideTracks, belowLongfellow, clearing as longfellowGround } from "./longfellow-bridge.mjs";
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtBuildings, courtWingHeight, localStreets } from "./memorial-layer.mjs";
@@ -136,6 +137,10 @@ import { column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./dron
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { farCitySteps } from "./far-city.mjs";
+import { bostonSteps } from "./boston.mjs";
+import { neighborhood, neighborSteps } from "./neighbors.mjs";
+import { clear, haze } from "./river-haze.mjs";
+import { isCharles } from "./memorial-water.mjs";
 import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
 import { bikeCard } from "./bikes.js";
 import { walkTrains, CONSISTS } from "./walk-trains.js";
@@ -841,7 +846,7 @@ function carPanel(machine, paused = false) {
   for (const id of ["carDay", "carRail", "carNow"]) $(id).disabled = machine || (!!ride?.car && !ride.boat);
   $("carRail").setAttribute("aria-valuetext", cars.clock());
   put("carNote", paused ? "Pause the Time Machine to show simulated cars at the selected time."
-    : !cars.covers(s.x, s.y) ? "No simulated traffic here. It covers Harvard Square to Kendall Square."
+    : !cars.covers(s.x, s.y) ? "No simulated traffic here. It covers Cambridge."
     : (machine ? "Following the Time Machine, " + DAY_NAMES[cars.day].toLowerCase() + ". " : "") +
       (cars.moving === 1 ? "1 car driving nearby." : cars.moving + " cars driving nearby.") + (cars.chosen ? "" : " Select one for its details."));
   if (!$("carOffers").hidden && performance.now() - offered > 4000 && !$("carOffers").matches(":hover,:focus-within")) listOffers();
@@ -895,7 +900,7 @@ async function drive() {
   // Loading may finish after the visitor has chosen another mode.
   if (!$("cars").checked || !cars || state.auto || state.roof || localView || ride || trips?.visible) return;
   const s = at();
-  if (!cars.covers(s.x, s.y)) return notice("No simulated cars here. Drive works from Harvard Square to Kendall Square.", 5000);
+  if (!cars.covers(s.x, s.y)) return notice("No simulated cars here. Drive works across Cambridge.", 5000);
   cars.choose(null);
   carsMoved = true;
   tickCars(0);
@@ -1093,13 +1098,93 @@ function advanceDrive(dt) {
   }
   if (needsBlock(pose.at, anchor, pendingCenter)) loadBlock().catch(error);
 }
+// Boston across the river (viewer/boston.mjs). It loads the first time the visitor comes near the
+// Charles or takes off, and stays out of the way everywhere else.
+const CLEAR_AIR = new Set(["day", "morning", "golden", "springAfterRain", "autumn", "blueHourEmber", "live"]);
+const BOSTON_NEAR = 900, standIns = new Set(["Back Bay stand-in", "Back Bay stand-in trees", "Back Bay towers"]);
+let riverShape = null, boston = null, bostonLoading = null, standInsOf = [];
+const bostonFar = () => innerWidth < 700 ? 9000 : 17000;
+function loadBoston() {
+  return bostonLoading ??= Promise.all([
+    dataFile("walk/boston.json.gz?v=@@BOSTON@@"),
+    new T.TextureLoader().loadAsync("walk/boston-ground.webp?v=@@BOSTON_GROUND@@").then((map) => {
+      map.colorSpace = T.SRGBColorSpace;
+      map.anisotropy = 8;
+      return map;
+    }, () => null),
+  ]).then(([data, map]) => runSlices(bostonSteps({ data, map, river: riverShape, compact: innerWidth < 700 }), () => true)).then((made) => {
+    boston = made;
+    dirty = true;
+  }).catch((e) => console.warn("Boston is unavailable", e));
+}
+function acrossTheRiver(cx, cy, roof) {
+  const plainStreet = !roof && !state.plain && !localView && !utilities.mode && !network.mode;
+  const show = plainStreet && (!!ride?.drone || distanceToWater(cx, cy, BOSTON_NEAR) < BOSTON_NEAR);
+  if (show && !bostonLoading) loadBoston();
+  const on = show && !!boston;
+  if (boston && on !== !!boston.group.parent) on ? city.add(boston.group) : boston.group.removeFromParent();
+  // The bridge used to end at made-up blocks. Keep them only until the mapped ones arrive.
+  if (standInsOf[0] !== solids || standInsOf[1] !== avenue || standInsOf[2] !== on) {
+    standInsOf = [solids, avenue, on];
+    // Layers, because the bridge switches its own meshes on and off as the visitor moves.
+    for (const group of city.children) if (group !== boston?.group)
+      group.traverse((mesh) => { if (standIns.has(mesh.name)) on ? mesh.layers.disableAll() : mesh.layers.enable(0); });
+  }
+  if (on) boston.tint(state.light === "autumn" ? 0xffb060 : 0xffffff);
+  if (!on) clear.value = 0;
+  // The camera range and street haze follow the eye, even while the
+  // first Boston request is in flight or the map is unavailable.
+  return show;
+}
+// The other towns past the city line (viewer/neighbors.mjs). street_build.py lists whichever are built.
+const neighbors = neighborhood(OC_NEIGHBORS, (town, air) => Promise.all([
+  dataFile(town.data),
+  new T.TextureLoader().loadAsync(town.picture).then((map) => {
+    map.colorSpace = T.SRGBColorSpace;
+    map.anisotropy = 8;
+    return map;
+  }, () => null),
+]).then(([data, map]) => runSlices(neighborSteps({ data, map, terrain, air, compact: innerWidth < 700 }), () => true)).finally(() => { dirty = true; }));
 // Drone: the visitor becomes a small camera drone over the same streets (viewer/drone.mjs).
 let drone = null, roofs = null, below = null, beyond = null, shownBlock = null;
 const droneRange = () => innerWidth < 700 ? 4500 : 9000;
+// On foot, on the bike or in a car the view runs down streets and over the river, so the rest of
+// the city matters there too. Buildings close by hide most of it, and a shorter reach is enough.
+const streetRange = () => farReach(innerWidth < 700);
+let farTiles = 0;
+const farStreets = () => !state.roof && !state.plain && !localView && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
+function farCity(s) {
+  const flying = !!ride?.drone, show = flying || farStreets();
+  if (show && !beyond && (flying || !sceneBusy)) {
+    beyond = new T.Group();
+    beyond.name = "The rest of the city";
+    runSlices(farCitySteps({
+      buildings: B, trees: streets.trees, from: [s.x, s.y], terrain, compact: innerWidth < 700, group: beyond,
+      heightOf: (b) => (state.districts ? districtHeight(b) : illustrationHeight(b)) || bankPeaks.get(b[4]) || 0,
+      colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
+    }), () => true).catch(console.error);
+  }
+  if (!beyond) return show;
+  if (show !== !!beyond.parent) show ? city.add(beyond) : beyond.removeFromParent();
+  const far = beyond.userData.city;
+  if (!show || !far) return show;
+  if (shownBlock !== solids) {
+    shownBlock = solids;
+    far.hide([...(solids.userData.drawn ?? []), ...(skyline?.userData.modeled ?? [])]);
+  }
+  far.see(s.x, s.y, flying ? droneRange() : streetRange());
+  far.tint(state.light === "autumn" ? 0xffb060 : 0xffffff);
+  farTiles = far.tiles.length;
+  return true;
+}
 const pads = {};
 const survey = (x, y) => {
   const land = terrain.elevationAt(x, y);
-  return { land, water: terrain.waterAt?.(x, y) ?? land, top: roofs.top(x, y) };
+  if (boston?.on(x, y)) {
+    const ground = boston.groundAt(x, y);
+    return neighbors.survey(x, y, { land: ground, water: ground, top: boston.topAt(x, y) });
+  }
+  return neighbors.survey(x, y, { land, water: terrain.waterAt?.(x, y) ?? land, top: roofs.top(x, y) });
 };
 // Arches and piers leave gaps that a height alone cannot describe. Near a bridge, test the short
 // path against the stonework as it is drawn.
@@ -1131,20 +1216,10 @@ function flyOff() {
   hideTreeCard();
   showTrainCard(null);
   held.clear();
-  const s0 = at();
   roofs ??= roofMap(renderer);
   drone ??= droneModel();
   below ??= farGround(streets, water, terrain, innerWidth < 700);
-  if (!beyond) {
-    beyond = new T.Group();
-    beyond.name = "City from the air";
-    runSlices(farCitySteps({
-      buildings: B, trees: streets.trees, from: [s0.x, s0.y], terrain, compact: innerWidth < 700, group: beyond,
-      heightOf: (b) => (state.districts ? districtHeight(b) : illustrationHeight(b)) || bankPeaks.get(b[4]) || 0,
-      colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
-    }), () => true).catch(console.error);
-  }
-  city.add(drone.group, below.group, beyond);
+  city.add(drone.group, below.group);
   // Start over the street, clear of awnings and front steps.
   const s = nav.sample(pos), craft = launch(s.x, s.y, terrain.elevationAt(s.x, s.y), state.yaw);
   ride = { drone: true, craft, pose: { at: [s.x, s.y] }, yaw: state.yaw, target: { route: s.name }, seat: false, orbit: 0, elevation: 0, zoom: 1 };
@@ -1173,18 +1248,10 @@ function advanceDrone(dt) {
   const typing = document.activeElement?.matches?.("input, select, textarea");
   roofs.update(solids, before.x, before.y);
   below.update(before.x, before.y).catch(console.error);
-  const far = beyond.userData.city;
-  if (far) {
-    if (shownBlock !== solids) {
-      shownBlock = solids;
-      far.hide([...(solids.userData.drawn ?? []), ...(skyline?.userData.modeled ?? [])]);
-    }
-    far.see(before.x, before.y, droneRange());
-    far.tint(state.light === "autumn" ? 0xffb060 : 0xffffff);
-  }
   const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey);
   if (toBridge(before, next, 1.4) < Infinity) Object.assign(next, { x: before.x, y: before.y, z: before.z, vx: 0, vy: 0, vz: 0 });
-  // Streets are only mapped around Cambridge. Hold the drone at that edge.
+  // Streets are only mapped around Cambridge. Hold the drone at that edge. Boston is scenery
+  // beyond the map, so the same limit applies there as over Somerville.
   const road = nav.nearest(next.x, next.y, { dx: Math.sin(next.yaw), dy: Math.cos(next.yaw) });
   if (road.dist > 1500 && road.dist > (ride.road ?? 0)) {
     Object.assign(next, { x: before.x, y: before.y, vx: 0, vy: 0 });
@@ -1240,7 +1307,6 @@ function landDrone(message, dropOff) {
   ride = null;
   drone.group.removeFromParent();
   below.group.removeFromParent();
-  beyond.removeFromParent();
   delete document.body.dataset.riding;
   delete pads.left;
   delete pads.right;
@@ -1547,6 +1613,7 @@ const requestBuildings = geometryJobs(
     shells.vertices instanceof Float32Array && shells.surfaces instanceof Uint8Array &&
     shells.vertices.length === shells.surfaces.length * TRIANGLE_FLOATS &&
     shells.eaves instanceof Float32Array && shells.eaves.length === shells.surfaces.length &&
+    shells.finishes instanceof Uint8Array && shells.finishes.length === shells.surfaces.length &&
     Array.isArray(pilot) && !!pilot.length === !!input.sites.length,
 );
 const previousMaterials = new Set();
@@ -2042,7 +2109,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     const shore = stage.river = new T.Group();
     shore.userData.boathouses = state.districts;
     const decks = terrain.enabled && terrain.raised ? terrain.decks : [];
-    const park = yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: newellGround, sails: false });
+    const park = yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: (e, n, r) => newellGround(e, n, r) || longfellowGround(e, n, r), sails: false });
     shore.userData.updateGrove = parkFade(park, shore.getObjectByName("Riverbend canopy"));
     yield* drapeDetailsSteps(shore, terrain.land ?? terrain);
     streetShadows(shore);
@@ -3257,18 +3324,42 @@ function draw() {
     if (!roof && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light))
       city.fog.density = streetDensity(city.fog.density, distance, state.light === "springAfterRain");
   }
-  const far = ride?.drone ? droneRange() + 500 : state.plain || roof ? 1450 : 2200;
+  const nearRiver = acrossTheRiver(cx, cy, roof);
+  const overRiver = nearRiver && !!boston;
+  const farther = farCity(s);
+  const far = nearRiver ? bostonFar() : ride?.drone ? droneRange() + 500 :
+    state.plain || roof ? 1450 : farther ? streetRange() + 500 : 2200;
   if (cam.far !== far) {
     cam.far = far;
     cam.updateProjectionMatrix();
   }
   // The story page frames wider rooftop views, so its embedded view uses thinner haze.
   if (state.roof && document.body.classList.contains("embed")) city.fog.density *= 0.45;
+  // Use the eye, not the loaded block, for the transition. The middle of
+  // the Charles can be well away from both Memorial Drive and Mass Ave.
+  if (farther) {
+    const open = ride?.drone ? 1 : Math.max(pavingWeight.value, corridorWeight(90 + distanceToWater(cx, cy, 210)));
+    city.fog.density = farDensity(city.fog.density, state.light, innerWidth < 700, open);
+  }
   // Looking across the roofs, thin the street's haze until it only softens the edge of the city.
   if (ride?.drone) {
     const up = clamp((ride.craft.z - terrain.elevationAt(s.x, s.y) - 20) / 130, 0, 1);
     city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * up;
   }
+  // From over the river or Boston, Cambridge shows through the same clear air as the skyline does.
+  const airy = nearRiver && CLEAR_AIR.has(state.light) && !liveLook?.precipitation;
+  if (airy) {
+    // On foot, thin it only enough for the bridges to reach the far bank.
+    const reach = 400, out = boston?.on(cx, cy) ? 1 : 1 - Math.min(reach, distanceToWater(cx, cy, reach)) / reach;
+    const thin = !ride?.drone ? 0.0004 : innerWidth < 700 ? 0.00024 : 0.00013;
+    city.fog.density += (Math.min(city.fog.density, thin) - city.fog.density) * out;
+  }
+  if (overRiver) boston.update(city.fog.density, airy);
+  neighbors.update({
+    x: cx, y: cy, scene: city, show: !roof && !state.plain && !localView && !utilities.mode && !network.mode,
+    reach: ride?.drone ? droneRange() : overRiver ? (innerWidth < 700 ? 1500 : 4500) : 900,
+    density: city.fog.density, river: overRiver && airy ? haze.value : city.fog.density, leaves: state.light === "autumn" ? 0xffb060 : 0xffffff,
+  });
   visibleTrim(solids, cam, shadowFade.value);
   skybox.position.copy(cam.position);
   // Recalculate for a new viewpoint, even if the clock is paused.
@@ -4069,6 +4160,8 @@ function frame() {
     if (dirty) streetWait = 0;
   }
   moveWalker(dt);
+  // Show each part of the far city as it is ready.
+  if (beyond?.parent && beyond.userData.city?.tiles.length !== farTiles) dirty = true;
   const weatherFrame = liveLook && animateWeather(dt);
   if (dirty) draw();
   else {
@@ -5714,7 +5807,7 @@ function controls(locate) {
     showCars(false);
     notice("Simulated traffic could not load.");
   });
-  $("flyDrone").onclick = flyOff;
+  $("flyDrone").onclick = $("carDrone").onclick = flyOff;
   $("droneLand").onclick = () => getOut("Back on foot.");
   $("droneView").onclick = droneView;
   for (const pad of $("dronePads").children) {
@@ -6035,6 +6128,7 @@ async function start() {
   ({ P, B, water, streets } = cityData);
   onCampus = campusGate(P);
   distanceToWater = riverDistance(water);
+  riverShape = water.find(isCharles) ?? null;
   addExtraTrees(streets.trees, inventory, shapeData, extraTrees.trees);
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);
@@ -6044,6 +6138,7 @@ async function start() {
     try {
       terrain = walkSurface(createTerrain(measured, water));
       streets.passesBelow = eliotUnderpass;
+      streets.belowDeck = belowLongfellow;
     } catch (e) {
       console.warn("Invalid elevation grid. Showing level ground.", e);
     }
@@ -6058,7 +6153,7 @@ async function start() {
   // boundary. Only the row numbers ship with Walk, not the optional meshes.
   const bankRows = typeof OC_BANK_ROWS === "undefined" ? [] : OC_BANK_ROWS;
   waterfrontBuildings = bankRows.map(row => byRow.get(row)).filter(Boolean);
-  nav = createNavigator(streets.paths);
+  nav = createNavigator(besideTracks(streets.paths));
   timeMachine = createTimeMachine($("timeMachine"), {
     change: applyLighting, aim: aimSky,
     live: () => {

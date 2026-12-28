@@ -22,7 +22,7 @@ node viewer/coverage.cjs --check --housing /tmp/housing-render.json --commercial
 | Original study buildings | 238 | 233 |
 | Other buildings tested for new detail | 13,968 | 13,079 |
 | Other buildings with new windows | 13,168 | 12,313 |
-| Regular window bays across those buildings | 782,872 | 726,978 |
+| Regular window bays across those buildings | 782,881 | 726,987 |
 | Other buildings with residential entrances | 7,847 | 7,847 |
 | Other buildings with both regular windows and a residential entrance | 7,846 | 7,846 |
 | Other buildings with a storefront door | 104 | 104 |

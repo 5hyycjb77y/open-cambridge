@@ -20,7 +20,7 @@ def main():
     if not __debug__:
         parser.error("Use Python without -O so validation assertions are enabled.")
     python = sys.executable
-    for folder in (".", "layers", "examples/amendment-bridge", "evidence", "addresses", "lots", "housing", "parking", "topo"):
+    for folder in (".", "layers", "examples/amendment-bridge", "evidence", "addresses", "lots", "housing", "parking", "topo", "buses"):
         run(python, "-m", "unittest", "discover", "-s", folder, "-q")
     run(python, "-m", "unittest", "discover", "-s", "walk", "-p", "test_extract_daytime_studies.py", "-q")
     if all(find_spec(name) for name in ("numpy", "shapefile", "shapely")):
@@ -48,6 +48,7 @@ def main():
     run(python, "verify/build.py", "--check")
     run(python, "housing/build.py", "--check")
     run(python, "topo/build.py", "--check")
+    run(python, "-m", "buses.report", "--check")
     run(python, "check_tasks.py")
     run(python, "check_review.py", "CAM-01", "examples/112-berkshire-area.json")
     if args.viewer:
@@ -63,9 +64,9 @@ def main():
         run("node", "postcards/build.mjs", "--check")
         run(python, "trees/build.py", "--check")
         folders = ("viewer", "viewer/higher-ed", "parking", "traffic", "river", "journey/central", "tour", "tour/people", "tour/then", "tour/stata",
-                   "postcards", "trees", "grid", "shadow", "addresses", "evidence", "topo", "buildings")
+                   "postcards", "trees", "grid", "shadow", "addresses", "evidence", "topo", "buildings", "buses")
         tests = sorted(p.relative_to(ROOT) for folder in folders for p in (ROOT / folder).glob("*.test.mjs"))
-        for script in ("lots/app.js", "lots/map.js", "capacity/app.js", "parking/app.js", "traffic/app.js"):
+        for script in ("lots/app.js", "lots/map.js", "capacity/app.js", "parking/app.js", "traffic/app.js", "buses/app.js"):
             run("node", "--check", script)
         workbooks = sorted(p.relative_to(ROOT) for p in (ROOT / "lots").glob("test_*.cjs"))
         run("node", "--test", *map(str, workbooks), "capacity/model.test.cjs")
