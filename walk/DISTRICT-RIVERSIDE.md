@@ -25,7 +25,9 @@ More photographs from that day: [front door](../evidence/records/riverside-boat-
 
 The river face follows [John Phelan's photograph of August 26, 2012](https://commons.wikimedia.org/wiki/File:Riverside_Boat_Club,_Cambridge_MA.jpg), CC BY-SA 3.0 ([record](../evidence/records/riverside-boat-club-river-face.json)). It shows six posts, dark bay doors, folding wooden gallery doors, shingled closets, the store, ramps, dock, launches, name board, baskets, pennant and gray porch roof. The image is not copied into this repository, and details may have changed since. A temporary banner, people, loose oars and chairs are left out. Dimensions are estimates. The two launches are drawn inside the float, not along its river edge, so that rowing crews can land there.
 
-The drawbridge north of the porch is drawn upright in the shallows at the end of the gravel path, with open water behind it, as photographed on December 26, 2026. Four timbers cross the path. The path slopes over the drawn bank to the water, and reeds are left out of that landing.
+The drawbridge north of the porch is drawn **lowered**, so that visitors can walk out to the float. In the [photographs of December 26, 2026](../evidence/records/riverside-boat-club-drawbridge.json) it stands upright. Its slope and hinge height are estimates that join the drawn bank to the float. Four timbers cross the gravel path, and reeds are left out of that landing.
+
+A quad waits beside the drawbridge with three rowers and a free bow seat. Press F on the float to take it. [The river notes](../river/README.md#row-it-yourself) explain how it moves.
 
 Eight trees, including the leaning one beside the drawbridge, are placed by eye from the same photographs because the City inventory has none there. Their species are not identified, and their leaves follow the season used across Walk. A surveyed fence south of the club (run 3368) does not appear in the photographs, so it is hidden.
 

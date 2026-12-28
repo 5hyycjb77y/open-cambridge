@@ -18,6 +18,7 @@ export const districtStops = [
   ["st-john", "Society of Saint John the Evangelist", 6831, -3548, -2142, 50, 14],
   ["skating-club", "Cambridge Skating Club", 7713, -4396, -1266, 30, 9],
   ["longfellow", "Longfellow House", 8639, -3935, -535, 19, 6],
+  ["riverside", "Riverside Boat Club · row the quad", 3751, -1043.5, -7211.2, 279.3, 2],
   ["wadsworth", "Wadsworth House", 7300, -1648, -1787, 9, 8],
   ["harvard", "Harvard Hall · the Yard", 7765, -1645, -1254, -20, 11],
   ["sever", "Sever Hall", 7695, -1016, -1279, 127, 9],
