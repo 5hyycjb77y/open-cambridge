@@ -1,0 +1,471 @@
+{
+ "address": "490-492 Putnam Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17910,
+ "lot": "102-121",
+ "building_id": "711-39",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761674.1470876299,
+   2955883.535904353
+  ],
+  "x_axis_deg": 53.594520243539336,
+  "z0_navd88_ft": 12.532783333333125
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0146/IMG_1072_146530.JPG",
+    "taken": "2023-03-28",
+    "server_date": null,
+    "sha256": "92481358d376478f0d4455dcd4c9f5ad78e9bda33774ac2ee66e80b826a72205"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6100",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1270.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      48.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      896.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      896.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1270.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "bc7c4d2269532cf461736a48471c8cae8e9e9a41",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 700,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.02,
+   "within_1ft": 0.999,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 700,
+   "covered": 1.0,
+   "median_ft": 0.51,
+   "bias_ft": 0.51,
+   "within_1ft": 0.997,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 986,
+   "assessor_sqft": 1270,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 68
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "490-492 Putnam Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.6,
+    17.6,
+    21.5
+   ],
+   "A.fr": [
+    -15.6,
+    -17.4,
+    21.5
+   ],
+   "A.bl": [
+    15.4,
+    17.6,
+    22.2
+   ],
+   "A.br": [
+    15.4,
+    -17.4,
+    22.2
+   ],
+   "A.r0": [
+    0.7,
+    -17.4,
+    31.3
+   ],
+   "A.r1": [
+    0.7,
+    17.6,
+    31.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -15.5,
+    "z": 2.6,
+    "span": [
+     -2.7,
+     3.1
+    ],
+    "count": 6,
+    "run": 0.92,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -14.64,
+      17.05
+     ],
+     [
+      14.65,
+      16.65
+     ],
+     [
+      14.75,
+      -16.65
+     ],
+     [
+      11.58,
+      -16.65
+     ],
+     [
+      3.28,
+      -16.95
+     ],
+     [
+      -11.18,
+      -16.95
+     ],
+     [
+      -14.46,
+      -16.79
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.6224,
+       -0.0114,
+       31.1525
+      ],
+      [
+       -0.6157,
+       0.0077,
+       31.7216
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.99,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.28,
+     11.28
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -14.55,
+     0.13,
+     0.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.28,
+     0.0,
+     11.28
+    ],
+    "width": 2.9,
+    "z": [
+     14.42,
+     19.62
+    ],
+    "turn": [
+     -14.55,
+     0.13,
+     0.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -3.95,
+     -16.95,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.69,
+     20.89
+    ],
+    "turn": [
+     -3.95,
+     -16.95,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     7.43,
+     -16.8,
+     92.07
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.73,
+     20.93
+    ],
+    "turn": [
+     7.43,
+     -16.8,
+     92.07
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.1,
+     0.0,
+     11.1
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.7,
+     0.0,
+     -179.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.1,
+     0.0,
+     11.1
+    ],
+    "width": 2.9,
+    "z": [
+     14.76,
+     19.96
+    ],
+    "turn": [
+     14.7,
+     0.0,
+     -179.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.76,
+     0.0,
+     9.76
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     16.85,
+     -90.78
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.76,
+     0.0,
+     9.76
+    ],
+    "width": 2.9,
+    "z": [
+     14.42,
+     19.62
+    ],
+    "turn": [
+     0.0,
+     16.85,
+     -90.78
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -14.55,
+    "box": [
+     -1.47,
+     1.73,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -14.55,
+    "z": 2.8,
+    "span": [
+     -2.17,
+     2.43
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#c4c0b8",
+   "trim": "#e4e4e0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}
