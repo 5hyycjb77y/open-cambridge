@@ -89,6 +89,87 @@ class Kit(unittest.TestCase):
         # Without a modeled foundation, a raised part keeps its height.
         self.assertEqual(grounded([house, attic]), [house, attic])
 
+    def test_walk_keeps_each_wall_finish(self):
+        import walk
+        frame = dict(origin=walk.ORIGIN.tolist(), x_axis_deg=0)
+        flat = lambda name, x0, x1, z, **k: dict(type="mass", name=name, area=[x0, x1, 0, 20], top=z, **k)
+        dormer = lambda **k: dict(type="dormer", name="dormer", wall="right", at=0, center=30, width=6, depth=8, z0=20, eave=26, peak=28, **k)
+        house, wing = flat("house", 0, 20, 25, material="metal"), flat("wing", 19, 40, 22, material="shingle")
+        colors = dict(metal="#6aa5a0", shingle="#a3a699")
+
+        def packed(*parts, **more):
+            (v, t), _, look, finishes = walk.model(dict(spec=dict(parts=parts, colors=colors | more), frame=frame), [])
+            areas = walk.wall_areas(v, t, [0, *(f[2] for f in finishes)])
+            return v, t, look, finishes, areas
+
+        v, t, look, finishes, areas = packed(house, wing)
+        self.assertEqual(look[:2], ["metal", "#6aa5a0"])
+        self.assertEqual([f[:2] for f in finishes], [["shingle", "#a3a699"]])
+        # Three outside walls each. The taller house also shows above the wing.
+        np.testing.assert_allclose(areas, [20 * 25 * 3 + 20 * 3, 20 * 22 * 3], rtol=1e-4)
+        mine = v[t[finishes[0][2]:]]
+        self.assertGreaterEqual(mine[:, :, 0].min(), 20 - .01)  # no shingle on the house, even where they overlap
+
+        # One finish keeps the plain surface: same corners, same triangle order, nothing added.
+        parts = [house, flat("wing", 19, 40, 22, material="metal")]
+        v, t, _, finishes, _ = packed(*parts)
+        plain = walk.mesh([walk.solid(p) for p in parts], frame)
+        self.assertEqual((v.tobytes(), t.tobytes(), finishes), (plain[0].tobytes(), plain[1].tobytes(), []))
+
+        # A foundation, a small part and trim add no finish. They join the walls they are built into.
+        foundation = flat("house foundation", 0, 20, 2, material="stone")
+        frame_part = dict(type="mass", name="window frame", area=[39.5, 40.3, 5, 8], base=8, top=11, material="concrete")
+        v, t, _, finishes, _ = packed(foundation, house, wing, frame_part, dormer(material="trim"))
+        self.assertEqual([f[0] for f in finishes], ["shingle"])
+        corners = v[t[finishes[0][2]:]]
+        self.assertAlmostEqual(corners[:, :, 0].max(), 40.3, places=3)
+        self.assertAlmostEqual(corners[:, :, 2].max(), 28, places=3)
+        self.assertEqual(packed(foundation, house, frame_part)[3], [])
+
+        # A dormer with a wall material of its own keeps it. A bare color name keeps the main material.
+        self.assertEqual([f[0] for f in packed(house, wing, dormer(material="wood"))[3]], ["shingle", "wood"])
+        self.assertEqual([f[:2] for f in packed(house, wing | {"material": "red"}, red="#8e2f38")[3]], [["metal", "#8e2f38"]])
+
+    def test_walk_keeps_steep_roofs_and_painted_parts(self):
+        import walk
+        frame = dict(origin=walk.ORIGIN.tolist(), x_axis_deg=0)
+        area = [0, 30, 0, 20]
+        sides = {"planes": [[8, 0, 20], [-8, 0, 260], [0, 8, 20], [0, -8, 180], [0, 0, 30]]}  # 20 to 30 ft high
+
+        def packed(*parts, **spec):
+            (v, t), _, look, more = walk.model(dict(spec=dict(parts=parts, **spec), frame=frame), [])
+            starts = [f[2] for f in more] + [len(t)]
+            return v, t, look, more, [v[t[a:b]] for a, b in zip([0] + starts, starts)]
+
+        def lean(corners):
+            n = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+            return abs(n[:, 2]) / np.linalg.norm(n, axis=1)
+
+        house = dict(type="mass", name="house", area=area, top=sides, material="brick", roof="slate")
+        _, _, look, more, (walls, roof) = packed(house)
+        self.assertEqual((look[0], [f[:2] for f in more]), ("brick", [["roof", build.COLORS["slate"]]]))
+        self.assertGreater(roof[:, :, 2].min(), 20 - .02)  # the brick below stays wall
+        self.assertTrue(((lean(roof) > .1) & (lean(roof) < .13)).all())
+        self.assertTrue(((lean(walls) < .001) | (lean(walls) > .99)).all())
+        # A mansard modeled as its own part, over walls with another finish on one side.
+        lower = dict(type="mass", name="lower", area=area, top=20, material="brick")
+        wing = dict(type="mass", name="wing", area=[29, 45, 0, 20], top=18, material="wood", roof="roof")
+        top = dict(type="mass", name="mansard", area=area, base=19.9, top=sides, material="slate", roof="slate")
+        self.assertEqual([f[0] for f in packed(lower, wing, top)[3]], ["wood", "roof"])
+        # An upright gable end, a dormer front, and a sloped wall with no roof on it are still wall.
+        gable = dict(type="mass", name="gable", area=area, top=dict(gable="x", at=10, z=30, slope=1), material="brick", roof="roof")
+        dormer = dict(type="dormer", name="dormer", wall="right", at=0, center=15, width=5, depth=6, z0=20, eave=26, peak=28, material="trim")
+        self.assertEqual(packed(gable, dormer)[3], [])
+        self.assertEqual(packed({k: q for k, q in house.items() if k != "roof"})[3], [])
+        front = packed(house, dormer)[4][0]
+        self.assertTrue(((abs(front[:, :, 1]) < .01).all(1) & (front[:, :, 2].max(1) > 25)).any())
+
+        # Paint over a whole part is its color. A band, or one side, is left out.
+        side = dict(type="mass", name="B", area=[29, 45, 0, 20], top=12, material="brick", roof="roof")
+        paint = lambda **k: packed(gable, side, paint=[dict(on="B", color="#c07a45") | k])[3]
+        self.assertEqual([f[:2] for f in paint(z=[-5, 14])], [["brick", "#c07a45"]])
+        self.assertEqual((paint(z=[-5, 6]), paint(z=[-5, 14], wall="front")), ([], []))
+
     def test_porch_door_support(self):
         # Actual blocks made by shorthand, including a clipped floor and a railed top.
         spec = dict(parts=[dict(name="house", type="mass", area=[0, 25, -10, 10], top=32)],
