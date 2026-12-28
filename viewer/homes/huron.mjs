@@ -199,16 +199,16 @@ function stacks(p) {
 
 function porch(b,ctx,main,opt) {
   const {faces,brush,use,streets,floors}=ctx, [y]=floors;
-  const edge=[58,327,357,336,299,323,232,146].map((a,i)=>use(90+i,a));
-  if (edge.some(f=>!f || Math.abs(f.reg.cut-15.69)>.03 || f.reg.lo>.1)) return;
+  const perimeter=[58,327,357,336,299,323,232,146].map((a,i)=>use(90+i,a));
+  if (perimeter.some(f=>!f || Math.abs(f.reg.cut-15.69)>.03 || f.reg.lo>.1)) return;
   // The last face crosses the wall behind the portico. Remove it
   // entirely so the new doorway reads from the original wall.
-  const cuts=new Map(edge.map((f,i)=>[f.reg,i===7 ? Infinity : 13.94]));
+  const cuts=new Map(perimeter.map((f,i)=>[f.reg,i===7 ? Infinity : 13.94]));
   const shell=openWalls(faces,cuts);
   // Stair and sidewalk clearance use the bottom of each wall. The
   // frieze above the steps no longer reaches the ground. Keep the
   // original registrations intact for Geometry and future draws.
-  const lintels=new Map(edge.slice(0,7).map(f=>[f.reg,{...f.reg,lo:cuts.get(f.reg)}]));
+  const lintels=new Map(perimeter.slice(0,7).map(f=>[f.reg,{...f.reg,lo:cuts.get(f.reg)}]));
   for (const tri of shell) if (lintels.has(tri[2])) tri[2]=lintels.get(tri[2]);
   const depth=3.07, [X,Y]=point(main,0,depth);
   const frame={...main,X,Y}, stair=stairRun(b,frame,shell,streets,opt.steps);
@@ -239,7 +239,7 @@ function porch(b,ctx,main,opt) {
     p.box(x,y,.14,.672,10.8,.4,p.trim);
     p.box(x,13.6,.231,.93,.285,.64,p.trim);
   }
-  for (const f of edge.slice(0,7)) balcony(brush(f),f.width,edge[1].reg.cut);
+  for (const f of perimeter.slice(0,7)) balcony(brush(f),f.width,perimeter[1].reg.cut);
   for (const x of [.67,11.23]) {
     p.box(x,15.69,2.77,1.04,2.67,.74,p.trim);
     p.box(x,15.97,3.146,.63,2.018,.107,edge);

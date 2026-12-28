@@ -158,6 +158,8 @@ test("Photo studies retain their wall supports, thresholds and separate flights"
       return made;
     }
     const made=draw(spec,true);
+    const invalidTrim=output.trim.filter(t=>typeof t[9]!=="string" && !Number.isFinite(t[9]));
+    assert.equal(invalidTrim.length,0,"Invalid trim paint on row "+row);
     if ([3987,11159,13297].includes(row)) {
       const walls=planes(faces), main=wallFrame(b,walls[spec.main],spec.bearing);
       assert.equal(match(b,P,true,source).spec,spec);
