@@ -21,7 +21,7 @@ To rebuild the two files (needs numpy): `python river/build.py usgs.json boston-
 
 ## Sailing
 
-`sailing.mjs` sails MIT's Tech Dinghies from the Sailing Pavilion. Each boat picks the heading that gains most on its next mark, so it tacks upwind by itself. Nobody sails in the dark, in a calm or above about 23 mph. The speed curve and fleet size are estimates.
+`sailing.mjs` sails MIT's Tech Dinghies from the Sailing Pavilion. Each boat picks the heading that gains most on its next mark, so it tacks upwind by itself. Nobody sails in the dark, in a calm or above about 23 mph. The speed curve and fleet size are estimates. The larger boats lie at anchor, where they rock and swing slowly.
 
 ## Sources
 
