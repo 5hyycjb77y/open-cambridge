@@ -7,7 +7,7 @@ import { roman } from "./neighborhood-roman.mjs";
 import { grocery } from "./neighborhood-grocery.mjs";
 import { cafes } from "./neighborhood-cafes.mjs";
 import { arcade } from "./neighborhood-arcade.mjs";
-import { mansards } from "./neighborhood-mansards.mjs";
+import { mansards, lowWing } from "./neighborhood-mansards.mjs";
 import { service } from "./neighborhood-service.mjs";
 import { broadway } from "./neighborhood-broadway.mjs";
 import { longfellow } from "./neighborhood-longfellow.mjs";
@@ -202,6 +202,7 @@ export const studies = {
   }),
   15179: site("488-2", "322 Broadway · service bays", "concrete", 0xc6c7bc, 1, "shop", 28, { entry: false }),
   5706: site("445-28", "341 Broadway · dormered roof", "wood", 0xe9e6de, 2, "residential", 208, {
+    returns: lowWing,
     blank: true,
     entry: false,
     section: true,
@@ -218,6 +219,7 @@ export const studies = {
     roof: 0x534f55,
   }),
   5635: site("445-5", "335 Broadway · arched pair", "wood", 0xd8d6b8, 2, "residential", 207, {
+    returns: lowWing,
     blank: true,
     entry: false,
     upper: true,
@@ -246,6 +248,7 @@ export const studies = {
     roof: 0x937456,
   }),
   16942: site("455-22", "329 Broadway · projecting gable", "wood", 0xebe1d3, 2, "residential", 208, {
+    returns: lowWing,
     blank: true,
     entry: false,
     roof: 0x575358,
@@ -262,6 +265,7 @@ export const studies = {
     roof: 0x555159,
   }),
   5528: site("488-3", "342 Broadway · red shutters", "wood", 0xece6da, 2, "office", 28, {
+    returns: lowWing,
     blank: true,
     entry: false,
     roof: 0x585355,

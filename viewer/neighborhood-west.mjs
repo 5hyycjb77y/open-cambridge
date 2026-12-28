@@ -1,13 +1,13 @@
 import { reservoir } from "./neighborhood-reservoir.mjs";
 import { shingle } from "./neighborhood-shingle.mjs";
 import { huron } from "./neighborhood-huron.mjs";
-import { avenue } from "./neighborhood-avenue.mjs";
+import { avenue, avenueSide } from "./neighborhood-avenue.mjs";
 import { innFront } from "./neighborhood-inn.mjs";
-import { parish } from "./neighborhood-parish.mjs";
+import { parish, churchWing, parishSide } from "./neighborhood-parish.mjs";
 import { upland } from "./neighborhood-upland.mjs";
 import { verandas } from "./neighborhood-verandas.mjs";
 import { mews } from "./neighborhood-mews.mjs";
-import { russell } from "./neighborhood-russell.mjs";
+import { russell, massGarden, officeSide } from "./neighborhood-russell.mjs";
 import { engine } from "./neighborhood-engine.mjs";
 // North and West Cambridge. See walk/NEIGHBORHOOD-WEST.md.
 function site(id, name, kind, tone, floors, use, bearing, extra = {}) {
@@ -28,6 +28,7 @@ export const studies = {
     sourceHeight: 83,
     height: 31.8,
     peak: 41.55,
+    returns: officeSide,
     blank: true,
     entry: false,
     roof: 0x665650,
@@ -40,12 +41,13 @@ export const studies = {
     entry: false,
     roof: 0x554d45,
   }),
-  12326: site("87-3", "2060 Mass Ave · stepped façade", "brick", 0xa75a3d, 6, "residential", 31, {
+  12326: site("87-3", "Russell Apartments · 2050 Mass Ave", "brick", 0xa75a3d, 6, "residential", 31, {
     upper: true,
     section: true,
     blank: true,
     entry: false,
     frontWidth: 49,
+    returns: massGarden,
   }),
   18058: site("72-10", "2157 Mass Ave · courtyard", "wood", 0xcfc8b4, 2, "residential", 320, {
     sourceHeight: 41.8,
@@ -178,6 +180,7 @@ export const studies = {
     upper: true,
     section: true,
     minH: 3.11,
+    returns: churchWing,
     blank: true,
     entry: false,
     roof: 0x5d534c,
@@ -187,6 +190,7 @@ export const studies = {
     section: true,
     minW: 2.2,
     minH: 3.2,
+    returns: parishSide,
     blank: true,
     entry: false,
     roof: 0x816a54,
@@ -223,6 +227,7 @@ export const studies = {
     entry: false,
     upper: true,
     section: true,
+    returns: avenueSide,
     blank: true,
     roof: 0x585452,
   }),
@@ -234,11 +239,13 @@ export const studies = {
     upper: true,
     section: true,
     groundInset: 12,
+    returns: avenueSide,
     blank: true,
   }),
   12860: site("57-13", "2211 Mass Ave · enclosed porch", "wood", 0xbfbc91, 2, "residential", 230, {
     frontWidth: 13.7,
     entry: false,
+    returns: avenueSide,
     blank: true,
     roof: 0x554e4b,
   }),
