@@ -4,21 +4,24 @@
 // and concealed sides are estimates. Walk loads this with the optional layer.
 const pi = Math.PI, turn = 2*pi, deg = pi/180;
 const {sin, cos, sqrt, abs} = Math;
-const bench = [71.25,35.75,40];
+// The line between the two recorded points is the axis of the shared path.
+const bench = { size:[71.25,35.75,40], angle:-Math.atan2(79.4,-1.4)/deg, forward:2.55,
+  floor:.39, make:artesian, halfPath:Math.hypot(79.4,1.4)/2 };
 
 // Long axis in degrees north of east. The Waverly path edges run at 51
 // degrees and lie 3 and 8.8 feet from the pin. Center the opening between them.
-// The Franklin St gate faces the park path. Other bearings are illustrative.
+// At Franklin St the path bends 32 degrees away from the street normal.
+// Center the portal between walls 1173 and 6657, square to that path.
 // Set the benches on the lane side of the tree line and bring the
 // viewing circle up to the fence. The mapped points remain on the cards.
 // The City gives no depth for the viewing circle. Estimate it from the band.
 export const studies = {
   "CAC.15.03": { size:[456,194,83], angle:141, floor:.31, offset:2.9, make:quake },
   "CAC.97.02.1": { size:[326,31,237], angle:21, floor:.365, make:spiral },
-  "CAC.17.02.1": { size:bench, angle:-89, forward:2.55, floor:.31, make:artesian },
-  "CAC.17.02.2": { size:bench, angle:-89, forward:2.55, floor:.31, make:artesian },
+  "CAC.17.02.1": bench,
+  "CAC.17.02.2": bench,
   "CAC.02.01e": { size:[48.5,94,5], angle:49, forward:4.5, floor:.31, make:circle },
-  "CAC.03.01a": { size:[96,120,36], angle:-35, forward:-6.6, floor:.365, make:gate },
+  "CAC.03.01a": { size:[96,120,36], angle:-3, offset:1.16, forward:-7.68, floor:.365, make:gate },
   "CAC.87.01": { size:[96,420,96], angle:-9, floor:.39, make:tree },
 };
 
@@ -29,8 +32,9 @@ export function site(item) {
   const yaw = -angle*deg, u = cos(yaw), v = sin(yaw);
   const x = item.at[0]+u*offset-v*forward, y = item.at[1]-v*offset-u*forward;
   const across = size[0]/24, back = size[2]/24;
+  const post = across + (study === bench ? 4.5 : 2);
   return { x,y,u,v,yaw,across,back,floor,high:size[1]/12,
-    stand:[x+(across+2)*u-v*back,y-(across+2)*v-u*back] };
+    stand:[x+post*u-v*back,y-post*v-u*back] };
 }
 
 export function approach(item, phone, clear) {
@@ -106,6 +110,11 @@ const surfaces = {
     diffuseColor.rgb=mix(vec3(.072,.048,.03),vec3(.082,.44,.38),smoothstep(.16,.76,verdigris));`,
 };
 const reflections = {
+  casting: `
+    float mottling = noise3(p*.32)*.65 + noise3(p*1.7)*.35;
+    outgoingLight *= .61+.6*mottling+.2*grain(floor(p*9.));
+    outgoingLight += mix(vec3(.048,.038,.023),vec3(.053,.065,.076),sky)*(.27+sky+rim);
+    outgoingLight += vec3(.12,.092,.057)*pow(max(0.,dot(r,normalize(vec3(-.2,.39,.82)))),9.);`,
   bronze: `
     float rub = .44*noise3(p*.27)+.56*noise3(p*1.3);
     float gloss = pow(max(0.,dot(r,normalize(vec3(.4,.25,.8)))),13.);
@@ -137,7 +146,7 @@ function finish(T,name) {
   const mat=name==="blue" ? new T.MeshPhysicalMaterial({...options,
     transmission:.58, thickness:.061, ior:1.58, attenuationColor:0x81b3ff,
     attenuationDistance:.16, clearcoat:1, clearcoatRoughness:.13}) : new T.MeshStandardMaterial(options);
-  const surface=surfaces[name], shine=reflections[name==="casting"?"bronze":name];
+  const surface=surfaces[name], shine=reflections[name];
   if (!surface && !shine) return mat;
   mat.customProgramCacheKey=()=>"art-"+name;
   mat.onBeforeCompile=shader=>{
@@ -365,25 +374,37 @@ function circle({patch,beam}) {
   }
 }
 
-// The Late Flower Alphabet. Slightly battered granite piers and a cast
-// bronze cap with a scooped underside over the opening.
+// The Late Flower Alphabet. The casting swells over each pier, with a
+// shallow crown above and a much tighter, rounded cove over the passage.
 function gate({patch,quad}) {
   for(const s of [-1,1]) {
-    const point=(i,y)=>[s*(32+(i<2?1:-1)*(10-y*.014)),y,(i===1||i===2?1:-1)*(14-y*.02)];
+    const point=(i,y)=>[s*(31+(i<2?1:-1)*(10-y*.014)),y,(i===1||i===2?1:-1)*(14-y*.02)];
     for(let i=0;i<4;i++) {
       const j=(i+1)%4;
       quad("granite",point(i,0),point(i,108),point(j,108),point(j,0));
     }
   }
-  function cap(t,v,h) {
-    const x=t*96-48;
-    const arch=11*Math.max(0,1-(x/22)**2);
-    return [x,102+arch+h*(18-arch), (v-.5)*(28+h*8)];
+  function section(t,h,d) {
+    const s=2*t-1, r=abs(s);
+    const top=120-4*r*r;
+    const cove=9.1*Math.max(0,1-(r/.47)**2)**1.43;
+    const bottom=103+cove+7.9*r**3;
+    const depth=18-4*r**4;
+    return [s*48,bottom+h*(top-bottom),d*depth];
   }
-  for(const v of [0,1]) {
-    patch("casting",60,1,(t,h)=>cap(t,v,h));
-    patch("casting",60,1,(t,u)=>cap(t,u,v));
-    patch("casting",1,1,(u,h)=>cap(v,u,h));
+  // The eased lip turns underneath the casting and catches the skylight.
+  const profile=[[0,-.76],[.021,-.86],[.067,-.94],[.15,-.987],[.3,-1],
+    [.91,-1],[.98,-.987],[1,-.95]];
+  for(const side of [-1,1]) {
+    patch("casting",88,profile.length-1,(t,v)=>{
+      const [h,d]=profile[Math.round(v*(profile.length-1))];
+      return section(t,h,d*side);
+    });
+    patch("casting",88,1,(t,v)=>section(t,side>0?1:0,(2*v-1)*(side>0?.95:.76)));
+    patch("casting",1,profile.length-1,(u,v)=>{
+      const [h,d]=profile[Math.round(v*(profile.length-1))];
+      return section(side>0?1:0,h,(2*u-1)*d);
+    });
   }
 }
 

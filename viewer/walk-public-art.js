@@ -7,9 +7,9 @@
 // Walk passes in the few Three.js classes used here, so this file has no copy of the library.
 import { CATEGORIES, artLinks, artStyles, drawIcon, existed, filterItems, lead, loadPublicArt, mapItems, showArt } from "./public-art.js?v=20261228-cast";
 import { reliefKey, castBronze } from "./valve-reliefs.mjs?v=20261228-foundry";
-import { site, studies, approach, makeSculpture, releaseSculpture } from "./public-art-models.mjs?v=20261228-foundry";
+import { site, studies, approach, makeSculpture, releaseSculpture } from "./public-art-models.mjs?v=20261228-portal";
 
-import { makeSetting } from "./public-art-sites.mjs?v=20261228-foundry";
+import { makeSetting } from "./public-art-sites.mjs?v=20261228-portal";
 
 export const RANGE = 300;
 // Signs over the markers, nearest first. Plain plaques stay visible for the full range.
@@ -666,22 +666,28 @@ export async function walkPublicArt(T, scene, options) {
   }
 
   const active = new Map(), surroundings = new Map();
+  let lanterns = null, intensity = 0;
   const sites = [...models, ...panels.filter(p => !p.plate).map(p => p.item)];
   function tendSettings(x,y,when) {
     let changed = false;
     for (const item of sites) {
       const [a,b] = item.record.slab?.at || item.at;
       const gap = Math.hypot(a-x,b-y);
-      const near = gap < 88 && existed(item,when);
+      const near = gap < (studies[item.key]?.halfPath ? RANGE : 88) && existed(item,when);
       if (near === surroundings.has(item)) continue;
       if (near) {
         const setting = makeSetting(T,item,level,seeded);
         if (setting) {
+          if (item.key === "CAC.POEM.031") {
+            lanterns = setting.getObjectByName("lamp").material;
+            lanterns.emissiveIntensity = intensity;
+          }
           soften(setting);
           settings.add(setting);
         }
         surroundings.set(item,setting);
       } else {
+        if (item.key === "CAC.POEM.031") lanterns = null;
         const setting = surroundings.get(item);
         if (setting) releaseSculpture(setting);
         surroundings.delete(item);
@@ -695,6 +701,7 @@ export async function walkPublicArt(T, scene, options) {
     active.clear();
     for (const setting of surroundings.values()) if (setting) releaseSculpture(setting);
     surroundings.clear();
+    lanterns = null;
   }
   function tendModels(x,y,when) {
     let changed = tendSettings(x,y,when);
@@ -970,7 +977,11 @@ export async function walkPublicArt(T, scene, options) {
       return { panels: panels.filter((p) => p.mesh).length, fine: panels.filter((p) => p.fine).length,
         markers: shown.length, signs: pool.filter((s) => s.visible).length };
     },
-    look({ geometry = false, rain = null }) {
+    get libraryGarden() { return !!lanterns; },
+    look({ geometry = false, rain = null, light, night = 0 }) {
+      intensity = light === "blueHourEmber" || light === "rain" ? 1 : light === "golden" ? .12
+        : light === "live" || light === "time" ? Math.min(1, Math.max(0, night)) : 0;
+      if (lanterns) lanterns.emissiveIntensity = intensity;
       if (rain !== mirror) {
         mirror = rain;
         for (const p of panels) if (p.mesh) shade(p);

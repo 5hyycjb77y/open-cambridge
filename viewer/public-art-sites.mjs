@@ -1,7 +1,7 @@
 // Site details observed in the Cambridge Arts reference photos. Feet in
 // the panel's reading frame, x across, y up, z towards the first line.
 // Furniture and planting extents are estimates, not inventory records.
-import { site, workshop } from "./public-art-models.mjs?v=20261228-foundry";
+import { site, studies, workshop } from "./public-art-models.mjs?v=20261228-portal";
 
 const { sin, cos, PI } = Math;
 const tau=2*PI;
@@ -12,7 +12,19 @@ function surface(T,key) {
   const mat = new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.89,
     vertexColors:key==="details", transparent:key==="shade",depthWrite:key!=="shade"});
   mat.customProgramCacheKey=()=>"site-"+key;
+  if(key==="lamp") {
+    mat.emissive.setRGB(.83,.254,.038);
+    mat.emissiveIntensity=0;
+    mat.metalness=.28;
+  }
   const patterns={
+    asphalt: `
+      float grit=rand2(floor(q.xz*78.));
+      float gravel=rand2(floor(q.xz*27.+.34*grit));
+      float wear=rand2(floor(q.xz*4.+gravel*.34));
+      diffuseColor.rgb=vec3(.081,.089,.103)*(.56+.41*grit+.29*gravel+.18*wear);
+      diffuseColor.rgb+=vec3(.054)*smoothstep(.93,.99,gravel)*grit;
+      roughnessFactor=.87+.12*grit;`,
     bricks: `
       // A horizontal pair and a vertical pair alternate on each diagonal.
       vec2 st=vec2(q.x+q.z,q.z-q.x)*2.12132;
@@ -41,8 +53,11 @@ function surface(T,key) {
       float cuts=smoothstep(.21,.32,rib)*smoothstep(.05,.13,abs(fract(r*7.)-.5));
       float edge=max(abs(uv.x),abs(uv.y));
       float glow=cuts*(1.-smoothstep(.43,.48,edge))*(1.3-r);
-      diffuseColor.rgb=vec3(.038,.025,.02);
-      totalEmissiveRadiance+=vec3(.69,.24,.046)*glow;`,
+      float oxide=rand2(floor(uv*83.));
+      vec3 metal=vec3(.071,.04,.025)*(.64+.62*oxide);
+      diffuseColor.rgb=mix(metal,vec3(.16,.103,.057),glow);
+      roughnessFactor=.69+.21*oxide;
+      totalEmissiveRadiance*=glow;`,
     details: `
       float grit=rand2(floor(vec2(q.x+q.z*.29,q.y+q.z*.86)*94.));
       float stain=rand2(floor(vec2(q.x+q.z,q.y)*17.));
@@ -68,6 +83,44 @@ function surface(T,key) {
 function patchFloor({patch},name,left,right,start,end,height) {
   patch(name,Math.ceil(right-left),Math.ceil(end-start),(u,v) =>
     [left+(right-left)*u,height,start+(end-start)*v,u,v]);
+}
+
+// The two runs meet halfway between the pins. At the street, meet the
+// existing sidewalk. At the north end, stop at the return in fence 16062.
+// Divide the paving at the apron edges so all three surfaces share a grade.
+function sacramento(kit,item,random) {
+  const {beam,patch}=kit, {halfPath}=studies[item.key];
+  const south=item.key==="CAC.17.02.1";
+  const left=south?-halfPath:-14.8, right=south?14.46:halfPath;
+  const width=south?4.25:5.1, front=-1.24, rear=2.14;
+  // Narrow beds of mulch extend right up to the ends of the apron.
+  const beds=width+2.2;
+  for(const [a,b,material] of [[left,-beds,"asphalt"],[-beds,-width,soil],
+      [-width,width,0xb6b8b8],[width,beds,soil],[beds,right,"asphalt"]]) {
+    patchFloor(kit,"asphalt",a,b,-7.95,front,0);
+    patchFloor(kit,material,a,b,front,rear,0);
+  }
+  // The field's garden edge is a low stone curb by the first bench,
+  // dropping to a flush edge along the fence by the second.
+  const curb=south?.54:.14;
+  for(let a=left;a<right;a+=4) {
+    const b=Math.min(a+4,right);
+    beam(0x85817d,[a,curb/2-.07,rear+.19],[b-.014,curb/2-.07,rear+.19],curb+.14,.38);
+  }
+  for(const x of [-2.1,2.1]) patchFloor(kit,"shade",x-1.6,x+1.6,-1.85,1.78,.008);
+  patchFloor(kit,soil,-beds,beds,rear+.38,4,.015);
+  // Fountain grass leans over the edges of the concrete.
+  for(const side of [-1,1]) for(let i=0;i<15;i++) {
+    const x=side*(width+.17+random()*1.7), z=front+.52+random()*2.38;
+    for(let j=0;j<21;j++) {
+      const a=j*2.4+i, r=.57+random()*.83, h=.93+random()*1.85;
+      const color=[0x697232,0x596331,0xc0ad66,0x9c8c42,0x82853e][j%5];
+      patch(color,4,1,(t,v)=>{
+        const w=(v-.5)*.085*(1-t);
+        return [x+r*t*t*cos(a)-w*sin(a),.02+h*t*(1.9-1.39*t),z+r*t*t*sin(a)+w*cos(a)];
+      });
+    }
+  }
 }
 
 function broadway(kit) {
@@ -147,6 +200,8 @@ function sixthStreet(kit,random) {
     beam(wood,[x,y,-2.2],[x,y,4.57],.183,.14);
     beam(wood,[-7.8+.21*i,1.53,-2.2],[-7.8+.21*i,1.53,4.57],.13,.185);
   }
+  // Flush paving at the entrance between the two light boxes.
+  patchFloor(kit,0xa69f94,-8.2,-3.69,10.36,13.55,.006);
   for(const z of [9.5,14.4]) {
     const x=-3.97;
     beam(0x847d72,[x,-.15,z],[x,1.74,z],1.67,1.67);
@@ -211,8 +266,7 @@ export function makeSetting(T,item,level,seeded) {
         break;
       case "CAC.17.02.1":
       case "CAC.17.02.2":
-        patchFloor(kit,0xb7b6ac,-3.3,3.3,-1.7,1.68,.016);
-        for(const x of [-2.1,2.1]) patchFloor(kit,"shade",x-1.6,x+1.6,-1.8,1.9,.023);
+        sacramento(kit,item,random);
         break;
       default:return null;
     }

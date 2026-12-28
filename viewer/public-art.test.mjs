@@ -1,3 +1,4 @@
+import { drawPerimeters } from "./perimeters.js";
 import { castBronze, reliefKey } from "./valve-reliefs.mjs";
 import { studies, site, approach, makeSculpture, releaseSculpture } from "./public-art-models.mjs";
 import test from "node:test";
@@ -683,6 +684,125 @@ test("transmission is local to the curved polycarbonate at close range", async (
   }
   art.look({geometry:true});
   assert.equal(art.group.getObjectByName("Public art surroundings").children.length,0);
+});
+
+test("only the four garden spans of the library fence can be hidden", () => {
+  const group=new T.Group(), mat=new T.MeshBasicMaterial();
+  const line=[73388,-26967,73193,-26938,73267,-26517,73674,-26586];
+  drawPerimeters(group,{walls:[],fences:[[164,"FENCE",0,line]]},7318,-2675,{solid:{mat}});
+  assert.equal(group.children.length,2);
+  const a=group.children.find(mesh=>mesh.userData.libraryFrontage);
+  assert.ok(a && a.count);
+  // Project the centers of the bars onto the long Sixth Street segment.
+  const length=Math.hypot(7.4,42.1), m=new T.Matrix4();
+  for(const mesh of group.children) {
+    for(let i=0;i<mesh.count;i++) {
+      mesh.getMatrixAt(i,m);
+      const x=m.elements[12]-7319.3,y=-m.elements[14]+2693.8;
+      const along=(x*7.4+y*42.1)/length;
+      const across=(x*42.1-y*7.4)/length;
+      assert.equal(mesh===a,Math.abs(across)<.01 && along>-.01 && along<length*4/6-.01);
+    }
+    mesh.geometry.dispose();
+  }
+  mat.dispose();
+});
+
+test("the library grilles follow the selected sky even if the viewer stands still", async t => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async()=>Response.json(data));
+  const art=await walkPublicArt(T,new T.Scene(),{level:()=>0,street:()=>null,labels:labelMaterials});
+  const at=poem("031").record.slab.at;
+  art.visible=true;
+  art.look({light:"blueHourEmber"});
+  art.update(...at);
+  const lamp=art.group.getObjectByName("lamp").material;
+  assert.ok(art.libraryGarden);
+  assert.equal(lamp.emissiveIntensity,1);
+  assert.ok(lamp.emissive.r>lamp.emissive.g && lamp.emissive.g>lamp.emissive.b);
+  for(const light of ["springAfterRain","day","morning","autumn"]) {
+    art.look({light,night:1});
+    assert.equal(lamp.emissiveIntensity,0);
+  }
+  art.look({light:"golden"});
+  assert.ok(lamp.emissiveIntensity>0 && lamp.emissiveIntensity<.2);
+  art.look({light:"rain"});
+  assert.equal(lamp.emissiveIntensity,1);
+  for(const light of ["live","time"]) for(const night of [0,.24,.63,1]) {
+    art.look({light,night});
+    assert.equal(lamp.emissiveIntensity,night);
+  }
+  art.update(0,0);
+  assert.ok(!art.libraryGarden);
+  art.update(...at);
+  assert.ok(art.libraryGarden);
+  art.visible=false;
+  assert.ok(!art.libraryGarden);
+});
+
+test("Sacramento Field paving joins on grade, reaches both foundations and unloads", async t => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async()=>Response.json(data));
+  const level=([x,y])=>.032*x-.025*y;
+  const art=await walkPublicArt(T,new T.Scene(),{level,street:()=>null,labels:labelMaterials});
+  art.visible=true;
+  art.update(...art.find("CAC.17.02.1").at);
+  art.group.updateMatrixWorld(true);
+  const seams=[];
+  let resources=0,freed=0;
+  for(const side of [-1,1]) {
+    const key="CAC.17.02."+(side===-1?1:2);
+    const group=art.group.getObjectByName("Setting "+key);
+    const mesh=group.getObjectByName("asphalt");
+    const {position}=mesh.geometry.attributes;
+    const seam=[];
+    for(let i=0;i<position.count;i++) {
+      const p=mesh.localToWorld(new T.Vector3().fromBufferAttribute(position,i));
+      assert.ok(Math.abs(p.y-level([p.x,-p.z])-site(art.find(key)).floor)<.00001);
+      if(Math.abs(position.getX(i)-side*studies[key].halfPath)<.00001) seam.push(p);
+    }
+    assert.ok(seam.length>8);
+    seams.push(seam);
+    for(const x of [-2,2]) for(const z of [-1,.5,2,6]) {
+      const from=group.localToWorld(new T.Vector3(x,3,z));
+      const hits=new T.Raycaster(from,new T.Vector3(0,-1,0)).intersectObject(group,true);
+      const ground=hits.find(hit=>hit.object.name!=="shade");
+      assert.equal(ground.object.name,z<1?"details":"asphalt");
+      assert.ok(Math.abs(ground.point.y-level([from.x,-from.z])-.39)<.00001);
+    }
+    for(const child of group.children) for(const r of [child.geometry,child.material]) {
+      resources++;
+      r.addEventListener("dispose",()=>freed++);
+    }
+  }
+  for(const p of seams[0]) assert.ok(seams[1].some(q=>q.distanceTo(p)<.00001));
+  art.visible=false;
+  assert.equal(freed,resources);
+  assert.equal(art.group.getObjectByName("Public art surroundings").children.length,0);
+});
+
+test("the gate casting crowns the opening, flares over the piers and tapers at both tips", () => {
+  const model=makeSculpture(T,items.find(i=>i.key==="CAC.03.01a"),()=>0);
+  const casting=model.children.find(m=>m.material.customProgramCacheKey()==="art-casting");
+  const {inches}=casting.geometry.attributes;
+  function section(x) {
+    const ys=[];
+    for(let i=0;i<inches.count;i++) if(Math.abs(inches.getX(i)-x)<.6) ys.push(inches.getY(i));
+    assert.ok(ys.length);
+    const top=Math.max(...ys), bottom=Math.min(...ys);
+    return {top,bottom,depth:top-bottom};
+  }
+  const center=section(0);
+  for(const side of [-1,1]) {
+    const pier=section(side*31),tip=section(side*48);
+    assert.ok(center.top>pier.top && pier.top>tip.top);
+    assert.ok(center.bottom>pier.bottom+6 && tip.bottom>pier.bottom+3);
+    assert.ok(tip.depth<.5*pier.depth && center.depth<pier.depth);
+  }
+  let freed=0;
+  for(const r of [casting.material,casting.geometry]) r.addEventListener("dispose",()=>freed++);
+  releaseSculpture(model);
+  assert.equal(freed,2);
 });
 
 test("plain copy and quiet styles", () => {
