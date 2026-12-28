@@ -90,8 +90,8 @@ test("a crew shoves off by hand: it reaches the dock, pushes, and comes up to th
     // The dock's edge is 3 feet from the middle of the boat, 1.05 above the water.
     const hold = at(0.26).arms.left.hand;
     assert.ok(hold[0] > 2.6 && hold[1] > 0.95 && hold[1] < 1.6, `${kind}: ${hold}`);
-    for (const [u, phase] of [[0, SITTING], [1, 0]]) {
-      const a = at(u), b = pose(kind, phase, drive);
+    for (const [u, phase, rest] of [[0, SITTING, 1], [1, 0, 0]]) {
+      const a = at(u), b = pose(kind, phase, drive, 0, 2.9, rest);
       for (const s of ["left", "right"]) assert.ok(gap(a.arms[s].hand, b.arms[s].hand) < 0.03 && gap(a.legs[s].knee, b.legs[s].knee) < 0.03, `${kind} ${u}`);
     }
     for (let f = 0; f < 100; f++) {
@@ -102,6 +102,13 @@ test("a crew shoves off by hand: it reaches the dock, pushes, and comes up to th
         assert.ok(Math.abs(gap(shoulder, elbow) - BODY.upper) < 0.03 && Math.abs(gap(elbow, hand) - BODY.fore) < 0.06, `${kind} ${s} ${f}`);
       }
     }
+  }
+});
+
+test("oars on the dock side lie on the float, not in it", () => {
+  for (const kind of ["scull", "starboard"]) {
+    const q = shove(kind, 0, drive), rig = kind === "scull" ? RIG.scull : RIG.sweep;
+    for (const r of [1, 4, rig.outboard - 0.2]) assert.ok(rig.pin[1] - Math.sin(q.tips.at(-1)) * r > 1.08, `${kind} ${r}`);
   }
 });
 
