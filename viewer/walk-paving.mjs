@@ -90,10 +90,17 @@ function crossingPaint(solid, x, y) {
   }
 }
 
+const sections = new WeakMap();
+function paved(surfaces) {
+  if (!surfaces?.cuts) return new Map();
+  if (!sections.has(surfaces)) sections.set(surfaces, new Map(surfaces.cuts));
+  return sections.get(surfaces);
+}
+
 export function blockFinish(streets, surfaces, paint, x, y, avenue) {
   if (surfaces && surfaces.labels.length !== streets.walks.length) surfaces = null;
   return {
-    labels: surfaces?.labels ?? [], wells: surfaces?.wells ?? [], lids: surfaces?.lids ?? [],
+    labels: surfaces?.labels ?? [], cuts: paved(surfaces), wells: surfaces?.wells ?? [], lids: surfaces?.lids ?? [],
     paired: pairedMarkings(paint, streets.markings, avenue),
     paint(solid) {
       neighborhoodPaint(solid, paint, x, y, avenue);
