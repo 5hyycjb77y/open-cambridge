@@ -5,6 +5,8 @@ import * as T from "three";
 import index from "../walk/house-models/index.json" with { type: "json" };
 import { averageColor, chimneyRow, houseLook, modelNote, paintOver, tiles } from "./house-models.mjs";
 import { ensureTiles, hasHouse, houses, shellInputs } from "./houses.js";
+import { eastSchedule } from "./campus/east-plan.mjs";
+import { schedule as westSchedule } from "./campus/west-plan.mjs";
 import { customRows } from "./custom-rows.mjs";
 import { FACADE_KINDS, setCanvasFactory } from "./facades.js";
 
@@ -96,6 +98,8 @@ test("An uncertain roof stays flagged even when a shape is available", () => {
 test("A model never replaces a protected drawing", async () => {
   const custom = await customRows();
   assert.ok(custom.size > 2000);
+  for (const schedule of [eastSchedule, westSchedule])
+    for (const row of Object.keys(schedule)) assert.ok(custom.has(+row), "Campus illustration " + row);
   const studies = JSON.parse(readFileSync(new URL("viewer/homes/links.json", root)));
   for (const row of Object.keys(studies)) assert.equal(custom.get(+row), "residential elevation", row);
   const equipment = JSON.parse(readFileSync(new URL("viewer/commercial-roofs.json", root)));

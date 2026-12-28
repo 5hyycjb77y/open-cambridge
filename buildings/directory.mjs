@@ -165,6 +165,11 @@ export function drawing(r) {
   const file = r.groups.has("shopfront") ? "walk/SHOPFRONTS.md?plain=1" : "viewer/homes/evidence/sources.json";
   return repo + "/blob/main/" + file + "#L" + r.reference;
 }
+export function campusNotes(r) {
+  if (r.groups.has("mit-east")) return repo + "/blob/main/viewer/campus/EAST.md";
+  if (r.groups.has("mit-west")) return repo + "/blob/main/viewer/campus/WEST.md";
+  return null;
+}
 export function planURL(rows, part, snapshot) {
   const params = new URLSearchParams({ rows: rows.map(r => r.n).join(","), part, snapshot });
   return site + "buildings/?" + params;

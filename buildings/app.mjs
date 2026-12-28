@@ -1,4 +1,4 @@
-import { directory, filters, select, advice, parts, repo, walk, exactWalk, findWork, drawing, limit, workNote, readPlan, planURL } from "./directory.mjs";
+import { directory, filters, select, advice, parts, repo, walk, exactWalk, findWork, drawing, campusNotes, limit, workNote, readPlan, planURL } from "./directory.mjs";
 import { conversations, mentions } from "./mentions.mjs";
 
 const $ = id => document.getElementById(id);
@@ -9,6 +9,7 @@ let rows = [], found = [], snapshot, page = 0, picked = new Set(), plan = [], sh
 const drafts = new Map();
 const labels = {
   "residential-front":"Individual home drawing", shopfront:"Commercial drawing", deck:"Deck study",
+  "mit-east":"MIT and Kendall illustration", "mit-west":"MIT West Campus illustration",
   campus:"Campus drawing", square:"Harvard Square study", neighborhood:"Neighborhood drawing",
   district:"District drawing", house:"Reviewed house", exterior:"Exterior observation", pilot:"Pilot drawing",
   profile:"Assessor profile", event:"Site history", roof:"Roof survey", record:"Evidence record",
@@ -107,6 +108,8 @@ function study(r) {
   const more = el("div", null, "links");
   if (r.model) more.append(link("Model", repo + "/blob/main/building-models/specs/" + r.n + ".json"));
   if (drawing(r)) more.append(link(r.groups.has("shopfront") ? "Drawing notes" : "Drawing source", drawing(r)));
+  const campus = campusNotes(r);
+  if (campus) more.append(link("Campus notes", campus));
   if (r.groups.has("outbuilding-drawing")) more.append(link("Drawing notes", repo + "/blob/main/viewer/outbuildings/README.md"));
   if (r.groups.has("roof-level")) more.append(link("Roof notes", repo + "/blob/main/viewer/homes/README.md#roof-heights"));
   if (r.studied) more.append(link("Ledger", repo + "/blob/main/docs/audit/landmarks.csv?plain=1#L" + r.ledger));
