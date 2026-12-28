@@ -1,0 +1,504 @@
+{
+ "address": "35 South Normandy Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 12798,
+ "lot": "267A-221",
+ "building_id": "55-33",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   748931.1274412732,
+   2968574.041045038
+  ],
+  "x_axis_deg": -63.36511533869871,
+  "z0_navd88_ft": 13.352991666666458
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0140/IMG_0018_140575.JPG",
+    "taken": "2021-12-06",
+    "server_date": null,
+    "sha256": "e9d08f05d48d622fca06a0f4e4b7f01261d7c017a0a1e989bfc197add0d69ba4"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_22392_19066.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/22392",
+    "exterior": [
+     [
+      "Style",
+      "CONTEMPORARY"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,068"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      610.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      140.0
+     ],
+     [
+      "FCP",
+      "Carport",
+      230.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      610.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      610.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "37549aa2fd9d23254c52dff59f428d2aa7976522",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 290,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.03,
+   "within_1ft": 0.938,
+   "over_3ft": 0.052,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 290,
+   "covered": 1.0,
+   "median_ft": 0.55,
+   "bias_ft": 0.51,
+   "within_1ft": 0.903,
+   "over_3ft": 0.038
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 524,
+   "assessor_sqft": 610,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "35 South Normandy Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.2,
+    7.7,
+    14.8
+   ],
+   "A.fr": [
+    -18.2,
+    -11.8,
+    15.9
+   ],
+   "A.bl": [
+    20.8,
+    7.7,
+    14.8
+   ],
+   "A.br": [
+    20.8,
+    -11.8,
+    15.9
+   ],
+   "A.r0": [
+    -18.2,
+    -3.0,
+    19.9
+   ],
+   "A.r1": [
+    20.8,
+    -3.0,
+    19.9
+   ],
+   "B.fl": [
+    -18.2,
+    13.7,
+    8.3
+   ],
+   "B.fr": [
+    -18.2,
+    7.7,
+    9.9
+   ],
+   "B.bl": [
+    5.3,
+    13.7,
+    8.3
+   ],
+   "B.br": [
+    5.3,
+    7.7,
+    9.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -16.79,
+      -10.39
+     ],
+     [
+      -16.79,
+      4.14
+     ],
+     [
+      19.29,
+      4.14
+     ],
+     [
+      19.29,
+      -10.39
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0041,
+       0.3316,
+       20.3943
+      ],
+      [
+       -0.0011,
+       -0.5749,
+       18.9292
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -16.79,
+      12.49
+     ],
+     [
+      3.79,
+      12.49
+     ],
+     [
+      3.79,
+      4.06
+     ],
+     [
+      -16.79,
+      4.06
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0041,
+       -0.3269,
+       12.832
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      3.71,
+      12.65
+     ],
+     [
+      3.79,
+      12.65
+     ],
+     [
+      3.79,
+      6.09
+     ],
+     [
+      19.29,
+      6.09
+     ],
+     [
+      19.29,
+      4.06
+     ],
+     [
+      3.71,
+      4.06
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0011,
+       -0.5749,
+       18.9292
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.53,
+     -4.51,
+     4.51,
+     13.53
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     1.25,
+     -10.39,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     19.29,
+     -3.13,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.79,
+     -3.13,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     6.78
+    ],
+    "turn": [
+     -16.79,
+     8.28,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     6.86
+    ],
+    "turn": [
+     3.79,
+     8.28,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.14,
+     5.14
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     6.78
+    ],
+    "turn": [
+     -6.5,
+     12.49,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     11.54,
+     6.09,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.75
+    ],
+    "turn": [
+     3.79,
+     9.37,
+     180.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcdcdc",
+   "trim": "#e8e8e8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

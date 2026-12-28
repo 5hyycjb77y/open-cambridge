@@ -1,0 +1,523 @@
+{
+ "address": "29 Alpine St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 11033,
+ "lot": "260-67",
+ "building_id": "133-23",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753922.63871103,
+   2965306.936432204
+  ],
+  "x_axis_deg": 148.6037471637217,
+  "z0_navd88_ft": 12.762441666666621
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0151/IMG_0012_151190.JPG",
+    "taken": "2024-04-02",
+    "server_date": null,
+    "sha256": "9fb89a474944a38dc7109827153628f19e24be6f9a55eecfa8680ce0369ba1ca"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21336_18551.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21336",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Hip"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,584"
+     ],
+     [
+      "Year Built",
+      "1946"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      792.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      84.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      20.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      792.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      792.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "56ea93df9c8842bbf7c811a465f40e30b9523b96",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 545,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 545,
+   "covered": 1.0,
+   "median_ft": 0.4,
+   "bias_ft": 0.37,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 800,
+   "assessor_sqft": 792,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 69
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "29 Alpine St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -11.9,
+    18.8,
+    19.4
+   ],
+   "A.fr": [
+    -11.9,
+    -18.7,
+    19.4
+   ],
+   "A.bl": [
+    11.6,
+    18.8,
+    19.4
+   ],
+   "A.br": [
+    11.6,
+    -18.7,
+    19.4
+   ],
+   "A.r0": [
+    0.1,
+    -6.5,
+    26.2
+   ],
+   "A.r1": [
+    0.1,
+    6.6,
+    26.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -11.7,
+    "z": 2.6,
+    "span": [
+     -0.2,
+     5.5
+    ],
+    "count": 5,
+    "run": 0.95,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 11.8,
+    "z": 2.6,
+    "span": [
+     9.4,
+     13.9
+    ],
+    "count": 7,
+    "run": 0.98,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -11.25,
+      18.05
+     ],
+     [
+      11.16,
+      17.96
+     ],
+     [
+      11.06,
+      -18.06
+     ],
+     [
+      -11.06,
+      -17.96
+     ],
+     [
+      -11.06,
+      5.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.5794,
+       -0.0061,
+       26.3863
+      ],
+      [
+       0.5765,
+       0.003,
+       26.2543
+      ],
+      [
+       0.0016,
+       -0.5761,
+       30.1737
+      ],
+      [
+       -0.0034,
+       0.5699,
+       30.2225
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.68,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.98
+    ],
+    "turn": [
+     -11.16,
+     11.78,
+     0.87
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.38,
+     17.86
+    ],
+    "turn": [
+     -11.16,
+     11.78,
+     0.87
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.87
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.01
+    ],
+    "turn": [
+     -11.06,
+     -6.23,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.87,
+     5.86
+    ],
+    "width": 2.9,
+    "z": [
+     13.41,
+     17.92
+    ],
+    "turn": [
+     -11.06,
+     -6.23,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.53,
+     5.53
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.01
+    ],
+    "turn": [
+     0.0,
+     -18.01,
+     89.74
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.53,
+     5.53
+    ],
+    "width": 2.9,
+    "z": [
+     13.41,
+     17.92
+    ],
+    "turn": [
+     0.0,
+     -18.01,
+     89.74
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.51,
+     -4.5,
+     4.5,
+     13.51
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.01
+    ],
+    "turn": [
+     11.11,
+     -0.05,
+     179.84
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.51,
+     -4.5,
+     4.5,
+     13.51
+    ],
+    "width": 2.9,
+    "z": [
+     13.41,
+     17.91
+    ],
+    "turn": [
+     11.11,
+     -0.05,
+     179.84
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.6,
+     5.6
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.98
+    ],
+    "turn": [
+     -0.04,
+     18.01,
+     -90.23
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.6,
+     5.6
+    ],
+    "width": 2.9,
+    "z": [
+     13.38,
+     17.86
+    ],
+    "turn": [
+     -0.04,
+     18.01,
+     -90.23
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -11.06,
+    "box": [
+     -1.97,
+     1.23,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -11.06,
+    "z": 2.8,
+    "span": [
+     -2.67,
+     1.93
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#e0e0dc",
+   "trim": "#e8e8e8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

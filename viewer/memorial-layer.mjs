@@ -194,7 +194,7 @@ function* streetFinish(sectors, renderer, launch) {
   return finish;
 }
 
-const mit = new Map([
+export const courtBuildings = new Map([
   [17066, "668-1"],
   [17068, "668-2"],
   [17067, "668-3"],
@@ -206,7 +206,7 @@ const mit = new Map([
 // In the illustrated skyline only the centre rises above the court wings.
 // Match the main roof in campusSide() before the detailed block arrives.
 export function courtWingHeight(b) {
-  if (b[4] !== 17173 && mit.get(b[4]) === b[0]) return 62;
+  if (b[4] !== 17173 && courtBuildings.get(b[4]) === b[0]) return 62;
 }
 
 // Consecutive blocks share these fixed models, but the ground, picking
@@ -308,12 +308,12 @@ export function* illustrateBankSteps(group, nearby, byRow, records, skip, reserv
   // other four wings, including the dome, with the waterfront model.
   const avenueFront = reserved.has(17066);
   const court =
-    (skylineCourt || nearby.some((b) => mit.has(b[4]))) &&
-    [...mit].every(([id, key]) => {
+    (skylineCourt || nearby.some((b) => courtBuildings.has(b[4]))) &&
+    [...courtBuildings].every(([id, key]) => {
       const b = byRow.get(id);
       return b?.[0] === key && !skip.has(key) && (id === 17066 || !reserved.has(id));
     });
-  if (court) for (const row of mit.keys()) if (!reserved.has(row)) rows.add(row);
+  if (court) for (const row of courtBuildings.keys()) if (!reserved.has(row)) rows.add(row);
   const walker = rows.has(3970) && byRow.get(3970)?.[0] === "668-50";
   if (court || walker) {
     if (renderer) bankLandmarks(group, renderer, court, walker, avenueFront);

@@ -1,0 +1,600 @@
+{
+ "address": "69 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17624,
+ "lot": "21-48",
+ "building_id": "400-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769431.5436683056,
+   2960864.453462841
+  ],
+  "x_axis_deg": 80.19182502501619,
+  "z0_navd88_ft": 22.637749999999926
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/01/35.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "f3266978b513abb8f4e346ffb6154bc10e911ba2fe7901e1919cff6b28e39775"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_897_10764.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/897",
+    "exterior": [
+     [
+      "Style",
+      "ROW-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,850"
+     ],
+     [
+      "Year Built",
+      "1845"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      902.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      632.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      632.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      632.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "242ec610a4477fdaaaf38d9a081bb3b1896e81eb",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1308,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": 0.04,
+   "within_1ft": 0.927,
+   "over_3ft": 0.049,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1308,
+   "covered": 1.0,
+   "median_ft": 0.6,
+   "bias_ft": -0.2,
+   "within_1ft": 0.914,
+   "over_3ft": 0.015
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 778,
+   "assessor_sqft": 902,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "guess": 31
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "69 Gore St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.7,
+    9.6,
+    18.2
+   ],
+   "A.fr": [
+    -23.7,
+    -5.4,
+    18.2
+   ],
+   "A.bl": [
+    12.0,
+    9.6,
+    15.5
+   ],
+   "A.br": [
+    12.0,
+    -5.4,
+    15.5
+   ],
+   "A.r0": [
+    -7.6,
+    -5.4,
+    29.0
+   ],
+   "A.r1": [
+    -7.6,
+    9.6,
+    29.0
+   ],
+   "B.fl": [
+    12.0,
+    9.6,
+    12.9
+   ],
+   "B.fr": [
+    12.0,
+    -5.4,
+    10.9
+   ],
+   "B.bl": [
+    27.3,
+    9.6,
+    12.9
+   ],
+   "B.br": [
+    27.3,
+    -5.4,
+    10.9
+   ],
+   "C.fl": [
+    -23.7,
+    -5.4,
+    18.1
+   ],
+   "C.fr": [
+    -23.7,
+    -11.4,
+    18.1
+   ],
+   "C.bl": [
+    9.3,
+    -5.4,
+    17.5
+   ],
+   "C.br": [
+    9.3,
+    -11.4,
+    17.5
+   ],
+   "C.r0": [
+    -7.6,
+    -11.4,
+    28.9
+   ],
+   "C.r1": [
+    -7.6,
+    -5.4,
+    28.9
+   ],
+   "c1.fl": [
+    -2.7,
+    9.5,
+    32.3
+   ],
+   "c1.fr": [
+    -2.7,
+    7.0,
+    32.3
+   ],
+   "c1.bl": [
+    1.0,
+    9.5,
+    32.3
+   ],
+   "c1.br": [
+    1.0,
+    7.0,
+    32.3
+   ],
+   "c2.fl": [
+    -0.5,
+    2.5,
+    25.1
+   ],
+   "c2.fr": [
+    -0.5,
+    -1.5,
+    25.1
+   ],
+   "c2.bl": [
+    5.3,
+    2.5,
+    25.1
+   ],
+   "c2.br": [
+    5.3,
+    -1.5,
+    25.1
+   ],
+   "c3.fl": [
+    -20.3,
+    2.0,
+    25.3
+   ],
+   "c3.fr": [
+    -20.3,
+    -1.7,
+    25.3
+   ],
+   "c3.bl": [
+    -14.5,
+    2.0,
+    25.3
+   ],
+   "c3.br": [
+    -14.5,
+    -1.7,
+    25.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      9.92,
+      8.23
+     ],
+     [
+      9.95,
+      -4.17
+     ],
+     [
+      8.04,
+      -4.18
+     ],
+     [
+      8.14,
+      -9.78
+     ],
+     [
+      -22.18,
+      -9.96
+     ],
+     [
+      -22.26,
+      8.46
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.6847,
+       -0.0094,
+       23.7728
+      ],
+      [
+       0.6787,
+       0.0065,
+       34.3138
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      9.84,
+      8.23
+     ],
+     [
+      25.87,
+      8.17
+     ],
+     [
+      25.96,
+      -4.08
+     ],
+     [
+      9.87,
+      -4.17
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0165,
+       0.1372,
+       11.2775
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -2.1,
+     0.4,
+     6.4,
+     10.1
+    ],
+    "z": [
+     21.7,
+     32.3
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     0.4,
+     4.4,
+     -2.4,
+     3.4
+    ],
+    "z": [
+     18.8,
+     25.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 3",
+    "area": [
+     -19.2,
+     -15.6,
+     -2.8,
+     3.1
+    ],
+    "z": [
+     19.1,
+     25.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.61
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.7
+    ],
+    "turn": [
+     -22.22,
+     -0.75,
+     0.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.61,
+     4.61
+    ],
+    "width": 2.9,
+    "z": [
+     13.1,
+     17.3
+    ],
+    "turn": [
+     -22.22,
+     -0.75,
+     0.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.11,
+     0.0,
+     10.11
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -7.02,
+     -9.87,
+     90.34
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     8.09,
+     -6.98,
+     -178.98
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.97
+    ],
+    "turn": [
+     17.91,
+     -4.12,
+     90.32
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.25
+    ],
+    "turn": [
+     25.91,
+     2.04,
+     -179.58
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -22.22,
+    "box": [
+     2.25,
+     5.45,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -22.22,
+    "z": 2.8,
+    "span": [
+     1.55,
+     6.15
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#8c4c48",
+   "trim": "#5c4c4c",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

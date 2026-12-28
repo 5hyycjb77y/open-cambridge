@@ -1,0 +1,553 @@
+{
+ "address": "176 Sherman St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 12524,
+ "lot": "194-79",
+ "building_id": "66-30",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755421.7647599727,
+   2968129.526123896
+  ],
+  "x_axis_deg": 2.676102230163513,
+  "z0_navd88_ft": 20.964524999999956
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0131/IMG_1575_131513.JPG",
+    "taken": "1980-01-01",
+    "server_date": null,
+    "sha256": "1b7c6fd2f92da0e5b116275b02c4f355f597e4014235303acede0347b726a9f7"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_16275_16092.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/16275",
+    "exterior": [
+     [
+      "Style",
+      "RANCH"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,000"
+     ],
+     [
+      "Year Built",
+      "1963"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1000.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      12.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      1000.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      28.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "641833a0f09e9731771dc105e9ddcbc0cb04578b",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1494,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.02,
+   "within_1ft": 0.999,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1494,
+   "covered": 0.993,
+   "median_ft": 0.32,
+   "bias_ft": -0.32,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1010,
+   "assessor_sqft": 1000,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 45
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "176 Sherman St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.8,
+    14.1,
+    11.1
+   ],
+   "A.fr": [
+    -20.8,
+    -13.4,
+    11.3
+   ],
+   "A.bl": [
+    21.7,
+    14.1,
+    11.1
+   ],
+   "A.br": [
+    21.7,
+    -13.4,
+    11.3
+   ],
+   "A.r0": [
+    -20.8,
+    0.4,
+    15.3
+   ],
+   "A.r1": [
+    21.7,
+    0.4,
+    15.3
+   ],
+   "c1.fl": [
+    -20.7,
+    7.9,
+    17.2
+   ],
+   "c1.fr": [
+    -20.7,
+    3.6,
+    17.2
+   ],
+   "c1.bl": [
+    -19.4,
+    7.9,
+    17.2
+   ],
+   "c1.br": [
+    -19.4,
+    3.6,
+    17.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -15.5,
+    "z": 2.6,
+    "span": [
+     -17.9,
+     -14.0
+    ],
+    "count": 5,
+    "run": 1.05,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 21.9,
+    "z": 2.6,
+    "span": [
+     -8.8,
+     -4.8
+    ],
+    "count": 5,
+    "run": 0.88,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -19.63,
+      -12.61
+     ],
+     [
+      -19.91,
+      9.35
+     ],
+     [
+      -19.61,
+      12.71
+     ],
+     [
+      -6.11,
+      12.71
+     ],
+     [
+      -6.11,
+      15.71
+     ],
+     [
+      -3.39,
+      15.71
+     ],
+     [
+      -3.39,
+      12.81
+     ],
+     [
+      20.6,
+      12.73
+     ],
+     [
+      20.51,
+      -12.31
+     ],
+     [
+      -8.99,
+      -12.2
+     ],
+     [
+      -8.99,
+      -16.51
+     ],
+     [
+      -14.11,
+      -16.51
+     ],
+     [
+      -14.11,
+      -12.61
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0006,
+       -0.3105,
+       15.4905
+      ],
+      [
+       0.0034,
+       0.317,
+       15.4582
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -22.3,
+     -18.1,
+     4.8,
+     6.6
+    ],
+    "z": [
+     11.6,
+     17.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.49
+    ],
+    "turn": [
+     -16.87,
+     -12.61,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.3,
+    "z": [
+     5.5,
+     8.28
+    ],
+    "turn": [
+     -14.11,
+     -14.56,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.28
+    ],
+    "turn": [
+     -11.55,
+     -16.51,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     8.29
+    ],
+    "turn": [
+     -8.99,
+     -14.36,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.83,
+     -0.0,
+     9.83
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.66
+    ],
+    "turn": [
+     5.76,
+     -12.25,
+     89.79
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.26,
+     6.26
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.65
+    ],
+    "turn": [
+     20.55,
+     0.21,
+     179.79
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.0,
+     6.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.61
+    ],
+    "turn": [
+     8.61,
+     12.77,
+     -90.19
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 11 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.63
+    ],
+    "turn": [
+     -12.86,
+     12.71,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 13 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.49
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.49
+    ],
+    "turn": [
+     -19.77,
+     -1.63,
+     0.73
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -19.77,
+    "box": [
+     2.26,
+     5.46,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -19.77,
+    "z": 2.8,
+    "span": [
+     1.56,
+     6.16
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#e4dcb0",
+   "trim": "#ece8dc",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

@@ -1,0 +1,425 @@
+{
+ "address": "17 Cornelius Way",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17673,
+ "lot": "39-124",
+ "building_id": "417-21",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767169.8837704475,
+   2959702.69406188
+  ],
+  "x_axis_deg": -90.54179750353299,
+  "z0_navd88_ft": 10.039349999999821
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/68/94.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "d524110bcfc8e88df45d6203dd6dc9f6f2c4797427aeae4d760aad61d4797f25"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2336_11474.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2336",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHSE-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,344"
+     ],
+     [
+      "Year Built",
+      "1984"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      648.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      144.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      696.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "56ea93df9c8842bbf7c811a465f40e30b9523b96",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 889,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.0,
+   "within_1ft": 0.992,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 889,
+   "covered": 1.0,
+   "median_ft": 0.28,
+   "bias_ft": 0.13,
+   "within_1ft": 0.99,
+   "over_3ft": 0.006
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 712,
+   "assessor_sqft": 648,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 43
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "17 Cornelius Way",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.4,
+    12.1,
+    18.4
+   ],
+   "A.fr": [
+    -15.4,
+    -12.4,
+    18.4
+   ],
+   "A.bl": [
+    15.6,
+    12.1,
+    18.6
+   ],
+   "A.br": [
+    15.6,
+    -12.4,
+    18.6
+   ],
+   "A.r0": [
+    0.5,
+    -12.4,
+    27.2
+   ],
+   "A.r1": [
+    0.5,
+    12.1,
+    27.2
+   ],
+   "c1.fl": [
+    2.2,
+    -6.6,
+    29.1
+   ],
+   "c1.fr": [
+    2.2,
+    -9.0,
+    29.1
+   ],
+   "c1.bl": [
+    4.7,
+    -6.6,
+    29.1
+   ],
+   "c1.br": [
+    4.7,
+    -9.0,
+    29.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      15.07,
+      -11.77
+     ],
+     [
+      -14.87,
+      -11.97
+     ],
+     [
+      -14.97,
+      12.07
+     ],
+     [
+      14.97,
+      11.77
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5748,
+       0.0051,
+       27.2118
+      ],
+      [
+       -0.5724,
+       -0.0067,
+       27.5917
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.47,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     2.2,
+     4.7,
+     -9.0,
+     -6.6
+    ],
+    "z": [
+     23.6,
+     28.9
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.89,
+     5.89
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.57
+    ],
+    "turn": [
+     15.02,
+     0.0,
+     -179.76
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.89,
+     5.89
+    ],
+    "width": 2.9,
+    "z": [
+     12.97,
+     17.04
+    ],
+    "turn": [
+     15.02,
+     0.0,
+     -179.76
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.98,
+     0.0,
+     9.98
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.43
+    ],
+    "turn": [
+     0.0,
+     11.92,
+     -90.57
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.98,
+     0.0,
+     9.98
+    ],
+    "width": 2.9,
+    "z": [
+     12.83,
+     16.77
+    ],
+    "turn": [
+     0.0,
+     11.92,
+     -90.57
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.01
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.4
+    ],
+    "turn": [
+     -14.92,
+     0.05,
+     0.24
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.01,
+     6.01
+    ],
+    "width": 2.9,
+    "z": [
+     12.8,
+     16.7
+    ],
+    "turn": [
+     -14.92,
+     0.05,
+     0.24
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -14.92,
+    "box": [
+     4.46,
+     7.66,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -14.92,
+    "z": 2.8,
+    "span": [
+     3.76,
+     8.36
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#b4a494",
+   "trim": "#e4e0dc",
+   "roof": "#8c7464"
+  },
+  "fill": false
+ }
+}

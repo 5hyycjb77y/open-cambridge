@@ -1,0 +1,495 @@
+{
+ "address": "174 Third St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14830,
+ "lot": "17-34",
+ "building_id": "538-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769534.3596332397,
+   2959454.5257506142
+  ],
+  "x_axis_deg": -19.30090738679435,
+  "z0_navd88_ft": 9.547224999999896
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0131/28%20005_131496.JPG",
+    "taken": "1980-01-01",
+    "server_date": null,
+    "sha256": "f026dd5031c10e72da69581a1c5298a5a41884049e1b092580ac0daefd11bec1"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_696_10703.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/696",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "928"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      528.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      9.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      400.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      528.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "641833a0f09e9731771dc105e9ddcbc0cb04578b",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 309,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.01,
+   "within_1ft": 0.955,
+   "over_3ft": 0.045,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 309,
+   "covered": 1.0,
+   "median_ft": 0.46,
+   "bias_ft": 0.42,
+   "within_1ft": 0.903,
+   "over_3ft": 0.058
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 412,
+   "assessor_sqft": 528,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 42
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "174 Third St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.8,
+    8.0,
+    19.4
+   ],
+   "A.fr": [
+    -16.8,
+    -8.0,
+    19.6
+   ],
+   "A.bl": [
+    10.4,
+    8.0,
+    19.4
+   ],
+   "A.br": [
+    10.4,
+    -8.0,
+    19.6
+   ],
+   "A.r0": [
+    -16.8,
+    -0.2,
+    25.1
+   ],
+   "A.r1": [
+    10.4,
+    -0.2,
+    25.1
+   ],
+   "B.fl": [
+    10.4,
+    8.0,
+    11.4
+   ],
+   "B.fr": [
+    10.4,
+    -8.0,
+    11.4
+   ],
+   "B.bl": [
+    17.2,
+    8.0,
+    11.1
+   ],
+   "B.br": [
+    17.2,
+    -8.0,
+    11.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      8.84,
+      -6.76
+     ],
+     [
+      -15.45,
+      -7.14
+     ],
+     [
+      -15.37,
+      7.05
+     ],
+     [
+      8.9,
+      6.86
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0058,
+       0.6869,
+       25.2366
+      ],
+      [
+       -0.0122,
+       -0.7561,
+       25.2606
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      15.67,
+      -6.84
+     ],
+     [
+      8.76,
+      -6.76
+     ],
+     [
+      8.82,
+      6.86
+     ],
+     [
+      15.75,
+      6.52
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.072,
+       -0.0083,
+       12.3803
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.48,
+     18.07
+    ],
+    "turn": [
+     8.87,
+     0.05,
+     179.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.07,
+     6.07
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.08
+    ],
+    "turn": [
+     -3.23,
+     6.96,
+     -90.45
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.07,
+     6.07
+    ],
+    "width": 2.9,
+    "z": [
+     13.48,
+     18.07
+    ],
+    "turn": [
+     -3.23,
+     6.96,
+     -90.45
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.16
+    ],
+    "turn": [
+     -15.41,
+     -0.04,
+     -0.32
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.56,
+     18.22
+    ],
+    "turn": [
+     -15.41,
+     -0.04,
+     -0.32
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.07,
+     6.07
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.31
+    ],
+    "turn": [
+     -3.3,
+     -6.95,
+     90.9
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.07,
+     6.07
+    ],
+    "width": 2.9,
+    "z": [
+     13.71,
+     18.52
+    ],
+    "turn": [
+     -3.3,
+     -6.95,
+     90.9
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.29
+    ],
+    "turn": [
+     15.71,
+     -0.16,
+     179.66
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.29
+    ],
+    "turn": [
+     12.29,
+     6.69,
+     -92.81
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.41
+    ],
+    "turn": [
+     12.21,
+     -6.8,
+     89.34
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d4acb0",
+   "trim": "#7c5c5c",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

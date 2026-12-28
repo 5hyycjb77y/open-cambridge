@@ -1,3 +1,4 @@
+import { beaver, beaverHead, sweater, paw, boot } from "./mit-beaver.mjs";
 // Original street figures. Local coordinates [right, up, forward] in feet.
 // A part is a contiguous range of an indexed mesh, never a separate draw call.
 import * as T from "three";
@@ -425,9 +426,10 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     ? bicycle(model, racing ? 0x15465c : look ? luggage : pick([0x32537b, 0x8f3227, 0x3c716c, 0xab8b54]), detail, racing)
     : null;
   const w = build * (jog ? 0.95 : 1),
-    armX = (ride ? 0.558 : 0.532) * w * shape.shoulder;
+    armX = look === beaver ? .64 : (ride ? 0.558 : 0.532) * w * shape.shoulder;
   const hem = still ? -0.222 : 0.069;
   const trunk = part(() => {
+    if (look === beaver) return sweater(model);
     if (racing) {
       model.fabric(() =>
         form(
@@ -630,6 +632,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     }
   });
   const head = part(() => {
+    if (look === beaver) return beaverHead(model);
     form(
       face,
       [
@@ -780,6 +783,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     : null;
   const limbs = both.map((s) => {
     const outer = part(() => {
+      if (look === beaver) return form(pants, [[-1.51,.2,.21],[-.44,.243,.26],[.18,.24,.247]], 14);
       if (racing)
         model.fabric(() =>
           form(
@@ -819,6 +823,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         );
     });
     const lower = part(() => {
+      if (look === beaver) return form(pants, [[-1.45,.17,.18],[-.55,.212,.24],[.1,.196,.217]], 14);
       form(
         shorts ? face : pants,
         [
@@ -842,6 +847,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       }
     });
     const foot = part(() => {
+      if (look === beaver) return boot(model);
       form(
         kicks,
         [
@@ -892,6 +898,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       } else if (detail) stitch(shoes, [s * 0.153, -0.119, 0.249], [s * 0.149, -0.01, 0.069], 0.027, 4);
     });
     const upper = part(() => {
+      if (look === beaver) return form(top, [[-.98,.18,.19],[-.2,.23,.25],[.10,.193,.2],[.16,.103,.14]], 14);
       const sleeve = sleeves ? -0.454 : -0.944;
       form(
         top,
@@ -933,6 +940,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         );
     });
     const arm = part(() => {
+      if (look === beaver) return paw(model, s);
       form(
         sleeves ? face : top,
         [

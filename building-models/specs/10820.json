@@ -1,0 +1,559 @@
+{
+ "address": "281 Concord Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 10820,
+ "lot": "229-131",
+ "building_id": "158-44",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755188.8493155752,
+   2965070.844508252
+  ],
+  "x_axis_deg": 56.61917849844804,
+  "z0_navd88_ft": 40.25582499999994
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_4852_153139.JPG",
+    "taken": "2024-07-24",
+    "server_date": null,
+    "sha256": "6be9fd2d642457f31a047649d1f88b1e5b15719da307d42708722a9f2588492e"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_19378_21347.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/19378",
+    "exterior": [
+     [
+      "Style",
+      "RETAIL-STORE"
+     ],
+     [
+      "Occupancy",
+      "RETAIL-STORE"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK-VENEER"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,748"
+     ],
+     [
+      "Year Built",
+      "1926"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      2874.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      874.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "72090c2840006a7a89a3a96a838338057ba00c3b",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1622,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": 0.0,
+   "within_1ft": 0.883,
+   "over_3ft": 0.081,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1622,
+   "covered": 1.0,
+   "median_ft": 0.32,
+   "bias_ft": 0.09,
+   "within_1ft": 0.873,
+   "over_3ft": 0.07
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2708,
+   "assessor_sqft": 2874,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 94
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "281 Concord Ave",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -29.3,
+    21.6,
+    14.1
+   ],
+   "A.fr": [
+    -29.3,
+    -23.4,
+    14.1
+   ],
+   "A.bl": [
+    6.4,
+    21.6,
+    14.1
+   ],
+   "A.br": [
+    6.4,
+    -23.4,
+    14.1
+   ],
+   "B.fl": [
+    6.4,
+    21.6,
+    20.9
+   ],
+   "B.fr": [
+    6.4,
+    -23.4,
+    20.9
+   ],
+   "B.bl": [
+    30.2,
+    21.6,
+    20.9
+   ],
+   "B.br": [
+    30.2,
+    -23.4,
+    20.9
+   ],
+   "d1.fl": [
+    -4.6,
+    -6.6,
+    16.0
+   ],
+   "d1.fr": [
+    -4.6,
+    -18.8,
+    16.0
+   ],
+   "d1.bl": [
+    -0.9,
+    -6.6,
+    16.8
+   ],
+   "d1.br": [
+    -0.9,
+    -18.8,
+    16.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -28.3,
+      -23.3
+     ],
+     [
+      -29.0,
+      25.4
+     ],
+     [
+      8.2,
+      23.3
+     ],
+     [
+      8.2,
+      15.1
+     ],
+     [
+      6.2,
+      13.1
+     ],
+     [
+      6.2,
+      6.1
+     ],
+     [
+      10.2,
+      1.1
+     ],
+     [
+      9.3,
+      -22.7
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.017,
+       0.0,
+       13.86
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      8.2,
+      15.1
+     ],
+     [
+      8.2,
+      23.3
+     ],
+     [
+      9.9,
+      23.2
+     ],
+     [
+      10.1,
+      21.7
+     ],
+     [
+      29.2,
+      20.6
+     ],
+     [
+      29.9,
+      -23.9
+     ],
+     [
+      11.7,
+      -24.1
+     ],
+     [
+      11.7,
+      -22.7
+     ],
+     [
+      9.3,
+      -22.7
+     ],
+     [
+      10.2,
+      1.1
+     ],
+     [
+      6.2,
+      6.1
+     ],
+     [
+      6.2,
+      13.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.037,
+       0.002,
+       20.29
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.1,
+     -4.7,
+     4.7,
+     14.1
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -9.5,
+     -23.0,
+     90.91
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.97,
+     -4.66,
+     4.66,
+     13.97
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -10.4,
+     24.35,
+     -93.23
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.48,
+     -9.74,
+     9.74,
+     19.48
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -28.65,
+     1.05,
+     0.82
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.55,
+     4.55
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.44
+    ],
+    "turn": [
+     20.8,
+     -24.0,
+     90.63
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.55,
+     4.55
+    ],
+    "width": 2.9,
+    "z": [
+     13.84,
+     18.77
+    ],
+    "turn": [
+     20.8,
+     -24.0,
+     90.63
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -17.8,
+     -8.9,
+     0.0,
+     8.9,
+     17.8
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     29.55,
+     -1.65,
+     -179.1
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -17.8,
+     -8.9,
+     0.0,
+     8.9,
+     17.8
+    ],
+    "width": 2.9,
+    "z": [
+     14.17,
+     19.37
+    ],
+    "turn": [
+     29.55,
+     -1.65,
+     -179.1
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.78,
+     4.78
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.45
+    ],
+    "turn": [
+     19.65,
+     21.15,
+     -93.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 9 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.78,
+     4.78
+    ],
+    "width": 2.9,
+    "z": [
+     13.85,
+     18.81
+    ],
+    "turn": [
+     19.65,
+     21.15,
+     -93.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -28.65,
+    "box": [
+     -0.55,
+     2.65,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -28.65,
+    "z": 2.8,
+    "span": [
+     -1.25,
+     3.35
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#4c4c50",
+   "trim": "#8c8c8c",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

@@ -1,0 +1,457 @@
+{
+ "address": "45 Magoun St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13751,
+ "lot": "188-78",
+ "building_id": "13-32",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   754646.8170771681,
+   2970724.853012776
+  ],
+  "x_axis_deg": -178.51700660845643,
+  "z0_navd88_ft": 7.414683333333303
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0137/IMG_2568_137785.JPG",
+    "taken": "2016-08-30",
+    "server_date": null,
+    "sha256": "14b35337d0a635671c98df2b52dcf5e523dc80e25f5b4f62e9c95c4719ae7731"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15427_15577.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15427",
+    "exterior": [
+     [
+      "Style",
+      "CAPE-COD"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Shed"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,224"
+     ],
+     [
+      "Year Built",
+      "1974"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      816.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      9.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      816.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      816.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "72090c2840006a7a89a3a96a838338057ba00c3b",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1050,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1050,
+   "covered": 1.0,
+   "median_ft": 0.45,
+   "bias_ft": -0.45,
+   "within_1ft": 0.998,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 803,
+   "assessor_sqft": 816,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 41
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "45 Magoun St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.5,
+    -2.7,
+    20.6
+   ],
+   "A.fr": [
+    -16.5,
+    -13.5,
+    12.2
+   ],
+   "A.bl": [
+    16.5,
+    -2.7,
+    20.6
+   ],
+   "A.br": [
+    16.5,
+    -13.5,
+    12.2
+   ],
+   "A.r0": [
+    -16.5,
+    -3.2,
+    21.0
+   ],
+   "A.r1": [
+    16.5,
+    -3.2,
+    21.0
+   ],
+   "B.fl": [
+    -16.5,
+    13.5,
+    21.3
+   ],
+   "B.fr": [
+    -16.5,
+    -2.7,
+    23.1
+   ],
+   "B.bl": [
+    16.5,
+    13.5,
+    21.3
+   ],
+   "B.br": [
+    16.5,
+    -2.7,
+    23.1
+   ],
+   "B.r0": [
+    -16.5,
+    1.1,
+    23.8
+   ],
+   "B.r1": [
+    16.5,
+    1.1,
+    23.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "left",
+    "at": 13.5,
+    "z": 2.6,
+    "span": [
+     -2.4,
+     2.6
+    ],
+    "count": 3,
+    "run": 1.05,
+    "back": 1.250009997001,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      15.73,
+      12.74
+     ],
+     [
+      15.73,
+      -12.73
+     ],
+     [
+      -15.73,
+      -12.73
+     ],
+     [
+      -15.73,
+      12.73
+     ],
+     [
+      2.61,
+      12.83
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0004,
+       -0.202,
+       24.1163
+      ],
+      [
+       0.0038,
+       0.8813,
+       24.1273
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.81,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     9.17,
+     12.79,
+     -90.39
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.26,
+     19.46
+    ],
+    "turn": [
+     9.17,
+     12.79,
+     -90.39
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.59,
+     4.59
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -6.56,
+     12.78,
+     -89.69
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.59,
+     4.59
+    ],
+    "width": 2.9,
+    "z": [
+     14.26,
+     19.46
+    ],
+    "turn": [
+     -6.56,
+     12.78,
+     -89.69
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.37
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.73,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.49,
+     -0.0,
+     10.49
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -12.73,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.37,
+     6.37
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.73,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.73,
+    "box": [
+     4.76,
+     7.96,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -15.73,
+    "z": 2.8,
+    "span": [
+     4.06,
+     8.66
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#b4c0d0",
+   "trim": "#e8ecf0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

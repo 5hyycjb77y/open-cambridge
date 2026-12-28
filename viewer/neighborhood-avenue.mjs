@@ -250,3 +250,24 @@ export function avenue(f, p) {
   if (f.row === 12860) return veranda(f, p);
   return false;
 }
+
+// Projecting storefronts and porch roofs belong on Mass Ave. Carry
+// the sill lines, painted frames and eaves around the clear returns.
+export function avenueSide(f, p) {
+  const { w, h, row, base } = f;
+  if (base || h < 12) return;
+  const porch = row === 12860, lodging = row === 12942;
+  const trim = porch ? red : lodging ? 0x626a78 : chalk;
+  const levels = lodging ? [5.294, 16.203, 27.112] : porch ? [5.496, 14.479] : [6.54, 14.46];
+  const step = w / Math.max(1, Math.round(w / (lodging ? 8.8 : 10.6)));
+  cornice(f, p, porch ? red : lodging ? navy : chalk, lodging ? 1.39 : 1.09);
+  for (const y of lodging ? [13.593, 33.286] : [porch ? 11.888 : 12.264]) {
+    if (y + 1.94 < h) p.box(w / 2, y, 0.17, w, 0.76, 0.53, porch ? deep : trim);
+  }
+  for (let i = 0; i < levels.length; i++) {
+    const y = levels[i], height = lodging ? 5.673 : porch ? 5.41 : i ? 5.161 : 3.96;
+    if (y + height + 1.54 > h) continue;
+    for (let x = step / 2; x < w; x += step)
+      doubleHung(f, p, x, y, 2.92, height, trim, lodging ? chalk : deep);
+  }
+}
