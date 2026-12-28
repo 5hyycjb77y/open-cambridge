@@ -11,7 +11,7 @@
 
 ## What is drawn from photographs
 
-Six photographs taken from the river path in December 2026 gave the form of these parts. The photographs are not in this repository.
+Marit Wettstein photographed the bridge from the river path in December 2026. Six of those photographs gave the form of these parts. The photographs are not in this repository.
 
 - Granite piers with rounded noses, and two large piers with carved ship prows.
 - Domed towers with corner bosses, and stair turrets with a door, steps and lanterns.
