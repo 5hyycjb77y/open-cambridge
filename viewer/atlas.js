@@ -1,3 +1,8 @@
+import { westBuilding, arc, world as mitWorld, paintWest, rect, pavilions, pbeTower, unit as mitUnit } from "./campus/west-plan.mjs";
+import campusRoofs from "./campus/west-roofs.json";
+import eastRoofs from "./campus/east-roofs.json";
+import { paintEast, domeProfiles, eastBuilding, site4 } from "./campus/east-plan.mjs";
+const mitBuilding = b => eastBuilding(b) || westBuilding(b);
 // Preserve the shipped atlas triangulation independently of the Walk mesh builder.
 import earcut from "earcut-atlas";
 import { massingFor } from "./massing.mjs";
@@ -206,7 +211,18 @@ function program() {
   gl.disable(gl.DITHER);
   return u;
 }
-const lotOffset = 4;
+// Put the illustrated ground before the pickable parcel and footprint IDs.
+const mitTints = new Map(), mitSurfaces = [];
+const mitPolygon = ring => [ring.flatMap(([u, v]) => mitWorld(u, v).map(t => t * 10))];
+const campusSurface = (ring, tint, level) => {
+  if (!mitTints.has(tint)) mitTints.set(tint, 4 + mitTints.size);
+  mitSurfaces.push([mitPolygon(ring), mitTints.get(tint), 0.052 + 0.009 * level]);
+};
+paintWest(campusSurface, () => true, true);
+paintEast(campusSurface);
+const lotOffset = 4 + mitTints.size;
+let mitGround;
+const hexTint = tint => tint.toString(16).padStart(6, "0");
 let U, colors, shadows, roofs;
 import pilot from "../pilot.json";
 const roofPalette = ["ff644c","ff8b46","ffb23e","df613d","ffce79","e5534c","f5856e","fe8c40","e67557","e57c42","ffd857","fffab3"];
@@ -226,6 +242,7 @@ function palette() {
   put(1, "4cbdfa");
   put(2, "afbdb2");
   put(3, mode === "city" ? "d58a72" : "e9eeeb"); // Brick at Harvard Square
+  mitTints.forEach((id, tint) => put(id, hexTint(tint)));
   P.forEach((s, i) => put(i + lotOffset, i === current ? "ffb36c" : color(s, i)));
   B.forEach((b, i) => {
     const hit = current >= 0 && b[5].some(([j, p]) => j === current && p >= 5);
@@ -237,6 +254,7 @@ function palette() {
           ? "f68c50"
           : mode === "sites"
             ? siteColor[b[5].filter(([, p]) => p >= 5).map(([j]) => sitePaint(j)).find(Boolean) || "building"]
+          : mode === "city" && mitBuilding(b) ? hexTint(mitBuilding(b)[2])
           : !b[1]
             ? "cecbc4"
             : mode === "city"
@@ -305,7 +323,7 @@ class Batch {
     gl.drawArrays(t, 0, this.n / 5);
   }
 }
-function mesh(batch, poly, id, h, outline) {
+function mesh(batch, poly, id, h, outline, base = 0) {
   let points = [],
     holes = [];
   for (const r of poly) {
@@ -337,10 +355,10 @@ function mesh(batch, poly, id, h, outline) {
         let dx = bx - ax,
           dy = by - ay,
           light = 0.81 + (0.136 * (dx - 0.55 * dy)) / (Math.hypot(dx, dy) || 1);
-        batch.point(ax, ay, 0, id, light - 0.08);
-        batch.point(bx, by, 0, id, light - 0.08);
+        batch.point(ax, ay, base, id, light - 0.08);
+        batch.point(bx, by, base, id, light - 0.08);
         batch.point(bx, by, h, id, light);
-        batch.point(ax, ay, 0, id, light - 0.08);
+        batch.point(ax, ay, base, id, light - 0.08);
         batch.point(bx, by, h, id, light);
         batch.point(ax, ay, h, id, light);
       }
@@ -356,7 +374,7 @@ function mesh(batch, poly, id, h, outline) {
 }
 // Rows of windows and a ground floor of shopfronts on the buildings drawn at Harvard Square. They
 // share the building's palette slot, so picking still finds the footprint.
-function windows(poly, id, spec) {
+function windows(poly, id, spec, base = 0) {
   for (const r of poly) {
     let area = 0;
     for (let i = 0; i < r.length; i += 2) {
@@ -373,7 +391,7 @@ function windows(poly, id, spec) {
         const p = (t, z) => buildings.point(ax + dx * t + nx, ay + dy * t + ny, z, id, shade);
         p(from, low), p(to, low), p(to, high), p(from, low), p(to, high), p(from, high);
       };
-      let low = 0;
+      let low = base;
       for (const [feet, kind] of spec.floors) {
         const shop = low === 0, n = Math.max(1, Math.round(w / (shop ? 14 : kind === "grid" ? 6.5 : 9)));
         for (let a = 0; a < n; a++) {
@@ -411,12 +429,60 @@ function build(water) {
   for (const p of square.brick) mesh(ground, p, 3, 0.05, false);
   ground.send();
   strokes.send();
+  mitGround = new Batch();
+  for (const [poly, tint, h] of mitSurfaces) mesh(mitGround, poly, tint, h, false);
+  mitGround.send();
   B.forEach((b, i) => {
     for (const [j, r] of b[5]) if (r >= 5) bids[j].push([i, r]);
-    const spec = squareBuilding(b), feet = spec ? specHeight(spec) : b[1] || 0;
+    const spec = squareBuilding(b), mit = mitBuilding(b);
+    let feet = spec ? specHeight(spec) : mit?.[1] || b[1] || 0;
+    let levels = mit?.[3];
+    // All roof tiers pick the original city building. Use the same heights
+    // as the campus illustration, simplified to one window pattern here.
+    const roof = mit && (campusRoofs[b[4]] || eastRoofs[b[4]]);
+    if (roof && roof[0] === b[0]) {
+      let base = 0;
+      for (const [height, parts] of roof[1]) {
+        const top = height * mitUnit;
+        const floors = Math.round((top - base) * levels / feet);
+        for (const part of parts) {
+          const poly = part.map(r => mitPolygon(r)[0]);
+          mesh(buildings, poly, buildingOffset + i, top, false, base);
+          if (floors > 0 && base < feet * 0.9)
+            windows(poly, buildingOffset + i, { floors: Array(floors).fill([(top - base) / floors, "grid"]) }, base);
+        }
+        base = top;
+      }
+      return;
+    }
+    if (mit?.[5] === "dome" && eastBuilding(b)) {
+      const [, x, z, profile] = domeProfiles.find(([row]) => b[4] === row);
+      feet = profile[0][1] * mitUnit;
+      let base = feet;
+      for (const [radius, elevation] of profile.slice(1)) {
+        const top = elevation * mitUnit;
+        mesh(buildings, mitPolygon(arc(x,z,radius,0,Math.PI*2,36).slice(0,-1)),buildingOffset + i,top,false,base);
+        base = top;
+      }
+    } else if (mit && b[4] === 18213) {
+      const poly = mitPolygon(site4);
+      mesh(buildings,poly,buildingOffset+i,feet,false,14*mitUnit);
+      windows(poly,buildingOffset+i,{floors:Array(26).fill([(feet-14*mitUnit)/26,"grid"])},14*mitUnit);
+      feet = 14*mitUnit;
+      levels = 3;
+    } else if (mit && b[4] === 17981) {
+      pavilions.forEach((r, j) => mesh(buildings, mitPolygon(r), buildingOffset + i, [57, 43, 53][j], false));
+      feet = 23;
+      levels = 0;
+    } else if (mit && b[4] === 15699) {
+      mesh(buildings, mitPolygon(pbeTower), buildingOffset + i, 22.28 * mitUnit, false);
+      mesh(buildings, mitPolygon(rect(1294,1176.38,2.71,5.33)), buildingOffset + i, 17.48 * mitUnit, false, 4.25 * mitUnit);
+      feet = 19.14 * mitUnit;
+    }
     for (const poly of b[3]) {
       mesh(buildings, poly, buildingOffset + i, feet, false);
       if (spec) windows(poly, buildingOffset + i, spec);
+      else if (levels > 1) windows(poly, buildingOffset + i, { floors: Array(levels).fill([feet / levels, "grid"]) });
     }
   });
   buildings.send();
@@ -452,6 +518,7 @@ function draw(pick = false) {
   gl.uniform2f(U.pitch, t, l);
   gl.uniform1i(U.picking, pick ? 1 : 0);
   ground.draw();
+  if (!pick && mode === "city") mitGround.draw();
   if (!pick && k > 0.145) strokes.draw(gl.LINES);
   if (tilt && !pick && k > 0.15 && gl.getContextAttributes().stencil) {
     gl.enable(gl.STENCIL_TEST);
