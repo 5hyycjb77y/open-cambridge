@@ -8,8 +8,9 @@ import { kit, sheets } from "./bu-bridge.mjs";
 // open: the stations between which the deck stands clear of the banks.
 // course: this bridge's name in the Memorial Drive course, whose flat sidewalks
 // it replaces.
+// cuts: roads that pass below the deck, as { from, to, level }.
 // flare: { right, left } corner points [s, o] where the edges are not straight.
-export function crossing({ name, course, start, axis, level, right, left, open, flare }) {
+export function crossing({ name, course, start, axis, level, right, left, open, flare, cuts = [] }) {
   const [U, V] = axis;
   const { from, step, heights } = level,
     to = from + step * (heights.length - 1);
@@ -47,6 +48,15 @@ export function crossing({ name, course, start, axis, level, right, left, open, 
     return deckLevel(s) - 0.9 - out * 0.4 - Math.max(0, 24 - gap) * 0.5 * Math.min(1, out / 12);
   };
 
+  // A road below the deck stays at its own grade, and climbs away on each side.
+  const sunk = (h, s, o) => {
+    for (const cut of cuts) {
+      const bank = Math.max(0, cut.from - s, s - cut.to) * 0.6;
+      h = Math.min(h, cut.level + bank + Math.max(0, right - 5 - o, o - left - 5) * 0.046);
+    }
+    return h;
+  };
+
   // Broad bounds for repeated terrain samples. Include the sloping banks,
   // flared ends, and the full blend into each approach road.
   const taper = 150;
@@ -82,8 +92,11 @@ export function crossing({ name, course, start, axis, level, right, left, open, 
       return t < 1 ? [end, t] : null;
     };
     // Never lift the river's own level surface.
-    const banked = (h, x, y) =>
-      terrain.enabled && terrain.raised && h > 1.5 && near(x, y, 60) ? Math.max(h, fill(...station(x, y))) : h;
+    const banked = (h, x, y) => {
+      if (!terrain.enabled || !terrain.raised || h <= 1.5 || !near(x, y, 60)) return h;
+      const [s, o] = station(x, y);
+      return sunk(Math.max(h, fill(s, o)), s, o);
+    };
     top.elevationAt = (x, y) => {
       const h = banked(terrain.elevationAt(x, y), x, y),
         at = lifted(x, y);
@@ -117,6 +130,11 @@ export function crossing({ name, course, start, axis, level, right, left, open, 
     top.land = Object.create(land, {
       elevationAt: { value: (x, y) => banked(land.elevationAt(x, y), x, y) },
     });
+    // The bed below the banks stays under those roads too.
+    if (cuts.length && land.floorAt) top.land.floorAt = (x, y) => {
+      const h = land.floorAt(x, y), [s, o] = station(x, y);
+      return terrain.enabled && terrain.raised && near(x, y, 60) ? Math.min(h, sunk(h + 0.4, s, o) - 0.4) : h;
+    };
     return top;
   }
 

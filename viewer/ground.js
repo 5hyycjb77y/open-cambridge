@@ -355,8 +355,22 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
     }
   }
   const radius = 690;
+  // Roads, curbs and paint that run under a raised bridge stay on the ground.
+  const under = new Map([[road, new Batch(mats.pave)], [walk, new Batch(mats.walk)], [solid, new Batch(solid.f)]]);
+  for (const [top, low] of under) for (const key of ["alignSlabs", "ink", "relief"]) if (top[key]) low[key] = top[key];
+  if (walk.types) under.get(walk).types = [];
+  // Draws a mapped shape, or its two parts where it crosses the bridge's end.
+  const divide = (shape, batch, kind, paint) => {
+    const parts = streets.belowDeck?.(shape, kind);
+    if (!parts) return paint(shape, batch);
+    for (const p of parts.up) paint(p, batch);
+    for (const p of parts.down) paint(p, under.get(batch));
+  };
   const surface = (items, batch, height, color = white) =>
-    nearby(items, "poly", x, y, radius, (poly) => batch.plane(poly, height, color));
+    nearby(items, "poly", x, y, radius, (poly) => {
+      if (under.has(batch)) divide(poly, batch, "area", (p, to) => to.plane(p, height, color));
+      else batch.plane(poly, height, color);
+    });
 
   // A slightly lower continuous plane closes small gaps between different
   // survey dates. The raised land mask is cut around roads, ponds and rivers.
@@ -393,12 +407,10 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   surface(streets.drives, road, 0.33);
   surface(streets.parking, road, 0.34);
   // A path that runs under a raised bridge stays with the bank below it.
-  const lower = new Batch(mats.walk);
-  lower.alignSlabs = walk.alignSlabs;
-  if (walk.types) lower.types = [];
-  nearby(streets.footpaths, "poly", x, y, radius, (poly) =>
-    (streets.passesBelow?.(poly) ? lower : walk).plane(poly, 0.365, white));
-  lower.mount(group, "Paths below bridges");
+  nearby(streets.footpaths, "poly", x, y, radius, (poly) => {
+    if (streets.passesBelow?.(poly)) under.get(walk).plane(poly, 0.365, white);
+    else divide(poly, walk, "area", (p, to) => to.plane(p, 0.365, white));
+  });
   yield;
   // Separate survey polygons can leave fractions of an inch between
   // adjoining sidewalk edges. A recessed dark bedding strip keeps the
@@ -408,13 +420,21 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
     nearby(streets.walks, "poly", x, y, radius, (poly, i) => {
       const label = finish?.labels[i];
       walk.kind = label?.[1];
+      const low = streets.belowDeck?.(poly, "area");
       // The drawing lays stretcher faces across the walk. UVs are
       // world-anchored and share a phase on either side of a tile cut.
       // A walk around a corner has one section per curb direction.
       for (const [bearing, part] of finish?.cuts.get(i) ?? [[label?.[2], poly]]) {
         const angle = bearing == null ? null : bearing / 1e5;
-        walk.plane(part, .39, white, angle == null ? null : [-Math.sin(angle), Math.cos(angle)]);
+        const lay = (p, to) => {
+          to.kind = walk.kind;
+          to.plane(p, .39, white, angle == null ? null : [-Math.sin(angle), Math.cos(angle)]);
+        };
+        // A long walk on the deck stays there, whatever its cut sections span.
+        if (low) divide(part, walk, "area", lay);
+        else lay(part, walk);
       }
+      if (low) return;
       const ring = poly[0];
       for (let i = 0; i < ring.length; i += 2) {
         const j = (i+2) % ring.length;
@@ -441,7 +461,11 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
     for (const p of reidMarkings(poly)) solid.plane(p, .025, stripe);
   });
   else nearby(streets.markings, "poly", x, y, radius, (poly) => {
-    solid.plane(poly, .025, finish?.paired?.has(poly) ? yellow : stripe);
+    divide(poly, solid, "paint", (p, to) => {
+      to.paint = solid.paint;
+      to.plane(p, .025, finish?.paired?.has(poly) ? yellow : stripe);
+      to.paint = to === solid && solid.paint;
+    });
   });
   finish?.paint?.(solid);
   solid.paint = false;
@@ -454,7 +478,7 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   });
   for (let i = 0; i < localCurbs.length; i++) {
     if (i && i % 32 === 0) yield;
-    curb(solid, localCurbs[i]);
+    divide(localCurbs[i], solid, "line", (line, to) => curb(to, line));
   }
 
   yield;
@@ -486,6 +510,10 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   walk.mount(group, "Sidewalks and footpaths", false, drape);
   yield;
   solid.mount(group, "Curbs, paint and water", false, drape);
+  yield;
+  under.get(road).mount(group, "Roads below bridges", false, drape);
+  under.get(walk).mount(group, "Paths below bridges", false, drape);
+  under.get(solid).mount(group, "Curbs and paint below bridges", false, drape);
   yield;
   hardware.mount(group, "Street lights", true);
   yield;

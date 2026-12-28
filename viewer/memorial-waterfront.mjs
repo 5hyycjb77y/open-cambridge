@@ -75,7 +75,9 @@ const raised = [
       section: [spans[0], spans[3]],
     })),
   // Longfellow's two roadways and flanking walkways fan out on the east.
-  { start: [8966.12, -5856.77], axis: [0.99519, -0.09797], width: 220, section: [164, 1580] },
+  { name: "Longfellow", start: [8966.12, -5856.77], axis: [0.99519, -0.09797], width: 220, section: [164, 1580],
+    // Walk raises the whole crossing, from Main Street to the far abutment.
+    walk: { width: 84, section: [-58, 1880] } },
   // At Harvard the wall cap would otherwise cross the sloping asphalt.
   { start: [5322.9, -7665], axis: [0.3448, -0.9387], width: 86, section: [-28, 1850], clipBank: true },
 ];
@@ -92,7 +94,7 @@ export function clipFlatDecks({ p, c, uv, ix, kind }, decks) {
     width,
     section: [a, b],
     clipBank,
-  } of decks ? raised.filter(({ name }) => decks.includes(name)) : raised) {
+  } of decks ? raised.filter(({ name }) => decks.includes(name)).map((r) => ({ ...r, ...r.walk })) : raised) {
     // The raised decks reach past the course's simpler widths.
     const w = width / 2 + (decks ? 14 : 4),
       pad = w + 14;

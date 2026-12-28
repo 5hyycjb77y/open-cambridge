@@ -58,6 +58,13 @@ export const bridges = [
     point: [-2899, -3133],
     names: [["andersonmemorialbridge", 5], ["andersonbridge", 5], ["larzandersonbridge", 5], ["nicholasandersonbridge", 9], ["greatbridge", 6]],
   },
+  {
+    id: "longfellowbridge",
+    title: "Longfellow Bridge",
+    hint: "Charles River · Red Line",
+    point: [8872, -5894],
+    names: [["longfellowbridge", 11], ["saltandpepperbridge", 5], ["saltandpeppershakerbridge", 5]],
+  },
 ];
 
 // `query` is already normalized by norm() in addresses.mjs.

@@ -461,7 +461,7 @@ function* liftVertices(mesh, terrain) {
 // Lawns, the river and paths below raised bridges stay at land level.
 // The same layers must use this surface in both pavement builders.
 export function belowDeck(name) {
-  return name === "Ground and verges" || name === "Charles River" || name === "Paths below bridges";
+  return name === "Ground and verges" || name === "Charles River" || name.endsWith(" below bridges");
 }
 
 // The meshes of ground.js.

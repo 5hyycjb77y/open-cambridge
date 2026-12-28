@@ -116,6 +116,7 @@ import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { buBridge, bridgeDistance, nearBridge, shareRailway } from "./bu-bridge.mjs";
 import { eliotUnderpass } from "./eliot-bridge.mjs";
+import { belowLongfellow, clearing as longfellowGround } from "./longfellow-bridge.mjs";
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtWingHeight, localStreets } from "./memorial-layer.mjs";
@@ -1771,7 +1772,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     const shore = stage.river = new T.Group();
     shore.userData.boathouses = state.districts;
     const decks = terrain.enabled && terrain.raised ? terrain.decks : [];
-    const park = yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: newellGround, sails: false });
+    const park = yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: (e, n, r) => newellGround(e, n, r) || longfellowGround(e, n, r), sails: false });
     shore.userData.updateGrove = parkFade(park, shore.getObjectByName("Riverbend canopy"));
     yield* drapeDetailsSteps(shore, terrain.land ?? terrain);
     streetShadows(shore);
@@ -5693,6 +5694,7 @@ async function start() {
     try {
       terrain = walkSurface(createTerrain(measured, water));
       streets.passesBelow = eliotUnderpass;
+      streets.belowDeck = belowLongfellow;
     } catch (e) {
       console.warn("Invalid elevation grid. Showing level ground.", e);
     }

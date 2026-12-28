@@ -4,6 +4,7 @@ import { weeks, weeksBridge } from "./weeks-bridge.mjs";
 import { western, westernBridge } from "./western-bridge.mjs";
 import { riverStreet, riverStreetBridge } from "./river-street-bridge.mjs";
 import { anderson, andersonBridge } from "./anderson-bridge.mjs";
+import { longfellow, longfellowBridge } from "./longfellow-bridge.mjs";
 
 export const riverCrossings = [
   [eliot, eliotBridge],
@@ -11,6 +12,7 @@ export const riverCrossings = [
   [western, westernBridge],
   [riverStreet, riverStreetBridge],
   [anderson, andersonBridge],
+  [longfellow, longfellowBridge],
 ];
 
 // Keep the camera, approach roads, sidewalks and paths below the bridges on
