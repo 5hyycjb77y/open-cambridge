@@ -1,3 +1,4 @@
+import { inInfiniteCorridor, makeSun, positionSun } from "./campus/inside/mithenge.mjs";
 import * as THREE from "three";
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -212,4 +213,37 @@ test("45 • Both stairs reach the upper level, the bench stays on the ground", 
     assert(Math.abs(y - 6.8) < 0.001);
     assert(p[1] < -12);
   }
+});
+
+test("MIThenge clears Lobby 7's open doors and the street beyond, with both leaves visible", () => {
+  const lobby = makeLobby(THREE, 7);
+  const direction = new THREE.Vector3(-1, Math.tan(0.51 * Math.PI / 180), 0).normalize();
+  const hits = z => new THREE.Raycaster(new THREE.Vector3(48, 1.63, z), direction, 0, 123)
+    .intersectObject(lobby);
+  for (const z of [-0.5, 0, 0.5]) assert.equal(hits(z).length, 0);
+  for (const z of [-1.5, 1.5]) assert.ok(hits(z).some(hit => hit.point.x < -10.3 && hit.point.x > -12));
+});
+
+test("MIThenge keeps its westward bearing and angular size without moving the observer", () => {
+  const sun = makeSun();
+  assert.equal(sun.visible, false);
+  assert.equal(sun.material.depthTest, true);
+  assert.equal(sun.material.depthWrite, false);
+  for (const x of [-26, 0, 50, 120, 225]) {
+    const eye = Object.freeze({ x, y: 1.63, z: 0.48 });
+    positionSun(sun, eye);
+    const distance = eye.x - sun.position.x;
+    assert.ok(distance > 0);
+    assert.equal(sun.position.z, eye.z);
+    assert.ok(Math.abs(Math.atan2(sun.position.y - eye.y, distance) * 180 / Math.PI - 0.51) < 1e-8);
+    assert.ok(Math.abs(Math.atan2(sun.scale.x / 12, distance) * 180 / Math.PI - 0.267) < 1e-8);
+  }
+  sun.geometry.dispose();
+  sun.material.dispose();
+});
+
+test("MIThenge is available only along the first-floor Infinite Corridor", () => {
+  assert.ok(inInfiniteCorridor([50, 0, "main"], 225));
+  for (const pos of [[10, 0, "main"], [50, 3, "main"], [228, 0, "main"], [50, 0, "lower"], [50, 0, "chapel"]])
+    assert.equal(inInfiniteCorridor(pos, 225), false);
 });

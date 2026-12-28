@@ -455,6 +455,26 @@ function entryScreen(b, span, gap, height) {
           beam(cx - 0.397 * side, 0.4 + i * 0.79, cx + 0.397 * side, 1.19 + i * 0.79, -0.14, 0.039, bronze);
       box(x + d * (w / 2 + 0.073), 0, 0, 0.072, 3.17, 0.49, bronzeLight);
     }
+    // The centre leaves swing out onto the landing. Keep their free edges
+    // clear of the route, with glass, kick plates and pulls on both faces.
+    if (!j && gap) {
+      const width = gap / 2 - 0.02;
+      for (const d of signs) {
+        b.frame(d * gap / 2, -0.24, -d * 78 * tau / 360, 1, () => {
+          const mid = -d * width / 2;
+          box(mid, 0.025, 0, width, 2.78, 0.082, wood);
+          b.blocker(mid, 0, width, 0.082);
+          for (const face of signs) {
+            panel(mid, 0.61, face * 0.044, width - 0.21, 2.04, bronze);
+            panel(mid, 0.665, face * 0.046, width - 0.3, 1.92, 0xa2beb7, 1, undefined, 0.46);
+            panel(mid, 0.045, face * 0.044, width - 0.06, 0.26, brass, 0.76);
+            const pull = -d * (width - 0.09);
+            box(pull, 0.94, face * 0.112, 0.036, 0.51, 0.038, brass);
+            for (const y of [0.95, 1.41]) box(pull, y, face * 0.076, 0.035, 0.035, 0.072, brass);
+          }
+        });
+      }
+    }
     box(x, 2.83, 0, w, 0.45, 0.3, bronze);
     box(x, 3.2, 0, w + 0.68, 0.09, 0.54, bronzeLight);
     for (const d of signs) {
@@ -691,10 +711,11 @@ function portico(b, w, l) {
       slab(4 * i, floor - 0.012, 37.8, 3.986, 8.4, 0xb3a99c, 0.95 + 0.08 * random());
       if (abs(i) < 3) slab(i * 1.23, floor - 0.024, 26, 0.69, 14.6, 0xe6e1cd);
     }
-    box(0, floor, 48, 128, 17, 5, 0x877e74);
+    // Leave a sightline between the two schematic street blocks.
+    for (const side of signs) box(side * 33.5, floor, 48, 61, 17, 5, 0x877e74);
     for (let i = -10; i <= 10; i++)
       for (let j = 0; j < 4; j++)
-        panel(i * 5.7, floor + j * 4 + 0.7, 45.47, 5.28, 2.02, 0x405155, 0.92, undefined, 0.64);
+        if (i) panel(i * 5.7, floor + j * 4 + 0.7, 45.47, 5.28, 2.02, 0x405155, 0.92, undefined, 0.64);
     for (const d of signs)
       for (let i = 0; i < 8; i++) {
         const x = d * (5 + i * 5.1),
@@ -1227,7 +1248,7 @@ export function makeLobby(THREE, building, options = {}) {
     width = seven ? 20 : 24,
     length = seven ? 20 : 9,
     corridorZ = seven ? 0 : -2.1,
-    openings = { north: 3.6, east: 3.6, south: seven ? 3.6 : 0, west: seven ? 2.4 : 3.6 },
+    openings = { north: 3.6, east: 3.6, south: seven ? 3.6 : 0, west: seven ? 3.4 : 3.6 },
   } = options;
   const b = builder(THREE, seven ? "Rogers • Lobby 7" : "Memorial • Lobby 10");
   if (seven) {
