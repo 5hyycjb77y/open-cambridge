@@ -2025,7 +2025,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     // Keep Harvard Plaza independent of the supplemental campus trees.
     // The measured inventory has its own overlapping cells.
     for (let i = 0; i < campusEnd; i++) campusFade(t.children[i], innerWidth < 700);
-    if (nextCanopy !== canopy) yield* nextCanopy.initial(t, x, y, terrain, force ? null : renderer);
+    if (nextCanopy !== canopy) yield* nextCanopy.initial(t, x, y, terrain, force ? null : renderer, !canopy);
     yield;
     if (along) {
       g.userData.leaves = autumnVerge(g.userData.localCurbs, x, y, pocket.matches);
@@ -3112,6 +3112,8 @@ function draw() {
     canopy.move(cx, cy, terrain, renderer, () => current === canopy, added => {
       streetShadows(added);
       lighting.tintTrees(added);
+      // The shadows drawn at opening are missing the trees still on their way.
+      if (current.filling) renderer.shadowMap.needsUpdate = true;
       dirty = true;
       return trees;
     })?.catch(error);
