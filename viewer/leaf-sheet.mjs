@@ -159,6 +159,11 @@ export function leafGroup(g, cell) {
     const a = i * 2.4 + r() * 0.5, d = Math.sqrt((i + 0.5) / count) * (0.86 + 0.16 * r());
     return { x: size / 2 + Math.cos(a) * d * 192, y: size / 2 + Math.sin(a) * d * 182, depth: r() };
   }).sort((a, b) => a.depth - b.depth);
+  // A crown's core is drawn with the middle of this cell, so leave no gaps there.
+  g.fillStyle = "#22391b";
+  g.beginPath();
+  g.ellipse(size / 2, size / 2, 158, 150, 0, 0, TAU);
+  if (!level) g.fill();
   for (const c of clumps) for (let i = 0; i < 30; i++) {
     const a = r() * TAU, d = Math.sqrt(r()), x = c.x + Math.cos(a) * d * 58, y = c.y + Math.sin(a) * d * 44;
     const long = look.long * 0.5 * (0.75 + 0.5 * r()), side = Math.cos(a) * (level ? 1 : 0.7);

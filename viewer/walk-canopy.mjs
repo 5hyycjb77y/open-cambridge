@@ -67,7 +67,8 @@ const generate = geometryJobs(
 let serial = 0;
 
 // Distance costs triangles, not leaves. The first two levels hold the same sprays, and the
-// raised middle of each settles flat before the lighter level takes over. Much farther out,
+// raised middle of each settles flat before the lighter level takes over. By then a solid,
+// dark core fills a deep crown, and only the sprays buried in it are left out. Farther out,
 // each group of sprays shares one card. It grows into place before its sprays draw in, so
 // that part of the crown is always covered. Wood follows the same lines at each level, so
 // complementary screen-door masks are enough there. They also fade whole trees at the far
@@ -88,7 +89,9 @@ function blend(mesh, level, ranges, eye) {
     : "treeCoverage = vec2(step(treeBand.x, treeDistance), smoothstep(treeBand.z, treeBand.w, treeDistance));";
   const turn = (a, b) => `clamp((treeDistance - treeBand.${a}) / (treeBand.${b} - treeBand.${a}), 0., 1.)`;
   const change = !leaves ? "" : level === 0 ? `
-        transformed -= leafFade.xyz * ${turn("z", "w")};`
+        float treeTurn = ${turn("z", "w")};
+        // The core fills out, then the sprays inside it draw in. Other cards settle flat.
+        transformed -= leafFade.xyz * (leafFade.w < 0. ? 1. - smoothstep(.25, .8, treeTurn) : leafFade.w > 0. ? smoothstep(.65, 1., treeTurn) : treeTurn);`
     : `
         float treeStart = .5 * leafFade.w${level === 1 ? " + .25" : ""};
         float treeDone = smoothstep(treeStart, treeStart + .25, ${level === 1 ? turn("z", "w") : turn("x", "y")});
