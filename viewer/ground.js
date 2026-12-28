@@ -410,8 +410,11 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
       walk.kind = label?.[1];
       // The drawing lays stretcher faces across the walk. UVs are
       // world-anchored and share a phase on either side of a tile cut.
-      const angle = label?.[2] == null ? null : label[2] / 1e5;
-      walk.plane(poly, .39, white, angle == null ? null : [-Math.sin(angle), Math.cos(angle)]);
+      // A walk around a corner has one section per curb direction.
+      for (const [bearing, part] of finish?.cuts.get(i) ?? [[label?.[2], poly]]) {
+        const angle = bearing == null ? null : bearing / 1e5;
+        walk.plane(part, .39, white, angle == null ? null : [-Math.sin(angle), Math.cos(angle)]);
+      }
       const ring = poly[0];
       for (let i = 0; i < ring.length; i += 2) {
         const j = (i+2) % ring.length;
