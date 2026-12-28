@@ -1,3 +1,4 @@
+import { vehicleFinish } from "./coachwork.mjs";
 import traffic from "../walk/parkway-traffic.json" with { type: "json" };
 // Only for the illustrative street layer. This snapshot does not modify the
 // navigation graph, camera, parking inventory or live transportation feeds.
@@ -21,7 +22,7 @@ function portrait(kind, id, detail, distant) {
     actors.set(key, geometry.scale(scale, scale, scale));
   }
   if (!actors.has(key)) {
-    const actor = createActor(kind, variant + 113);
+    const actor = createActor(kind, variant + 113, detail);
     poseActor(actor, 0, 0, 0, (variant * 0.382 + 0.09) % 1);
     actor.updateMatrix();
     const geometry = actor.children[0].geometry.clone().applyMatrix4(actor.matrix);
@@ -71,9 +72,12 @@ function* snapshot(group, figures, mobile) {
       const angle = friend ? Math.atan2(friend.b - b, friend.a - a) + 0.17 : bearing;
       const heading = angle - Math.PI / 2;
       if (bodies.length && bodies.length % 4 === 0) yield;
-      const body = portrait(kind, id, walker && range < (mobile ? 50 : 87), distant).clone();
+      const body = portrait(kind, id, range < (walker ? (mobile ? 50 : 87) : (mobile ? 75 : 165)), distant).clone();
       body.rotateY(heading);
       body.translate(a, walker ? step : 0, -b);
+      // Mark the car vertices only, keeping people and cars in one draw.
+      body.setAttribute("automobile", new T.BufferAttribute(
+        new Uint8Array(body.attributes.position.count).fill(walker ? 0 : 1), 1));
       bodies.push(body);
       const scale = walker ? new T.Vector3(2.9, 1, 4.2) : new T.Vector3(8.9, 1, 18.8);
       contacts.push(
@@ -89,10 +93,7 @@ function* snapshot(group, figures, mobile) {
   yield;
   const mesh = new T.Mesh(
     mergeGeometries(bodies),
-    new T.MeshLambertMaterial({
-      vertexColors: true,
-      side: T.DoubleSide,
-    }),
+    vehicleFinish(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), true),
   );
   mesh.name = "Mass Ave · illustrative pedestrians and parked cars";
   mesh.castShadow = mesh.receiveShadow = true;
