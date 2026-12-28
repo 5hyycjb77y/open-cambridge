@@ -1,6 +1,7 @@
 // Original, illustrative pedestrian animation for Central Square. All lengths in metres.
 // Coordinates below use the same Mass Ave frame as the cars. They are independent
-// of the city data. No third party character meshes, animations or textures.
+// of the city data. The CC0 head mesh is documented in walk/PORTRAITS.md.
+import {tourHead} from '../viewer/portrait.mjs'
 import {wardrobe,outfit} from './then/walk.mjs'
 import { tailoring, portraitDetail } from './people/tailoring.mjs'
 import { cast as centralCast } from './people/cast.mjs'
@@ -36,7 +37,7 @@ export async function people(T, container,{cast=centralCast,yaw=-.68,period=fals
   const garments=period?wardrobe(loft):null
   const shadeColor=(color,a)=>new T.Color(color).multiplyScalar(a).getHex()
   const oval=new T.SphereGeometry(1,10,7)
-  const head=loft([[-.114,.024,.025,.036],[-.098,.055,.071,.021],[-.052,.077,.093,.009],[.015,.082,.101],[.079,.076,.087],[.108,.056,.058],[.126,.001,.001]])
+  const heads=[0,1,2,3].map(i=>tourHead(T,i))
   const trunk=loft([[-.077,.002,.002],[-.073,.182,.138],[-.054,.189,.14],[.063,.177,.129],[.198,.163,.124],[.356,.186,.135,.012],[.456,.214,.129],[.522,.209,.108,-.01],[.562,.118,.081],[.59,.061,.065]])
   const thigh=loft([[-.475,.01,.01],[-.434,.063,.067],[-.374,.066,.072,.007],[-.28,.072,.08],[-.123,.092,.107],[0,.096,.11],[.055,.077,.084],[.082,.001,.001]],10)
   const shin=loft([[-.392,.001,.001],[-.39,.054,.062],[-.347,.051,.051],[-.307,.046,.05],[-.175,.063,.073,-.012],[-.096,.065,.072,-.012],[-.05,.059,.066],[.01,.065,.067],[.04,.001,.001]],10)
@@ -140,11 +141,10 @@ export async function people(T, container,{cast=centralCast,yaw=-.68,period=fals
         ball(torso,col,side*.146,.374,.103,.023,.177,.023).rotation.x=-.17
       }
     }
-    piece(neck,near?detail.portrait:head,skin)
+    piece(neck,heads[i%heads.length],skin)
     if(near){
       portraitDetail({ball,neck,skin,hair,i,style,shade:shadeColor})
     }else{
-      ball(neck,skin,0,-.021,.098,.015,.029,.019)
       ball(neck,hair,0,.076,-.017,.092,.069,.102)
       ball(neck,hair,0,.018,-.054,.089,.098,.057)
       if(style.includes('c')) {
@@ -159,8 +159,7 @@ export async function people(T, container,{cast=centralCast,yaw=-.68,period=fals
         ball(neck,hair,0,-.052,-.168,.049,.107,.041).rotation.x=.28
       }
       for(const side of [-1,1]) {
-        ball(neck,skin,side*.08,-.013,-.009,.016,.032,.018)
-        ball(neck,0x301e1a,side*.034,.002,.092,.012,.005,.005)
+        ball(neck,0x301e1a,side*.032,.002,.093,.007,.005,.004)
         if(style.includes('l'))ball(neck,hair,side*.074,-.041,-.036,.031,.155,.073)
       }
     }

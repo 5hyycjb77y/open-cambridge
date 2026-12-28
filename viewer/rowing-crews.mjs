@@ -1,7 +1,8 @@
 // Racing shells and their crews, drawn in a few instanced batches. Each rower
 // carries an oar, a rigger and a seat, and the graphics card moves all of them
-// from one small table of poses made with rowing-stroke.mjs. All geometry here
-// is original. Boat sizes are the usual ones for each class, in feet.
+// from one small table of poses made with rowing-stroke.mjs. See walk/PORTRAITS.md
+// for the CC0 head mesh. Boat sizes are the usual ones for each class, in feet.
+import { portrait } from "./portrait.mjs";
 import * as T from "three";
 import { shoveOff, SHOVE } from "../river/crews.mjs";
 import { BODY, driveShare, pose, RIG, shove } from "./rowing-stroke.mjs";
@@ -41,6 +42,13 @@ function builder() {
     return p.length / 3 - 1;
   };
   const api = {
+    head(y, direction) {
+      const start = p.length / 3;
+      portrait(direction, (x, h, z, shade) => {
+        vertex(direction * x * .91, y + h, direction * z * .9, 0xffffff);
+        for (let i = c.length - 3; i < c.length; i++) c[i] *= shade;
+      }, (a, b, d) => ix.push(start + a, start + b, start + d), false, false);
+    },
     on(b, r = PLAIN) { limb = b; role = r; return api; },
     // Rings along y: [y, half width, half depth, z, x].
     form(hex, rows, sides = 7) {
@@ -114,7 +122,7 @@ export function rowerGeometry(kind) {
   // Shoulders, out to the arm joints, so a raised arm still meets the shirt.
   for (const s of [-1, 1]) b.on(TRUNK, TOP).form(0xffffff, [[1.34, 0.12, 0.15, 0.03, s * 0.46], [1.52, 0.2, 0.23, 0.06, s * 0.5], [1.7, 0.2, 0.22, 0.07, s * 0.52], [1.84, 0.09, 0.1, 0.04, s * 0.45]], 7);
   b.on(HEAD, SKIN).form(0xffffff, [[-0.12, 0.155, 0.16], [0.16, 0.145, 0.155]], 7);
-  b.on(HEAD, SKIN).form(0xffffff, [[0.14, 0.13, 0.16, 0.07], [0.28, 0.2, 0.25, 0.03], [0.5, 0.245, 0.3, 0.01], [0.72, 0.24, 0.29], [0.86, 0.15, 0.19]], 9);
+  b.on(HEAD, SKIN).head(.50, 1);
   b.on(HEAD, HAIR).form(0xffffff, [[0.4, 0.245, 0.2, -0.13], [0.6, 0.268, 0.29, -0.055], [0.78, 0.258, 0.31, -0.02], [0.92, 0.18, 0.22, -0.02], [0.96, 0.05, 0.07, -0.02]], 9);
   b.on(HEAD, TAIL).form(0xffffff, [[0.72, 0.07, 0.07, -0.34], [0.5, 0.11, 0.1, -0.46], [0.12, 0.08, 0.075, -0.47], [-0.14, 0.02, 0.02, -0.44]], 6);
   // Seat, slides, stretcher and shoes stay with the boat.
@@ -170,7 +178,8 @@ export function coxGeometry(lying) {
     }
   }
   const y = lying ? 1.05 : 1.9;
-  b.on(FIXED, SKIN).form(0xffffff, [[y, 0.14, 0.15], [y + 0.22, 0.17, 0.22, -0.04], [y + 0.5, 0.24, 0.29, -0.01], [y + 0.78, 0.2, 0.25]], 8);
+  b.on(FIXED, SKIN).form(0xffffff, [[y, .14, .15], [y + .27, .15, .16]], 6);
+  b.on(FIXED, SKIN).head(y + .49, -1);
   b.on(FIXED, HAIR).form(0xffffff, [[y + 0.38, 0.25, 0.2, 0.12], [y + 0.62, 0.265, 0.3, 0.05], [y + 0.8, 0.24, 0.28, 0.03], [y + 0.93, 0.08, 0.1, 0.03]], 8);
   b.on(FIXED).face(CARBON, [[-0.1, y + 0.2, -0.28], [0.1, y + 0.2, -0.28], [0.1, y + 0.32, -0.26], [-0.1, y + 0.32, -0.26]]);
   return b.build();

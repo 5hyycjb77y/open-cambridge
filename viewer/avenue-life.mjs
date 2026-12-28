@@ -71,7 +71,7 @@ function* snapshot(group, figures, mobile) {
       const angle = friend ? Math.atan2(friend.b - b, friend.a - a) + 0.17 : bearing;
       const heading = angle - Math.PI / 2;
       if (bodies.length && bodies.length % 4 === 0) yield;
-      const body = portrait(kind, id, walker && range < (mobile ? 50 : 87), distant).clone();
+      const body = portrait(kind, id, walker && range < (mobile ? 36 : 60), distant).clone();
       body.rotateY(heading);
       body.translate(a, walker ? step : 0, -b);
       bodies.push(body);
