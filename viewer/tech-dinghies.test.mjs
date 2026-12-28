@@ -5,11 +5,11 @@ import { techDinghies } from "./tech-dinghies.mjs";
 import { addRiver, moored, moorings } from "./memorial-river.mjs";
 import { typical } from "../river/conditions.mjs";
 
-test("dinghies draw in three batches, lean to leeward and answer a click", () => {
+test("dinghies draw in three batches with a wake, lean to leeward and answer a click", () => {
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(), life = techDinghies(scene, moored), wind = typical(10, 14);
   cam.position.set(7000, 30, 7300);
   life.update(cam, 14 * 3600, wind);
-  assert.equal(life.group.children.length, 3);
+  assert.equal(life.group.children.length, 4);
   assert.ok(life.shown.length >= 6);
   for (const m of life.group.children) assert.ok(m.geometry.attributes.position.array.every(Number.isFinite) && m.geometry.index.count / 3 < 1200);
   for (const b of life.shown) if (b.state === "sail" && !b.slack && Math.abs(b.heel) > 0.05 && Math.abs(b.rel) > 0.7 && Math.abs(b.rel) < 2.5) assert.ok(b.heel * b.rel > 0 && b.boom * b.rel < 0);

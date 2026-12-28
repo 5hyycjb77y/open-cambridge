@@ -11,7 +11,7 @@ const { sin, cos, PI, hypot } = Math;
 const REACH = { desk: 1900, mobile: 900 }, DETAIL = { desk: 420, mobile: 200 };
 
 // Flat marks on the water. shape 0: a wake, pointing up v. shape 1: a puddle.
-function marks(count) {
+export function marks(count) {
   const geometry = new T.PlaneGeometry(1, 1).rotateX(-PI / 2);
   geometry.setAttribute("mark", new T.InstancedBufferAttribute(new Float32Array(count * 3), 3).setUsage(T.DynamicDrawUsage));
   const material = new T.MeshBasicMaterial({ color: 0xe9f1f2, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });

@@ -22,7 +22,7 @@ export function boatSpeed(angle, wind) {
   while (i < CURVE.length - 1 && d > CURVE[i][0]) i++;
   const [a, p] = CURVE[i - 1], [b, q] = CURVE[i];
   // A 12-foot hull stops gaining much above about four and a half knots.
-  return 7.6 * (p + ((q - p) * (d - a)) / (b - a)) * (1 - exp(-wind / 3.6));
+  return 8.2 * (p + ((q - p) * (d - a)) / (b - a)) * (1 - exp(-wind / 2.8));
 }
 
 // The water they use: off the Cambridge wall, clear of the upstream crews.
@@ -46,9 +46,8 @@ function open(x, y) {
   return v;
 }
 
-// How many boats are out, by hour. Sailing classes and free sailing run from
-// late morning. An estimate.
-export const wanted = (hour, wind) => (wind < CALM || wind > STRONG ? 0 : hour < 9.5 || hour > 18.3 ? 0 : hour < 11 ? 4 : hour < 13 ? 6 : 8);
+// How many boats are out, by hour: a few early, most from late morning. An estimate.
+export const wanted = (hour, wind) => (wind < CALM || wind > STRONG ? 0 : hour < 7.5 || hour > 18.3 ? 0 : hour < 9.5 ? 3 : hour < 11 ? 4 : hour < 13 ? 6 : 8);
 
 const STEP = 0.25, LOOK = [4, 8, 13], FLEET = 8;
 export function createSailing(moored = []) {
@@ -86,7 +85,7 @@ export function createSailing(moored = []) {
       for (const t of LOOK) {
         const x = b.x + u * pace * t, y = b.y + w * pace * t;
         if (!open(x, y)) score -= 40 / t;
-        for (const [a, c, r] of buoys) if (hypot(a - x, c - y) < r + 16) score -= 30 / t;
+        for (const [a, c, r] of buoys) if (hypot(a - x, c - y) < r + 21) score -= 40 / t;
         for (const o of others) {
           const d = hypot(o.x + sin(o.heading) * o.speed * t - x, o.y + cos(o.heading) * o.speed * t - y), room = o.state === "sail" ? 46 : 62;
           if (d < room) score -= ((room - d) / room) * (80 / t);
@@ -135,7 +134,7 @@ export function createSailing(moored = []) {
         const now = wrap(veer - b.heading);
         if (Math.sign(now) !== before && abs(now) < 2) b.tacked = clock;
         const want = max(boatSpeed(now, puff), 1.1);
-        b.speed += (want - b.speed) * (want > b.speed ? 0.22 : 0.3) * STEP;
+        b.speed += (want - b.speed) * (want > b.speed ? 0.34 : 0.3) * STEP;
         b.x += sin(b.heading) * b.speed * STEP;
         b.y += cos(b.heading) * b.speed * STEP;
       }
@@ -144,7 +143,7 @@ export function createSailing(moored = []) {
       const r = wrap(veer - b.heading), a = abs(r), lee = -Math.sign(r) || 1, drawing = b.state === "sail" || b.state === "home";
       const slack = !drawing || a < 0.5, set = slack ? lee * min(a, 1.35) + 0.12 * sin(clock * 7 + b.i) : lee * clamp((a - 0.35) * 0.62, 0.12, 1.42);
       b.boom += clamp(set - b.boom, -3 * STEP, 3 * STEP);
-      const push = slack ? 0 : -lee * min(0.4, 0.0052 * puff * puff * clamp(1.5 - a * 0.55, 0.1, 1));
+      const push = slack ? 0 : -lee * min(0.42, 0.0078 * puff * puff * clamp(1.5 - a * 0.55, 0.1, 1));
       b.heel += (push - b.heel) * 0.9 * STEP;
       b.rel = r;
       b.slack = slack;
