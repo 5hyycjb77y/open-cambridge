@@ -1,3 +1,4 @@
+import { inInfiniteCorridor, makeSun, positionSun, sunsetLighting } from "./mithenge.mjs";
 import { inPhysics } from "./physics.mjs";
 import * as T from "three";
 import plan from "indoor-plan";
@@ -37,7 +38,8 @@ const state = { pos: start, yaw: 0, pitch: 0.34, walkable: false, path: null };
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(68, 1, 0.045, 410);
 scene.background = new T.Color(0x98c7e5);
-let renderer,
+const lightCorridor = sunsetLighting();
+let sun, renderer,
   draw,
   active,
   level,
@@ -191,7 +193,7 @@ function updateCaption() {
   const outside = floor === "main" && x < -10 && Math.abs(z) < 10;
   const inLobby = floor === "main" && Math.abs(x) <= 10 && Math.abs(z) <= 10;
   const memorial = floor === "main" && Math.abs(x - nodes.m10[0]) < 12 && z > -2.4 && z < 6.6;
-  const infinite = floor === "main" && x >= 10 && x <= nodes.m8[0] + 2 && Math.abs(z) < 2;
+  const infinite = inInfiniteCorridor(pos, nodes.m8[0]);
   const art = mural.has(a) && mural.has(b);
   const glass =
     floor === "lower" &&
@@ -334,6 +336,17 @@ function render(t, force = false) {
   );
   const { yaw, pitch } = state;
   camera.lookAt(x + Math.cos(yaw), camera.position.y + Math.tan(pitch), z + Math.sin(yaw));
+  const inCorridor = inInfiniteCorridor(state.pos, nodes.m8[0]);
+  if ($("sunControls").hidden === inCorridor) {
+    $("sunControls").hidden = !inCorridor;
+    if (!inCorridor) showSunNote(false);
+  }
+  if (sun) {
+    sun.visible = inCorridor && $("mithenge").getAttribute("aria-pressed") === "true";
+    if (k === "main") scene.background.setHex(sun.visible ? 0xffbe66 : 0x98c7e5);
+    lightCorridor(active.group, sun.visible);
+    if (sun.visible) positionSun(sun, camera.position);
+  }
   renderer.render(scene, camera);
   if (force || changed || t - lastMap >= 85) {
     updateCaption();
@@ -442,7 +455,42 @@ function tick(t) {
   }
   requestAnimationFrame(tick);
 }
+function showSunNote(open) {
+  $("sunNote").hidden = !open;
+  $("sunInfo").setAttribute("aria-expanded", String(open));
+}
+
+function bindSunNote() {
+  const info = $("sunInfo"), note = $("sunNote");
+  let pinned = false;
+  function close() {
+    pinned = false;
+    showSunNote(false);
+  }
+  info.onpointerenter = (e) => {
+    if (e.pointerType === "mouse") showSunNote(true);
+  };
+  info.onfocus = () => {
+    if (info.matches(":focus-visible")) showSunNote(true);
+  };
+  info.onclick = () => {
+    pinned = !pinned || note.hidden;
+    showSunNote(pinned);
+  };
+  info.onblur = close;
+  $("sunControls").onpointerleave = () => {
+    if (!pinned && !info.matches(":focus-visible")) close();
+  };
+  document.addEventListener("pointerdown", (e) => {
+    if (!note.hidden && !info.contains(e.target) && !note.contains(e.target)) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!note.hidden && (e.key === "Escape" || e.code === "KeyH")) close();
+  });
+}
+
 function bind() {
+  bindSunNote();
   for (const b of document.querySelectorAll(".close")) b.onclick = () => b.closest("dialog").close();
   for (const dialog of document.querySelectorAll("dialog")) {
     dialog.onclose = () => {
@@ -482,6 +530,15 @@ function bind() {
   $("tunnelTour").onclick = () => {
     $("highlights").close();
     startTour(true);
+  };
+  $("mithenge").onclick = () => {
+    const button = $("mithenge");
+    if (!sun) {
+      sun = makeSun();
+      scene.add(sun);
+    }
+    button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+    dirty = true;
   };
   $("tour").onclick = () => {
     $("highlights").close();

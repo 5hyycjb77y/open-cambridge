@@ -177,7 +177,7 @@ function riverBrick(f, p) {
   }
 }
 
-function rogers(f, p) {
+export function rogers(f, p) {
   const { w, h } = f,
     { box, glass, column, sign } = p,
     c = w / 2;

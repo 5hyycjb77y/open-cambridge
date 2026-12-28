@@ -55,6 +55,21 @@
         <div id="hint"></div>
         <div id="actions">
           <button class="gold" id="guide"></button>
+          <div class="card" id="sunControls" hidden>
+            <button id="mithenge" aria-pressed="false" title="Align the sun toward Lobby 7">MIThenge</button>
+            <button id="sunInfo" aria-label="What is MIThenge?" aria-expanded="false"
+              aria-controls="sunNote" aria-describedby="sunNote">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-9v.2" />
+              </svg>
+            </button>
+            <div class="card" id="sunNote" role="tooltip" hidden>
+              <strong>What is MIThenge?</strong>
+              In late January and mid-November, the setting sun lines up with MIT’s Infinite Corridor.
+              For a few minutes, sunlight can shine the length of the hall.
+              <span>To see it here, face Lobby 7 and switch on MIThenge.</span>
+            </div>
+          </div>
           <button class="card" id="change" hidden></button>
           <button class="card" id="skip" hidden>Skip ahead</button>
         </div>
