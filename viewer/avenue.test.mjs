@@ -3,12 +3,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
-import { fallback, houses, skylinePaint } from "./houses.js";
+import { ensureTiles, fallback, houses, modelFor, skylinePaint } from "./houses.js";
+import { readCity } from "./context.js";
 import { northCatalog } from "./avenue-north.mjs";
 import { southCatalog } from "./avenue-south.mjs";
 import { catalog, centralCatalog, studyFor, axisSegments, closest, illustrationHeight } from "./avenue-catalog.mjs";
 import { finishNow } from "./slices.mjs";
-import { avenueLayer, frontFrame, onAvenue, skylineSteps } from "./avenue.mjs";
+import { avenueLayer, frontFrame, onAvenue, openWallRuns, skylineSteps } from "./avenue.mjs";
 import { dimensions, wallPlanes } from "./building-geometry.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { design } from "./avenue-design.mjs";
@@ -370,4 +371,49 @@ test("low wide buildings keep an outline across the river without another tile",
   assert.deepEqual([...new Set(mesh.userData.rows)], [97001]);
   mesh.geometry.dispose();
   mesh.material.dispose();
+});
+
+test("City Hall and Building 7 carry the study past the street on their actual survey walls", async t => {
+  const { fetch, document } = globalThis;
+  globalThis.fetch = async url => new Response(readFileSync(new URL("../" + url.split("?")[0], import.meta.url)));
+  globalThis.document = { createElement: () => ({ getContext: () => ({ setTransform() {}, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, fill() {} }) }) };
+  t.after(() => {
+    globalThis.fetch = fetch;
+    if (document) globalThis.document = document;
+    else delete globalThis.document;
+  });
+  const { B, streets } = await readCity();
+  for (const [row, x, y, widths] of [
+    [5030, 1710, -3980, [27.7, 27.7, 28, 28, 32.3, 32.3, 35.1, 61.5, 61.6, 65.1, 65.4, 94.7, 94.7]],
+    [17064, 5080, -6800, [62.9, 63.1, 68.8, 80.7, 96.8, 113.5]],
+  ]) {
+    assert.equal(await ensureTiles(x, y, true), 0);
+    const b = B.find(item => item[4] === row), shape = modelFor(row);
+    const near = B.filter(({ box: [l, s, r, n] }) => x + 500 > l && x - 500 < r && y + 500 > s && y - 500 < n);
+    for (const mobile of [false, true]) {
+      const layer = avenueLayer({ all: [], near, streets, x: 1e5, y: -1e5, group: new T.Group(), mobile, drawRange: 810 });
+      for (const distance of [30, 750]) {
+        const { faces } = wallPlanes(shape, dimensions(shape), 4, null, null, () => {});
+        assert.ok(layer.draw(b, faces, distance));
+        const planes = [...new Set(faces.map(([, , r]) => r))].filter(r => r.avenue);
+        const drawn = planes.map(r => r.max - r.min).sort((a, b) => a - b);
+        assert.equal(drawn.length, widths.length, row + " widths " + drawn);
+        assert.ok(drawn.every((w, i) => Math.abs(w - widths[i]) < .11), row + " widths " + drawn);
+        for (const r of planes) assert.equal(r.avenue.color.getHex(), studyFor(b)[2]);
+      }
+      layer.field.texture.dispose();
+    }
+  }
+});
+
+test("a courtyard return stops at each party wall and rejects a reversed plane", () => {
+  const block = (l, s, r, n) => Object.assign(
+    ["", 40, "BLDG", [[[l, s, r, s, r, n, l, n].map(x => x * 10)]]], { box: [l, s, r, n] });
+  const b = block(0, 0, 80, 10), across = block(26, -15, 50, 0);
+  const f = { X: 0, Y: 0, u: 1, v: 0, w: 80, h: 40, row: 17064 };
+  const runs = openWallRuns(b, f, [b, across]);
+  assert.equal(runs.length, 2);
+  assert.ok(runs[0].X + runs[0].w < 26 && runs[1].X > 50 && runs[1].X + runs[1].w < 80);
+  assert.deepEqual(openWallRuns(b, { ...f, X: 80, u: -1 }, [b]), []);
+  assert.deepEqual(openWallRuns(b, f, [b, block(0, -5, 80, 0)]), []);
 });

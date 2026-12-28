@@ -101,3 +101,41 @@ test("river craft clear bridges and sit within the clipped Charles River polygon
     }
   }
 });
+
+test("the Great Dome and the outer courts have pickable outward glazing only on open runs", () => {
+  for (const avenueFront of [false, true]) {
+    const [mesh] = addLandmarks(new T.Scene(), { walker: false, avenueFront });
+    mesh.updateMatrixWorld();
+    const hit = (x, z, dx, dz, height = 24) => {
+      const origin = mesh.localToWorld(new T.Vector3(x + 4 * dx, height, z + 4 * dz));
+      const direction = new T.Vector3(-dx, 0, -dz).transformDirection(mesh.matrixWorld);
+      const [first] = new T.Raycaster(origin, direction, 0, 5).intersectObject(mesh);
+      assert.ok(first, "missing wall at " + [x, z]);
+      // Tall windows occupy the top left of the atlas.
+      if (first.uv.x < .5 && first.uv.y > .62) return mesh.userData.rows[first.faceIndex];
+    };
+    for (const dir of [-1, 1]) assert.equal(hit(dir * 62.5, 5.125, dir, 0), 17173);
+    assert.equal(hit(-242, 242.5, -1, 0), 17067);
+    assert.equal(hit(242, 318.1, 1, 0), 17172);
+    assert.equal(hit(-106.25, 38, 0, -1), 17067);
+    assert.equal(hit(-152, 38, 0, -1), 17067, "glazed above the low passage");
+    assert.equal(hit(-152, 38, 0, -1, 10), undefined, "no panes inside the passage");
+    assert.equal(hit(327, 384, 0, -1), undefined, "the Building 6 connection is solid");
+    assert.equal(hit(162, 38, 0, -1), 17172);
+    assert.equal(hit(-242, 65, -1, 0), undefined, "shared with Building 7");
+    assert.equal(hit(242, 165, 1, 0), undefined, "east connection");
+    assert.equal(hit(0, -62.5, 0, -1), undefined, "shared with Building 13");
+  }
+});
+
+test("Building 10 keeps its roof height and a 27 ft glazed oculus inside the metal rim", () => {
+  const [court] = addLandmarks(new T.Scene(), { walker: false });
+  court.updateMatrixWorld();
+  for (const [x, glass] of [[.1, true], [13.4, true], [13.8, false]]) {
+    const p = court.localToWorld(new T.Vector3(x, 155, 0));
+    const [hit] = new T.Raycaster(p, new T.Vector3(0, -1, 0)).intersectObject(court);
+    assert.equal(court.userData.rows[hit.faceIndex], 17173);
+    assert.ok(Math.abs(hit.point.y - 149.1) < .01);
+    assert.equal(hit.uv.y > .25 && hit.uv.y < .62, glass);
+  }
+});
