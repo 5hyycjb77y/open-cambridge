@@ -1,0 +1,16 @@
+# Great Dome hacks in Walk
+
+Choose **Views → MIT Great Dome hacks** or open [the cruiser](../walk.html#dome~roof~hack=cruiser). Step through the collection or choose a year and title. Drag to orbit. Detail returns to the subject, Dome pulls back to the roof and Court shows the building. The URL carries the selection and camera preset, for example [the lunar module](../walk.html#dome~roof~hack=apollo) or [the medal](../walk.html#dome~roof~wide~hack=medal).
+
+These are selectable illustrations on the modern campus. They do not set the date, change the sky or add to the City building record. Follow the clock clears the illustration and returns control to [the historical cruiser window](SKY.md). The old time link still works. Switching to Street or Geometry leaves the gallery.
+
+## Sources and scope
+
+The [MIT IHTFP Hack Gallery’s Building 10 index](https://hacks.mit.edu/Hacks/by_location/great_dome.html) and its [chronology](https://hacks.mit.edu/Hacks/by_year/chronology.html) were checked 28 December 2026. Each entry in [dome-stories.mjs](../viewer/dome-stories.mjs) links to its specific writeup. See the location and date fields, then the description and any linked photographs. Dates refer to appearances or the identified event, not publication dates. The scenes cover the exterior of the Great Dome and the face of Building 10. There is no definitive list of all hacks.
+
+- Of the 33 entries in the location index, [Transparent Horizons](https://hacks.mit.edu/Hacks/by_year/2004/ugly_horizons/) and [the flag policy banner](https://hacks.mit.edu/Hacks/by_year/2004/flag_policy/) have descriptions placing them elsewhere. Both are omitted.
+- The 1994 pumpkin writeup also documents Halloween 1962. The chronology supplies additional Building 10 stories including the 2001 farewell and flag, the 2005 banner, the prom question, the traveling police box, the 2011 flag, the dreidel and the French flag.
+- The Red Sox account disagrees with itself about the day, so the caption gives October 2004. The prom page has template text and the chronology has inconsistent dates. The entry follows the event and 2010 archive path. The forum banner is dated to the month of [MIT’s ROFLCon](https://cmsw.mit.edu/event/roflcon-2012/). The French projection is tied to the November attacks. No hour is inferred for these illustrations.
+- Snapshot cambridge-2026-12-23, row 17173, Building 668-10, sole parcel F_766725_2956445. The existing [Killian Court](memorial-landmarks.md) mesh supplies the seated crown and local axes in feet. Except for dimensions mentioned in the accounts, sizes, colors, orientations, poses, type, light, tracks and speeds are artistic estimates.
+
+The models and painted surfaces are original procedural work. No archive images, music, fonts or game assets are shipped. Some illustrations focus on one element of a larger installation. For example the arcade study depicts the scaffold and light trail with invented score panels, the droid study uses abstract blue panels, the catapult groups a few props together, and the globe shows only the exterior half. The beanie and train move unless reduced motion is enabled. The chooser creates one exhibit at a time and disposes its custom materials, textures and geometry on replacement.
