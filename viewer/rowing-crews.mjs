@@ -254,7 +254,7 @@ function poseTable(drive) {
       limb(HEAD, [0, 0, 0], [sin(q.roll) * 0.4, cos(tilt), sin(tilt)], [front[0] * 0.5, 0, 1], [q.neck[0], q.neck[1] + 0.03, q.neck[2]]);
       q.sides.forEach((side, i) => {
         // Along the oar outward, then the face of the squared blade toward the bow.
-        const out = [side * cos(q.theta) * cos(q.tip), -sin(q.tip), sin(q.theta) * cos(q.tip)];
+        const out = [side * cos(q.theta) * cos(q.tips[i]), -sin(q.tips[i]), sin(q.theta) * cos(q.tips[i])];
         Y.set(...out);
         X.set(0, 1, 0).addScaledVector(Y, -Y.y).normalize().multiplyScalar(-side); // Down is +side in the blade.
         Z.crossVectors(X, Y);

@@ -74,7 +74,7 @@ export function riverCrews(scene, mobile = false) {
       // Every float here is to starboard, so a shove moves the boat to port.
       c.x += ux * ahead - uy * off.out;
       c.y += uy * ahead + ux * off.out;
-      if (off.shoving) c.shove = off.u;
+      if (off.shoving || c.still) c.shove = off.shoving ? off.u : 0;
       c.phase = phase;
       c.level = LEVEL + 0.02 * sin(seconds * 0.9 + c.id);
       // The boat tips toward the dock as everyone leans out.

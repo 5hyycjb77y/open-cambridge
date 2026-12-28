@@ -60,8 +60,9 @@ function bend(a, b, first, second, pole) {
 
 // kind is "scull", or a sweep rower whose oar is to "port" or "starboard".
 // `push` is 0 to 1 as the crew leans to starboard to shove off a dock, `edge` the
-// distance from the middle of the boat to where the hand holds on.
-export function pose(kind, phase, drive = driveShare(20), push = 0, edge = 2.9) {
+// distance from the middle of the boat to where the hand holds on. `rest` is 1
+// while the oars on that side lie on the dock, which stands a foot above the water.
+export function pose(kind, phase, drive = driveShare(20), push = 0, edge = 2.9, rest = 0) {
   const scull = kind === "scull", rig = scull ? RIG.scull : RIG.sweep, h = handle(phase, drive);
   const theta = mix(rig.catch, rig.finish, h.sweep) * rad;
   // Trunk: carried forward from early in the slide, opened after the legs start.
@@ -74,15 +75,16 @@ export function pose(kind, phase, drive = driveShare(20), push = 0, edge = 2.9) 
   const down = h.driving ? clamp(0.35 + enter * 0.65 - leave) : max(1 - 0.45 - ease(h.u, 0, 0.09) * 0.55, enter);
   const mid = rig.outboard - rig.spoon[0] / 2;
   const blade = mix(0.62, -0.24, down);
-  const tip = Math.asin(clamp((rig.pin[1] - blade) / mid, -1, 1));
+  const dip = (height) => Math.asin(clamp((rig.pin[1] - height) / mid, -1, 1));
+  const tip = dip(blade), high = dip(mix(blade, 1.38, rest)), tipOf = (side) => (side > 0 ? high : tip);
   // Squared through the drive, feathered just after the release, squared again before the catch.
   const feather = h.driving ? 0 : ease(h.u, 0.03, 0.12) * (1 - ease(h.u, 0.66, 0.9));
 
   // A point on an oar, measured from its pin toward the handle. side is +1 for starboard.
   const onOar = (side, r) => [
-    side * (rig.pin[0] - r * cos(theta) * cos(tip)),
-    rig.pin[1] + r * sin(tip),
-    -r * sin(theta) * cos(tip),
+    side * (rig.pin[0] - r * cos(theta) * cos(tipOf(side))),
+    rig.pin[1] + r * sin(tipOf(side)),
+    -r * sin(theta) * cos(tipOf(side)),
   ];
   const sides = scull ? [-1, 1] : [kind === "starboard" ? 1 : -1];
   // Left hand is at starboard, since rowers face the stern.
@@ -114,9 +116,9 @@ export function pose(kind, phase, drive = driveShare(20), push = 0, edge = 2.9) 
   };
   const arm = BODY.upper + BODY.fore;
   // How far toward the bow straight arms would hold the hips.
-  const rest = shoulders([0, HIP_Y, 0]);
+  const upright = shoulders([0, HIP_Y, 0]);
   const need = (["left", "right"]).map((n) => {
-    const s = rest[n], g = hands[n], flat = arm * arm * 0.998 - (g[0] - s[0]) ** 2 - (g[1] - s[1]) ** 2;
+    const s = upright[n], g = hands[n], flat = arm * arm * 0.998 - (g[0] - s[0]) ** 2 - (g[1] - s[1]) ** 2;
     return g[2] - s[2] - sqrt(max(0.05, flat));
   });
   const ankleZ = 1.14, back = ankleZ - slide(KNEE[1]), front = ankleZ - slide(KNEE[0]);
@@ -138,13 +140,13 @@ export function pose(kind, phase, drive = driveShare(20), push = 0, edge = 2.9) 
     legs[n] = { hip: top, knee: bend(top, foot, BODY.thigh, BODY.shank, [k * 0.12, 1, 0.1]), ankle: foot };
     arms[n] = { shoulder: s[n], elbow: bend(s[n], hands[n], BODY.upper, BODY.fore, [k * (scull ? 0.75 : 0.4), -0.75, -0.55]), hand: hands[n] };
   }
-  return { driving: h.driving, sweep: h.sweep, theta, tip, feather, blade, lean, yaw, roll, hip, neck: s.neck, legs, arms, need: Math.max(...need), sides };
+  return { driving: h.driving, sweep: h.sweep, theta, tip, tips: sides.map(tipOf), feather, blade, lean, yaw, roll, hip, neck: s.neck, legs, arms, need: Math.max(...need), sides };
 }
 
 // Shoving off, from sitting easy to the first catch. `out` is how far the boat has slid.
 export function shove(kind, u, drive, out = 0) {
   const push = ease(u, 0.04, 0.24) * (1 - ease(u, 0.52, 0.72));
-  return pose(kind, mix(SITTING, 1 - 1e-6, ease(u, 0.6, 1)), drive, push, 2.9 + out);
+  return pose(kind, mix(SITTING, 1 - 1e-6, ease(u, 0.6, 1)), drive, push, 2.9 + out, 1 - ease(u, 0.55, 0.85));
 }
 export const SITTING = 0.62; // Sitting up after the finish, blades flat.
 
