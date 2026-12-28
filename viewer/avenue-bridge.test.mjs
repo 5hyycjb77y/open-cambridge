@@ -45,7 +45,8 @@ test("finite, bounded batches on the long span, without owning the street map", 
     const group = new T.Group();
     const bridge = avenueBridge(group, streets, 5571.2, -8340.8, mats, mobile);
     let tris = 0;
-    assert(bridge.children.length <= 12);
+    // Two of these are the made-up Back Bay blocks and trees that Walk swaps for boston.mjs.
+    assert(bridge.children.length <= 14);
     for (const m of bridge.children) {
       const pos = m.geometry.attributes.position;
       assert(pos.array.every(Number.isFinite), m.name);
@@ -134,7 +135,7 @@ test("the distant bank continues along Memorial Drive after the bridge furniture
   const bridge = avenueBridge(group, streets, 4921.5, -7735.7, mats, true);
   assert.ok(bridge);
   const supports = bridgeBackdrop(outside, streets, 4785.2, -7811.5, true);
-  assert.equal(outside.children[0].children.length, 4);
+  assert.equal(outside.children[0].children.length, 6);
   const full = bridge.getObjectByName("Bridge girders and piers");
   assert.equal(outside.getObjectByName(full.name), supports);
   assert.ok(supports.geometry.index.count < full.geometry.index.count / 2);
@@ -144,7 +145,7 @@ test("the distant bank continues along Memorial Drive after the bridge furniture
   assert.deepEqual(distant.max, close.max);
   assert.ok(distant.min.distanceTo(close.min) < .31);
   assert.equal(distant.min.y, close.min.y);
-  for (const name of ["Back Bay backdrop", "Back Bay towers", "Esplanade canopy"]) {
+  for (const name of ["Back Bay backdrop", "Back Bay stand-in", "Back Bay stand-in trees", "Back Bay towers", "Esplanade canopy"]) {
     const a = bridge.getObjectByName(name), b = outside.getObjectByName(name);
     assert.deepEqual(b.instanceMatrix.array, a.instanceMatrix.array);
     assert.deepEqual(b.instanceColor.array, a.instanceColor.array);

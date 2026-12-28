@@ -1,0 +1,293 @@
+// Boston, seen across the Charles from Cambridge, its bridges and the drone. boston/build.py makes
+// the data: mapped outlines, measured roof heights, ground, trees and one picture of the streets.
+// Everything here is a light shell for a distant view. Nobody can walk in Boston.
+import * as T from "three";
+import earcut from "earcut";
+import { art } from "./architecture.js";
+import { shell } from "./far-city.mjs";
+import { clear, haze } from "./river-haze.mjs";
+import { riverWater } from "./memorial-water.mjs";
+import shores from "../walk/memorial-waterfront.json" with { type: "json" };
+import { landmarks, REPLACED } from "./boston-landmarks.mjs";
+
+const TILE = 2600;
+const BRICK = [0x9b6a59, 0x8c5e50, 0xa67663, 0x7f584c, 0x96685a, 0xa98570], WOOD = [0xcfc8b8, 0xb9bfc0, 0xc9b48f, 0xa9b19d, 0xd8d3c8, 0x9fb0ba];
+const STONE = [0xb7aea0, 0xa59c90, 0xc3bcb0, 0x9c948b, 0xb39d86], GLASS = [0x5f7d8f, 0x6d8894, 0x4f6d7f, 0x7b939c, 0x58727a];
+const ROOF = [0x8d8c88, 0x7f8083, 0xa09d95, 0x74736f], PITCHED = [0x5f5e61, 0x6d655f, 0x55585d, 0x6b5a52];
+
+// A steady number from 0 to 1 for each building, so its paint never changes between visits.
+const chance = (n) => { const s = Math.sin(n * 12.9898 + 4.1414) * 43758.5453; return s - Math.floor(s); };
+const pick = (list, n) => list[Math.floor(chance(n) * list.length)];
+
+// What a wall is likely made of, from its height and neighborhood. A guess, not a survey.
+export function material(i, x, y, height, area) {
+  if (height > 210 || (height > 120 && chance(i + 0.5) < 0.4)) return chance(i + 0.3) < 0.6 ? [pick(GLASS, i), 1] : [pick(STONE, i), 0];
+  if (x < -900 && area < 3400 && height < 50) return [pick(WOOD, i), 0]; // Allston's houses
+  if (x > -4200 && x < -1300 && y > -5600) return [pick(BRICK.slice(0, 3), i), 0]; // the business school's brick
+  if (height < 100 && chance(i + 0.7) < 0.82) return [pick(BRICK, i), 0];
+  return [pick(STONE, i), 0];
+}
+
+export function hazy(mat, key, more = (shader) => shader) {
+  mat.customProgramCacheKey = () => "oc-boston-" + key;
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.bostonHaze = haze;
+    shader.fragmentShader = "uniform float bostonHaze;\n" + shader.fragmentShader.replace("#include <fog_fragment>", `
+      #ifdef USE_FOG
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, 1. - exp(-bostonHaze * bostonHaze * vFogDepth * vFogDepth));
+      #endif`);
+    more(shader);
+  };
+  return mat;
+}
+
+// A lumpy crown, darker underneath, with leaves suggested by speckle.
+function crownShape(compact) {
+  // Several rounded boughs make a broken outline for the price of one smooth ball.
+  const boughs = [[0, 0.3, 0, 0.68], [0.45, -0.12, 0.2, 0.58], [-0.36, -0.08, 0.42, 0.56], [-0.14, -0.2, -0.5, 0.6]].map(([x, y, z, r]) =>
+    new T.IcosahedronGeometry(r, compact ? 0 : 1).translate(x, y, z));
+  const g = new T.BufferGeometry(), p = new T.Float32BufferAttribute(boughs.flatMap((b) => Array.from(b.attributes.position.array)), 3), tones = new Float32Array(3 * p.count);
+  g.setAttribute("position", p);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = 1 + 0.13 * Math.sin(5.1 * x + 2.3 * z) * Math.cos(4.3 * y - 1.7 * x) + 0.09 * Math.sin(8.7 * z + 3.1 * y);
+    p.setXYZ(i, x * r, y * r - 0.1 * (1 - y * y), z * r);
+    tones.fill(0.5 + 0.5 * Math.min(1, Math.max(0, 0.55 + 0.6 * y)), 3 * i, 3 * i + 3);
+  }
+  g.setAttribute("color", new T.BufferAttribute(tones, 3));
+  g.computeVertexNormals();
+  return g;
+}
+function foliage() {
+  return hazy(new T.MeshLambertMaterial({ vertexColors: true }), "trees", (shader) => {
+    shader.vertexShader = "varying vec3 leafAt;\n" + shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nleafAt = (instanceMatrix * vec4(position, 1.)).xyz;");
+    shader.fragmentShader = "varying vec3 leafAt;\n" + shader.fragmentShader.replace("#include <color_fragment>", `
+      #include <color_fragment>
+      vec3 q = leafAt * .55;
+      float speck = .5 + .25 * sin(q.x + 2.1 * sin(q.y * 1.3)) * sin(q.z + 1.7 * sin(q.x * .9)) + .25 * sin(q.y * 1.9 + 2.3 * sin(q.z * 1.1));
+      diffuseColor.rgb *= mix(.68 + .64 * speck, 1., smoothstep(900., 2600., vViewPosition.z));`);
+  });
+}
+
+// Painted walls with a grid of windows, glass that takes the color of the sky, and lights at night.
+function facades() {
+  const mat = new T.MeshLambertMaterial({ vertexColors: true });
+  mat.defines = { USE_UV: "" };
+  return hazy(mat, "walls", (shader) => {
+    Object.assign(shader.uniforms, { skyHigh: art.high, lamps: art.glow });
+    shader.fragmentShader = "uniform vec3 skyHigh;\nuniform float lamps;\n" + shader.fragmentShader
+      .replace("#include <color_fragment>", `
+        #include <color_fragment>
+        float glassy = 1. - vColor.a, wall = step(.001, vUv.x + abs(vUv.y));
+        vec2 coord = abs(fract(vUv) - .5), room = floor(vUv);
+        float blur = smoothstep(.22, .7, length(fwidth(vUv)));
+        float tone = fract(sin(dot(room, vec2(3.071, 1.13)) + floor(diffuseColor.r * 97.)) * 437.5);
+        float pane = mix(1. - smoothstep(.23, .33, max(coord.x, coord.y)), .3, blur) * wall;
+        float frame = mix(smoothstep(.43, .48, max(coord.x, coord.y)), .18, blur) * wall;
+        diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.05, .075, .1) * (.6 + .8 * tone), diffuseColor.rgb * (1. - .25 * frame), glassy), mix(pane, wall, glassy));`)
+      .replace("#include <emissivemap_fragment>", `
+        #include <emissivemap_fragment>
+        vec3 lift = normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz), away = reflect(-normalize(vViewPosition), normal);
+        #ifdef USE_FOG
+          vec3 mirrored = mix(fogColor, skyHigh, smoothstep(-.05, .55, dot(away, lift)));
+        #else
+          vec3 mirrored = skyHigh;
+        #endif
+        float graze = pow(1. - abs(dot(normalize(vViewPosition), normal)), 2.);
+        float shine = wall * mix(.1 * pane, (.34 + .4 * graze) * (1. - .5 * frame), glassy);
+        totalEmissiveRadiance += mirrored * shine * (1. - .72 * lamps);
+        diffuseColor.rgb *= 1. - shine;
+        // Office floors stay lit in rows. Homes are lit one window at a time.
+        float dark = smoothstep(.5, 1., lamps), row = fract(sin(room.y * 7.13 + floor(diffuseColor.g * 61.)) * 91.7);
+        float on = mix(step(.66, tone), step(.68, .5 * tone + .5 * row), glassy);
+        totalEmissiveRadiance += dark * mix(pane, wall * (1. - .6 * frame), glassy) * mix(on, .27, blur) * mix(vec3(1., .6, .27), vec3(1., .8, .54), tone) * mix(.62, .5, glassy);`);
+  });
+}
+
+// Collects triangles in the layout that shell() emits.
+export function batch() {
+  const points = [], normals = [], tints = [], panes = [], c = new T.Color();
+  return {
+    get size() { return points.length; },
+    add(x, y, z, normal, hex, glass, u, v, light = 1) {
+      points.push(x, y, z);
+      normals.push(Math.round(normal[0] * 127), Math.round(normal[1] * 127), Math.round(normal[2] * 127), 0);
+      c.setHex(hex);
+      tints.push(Math.round(255 * Math.min(1, c.r * light)), Math.round(255 * Math.min(1, c.g * light)), Math.round(255 * Math.min(1, c.b * light)), glass ? 0 : 255);
+      panes.push(u, v);
+    },
+    mesh(mat) {
+      const g = new T.BufferGeometry();
+      g.setAttribute("position", new T.BufferAttribute(new Float32Array(points), 3));
+      g.setAttribute("normal", new T.BufferAttribute(new Int8Array(normals), 4, true));
+      g.setAttribute("color", new T.BufferAttribute(new Uint8Array(tints), 4, true));
+      g.setAttribute("uv", new T.BufferAttribute(new Float32Array(panes), 2));
+      return new T.Mesh(g, mat);
+    },
+  };
+}
+
+function inside(ring, x, y) {
+  let hit = false;
+  for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
+    const a = ring[i], b = ring[i + 1], c = ring[j], d = ring[j + 1];
+    if (b > y !== d > y && x < a + (y - b) * (c - a) / (d - b)) hit = !hit;
+  }
+  return hit;
+}
+
+// Walk draws the river only around the visitor. This is the whole of it, in the same moving water,
+// a hair lower so the nearer surface always wins.
+function wholeRiver(poly) {
+  const flat = poly.flat(), holes = [];
+  let n = 0;
+  for (const ring of poly.slice(0, -1)) holes.push(n += ring.length / 2);
+  const g = new T.BufferGeometry(), at = new Float32Array(flat.length / 2 * 3);
+  for (let i = 0; i < flat.length / 2; i++) at.set([flat[2 * i] / 10, -4.9, -flat[2 * i + 1] / 10], 3 * i);
+  g.setAttribute("position", new T.BufferAttribute(at, 3));
+  g.setIndex(earcut(flat, holes));
+  const mesh = new T.Mesh(g, riverWater());
+  mesh.name = "Far river";
+  return mesh;
+}
+
+export function* bostonSteps({ data, map = null, river = null, compact = false }) {
+  const [west, south, east, north] = data.box, group = new T.Group(), wide = east - west, deep = north - south;
+  group.name = "Boston";
+  if (river) group.add(wholeRiver(river));
+  // Land, with a wall down to the river.
+  const at = data.points, n = at.length / 3, land = new Float32Array(at.length), uv = new Float32Array(2 * n);
+  for (let i = 0; i < n; i++) {
+    land.set([at[3 * i], at[3 * i + 2] / 10, -at[3 * i + 1]], 3 * i);
+    uv.set([(at[3 * i] - west) / wide, (at[3 * i + 1] - south) / deep], 2 * i);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute("position", new T.BufferAttribute(land, 3));
+  g.setAttribute("uv", new T.BufferAttribute(uv, 2));
+  g.setIndex(data.tris);
+  g.computeVertexNormals();
+  const cells = new Map();
+  for (let i = 0; i < data.tris.length; i += 3) {
+    const [a, b, c] = [0, 1, 2].map((k) => 3 * data.tris[i + k]), xs = [at[a], at[b], at[c]], ys = [at[a + 1], at[b + 1], at[c + 1]];
+    for (let u = Math.floor(Math.min(...xs) / 400); u <= Math.max(...xs) / 400; u++)
+      for (let v = Math.floor(Math.min(...ys) / 400); v <= Math.max(...ys) / 400; v++) {
+        const key = u + "," + v;
+        cells.has(key) ? cells.get(key).push(i) : cells.set(key, [i]);
+      }
+  }
+  const ground = new T.Mesh(g, hazy(new T.MeshLambertMaterial(map ? { map } : { color: 0x8c9078 }), "ground"));
+  ground.name = "Boston ground";
+  group.add(ground);
+  yield;
+  const edge = [], ix = [];
+  for (const line of data.shore)
+    for (let i = 0; i + 5 < line.length; i += 3) {
+      const k = edge.length / 3, [a, b, h, c, d, f] = line.slice(i, i + 6);
+      edge.push(a, -7, -b, c, -7, -d, c, f / 10, -d, a, h / 10, -b);
+      ix.push(k, k + 1, k + 2, k, k + 2, k + 3);
+    }
+  const bank = new T.BufferGeometry();
+  bank.setAttribute("position", new T.Float32BufferAttribute(edge, 3));
+  bank.setIndex(ix);
+  bank.computeVertexNormals();
+  const wall = new T.Mesh(bank, hazy(new T.MeshLambertMaterial({ color: 0x8f8b80, side: T.DoubleSide }), "shore"));
+  wall.name = "Boston shore";
+  group.add(wall);
+  yield;
+
+  const { step, cols, values } = data.grid;
+  const groundAt = (x, y) => {
+    const u = Math.min(cols - 1.001, Math.max(0, (x - west) / step)), v = Math.min(values.length / cols - 1.001, Math.max(0, (y - south) / step));
+    const i = Math.floor(u), j = Math.floor(v), s = u - i, t = v - j, k = j * cols + i;
+    return ((values[k] * (1 - s) + values[k + 1] * s) * (1 - t) + (values[k + cols] * (1 - s) + values[k + cols + 1] * s) * t) / 10;
+  };
+  const tiles = new Map(), roofs = new Map(), tile = (x, y) => {
+    const key = Math.floor(x / TILE) + "," + Math.floor(y / TILE);
+    if (!tiles.has(key)) tiles.set(key, { walls: batch(), trees: [] });
+    return tiles.get(key);
+  };
+  let count = 0;
+  for (const [i, [base, steps]] of data.buildings.entries()) {
+    if (++count % 60 === 0) yield;
+    const ring = steps[0][1][0];
+    let x = 0, y = 0, area = 0, box = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let k = 0, j = ring.length - 2; k < ring.length; j = k, k += 2) {
+      x += ring[k] / ring.length;
+      y += ring[k + 1] / ring.length;
+      area += (ring[j] * ring[k + 1] - ring[k] * ring[j + 1]) / 8;
+      box = [Math.min(box[0], ring[k] / 2), Math.min(box[1], ring[k + 1] / 2), Math.max(box[2], ring[k] / 2), Math.max(box[3], ring[k + 1] / 2)];
+    }
+    if (REPLACED.some(([a, b]) => inside(ring, 2 * a, 2 * b))) continue;
+    const top = steps.at(-1)[0], [paint, glass] = material(i, x, y, top, Math.abs(area)), into = tile(x, y).walls;
+    const flat = pick(ROOF, i), pitched = pick(PITCHED, i);
+    for (const [height, rings] of steps) {
+      shell(rings.map((r) => [r.map((v) => v * 5)]), height, (a, up, z, normal, part, u, v) =>
+        into.add(a, base + up, z, normal, part === "wall" ? paint : part === "hip" ? pitched : flat, part === "wall" && glass, u, v, part === "wall" && up <= 0 ? 0.75 : 1));
+    }
+    // A coarse index of roofs keeps the drone out of the buildings.
+    for (let a = Math.floor(box[0] / 200); a <= box[2] / 200; a++)
+      for (let b = Math.floor(box[1] / 200); b <= box[3] / 200; b++) {
+        const key = a + "," + b;
+        if (!roofs.has(key)) roofs.set(key, []);
+        roofs.get(key).push([base, steps]);
+      }
+  }
+  // The riverbank already has its own detailed trees where the river parks were drawn.
+  const planted = new Set(), spot = (x, y) => Math.round(x / 60) + "," + Math.round(y / 60);
+  for (const line of [shores.east, shores.bank])
+    for (let i = 1; i < line.length; i++) {
+      const [x, y] = line[i - 1], [a, b] = line[i], n = Math.ceil(Math.hypot(a - x, b - y) / 40);
+      for (let k = 0; k <= n; k++)
+        for (const u of [-90, -30, 30, 90]) for (const v of [-90, -30, 30, 90]) planted.add(spot(x + (a - x) * k / n + u, y + (b - y) * k / n + v));
+    }
+  for (let i = 0; i < data.trees.length; i += 3) if (!planted.has(spot(data.trees[i], data.trees[i + 1]))) tile(data.trees[i], data.trees[i + 1]).trees.push(i);
+  const walls = facades(), leaf = foliage();
+  const crown = crownShape(compact), matrix = new T.Matrix4(), spin = new T.Quaternion(), up = new T.Vector3(0, 1, 0), color = new T.Color();
+  for (const { walls: made, trees } of tiles.values()) {
+    if (made.size) group.add(made.mesh(walls));
+    if (trees.length) {
+      const mesh = new T.InstancedMesh(crown, leaf, trees.length);
+      for (const [k, i] of trees.entries()) {
+        const x = data.trees[i], y = data.trees[i + 1], h = data.trees[i + 2], w = Math.min(27, 6 + h * 0.27), shade = 0.8 + 0.5 * chance(i), warm = chance(i + 0.4);
+        mesh.setMatrixAt(k, matrix.compose(new T.Vector3(x, groundAt(x, y) + h * 0.58, -y), spin.setFromAxisAngle(up, i), new T.Vector3(w, h * 0.43, w * (0.85 + 0.3 * chance(i + 0.2)))));
+        mesh.setColorAt(k, color.setRGB((0.13 + 0.07 * warm) * shade, 0.215 * shade, 0.062 * shade));
+      }
+      mesh.computeBoundingSphere();
+      group.add(mesh);
+    }
+    yield;
+  }
+  const special = yield* landmarks({ walls, groundAt, compact });
+  group.add(special);
+  group.updateMatrixWorld(true);
+  group.traverse((mesh) => {
+    mesh.matrixAutoUpdate = false;
+    mesh.raycast = () => {}; // Boston has no records to open
+  });
+  return {
+    group,
+    groundAt,
+    // Whether a point is on the Boston land drawn here, short of its far edges.
+    on(x, y) {
+      if (x < west + 300 || x > east - 300 || y < south + 300) return false;
+      return (cells.get(Math.floor(x / 400) + "," + Math.floor(y / 400)) ?? []).some((i) => {
+        const [a, b, c] = [0, 1, 2].map((k) => 3 * data.tris[i + k]);
+        const side = (p, q) => (at[q] - at[p]) * (y - at[p + 1]) - (at[q + 1] - at[p + 1]) * (x - at[p]);
+        const u = side(a, b), v = side(b, c), w = side(c, a);
+        return (u >= 0 && v >= 0 && w >= 0) || (u <= 0 && v <= 0 && w <= 0);
+      });
+    },
+    // The highest thing under the drone.
+    topAt(x, y) {
+      let top = groundAt(x, y);
+      for (const [base, steps] of roofs.get(Math.floor(x / 200) + "," + Math.floor(y / 200)) ?? [])
+        for (const [height, rings] of steps) if (base + height > top && rings.some((r) => inside(r, 2 * x, 2 * y))) top = base + height;
+      return Math.max(top, special.userData.topAt(x, y));
+    },
+    // Clear air shows the skyline from the far side of the basin. Rain and mist still close in.
+    update(density, bright) {
+      haze.value = bright ? 0.000085 : Math.min(density, 0.0004);
+      clear.value = bright ? 1 : 0;
+    },
+    tint(hex) { leaf.color.setHex(hex); },
+  };
+}

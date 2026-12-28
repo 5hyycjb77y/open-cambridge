@@ -520,6 +520,9 @@ function southBank(parent, mobile, eye) {
     eye > 700 && typeof document !== "undefined" ? greenery(T, parent, 0.37, { castShadows: true }) : null;
   const tower = parts(parent, "Back Bay towers", new T.CylinderGeometry(0.5, 0.5, 1, 20), true);
   const box = buildings.add;
+  // Made-up blocks and towers. Walk hides them once Boston's own buildings load (boston.mjs).
+  const made = parts(parent, "Back Bay stand-in", new T.BoxGeometry(), true), block = made.add;
+  const grove = parts(parent, "Back Bay stand-in trees", new T.IcosahedronGeometry(0.5, 1), true);
   const brick = [0x8c675c, 0x8e786d, 0x80635c, 0x774a3f, 0x93624f];
   const foliage = [0x696236, 0x626031, 0x795737, 0x4a582b, 0x394c39];
   for (const side of [-1, 1]) {
@@ -529,11 +532,11 @@ function southBank(parent, mobile, eye) {
       const h = 45 + rand() * 93,
         w = 57 + rand() * 9;
       const body = brick[Math.floor(rand() * brick.length)];
-      box(x, d, h * 0.5, 92, w, h, body);
-      box(x - 1, d, h, 98, w + 2, 4, 0x5f554f);
-      box(x + 4, d, h + 5, 75, w - 3, 9, 0x45484a);
-      if (i % 2) box(x + 14, d - 12, h + 13, 17, 10, 13, body);
-      if (i % 3 === 0) box(x + 1, d, h * 0.77, 94, w + 1, 1.4, 0xb9957c);
+      block(x, d, h * 0.5, 92, w, h, body);
+      block(x - 1, d, h, 98, w + 2, 4, 0x5f554f);
+      block(x + 4, d, h + 5, 75, w - 3, 9, 0x45484a);
+      if (i % 2) block(x + 14, d - 12, h + 13, 17, 10, 13, body);
+      if (i % 3 === 0) block(x + 1, d, h * 0.77, 94, w + 1, 1.4, 0xb9957c);
       for (let j = 0; j < 2; j++) {
         const a = x - 253 + rand() * 32,
           b = d + rand() * 54,
@@ -542,9 +545,9 @@ function southBank(parent, mobile, eye) {
         const landing = i < 2 && near ? 1 : 0;
         if (landing) near.tree(a, -b, 32);
         box(a, b, 14, 2.1, 2.1, 28, 0x47362f, 0, landing);
-        trees.add(a, b, r * 0.73, r * 1.4, r * 1.4, r, tone, 0, landing);
+        grove.add(a, b, r * 0.73, r * 1.4, r * 1.4, r, tone, 0, landing);
         if (!mobile || i < 10)
-          trees.add(a - 8, b - 12, r * 0.96, r * 0.81, r * 0.95, r * 0.94, foliage[(i + 1) % 5], 0, landing);
+          grove.add(a - 8, b - 12, r * 0.96, r * 0.81, r * 0.95, r * 0.94, foliage[(i + 1) % 5], 0, landing);
       }
     }
     box(1920, side * 1270, 2, 26, 2440, 7, 0x71756a);
@@ -579,27 +582,27 @@ function southBank(parent, mobile, eye) {
         h = 59 + 27 * rand();
       const roof = 0x4c5256,
         body = brick[j % 5];
-      box(x, s * 72 + 4, h / 2, 83, 62, h, body);
-      box(x, s * 72 + 4, h, 86, 64, 3, 0xbdac96);
-      box(x, s * 72 + 4, h + 5, 76, 61, 10, roof);
-      box(x, s * 72 + 4, h - 3, 85, 63, 2, roof);
-      box(x, s * 72 + 4, 5, 85, 64, 10, 0x947d69);
+      block(x, s * 72 + 4, h / 2, 83, 62, h, body);
+      block(x, s * 72 + 4, h, 86, 64, 3, 0xbdac96);
+      block(x, s * 72 + 4, h + 5, 76, 61, 10, roof);
+      block(x, s * 72 + 4, h - 3, 85, 63, 2, roof);
+      block(x, s * 72 + 4, 5, 85, 64, 10, 0x947d69);
       for (const k of [-1, 0, 1]) {
-        box(x + k * 25, s * 41 + 4, h * 0.5, 14, 7, h - 0.3, body);
-        box(x + k * 25, s * 41 + 4, h, 15, 9, 2, roof);
-        box(x + k * 25, s * 41 + 4, h + 6, 10, 6, 9, body);
+        block(x + k * 25, s * 41 + 4, h * 0.5, 14, 7, h - 0.3, body);
+        block(x + k * 25, s * 41 + 4, h, 15, 9, 2, roof);
+        block(x + k * 25, s * 41 + 4, h + 6, 10, 6, 9, body);
       }
       if (j === 0)
         for (let k = -2; k <= 2; k++) {
           const bay = s * (72 + 11 * k) + 4;
-          box(x - 42, bay, h * 0.47, 10, 9, h * 0.88, k % 2 ? 0x6e897c : body);
+          block(x - 42, bay, h * 0.47, 10, 9, h * 0.88, k % 2 ? 0x6e897c : body);
           for (let l = 1; l <= 5; l++) {
-            box(x - 47.4, bay, l * 12, 0.88, 5, 8, 0x496375);
-            box(x - 47.6, bay, l * 12 + 4.3, 1, 7, 1, 0xc7baa3);
-            box(x - 47.9, bay, l * 12, 0.22, 0.57, 8, 0xc0b4a5);
+            block(x - 47.4, bay, l * 12, 0.88, 5, 8, 0x496375);
+            block(x - 47.6, bay, l * 12 + 4.3, 1, 7, 1, 0xc7baa3);
+            block(x - 47.9, bay, l * 12, 0.22, 0.57, 8, 0xc0b4a5);
           }
-          box(x - 40, bay, h + 6, 7, 6, 8, 0x564035);
-          box(x - 44, bay, h + 6, 1, 3, 5, 0x97a9ac);
+          block(x - 40, bay, h + 6, 7, 6, 8, 0x564035);
+          block(x - 44, bay, h + 6, 1, 3, 5, 0x97a9ac);
         }
     }
   if (near) {
@@ -611,30 +614,30 @@ function southBank(parent, mobile, eye) {
     const d = -3950 + i * 125;
 
     const h = 78 + rand() ** 2 * 283;
-    box(3580 + rand() * 740, d, h * 0.5, 180, 130, h, 0x847d74);
+    block(3580 + rand() * 740, d, h * 0.5, 180, 130, h, 0x847d74);
   }
   const x = 4262,
     d = 1317;
-  box(x, d, 353, 162, 224, 706, 0x8b8c8d);
-  box(x, d, 720, 168, 212, 26, 0xc4b7a5);
-  box(x, d, 743, 104, 164, 32, 0x647077);
-  box(x, d, 827, 7, 7, 143, steel);
-  box(x, d, 908, 2, 2, 37, iron);
-  for (let i = 1; i <= 45; i++) box(x - 82, d, i * 15.4, 2, 215, 8, 0x3d5263);
-  for (let j = 0; j < 19; j++) box(x - 84, d + 11.3 * (j - 9), 349, 3, 1.7, 700, 0xb4b6b0);
+  block(x, d, 353, 162, 224, 706, 0x8b8c8d);
+  block(x, d, 720, 168, 212, 26, 0xc4b7a5);
+  block(x, d, 743, 104, 164, 32, 0x647077);
+  block(x, d, 827, 7, 7, 143, steel);
+  block(x, d, 908, 2, 2, 37, iron);
+  for (let i = 1; i <= 45; i++) block(x - 82, d, i * 15.4, 2, 215, 8, 0x3d5263);
+  for (let j = 0; j < 19; j++) block(x - 84, d + 11.3 * (j - 9), 349, 3, 1.7, 700, 0xb4b6b0);
   tower.add(4435, 938, 349, 146, 156, 698, 0x6e8087);
   tower.add(4435, 938, 700, 146, 156, 13, 0x9ea5a1);
   for (let j = 0; j < 25; j++) {
     const a = j * 0.25133;
-    box(4435 + 73 * Math.cos(a), 938 + 78 * Math.sin(a), 351, 4, 4, 689, 0x9ea5aa);
+    block(4435 + 73 * Math.cos(a), 938 + 78 * Math.sin(a), 351, 4, 4, 689, 0x9ea5aa);
   }
-  box(4320, 3520, 384, 163, 324, 768, 0x536f86, 0.22);
+  block(4320, 3520, 384, 163, 324, 768, 0x536f86, 0.22);
   // Distant towers and riverfront trees close the two long water views.
   for (const s of [-1, 1]) {
     for (let j = 0; j < 24; j++) {
       const t = -1200 + 163 * j,
         h = 44 + 254 * rand();
-      box(t, s * (5000 + rand() * 440), h / 2, 173, 159, h, j % 2 ? 0x77848d : 0x87796f);
+      block(t, s * (5000 + rand() * 440), h / 2, 173, 159, h, j % 2 ? 0x77848d : 0x87796f);
     }
   }
   // Sample both sides of the skyline before optional tree geometry so the
@@ -646,6 +649,8 @@ function southBank(parent, mobile, eye) {
     }
   }
   buildings.finish();
+  made.finish();
+  grove.finish();
   trees.finish();
   tower.finish();
 }

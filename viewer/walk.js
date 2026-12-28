@@ -127,6 +127,9 @@ import { column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./dron
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { farCitySteps } from "./far-city.mjs";
+import { bostonSteps } from "./boston.mjs";
+import { clear } from "./river-haze.mjs";
+import { isCharles } from "./memorial-water.mjs";
 import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
 import { bikeCard } from "./bikes.js";
 import { walkTrains, CONSISTS } from "./walk-trains.js";
@@ -959,12 +962,52 @@ function advanceDrive(dt) {
   }
   if (needsBlock(pose.at, anchor, pendingCenter)) loadBlock().catch(error);
 }
+// Boston across the river (viewer/boston.mjs). It loads the first time the visitor comes near the
+// Charles or takes off, and stays out of the way everywhere else.
+const CLEAR_AIR = new Set(["day", "morning", "golden", "springAfterRain", "autumn", "blueHourEmber", "live"]);
+const BOSTON_NEAR = 900, standIns = new Set(["Back Bay stand-in", "Back Bay stand-in trees", "Back Bay towers"]);
+let riverShape = null, boston = null, bostonLoading = null, standInsOf = [];
+const bostonFar = () => innerWidth < 700 ? 9000 : 17000;
+function loadBoston() {
+  return bostonLoading ??= Promise.all([
+    dataFile("walk/boston.json.gz?v=@@BOSTON@@"),
+    new T.TextureLoader().loadAsync("walk/boston-ground.webp?v=@@BOSTON_GROUND@@").then((map) => {
+      map.colorSpace = T.SRGBColorSpace;
+      map.anisotropy = 8;
+      return map;
+    }, () => null),
+  ]).then(([data, map]) => runSlices(bostonSteps({ data, map, river: riverShape, compact: innerWidth < 700 }), () => true)).then((made) => {
+    boston = made;
+    dirty = true;
+  }).catch((e) => console.warn("Boston is unavailable", e));
+}
+function acrossTheRiver(cx, cy, roof) {
+  const plainStreet = !roof && !state.plain && !localView && !utilities.mode && !network.mode;
+  const show = plainStreet && (!!ride?.drone || distanceToWater(cx, cy, BOSTON_NEAR) < BOSTON_NEAR);
+  if (show && !bostonLoading) loadBoston();
+  const on = show && !!boston;
+  if (boston && on !== !!boston.group.parent) on ? city.add(boston.group) : boston.group.removeFromParent();
+  // The bridge used to end at made-up blocks. Keep them only until the mapped ones arrive.
+  if (standInsOf[0] !== solids || standInsOf[1] !== avenue || standInsOf[2] !== on) {
+    standInsOf = [solids, avenue, on];
+    // Layers, because the bridge switches its own meshes on and off as the visitor moves.
+    for (const group of city.children) if (group !== boston?.group)
+      group.traverse((mesh) => { if (standIns.has(mesh.name)) on ? mesh.layers.disableAll() : mesh.layers.enable(0); });
+  }
+  if (on) boston.tint(state.light === "autumn" ? 0xffb060 : 0xffffff);
+  if (!on) clear.value = 0;
+  return on;
+}
 // Drone: the visitor becomes a small camera drone over the same streets (viewer/drone.mjs).
 let drone = null, roofs = null, below = null, beyond = null, shownBlock = null;
 const droneRange = () => innerWidth < 700 ? 4500 : 9000;
 const pads = {};
 const survey = (x, y) => {
   const land = terrain.elevationAt(x, y);
+  if (boston?.on(x, y)) {
+    const ground = boston.groundAt(x, y);
+    return { land: ground, water: ground, top: boston.topAt(x, y) };
+  }
   return { land, water: terrain.waterAt?.(x, y) ?? land, top: roofs.top(x, y) };
 };
 // Arches and piers leave gaps that a height alone cannot describe. Near a bridge, test the short
@@ -1052,7 +1095,7 @@ function advanceDrone(dt) {
   if (toBridge(before, next, 1.4) < Infinity) Object.assign(next, { x: before.x, y: before.y, z: before.z, vx: 0, vy: 0, vz: 0 });
   // Streets are only mapped around Cambridge. Hold the drone at that edge.
   const road = nav.nearest(next.x, next.y, { dx: Math.sin(next.yaw), dy: Math.cos(next.yaw) });
-  if (road.dist > 1500 && road.dist > (ride.road ?? 0)) {
+  if (road.dist > 1500 && road.dist > (ride.road ?? 0) && !boston?.on(next.x, next.y) && !(boston && distanceToWater(next.x, next.y, 1) <= 0)) {
     Object.assign(next, { x: before.x, y: before.y, vx: 0, vy: 0 });
     if (!ride.edge) notice("That's the edge of the map.");
     ride.edge = true;
@@ -3076,7 +3119,8 @@ function draw() {
     if (!roof && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light))
       city.fog.density = streetDensity(city.fog.density, distance, state.light === "springAfterRain");
   }
-  const far = ride?.drone ? droneRange() + 500 : state.plain || roof ? 1450 : 2200;
+  const overRiver = acrossTheRiver(cx, cy, roof);
+  const far = overRiver ? bostonFar() : ride?.drone ? droneRange() + 500 : state.plain || roof ? 1450 : 2200;
   if (cam.far !== far) {
     cam.far = far;
     cam.updateProjectionMatrix();
@@ -3088,6 +3132,15 @@ function draw() {
     const up = clamp((ride.craft.z - terrain.elevationAt(s.x, s.y) - 20) / 130, 0, 1);
     city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * up;
   }
+  // From over the river or Boston, Cambridge shows through the same clear air as the skyline does.
+  const airy = overRiver && CLEAR_AIR.has(state.light) && !liveLook?.precipitation;
+  if (airy) {
+    // On foot, thin it only enough for the bridges to reach the far bank.
+    const reach = 400, out = boston.on(cx, cy) ? 1 : 1 - Math.min(reach, distanceToWater(cx, cy, reach)) / reach;
+    const thin = !ride?.drone ? 0.0004 : innerWidth < 700 ? 0.00024 : 0.00013;
+    city.fog.density += (Math.min(city.fog.density, thin) - city.fog.density) * out;
+  }
+  if (overRiver) boston.update(city.fog.density, airy);
   visibleTrim(solids, cam, shadowFade.value);
   skybox.position.copy(cam.position);
   // Recalculate for a new viewpoint, even if the clock is paused.
@@ -5803,6 +5856,7 @@ async function start() {
   ]);
   ({ P, B, water, streets } = cityData);
   distanceToWater = riverDistance(water);
+  riverShape = water.find(isCharles) ?? null;
   addExtraTrees(streets.trees, inventory, shapeData, extraTrees.trees);
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);

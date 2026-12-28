@@ -1,3 +1,4 @@
+import { clear } from "./river-haze.mjs";
 import { waterHorizon } from "./memorial-water.mjs";
 import { pavingGrain, pavingGLSL } from "./paving-grain.mjs";
 import { stoneGLSL } from "./paving-stone.mjs";
@@ -599,7 +600,8 @@ function distantHaze(material, deck = false) {
           "diffuseColor.a *= smoothstep(.09,.41,facing);\n#include <alphatest_fragment>",
         );
     }
-    shader.vertexShader = shader.vertexShader.replace(
+    shader.uniforms.riverClear = clear;
+    shader.vertexShader = "uniform float riverClear;\n" + shader.vertexShader.replace(
       "#include <fog_vertex>",
       `
       #ifdef USE_FOG
@@ -609,17 +611,20 @@ function distantHaze(material, deck = false) {
         #else
           float reach = 2180.;
         #endif
+        // Boston is drawn at its true distance, so its bank must be too.
+        reach = mix(reach,60000.,riverClear);
         float over = max(0.,vFogDepth-reach);
         float depth = min(vFogDepth,reach+reach*.31*(1.-exp(-over/(reach*.31))));
         gl_Position = projectionMatrix * vec4(mvPosition.xyz*depth/max(1.,vFogDepth),1.);
       #endif`,
     );
-    shader.fragmentShader = shader.fragmentShader.replace(
+    shader.fragmentShader = "uniform float riverClear;\n" + shader.fragmentShader.replace(
       "#include <fog_fragment>",
       `
       #ifdef USE_FOG
         float haze = .54*smoothstep(130.,1800.,vFogDepth)
                    + .37*smoothstep(1010.,3500.,vFogDepth);
+        haze = mix(haze,1.-exp(-1.8e-8*vFogDepth*vFogDepth),riverClear);
         gl_FragColor.rgb = mix(gl_FragColor.rgb,fogColor,haze);
       #endif`,
     );
