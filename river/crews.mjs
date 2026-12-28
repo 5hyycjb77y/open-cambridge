@@ -103,6 +103,20 @@ export function lane(way, s) {
   return usual + (offset - usual) * hold;
 }
 
+// Floats reach into the lanes. Crews passing another club's dock swing out
+// around it and any boat waiting there.
+const berths = Object.values(DOCKS).flatMap((list) => list.flatMap(({ at, way }) =>
+  [-60, -30, 0, 30, 60].map((d) => ({ list, on: station(at[0] + way[0] * d, at[1] + way[1] * d) }))));
+function swing(offset, s, reach, own) {
+  let shift = 0;
+  for (const { list, on: [b, o] } of berths) {
+    if (list === own) continue;
+    const w = 1 - ease(Math.abs(s - b), 40, 280), side = o > 0 ? 1 : -1, over = (offset - o) * side + reach + 15;
+    if (offset * side > 0 && over * w > Math.abs(shift)) shift = -side * over * w;
+  }
+  return offset + shift;
+}
+
 // Smooth a dense line without moving its ends.
 function soften(line, sigma) {
   const r = Math.ceil(sigma * 2.6), k = Array.from({ length: r + 1 }, (_, i) => exp(-0.5 * (i / sigma) ** 2)), n = line.length;
@@ -140,14 +154,14 @@ function resample(line, step) {
 const GRAIN = 12; // Feet between points of a finished course.
 // One lap from a dock: `high` and `low` are the stations where it turns.
 export function course(dock, type, high, low) {
-  const { length, slot, speed, rate } = TYPES[type], { at, way, join = 430 } = dock, [home, offset] = station(...at);
-  const boston = offset < 0, line = [];
+  const { length, reach: oars, slot, speed, rate } = TYPES[type], { at, way, join = 430 } = dock, [home, offset] = station(...at);
+  const boston = offset < 0, line = [], own = Object.values(DOCKS).find((list) => list.includes(dock));
   // The slot nearer the shore is for the slower boats.
   const along = (dir, a, b) => {
     const side = dir === "up" ? -1 : 1, n = Math.ceil(Math.abs(b - a) / 20);
     for (let i = 0; i <= n; i++) {
       const s = a + ((b - a) * i) / n;
-      line.push(place(s, lane(dir, s) + side * slot * 11.8));
+      line.push(place(s, swing(lane(dir, s) + side * slot * 11.8, s, oars, own)));
     }
   };
   const reach = (d) => [at[0] + way[0] * d, at[1] + way[1] * d];
