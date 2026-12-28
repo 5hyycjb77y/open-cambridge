@@ -12,6 +12,7 @@ import { grove } from "./district-riverside.mjs";
 // This only filters illustrative placements, never City inventory points.
 export const beachTrees = beach.trees.filter(([x, y]) =>
   grove.every(([east, north]) => Math.hypot(x / 10 - east, y / 10 - north) >= 20));
+export const parkTrees = [...inventory.trees, ...inventory.illustrative, ...beachTrees];
 
 const pt = (x, y, z) => new T.Vector3(x, y, z);
 const radial = (theta, r, y) => pt(Math.sin(theta) * r, y, Math.cos(theta) * r);
@@ -611,7 +612,7 @@ export function* addParkSteps(scene, route, decks = []) {
     matrix.elements[6] += lean * Math.sin(angle);
     bucket.get(g).draw.push([matrix, c]);
   }
-  for (const [x, y, d] of [...inventory.trees, ...inventory.illustrative, ...beachTrees]) {
+  for (const [x, y, d] of parkTrees) {
     const rand = seeded(x * 13063 + y);
     const dbh = Math.min(45, d || 12 + rand() * 7);
     const kind = dbh < 12 ? 0 : dbh < 23 ? 1 : 2;

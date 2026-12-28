@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { streetFigure } from "./streetside-figure.mjs";
 import { createWalls } from "./roam.mjs";
-import { RANGE, choices, createMotion, defaultLook, facing, followCamera, loadWalker, randomLook, readLook, saveWalker, stepMotion } from "./walker.mjs";
+import { figureBatch } from "./streetside-life.mjs";
+import { RANGE, RUN, WALK, choices, createMotion, createTrunks, defaultLook, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, randomLook, readCharacter, readLook, saveWalker, steer, stepMotion, trail, writeCharacter } from "./walker.mjs";
+import { footPath, gaitShape, hipPath, poseWalker, strideLength } from "./walker-gait.mjs";
 import { walkerForm } from "./walker-panel.mjs";
 import { levelSurfaces } from "./walker-footing.mjs";
 import * as T from "three";
@@ -20,18 +22,68 @@ const start = (yaw = 0) => ({ ...stepMotion(createMotion(), { x: 0, y: 0, yaw, d
 test("Third person is the default, and a choice of view and look survives a reload", () => {
   const box = store(), get = () => box;
   assert.equal(loadWalker(get).view, "third");
-  assert.deepEqual(loadWalker(get).look, defaultLook);
   const look = { ...defaultLook, hair: "bun", scarf: true };
   saveWalker(get, { view: "first", look });
   assert.deepEqual(loadWalker(get), { view: "first", look });
   assert.equal(loadWalker(get, new URLSearchParams("view=third")).view, "third");
 });
 
-test("Blocked storage and damaged settings fall back to the default character", () => {
+test("A first visit gets a random character, and a link can carry one to another browser", () => {
+  const seen = new Set();
+  for (let i = 0; i < 20; i++) {
+    const { look } = loadWalker(() => store());
+    assert.deepEqual(readLook(look), look);
+    seen.add(writeCharacter(look));
+  }
+  assert(seen.size > 15, "visitors must not all look alike");
+  for (let i = 0; i < 50; i++) {
+    const look = randomLook();
+    assert.deepEqual(readCharacter(writeCharacter(look)), look);
+  }
+  const mine = { ...defaultLook, top: "polo", belt: true, hair: "crop" }, saved = store(JSON.stringify({ look: defaultLook }));
+  assert.deepEqual(loadWalker(() => saved, new URLSearchParams({ character: writeCharacter(mine) })).look, mine);
+  for (const bad of ["", "1", "1.2", "<b>", "-1", null, "x".repeat(99)]) assert.equal(readCharacter(bad), null);
+  assert.deepEqual(readCharacter(choices.map(() => 0).join(".").replace(/^0/, "99")).body, defaultLook.body);
+});
+
+test("A chosen rider fits on the bicycle, coasts with still feet and leans into corners", () => {
+  for (const look of [defaultLook, { ...defaultLook, bottom: "skirt", hair: "bun", top: "polo", belt: true, scarf: true }]) {
+    const { geometry, pose } = streetFigure("bike", 0, true, false, look), p = geometry.attributes.position.array;
+    assert(p.length / 3 < 12288);
+    for (let c = 0; c < 8; c++) {
+      pose(c / 8, 1, c);
+      assert(p.every(Number.isFinite));
+      let low = Infinity;
+      for (let i = 1; i < p.length; i += 3) low = Math.min(low, p[i]);
+      assert(Math.abs(low) < 0.05, `tires on the ground: ${low}`);
+    }
+  }
+  const group = new T.Group(), draws = figureBatch(group, true), figure = streetFigure("bike", 0, true, false, defaultLook);
+  const top = (lean, yaw) => {
+    draws.begin(null);
+    draws.add({ x: 100, y: 50, ground: 10, h: 0, yaw: -yaw, role: "bike", fade: 1, ride: { crank: 0, wheel: 0 }, lean }, 0, true, figure);
+    draws.finish();
+    const q = group.children[0].geometry.attributes.position.array, k = figure.geometry.attributes.position.count;
+    let best = [0, -Infinity];
+    for (let i = 0; i < k * 3; i += 3) if (q[i + 1] > best[1]) best = [(q[i] - 100) * Math.cos(yaw) - (-q[i + 2] - 50) * Math.sin(yaw), q[i + 1]];
+    return best;
+  };
+  for (const yaw of [0, 1, 2.5]) {
+    const [across, high] = top(0.2, yaw), [middle, tall] = top(0, yaw);
+    assert(across > middle + 0.8, "a right turn tips the rider right");
+    assert(high < tall && high > tall - 0.6);
+  }
+});
+
+test("Blocked storage and damaged settings still give a complete character", () => {
   const blocked = () => { throw new Error("denied"); };
   assert.equal(loadWalker(blocked).view, "third");
   saveWalker(blocked, { view: "first", look: defaultLook });
-  for (const text of ["{", "null", "7", '{"look":{"hair":"<img>","skin":"red","beard":"yes","body":4}}'])
+  for (const text of ["{", "null", "7"]) {
+    const { look } = loadWalker(() => store(text));
+    assert.deepEqual(readLook(look), look);
+  }
+  for (const text of ['{"look":{"hair":"<img>","skin":"red","beard":"yes","body":4}}'])
     assert.deepEqual(loadWalker(() => store(text)).look, defaultLook);
   assert.deepEqual(readLook([]), defaultLook);
 });
@@ -49,12 +101,12 @@ test("Every single choice builds a finite figure within a phone's vertex budget"
   looks.push({ ...defaultLook, hair: "curly", hat: "none", glasses: "glasses", scarf: true, headphones: true, beard: true });
   for (const look of looks) {
     assert.deepEqual(readLook(look), look);
-    const { geometry, pose } = streetFigure("walk", 0, true, false, look);
+    const { geometry, rig } = streetFigure("walk", 0, true, false, look);
     const p = geometry.attributes.position.array;
     assert(p.length / 3 < 12288);
     assert(geometry.index.count < 12288 * 6);
-    for (const [cycle, effort, sprint] of [[0, 0, 0], [0.3, 1, 0], [0.7, 1, 1], [0.4, 0.5, 0.5]]) {
-      pose(cycle, effort, sprint);
+    for (const [cycle, effort, speed] of [[0, 0, 0], [0.3, 1, WALK], [0.7, 1, RUN], [0.4, 0.5, 1]]) {
+      poseWalker(rig, { cycle, effort, speed });
       assert(p.every(Number.isFinite));
       let low = Infinity, high = -Infinity;
       for (let i = 1; i < p.length; i += 3) [low, high] = [Math.min(low, p[i]), Math.max(high, p[i])];
@@ -74,20 +126,125 @@ test("The form names every choice, marks the current one, and has a label for ea
   }
 });
 
-test("The character faces its direction of travel, not the camera, and settles when it stops", () => {
-  let m = walk(start(), 4.2, 0, 90);
-  near(m.heading, Math.PI / 2, 0.02);
-  assert(m.effort > 0.99 && m.sprint < 0.05 && m.active);
-  m = walk(m, 0, -19, 90);
-  near(Math.abs(m.heading), Math.PI, 0.02);
-  assert(m.sprint > 0.99);
-  m = walk(m, 0, 0, 200, 1.1);
-  near(Math.abs(m.heading), Math.PI, 0.02);
-  assert.equal(m.effort, 0);
-  assert.equal(m.active, false, "a resting character must not keep redrawing the city");
+test("Feet stay planted at every speed, and the legs always reach them", () => {
+  for (const speed of [1.2, 3, WALK, 6.5, 7.5, 9, 12, RUN, 32]) {
+    const shape = gaitShape(speed), hip = hipPath(shape), { stride, duty, run } = shape;
+    let last = null;
+    for (let i = 0; i <= 400; i++) {
+      const u = (i / 400) % 1, foot = footPath(u, shape);
+      assert(Math.hypot(hip(u) - foot.y, foot.f) <= 2.815, `${speed} reaches its foot`);
+      assert(foot.y > 0.2 && foot.y < 2.4);
+      if (last) assert(Math.hypot(foot.y - last.y, foot.f - last.f) < stride / 100, "no snapping");
+      last = foot;
+    }
+    // Flat on the ground, a shoe moves back exactly as fast as the body moves on.
+    const a = footPath(duty * 0.25, shape), b = footPath(duty * 0.4, shape);
+    near(a.f - b.f, stride * duty * 0.15, 1e-6);
+    near(a.a, 0, 1e-6);
+    const both = footPath(duty * 0.99, shape).down && footPath((duty * 0.99 + 0.5) % 1, shape).down;
+    assert.equal(both, run < 0.5, "a walk always has a foot down, a run leaves the ground");
+  }
+  assert(120 * WALK / strideLength(WALK) < 140, "an unhurried walk");
+  assert(strideLength(RUN) > 2 * strideLength(WALK), "running opens the stride");
 });
 
-test("A new place turns the character to the view, and speed never blurs the legs", () => {
+test("Every pose is finite and stands on the ground", () => {
+  const { geometry, rig } = streetFigure("walk", 0, true, false, { ...defaultLook, bottom: "skirt" });
+  const p = geometry.attributes.position.array;
+  for (const speed of [0, 0.5, WALK, 8, RUN, 64]) for (const air of [0, 0.5, 1]) for (const rise of [-1, 0, 1]) for (let c = 0; c < 8; c++) {
+    poseWalker(rig, { cycle: c / 8, speed, effort: Math.min(1, speed / 2), push: c / 4 - 1, air, rise, lead: c % 2 ? 1 : -1, land: 1 - air, head: 0.5, time: c });
+    assert(p.every(Number.isFinite));
+    if (!air) {
+      let low = Infinity;
+      for (let i = 1; i < p.length; i += 3) low = Math.min(low, p[i]);
+      assert(low > -0.09 && low < 0.9);
+    }
+  }
+});
+
+// Hold a direction for some seconds, as the frame loop does.
+function hold(m, dir, speed, seconds, { turning = true, blocked = false } = {}) {
+  const dt = 1 / 60, path = [];
+  for (let i = 0; i < seconds * 60; i++) {
+    m = steer(m, { dir, speed, dt, turning });
+    const [x, y] = blocked ? [0, 0] : m.step;
+    m = stepMotion(m, { x: m.x + x, y: m.y + y, yaw: 0, dt });
+    path.push(m);
+  }
+  return [m, path];
+}
+
+test("Walking and running pick up smoothly, then stop within a step or two", () => {
+  for (const speed of [WALK, RUN]) {
+    let [m, path] = hold(start(), [0, 1], speed, 3);
+    near(m.drive, speed);
+    assert(path[2].drive < speed * 0.5, "no jump to full speed");
+    for (let i = 1; i < path.length; i++) assert(path[i].drive >= path[i - 1].drive);
+    const from = m.y;
+    [m] = hold(m, null, speed, 2.5);
+    assert.equal(m.drive, 0);
+    assert(m.y - from > 0.1 && m.y - from < 5);
+    assert.equal(m.effort, 0);
+    assert.equal(m.active, false, "a resting character must not keep redrawing the city");
+  }
+  assert.equal(footSpeed(1, false), WALK);
+  assert.equal(footSpeed(2, true), 2 * RUN);
+  assert(footSpeed("stroll", false) < WALK);
+});
+
+test("The character turns into a new direction, never sliding sideways or backward", () => {
+  let [m] = hold(start(), [0, 1], WALK, 1), path;
+  [m, path] = hold(m, [0, -1], WALK, 1.5);
+  near(Math.cos(m.heading), -1, 0.001);
+  for (const q of path) near(Math.hypot(...q.step), Math.max(0, q.step[0] * Math.sin(q.heading) + q.step[1] * Math.cos(q.heading)), 1e-9);
+  assert(path.some((q) => q.drive < WALK * 0.6), "it slows to turn around");
+  // First person sidesteps at once and keeps its view.
+  const [side] = hold(start(), [1, 0], WALK, 1, { turning: false });
+  assert(side.x > 3 && Math.abs(side.y) < 1e-9);
+});
+
+test("A guided walk turns the character along its path and leaves no drift", () => {
+  let m = walk(start(), 4.2, 0, 120);
+  near(m.heading, Math.PI / 2, 0.02);
+  m = steer({ ...m, drive: 5, keyed: false }, { dir: null, speed: 5, dt: 1 / 60 });
+  assert.deepEqual([m.drive, ...m.step], [0, 0, 0]);
+});
+
+test("A jump rises about two feet, lands on what is below, and cannot repeat in the air", () => {
+  let m = leap(start(), 10), top = 0, n = 0;
+  assert.equal(leap(m, 10), m);
+  while (m.feet !== null && n++ < 200) {
+    m = fly(m, 10, 1 / 60);
+    top = Math.max(top, m.feet ?? 0);
+  }
+  assert(top > 11.8 && top < 12.4);
+  assert(n > 35 && n < 55);
+  assert(m.land > 0.3);
+  // A bench reached at the top of the jump holds the character.
+  m = leap(start(), 10);
+  for (let i = 0; i < 20; i++) m = fly(m, 10, 1 / 60);
+  for (n = 0; m.feet !== null; n++) m = fly(m, 11.5, 1 / 60);
+  assert(n < 20);
+});
+
+test("The camera trails gently, stays out of buildings, and settles", () => {
+  let m = trail(start(), { height: 10, inside: () => false, dt: 1 / 60 });
+  assert.deepEqual([m.px, m.py, m.eye], [0, 0, 10]);
+  m = trail({ ...m, x: 1, y: 0 }, { height: 10.5, inside: () => false, dt: 1 / 60 });
+  assert(m.px > 0 && m.px < 0.5 && m.eye > 10 && m.eye < 10.3 && m.trailing);
+  assert.equal(trail(m, { height: 10.5, inside: () => true, dt: 1 / 60 }).px, 1);
+  for (let i = 0; i < 200; i++) m = trail(m, { height: 10.5, inside: () => false, dt: 1 / 60 });
+  assert.equal(m.trailing, false);
+  assert.equal(trail({ ...m, x: 40 }, { height: 10.5, inside: () => false, dt: 1 / 60 }).px, 40);
+});
+
+test("Idle eyes follow the view, but never over the shoulder", () => {
+  const m = start();
+  assert(gaitOf(m, 0.5).head < -0.4);
+  near(gaitOf(m, Math.PI).head, 0);
+});
+
+test("A new place turns the character to the view", () => {
   let m = walk(start(), 19, 0, 60);
   m = stepMotion(m, { x: 900, y: 900, yaw: 2, dt: 1 / 60 });
   assert.equal(m.heading, 2);
@@ -95,8 +252,6 @@ test("A new place turns the character to the view, and speed never blurs the leg
   // Until the first step it follows a view that is still being aimed.
   m = stepMotion(m, { x: 910, y: 900, yaw: -1, dt: 1 / 60 });
   assert.equal(m.heading, -1);
-  const fast = start(), next = walk(fast, 76, 0, 30);
-  assert(next.cycle <= 0.5 * 2.3 + 1e-6);
 });
 
 test("The camera stands behind, above the ground, and sees the whole sky when looking up", () => {
@@ -136,6 +291,14 @@ test("A wall pulls the camera in at once, hides a character too close to see pas
   assert.equal(view(m, 40, 1 / 60).settling, false);
   // Mapped streets that pass beneath a building keep the usual distance.
   assert.equal(walls.reach(0, -11, 0, 30), 1);
+});
+
+test("The camera stays in front of a tree behind the character", () => {
+  const reach = createTrunks([[0, -80, 24], [2000, 0, 24]]);
+  near(reach(0, 0, 0, -13.5), (8 - 1.45) / 13.5, 1e-9);
+  assert.equal(reach(0, 0, 0, 13.5), 1, "a tree ahead does not matter");
+  assert.equal(reach(3, 0, 0, -13.5), 1, "nor does one off to the side");
+  assert.equal(reach(0, -7.5, 0, -13.5), 1, "nor one the character stands beside");
 });
 
 test("The wardrobe looks at the character's face from the side with room", () => {

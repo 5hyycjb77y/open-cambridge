@@ -513,7 +513,6 @@
       }
       #nav #faster:hover { background: #b4d3c8; }
       #nav :is(#pedal,#brake) { display:none }
-      #nav:has(#bikeSpeed:not([hidden])) #drive { display:none }
       @media (any-pointer:coarse), (max-width:790px) {
         #nav:has(#bikeSpeed:not([hidden])) :is(#prev,#next,#reverse,#center) { display:none }
         #nav:has(#bikeSpeed:not([hidden])) :is(#pedal,#brake) {
@@ -1026,7 +1025,7 @@
       #walkerPanel .swatch {margin:2px}
       #walkerPanel form {margin-bottom:12px}
       #walkerPanel small {display:block;margin-top:8px;color:#5b6675;line-height:1.35}
-      #walkerCard[hidden] {display:none}
+      #walkerCard[hidden], #walkerLook[hidden] {display:none}
       #walkerLook[aria-expanded=true] {background:var(--pine);color:white}
       @media(max-width:790px) {
         #walkerPanel {left:10px;right:10px;top:auto;bottom:84px;width:auto;max-height:42dvh}
@@ -1895,7 +1894,7 @@
     <section id="walkerPanel" class="card" aria-label="Customize your character" hidden>
       <div class="walkerHead"><strong>Your character</strong><button type="button" data-done>Done</button></div>
       <form></form>
-      <div class="walkerHead"><button type="button" data-random>Surprise me</button><button type="button" data-reset>Start over</button></div>
+      <div class="walkerHead"><button type="button" data-random>Surprise me</button><button type="button" data-reset>Undo changes</button></div>
       <small>Saved in this browser only. Drag the scene to turn around.</small>
     </section>
     <div id="junction">

@@ -350,9 +350,9 @@ function bicycle(model, frame, detail, racing) {
       stitch(metal, [s * 0.236, -0.548, 0], [s * 0.467, -0.548, 0], 0.049, 5);
     }),
   );
-  return (phase) => {
-    wheels[0](0, radius, -1.84, -phase * 2.38);
-    wheels[1](0, radius, 1.77, -phase * 2.38);
+  return (phase, roll = phase * 2.38) => {
+    wheels[0](0, radius, -1.84, -roll);
+    wheels[1](0, radius, 1.77, -roll);
     cranks[0](0, 1.02, 0, -phase);
     cranks[1](0, 1.02, 0, -phase + Math.PI);
   };
@@ -388,9 +388,10 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     phone = gesture === 1,
     coffee = gesture === 3;
   let shoes = pick(sports);
-  let zip = !jog, crest = true, collar = true;
+  let zip = !jog, crest = true, collar = true, tucked = false;
   const shape = look ? builds[look.body] : plain,
     hoodie = look?.top === "hoodie",
+    polo = look?.top === "polo",
     skirt = look?.bottom === "skirt",
     style = look?.hair ?? "";
   if (look) {
@@ -403,24 +404,25 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     shoes = look.shoes === black ? metal : black;
     luggage = look.extraColor;
     build = 1;
-    scale = shape.height;
+    scale = ride ? 1 : shape.height;
     shorts = look.bottom !== "trousers";
     sleeves = look.top === "tee";
     pack = look.backpack;
     scarf = look.scarf;
-    headwear = look.hat === "beanie" ? "knit" : look.hat === "cap" ? "cap" : "";
+    headwear = ride ? "helmet" : look.hat === "beanie" ? "knit" : look.hat === "cap" ? "cap" : "";
     longHair = style === "long" || style === "ponytail";
     pony = style === "ponytail";
     shades = look.glasses === "sunglasses";
     zip = look.top === "jacket";
     crest = collar = zip;
+    tucked = !still && (polo || (look.belt && sleeves));
   }
   const model = tailor(racing, distant && role === "stand"),
     { form, bead, stitch, part } = model;
   const n = racing ? 22 : look ? 18 : detail ? 10 : 6,
     m = racing || look ? 12 : detail ? 7 : 4;
   const wheels = ride
-    ? bicycle(model, racing ? 0x15465c : pick([0x32537b, 0x8f3227, 0x3c716c, 0xab8b54]), detail, racing)
+    ? bicycle(model, racing ? 0x15465c : look ? luggage : pick([0x32537b, 0x8f3227, 0x3c716c, 0xab8b54]), detail, racing)
     : null;
   const w = build * (jog ? 0.95 : 1),
     armX = (ride ? 0.558 : 0.532) * w * shape.shoulder;
@@ -482,9 +484,11 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       form(
         top,
         [
-          [hem, 0.491 * w * shape.hip, 0.359, 0, 0.74],
-          [hem + 0.119, 0.511 * w * shape.hip, 0.375],
-          [still ? 0.135 : 0.281, 0.483 * w * shape.hip, 0.345, 0.01, 0.88],
+          ...(tucked
+            ? [[0.21, 0.452 * w * shape.hip, 0.3, 0, 0.9], [0.29, 0.482 * w * shape.hip, 0.333, 0.006], [0.38, 0.474 * w * shape.waist, 0.33, 0.014]]
+            : [[hem, 0.491 * w * shape.hip, 0.359, 0, 0.74],
+              [hem + 0.119, 0.511 * w * shape.hip, 0.375],
+              [still ? 0.135 : 0.281, 0.483 * w * shape.hip, 0.345, 0.01, 0.88]]),
           [0.555, 0.446 * w * shape.waist, 0.31 * shape.waist, 0.036],
           [1.137, 0.547 * w * shape.chest, 0.366, 0.026],
           [1.405, 0.613 * w * shape.shoulder, 0.327],
@@ -494,8 +498,34 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         n,
       );
     }
+    if (tucked) {
+      // Trousers rise to a waistband, with loops and a buckle on a belt.
+      const hip = w * shape.hip;
+      form(pants, [[-0.02, 0.474 * hip, 0.31], [0.13, 0.47 * hip, 0.318], [0.265, 0.466 * hip, 0.32]], n);
+      if (look.belt) {
+        const leather = 0x4a2d20;
+        form(leather, [[0.125, 0.48 * hip, 0.329], [0.135, 0.485 * hip, 0.333], [0.225, 0.483 * hip, 0.333], [0.235, 0.478 * hip, 0.329]], n);
+        for (const side of both) {
+          stitch(metal, [side * 0.06, 0.125, 0.345], [side * 0.06, 0.235, 0.345], 0.011, 5);
+          stitch(metal, [-0.06, 0.18 + side * 0.055, 0.345], [0.06, 0.18 + side * 0.055, 0.345], 0.011, 5);
+          stitch(pants, [side * 0.27 * hip, 0.1, 0.287], [side * 0.27 * hip, 0.26, 0.285], 0.018, 4);
+        }
+      }
+    }
+    if (polo) {
+      // Open placket, two buttons and a soft fold-down collar.
+      stitch(look.skin, [0, 1.52, 0.298], [0, 1.66, 0.225], 0.04, 6);
+      const shade = new T.Color(top).multiplyScalar(0.72).getHex();
+      for (const side of both) stitch(shade, [side * 0.045, 1.2, 0.386], [side * 0.052, 1.54, 0.3], 0.011, 4);
+      for (const y of [1.26, 1.4]) bead(cream, 0, y, 0.388 - (y - 1.2) * 0.17, 0.017, 0.017, 0.012, 6);
+      form(top, [[1.575, 0.3, 0.25, -0.035, 0.7], [1.66, 0.262, 0.222, -0.03, 0.96], [1.74, 0.218, 0.19, -0.03, 0.8]], n);
+      for (const side of both) {
+        stitch(top, [side * 0.17, 1.69, 0.15], [side * 0.11, 1.54, 0.285], 0.062, 7, 0.036);
+        stitch(shade, [side * 0.215, 1.6, 0.2], [side * 0.105, 1.51, 0.306], 0.01, 4);
+      }
+    }
     if (detail) {
-      if (!racing)
+      if (!racing && !tucked)
         form(
           top,
           [
@@ -613,7 +643,13 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       n,
     );
     if (style === "shaved") bead(face, 0, 0.27, -0.012, 0.268, 0.16, 0.305, m);
-    else form(
+    else if (style === "crop") {
+      // Short back and sides, with a little height swept up at the front.
+      const sides = new T.Color(locks).lerp(new T.Color(face), 0.3).getHex();
+      form(sides, [[-0.06, 0.262, 0.2, -0.16, 0.8], [0.08, 0.298, 0.27, -0.085], [0.25, 0.303, 0.335, -0.03], [0.33, 0.27, 0.31, -0.03]], n);
+      form(locks, [[0.262, 0.297, 0.345, -0.024, 0.8], [0.34, 0.29, 0.352, -0.016], [0.435, 0.238, 0.305, 0.0], [0.485, 0.15, 0.21, 0.016]], n);
+      bead(locks, 0.02, 0.4, 0.215, 0.2, 0.082, 0.115, m);
+    } else form(
       locks,
       [
         [0.138, 0.293, 0.335, -0.035, 0.83],
@@ -623,7 +659,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       ],
       n,
     );
-    if (style !== "shaved") bead(locks, 0, 0.089, -0.169, 0.285, 0.283, 0.234, m);
+    if (style !== "shaved" && style !== "crop") bead(locks, 0, 0.089, -0.169, 0.285, 0.283, 0.234, m);
     if (longHair && !pony)
       form(
         locks,
@@ -659,7 +695,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       ], n);
       bead(locks, 0, -0.118, 0.356, 0.092, 0.02, 0.02, 8);
     }
-    if (look?.headphones) {
+    if (look?.headphones && !ride) {
       for (const side of both) bead(luggage, side * 0.325, -0.01, 0.004, 0.065, 0.13, 0.115, m);
       for (let i = 0; i < 12; i++) {
         const [a, b] = [i, i + 1].map((k) => (Math.PI * k) / 12);
@@ -999,18 +1035,16 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
   const geometry = model.finish();
   const stride = ride ? 16.49 : jog ? 6.68 : 4.32;
   const contacts = [0, 0];
-  // `sprint` blends a walk into a run for a character that can do both.
-  function pose(cycle, effort = 1, sprint = jog ? 1 : 0) {
-    const gait = (run, walk) => (sprint === 1 ? run : sprint === 0 ? walk : walk + (run - walk) * sprint);
-    const reach = look ? gait(6.68, 4.32) : stride;
+  // `roll` turns the wheels on their own while a chosen rider coasts.
+  function pose(cycle, effort = 1, roll) {
     const thighs = [0, 0];
     const run = still ? 0 : effort,
       a = tau * cycle;
-    const twist = (ride ? 0.032 * sin(a) : gait(0.142 * cos(a + 0.35), 0.09 * cos(a))) * run;
-    const lean = ride ? -0.53 : phone && !look ? -0.096 : look ? gait(-0.148 * effort, -0.037) : jog ? -0.148 : -0.037;
+    const twist = (jog ? 0.142 * cos(a + 0.35) : ride ? 0.032 * sin(a) : 0.09 * cos(a)) * run;
+    const lean = ride ? -0.53 : jog ? -0.148 : phone ? -0.096 : -0.037;
     const hipY = ride
       ? 3.36
-      : 3.004 - run * gait(0.148 + 0.14 * cos(2 * a - 1.64), 0.112 + 0.103 * cos(2 * a - 0.52));
+      : 3.004 - run * (jog ? 0.148 + 0.14 * cos(2 * a - 1.64) : 0.112 + 0.103 * cos(2 * a - 0.52));
     const hipF = ride ? -0.57 : 0;
     trunk(0, hipY, hipF, lean, twist);
     head(
@@ -1024,22 +1058,22 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
           ? 0.29 * sin(id) + 0.21 * sin(a * 0.36 + id)
           : still
             ? 0.29 * sin(id)
-            : twist * 0.4 + (role === "walk" && !look ? 0.19 * sin(a * 0.199 + id) : 0),
+            : twist * 0.4 + (role === "walk" ? 0.19 * sin(a * 0.199 + id) : 0),
     );
     for (let i = 0; i < 2; i++) {
       const { outer, lower, foot, upper, arm, prop } = limbs[i];
       const s = both[i],
         u = (cycle + 0.5 * i) % 1,
         t = tau * u;
-      const stance = gait(0.321, 0.582),
+      const stance = jog ? 0.321 : 0.582,
         swing = Math.max(0, (u - stance) / (1 - stance));
       const lift = sin(Math.PI * swing);
-      const spread = 0.5 * stance * reach;
+      const spread = 0.5 * stance * stride;
       const travel =
-        u < stance ? spread - reach * u : -spread * cos(swing * Math.PI) - 0.26 * sin(swing * tau);
-      const tilt = ride ? 0 : run * (-gait(0.942, 0.553) * lift * (1.1 - swing) + 0.1 * cos(t));
+        u < stance ? spread - stride * u : -spread * cos(swing * Math.PI) - 0.26 * sin(swing * tau);
+      const tilt = ride ? 0 : run * (-(jog ? 0.942 : 0.553) * lift * (1.1 - swing) + 0.1 * cos(t));
       const h = 0.237 + Math.max(-0.592 * sin(tilt), 0.244 * sin(tilt));
-      const ankleY = ride ? 1.315 - 0.548 * cos(t) : h + run * gait(0.95, 0.27) * lift * (1.35 - swing);
+      const ankleY = ride ? 1.315 - 0.548 * cos(t) : h + run * (jog ? 0.95 : 0.27) * lift * (1.35 - swing);
       const ankleF = ride ? -0.548 * sin(t) - 0.156 : run * travel + (1 - run) * s * 0.217;
       const x = s * (ride ? 0.346 : 0.228);
       const dy = hipY - ankleY,
@@ -1054,10 +1088,8 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
 
       const shoulderY = hipY + (ride ? 1.454 : 1.414) * cos(lean),
         shoulderF = hipF - 1.454 * sin(lean) + s * armX * sin(twist);
-      const swingArm = look ? sprint * effort : sprint;
-      const arms = (run, walk) => (swingArm === 1 ? run : swingArm === 0 ? walk : walk + (run - walk) * swingArm);
-      let elbow = -run * arms(0.658, 0.392) * cos(t + arms(0.367, -0.15)) - arms(0.307, 0.185);
-      let wrist = elbow + arms(1.624, 0.412);
+      let elbow = -run * (jog ? 0.658 : 0.392) * cos(t + (jog ? 0.367 : -0.15)) - (jog ? 0.307 : 0.185);
+      let wrist = elbow + (jog ? 1.624 : 0.412);
       let outward = 0,
         wave = 0;
       if (ride) {
@@ -1107,10 +1139,12 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         );
     }
     skirted?.(hipY, hipF, Math.max(...thighs) + 0.04, Math.min(...thighs) - 0.04, twist);
-    wheels?.(a);
+    wheels?.(a, roll);
   }
   pose(0);
-  return { geometry, scale, stride: stride * scale, pose, contacts };
+  // A chosen character walks, runs and jumps with walker-gait.mjs.
+  const rig = look && { trunk, head, limbs, skirted, armX, contacts };
+  return { geometry, scale, stride: stride * scale, pose, contacts, rig };
 }
 
 // The race jersey and number are original illustrations. Its map uses

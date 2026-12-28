@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=f6a2f1bd02" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=bed2e0926b" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -513,7 +513,6 @@
       }
       #nav #faster:hover { background: #b4d3c8; }
       #nav :is(#pedal,#brake) { display:none }
-      #nav:has(#bikeSpeed:not([hidden])) #drive { display:none }
       @media (any-pointer:coarse), (max-width:790px) {
         #nav:has(#bikeSpeed:not([hidden])) :is(#prev,#next,#reverse,#center) { display:none }
         #nav:has(#bikeSpeed:not([hidden])) :is(#pedal,#brake) {
@@ -1026,7 +1025,7 @@
       #walkerPanel .swatch {margin:2px}
       #walkerPanel form {margin-bottom:12px}
       #walkerPanel small {display:block;margin-top:8px;color:#5b6675;line-height:1.35}
-      #walkerCard[hidden] {display:none}
+      #walkerCard[hidden], #walkerLook[hidden] {display:none}
       #walkerLook[aria-expanded=true] {background:var(--pine);color:white}
       @media(max-width:790px) {
         #walkerPanel {left:10px;right:10px;top:auto;bottom:84px;width:auto;max-height:42dvh}
@@ -1895,7 +1894,7 @@
     <section id="walkerPanel" class="card" aria-label="Customize your character" hidden>
       <div class="walkerHead"><strong>Your character</strong><button type="button" data-done>Done</button></div>
       <form></form>
-      <div class="walkerHead"><button type="button" data-random>Surprise me</button><button type="button" data-reset>Start over</button></div>
+      <div class="walkerHead"><button type="button" data-random>Surprise me</button><button type="button" data-reset>Undo changes</button></div>
       <small>Saved in this browser only. Drag the scene to turn around.</small>
     </section>
     <div id="junction">

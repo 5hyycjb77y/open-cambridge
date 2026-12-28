@@ -1,6 +1,6 @@
 // The wardrobe beside the live character. Plain radio buttons and checkboxes
 // keep it usable by keyboard and screen reader.
-import { choices, defaultLook, randomLook } from "./walker.mjs";
+import { choices, randomLook } from "./walker.mjs";
 
 const css = (c) => "#" + c.toString(16).padStart(6, "0");
 const escape = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -22,7 +22,7 @@ export function walkerForm(look) {
 
 export function walkerPanel(panel, { look, change, close }) {
   const form = panel.querySelector("form");
-  let current = look;
+  let current = look, before = look;
   const fill = () => (form.innerHTML = walkerForm(current));
   const set = (next) => {
     current = next;
@@ -38,6 +38,8 @@ export function walkerPanel(panel, { look, change, close }) {
     change(current);
   };
   panel.querySelector("[data-random]").onclick = () => set(randomLook());
-  panel.querySelector("[data-reset]").onclick = () => set({ ...defaultLook });
+  panel.querySelector("[data-reset]").onclick = () => set({ ...before });
   panel.querySelector("[data-done]").onclick = close;
+  // Undo returns to the character as it was when the wardrobe opened.
+  return { opened: () => (before = current) };
 }
