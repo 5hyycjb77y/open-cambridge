@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { Box3, Group, Vector3 } from "three";
-import { landmarks, landmarkFor, addLandmarks, prepareStata, publishLandmarks } from "./campus/landmarks.mjs";
+import { landmarks, landmarkFor, addLandmarks, prepareStata } from "./campus/landmarks.mjs";
+import { publishReused } from "./dispose.js";
 import { rings, foot, offset } from "./campus/grounds.mjs";
 import { passageSite, createPassages } from "./campus/passages.mjs";
 import { makeSection } from "./campus/section.mjs";
@@ -118,7 +119,7 @@ test("adjacent walking blocks reuse a seated landmark only at publication", () =
   assert.equal(next.children[0].position.y, .35);
   next.children[0].position.y += 10;
   assert.equal(live.position.y, 42);
-  publishLandmarks(next);
+  publishReused(next);
   assert.equal(live.position.y, 10.35);
   assert.equal(old.children.length, 0);
   assert.equal(next.children[0], live);

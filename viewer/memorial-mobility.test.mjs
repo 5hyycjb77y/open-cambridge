@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { startRide, advance, travel, routePoint } from "./memorial-mobility.mjs";
 import { end, segments, sector } from "./memorial-course.mjs";
 import { courtWingHeight, nearMemorial, riverDistance, localStreets, illustrateBank, illustrateBankSteps } from "./memorial-layer.mjs";
+import { finishNow } from "./slices.mjs";
 import { atlasBytes, layerBytes } from "./memorial-buildings-finish.mjs";
 import { Box3, Group } from "three";
 import { studyFor } from "./avenue-catalog.mjs";
@@ -141,7 +142,7 @@ test("Walk uploads just the missing waterfront layers once, after a real match a
       uploads++;
     },
   };
-  function draw(group, rows = nearby) {
+  function draw(group, rows = nearby, previous) {
     return illustrateBankSteps(group, rows, byRow, records, new Set(), new Set(), renderer, ids => {
       requested = ids;
       pixels = new Uint8Array(ids.length * layerBytes);
@@ -149,7 +150,7 @@ test("Walk uploads just the missing waterfront layers once, after a real match a
       launches++;
       worker = { terminate() { terminated++; } };
       return worker;
-    });
+    }, false, previous);
   }
   assert(draw(new Group(), []).next().done);
   assert.equal(launches, 0);
@@ -171,6 +172,28 @@ test("Walk uploads just the missing waterfront layers once, after a real match a
   assert(draw(next).next().done);
   assert.equal(next.children[0].material, second.children[0].material);
   assert.equal(launches, 1);
+  assert.equal(uploads, 1);
+
+  // A moving block can reuse the raw sectors even after seating the
+  // original meshes. Abandoning a replacement must leave them intact.
+  const mesh = second.children[0];
+  const y = mesh.geometry.attributes.position.getY(0);
+  mesh.geometry.attributes.position.setY(0, y + 7);
+  const abandoned = draw(new Group(), nearby, second);
+  assert(!abandoned.next().done);
+  abandoned.return();
+  assert.equal(mesh.parent, second);
+  const warmed = new Group();
+  assert.deepEqual(finishNow(draw(warmed, nearby, second)), new Set([18211, 18213]));
+  assert.equal(warmed.children[0].userData.rows, mesh.userData.rows);
+  assert.equal(warmed.children[0].geometry.attributes.position.getY(0), y);
+  assert.equal(mesh.geometry.attributes.position.getY(0), y + 7);
+  const owner = mesh.userData.rows[0];
+  records.set(owner, records.get(owner).slice());
+  const changed = new Group();
+  finishNow(draw(changed, nearby, warmed));
+  assert.notEqual(changed.children[0].userData.rows, mesh.userData.rows);
+  assert.deepEqual(changed.children[0].userData.rows, mesh.userData.rows);
   assert.equal(uploads, 1);
 
   // A different group of buildings adds layers in place. Never rewrite

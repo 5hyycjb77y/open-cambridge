@@ -112,7 +112,7 @@ export function rowerGeometry(kind) {
   b.on(TRUNK, LEGS).form(0xffffff, [[-0.26, 0.34, 0.25], [0.02, 0.41, 0.31], [0.3, 0.37, 0.27]], 9);
   b.on(TRUNK, TOP).form(0xffffff, [[0.24, 0.375, 0.27], [0.62, 0.35, 0.255], [1.08, 0.45, 0.31, 0.01], [1.42, 0.53, 0.3], [1.62, 0.5, 0.235], [trunk + 0.06, 0.2, 0.17]], 10);
   // Shoulders, out to the arm joints, so a raised arm still meets the shirt.
-  for (const s of [-1, 1]) b.on(TRUNK, TOP).form(0xffffff, [[1.34, 0.12, 0.13, 0, s * 0.44], [1.52, 0.2, 0.18, 0, s * 0.46], [1.7, 0.19, 0.165, 0, s * 0.48], [1.83, 0.09, 0.09, 0, s * 0.42]], 7);
+  for (const s of [-1, 1]) b.on(TRUNK, TOP).form(0xffffff, [[1.34, 0.12, 0.15, 0.03, s * 0.46], [1.52, 0.2, 0.23, 0.06, s * 0.5], [1.7, 0.2, 0.22, 0.07, s * 0.52], [1.84, 0.09, 0.1, 0.04, s * 0.45]], 7);
   b.on(HEAD, SKIN).form(0xffffff, [[-0.12, 0.155, 0.16], [0.16, 0.145, 0.155]], 7);
   b.on(HEAD, SKIN).form(0xffffff, [[0.14, 0.13, 0.16, 0.07], [0.28, 0.2, 0.25, 0.03], [0.5, 0.245, 0.3, 0.01], [0.72, 0.24, 0.29], [0.86, 0.15, 0.19]], 9);
   b.on(HEAD, HAIR).form(0xffffff, [[0.4, 0.245, 0.2, -0.13], [0.6, 0.268, 0.29, -0.055], [0.78, 0.258, 0.31, -0.02], [0.92, 0.18, 0.22, -0.02], [0.96, 0.05, 0.07, -0.02]], 9);
@@ -332,7 +332,7 @@ export function crewMaterial(poses, blades) {
     shader.vertexShader = `
       uniform highp sampler2D poses;
       attribute float bone, part;
-      attribute vec4 beat;   // Phase, pose row, blade design, long hair.
+      attribute vec4 beat;   // Phase, pose row, blade design, then 1 for long hair or 2 for an empty seat.
       attribute vec3 kit, legwear, skin, locks;
       attribute float seen;
       varying float vPart, vSeen; varying vec3 vBlade;
@@ -359,6 +359,7 @@ export function crewMaterial(poses, blades) {
         objectNormal = mat3(bent)*objectNormal;`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>
         if (part > 5.5 && part < 6.5 && beat.w < .5) transformed = vec3(0.,.7,-.1);
+        if (beat.w > 1.5 && bone < 9.5) transformed = vec3(0.);
         transformed = (bent*vec4(transformed,1.)).xyz;`);
     shader.fragmentShader = `uniform sampler2D blades; uniform float night; varying float vPart, vSeen; varying vec3 vBlade;
     ` + shader.fragmentShader
@@ -414,6 +415,7 @@ export function crewFleet(scene, rate = 20) {
   return {
     group, drive, material, meshes,
     // Each crew: { type, x, y, heading, level, phase, shove, pitch, roll, seen, club, id }.
+    // `people` can replace a rower, from stroke to bow, or leave a seat "empty".
     update(crews) {
       for (const m of meshes) { m.count = 0; m.userData.crews.length = 0; m.boundingSphere = null; }
       for (const c of crews) {
@@ -427,9 +429,10 @@ export function crewFleet(scene, rate = 20) {
           out.multiplyMatrices(boat, local.makeTranslation(0, 0, s.z));
           // People are not machines: up to one frame apart.
           const off = (((h >>> 4) % 100) / 100 - 0.5) * 0.012;
-          const shoving = c.shove !== undefined, beat = shoving ? Math.min(0.985, Math.max(0, c.shove * (1 - 1 / FRAMES) + off * 2)) : c.phase + off;
-          put(rowers[s.kind], c, [beat, KINDS.indexOf(s.kind) + (shoving ? KINDS.length : 0), DESIGNS.indexOf(blade), women ? 1 : 0], {
-            kit, legwear: legs, skin: SKIN_TONES[h % SKIN_TONES.length], locks: HAIR_TONES[(h >>> 9) % HAIR_TONES.length],
+          const who = c.people?.[i], shoving = c.shove !== undefined, beat = shoving ? Math.min(0.985, Math.max(0, c.shove * (1 - 1 / FRAMES) + off * 2)) : c.phase + off;
+          const extra = who === "empty" ? 2 : (who?.long ?? women) ? 1 : 0;
+          put(rowers[s.kind], c, [beat, KINDS.indexOf(s.kind) + (shoving ? KINDS.length : 0), DESIGNS.indexOf(blade), extra], {
+            kit, legwear: legs, skin: SKIN_TONES[h % SKIN_TONES.length], locks: HAIR_TONES[(h >>> 9) % HAIR_TONES.length], ...(who === "empty" ? null : who),
           });
         });
         if (b.cox) {

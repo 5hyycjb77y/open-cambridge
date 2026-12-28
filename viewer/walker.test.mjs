@@ -7,7 +7,7 @@ import { figureBatch } from "./streetside-life.mjs";
 import { RANGE, RUN, WALK, choices, createMotion, createTrunks, defaultLook, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, randomLook, readCharacter, readLook, saveWalker, steer, stepMotion, trail, writeCharacter } from "./walker.mjs";
 import { footPath, gaitShape, hipPath, poseWalker, strideLength } from "./walker-gait.mjs";
 import { walkerForm } from "./walker-panel.mjs";
-import { levelSurfaces } from "./walker-footing.mjs";
+import { createFooting, levelSurfaces, levelSurfaceSteps } from "./walker-footing.mjs";
 import * as T from "three";
 
 const open = () => 1;
@@ -358,4 +358,106 @@ test("Shoes meet the highest drawn surface within a step, and ignore walls and a
   near(s.under(-19, 5, 101.4), 100.8, 1e-4);
   assert.equal(s.under(-10, 30, 101.4), null);
   assert(s.covers(15, 0) && !s.covers(25, 0));
+});
+
+function paving(coords, copies = 1) {
+  const p = new Float32Array(coords.length * copies);
+  for (let i = 0; i < p.length; i += coords.length) p.set(coords, i);
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute("position", new T.BufferAttribute(p, 3));
+  return new T.Mesh(geometry);
+}
+
+function gather(steps) {
+  let next;
+  do next = steps.next();
+  while (!next.done);
+  return next.value;
+}
+
+test("A ramp can enter the height band after its first corner, even through a shear", () => {
+  const ramp = paving([-10, 95, -10, 10, 105, -10, 0, 100, 10]);
+  near(levelSurfaces([ramp], 0, 0, 100).under(0, 0, 101), 100);
+  ramp.matrixWorld.elements[4] = 1;
+  const slope = gather(levelSurfaceSteps([ramp], 100, 0, 100));
+  near(slope.under(100, 0, 101), 100);
+  assert.equal(slope.under(100, 0, 99), null);
+});
+
+test("Trim bounds skip a remote group and retain a translated instance near the walker", () => {
+  const mesh = new T.InstancedMesh(new T.BoxGeometry(4, 1, 4), undefined, 2);
+  mesh.setMatrixAt(0, new T.Matrix4().makeTranslation(30, 100, -10));
+  mesh.setMatrixAt(1, new T.Matrix4().makeTranslation(33, 100, -12));
+  mesh.computeBoundingSphere();
+  mesh.position.x = -180;
+  mesh.updateMatrixWorld();
+  let reads = 0;
+  const get = mesh.getMatrixAt.bind(mesh);
+  mesh.getMatrixAt = (...args) => { reads++; return get(...args); };
+  assert.equal(levelSurfaces([mesh], 0, 0, 100).count, 0);
+  assert.equal(reads, 0);
+  near(levelSurfaces([mesh], -150, 10, 100).under(-150, 10, 102), 100.5);
+  assert.equal(reads, 2);
+});
+
+test("Bounded triangle runs respect subranges, index changes and replacement attributes", () => {
+  const mesh = paving([70, 0, -1, 72, 0, -1, 71, 0, 1, -1, 1, -1, 1, 1, -1, 0, 1, 1]);
+  const g = mesh.geometry;
+  g.setIndex(Array.from({ length: 3 * 800 }, (_, i) => i % 3));
+  const patch = () => gather(levelSurfaceSteps([mesh], 0, 0, 0));
+  assert.equal(patch().count, 0);
+  g.index.array.set([3, 4, 5], 128 * 3);
+  g.index.needsUpdate = true;
+  g.setDrawRange(3, 128 * 3);
+  near(patch().under(0, 0, 2), 1);
+  g.setDrawRange(3, 127 * 3);
+  assert.equal(patch().count, 0);
+  g.setDrawRange(0, Infinity);
+  const p = g.attributes.position.clone();
+  for (let i = 0; i < 3; i++) p.setXYZ(i, p.getX(i) - 71, 0, p.getZ(i));
+  g.setAttribute("position", p);
+  assert.equal(patch().count, 800);
+  assert.equal(patch().count, levelSurfaces([mesh], 0, 0, 0).count);
+});
+
+test("A position edit during a yield cannot poison the next patch", () => {
+  const mesh = paving([70, 0, -1, 72, 0, -1, 71, 0, 1], 4300);
+  const g = mesh.geometry, p = g.attributes.position;
+  g.boundingSphere = new T.Sphere(new T.Vector3(), 90);
+  const search = levelSurfaceSteps([mesh], 0, 0, 0);
+  assert(!search.next().done);
+  for (let i = 0; i < 3; i++) p.setX(i, p.getX(i) - 71);
+  p.needsUpdate = true;
+  assert.equal(gather(search).count, 1);
+  assert.equal(gather(levelSurfaceSteps([mesh], 0, 0, 0)).count, 1);
+});
+
+test("An overlapping block refreshes in pieces and a superseding block retires the unfinished search", () => {
+  const slab = (y, n) => paving([-100, y, -100, 100, y, -100, 0, y, 100], n);
+  let time = 0;
+  const foot = createFooting(() => time += 2);
+  const step = (ground, east = 0) => foot.step({ ground, east, north: 0, base: 0, dt: 1 / 60 });
+  near(step(slab(0.5)), 0.5);
+  foot.newBlock(false);
+  near(step(slab(1, 5000)), 0.5);
+  assert(foot.settling);
+  foot.newBlock(false);
+  const replacement = slab(0.75);
+  step(replacement);
+  near(foot.to, 0.75);
+  for (let i = 0; i < 60 && foot.settling; i++) step(replacement);
+  assert(!foot.settling);
+  near(foot.lift, 0.75);
+  // A new patch must not let a stationary character climb another level.
+  replacement.add(slab(1.6));
+  foot.newBlock(false);
+  near(step(replacement), 0.75);
+  step(replacement, 1);
+  near(foot.to, 1.6, 1e-5);
+  foot.newBlock(true);
+  near(step(slab(1)), 1);
+  step(slab(1, 5000), 25);
+  assert(foot.settling);
+  near(step(slab(0.25), 50), 0.25);
+  assert(!foot.settling);
 });
