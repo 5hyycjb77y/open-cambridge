@@ -1,0 +1,498 @@
+{
+ "address": "141 Otis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17768,
+ "lot": "23-74",
+ "building_id": "432-11",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768405.7669839533,
+   2960508.457631167
+  ],
+  "x_axis_deg": 80.7188755418468,
+  "z0_navd88_ft": 16.141699999999865
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0154/IMG_0009[1]_154728.JPG",
+    "taken": "2025-01-15",
+    "server_date": null,
+    "sha256": "bf209a87608627cefd1539becb525bfa0b5a694491ac934eef8af3a543fb2798"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_1075_10861.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1075",
+    "exterior": [
+     [
+      "Style",
+      "ROW"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,110"
+     ],
+     [
+      "Year Built",
+      "1852"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      770.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      78.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      18.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      918.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      562.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      770.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "fb50bd89132b7026add292b499a78f8a6947cc39",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 505,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 505,
+   "covered": 1.0,
+   "median_ft": 0.68,
+   "bias_ft": -0.68,
+   "within_1ft": 0.671,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 676,
+   "assessor_sqft": 770,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 31
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "141 Otis St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.4,
+    10.5,
+    20.4
+   ],
+   "A.fr": [
+    -20.4,
+    -9.0,
+    20.4
+   ],
+   "A.bl": [
+    10.6,
+    10.5,
+    20.3
+   ],
+   "A.br": [
+    10.6,
+    -9.0,
+    20.3
+   ],
+   "A.r0": [
+    -4.9,
+    -9.0,
+    29.6
+   ],
+   "A.r1": [
+    -4.9,
+    10.5,
+    29.6
+   ],
+   "B.fl": [
+    10.6,
+    3.5,
+    20.9
+   ],
+   "B.fr": [
+    10.6,
+    -9.0,
+    21.4
+   ],
+   "B.bl": [
+    24.1,
+    3.5,
+    20.9
+   ],
+   "B.br": [
+    24.1,
+    -9.0,
+    21.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -19.64,
+      -8.24
+     ],
+     [
+      -19.54,
+      9.83
+     ],
+     [
+      9.74,
+      9.55
+     ],
+     [
+      9.71,
+      -8.11
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.6002,
+       0.0014,
+       26.6663
+      ],
+      [
+       0.606,
+       -0.0057,
+       32.765
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      9.63,
+      -8.11
+     ],
+     [
+      9.66,
+      9.55
+     ],
+     [
+      9.83,
+      9.55
+     ],
+     [
+      9.73,
+      3.05
+     ],
+     [
+      23.35,
+      2.95
+     ],
+     [
+      23.53,
+      -8.04
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0061,
+       -0.0404,
+       21.1304
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.52
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.53
+    ],
+    "turn": [
+     -19.59,
+     0.79,
+     -0.32
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.52,
+     4.52
+    ],
+    "width": 2.9,
+    "z": [
+     13.93,
+     18.97
+    ],
+    "turn": [
+     -19.59,
+     0.79,
+     -0.32
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.53
+    ],
+    "turn": [
+     23.44,
+     -2.54,
+     -179.06
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.93,
+     18.97
+    ],
+    "turn": [
+     23.44,
+     -2.54,
+     -179.06
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.53
+    ],
+    "turn": [
+     16.54,
+     3.0,
+     -90.42
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.93,
+     18.97
+    ],
+    "turn": [
+     16.54,
+     3.0,
+     -90.42
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.44
+    ],
+    "turn": [
+     9.78,
+     6.3,
+     179.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.84,
+     18.78
+    ],
+    "turn": [
+     9.78,
+     6.3,
+     179.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -19.59,
+    "box": [
+     3.71,
+     6.91,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -19.59,
+    "z": 2.8,
+    "span": [
+     3.01,
+     7.61
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#7c8c84",
+   "trim": "#e4e8e4",
+   "roof": "#5c5c64"
+  },
+  "fill": false
+ }
+}
