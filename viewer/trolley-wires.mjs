@@ -16,6 +16,10 @@ export const huron = [[2163, 2162], [2161, null], [2160, 2159], [2158, 2157], [2
   [2193, 2191], [2206, 2192], [2203, 2198], [2202, 2201], [2200, 2197], [1402, null], [1404, null], [null, 1379],
   [1405, null], [1371, 1378], [1377, null], [1380, null], [1382, 1381], [null, 1383], [1386, 1385], [2409, null],
   [1387, 1388], [1390, 1389], [2431, 1391], [1392, 2440], [2432, 2439], [1393, 1394]];
+// The contact wires stop just past the west curb of Larch Road, and guys hold
+// their ends to the facing poles by 500 Huron Avenue.
+export const guyed = [1395, 2438];
+export const END = 42; // from the last crossing toward those poles, ft
 export const HEIGHT = 17.5, // contact wire over the road at each support, ft
   LANE = 3, // each direction's wires from the middle of the span, on Concord
   WIDE = 8, // on Huron, a wider road
@@ -83,8 +87,21 @@ export function trolleyLayout(rows, terrain) {
     for (let i = 1; i < line.length; i++)
       if (line[i - 1] && line[i]) for (let k = 0; k < 4; k++) run(line[i - 1].contacts[k], line[i].contacts[k]);
 
-  // The curves need every pole at the junction. None is ever substituted.
   const held = {}, lines = [];
+  const last = far.at(-1), posts = guyed.map((id) => at.get(id));
+  if (last && posts.every(Boolean)) {
+    const mid = last.contacts[1].clone().lerp(last.contacts[2], 0.5);
+    const way = new T.Vector3((posts[0][0] + posts[1][0]) / 2, 0, -(posts[0][1] + posts[1][1]) / 2).sub(mid).setY(0).normalize();
+    last.contacts.forEach((p, k) => {
+      const x = p.x + way.x * END, y = -p.z - way.z * END, end = over(x, y), post = posts[k < 2 ? 0 : 1];
+      run(p, end);
+      const to = new T.Vector3(post[0], last.ends[0].y, -post[1]);
+      to.addScaledVector(end.clone().sub(to).setY(0).normalize(), 0.37);
+      lines.push({ from: end, to, poles: [false, true] });
+    });
+  }
+
+  // The curves need every pole at the junction. None is ever substituted.
   if (west && spans[0] && pulls.flat().every((id) => typeof id === "string" || at.has(id))) {
     for (const [name, middles, k] of [["o", outer, 0], ["i", inner, 2]]) {
       const mid = (s) => s.contacts[k].clone().lerp(s.contacts[k + 1], 0.5);

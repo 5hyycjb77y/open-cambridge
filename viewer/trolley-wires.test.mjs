@@ -6,7 +6,7 @@ import * as T from "three";
 import { createTerrain } from "./terrain.js";
 import { cellAt, vicinity } from "./city-layers.js";
 import { overheadGeometry } from "./overhead.js";
-import { GAP, HEIGHT, LANE, TURN, WIDE, huron, inner, outer, pairs, trolleyLayout, trolleyWires } from "./trolley-wires.mjs";
+import { GAP, HEIGHT, LANE, TURN, WIDE, guyed, huron, inner, outer, pairs, trolleyLayout, trolleyWires } from "./trolley-wires.mjs";
 
 const read = (p) => readFileSync(new URL("../" + p, import.meta.url));
 const aerial = JSON.parse(gunzipSync(read("grid/overhead.json.gz")));
@@ -34,7 +34,7 @@ test("each span joins two City utility poles facing each other across the road",
 test("the wires clear the road and hang below the cross wire", () => {
   const { spans, runs, held, lines } = trolleyLayout(aerial.rows, terrain);
   assert.equal(spans.length, pairs.length + huron.length);
-  assert.equal(runs.length, (pairs.length + huron.length - 2) * 4 + (outer.length + 1) * 2 + (inner.length + 1) * 2);
+  assert.equal(runs.length, (pairs.length + huron.length - 2) * 4 + (outer.length + 1) * 2 + (inner.length + 1) * 2 + 4);
   // Walk's terrain grid smooths the road, so the drawn clearance varies.
   for (const run of runs) {
     for (const p of run) assert.ok(above(p) > 15 && above(p) < 19, `${above(p)}`);
@@ -76,6 +76,19 @@ test("the curves at Huron Avenue follow the wire returns in the 2021 laser scan"
   }
 });
 
+test("the wires stop past the west curb of Larch Road, guyed to poles by 500 Huron Avenue", () => {
+  const { runs, lines } = trolleyLayout(aerial.rows, terrain);
+  const guys = lines.slice(0, 4);
+  // The west curb where Larch Road meets Huron is near -8529 east. 500 Huron is at -8592.
+  for (const { from, to } of guys) {
+    assert.ok(from.x < -8529 && from.x > -8545, `${from.x}`);
+    assert.ok(runs.some((run) => run.at(-1).distanceTo(from) < 1e-6));
+    assert.ok(to.y > from.y + 1 && flat(from, to) > 50 && flat(from, to) < 90);
+    assert.ok(Math.min(...guyed.map((id) => Math.hypot(pole(id)[8][0][0] / 10 - to.x, pole(id)[8][0][1] / 10 + to.z))) < 0.4);
+  }
+  assert.ok(Math.min(...runs.flat().map((p) => p.x)) > -8545);
+});
+
 test("one mesh, drawn only where its poles are loaded and apart from surveyed wires", () => {
   const mesh = trolleyWires(aerial.rows, terrain);
   assert.ok(mesh.instanceMatrix.array.every(Number.isFinite));
@@ -91,11 +104,15 @@ test("one mesh, drawn only where its poles are loaded and apart from surveyed wi
   assert.equal(without(1678).spans.length, whole.spans.length - 1);
   assert.equal(without(1678).runs.length, whole.runs.length - 8);
   for (const id of corner) {
-    assert.equal(without(id).lines.length, 0);
-    assert.equal(without(id).runs.length, (pairs.length + huron.length - 2) * 4);
+    assert.equal(without(id).lines.length, 4); // the guys at Larch Road
+    assert.equal(without(id).runs.length, (pairs.length + huron.length - 2) * 4 + 4);
+  }
+  for (const id of guyed) {
+    assert.equal(without(id).lines.length, whole.lines.length - 4);
+    assert.equal(without(id).runs.length, whole.runs.length - 4);
   }
   // Every support is a pole Walk actually draws.
   const drawn = new Set([[-4360, 980], [-5137, 1593], [-6300, 1250], [-7200, 1150], [-8000, 930], [-8500, 800]].flatMap((at) => overheadGeometry(near(...at), null, terrain).children)
     .flatMap((m) => m.userData.items ?? []).filter(({ row }) => row[0] === "pole").map(({ row }) => row[2]));
-  for (const id of [...pairs.flat().filter(Boolean), ...huron.flat().filter(Boolean), ...corner]) assert.ok(drawn.has(id), `${id}`);
+  for (const id of [...pairs.flat().filter(Boolean), ...huron.flat().filter(Boolean), ...guyed, ...corner]) assert.ok(drawn.has(id), `${id}`);
 });
