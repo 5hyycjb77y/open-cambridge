@@ -1,0 +1,504 @@
+{
+ "address": "43 Smith Pl",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 2702,
+ "lot": "267D-312",
+ "building_id": "46-37",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   750297.2293240366,
+   2967896.3114143945
+  ],
+  "x_axis_deg": 167.13538173699712,
+  "z0_navd88_ft": 8.234891666666638
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/22550.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:23:53 GMT",
+    "sha256": "bdb290137edaa326a0f57512000288970553c5ba9ba9e53124f6d91e88d67f98"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/22550",
+    "exterior": [
+     [
+      "Style",
+      "SVC-STATION"
+     ],
+     [
+      "Occupancy",
+      "PUB UTIL REG"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "METAL"
+     ],
+     [
+      "Roof Material",
+      "METAL"
+     ],
+     [
+      "Year Built",
+      "1951"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 64,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 64,
+   "covered": 1.0,
+   "median_ft": 0.53,
+   "bias_ft": -0.53,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 0,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 21
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "43 Smith Pl",
+  "notes": [
+   "The photo shows two metal sheds behind a fence. This row is the far one, on the right. A camera fitted to the near shed alone put the far shed within about 20 px of 1300 when the near one was taken as the City building next door. The opposite order missed by 55 to 128 px.",
+   "The final camera uses roof and ground corners of both sheds. The near shed is a separate building and is not modeled here.",
+   "The laser survey labels this roof as vegetation. Smooth patches inside the footprint were relabeled as roof for the measurement, about 100 returns.",
+   "The wall fan is round in the photo and is drawn as a box.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/22550.jpg (SHA-256 bdb290137edaa326a0f57512000288970553c5ba9ba9e53124f6d91e88d67f98, date unknown), corners missed by a median 4.2 px of 1600. Photo check before that: flagged (almost no openings read).",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the right wall or the back. They are drawn plain, which does not mean they are blank.",
+   "The left wall is seen through two layers of chain-link fence, and the near shed hides its rear part. The door outline is read from faint lines around two louvers.",
+   "The automatic check flags this model for having few openings. The two walls in the photo show only one door and no windows."
+  ],
+  "colors": {
+   "metal": "#a9bccb",
+   "trim": "#a3b2bf",
+   "door": "#a3b4c4",
+   "roof": "#4a4d50",
+   "concrete": "#8b9197",
+   "frame": "#dbe1e6",
+   "panel": "#8697a6"
+  },
+  "blank": [
+   "front A",
+   "right A",
+   "back A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -6.6,
+     6.5,
+     -7.4,
+     7.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.046,
+       0.027,
+       9.28
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0.3,
+    "thick": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "door louver upper frame",
+    "area": [
+     -4.0,
+     -1.7,
+     7.050000000000001,
+     7.5
+    ],
+    "z": [
+     5.4,
+     7.0
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver upper slat 1",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     5.5,
+     5.62
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver upper slat 2",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     5.75,
+     5.87
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver upper slat 3",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     6.0,
+     6.12
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver upper slat 4",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     6.25,
+     6.37
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver upper slat 5",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     6.5,
+     6.62
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver upper slat 6",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     6.75,
+     6.87
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver lower frame",
+    "area": [
+     -4.0,
+     -1.7,
+     7.050000000000001,
+     7.5
+    ],
+    "z": [
+     1.0,
+     2.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver lower slat 1",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     1.1,
+     1.22
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver lower slat 2",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     1.35,
+     1.47
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver lower slat 3",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     1.6,
+     1.72
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver lower slat 4",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     1.85,
+     1.97
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver lower slat 5",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     2.1,
+     2.22
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door louver lower slat 6",
+    "area": [
+     -3.9,
+     -1.8,
+     7.45,
+     7.57
+    ],
+    "z": [
+     2.35,
+     2.47
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door panel",
+    "area": [
+     -4.05,
+     -1.25,
+     7.0,
+     7.25
+    ],
+    "z": [
+     1.2,
+     7.75
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wall fan hood",
+    "area": [
+     -7.7,
+     -6.55,
+     -7.2,
+     -5.6
+    ],
+    "z": [
+     6.2,
+     7.8
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "roof drain",
+    "at": [
+     [
+      -6.7299999999999995,
+      -2.1
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     8.2,
+     9.35
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "wall base",
+    "area": [
+     -6.659999999999999,
+     6.56,
+     -7.46,
+     7.46
+    ],
+    "z": [
+     "ground",
+     0.95
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "left A door 1",
+    "wall": "left",
+    "at": 7.4,
+    "from": "photo",
+    "box": [
+     -4.39,
+     -0.95,
+     0.67,
+     7.99
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -6.9,
+    7.8,
+    9.3
+   ],
+   "A.fr": [
+    -6.9,
+    -7.7,
+    9.3
+   ],
+   "A.bl": [
+    6.6,
+    7.8,
+    8.9
+   ],
+   "A.br": [
+    6.6,
+    -7.7,
+    8.9
+   ]
+  }
+ }
+}

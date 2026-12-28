@@ -1,0 +1,989 @@
+{
+ "address": "42-44 Spinelli Pl",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3,
+ "lot": "267D-333",
+ "building_id": "46-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   749934.1013380584,
+   2968148.0148683814
+  ],
+  "x_axis_deg": -12.9302870068639,
+  "z0_navd88_ft": 6.692899999999881
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/22560.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:51:53 GMT",
+    "sha256": "a56419ff8b89ebf9a2fb25f3d2b35784dccbb730b35a3ce2b98ea3f57ec9ff13"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/22560.jpg",
+    "taken": "2018-12-11",
+    "server_date": "Wed, 24 Feb 2021 19:41:34 GMT",
+    "sha256": "77c7eb0b4fd742481ff6edcef60fe7dd2001bb88ff0aefe621d4ccb36114d930"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/22560",
+    "exterior": [
+     [
+      "Style",
+      "LIFE SCIENCE LAB"
+     ],
+     [
+      "Occupancy",
+      "HIGH-TECH"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "TILT PANEL"
+     ],
+     [
+      "Roof Material",
+      "RUBBER-MEMBRAN"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "14170"
+     ],
+     [
+      "Year Built",
+      "2018"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-27"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 11581,
+   "covered": 1.0,
+   "median_ft": 0.17,
+   "bias_ft": 0.1,
+   "within_1ft": 0.911,
+   "over_3ft": 0.075,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 11581,
+   "covered": 1.0,
+   "median_ft": 1.36,
+   "bias_ft": 1.33,
+   "within_1ft": 0.028,
+   "over_3ft": 0.046
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 13652,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 22,
+   "photo": 31,
+   "guess": 21
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "42-44 Spinelli Pl",
+  "notes": [
+   "Read from the 2018 photo of the front corner. The wall carries the number 44, which matches the address, and the camera solved on the front corners and the far left corner of this footprint. The long flat roof fits the laser.",
+   "The other saved photo shows brick and gray walls across a parking lot. It could not be placed on this footprint and was not used.",
+   "Measured in the photo: the front window strip, the front service door and end window, four window strips on the left side, the corner canopy, and the concrete base below about 6.8 ft. The left side changes from metal panels to brick a little past the entry.",
+   "The raised boxes on the roof are mechanical units measured by the laser. Their metal color is a guess.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/cambma-images-2021/22560.jpg (SHA-256 77c7eb0b4fd742481ff6edcef60fe7dd2001bb88ff0aefe621d4ccb36114d930, taken 2018-12-11), corners missed by a median 0.5 px of 1024. Photo check before that: flagged (0 openings off the wall, 2 an odd size).",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the right side or the back. They are left without openings, which does not mean they have none. The change from metal to brick on the right side only repeats the left side.",
+   "The brick part of the left side has a row of windows in the photo, but the view is too steep to measure them. Their number, widths and spacing are guesses.",
+   "The entry door, landing, stairs and entry canopy are placed only to within several feet along the wall. The ramp beside the stairs and all railings are left out.",
+   "A tree covers the middle of the front window strip. Its six equal panes are inferred from the joints that show. The size check flags this strip because its panes are a little over 6 ft wide. The first joint in the photo supports that width.",
+   "The front service door is partly hidden by a utility box. How it is reached is not shown, so it has no steps.",
+   "The front bank and the block retaining wall are not modeled."
+  ],
+  "colors": {
+   "panel": "#bfc2cc",
+   "brick": "#7b5547",
+   "concrete": "#8f8e8b",
+   "metal": "#a7a9aa",
+   "trim": "#3a3d42",
+   "frame": "#43464b",
+   "door": "#3a3230",
+   "roof": "#9a9a97"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     6.8
+    ],
+    "color": "#8f8e8b"
+   }
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -4,
+      -31
+     ],
+     [
+      -111.3,
+      -31
+     ],
+     [
+      -111.3,
+      30.5
+     ],
+     [
+      -4,
+      30.5
+     ]
+    ],
+    "top": 22.11,
+    "material": "panel",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat roof, mean miss 0.37 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     3.8,
+     22.5,
+     -24.1,
+     -0.8
+    ],
+    "base": 21.1,
+    "top": {
+     "planes": [
+      [
+       0.488,
+       0.0,
+       23.31
+      ],
+      [
+       -0.488,
+       0.0,
+       41.35
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "metal",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     -36.3,
+     -16.0,
+     -22.5,
+     -1.7
+    ],
+    "base": 21.1,
+    "top": {
+     "planes": [
+      [
+       0.424,
+       0.0,
+       40.65
+      ],
+      [
+       -0.424,
+       0.0,
+       23.68
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "metal",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 3",
+    "area": [
+     -80.5,
+     -67.9,
+     -1.4,
+     3.1
+    ],
+    "base": 21.1,
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       30.57
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "metal",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 4",
+    "area": [
+     23.1,
+     29.3,
+     -18.7,
+     7.2
+    ],
+    "base": 21.1,
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       26.36
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "metal",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 5",
+    "area": [
+     -57.3,
+     -48.3,
+     16.0,
+     22.0
+    ],
+    "base": 21.1,
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       27.15
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "metal",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 6",
+    "area": [
+     54.1,
+     59.2,
+     -18.3,
+     -5.0
+    ],
+    "base": 21.1,
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.0,
+       26.1
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "metal",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 7",
+    "area": [
+     -60.2,
+     -50.7,
+     -12.7,
+     0.1
+    ],
+    "base": 21.1,
+    "top": {
+     "planes": [
+      [
+       0.354,
+       0.0,
+       45.44
+      ],
+      [
+       -0.354,
+       0.0,
+       7.67
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "metal",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 8",
+    "area": [
+     -96.1,
+     -91.9,
+     -23.8,
+     -17.3
+    ],
+    "z": [
+     19.1,
+     26.8
+    ],
+    "material": "metal",
+    "cap": {
+     "h": 0.3,
+     "out": 0
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "brick wing",
+    "area": [
+     [
+      110,
+      -31
+     ],
+     [
+      -4,
+      -31
+     ],
+     [
+      -4,
+      30.5
+     ],
+     [
+      29,
+      30.5
+     ],
+     [
+      29,
+      31.9
+     ],
+     [
+      110,
+      31.9
+     ]
+    ],
+    "top": 22.11,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser",
+    "note": "same flat roof as the front part; the change to brick is read from the photo"
+   },
+   {
+    "type": "block",
+    "name": "corner canopy left",
+    "area": [
+     -112.8,
+     -99.2,
+     30.3,
+     32.3
+    ],
+    "z": [
+     15.4,
+     16.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner canopy front",
+    "area": [
+     -112.8,
+     -111.1,
+     20.5,
+     32.3
+    ],
+    "z": [
+     15.4,
+     16.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry canopy",
+    "area": [
+     -30,
+     -6,
+     30.3,
+     32.4
+    ],
+    "z": [
+     16.1,
+     16.9
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "left",
+    "at": 30.5,
+    "box": [
+     -19,
+     -12,
+     7.1,
+     14.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry landing",
+    "area": [
+     -23,
+     -4,
+     30.3,
+     35.8
+    ],
+    "z": [
+     "ground",
+     7.0
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -23,
+    "z": 7.0,
+    "span": [
+     30.5,
+     35.8
+    ],
+    "count": 12,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "brick window 1",
+    "wall": "left",
+    "at": 30.5,
+    "box": [
+     -2.8,
+     8,
+     10.1,
+     14.8
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "brick window 2",
+    "wall": "left",
+    "at": 30.5,
+    "box": [
+     11,
+     22,
+     10.1,
+     14.8
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "brick window 3",
+    "wall": "left",
+    "at": 31.9,
+    "box": [
+     31,
+     43,
+     10.1,
+     14.8
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "brick window 4",
+    "wall": "left",
+    "at": 31.9,
+    "box": [
+     47,
+     59,
+     10.1,
+     14.8
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "brick window 5",
+    "wall": "left",
+    "at": 31.9,
+    "box": [
+     63,
+     75,
+     10.1,
+     14.8
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "brick window 6",
+    "wall": "left",
+    "at": 31.9,
+    "box": [
+     79,
+     91,
+     10.1,
+     14.8
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "brick window 7",
+    "wall": "left",
+    "at": 31.9,
+    "box": [
+     95,
+     106,
+     10.1,
+     14.8
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -111.3,
+    "from": "photo",
+    "style": "casement",
+    "trim": "none",
+    "box": [
+     -28.48,
+     -25.91,
+     10.45,
+     15.24
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -111.3,
+    "from": "photo",
+    "panes": 3,
+    "post": 0.2,
+    "style": "casement",
+    "trim": "none",
+    "box": [
+     10.06,
+     28.65,
+     10.56,
+     15.06
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -111.3,
+    "from": "photo",
+    "panes": 3,
+    "post": 0.2,
+    "style": "casement",
+    "trim": "none",
+    "box": [
+     -10.23,
+     9.83,
+     10.36,
+     14.74
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -111.3,
+    "from": "photo",
+    "box": [
+     -21.0,
+     -18.98,
+     7.07,
+     13.64
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 1",
+    "wall": "left",
+    "at": 30.5,
+    "from": "photo",
+    "panes": 5,
+    "post": 0.3,
+    "style": "casement",
+    "trim": "none",
+    "box": [
+     -109.64,
+     -91.15,
+     9.8,
+     15.46
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 2",
+    "wall": "left",
+    "at": 30.5,
+    "from": "photo",
+    "panes": 4,
+    "post": 0.3,
+    "style": "casement",
+    "trim": "none",
+    "box": [
+     -89.45,
+     -69.29,
+     10.22,
+     15.89
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 3",
+    "wall": "left",
+    "at": 30.5,
+    "from": "photo",
+    "panes": 4,
+    "post": 0.3,
+    "style": "casement",
+    "trim": "none",
+    "box": [
+     -68.73,
+     -50.37,
+     10.51,
+     15.76
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 4",
+    "wall": "left",
+    "at": 30.5,
+    "from": "photo",
+    "panes": 4,
+    "post": 0.3,
+    "style": "casement",
+    "trim": "none",
+    "box": [
+     -47.87,
+     -27.8,
+     10.85,
+     16.36
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -111.3,
+    31.0,
+    22.1
+   ],
+   "A.fr": [
+    -111.3,
+    -31.0,
+    22.1
+   ],
+   "A.bl": [
+    110.0,
+    31.0,
+    22.1
+   ],
+   "A.br": [
+    110.0,
+    -31.0,
+    22.1
+   ],
+   "d1.fl": [
+    3.8,
+    -0.8,
+    25.2
+   ],
+   "d1.fr": [
+    3.8,
+    -24.1,
+    25.2
+   ],
+   "d1.bl": [
+    22.5,
+    -0.8,
+    30.4
+   ],
+   "d1.br": [
+    22.5,
+    -24.1,
+    30.4
+   ],
+   "d1.r0": [
+    18.3,
+    -24.1,
+    32.1
+   ],
+   "d1.r1": [
+    18.3,
+    -0.8,
+    32.1
+   ],
+   "d2.fl": [
+    -36.3,
+    -1.7,
+    25.3
+   ],
+   "d2.fr": [
+    -36.3,
+    -22.5,
+    25.3
+   ],
+   "d2.bl": [
+    -16.0,
+    -1.7,
+    30.5
+   ],
+   "d2.br": [
+    -16.0,
+    -22.5,
+    30.5
+   ],
+   "d2.r0": [
+    -20.1,
+    -22.5,
+    32.0
+   ],
+   "d2.r1": [
+    -20.1,
+    -1.7,
+    32.0
+   ],
+   "d3.fl": [
+    -80.5,
+    3.1,
+    30.6
+   ],
+   "d3.fr": [
+    -80.5,
+    -1.4,
+    30.6
+   ],
+   "d3.bl": [
+    -67.9,
+    3.1,
+    30.6
+   ],
+   "d3.br": [
+    -67.9,
+    -1.4,
+    30.6
+   ],
+   "d4.fl": [
+    23.1,
+    7.2,
+    26.4
+   ],
+   "d4.fr": [
+    23.1,
+    -18.7,
+    26.4
+   ],
+   "d4.bl": [
+    29.3,
+    7.2,
+    26.4
+   ],
+   "d4.br": [
+    29.3,
+    -18.7,
+    26.4
+   ],
+   "d5.fl": [
+    -57.3,
+    22.0,
+    27.1
+   ],
+   "d5.fr": [
+    -57.3,
+    16.0,
+    27.1
+   ],
+   "d5.bl": [
+    -48.3,
+    22.0,
+    27.1
+   ],
+   "d5.br": [
+    -48.3,
+    16.0,
+    27.1
+   ],
+   "d6.fl": [
+    54.1,
+    -5.0,
+    26.1
+   ],
+   "d6.fr": [
+    54.1,
+    -18.3,
+    26.1
+   ],
+   "d6.bl": [
+    59.2,
+    -5.0,
+    26.1
+   ],
+   "d6.br": [
+    59.2,
+    -18.3,
+    26.1
+   ],
+   "d7.fl": [
+    -60.2,
+    0.1,
+    24.1
+   ],
+   "d7.fr": [
+    -60.2,
+    -12.7,
+    24.1
+   ],
+   "d7.bl": [
+    -50.7,
+    0.1,
+    25.6
+   ],
+   "d7.br": [
+    -50.7,
+    -12.7,
+    25.6
+   ],
+   "d7.r0": [
+    -53.4,
+    -12.7,
+    26.4
+   ],
+   "d7.r1": [
+    -53.4,
+    0.1,
+    26.4
+   ],
+   "c8.fl": [
+    -96.1,
+    -17.3,
+    26.8
+   ],
+   "c8.fr": [
+    -96.1,
+    -23.8,
+    26.8
+   ],
+   "c8.bl": [
+    -91.9,
+    -17.3,
+    26.8
+   ],
+   "c8.br": [
+    -91.9,
+    -23.8,
+    26.8
+   ]
+  }
+ }
+}

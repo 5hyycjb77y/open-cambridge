@@ -1,0 +1,839 @@
+{
+ "address": "460-462 Putnam Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3869,
+ "lot": "102-45",
+ "building_id": "711-28",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761455.4820125719,
+   2956063.9404231114
+  ],
+  "x_axis_deg": 53.434134110110975,
+  "z0_navd88_ft": 15.452725000000118
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6018.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:36:46 GMT",
+    "sha256": "519432473a002be3f1da1e2c1f1b19e9f9259da9f57ea139e4002565b988c7bc"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6018",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2413"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1184,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.0,
+   "within_1ft": 0.966,
+   "over_3ft": 0.034,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1184,
+   "covered": 1.0,
+   "median_ft": 0.78,
+   "bias_ft": 0.59,
+   "within_1ft": 0.563,
+   "over_3ft": 0.03
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1499,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "guess": 61,
+   "photo": 38
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "460-462 Putnam Ave",
+  "notes": [
+   "Photo match: gable front, right front corner, eave length along the right side, one-story wing and bay on the left, center door under a canopy, and a front bay on the right match this footprint and laser (eaves 25 ft, ridge 34 ft). The other building on the lot, row 3887, is a 36 ft flat-roofed block with two bays, so the photo cannot be it.",
+   "Main walls were set inside the laser roof edge by 0.8 to 1.5 ft, as the photo shows eaves.",
+   "The right front bay was placed from the photo. Its right end is about 1.4 ft farther right than in the City footprint. The camera marks for roof corners were moved up to 0.8 ft from the drafted corners toward the laser's outermost points, and the front bay's by up to 0.3 ft.",
+   "Read from the photo: attic window, one second-floor window, right bay windows, left bay front window, door, two upper and one lower window on the right wall.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/6018.jpg (SHA-256 519432473a002be3f1da1e2c1f1b19e9f9259da9f57ea139e4002565b988c7bc, date unknown), corners missed by a median 7.3 px of 1600. Photo check before that: passed.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The left half of the front is behind a tree. A second-floor window is likely there but was not added.",
+   "The left and back walls and the rear wing are not in the photo. Their windows are guesses.",
+   "The left bay is mostly behind leaves. Its shape is from the laser and footprint, adjusted to the photo, and its slanted windows are repeated from the front one.",
+   "The lower edge of the door is behind a rail and the bottom of the lower right window is behind a hedge. Both are extrapolated.",
+   "The entry steps are generic. The real ones have a landing with railings.",
+   "A small red-roofed canopy near the back of the right wall is mostly behind trees and was left out. The small hood over the lower right window is also not modeled."
+  ],
+  "colors": {
+   "wood": "#d3dae4",
+   "trim": "#e6ecf2",
+   "frame": "#e6ecf2",
+   "door": "#33302f"
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -24.7,
+     9.2,
+     -15.9,
+     8.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.659,
+       36.27
+      ],
+      [
+       0.0,
+       -0.659,
+       30.96
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.6,
+     0.8,
+     1.5
+    ],
+    "note": "gable roof, mean miss 0.11 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -24.7,
+     9.5,
+     7.6,
+     15.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.111,
+       12.65
+      ],
+      [
+       0.0,
+       -0.111,
+       14.73
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.22 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      8.2,
+      7.3
+     ],
+     [
+      32.4,
+      7.3
+     ],
+     [
+      32.4,
+      -8.4
+     ],
+     [
+      8.2,
+      -8.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.14,
+       0.0,
+       21.98
+      ],
+      [
+       -0.14,
+       0.0,
+       25.67
+      ],
+      [
+       0.0,
+       0.14,
+       23.41
+      ],
+      [
+       0.0,
+       -0.14,
+       23.25
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "hip roof, mean miss 0.26 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay 1",
+    "area": [
+     [
+      28.5,
+      6.1
+     ],
+     [
+      8.3,
+      6.1
+     ],
+     [
+      8.3,
+      14.8
+     ],
+     [
+      19.1,
+      14.8
+     ],
+     [
+      19.1,
+      8.1
+     ],
+     [
+      26.4,
+      8.1
+     ],
+     [
+      26.4,
+      6.8
+     ],
+     [
+      28.5,
+      6.8
+     ]
+    ],
+    "top": 13.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -26.0,
+    "z": 3.07,
+    "span": [
+     -0.38,
+     4.72
+    ],
+    "count": 5,
+    "run": 1.15,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "side bay r",
+    "area": [
+     [
+      -24.2,
+      -3.2
+     ],
+     [
+      -24.7,
+      -3.2
+     ],
+     [
+      -26.8,
+      -5.6
+     ],
+     [
+      -26.8,
+      -9.5
+     ],
+     [
+      -24.7,
+      -12.0
+     ],
+     [
+      -24.2,
+      -12.0
+     ]
+    ],
+    "top": 12.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.7,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "side bay l",
+    "area": [
+     [
+      -24.2,
+      6.0
+     ],
+     [
+      -24.7,
+      6.0
+     ],
+     [
+      -26.4,
+      8.2
+     ],
+     [
+      -26.4,
+      12.8
+     ],
+     [
+      -24.7,
+      15.1
+     ],
+     [
+      -24.2,
+      15.1
+     ]
+    ],
+    "top": 12.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "canopy",
+    "area": [
+     -27.0,
+     -24.5,
+     -1.4,
+     8.6
+    ],
+    "z": [
+     11.3,
+     12.2
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -24.7,
+    "from": "photo",
+    "box": [
+     -6.23,
+     -3.34,
+     24.45,
+     29.15
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -24.7,
+    "from": "photo",
+    "box": [
+     -9.63,
+     -6.21,
+     15.0,
+     20.43
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -24.7,
+    "from": "photo",
+    "box": [
+     0.08,
+     4.26,
+     3.07,
+     9.42
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front bay r window 1",
+    "wall": "front",
+    "at": -26.8,
+    "from": "photo",
+    "box": [
+     -9.32,
+     -6.66,
+     4.24,
+     9.85
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front bay l window 1",
+    "wall": "front",
+    "at": -26.4,
+    "from": "photo",
+    "box": [
+     8.53,
+     12.21,
+     3.48,
+     9.11
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 1",
+    "wall": "right",
+    "at": -15.9,
+    "from": "photo",
+    "box": [
+     -18.49,
+     -15.39,
+     15.32,
+     19.78
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 2",
+    "wall": "right",
+    "at": -15.9,
+    "from": "photo",
+    "box": [
+     -0.07,
+     2.87,
+     14.58,
+     20.42
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 3",
+    "wall": "right",
+    "at": -15.9,
+    "from": "photo",
+    "box": [
+     -18.05,
+     -15.47,
+     4.45,
+     10.5
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side bay r side 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.2445218719101976,
+     1.2445218719101976,
+     4.2,
+     9.8
+    ],
+    "turn": [
+     -25.75,
+     -4.4,
+     -41.185925165709676
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay r side 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.282482771731451,
+     1.282482771731451,
+     4.3,
+     10.0
+    ],
+    "turn": [
+     -25.75,
+     -10.75,
+     -319.9697407281103
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay l side 3",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.040143877445784,
+     1.040143877445784,
+     3.5,
+     9.1
+    ],
+    "turn": [
+     -25.55,
+     7.1,
+     -322.30575953331083
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay l side 4",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.0800349646075085,
+     1.0800349646075085,
+     3.5,
+     9.1
+    ],
+    "turn": [
+     -25.55,
+     13.95,
+     -36.46923439005187
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "back A 0",
+    "wall": "back",
+    "at": 9.2,
+    "centers": [
+     -11.9
+    ],
+    "width": 2.6,
+    "z": [
+     4.2,
+     9.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 1",
+    "wall": "back",
+    "at": 9.2,
+    "centers": [
+     -11.9
+    ],
+    "width": 2.9,
+    "z": [
+     15.0,
+     20.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left B 2",
+    "wall": "left",
+    "at": 15.2,
+    "centers": [
+     -20.0,
+     -11.6,
+     -3.3,
+     5.1
+    ],
+    "width": 3.7,
+    "z": [
+     4.2,
+     9.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back C 3",
+    "wall": "back",
+    "at": 32.4,
+    "centers": [
+     -4.2,
+     3.4
+    ],
+    "width": 2.6,
+    "z": [
+     4.2,
+     9.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back C 4",
+    "wall": "back",
+    "at": 32.4,
+    "centers": [
+     -4.2,
+     3.4
+    ],
+    "width": 2.9,
+    "z": [
+     15.0,
+     20.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left C 5",
+    "wall": "left",
+    "at": 7.3,
+    "centers": [
+     29.4
+    ],
+    "width": 2.6,
+    "z": [
+     4.2,
+     9.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left C 6",
+    "wall": "left",
+    "at": 7.3,
+    "centers": [
+     29.4
+    ],
+    "width": 2.9,
+    "z": [
+     15.0,
+     20.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right C 7",
+    "wall": "right",
+    "at": -8.4,
+    "centers": [
+     13.0,
+     20.7,
+     28.4
+    ],
+    "width": 2.6,
+    "z": [
+     4.2,
+     9.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right C 8",
+    "wall": "right",
+    "at": -8.4,
+    "centers": [
+     13.0,
+     20.7,
+     28.4
+    ],
+    "width": 2.9,
+    "z": [
+     15.0,
+     20.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back bay 1 9",
+    "wall": "back",
+    "at": 19.1,
+    "centers": [
+     11.1
+    ],
+    "width": 2.6,
+    "z": [
+     4.2,
+     9.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left bay 1 10",
+    "wall": "left",
+    "at": 14.8,
+    "centers": [
+     13.8
+    ],
+    "width": 3.7,
+    "z": [
+     4.2,
+     9.8
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -24.6,
+    8.8,
+    25.2
+   ],
+   "A.fr": [
+    -24.6,
+    -16.8,
+    25.2
+   ],
+   "A.bl": [
+    9.4,
+    8.8,
+    25.2
+   ],
+   "A.br": [
+    9.4,
+    -16.8,
+    25.2
+   ],
+   "A.r0": [
+    -24.6,
+    -4.0,
+    33.6
+   ],
+   "A.r1": [
+    9.4,
+    -4.0,
+    33.6
+   ],
+   "B.fl": [
+    -24.6,
+    15.2,
+    13.0
+   ],
+   "B.fr": [
+    -24.6,
+    8.8,
+    13.6
+   ],
+   "B.bl": [
+    9.4,
+    15.2,
+    13.0
+   ],
+   "B.br": [
+    9.4,
+    8.8,
+    13.6
+   ],
+   "C.fl": [
+    9.4,
+    7.2,
+    22.2
+   ],
+   "C.fr": [
+    9.4,
+    -8.3,
+    22.2
+   ],
+   "C.bl": [
+    33.4,
+    7.2,
+    21.0
+   ],
+   "C.br": [
+    33.4,
+    -8.3,
+    21.0
+   ],
+   "C.r0": [
+    9.4,
+    -0.6,
+    23.2
+   ],
+   "C.r1": [
+    18.4,
+    -0.6,
+    23.1
+   ]
+  }
+ }
+}

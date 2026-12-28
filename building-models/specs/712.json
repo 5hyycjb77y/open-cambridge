@@ -1,0 +1,446 @@
+{
+ "address": "478 Cambridge St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 712,
+ "lot": "23-57",
+ "building_id": "432-31",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768481.0054580657,
+   2960588.6535368483
+  ],
+  "x_axis_deg": -98.97064403813701,
+  "z0_navd88_ft": 18.996024999999882
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1056.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:52:37 GMT",
+    "sha256": "c3d2af1beb8a509fdcf8f10afb6aa81278865de10744c866dac69780b202815c"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1056",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "MULTIUSE-RES-COM"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "ALUMNM-VINYL"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "749"
+     ],
+     [
+      "Year Built",
+      "1880"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 291,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.997,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 291,
+   "covered": 1.0,
+   "median_ft": 0.6,
+   "bias_ft": -0.6,
+   "within_1ft": 0.546,
+   "over_3ft": 0.003
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 410,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "photo": 10,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "478 Cambridge St",
+  "notes": [
+   "Assessor photo, undated (saved copy, file time May 2019). Match: house number 478 is beside the door. The small gabled house has a gabled door hood and a gabled bump-out at the right front, both on the City footprint and in the laser, and a small shed stands in front as on the plan. It is not the larger building at the front of the lot.",
+   "Roof, hood and bump-out from the laser. Front door, windows and stoop from the photo.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/1056.jpg (SHA-256 c3d2af1beb8a509fdcf8f10afb6aa81278865de10744c866dac69780b202815c, date unknown), corners missed by a median 4.3 px of 1600. Photo check before that: passed.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "Left, right and back walls are not in any photo; their windows are guesses.",
+   "A pole hides part of the bump-out's left window, so its width is a guess. A shed hides the bump-out's front.",
+   "The front windows may have two panes over two; the center line could be a storm window or curtain."
+  ],
+  "colors": {
+   "wood": "#4f3034",
+   "trim": "#dcdde0",
+   "frame": "#d5d8d8",
+   "door": "#cfd0c4",
+   "roof": "#a09a8a",
+   "stoop": "#7a4b48"
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -7.4,
+     9.7,
+     -11.5,
+     12.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.909,
+       0,
+       22.0
+      ],
+      [
+       -0.909,
+       0,
+       24.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay 1",
+    "area": [
+     -13.5,
+     -7.0,
+     -11.6,
+     -6.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.76,
+       17.2
+      ],
+      [
+       0,
+       -0.86,
+       2.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "hood",
+    "area": [
+     -10.7,
+     -7.0,
+     -2.6,
+     3.6
+    ],
+    "base": 8.7,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.36,
+       10.2
+      ],
+      [
+       0,
+       -0.36,
+       10.55
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -7.4,
+    "glass_from": 0.8,
+    "from": "photo",
+    "box": [
+     -0.26,
+     2.26,
+     0.54,
+     7.59
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side bay window",
+    "wall": "left",
+    "at": -6.1,
+    "box": [
+     -12.7,
+     -10.2,
+     2.8,
+     7.1
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front stoop",
+    "area": [
+     -11.7,
+     -7.4,
+     -1.1,
+     4.0
+    ],
+    "z": [
+     "ground",
+     0.45
+    ],
+    "material": "stoop",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -7.4,
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "box": [
+     6.81,
+     10.11,
+     2.65,
+     8.83
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -7.4,
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "box": [
+     -6.08,
+     -3.06,
+     2.27,
+     8.54
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 0",
+    "wall": "back",
+    "at": 9.7,
+    "centers": [
+     -7.2,
+     0.5,
+     8.2
+    ],
+    "width": 3.0,
+    "z": [
+     2.5,
+     8.7
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "fill",
+    "name": "left A 1",
+    "wall": "left",
+    "at": 12.5,
+    "centers": [
+     -2.8,
+     5.5
+    ],
+    "width": 3.3,
+    "z": [
+     2.5,
+     8.7
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "fill",
+    "name": "left A 2",
+    "wall": "left",
+    "at": 12.5,
+    "centers": [
+     -2.8,
+     5.5
+    ],
+    "width": 2.8,
+    "z": [
+     12.2,
+     18.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 3",
+    "wall": "right",
+    "at": -11.5,
+    "centers": [
+     -2.8,
+     5.5
+    ],
+    "width": 3.0,
+    "z": [
+     2.5,
+     8.7
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "fill",
+    "name": "right A 4",
+    "wall": "right",
+    "at": -11.5,
+    "centers": [
+     -2.8,
+     5.5
+    ],
+    "width": 2.8,
+    "z": [
+     12.2,
+     18.4
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -7.8,
+    13.0,
+    14.9
+   ],
+   "A.fr": [
+    -7.8,
+    -12.0,
+    14.9
+   ],
+   "A.bl": [
+    10.2,
+    13.0,
+    15.5
+   ],
+   "A.br": [
+    10.2,
+    -12.0,
+    15.5
+   ],
+   "A.r0": [
+    1.4,
+    -12.0,
+    23.2
+   ],
+   "A.r1": [
+    1.4,
+    13.0,
+    23.2
+   ]
+  }
+ }
+}

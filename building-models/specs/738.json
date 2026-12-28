@@ -1,0 +1,400 @@
+{
+ "address": "9 Murdock St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 738,
+ "lot": "87-42",
+ "building_id": "415-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764562.9629296958,
+   2960666.700315103
+  ],
+  "x_axis_deg": 151.72512859684636,
+  "z0_navd88_ft": 11.876616666666683
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4274.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:09:31 GMT",
+    "sha256": "57d7d4cdc34758a095d0996f886b4326e550ed3e9fbbd18d657754688bd89577"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4274",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "725"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 267,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.01,
+   "within_1ft": 0.989,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 267,
+   "covered": 1.0,
+   "median_ft": 0.54,
+   "bias_ft": -0.54,
+   "within_1ft": 0.978,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 434,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "photo": 20,
+   "guess": 12
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "9 Murdock St",
+  "notes": [
+   "Assessor photo, undated (saved copy, file time May 2019). Match: number 9 is beside the door, a brick building stands close on the left, and the 23.6 by 19.6 ft footprint and 19 ft ridge fit.",
+   "The laser shows a shed dormer along nearly the whole left slope, starting about 1.5 ft behind the front gable. Its front end is faintly visible above the left rake in the photo.",
+   "The shed-roofed porch height and depth come from the laser. One roof corner misses by 28 px of 1600, at the left eave, which is partly behind leaves.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/4274.jpg (SHA-256 57d7d4cdc34758a095d0996f886b4326e550ed3e9fbbd18d657754688bd89577, date unknown), corners missed by a median 6.9 px of 1600. Photo check before that: passed.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "Left and back walls are not in any photo; their windows are guesses, including any on the dormer.",
+   "Trees hide much of the right wall. Its two windows are seen almost edge-on; their size and place are rough, and there may be others.",
+   "A fence hides the foot of the front wall and the porch floor. Porch rails are left out."
+  ],
+  "colors": {
+   "wood": "#d6ceb2",
+   "trim": "#d5d6dc",
+   "frame": "#d5d6dc",
+   "door": "#cfd0d6",
+   "roof": "#7f8083"
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -11.3,
+     11.2,
+     -9.7,
+     9.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.632,
+       19.2
+      ],
+      [
+       0,
+       -0.632,
+       19.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.8,
+     0.5,
+     0.8
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     -9.8,
+     11.2,
+     0.2,
+     9.6
+    ],
+    "base": 10,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.251,
+       19.39
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -15.2,
+     -11.3,
+     -9.3,
+     -3.0
+    ],
+    "base": 8.0,
+    "top": {
+     "planes": [
+      [
+       0.62,
+       0,
+       18.8
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "thick": 0.7,
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -14.6,
+      -3.4
+     ],
+     [
+      -14.6,
+      -8.8
+     ]
+    ],
+    "z": [
+     0,
+     8.2
+    ],
+    "d": 0.45,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -11.3,
+    "from": "photo",
+    "box": [
+     4.15,
+     7.08,
+     2.42,
+     8.08
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -11.3,
+    "from": "photo",
+    "box": [
+     -1.4,
+     1.24,
+     2.4,
+     8.05
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -11.3,
+    "from": "photo",
+    "box": [
+     -2.08,
+     0.8,
+     11.38,
+     16.48
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -11.3,
+    "from": "photo",
+    "box": [
+     -7.28,
+     -4.32,
+     0.09,
+     7.43
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 1",
+    "wall": "right",
+    "at": -9.7,
+    "from": "photo",
+    "box": [
+     3.89,
+     6.29,
+     3.57,
+     7.01
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 2",
+    "wall": "right",
+    "at": -9.7,
+    "from": "photo",
+    "box": [
+     -3.28,
+     -0.88,
+     8.24,
+     10.57
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 0",
+    "wall": "back",
+    "at": 11.2,
+    "centers": [
+     -4.6,
+     4.7
+    ],
+    "width": 2.4,
+    "z": [
+     2.4,
+     8.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 1",
+    "wall": "left",
+    "at": 9.4,
+    "centers": [
+     -5.4,
+     5.3
+    ],
+    "width": 2.9,
+    "z": [
+     2.4,
+     8.1
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -11.8,
+    9.7,
+    15.7
+   ],
+   "A.fr": [
+    -11.8,
+    -9.8,
+    13.4
+   ],
+   "A.bl": [
+    11.7,
+    9.7,
+    15.7
+   ],
+   "A.br": [
+    11.7,
+    -9.8,
+    13.4
+   ],
+   "A.r0": [
+    -11.8,
+    2.1,
+    19.7
+   ],
+   "A.r1": [
+    11.7,
+    2.1,
+    19.7
+   ]
+  }
+ }
+}

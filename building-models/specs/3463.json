@@ -1,0 +1,663 @@
+{
+ "address": "24 Kelly Rd",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3463,
+ "lot": "104-131",
+ "building_id": "670-14",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761739.2921010854,
+   2957251.0587318577
+  ],
+  "x_axis_deg": -128.5615105372685,
+  "z0_navd88_ft": 17.224375
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/192616.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:45:16 GMT",
+    "sha256": "ff35e11165a8a045d6bfd5c6b87b79bc6292f4a5b44845083e4177a753c70b4a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/192616",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1498"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 586,
+   "covered": 1.0,
+   "median_ft": 0.15,
+   "bias_ft": 0.09,
+   "within_1ft": 0.776,
+   "over_3ft": 0.188,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 586,
+   "covered": 0.933,
+   "median_ft": 0.17,
+   "bias_ft": -0.04,
+   "within_1ft": 0.764,
+   "over_3ft": 0.152
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 569,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 29,
+   "photo": 17
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "24 Kelly Rd",
+  "notes": [
+   "Rear house of two on the lot, a modern house with horizontal boards, vertical battens and separate roof levels. It matches the laser closely: two front blocks at 31 ft with a recess between, a step down to 26 ft at the right, a planted ledge at 14 ft in the recess, and a tall bay on the left side. The main masses were redrawn from the laser because the draft joined several roofs.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/192616.jpg (SHA-256 ff35e11165a8a045d6bfd5c6b87b79bc6292f4a5b44845083e4177a753c70b4a, date unknown), corners missed by a median 4.4 px of 1600. Photo check before that: flagged (almost no openings read).",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The photo is close and looks steeply up. It shows only the front, part of the left side and the recess. The right, back and courtyard walls are drawn plain, not seen to be blank.",
+   "The laser shows something open 18 to 20 ft up over the left rear terrace, perhaps a trellis or canopy with vines. It is not modeled, and it explains most of the roof points more than 3 ft off.",
+   "The photo puts the underside of the tall side bay about 2 ft farther back than the laser puts the bay. The laser position was kept.",
+   "The ground floor is mostly hidden by a fence and an entrance canopy. The front door was not drawn. Only some of the vertical battens are drawn.",
+   "The photo check flagged that almost no openings were read. Only two windows can be seen, and both are drawn. The recess window continues out of sight to the left."
+  ],
+  "colors": {
+   "wood": "#a3917c",
+   "trim": "#6b6e74",
+   "roof": "#7a7875",
+   "frame": "#a8703f"
+  },
+  "blank": [
+   "front A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -5.0,
+     12.5,
+     -13.0,
+     1.5
+    ],
+    "top": 31.45,
+    "lip": 1.1,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "thick": 0.2
+   },
+   {
+    "type": "mass",
+    "name": "front left block",
+    "area": [
+     -17.2,
+     -4.6,
+     0.8,
+     12.0
+    ],
+    "top": 31.45,
+    "lip": 1.1,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "thick": 0.2
+   },
+   {
+    "type": "mass",
+    "name": "middle block",
+    "area": [
+     -9.0,
+     -4.5,
+     -9.5,
+     1.2
+    ],
+    "top": 31.45,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "thick": 0.2
+   },
+   {
+    "type": "mass",
+    "name": "recess",
+    "area": [
+     -12.7,
+     -8.8,
+     -6,
+     1.2
+    ],
+    "top": 23.9,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "thick": 0.2
+   },
+   {
+    "type": "mass",
+    "name": "planter",
+    "area": [
+     -15.6,
+     -12.4,
+     -6,
+     1.2
+    ],
+    "top": 14.5,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "thick": 0.2
+   },
+   {
+    "type": "mass",
+    "name": "front right block",
+    "area": [
+     -17.2,
+     -4.8,
+     -9.5,
+     -5.5
+    ],
+    "top": 31.45,
+    "lip": 1.1,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "thick": 0.2
+   },
+   {
+    "type": "mass",
+    "name": "right step",
+    "area": [
+     -17.2,
+     -4.8,
+     -13.0,
+     -9.4
+    ],
+    "top": 26.4,
+    "lip": 0.6,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "thick": 0.2
+   },
+   {
+    "type": "mass",
+    "name": "courtyard wing",
+    "area": [
+     -4.4,
+     12.3,
+     1.3,
+     11.8
+    ],
+    "top": 12.2,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "thick": 0.2
+   },
+   {
+    "type": "mass",
+    "name": "back wing",
+    "area": [
+     12.0,
+     15.5,
+     -15.6,
+     24.6
+    ],
+    "top": 10.1,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "thick": 0.2
+   },
+   {
+    "type": "mass",
+    "name": "right wing",
+    "area": [
+     -13.3,
+     -4.6,
+     -16.4,
+     -12.8
+    ],
+    "top": 10.1,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "thick": 0.2
+   },
+   {
+    "type": "mass",
+    "name": "tall bay",
+    "area": [
+     -13.5,
+     -8.4,
+     11.8,
+     14.6
+    ],
+    "base": 13.8,
+    "top": 36.6,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "thick": 0.2
+   },
+   {
+    "type": "mass",
+    "name": "back ledge",
+    "area": [
+     -4.8,
+     -3.7,
+     1.4,
+     9.6
+    ],
+    "top": 25.7,
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.2,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "batten left 1",
+    "area": [
+     -17.5,
+     -17.1,
+     12.0,
+     12.3
+    ],
+    "z": [
+     5,
+     34
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten left 2",
+    "area": [
+     -17.5,
+     -17.1,
+     9.65,
+     9.9
+    ],
+    "z": [
+     3,
+     16
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten left 3",
+    "area": [
+     -17.5,
+     -17.1,
+     8.45,
+     8.7
+    ],
+    "z": [
+     16.1,
+     34
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten left 4",
+    "area": [
+     -17.5,
+     -17.1,
+     3.9,
+     4.15
+    ],
+    "z": [
+     3,
+     34.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten left 5",
+    "area": [
+     -17.5,
+     -17.1,
+     0.7,
+     0.95
+    ],
+    "z": [
+     3,
+     34.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten right 1",
+    "area": [
+     -17.5,
+     -17.1,
+     -5.75,
+     -5.5
+    ],
+    "z": [
+     3,
+     34
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten right 2",
+    "area": [
+     -17.5,
+     -17.1,
+     -9.5,
+     -9.25
+    ],
+    "z": [
+     3,
+     33
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten right side 1",
+    "area": [
+     -13.0,
+     -12.75,
+     -5.6,
+     -5.35
+    ],
+    "z": [
+     14.5,
+     34
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten right side 2",
+    "area": [
+     -15.0,
+     -14.75,
+     -5.6,
+     -5.35
+    ],
+    "z": [
+     14.5,
+     34
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten front ledge",
+    "area": [
+     -17.6,
+     -17.1,
+     0.8,
+     12.0
+    ],
+    "z": [
+     6.4,
+     6.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten window head",
+    "area": [
+     -17.6,
+     -17.1,
+     7.5,
+     12.0
+    ],
+    "z": [
+     16.0,
+     16.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front window",
+    "wall": "front",
+    "at": -17.2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "box": [
+     9.98,
+     11.98,
+     13.75,
+     16.0
+    ]
+   },
+   {
+    "type": "window",
+    "name": "recess window",
+    "wall": "front",
+    "at": -12.7,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "box": [
+     -5.13,
+     -3.37,
+     15.33,
+     20.48
+    ]
+   },
+   {
+    "type": "block",
+    "name": "batten corner 1",
+    "area": [
+     -16.8,
+     -16.5,
+     11.9,
+     12.3
+    ],
+    "z": [
+     5,
+     34
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "batten corner 2",
+    "area": [
+     -16.2,
+     -15.899999999999999,
+     11.9,
+     12.3
+    ],
+    "z": [
+     5,
+     34
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -12.9,
+    12.0,
+    30.7
+   ],
+   "A.fr": [
+    -12.9,
+    -13.0,
+    30.7
+   ],
+   "A.bl": [
+    15.6,
+    12.0,
+    30.7
+   ],
+   "A.br": [
+    15.6,
+    -13.0,
+    30.7
+   ],
+   "B.fl": [
+    -17.4,
+    12.0,
+    31.6
+   ],
+   "B.fr": [
+    -17.4,
+    1.0,
+    31.6
+   ],
+   "B.bl": [
+    -12.9,
+    12.0,
+    31.6
+   ],
+   "B.br": [
+    -12.9,
+    1.0,
+    31.6
+   ],
+   "C.fl": [
+    12.1,
+    25.0,
+    10.1
+   ],
+   "C.fr": [
+    12.1,
+    12.0,
+    10.1
+   ],
+   "C.bl": [
+    15.6,
+    25.0,
+    10.1
+   ],
+   "C.br": [
+    15.6,
+    12.0,
+    10.1
+   ],
+   "d1.fl": [
+    -0.5,
+    2.4,
+    32.4
+   ],
+   "d1.fr": [
+    -0.5,
+    -1.6,
+    32.4
+   ],
+   "d1.bl": [
+    12.7,
+    2.4,
+    32.4
+   ],
+   "d1.br": [
+    12.7,
+    -1.6,
+    32.4
+   ],
+   "c2.fl": [
+    12.2,
+    15.6,
+    18.4
+   ],
+   "c2.fr": [
+    12.2,
+    12.2,
+    18.4
+   ],
+   "c2.bl": [
+    14.1,
+    15.6,
+    18.4
+   ],
+   "c2.br": [
+    14.1,
+    12.2,
+    18.4
+   ]
+  }
+ }
+}

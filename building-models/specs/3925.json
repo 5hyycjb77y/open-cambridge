@@ -1,0 +1,890 @@
+{
+ "address": "149 Hamilton St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3925,
+ "lot": "97-115",
+ "building_id": "710-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762218.9836162748,
+   2956221.854909206
+  ],
+  "x_axis_deg": 52.72900554589696,
+  "z0_navd88_ft": 9.186333333333183
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/5464.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:46:47 GMT",
+    "sha256": "75714b6c9b59ec306f0ef54559cfd0feb84e9186121f7b769a032be076246492"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/194624.jpg",
+    "taken": "2019-04-18",
+    "server_date": "Wed, 24 Feb 2021 20:22:41 GMT",
+    "sha256": "fbe9217ffc64c7ae1595a55b144e6b159d9c025303de18b41386be3c21571617"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5464",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 730,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.03,
+   "within_1ft": 0.984,
+   "over_3ft": 0.005,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 730,
+   "covered": 1.0,
+   "median_ft": 0.62,
+   "bias_ft": 0.62,
+   "within_1ft": 0.985,
+   "over_3ft": 0.005
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1004,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 50,
+   "guess": 13
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "149 Hamilton St",
+  "notes": [
+   "Read from the April 2019 photo, which shows the house number 149 on the entry. The camera comes from the footprint corners and laser heights of the front roof edge, the entry roof and the rear right corner, and all six land within 6 pixels.",
+   "The front and its bay are clapboard. The long right wall is brick. Both show in the photo.",
+   "The roof slopes gently down to the back in the laser survey.",
+   "The bay's right and front windows were measured in the photo. The far left side is seen nearly edge-on, so its window width copies the others.",
+   "The right wall also has one bricked-up upper opening, which is left out.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/cambma-images-2021/194624.jpg (SHA-256 fbe9217ffc64c7ae1595a55b144e6b159d9c025303de18b41386be3c21571617, taken 2019-04-18), corners missed by a median 4.0 px of 1024. Photo check before that: passed.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the left wall or the back. The left wall stands close to the next house and is drawn plain, which does not mean it has no windows. The back windows are guesses.",
+   "A hedge hides the sills of the two rear windows on the right wall's first floor.",
+   "The laser shows a small object about 2 ft above the roof near the right wall. The photo shows only its top. It is drawn as a chimney.",
+   "The storm doors are drawn as plain red doors with glass above."
+  ],
+  "colors": {
+   "wood": "#718578",
+   "brick": "#7a4a3f",
+   "trim": "#dcdccd",
+   "frame": "#e4e1c8",
+   "door": "#8c2b26",
+   "roof": "#5b5c5e",
+   "deck": "#dfddc8",
+   "concrete": "#b9b5ab"
+  },
+  "paint": [
+   {
+    "on": "front section",
+    "z": [
+     -5,
+     2.0
+    ],
+    "color": "#d6d4ca"
+   }
+  ],
+  "blank": [
+   "left A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -22.6,
+      -10.5
+     ],
+     [
+      -22.6,
+      10.3
+     ],
+     [
+      21.1,
+      10.3
+     ],
+     [
+      21.1,
+      9.0
+     ],
+     [
+      27.5,
+      9.0
+     ],
+     [
+      27.5,
+      -5.8
+     ],
+     [
+      21.1,
+      -5.8
+     ],
+     [
+      21.1,
+      -10.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.048,
+       0,
+       23.06
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.1,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front section",
+    "area": [
+     [
+      -22.5,
+      -10.45
+     ],
+     [
+      -22.5,
+      9.9
+     ],
+     [
+      -23.1,
+      9.9
+     ],
+     [
+      -25.4,
+      5.7
+     ],
+     [
+      -25.4,
+      2.0
+     ],
+     [
+      -23.2,
+      -1.8
+     ],
+     [
+      -23.2,
+      -10.45
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.048,
+       0,
+       23.06
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry roof",
+    "area": [
+     -26.5,
+     -22.9,
+     -10.9,
+     -2.0
+    ],
+    "base": 10.6,
+    "top": {
+     "planes": [
+      [
+       0.85,
+       0,
+       33.5
+      ],
+      [
+       0,
+       -0.8,
+       9.4
+      ],
+      [
+       0,
+       0.8,
+       19.7
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.2,
+    "thick": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     10,
+     12.5,
+     -9.8,
+     -6.8
+    ],
+    "z": [
+     21,
+     25.6
+    ],
+    "material": "concrete",
+    "cap": {
+     "h": 0.4,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "side bay window up 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.45,
+     1.57,
+     14.2,
+     19.9
+    ],
+    "turn": [
+     -25.4,
+     3.85,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay window low 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.7,
+     4.8,
+     10.45
+    ],
+    "turn": [
+     -25.4,
+     3.85,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay window up 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.4,
+     1.35,
+     14.3,
+     20.0
+    ],
+    "turn": [
+     -24.3,
+     0.1,
+     30.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay window low 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.4,
+     1.5,
+     4.8,
+     10.45
+    ],
+    "turn": [
+     -24.3,
+     0.1,
+     30.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay window up 3",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.4,
+     1.4,
+     14.2,
+     19.9
+    ],
+    "turn": [
+     -24.25,
+     7.8,
+     -28.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay window low 3",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.4,
+     1.4,
+     4.8,
+     10.45
+    ],
+    "turn": [
+     -24.25,
+     7.8,
+     -28.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "area": [
+     [
+      -22.7,
+      -10.7
+     ],
+     [
+      -22.7,
+      10.3
+     ],
+     [
+      -23.5,
+      10.3
+     ],
+     [
+      -26.0,
+      5.95
+     ],
+     [
+      -26.0,
+      1.8
+     ],
+     [
+      -23.9,
+      -1.85
+     ],
+     [
+      -23.9,
+      -10.7
+     ]
+    ],
+    "z": [
+     22.9,
+     24.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry panel 1",
+    "area": [
+     -23.28,
+     -23.0,
+     -10.4,
+     -9.3
+    ],
+    "z": [
+     2.8,
+     10.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry panel 2",
+    "area": [
+     -23.28,
+     -23.0,
+     -6.95,
+     -5.6
+    ],
+    "z": [
+     2.8,
+     10.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry panel 3",
+    "area": [
+     -23.28,
+     -23.0,
+     -2.95,
+     -2.5
+    ],
+    "z": [
+     2.8,
+     10.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry porch roof",
+    "area": [
+     [
+      -26.8,
+      -10.9
+     ],
+     [
+      -26.8,
+      -1.9
+     ],
+     [
+      -22.7,
+      -1.9
+     ],
+     [
+      -22.7,
+      -10.9
+     ]
+    ],
+    "z": [
+     10.1,
+     11.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry porch steps",
+    "wall": "front",
+    "at": -26.3,
+    "z": 2.8,
+    "span": [
+     -8.6,
+     -3.2
+    ],
+    "count": 5,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry porch floor 1",
+    "area": [
+     [
+      -26.3,
+      -10.4
+     ],
+     [
+      -26.3,
+      -2.4
+     ],
+     [
+      -23.2,
+      -2.4
+     ],
+     [
+      -23.2,
+      -10.4
+     ]
+    ],
+    "z": [
+     "ground",
+     2.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry porch rail 1.2",
+    "line": [
+     [
+      -25.95,
+      -2.75,
+      2.8
+     ],
+     [
+      -23.55,
+      -2.75,
+      2.8
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry porch rail 1.3",
+    "line": [
+     [
+      -23.55,
+      -10.05,
+      2.8
+     ],
+     [
+      -25.95,
+      -10.05,
+      2.8
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "entry porch post",
+    "at": [
+     [
+      -26.0,
+      -10.0
+     ],
+     [
+      -26.0,
+      -2.8
+     ]
+    ],
+    "z": [
+     2.8,
+     10.2
+    ],
+    "d": 0.6,
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -23.2,
+    "from": "photo",
+    "box": [
+     -7.74,
+     -5.09,
+     14.07,
+     20.46
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 1",
+    "wall": "right",
+    "at": -10.5,
+    "from": "photo",
+    "style": "hung",
+    "trim": "none",
+    "box": [
+     -10.09,
+     -7.69,
+     13.93,
+     18.44
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 2",
+    "wall": "right",
+    "at": -10.5,
+    "from": "photo",
+    "style": "hung",
+    "trim": "none",
+    "box": [
+     6.48,
+     8.88,
+     14.37,
+     19.1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 3",
+    "wall": "right",
+    "at": -10.5,
+    "from": "photo",
+    "style": "hung",
+    "trim": "none",
+    "box": [
+     16.13,
+     18.55,
+     13.61,
+     17.45
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 4",
+    "wall": "right",
+    "at": -10.5,
+    "from": "photo",
+    "style": "hung",
+    "trim": "none",
+    "box": [
+     -3.56,
+     -1.16,
+     5.09,
+     10.12
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 5",
+    "wall": "right",
+    "at": -10.5,
+    "from": "photo",
+    "style": "hung",
+    "trim": "none",
+    "box": [
+     5.54,
+     7.94,
+     4.88,
+     9.91
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 6",
+    "wall": "right",
+    "at": -10.5,
+    "from": "photo",
+    "style": "hung",
+    "trim": "none",
+    "box": [
+     14.75,
+     17.15,
+     3.68,
+     8.1
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -23.2,
+    "from": "photo",
+    "box": [
+     -5.64,
+     -2.9,
+     2.94,
+     9.89
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front A door 2",
+    "wall": "front",
+    "at": -23.2,
+    "from": "photo",
+    "box": [
+     -9.37,
+     -6.87,
+     3.04,
+     9.55
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 0",
+    "wall": "back",
+    "at": 27.5,
+    "centers": [
+     -1.9,
+     5.4
+    ],
+    "width": 2.4,
+    "z": [
+     4.9,
+     9.9
+    ],
+    "style": "hung",
+    "trim": "none"
+   },
+   {
+    "type": "fill",
+    "name": "back A 1",
+    "wall": "back",
+    "at": 27.5,
+    "centers": [
+     -1.9,
+     5.4
+    ],
+    "width": 2.4,
+    "z": [
+     14.0,
+     18.8
+    ],
+    "style": "hung",
+    "trim": "none"
+   },
+   {
+    "type": "fill",
+    "name": "front front section 2",
+    "wall": "front",
+    "at": -23.2,
+    "centers": [
+     3.8
+    ],
+    "width": 2.4,
+    "z": [
+     4.9,
+     9.9
+    ],
+    "style": "hung",
+    "trim": "none"
+   },
+   {
+    "type": "fill",
+    "name": "front front section 3",
+    "wall": "front",
+    "at": -23.2,
+    "centers": [
+     3.8
+    ],
+    "width": 2.7,
+    "z": [
+     14.0,
+     18.8
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -23.6,
+    10.5,
+    24.2
+   ],
+   "A.fr": [
+    -23.6,
+    -10.5,
+    24.2
+   ],
+   "A.bl": [
+    21.4,
+    10.5,
+    22.1
+   ],
+   "A.br": [
+    21.4,
+    -10.5,
+    22.1
+   ],
+   "A.r0": [
+    -21.4,
+    -10.5,
+    24.1
+   ],
+   "A.r1": [
+    -21.4,
+    10.5,
+    24.1
+   ],
+   "B.fl": [
+    21.4,
+    9.0,
+    21.9
+   ],
+   "B.fr": [
+    21.4,
+    -6.0,
+    21.9
+   ],
+   "B.bl": [
+    27.9,
+    9.0,
+    21.9
+   ],
+   "B.br": [
+    27.9,
+    -6.0,
+    21.9
+   ],
+   "c1.fl": [
+    10.0,
+    -5.8,
+    25.6
+   ],
+   "c1.fr": [
+    10.0,
+    -10.2,
+    25.6
+   ],
+   "c1.bl": [
+    13.0,
+    -5.8,
+    25.6
+   ],
+   "c1.br": [
+    13.0,
+    -10.2,
+    25.6
+   ]
+  }
+ }
+}

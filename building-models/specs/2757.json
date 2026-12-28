@@ -1,0 +1,1175 @@
+{
+ "address": "166A Elm St N",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 2757,
+ "lot": "180-73",
+ "building_id": "75-18",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   758775.085780207,
+   2968073.134087419
+  ],
+  "x_axis_deg": -139.2059256188908,
+  "z0_navd88_ft": 28.444824999999867
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0149/IMG_2068_149977.JPG",
+    "taken": "2024-01-23",
+    "server_date": "Wed, 24 Jan 2024 02:52:22 GMT",
+    "sha256": "df8b812e2797161d690562f3243642e4a26ec7ff79c9467a02138cbfb4f34c9b"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_14716_15198.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/14716",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,852"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      634.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      236.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      126.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      750.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      624.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      624.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 593,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.912,
+   "over_3ft": 0.081,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 593,
+   "covered": 1.0,
+   "median_ft": 0.33,
+   "bias_ft": -0.26,
+   "within_1ft": 0.848,
+   "over_3ft": 0.105
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 688,
+   "assessor_sqft": 634,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 59,
+   "record": 1,
+   "guess": 55
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "outline does not match the photo",
+   "0 openings off the wall, 9 an odd size"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1694210518093664,
+    -1.2250069101388565,
+    1.2615809080849045,
+    -97.5830601638734,
+    4.448123319421958,
+    11.743984141515883,
+    3261.2536337744036
+   ],
+   "size": [
+    1600,
+    1067
+   ],
+   "median_px": 1.2382373779413467,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "166A Elm St N",
+  "notes": [
+   "The City photo of 2024-01-23 shows the number 166A over the front door. The camera is solved from the front porch: its two corners, its roof deck at laser height, and the wall corners of the main house behind it. When those rear corners are left out, the camera predicts them within 7 of 1300 pixels (about 0.2 ft) at any focal length near the solved one, and the front door measures 2.8 by 6.8 ft.",
+   "The laser shows a steep gable with long, low-pitched dormers on both sides, which the draft had joined into one shallow roof. The enclosed two-story porch has a flat roof used as a deck at 17.3 ft.",
+   "Read from the photo: the front door, the porch windows, the door to the roof deck, the metal railing and the tall metal posts on the deck. The photo is almost three years newer than the 2021 laser scan. The roof follows the laser."
+  ],
+  "unresolved": [
+   "The photo check flags the outline at 0.57. The part it tests is the roof and deck edge, which conifers hide. It also flags nine openings as odd sizes. These are the narrow sidelights and the low arched windows above the main windows, and they are that small in the photo.",
+   "The windows above the main porch windows have curved heads. The kit draws them as plain rectangles.",
+   "A pickup hides the lower left window's sill, the left sidelight and part of the front door. They are matched to the right side. A tree covers the middle of the two right windows, so their center post copies the middle upper window.",
+   "The deck railing is ornamental metal and is drawn with plain bars. Its height, about 3.3 ft, and the height of the tall deck posts are uncertain. The left post is hidden and is a guess. The bottom of the deck door is hidden.",
+   "No photo shows the side and back walls beyond a narrow strip at each front corner. Their windows are guesses. The dormer walls and porch sides are drawn plain because they are unseen, not known to be blank.",
+   "The low front platform follows the assessor sketch and is mostly hidden by the pickup. The sketch also shows a small one-story bump and deck on the right side. They are not modeled because the photo does not show them clearly."
+  ],
+  "corners": {
+   "A.fl": [
+    -11.4,
+    12.5,
+    24.1
+   ],
+   "A.fr": [
+    -11.4,
+    -12.5,
+    24.3
+   ],
+   "A.bl": [
+    17.1,
+    12.5,
+    24.1
+   ],
+   "A.br": [
+    17.1,
+    -12.5,
+    24.3
+   ],
+   "A.r0": [
+    -11.4,
+    -0.3,
+    27.6
+   ],
+   "A.r1": [
+    17.1,
+    -0.3,
+    27.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      452,
+      387,
+      -18.0,
+      8.9,
+      17.3
+     ],
+     [
+      1191,
+      394,
+      -18.0,
+      -9.2,
+      17.3
+     ],
+     [
+      450,
+      1044,
+      -18.0,
+      8.9,
+      1.35
+     ],
+     [
+      1191,
+      1044,
+      -18.0,
+      -9.2,
+      1.35
+     ]
+    ],
+    "edges": [
+     [
+      451,
+      738,
+      450,
+      1034,
+      -18.0,
+      8.9
+     ],
+     [
+      1190,
+      514,
+      1191,
+      763,
+      -18.0,
+      -9.2
+     ],
+     [
+      407,
+      812,
+      407,
+      911,
+      -10.6,
+      10.45
+     ],
+     [
+      1213,
+      505,
+      1213,
+      708,
+      -10.6,
+      -11.05
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -10.6,
+     15.3,
+     -11.0,
+     10.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.9,
+       27.9
+      ],
+      [
+       0,
+       -0.9,
+       27.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.8,
+     1.6,
+     1.6
+    ],
+    "note": "gable roof, mean miss 0.85 ft",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "lower left window",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     476.9,
+     817.2,
+     695.4,
+     948.3
+    ],
+    "trim": "none",
+    "from": "photo",
+    "panes": 2,
+    "post": 0.14
+   },
+   {
+    "type": "window",
+    "name": "lower right window",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     944.0,
+     822.2,
+     1156.3,
+     948.9
+    ],
+    "trim": "none",
+    "from": "photo",
+    "panes": 2,
+    "post": 0.14
+   },
+   {
+    "type": "window",
+    "name": "left sidelight",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     710.8,
+     818.5,
+     748.9,
+     948.3
+    ],
+    "trim": "none",
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "right sidelight",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     889.2,
+     819.7,
+     919.4,
+     948.9
+    ],
+    "trim": "none",
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "upper left window",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     481.8,
+     504.6,
+     689.2,
+     635.1
+    ],
+    "trim": "none",
+    "from": "photo",
+    "panes": 2,
+    "post": 0.14
+   },
+   {
+    "type": "window",
+    "name": "upper middle window",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     710.8,
+     505.8,
+     920.0,
+     636.9
+    ],
+    "trim": "none",
+    "from": "photo",
+    "panes": 2,
+    "post": 0.14
+   },
+   {
+    "type": "window",
+    "name": "upper right window",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     941.5,
+     507.7,
+     1156.9,
+     636.9
+    ],
+    "trim": "none",
+    "from": "photo",
+    "panes": 2,
+    "post": 0.14
+   },
+   {
+    "type": "window",
+    "name": "lower left arch",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     476.9,
+     761.2,
+     693.5,
+     809.2
+    ],
+    "trim": "none",
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "lower right arch",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     942.8,
+     764.3,
+     1153.8,
+     809.2
+    ],
+    "trim": "none",
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "left sidelight arch",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     710.8,
+     763.1,
+     748.9,
+     809.2
+    ],
+    "trim": "none",
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "right sidelight arch",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     887.4,
+     765.5,
+     921.8,
+     809.8
+    ],
+    "trim": "none",
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "upper left arch",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     480.0,
+     446.2,
+     689.2,
+     496.0
+    ],
+    "trim": "none",
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "upper middle arch",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     713.8,
+     448.0,
+     921.8,
+     497.2
+    ],
+    "trim": "none",
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "upper right arch",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     941.5,
+     451.7,
+     1156.9,
+     498.5
+    ],
+    "trim": "none",
+    "from": "photo",
+    "style": "casement"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -18.0,
+    "px": [
+     "photo-0",
+     761.6,
+     764.7,
+     874.5,
+     1043.7
+    ],
+    "glass_from": 0.14,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "deck door",
+    "wall": "front",
+    "at": -10.6,
+    "box": [
+     -1.44,
+     1.03,
+     17.6,
+     23.75
+    ],
+    "glass_from": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front porch",
+    "area": [
+     -18.0,
+     -10.4,
+     -9.2,
+     8.9
+    ],
+    "top": 17.3,
+    "material": "wood",
+    "roof": "deck",
+    "thick": 0.6,
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "long dormers",
+    "area": [
+     -8.2,
+     14.7,
+     -11.0,
+     10.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.246,
+       27.8
+      ],
+      [
+       0,
+       -0.246,
+       27.65
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.9,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch cornice",
+    "area": [
+     -18.35,
+     -17.9,
+     -9.4,
+     9.1
+    ],
+    "z": [
+     15.95,
+     16.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch corner board left",
+    "area": [
+     -18.1,
+     -17.9,
+     8.45,
+     8.95
+    ],
+    "z": [
+     1.3,
+     16
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch corner board right",
+    "area": [
+     -18.1,
+     -17.9,
+     -9.25,
+     -8.75
+    ],
+    "z": [
+     1.3,
+     16
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper sill band",
+    "area": [
+     -18.15,
+     -17.9,
+     -8.75,
+     8.45
+    ],
+    "z": [
+     10.95,
+     11.25
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower sill band left",
+    "area": [
+     -18.15,
+     -17.9,
+     1.75,
+     8.45
+    ],
+    "z": [
+     3.3,
+     3.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower sill band right",
+    "area": [
+     -18.15,
+     -17.9,
+     -8.75,
+     -1.75
+    ],
+    "z": [
+     3.3,
+     3.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door crest",
+    "area": [
+     -18.5,
+     -17.9,
+     -1.9,
+     1.9
+    ],
+    "z": [
+     8.55,
+     8.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door crest panel",
+    "area": [
+     -18.3,
+     -17.9,
+     -1.55,
+     1.55
+    ],
+    "z": [
+     8.8,
+     9.35
+    ],
+    "cap": {
+     "h": 0.15,
+     "out": 0.15,
+     "material": "trim"
+    },
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front platform",
+    "area": [
+     -23.0,
+     -17.9,
+     -8.0,
+     8.0
+    ],
+    "z": [
+     "ground",
+     0.9
+    ],
+    "material": "deck",
+    "from": "record"
+   },
+   {
+    "type": "column",
+    "name": "deck frame posts",
+    "at": [
+     [
+      -18.1,
+      3.0
+     ],
+     [
+      -18.1,
+      -2.95
+     ],
+     [
+      -18.1,
+      -8.95
+     ]
+    ],
+    "d": 0.25,
+    "square": true,
+    "z": [
+     17.3,
+     24.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "deck frame post hidden",
+    "at": [
+     [
+      -18.1,
+      8.65
+     ]
+    ],
+    "d": 0.25,
+    "square": true,
+    "z": [
+     17.3,
+     24.7
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail front",
+    "line": [
+     [
+      -18.1,
+      8.65,
+      17.3
+     ],
+     [
+      -18.1,
+      -8.95,
+      17.3
+     ]
+    ],
+    "h": 3.3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail left",
+    "line": [
+     [
+      -18.1,
+      8.65,
+      17.3
+     ],
+     [
+      -10.7,
+      8.65,
+      17.3
+     ]
+    ],
+    "h": 3.3,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail right",
+    "line": [
+     [
+      -18.1,
+      -8.95,
+      17.3
+     ],
+     [
+      -10.7,
+      -8.95,
+      17.3
+     ]
+    ],
+    "h": 3.3,
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "upper trim post left",
+    "area": [
+     -18.12,
+     -17.9,
+     2.66,
+     3.1
+    ],
+    "z": [
+     11.25,
+     15.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper trim post right",
+    "area": [
+     -18.12,
+     -17.9,
+     -2.99,
+     -2.56
+    ],
+    "z": [
+     11.25,
+     15.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower trim post left",
+    "area": [
+     -18.12,
+     -17.9,
+     2.61,
+     2.92
+    ],
+    "z": [
+     3.6,
+     8.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower trim post right",
+    "area": [
+     -18.12,
+     -17.9,
+     -3.05,
+     -2.58
+    ],
+    "z": [
+     3.6,
+     8.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper trim bar",
+    "area": [
+     -18.12,
+     -17.9,
+     -8.75,
+     8.45
+    ],
+    "z": [
+     14.47,
+     14.67
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower trim bar left",
+    "area": [
+     -18.12,
+     -17.9,
+     1.75,
+     8.45
+    ],
+    "z": [
+     6.87,
+     7.04
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower trim bar right",
+    "area": [
+     -18.12,
+     -17.9,
+     -8.75,
+     -1.75
+    ],
+    "z": [
+     6.83,
+     7.04
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "left windows 1",
+    "wall": "left",
+    "at": 10.4,
+    "centers": [
+     -6,
+     3,
+     12
+    ],
+    "width": 2.8,
+    "z": [
+     3.7,
+     7.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left windows 2",
+    "wall": "left",
+    "at": 10.4,
+    "centers": [
+     -6,
+     3,
+     12
+    ],
+    "width": 2.8,
+    "z": [
+     11.6,
+     14.9
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right windows 1",
+    "wall": "right",
+    "at": -11.0,
+    "centers": [
+     -6,
+     3,
+     12
+    ],
+    "width": 2.8,
+    "z": [
+     3.7,
+     7.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right windows 2",
+    "wall": "right",
+    "at": -11.0,
+    "centers": [
+     -6,
+     3,
+     12
+    ],
+    "width": 2.8,
+    "z": [
+     11.6,
+     14.9
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows 1",
+    "wall": "back",
+    "at": 15.3,
+    "centers": [
+     -6,
+     0,
+     6
+    ],
+    "width": 2.8,
+    "z": [
+     3.7,
+     7.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows 2",
+    "wall": "back",
+    "at": 15.3,
+    "centers": [
+     -6,
+     0,
+     6
+    ],
+    "width": 2.8,
+    "z": [
+     11.6,
+     14.9
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcd5c8",
+   "trim": "#ebe8e3",
+   "frame": "#787a73",
+   "door": "#b9732f",
+   "roof": "#77787a",
+   "deck": "#6f6862",
+   "metal": "#8f959b",
+   "brick": "#6e2f33"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "back A",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "front long dormers",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "left long dormers",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "right long dormers",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "back long dormers",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "front front porch",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "left front porch",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "right front porch",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "back front porch",
+    "px": [],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "stoop": false,
+  "fill": true
+ }
+}

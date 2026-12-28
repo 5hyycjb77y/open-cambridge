@@ -1,0 +1,623 @@
+{
+ "address": "9.5 Madison St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 1949,
+ "lot": "227-73",
+ "building_id": "205-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   756224.0191400074,
+   2964502.551255051
+  ],
+  "x_axis_deg": 139.31289148111466,
+  "z0_navd88_ft": 59.90801666666664
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/19162.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:22:46 GMT",
+    "sha256": "55f67b9c698e45de5005cbcd05bb75e602bdaa5a62c8a447496fab1c77fee6b9"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/19162",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1029"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 221,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.0,
+   "within_1ft": 0.995,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 221,
+   "covered": 1.0,
+   "median_ft": 1.06,
+   "bias_ft": -1.06,
+   "within_1ft": 0.448,
+   "over_3ft": 0.036
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 597,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "photo": 25,
+   "guess": 21
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "9.5 Madison St",
+  "notes": [
+   "Assessor photo, undated (saved copy, file time May 2019). Match: only building on the lot. Seen from the front left: the left gable, a deck and steps where the City maps them, and a front dormer, all in the laser.",
+   "The laser shows a wide shed dormer on the back slope, set in from both ends. The front dormer's roof falls to the back at both sides; its planes are fitted to the laser.",
+   "The two-part greenhouse at the left front corner is outside the City footprint. Its height and outline are from the laser and photo; it is drawn as a solid tan shape, without its curved eave, frame or door.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/19162.jpg (SHA-256 55f67b9c698e45de5005cbcd05bb75e602bdaa5a62c8a447496fab1c77fee6b9, date unknown), corners missed by a median 7.5 px of 1600. Photo check before that: passed.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "Right and back walls are not in any photo; their windows are guesses, including any on the back dormer.",
+   "Shade and trees hide the right half of the front wall; other windows there would be missed.",
+   "The greenhouse hides the bottoms of two ground-floor windows.",
+   "Whether the greenhouse still stands is known only to the 2021 laser date."
+  ],
+  "colors": {
+   "wood": "#7a4a30",
+   "trim": "#dcdde2",
+   "frame": "#d9dadd",
+   "roof": "#8d5a4c",
+   "deck": "#8d8072",
+   "greenhouse": "#a39c7e"
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -10.3,
+     10.3,
+     -14.5,
+     14.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.664,
+       0,
+       23.68
+      ],
+      [
+       -0.62,
+       0,
+       24.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.9,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     -9.9,
+     0.5,
+     5.6,
+     12.6
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0.6,
+       0,
+       27.8
+      ],
+      [
+       -0.144,
+       0.847,
+       15.3
+      ],
+      [
+       -0.092,
+       -0.867,
+       30.77
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "R",
+    "area": [
+     0.8,
+     10.2,
+     -11.8,
+     12.2
+    ],
+    "base": 14,
+    "top": {
+     "planes": [
+      [
+       -0.385,
+       -0.023,
+       24.18
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "greenhouse",
+    "area": [
+     -14.9,
+     -10.0,
+     11.9,
+     18.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.38,
+       0,
+       12.7
+      ]
+     ]
+    },
+    "material": "greenhouse",
+    "roof": "greenhouse",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "greenhouse low end",
+    "area": [
+     -14.2,
+     -10.0,
+     5.8,
+     11.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.47,
+       0,
+       11.3
+      ]
+     ]
+    },
+    "material": "greenhouse",
+    "roof": "greenhouse",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck",
+    "area": [
+     -9.9,
+     10.0,
+     14.5,
+     22.9
+    ],
+    "z": [
+     "ground",
+     3.0
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "deck steps",
+    "wall": "front",
+    "at": -9.9,
+    "z": 3.0,
+    "span": [
+     18.5,
+     22.9
+    ],
+    "count": 5,
+    "run": 1.05,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail",
+    "line": [
+     [
+      -9.6,
+      18.4,
+      3.0
+     ],
+     [
+      -9.6,
+      14.3,
+      3.0
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left A window 1",
+    "wall": "left",
+    "at": 14.5,
+    "from": "photo",
+    "style": "casement",
+    "box": [
+     -0.9,
+     1.5,
+     19.72,
+     21.74
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 2",
+    "wall": "left",
+    "at": 14.5,
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "box": [
+     -4.51,
+     -1.06,
+     13.4,
+     18.33
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 3",
+    "wall": "left",
+    "at": 14.5,
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "box": [
+     1.85,
+     4.95,
+     13.15,
+     18.14
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 4",
+    "wall": "left",
+    "at": 14.5,
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "box": [
+     -7.25,
+     -3.74,
+     6.69,
+     9.87
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 5",
+    "wall": "left",
+    "at": 14.5,
+    "from": "photo",
+    "panes": 2,
+    "style": "casement",
+    "grid": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "box": [
+     0.51,
+     7.33,
+     2.62,
+     9.2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -10.3,
+    "from": "photo",
+    "grid": [
+     4,
+     2
+    ],
+    "box": [
+     7.79,
+     11.23,
+     6.91,
+     9.9
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front D window 1",
+    "wall": "front",
+    "at": -9.9,
+    "from": "photo",
+    "panes": 2,
+    "style": "casement",
+    "box": [
+     5.93,
+     11.32,
+     17.55,
+     21.09
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 0",
+    "wall": "back",
+    "at": 10.3,
+    "centers": [
+     -9.3,
+     0.0,
+     9.3
+    ],
+    "width": 2.8,
+    "z": [
+     3.6,
+     8.5
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 1",
+    "wall": "right",
+    "at": -14.5,
+    "centers": [
+     -4.8,
+     5.2
+    ],
+    "width": 2.8,
+    "z": [
+     3.6,
+     8.5
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 2",
+    "wall": "right",
+    "at": -14.5,
+    "centers": [
+     -4.8,
+     5.2
+    ],
+    "width": 3.4,
+    "z": [
+     13.3,
+     18.2
+    ],
+    "grid": [
+     2,
+     1
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -11.1,
+    6.0,
+    16.3
+   ],
+   "A.fr": [
+    -11.1,
+    -15.3,
+    16.3
+   ],
+   "A.bl": [
+    -0.1,
+    6.0,
+    22.4
+   ],
+   "A.br": [
+    -0.1,
+    -15.3,
+    22.4
+   ],
+   "A.r0": [
+    -1.1,
+    -15.3,
+    22.8
+   ],
+   "A.r1": [
+    -1.1,
+    6.0,
+    22.8
+   ],
+   "B.fl": [
+    -11.1,
+    15.2,
+    19.9
+   ],
+   "B.fr": [
+    -11.1,
+    6.0,
+    21.7
+   ],
+   "B.bl": [
+    -0.1,
+    15.2,
+    19.9
+   ],
+   "B.br": [
+    -0.1,
+    6.0,
+    21.7
+   ],
+   "B.r0": [
+    -11.1,
+    8.8,
+    23.0
+   ],
+   "B.r1": [
+    -0.1,
+    8.8,
+    23.0
+   ],
+   "C.fl": [
+    -0.1,
+    15.2,
+    23.8
+   ],
+   "C.fr": [
+    -0.1,
+    -15.3,
+    24.6
+   ],
+   "C.bl": [
+    10.9,
+    15.2,
+    19.4
+   ],
+   "C.br": [
+    10.9,
+    -15.3,
+    20.2
+   ],
+   "C.r0": [
+    0.2,
+    -15.3,
+    24.5
+   ],
+   "C.r1": [
+    -0.1,
+    -6.2,
+    24.4
+   ],
+   "c1.fl": [
+    -3.1,
+    14.8,
+    23.5
+   ],
+   "c1.fr": [
+    -3.1,
+    10.7,
+    23.5
+   ],
+   "c1.bl": [
+    0.1,
+    14.8,
+    23.5
+   ],
+   "c1.br": [
+    0.1,
+    10.7,
+    23.5
+   ]
+  }
+ }
+}

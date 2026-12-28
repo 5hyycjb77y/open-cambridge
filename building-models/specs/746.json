@@ -1,0 +1,735 @@
+{
+ "address": "7 Murdock St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 746,
+ "lot": "87-41",
+ "building_id": "415-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764580.3011611962,
+   2960700.3254660172
+  ],
+  "x_axis_deg": 152.87071010542323,
+  "z0_navd88_ft": 11.745383333333468
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4273.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:22:52 GMT",
+    "sha256": "07dc7a89e7d7feb440fe0015bf7d25edbbcfa7b1964f3390c849b74263af81df"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/4273.jpg",
+    "taken": "2020-05-18",
+    "server_date": "Wed, 24 Feb 2021 20:12:35 GMT",
+    "sha256": "e7bb221ee29901f4b63beac0223305646c65d6d3946c4313c26ed8af45d640ec"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4273",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1468"
+     ],
+     [
+      "Year Built",
+      "1989"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 497,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.01,
+   "within_1ft": 0.998,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 497,
+   "covered": 1.0,
+   "median_ft": 1.1,
+   "bias_ft": -1.1,
+   "within_1ft": 0.479,
+   "over_3ft": 0.006
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 712,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 50,
+   "guess": 37
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "7 Murdock St",
+  "notes": [
+   "Match: the City maps an entry deck and side stair on the front wall. The photos show the same deck, right of center, with steps down its left end. The gable end is on the left, and the laser eave (19 ft) and ridge (28 ft) land on the photo's roof edges.",
+   "Read from the 2020 photo (photo-1). An older undated copy (photo-0) shows the same house and was used to check the bay, hood and chimney.",
+   "Chimney size and height come from laser returns above the ridge.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/cambma-images-2021/4273.jpg (SHA-256 e7bb221ee29901f4b63beac0223305646c65d6d3946c4313c26ed8af45d640ec, taken 2020-05-18), corners missed by a median 4.0 px of 1024. Photo check before that: passed.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The back and right walls are not in either photo. Their windows are guesses.",
+   "The gable window has a half-round head in the photo; the model draws it square.",
+   "Widths on the left wall are read at a steep angle and could be off by about a foot.",
+   "The older photo shows two skylights on the front slope. They are not modeled because the photo does not place them well.",
+   "The rear deck outline is the City's; its height is a guess.",
+   "The far edge and depth of the small bay by the door are partly hidden by the railing."
+  ],
+  "colors": {
+   "wood": "#a04c40",
+   "trim": "#a5544a",
+   "frame": "#8a8072",
+   "door": "#4d6070",
+   "roof": "#4a4644",
+   "deck": "#8f4a3f",
+   "brick": "#9a5b49"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.55
+    ],
+    "color": "#8f897d"
+   }
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      12.2,
+      -14.6
+     ],
+     [
+      -12.2,
+      -14.6
+     ],
+     [
+      -12.2,
+      14.6
+     ],
+     [
+      12.2,
+      14.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.666,
+       0.0,
+       27.93
+      ],
+      [
+       -0.666,
+       0.0,
+       27.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.11 ft",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "left upper window 1",
+    "wall": "left",
+    "at": 14.6,
+    "box": [
+     -7.7,
+     -2.4,
+     13.4,
+     18.2
+    ],
+    "panes": 2,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left upper window 2",
+    "wall": "left",
+    "at": 14.6,
+    "box": [
+     4.0,
+     9.3,
+     13.4,
+     18.0
+    ],
+    "panes": 2,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left gable window",
+    "wall": "left",
+    "at": 14.6,
+    "box": [
+     -1.0,
+     2.8,
+     21.3,
+     24.1
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -2.2,
+     0.5,
+     -2.6,
+     -0.2
+    ],
+    "z": [
+     24,
+     30.5
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "door hood",
+    "area": [
+     -13.4,
+     -12.0,
+     -3.3,
+     0.5
+    ],
+    "base": 9.2,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.9,
+       12.36
+      ],
+      [
+       0,
+       -0.9,
+       9.84
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.25,
+    "thick": 0.3,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "side bay 1",
+    "area": [
+     [
+      -12.1,
+      -5.4
+     ],
+     [
+      -12.2,
+      -5.4
+     ],
+     [
+      -13.6,
+      -6.6
+     ],
+     [
+      -13.6,
+      -9.1
+     ],
+     [
+      -12.2,
+      -10.3
+     ],
+     [
+      -12.1,
+      -10.3
+     ]
+    ],
+    "base": 3.6,
+    "top": {
+     "planes": [
+      [
+       1.1,
+       0,
+       23.8
+      ],
+      [
+       0,
+       -1.1,
+       2.9
+      ],
+      [
+       0,
+       1.1,
+       20.2
+      ]
+     ],
+     "cap": 10.3
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.25,
+    "thick": 0.3,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay 1 window front",
+    "wall": "front",
+    "at": -13.6,
+    "box": [
+     -8.95,
+     -6.75,
+     4.4,
+     8.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay 1 window left",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.72,
+     0.72,
+     4.4,
+     8.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "turn": [
+     -12.9,
+     -6.0,
+     -49.39870535499551
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay 1 window right",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.72,
+     0.72,
+     4.4,
+     8.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "turn": [
+     -12.9,
+     -9.7,
+     -310.6012946450045
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry deck",
+    "area": [
+     -16.3,
+     -12.0,
+     -3.6,
+     1.6
+    ],
+    "z": [
+     1.1,
+     1.75
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "entry deck post",
+    "at": [
+     [
+      -16.1,
+      -3.4
+     ],
+     [
+      -16.1,
+      0.2
+     ]
+    ],
+    "d": 0.35,
+    "square": true,
+    "z": [
+     -0.4,
+     1.2
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry deck rail front",
+    "line": [
+     [
+      -16.1,
+      -3.4,
+      1.75
+     ],
+     [
+      -16.1,
+      0.2,
+      1.75
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry deck rail right",
+    "line": [
+     [
+      -16.1,
+      -3.4,
+      1.75
+     ],
+     [
+      -12.4,
+      -3.4,
+      1.75
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "left",
+    "at": 1.6,
+    "z": 1.75,
+    "span": [
+     -16.2,
+     -13.2
+    ],
+    "count": 3,
+    "run": 0.9,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     12.0,
+     16.3,
+     7.4,
+     13.9
+    ],
+    "z": [
+     "ground",
+     2.0
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -12.2,
+    "box": [
+     -2.6,
+     -0.2,
+     1.95,
+     8.6
+    ],
+    "glass_from": 0.74,
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "entry deck newel",
+    "at": [
+     [
+      -16.1,
+      -3.4
+     ],
+     [
+      -16.1,
+      0.2
+     ]
+    ],
+    "d": 0.4,
+    "square": true,
+    "z": [
+     1.6,
+     5.0
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -12.2,
+    "from": "photo",
+    "panes": 2,
+    "style": "casement",
+    "box": [
+     6.96,
+     11.45,
+     13.75,
+     18.16
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -12.2,
+    "from": "photo",
+    "panes": 2,
+    "style": "casement",
+    "box": [
+     -11.03,
+     -7.09,
+     14.03,
+     17.92
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -12.2,
+    "from": "photo",
+    "panes": 2,
+    "style": "casement",
+    "box": [
+     6.53,
+     11.31,
+     4.05,
+     8.71
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 1",
+    "wall": "left",
+    "at": 14.6,
+    "from": "photo",
+    "style": "casement",
+    "box": [
+     -8.26,
+     -5.16,
+     3.94,
+     8.37
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 2",
+    "wall": "left",
+    "at": 14.6,
+    "from": "photo",
+    "style": "casement",
+    "box": [
+     5.19,
+     8.29,
+     6.39,
+     8.54
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 0",
+    "wall": "back",
+    "at": 12.2,
+    "centers": [
+     -9.4,
+     0.2,
+     9.6
+    ],
+    "width": 3.1,
+    "z": [
+     4.0,
+     8.5
+    ],
+    "style": "casement"
+   },
+   {
+    "type": "fill",
+    "name": "back A 1",
+    "wall": "back",
+    "at": 12.2,
+    "centers": [
+     -9.4,
+     0.2,
+     9.6
+    ],
+    "width": 2.8,
+    "z": [
+     13.9,
+     18.0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 2",
+    "wall": "right",
+    "at": -14.6,
+    "centers": [
+     -7.8,
+     0.1,
+     7.9
+    ],
+    "width": 3.1,
+    "z": [
+     4.0,
+     8.5
+    ],
+    "style": "casement"
+   },
+   {
+    "type": "fill",
+    "name": "right A 3",
+    "wall": "right",
+    "at": -14.6,
+    "centers": [
+     -7.8,
+     0.1,
+     7.9
+    ],
+    "width": 2.8,
+    "z": [
+     13.9,
+     18.0
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -13.0,
+    15.6,
+    19.3
+   ],
+   "A.fr": [
+    -13.0,
+    -15.4,
+    19.3
+   ],
+   "A.bl": [
+    13.0,
+    15.6,
+    19.1
+   ],
+   "A.br": [
+    13.0,
+    -15.4,
+    19.1
+   ],
+   "A.r0": [
+    0.0,
+    -15.4,
+    27.8
+   ],
+   "A.r1": [
+    0.0,
+    15.6,
+    27.8
+   ]
+  }
+ }
+}

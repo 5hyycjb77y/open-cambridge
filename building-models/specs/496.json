@@ -1,0 +1,466 @@
+{
+ "address": "232 Norfolk St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 496,
+ "lot": "86-9",
+ "building_id": "456-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764833.600382342,
+   2959997.290710717
+  ],
+  "x_axis_deg": -23.332442457423237,
+  "z0_navd88_ft": 14.435666666666593
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4138.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:44:50 GMT",
+    "sha256": "529488337f63ff50b33b6256ca68ce7d2d009d9fee7dffc6abb5becc25382197"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4138",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-27"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 249,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.04,
+   "within_1ft": 0.988,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 249,
+   "covered": 1.0,
+   "median_ft": 1.31,
+   "bias_ft": -1.31,
+   "within_1ft": 0.197,
+   "over_3ft": 0.016
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 471,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "photo": 29,
+   "guess": 25
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "232 Norfolk St",
+  "notes": [
+   "The photo, stamped 07/31/2013, shows number 230 by the door. It is matched to this footprint, not the 2,739 sq ft building on the same lot, by its 28.6 by 16.6 ft two-story box, its roof sloping gently away from the yard, the low garage 3 ft to the left and the tall brick building behind it, all of which the laser and footprints show.",
+   "Read from the photo: seven windows, the door and its hood on the yard wall, one window on the right wall, the white cornice band and the red foundation.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/4138.jpg (SHA-256 529488337f63ff50b33b6256ca68ce7d2d009d9fee7dffc6abb5becc25382197, date unknown), corners missed by a median 6.1 px of 1600. Photo check before that: passed.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The left and back walls are not in the photo. Their windows are guesses.",
+   "The basement windows on the yard wall are not drawn.",
+   "The chimney is from the 2021 laser and is not visible in the photo.",
+   "Muntins are only drawn on the three windows where they can be seen."
+  ],
+  "colors": {
+   "wood": "#8f949e",
+   "trim": "#e2e2e0",
+   "frame": "#9aa2a6",
+   "door": "#d9d9d4"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.8
+    ],
+    "color": "#7a3a3a"
+   },
+   {
+    "on": "A",
+    "z": [
+     21.2,
+     24
+    ],
+    "color": "#e2e2e0",
+    "wall": "front"
+   }
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -8.0,
+     8.6,
+     -14.2,
+     14.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.081,
+       0.002,
+       22.45
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.0,
+     0.3,
+     0.2,
+     0.2
+    ],
+    "note": "shed roof, mean miss 0.16 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     0.5,
+     2.7,
+     2.6,
+     5.3
+    ],
+    "z": [
+     19.3,
+     25.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -8.0,
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "box": [
+     7.43,
+     10.56,
+     14.16,
+     19.98
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -8.0,
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "box": [
+     -1.65,
+     1.52,
+     13.83,
+     19.92
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -8.0,
+    "from": "photo",
+    "box": [
+     -7.79,
+     -4.58,
+     13.9,
+     19.87
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 4",
+    "wall": "front",
+    "at": -8.0,
+    "from": "photo",
+    "box": [
+     -12.46,
+     -9.11,
+     13.9,
+     19.89
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 5",
+    "wall": "front",
+    "at": -8.0,
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "box": [
+     7.54,
+     10.7,
+     4.3,
+     10.27
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 6",
+    "wall": "front",
+    "at": -8.0,
+    "from": "photo",
+    "box": [
+     -1.46,
+     1.64,
+     4.08,
+     10.14
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 7",
+    "wall": "front",
+    "at": -8.0,
+    "from": "photo",
+    "box": [
+     -7.62,
+     -4.53,
+     3.95,
+     10.08
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -8.0,
+    "from": "photo",
+    "hood": true,
+    "box": [
+     -13.14,
+     -10.51,
+     1.62,
+     8.72
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 1",
+    "wall": "right",
+    "at": -14.2,
+    "from": "photo",
+    "box": [
+     4.67,
+     7.64,
+     5.99,
+     8.61
+    ]
+   },
+   {
+    "type": "block",
+    "name": "front A door 1 landing",
+    "wall": "front",
+    "area": [
+     -11.0,
+     -8.0,
+     -13.74,
+     -9.91
+    ],
+    "z": [
+     "ground",
+     1.62
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front A door 1 steps",
+    "wall": "front",
+    "at": -11.0,
+    "z": 1.62,
+    "span": [
+     -13.74,
+     -9.91
+    ],
+    "count": 3,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back A 0",
+    "wall": "back",
+    "at": 8.6,
+    "centers": [
+     -9.1,
+     0.1,
+     9.2
+    ],
+    "width": 3.1,
+    "z": [
+     4.1,
+     10.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 1",
+    "wall": "back",
+    "at": 8.6,
+    "centers": [
+     -9.1,
+     0.1,
+     9.2
+    ],
+    "width": 3.2,
+    "z": [
+     13.9,
+     19.9
+    ],
+    "grid": [
+     2,
+     1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 2",
+    "wall": "left",
+    "at": 14.2,
+    "centers": [
+     -3.8
+    ],
+    "width": 3.2,
+    "z": [
+     4.1,
+     10.1
+    ],
+    "grid": [
+     2,
+     1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 3",
+    "wall": "left",
+    "at": 14.2,
+    "centers": [
+     -3.8
+    ],
+    "width": 3.1,
+    "z": [
+     13.9,
+     19.9
+    ],
+    "grid": [
+     2,
+     1
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -8.3,
+    14.2,
+    23.2
+   ],
+   "A.fr": [
+    -8.3,
+    -14.3,
+    23.1
+   ],
+   "A.bl": [
+    8.2,
+    14.2,
+    21.8
+   ],
+   "A.br": [
+    8.2,
+    -14.3,
+    21.8
+   ],
+   "c1.fl": [
+    0.5,
+    5.3,
+    25.1
+   ],
+   "c1.fr": [
+    0.5,
+    2.6,
+    25.1
+   ],
+   "c1.bl": [
+    2.7,
+    5.3,
+    25.1
+   ],
+   "c1.br": [
+    2.7,
+    2.6,
+    25.1
+   ]
+  }
+ }
+}

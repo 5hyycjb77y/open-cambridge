@@ -1,0 +1,710 @@
+{
+ "address": "166 Hampshire St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 773,
+ "lot": "87-39",
+ "building_id": "415-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764589.901304597,
+   2960772.2419692012
+  ],
+  "x_axis_deg": -118.04361861257262,
+  "z0_navd88_ft": 11.318874999999776
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4267.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:16:12 GMT",
+    "sha256": "c89737ea979963823b4c407c9b9a1845f12f0be9ca7423bcfce98a92f787be58"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4267",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "896"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-27"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 96,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.05,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 96,
+   "covered": 1.0,
+   "median_ft": 0.52,
+   "bias_ft": 0.49,
+   "within_1ft": 0.969,
+   "over_3ft": 0.031
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 464,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "photo": 30,
+   "guess": 21
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "166 Hampshire St",
+  "notes": [
+   "The deck front follows the slant of the street, as the laser shows.",
+   "The photo was matched to this building by the number on the door, the front mansard, two front dormers and the wide front deck. The laser shows the same cornice, dormer roofs and deck.",
+   "The City outline follows the flat roof. The laser puts the cornice edge about 3.4 ft in front of it, so the front wall is set about 2.2 ft in front of the outline.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/4267.jpg (SHA-256 c89737ea979963823b4c407c9b9a1845f12f0be9ca7423bcfce98a92f787be58, date unknown), corners missed by a median 8.1 px of 1600. Photo check before that: passed.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The photo shows only the street front. Windows on the back and both sides are guesses, and so is their number.",
+   "The low concrete wall beside the steps is not modeled.",
+   "The basement window in the deck was placed by eye.",
+   "The deck hides the sills of the two lower front windows. The deck railing is drawn in the trim color, but in the photo it is dark weathered wood.",
+   "The exact depth of the front wall behind the cornice is estimated from the laser and the photo, to about 1 ft."
+  ],
+  "colors": {
+   "wood": "#8f8271",
+   "trim": "#d3c6a8",
+   "frame": "#dfe2e4",
+   "door": "#7d2a2c",
+   "roof": "#4b5140",
+   "concrete": "#c4a78f",
+   "stone": "#6e6c60",
+   "brick": "#8a5a4a",
+   "deck": "#5b5748"
+  },
+  "paint": [
+   {
+    "on": "deck",
+    "z": [
+     2.9,
+     4.2
+    ],
+    "color": "#d0c3a4"
+   }
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -16.0,
+     13.9,
+     -7.9,
+     7.8
+    ],
+    "top": 14.5,
+    "material": "wood",
+    "roof": "wood",
+    "overhang": 0,
+    "note": "gable roof, mean miss 0.19 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     5.6,
+     7.6,
+     4.0,
+     7.4
+    ],
+    "z": [
+     20.4,
+     28.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "upper",
+    "area": [
+     -16.4,
+     13.9,
+     -7.9,
+     7.8
+    ],
+    "base": 14.3,
+    "top": {
+     "planes": [
+      [
+       0.063,
+       0,
+       23.84
+      ],
+      [
+       -0.063,
+       0,
+       23.89
+      ],
+      [
+       6.5,
+       0,
+       119.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.3,
+     0.2,
+     0.2
+    ],
+    "from": "laser",
+    "note": "front mansard slope"
+   },
+   {
+    "type": "block",
+    "name": "front cornice",
+    "area": [
+     -17.2,
+     -15.9,
+     -8.1,
+     8.1
+    ],
+    "z": [
+     13.8,
+     14.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front bracket 1",
+    "area": [
+     -16.9,
+     -15.9,
+     7.0,
+     7.4
+    ],
+    "z": [
+     12.6,
+     13.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front bracket 2",
+    "area": [
+     -16.9,
+     -15.9,
+     4.1,
+     4.5
+    ],
+    "z": [
+     12.6,
+     13.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front bracket 3",
+    "area": [
+     -16.9,
+     -15.9,
+     1.2,
+     1.5999999999999999
+    ],
+    "z": [
+     12.6,
+     13.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front bracket 4",
+    "area": [
+     -16.9,
+     -15.9,
+     -1.7,
+     -1.3
+    ],
+    "z": [
+     12.6,
+     13.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front bracket 5",
+    "area": [
+     -16.9,
+     -15.9,
+     -4.6000000000000005,
+     -4.2
+    ],
+    "z": [
+     12.6,
+     13.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front bracket 6",
+    "area": [
+     -16.9,
+     -15.9,
+     -7.5,
+     -7.1
+    ],
+    "z": [
+     12.6,
+     13.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck post 1",
+    "area": [
+     -22.8,
+     -22.400000000000002,
+     -4.5,
+     -4.1
+    ],
+    "z": [
+     4.0,
+     7.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck post 2",
+    "area": [
+     -20.9,
+     -20.5,
+     1.5,
+     1.9
+    ],
+    "z": [
+     4.0,
+     7.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "deck post 3",
+    "area": [
+     -19.0,
+     -18.6,
+     7.6,
+     8.0
+    ],
+    "z": [
+     4.0,
+     7.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer L",
+    "wall": "front",
+    "at": -16.5,
+    "center": 4.45,
+    "width": 4.3,
+    "z0": 15.2,
+    "eave": 21.4,
+    "peak": 21.8,
+    "depth": 4,
+    "head": "flat",
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer R",
+    "wall": "front",
+    "at": -16.5,
+    "center": -1.5,
+    "width": 4.2,
+    "z0": 15.2,
+    "eave": 21.4,
+    "peak": 21.8,
+    "depth": 4,
+    "head": "flat",
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "dormer L window",
+    "wall": "front",
+    "at": -16.5,
+    "from": "photo",
+    "box": [
+     3.03,
+     5.91,
+     15.9,
+     21.19
+    ]
+   },
+   {
+    "type": "window",
+    "name": "dormer R window",
+    "wall": "front",
+    "at": -16.5,
+    "from": "photo",
+    "box": [
+     -2.58,
+     0.07,
+     15.83,
+     21.0
+    ]
+   },
+   {
+    "type": "mass",
+    "name": "deck",
+    "area": [
+     [
+      -15.8,
+      -4.5
+     ],
+     [
+      -22.9,
+      -4.5
+     ],
+     [
+      -18.9,
+      8.0
+     ],
+     [
+      -15.8,
+      8.0
+     ]
+    ],
+    "top": 4.2,
+    "material": "concrete",
+    "roof": "deck",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "deck window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.25,
+     1.25,
+     0.9,
+     2.7
+    ],
+    "turn": [
+     -20.8,
+     2.1,
+     -17.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "back upper windows",
+    "wall": "back",
+    "at": 13.9,
+    "centers": [
+     3.7,
+     -3.8
+    ],
+    "width": 2.8,
+    "z": [
+     16.2,
+     21.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail front",
+    "line": [
+     [
+      -22.7,
+      -4.4,
+      4.2
+     ],
+     [
+      -18.8,
+      7.9,
+      4.2
+     ]
+    ],
+    "h": 3.2,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail left",
+    "line": [
+     [
+      -18.8,
+      7.9,
+      4.2
+     ],
+     [
+      -16.1,
+      7.9,
+      4.2
+     ]
+    ],
+    "h": 3.2,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door landing",
+    "area": [
+     -17.6,
+     -15.8,
+     -7.8,
+     -4.5
+    ],
+    "z": [
+     "ground",
+     4.1
+    ],
+    "material": "stone",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -17.6,
+    "z": 4.1,
+    "span": [
+     -7.8,
+     -4.5
+    ],
+    "count": 7,
+    "run": 0.86,
+    "material": "stone",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -16.0,
+    "from": "photo",
+    "box": [
+     2.8,
+     6.23,
+     6.08,
+     11.98
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -16.0,
+    "from": "photo",
+    "box": [
+     -2.67,
+     0.49,
+     6.01,
+     11.85
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -16.0,
+    "from": "photo",
+    "hood": true,
+    "box": [
+     -7.12,
+     -4.58,
+     4.3,
+     10.97
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 0",
+    "wall": "back",
+    "at": 13.9,
+    "centers": [
+     -4.0,
+     2.7
+    ],
+    "width": 3.2,
+    "z": [
+     6.0,
+     11.9
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 1",
+    "wall": "right",
+    "at": -7.9,
+    "centers": [
+     -10.7,
+     -1.0,
+     8.7
+    ],
+    "width": 3.2,
+    "z": [
+     6.0,
+     11.9
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -13.8,
+    7.7,
+    23.0
+   ],
+   "A.fr": [
+    -13.8,
+    -7.8,
+    23.0
+   ],
+   "A.bl": [
+    13.7,
+    7.7,
+    23.0
+   ],
+   "A.br": [
+    13.7,
+    -7.8,
+    23.0
+   ],
+   "c1.fl": [
+    5.6,
+    7.4,
+    28.6
+   ],
+   "c1.fr": [
+    5.6,
+    4.0,
+    28.6
+   ],
+   "c1.bl": [
+    7.6,
+    7.4,
+    28.6
+   ],
+   "c1.br": [
+    7.6,
+    4.0,
+    28.6
+   ]
+  }
+ }
+}

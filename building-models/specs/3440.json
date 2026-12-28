@@ -1,0 +1,935 @@
+{
+ "address": "307 Fresh Pond Pkwy",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3440,
+ "lot": "260-76",
+ "building_id": "133-19",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753162.8136673606,
+   2965403.9037818774
+  ],
+  "x_axis_deg": -5.650812423192166,
+  "z0_navd88_ft": 11.778191666666771
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0138/IMG_0005_138024.JPG",
+    "taken": "2020-11-03",
+    "server_date": "Tue, 03 Nov 2020 14:49:38 GMT",
+    "sha256": "61b7535f31b7574a6605e158b5b85dd85fb247afb29dbd40c0cecdb305c6754c"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21344_21423.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21344",
+    "exterior": [
+     [
+      "Style",
+      "AUTOMTV-CNTR"
+     ],
+     [
+      "Occupancy",
+      "EATING-ESTBL"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "STUCCO"
+     ],
+     [
+      "Roof Material",
+      "RUBBER-MEMBRAN"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "5,786"
+     ],
+     [
+      "Year Built",
+      "2017"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      5786.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 5836,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.03,
+   "within_1ft": 0.987,
+   "over_3ft": 0.011,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 5836,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.04,
+   "within_1ft": 0.976,
+   "over_3ft": 0.022
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 6345,
+   "assessor_sqft": 5786,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 65,
+   "guess": 9
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.4961113663757286,
+    -0.5430106673097175,
+    0.5345520547085918,
+    -79.36095007273356,
+    -87.82342679934769,
+    4.854793921960395,
+    1378.7782598415477
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.730679372984058,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "307 Fresh Pond Pkwy",
+  "notes": [
+   "The City photo of 2020-11-03 shows the finished one-story building, built 2017 in the assessor record, about five months before the laser scan. The number 307 is on the front corner. The camera fits the front and side roof edges at laser height, the ground at both front corners, and the ridge of the taller building behind, all within a few pixels.",
+   "On both street-facing walls the storefront window heads come out at 9.4 to 9.5 ft and the rails at 2.7 to 2.8 ft. The roof heights and the rooftop unit are the laser's.",
+   "Panel joints are drawn only at the two heights that run the length of the walls. The vertical joints, sign lettering, wall lamps, vents and gas meter are left out."
+  ],
+  "unresolved": [
+   "No photo shows the left wall, the back wall or the walls of the rear corner notch. They are drawn plain because they are unseen, not known to be blank.",
+   "A tree hides the far end of the right wall. The far window's right edge is read through leaves, and cars and a fence hide its lower half and the bottom of the door beside it. That door could be a glazed panel. The wall may have more openings past it.",
+   "The far right roof corner used for the camera was placed by extending the visible roof edge behind the tree.",
+   "The glass above the two entrance doors is hidden by the awnings and is a guess. The rooftop unit's exact shape is not known.",
+   "The City footprint and the laser both show the building about 100 ft long. The assessor sketch shows 90 ft, so the model floor is about 560 sq ft larger than the assessor area."
+  ],
+  "corners": {
+   "A.fl": [
+    -49.4,
+    32.1,
+    12.7
+   ],
+   "A.fr": [
+    -49.4,
+    -32.8,
+    12.7
+   ],
+   "A.bl": [
+    41.0,
+    32.1,
+    12.7
+   ],
+   "A.br": [
+    41.0,
+    -32.8,
+    12.7
+   ],
+   "B.fl": [
+    41.0,
+    32.1,
+    12.9
+   ],
+   "B.fr": [
+    41.0,
+    -22.1,
+    12.9
+   ],
+   "B.bl": [
+    51.0,
+    32.1,
+    13.3
+   ],
+   "B.br": [
+    51.0,
+    -22.1,
+    13.3
+   ],
+   "d1.fl": [
+    20.7,
+    24.5,
+    16.2
+   ],
+   "d1.fr": [
+    20.7,
+    11.7,
+    16.2
+   ],
+   "d1.bl": [
+    31.2,
+    24.5,
+    16.2
+   ],
+   "d1.br": [
+    31.2,
+    11.7,
+    16.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      534,
+      431,
+      -49.4,
+      -32.8,
+      12.9
+     ],
+     [
+      145,
+      512,
+      -49.4,
+      32.1,
+      12.9
+     ],
+     [
+      1470,
+      508,
+      "A.br"
+     ],
+     [
+      672,
+      391,
+      2.6,
+      33.6,
+      28.0
+     ],
+     [
+      537,
+      714,
+      -49.2,
+      -32.6,
+      0.0
+     ],
+     [
+      145,
+      671,
+      -49.2,
+      31.9,
+      -0.2
+     ]
+    ],
+    "edges": [
+     [
+      534,
+      434,
+      537,
+      713,
+      -49.2,
+      -32.6
+     ],
+     [
+      145,
+      517,
+      145,
+      668,
+      -49.2,
+      31.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -49.2,
+     40.9,
+     -32.6,
+     31.9
+    ],
+    "top": 12.7,
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 0.16 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     40.8,
+     50.8,
+     -22.0,
+     31.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.032,
+       0,
+       11.62
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "gable roof, mean miss 0.05 ft",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "side window 1 upper",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     717.5,
+     515.0,
+     844.7,
+     645.5
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side window 1 lower",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     717.5,
+     649.8,
+     844.7,
+     689.8
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side window 2 upper",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     887.8,
+     522.7,
+     991.4,
+     641.2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side window 2 lower",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     887.8,
+     644.9,
+     991.4,
+     681.5
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side window 3 upper",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1027.7,
+     529.2,
+     1114.5,
+     636.9
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side window 3 lower",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1027.7,
+     640.0,
+     1114.5,
+     675.0
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 1 upper",
+    "wall": "front",
+    "at": -49.2,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     177.7,
+     549.4,
+     210.0,
+     639.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 1 lower",
+    "wall": "front",
+    "at": -49.2,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     177.7,
+     638.2,
+     210.0,
+     673.2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 2 upper",
+    "wall": "front",
+    "at": -49.2,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     230.6,
+     542.8,
+     271.3,
+     642.5
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 2 lower",
+    "wall": "front",
+    "at": -49.2,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     230.6,
+     641.8,
+     271.3,
+     680.6
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 3 upper",
+    "wall": "front",
+    "at": -49.2,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     297.1,
+     534.2,
+     347.1,
+     646.2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 3 lower",
+    "wall": "front",
+    "at": -49.2,
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     297.1,
+     645.5,
+     347.1,
+     689.2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front entrance sidelight 1 upper",
+    "wall": "front",
+    "at": -49.2,
+    "panes": 1,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "box": [
+     -23.5,
+     -21.6,
+     2.8,
+     7.2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front entrance sidelight 1 lower",
+    "wall": "front",
+    "at": -49.2,
+    "panes": 1,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "box": [
+     -23.5,
+     -21.6,
+     0.35,
+     2.65
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front entrance sidelight 2 upper",
+    "wall": "front",
+    "at": -49.2,
+    "panes": 1,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "box": [
+     -18.2,
+     -15.1,
+     2.8,
+     7.2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front entrance sidelight 2 lower",
+    "wall": "front",
+    "at": -49.2,
+    "panes": 1,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "box": [
+     -18.2,
+     -15.1,
+     0.35,
+     2.65
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front entrance door",
+    "wall": "front",
+    "at": -49.2,
+    "box": [
+     -21.5,
+     -18.3,
+     0.2,
+     7.2
+    ],
+    "glass_from": 0.08,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front entrance transom",
+    "wall": "front",
+    "at": -49.2,
+    "panes": 3,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess",
+    "box": [
+     -23.5,
+     -15.1,
+     7.4,
+     9.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side entrance sidelight 1 upper",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 1,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "box": [
+     -4.0,
+     -2.8000000000000003,
+     2.8,
+     7.2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side entrance sidelight 1 lower",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 1,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "box": [
+     -4.0,
+     -2.8000000000000003,
+     0.35,
+     2.65
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side entrance sidelight 2 upper",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 1,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "box": [
+     0.30000000000000004,
+     2.0,
+     2.8,
+     7.2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side entrance sidelight 2 lower",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 1,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "box": [
+     0.30000000000000004,
+     2.0,
+     0.35,
+     2.65
+    ]
+   },
+   {
+    "type": "door",
+    "name": "side entrance door",
+    "wall": "right",
+    "at": -32.6,
+    "box": [
+     -2.7,
+     0.2,
+     0.2,
+     7.2
+    ],
+    "glass_from": 0.08,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side entrance transom",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 3,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess",
+    "box": [
+     -4.0,
+     2.0,
+     7.4,
+     9.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "far side transom",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 1,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1305.8,
+     541.5,
+     1329.2,
+     568.0
+    ]
+   },
+   {
+    "type": "door",
+    "name": "far side door",
+    "wall": "right",
+    "at": -32.6,
+    "box": [
+     14.9,
+     18.2,
+     0.3,
+     7.4
+    ],
+    "glass_from": 0.08,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "far side window upper",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 3,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "box": [
+     22.2,
+     34.0,
+     2.8,
+     9.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "far side window lower",
+    "wall": "right",
+    "at": -32.6,
+    "panes": 3,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess",
+    "box": [
+     22.2,
+     34.0,
+     0.4,
+     2.65
+    ]
+   },
+   {
+    "type": "block",
+    "name": "front awning",
+    "area": [
+     -52.2,
+     -49.2,
+     -23.7,
+     -14.3
+    ],
+    "z": [
+     7.7,
+     11
+    ],
+    "top": {
+     "planes": [
+      [
+       0.867,
+       0,
+       53.54
+      ]
+     ]
+    },
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side awning",
+    "area": [
+     -4.2,
+     2.4,
+     -35.6,
+     -32.6
+    ],
+    "z": [
+     7.7,
+     11
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.867,
+       39.06
+      ]
+     ]
+    },
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rooftop unit",
+    "area": [
+     20.7,
+     31.2,
+     11.7,
+     24.5
+    ],
+    "z": [
+     12.4,
+     16.2
+    ],
+    "material": "metal",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "concrete": "#d2c2a6",
+   "frame": "#37322f",
+   "door": "#37322f",
+   "trim": "#37322f",
+   "roof": "#5d5751",
+   "panel": "#c2ae9a",
+   "metal": "#a3a29e"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "back A",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "left B",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "right B",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "back B",
+    "px": [],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "wall": "front",
+    "z": [
+     2.68,
+     2.76
+    ],
+    "color": "#94876f"
+   },
+   {
+    "on": "A",
+    "wall": "front",
+    "z": [
+     9.44,
+     9.52
+    ],
+    "color": "#94876f"
+   },
+   {
+    "on": "A",
+    "wall": "right",
+    "z": [
+     2.68,
+     2.76
+    ],
+    "color": "#94876f"
+   },
+   {
+    "on": "A",
+    "wall": "right",
+    "z": [
+     9.44,
+     9.52
+    ],
+    "color": "#94876f"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

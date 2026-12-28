@@ -1,0 +1,685 @@
+{
+ "address": "174 Hamilton St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3953,
+ "lot": "102-64",
+ "building_id": "704-28",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761981.4544975075,
+   2956287.110035045
+  ],
+  "x_axis_deg": -128.60726024314502,
+  "z0_navd88_ft": 9.612841666666503
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6030.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:06:42 GMT",
+    "sha256": "f88b995423b83649a1b69ee62295ea25e4c3718212209dee0b3eb10a6553135e"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/6030.jpg",
+    "taken": "2016-06-06",
+    "server_date": "Wed, 24 Feb 2021 17:20:20 GMT",
+    "sha256": "126ca63bcad8a25b5ffc927b490b002d7dc715e55f897296c9dd5afec182019c"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6030",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2910"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1238,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.0,
+   "within_1ft": 0.981,
+   "over_3ft": 0.019,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1238,
+   "covered": 1.0,
+   "median_ft": 0.81,
+   "bias_ft": 0.48,
+   "within_1ft": 0.542,
+   "over_3ft": 0.013
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1421,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "guess": 50,
+   "photo": 44
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "174 Hamilton St",
+  "notes": [
+   "House number 174 is legible beside the front door in both photos, and the long gabled block, lower right wing and two chimneys match the laser.",
+   "The main photo is undated and wintry. The front windows left of the door are hidden there by a tree and were placed from the second saved photo, taken 2016-06-06. The door was dark in the main photo and red in 2016; red is used.",
+   "The footprint includes the eaves. Wall positions come from corners in the photo and laser hits on the back and right walls.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/6030.jpg (SHA-256 f88b995423b83649a1b69ee62295ea25e4c3718212209dee0b3eb10a6553135e, date unknown), corners missed by a median 4.5 px of 1600. Photo check before that: passed.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The left and back walls are not in either photo. Their windows are guesses.",
+   "Two front windows and the right edges of others on the right wing are behind tree trunks, so their widths are estimates. The right wing's front corner fits the photo poorly near its base.",
+   "A hedge hides the bottom of the front door and the steps, and a fence hides the lower right side. A side door may be there. Sill height and step count are guesses.",
+   "The deck the City maps at the right and back of the wing is not modeled."
+  ],
+  "colors": {
+   "wood": "#9dc3d8",
+   "trim": "#e3e2dc",
+   "frame": "#e3e2dc",
+   "door": "#c4262b",
+   "roof": "#a39c92",
+   "brick": "#7a5148"
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.8,
+     12.6,
+     -26,
+     -9.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.336,
+       0,
+       25.3
+      ],
+      [
+       -0.341,
+       0,
+       25.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.7,
+     1.9,
+     0,
+     2
+    ],
+    "note": "gable roof, mean miss 0.11 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -14.8,
+     14.6,
+     -10,
+     25
+    ],
+    "top": {
+     "planes": [
+      [
+       0.664,
+       0,
+       34.2
+      ],
+      [
+       -0.673,
+       0,
+       34.15
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.7,
+     1.9,
+     1.6,
+     2.2
+    ],
+    "note": "gable roof, mean miss 0.10 ft",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 16.0,
+    "z": 2.6,
+    "span": [
+     4.2,
+     10.1
+    ],
+    "count": 4,
+    "run": 1.0,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "ridge chimney",
+    "area": [
+     -1.3,
+     1.0,
+     -3.9,
+     -1.6
+    ],
+    "z": [
+     30,
+     37.0
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "wing chimney",
+    "area": [
+     -1.4,
+     0.9,
+     -17.2,
+     -14.8
+    ],
+    "z": [
+     22,
+     34.8
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front B left upper",
+    "wall": "front",
+    "at": -14.8,
+    "box": [
+     15.5,
+     19.0,
+     15.6,
+     21.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front B left lower",
+    "wall": "front",
+    "at": -14.8,
+    "box": [
+     15.4,
+     19.4,
+     6.2,
+     12.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front B window 1",
+    "wall": "front",
+    "at": -14.8,
+    "from": "photo",
+    "box": [
+     5.08,
+     9.36,
+     15.54,
+     21.5
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front B window 2",
+    "wall": "front",
+    "at": -14.8,
+    "from": "photo",
+    "box": [
+     -4.99,
+     -1.22,
+     15.65,
+     21.68
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front B window 3",
+    "wall": "front",
+    "at": -14.8,
+    "from": "photo",
+    "box": [
+     -5.29,
+     -1.33,
+     6.24,
+     11.77
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front B door 1",
+    "wall": "front",
+    "at": -14.8,
+    "from": "photo",
+    "hood": true,
+    "box": [
+     3.69,
+     9.79,
+     4.18,
+     11.45
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -12.8,
+    "from": "photo",
+    "box": [
+     -17.15,
+     -14.77,
+     6.61,
+     11.99
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -12.8,
+    "from": "photo",
+    "box": [
+     -24.78,
+     -22.76,
+     7.97,
+     11.68
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -12.8,
+    "from": "photo",
+    "box": [
+     -17.13,
+     -14.69,
+     14.63,
+     19.7
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 4",
+    "wall": "front",
+    "at": -12.8,
+    "from": "photo",
+    "box": [
+     -23.84,
+     -21.86,
+     14.4,
+     19.03
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 1",
+    "wall": "right",
+    "at": -26.0,
+    "from": "photo",
+    "style": "casement",
+    "box": [
+     -0.79,
+     2.31,
+     11.07,
+     12.48
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 2",
+    "wall": "right",
+    "at": -26.0,
+    "from": "photo",
+    "style": "casement",
+    "box": [
+     5.26,
+     8.36,
+     11.3,
+     12.8
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right B window 1",
+    "wall": "right",
+    "at": -10.0,
+    "from": "photo",
+    "box": [
+     -4.27,
+     -1.25,
+     25.87,
+     28.94
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 5",
+    "wall": "front",
+    "at": -12.8,
+    "from": "photo",
+    "style": "casement",
+    "box": [
+     -13.88,
+     -11.01,
+     10.11,
+     12.23
+    ]
+   },
+   {
+    "type": "block",
+    "name": "front B door 1 landing",
+    "wall": "front",
+    "area": [
+     -17.8,
+     -14.8,
+     3.09,
+     10.389999999999999
+    ],
+    "z": [
+     "ground",
+     4.18
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front B door 1 steps",
+    "wall": "front",
+    "at": -17.8,
+    "z": 4.18,
+    "span": [
+     3.09,
+     10.389999999999999
+    ],
+    "count": 7,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back A 0",
+    "wall": "back",
+    "at": 12.6,
+    "centers": [
+     -21.6,
+     -13.9
+    ],
+    "width": 2.4,
+    "z": [
+     6.6,
+     11.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back B 1",
+    "wall": "back",
+    "at": 14.6,
+    "centers": [
+     -5.2,
+     3.2,
+     11.8,
+     20.2
+    ],
+    "width": 4.0,
+    "z": [
+     6.6,
+     11.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back B 2",
+    "wall": "back",
+    "at": 14.6,
+    "centers": [
+     -5.2,
+     3.2,
+     11.8,
+     20.2
+    ],
+    "width": 3.8,
+    "z": [
+     15.1,
+     20.6
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left B 3",
+    "wall": "left",
+    "at": 25.0,
+    "centers": [
+     -9.6,
+     -0.1,
+     9.4
+    ],
+    "width": 4.0,
+    "z": [
+     6.6,
+     11.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left B 4",
+    "wall": "left",
+    "at": 25.0,
+    "centers": [
+     -9.6,
+     -0.1,
+     9.4
+    ],
+    "width": 3.8,
+    "z": [
+     15.1,
+     20.6
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -14.0,
+    -11.4,
+    20.6
+   ],
+   "A.fr": [
+    -14.0,
+    -27.5,
+    20.6
+   ],
+   "A.bl": [
+    14.0,
+    -11.4,
+    20.6
+   ],
+   "A.br": [
+    14.0,
+    -27.5,
+    20.6
+   ],
+   "A.r0": [
+    -0.0,
+    -27.5,
+    25.1
+   ],
+   "A.r1": [
+    -0.0,
+    -11.4,
+    25.1
+   ],
+   "B.fl": [
+    -14.0,
+    26.0,
+    24.9
+   ],
+   "B.fr": [
+    -14.0,
+    -11.4,
+    24.9
+   ],
+   "B.bl": [
+    14.0,
+    26.0,
+    24.7
+   ],
+   "B.br": [
+    14.0,
+    -11.4,
+    24.7
+   ],
+   "B.r0": [
+    0.0,
+    -11.4,
+    34.1
+   ],
+   "B.r1": [
+    0.0,
+    26.0,
+    34.1
+   ],
+   "c1.fl": [
+    -12.0,
+    -11.3,
+    29.1
+   ],
+   "c1.fr": [
+    -12.0,
+    -12.5,
+    29.1
+   ],
+   "c1.bl": [
+    -6.6,
+    -11.3,
+    29.1
+   ],
+   "c1.br": [
+    -6.6,
+    -12.5,
+    29.1
+   ],
+   "c2.fl": [
+    -3.5,
+    -11.1,
+    33.7
+   ],
+   "c2.fr": [
+    -3.5,
+    -12.2,
+    33.7
+   ],
+   "c2.bl": [
+    2.2,
+    -11.1,
+    33.7
+   ],
+   "c2.br": [
+    2.2,
+    -12.2,
+    33.7
+   ]
+  }
+ }
+}

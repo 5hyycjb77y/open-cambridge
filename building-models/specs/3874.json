@@ -1,0 +1,603 @@
+{
+ "address": "117 Hamilton St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3874,
+ "lot": "97-75",
+ "building_id": "710-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762465.3043662239,
+   2956097.398202162
+  ],
+  "x_axis_deg": 52.694020572899504,
+  "z0_navd88_ft": 9.612841666666503
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/184430.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:22:37 GMT",
+    "sha256": "eae131009fc1c9c4bfd2041629dc3f07db7caeb380cc904ddcd7226727b7bc8f"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/187205.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:51:18 GMT",
+    "sha256": "d8ae066dc25254c20193f32d485a1bd6fff7283180c368a548f11d82f75c2608"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/184430",
+    "exterior": [
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1336"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 648,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": -0.05,
+   "within_1ft": 0.931,
+   "over_3ft": 0.068,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 648,
+   "covered": 0.944,
+   "median_ft": 0.84,
+   "bias_ft": -0.4,
+   "within_1ft": 0.609,
+   "over_3ft": 0.088
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 700,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 23,
+   "guess": 11
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "117 Hamilton St",
+  "notes": [
+   "Photo match: the photo looks across a yard to the rear building on the lot. Its long front with a ridge parallel to it, a one-story projection across the left 28 ft, a 9 ft stretch of two-story wall to the right of that, and the raised patio 4 ft deep in front all agree with this footprint and laser. The green building at the photo's left edge stands where row 3870 is.",
+   "The second assessor photo shows a brick building on another lot and was not used.",
+   "The draft main block was shortened on the left: the laser shows only a low roof of about 6.7 ft there. The right rear bump is 5.5 ft high in the laser, not two stories.",
+   "Read from the photo: two upper windows, one lower right window, two doors, two windows in the orange wood front, wall colors.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/184430.jpg (SHA-256 eae131009fc1c9c4bfd2041629dc3f07db7caeb380cc904ddcd7226727b7bc8f, date unknown), corners missed by a median 11.7 px of 1600. Photo check before that: passed.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not visible. Their windows are guesses.",
+   "A tree trunk covers part of the left door and the left side of one front window. Their hidden edges are assumed. Upper windows behind the leaves on the left are not modeled.",
+   "What the two low side parts are (sheds, bulkheads or enclosures) is unknown.",
+   "The step in the front of the one-story part is from the City footprint and laser. The tree trunk hides it.",
+   "The skylight on the front roof slope is visible but not modeled."
+  ],
+  "colors": {
+   "wood": "#737b89",
+   "trim": "#d9d6d2",
+   "frame": "#d9d6d2",
+   "door": "#a9b3bc",
+   "roof": "#858b95"
+  },
+  "paint": [
+   {
+    "on": "B",
+    "z": [
+     -5,
+     14
+    ],
+    "color": "#c07a45"
+   },
+   {
+    "on": "front step",
+    "z": [
+     -5,
+     14
+    ],
+    "color": "#c07a45"
+   }
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -6.7,
+      -17.3
+     ],
+     [
+      11.1,
+      -17.3
+     ],
+     [
+      11.1,
+      13.5
+     ],
+     [
+      -6.7,
+      13.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.664,
+       0.0,
+       24.11
+      ],
+      [
+       -0.664,
+       0.0,
+       26.83
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.50 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -12.1,
+      -8.3
+     ],
+     [
+      -12.1,
+      18.2
+     ],
+     [
+      -0.7,
+      18.2
+     ],
+     [
+      -0.7,
+      13.0
+     ],
+     [
+      -6.3,
+      13.0
+     ],
+     [
+      -6.3,
+      -8.3
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.173,
+       0.0,
+       13.53
+      ],
+      [
+       -0.173,
+       0.0,
+       10.89
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.08 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay 1",
+    "area": [
+     [
+      2.8,
+      -23.3
+     ],
+     [
+      10.9,
+      -23.3
+     ],
+     [
+      10.9,
+      -17.0
+     ],
+     [
+      2.8,
+      -17.0
+     ]
+    ],
+    "top": 5.5,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "low strip",
+    "area": [
+     -0.9,
+     11.6,
+     13.2,
+     18.4
+    ],
+    "top": 6.7,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front step",
+    "area": [
+     [
+      -10.9,
+      7.3
+     ],
+     [
+      -10.9,
+      -8.8
+     ],
+     [
+      -14.2,
+      -8.8
+     ],
+     [
+      -14.2,
+      5.2
+     ],
+     [
+      -11.7,
+      5.2
+     ],
+     [
+      -11.7,
+      7.3
+     ]
+    ],
+    "top": 11.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -6.7,
+    "from": "photo",
+    "grid": [
+     3,
+     2
+    ],
+    "box": [
+     -3.59,
+     -0.73,
+     13.35,
+     18.34
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -6.7,
+    "from": "photo",
+    "grid": [
+     3,
+     2
+    ],
+    "box": [
+     -12.17,
+     -9.19,
+     13.13,
+     18.53
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -6.7,
+    "from": "photo",
+    "grid": [
+     3,
+     2
+    ],
+    "box": [
+     -12.3,
+     -9.35,
+     5.14,
+     10.72
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front front step window 1",
+    "wall": "front",
+    "at": -14.2,
+    "from": "photo",
+    "style": "casement",
+    "box": [
+     1.13,
+     4.33,
+     4.46,
+     9.5
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front front step window 2",
+    "wall": "front",
+    "at": -14.2,
+    "from": "photo",
+    "style": "casement",
+    "box": [
+     -7.49,
+     -4.41,
+     4.29,
+     9.33
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front front step door 1",
+    "wall": "front",
+    "at": -14.2,
+    "from": "photo",
+    "style": "casement",
+    "box": [
+     -2.85,
+     -0.37,
+     2.65,
+     9.69
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front B door 1",
+    "wall": "front",
+    "at": -12.1,
+    "from": "photo",
+    "box": [
+     7.19,
+     10.24,
+     2.51,
+     9.65
+    ]
+   },
+   {
+    "type": "block",
+    "name": "front front step door 1 landing",
+    "wall": "front",
+    "area": [
+     -17.2,
+     -14.2,
+     -3.45,
+     0.22999999999999998
+    ],
+    "z": [
+     "ground",
+     2.65
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front front step door 1 steps",
+    "wall": "front",
+    "at": -17.2,
+    "z": 2.65,
+    "span": [
+     -3.45,
+     0.22999999999999998
+    ],
+    "count": 4,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front B door 1 landing",
+    "wall": "front",
+    "area": [
+     -15.1,
+     -12.1,
+     6.590000000000001,
+     10.84
+    ],
+    "z": [
+     "ground",
+     2.51
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front B door 1 steps",
+    "wall": "front",
+    "at": -15.1,
+    "z": 2.51,
+    "span": [
+     6.590000000000001,
+     10.84
+    ],
+    "count": 4,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right A 0",
+    "wall": "right",
+    "at": -17.3,
+    "centers": [
+     -1.7
+    ],
+    "width": 3.0,
+    "z": [
+     4.5,
+     9.5
+    ],
+    "grid": [
+     3,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 1",
+    "wall": "right",
+    "at": -17.3,
+    "centers": [
+     -1.7
+    ],
+    "width": 3.0,
+    "z": [
+     13.2,
+     18.4
+    ],
+    "grid": [
+     3,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left B 2",
+    "wall": "left",
+    "at": 18.2,
+    "centers": [
+     -6.4
+    ],
+    "width": 3.2,
+    "z": [
+     4.5,
+     9.5
+    ],
+    "style": "casement"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -7.5,
+    18.9,
+    19.1
+   ],
+   "A.fr": [
+    -7.5,
+    -18.1,
+    19.1
+   ],
+   "A.bl": [
+    11.0,
+    18.9,
+    19.5
+   ],
+   "A.br": [
+    11.0,
+    -18.1,
+    19.5
+   ],
+   "A.r0": [
+    2.0,
+    -18.1,
+    25.3
+   ],
+   "A.r1": [
+    2.0,
+    18.9,
+    25.3
+   ],
+   "B.fl": [
+    -12.0,
+    18.9,
+    11.5
+   ],
+   "B.fr": [
+    -12.0,
+    -9.1,
+    11.5
+   ],
+   "B.bl": [
+    -7.5,
+    18.9,
+    12.2
+   ],
+   "B.br": [
+    -7.5,
+    -9.1,
+    12.2
+   ]
+  }
+ }
+}

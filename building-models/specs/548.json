@@ -1,0 +1,357 @@
+{
+ "address": "55 Sixth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 548,
+ "lot": "33-33",
+ "building_id": "477-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768166.7206516946,
+   2960123.5990125523
+  ],
+  "x_axis_deg": 171.165093072984,
+  "z0_navd88_ft": 13.418608333333438
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1651.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:44:47 GMT",
+    "sha256": "c5ed5158156394990948e259587fe9cfb63fec7863fc754f2fbc13b273971a25"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1651",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 217,
+   "covered": 1.0,
+   "median_ft": 0.17,
+   "bias_ft": 0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 217,
+   "covered": 1.0,
+   "median_ft": 0.76,
+   "bias_ft": -0.76,
+   "within_1ft": 0.802,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 486,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 17,
+   "guess": 12
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "55 Sixth St",
+  "notes": [
+   "The photo shows number 55 by the door. It is matched to this footprint, not the larger building on the same lot, by its 20.6 ft gable end under a 26.6 ft ridge, its 19 ft eaves, and the side wall that ends in the photo where the 24 ft footprint ends. The lower neighboring roof stands against its right front corner, where the footprints have one.",
+   "The photo faces the right-hand gable end. The door, its hood, the two upper windows and the projecting double window were read there.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/1651.jpg (SHA-256 c5ed5158156394990948e259587fe9cfb63fec7863fc754f2fbc13b273971a25, date unknown), corners missed by a median 4.8 px of 1600. Photo check before that: passed.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The far gable end and the back wall are not in the photo. The windows on the far gable end are guesses. None are drawn on the back wall, which stands about 2 ft from a neighbor.",
+   "The long wall facing the street is seen at a sharp angle through branches and over a fence. No windows were seen on it, so none are drawn, but one could be hidden.",
+   "A chimney behind the ridge in the photo may stand on this house or on the one behind it. The 2021 laser shows none on this roof, so none is drawn.",
+   "The left side of the projecting window is hidden, and its depth of 1 ft is estimated."
+  ],
+  "colors": {
+   "wood": "#d3bb7c",
+   "trim": "#dfe2ea",
+   "frame": "#dfe2ea",
+   "door": "#20262f"
+  },
+  "blank": [
+   "front A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -10.2,
+     10.2,
+     -12.1,
+     11.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.746,
+       0.0,
+       26.68
+      ],
+      [
+       -0.746,
+       0.0,
+       26.69
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0.4,
+     0.3,
+     0.3
+    ],
+    "note": "gable roof, mean miss 0.24 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "window bay",
+    "area": [
+     [
+      -6.3,
+      -12.0
+     ],
+     [
+      -6.1,
+      -13.1
+     ],
+     [
+      -0.9,
+      -13.1
+     ],
+     [
+      0.1,
+      -12.0
+     ]
+    ],
+    "base": 6.9,
+    "top": {
+     "planes": [
+      [
+       0,
+       1.3,
+       28.1
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.15,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay window",
+    "wall": "right",
+    "at": -13.1,
+    "panes": [
+     1,
+     1.45
+    ],
+    "post": 0.5,
+    "grid": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "from": "photo",
+    "box": [
+     -5.89,
+     -1.16,
+     7.13,
+     10.92
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 1",
+    "wall": "right",
+    "at": -12.1,
+    "from": "photo",
+    "box": [
+     -7.15,
+     -4.16,
+     13.95,
+     18.81
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 2",
+    "wall": "right",
+    "at": -12.1,
+    "from": "photo",
+    "box": [
+     -1.05,
+     2.12,
+     13.82,
+     18.5
+    ]
+   },
+   {
+    "type": "door",
+    "name": "right A door 1",
+    "wall": "right",
+    "at": -12.1,
+    "from": "photo",
+    "hood": true,
+    "box": [
+     5.99,
+     8.57,
+     3.37,
+     10.5
+    ]
+   },
+   {
+    "type": "block",
+    "name": "right A door 1 landing",
+    "wall": "right",
+    "area": [
+     5.390000000000001,
+     9.17,
+     -15.1,
+     -12.1
+    ],
+    "z": [
+     "ground",
+     3.37
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "right A door 1 steps",
+    "wall": "right",
+    "at": -15.1,
+    "z": 3.37,
+    "span": [
+     5.390000000000001,
+     9.17
+    ],
+    "count": 6,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left A 0",
+    "wall": "left",
+    "at": 11.7,
+    "centers": [
+     -4.8,
+     4.9
+    ],
+    "width": 2.8,
+    "z": [
+     4.2,
+     9.0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 1",
+    "wall": "left",
+    "at": 11.7,
+    "centers": [
+     -4.8,
+     4.9
+    ],
+    "width": 3.2,
+    "z": [
+     13.9,
+     18.7
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -10.3,
+    11.9,
+    19.0
+   ],
+   "A.fr": [
+    -10.3,
+    -12.1,
+    19.0
+   ],
+   "A.bl": [
+    10.2,
+    11.9,
+    19.1
+   ],
+   "A.br": [
+    10.2,
+    -12.1,
+    19.1
+   ],
+   "A.r0": [
+    -0.1,
+    -12.1,
+    26.6
+   ],
+   "A.r1": [
+    -0.1,
+    11.9,
+    26.6
+   ]
+  }
+ }
+}

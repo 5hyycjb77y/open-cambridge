@@ -1,0 +1,249 @@
+{
+ "address": "9 Birch St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 2433,
+ "lot": "261-85",
+ "building_id": "127-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753550.6010350407,
+   2966187.350429538
+  ],
+  "x_axis_deg": 147.7713363896357,
+  "z0_navd88_ft": 9.973733333333215
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/21365.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:38:41 GMT",
+    "sha256": "efc12af36fba5c47b6d84e41ca7c3a76f7c59ab9acc0aeebde79e4735652e6e4"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21365",
+    "exterior": [
+     [
+      "Style",
+      "STORAGE-WHSE"
+     ],
+     [
+      "Occupancy",
+      "WAREHOUSE"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "METAL"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Year Built",
+      "1923"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-27"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-27"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 379,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 379,
+   "covered": 1.0,
+   "median_ft": 0.44,
+   "bias_ft": -0.44,
+   "within_1ft": 0.921,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 357,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 6
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "9 Birch St",
+  "notes": [
+   "One-story two-car garage with a gable to the street, lap siding in the gable and two sectional doors with no glass.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/21365.jpg (SHA-256 efc12af36fba5c47b6d84e41ca7c3a76f7c59ab9acc0aeebde79e4735652e6e4, date unknown), corners missed by a median 5.8 px of 1600. Photo check before that: flagged (almost no openings read).",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the left, right and back walls. They are drawn plain, not seen to be blank.",
+   "A parked van hides the lower half of the right door. Its sill is assumed level with the left one.",
+   "The photo check flagged that almost no openings were read. The front has only the two garage doors, and both are drawn."
+  ],
+  "colors": {
+   "wood": "#a9b3b5",
+   "trim": "#c3cacc",
+   "door": "#d3dbe0",
+   "roof": "#6f7274"
+  },
+  "blank": [
+   "front A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      12.1,
+      -9.9
+     ],
+     [
+      -12.1,
+      -9.9
+     ],
+     [
+      -12.1,
+      9.9
+     ],
+     [
+      12.1,
+      9.9
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.405,
+       14.51
+      ],
+      [
+       0.0,
+       -0.405,
+       14.43
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.09 ft",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "garage door left",
+    "wall": "front",
+    "at": -12.1,
+    "glass_from": 0.93,
+    "from": "photo",
+    "box": [
+     0.04,
+     9.53,
+     0.78,
+     8.91
+    ]
+   },
+   {
+    "type": "door",
+    "name": "garage door right",
+    "wall": "front",
+    "at": -12.1,
+    "glass_from": 0.93,
+    "from": "photo",
+    "box": [
+     -9.47,
+     -0.59,
+     0.82,
+     9.12
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -12.9,
+    10.8,
+    10.1
+   ],
+   "A.fr": [
+    -12.9,
+    -10.7,
+    10.2
+   ],
+   "A.bl": [
+    13.1,
+    10.8,
+    10.1
+   ],
+   "A.br": [
+    13.1,
+    -10.7,
+    10.2
+   ],
+   "A.r0": [
+    -12.9,
+    0.1,
+    14.3
+   ],
+   "A.r1": [
+    13.1,
+    0.1,
+    14.3
+   ]
+  }
+ }
+}

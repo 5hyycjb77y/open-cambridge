@@ -1,0 +1,499 @@
+{
+ "address": "1 Jay Street Pl",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 351,
+ "lot": "123-16",
+ "building_id": "587-24",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761673.8627439487,
+   2958444.2541662883
+  ],
+  "x_axis_deg": 6.483408603493396,
+  "z0_navd88_ft": 8.234891666666638
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9467.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:23:22 GMT",
+    "sha256": "471080a1c313bdecd00362de923ccbde228c01098f36c9f6ddf6a22069b54b19"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9467",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "966"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-27"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-27"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 100,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": -0.01,
+   "within_1ft": 0.99,
+   "over_3ft": 0.01,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 100,
+   "covered": 1.0,
+   "median_ft": 6.05,
+   "bias_ft": -6.05,
+   "within_1ft": 0.0,
+   "over_3ft": 0.98
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 510,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 30,
+   "guess": 30
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "1 Jay Street Pl",
+  "notes": [
+   "Read from one photo that shows the front (left in the photo) and the right gable end. Its corners, eaves, ridge and gable fit the laser roof, and this is the only building on the lot.",
+   "Measured in the photo: four front windows, three right side windows, the side door with its hood, and the trim band between floors on the front.",
+   "The door sill is about 3.4 ft up. The steps beside it are wood and run along the wall toward the front.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/9467.jpg (SHA-256 471080a1c313bdecd00362de923ccbde228c01098f36c9f6ddf6a22069b54b19, date unknown), corners missed by a median 3.9 px of 1600. Photo check before that: flagged (window boxes do not sit on edges in the photo).",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the back or the left side. Windows there are guesses.",
+   "A fence hides the sills of both lower front windows. Their bottoms, about 6.7 ft up, are inferred from the middle rail of the nearer one. Branches also cover part of the farther front windows.",
+   "The width of the landing, the number of steps, the railing and the shape of the hood brackets are approximate or left out.",
+   "The window box check scores low because the boxes are skewed by the steep camera angle and branches cross the front. The outlines were checked by eye on the photo.",
+   "The photo has no recorded date. It was on a server by May 2019."
+  ],
+  "colors": {
+   "wood": "#d3d4d5",
+   "trim": "#c9cccb",
+   "frame": "#c0c3c2",
+   "door": "#4a4d50",
+   "roof": "#5b5b5c",
+   "deck": "#6f665b"
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      10.5,
+      12.2
+     ],
+     [
+      10.5,
+      -12.3
+     ],
+     [
+      -10.5,
+      -12.3
+     ],
+     [
+      -10.5,
+      12.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.646,
+       0.0,
+       29.22
+      ],
+      [
+       -0.646,
+       0.0,
+       28.93
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.41 ft",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "door hood",
+    "area": [
+     5.4,
+     10.0,
+     -15.1,
+     -12.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.14,
+       15.4
+      ]
+     ]
+    },
+    "thick": 0.55,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket 1",
+    "area": [
+     5.85,
+     6.15,
+     -14.1,
+     -12.2
+    ],
+    "z": [
+     11.2,
+     13.0
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket 2",
+    "area": [
+     9.45,
+     9.75,
+     -14.1,
+     -12.2
+    ],
+    "z": [
+     11.2,
+     13.0
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "belt trim",
+    "area": [
+     -10.62,
+     -10.3,
+     -12.3,
+     12.2
+    ],
+    "z": [
+     12.6,
+     13.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door landing",
+    "area": [
+     5.7,
+     10.0,
+     -15.6,
+     -12.2
+    ],
+    "z": [
+     "ground",
+     2.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "door steps",
+    "wall": "front",
+    "at": 5.7,
+    "z": 2.8,
+    "span": [
+     -15.6,
+     -12.3
+    ],
+    "count": 4,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -10.5,
+    "from": "photo",
+    "box": [
+     -7.63,
+     -5.27,
+     15.95,
+     20.13
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -10.5,
+    "from": "photo",
+    "box": [
+     5.75,
+     8.32,
+     14.96,
+     19.58
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -10.5,
+    "from": "photo",
+    "box": [
+     -7.63,
+     -4.79,
+     6.74,
+     11.67
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 4",
+    "wall": "front",
+    "at": -10.5,
+    "from": "photo",
+    "box": [
+     1.78,
+     4.68,
+     6.78,
+     11.07
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 1",
+    "wall": "right",
+    "at": -12.3,
+    "from": "photo",
+    "box": [
+     -5.82,
+     -3.26,
+     15.48,
+     20.11
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 2",
+    "wall": "right",
+    "at": -12.3,
+    "from": "photo",
+    "box": [
+     6.1,
+     8.98,
+     14.91,
+     19.72
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 3",
+    "wall": "right",
+    "at": -12.3,
+    "from": "photo",
+    "box": [
+     -5.66,
+     -2.8,
+     6.28,
+     11.66
+    ]
+   },
+   {
+    "type": "door",
+    "name": "right A door 1",
+    "wall": "right",
+    "at": -12.3,
+    "from": "photo",
+    "box": [
+     6.11,
+     9.32,
+     3.45,
+     10.79
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 0",
+    "wall": "back",
+    "at": 10.5,
+    "centers": [
+     -7.9,
+     -0.1,
+     7.8
+    ],
+    "width": 2.9,
+    "z": [
+     6.7,
+     11.7
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 1",
+    "wall": "back",
+    "at": 10.5,
+    "centers": [
+     -7.9,
+     -0.1,
+     7.8
+    ],
+    "width": 2.9,
+    "z": [
+     15.2,
+     19.9
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 2",
+    "wall": "left",
+    "at": 12.2,
+    "centers": [
+     -5.0,
+     5.0
+    ],
+    "width": 2.9,
+    "z": [
+     6.7,
+     11.7
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 3",
+    "wall": "left",
+    "at": 12.2,
+    "centers": [
+     -5.0,
+     5.0
+    ],
+    "width": 2.6,
+    "z": [
+     15.2,
+     19.9
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -11.3,
+    12.9,
+    21.9
+   ],
+   "A.fr": [
+    -11.3,
+    -13.1,
+    21.9
+   ],
+   "A.bl": [
+    11.2,
+    12.9,
+    21.7
+   ],
+   "A.br": [
+    11.2,
+    -13.1,
+    21.7
+   ],
+   "A.r0": [
+    -0.3,
+    -13.1,
+    28.9
+   ],
+   "A.r1": [
+    -0.3,
+    12.9,
+    28.9
+   ]
+  }
+ }
+}

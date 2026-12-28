@@ -39,7 +39,8 @@ building on its lot has been measured at least 1.5 ft from each model it
 shares a lot with. [neighbors.json](../homes/evidence/neighbors.json) lists
 those gaps. The same rule covers an outbuilding behind a modeled house. After adding models, run
 `python viewer/homes/check_neighbors.py --missing ROW...` with their rows to
-list the entries to review.
+list the entries to review. The outbuilding at row 16554 was checked by hand. Its
+trim reaches 0.32 ft out and the trim of model 3880 is 0.81 ft from its wall.
 
 `select.mjs` requires one residential lot, at least 94% overlap, one
 exterior ring and a separate eligible main house.
