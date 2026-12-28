@@ -11,6 +11,32 @@ function aberdeen(id, main, width, face, bearing, paint, floors, opt) {
 }
 
 export const studies = {
+  // 22–24 Meacham Road. The 2023 and 2026 flights show the same
+  // central path. A hedge hides the stair treads in both surveys.
+  13297:{
+    id:"45-2",main:9,bearing:320,mesh:395613727,adjusted:true,lap:true,roofCaps:3,
+    paint:"8c938f f9f7ee 312e30 29292b",floors:[2.13,12.11,22.27],
+    porch:{meacham:true,face:22,turned:true,steps:[8.92,4.74,2.16],
+      railColor:0x434344,tread:0x655f5c,riser:0xddd9cd},
+    garden:{edge:[-38767,64956,-39832,64093]},
+  },
+  // 38–40 Speridakis Terrace. Two side flights land on the same
+  // porch. The dark paint is an estimate from the monochrome survey.
+  3987:{
+    id:"700-44",main:9,bearing:39,mesh:1791333034,adjusted:true,lap:true,
+    paint:"535961 f5f2ea d1c5b3 23252b",floors:[2.62,12.53],pattern:"plain",windows:[],
+    porch:{crossLanding:true,face:11,iron:true,tread:0x6b645f,riser:0x555055,
+      railColor:0x302f34,steps:[1.48,2.32,2.48],right:[1.27,2.61,2.94]},
+  },
+  // The City groups 36–40 Huron. CHC 182794–96 show the same
+  // north-facing portico, including the return behind the left rail.
+  11159:{
+    id:"159-9",main:72,bearing:328,paint:"e7e2db fff9ec 151d2a 30313a",
+    mesh:4182586271,adjusted:true,huron:true,lap:true,roofCaps:11,floors:[3.08,14.24,25.26],
+    porch:{face:72,turned:true,tread:0xaca99e,riser:0x8f8a7f,
+      steps:[6.04,5.19,3.69],
+      walk:{width:4.87,concrete:true,verge:1,garden:{edge:[-41136,25290,-42851,24249]}}},
+  },
   // 29 Reservoir. Read the present stepped porch and the two stair
   // openings in 196796. The earlier survey predates the extended mansard.
   9427:{

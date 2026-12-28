@@ -202,7 +202,7 @@ export function latticework(p, start, end, floor, ceiling, z) {
 // each side is the actual rise/run, including any shortened last flight.
 export function stairs(p, center, width, z, base, run, paint = p.rail, divider = false, rails) {
   const { box, fine } = p;
-  if (run < .53 || width < 2.5 || base < .4) return false;
+  if (run < .53 || width < (p.narrowFlight ? 2.15 : 2.5) || base < .4) return false;
   const ground=p.ground?.(center,z+run) ?? 0;
   const layout=flight(base,ground,run);
   if (!layout) return false;

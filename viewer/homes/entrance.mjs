@@ -5,7 +5,7 @@ import { HOME } from "../rooms.js";
 
 // A landing is located by the measured steps when they touch this front.
 // Do not use a stair across the house or one on a different side.
-export function stairRun(b, frame, faces, streets, guess, z = 0, maxWidth = 9.5) {
+export function stairRun(b, frame, faces, streets, guess, z = 0, maxWidth = 9.5, minWidth = 2.7) {
   const [at, width, run] = guess;
   let nearest, score = Infinity;
   for (const r of b.entryFeatures?.steps ?? []) {
@@ -19,7 +19,7 @@ export function stairRun(b, frame, faces, streets, guess, z = 0, maxWidth = 9.5)
     }
     const center = (left+right)/2, span = right-left;
     const delta = Math.abs(center-at) + Math.abs(back);
-    if (back < -1.5 || back > 2 || front < 1.1 || front > 11 || span < 2.7 ||
+    if (back < -1.5 || back > 2 || front < 1.1 || front > 11 || span < minWidth ||
         span > maxWidth || Math.abs(center-at) > 2.6 || delta >= score) continue;
     nearest = [center, span, front];
     score = delta;
@@ -107,6 +107,67 @@ function underHood(b, ctx, main, ids, x) {
   p.box(w/2,h+rise/2-.19,-d/2,w+.04,.18,d+.04,p.trim,0,-rise/d);
   p.box(w/2,h-.23,0,w+.15,.232,.168,p.trim);
   return {shell,frame};
+}
+
+// Both flights at 38–40 Speridakis run parallel to the facade, in
+// opposite directions. The mapped landing is slightly to the left of
+// the hood. Use its actual ends, not the ends of the roof above it.
+export function crossLanding(b, ctx, main, opt) {
+  const front=underHood(b,ctx,main,[11,10,12],19.26);
+  if (!front || Math.abs(main.width-38.32)>.03) return;
+  const {shell}=front, [y]=ctx.floors, p=ctx.brush(main);
+  const left=12.88, right=23.75;
+  const flights=[];
+  // The outer edges share vertices with the sidewalk. Allow the
+  // projecting nosing to stay inside the narrower end of each flight.
+  for (const [sign,x,w,guess] of [[1,left,2.62,opt.steps],[-1,right,2.82,opt.right]]) {
+    const at=sign>0 ? 0 : w;
+    const [X,Y]=point(main,x,at);
+    const frame={X,Y,u:sign*main.v,v:-sign*main.u,width:w};
+    const step=stairRun(b,frame,shell,ctx.streets,guess,0,2.68,2.2);
+    if (!step.mapped || Math.abs(step.x-guess[0])>.13 || Math.abs(step.width-guess[1])>.21 ||
+        Math.abs(step.run-guess[2])>.16) return;
+    const q={...ctx.brush(frame),narrowFlight:true};
+    step.flight=stairs(q,step.x,step.width,0,y,step.run);
+    if (!step.flight) return;
+    flights.push({frame,stair:step});
+  }
+  // A second shell ends just behind both studied elevations. Retain
+  // the walls but do not lay out another window grid behind the sash.
+  for (const i of [18,19]) ctx.taken.add(ctx.walls[i].reg);
+  const {box,trim}=p, c=(left+right)/2, w=right-left;
+  box(c,-.18,1.84,w,y-.09,3.74,0x574c48);
+  box(c,y-.31,1.926,w+.095,.271,3.86,p.riser);
+  box(c,y-.085,1.945,w+.148,.096,3.982,p.tread);
+  rail(p,left,right,3.77,y,false,p.rail,2.82);
+  for (const x of [left,c,right]) box(x,y,3.77,.117,2.94,.117,p.rail);
+  if (p.fine) latticework({...p,trim:0x776960},left+.18,right-.18,.16,y-.34,3.768);
+  for (const x of [17.01,21.57]) {
+    if (!supported(front.frame,x,3.94,y,y+7.37)) return;
+    door(p,x,y,0,3.64,x<19 ? 0x383435 : p.accent);
+  }
+  for (const h of [5.33,6.22]) box(19.28,h,.318,.881,.497,.491,p.rail);
+  // Curved knee braces under the shallow sloping roof.
+  for (const [x,s] of [[14.3,1],[23.43,-1]]) {
+    box(x,y,3.225,.29,7.49,.31,trim);
+    box(x,9.74,3.225,.436,.419,.416,trim);
+    const n=p.fine ? 9 : 5, delta=Math.PI/(2*n);
+    for (let j=0;j<n;j++) {
+      const a=(j+.5)*delta;
+      p.radial(x+s*2.06*(1-Math.cos(a)),7.948+2.06*Math.sin(a),3.237,
+        .18,4.3*Math.tan(delta/2)+.01,.246,-s*a,trim);
+    }
+  }
+  box(19.25,9.951,3.43,10.86,.24,.32,trim);
+  box(19.25,10.226,3.47,10.99,.107,.417,0x454048);
+  for (const frame of [main,ctx.use(6,309)]) {
+    if (!frame) return;
+    const q=ctx.brush(frame), w=frame.width, h=frame.reg.cut;
+    q.box(w/2,h-1.43,.076,w+.11,1.243,.268,trim);
+    q.box(w/2,h-.4,.284,w+.65,.427,.742,trim);
+    q.box(w/2,h-.49,.291,w+.69,.089,.763,0xaaa49c);
+  }
+  return {shell,...flights[0],secondFrame:flights[1].frame,second:flights[1].stair};
 }
 
 export function flatEntry(b, spec, ctx, frame) {
