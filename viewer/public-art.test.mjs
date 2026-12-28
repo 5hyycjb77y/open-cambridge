@@ -1,3 +1,5 @@
+import { castBronze, reliefKey } from "./valve-reliefs.mjs";
+import { studies, site, approach, makeSculpture, releaseSculpture } from "./public-art-models.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -415,10 +417,187 @@ test("the street view fetches the layer only when it is asked for", () => {
   assert.ok(!/from "three"/.test(read("viewer/walk-public-art.js")));
 });
 
+test("all mapped valve covers have independent relief paths and two opposite key pockets", (t) => {
+  fakePage(t);
+  const plates = items.filter(i => i.record.plate);
+  assert.equal(plates.length, 14);
+  assert.equal(reliefKey("CAC.02.01s"), null);
+  assert.equal(reliefKey("CAC.99.01h"), null);
+  const drawings = new Set();
+  for (const item of plates) {
+    const key = reliefKey(item.key), paths = [], pockets = [];
+    globalThis.Path2D = class { constructor(d) { paths.push(d); } };
+    const canvas = () => {
+      const c = document.createElement("canvas"), g = c.getContext("2d");
+      return { getContext: () => new Proxy(g, { get(o,k) {
+        if (k === "ellipse") return (...args) => {
+          paths.push(args);
+          if (args[1] === -89) pockets.push(args);
+        };
+        return o[k];
+      } }) };
+    };
+    const render = () => {
+      const steps = castBronze(key,64,seeded(key),canvas);
+      let result;
+      do result = steps.next(); while (!result.done);
+      return result.value;
+    };
+    const image = render();
+    assert.equal(pockets.length,2);
+    assert.ok(paths.length > 4,item.key);
+    drawings.add(JSON.stringify(paths));
+    assert.deepEqual(image,render());
+    assert.equal(image.color.length,64*64*4);
+    assert.equal(image.normal.length,image.color.length);
+    assert.ok(new Set(image.normal.filter((_,i)=>i%4===3)).size > 5);
+  }
+  assert.equal(drawings.size,14);
+});
+
+test("detailed metal maps replace coarse maps together, then leave on a geometry change", async (t) => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async () => Response.json(data));
+  const art = await walkPublicArt(T,new T.Scene(),{level:()=>0,street:()=>null,labels:labelMaterials});
+  const item = art.find("CAC.02.01h"), at = item.record.plate.at;
+  art.visible = true;
+  art.update(...at);
+  const metal = art.group.children[0].children.find(m=>m.userData.item===item).material;
+  let freed = 0;
+  const watch = () => {
+    for (const map of [metal.map,metal.normalMap]) map.addEventListener("dispose",()=>freed++);
+  };
+  watch();
+  for (let i=0;i<100 && !art.counts.fine;i++) art.update(...at);
+  assert.equal(freed,2);
+  assert.equal(metal.normalMap.image.width,512);
+  assert.equal(metal.map.image.width,512);
+  watch();
+  art.look({geometry:true});
+  assert.equal(freed,4);
+  assert.equal(metal.normalMap,null);
+  assert.equal(art.counts.panels,0);
+});
+
+test("inspection keeps a plate above the phone card and releases the camera on movement", async (t) => {
+  const make = fakePage(t);
+  t.mock.timers.enable({apis:["setTimeout"]});
+  t.mock.method(globalThis,"fetch",async () => Response.json(data));
+  for (const phone of [true,false]) {
+    const art = await walkPublicArt(T,new T.Scene(),{phone,level:()=>0,street:()=>null,labels:labelMaterials});
+    const item = art.find("CAC.02.01h"), stop = art.stop(item);
+    art.visible = true;
+    art.show(make("div"),[item]);
+    const cam = new T.PerspectiveCamera(phone?73:61,phone?390/844:1232/920,.35,1450);
+    art.inspect(cam,stop,stop,phone);
+    cam.updateMatrixWorld();
+    const [x,y] = stop.focus;
+    const center = new T.Vector3(x,.39,-y).project(cam);
+    assert.ok(phone ? center.y>.3 && center.y<.59 : center.x>.1 && center.x<.4);
+    cam.position.set(1,2,3);
+    art.inspect(cam,{x:stop.x+.1,y:stop.y},stop,phone);
+    art.inspect(cam,stop,{...stop,yaw:stop.yaw+.1},phone);
+    assert.deepEqual(cam.position.toArray(),[1,2,3]);
+  }
+});
+
+test("photo studies fit recorded inch dimensions with lecterns outside, feet on the grade", () => {
+  assert.equal(Object.keys(studies).length,7);
+  for (const key of Object.keys(studies)) {
+    const item = items.find(i=>i.key===key);
+    assert.ok(item.record.photo && !item.indoors);
+    const {x,y,u,v,stand,across,floor} = site(item);
+    assert.ok((stand[0]-x)*u-(stand[1]-y)*v > across+1);
+    const model = makeSculpture(T,item,()=>0);
+    const bounds = new T.Box3();
+    for (const {geometry} of model.children) {
+      geometry.computeBoundingBox();
+      bounds.union(geometry.boundingBox);
+      assert.ok(geometry.attributes.normal.array.every(Number.isFinite));
+    }
+    const size = bounds.getSize(new T.Vector3()).multiplyScalar(12);
+    const dims = item.record.dimensions.match(/\d+(\.\d+)?/g).map(Number);
+    const actual = [size.y,size.x,size.z];
+    dims.forEach((value,i)=>assert.ok(Math.abs(value-actual[i])<.001,key));
+    assert.equal(bounds.min.y,0);
+    releaseSculpture(model);
+    const level = ([a,b]) => 20 + .03*(a-x) - .02*(b-y);
+    const graded = makeSculpture(T,item,level);
+    graded.updateMatrixWorld();
+    let feet = 0;
+    const low = Math.min(...graded.children.map(mesh =>
+      Math.min(...mesh.geometry.attributes.inches.array.filter((_,i)=>i%3===1))));
+    for (const mesh of graded.children) {
+      const {inches,position} = mesh.geometry.attributes;
+      for (let i=0;i<position.count;i++) if (inches.getY(i)===low) {
+        const p = mesh.localToWorld(new T.Vector3().fromBufferAttribute(position,i));
+        assert.ok(Math.abs(p.y-level([p.x,-p.z])-floor)<.00001,key);
+        feet++;
+      }
+    }
+    assert.ok(feet,key);
+    releaseSculpture(graded);
+  }
+});
+
+test("Spiral visitors face the bronze from outside the granite on desktop and phone", () => {
+  const boulder = items.find(i=>i.key==="CAC.97.02.1");
+  const model = makeSculpture(T,boulder,()=>0);
+  model.updateMatrixWorld();
+  const down = new T.Vector3(0,-1,0);
+  for (const key of ["CAC.97.02.1","CAC.97.02"]) for (const phone of [false,true]) {
+    const item = items.find(i=>i.key===key);
+    const stop = approach(item,phone,()=>true);
+    const feet = new T.Raycaster(new T.Vector3(stop.x,6,-stop.y),down);
+    assert.equal(feet.intersectObject(model,true).length,0);
+    const [x,y] = stop.focus;
+    const target = new T.Raycaster(new T.Vector3(x,6,-y),down);
+    assert.ok(target.intersectObject(model,true).length);
+  }
+  releaseSculpture(model);
+});
+
+test("Quake spans an open walking route and its pick, date, and teardown follow the layer", async (t) => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async () => Response.json(data));
+  let when = null;
+  const scene = new T.Scene();
+  const art = await walkPublicArt(T,scene,{level:()=>0,street:()=>null,date:()=>when,labels:labelMaterials});
+  const item = art.find("CAC.15.03"), {x,y,u,v} = site(item);
+  assert.match(cardFor(item,data).note,/3D illustration/);
+  const group = art.group.getObjectByName("Public art studies");
+  art.visible = true;
+  art.update(x,y);
+  scene.updateMatrixWorld();
+  const model = group.children[0];
+  const up = new T.Raycaster(new T.Vector3(x,1,-y),new T.Vector3(0,1,0));
+  assert.equal(art.pick(up)[0],item);
+  assert.equal(art.pick(up,()=>1),null);
+  for (const d of [-4,0,4]) {
+    const ray = new T.Raycaster(new T.Vector3(x+u*d,6,-y+v*d),new T.Vector3(0,1,0));
+    assert.ok(ray.intersectObject(model,true)[0].distance>3);
+  }
+  let freed = 0;
+  for (const m of model.children) for (const resource of [m.geometry,m.material])
+    resource.addEventListener("dispose",()=>freed++);
+  when = new Date("2014-12-01T12:00:00Z");
+  art.update(x,y);
+  assert.equal(group.children.length,0);
+  assert.equal(freed,model.children.length*2);
+  when = null;
+  for (const off of [()=>art.reground(),()=>art.update(30000,30000),()=>art.look({geometry:true}),()=>{art.visible=false;}]) {
+    art.look({});
+    art.update(x,y);
+    assert.equal(group.children.length,1);
+    off();
+    assert.equal(group.children.length,0);
+  }
+});
+
 test("plain copy and quiet styles", () => {
   const css = read("viewer/public-art.css");
   assert.ok(!/border-left|gradient|text-shadow|box-shadow:[^n]/.test(css));
-  for (const file of ["viewer/public-art.css", "viewer/public-art.js", "viewer/walk-public-art.js", "viewer/public-art.test.mjs"])
+  for (const file of ["viewer/public-art-models.mjs", "viewer/valve-reliefs.mjs", "viewer/public-art.css", "viewer/public-art.js", "viewer/walk-public-art.js", "viewer/public-art.test.mjs"])
     assert.ok(!/[\u2013\u2014\r]/.test(read(file)), file);
   // Poems and City titles are quotations. Everything written here is plain.
   const quoted = new Set([...data.poems.flatMap((p) => [p.poem_text, p.title, p.author, p.location_description]),

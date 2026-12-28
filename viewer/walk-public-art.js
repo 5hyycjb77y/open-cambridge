@@ -3,9 +3,11 @@
 //
 // Each stamped poem is drawn as a concrete panel on its own sidewalk. The words are the City's. The
 // panel, lettering and wear are drawn to resemble City photos of the stamps and are not a scan.
-// Outdoor works get a small plaque that says where the City maps them, never a stand-in sculpture.
+// A small set of outdoor works have photo studies. The rest keep their location plaque.
 // Walk passes in the few Three.js classes used here, so this file has no copy of the library.
-import { CATEGORIES, artLinks, artStyles, drawIcon, existed, filterItems, lead, loadPublicArt, mapItems, showArt } from "./public-art.js?v=20261228-art";
+import { CATEGORIES, artLinks, artStyles, drawIcon, existed, filterItems, lead, loadPublicArt, mapItems, showArt } from "./public-art.js?v=20261228-cast";
+import { reliefKey, castBronze } from "./valve-reliefs.mjs";
+import { site, studies, approach, makeSculpture, releaseSculpture } from "./public-art-models.mjs";
 
 export const RANGE = 300;
 // Signs over the markers, nearest first. Plain plaques stay visible for the full range.
@@ -81,14 +83,20 @@ function letterMask(poem, w, h, ft) {
   g.fillStyle = "#fff";
   g.textBaseline = "alphabetic";
   g.font = "500 " + (type.em * ft).toFixed(2) + "px " + FONT;
+  // The rubber type is a little taller than the screen font at this width.
+  g.scale(1,1.08);
   rows.forEach((row, i) => {
-    if (row) g.fillText(row, type.left * ft, (type.top + type.leading * (i + 0.82)) * ft);
+    if (row) g.fillText(row, type.left * ft, (type.top + type.leading * (i + 0.82)) * ft/1.08);
   });
   return { mask: c, type };
 }
 
 // The faint rectangle left by the rubber mat, plain on stamps through 2019 and barely there after.
-const matted = (poem) => (poem.contest_year <= 2019 ? 1 : 0.35);
+const matted = (poem) => {
+  const id = poem.poem_id.slice(-3);
+  if (["001","009","010","012","015","021","032","037"].includes(id)) return 1;
+  return poem.contest_year <= 2019 ? .55 : .18;
+};
 
 // Paints one panel. It pauses often, so a large canvas can be spread over many frames.
 function* drawPanel(poem, width, fine) {
@@ -143,7 +151,12 @@ function* drawPanel(poem, width, fine) {
   const pad = 0.2 * ft;
   d.fillStyle = "rgba(255,255,255," + (0.13 * matted(poem) * (1 - worn * 0.6)).toFixed(3) + ")";
   const matX = type.left * ft - pad, matY = type.top * ft - pad;
-  d.fillRect(matX, matY, Math.min(w - matX - 0.2 * ft, type.wide * ft + 2 * pad), Math.min(h - matY - 0.2 * ft, type.tall * ft + 2 * pad));
+  const matWidth = Math.min(w - matX - 0.2 * ft, type.wide * ft + 2 * pad);
+  const matHeight = Math.min(h - matY - 0.2 * ft, type.tall * ft + 2 * pad);
+  d.fillRect(matX, matY, matWidth, matHeight);
+  d.lineWidth = Math.max(1,ft*.012);
+  d.strokeStyle = "rgba(255,255,255," + .44*matted(poem) + ")";
+  d.strokeRect(matX,matY,matWidth,matHeight);
   d.filter = fine ? "blur(" + (ft * 0.0025).toFixed(2) + "px)" : "none";
   d.drawImage(mask, 0, 0);
   d.filter = "none";
@@ -195,7 +208,7 @@ function* drawPanel(poem, width, fine) {
       const rim = Math.min(edgeX, edgeY);
       const bevel = Math.max(0, 1-rim/roll), tooled = rim < ft*0.135;
       const grain = random()-0.5;
-      const amplitude = fine ? 0.0065*ft*hold*(1+0.49*grain) : 0;
+      const amplitude = fine ? 0.012*ft*hold*(1+0.49*grain) : 0;
       const grit = tooled ? 0.001 : 0.006;
       let dx = amplitude*(field[right]-field[left])/255 + grit*(cement[left]-cement[right]);
       let dy = amplitude*(field[north]-field[south])/255 + grit*(cement[south]-cement[north]);
@@ -205,7 +218,10 @@ function* drawPanel(poem, width, fine) {
       // The recess holds dust and receives less skylight. Smooth tooling at the
       // edges exposes less aggregate. Match paving-stone's lip and broom scale.
       const tone = (cement[i+1] + grain*(tooled ? 8 : 40) + (tooled ? 6 : 0))/255;
-      const occlusion = 1 - (fine ? 0.48 + 0.18*grain : 0.61)*hold*v;
+      // Crumbled, pale lip around the darker pressed floor.
+      const wall = fine && x>1 && y>1 && x<w-2 && y<h-2 ?
+        Math.max(0,(field[i-8]+field[i+8]+field[i-2*row]+field[i+2*row])/1020-v) : 0;
+      const occlusion = 1 + (.94+grain*.5)*wall - (fine ? .46 + .48*grain : .61)*hold*v;
       pixels[i] = 128 + norm*dx;
       pixels[i+1] = 128 + norm*dy;
       pixels[i+2] = 255*tone*tone*occlusion*occlusion*(1-0.64*bevel*bevel);
@@ -229,47 +245,39 @@ function concreteMaps(shader) {
       normal = normalize(tbn * vec3(slope * normalScale, sqrt(max(.001, 1.-dot(slope,slope)))));`);
 }
 
-// Foot traffic brightens the lip, while dull oxides collect in the joint.
-// The finish is shared. No motif from any individual relief is inferred.
-function bronzeFinish() {
-  const w = 192, pixels = new Uint8ClampedArray(w*w*4), random = seeded("valve plate");
-  const grain = Float32Array.from({ length: w*w }, () => random()-0.5);
-  function cloud(x, y, step) {
-    const u = x/step, v = y/step, i = Math.floor(u), j = Math.floor(v);
-    const row = (k) => grain[k*w+i]*(1-u+i) + grain[k*w+i+1]*(u-i);
-    return row(j)*(1-v+j) + row(j+1)*(v-j);
-  }
-  for (let y = 0, i = 0; y < w; y++) {
-    for (let x = 0; x < w; x++, i++) {
-      const r = Math.hypot(x+0.5-w/2, y+0.5-w/2)*2/w;
-      const patina = cloud(x,y,24) + 0.56*cloud(x,y,6) + 0.44*grain[i];
-      const rim = r > 0.85 && r < 0.96, dark = r > 0.975 || Math.abs(r-0.819) < 0.024;
-      const value = (dark ? 64 : rim ? 169 : 132) + 46*patina + 34*grain[i];
-      const oxide = rim ? 0 : Math.max(0, 0.35-patina);
-      pixels[4*i] = value+18-45*oxide;
-      pixels[4*i+1] = value-6+10*oxide;
-      pixels[4*i+2] = value-32+27*oxide;
-      pixels[4*i+3] = 255;
-    }
-  }
-  return { pixels: new Uint8Array(pixels.buffer), w, h: w };
+// Pack normal xyz and roughness into one map alongside the sRGB metal color.
+function bronzeMaps(shader) {
+  shader.fragmentShader = shader.fragmentShader.replace("#include <roughnessmap_fragment>",
+    "float roughnessFactor = texture2D(normalMap, vNormalMapUv).a;")
+    .replace("#include <opaque_fragment>", `
+      // Broad sky reflection on the rubbed metal, even in building shade.
+      vec3 reflected = reflect(-normalize(vViewPosition),normal);
+      float sky = smoothstep(-.4,.85,inverseTransformDirection(reflected,viewMatrix).y);
+      outgoingLight += diffuseColor.rgb * (.24 + sky*(1.-roughnessFactor)*.62);
+      #include <opaque_fragment>`);
 }
 
-// A dimensioned footprint with a narrow turned rim. Leave the individual
-// sculpted designs to the photographs. Positions use feet, diameters inches.
-export function plateShape({ at, diameter_in }, level) {
+function valveFacing(item) {
+  const [x,y] = item.record.plate.at;
+  return Math.atan2(item.stand[0]-x,item.stand[1]-y);
+}
+
+export function plateShape({ at, diameter_in }, level, yaw = 0, collar = false) {
   const position = [], uv = [], index = [], segments = 64;
-  for (const [k, h] of [[0, .009], [.79, .009], [.82, .003], [.85, .013], [.96, .013], [1, .003]]) {
+  const section = collar ? [[1,.003],[1.025,.006],[1.13,.005],[1.16,.003]]
+    : [[0,.007],[.78,.007],[.81,.01],[.89,.004],[.91,.011],[.965,.013],[1,.003]];
+  for (const [k,h] of section) {
     const start = position.length/3, radius = k*diameter_in/24;
     for (let i = 0; i < segments; i++) {
       const a = i*2*Math.PI/segments, x = Math.cos(a), y = Math.sin(a);
-      const point = [at[0]+radius*x, at[1]+radius*y];
+      const r = collar && k>1.1 ? radius*(1+.013*Math.sin(i*17)+.008*Math.cos(i*13)) : radius;
+      const point = [at[0]+r*Math.cos(a-yaw), at[1]+r*Math.sin(a-yaw)];
       position.push(point[0], level(point)+WALK_FT+h, -point[1]);
       uv.push((1+k*x)/2, (1+k*y)/2);
       if (start) {
         const b = start+i, c = start+(i+1)%segments;
         index.push(b-segments, b, c);
-        if (start > segments) index.push(b-segments, c, c-segments);
+        if (collar || start > segments) index.push(b-segments, c, c-segments);
       }
     }
   }
@@ -306,8 +314,8 @@ export function slabShape(slab, level, columns = 8, rows = 8, grow = 0, lift = P
 // The view that opens a poem or work from a link. A reader stands below the last line and looks
 // down at the panel. On a phone the card covers the lower half, so the panel is framed above it. For a work, stand back toward the street with the marker ahead.
 export function artStop(item, { street, clear = () => true, phone = false } = {}) {
-  if (item.record.plate) {
-    const [x, y] = item.record.plate.at, yaw = Math.atan2(item.stand[0]-x, item.stand[1]-y);
+  if (item.record.plate && reliefKey(item.key)) {
+    const [x, y] = item.record.plate.at, yaw = valveFacing(item);
     return { x: x-4.1*Math.sin(yaw), y: y-4.1*Math.cos(yaw), yaw, tilt: phone ? -1.12 : -0.85, focus: [x, y] };
   }
   if (item.poem && item.record.slab) {
@@ -474,20 +482,58 @@ export async function walkPublicArt(T, scene, options) {
     labels, anisotropy = 8, soften = () => {}, warm = () => {} } = options;
   const [data] = await Promise.all([loadPublicArt(), artStyles()]);
   const all = mapItems(data), outdoors = filterItems(all, { outdoors: true });
+  const models = outdoors.filter(i => studies[i.key]);
+  for (const item of outdoors) {
+    if (item.record.plate && reliefKey(item.key)) {
+      item.illustration = "Illustrated relief at the recorded diameter, based on the Cambridge Arts photo. Direction and placement are approximate.";
+    }
+    const place = site(item);
+    if (!place) continue;
+    item.stand = place.stand;
+    item.illustration = (item.key === "CAC.97.02" ? "Walk shows the boulder with the bronze inlay. " : "") +
+      "3D illustration based on Cambridge Arts dimensions and photograph. Placement, angles and finishes are approximate.";
+  }
+  // Other components of Spiral have pins inside the boulder footprint.
+  // Share its lectern there, keeping the individual cards and source points.
+  const boulder = site(models.find(i => i.key === "CAC.97.02.1") || {});
+  if (boulder) for (const item of outdoors) {
+    if (!item.key.startsWith("CAC.97.02.")) continue;
+    const dx = item.at[0]-boulder.x, dy = item.at[1]-boulder.y;
+    if (Math.abs(dx*boulder.u-dy*boulder.v) < boulder.across+1 &&
+        Math.abs(dx*boulder.v+dy*boulder.u) < boulder.back+1) item.stand = boulder.stand;
+  }
+  const sculptures = new T.Group();
+  sculptures.name = "Public art studies";
   const group = new T.Group(), slabs = new T.Group(), plaques = new T.Group(), signs = new T.Group();
   group.name = "Sidewalk poems and public art";
   group.visible = false;
-  group.add(slabs, plaques, signs);
+  group.add(slabs, plaques, signs, sculptures);
   scene.add(group);
 
   // Plates and panels belong only to the art group, never the walker's
   // ground or solids collections. The terrain cut is the sidewalk's own.
-  const panels = outdoors.filter((i) => i.drawn || i.record.plate).map((item) => ({
+  const panels = outdoors.filter((i) => i.drawn || (i.record.plate && reliefKey(i.key))).map((item) => ({
     item, slab: item.record.slab || item.record.plate, plate: !!item.record.plate, mesh: null, fine: false,
   }));
   const joint = new T.MeshLambertMaterial({ color: "#726855", polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  const metal = new T.MeshStandardMaterial({ roughness: 0.43, metalness: 0.48,
-    polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+  const collar = new T.MeshStandardMaterial({ color:0xb5ab9d, roughness:.92,
+    polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2 });
+  // Graded aggregate in a narrow mortar repair, dark where it meets the casting.
+  collar.onBeforeCompile = shader => {
+    shader.vertexShader = "varying vec2 repair;\n"+shader.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\nrepair = uv * 2. - 1.;");
+    shader.fragmentShader = `varying vec2 repair;
+      float grain(vec2 p) {
+        vec3 q = fract(vec3(p.xyx)*.1031);
+        q += dot(q,q.yzx+33.33);
+        return fract((q.x+q.y)*q.z);
+      }\n`+shader.fragmentShader.replace("#include <color_fragment>", `
+        float sand = grain(floor(repair*290.));
+        float grit = grain(floor(repair*103.+sand*.6));
+        float d = length(repair);
+        diffuseColor.rgb *= (.48 + .79*sand + .31*grit) * (grit < .16 ? .39 : 1.)
+          * (.26+.74*smoothstep(1.,1.04,d+.018*sand));`);
+  };
   const height = options.drape ? () => 0 : level;
   const geometry = (shape) => {
     const g = new T.BufferGeometry();
@@ -504,6 +550,10 @@ export async function walkPublicArt(T, scene, options) {
     return map;
   }
   function steps(panel, fine) {
+    if (panel.plate) {
+      const key = reliefKey(panel.item.key);
+      return castBronze(key, fine ? 512 : 160, seeded(key), canvasOf);
+    }
     const [w, h] = panel.slab.size;
     const edge = fine ? (phone ? 832 : 1088) : 160;
     return drawPanel(panel.item.record, Math.round(edge*w/Math.max(w, h)), fine);
@@ -525,13 +575,26 @@ export async function walkPublicArt(T, scene, options) {
   }
   const flat = packed({ pixels: new Uint8Array([128, 128, 150, 233]), w: 1, h: 1 });
   function dress(panel, surface) {
+    if (panel.plate) {
+      const {color,normal,w,h} = surface;
+      panel.dry.map?.dispose();
+      panel.dry.normalMap?.dispose();
+      panel.dry.map = packed({pixels:color,w,h});
+      panel.dry.map.colorSpace = T.SRGBColorSpace;
+      panel.dry.normalMap = packed({pixels:normal,w,h});
+      panel.fine = w > 160;
+      return;
+    }
     const map = packed(surface);
     if (panel.dry.map !== flat) panel.dry.map.dispose();
     for (const mat of new Set([panel.dry, panel.mesh.material])) mat.map = mat.normalMap = mat.roughnessMap = map;
     panel.fine = surface.fine;
   }
-  function concrete() {
-    const material = new T.MeshStandardMaterial({ color: "#fffaf2", roughness: 1, metalness: 0,
+  function concrete(poem) {
+    // Stay has a sandy binder. Double Walker and Callings read cooler.
+    const tint = { "030":"#fff2dc", "031":"#f1f6fc", "036":"#edebe6", "033":"#e7ebf3", "034":"#eceef1" };
+    const color = tint[poem?.poem_id.slice(-3)] || "#fffaf2";
+    const material = new T.MeshStandardMaterial({ color, roughness: 1, metalness: 0,
       map: flat, normalMap: flat, roughnessMap: flat,
       polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
     material.onBeforeCompile = concreteMaps;
@@ -544,21 +607,21 @@ export async function walkPublicArt(T, scene, options) {
     panel.mesh.material = mirror ? mirror.pavement(panel.dry) : panel.dry;
   }
   function lay(panel) {
-    const shape = panel.plate ? plateShape(panel.slab, height) : slabShape(panel.slab, height, 1, 1);
-    if (panel.plate && !metal.map) {
-      metal.map = packed(bronzeFinish());
-      metal.map.colorSpace = T.SRGBColorSpace;
+    const shape = panel.plate ? plateShape(panel.slab, height, valveFacing(panel.item)) : slabShape(panel.slab, height, 1, 1);
+    if (panel.plate) {
+      panel.dry = new T.MeshStandardMaterial({ metalness:.53, polygonOffset:true, polygonOffsetFactor:-3, polygonOffsetUnits:-3 });
+      panel.dry.onBeforeCompile = bronzeMaps;
+      panel.joint = new T.Mesh(geometry(plateShape(panel.slab, height, 0, true)), collar);
+    } else {
+      panel.dry = concrete(panel.item.record);
+      panel.joint = new T.Mesh(geometry(slabShape(panel.slab, height, 1, 1, JOINT_FT, PROUD/3)), joint);
     }
-    panel.dry = panel.plate ? metal : concrete();
     panel.mesh = new T.Mesh(geometry(shape), panel.dry);
     panel.mesh.receiveShadow = true;
     panel.mesh.userData.item = panel.item;
-    if (!panel.plate) {
-      panel.joint = new T.Mesh(geometry(slabShape(panel.slab, height, 1, 1, JOINT_FT, PROUD/3)), joint);
-      panel.joint.receiveShadow = true;
-      slabs.add(panel.joint);
-    }
-    slabs.add(panel.mesh);
+    panel.joint.receiveShadow = true;
+    slabs.add(panel.joint,panel.mesh);
+    dress(panel, finish(steps(panel, false)));
     soften(slabs);
     shade(panel);
   }
@@ -566,21 +629,40 @@ export async function walkPublicArt(T, scene, options) {
     if (!panel.mesh) return;
     slabs.remove(panel.mesh);
     panel.mesh.geometry.dispose();
-    if (panel.joint) {
-      slabs.remove(panel.joint);
-      panel.joint.geometry.dispose();
-      if (panel.dry.map !== flat) panel.dry.map.dispose();
-      if (panel.mesh.material !== panel.dry) panel.mesh.material.dispose();
-      panel.dry.dispose();
-    }
+    slabs.remove(panel.joint);
+    panel.joint.geometry.dispose();
+    if (panel.dry.map !== flat) panel.dry.map.dispose();
+    if (panel.plate) panel.dry.normalMap.dispose();
+    if (panel.mesh.material !== panel.dry) panel.mesh.material.dispose();
+    panel.dry.map = panel.dry.normalMap = panel.dry.roughnessMap = null;
+    panel.dry.dispose();
     panel.dry = panel.mesh = panel.joint = null;
     panel.fine = false;
-    if (panel.plate && !panels.some((p) => p.plate && p.mesh)) {
-      metal.map.dispose();
-      metal.map = null;
-    }
   }
 
+  const active = new Map();
+  function clearModels() {
+    for (const model of active.values()) releaseSculpture(model);
+    active.clear();
+  }
+  function tendModels(x,y,when) {
+    let changed = false;
+    for (const item of models) {
+      const near = Math.hypot(item.at[0]-x,item.at[1]-y) < RANGE && existed(item,when);
+      if (near === active.has(item)) continue;
+      if (near) {
+        const model = makeSculpture(T,item,level);
+        soften(model);
+        sculptures.add(model);
+        active.set(item,model);
+      } else {
+        releaseSculpture(active.get(item));
+        active.delete(item);
+      }
+      changed = true;
+    }
+    return changed;
+  }
 
   // Markers share a handful of instanced meshes: stone, bronze, one face per category, and an
   // invisible box that makes a thin post easy to click.
@@ -643,7 +725,7 @@ export async function walkPublicArt(T, scene, options) {
   }
   function tend(x, y, when) {
     if (plain) return false;
-    let changed = false, sharp = null, nearest = FINE_FT, next = null, best = COARSE_FT;
+    let changed = tendModels(x,y,when), sharp = null, nearest = FINE_FT, next = null, best = COARSE_FT;
     for (const p of panels) {
       const [a, b] = p.slab.at;
       const gap = Math.hypot(a-x, b-y);
@@ -658,7 +740,7 @@ export async function walkPublicArt(T, scene, options) {
         best = gap;
         next = p;
       }
-      if (!p.plate && gap < nearest && (!camera || Math.abs(camera.position.y-ground(p.slab.at)) < FINE_FT)
+      if (gap < nearest && (!camera || Math.abs(camera.position.y-ground(p.slab.at)) < FINE_FT)
           && (gap < 5 || inView(p.slab.at, 0, 1.45))) {
         sharp = p;
         nearest = gap;
@@ -671,7 +753,6 @@ export async function walkPublicArt(T, scene, options) {
     }
     if (next) {
       lay(next);
-      if (!next.plate) dress(next, finish(steps(next, false)));
       return true;
     }
     if (sharp?.mesh && !sharp.fine) {
@@ -726,6 +807,11 @@ export async function walkPublicArt(T, scene, options) {
       signs.add(sprite);
     }
     sprite.visible = false;
+    // Give the silhouette the full frame when standing at a sculpture.
+    if (!plain && [...active.keys()].some(item => {
+      const {x,y,high,across} = site(item);
+      return Math.hypot(cam.position.x-x,cam.position.z+y) < Math.max(19,high*1.8,across*3);
+    })) return;
     for (const { g, gap } of candidates) {
       const [first] = g.items, rise = first.poem ? 2.45 : 3.35;
       if (!inView(g.at, rise, 0.96)) continue;
@@ -767,6 +853,8 @@ export async function walkPublicArt(T, scene, options) {
     if (grip.count) for (const h of ray.intersectObject(grip, false)) hits.push({ items: shown[h.instanceId].items, distance: h.distance });
     if (slabs.visible) for (const h of ray.intersectObjects(panels.filter((p) => p.mesh).map((p) => p.mesh), false))
       hits.push({ items: withNeighbors(h.object.userData.item), distance: h.distance });
+    for (const hit of ray.intersectObjects(sculptures.children, true))
+      hits.push({items:withNeighbors(hit.object.userData.item), distance:hit.distance});
     hits.sort((a, b) => a.distance - b.distance);
     return hits.length && hits[0].distance < (solid() ?? Infinity) ? hits[0].items : null;
   }
@@ -776,6 +864,7 @@ export async function walkPublicArt(T, scene, options) {
     return g ? [item, ...g.items.filter((i) => i !== item)] : [item];
   }
   function clearAll() {
+    clearModels();
     last = job = mirror = null;
     shown = candidates = [];
     for (const p of panels) lift(p);
@@ -792,7 +881,24 @@ export async function walkPublicArt(T, scene, options) {
       links: (item) => artLinks(item, false), choose: (item) => { selected = item; },
     }),
     current: () => !selected || existed(selected, date()),
+    // An eight-inch casting at eye height would be smaller than its card
+    // thumbnail. Lean in only at the linked first-person stop. Walk still
+    // owns the feet, yaw and tilt, so a step or turn releases the view.
+    inspect(cam, position, state, narrow) {
+      if (!group.visible || plain || !selected?.record.plate || !reliefKey(selected.key)) return;
+      const stop = artStop(selected,{ phone });
+      if (Math.hypot(position.x-stop.x,position.y-stop.y) > .05 ||
+          Math.cos(state.yaw-stop.yaw) < .9999 || Math.abs(state.tilt-stop.tilt) > .01) return;
+      const [x,y] = stop.focus, h = ground(stop.focus);
+      const lift = narrow ? 1.86 : 1.35;
+      cam.position.set(x-.54*Math.sin(stop.yaw),h+lift,-y+.54*Math.cos(stop.yaw));
+      cam.lookAt(x,h,-y);
+      if (narrow) cam.rotateX(-.32);
+      else cam.rotateY(.17);
+    },
     stop(item) {
+      const view = approach(item,phone,(from,to) => !inside(from) && clear(from,to));
+      if (view) return view;
       const stand = grouped().find((g) => g.items.includes(item))?.at || item.stand;
       return artStop({ ...item, stand }, { street: street(stand), phone, clear: (from, to) => !inside(from) && clear(from, to) });
     },
@@ -809,7 +915,10 @@ export async function walkPublicArt(T, scene, options) {
         plain = geometry;
         slabs.visible = !plain;
         job = null;
-        if (plain) for (const p of panels) lift(p);
+        if (plain) {
+          clearModels();
+          for (const p of panels) lift(p);
+        }
       }
     },
     reflect(draw) {
