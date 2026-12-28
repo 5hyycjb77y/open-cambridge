@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline tests on an invented house: python building-models/test_kit.py"""
 
-import json, sys, tempfile, unittest
+import json, pickle, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
 
@@ -247,6 +247,42 @@ class Kit(unittest.TestCase):
                 (glass,) = depths["door glass"]
                 self.assertGreater(glass, recess + 0.01)
                 self.assertLess(glass, front - 0.01)
+
+    def test_walk_packs_a_model_with_or_without_glass(self):
+        import walk_details
+        square = np.array([[0, 0, 0], [10, 0, 0], [10, 0, 9], [0, 0, 9]], float)
+        faces = [[0, 1, 2], [0, 2, 3]]
+        wall = ("wall", "wood", None, square, faces)
+        glass = ("window glass", "glass", None, square * [.3, 1, .5] + [2, -.1, 3], faces)
+        leaning = ("skylight glass", "glass", None, square * [.3, 1, .5] + [[2, 0, 9], [2, 0, 9], [2, 3, 9], [2, 3, 9]], faces)
+        spec = dict(parts=[])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for d in ("specs", "work/1", "walk/house-models"):
+                (root / d).mkdir(parents=True)
+            frame = dict(origin=(walk_details.ORIGIN + [500, 500]).tolist(), x_axis_deg=0)
+            (root / "specs/1.json").write_text(json.dumps(dict(building_id="1-1", spec=spec, frame=frame)))
+            (root / "work/1/made.json").write_text(json.dumps(dict(spec=made.digest(json.dumps(spec, sort_keys=True).encode()))))
+            look = ["1-1", "wood", build.COLORS["wood"]]
+            (root / "walk/house-models/index.json").write_text(json.dumps(dict(rows={"1": look})))
+
+            def packed(*parts):
+                (root / "work/1/parts.pkl").write_bytes(pickle.dumps(dict(colors={}, parts=parts)))
+                with patch.multiple(walk_details, HERE=root, ROOT=root):
+                    data, entry = walk_details.pack(1)
+                corners = 12 * sum(g[2] for g in entry["groups"])
+                self.assertEqual(len(data), entry["bytes"])
+                self.assertEqual(len(data), -(-entry["vertices"] * 6 // 4) * 4 + corners + 28 * entry["panes"])
+                return data, entry
+
+            blank, none = packed(wall)
+            data, one = packed(wall, glass)
+            self.assertEqual((none["panes"], one["panes"]), (0, 1))
+            self.assertEqual(none["groups"], [["wall", build.COLORS["wood"], 2]])
+            self.assertEqual((blank, none["groups"]), (data[:-28], one["groups"]))
+            # Leaning glass is kept as triangles, not as an upright pane.
+            _, sloped = packed(wall, leaning)
+            self.assertEqual((sloped["panes"], sum(g[2] for g in sloped["groups"])), (0, 4))
 
     def test_paint_finds_a_foundation(self):
         n = np.random.default_rng(1)

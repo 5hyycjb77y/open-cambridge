@@ -8,7 +8,8 @@ walk.py packs the plain shape of every saved building, and Walk adds its own ope
 from the finished model instead. Choose houses whose openings were measured from photos. Writes walk/house-details/.
 
 Each file holds triangles (vertices as int16 at SCALE to the foot from the origin in index.json, then uint32 corners) and
-panes of glass (float32: x, y, bottom, outward normal x and y, width, height). index.json lists the groups in triangle order.
+panes of glass (float32: x, y, bottom, outward normal x and y, width, height). A model
+with only blank walls has no panes. index.json lists the groups in triangle order.
 `footing` colors the wall that Walk extends below the model on a sloping lot.
 """
 
@@ -87,7 +88,8 @@ def pack(row):
         vertices.append(v)
         corners.append(f.reshape(-1) + n)
         n += len(v)
-    v, f, g = np.concatenate(vertices), np.concatenate(corners), np.array(panes)
+    v, f = np.concatenate(vertices), np.concatenate(corners)
+    g = np.array(panes, float).reshape(-1, 7)  # a photo can show only blank walls
     # Keep the panes in the local frame too. City coordinates lose precision as float32.
     g[:, :2] -= middle
     shape = v.astype("<i2").tobytes()
