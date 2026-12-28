@@ -87,6 +87,30 @@ test("Water is level from bank to bank", () => {
   assert.ok(checked > 0);
 });
 
+test("river fill stays below every mapped shore and leaves dry lots at the street grade", () => {
+  // Two samples on opposite corners can miss the cell that the
+  // shoreline traverses between them. Check the intervening edges.
+  for (const polygon of water)
+    for (const ring of polygon)
+      for (let j = 0, i = ring.length - 2; j < ring.length; i = j, j += 2) {
+        const x = ring[i] / 10, y = ring[i + 1] / 10;
+        const dx = ring[j] / 10 - x, dy = ring[j + 1] / 10 - y;
+        const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy)));
+        for (let k = 0; k < steps; k++) {
+          const e = x + dx * k / steps, n = y + dy * k / steps;
+          close(city.floorAt(e, n), city.waterAt(e, n) - 4.65, .001, "Water bed");
+        }
+      }
+  // Fifth Street crosses the waterfront loading boundary. Neither
+  // block should reveal the foundation through a gap in the pavement.
+  const ground = h => drapeGeometry(pavement(7465, -4509, "Ground and verges", h).geometry, city);
+  const dry = ground(-.27), bank = ground(-4.65);
+  assert.deepEqual(bank.index.array, dry.index.array);
+  const a = bank.attributes.position.array, b = dry.attributes.position.array;
+  assert.equal(a.length, b.length);
+  for (let i = 0; i < a.length; i++) close(a[i], b[i], .0001, "Dry ground");
+});
+
 test("The level view returns zero everywhere and moves nothing", () => {
   const flat = slope();
   flat.enabled = false;
@@ -667,6 +691,7 @@ test("the bundled pavement worker preserves the full lattice at bridges, map edg
     group.add(pavement(x, y, "Ground and verges", 0), pavement(x, y, "Roads, parking and driveways", .1),
       pavement(x + 925, y, "Sidewalks and footpaths", .3), pavement(x - 925, y, "Curbs, paint and water", -.13),
       pavement(x, y, "Paths below bridges", .365), pavement(x, y, "Charles River", -4.5),
+      pavement(x, y, "Ground and verges", -4.65),
       pavement(x, y, "Street lights", 1));
     const expected = group.clone();
     for (const mesh of expected.children) mesh.geometry = mesh.geometry.clone();

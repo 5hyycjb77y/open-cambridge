@@ -324,7 +324,13 @@ export function districtLayer({
         // A walker can be a whole stride closer than the loading point.
         // Let the individual studies budget their window bars and door
         // details for that nearest view. Keep the footprint checks local.
-        const distance = faceDistance(f, x, y);
+        // A setback tower is drawn by its front face, even on the
+        // far side of a large block. Its rear fins can be the closest
+        // part of the building when approaching from behind.
+        const [l, s, r, n] = b.box;
+        const distance = drawRange && f.front && study.peak
+          ? Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0))
+          : faceDistance(f, x, y);
         f.dist = Math.max(0, distance - overlap);
         f.fine = distance < (fineRange ?? (mobile ? 105 : 195));
         // Keep the wall finish on all sides of an active Walk study.

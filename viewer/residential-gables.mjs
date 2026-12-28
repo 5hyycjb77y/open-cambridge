@@ -2,6 +2,7 @@
 // wall triangles above the ordinary window grid. Do not grow the silhouette.
 import * as T from "three";
 import { shadeArchitecture } from "./architecture.js";
+import { projectedTrim } from "./window-mask.mjs";
 import { wallSupports } from "./entry.js";
 
 const finish = shadeArchitecture(new T.MeshLambertMaterial());
@@ -68,7 +69,10 @@ export function atticOpenings(b, faces, height, slopes=[]) {
   return result;
 }
 
-export function gableBatch(group) {
+export function gableBatch(group, blend = false) {
+  // Apartment piers have painted walls behind them. Attic openings
+  // share this batch, but must remain visible as the camera pulls away.
+  const frames = blend && new Set();
   const boxes=[], tint=new T.Color();
   // Larger apartment blocks keep their continuous facade texture. Align a
   // lightweight grid of projecting piers and slab edges with its own UVs.
@@ -107,6 +111,7 @@ export function gableBatch(group) {
         add(m,z-.24,width,.095,.36,"#50575a");
       }
     }
+    if (frames && count) frames.add(b[4]);
     return count;
   }
   function add(b, features, style, near) {
@@ -147,6 +152,7 @@ export function gableBatch(group) {
     });
     mesh.name="Residential wall trim";
     mesh.userData.instances=ids;
+    if (frames?.size) projectedTrim(group, mesh, ids, frames);
     mesh.castShadow=mesh.receiveShadow=true;
     group.add(mesh);
   }

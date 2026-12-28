@@ -287,7 +287,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
   }
   const decoration = relief(group, mats, { ...detail, eye: [x, y], footings: homes?.footings });
   const roofs = residentialRoofs(group, detail.facadeCell);
-  const attic = gableBatch(group);
+  const attic = gableBatch(group, detail.windowBlend);
   const workWalls = commercialWalls(group, mats, { ...detail, eye: [x, y] });
   const workRoofs = commercialRoofs(group);
   const workplaces = group.userData.commercialDetails = new Map();
@@ -508,7 +508,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         !mask.blocked(a.x,a.y,a.u,a.v,a.w/2,a.low,a.high)) : next ? atticFaces.filter(next.visible) : atticFaces;
       const openings = small ? visible.filter(small.keep) : visible;
       attic.add(view, openings, style, trimDistance < 95);
-      const frame = !walls && !avenueFront && !view.detailed && !domestic && !apartment && trimDistance < 175
+      const frame = !walls && !avenueFront && !view.detailed && !domestic && !apartment && (detail.windowBlend || trimDistance < 175)
         ? attic.frame(view,faces,modern,style) : 0;
       applied.set(row, { pitch: pitch ? b[8][0] : "", profile, frame,
         source: portrait && home.source, wing: home?.wing, aerial: !!aerial, lower: upperRoof?.lower,

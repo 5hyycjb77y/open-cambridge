@@ -1161,8 +1161,11 @@ function inBlock(b, x, y) {
   // Tall illustrated fronts on footprints without a survey mesh cost no
   // tile fetch. Keep those roofs and their openings with the skyline. A
   // taller municipal height can describe a whole multi-wing complex.
-  if (!state.plain && state.avenue && !b[6] && studyFor(b)?.[3] >= 50 &&
-      near(b.box, x, y, walkDetail.skyline)) return true;
+  if (!state.plain && !b[6] && near(b.box, x, y, walkDetail.skyline)) {
+    if (state.avenue && studyFor(b)?.[3] >= 50) return true;
+    const site = state.districts && districtStudy(b);
+    if ((site?.peak ?? site?.height) >= 50) return true;
+  }
   // Keep the lightweight, painted wall just past the edge of its tile
   // window when the neighborhood study and the survey are both present.
   // Reuse cached models only. A missing tile keeps the skyline fallback.
