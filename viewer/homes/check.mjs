@@ -167,7 +167,7 @@ export async function inspect({openings=false,paneRows}={}) {
     const shape=upper??original;
     const next=nearby(b,neighborRange(spec));
     const size=dimensions(shape);
-    const slopes=[], panels=spec?.balconies ? [] : null;
+    const slopes=[], panels=spec?.balconies || spec?.roofCaps ? [] : null;
     let flat=false;
     const {faces,levels}=wallPlanes(shape,size,b[7]?.[2],b[8]?.[2],null,(tri,shade)=>{
       panels?.push(tri);
@@ -209,7 +209,7 @@ export async function inspect({openings=false,paneRows}={}) {
       const coarse=houseBatch();
       const other=drawStudy(b,faces,style,spec,coarse,streets,false,riseAt,panels);
       if (panels) {
-        assert.equal(portrait.plates.size,12,"Balcony surfaces "+row);
+        assert.equal(portrait.plates.size,spec.roofCaps ?? 12,"Custom trim surfaces "+row);
         assert.deepEqual(other?.plates,portrait.plates,"Changed balcony "+row);
       }
       assert.deepEqual(other?.entrances.map(e=>e.stair),portrait.entrances.map(e=>e.stair),"Inconsistent stairs "+row);
@@ -267,8 +267,8 @@ export async function inspect({openings=false,paneRows}={}) {
     }
     const small=dormers(b,portrait?.relief??faces,style,slopes,batch,true,next);
     if (mansards[row]) assert.equal(small?.surveyed,mansards[row][2].length,"Missing dormer "+row);
-    const mask=!spec ? windowMask(b,P,original,faces) : undefined;
-    if (overlaps[row]) assert.ok(mask && !upper,"Review overlapping walls "+row);
+    const mask=windowMask(b,P,original,portrait?.relief??faces);
+    if (overlaps[row]) assert.ok(mask && (!upper || spec?.adjusted),"Review overlapping walls "+row);
     const pending=atticOpenings(view,portrait?.relief??faces,size.h,slopes).filter(s=>
       (!next || next.visible(s)) && !mask?.blocked(s.x,s.y,s.u,s.v,s.w/2,s.low,s.high));
     const retained=small ? pending.filter(small.keep) : pending;

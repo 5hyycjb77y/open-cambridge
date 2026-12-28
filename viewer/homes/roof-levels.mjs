@@ -26,7 +26,8 @@ export function seatedRoof(b,lots,model,riseAt) {
   if (hood) {
     // The covered entrance has its own laser returns. When the hill
     // is switched off, retain enough space above the level approach.
-    const base=pathHeight+.11+(riseAt?.(b,1066.028,-2714.094)??0);
+    const [x,y]=hood.at ?? [1066.028,-2714.094];
+    const base=pathHeight+.11+(riseAt?.(b,x,y)??0);
     change=Math.max(0,hood.source-Math.max(hood.top,base+7.97));
   }
   const vertices=new Float64Array(model.vertices);

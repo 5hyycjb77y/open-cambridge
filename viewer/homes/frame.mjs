@@ -109,6 +109,27 @@ export function openWalls(faces, cuts, shared = []) {
   return shell;
 }
 
+// Separate the finish above a water table or belt course. Preserve
+// the original UV coordinates and wall registration below the line.
+export function upperFinish(faces, walls, height, finish, finishes) {
+  const split=new Map(), out=[];
+  for (const face of faces) {
+    const reg=face[2];
+    if (!walls.has(reg)) {
+      out.push(face);
+      continue;
+    }
+    if (!split.has(reg)) {
+      const top={...reg,lo:height};
+      split.set(reg,top);
+      finishes.set(top,finish);
+    }
+    clip(face,p=>height-p[2],out);
+    clip([face[0],face[1],split.get(reg)],p=>p[2]-height,out);
+  }
+  return out;
+}
+
 // A recessed threshold seen at a tight street edge. Slice only the
 // nominated display plane, retaining both piers and its lintel.
 export function recess(faces, frame, left, right, height, depth, floor=0) {

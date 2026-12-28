@@ -9,7 +9,7 @@ import { roofFinishes } from "./homes/finishes.mjs";
 import { seatedRoof } from "./homes/roof-levels.mjs";
 import { roofDetails } from "./homes/roofs.mjs";
 import levels from "./homes/roof-levels.json" with { type:"json" };
-import { local, point, roundRecess, planes, supported } from "./homes/frame.mjs";
+import { local, point, roundRecess, planes, supported, wallFrame } from "./homes/frame.mjs";
 import { flight } from "./homes/grade.mjs";
 import { sameHouse, links } from "./homes/identity.mjs";
 import { depthUnder, neighborRange } from "./homes/neighbors.mjs";
@@ -128,7 +128,8 @@ test("Photo studies retain their wall supports, thresholds and separate flights"
   const {B,P,streets}=await localCity();
   const wanted=new Set([5955,5995,14050,14435,5493,5608,7403,7523,7642,
     5369,5403,8890,9733,11269,11318,5668,6225,6532,11876,12396,
-    5960,8259,10160,15473,12225,12236,14145,8400,6543,15116,9427,11226]);
+    5960,8259,10160,15473,12225,12236,14145,8400,6543,15116,9427,11226,
+    3987,11159,13297]);
   const solids=new Map(models(wanted));
   assert.equal(solids.size,wanted.size);
   const lots=new Map(B.map(b=>[b[4],b]));
@@ -157,6 +158,89 @@ test("Photo studies retain their wall supports, thresholds and separate flights"
       return made;
     }
     const made=draw(spec,true);
+    if ([3987,11159,13297].includes(row)) {
+      const walls=planes(faces), main=wallFrame(b,walls[spec.main],spec.bearing);
+      assert.equal(match(b,P,true,source).spec,spec);
+      assert.ok(!match(b,P,false,source));
+      assert.ok(!match(b,P,true,{...source,index:source.index.slice(3)}));
+      const {entrances,stair,walk,shell,relief,plates}=made;
+      const sides=row===3987 ? [10,11,12] : row===13297 ? [22,23,24,25] :
+        [90,91,92,93,94,95,96,97];
+      for (const i of sides) {
+        assert.ok(!shell.some(t=>t[2]===walls[i].reg));
+        assert.ok(!relief.some(t=>t[2]===walls[i].reg));
+      }
+      assert.equal(neighborRange(spec),row===3987 ? 26 : 60);
+      if (row===3987) {
+        assert.deepEqual(entrances.map(e=>e.stair.mapped),[true,true]);
+        const [{frame:a},{frame:b}]=entrances;
+        near(a.u*b.u+a.v*b.v,-1);
+        near(a.u*main.u+a.v*main.v,0);
+        for (const {stair:s} of entrances) {
+          assert.ok(s.width>=2.15 && s.width<2.5 && s.clear>=s.run && s.run>2.35);
+        }
+        assert.ok(!relief.some(t=>[walls[18].reg,walls[19].reg].includes(t[2])));
+      } else {
+        assert.equal(entrances.length,1);
+        assert.equal(stair.mapped,row===11159);
+        near(walk.x,stair.x);
+        near(walk.run,stair.run);
+        assert.ok(walk.width<stair.width);
+        assert.equal(plates.size,row===11159 ? 11 : 3);
+        for (const [tri,kept] of plates) {
+          assert.equal(tri,kept);
+          const [x,d]=local(main,...tri[0]);
+          if (row===13297) assert.ok(Math.abs(tri[0][2]-12.11)<.001);
+          else if (tri[0][2]>30) assert.ok(x< -5 && d< -10);
+          else assert.ok(tri[0][2]>15 && d>-.02);
+        }
+      }
+      if (row===11159) {
+        // A mask starting at the spring instead of the crown would
+        // hide the fan even though its recorded pane is still present.
+        for (const x of [6.07,6.71]) {
+          const y=21.04;
+          assert.ok(output.panes.some(([,X,Y,h,,,w,t])=>{
+            const [u,d]=local(main,X,Y);
+            return Math.abs(x-u)<w/2 && Math.abs(y-h)<t/2 && Math.abs(d-.216)<.001;
+          }));
+          assert.ok(!output.trim.some(item=>{
+            const [,X,Y,h,,,w,t,depth]=item, [u,d]=local(main,X,Y);
+            if (d+depth/2<.216 || d-depth/2>.59) return false;
+            const c=Math.cos(item.turn??0), s=Math.sin(item.turn??0);
+            return Math.abs((x-u)*c+(y-h)*s)<w/2 && Math.abs((y-h)*c-(x-u)*s)<t/2;
+          }),"Masked fanlight");
+        }
+        assert.equal([...made.finishes.values()].filter(t=>t[2]==="brick").length,8);
+        assert.equal(output.footings.filter(t=>t[9]==="#815147" && t[7]>1).length,1);
+      }
+      if (row===13297) {
+        const tops=shell.filter(t=>made.finishes.get(t[2])?.[2]==="cedar");
+        assert.ok(tops.length && tops.every(t=>t[0].every(p=>p[2]>=21.55-.001)));
+        const area=tris=>tris.reduce((sum,[[a,b,c]])=>{
+          const [u,v,w]=[a,b,c].map(p=>[local(main,...p)[0],p[2]]);
+          return sum+Math.abs((v[0]-u[0])*(w[1]-u[1])-(w[0]-u[0])*(v[1]-u[1]))/2;
+        },0);
+        const front=shell.filter(t=>t[2]===main.reg || tops.includes(t) &&
+          t[0].every(p=>{
+            const [x,d]=local(main,...p);
+            return x>=-.005 && x<=main.width+.005 && Math.abs(d)<.005;
+          }));
+        near(area(front),area(main.tris));
+        const detail=houseBatch();
+        assert.ok(!roofDetails(b,detail,true,source));
+        assert.equal(roofDetails(b,detail,true,model).lights,2);
+      }
+      if (plates) {
+        const first=plates.keys().next().value;
+        draw(spec,false,b,panels.filter(t=>t!==first));
+        draw(spec,false,b,[...panels,structuredClone(first)]);
+      }
+      if (row!==13297) {
+        const changed=Object.assign(Object.create(b),{entryFeatures:{...b.entryFeatures,steps:[]}});
+        draw(spec,false,changed);
+      }
+    }
     if (row===9427 || row===11226) {
       const reservoir=row===9427, walls=planes(faces);
       assert.equal(neighborRange(spec),reservoir ? 60 : 26);
@@ -536,7 +620,7 @@ test("Photo review reports the checked near panes once in Walk feet",async()=>{
     assert.equal(emitted.length,openingChecks);
     assert.ok(openingChecks>=panes && openingChecks>0);
     if (overlaps[row]) {
-      assert.ok(!studies[row]);
+      if (studies[row]) assert.equal(studies[row].mesh,overlaps[row][0]);
       for (let i=0;i<emitted.length;i++) for (let j=0;j<i;j++)
         assert.ok(!doubled(emitted[i],emitted[j]),"Overlapping windows "+row+" "+i+" "+j);
     } else assert.ok(panes>0);
