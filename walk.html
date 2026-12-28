@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=29933792c9" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=9eafe9d8f9" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -1005,11 +1005,24 @@
       body[data-riding=car] #squareBar {display:none}
       body:not([data-riding=car]) #carTake, body[data-driving] #carTake, body:not([data-driving]) #carMeter, body[data-driving] #carVents, body:not([data-driving]) #carPad {display:none}
       #carPanel #carTake {background:var(--warm);color:#263752}
-      #carPad {display:none;position:fixed;left:10px;right:10px;bottom:max(16px,env(safe-area-inset-bottom));z-index:4;gap:7px}
-      #carPad button {flex:1;min-height:58px;border-radius:14px;background:#fcf4e5e8;color:#263752;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-      #carPad button:active {background:var(--warm)}
+      #quadPrompt {position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:4;padding:6px}
+      #quadPrompt button {background:var(--pine);color:#fff;font-size:15px;padding:10px 16px}
+      #quadPrompt kbd {display:inline-block;min-width:22px;margin-right:6px;padding:1px 5px;border-radius:5px;background:#fff;color:#263752;font:inherit;font-weight:700;text-align:center}
+      #quadPanel {display:block;position:fixed;right:18px;top:128px;z-index:3;width:264px;padding:12px 14px}
+      #quadPrompt[hidden], #quadPanel[hidden] {display:none}
+      #quadPanel dl {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+      #quadPanel dl div {display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:flex-start}
+      #quadPanel dt {font-size:11px;line-height:1.25;color:#5b6675}
+      #quadPanel dd {margin:0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+      #quadPanel p {min-height:20px;margin:8px 0;font-weight:600;color:#a2422c}
+      #quadPanel #quadOut {background:var(--pine);color:#fff}
+      body[data-riding=boat] :is(#squareBar,#junction) {display:none}
+      #carPad, #quadPad {display:none;position:fixed;left:10px;right:10px;bottom:max(16px,env(safe-area-inset-bottom));z-index:4;gap:7px}
+      :is(#carPad,#quadPad) button {flex:1;min-height:58px;border-radius:14px;background:#fcf4e5e8;color:#263752;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+      :is(#carPad,#quadPad) button:active {background:var(--warm)}
       @media (any-pointer:coarse), (max-width:790px) {
-        body[data-driving] #carPad {display:flex}
+        body[data-driving] #carPad, body[data-riding=boat] #quadPad {display:flex}
+        body[data-riding=boat] :is(#map,#nav) {display:none}
         body[data-driving] :is(#carRows,#map) {display:none}
       }
       #carRig {position:fixed;left:50%;bottom:0;width:max(100vw,900px);transform:translate3d(-50%,0,0);pointer-events:none;z-index:1}
@@ -1030,6 +1043,10 @@
         body[data-riding=car] #carLabel {display:inline}
         #carPanel.offering :is(.carTime,#carRail,.carHead:has(#carsOff)) {display:none}
         #carRig {width:900px;left:calc(50% + 150px)}
+        #quadPanel {left:10px;right:10px;top:112px;width:auto;padding:8px 12px}
+        #quadPanel p {margin:4px 0}
+        #quadPrompt {bottom:200px}
+        #quadPrompt kbd {display:none}
         #nav :is(#drive,#flyDrone) {min-width:62px;font-size:13px;padding:9px 8px;gap:4px}
       }
       @media(max-width:790px) and (max-height:530px) {
@@ -1806,6 +1823,15 @@
           <rect x="256" y="152" width="88" height="62" rx="20" fill="#2d3943" stroke="#11181f" stroke-width="4" />
         </g>
       </svg>
+    </div>
+    <div id="quadPrompt" class="card" hidden><button id="quadBoard" type="button"><kbd>F</kbd> Take the free seat</button></div>
+    <section id="quadPanel" class="card" aria-label="Your quad" hidden>
+      <dl><div><dt>Per 500 m</dt><dd id="quadSplit">–:––</dd></div><div><dt>Strokes a minute</dt><dd id="quadRate">0</dd></div><div><dt>Meters</dt><dd id="quadMeters">0</dd></div></dl>
+      <p id="quadCall" role="status"></p>
+      <div class="carActions"><button id="quadView" type="button">Bow seat</button><button id="quadOut" type="button">Finish</button></div>
+    </section>
+    <div id="quadPad" role="group" aria-label="Row the quad">
+      <button type="button" data-key="a" aria-label="Steer left">◀</button><button type="button" data-key="d" aria-label="Steer right">▶</button><button type="button" data-key="Shift">Sprint</button><button type="button" data-key="s">Stop</button><button type="button" data-key="w">Row</button>
     </div>
     <div id="carPad" role="group" aria-label="Drive the car">
       <button type="button" data-key="a" aria-label="Steer left">◀</button><button type="button" data-key="d" aria-label="Steer right">▶</button><button type="button" data-key=" ">Boost</button><button type="button" data-key="s">Brake</button><button type="button" data-key="w">Go</button>
