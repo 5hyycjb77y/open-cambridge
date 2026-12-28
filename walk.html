@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=579812eba8" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=c7367e7f63" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -508,7 +508,7 @@
       #nav #flyDrone:hover {background:#d2e4dc}
       #nav #flyDrone.on {background:var(--pine);color:white}
       #nav:has(#bikeSpeed:not([hidden])) #flyDrone {display:none}
-      body[data-riding=drone] :is(#squareBar,#crosshair) {display:none}
+      body[data-riding=drone] :is(#squareBar,#crosshair,#carPanel) {display:none}
       #droneBar {position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:9px 14px;max-width:min(560px,calc(100vw - 20px))}
       #droneBar[hidden] {display:none}
       #droneBar dl {display:flex;gap:16px;margin:0}
@@ -542,7 +542,6 @@
       }
       #nav #faster:hover { background: #b4d3c8; }
       #nav :is(#pedal,#brake) { display:none }
-      #nav:has(#bikeSpeed:not([hidden])) #drive { display:none }
       @media (any-pointer:coarse), (max-width:790px) {
         #nav:has(#bikeSpeed:not([hidden])) :is(#prev,#next,#reverse,#center) { display:none }
         #nav:has(#bikeSpeed:not([hidden])) :is(#pedal,#brake) {
@@ -1035,6 +1034,31 @@
       }
       @media(max-width:790px) and (max-height:530px) {
         body:has(#timeMachine:not([hidden]) #skyFields:not([hidden])) #carPanel:not(.offering):has(#carDetail[hidden]) {display:none}
+      }
+      #walkerPanel {position:fixed;left:20px;top:92px;z-index:5;display:block;width:300px;max-height:calc(100dvh - 290px);overflow:auto;overscroll-behavior:contain;padding:10px 14px 12px;font-size:13px}
+      #walkerPanel[hidden],body:has(#walkerPanel:not([hidden])) :is(#carPanel,#squareBar,#localBar,#placeBar,#notice) {display:none}
+      .walkerHead {display:flex;align-items:center;justify-content:space-between;gap:8px}
+      #walkerPanel button {padding:6px 11px;min-height:32px;font-size:13px;background:#dfe9db;color:var(--pine)}
+      #walkerPanel button[data-done] {background:var(--pine);color:white}
+      #walkerPanel fieldset {border:0;margin:11px 0 0;padding:0;min-width:0}
+      #walkerPanel legend {padding:0;font-weight:600;color:#475566}
+      #walkerPanel fieldset div {display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+      #walkerPanel fieldset label {position:relative;cursor:pointer}
+      #walkerPanel input {position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+      #walkerPanel label span {display:block;padding:6px 10px;border-radius:9px;background:#e9f1ea}
+      #walkerPanel label:hover span {background:#d2e4dc}
+      #walkerPanel input:checked + span {background:var(--pine);color:white}
+      #walkerPanel .swatch span {width:28px;height:28px;padding:0;border-radius:50%;border:1px solid #26375240}
+      #walkerPanel .swatch input:checked + span {box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--pine)}
+      #walkerPanel input:focus-visible + span {outline:2px solid #1b62c4;outline-offset:3px}
+      #walkerPanel .swatch {margin:2px}
+      #walkerPanel form {margin-bottom:12px}
+      #walkerPanel small {display:block;margin-top:8px;color:#5b6675;line-height:1.35}
+      #walkerCard[hidden], #walkerLook[hidden] {display:none}
+      #walkerLook[aria-expanded=true] {background:var(--pine);color:white}
+      @media(max-width:790px) {
+        #walkerPanel {left:10px;right:10px;top:auto;bottom:84px;width:auto;max-height:42dvh}
+        body:has(#walkerPanel:not([hidden])) :is(#junction,#map,#timeMachine) {display:none}
       }
       #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
       #squareBar[hidden] {display:none}
@@ -1909,7 +1933,18 @@
         <button id="pedal" title="Hold to pedal, release to coast">Pedal</button>
       </div>
     </div>
+    <section id="walkerPanel" class="card" aria-label="Customize your character" hidden>
+      <div class="walkerHead"><strong>Your character</strong><button type="button" data-done>Done</button></div>
+      <form></form>
+      <div class="walkerHead"><button type="button" data-random>Surprise me</button><button type="button" data-reset>Undo changes</button></div>
+      <small>Saved in this browser only. Drag the scene to turn around.</small>
+    </section>
     <div id="junction">
+      <div id="walkerCard" class="card" role="group" aria-label="Your character" hidden>
+        <button id="walkerLook" type="button" aria-expanded="false" aria-controls="walkerPanel" title="Choose clothes, hair and accessories">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4" /><path d="M4.5 21c0-4.5 3.2-7.5 7.5-7.5s7.5 3 7.5 7.5" /></svg>Character</button
+        ><button id="walkerView" type="button" title="Switch to first person (V)">First person</button>
+      </div>
       <div id="turns" class="card" role="group" aria-label="Choose a road" hidden></div>
       <div id="turnPlan" class="card" hidden>
         <span id="direction"></span>
