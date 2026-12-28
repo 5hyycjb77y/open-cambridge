@@ -3,6 +3,7 @@ import hashlib
 import json
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 import unittest
 
 import identity
@@ -21,8 +22,7 @@ class SavedModels(unittest.TestCase):
                 self.assertEqual(r["frame"]["epsg"], 2249)
                 photos = {p["file"]: p for p in r["sources"]["photos"]}
                 for name in r["spec"].get("photos", {}):
-                    self.assertTrue(photos[name + ".png"]["url"].startswith(
-                        "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/"))
+                    identity.require_photo_source(photos[name + ".png"])
                 if r["gate"]["pass"]:
                     score = r["check"]["model"]
                     self.assertGreater(score["returns"], 0)
@@ -56,6 +56,36 @@ class SavedModels(unittest.TestCase):
                         dict(photos=[dict(photo, url="other")]), dict(photos=[dict(photo, sha256="other")])]:
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 identity.require_sources(record, facts | changed, source)
+
+    def test_cameras_need_a_city_photo_or_a_listed_collection_with_a_checksum(self):
+        def photo(url, **more):
+            return dict(file="photo-0.png", url=url, **more)
+
+        checksum = dict(sha256="0a" * 32)
+        listed = [dict(name="one", url="https://photos.example/one/"), dict(name="two", url="https://other.example/")]
+        with patch.object(identity, "COLLECTIONS", listed):
+            identity.require_photo_source(photo(identity.CITY_PHOTOS + "0161/IMG_0005.JPG"))
+            identity.require_photo_source(photo("https://photos.example/one/5995.jpg", **checksum))
+            identity.require_photo_source(photo("https://other.example/12-Main_St.JPEG", **checksum))
+            self.assertEqual(identity.collection_path("https://other.example/7.png"), "two/7.png")
+            for bad in [photo("https://photos.example/one/5995.jpg"),
+                        photo("https://photos.example/one/5995.jpg", sha256="0a"),
+                        photo("https://photos.example/three/5995.jpg", **checksum),
+                        photo("https://photos.example/one/../5995.jpg", **checksum),
+                        photo("https://photos.example/one/5995.jpg?size=2", **checksum),
+                        photo("http://photos.example/one/5995.jpg", **checksum),
+                        photo("https://elsewhere.example/one/5995.jpg", **checksum)]:
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    identity.require_photo_source(bad)
+
+    def test_photo_collections_are_described(self):
+        names = [c["name"] for c in identity.COLLECTIONS]
+        self.assertEqual(len(names), len(set(names)))
+        for c in identity.COLLECTIONS:
+            self.assertEqual(c.keys(), {"name", "url", "credit", "about"})
+            self.assertTrue(all(c.values()))
+            self.assertRegex(c["name"], r"^[a-z0-9-]+$")
+            self.assertRegex(c["url"], r"^https://[^/?#]+/([^?#]+/)?$")
 
     def test_changed_local_pixels_invalidate_the_reading(self):
         with tempfile.TemporaryDirectory() as folder:
