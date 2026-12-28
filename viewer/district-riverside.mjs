@@ -344,8 +344,9 @@ function landing(f, p, bank) {
   if (near(f)) for (let i = 1; i < n; i++) p.box(from + (l * i) / n, dockTop, z, 0.16, 0.04, b - a, plank);
   if (f.fine) drawbridge(hanging(p), -14, bank + freeboard);
   for (const s of [-26, 17, 70]) p.column(s, bank - 7, a - 0.6, 0.95, 8.2, 0x3d443a);
-  launch(p, -20, b + 3.4, bank);
-  launch(p, 96, b + 3.4, bank);
+  // The coaching launches lie inside the float, which leaves its long edge to the crews.
+  launch(p, 92, a - 3.4, bank);
+  launch(p, 124, a - 3.4, bank);
 }
 
 function porch(f, p) {

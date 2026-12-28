@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
-import { BODY, driveShare, lead, pose, RIG, surge } from "./rowing-stroke.mjs";
+import { BODY, driveShare, lead, pose, RIG, shove, SITTING, surge } from "./rowing-stroke.mjs";
 import { BLADES, BOATS, crewFleet, FRAMES, hullGeometry, rowerGeometry, seats } from "./rowing-crews.mjs";
 import { riverCrews } from "./walk-crews.mjs";
-import { CLUBS, TYPES } from "../river/crews.mjs";
+import { CLUBS, DOCKS, SHOVE, shoveOff, station, TYPES } from "../river/crews.mjs";
 
 const drive = driveShare(20), kinds = ["scull", "port", "starboard"], gap = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
 const depth = (q, kind) => { const rig = kind === "scull" ? RIG.scull : RIG.sweep; return rig.pin[1] - Math.sin(q.tip) * (rig.outboard - 0.4); };
@@ -82,4 +82,34 @@ test("the river shows nearby crews, leaves puddles and answers a click", () => {
   assert.ok(life.card(hit).lines.at(-1) === "Simulated crew");
   life.update(cam, 2 * 3600);
   assert.ok(!life.group.visible);
+});
+
+test("a crew shoves off by hand: it reaches the dock, pushes, and comes up to the catch", () => {
+  for (const kind of kinds) {
+    const at = (u) => shove(kind, u, drive, shoveOff((u - 1) * SHOVE).out);
+    // The dock's edge is 3 feet from the middle of the boat, 1.05 above the water.
+    const hold = at(0.26).arms.left.hand;
+    assert.ok(hold[0] > 2.6 && hold[1] > 0.95 && hold[1] < 1.6, `${kind}: ${hold}`);
+    for (const [u, phase] of [[0, SITTING], [1, 0]]) {
+      const a = at(u), b = pose(kind, phase, drive);
+      for (const s of ["left", "right"]) assert.ok(gap(a.arms[s].hand, b.arms[s].hand) < 0.03 && gap(a.legs[s].knee, b.legs[s].knee) < 0.03, `${kind} ${u}`);
+    }
+    for (let f = 0; f < 100; f++) {
+      const a = at(f / 100), b = at((f + 1) / 100);
+      for (const s of ["left", "right"]) {
+        const { shoulder, elbow, hand } = a.arms[s];
+        assert.ok(gap(hand, b.arms[s].hand) < 0.35, `${kind} ${s} ${f}`);
+        assert.ok(Math.abs(gap(shoulder, elbow) - BODY.upper) < 0.03 && Math.abs(gap(elbow, hand) - BODY.fore) < 0.06, `${kind} ${s} ${f}`);
+      }
+    }
+  }
+});
+
+test("the shove moves each boat away from its float before the first stroke", () => {
+  assert.equal(shoveOff(-SHOVE - 1).out, 0);
+  assert.ok(shoveOff(-0.01).out > 4.5 && shoveOff(60).out === 0);
+  for (const list of Object.values(DOCKS)) for (const { at, way } of list) {
+    const [, here] = station(...at), [, moved] = station(at[0] - way[1] * 5, at[1] + way[0] * 5);
+    assert.ok(Math.abs(moved) < Math.abs(here) - 3);
+  }
 });

@@ -59,12 +59,14 @@ function bend(a, b, first, second, pole) {
 }
 
 // kind is "scull", or a sweep rower whose oar is to "port" or "starboard".
-export function pose(kind, phase, drive = driveShare(20)) {
+// `push` is 0 to 1 as the crew leans to starboard to shove off a dock, `edge` the
+// distance from the middle of the boat to where the hand holds on.
+export function pose(kind, phase, drive = driveShare(20), push = 0, edge = 2.9) {
   const scull = kind === "scull", rig = scull ? RIG.scull : RIG.sweep, h = handle(phase, drive);
   const theta = mix(rig.catch, rig.finish, h.sweep) * rad;
   // Trunk: carried forward from early in the slide, opened after the legs start.
   const swing = h.driving ? ease(h.u, 0.2, 0.9) : 1 - ease(h.u, 0.2, 0.62);
-  const lean = mix(TRUNK[0], TRUNK[1], swing) * rad;
+  const lean = mix(mix(TRUNK[0], TRUNK[1], swing), 6, push) * rad;
 
   // Blade height over the water: buried on the drive, clear and level on the recovery.
   const enter = h.driving ? ease(h.u, 0, 0.1) : ease(h.u, 0.93, 1) * 0.35;
@@ -100,7 +102,8 @@ export function pose(kind, phase, drive = driveShare(20)) {
   }
   // A sweep rower turns and leans out with the handle.
   const reach = 1 - h.sweep, side = scull ? 0 : sides[0];
-  const yaw = side * (0.46 * reach + 0.06), roll = side * 0.13 * reach;
+  const yaw = side * (0.46 * reach + 0.06) * (1 - push);
+  let roll = side * 0.13 * reach;
   const shoulders = (hip) => {
     const up = [sin(roll) * BODY.trunk, cos(lean) * cos(roll) * BODY.trunk, sin(lean) * BODY.trunk];
     const c = [hip[0] + up[0], hip[1] + up[1], hip[2] + up[2]];
@@ -118,7 +121,17 @@ export function pose(kind, phase, drive = driveShare(20)) {
   });
   const ankleZ = 1.14, back = ankleZ - slide(KNEE[1]), front = ankleZ - slide(KNEE[0]);
   const hipZ = clamp(max(...need), back, front);
+  // The hand on the dock leaves the slide where the other arm holds it.
+  roll = mix(roll, 0.52, push);
   const hip = [0, HIP_Y, hipZ], s = shoulders(hip);
+  if (push) {
+    // The rower's left hand is on the dock side. It holds on until the arm is straight.
+    const from = s.left, to = [edge, 1.16, from[2] + 0.12], d = to.map((v, i) => v - from[i]), k = min(1, (arm * 0.985) / hypot(...d));
+    hands.left = hands.left.map((v, i) => mix(v, from[i] + d[i] * k, push));
+    // Leaning away, the other hand slides along its handle as far as it must.
+    const other = s.right, e = hands.right.map((v, i) => v - other[i]), hold = min(1, (arm * 0.985) / hypot(...e));
+    hands.right = other.map((v, i) => v + e[i] * hold);
+  }
   const legs = {}, arms = {};
   for (const [n, k] of [["left", 1], ["right", -1]]) {
     const top = [k * BODY.hip, HIP_Y, hipZ], foot = [k * 0.27, ANKLE_Y, ankleZ];
@@ -127,6 +140,13 @@ export function pose(kind, phase, drive = driveShare(20)) {
   }
   return { driving: h.driving, sweep: h.sweep, theta, tip, feather, blade, lean, yaw, roll, hip, neck: s.neck, legs, arms, need: Math.max(...need), sides };
 }
+
+// Shoving off, from sitting easy to the first catch. `out` is how far the boat has slid.
+export function shove(kind, u, drive, out = 0) {
+  const push = ease(u, 0.04, 0.24) * (1 - ease(u, 0.52, 0.72));
+  return pose(kind, mix(SITTING, 1 - 1e-6, ease(u, 0.6, 1)), drive, push, 2.9 + out);
+}
+export const SITTING = 0.62; // Sitting up after the finish, blades flat.
 
 // How the hull gains and loses speed within a stroke, as a share of its mean.
 // It is slowest just after the catch and quickest as the crew slides back.
