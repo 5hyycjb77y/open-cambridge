@@ -7,6 +7,10 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+CITY_PHOTOS = "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/"
+# A contributor's copies of the City's assessor photos, named by property ID.
+MIRROR = "https://housing.crschmidt.net/"
+MIRRORED = re.compile(re.escape(MIRROR) + "(prop-images|cambma-images-2021)/[0-9]+[.]jpg")
 
 
 def source_rows(repo=ROOT):
@@ -24,6 +28,20 @@ def require_row(record, source):
         raise ValueError(f"Unknown building or different snapshot for row {row!r}. Check the source footprint.")
     if rows[row] != (record["building_id"], record["lot"]):
         raise ValueError(f"Building ID or primary lot changed for row {row}. Check the source footprint.")
+
+
+def is_mirrored(url):
+    return MIRRORED.fullmatch(url) is not None
+
+
+def require_photo_source(photo):
+    """A saved camera needs a City photo, or a mirrored copy whose checksum shows if it ever changes."""
+    if photo["url"].startswith(CITY_PHOTOS):
+        return
+    if not is_mirrored(photo["url"]):
+        raise ValueError(f"Unknown source for {photo['file']}: {photo['url']}")
+    if not re.fullmatch("[0-9a-f]{64}", photo.get("sha256") or ""):
+        raise ValueError(f"Mirrored photo {photo['file']} needs its SHA-256 checksum.")
 
 
 def require_sources(record, facts, source):

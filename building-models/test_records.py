@@ -21,8 +21,7 @@ class SavedModels(unittest.TestCase):
                 self.assertEqual(r["frame"]["epsg"], 2249)
                 photos = {p["file"]: p for p in r["sources"]["photos"]}
                 for name in r["spec"].get("photos", {}):
-                    self.assertTrue(photos[name + ".png"]["url"].startswith(
-                        "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/"))
+                    identity.require_photo_source(photos[name + ".png"])
                 if r["gate"]["pass"]:
                     score = r["check"]["model"]
                     self.assertGreater(score["returns"], 0)
@@ -56,6 +55,21 @@ class SavedModels(unittest.TestCase):
                         dict(photos=[dict(photo, url="other")]), dict(photos=[dict(photo, sha256="other")])]:
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 identity.require_sources(record, facts | changed, source)
+
+    def test_cameras_need_a_city_photo_or_a_mirrored_copy_with_a_checksum(self):
+        def photo(url, **more):
+            return dict(file="photo-0.png", url=url, **more)
+
+        mirror, checksum = identity.MIRROR, dict(sha256="0a" * 32)
+        identity.require_photo_source(photo(identity.CITY_PHOTOS + "0161/IMG_0005.JPG"))
+        for folder in ("prop-images", "cambma-images-2021"):
+            identity.require_photo_source(photo(f"{mirror}{folder}/5995.jpg", **checksum))
+        for bad in [photo(mirror + "prop-images/5995.jpg"), photo(mirror + "prop-images/5995.jpg", sha256="0a"),
+                    photo(mirror + "other/5995.jpg", **checksum), photo(mirror + "prop-images/../5995.jpg", **checksum),
+                    photo("http://housing.crschmidt.net/prop-images/5995.jpg", **checksum),
+                    photo("https://example.com/prop-images/5995.jpg", **checksum)]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                identity.require_photo_source(bad)
 
     def test_changed_local_pixels_invalidate_the_reading(self):
         with tempfile.TemporaryDirectory() as folder:

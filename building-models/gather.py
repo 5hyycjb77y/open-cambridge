@@ -54,6 +54,24 @@ def property_file(path, directory):
     return file.read_bytes(), None
 
 
+def mirrored_file(photo, directory):
+    """Read a mirrored photo named in a saved record. Its checksum must match."""
+    url = photo["url"]
+    if not identity.is_mirrored(url):
+        sys.exit(f"Unexpected photo source: {url}")
+    if directory is None:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            raw, when = r.read(), r.headers.get("Last-Modified")
+    else:
+        file = Path(directory) / url.removeprefix(identity.MIRROR)
+        if not file.is_file():
+            sys.exit(f"Missing local photo: {file}. Check --assessor-dir.")
+        raw, when = file.read_bytes(), None
+    if hashlib.sha256(raw).hexdigest() != photo.get("sha256"):
+        sys.exit(f"The photo at {url} is not the one this record used. Recheck the model before rebuilding.")
+    return raw, when
+
+
 def city(path):
     """One polite City request for a single property page or image, never a search. A lock file keeps the 1-per-second limit even if several copies run."""
     if not PAGES.fullmatch(path):
@@ -213,6 +231,7 @@ def main():
     a.add_argument("--out", default="building-models/work")
     a.add_argument("--assessor-dir", type=Path, help="Local PID.html pages and Photos/ and Sketches/ folders")
     a.add_argument("--property-id", help="Assessor account to use when a lot has several")
+    a.add_argument("--record", type=Path, help="Saved record to rebuild. Mirrored photos come from here")
     a = a.parse_args()
     repo = Path(a.repo).resolve()
     row, lot, pid, info = find_row(repo, a.target)
@@ -245,12 +264,18 @@ def main():
     seen = set()
     assessment, ph, sk = page(selected, a.assessor_dir)
     facts["assessor"].append(assessment)
+    # A record can use mirrored photos the property page does not list. Then take all of its photos in order.
+    saved = json.loads(a.record.read_text())["sources"]["photos"] if a.record else []
+    mirrored = {p["url"]: p for p in saved if identity.is_mirrored(p["url"])}
+    if mirrored:
+        ph = [p["url"].removeprefix(CITY) for p in saved]
     for kind, urls in (("photos", ph[:3]), ("sketches", sk[:2])):
         for u in urls:
             if u in seen:
                 continue
             seen.add(u)
-            raw, when = property_file(u, a.assessor_dir)
+            raw, when = (mirrored_file(mirrored[u], a.assessor_dir) if u in mirrored
+                         else property_file(u, a.assessor_dir))
             im = Image.open(io.BytesIO(raw))
             ex = im.getexif()
             sub = ex.get_ifd(0x8769)
@@ -271,7 +296,7 @@ def main():
                 facts["photos"].append(
                     dict(
                         file=name + ".png",
-                        url=CITY + u,
+                        url=u if u in mirrored else CITY + u,
                         size=im.size,
                         full=full,
                         taken=str(sub.get(0x9003) or "")[:10].replace(":", "-"),

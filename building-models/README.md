@@ -75,6 +75,8 @@ Known weak spots: recessed entries, angled footprints, facades behind trees, and
 
 To reproduce an example in a fresh work folder, run `python building-models/model.py rebuild building-models/specs/9544.json --assessor-dir building-models/work/assessor`. After the inputs and viewer libraries have been cached, use `--reuse` in place of `--assessor-dir DIR` for an offline rebuild. Rebuilding checks the snapshot, row, building ID, parcel, coordinate frame and photo references. New records include a photo checksum. Older examples only have URLs and dates, so compare the images before trusting an old reading.
 
+A camera can be saved for a photo on the City's site. It can also use a copy of a City assessor photo in `prop-images` or `cambma-images-2021` on `housing.crschmidt.net`, if the record has the copy's checksum. `rebuild` gets the photo from there, or from the same folder under `--assessor-dir`, and stops if the checksum differs. The checksum shows whether the copy changed later. It does not prove that the copy matches the City's original.
+
 Buildings and scripts change separately. Buildings can be submitted singly or in small batches. Leave script and instruction changes to their own pull request.
 
 ### How each one was made
