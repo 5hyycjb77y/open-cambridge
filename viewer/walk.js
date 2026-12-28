@@ -1,4 +1,6 @@
 import { walkWaterfront, waterfrontProfile } from "./walk-waterfront.mjs";
+import { setRiverConditions } from "./memorial-water.mjs";
+import { describe as describeRiver, gauge, live as liveRiver, lookConditions } from "../river/conditions.mjs";
 import { campusFade, parkFade, parkRange, parkWeight } from "./walk-groves.mjs";
 import { streetCanopy } from "./walk-canopy.mjs";
 import { visibleTrim } from "./window-mask.mjs";
@@ -2703,6 +2705,7 @@ function draw() {
   const longView = (avenue?.life || river?.visible) && !roof;
   if (river?.visible) {
     river.userData.autumn.value = state.light === "autumn";
+    if (!river.userData.conditions) syncRiver();
     // The same clock holds the water still during reduced-motion redraws.
     riverStreets.riverWater().uniforms.time.value = streetTime;
   }
@@ -3400,6 +3403,25 @@ function syncPrecipitation(kind) {
     city.add(drops);
   }
 }
+// Wind and flow on the Charles. The fixed lights use a typical October hour, the
+// Time Machine its own month and hour, and Live the weather and the USGS gauge.
+let riverNow, riverKey, riverGauge, riverAsked = 0;
+function syncRiver() {
+  const isLive = state.light === "live";
+  riverNow = timedLook ? liveRiver(timeMachine.instant) : isLive ? liveRiver(new Date(), liveLook?.wind, riverGauge) : lookConditions(state.light);
+  const key = [riverNow.wind.toFixed(1), Math.round(riverNow.from), riverNow.flow].join();
+  if (key !== riverKey) setRiverConditions(riverNow);
+  riverKey = key;
+  if (river) river.userData.conditions = describeRiver(riverNow);
+  // Ask for the gauge only in Live, near the river, and at most every 30 minutes.
+  if (isLive && river?.visible && performance.now() > riverAsked) {
+    riverAsked = performance.now() + 30 * 60000;
+    gauge().then((reading) => {
+      riverGauge = reading;
+      if (reading) { syncRiver(); dirty = true; }
+    });
+  }
+}
 function applyLighting() {
   syncMusic();
   syncCruiser();
@@ -3413,6 +3435,7 @@ function applyLighting() {
       () => { dirty = true; }, () => notice("Stars unavailable. Reopen Time Machine to retry."));
   }
   updateStars?.(timedLook, renderer.getPixelRatio());
+  syncRiver();
   renderer.shadowMap.enabled = embedNight
     ? lighting.set("live", false, innerWidth < 700, embedNight)
     : lighting.set(state.light, state.plain, innerWidth < 700, timedLook ?? liveLook);
