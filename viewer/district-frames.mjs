@@ -33,15 +33,32 @@ export function wallDirection(b, X, Y, nx, ny, w, inset) {
 
 // Refit drawing spans separately from wall UV regions. Keep the original
 // triangles and their identity for rendering and picking.
-function planes(faces) {
+function planes(faces, pairedWall) {
   const result = [];
+  let paired;
   for (const face of faces) {
     const [pts, , r] = face;
-    let plane = result.find(
-      (p) =>
-        Math.abs(p.nx * r.nx + p.ny * r.ny) > 0.99999 &&
-        pts.every(([x, y]) => Math.abs(p.nx * x + p.ny * y - p.d) < 0.038),
-    );
+    // A surveyed panel can twist slightly along its diagonal. An
+    // elevation may identify the two triangles by their exact corners.
+    // They share a drawing axis only. Retain both original surfaces.
+    const match = pairedWall?.(pts);
+    let plane = match
+      ? paired
+      : result.find(
+          (p) =>
+            p !== paired &&
+            Math.abs(p.nx * r.nx + p.ny * r.ny) > 0.99999 &&
+            pts.every(([x, y]) => Math.abs(p.nx * x + p.ny * y - p.d) < 0.038),
+        );
+    if (!plane && match) {
+      const [[x, y], [u, v]] = match;
+      const length = Math.hypot(u - x, v - y);
+      if (length < 1e-6) continue;
+      const nx = (y - v) / length,
+        ny = (u - x) / length;
+      paired = plane = { nx, ny, d: nx * x + ny * y, tris: [] };
+      result.push(plane);
+    }
     if (!plane) {
       let { nx, ny } = r,
         d = nx * pts[0][0] + ny * pts[0][1];
@@ -237,7 +254,7 @@ function fit(b, { nx, ny, d }, span, study, minH, faces) {
 export function districtFrames(b, faces, study, streets) {
   const result = [];
   const minH = study.minH ?? 8;
-  for (const plane of planes(faces))
+  for (const plane of planes(faces, study.pairedWall))
     for (const span of runs(plane, minH)) {
       const f = fit(b, plane, span, study, minH, faces);
       if (!f) continue;

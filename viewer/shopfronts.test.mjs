@@ -347,6 +347,51 @@ function covers(f, x, y, half, height) {
 
 const close = { fine: true, mobile: false, dist: 40 };
 
+test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {
+  const { frames, b, shape, s } = cases.get(7320);
+  const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
+  const original = structuredClone(faces);
+  const pair = faces.filter(([t]) => s.pairedWall(t));
+  assert.equal(pair.length, 2);
+  const isPanel = ({ f }) => Math.abs(f.w - 43.74) < 0.01;
+  for (const order of [faces, faces.toReversed()]) {
+    const match = districtFrames(b, order, s).filter(isPanel);
+    assert.equal(match.length, 1);
+    assert.equal(match[0].tris.length, 2);
+    assert.ok(match[0].tris.every((t) => pair.includes(t)));
+  }
+  for (const t of pair) {
+    const changed = structuredClone(t);
+    changed[0][0][0] += 0.06;
+    assert.ok(!s.pairedWall(changed[0]));
+    assert.ok(
+      !districtFrames(
+        b,
+        faces.filter((face) => face !== t),
+        s,
+      ).some(isPanel),
+    );
+  }
+  for (const mode of [close, { fine: false, mobile: true, dist: 349 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const panel = walls.find((q) => isPanel({ f: q.drawn }));
+    assert.equal(panel.panes.length, 17);
+    assert.ok(panel.panes.every((q) => q[2] > 0.32));
+    const doors = walls.flatMap((q) => q.panes.filter((p) => p[5] === 3));
+    assert.deepEqual(
+      doors.map((a) => a[0]).sort((a, b) => a - b),
+      [3.32, 8.53, 11.55],
+    );
+    assert.ok(doors.find((a) => a[0] === 11.55)[2] < -5.7);
+    const turn = walls.find((q) => Math.abs(q.drawn.w - 3.97) < 0.01);
+    assert.ok(turn.drawn.omit);
+    const sign = walls.find((q) => Math.abs(q.drawn.w - 13.01) < 0.02);
+    assert.ok(sign.drawn.recess && sign.panes.every((q) => q[2] < -5.7));
+    assert.equal(sign.boxes.filter((a) => a[4] === 2.62).length, 2);
+  }
+  assert.deepEqual(faces, original);
+});
+
 test("1030 Cambridge turns at the clipped corner and shares a door line across the 1034 and 1036 wings", () => {
   const { frames, s } = cases.get(6996);
   assert.equal(survey[6996][2].length, 2);
@@ -1452,7 +1497,7 @@ test("the selected wall receives its own storefront and panes stay on the origin
           const lobby = f.front && ((row === 12316 && z < -4) || [12471, 12231, 12612].includes(row));
           const auburnLanding = row === 8198 && (f.front || f.h > 44 || (f.h > 24 && f.h < 25));
           const marketLanding = row === 8058 && Math.abs(f.w - 21.47) < 0.02 && z < -7;
-          const cornerLanding = row === 5389 && f.front;
+          const cornerLanding = (row === 5389 || row === 7320) && f.front;
           if (lobby || row === 12807 || stairDoor || auburnLanding || marketLanding || cornerLanding) {
             // The lobbies, raised workshops and steel flights have
             // separate landing heights above their local sidewalks.
