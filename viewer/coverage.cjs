@@ -34,6 +34,7 @@ function csv(rows, fields = Object.keys(rows[0])) {
     "\n"
   );
 }
+const measuredHouses = () => JSON.parse(read("walk/house-details/index.json")).rows;
 const num = (v) => (v ? 1 : 0);
 const sum = (rows, f) => rows.reduce((n, r) => n + (Number(f(r)) || 0), 0);
 const cmp = (a, b) => (a === b ? 0 : a < b ? -1 : 1);
@@ -117,7 +118,7 @@ async function loadSnapshot(api) {
     } of [...tiles, ...models.tiles])
       assert.equal(await api.ensureTiles((a + c) / 2, (b + d) / 2), 0, "Missing or corrupt mesh tile");
     // Measured houses load only near the walker, not at every tile center.
-    const details = JSON.parse(read("walk/house-details/index.json")).rows;
+    const details = measuredHouses();
     for (const { origin: [x, y] } of Object.values(details))
       assert.equal(await api.ensureTiles(x, y), 0, "Missing or corrupt house detail");
     assert.equal(sum(data.B, (b) => api.hasOpenings(b)), Object.keys(details).length, "Unmatched house details");
@@ -236,8 +237,10 @@ function closeView(api, group, b, skip, mats, streets) {
   }
   group.clear();
   if (api.hasOpenings(b)) {
-    // The finished model brings its own sash, trim, doors and porches.
-    assert(b.windows && body && !panes && !trim && !entries, "Second set of openings on row " + row);
+    // The finished model brings its own sash, trim, doors and porches. It
+    // can also have no glass at all, if its photo shows blank walls.
+    assert.equal(b.windows, measuredHouses()[row].panes, "Glazing count mismatch on row " + row);
+    assert(body && !panes && !trim && !entries, "Second set of openings on row " + row);
     return {
       close_layout: "measured", window_bays: "", glass_planes: b.windows, trim_instances: "",
       shop_bays: 0, shop_planes: 0, shop_doors: 0, entry_added: 0, ...noGuide,

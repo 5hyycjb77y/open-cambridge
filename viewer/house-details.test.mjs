@@ -39,7 +39,7 @@ test("Every measured house is complete and sits on its packed shape", () => {
       assert.match(paint, /^#[0-9a-f]{6}$/i);
       for (const p of faces.flat()) assert.ok(p.every(Number.isFinite) && p[0] > a - .1 && p[0] < c + .1 && p[1] > b - .1 && p[1] < d + .1, row);
     }
-    assert.ok(panes.length);
+    assert.equal(panes.length, entry.panes, row);
     for (const g of panes) {
       assert.ok(Math.abs(Math.hypot(g.u, g.v) - 1) < 1e-5 && g.width > .2 && g.height > .2, row);
       assert.ok(g.X > a - .1 && g.X < c + .1 && g.Y > b - .1 && g.Y < d + .1, row);
@@ -62,6 +62,20 @@ test("Drawing keeps every triangle and pane, and reuses the prepared house", () 
   const first = lists.splice(0);
   draw();
   assert.deepEqual(lists.map((l, i) => l === first[i]), first.map(() => true));
+});
+
+test("A house without glass is drawn as modeled, with no openings added", () => {
+  // The same house as walk_details.py packs it when the photo shows only blank walls.
+  const data = sample.data.slice(0, -7 * 4), entry = { ...sample.entry, bytes: data.byteLength, panes: 0 };
+  const detail = readDetail(data, entry), whole = readDetail(sample.data, sample.entry);
+  assert.deepEqual(detail.panes, []);
+  assert.deepEqual(detail.groups.map((g) => g.faces), whole.groups.map((g) => g.faces));
+  let triangles = 0;
+  const batch = { mat: { uuid: "m" }, extend: (list) => { triangles += list.xyz.length / 9; } };
+  const surfaces = Object.fromEntries(["wall", "roof", "brick", "paint"].map((k) => [k, { batch, tint: [1, 1, 1] }]));
+  assert.equal(drawDetail(detail, +row, { surfaces, pane: () => assert.fail("drew a pane"), linear: () => [1, 1, 1] }), 0);
+  assert.equal(triangles, detail.triangles);
+  assert.throws(() => readDetail(data, { ...entry, panes: 1 }));
 });
 
 test("Another building ID or a failed request keeps Walk's own openings, then retries", async (t) => {
