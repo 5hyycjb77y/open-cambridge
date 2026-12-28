@@ -10,8 +10,19 @@ import { clear, haze } from "./river-haze.mjs";
 import { riverWater } from "./memorial-water.mjs";
 import shores from "../walk/memorial-waterfront.json" with { type: "json" };
 import { landmarks, REPLACED } from "./boston-landmarks.mjs";
+import { clearing as newell } from "./newell-boathouse.mjs";
+import { riverCrossings } from "./walk-surface.mjs";
 
 const TILE = 2600;
+
+const NEWELL_DOCK = [[-3617, -3074], [-3531, -3033], [-3623, -2839], [-3726, -2889]];
+
+// Newell Boathouse and the river bridges are drawn by hand from photographs. Scenery stays off them,
+// and off any bridge added to riverCrossings later.
+export const handDrawn = (x, y, room = 0) => newell(x, y) || riverCrossings.some(([span]) => {
+  const [s, o] = span.station(x, y), [right, left] = span.edges(s);
+  return s > span.from && s < span.to && o > right - room && o < left + room;
+});
 export const BRICK = [0x9b6a59, 0x8c5e50, 0xa67663, 0x7f584c, 0x96685a, 0xa98570], WOOD = [0xcfc8b8, 0xb9bfc0, 0xc9b48f, 0xa9b19d, 0xd8d3c8, 0x9fb0ba];
 export const STONE = [0xb7aea0, 0xa59c90, 0xc3bcb0, 0x9c948b, 0xb39d86], GLASS = [0x5f7d8f, 0x6d8894, 0x4f6d7f, 0x7b939c, 0x58727a];
 const ROOF = [0x8d8c88, 0x7f8083, 0xa09d95, 0x74736f], PITCHED = [0x5f5e61, 0x6d655f, 0x55585d, 0x6b5a52];
@@ -148,6 +159,13 @@ function wholeRiver(poly) {
   g.setIndex(earcut(flat, holes));
   const mesh = new T.Mesh(g, riverWater());
   mesh.name = "Far river";
+  // The outline leaves a gap at Newell's dock.
+  const gap = new T.BufferGeometry();
+  gap.setAttribute("position", new T.Float32BufferAttribute(NEWELL_DOCK.flatMap(([x, y]) => [x, -4.95, -y]), 3));
+  gap.setIndex([0, 1, 2, 0, 2, 3]);
+  const patch = new T.Mesh(gap, mesh.material);
+  patch.name = "Far river at Newell";
+  mesh.add(patch);
   return mesh;
 }
 
@@ -169,7 +187,7 @@ export function* raise({ buildings, paintOf, skip = () => false }) {
       area += (ring[j] * ring[k + 1] - ring[k] * ring[j + 1]) / 8;
       box = [Math.min(box[0], ring[k] / 2), Math.min(box[1], ring[k + 1] / 2), Math.max(box[2], ring[k] / 2), Math.max(box[3], ring[k + 1] / 2)];
     }
-    if (skip(ring)) continue;
+    if (skip(ring) || handDrawn(x, y)) continue;
     const top = steps.at(-1)[0], [paint, glass] = paintOf(i, x, y, top, Math.abs(area)), into = tile(x, y).walls;
     const flat = pick(ROOF, i), pitched = pick(PITCHED, i);
     for (const [height, rings] of steps) {
@@ -199,7 +217,8 @@ export function* raise({ buildings, paintOf, skip = () => false }) {
 export function* fill(group, { tiles, trees: planted, groundAt, compact, air = haze }) {
   const walls = facades(air), leaf = foliage(air);
   const crown = crownShape(compact), matrix = new T.Matrix4(), spin = new T.Quaternion(), up = new T.Vector3(0, 1, 0), color = new T.Color();
-  for (const { walls: made, trees } of tiles.values()) {
+  for (const { walls: made, trees: all } of tiles.values()) {
+    const trees = all.filter((i) => !handDrawn(planted[i], planted[i + 1], 16));
     if (made.size) group.add(made.mesh(walls));
     if (trees.length) {
       const mesh = new T.InstancedMesh(crown, leaf, trees.length);
@@ -297,10 +316,9 @@ export function* bostonSteps({ data, map = null, river = null, compact = false }
         return (u >= 0 && v >= 0 && w >= 0) || (u <= 0 && v <= 0 && w <= 0);
       });
     },
-    // The highest thing under the drone.
-    topAt(x, y) {
-      return Math.max(groundAt(x, y), roofAt(x, y), special.userData.topAt(x, y));
-    },
+    // The highest roof or landmark here, and the highest thing under the drone.
+    roofAt(x, y) { return Math.max(roofAt(x, y), special.userData.topAt(x, y)); },
+    topAt(x, y) { return Math.max(groundAt(x, y), this.roofAt(x, y)); },
     // Clear air shows the skyline from the far side of the basin. Rain and mist still close in.
     update(density, bright) {
       haze.value = bright ? 0.000085 : Math.min(density, 0.0004);
