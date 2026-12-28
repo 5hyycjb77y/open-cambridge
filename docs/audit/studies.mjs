@@ -7,6 +7,8 @@ import { isShelter } from "../../viewer/river-path.mjs";
 import { catalog, studyFor } from "../../viewer/avenue-catalog.mjs";
 import { atlasColor, buildings } from "../../viewer/harvard-square-data.mjs";
 import { fitWestBuilding } from "../../viewer/circuit-west.mjs";
+import { eastSchedule, eastBuilding } from "../../viewer/campus/east-plan.mjs";
+import { schedule as westSchedule, westBuilding } from "../../viewer/campus/west-plan.mjs";
 import { landmarks } from "../../viewer/campus/landmarks.mjs";
 import { selectPilot } from "../../viewer/pilot.js";
 
@@ -40,6 +42,17 @@ for (const [row, s] of Object.entries(catalog)) {
   add(row, s[0], "avenue", s[3] || null);
 }
 for (const { site, id } of landmarks) add(site.row, id, "campus");
+// A campus treatment can share a row with an earlier drawing. Its display
+// height belongs to that layer and must not replace the earlier estimate.
+for (const [group, schedule, lookup] of [
+  ["mit-east", eastSchedule, eastBuilding],
+  ["mit-west", westSchedule, westBuilding],
+]) {
+  for (const [row, spec] of Object.entries(schedule)) {
+    if (lookup(rows.get(+row)) !== spec) throw Error("Inactive " + group + " row " + row);
+    add(row, spec[0], group);
+  }
+}
 for (const [row, s] of Object.entries(buildings)) add(row, s.id, "square");
 const pilot = new Set(selectPilot(0, 0, 1e5).map(b => b.id));
 for (const b of B) {

@@ -3,7 +3,9 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { gunzipSync } from "node:zlib";
 import { linkedBuilding } from "../viewer/links.mjs";
-import { directory, drawing, exactWalk, limit, planURL, readPlan, select, walk } from "./directory.mjs";
+import { eastSchedule } from "../viewer/campus/east-plan.mjs";
+import { schedule as westSchedule } from "../viewer/campus/west-plan.mjs";
+import { directory, campusNotes, drawing, exactWalk, limit, planURL, readPlan, select, walk } from "./directory.mjs";
 
 const read = path => readFileSync(new URL(path, import.meta.url));
 const json = path => JSON.parse(read(path));
@@ -53,6 +55,23 @@ test("independent roof and detached drawings do not shift study ledger or source
   assert.match(read("../walk/SHOPFRONTS.md").toString().split("\n")[shop.reference - 1], /· 12807 \|/);
   assert.ok(byRow.get(3987).groups.has("roof-level"));
   assert.ok(drawing(byRow.get(3987)).includes("viewer/homes/evidence/sources.json#L"));
+});
+
+test("the ledger includes both MIT area schedules even where Walk keeps another drawing", () => {
+  const first = selected("first");
+  for (const [group, schedule, file] of [
+    ["mit-east", eastSchedule, "EAST.md"],
+    ["mit-west", westSchedule, "WEST.md"],
+  ]) {
+    const numbers = Object.keys(schedule).map(Number);
+    assert.deepEqual(coverage.groups[group], numbers);
+    for (const n of numbers) {
+      const r = byRow.get(n);
+      assert.ok(r.studied && r.groups.has("protected") && !first.has(n), "Check campus row " + n);
+      assert.ok(campusNotes(r).endsWith("/viewer/campus/" + file), "Review campus notes at " + n);
+    }
+  }
+  assert.equal(campusNotes(byRow.get(121)), null);
 });
 
 test("home eligibility alone can be a first check, individual drawings and saved models cannot", () => {

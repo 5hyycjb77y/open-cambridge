@@ -5,6 +5,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
+import { eastBuilding } from "./campus/east-plan.mjs";
+import { westBuilding } from "./campus/west-plan.mjs";
 
 const root = new URL("../", import.meta.url);
 const { outputFiles: [{ contents }] } = await build({
@@ -67,7 +69,10 @@ export async function customRows() {
   const neighborWalls = JSON.parse(readFileSync(new URL("viewer/homes/neighbor-walls.json", root)));
   for (const b of B) if (neighborWalls[b[4]] === b[0]) claim(b[4], "Neighbor clearance");
   const cityWalls = JSON.parse(readFileSync(new URL("viewer/homes/city-walls.json", root)));
-  for (const b of B) if (Object.hasOwn(cityWalls, b[4]) && cityWalls[b[4]] === b[0]) claim(b[4], "City walls");
+  for (const b of B) {
+    if (Object.hasOwn(cityWalls, b[4]) && cityWalls[b[4]] === b[0]) claim(b[4], "City walls");
+    if (eastBuilding(b) || westBuilding(b)) claim(b[4], "MIT area illustration");
+  }
   return custom;
 }
 
