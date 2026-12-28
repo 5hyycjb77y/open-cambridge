@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as m from "./model.mjs";
-import { drivers, LENGTH, rides } from "./drive.mjs";
+import { drivers, LENGTH, rides, route } from "./drive.mjs";
 
 const city = m.read(JSON.parse(readFileSync(new URL("data.json", import.meta.url))));
 const list = m.crashes(city, "weekday", 1), carsAt = m.traffic(city, "weekday", 1, list);
@@ -159,4 +159,44 @@ test("cars stop behind something in the road, and a released car does not come b
       if (o.speed > 12 && i > 240 && Math.abs(dx * Math.cos(h) - dy * Math.sin(h)) < 5) assert.ok(front < 0 || front > 14, "drove into it");
     }
   }
+});
+
+test("repeated through trips keep exact turns, distances and parking slots", () => {
+  const routeCity = m.read({
+    streets: [
+      ["A", "0", 520, "", 0, 1, true, [0, 0, 1600, 0], [], 6, 14, []],
+      ["B", "0", 520, "", 1, 2, true, [1600, 0, 1650, 600, 1740, 1150, 2000, 1800], [], 6, 14, []],
+      ["C", "0", 520, "", 2, 3, true, [2000, 1800, 3600, 1800], [], 6, 14, []],
+    ],
+    trips: { periods: [], routes: [] },
+  });
+  const paths = [], setback = new Map([[1, 12], [2, 21]]);
+  const trip = { startsParked: true, endsParked: true };
+  const legs = [0, 1, 2].map((k) => ({ k, a: 0, b: 1 }));
+  for (const shade of [0.0001, 0.0015, 0.0001]) {
+    const car = { legs, trip, shade };
+    for (const d of [14, 79]) {
+      const slots = { start: { d, off: 14 }, end: { d: d + 40, off: 12 } };
+      assert.deepEqual(route(routeCity, car, setback, slots, paths), route(routeCity, car, setback, slots));
+    }
+  }
+  assert.equal(paths[1].size, 1);
+  assert.ok(Object.isFrozen(paths[1].get(6).line[0]));
+  assert.equal(paths[0], undefined);
+  assert.equal(paths[2], undefined);
+});
+
+
+test("a change of viewing range takes effect even when the clock and observer are stationary", () => {
+  const observer = drivers(city);
+  const calls = [];
+  const departures = (...args) => { calls.push(args); return []; };
+  for (const range of [620, 620, 1500, 1500, 620]) {
+    observer.update(departures, 650, 100, 200, range, 0);
+  }
+  assert.deepEqual(calls, [
+    [650, 10, 100, 200, 620],
+    [650, 10, 100, 200, 1500],
+    [650, 10, 100, 200, 620],
+  ]);
 });
