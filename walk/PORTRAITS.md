@@ -31,3 +31,9 @@ are illustrative and the city records are unchanged.
 
 Rebuild with the normal street_build.py workflow, python3 tour/build.py
 --site, python3 memorial_build.py and node viewer/circuit-build.mjs.
+
+## Matched render
+
+![Original on the left and updated people on the right](people-comparison.jpg)
+
+Illustration rendered from the two versions with the same camera, actor ID and lighting. This is a studio comparison, not a survey photograph.
