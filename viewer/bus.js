@@ -129,6 +129,7 @@ export async function busLayer() {
         ctx.setLineDash([]);
       }
     }
+    state.speeds?.(ctx, screen, z, pick);   // measured speeds, when chosen (see bus-speed.js)
     if (z >= 0.12) {
       const rad = Math.max(2.5, Math.min(5, 6 * z));
       for (const s of data.stops) {

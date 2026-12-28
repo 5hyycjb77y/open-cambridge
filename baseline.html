@@ -205,6 +205,10 @@
       #busKey #busDetail { color: var(--ink); font-weight: 550; }
       #busVariants { margin: 6px 0; padding-left: 16px; }
       #busKey #busPick:empty { display: none; }
+      #stopReport { display: inline-block; margin-top: 8px; font-size: 13px; color: #ffd65c; }
+      #stopReport[hidden] { display: none; }
+      #busSpeedKey { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin: 6px 0; font-size: 11px; text-align: center; }
+      #busSpeedKey span { border-top: 7px solid var(--c); padding-top: 2px; }
       #bikesKey { width: 100%; margin: 10px 0 2px; background: #e9f0f5; border-radius: 10px; padding: 11px 12px; }
       #bikesKey p, #bikesKey a { font-size: 12px; }
       #bikesKey strong { font: 21px/1.1 Georgia, serif; }
@@ -889,9 +893,12 @@ dialog{background:#fcf4e5}
               <select id="busRoute" aria-label="Bus route"><option value="">All routes</option></select>
             </div>
             <p>Every MBTA bus route through Cambridge, with live buses updated every 15 seconds. Dashed lines are occasional variants.</p>
+            <label><input type="checkbox" id="busSpeed" />Color streets by weekday speed</label>
+            <div id="busSpeedKey" aria-label="Average speed in miles per hour" hidden></div>
             <p id="busDetail" aria-live="polite">Loading…</p>
             <ul id="busVariants" hidden></ul>
             <p id="busPick" aria-live="polite"></p>
+            <a href="buses/">How well do the buses run? →</a><br />
             <a href="data/bus-routes.json" target="_blank" rel="noopener">Routes, variants and stops ↗</a> ·
             <a href="layers/README.md#buses-on-the-map" target="_blank" rel="noopener">How this works ↗</a>
           </div>
@@ -1066,7 +1073,7 @@ dialog{background:#fcf4e5}
           "minisearch": "./viewer/minisearch.js",
           "./viewer/addresses.mjs": "./viewer/addresses.mjs?v=20261225-search",
           "./viewer/car-free.js": "./viewer/car-free.js?v=20261226-square",
-          "./viewer/bus.js": "./viewer/bus.js?v=20261226-transit",
+          "./viewer/bus.js": "./viewer/bus.js?v=20261228-speed",
           "./viewer/rail.js": "./viewer/rail.js?v=20261226-transit",
           "./viewer/bikes.js": "./viewer/bikes.js?v=20261226-transit",
           "./viewer/trip-data.js": "./viewer/trip-data.js?v=20261226-transit",
@@ -1076,7 +1083,7 @@ dialog{background:#fcf4e5}
         }
       }
     </script>
-    <script type="module" src="viewer/baseline.js?v=20261228-art"></script>
+    <script type="module" src="viewer/baseline.js?v=20261228-speed"></script>
     <script defer src="audio/music.js"></script>
   </body>
 </html>
