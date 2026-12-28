@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=f49719b8b6" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=a67775718b" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -1606,6 +1606,7 @@
               <label title="Put every building with a 3D model from its permit plans on its lot."><input id="construction" type="checkbox"> New construction</label>
               <label title="What could be: two-track passenger rail every 15 minutes, from the 2024 Grand Junction Transit Study. Not planned or funded."><input id="gj" type="checkbox"> Proposed Grand Junction rail</label>
               <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
+              <label title="Poems stamped in the sidewalk and outdoor art, from City records. Click a stamp or marker to read about it."><input id="publicArt" type="checkbox"> Public art &amp; poetry</label>
               <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>
             <div id="sceneSettings">

@@ -27,7 +27,24 @@ export function viewLink(loc, { roof, plain }) {
 // opt-out must survive changing the view, copying the URL and going Back.
 const riverbend = (hash) => /^#riverbend(?:~|$)/.test(hash);
 export function pointViewLink(hash, state) {
-  return riverbend(hash) || /^#(?:dome(?:~|$)|(?:point|district|crossing)=)/.test(hash) ? viewLink(hash.slice(1).split("~")[0], state) : null;
+  return riverbend(hash) || /^#(?:dome(?:~|$)|(?:point|district|crossing|art)=)/.test(hash) ? viewLink(hash.slice(1).split("~")[0], state) : null;
+}
+
+// The parcel map keeps its layers in the hash. Accept "&art=1" there on a street link too, and
+// move it to the query with the street's other layers. Null when the link has nothing to move.
+export function artLink(href) {
+  const url = new URL(href), hash = url.hash.replace(/&art=1(?=&|~|$)/, "");
+  if (hash === url.hash && !/^#art=(?!1(?:~|$))/.test(hash)) return null;
+  if (hash === url.hash && url.searchParams.get("art") === "1") return null;
+  url.hash = hash;
+  url.searchParams.set("art", "1");
+  return url;
+}
+
+// A body between the camera and a stamp hides the lettering at close range.
+// Honor an explicit third-person link and leave other landmarks alone.
+export function pavementCloseup(item, params) {
+  return !!(item.drawn || item.record.plate) && params.get("view") !== "third";
 }
 
 export function bikeLink(href, on) {

@@ -655,28 +655,28 @@ button,input,select,textarea,.caps,.kicker{font-family:Instrument,Arial,sans-ser
 .kicker,.caps{font-size:12px;text-transform:none;letter-spacing:.02em}
 button.primary,#job{background:#176e7b;color:white}
 dialog{background:#fcf4e5}
-#shopKey{width:100%;margin:6px 0 8px;background:#f7ecd3;border-radius:10px;padding:12px}
-#shopKey p,#shopKey a{font-size:12px}
+:is(#shopKey,#artKey){width:100%;margin:6px 0 8px;background:#f7ecd3;border-radius:10px;padding:12px}
+:is(#shopKey,#artKey) :is(p,a){font-size:12px}
 .shopPills{display:flex;flex-wrap:wrap;gap:6px}
 .shopPills button{padding:5px 11px;border:0;border-radius:99px;background:#fffaf0;font-size:12.5px}
 .shopPills button:hover{background:#ecdab3}
-#shopKey .shopPills button[aria-pressed="true"]{background:#263752;color:#fcf4e5}
+:is(#shopKey,#artKey) .shopPills button[aria-pressed="true"]{background:#263752;color:#fcf4e5}
 #shopKey .shopPills #shopsOpen{display:flex;align-items:center;gap:6px}
 #shopsOpen:before{content:"";width:8px;height:8px;border-radius:50%;background:#176e7b}
 #shopKey #shopsOpen[aria-pressed="true"]{background:#176e7b;color:#fff}
 #shopsOpen[aria-pressed="true"]:before{background:#fcf4e5}
-#shopKey #shopDetail{margin:11px 0 0;color:#263752;font-size:13px;font-weight:600}
+:is(#shopKey #shopDetail,#artKey #artDetail){margin:11px 0 0;color:#263752;font-size:13px;font-weight:600}
 #shopNote{margin-top:3px}
-#shopLegend{display:grid;gap:5px;margin:11px 0;padding:0;list-style:none;font-size:13px}
-#shopLegend li{display:flex;align-items:center;gap:9px}
-#shopLegend li span{margin-left:auto;color:#526763;font-variant-numeric:tabular-nums}
-#shopLegend li.off{opacity:.38}
+:is(#shopLegend,#artLegend){display:grid;gap:5px;margin:11px 0;padding:0;list-style:none;font-size:13px}
+:is(#shopLegend,#artLegend) li{display:flex;align-items:center;gap:9px}
+:is(#shopLegend,#artLegend) li span{margin-left:auto;color:#526763;font-variant-numeric:tabular-nums}
+:is(#shopLegend,#artLegend) li.off{opacity:.38}
 #shopKey .shopState{display:flex;gap:14px;margin-bottom:9px}
 .shopState i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:#176e7b}
 .shopState i.closed{background:none;border:2px solid #526763}
-#shopCard{top:66px;right:16px;width:min(310px,calc(100% - 32px));max-height:calc(100% - 262px);overflow:auto;padding:18px 19px 8px;border-radius:14px;background:#fcf4e5;z-index:6}
+:is(#shopCard,#artCard){top:66px;right:16px;width:min(310px,calc(100% - 32px));max-height:calc(100% - 262px);overflow:auto;padding:18px 19px 8px;border-radius:14px;background:#fcf4e5;z-index:6}
 #shopCard h2{font-size:31px;line-height:1.05;margin:0 0 9px;overflow-wrap:anywhere}
-#shopCard #shopClose{position:absolute;top:11px;right:11px;padding:1px 9px;border:0;background:none;font-size:20px}
+:is(#shopClose,#artClose){position:absolute;top:11px;right:11px;padding:1px 9px;border:0;background:none;font-size:20px}
 .storeKind{display:flex;align-items:center;gap:9px;margin:0 30px 10px 0;font-size:13px;font-weight:600}
 .storeIcon{flex:none;display:block}
 #shopCard .storeStatus{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
@@ -712,7 +712,12 @@ dialog{background:#fcf4e5}
 .storeLinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:9px 0 0}
 #shopCard .storeLinks a{padding:0;font-size:13px;font-weight:600;color:#176e7b;text-decoration:underline;text-underline-offset:3px}
 #shopCard .storeMore small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#526763}
-@media(max-width:730px){#shopCard{top:auto;left:8px;right:8px;bottom:28px;width:auto;max-height:68%;min-height:0}}
+#artCard{max-height:calc(100% - 308px)}
+@media(max-width:730px){:is(#shopCard,#artCard){top:auto;left:8px;right:8px;bottom:28px;width:auto;max-height:68%;min-height:0}
+  main:has(#artCard:not([hidden])) aside{max-height:18dvh}
+  #artCard{right:60px;max-height:max(128px,calc(50% - 46px));padding:14px 15px 8px}
+  #artCard:not([hidden]) ~ #zoom{right:9px;bottom:28px;width:40px;align-items:center}
+}
 </style>
     <link rel="stylesheet" href="viewer/trips.css?v=20261226-transit" />
   </head>
@@ -917,6 +922,24 @@ dialog{background:#fcf4e5}
               <a href="data/storefronts.json" target="_blank" rel="noopener">Data ↗</a> ·
               <a href="layers/README.md#local-places" target="_blank" rel="noopener">How this works ↗</a></p>
           </div>
+          <label><input type="checkbox" id="art" />Public art &amp; poetry</label>
+          <p id="artError" role="alert" hidden>Public art unavailable. Select it again to retry.</p>
+          <div id="artKey" hidden>
+            <div class="shopPills" role="group" aria-label="Filter public art">
+              <button type="button" data-art="all" aria-pressed="true">All</button>
+              <button type="button" data-art="poetry" aria-pressed="false">Sidewalk poetry</button>
+              <button type="button" data-art="sculpture" aria-pressed="false">Sculptures</button>
+              <button type="button" data-art="murals" aria-pressed="false">Murals &amp; mosaics</button>
+              <button type="button" data-art="other" aria-pressed="false">Other art</button>
+              <button type="button" id="artOutdoors" aria-pressed="false">Outdoors only</button>
+            </div>
+            <p id="artDetail" aria-live="polite">Loading…</p>
+            <ul id="artLegend"></ul>
+            <p id="artNote"></p>
+            <p>Cambridge Arts Council and Cambridge GIS records.
+              <a href="data/public-art.json" target="_blank" rel="noopener">Data ↗</a> ·
+              <a href="layers/README.md#public-art-and-sidewalk-poems" target="_blank" rel="noopener">How this works ↗</a></p>
+          </div>
           <div id="colorKey" hidden></div>
           <div id="guide" hidden></div>
           <button id="review" hidden style="margin: 8px 0 0; width: 100%; font-size: 12px">
@@ -958,6 +981,10 @@ dialog{background:#fcf4e5}
         <section id="shopCard" class="card" aria-label="Local place" hidden>
           <button type="button" id="shopClose" aria-label="Close record">×</button>
           <div id="shopCardBody"></div>
+        </section>
+        <section id="artCard" class="card" aria-label="Public art" hidden>
+          <button type="button" id="artClose" aria-label="Close record">×</button>
+          <div id="artCardBody"></div>
         </section>
         <button
           id="splitter"
@@ -1044,11 +1071,12 @@ dialog{background:#fcf4e5}
           "./viewer/bikes.js": "./viewer/bikes.js?v=20261226-transit",
           "./viewer/trip-data.js": "./viewer/trip-data.js?v=20261226-transit",
           "./viewer/trips.js": "./viewer/trips.js?v=20261226-transit",
-          "./viewer/storefronts.js": "./viewer/storefronts.js?v=20261225-live"
+          "./viewer/storefronts.js": "./viewer/storefronts.js?v=20261225-live",
+          "./viewer/public-art.js": "./viewer/public-art.js?v=20261228-art"
         }
       }
     </script>
-    <script type="module" src="viewer/baseline.js?v=20261227-intersections"></script>
+    <script type="module" src="viewer/baseline.js?v=20261228-art"></script>
     <script defer src="audio/music.js"></script>
   </body>
 </html>
