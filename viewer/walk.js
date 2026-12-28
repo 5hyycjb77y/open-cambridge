@@ -5784,7 +5784,7 @@ function controls(locate) {
     showCars(false);
     notice("Simulated traffic could not load.");
   });
-  $("flyDrone").onclick = flyOff;
+  $("flyDrone").onclick = $("carDrone").onclick = flyOff;
   $("droneLand").onclick = () => getOut("Back on foot.");
   $("droneView").onclick = droneView;
   for (const pad of $("dronePads").children) {
