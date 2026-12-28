@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bus performance · Open Cambridge</title>
+<meta name="description" content="How fast, how punctual and how evenly spaced buses are on every Cambridge street, stop and route, hour by hour.">
+<link rel="icon" href="../home/block.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../"><img src="../home/block.svg" width="43" height="43" alt="">Open Cambridge</a>
+<nav><a href="#scorecard">Routes</a><a href="#week">Week</a><a href="#method">Method</a></nav>
+</header>
+<main>
+<div class="intro">
+<div>
+<h1>How well do Cambridge’s buses run?</h1>
+<p id="lead">Every MBTA bus in the city, followed for five weeks and added up by street, stop and hour.</p>
+</div>
+<div class="figures" id="figures"></div>
+</div>
+<div id="work">
+<div id="left">
+<div id="bar">
+<div class="pick" role="group" aria-label="What to show" id="shows"></div>
+<div class="pick" role="group" aria-label="Days" id="days"></div>
+<label class="route">Route <select id="route"><option value="">All routes</option></select></label>
+</div>
+<div id="frame">
+<canvas id="map" tabindex="0" aria-label="Map of bus performance in Cambridge. Use arrow keys to pan and plus or minus to zoom. Search for a street, stop or route for the same information as text."></canvas>
+<form id="search" role="search" autocomplete="off"><input id="query" type="search" aria-controls="matches" aria-label="Find a street, stop or route" placeholder="Find a street, stop or route…"><div id="matches" aria-label="Suggestions" role="group" hidden></div></form>
+<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Show the whole city">⤢</button><oc-music mix="city" manual></oc-music></div>
+<div id="legend"></div>
+</div>
+<div id="hours">
+<div class="top"><button id="play" aria-label="Play the day"></button><p id="when" aria-live="polite"></p><button id="all">All day</button></div>
+<div id="strip" role="group" aria-label="Hour of the day"></div>
+</div>
+</div>
+<aside id="panel" aria-label="Report" tabindex="-1"><p role="status">Loading five weeks of buses…</p></aside>
+</div>
+
+<section class="text" id="scorecard">
+<h2>Route scorecard</h2>
+<p>Weekdays, on the Cambridge part of each route. Choose a column to sort or a route to see it on the map.</p>
+<div class="scroll" role="region" aria-label="Route scorecard" tabindex="0"><table id="routes"><thead></thead><tbody></tbody></table></div>
+<p class="muted" id="scorenote"></p>
+</section>
+
+<section class="text" id="week">
+<h2>The week, hour by hour</h2>
+<p id="weeknote"></p>
+<div class="weeks" id="weeks"></div>
+</section>
+
+<section class="text" id="method">
+<h2>How this was measured</h2>
+<div class="columns">
+<div><h3>Follow every bus</h3><p>The MBTA publishes each bus’s position. We used a public archive with a reading about every 33 seconds, matched each bus to its route and estimated when it passed each stop.</p></div>
+<div><h3>Speed</h3><p>Distance divided by time, including stops, signals and traffic. Waiting before a trip is due to start is left out.</p></div>
+<div><h3>On time</h3><p>Leaving a stop no more than 1 minute early and less than 5 minutes late. At the last stop, only late arrivals count against a bus. The first stop is judged from the next one, because a bus waiting at a terminal can look as if it has left.</p></div>
+<div><h3>Bunching and waits</h3><p>Two buses are bunched when the gap between them is under a quarter of the planned gap. We count this only where a bus is due every 15 minutes or better. Extra wait is for someone who turns up without checking the time.</p></div>
+<div><h3>Time lost</h3><p>Each block is compared with its own quicker hours on weekdays. The hours lost are bus hours, not rider hours. We have no passenger counts.</p></div>
+<div><h3>What it can’t show</h3><p>A trip missing from the archive may still have run. Five weeks before winter break can’t stand for a year. Lines are smoothed for the map. The numbers aren’t.</p></div>
+</div>
+<p id="dates"></p>
+<p><a href="https://github.com/burhanazeem/open-cambridge/blob/main/buses/README.md">Full method, checks and how to rebuild</a> · <a href="routes.csv" download>Routes (CSV)</a> · <a href="stops.csv" download>Stops (CSV)</a> · <a href="streets.geojson" download>Streets (GeoJSON)</a> · <a href="summary.json">Summary (JSON)</a></p>
+</section>
+</main>
+<footer>Data: MassDOT/MBTA bus positions and timetables, from the Transit Almanac archive. Streets and water: City of Cambridge GIS. Independent analysis. Neither the City nor the MBTA has reviewed it.</footer>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="app.js"></script>
+<script defer src="../audio/music.js"></script>
+</body>
+</html>
