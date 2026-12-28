@@ -29,7 +29,7 @@ node viewer/coverage.cjs --check --housing /tmp/housing-render.json --commercial
 | Storefront bays on those buildings | 244 | 244 |
 | Other buildings with any new window, trim or entry geometry | 13,530 | 12,672 |
 
-The original four-street study produces geometry for **304** IDs. It includes 238 buildings plus 66 outbuildings, walkways and mobile structures. The list includes all 304 and leaves the new layout fields blank for them. Street totals count these other 66 only in `pilot_other`. A study building can belong to a cross street in the parcel data.
+The original four-street study produces geometry for **304** IDs. It includes 238 buildings plus 66 outbuildings, walkways and mobile structures. The list includes all 304. Walk now draws 77 background sites in this study from their City 3D models, because the study recorded only an outline and a peak height for them. Those rows describe the ordinary drawing. The layout fields stay blank for the other 227. Street totals count these other 66 only in `pilot_other`. A study building can belong to a cross street in the parcel data.
 
 There are 706 street and place labels. New window geometry appears under 676 and new entrances under 587. The last summary row has an empty street. It accounts for 894 buildings, including 838 with no parcel overlap and 56 with no address on the selected parcel. The 13,312 labeled buildings include 28 street names without a number. One parcel uses the number zero.
 

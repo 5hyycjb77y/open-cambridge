@@ -130,7 +130,7 @@ import { besideTracks, belowLongfellow, clearing as longfellowGround } from "./l
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtBuildings, courtWingHeight, localStreets } from "./memorial-layer.mjs";
-import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
+import { selectPilot, buildPilot, mountPilot, cityShapes } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
 import { frameBoat, frameRide, rideHeading, seatRide } from "./ride-camera.js";
@@ -209,6 +209,7 @@ let renderer,
   P,
   B,
   byId,
+  meshed, // pilot IDs drawn from their City mesh instead
   byRow,
   pos,
   foot = null, // [east, north] after leaving the mapped centerline
@@ -1849,7 +1850,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // owner before either generator emits walls, and leave the pilot alone
   // if a building ID no longer identifies one and only one footprint.
   const studies = avenueFronts ? group.filter(studyFor) : [];
-  const omit = studies.length ? new Set(studies.filter(b => byId.get(b[0]) === b).map(b => b[0])) : null;
+  // Background sites with a City mesh go to the ordinary house renderer.
+  const omit = new Set(meshed);
+  for (const b of studies) if (byId.get(b[0]) === b) omit.add(b[0]);
   // A tall pilot can have a stepped roof or a different setback from
   // its survey mesh. Keep its silhouette until it leaves the block.
   const retain = new Set();
@@ -6152,6 +6155,7 @@ async function start() {
   // footprint. The city meshes use their exact source row instead.
   byId = new Map();
   for (const b of B) byId.set(b[0], byId.has(b[0]) ? null : b);
+  meshed = cityShapes(byId);
   byRow = new Map(B.map((b) => [b[4], b]));
   // The same building must use the same study on both sides of the park
   // boundary. Only the row numbers ship with Walk, not the optional meshes.
