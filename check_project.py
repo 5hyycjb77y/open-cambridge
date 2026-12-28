@@ -62,7 +62,7 @@ def main():
         run("node", "--test", *map(str, workbooks), "capacity/model.test.cjs")
         run("node", "--test", *map(str, tests), "viewer/test-streetlinks.mjs")
         run("node", "--test", "examples/may-lawn-curb/test-checker.mjs")
-        run("node", "--test", "shadow/engine.test.cjs", "shadow/neighbors.test.cjs")
+        run("node", "--test", "shadow/engine.test.cjs", "shadow/map.test.cjs", "shadow/neighbors.test.cjs")
         run("node", "viewer/coverage.cjs", "--check")
     print("Open Cambridge checks passed.")
 
