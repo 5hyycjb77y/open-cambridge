@@ -1,0 +1,602 @@
+{
+ "address": "103 Fresh Pond Pkwy",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 9491,
+ "lot": "249-196",
+ "building_id": "250-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   752292.5963391836,
+   2963593.2537610694
+  ],
+  "x_axis_deg": 13.010689267504668,
+  "z0_navd88_ft": 43.37261666666676
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0158/IMG_0037[1]_158907.JPG",
+    "taken": "2025-12-01",
+    "server_date": null,
+    "sha256": "2d92fb879161f2b3fd1ddf2c9a556a2f30bc5d97d9c3812f241663669e11bb58"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_20587_18088.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20587",
+    "exterior": [
+     [
+      "Style",
+      "COLONIAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gambrel"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,460"
+     ],
+     [
+      "Year Built",
+      "1926"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      793.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      97.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      667.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      667.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "bc7c4d2269532cf461736a48471c8cae8e9e9a41",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 668,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.01,
+   "within_1ft": 0.985,
+   "over_3ft": 0.013,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 668,
+   "covered": 1.0,
+   "median_ft": 0.47,
+   "bias_ft": 0.47,
+   "within_1ft": 0.933,
+   "over_3ft": 0.018
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 851,
+   "assessor_sqft": 793,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "guess": 63
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "103 Fresh Pond Pkwy",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.5,
+    18.9,
+    20.8
+   ],
+   "A.fr": [
+    -12.5,
+    -12.6,
+    20.8
+   ],
+   "A.bl": [
+    13.5,
+    18.9,
+    21.1
+   ],
+   "A.br": [
+    13.5,
+    -12.6,
+    21.1
+   ],
+   "A.r0": [
+    0.8,
+    -12.6,
+    28.5
+   ],
+   "A.r1": [
+    0.8,
+    18.9,
+    28.5
+   ],
+   "B.fl": [
+    -11.5,
+    -12.6,
+    12.7
+   ],
+   "B.fr": [
+    -11.5,
+    -21.6,
+    12.7
+   ],
+   "B.bl": [
+    5.0,
+    -12.6,
+    12.7
+   ],
+   "B.br": [
+    5.0,
+    -21.6,
+    12.7
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      22.3,
+      -3.8
+     ],
+     [
+      13.6,
+      -3.8
+     ],
+     [
+      13.6,
+      8.2
+     ],
+     [
+      22.2,
+      8.1
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      22.7,
+      -4.2
+     ],
+     [
+      13.2,
+      -4.2
+     ],
+     [
+      13.2,
+      8.6
+     ],
+     [
+      22.6,
+      8.5
+     ]
+    ],
+    "z": [
+     12.1,
+     12.9
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      14.1,
+      -3.3
+     ],
+     [
+      14.1,
+      7.7
+     ],
+     [
+      21.8,
+      -3.3
+     ],
+     [
+      21.8,
+      7.7
+     ]
+    ],
+    "z": [
+     2.6,
+     12.2
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -11.46,
+      -11.59
+     ],
+     [
+      -11.55,
+      17.95
+     ],
+     [
+      12.75,
+      17.95
+     ],
+     [
+      12.65,
+      -11.75
+     ],
+     [
+      -10.55,
+      -11.75
+     ],
+     [
+      -10.55,
+      -11.28
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.5902,
+       0.0059,
+       29.0866
+      ],
+      [
+       0.5981,
+       0.0048,
+       28.2523
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.99,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      4.25,
+      -20.65
+     ],
+     [
+      -10.55,
+      -20.65
+     ],
+     [
+      -10.55,
+      -11.67
+     ],
+     [
+      4.25,
+      -11.67
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0157,
+       0.0334,
+       13.3011
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.99,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.9,
+     0.0,
+     9.9
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     12.7,
+     3.1,
+     179.81
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.9,
+     0.0,
+     9.9
+    ],
+    "width": 2.9,
+    "z": [
+     14.28,
+     19.48
+    ],
+    "turn": [
+     12.7,
+     3.1,
+     179.81
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.08,
+     6.08
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.6,
+     17.95,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.08,
+     6.08
+    ],
+    "width": 2.9,
+    "z": [
+     14.22,
+     19.42
+    ],
+    "turn": [
+     0.6,
+     17.95,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.85,
+     9.85
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -11.51,
+     3.18,
+     0.17
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.85,
+     0.0,
+     9.85
+    ],
+    "width": 2.9,
+    "z": [
+     14.17,
+     19.37
+    ],
+    "turn": [
+     -11.51,
+     3.18,
+     0.17
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     4.25,
+     -16.16,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.55
+    ],
+    "turn": [
+     -10.55,
+     -16.16,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.55
+    ],
+    "turn": [
+     -3.15,
+     -20.65,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -11.51,
+    "box": [
+     1.58,
+     4.78,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -11.51,
+    "z": 2.8,
+    "span": [
+     0.88,
+     5.48
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d4d8dc",
+   "trim": "#e8ecec",
+   "roof": "#7c7c80"
+  },
+  "fill": false
+ }
+}

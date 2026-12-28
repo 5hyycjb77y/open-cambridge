@@ -1,0 +1,360 @@
+{
+ "address": "48 Alpine St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 11108,
+ "lot": "260-55",
+ "building_id": "162-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   754106.8077308115,
+   2965397.1967872307
+  ],
+  "x_axis_deg": -30.73238960350494,
+  "z0_navd88_ft": 13.812308333333451
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0133/IMG-0437_133684.JPG",
+    "taken": "2019-05-21",
+    "server_date": null,
+    "sha256": "abbada59338f1e1b18a6802399d2c7be62bd140a6368b234a98ff24e41c0a4b2"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21320_18541.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21320",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,790"
+     ],
+     [
+      "Year Built",
+      "1946"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      880.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      400.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      36.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      880.0
+     ],
+     [
+      "OVH",
+      "Over Hang",
+      30.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      880.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3bf0322cf340015544405a34c18863a06229e50b",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 541,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.0,
+   "within_1ft": 0.996,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 541,
+   "covered": 1.0,
+   "median_ft": 0.27,
+   "bias_ft": -0.26,
+   "within_1ft": 0.682,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 981,
+   "assessor_sqft": 880,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 37
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "48 Alpine St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.4,
+    20.2,
+    17.5
+   ],
+   "A.fr": [
+    -13.4,
+    -20.3,
+    17.5
+   ],
+   "A.bl": [
+    13.1,
+    20.2,
+    17.9
+   ],
+   "A.br": [
+    13.1,
+    -20.3,
+    17.9
+   ],
+   "A.r0": [
+    0.2,
+    -20.3,
+    25.2
+   ],
+   "A.r1": [
+    0.2,
+    20.2,
+    25.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      12.64,
+      -19.44
+     ],
+     [
+      -12.64,
+      -19.54
+     ],
+     [
+      -12.44,
+      19.54
+     ],
+     [
+      12.54,
+      19.54
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5691,
+       -0.0025,
+       25.2123
+      ],
+      [
+       -0.576,
+       0.002,
+       25.4435
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.62,
+     -4.87,
+     4.87,
+     14.62
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     12.59,
+     0.05,
+     -179.85
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.24,
+     6.25
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.05,
+     19.54,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.66,
+     -4.89,
+     14.66
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -12.54,
+     0.0,
+     -0.29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.32,
+     6.32
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -19.49,
+     90.23
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -12.54,
+    "box": [
+     3.29,
+     6.49,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -12.54,
+    "z": 2.8,
+    "span": [
+     2.59,
+     7.19
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#5c8468",
+   "trim": "#b4c4b0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

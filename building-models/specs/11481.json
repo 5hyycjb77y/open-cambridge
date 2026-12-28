@@ -1,0 +1,580 @@
+{
+ "address": "56 Stearns St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 11481,
+ "lot": "205-22",
+ "building_id": "148-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   756218.1076754846,
+   2965847.8144670143
+  ],
+  "x_axis_deg": -62.682253704438736,
+  "z0_navd88_ft": 30.544558333333153
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0154/100_0032_154951.JPG",
+    "taken": "2025-01-15",
+    "server_date": null,
+    "sha256": "a6c6449e44759bbc3af1c10c5e00a82bdec7c6c4e9013c3dc716d1c5ac091d0b"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_17382_16598.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/17382",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,740"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      870.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      180.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      870.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      870.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "182c3eafd38a0138a27d782f598e2d4b5b3e1f0f",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "unknown",
+    "date": "2026-12-27"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 662,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.04,
+   "within_1ft": 0.994,
+   "over_3ft": 0.006,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 662,
+   "covered": 1.0,
+   "median_ft": 0.44,
+   "bias_ft": 0.41,
+   "within_1ft": 0.989,
+   "over_3ft": 0.011
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 864,
+   "assessor_sqft": 870,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 4,
+   "guess": 77
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "56 Stearns St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them.",
+   "The City maps a porch or steps 6 ft from these walls. They may belong to an entry that is not modeled or to a neighbor, and are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.6,
+    14.7,
+    25.9
+   ],
+   "A.fr": [
+    -14.6,
+    -15.3,
+    25.9
+   ],
+   "A.bl": [
+    16.9,
+    14.7,
+    24.7
+   ],
+   "A.br": [
+    16.9,
+    -15.3,
+    24.7
+   ],
+   "B.fl": [
+    -18.1,
+    14.2,
+    11.8
+   ],
+   "B.fr": [
+    -18.1,
+    -6.3,
+    11.8
+   ],
+   "B.bl": [
+    -14.6,
+    14.2,
+    12.7
+   ],
+   "B.br": [
+    -14.6,
+    -6.3,
+    12.7
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      22.9,
+      -12.3
+     ],
+     [
+      16.9,
+      -12.2
+     ],
+     [
+      17.1,
+      4.3
+     ],
+     [
+      23.0,
+      4.3
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      23.3,
+      -12.7
+     ],
+     [
+      16.5,
+      -12.6
+     ],
+     [
+      16.7,
+      4.7
+     ],
+     [
+      23.4,
+      4.7
+     ]
+    ],
+    "z": [
+     12.8,
+     13.6
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      17.4,
+      -11.8
+     ],
+     [
+      22.5,
+      -11.8
+     ],
+     [
+      22.5,
+      3.8
+     ]
+    ],
+    "z": [
+     2.6,
+     12.9
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      15.7,
+      -14.1
+     ],
+     [
+      -13.5,
+      -14.0
+     ],
+     [
+      -13.5,
+      -5.0
+     ],
+     [
+      -16.9,
+      -5.0
+     ],
+     [
+      -16.8,
+      13.1
+     ],
+     [
+      15.9,
+      13.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.04,
+       0.001,
+       25.33
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.22,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.23,
+     -0.0,
+     9.23
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.8,
+     -0.25,
+     179.59
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.23,
+     -0.0,
+     9.23
+    ],
+    "width": 2.9,
+    "z": [
+     15.84,
+     21.04
+    ],
+    "turn": [
+     15.8,
+     -0.25,
+     179.59
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.9,
+     0.0,
+     10.9
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.45,
+     13.35,
+     -89.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.9,
+     0.0,
+     10.9
+    ],
+    "width": 2.9,
+    "z": [
+     15.85,
+     21.05
+    ],
+    "turn": [
+     -0.45,
+     13.35,
+     -89.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.53
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.85,
+     4.05,
+     -0.32
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.53,
+     4.53
+    ],
+    "width": 2.9,
+    "z": [
+     16.5,
+     21.7
+    ],
+    "turn": [
+     -16.85,
+     4.05,
+     -0.32
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -13.5,
+     -9.5,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.43,
+     21.63
+    ],
+    "turn": [
+     -13.5,
+     -9.5,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.73,
+     0.0,
+     9.73
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     1.1,
+     -14.05,
+     89.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.73,
+     0.0,
+     9.73
+    ],
+    "width": 2.9,
+    "z": [
+     15.84,
+     21.04
+    ],
+    "turn": [
+     1.1,
+     -14.05,
+     89.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -16.85,
+    "box": [
+     6.97,
+     10.17,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -16.85,
+    "z": 2.8,
+    "span": [
+     6.27,
+     10.87
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#546480",
+   "trim": "#e4e8ec",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

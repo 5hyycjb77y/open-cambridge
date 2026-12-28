@@ -3,11 +3,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { crowd, crownTop, fillProfile, growTree, habitFor, habits, treeSize } from "./tree-growth.mjs";
 import { gunzipSync } from "node:zlib";
-import { Vector3 } from "three";
+import { DataUtils, Vector3 } from "three";
 import { generateTrees } from "./green.js";
 import { addExtraTrees, treeCard, treeIndex } from "./tree-records.mjs";
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
+import { coreFaces, coreSpots } from "./tree-core.mjs";
 import { joint, shapeSize, treeBuffers, treeShapes } from "./tree-mesh.mjs";
+import { cellBox, cells, columns, groupCells, groups, kinds, leafKind, rows, sheetUV, stemHeight } from "./leaf-shapes.mjs";
 
 const pilot = JSON.parse(readFileSync(new URL("../tree-models/pilot.json", import.meta.url)));
 const oak = pilot.trees.find((t) => t.row === 1061);
@@ -160,19 +162,147 @@ test("every inventory record has a usable shape", () => {
   assert.equal(treeShapes(inventory, { ...shapes, sha256: "old" })(5), undefined);
 });
 
-test("Walk draws less of a tree with distance and keeps its record selectable", () => {
+test("Walk draws a tree with fewer triangles at a distance and keeps its record selectable", () => {
   const row = [337, 63, 18, 56, 56, 50, 50, 52, 54, 56, 58, 20, 18, 16, 14, 13, 12];
   const shape = { row, seed: 1061, scientific: "Quercus palustris" };
   const draw = (far, level) => generateTrees({ Vector3 }, [[100, -50, 33.7, far, "spreading", 9, shape, level]], 0, true);
   const triangles = (b) => (b.wood.ix.length + b.leaves.ix.length) / 3;
   const near = draw(false, 0), across = draw(false, 1), far = draw(true);
   assert.ok(triangles(near) > 2 * triangles(across) && triangles(across) > 5 * triangles(far));
-  assert.ok(triangles(far) < 120);
+  // The lighter level halves the triangles of every spray and drops none.
+  assert.equal(near.leaves.ix.length, 2 * across.leaves.ix.length);
+  assert.ok(triangles(far) < 240);
   for (const b of [near, across, far]) {
     assert.deepEqual([...b.leaves.ranges], [0, b.leaves.ix.length / 3, 9]);
     assert.equal(b.leaves.crownOffset.length, b.leaves.pos.length);
     const ys = b.leaves.pos.filter((_, i) => i % 3 === 1);
     assert.ok(Math.max(...ys) > 52 && Math.max(...ys) < 72);
+  }
+});
+
+test("each tree carries its own kind of leaf", () => {
+  const expected = {
+    "Acer rubrum": "maple", "Acer negundo": "leaflets", "Quercus robur": "oak", "Quercus phellos": "oval", "Platanus x acerifolia": "plane",
+    "Liquidambar styraciflua": "plane", "Ulmus americana": "toothed", "Betula nigra": "toothed", "Ginkgo biloba": "fan", "Gleditsia triacanthos": "leaflets",
+    "Tilia cordata": "oval", "": "oval",
+  };
+  for (const [name, kind] of Object.entries(expected)) assert.equal(leafKind(name), kind, name);
+  assert.equal(leafKind("Pinus strobus", true), "needles");
+  // Every cell of the sheet is painted once, and each sits inside the sheet.
+  assert.equal(kinds.length, columns * columns);
+  assert.deepEqual(Object.values(cells).flat().sort((a, b) => a - b), kinds.map((_, i) => i));
+  // Each kind also has cells that show a whole group of sprays, and no two cells overlap.
+  const boxes = Array.from({ length: kinds.length + groups.length }, (_, i) => cellBox(i));
+  for (const kind of new Set(kinds)) if (kind !== "shrub") for (const i of groupCells(kind)) assert.equal(groups[i - kinds.length], kind);
+  boxes.forEach(([x, y, w], i) => {
+    assert.ok(x >= 0 && y >= 0 && x + w <= columns && y + w <= rows);
+    for (const [u, v, q] of boxes.slice(0, i)) assert.ok(x >= u + q || u >= x + w || y >= v + q || v >= y + w, `cell ${i}`);
+  });
+  for (let i = 0; i < boxes.length; i++) for (const uv of [sheetUV(i, 0, 0), sheetUV(i, 1, 1)]) assert.ok(uv.every((v) => v > 0 && v < 1));
+});
+
+// Corners of a spray: two along the bottom, two along the top, then a raised middle close up.
+const corners = (level) => (level ? 4 : 5);
+const small = [200, 50, 15, 40, 40, 40, 40, 40, 40, 40, 40, 20, 20, 18, 16, 14, 12];
+const large = [300, 80, 14, 70, 70, 70, 70, 70, 70, 70, 70, 20, 20, 18, 16, 14, 12];
+// A crown's core, where it has one, comes before the sprays and has 42 corners.
+const canopyLeaves = (scientific, level, row = small) => {
+  const all = generateTrees({ Vector3 }, [[0, 0, 20, level === 2, "", 9, { row, seed: 5, scientific }, level]], 0, true, true).leaves;
+  // Without Float16Array the renderer receives the half floats as raw bits.
+  for (const key of ["uv", "leafFade"]) if (all[key] instanceof Uint16Array)
+    all[key] = Float32Array.from(all[key], DataUtils.fromHalfFloat);
+  const n = all.pos.length / 3, core = n % corners(level) ? 42 : 0, part = (from, to) => Object.fromEntries(
+    [["pos", 3], ["uv", 2], ["leafFade", 4]].map(([key, size]) => [key, all[key].subarray(from * size, to * size)]));
+  assert.equal((n - core) % corners(level), 0);
+  return { ...part(core, n), core: core ? part(0, core) : null };
+};
+test("leaves hang below their twig on every kind of tree", () => {
+  const drop = (name) => {
+    let sum = 0;
+    for (const level of [0, 1, 2]) {
+      const { pos } = canopyLeaves(name, level);
+      for (let i = 0; i < pos.length; i += 3 * corners(level)) {
+        // The painted leaves point toward the bottom edge, so it must stay below the top.
+        assert.ok(pos[i + 1] < pos[i + 10] && pos[i + 4] < pos[i + 7], `${name} level ${level}`);
+        // How far the twig line falls from the wood to its end, for its length.
+        const at = (a, b, k) => pos[i + a + k] * (1 - stemHeight) + pos[i + b + k] * stemHeight;
+        const d = [0, 1, 2].map((k) => at(3, 6, k) - at(0, 9, k));
+        if (!level) sum += -d[1] / Math.hypot(...d) / (pos.length / 15);
+      }
+    }
+    return sum;
+  };
+  const [birch, linden, maple, ginkgo] = ["Betula nigra", "Tilia cordata", "Acer rubrum", "Ginkgo biloba"].map(drop);
+  assert.ok(birch > ginkgo + 0.2 && linden > ginkgo + 0.2 && maple > ginkgo, [birch, linden, maple, ginkgo].join());
+  drop("Pinus strobus");
+});
+
+test("the lighter level keeps every spray in place, apart from those buried in a core", () => {
+  for (const [name, row] of [["Acer rubrum", small], ["Pinus strobus", large], ["Ginkgo biloba", small], ["Acer rubrum", large], ["Quercus palustris", large]]) {
+    const near = canopyLeaves(name, 0, row), next = canopyLeaves(name, 1, row), sprays = near.pos.length / 15;
+    let kept = 0;
+    for (let i = 0; i < sprays; i++) {
+      const at = (n, k) => near.pos[15 * i + 3 * n + k], fade = (n, k) => near.leafFade[20 * i + 4 * n + k];
+      if (fade(0, 3)) {
+        // A buried spray draws in to a point inside the core.
+        assert.ok(near.core && fade(0, 3) === 1);
+        const point = [0, 1, 2].map((k) => at(0, k) - fade(0, k)), ball = [0, 1, 2].map((k) => near.core.pos[k] - near.core.leafFade[k]);
+        const reach = Array.from({ length: 42 }, (_, n) => Math.hypot(...near.core.leafFade.subarray(4 * n, 4 * n + 3)));
+        assert.ok(Math.hypot(...point.map((v, k) => v - ball[k])) < Math.max(...reach));
+        continue;
+      }
+      const flat = (n, k) => next.pos[12 * kept + 3 * n + k];
+      for (let n = 0; n < 4; n++) for (let k = 0; k < 3; k++) {
+        assert.equal(at(n, k), flat(n, k));
+        assert.equal(fade(n, k), 0);
+      }
+      for (let n = 0; n < 8; n++) assert.equal(near.uv[10 * i + n], next.uv[8 * kept + n]);
+      // The raised middle settles onto the flat card. Offsets are good to a tenth of an inch.
+      for (let k = 0; k < 3; k++) {
+        const middle = [0, 1, 2, 3].reduce((sum, n) => sum + flat(n, k) / 4, 0);
+        assert.ok(Math.abs(at(4, k) - fade(4, k) - middle) < 0.03, name);
+      }
+      kept++;
+    }
+    assert.equal(next.pos.length / 12, kept, name);
+    assert.ok(near.core ? kept < sprays && kept > 0.6 * sprays : kept === sprays, `${name}: ${kept} of ${sprays}`);
+  }
+});
+
+test("only a deep, leafy crown gets a core, the same at both levels and inside its leaves", () => {
+  const sapling = [30, 18, 6, 12, 12, 12, 12, 12, 12, 12, 12, 20, 20, 18, 16, 14, 12];
+  for (const level of [0, 1, 2]) {
+    assert.equal(canopyLeaves("Pinus strobus", level, large).core, null);
+    assert.equal(canopyLeaves("Acer rubrum", level, sapling).core, null);
+  }
+  const near = canopyLeaves("Acer rubrum", 0, large), next = canopyLeaves("Acer rubrum", 1, large);
+  assert.deepEqual(near.core.pos, next.core.pos);
+  assert.ok(near.core.leafFade.every((v, i) => i % 4 !== 3 || v === -1));
+  for (let k = 0; k < 3; k++) {
+    const span = (list) => list.filter((_, i) => i % 3 === k), leaves = span(next.pos), core = span(next.core.pos);
+    assert.ok(Math.min(...core) > Math.min(...leaves) + 3 && Math.max(...core) < Math.max(...leaves) - 3, `axis ${k}`);
+  }
+  // Every face has three different corners of a patch of leaves, so none is stretched.
+  assert.ok(coreFaces.every((f) => new Set(f.map((i) => coreSpots[i])).size === 3));
+});
+
+test("a group's card is in place before its sprays go", () => {
+  const near = canopyLeaves("Acer rubrum", 1, large), far = canopyLeaves("Acer rubrum", 2, large);
+  const turns = (b) => new Set(b.leafFade.filter((_, i) => i % 4 === 3)), cards = turns(far);
+  for (const v of cards) assert.ok(v > 0 && v <= 1);
+  // Every spray follows the turn of one distant card, and most cards have some.
+  const used = turns(near);
+  for (const v of used) assert.ok(cards.has(v));
+  assert.ok(used.size > 0.6 * cards.size, `${used.size} of ${cards.size}`);
+});
+
+test("trees without a measured shape keep every spray at any distance", () => {
+  for (const form of ["", "vase", "cone", "plane"]) {
+    const [near, next, far] = [0, 1, 2].map((level) => generateTrees({ Vector3 }, [[30, -20, 20, level === 2, form, 9, null, level]], 0, true, true));
+    assert.equal(near.leaves.pos.length / 15, next.leaves.pos.length / 12);
+    assert.deepEqual(next.leaves.pos, far.leaves.pos, form);
+    for (const b of [next, far]) assert.ok(b.leaves.leafFade.every((v) => v === 0));
+    assert.ok(far.wood.ix.length < 0.2 * near.wood.ix.length && far.wood.ix.length + far.leaves.ix.length < 3 * 500, form);
   }
 });
 

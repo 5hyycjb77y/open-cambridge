@@ -1,0 +1,451 @@
+{
+ "address": "777 Huron Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 10284,
+ "lot": "266-18",
+ "building_id": "140-18",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   748715.6998594222,
+   2964529.4505605875
+  ],
+  "x_axis_deg": 62.63263127011242,
+  "z0_navd88_ft": 28.969758333333466
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0138/IMG_0019_138072.JPG",
+    "taken": "2020-09-15",
+    "server_date": null,
+    "sha256": "24f070ab97cb4a0ef79b3614907920bd662ae7ec82307d2add14a531ff85a594"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21686_18781.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21686",
+    "exterior": [
+     [
+      "Style",
+      "RANCH"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,250"
+     ],
+     [
+      "Year Built",
+      "1956"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1250.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      244.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1250.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "b6dd47f8aa8f24f793104029cd08219ca0d83641",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1356,
+   "covered": 1.0,
+   "median_ft": 0.03,
+   "bias_ft": 0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1356,
+   "covered": 1.0,
+   "median_ft": 0.4,
+   "bias_ft": 0.4,
+   "within_1ft": 0.993,
+   "over_3ft": 0.007
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1690,
+   "assessor_sqft": 1250,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 55
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "777 Huron Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.8,
+    28.4,
+    11.8
+   ],
+   "A.fr": [
+    -15.8,
+    -25.1,
+    11.8
+   ],
+   "A.bl": [
+    14.7,
+    28.4,
+    11.1
+   ],
+   "A.br": [
+    14.7,
+    -25.1,
+    11.1
+   ],
+   "A.r0": [
+    -1.3,
+    -25.1,
+    16.0
+   ],
+   "A.r1": [
+    -1.3,
+    28.4,
+    16.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      19.24,
+      -3.06
+     ],
+     [
+      19.24,
+      -24.05
+     ],
+     [
+      12.34,
+      -24.15
+     ],
+     [
+      12.34,
+      -26.84
+     ],
+     [
+      -15.24,
+      -26.84
+     ],
+     [
+      -15.24,
+      -2.24
+     ],
+     [
+      -17.04,
+      -2.24
+     ],
+     [
+      -17.04,
+      27.64
+     ],
+     [
+      14.14,
+      27.64
+     ],
+     [
+      14.14,
+      -3.06
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.3042,
+       0.0007,
+       16.6133
+      ],
+      [
+       -0.318,
+       0.0014,
+       15.7635
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     7.74
+    ],
+    "turn": [
+     16.69,
+     -3.06,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.23,
+     0.0,
+     10.23
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.36
+    ],
+    "turn": [
+     14.14,
+     12.29,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.39,
+     -0.0,
+     10.39
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.41
+    ],
+    "turn": [
+     -1.45,
+     27.64,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.96,
+     9.96
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.53
+    ],
+    "turn": [
+     -17.04,
+     12.7,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.15,
+     6.15
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.06
+    ],
+    "turn": [
+     -15.24,
+     -14.54,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.19,
+     0.0,
+     9.19
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.9
+    ],
+    "turn": [
+     -1.45,
+     -26.84,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     7.71
+    ],
+    "turn": [
+     15.79,
+     -24.1,
+     90.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.25,
+     5.25
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     7.71
+    ],
+    "turn": [
+     19.24,
+     -13.55,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -17.04,
+    "box": [
+     11.1,
+     14.3,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -17.04,
+    "z": 2.8,
+    "span": [
+     10.4,
+     15.0
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#e4e4de",
+   "trim": "#8c4c3c",
+   "roof": "#7a7a76"
+  },
+  "fill": false
+ }
+}

@@ -5,7 +5,8 @@ import { gunzipSync } from "node:zlib";
 import * as T from "three";
 import { avenueBridge, bridgeBackdrop } from "./avenue-bridge.mjs";
 import { dispose } from "./dispose.js";
-import { footprint, layout, marks, smootStation, SMOOT } from "./smoots.mjs";
+import { finishNow } from "./slices.mjs";
+import { smootSteps, footprint, layout, marks, smootStation, SMOOT } from "./smoots.mjs";
 
 const paths = JSON.parse(gunzipSync(readFileSync(new URL("../walk/streets.json.gz", import.meta.url)))).paths;
 const streets = { paths };
@@ -111,6 +112,96 @@ test("Smoot marks count down toward Boston at their own stations on the upstream
     assert(at[0].x > at[1].x && at[3].z > at[0].z);
   });
   dispose(group);
+});
+
+test("Smoot paint survives a cancelled block and retires with the last bridge at each scale", (t) => {
+  const previous = globalThis.document, previousPath = globalThis.Path2D;
+  globalThis.Path2D = class {
+    rect() {}
+    ellipse() {}
+  };
+  const sheets = [];
+  globalThis.document = {
+    createElement(tag) {
+      assert.equal(tag, "canvas");
+      let chips = 0;
+      const ctx = {
+        arc() {
+          if (this.globalCompositeOperation === "destination-out") chips++;
+        },
+      };
+      for (const method of "beginPath clip ellipse fill fillRect fillText lineTo moveTo rect restore save scale stroke strokeRect translate".split(" "))
+        ctx[method] = () => {};
+      const sheet = { getContext: () => ctx, get chips() { return chips; } };
+      sheets.push(sheet);
+      return sheet;
+    },
+  };
+  t.after(() => {
+    if (previousPath === undefined) delete globalThis.Path2D;
+    else globalThis.Path2D = previousPath;
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  });
+
+  const build = (mobile = true) => {
+    const group = new T.Group();
+    const steps = smootSteps(group, { mid: () => 0, grade: () => 0, mobile });
+    return { group, steps };
+  };
+  const partial = build();
+  while (!sheets[0]?.chips) assert.equal(partial.steps.next().done, false);
+  assert.ok(sheets[0].chips < 2000, "yield partway through the wear pattern");
+  assert.equal(partial.group.children.length, 0);
+  partial.steps.return();
+  dispose(partial.group);
+
+  const finish = ({ group, steps }) => {
+    finishNow(steps);
+    return group.children[0].material.map;
+  };
+  // A forced visit can arrive between two checkpoints on approach.
+  // It must finish the same drawing and never display a partial sheet.
+  const current = build(), next = build(), desktop = build(false);
+  while (!sheets[1]?.chips) assert.equal(next.steps.next().done, false);
+  const paint = finish(current);
+  assert.equal(paint.image, sheets[1]);
+  assert.equal(next.group.children.length, 0);
+  assert.notEqual(paint.image, sheets[0]);
+  assert.equal(paint.image.chips, 187431);
+  assert.equal(paint.colorSpace, T.SRGBColorSpace);
+  assert.equal(paint.anisotropy, 8);
+  const size = (map) => [map.image.width, map.image.height];
+  assert.deepEqual(size(paint), [1344, 1546]);
+  const large = finish(desktop);
+  assert.deepEqual(size(large), [2044, 2351]);
+  assert.equal(large.image.chips, paint.image.chips);
+
+  let smallReleased = 0, largeReleased = 0;
+  paint.addEventListener("dispose", () => smallReleased++);
+  large.addEventListener("dispose", () => largeReleased++);
+  const abandoned = build();
+  assert.equal(finish(abandoned), paint);
+  dispose(abandoned.group);
+  assert.equal(finish(next), paint);
+  assert.equal(sheets.length, 3);
+  dispose(current.group);
+  dispose(desktop.group);
+  assert.equal(largeReleased, 1);
+  assert.equal(smallReleased, 0);
+  dispose(next.group);
+  assert.equal(smallReleased, 1);
+
+  const approach = build(), revisit = build();
+  while (!sheets[3]?.chips) assert.equal(approach.steps.next().done, false);
+  const fresh = finish(revisit);
+  assert.notEqual(fresh, paint);
+  fresh.addEventListener("dispose", () => smallReleased++);
+  dispose(revisit.group);
+  assert.equal(smallReleased, 1);
+  approach.steps.return();
+  assert.equal(smallReleased, 2);
+  assert.equal(sheets.length, 4);
 });
 
 test("no two marks share a place in the paint sheet", () => {

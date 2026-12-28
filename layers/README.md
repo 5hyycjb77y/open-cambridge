@@ -201,6 +201,42 @@ node --test viewer/storefronts.test.mjs
 
 The OpenStreetMap parts of `data/storefronts.json` (all of `listings`, and `opening_hours`, `website` and `osm` in `places`) stay under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), not this repository's MIT license.
 
+## Public art and sidewalk poems
+
+**Public art & poetry** on the [parcel map](../baseline.html#place=central&art=1&air=0) and under **Display** in the [street view](../walk.html?art=1#art=CAC.POEM.031) shows the poems the City stamped into its sidewalks and the works in its public art collection. Select a marker, a plaque or the poem itself for the whole text, the City's last inspection and a link to its photo. The filters are in the address, as `art=poetry`, `art=sculpture`, `art=murals`, `art=other` or `art=sculpture.outdoors`. `work=` names one record, and `walk.html?art=1#art=CAC.POEM.031` stands in front of it.
+
+| Field | Source and rule |
+| --- | --- |
+| Poems | [Public Art: Sidewalk Poetry](https://data.cambridgema.gov/d/a68d-rnzz), PDDL. 42 records. `poem_text` is quoted exactly, with the table's line breaks, which can differ from the stamp. The table also lists each poet's age. It is not requested. |
+| Poems with no spot | Five from the 2023 contest, `CAC.POEM.038` to `042`: *Reader*, *Humano entre humanos*, *mulberry season*, *Drinking Tea With Buddha* and *Citrus Blossom*. The City lists them as "Not Displayed" and "Fabricated/Not stamped" with no coordinates. They are in the data and on neither map. |
+| Poems no longer there | Two, `CAC.POEM.002` and `018`, are "Gone/Filled in by DPW". They keep a marker and a card that says so. No panel is drawn. |
+| Works | [LANDMARK_PublicArt](https://github.com/cambridgegis/cambridgegis_data/tree/main/Landmark/Public_Art) from Cambridge GIS, PDDL, pinned to the commit of 2022-12-06. 423 works: 354 outdoors and 69 indoors, 420 permanent and 3 temporary. Works added, moved or removed since are missing. |
+| `id` | The accession number. Where works share a number or have none, the layer's row number is added. |
+| `point` | The City's own coordinate, to a tenth of a foot. Four works give two positions 11 to 225 feet apart. The mapped one is used, and `point_gap_ft` records the difference. |
+| `slab` | `at` is the drawing center. The search favors full size within 16 feet of the municipal point. `moved_ft` ranges from 0 to 10.8 feet. `up` measures clockwise degrees from grid north toward the top of the text. |
+| `walk`, `section`, `curb_rad_e5` | Zero-based index into `streets.walks`, section in `sidewalks.cuts` (0 for an uncut walk), and the section's paving angle from east in units of 0.00001 radian. Uncut walks use `sidewalks.labels[i][2]`. All 35 panels use the same local axes as Walk. |
+| `reads`, `street_side`, `evidence` | The street side is relative to someone reading upright. For 27 stamps the City photo indicates that side. The other eight use `assumed` and place the street on the left. A curb tangent alone cannot distinguish opposite reading directions. |
+| `marker`, `wall`, `view` | A plaque beside a poem or plate, or a viewing point for an outdoor work. For the 16 points inside footprints and 14 more by mural walls, `wall` records the projected edge point. `view` says whether the plaque is on the sidewalk or beside the wall. Neither is a measured mounting location. |
+| `plate` | Fourteen *Drawn Water* valve plates have clear paving nearby. `diameter_in` comes from Dimensions, `at` and `moved_ft` from the sidewalk search. The Tobin School point (`CAC.02.01s`) is about 65 feet from the nearest mapped walk. Its card and marker remain, with `plate_limit` explaining the missing disk. |
+| `photo_shows` | Two photo links open another stamp. `CAC.POEM.012` opens the same poem at the Morse School and `020` opens *Untitled* by Henry Shull. The cards flag the mismatch and omit the picture. |
+
+**Reading the photographs.** We checked the Arts Council's linked photos again on 2026-12-28. With the stamp upright, look for a roadway, curb, fence, entrance or planting bed. The `evidence` field records the cue or the limit. The second review added four readings. At Elm and Hampshire (005) the road is beyond the feet at upper left. At Cooper Park (009) it runs to the right of the brick band. The library entrance in 014 is on the reader's right. At Morse School (015) asphalt borders the right edge. Close crops or ambiguous edges leave 001, 003, 006, 010, 021 and 036 unresolved, along with the two mismatches. We preserved both the location notes and the points. The points for 009 and 016 are closer to Centre and Cambridge streets respectively than to the named Hancock and Third streets. At 021 the section follows Donnell Street at Concord Avenue.
+
+**Surface checks.** The builder tests each rounded rectangle, including room for its joint, against all nearby sidewalk boundaries, holes, roads, building outlines, curb miters, tree openings, trunks, lamps and lids. The grass mesh underlies the sidewalks throughout Walk. The panel stays within the higher paved surface. Terrain uses the same triangle cuts as the sidewalk. The plaque and surface groups are separate from the ground and building geometry used for footing and collision.
+
+**Art limits.** Of 52 murals, 31 are outdoors. Seventeen belong to the garage, firehouse, health center or *Beat the Belt* building. For these the builder projects onto nearby exterior edges, preferring a clear sidewalk along the outward normal and favoring the street side. A fence, playground wall, scrim or tank stays at its own point. The bronze circles show the City's recorded footprint and an illustrative rim. The individual reliefs remain in the photos. No sculpture is reconstructed. The stamps' concrete, type, line setting, size, recess and wear are illustrative. No stamp was measured for this project.
+
+City photos load from the original site on demand. No photographs are bundled. Time Machine hides poems before their installation date and works before their recorded year. Removal dates are incomplete, so an older work may remain visible after removal. The Atlas keeps the City's positions even where Walk uses a viewing point.
+
+Rebuild. Keep the inputs outside the repository. The second command makes no requests.
+
+```sh
+python3 -m layers.public_art --fetch /path/to/inputs
+python3 -m layers.public_art /path/to/inputs --checked 2026-12-28 --write data/public-art.json
+python3 -m unittest layers.test_public_art
+node --test viewer/public-art.test.mjs
+```
+
 ## Build the next layer
 
 | Question | Evidence and implementation |

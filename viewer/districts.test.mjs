@@ -14,8 +14,8 @@ import { selectPilot } from "./pilot.js";
 import { westHeight } from "./circuit-west.mjs";
 import { createWalls } from "./roam.mjs";
 import { districtStop, districtStops, districtFocus } from "./district-stops.mjs";
-import { stationWork, districtSites, districts, neighborhoods, districtStudy, districtHeight } from "./districts.mjs";
-import { districtFrames } from "./district-frames.mjs";
+import { returnBands, stationWork, districtSites, districts, neighborhoods, districtStudy, districtHeight } from "./districts.mjs";
+import { districtFrames, openWallRuns } from "./district-frames.mjs";
 import { finishes } from "./district-wall.mjs";
 import { smokedBlinds, screenedGlass } from "./screened-glass.mjs";
 import { glassBlock } from "./glass-blocks.mjs";
@@ -270,6 +270,88 @@ test("all elevations fit their source triangles and draw at every detail level",
     }
   }
   assert.deepEqual(failed, []);
+});
+
+test("secondary elevations fit clear walls at both phone and desktop distances", () => {
+  // Each count is a run of windows on one unobstructed wall segment.
+  const expected = [[12860, 4], [12942, 3], [12987, 5], [13060, 7], [13150, 5], [5528, 1], [5635, 2], [5706, 1], [16942, 2], [12326, 2], [16833, 3]];
+  for (const [row, runs] of expected) {
+    const [, study, draw] = plans.find(([r]) => r === row);
+    const b = byRow.get(row), shape = shapes.get(row) ?? study.fittedFallback?.(b) ?? fallback(b, study.height);
+    const { faces } = wallPlanes(shape, dimensions(shape, study.supported), b[7]?.[2], b[8]?.[2], null, () => {});
+    const frames = districtFrames(b, faces, study, streets);
+    for (const [mobile, fine, dist] of [[false, true, 32], [true, true, 42], [true, false, 183], [false, false, 385]]) {
+      let lit = 0, pairs = 0;
+      for (const { f: ref } of frames) {
+        const f = { ...ref, mobile, fine, dist };
+        if (draw(f, trace(row), study)) continue;
+        for (const side of openWallRuns(b, f, B)) {
+          const p = trace(row), pane = p.glass;
+          let glass = 0;
+          p.glass = (x, y, z, w, h, ...rest) => {
+            pane(x, y, z, w, h, ...rest);
+            assert.ok(x - w / 2 >= 0 && x + w / 2 <= side.w, String(row));
+            assert.ok(y > 0 && y + h <= side.h && z > 0 && z < 1, String(row));
+            glass++;
+          };
+          p.sign = () => assert.fail("No duplicate street sign");
+          study.returns(side, p);
+          if (!glass) continue;
+          assert.ok(!side.front, String(row));
+          if (row === 12987 && Math.abs(side.bearing - 320) < 2 && side.w > 36) pairs = glass / 4;
+          lit++;
+        }
+      }
+      assert.equal(lit, runs, "secondary windows at " + row);
+      if (row === 12987) assert.equal(pairs, 3);
+    }
+  }
+});
+
+test("Russell Apartments keeps the street sign and the blank Walden end distinct from the garden", () => {
+  const [, study, draw] = plans.find(([r]) => r === 12326);
+  const b = byRow.get(12326), shape = shapes.get(12326);
+  const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
+  const signs = [];
+  let end = false, garden = false;
+  for (const { f: ref, tris } of districtFrames(b, faces, study, streets)) {
+    const f = { ...ref, mobile: true, fine: true, dist: 45 };
+    const p = trace(12326);
+    let windows = 0;
+    p.glass = () => windows++;
+    p.sign = (x, y, z, w, h, text) => {
+      assert.ok(f.front && x + w / 2 <= f.w);
+      signs.push(text);
+    };
+    const drawn = draw(f, p, study);
+    if (f.base || f.h < 50) continue;
+    if (Math.abs(f.bearing - 301) < 2) {
+      assert.ok(drawn && !windows);
+      end = true;
+    }
+    if (Math.abs(f.bearing - 211) < 2) {
+      assert.ok(!drawn);
+      const runs = openWallRuns(b, f, B);
+      assert.equal(runs.length, 2);
+      const bands = runs.flatMap((run) => {
+        const offset = (run.X - f.X) * f.u + (run.Y - f.Y) * f.v;
+        return study.returns(run, p).map(([a, b, top, tone]) => [a + offset, b + offset, top, tone]);
+      });
+      const split = tris.flatMap(returnBands(f, bands));
+      const area = (faces) => faces.reduce((sum, [tri]) => {
+        const [[a, b], [c, d], [x, y]] = tri.map(([u, v, z]) => [(u - f.X) * f.u + (v - f.Y) * f.v, z]);
+        return sum + Math.abs((c - a) * (y - b) - (x - a) * (d - b)) / 2;
+      }, 0);
+      assert.ok(Math.abs(area(split) - area(tris)) < 0.001);
+      const red = split.filter(([, , reg]) => reg.district === 0xa8624b);
+      assert.ok(area(red) > 0 && area(red) < area(tris));
+      for (const [tri] of red) assert.ok(tri.every(([, , z]) => z < 38.921));
+      assert.ok(windows > 40);
+      garden = true;
+    }
+  }
+  assert.ok(end && garden);
+  assert.deepEqual(signs, ["2050", "MASS AVE"]);
 });
 
 test("only CambridgeSide receives the paired skylight peaks, never the adjoining First Street garage", () => {
