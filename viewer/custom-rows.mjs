@@ -63,6 +63,9 @@ export async function customRows() {
   const equipment = JSON.parse(readFileSync(new URL("viewer/commercial-roofs.json", root)));
   for (const row of Object.keys(equipment)) claim(row, "surveyed roof");
   // Keep the working surfaces available for residential front drawings.
+  // A retained neighboring shell can be a secondary solid with no frontage of its own.
+  const neighborWalls = JSON.parse(readFileSync(new URL("viewer/homes/neighbor-walls.json", root)));
+  for (const b of B) if (neighborWalls[b[4]] === b[0]) claim(b[4], "Neighbor clearance");
   const cityWalls = JSON.parse(readFileSync(new URL("viewer/homes/city-walls.json", root)));
   for (const b of B) if (Object.hasOwn(cityWalls, b[4]) && cityWalls[b[4]] === b[0]) claim(b[4], "City walls");
   return custom;

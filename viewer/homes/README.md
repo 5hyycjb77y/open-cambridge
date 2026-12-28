@@ -75,7 +75,7 @@ entry, stair and trim clearance in both views before restoring it.
 
 For [#233](https://github.com/burhanazeem/open-cambridge/pull/233), the
 same clearance check accepts 74 new pairs across 65 neighboring homes.
-The smallest accepted gap is 1.526 feet. Another 52 saved models keep
+The smallest accepted gap is 1.526 feet. Another 52 saved models in `neighbor-walls.json` keep
 City walls to protect tight overlaps and dependent wings. The deck fit
 check also keeps 63 of the new models out of Walk. The remaining 2,078
 new shapes appear in Illustrated. All 112 neighbors without a new model
