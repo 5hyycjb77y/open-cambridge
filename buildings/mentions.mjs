@@ -26,13 +26,14 @@ export async function conversations(request = fetch) {
 
 function references(text, index, snapshot) {
   const result = new Map();
-  const snapshots = new Set(text.match(/cambridge-\d{4}-\d{2}-\d{2}/g) || []);
+  const snapshots = new Set(text.match(/\bcambridge-\d{4}-\d{2}-\d{2}[\w-]*/g) || []);
   const add = (n, part = "") => {
     if (index.has(n) && (!result.has(n) || part)) result.set(n, part);
   };
-  for (const [href] of text.matchAll(/https:\/\/[^\s<>()\]]+/g)) {
+  for (const [href] of text.matchAll(/https:\/\/[^\s<>()\]\x60"']+/g)) {
     if (!href.startsWith(site + "buildings/?")) continue;
-    const p = new URL(href).searchParams;
+    // A pasted list can end a sentence or sit inside Markdown backticks.
+    const p = new URL(href.replace(/([?&]snapshot=[\w-]+)[.,;:!?]$/, "$1")).searchParams;
     if (p.get("snapshot") !== snapshot) continue;
     const rows = (p.get("rows") || "").split(",");
     if (!rows.length || rows.length > limit || rows.some(n => !/^[1-9]\d*$/.test(n) || !index.has(+n))

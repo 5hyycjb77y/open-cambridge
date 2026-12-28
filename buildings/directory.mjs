@@ -54,7 +54,7 @@ export function directory({ B, P }, coverage, addresses = []) {
     const kind = kinds[type] || type.toLowerCase().replaceAll("-", " ");
     const address = label || (lot && lot !== "---" ? "Lot " + lot : kind + " " + id);
     const doors = [...(aliases.get(loc + "/" + id) || [])].filter(s => s !== address).sort(match.compare);
-    const number = label?.match(/^(\d+)/)?.[1];
+    const number = Number(label?.match(/^(\d+)/)?.[1]) || undefined;
     const street = streetName(label || "");
     const groups = tags.get(n);
     const record = coverage.models[n];
@@ -66,13 +66,15 @@ export function directory({ B, P }, coverage, addresses = []) {
     const front = groups.has("shopfront") || groups.has("residential-front");
     const roofCheck = !!model && (model.median == null || model.median > .5);
     const checkLot = !loc || primary < 85 || groups.has("permit");
-    const unstudied = !front && !studied.has(n) && !groups.has("protected") && !model;
+    const unstudied = !studied.has(n) && !groups.has("protected") && !model &&
+      !groups.has("roof-level") && !groups.has("outbuilding-drawing") &&
+      !groups.has("equipment") && !groups.has("mansard");
     const start = unstudied && !checkLot && !!number && type === "BLDG" && !multiple;
     const words = normalize([address, id, loc, lot, kind, ...others.flatMap(a => [a[0],a[2]])].join(" "));
     const doorWords = doors.map(normalize);
     const rank = examples.indexOf(n);
     return { n, id, type, kind, address, lot, loc, primary, others, multiple, repeated: ids.get(id) > 1,
-      street, number: number && Number(number), date: mesh?.[0], polygons, words, doors, doorWords, groups, model,
+      street, number, date: mesh?.[0], polygons, words, doors, doorWords, groups, model,
       studied: studied.has(n), ledger: ledger.get(n), reference: coverage.references?.[n],
       front, roofCheck, checkLot, unstudied, start, rank: rank < 0 ? Infinity : rank };
   });
@@ -84,16 +86,18 @@ export function directory({ B, P }, coverage, addresses = []) {
 export const filters = {
   all: ["All structures", () => true],
   first: ["Good first checks", r => r.start],
-  openings: ["Estimated openings", r => r.model && !r.model.passed && !r.front],
+  openings: ["Estimated openings", r => r.model && !r.model.camera && !r.front],
   roof: ["Roof discrepancies", r => r.roofCheck],
+  height: ["Corrected roof heights", r => r.groups.has("roof-level")],
   area: ["Floor area to check", r => r.model?.areaGap],
   models: ["Saved models", r => r.model],
   fronts: ["Drawn fronts", r => r.front],
   homes: ["Home elevations", r => r.groups.has("residential-front")],
   shops: ["Commercial drawings", r => r.groups.has("shopfront")],
   studied: ["Study ledger", r => r.studied],
-  ordinary: ["Estimated home details", r => r.groups.has("automatic")],
+  ordinary: ["Eligible for estimated details", r => r.groups.has("automatic")],
   out: ["Outbuildings", r => r.type === "OUTBLDG"],
+  detached: ["Outbuilding drawings", r => r.groups.has("outbuilding-drawing")],
   lots: ["Check parcel or permit", r => r.checkLot],
   mentioned: ["Mentioned on GitHub", r => r.mentions?.length],
 };
@@ -122,24 +126,29 @@ export function advice(r) {
   if (r.roofCheck) return "Compare the grade, roof edge and survey dates. Inspect small side roofs too.";
   if (r.groups.has("permit")) return "Check the permit dates against a dated exterior. A plan may still be unbuilt.";
   if (r.model?.areaGap) return "Check the first-floor outline and which wings the assessor counted.";
+  if (r.groups.has("outbuilding-drawing")) return "Compare the illustrated roof to a later aerial. Check the driveway side separately.";
   if (r.type === "OUTBLDG") return "Find the detached structure by ID. Which wall faces the driveway?";
   if (r.groups.has("shopfront")) return "Check a sign date, the side entrance or where the wall meets the next building.";
   if (r.groups.has("residential-front")) return "Check the porch, stair landing or a side return from a second angle.";
   if (r.model?.passed) return "Compare the saved reading to another view. Look for bays, steps or missing side windows.";
   if (r.model) return "Count windows on one visible floor and locate the entrance. Note what is hidden.";
+  if (r.groups.has("roof-level")) return "Compare the corrected upper roof in Illustrated with the City roof in Geometry.";
   if (r.groups.has("roof") || r.groups.has("equipment")) return "Compare roof equipment to a later aerial. Check the street wall separately.";
   if (r.studied || r.groups.has("protected")) return "Read the existing study and check one detail against a second dated source.";
   return r.date ? "Locate the entrance and count windows across one floor. A dated observation helps." :
     "Find the roof shape and a dated view of the entrance. The City mesh is missing.";
 }
 
+// Match namedOnLot in viewer/links.mjs. Ambiguous detached structures
+// can only link to their parcel, where the reader can pick by ID.
+export function exactWalk(r) {
+  return !!r.loc && (r.type === "BLDG" ||
+    (r.type === "OUTBLDG" && !r.others.length && r.primary >= 94));
+}
 export function walk(r, geometry = false) {
   if (!r.loc) return null;
-  // Walk accepts row deep links only for BLDG. Show other features from
-  // the roof of the right parcel, with the ID for a manual pick.
-  const building = r.type === "BLDG";
-  return "walk.html?light=day#" + r.loc + (building ? "" : "~roof") +
-    (geometry ? "~geometry" : "") + (building ? "~row-" + r.n : "");
+  return "walk.html?light=day#" + r.loc + (r.type === "BLDG" ? "" : "~roof") +
+    (geometry ? "~geometry" : "") + (exactWalk(r) ? "~row-" + r.n : "");
 }
 
 export function findWork(r, pulls = false) {

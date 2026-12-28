@@ -41,6 +41,11 @@ def coverage():
             require(b[5] and parcels[b[5][0][0]][2] == loc, f"Check primary parcel at row {row}")
         return b
 
+    def check_house(row, link):
+        b = check(row, link[0])
+        overlaps = [[i, parcels[i][1], parcels[i][2], share] for i, share in b[5]]
+        require(b[6] and link == [b[0], b[6][0], overlaps], f"Check house mesh and lots at row {row}")
+
     # A link from the record checker must always resolve to that exact solid.
     fields = records["columns"]
     verified = set()
@@ -80,10 +85,15 @@ def coverage():
         drawings = read(path)
         require(groups[label] == set(map(int, drawings)), f"Refresh {label} in the study ledger")
         for row, data in drawings.items():
-            check(row, data[0], data[-1] if label == "shopfront" else data[2][0][2])
+            if label == "shopfront":
+                # The primary parcel precedes an optional footprint outline.
+                b = check(row, data[0], data[6])
+                require(b[5] == data[5], f"Check shopfront lots at row {row}")
+            else:
+                check_house(row, data)
 
     protected = json.loads(subprocess.check_output(["node", "viewer/custom-rows.mjs"], cwd=ROOT))
-    automatic = set(read("viewer/homes/rows.json")) - groups["residential-front"]
+    eligible = set(read("viewer/homes/rows.json"))
     models = {}
     for path in sorted((ROOT / "building-models/specs").glob("*.json"), key=lambda f: int(f.stem)):
         record = read(path)
@@ -96,19 +106,34 @@ def coverage():
         # conflicting with an existing drawing is a display conflict.
         require(not visible or str(row) not in protected, f"Review model {row} against its existing drawing")
         score = record["check"]["model"]
+        passed = int(record["gate"]["pass"])
         if visible:
-            require(visible[0] == b[0] and visible[-1] == score.get("median_ft"), f"Stale Walk model {row}")
+            require(visible[0] == b[0] and visible[-2:] == [passed, score.get("median_ft")],
+                    f"Stale Walk model {row}")
         floor = record["check"].get("first_floor") or {}
         area = floor.get("assessor_sqft")
         gap = None
         if area and floor.get("model_sqft") is not None:
             gap = (floor["model_sqft"] - area) / area
         models[row] = [
-            int(bool(visible)), int(record["gate"]["pass"]), score.get("median_ft"),
+            int(bool(visible)), passed, score.get("median_ft"),
             int(gap is not None and abs(gap) > 0.2), int(bool(record["cameras"])),
         ]
     require(set(map(int, packed["rows"])) <= models.keys(), "Walk contains orphaned models")
-    layers = {"automatic": automatic - set(map(int, packed["rows"]))}
+    # These drawings have their own source lists. Do not insert them into
+    # the study ledger, whose row order determines the links to the CSV.
+    layers = {"automatic": eligible - groups["residential-front"] - set(map(int, packed["rows"])),
+              "outbuilding-drawing": set(), "roof-level": set()}
+    for row, data in read("viewer/outbuildings/drawings.json").items():
+        b = check(row, data[0])
+        lot, parent = data[1:3]
+        require(b[2] == "OUTBLDG" and len(b[5]) == 1 and b[5][0][0] == lot and b[5][0][1] >= 94
+                and parent in eligible and rows[parent][5][0][0] == lot, f"Check detached drawing at row {row}")
+        layers["outbuilding-drawing"].add(int(row))
+    for row, data in read("viewer/homes/roof-levels.json").items():
+        check_house(row, data["link"])
+        require(int(row) in eligible and row not in packed["rows"], f"Check corrected roof at row {row}")
+        layers["roof-level"].add(int(row))
     for filename, label in (("colors", "aerial"), ("roofs", "equipment"), ("mansards", "mansard")):
         for row, data in read(f"viewer/homes/{filename}.json").items():
             check(row, data[0])

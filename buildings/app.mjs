@@ -1,4 +1,4 @@
-import { directory, filters, select, advice, parts, repo, walk, findWork, drawing, limit, workNote, readPlan, planURL } from "./directory.mjs";
+import { directory, filters, select, advice, parts, repo, walk, exactWalk, findWork, drawing, limit, workNote, readPlan, planURL } from "./directory.mjs";
 import { conversations, mentions } from "./mentions.mjs";
 
 const $ = id => document.getElementById(id);
@@ -14,7 +14,8 @@ const labels = {
   profile:"Assessor profile", event:"Site history", roof:"Roof survey", record:"Evidence record",
   avenue:"Avenue study", "waterfront-review":"Waterfront study", "waterfront-detail":"Waterfront drawing",
   circuit:"Circuit drawing", "river-shelter":"River shelter", equipment:"Roof detail", mansard:"Mansard detail",
-  aerial:"Roof color from aerials", automatic:"Estimated home details", permit:"Permit on a linked lot",
+  "outbuilding-drawing":"Outbuilding drawing", "roof-level":"Measured roof correction",
+  aerial:"Roof color from aerials", automatic:"Eligible for estimated details", permit:"Permit on a linked lot",
 };
 
 function el(tag, text, style) {
@@ -46,7 +47,7 @@ function show() {
   const [n, place, part] = examples[example];
   $("photo").src = "views/" + n + "-" + stage + ".webp";
   $("photo").alt = place + " in Illustrated Walk " + stage + " the update";
-  $("example").href = "?q=%23" + n + "#find";
+  $("example").href = "?q=%23" + n + (snapshot ? "&snapshot=" + encodeURIComponent(snapshot) : "") + "#find";
   $("example").textContent = place;
   $("feature").textContent = part;
   for (const id of ["before", "after"]) $(id).setAttribute("aria-pressed", stage === id);
@@ -89,7 +90,7 @@ function study(r) {
   const box = el("div", null, "study");
   const tags = [...r.groups].filter(k => labels[k]);
   const headline = r.front ? (r.groups.has("shopfront") ? "shopfront" : "residential-front") :
-    !r.model && tags.find(k => k !== "permit");
+    !r.model && (["outbuilding-drawing","roof-level"].find(k => r.groups.has(k)) || tags.find(k => k !== "permit"));
   box.append(el("strong", headline ? labels[headline] : r.model ?
     (r.model.drawn ? "Model in Illustrated" : "Saved model") :
     r.groups.has("protected") ? "Special drawing in Walk" : r.date ? "City mesh" : "Footprint only"));
@@ -106,6 +107,8 @@ function study(r) {
   const more = el("div", null, "links");
   if (r.model) more.append(link("Model", repo + "/blob/main/building-models/specs/" + r.n + ".json"));
   if (drawing(r)) more.append(link(r.groups.has("shopfront") ? "Drawing notes" : "Drawing source", drawing(r)));
+  if (r.groups.has("outbuilding-drawing")) more.append(link("Drawing notes", repo + "/blob/main/viewer/outbuildings/README.md"));
+  if (r.groups.has("roof-level")) more.append(link("Roof notes", repo + "/blob/main/viewer/homes/README.md#roof-heights"));
   if (r.studied) more.append(link("Ledger", repo + "/blob/main/docs/audit/landmarks.csv?plain=1#L" + r.ledger));
   if (r.type === "BLDG") more.append(link("Records", "../verify/?q=%23" + r.n));
   box.append(more);
@@ -159,7 +162,7 @@ function card(r) {
   if (r.loc && r.primary < 85) name.append(el("small", r.primary + "% on this lot", "alert"));
   if (walk(r)) {
     const links = el("div", null, "links");
-    links.append(link(r.type === "BLDG" ? "Illustrated" : "View lot", "../" + walk(r)),
+    links.append(link(exactWalk(r) ? "Illustrated" : "View lot", "../" + walk(r)),
       link("Geometry", "../" + walk(r,true)));
     name.append(links);
   }
@@ -194,7 +197,7 @@ function urlState(street) {
     if (v && !(k === "filter" && v === "all")) query.set(k,v);
   }
   if (street) query.set("street",street);
-  if (/^(#|row\b)/i.test(query.get("q") || "")) query.set("snapshot", snapshot);
+  if (/^(#|row(?:\b|\d)|\d{4,}$)/i.test(query.get("q") || "")) query.set("snapshot", snapshot);
   if (page) query.set("page",page+1);
   return query;
 }
@@ -229,13 +232,16 @@ function paint(scroll = false) {
 }
 function update(scroll = false, street = exactStreet) {
   shared = null;
+  if (!loadingMentions) $("activity").disabled = false;
   page = 0;
   exactStreet = street;
   found = results();
   paint(scroll);
 }
 
+let loadingMentions = false;
 async function showMentions() {
+  loadingMentions = true;
   $("activity").disabled = true;
   $("where").textContent = "Looking for matching rows on GitHub…";
   try {
@@ -255,6 +261,7 @@ async function showMentions() {
   } catch {
     $("where").textContent = "Couldn’t refresh mentions. Check the work board and search issues and PRs directly.";
   } finally {
+    loadingMentions = false;
     $("activity").disabled = false;
   }
 }
@@ -330,10 +337,11 @@ async function load() {
   ]);
   snapshot = coverage.snapshot;
   rows = directory(city, coverage, addresses);
+  show();
   $("snapshot").textContent = snapshot + " · " + count(rows.length) + " structures";
   for (const [key,[name]] of Object.entries(filters)) {
     if (key !== "all" && key !== "mentioned") $("filter").add(new Option(name,key));
-    if (!["first","openings","roof","fronts"].includes(key)) continue;
+    if (!["first","openings","area","fronts"].includes(key)) continue;
     const shortcut = button(name, () => {
       $("filter").value = $("filter").value === key ? "all" : key;
       update();
@@ -350,31 +358,34 @@ async function load() {
   $("q").oninput = () => update(false, "");
   $("side").onchange = $("filter").onchange = () => update();
   $("draft").onclick = () => draft([...picked]);
-  $("activity").disabled = false;
   $("activity").onclick = showMentions;
   $("prev").onclick = () => { page--; paint(true); };
   $("next").onclick = () => { page++; paint(true); };
-  if (params.has("q")) $("q").value = params.get("q");
-  if (Object.hasOwn(filters,params.get("filter")) && params.get("filter") !== "mentioned") $("filter").value = params.get("filter");
-  if (["odd","even"].includes(params.get("side"))) $("side").value = params.get("side");
-  if (params.get("street") === $("q").value) exactStreet = $("q").value;
-  found = results();
-  if (params.has("snapshot") && params.get("snapshot") !== snapshot) {
-    $("status").textContent = "Different footprint snapshot. Reset and confirm the address, ID and lot.";
+  // Never restore a row query from a stale or invalid link. A later
+  // activity refresh must not silently attach it to the current snapshot.
+  try {
+    if (params.has("snapshot") && params.get("snapshot") !== snapshot)
+      throw Error("Different footprint snapshot. Reset and confirm the address, ID and lot.");
+    if (params.has("rows")) shared = readPlan(params, rows, snapshot);
+  } catch (error) {
+    results();
+    $("status").textContent = error.message;
     $("find").scrollIntoView();
     return;
   }
-  if (params.has("rows")) {
-    try {
-      shared = readPlan(params, rows, snapshot);
-      found = shared;
-      picked = new Set(shared);
-    } catch (error) {
-      $("status").textContent = error.message;
-      $("find").scrollIntoView();
-      return;
-    }
+  $("activity").disabled = false;
+  if (shared) {
+    results();
+    found = shared;
+    picked = new Set(shared);
   } else {
+    if (params.has("q")) $("q").value = params.get("q");
+    const filter = params.get("filter");
+    if (Object.hasOwn(filters,filter) && filter !== "mentioned") $("filter").value = filter;
+    if (filter === "mentioned") $("where").textContent = "Check GitHub mentions to enable the mentions filter.";
+    if (["odd","even"].includes(params.get("side"))) $("side").value = params.get("side");
+    if (params.get("street") === $("q").value) exactStreet = $("q").value;
+    found = results();
     const initial = Number(params.get("page"));
     if (Number.isInteger(initial) && initial > 0 && initial <= Math.ceil(found.length/size)) page = initial - 1;
   }
