@@ -50,7 +50,7 @@ for (const [hour, start, period] of [[7, 84, "AM"], [19, 558, "PM"]]) {
     svg.push(`<circle cx="${x(t)}" cy="${y(size(period) * factor).toFixed(2)}" r="5" fill="#112e43"/>`);
   }
 }
-svg.push('<text x="22" y="410" font-size="13">Open Cambridge · Model estimates from 7,000 fitted routes. Individual trips and departure times are simulated.</text>', "</g>", "</svg>");
+svg.push('<text x="22" y="410" font-size="13">Open Cambridge · Model estimates from 11,000 fitted routes. Individual trips and departure times are simulated.</text>', "</g>", "</svg>");
 const file = new URL("traffic-rates.svg", import.meta.url), result = svg.join("\n") + "\n";
 if (process.argv.includes("--write")) writeFileSync(file, result);
 else if (readFileSync(file, "utf8") !== result) throw Error("Rebuild with node docs/audit/traffic-rates.mjs --write");

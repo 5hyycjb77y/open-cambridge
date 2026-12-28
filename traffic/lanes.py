@@ -44,14 +44,30 @@ def beside(street, one_way, right, left, start):
     return middle + max(4.5, min(7.0, drive / 2)), middle + max(5.0, half - 4)
 
 
-def measure(rows):
-    """[lane, parked] for every street row of data.json."""
+def pair(one_way, right, left, start):
+    """Outer and inner lane offsets, where the pavement on one side has room for two."""
+    if start is not None and start[0]:
+        near, wide = start
+        wide = min(wide, 24)
+        return (near + 0.75 * wide, near + 0.25 * wide) if wide >= 19 else None
+    if one_way:
+        apart = min(6, (right + left) / 4)
+        return ((right - left) / 2 + apart, (right - left) / 2 - apart) if right + left >= 19 else None
+    middle, half = (right - left) / 2, min(24, (right + left) / 2)
+    return (middle + 0.75 * half, middle + 0.27 * half) if half >= 19 else None
+
+
+def measure(rows, wide={}):
+    """[lane, parked, inner lane or None] for every street row of data.json.
+
+    Only the streets named in wide, with two lanes each way, get an inner lane.
+    """
     from shapely.geometry import LineString, Point
     roads, road_tree, islands, island_tree = outlines()
     out = []
     for street, _, _, _, _, _, one_way, flat, *_ in rows:
         line = LineString([(flat[i] / 10, flat[i + 1] / 10) for i in range(0, len(flat), 2)])
-        seen = []
+        seen, both = [], []
         for share in (0.3, 0.5, 0.7):
             a, b = line.interpolate(share * line.length), line.interpolate(share * line.length + 2)
             size = a.distance(b) or 1
@@ -71,9 +87,16 @@ def measure(rows):
             start = None if begin is None else (begin, run(begin, 2))
             if start and begin and start[1] < 9:
                 start = None
-            seen.append(beside(street, one_way, run(0, 2), run(0, -2), start))
+            right, left = run(0, 2), run(0, -2)
+            seen.append(beside(street, one_way, right, left, start))
+            both.append(pair(one_way, right, left, start) if wide.get(street, 1) >= 2 else None)
         seen.sort()
-        out.append([round(v, 1) for v in seen[1]])
+        lane, parked = seen[1]
+        inner = None
+        if all(both):
+            lane, inner = sorted(both)[1]
+            parked = max(parked, lane)
+        out.append([round(lane, 1), round(parked, 1), None if inner is None else round(inner, 1)])
     return out
 
 
