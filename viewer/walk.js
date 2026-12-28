@@ -116,6 +116,9 @@ import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
 import { frameRide, rideHeading, seatRide } from "./ride-camera.js";
+import { column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
+import { droneModel, roofMap } from "./drone-model.mjs";
+import { farGround } from "./drone-ground.mjs";
 import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
 import { bikeCard } from "./bikes.js";
 import { walkTrains, CONSISTS } from "./walk-trains.js";
@@ -688,10 +691,7 @@ function chooseCar(x, y) {
 }
 // Drive: sit in one of the simulated cars. It keeps to its own trip. You look around, and get out
 // where you like, or where it parks or leaves the map.
-async function drive() {
-  if (!$("carOffers").hidden) return offerCars(false);
-  if (carScenario()) return notice("Switch to today’s streets to ride in a simulated car.");
-  timeMachine.pause();
+function toStreet() {
   trips?.close();
   closeDetails();
   clearTurn();
@@ -702,6 +702,13 @@ async function drive() {
   if (state.roof) changeView(false);
   setWalk(false);
   if (state.bike) setBike(false, false);
+}
+async function drive() {
+  if (!$("carOffers").hidden) return offerCars(false);
+  if (carScenario()) return notice("Switch to today’s streets to ride in a simulated car.");
+  if (ride?.drone) getOut();
+  timeMachine.pause();
+  toStreet();
   if (!$("cars").checked) {
     $("cars").checked = true;
     await showCars(true);
@@ -822,9 +829,156 @@ function advanceDrive(dt) {
   }
   if (needsBlock(pose.at, anchor, pendingCenter)) loadBlock().catch(error);
 }
+// Drone: the visitor becomes a small camera drone over the same streets (viewer/drone.mjs).
+let drone = null, roofs = null, below = null;
+const pads = {};
+const survey = (x, y) => {
+  const land = terrain.elevationAt(x, y);
+  return { land, water: terrain.waterAt?.(x, y) ?? land, top: roofs.top(x, y) };
+};
+// Arches and piers leave gaps that a height alone cannot describe. Near a bridge, test the short
+// path against the stonework as it is drawn.
+const flight = new T.Raycaster(), heading = new T.Vector3();
+function toBridge(a, b, room) {
+  const { land, water: wet } = survey(b.x, b.y);
+  if (land - wet < 5 || b.z > land + 6) return Infinity;
+  const near = [["BU Bridge", nearBridge], ...riverCrossings.map(([span]) => [span.name, span.near])]
+    .filter(([, close]) => close(b.x, b.y, 40)).map(([name]) => river?.getObjectByName(name)).filter(Boolean);
+  const harvard = city.getObjectByName("Harvard Bridge");
+  if (harvard) near.push(harvard);
+  if (!near.length) return Infinity;
+  heading.set(b.x - a.x, b.z - a.z, a.y - b.y);
+  const far = heading.length();
+  if (far < 1e-4) return Infinity;
+  flight.set(cam.position.clone().set(a.x, a.z, -a.y), heading.divideScalar(far));
+  flight.far = far + room;
+  return flight.intersectObjects(near, true)[0]?.distance ?? Infinity;
+}
+const touchSticks = () => $("dronePads").offsetWidth > 0;
+function flyOff() {
+  if (ride?.drone) return getOut("Back on foot.");
+  getOut();
+  offerCars(false);
+  toStreet();
+  if (ride || localView) return;
+  if (document.pointerLockElement) document.exitPointerLock();
+  hideTreeCard();
+  showTrainCard(null);
+  held.clear();
+  roofs ??= roofMap(renderer);
+  drone ??= droneModel();
+  below ??= farGround(streets, water, terrain);
+  city.add(drone.group, below.mesh);
+  // Start over the street, clear of awnings and front steps.
+  const s = nav.sample(pos), craft = launch(s.x, s.y, terrain.elevationAt(s.x, s.y), state.yaw);
+  ride = { drone: true, craft, pose: { at: [s.x, s.y] }, yaw: state.yaw, target: { route: s.name }, seat: false, orbit: 0, elevation: 0, zoom: 1 };
+  document.body.dataset.riding = "drone";
+  $("flyDrone").classList.add("on");
+  $("flyDrone").setAttribute("aria-pressed", "true");
+  $("droneBar").hidden = false;
+  $("droneView").textContent = "Drone's camera";
+  updateBikeUI();
+  canvas.focus({ preventScroll: true });
+  notice(touchSticks() ? "Left stick: up, down and turn. Right stick: fly. Drag the view to look around."
+    : "W/S up and down · A/D turn · Arrow keys fly · Shift for sport mode · V for the drone's camera", 8000);
+  dirty = true;
+}
+function droneView() {
+  if (!ride?.drone) return;
+  ride.seat = !ride.seat;
+  ride.orbit = ride.elevation = 0;
+  $("droneView").textContent = ride.seat ? "Outside view" : "Drone's camera";
+  canvas.focus({ preventScroll: true });
+  dirty = true;
+}
+function advanceDrone(dt) {
+  const gamepad = navigator.getGamepads?.().find?.((g) => g?.connected && g.axes.length >= 4) ?? null;
+  const stick = sticks(held, pads, gamepad), before = ride.craft;
+  const typing = document.activeElement?.matches?.("input, select, textarea");
+  roofs.update(solids, before.x, before.y);
+  below.update(before.x, before.y);
+  const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey);
+  if (toBridge(before, next, 1.4) < Infinity) Object.assign(next, { x: before.x, y: before.y, z: before.z, vx: 0, vy: 0, vz: 0 });
+  // Streets are only mapped around Cambridge. Hold the drone at that edge.
+  const road = nav.nearest(next.x, next.y, { dx: Math.sin(next.yaw), dy: Math.cos(next.yaw) });
+  if (road.dist > 1500 && road.dist > (ride.road ?? 0)) {
+    Object.assign(next, { x: before.x, y: before.y, vx: 0, vy: 0 });
+    if (!ride.edge) notice("That's the edge of the map.");
+    ride.edge = true;
+  } else {
+    ride.edge = false;
+    ride.road = road.dist;
+  }
+  if (next.capped && !before.capped) notice("400 ft up, the usual legal limit for a drone.");
+  ride.craft = next;
+  ride.pose = { at: [next.x, next.y] };
+  const yaw = ride.seat ? next.yaw : rideHeading(ride.yaw, next.yaw, dt);
+  // Keep drawing while the propellers turn.
+  dirty = true;
+  ride.yaw = yaw;
+  if (performance.now() > (ride.streetWait ?? 0)) {
+    ride.streetWait = performance.now() + 500;
+    ride.target.route = nav.sample(road).name;
+  }
+  const { floor } = column(survey(next.x, next.y), next.z), put = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
+  put("droneHeight", String(Math.max(0, Math.round(next.z - GEAR - floor))));
+  put("droneFar", String(Math.round(Math.hypot(next.x - next.home[0], next.y - next.home[1]))));
+  put("droneSpeed", String(Math.round(mph(next))));
+  put("droneFacing", ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][((Math.round(next.yaw / (pi / 4)) % 8) + 8) % 8]);
+  if (needsBlock(ride.pose.at, anchor, pendingCenter)) loadBlock().catch(error);
+}
+const poseNormal = new T.Vector3();
+function poseDrone() {
+  const d = ride.craft, spot = survey(d.x, d.y), { floor } = column(spot, d.z);
+  if (floor === spot.land && terrain.enabled) terrain.normalAt(d.x, d.y, poseNormal);
+  else poseNormal.set(0, 1, 0);
+  const night = Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? embedNight?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.7 : 0);
+  drone.pose(d, { floor, normal: poseNormal, seat: ride.seat, night });
+  const { eye, target } = droneCamera(d, ride, (x, y, z) => {
+    const c = column(survey(x, y), z);
+    return c.solid || z < c.floor + 0.8 || z > c.ceiling - 0.8;
+  });
+  if (!ride.seat) {
+    // Under an arch, bring the view in front of the stone.
+    const [a, b] = [target, eye].map(([x, y, z]) => ({ x, y, z })), clear = toBridge(a, b, 0.8), range = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
+    if (clear < Infinity) for (let i = 0; i < 3; i++) eye[i] = target[i] + ((eye[i] - target[i]) * Math.max(1.2, clear - 0.8)) / range;
+  }
+  cam.position.set(eye[0], eye[2], -eye[1]);
+  cam.lookAt(target[0], target[2], -target[1]);
+}
+function landDrone(message, dropOff) {
+  const { pose, yaw, orbit } = ride;
+  ride = null;
+  drone.group.removeFromParent();
+  below.mesh.removeFromParent();
+  delete document.body.dataset.riding;
+  delete pads.left;
+  delete pads.right;
+  $("flyDrone").classList.remove("on");
+  $("flyDrone").setAttribute("aria-pressed", "false");
+  $("droneBar").hidden = true;
+  held.clear();
+  lastUI = 0;
+  if (dropOff) stepOut(pose.at, yaw + orbit);
+  updateBikeUI();
+  if (message) notice(message, 4500);
+  dirty = true;
+}
+function stepOut(spot, yaw) {
+  pos = nav.nearest(...spot, { dx: Math.sin(yaw), dy: Math.cos(yaw) });
+  foot = null;
+  focusB = null;
+  selected = -1;
+  state.yaw = yaw;
+  state.tilt = 5 * rad;
+  const s = at();
+  history.replaceState(null, "", viewLink("point=" + Math.round(s.x) + "," + Math.round(s.y), state));
+  if (Math.hypot(s.x - anchor[0], s.y - anchor[1]) > stride) loadBlock().catch(error);
+}
 // Only record a drop-off when leaving at this spot. A visit already has
 // its own destination and URL, including history and shared camera links.
 function getOut(message, dropOff = true) {
+  if (ride?.drone) return landDrone(message, dropOff);
   if (!ride?.car) return;
   const { pose, yaw } = ride;
   ride = null;
@@ -838,17 +992,7 @@ function getOut(message, dropOff = true) {
   held.clear();
   carsMoved = true;
   carsUI = lastUI = 0;
-  if (pose && dropOff) {
-    pos = nav.nearest(...pose.at, { dx: Math.sin(yaw), dy: Math.cos(yaw) });
-    foot = null;
-    focusB = null;
-    selected = -1;
-    state.yaw = yaw;
-    state.tilt = 5 * rad;
-    const s = at();
-    history.replaceState(null, "", viewLink("point=" + Math.round(s.x) + "," + Math.round(s.y), state));
-    if (Math.hypot(s.x - anchor[0], s.y - anchor[1]) > stride) loadBlock().catch(error);
-  }
+  if (pose && dropOff) stepOut(pose.at, yaw);
   updateBikeUI();
   if (message) notice(message, 4500);
   dirty = true;
@@ -976,6 +1120,7 @@ async function followRide(target) {
 // age, service area, track and road checks. Never chase a raw GPS coordinate.
 function advanceRide(dt) {
   if (ride?.car) return advanceDrive(dt);
+  if (ride?.drone) return advanceDrone(dt);
   if (!ride?.ready) return;
   const layer = ride.rail ? trains : buses;
   if (!layer?.visible || layer.error) return trips.stopFollowing("Live vehicle position unavailable.");
@@ -2629,7 +2774,14 @@ function draw() {
   const s = at(),
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
-  if (ride?.pose && ride.car) {
+  if (ride?.drone) {
+    if (cam.near !== STREET_NEAR) {
+      cam.near = STREET_NEAR;
+      cam.updateProjectionMatrix();
+    }
+    cam.up.set(0, 1, 0);
+    poseDrone();
+  } else if (ride?.pose && ride.car) {
     if (cam.near !== STREET_NEAR) {
       cam.near = STREET_NEAR;
       cam.updateProjectionMatrix();
@@ -2734,6 +2886,11 @@ function draw() {
   }
   // The story page frames wider rooftop views, so its embedded view uses thinner haze.
   if (state.roof && document.body.classList.contains("embed")) city.fog.density *= 0.45;
+  // Looking across the roofs, thin the street's haze until it only softens the edge of the city.
+  if (ride?.drone) {
+    const up = clamp((ride.craft.z - terrain.elevationAt(s.x, s.y) - 20) / 130, 0, 1);
+    city.fog.density += (Math.min(city.fog.density, 0.00085) - city.fog.density) * up;
+  }
   visibleTrim(solids, cam, shadowFade.value);
   skybox.position.copy(cam.position);
   // Recalculate for a new viewpoint, even if the clock is paused.
@@ -4454,7 +4611,7 @@ function controls(locate) {
       dy = e.clientY - pointer[1];
     if (ride) {
       ride.orbit = pointer[2] - dx * 0.005;
-      ride.elevation = clamp(pointer[3] + dy * 0.004, -0.38, 0.92);
+      ride.elevation = clamp(pointer[3] + dy * 0.004, ...(ride.drone ? [-0.6, 1.45] : [-0.38, 0.92]));
       dirty = true;
       return;
     }
@@ -4467,7 +4624,7 @@ function controls(locate) {
     dirty = true;
   };
   canvas.onpointerup = (e) => {
-    if (pointer && !ride?.car && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
+    if (pointer && !ride?.car && !ride?.drone && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
       setWalk(false);
       immediate();
       pauseRide();
@@ -4537,7 +4694,7 @@ function controls(locate) {
     )
       return;
     if (e.key === "Escape") {
-      if (ride?.car) return getOut("Back on foot.");
+      if (ride?.car || ride?.drone) return getOut("Back on foot.");
       if (!$("carOffers").hidden) {
         offerCars(false);
         return $("drive").focus();
@@ -4555,6 +4712,7 @@ function controls(locate) {
     if (e.key === "Shift" && !e.repeat) held.add("Shift");
     if (pressMovement(held, key(e), e.repeat)) {
       e.preventDefault();
+      if (ride?.drone) return;
       if (ride?.car) {
         if (ride.wheel) return;
         held.clear();
@@ -4566,6 +4724,7 @@ function controls(locate) {
         setWalk(false);
       }
     }
+    if (ride?.drone && key(e) === "v" && !e.repeat) return droneView();
     if (bikeActive() && key(e) === "b" && !e.repeat) {
       e.preventDefault();
       soundBell();
@@ -4612,6 +4771,7 @@ function controls(locate) {
   compact.addEventListener("change", fitDisplay);
   fitDisplay();
   $("walk").onclick = () => {
+    if (ride?.drone) return getOut("Back on foot.");
     if (ride) trips.stopFollowing();
     if (state.roof) changeView(false);
     if (state.bike) setBike(false, false);
@@ -4619,6 +4779,7 @@ function controls(locate) {
     setWalk(!state.auto);
   };
   $("bike").onclick = () => {
+    if (ride?.drone) getOut();
     if (ride) trips.stopFollowing();
     setBike(!bikeActive());
   };
@@ -4808,6 +4969,33 @@ function controls(locate) {
     showCars(false);
     notice("Simulated traffic could not load.");
   });
+  $("flyDrone").onclick = flyOff;
+  $("droneLand").onclick = () => getOut("Back on foot.");
+  $("droneView").onclick = droneView;
+  for (const pad of $("dronePads").children) {
+    const knob = pad.firstElementChild, side = pad.dataset.stick;
+    const move = (e) => {
+      const box = pad.getBoundingClientRect(), r = box.width / 2;
+      let x = (e.clientX - box.left - r) / (r * 0.72), y = (e.clientY - box.top - r) / (r * 0.72);
+      const n = Math.max(1, Math.hypot(x, y));
+      x /= n;
+      y /= n;
+      // A small dead zone keeps a straight climb from drifting into a turn.
+      pads[side] = [x, y].map((v) => (Math.abs(v) < 0.14 ? 0 : v));
+      knob.style.transform = `translate(${(x * r * 0.55).toFixed(1)}px, ${(y * r * 0.55).toFixed(1)}px)`;
+    };
+    pad.onpointerdown = (e) => {
+      e.preventDefault();
+      pad.setPointerCapture(e.pointerId);
+      move(e);
+    };
+    pad.onpointermove = (e) => { if (pads[side]) move(e); };
+    pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = () => {
+      delete pads[side];
+      knob.style.transform = "";
+    };
+    pad.oncontextmenu = (e) => e.preventDefault();
+  }
   $("carOffersOff").onclick = () => offerCars(false);
   $("carRide").onclick = () => getIn(cars.chosen);
   $("carOut").onclick = () => getOut("Back on foot.");
