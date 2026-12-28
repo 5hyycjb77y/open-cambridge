@@ -22,6 +22,8 @@ OX, OY = 761000, 2963000
 WEST, SOUTH, EAST, NORTH = -9800, -13500, 16400, -1300
 STEP, PIXEL = 200, 8  # feet between ground heights, feet per pixel of the ground picture
 BOSTON, BROOKLINE = 35, 46  # MassGIS town numbers
+# The City's river outline cuts around Newell Boathouse's dock. Walk draws that dock by hand, over water.
+NEWELL_DOCK = Polygon([(-3617, -3074), (-3531, -3033), (-3623, -2839), (-3726, -2889)])
 
 
 def shape(f):
@@ -116,7 +118,7 @@ def main(folder):
     charles = river.intersection(water.buffer(1))
     land = towns.buffer(60).buffer(-1).intersection(frame).difference(charles).difference(box(7000, -3150, EAST, NORTH))
     land = max(polygons(land), key=lambda p: p.area).union(unary_union([p for p in polygons(land) if p.area > 20000 and p.distance(river) < 5]))
-    land = land.simplify(3)
+    land = unary_union([p for p in polygons(land.difference(NEWELL_DOCK)) if p.area > 5000]).simplify(3)
     shapely.prepare(land)
 
     lidar = {k: np.load(folder / (k + ".npz")) for k in ("b6", "g2", "t5")}
