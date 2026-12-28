@@ -2,16 +2,16 @@
 // boat and the puddles its blades leave. walk.js calls update() as it draws.
 import * as T from "three";
 import timetable from "../river/timetable.json" with { type: "json" };
-import { along, crewsAt, describeCrew, TYPES } from "../river/crews.mjs";
+import { along, crewsAt, describeCrew, shoveOff, TYPES } from "../river/crews.mjs";
 import { crewFleet, seats } from "./rowing-crews.mjs";
-import { lead, pose, RIG } from "./rowing-stroke.mjs";
+import { lead, pose, RIG, SITTING } from "./rowing-stroke.mjs";
 
 export const LEVEL = -4.5; // The river's drawn surface.
 const { sin, cos, PI, hypot } = Math;
 const REACH = { desk: 1900, mobile: 900 }, DETAIL = { desk: 420, mobile: 200 };
 
 // Flat marks on the water. shape 0: a wake, pointing up v. shape 1: a puddle.
-function marks(count) {
+export function marks(count) {
   const geometry = new T.PlaneGeometry(1, 1).rotateX(-PI / 2);
   geometry.setAttribute("mark", new T.InstancedBufferAttribute(new Float32Array(count * 3), 3).setUsage(T.DynamicDrawUsage));
   const material = new T.MeshBasicMaterial({ color: 0xe9f1f2, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
@@ -70,12 +70,15 @@ export function riverCrews(scene, mobile = false) {
       c.seen *= Math.min(1, (reach - far) / 160);
       const T0 = TYPES[c.type], perStroke = c.speed * 60 / (T0.rate * (0.55 + 0.45 * Math.min(1, c.speed / T0.speed))), ux = sin(c.heading), uy = cos(c.heading);
       // Row in place only while moving. At rest the crew sits up with flat blades.
-      const phase = c.still ? 0.62 : c.stroke, ahead = c.still ? 0 : lead(phase, fleet.drive) * perStroke;
-      c.x += ux * ahead;
-      c.y += uy * ahead;
+      const off = shoveOff(seconds - c.start), phase = c.still ? SITTING : c.stroke, ahead = c.still ? 0 : lead(phase, fleet.drive) * perStroke;
+      // Every float here is to starboard, so a shove moves the boat to port.
+      c.x += ux * ahead - uy * off.out;
+      c.y += uy * ahead + ux * off.out;
+      if (off.shoving || c.still) c.shove = off.shoving ? off.u : 0;
       c.phase = phase;
       c.level = LEVEL + 0.02 * sin(seconds * 0.9 + c.id);
-      c.roll = 0.008 * sin(seconds * 1.3 + c.id * 2);
+      // The boat tips toward the dock as everyone leans out.
+      c.roll = 0.008 * sin(seconds * 1.3 + c.id * 2) - (off.shoving ? 0.018 * Math.sin(Math.PI * Math.min(1, off.u * 1.4)) : 0);
       c.pitch = c.still ? 0 : 0.003 * sin(2 * PI * phase);
       shown.push(c);
       if (c.still) continue;

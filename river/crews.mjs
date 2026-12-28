@@ -35,7 +35,7 @@ export const TYPES = {
 export const DOCKS = {
   newell: [{ at: [-3564.3, -3012.8], way: [0.4305, -0.9026], join: 250 }, { at: [-3592.3, -2954.1], way: [0.4305, -0.9026], join: 315 }],
   weld: [{ at: [-2740.6, -3242.3], way: [-0.9877, -0.1564], join: 150 }, { at: [-2661.6, -3229.8], way: [-0.9877, -0.1564], join: 226 }],
-  riverside: [{ at: [-1087.9, -7228.5], way: [0.1615, 0.9869] }, { at: [-1103.2, -7322.3], way: [0.1615, 0.9869] }],
+  riverside: [{ at: [-1106.6, -7342.7], way: [0.1615, 0.9869], join: 85 }],
   cambridge: [{ at: [-5842.7, -2119.9], way: [-0.12, -0.9928], join: 140 }],
   bu: [{ at: [1165.6, -9095.9], way: [-0.9987, 0.0507] }],
   mit: [{ at: [4041.3, -8338.6], way: [-0.9098, -0.415] }],
@@ -103,6 +103,20 @@ export function lane(way, s) {
   return usual + (offset - usual) * hold;
 }
 
+// Floats reach into the lanes. Crews passing another club's dock swing out
+// around it and any boat waiting there.
+const berths = Object.values(DOCKS).flatMap((list) => list.flatMap(({ at, way }) =>
+  [-60, -30, 0, 30, 60].map((d) => ({ list, on: station(at[0] + way[0] * d, at[1] + way[1] * d) }))));
+function swing(offset, s, reach, own) {
+  let shift = 0;
+  for (const { list, on: [b, o] } of berths) {
+    if (list === own) continue;
+    const w = 1 - ease(Math.abs(s - b), 40, 280), side = o > 0 ? 1 : -1, over = (offset - o) * side + reach + 15;
+    if (offset * side > 0 && over * w > Math.abs(shift)) shift = -side * over * w;
+  }
+  return offset + shift;
+}
+
 // Smooth a dense line without moving its ends.
 function soften(line, sigma) {
   const r = Math.ceil(sigma * 2.6), k = Array.from({ length: r + 1 }, (_, i) => exp(-0.5 * (i / sigma) ** 2)), n = line.length;
@@ -140,14 +154,14 @@ function resample(line, step) {
 const GRAIN = 12; // Feet between points of a finished course.
 // One lap from a dock: `high` and `low` are the stations where it turns.
 export function course(dock, type, high, low) {
-  const { length, slot, speed, rate } = TYPES[type], { at, way, join = 430 } = dock, [home, offset] = station(...at);
-  const boston = offset < 0, line = [];
+  const { length, reach: oars, slot, speed, rate } = TYPES[type], { at, way, join = 430 } = dock, [home, offset] = station(...at);
+  const boston = offset < 0, line = [], own = Object.values(DOCKS).find((list) => list.includes(dock));
   // The slot nearer the shore is for the slower boats.
   const along = (dir, a, b) => {
     const side = dir === "up" ? -1 : 1, n = Math.ceil(Math.abs(b - a) / 20);
     for (let i = 0; i <= n; i++) {
       const s = a + ((b - a) * i) / n;
-      line.push(place(s, lane(dir, s) + side * slot * 11.8));
+      line.push(place(s, swing(lane(dir, s) + side * slot * 11.8, s, oars, own)));
     }
   };
   const reach = (d) => [at[0] + way[0] * d, at[1] + way[1] * d];
@@ -190,6 +204,14 @@ export function course(dock, type, high, low) {
 }
 
 export const WAIT = 80; // Seconds a crew sits at the dock before it leaves and after it lands.
+// The last seconds at the dock. Everyone leans out, puts a hand on the float and
+// pushes; the boat slides out and the crew comes up to its first catch. `u` runs
+// 0 to 1 through the shove, and `out` is how many feet the boat has moved off.
+export const SHOVE = 6;
+export function shoveOff(t, far = 5) {
+  const u = clamp((t + SHOVE) / SHOVE);
+  return { u: t < 0 ? u : 1, shoving: t > -SHOVE && t < 0, out: far * ease(u, 0.24, 0.92) * (1 - ease(t, 10, 45)) };
+}
 export const REST = 0.47; // Sitting easy: just past the finish, blades flat.
 // Where the boat is, `t` seconds after it leaves the dock.
 export function along(c, t) {

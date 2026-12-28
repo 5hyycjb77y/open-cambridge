@@ -3,8 +3,9 @@
 // published size: 12 ft long, 4 ft 8 in wide, one sail of about 72 square feet.
 import * as T from "three";
 import { createSailing, describeSailor } from "../river/sailing.mjs";
+import { marks } from "./walk-crews.mjs";
 
-const { sin, PI, hypot, sign } = Math;
+const { sin, cos, PI, hypot, sign } = Math;
 const LEVEL = -4.5, REACH = { desk: 2000, mobile: 1100 };
 
 function mesher() {
@@ -120,6 +121,10 @@ export function techDinghies(scene, moored, mobile = false) {
     group.add(mesh);
     return mesh;
   });
+  // Two wakes to a boat: the long V, and the white water close under the transom.
+  const wakes = marks(count * 2);
+  wakes.name = "Dinghy wakes";
+  group.add(wakes);
   scene.add(group);
   const boat = new T.Matrix4(), part = new T.Matrix4(), out = new T.Matrix4(), e = new T.Euler(), q = new T.Quaternion(), at = new T.Vector3(), size = new T.Vector3();
   const life = { group, shown: [], nearest: Infinity, conditions: null };
@@ -132,12 +137,13 @@ export function techDinghies(scene, moored, mobile = false) {
     life.conditions = conditions;
     cloth.emissiveIntensity = 0.16 * (1 - dim);
     life.nearest = Infinity;
+    wakes.count = 0;
     for (const b of sailing.update(seconds, conditions)) {
       const far = hypot(b.x - x, b.y - y), n = life.shown.length;
       if (far > reach) continue;
       life.nearest = Math.min(life.nearest, far);
       const chop = Math.min(1, conditions.wind / 8);
-      boat.compose(at.set(b.x, LEVEL + 0.06 * chop * sin(seconds * 2.1 + b.i), -b.y), q.setFromEuler(e.set(0.03 * chop * sin(seconds * 1.9 + b.i * 2), -b.heading, b.heel, "YXZ")), size.set(1, 1, 1));
+      boat.compose(at.set(b.x, LEVEL + 0.13 * chop * sin(seconds * 2.1 + b.i), -b.y), q.setFromEuler(e.set(0.055 * chop * sin(seconds * 1.9 + b.i * 2), -b.heading, b.heel, "YXZ")), size.set(1, 1, 1));
       hulls.setMatrixAt(n, boat);
       const lee = sign(b.boom) || 1;
       part.compose(at.set(0, 0, -3.45), q.setFromEuler(e.set(0, b.boom, 0)), size.set(lee * (b.slack ? 0.25 : 1), 1, 1));
@@ -145,7 +151,18 @@ export function techDinghies(scene, moored, mobile = false) {
       part.makeScale(b.rel >= 0 ? 1 : -1, 1, 1);
       crews.setMatrixAt(n, out.multiplyMatrices(boat, part));
       life.shown.push(b);
+      const pace = Math.min(1, b.speed / 7), ux = sin(b.heading), uy = cos(b.heading);
+      for (const [w, l, power] of [[16, 46, 1.1], [6.5, 15, 1.3]]) {
+        const strength = power * pace * pace * (1 - 0.75 * dim) * Math.min(1, (reach - far) / 300);
+        if (strength < 0.03) continue;
+        // It starts at the bow and trails astern.
+        part.compose(at.set(b.x - ux * (l / 2 - 5), LEVEL + 0.04, -(b.y - uy * (l / 2 - 5))), q.setFromEuler(e.set(0, -b.heading, 0)), size.set(w, 1, l));
+        wakes.setMatrixAt(wakes.count, part);
+        wakes.geometry.attributes.mark.setXYZ(wakes.count++, 0, strength, b.i);
+      }
     }
+    wakes.instanceMatrix.needsUpdate = true;
+    wakes.geometry.attributes.mark.needsUpdate = true;
     for (const m of [hulls, sails, crews]) {
       m.count = life.shown.length;
       m.instanceMatrix.needsUpdate = true;

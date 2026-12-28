@@ -58,6 +58,14 @@ test("crews go through the arches and never touch a pier", () => {
   }
 });
 
+test("crews pass outside every float and the boats waiting at it", () => {
+  for (const [club, list] of Object.entries(DOCKS)) for (const { at, way } of list) for (const { name, c, T } of courses) for (let i = 0; i < c.path.length; i++) {
+    if (i * 12 < 300 || c.length - i * 12 < 460) continue; // Their own way out and in.
+    const dx = c.path[i][0] - at[0], dy = c.path[i][1] - at[1], a = dx * way[0] + dy * way[1], out = dx * -way[1] + dy * way[0];
+    if (abs(a) < 60 && abs(out) < 90) assert.ok(out > T.reach + 11.5, `${name} passes ${club} ${out.toFixed(1)} ft out`);
+  }
+});
+
 test("no two boats come close at any time of day", () => {
   for (let t = 5 * 3600; t < 20.2 * 3600; t += 10) {
     const out = crewsAt(timetable, t);
