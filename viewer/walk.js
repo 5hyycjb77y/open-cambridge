@@ -60,6 +60,7 @@ import { createLighting, lightName } from "./lighting.js";
 import { watchLiveWeather, resolveLiveLook } from "./live-weather.js";
 import { createSkyMenu } from "./sky-menu.mjs";
 import { createTimeMachine } from "./time-machine.mjs";
+import { useCampusModel } from "./campus/walk-priority.mjs";
 import { westNear, westBuilding, replacedFence, towerBarrier, world as mitWorld } from "./campus/west-plan.mjs";
 import { drawWestWalk, groves } from "./campus/west-site.mjs";
 import { eastNear, eastBuilding } from "./campus/east-plan.mjs";
@@ -1592,9 +1593,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     if (!westSpec && !(east && eastBuilding(b))) return false;
     if (state.avenue && isNamedAvenueStudy(b)) return false;
     if (records && courtBuildings.get(b[4]) === b[0]) return false;
-    // The east schedule uses a repeating facade for most labs and offices.
-    // Retain newer district drawings there. The Kendall headhouse has its own model.
-    return westSpec || b[4] === 17920 || !state.districts || !districtStudy(b, terrain.enabled);
+    const study = state.districts && districtStudy(b, terrain.enabled);
+    return useCampusModel(b[4], westSpec, study);
   }) : [];
   const campus = new Set(campusRows);
   const group = campus.size ? localRows.filter(b => !campus.has(b)) : localRows;

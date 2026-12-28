@@ -76,3 +76,7 @@ python3 atlas.py --ui-only
 node --test viewer/mit-west.test.mjs
 python3 check_project.py --viewer
 ```
+
+### Overlapping Walk drawings
+
+W36 uses City row 3838, building 708-2, map–lot 57-173. Its 15.7 ft display height is an estimate. Walk gives an active, individually fitted higher-education drawing priority over the campus treatment on the same footprint. The campus treatment remains available when that drawing is absent or its survey or terrain checks fail. Geometry continues to show the City record.

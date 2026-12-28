@@ -140,3 +140,25 @@ test("the modeled dorms retain their stepped roofs and original mesh identities"
   assert.ok(roofs[17186][1].find(([h]) => h === 54.1)[1][0][0].every(([, z]) => z < 1176));
   assert.equal(byRow.get(16847)[6], null);
 });
+
+import { useCampusModel } from "./campus/walk-priority.mjs";
+import { districtStudy } from "./districts.mjs";
+import { higherEd } from "./higher-ed/index.mjs";
+
+test("active higher education drawings take priority over campus treatments", () => {
+  const w36 = byRow.get(3838);
+  assert.equal(w36[0], "708-2");
+  assert.equal(P[w36[5][0][0]][2], "F_765607_2956345");
+  assert.ok(westBuilding(w36));
+  assert.ok(useCampusModel(3838, westBuilding(w36), undefined));
+  for (const group of higherEd) for (const study of Object.values(group.studies)) {
+    // Exercise a future overlap without changing the registered survey or its row.
+    assert.equal(useCampusModel(3838, westBuilding(w36), study), false);
+    assert.equal(useCampusModel(17920, false, study), false);
+  }
+  const west = byRow.get(4006);
+  assert.ok(districtStudy(west));
+  assert.ok(useCampusModel(4006, westBuilding(west), districtStudy(west)));
+  assert.equal(useCampusModel(3979, false, districtStudy(byRow.get(3979))), false);
+  assert.ok(useCampusModel(17920, false, districtStudy(byRow.get(17920))));
+});
