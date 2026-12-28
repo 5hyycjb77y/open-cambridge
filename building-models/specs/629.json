@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "e2fe7afb93278b08485f96683c4ba4b146006eaa",
+   "commit": "d53691c16d972194e27d369cfe4692171031fe43",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "f97d6a04a29e"
   },
   "built": "2026-12-28",
   "reading": {
@@ -127,18 +127,33 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.9410396378372536,
+    -1.193716031865694,
+    1.50207108796175,
+    -34.960925771785796,
+    6.921271554774481,
+    5.32912562043745,
+    1101.088921328652
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.4887287441562416,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "303 Columbia St",
   "notes": [
    "The photo is matched by the 19 ft gable end, the outside stair climbing beside its left wall to a small roofed landing, and the footprint's bump and mapped stair in the same place. This is the only building on its lot.",
    "Read from the photo: two upper windows, the joined group on the main floor, two basement windows, the brick basement and the wood shingles. The stair, landing height and landing roof come from the laser.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/3557.jpg (SHA-256 b8338b7337be068878bec52ba073f28cffa8929ef70c58c18f21712a682795d0, date unknown), corners missed by a median 3.5 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -149,25 +164,104 @@
    "The left, right and back walls are not in the photo. Windows on the right and back walls are guesses. Nothing is drawn on the left wall, where there must at least be a door onto the landing.",
    "The landing posts are guesses."
   ],
-  "colors": {
-   "shingle": "#54463f",
-   "trim": "#dce5e1",
-   "frame": "#dce5e1"
+  "corners": {
+   "A.fl": [
+    -14.3,
+    9.1,
+    18.1
+   ],
+   "A.fr": [
+    -14.3,
+    -9.9,
+    18.2
+   ],
+   "A.bl": [
+    14.2,
+    9.1,
+    18.1
+   ],
+   "A.br": [
+    14.2,
+    -9.9,
+    18.2
+   ],
+   "A.r0": [
+    -14.3,
+    -0.6,
+    24.6
+   ],
+   "A.r1": [
+    14.2,
+    -0.6,
+    24.6
+   ]
   },
-  "paint": [
-   {
-    "on": "A",
-    "z": [
-     -5,
-     5.3
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      382,
+      158,
+      -15.4,
+      10.2,
+      17.9
+     ],
+     [
+      348,
+      532,
+      -1.9,
+      12.6,
+      14.1
+     ],
+     [
+      322,
+      724,
+      -2.3,
+      12.6,
+      8.8
+     ],
+     [
+      316,
+      837,
+      -1.8,
+      12.2,
+      5.8
+     ],
+     [
+      394,
+      852,
+      -14.3,
+      9.1,
+      5.3
+     ],
+     [
+      1334,
+      854,
+      -14.3,
+      -9.9,
+      5.3
+     ]
     ],
-    "color": "#8a5a48"
+    "edges": [
+     [
+      437,
+      228,
+      394,
+      852,
+      -14.3,
+      9.1
+     ],
+     [
+      1328,
+      788,
+      1340,
+      985,
+      -14.3,
+      -9.9
+     ]
+    ]
    }
-  ],
-  "blank": [
-   "left A"
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -356,143 +450,59 @@
     "square": true,
     "material": "trim",
     "from": "guess"
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -14.3,
-    "from": "photo",
-    "box": [
-     1.99,
-     5.06,
-     0.14,
-     5.13
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -14.3,
-    "from": "photo",
-    "box": [
-     -4.32,
-     -1.15,
-     -0.2,
-     5.14
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 3",
-    "wall": "front",
-    "at": -14.3,
-    "from": "photo",
-    "panes": 3,
-    "box": [
-     -4.61,
-     5.35,
-     7.64,
-     13.24
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 14.2,
-    "centers": [
-     -4.9,
-     4.1
-    ],
-    "width": 3.2,
-    "z": [
-     -0.0,
-     5.1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 1",
-    "wall": "back",
-    "at": 14.2,
-    "centers": [
-     -4.9,
-     4.1
-    ],
-    "width": 2.8,
-    "z": [
-     9.7,
-     14.8
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 2",
-    "wall": "right",
-    "at": -9.9,
-    "centers": [
-     -9.2,
-     -0.1,
-     9.1
-    ],
-    "width": 3.2,
-    "z": [
-     -0.0,
-     5.1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 3",
-    "wall": "right",
-    "at": -9.9,
-    "centers": [
-     -9.2,
-     -0.1,
-     9.1
-    ],
-    "width": 2.8,
-    "z": [
-     9.7,
-     14.8
-    ]
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -14.3,
-    9.1,
-    18.1
-   ],
-   "A.fr": [
-    -14.3,
-    -9.9,
-    18.2
-   ],
-   "A.bl": [
-    14.2,
-    9.1,
-    18.1
-   ],
-   "A.br": [
-    14.2,
-    -9.9,
-    18.2
-   ],
-   "A.r0": [
-    -14.3,
-    -0.6,
-    24.6
-   ],
-   "A.r1": [
-    14.2,
-    -0.6,
-    24.6
-   ]
-  }
+  "colors": {
+   "shingle": "#54463f",
+   "trim": "#dce5e1",
+   "frame": "#dce5e1"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      628,
+      862,
+      791,
+      1151
+     ],
+     [
+      950,
+      862,
+      1114,
+      1151
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      629,
+      439,
+      1104,
+      738
+     ]
+    ],
+    "panes": 3,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     5.3
+    ],
+    "color": "#8a5a48"
+   }
+  ],
+  "blank": [
+   "left A"
+  ],
+  "fill": true
  }
 }

@@ -37,9 +37,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -88,18 +88,33 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2590257959614208,
+    -0.6054688458233517,
+    0.6787063663198222,
+    -33.20902899820995,
+    -30.162299901302134,
+    3.6560635385726292,
+    1384.1117994108527
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.053275343035514,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "232 Norfolk St",
   "notes": [
    "The photo, stamped 07/31/2013, shows number 230 by the door. It is matched to this footprint, not the 2,739 sq ft building on the same lot, by its 28.6 by 16.6 ft two-story box, its roof sloping gently away from the yard, the low garage 3 ft to the left and the tall brick building behind it, all of which the laser and footprints show.",
    "Read from the photo: seven windows, the door and its hood on the yard wall, one window on the right wall, the white cornice band and the red foundation.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/4138.jpg (SHA-256 529488337f63ff50b33b6256ca68ce7d2d009d9fee7dffc6abb5becc25382197, date unknown), corners missed by a median 6.1 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -108,32 +123,108 @@
    "The chimney is from the 2021 laser and is not visible in the photo.",
    "Muntins are only drawn on the three windows where they can be seen."
   ],
-  "colors": {
-   "wood": "#8f949e",
-   "trim": "#e2e2e0",
-   "frame": "#9aa2a6",
-   "door": "#d9d9d4"
+  "corners": {
+   "A.fl": [
+    -8.3,
+    14.2,
+    23.2
+   ],
+   "A.fr": [
+    -8.3,
+    -14.3,
+    23.1
+   ],
+   "A.bl": [
+    8.2,
+    14.2,
+    21.8
+   ],
+   "A.br": [
+    8.2,
+    -14.3,
+    21.8
+   ],
+   "c1.fl": [
+    0.5,
+    5.3,
+    25.1
+   ],
+   "c1.fr": [
+    0.5,
+    2.6,
+    25.1
+   ],
+   "c1.bl": [
+    2.7,
+    5.3,
+    25.1
+   ],
+   "c1.br": [
+    2.7,
+    2.6,
+    25.1
+   ]
   },
-  "paint": [
-   {
-    "on": "A",
-    "z": [
-     -5,
-     0.8
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      943,
+      21,
+      -9,
+      -14.4,
+      23.2
+     ],
+     [
+      302,
+      369,
+      -9,
+      14.4,
+      23.2
+     ],
+     [
+      1275,
+      303,
+      8.9,
+      -14.4,
+      21.6
+     ],
+     [
+      309,
+      1031,
+      -8,
+      14.2,
+      -0.4
+     ]
     ],
-    "color": "#7a3a3a"
-   },
-   {
-    "on": "A",
-    "z": [
-     21.2,
-     24
-    ],
-    "color": "#e2e2e0",
-    "wall": "front"
+    "edges": [
+     [
+      980,
+      98,
+      1036,
+      1022,
+      -8,
+      -14.2
+     ],
+     [
+      338,
+      406,
+      318,
+      849,
+      -8,
+      14.2
+     ],
+     [
+      1275,
+      315,
+      1329,
+      917,
+      8.6,
+      -14.2
+     ]
+    ]
    }
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -183,284 +274,128 @@
      "out": 0.12
     },
     "from": "laser"
-   },
+   }
+  ],
+  "colors": {
+   "wood": "#8f949e",
+   "trim": "#e2e2e0",
+   "frame": "#9aa2a6",
+   "door": "#d9d9d4"
+  },
+  "openings": [
    {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -8.0,
-    "from": "photo",
-    "grid": [
-     2,
-     1
+    "on": "front A",
+    "px": [
+     [
+      386,
+      428,
+      436,
+      575
+     ],
+     [
+      550,
+      357,
+      622,
+      529
+     ],
+     [
+      689,
+      297,
+      783,
+      478
+     ],
+     [
+      812,
+      242,
+      932,
+      433
+     ],
+     [
+      378,
+      706,
+      430,
+      885
+     ],
+     [
+      549,
+      674,
+      623,
+      882
+     ],
+     [
+      697,
+      645,
+      794,
+      878
+     ]
     ],
-    "box": [
-     7.43,
-     10.56,
-     14.16,
-     19.98
-    ]
+    "door": []
    },
    {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -8.0,
-    "from": "photo",
-    "grid": [
-     2,
-     1
+    "on": "front A",
+    "door": [
+     [
+      878,
+      665,
+      994,
+      981
+     ]
     ],
-    "box": [
-     -1.65,
-     1.52,
-     13.83,
-     19.92
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 3",
-    "wall": "front",
-    "at": -8.0,
-    "from": "photo",
-    "box": [
-     -7.79,
-     -4.58,
-     13.9,
-     19.87
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 4",
-    "wall": "front",
-    "at": -8.0,
-    "from": "photo",
-    "box": [
-     -12.46,
-     -9.11,
-     13.9,
-     19.89
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 5",
-    "wall": "front",
-    "at": -8.0,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "box": [
-     7.54,
-     10.7,
-     4.3,
-     10.27
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 6",
-    "wall": "front",
-    "at": -8.0,
-    "from": "photo",
-    "box": [
-     -1.46,
-     1.64,
-     4.08,
-     10.14
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 7",
-    "wall": "front",
-    "at": -8.0,
-    "from": "photo",
-    "box": [
-     -7.62,
-     -4.53,
-     3.95,
-     10.08
-    ]
-   },
-   {
-    "type": "door",
-    "name": "front A door 1",
-    "wall": "front",
-    "at": -8.0,
-    "from": "photo",
     "hood": true,
-    "box": [
-     -13.14,
-     -10.51,
-     1.62,
-     8.72
-    ]
+    "px": []
    },
    {
-    "type": "window",
-    "name": "right A window 1",
-    "wall": "right",
-    "at": -14.2,
-    "from": "photo",
-    "box": [
-     4.67,
-     7.64,
-     5.99,
-     8.61
-    ]
-   },
-   {
-    "type": "block",
-    "name": "front A door 1 landing",
-    "wall": "front",
-    "area": [
-     -11.0,
-     -8.0,
-     -13.74,
-     -9.91
+    "on": "right A",
+    "px": [
+     [
+      1258,
+      692,
+      1310,
+      788
+     ]
     ],
-    "z": [
-     "ground",
-     1.62
-    ],
-    "material": "concrete",
-    "from": "photo"
-   },
-   {
-    "type": "steps",
-    "name": "front A door 1 steps",
-    "wall": "front",
-    "at": -11.0,
-    "z": 1.62,
-    "span": [
-     -13.74,
-     -9.91
-    ],
-    "count": 3,
-    "material": "concrete",
-    "from": "guess"
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 8.6,
-    "centers": [
-     -9.1,
-     0.1,
-     9.2
-    ],
-    "width": 3.1,
-    "z": [
-     4.1,
-     10.1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 1",
-    "wall": "back",
-    "at": 8.6,
-    "centers": [
-     -9.1,
-     0.1,
-     9.2
-    ],
-    "width": 3.2,
-    "z": [
-     13.9,
-     19.9
-    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "front A window 1": {
     "grid": [
      2,
      1
     ]
    },
-   {
-    "type": "fill",
-    "name": "left A 2",
-    "wall": "left",
-    "at": 14.2,
-    "centers": [
-     -3.8
-    ],
-    "width": 3.2,
-    "z": [
-     4.1,
-     10.1
-    ],
+   "front A window 2": {
     "grid": [
      2,
      1
     ]
    },
-   {
-    "type": "fill",
-    "name": "left A 3",
-    "wall": "left",
-    "at": 14.2,
-    "centers": [
-     -3.8
-    ],
-    "width": 3.1,
-    "z": [
-     13.9,
-     19.9
-    ],
+   "front A window 5": {
     "grid": [
      2,
      1
     ]
    }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.8
+    ],
+    "color": "#7a3a3a"
+   },
+   {
+    "on": "A",
+    "z": [
+     21.2,
+     24
+    ],
+    "color": "#e2e2e0",
+    "wall": "front"
+   }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -8.3,
-    14.2,
-    23.2
-   ],
-   "A.fr": [
-    -8.3,
-    -14.3,
-    23.1
-   ],
-   "A.bl": [
-    8.2,
-    14.2,
-    21.8
-   ],
-   "A.br": [
-    8.2,
-    -14.3,
-    21.8
-   ],
-   "c1.fl": [
-    0.5,
-    5.3,
-    25.1
-   ],
-   "c1.fr": [
-    0.5,
-    2.6,
-    25.1
-   ],
-   "c1.bl": [
-    2.7,
-    5.3,
-    25.1
-   ],
-   "c1.br": [
-    2.7,
-    2.6,
-    25.1
-   ]
-  }
+  "fill": true
  }
 }

@@ -50,9 +50,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -102,15 +102,32 @@
  "gate": {
   "pass": false,
   "why": [
-   "no camera"
+   "almost no openings read"
   ]
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7232570963199025,
+    -1.2499778806635253,
+    1.861738979145627,
+    -50.8749545661052,
+    31.78091733972731,
+    -0.3234805035850154,
+    1847.4802177371241
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.371199237498739,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "24 Kelly Rd",
   "notes": [
    "Rear house of two on the lot, a modern house with horizontal boards, vertical battens and separate roof levels. It matches the laser closely: two front blocks at 31 ft with a recess between, a step down to 26 ft at the right, a planted ledge at 14 ft in the recess, and a tall bay on the left side. The main masses were redrawn from the laser because the draft joined several roofs.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/192616.jpg (SHA-256 ff35e11165a8a045d6bfd5c6b87b79bc6292f4a5b44845083e4177a753c70b4a, date unknown), corners missed by a median 4.4 px of 1600. Photo check before that: flagged (almost no openings read).",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -120,16 +137,176 @@
    "The ground floor is mostly hidden by a fence and an entrance canopy. The front door was not drawn. Only some of the vertical battens are drawn.",
    "The photo check flagged that almost no openings were read. Only two windows can be seen, and both are drawn. The recess window continues out of sight to the left."
   ],
-  "colors": {
-   "wood": "#a3917c",
-   "trim": "#6b6e74",
-   "roof": "#7a7875",
-   "frame": "#a8703f"
+  "corners": {
+   "A.fl": [
+    -12.9,
+    12.0,
+    30.7
+   ],
+   "A.fr": [
+    -12.9,
+    -13.0,
+    30.7
+   ],
+   "A.bl": [
+    15.6,
+    12.0,
+    30.7
+   ],
+   "A.br": [
+    15.6,
+    -13.0,
+    30.7
+   ],
+   "B.fl": [
+    -17.4,
+    12.0,
+    31.6
+   ],
+   "B.fr": [
+    -17.4,
+    1.0,
+    31.6
+   ],
+   "B.bl": [
+    -12.9,
+    12.0,
+    31.6
+   ],
+   "B.br": [
+    -12.9,
+    1.0,
+    31.6
+   ],
+   "C.fl": [
+    12.1,
+    25.0,
+    10.1
+   ],
+   "C.fr": [
+    12.1,
+    12.0,
+    10.1
+   ],
+   "C.bl": [
+    15.6,
+    25.0,
+    10.1
+   ],
+   "C.br": [
+    15.6,
+    12.0,
+    10.1
+   ],
+   "d1.fl": [
+    -0.5,
+    2.4,
+    32.4
+   ],
+   "d1.fr": [
+    -0.5,
+    -1.6,
+    32.4
+   ],
+   "d1.bl": [
+    12.7,
+    2.4,
+    32.4
+   ],
+   "d1.br": [
+    12.7,
+    -1.6,
+    32.4
+   ],
+   "c2.fl": [
+    12.2,
+    15.6,
+    18.4
+   ],
+   "c2.fr": [
+    12.2,
+    12.2,
+    18.4
+   ],
+   "c2.bl": [
+    14.1,
+    15.6,
+    18.4
+   ],
+   "c2.br": [
+    14.1,
+    12.2,
+    18.4
+   ]
   },
-  "blank": [
-   "front A"
-  ],
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1095,
+      97,
+      -17.3,
+      0.8,
+      32.6
+     ],
+     [
+      1257,
+      185,
+      -17.3,
+      -5.5,
+      32.6
+     ],
+     [
+      1350,
+      229,
+      -17.3,
+      -9.5,
+      32.6
+     ],
+     [
+      1366,
+      383,
+      -17.3,
+      -9.5,
+      27.0
+     ]
+    ],
+    "edges": [
+     [
+      788,
+      6,
+      724,
+      972,
+      -17.3,
+      12.0
+     ],
+     [
+      1098,
+      98,
+      1111,
+      1108,
+      -17.3,
+      0.8
+     ],
+     [
+      1258,
+      187,
+      1312,
+      1108,
+      -17.3,
+      -5.5
+     ],
+     [
+      1350,
+      229,
+      1428,
+      1108,
+      -17.3,
+      -9.5
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -497,30 +674,32 @@
     "name": "front window",
     "wall": "front",
     "at": -17.2,
+    "px": [
+     "photo-0",
+     748,
+     544,
+     817,
+     655
+    ],
     "style": "casement",
     "trim": "none",
-    "from": "photo",
-    "box": [
-     9.98,
-     11.98,
-     13.75,
-     16.0
-    ]
+    "from": "photo"
    },
    {
     "type": "window",
     "name": "recess window",
     "wall": "front",
     "at": -12.7,
+    "px": [
+     "photo-0",
+     1114,
+     576,
+     1163,
+     753
+    ],
     "style": "casement",
     "trim": "none",
-    "from": "photo",
-    "box": [
-     -5.13,
-     -3.37,
-     15.33,
-     20.48
-    ]
+    "from": "photo"
    },
    {
     "type": "block",
@@ -555,109 +734,16 @@
     "from": "photo"
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -12.9,
-    12.0,
-    30.7
-   ],
-   "A.fr": [
-    -12.9,
-    -13.0,
-    30.7
-   ],
-   "A.bl": [
-    15.6,
-    12.0,
-    30.7
-   ],
-   "A.br": [
-    15.6,
-    -13.0,
-    30.7
-   ],
-   "B.fl": [
-    -17.4,
-    12.0,
-    31.6
-   ],
-   "B.fr": [
-    -17.4,
-    1.0,
-    31.6
-   ],
-   "B.bl": [
-    -12.9,
-    12.0,
-    31.6
-   ],
-   "B.br": [
-    -12.9,
-    1.0,
-    31.6
-   ],
-   "C.fl": [
-    12.1,
-    25.0,
-    10.1
-   ],
-   "C.fr": [
-    12.1,
-    12.0,
-    10.1
-   ],
-   "C.bl": [
-    15.6,
-    25.0,
-    10.1
-   ],
-   "C.br": [
-    15.6,
-    12.0,
-    10.1
-   ],
-   "d1.fl": [
-    -0.5,
-    2.4,
-    32.4
-   ],
-   "d1.fr": [
-    -0.5,
-    -1.6,
-    32.4
-   ],
-   "d1.bl": [
-    12.7,
-    2.4,
-    32.4
-   ],
-   "d1.br": [
-    12.7,
-    -1.6,
-    32.4
-   ],
-   "c2.fl": [
-    12.2,
-    15.6,
-    18.4
-   ],
-   "c2.fr": [
-    12.2,
-    12.2,
-    18.4
-   ],
-   "c2.bl": [
-    14.1,
-    15.6,
-    18.4
-   ],
-   "c2.br": [
-    14.1,
-    12.2,
-    18.4
-   ]
-  }
+  "colors": {
+   "wood": "#a3917c",
+   "trim": "#6b6e74",
+   "roof": "#7a7875",
+   "frame": "#a8703f"
+  },
+  "openings": [],
+  "blank": [
+   "front A"
+  ],
+  "fill": false
  }
 }

@@ -61,9 +61,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "b28d53f56fcffdd0124d2765060b59b5cd26413a",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -105,10 +105,28 @@
  "gate": {
   "pass": false,
   "why": [
-   "no camera"
+   "almost no openings read"
   ]
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.4196798035014113,
+    -0.706183559555567,
+    0.6974721842857944,
+    -34.504087532701526,
+    -21.038521800312548,
+    4.953005226073241,
+    948.2267140058384
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.9853206010884215,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "209 Otis St, utility building",
   "slice": 6,
@@ -118,7 +136,6 @@
    "The front with its door, the right side and the concrete slab were read from photo-0. The door is a flush metal leaf. It has no glass. Its warning signs are left out.",
    "The upper part of the back wall and right wall is visible in photo-1 (https://housing.crschmidt.net/cambma-images-2021/1811.jpg, SHA-256 1ee00cca86053feb5a18e0573d98738fb64e7cd136ace2fc421c460e025e5984, taken 2018-12-03). That photo is too small to measure details.",
    "The photo check flags 'almost no openings read' because the building has one door and no window in view.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/1811.jpg (SHA-256 4342d924f6d01c5779a551437fb7b4f5acd29b61b4f0c2967a4f206eb5863a7c, date unknown), corners missed by a median 3.0 px of 1600. Photo check before that: flagged (almost no openings read).",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -135,13 +152,96 @@
    "concrete": "#a89a80",
    "frame": "#5d6675"
   },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      780.0,
+      464.6,
+      -9.15,
+      -0.13,
+      10.66
+     ],
+     [
+      965.2,
+      464.0,
+      -9.15,
+      -7.45,
+      9.61
+     ],
+     [
+      626.2,
+      505.5,
+      -9.15,
+      7.8,
+      9.91
+     ],
+     [
+      1159.4,
+      508.3,
+      9.15,
+      -7.45,
+      9.61
+     ],
+     [
+      964.0,
+      772.3,
+      -9,
+      -7.2,
+      0.5
+     ],
+     [
+      632.3,
+      744.0,
+      -9,
+      7.6,
+      0.5
+     ],
+     [
+      1157.5,
+      720.6,
+      9,
+      -7.2,
+      0.5
+     ]
+    ],
+    "edges": [
+     [
+      962.5,
+      473.8,
+      964.0,
+      770.8,
+      -9,
+      -7.2
+     ],
+     [
+      630.2,
+      511.4,
+      632.3,
+      743.1,
+      -9,
+      7.6
+     ],
+     [
+      1156.3,
+      516.9,
+      1157.5,
+      718.5,
+      9,
+      -7.2
+     ]
+    ]
+   }
+  },
   "blank": [
    "left A",
    "right A",
    "back A",
    "front A"
   ],
-  "photos": {},
+  "fill": false,
+  "stoop": false,
+  "corners": {},
   "parts": [
    {
     "type": "mass",
@@ -182,15 +282,16 @@
     "name": "metal door",
     "wall": "front",
     "at": -9,
+    "px": [
+     "photo-0",
+     829.8,
+     508.3,
+     914.5,
+     761.5
+    ],
     "trim": "none",
     "glass_from": 0.9,
-    "from": "photo",
-    "box": [
-     -5.38,
-     -2.3,
-     0.66,
-     8.87
-    ]
+    "from": "photo"
    },
    {
     "type": "block",
@@ -1805,9 +1906,6 @@
     "material": "trim",
     "from": "photo"
    }
-  ],
-  "fill": false,
-  "stoop": false,
-  "corners": {}
+  ]
  }
 }

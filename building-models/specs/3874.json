@@ -57,9 +57,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -108,12 +108,28 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2146815470553536,
+    -1.0717689255733387,
+    1.1229415550965287,
+    -76.71472462847086,
+    -10.267656001104989,
+    1.0897461099694137,
+    1344.927198403742
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 11.656050925112122,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "117 Hamilton St",
   "notes": [
@@ -121,7 +137,6 @@
    "The second assessor photo shows a brick building on another lot and was not used.",
    "The draft main block was shortened on the left: the laser shows only a low roof of about 6.7 ft there. The right rear bump is 5.5 ft high in the laser, not two stories.",
    "Read from the photo: two upper windows, one lower right window, two doors, two windows in the orange wood front, wall colors.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/184430.jpg (SHA-256 eae131009fc1c9c4bfd2041629dc3f07db7caeb380cc904ddcd7226727b7bc8f, date unknown), corners missed by a median 11.7 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -131,32 +146,139 @@
    "The step in the front of the one-story part is from the City footprint and laser. The tree trunk hides it.",
    "The skylight on the front roof slope is visible but not modeled."
   ],
-  "colors": {
-   "wood": "#737b89",
-   "trim": "#d9d6d2",
-   "frame": "#d9d6d2",
-   "door": "#a9b3bc",
-   "roof": "#858b95"
+  "corners": {
+   "A.fl": [
+    -7.5,
+    18.9,
+    19.1
+   ],
+   "A.fr": [
+    -7.5,
+    -18.1,
+    19.1
+   ],
+   "A.bl": [
+    11.0,
+    18.9,
+    19.5
+   ],
+   "A.br": [
+    11.0,
+    -18.1,
+    19.5
+   ],
+   "A.r0": [
+    2.0,
+    -18.1,
+    25.3
+   ],
+   "A.r1": [
+    2.0,
+    18.9,
+    25.3
+   ],
+   "B.fl": [
+    -12.0,
+    18.9,
+    11.5
+   ],
+   "B.fr": [
+    -12.0,
+    -9.1,
+    11.5
+   ],
+   "B.bl": [
+    -7.5,
+    18.9,
+    12.2
+   ],
+   "B.br": [
+    -7.5,
+    -9.1,
+    12.2
+   ]
   },
-  "paint": [
-   {
-    "on": "B",
-    "z": [
-     -5,
-     14
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      958,
+      481,
+      -14.5,
+      -9.1,
+      11.0
+     ],
+     [
+      970,
+      458,
+      -7.5,
+      -9.1,
+      12.2
+     ],
+     [
+      399,
+      484,
+      -12.4,
+      19.0,
+      11.4
+     ],
+     [
+      1120,
+      272,
+      2.0,
+      -18.1,
+      25.4
+     ],
+     [
+      1129,
+      303,
+      -7.5,
+      -18.1,
+      19.1
+     ],
+     [
+      164,
+      746,
+      -45.4,
+      10.3,
+      -0.3
+     ],
+     [
+      953,
+      668,
+      -14.2,
+      -8.8,
+      1.7
+     ]
     ],
-    "color": "#c07a45"
-   },
-   {
-    "on": "front step",
-    "z": [
-     -5,
-     14
-    ],
-    "color": "#c07a45"
+    "edges": [
+     [
+      1121,
+      332,
+      1121,
+      449,
+      -6.7,
+      -17.3
+     ],
+     [
+      955,
+      492,
+      955,
+      665,
+      -14.2,
+      -8.8
+     ],
+     [
+      164,
+      431,
+      164,
+      738,
+      -45.4,
+      10.3
+     ]
+    ]
    }
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -250,7 +372,7 @@
    },
    {
     "type": "mass",
-    "name": "side bay 1",
+    "name": "bay 1",
     "area": [
      [
       2.8,
@@ -324,280 +446,105 @@
     "roof": "roof",
     "overhang": 0.3,
     "from": "laser"
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -6.7,
-    "from": "photo",
-    "grid": [
-     3,
-     2
-    ],
-    "box": [
-     -3.59,
-     -0.73,
-     13.35,
-     18.34
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -6.7,
-    "from": "photo",
-    "grid": [
-     3,
-     2
-    ],
-    "box": [
-     -12.17,
-     -9.19,
-     13.13,
-     18.53
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 3",
-    "wall": "front",
-    "at": -6.7,
-    "from": "photo",
-    "grid": [
-     3,
-     2
-    ],
-    "box": [
-     -12.3,
-     -9.35,
-     5.14,
-     10.72
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front front step window 1",
-    "wall": "front",
-    "at": -14.2,
-    "from": "photo",
-    "style": "casement",
-    "box": [
-     1.13,
-     4.33,
-     4.46,
-     9.5
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front front step window 2",
-    "wall": "front",
-    "at": -14.2,
-    "from": "photo",
-    "style": "casement",
-    "box": [
-     -7.49,
-     -4.41,
-     4.29,
-     9.33
-    ]
-   },
-   {
-    "type": "door",
-    "name": "front front step door 1",
-    "wall": "front",
-    "at": -14.2,
-    "from": "photo",
-    "style": "casement",
-    "box": [
-     -2.85,
-     -0.37,
-     2.65,
-     9.69
-    ]
-   },
-   {
-    "type": "door",
-    "name": "front B door 1",
-    "wall": "front",
-    "at": -12.1,
-    "from": "photo",
-    "box": [
-     7.19,
-     10.24,
-     2.51,
-     9.65
-    ]
-   },
-   {
-    "type": "block",
-    "name": "front front step door 1 landing",
-    "wall": "front",
-    "area": [
-     -17.2,
-     -14.2,
-     -3.45,
-     0.22999999999999998
-    ],
-    "z": [
-     "ground",
-     2.65
-    ],
-    "material": "concrete",
-    "from": "photo"
-   },
-   {
-    "type": "steps",
-    "name": "front front step door 1 steps",
-    "wall": "front",
-    "at": -17.2,
-    "z": 2.65,
-    "span": [
-     -3.45,
-     0.22999999999999998
-    ],
-    "count": 4,
-    "material": "concrete",
-    "from": "guess"
-   },
-   {
-    "type": "block",
-    "name": "front B door 1 landing",
-    "wall": "front",
-    "area": [
-     -15.1,
-     -12.1,
-     6.590000000000001,
-     10.84
-    ],
-    "z": [
-     "ground",
-     2.51
-    ],
-    "material": "concrete",
-    "from": "photo"
-   },
-   {
-    "type": "steps",
-    "name": "front B door 1 steps",
-    "wall": "front",
-    "at": -15.1,
-    "z": 2.51,
-    "span": [
-     6.590000000000001,
-     10.84
-    ],
-    "count": 4,
-    "material": "concrete",
-    "from": "guess"
-   },
-   {
-    "type": "fill",
-    "name": "right A 0",
-    "wall": "right",
-    "at": -17.3,
-    "centers": [
-     -1.7
-    ],
-    "width": 3.0,
-    "z": [
-     4.5,
-     9.5
-    ],
-    "grid": [
-     3,
-     2
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 1",
-    "wall": "right",
-    "at": -17.3,
-    "centers": [
-     -1.7
-    ],
-    "width": 3.0,
-    "z": [
-     13.2,
-     18.4
-    ],
-    "grid": [
-     3,
-     2
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "left B 2",
-    "wall": "left",
-    "at": 18.2,
-    "centers": [
-     -6.4
-    ],
-    "width": 3.2,
-    "z": [
-     4.5,
-     9.5
-    ],
-    "style": "casement"
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -7.5,
-    18.9,
-    19.1
-   ],
-   "A.fr": [
-    -7.5,
-    -18.1,
-    19.1
-   ],
-   "A.bl": [
-    11.0,
-    18.9,
-    19.5
-   ],
-   "A.br": [
-    11.0,
-    -18.1,
-    19.5
-   ],
-   "A.r0": [
-    2.0,
-    -18.1,
-    25.3
-   ],
-   "A.r1": [
-    2.0,
-    18.9,
-    25.3
-   ],
-   "B.fl": [
-    -12.0,
-    18.9,
-    11.5
-   ],
-   "B.fr": [
-    -12.0,
-    -9.1,
-    11.5
-   ],
-   "B.bl": [
-    -7.5,
-    18.9,
-    12.2
-   ],
-   "B.br": [
-    -7.5,
-    -9.1,
-    12.2
-   ]
-  }
+  "colors": {
+   "wood": "#737b89",
+   "trim": "#d9d6d2",
+   "frame": "#d9d6d2",
+   "door": "#a9b3bc",
+   "roof": "#858b95"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      800,
+      358,
+      855,
+      449
+     ],
+     [
+      960,
+      347,
+      1020,
+      447
+     ],
+     [
+      966,
+      495,
+      1026,
+      601
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front front step",
+    "px": [
+     [
+      676,
+      508,
+      743,
+      612
+     ],
+     [
+      858,
+      506,
+      926,
+      612
+     ]
+    ],
+    "style": "casement",
+    "door": [
+     [
+      773,
+      501,
+      827,
+      649
+     ]
+    ]
+   },
+   {
+    "on": "front B",
+    "door": [
+     [
+      570,
+      514,
+      630,
+      656
+     ]
+    ],
+    "px": []
+   }
+  ],
+  "windows": {
+   "front A window *": {
+    "grid": [
+     3,
+     2
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "B",
+    "z": [
+     -5,
+     14
+    ],
+    "color": "#c07a45"
+   },
+   {
+    "on": "front step",
+    "z": [
+     -5,
+     14
+    ],
+    "color": "#c07a45"
+   }
+  ],
+  "fill": true
  }
 }

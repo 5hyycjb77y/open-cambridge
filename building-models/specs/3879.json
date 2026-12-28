@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -121,19 +121,34 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.0854611325578214,
+    -0.7575383097464464,
+    0.9892575873297899,
+    -49.94842034520038,
+    -21.840809577686915,
+    2.642499668777736,
+    1153.4568365560558
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.794022126440921,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "456 Putnam Ave",
   "notes": [
    "Photo match: only building on its lot. Gable front with a full-width front porch, a two-story side wing with a flat roof set back on the right, and a neighbor close on the right all agree with the footprint and laser.",
    "Main front and right walls were set 1 to 1.8 ft inside the laser roof edge, as the photo shows deep eaves. The footprint is nearer the eave line.",
    "Read from the photo: attic window, two second-floor windows, two porch windows, four right-side windows, one front and one side window on the right wing, white shutters, porch posts, right-hand rail.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/6096.jpg (SHA-256 46efca4e74b330f387aaf283cbf32a807f148de6e4b96a5badf0d70eb7013a72, date unknown), corners missed by a median 5.8 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -144,14 +159,177 @@
    "A white window frame low on the right side of the wing is mostly behind a parked car and was left out.",
    "Porch floor height and roof color are assumed. A front window at the far left could be hidden by the tree."
   ],
-  "colors": {
-   "wood": "#dcded4",
-   "trim": "#eceeee",
-   "frame": "#d5d8da",
-   "door": "#6d6e6c",
-   "shutter": "#dfe2e6"
+  "corners": {
+   "A.fl": [
+    -29.0,
+    13.4,
+    24.8
+   ],
+   "A.fr": [
+    -29.0,
+    -13.1,
+    24.6
+   ],
+   "A.bl": [
+    5.5,
+    13.4,
+    24.8
+   ],
+   "A.br": [
+    5.5,
+    -13.1,
+    24.6
+   ],
+   "A.r0": [
+    -29.0,
+    0.1,
+    33.1
+   ],
+   "A.r1": [
+    5.5,
+    0.1,
+    33.1
+   ],
+   "B.fl": [
+    5.5,
+    13.4,
+    23.2
+   ],
+   "B.fr": [
+    5.5,
+    -13.1,
+    23.2
+   ],
+   "B.bl": [
+    28.5,
+    13.4,
+    23.7
+   ],
+   "B.br": [
+    28.5,
+    -13.1,
+    23.7
+   ],
+   "C.fl": [
+    1.5,
+    -13.1,
+    23.8
+   ],
+   "C.fr": [
+    1.5,
+    -18.1,
+    23.8
+   ],
+   "C.bl": [
+    28.5,
+    -13.1,
+    23.8
+   ],
+   "C.br": [
+    28.5,
+    -18.1,
+    23.8
+   ],
+   "D.fl": [
+    0.5,
+    17.4,
+    23.8
+   ],
+   "D.fr": [
+    0.5,
+    13.4,
+    23.8
+   ],
+   "D.bl": [
+    29.0,
+    17.4,
+    23.8
+   ],
+   "D.br": [
+    29.0,
+    13.4,
+    23.8
+   ],
+   "E.fl": [
+    -33.5,
+    13.4,
+    12.4
+   ],
+   "E.fr": [
+    -33.5,
+    -11.1,
+    12.4
+   ],
+   "E.bl": [
+    -29.0,
+    13.4,
+    13.6
+   ],
+   "E.br": [
+    -29.0,
+    -11.1,
+    13.6
+   ]
   },
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      791,
+      11,
+      -29.6,
+      -14.0,
+      24.3
+     ],
+     [
+      1057,
+      484,
+      1.1,
+      -14.0,
+      24.3
+     ],
+     [
+      1157,
+      468,
+      1.1,
+      -18.9,
+      23.8
+     ],
+     [
+      607,
+      411,
+      -34.1,
+      -11.8,
+      12.2
+     ],
+     [
+      761,
+      465,
+      -28.1,
+      -11.8,
+      13.7
+     ]
+    ],
+    "edges": [
+     [
+      753,
+      111,
+      758,
+      578,
+      -28.1,
+      -12.1
+     ],
+     [
+      1129,
+      500,
+      1166,
+      862,
+      2.6,
+      -17.3
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -278,6 +456,47 @@
     "from": "laser"
    },
    {
+    "type": "mass",
+    "name": "E",
+    "area": [
+     [
+      -32.7,
+      -10.4
+     ],
+     [
+      -32.7,
+      12.6
+     ],
+     [
+      -27.8,
+      12.6
+     ],
+     [
+      -27.8,
+      -10.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.262,
+       0.0,
+       21.19
+      ],
+      [
+       -0.262,
+       0.0,
+       6.27
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.19 ft",
+    "from": "laser"
+   },
+   {
     "type": "steps",
     "name": "steps 1",
     "wall": "front",
@@ -328,553 +547,134 @@
     "roof": "roof",
     "overhang": 0.6,
     "from": "laser"
-   },
-   {
-    "type": "block",
-    "name": "E roof",
-    "area": [
-     [
-      -27.6,
-      -11.7
-     ],
-     [
-      -33.9,
-      -11.7
-     ],
-     [
-      -33.9,
-      13.4
-     ],
-     [
-      -27.6,
-      13.4
-     ]
-    ],
-    "z": [
-     11.299999999999999,
-     12.2
-    ],
-    "material": "trim",
-    "from": "photo"
-   },
-   {
-    "type": "block",
-    "name": "E floor 1",
-    "area": [
-     [
-      -28.1,
-      -11.2
-     ],
-     [
-      -33.4,
-      -11.2
-     ],
-     [
-      -33.4,
-      12.9
-     ],
-     [
-      -28.1,
-      12.9
-     ]
-    ],
-    "z": [
-     "ground",
-     3
-    ],
-    "material": "deck",
-    "from": "photo"
-   },
-   {
-    "type": "rail",
-    "name": "E rail 1.1",
-    "line": [
-     [
-      -28.450000000000003,
-      -10.85,
-      3
-     ],
-     [
-      -33.05,
-      -10.85,
-      3
-     ]
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "rail",
-    "name": "E rail 1.3",
-    "line": [
-     [
-      -33.05,
-      12.55,
-      3
-     ],
-     [
-      -28.450000000000003,
-      12.55,
-      3
-     ]
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "column",
-    "name": "E post",
-    "at": [
-     [
-      -33.0,
-      -10.8
-     ],
-     [
-      -33.0,
-      -3.0
-     ],
-     [
-      -33.0,
-      4.8
-     ],
-     [
-      -33.0,
-      12.5
-     ],
-     [
-      -33.0,
-      12.6
-     ]
-    ],
-    "z": [
-     3,
-     11.399999999999999
-    ],
-    "d": 0.6,
-    "square": true,
-    "material": "trim",
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -28.1,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -3.04,
-     0.05,
-     23.25,
-     28.01
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -28.1,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -2.88,
-     -0.12,
-     15.0,
-     19.94
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 3",
-    "wall": "front",
-    "at": -28.1,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -8.93,
-     -6.46,
-     14.71,
-     20.26
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 4",
-    "wall": "front",
-    "at": -28.1,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -2.58,
-     0.27,
-     6.01,
-     10.15
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 5",
-    "wall": "front",
-    "at": -28.1,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -8.98,
-     -6.25,
-     5.17,
-     10.38
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 1",
-    "wall": "right",
-    "at": -12.1,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -24.72,
-     -22.11,
-     15.5,
-     20.63
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 2",
-    "wall": "right",
-    "at": -12.1,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -17.04,
-     -14.56,
-     15.77,
-     21.01
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 3",
-    "wall": "right",
-    "at": -12.1,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -9.42,
-     -6.86,
-     15.91,
-     21.2
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 4",
-    "wall": "right",
-    "at": -12.1,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -1.63,
-     0.77,
-     16.1,
-     21.34
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front C window 1",
-    "wall": "front",
-    "at": 2.6,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -14.85,
-     -12.91,
-     7.27,
-     10.45
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right C window 1",
-    "wall": "right",
-    "at": -17.3,
-    "from": "photo",
-    "box": [
-     8.32,
-     11.37,
-     15.79,
-     21.21
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "left A 0",
-    "wall": "left",
-    "at": 12.4,
-    "centers": [
-     -22.8,
-     -13.1,
-     -3.4
-    ],
-    "width": 2.9,
-    "z": [
-     6.0,
-     10.4
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "left A 1",
-    "wall": "left",
-    "at": 12.4,
-    "centers": [
-     -22.8,
-     -13.1,
-     -3.4
-    ],
-    "width": 2.8,
-    "z": [
-     15.8,
-     21.0
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "back B 2",
-    "wall": "back",
-    "at": 28.0,
-    "centers": [
-     -9.1,
-     0.2,
-     9.5
-    ],
-    "width": 1.9,
-    "z": [
-     6.0,
-     10.4
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "back B 3",
-    "wall": "back",
-    "at": 28.0,
-    "centers": [
-     -9.1,
-     0.2,
-     9.5
-    ],
-    "width": 3.0,
-    "z": [
-     15.8,
-     21.0
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back C 4",
-    "wall": "back",
-    "at": 27.9,
-    "centers": [
-     -14.0
-    ],
-    "width": 1.9,
-    "z": [
-     6.0,
-     10.4
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "back C 5",
-    "wall": "back",
-    "at": 27.9,
-    "centers": [
-     -14.0
-    ],
-    "width": 3.0,
-    "z": [
-     15.8,
-     21.0
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "left D 6",
-    "wall": "left",
-    "at": 16.55,
-    "centers": [
-     5.9
-    ],
-    "width": 1.9,
-    "z": [
-     6.0,
-     10.4
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "left D 7",
-    "wall": "left",
-    "at": 16.55,
-    "centers": [
-     5.9
-    ],
-    "width": 2.4,
-    "z": [
-     15.8,
-     21.0
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "left D 8",
-    "wall": "left",
-    "at": 16.55,
-    "centers": [
-     21.2
-    ],
-    "width": 1.9,
-    "z": [
-     6.0,
-     10.4
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "left D 9",
-    "wall": "left",
-    "at": 16.55,
-    "centers": [
-     21.2
-    ],
-    "width": 3.0,
-    "z": [
-     15.8,
-     21.0
-    ]
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -29.0,
-    13.4,
-    24.8
-   ],
-   "A.fr": [
-    -29.0,
-    -13.1,
-    24.6
-   ],
-   "A.bl": [
-    5.5,
-    13.4,
-    24.8
-   ],
-   "A.br": [
-    5.5,
-    -13.1,
-    24.6
-   ],
-   "A.r0": [
-    -29.0,
-    0.1,
-    33.1
-   ],
-   "A.r1": [
-    5.5,
-    0.1,
-    33.1
-   ],
-   "B.fl": [
-    5.5,
-    13.4,
-    23.2
-   ],
-   "B.fr": [
-    5.5,
-    -13.1,
-    23.2
-   ],
-   "B.bl": [
-    28.5,
-    13.4,
-    23.7
-   ],
-   "B.br": [
-    28.5,
-    -13.1,
-    23.7
-   ],
-   "C.fl": [
-    1.5,
-    -13.1,
-    23.8
-   ],
-   "C.fr": [
-    1.5,
-    -18.1,
-    23.8
-   ],
-   "C.bl": [
-    28.5,
-    -13.1,
-    23.8
-   ],
-   "C.br": [
-    28.5,
-    -18.1,
-    23.8
-   ],
-   "D.fl": [
-    0.5,
-    17.4,
-    23.8
-   ],
-   "D.fr": [
-    0.5,
-    13.4,
-    23.8
-   ],
-   "D.bl": [
-    29.0,
-    17.4,
-    23.8
-   ],
-   "D.br": [
-    29.0,
-    13.4,
-    23.8
-   ],
-   "E.fl": [
-    -33.5,
-    13.4,
-    12.4
-   ],
-   "E.fr": [
-    -33.5,
-    -11.1,
-    12.4
-   ],
-   "E.bl": [
-    -29.0,
-    13.4,
-    13.6
-   ],
-   "E.br": [
-    -29.0,
-    -11.1,
-    13.6
-   ]
-  }
+  "colors": {
+   "wood": "#dcded4",
+   "trim": "#eceeee",
+   "frame": "#d5d8da",
+   "door": "#6d6e6c",
+   "shutter": "#dfe2e6"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      384,
+      103,
+      458,
+      209
+     ],
+     [
+      366,
+      337,
+      434,
+      481
+     ],
+     [
+      558,
+      271,
+      638,
+      446
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      322,
+      678,
+      399,
+      834
+     ],
+     [
+      537,
+      635,
+      635,
+      852
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      806,
+      273,
+      848,
+      482
+     ],
+     [
+      894,
+      384,
+      926,
+      556
+     ],
+     [
+      955,
+      465,
+      982,
+      612
+     ],
+     [
+      1001,
+      527,
+      1023,
+      652
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front C",
+    "px": [
+     [
+      1061,
+      780,
+      1113,
+      849
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "right C",
+    "px": [
+     [
+      1147,
+      576,
+      1167,
+      692
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "E": {
+    "area": [
+     -33.4,
+     -28.1,
+     -11.2,
+     12.9
+    ],
+    "top": 12.2,
+    "levels": [
+     3
+    ],
+    "open": [
+     "front"
+    ]
+   }
+  },
+  "fill": true
  }
 }

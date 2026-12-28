@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -121,19 +121,34 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -2.2657978691848317,
+    2.449901224778803,
+    -2.504075679145627,
+    -130.91628713122805,
+    10.753369003774665,
+    4.003253271580127,
+    3096.575211569911
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.7381051674883885,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "466 Cambridge St",
   "notes": [
    "Photo match: the photo shows a two-story side-gabled house at the back of a driveway with a lower wing set back on its right, as the footprint and laser do (ridge 27.4 ft with a wing ridge of 24.3 ft). The camera was solved from this house's right eave and ridge ends, its right front corner, the chimney, and the corner of the neighbor's house beside the driveway. Before the chimney was used in the fit, the camera put the laser's chimney about 8 px from the brick chimney in the photo, at 2000 px width.",
    "The drafted front strip was merged into the main house, since the laser shows one gable roof over both.",
    "Read from the photo: five upper windows, four lower windows, shutters, the door with a bracketed hood, the brick foundation and the chimney top. The hood and the small awning on the wing are also in the laser.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/187186.jpg (SHA-256 1cfc020bebe32fcef2988f7eda3d4966e1085bff938c15e4cea4e35c4399ecfe, date unknown), corners missed by a median 5.7 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -142,16 +157,157 @@
    "The left, right and back walls are in no photo. Their windows are guesses. The foundation height there is assumed to match the front.",
    "The assessor calls the roof a mansard. The laser and the photo both show a gable."
   ],
-  "colors": {
-   "wood": "#dfe3ea",
-   "trim": "#eceef0",
-   "frame": "#f0f0f0",
-   "door": "#3a2a28",
-   "roof": "#4b4744",
-   "brick": "#8a4a3c",
-   "metal": "#2e2e30"
+  "corners": {
+   "A.fl": [
+    -5.5,
+    -10.1,
+    19.1
+   ],
+   "A.fr": [
+    -5.5,
+    -23.6,
+    19.1
+   ],
+   "A.bl": [
+    8.5,
+    -10.1,
+    19.2
+   ],
+   "A.br": [
+    8.5,
+    -23.6,
+    19.2
+   ],
+   "A.r0": [
+    1.7,
+    -23.6,
+    24.2
+   ],
+   "A.r1": [
+    1.7,
+    -10.1,
+    24.2
+   ],
+   "B.fl": [
+    -5.5,
+    21.4,
+    23.4
+   ],
+   "B.fr": [
+    -5.5,
+    -10.1,
+    23.4
+   ],
+   "B.bl": [
+    8.5,
+    21.4,
+    20.8
+   ],
+   "B.br": [
+    8.5,
+    -10.1,
+    20.8
+   ],
+   "B.r0": [
+    -0.1,
+    -10.1,
+    27.3
+   ],
+   "B.r1": [
+    -0.1,
+    21.4,
+    27.3
+   ],
+   "C.fl": [
+    -9.5,
+    21.4,
+    20.3
+   ],
+   "C.fr": [
+    -9.5,
+    -9.6,
+    20.3
+   ],
+   "C.bl": [
+    -5.5,
+    21.4,
+    22.4
+   ],
+   "C.br": [
+    -5.5,
+    -9.6,
+    22.4
+   ],
+   "C.r0": [
+    -6.1,
+    -9.6,
+    22.7
+   ],
+   "C.r1": [
+    -6.1,
+    21.4,
+    22.7
+   ]
   },
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1105,
+      280,
+      -9.7,
+      -10.1,
+      20.4
+     ],
+     [
+      1075,
+      146,
+      -0.2,
+      -10.2,
+      27.4
+     ],
+     [
+      1100,
+      792,
+      -8.9,
+      -9.2,
+      0.1
+     ],
+     [
+      1140,
+      868,
+      -60.6,
+      -2.0,
+      0.0
+     ],
+     [
+      518,
+      131,
+      5.6,
+      13.7,
+      29.1
+     ]
+    ],
+    "edges": [
+     [
+      1094,
+      308,
+      1100,
+      746,
+      -8.9,
+      -9.4
+     ],
+     [
+      1146,
+      160,
+      1146,
+      864,
+      -60.6,
+      -2.0
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -303,411 +459,106 @@
     ],
     "material": "brick",
     "from": "laser"
-   },
-   {
-    "type": "window",
-    "name": "front B window 1",
-    "wall": "front",
-    "at": -8.9,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     15.83,
-     18.46,
-     14.29,
-     19.34
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front B window 2",
-    "wall": "front",
-    "at": -8.9,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     10.27,
-     12.9,
-     14.26,
-     19.33
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front B window 3",
-    "wall": "front",
-    "at": -8.9,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     4.19,
-     6.56,
-     14.32,
-     19.32
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front B window 4",
-    "wall": "front",
-    "at": -8.9,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -2.09,
-     0.49,
-     14.29,
-     19.31
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front B window 5",
-    "wall": "front",
-    "at": -8.9,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -7.61,
-     -5.18,
-     14.27,
-     19.3
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front B window 6",
-    "wall": "front",
-    "at": -8.9,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     15.89,
-     18.51,
-     5.49,
-     10.53
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front B window 7",
-    "wall": "front",
-    "at": -8.9,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     10.34,
-     12.89,
-     5.44,
-     10.49
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front B window 8",
-    "wall": "front",
-    "at": -8.9,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -2.07,
-     0.5,
-     5.32,
-     10.41
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front B window 9",
-    "wall": "front",
-    "at": -8.9,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -7.73,
-     -5.16,
-     5.27,
-     10.38
-    ]
-   },
-   {
-    "type": "door",
-    "name": "front B door 1",
-    "wall": "front",
-    "at": -8.9,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     3.98,
-     6.76,
-     2.54,
-     10.14
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -5.3,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -14.18,
-     -11.67,
-     13.31,
-     17.93
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -5.3,
-    "from": "photo",
-    "shutters": true,
-    "box": [
-     -14.15,
-     -11.61,
-     5.01,
-     10.4
-    ]
-   },
-   {
-    "type": "block",
-    "name": "front B door 1 landing",
-    "wall": "front",
-    "area": [
-     -11.9,
-     -8.9,
-     3.38,
-     7.359999999999999
-    ],
-    "z": [
-     "ground",
-     2.54
-    ],
-    "material": "concrete",
-    "from": "photo"
-   },
-   {
-    "type": "steps",
-    "name": "front B door 1 steps",
-    "wall": "front",
-    "at": -11.9,
-    "z": 2.54,
-    "span": [
-     3.38,
-     7.359999999999999
-    ],
-    "count": 4,
-    "material": "concrete",
-    "from": "guess"
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 8.0,
-    "centers": [
-     -16.2
-    ],
-    "width": 2.5,
-    "z": [
-     5.3,
-     10.4
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "right A 1",
-    "wall": "right",
-    "at": -23.2,
-    "centers": [
-     1.5
-    ],
-    "width": 2.5,
-    "z": [
-     5.3,
-     10.4
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "right A 2",
-    "wall": "right",
-    "at": -23.2,
-    "centers": [
-     1.5
-    ],
-    "width": 2.5,
-    "z": [
-     14.3,
-     19.3
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "back B 3",
-    "wall": "back",
-    "at": 8.0,
-    "centers": [
-     -4.2,
-     5.6,
-     15.5
-    ],
-    "width": 2.6,
-    "z": [
-     5.3,
-     10.4
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "back B 4",
-    "wall": "back",
-    "at": 8.0,
-    "centers": [
-     -4.2,
-     5.6,
-     15.5
-    ],
-    "width": 2.4,
-    "z": [
-     14.3,
-     19.3
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "left B 5",
-    "wall": "left",
-    "at": 20.7,
-    "centers": [
-     -4.4,
-     3.6
-    ],
-    "width": 2.6,
-    "z": [
-     5.3,
-     10.4
-    ],
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "left B 6",
-    "wall": "left",
-    "at": 20.7,
-    "centers": [
-     -4.4,
-     3.6
-    ],
-    "width": 2.6,
-    "z": [
-     14.3,
-     19.3
-    ],
-    "shutters": true
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -5.5,
-    -10.1,
-    19.1
-   ],
-   "A.fr": [
-    -5.5,
-    -23.6,
-    19.1
-   ],
-   "A.bl": [
-    8.5,
-    -10.1,
-    19.2
-   ],
-   "A.br": [
-    8.5,
-    -23.6,
-    19.2
-   ],
-   "A.r0": [
-    1.7,
-    -23.6,
-    24.2
-   ],
-   "A.r1": [
-    1.7,
-    -10.1,
-    24.2
-   ],
-   "B.fl": [
-    -5.5,
-    21.4,
-    23.4
-   ],
-   "B.fr": [
-    -5.5,
-    -10.1,
-    23.4
-   ],
-   "B.bl": [
-    8.5,
-    21.4,
-    20.8
-   ],
-   "B.br": [
-    8.5,
-    -10.1,
-    20.8
-   ],
-   "B.r0": [
-    -0.1,
-    -10.1,
-    27.3
-   ],
-   "B.r1": [
-    -0.1,
-    21.4,
-    27.3
-   ],
-   "C.fl": [
-    -9.5,
-    21.4,
-    20.3
-   ],
-   "C.fr": [
-    -9.5,
-    -9.6,
-    20.3
-   ],
-   "C.bl": [
-    -5.5,
-    21.4,
-    22.4
-   ],
-   "C.br": [
-    -5.5,
-    -9.6,
-    22.4
-   ],
-   "C.r0": [
-    -6.1,
-    -9.6,
-    22.7
-   ],
-   "C.r1": [
-    -6.1,
-    21.4,
-    22.7
-   ]
-  }
+  "colors": {
+   "wood": "#dfe3ea",
+   "trim": "#eceef0",
+   "frame": "#f0f0f0",
+   "door": "#3a2a28",
+   "roof": "#4b4744",
+   "brick": "#8a4a3c",
+   "metal": "#2e2e30"
+  },
+  "openings": [
+   {
+    "on": "front B",
+    "shutters": true,
+    "px": [
+     [
+      390,
+      310,
+      458,
+      438
+     ],
+     [
+      532,
+      310,
+      600,
+      438
+     ],
+     [
+      693,
+      310,
+      754,
+      436
+     ],
+     [
+      846,
+      310,
+      912,
+      436
+     ],
+     [
+      988,
+      310,
+      1050,
+      436
+     ],
+     [
+      390,
+      534,
+      458,
+      662
+     ],
+     [
+      534,
+      534,
+      600,
+      662
+     ],
+     [
+      848,
+      534,
+      914,
+      662
+     ],
+     [
+      990,
+      534,
+      1056,
+      662
+     ]
+    ],
+    "door": [
+     [
+      690,
+      542,
+      762,
+      734
+     ]
+    ]
+   },
+   {
+    "on": "front A",
+    "shutters": true,
+    "px": [
+     [
+      1134,
+      354,
+      1196,
+      466
+     ],
+     [
+      1135,
+      537,
+      1198,
+      668
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "fill": true
  }
 }

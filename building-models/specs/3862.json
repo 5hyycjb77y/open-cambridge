@@ -37,9 +37,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -88,19 +88,34 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3243442765076534,
+    -0.3751017401374817,
+    0.4287451163676946,
+    -44.01537891233489,
+    -84.76474961413717,
+    5.672946790163627,
+    1457.4409933628785
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.4649746706665474,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "470 Putnam Ave",
   "notes": [
    "Photo match: a long three-story box over open parking with a stair tower on its street side. The tower projects about 6 ft in the photo, which matches the front tower and not the 3 ft one at the back, so the photo shows the front's right half and the right end. Four marked corners fit within 2 px of 1600.",
    "Read from the photo: all windows on those two walls, the white bands, the concrete edge beam, the open parking level and four posts. The siding stops 7.5 ft above the lot datum and the ground is near -0.7 ft at that corner.",
    "The box on the roof is in the laser only. Its material is unknown.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/6112.jpg (SHA-256 02128e5945db236ccb965632919a784e13641cb8cc4ada31b37b0b408bd135e5, date unknown), corners missed by a median 1.5 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -109,59 +124,108 @@
    "Both towers are drawn to the ground without doors. The photo shows no door on the front tower's two visible sides below the cars' height, and the back tower is unseen.",
    "The center panes of the wide front windows are single sheets of glass in the photo but have a middle rail here."
   ],
-  "colors": {
-   "wood": "#dcd6c6",
-   "trim": "#e6e7e4",
-   "frame": "#eeeeec",
-   "concrete": "#b9a990",
-   "roof": "#8b8a86",
-   "metal": "#9a9a98"
+  "corners": {
+   "A.fl": [
+    -15.0,
+    39.6,
+    35.7
+   ],
+   "A.fr": [
+    -15.0,
+    -39.9,
+    35.7
+   ],
+   "A.bl": [
+    15.5,
+    39.6,
+    35.7
+   ],
+   "A.br": [
+    15.5,
+    -39.9,
+    35.7
+   ],
+   "c1.fl": [
+    -1.3,
+    24.2,
+    39.8
+   ],
+   "c1.fr": [
+    -1.3,
+    17.7,
+    39.8
+   ],
+   "c1.bl": [
+    1.7,
+    24.2,
+    39.8
+   ],
+   "c1.br": [
+    1.7,
+    17.7,
+    39.8
+   ]
   },
-  "paint": [
-   {
-    "on": "A",
-    "z": [
-     34.1,
-     36.2
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      842,
+      128,
+      -15.2,
+      -40.0,
+      36.1
+     ],
+     [
+      440,
+      382,
+      -21.2,
+      -4.9,
+      36.1
+     ],
+     [
+      536,
+      396,
+      -15.2,
+      -4.9,
+      36.1
+     ],
+     [
+      872,
+      1090,
+      -14.9,
+      -39.5,
+      -0.7
+     ]
     ],
-    "color": "#e9eae8"
-   },
-   {
-    "on": "front tower",
-    "z": [
-     34.1,
-     36.2
-    ],
-    "color": "#e9eae8"
-   },
-   {
-    "on": "back tower",
-    "z": [
-     34.1,
-     36.2
-    ],
-    "color": "#e9eae8"
-   },
-   {
-    "on": "A",
-    "wall": "front",
-    "z": [
-     16.6,
-     17.6
-    ],
-    "color": "#e9eae8"
-   },
-   {
-    "on": "A",
-    "wall": "front",
-    "z": [
-     25.6,
-     26.5
-    ],
-    "color": "#e9eae8"
+    "edges": [
+     [
+      848,
+      180,
+      864,
+      854,
+      -15.0,
+      -39.7
+     ],
+     [
+      1374,
+      352,
+      1402,
+      852,
+      15.4,
+      -39.7
+     ],
+     [
+      535,
+      440,
+      530,
+      872,
+      -15.0,
+      -4.6
+     ]
+    ]
    }
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -501,224 +565,165 @@
      1
     ],
     "from": "guess"
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -15.0,
-    "from": "photo",
-    "box": [
-     -29.52,
-     -27.47,
-     30.14,
-     34.25
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -15.0,
-    "from": "photo",
-    "box": [
-     -10.49,
-     -8.09,
-     11.85,
-     14.33
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 3",
-    "wall": "front",
-    "at": -15.0,
-    "from": "photo",
-    "box": [
-     -10.37,
-     -7.97,
-     20.72,
-     23.56
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 4",
-    "wall": "front",
-    "at": -15.0,
-    "from": "photo",
-    "panes": 2,
-    "box": [
-     -14.16,
-     -9.92,
-     29.76,
-     34.19
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 5",
-    "wall": "front",
-    "at": -15.0,
-    "from": "photo",
-    "panes": [
-     1,
-     2,
-     1
-    ],
-    "box": [
-     -27.46,
-     -19.48,
-     20.53,
-     25.46
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 6",
-    "wall": "front",
-    "at": -15.0,
-    "from": "photo",
-    "panes": [
-     1,
-     2,
-     1
-    ],
-    "box": [
-     -27.42,
-     -19.31,
-     12.06,
-     16.17
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 1",
-    "wall": "right",
-    "at": -39.7,
-    "from": "photo",
-    "panes": 2,
-    "box": [
-     -9.47,
-     -4.74,
-     30.9,
-     33.88
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 2",
-    "wall": "right",
-    "at": -39.7,
-    "from": "photo",
-    "panes": 2,
-    "box": [
-     -9.56,
-     -4.54,
-     21.66,
-     24.57
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 3",
-    "wall": "right",
-    "at": -39.7,
-    "from": "photo",
-    "panes": 2,
-    "box": [
-     -9.44,
-     -4.74,
-     12.68,
-     15.78
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 4",
-    "wall": "right",
-    "at": -39.7,
-    "from": "photo",
-    "panes": 2,
-    "box": [
-     6.49,
-     10.78,
-     31.03,
-     33.66
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 5",
-    "wall": "right",
-    "at": -39.7,
-    "from": "photo",
-    "panes": 2,
-    "box": [
-     6.23,
-     10.97,
-     22.08,
-     24.58
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 6",
-    "wall": "right",
-    "at": -39.7,
-    "from": "photo",
-    "panes": 2,
-    "box": [
-     6.05,
-     10.61,
-     12.63,
-     15.48
-    ]
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -15.0,
-    39.6,
-    35.7
-   ],
-   "A.fr": [
-    -15.0,
-    -39.9,
-    35.7
-   ],
-   "A.bl": [
-    15.5,
-    39.6,
-    35.7
-   ],
-   "A.br": [
-    15.5,
-    -39.9,
-    35.7
-   ],
-   "c1.fl": [
-    -1.3,
-    24.2,
-    39.8
-   ],
-   "c1.fr": [
-    -1.3,
-    17.7,
-    39.8
-   ],
-   "c1.bl": [
-    1.7,
-    24.2,
-    39.8
-   ],
-   "c1.br": [
-    1.7,
-    17.7,
-    39.8
-   ]
-  }
+  "colors": {
+   "wood": "#dcd6c6",
+   "trim": "#e6e7e4",
+   "frame": "#eeeeec",
+   "concrete": "#b9a990",
+   "roof": "#8b8a86",
+   "metal": "#9a9a98"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      708,
+      288,
+      729,
+      356
+     ],
+     [
+      554,
+      752,
+      568,
+      794
+     ],
+     [
+      555,
+      590,
+      570,
+      632
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "panes": 2,
+    "px": [
+     [
+      570,
+      402,
+      598,
+      456
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "panes": [
+     1,
+     2,
+     1
+    ],
+    "px": [
+     [
+      638,
+      509,
+      710,
+      572
+     ],
+     [
+      636,
+      692,
+      711,
+      760
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "panes": 2,
+    "px": [
+     [
+      958,
+      214,
+      1050,
+      302
+     ],
+     [
+      966,
+      426,
+      1066,
+      510
+     ],
+     [
+      978,
+      640,
+      1075,
+      724
+     ],
+     [
+      1232,
+      292,
+      1300,
+      360
+     ],
+     [
+      1244,
+      476,
+      1320,
+      540
+     ],
+     [
+      1258,
+      672,
+      1334,
+      740
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     34.1,
+     36.2
+    ],
+    "color": "#e9eae8"
+   },
+   {
+    "on": "front tower",
+    "z": [
+     34.1,
+     36.2
+    ],
+    "color": "#e9eae8"
+   },
+   {
+    "on": "back tower",
+    "z": [
+     34.1,
+     36.2
+    ],
+    "color": "#e9eae8"
+   },
+   {
+    "on": "A",
+    "wall": "front",
+    "z": [
+     16.6,
+     17.6
+    ],
+    "color": "#e9eae8"
+   },
+   {
+    "on": "A",
+    "wall": "front",
+    "z": [
+     25.6,
+     26.5
+    ],
+    "color": "#e9eae8"
+   }
+  ],
+  "fill": false
  }
 }

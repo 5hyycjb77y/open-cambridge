@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -121,19 +121,34 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.6635824669417604,
+    -1.2085526263464077,
+    1.6949197721696447,
+    -46.56711601437041,
+    17.846948259754477,
+    3.317964325378252,
+    1160.8474527725075
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.32773715540651,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "136 Hamilton St",
   "notes": [
    "The photo matches the footprint: front gable to the street, three-sided bay left of a hooded entry, eaves and ridge at the laser heights, and the setback main block with a lower rear wing. The house to the right is a separate building.",
    "Main roof, rear wing roof and door hood heights come from the laser. Brackets are drawn as plain blocks at places read from the photo.",
    "The left wall is seen at a steep angle, so its four windows are less exact than the front ones.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/5407.jpg (SHA-256 fe48e42e30bb0c80e1a6dc9f999a52e7d5a8a4d5492f2f921a640902c21cc3b6, date unknown), corners missed by a median 8.3 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -141,33 +156,150 @@
    "The attic window is arched in the photo but drawn square. The front door is a pair of doors with arched glass, drawn as one door.",
    "Bushes hide the foundation by the steps, so the step count is a guess."
   ],
-  "colors": {
-   "wood": "#6e827f",
-   "trim": "#cbc5b6",
-   "brick": "#6a4038",
-   "frame": "#3a3a3c",
-   "door": "#5a2f27",
-   "roof": "#77777a"
+  "corners": {
+   "A.fl": [
+    -24.5,
+    6.8,
+    29.4
+   ],
+   "A.fr": [
+    -24.5,
+    -10.7,
+    25.1
+   ],
+   "A.bl": [
+    7.9,
+    6.8,
+    29.4
+   ],
+   "A.br": [
+    7.9,
+    -10.7,
+    25.1
+   ],
+   "A.r0": [
+    -24.5,
+    1.3,
+    32.8
+   ],
+   "A.r1": [
+    7.9,
+    1.3,
+    32.8
+   ],
+   "B.fl": [
+    7.9,
+    6.8,
+    20.0
+   ],
+   "B.fr": [
+    7.9,
+    -10.7,
+    20.0
+   ],
+   "B.bl": [
+    29.5,
+    6.8,
+    20.0
+   ],
+   "B.br": [
+    29.5,
+    -10.7,
+    20.0
+   ],
+   "B.r0": [
+    7.9,
+    -1.9,
+    24.5
+   ],
+   "B.r1": [
+    29.5,
+    -1.9,
+    24.5
+   ],
+   "C.fl": [
+    -24.5,
+    13.8,
+    24.3
+   ],
+   "C.fr": [
+    -24.5,
+    6.8,
+    28.7
+   ],
+   "C.bl": [
+    9.0,
+    13.8,
+    24.3
+   ],
+   "C.br": [
+    9.0,
+    6.8,
+    28.7
+   ],
+   "C.r0": [
+    -24.5,
+    7.6,
+    29.1
+   ],
+   "C.r1": [
+    9.0,
+    7.6,
+    29.1
+   ]
   },
-  "paint": [
-   {
-    "on": "A",
-    "z": [
-     -5,
-     1.9
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      463,
+      119,
+      -25.05,
+      14.4,
+      24.4
+     ],
+     [
+      912,
+      7,
+      -25.05,
+      1.43,
+      33.0
+     ],
+     [
+      1300,
+      354,
+      -25.05,
+      -12.4,
+      23.7
+     ],
+     [
+      326,
+      640,
+      9.2,
+      14.4,
+      24.4
+     ]
     ],
-    "color": "#6a4038"
-   },
-   {
-    "on": "B",
-    "z": [
-     -5,
-     1.9
-    ],
-    "color": "#6a4038"
+    "edges": [
+     [
+      508,
+      265,
+      497,
+      1182,
+      -23.8,
+      13.0
+     ],
+     [
+      1234,
+      412,
+      1286,
+      652,
+      -23.8,
+      -11.1
+     ]
+    ]
    }
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -233,7 +365,7 @@
    },
    {
     "type": "mass",
-    "name": "side bay 1",
+    "name": "bay 1",
     "area": [
      [
       -23.400000000000002,
@@ -573,472 +705,142 @@
     "count": 5,
     "run": 0.9,
     "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#6e827f",
+   "trim": "#cbc5b6",
+   "brick": "#6a4038",
+   "frame": "#3a3a3c",
+   "door": "#5a2f27",
+   "roof": "#77777a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      636,
+      326,
+      788,
+      564
+     ],
+     [
+      878,
+      375,
+      1024,
+      591
+     ],
+     [
+      1079,
+      418,
+      1212,
+      615
+     ]
+    ],
+    "door": [
+     [
+      1127,
+      753,
+      1312,
+      1061
+     ]
+    ]
    },
    {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -23.8,
-    "from": "photo",
+    "on": "front A",
+    "px": [
+     [
+      855,
+      142,
+      981,
+      302
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      828,
+      710,
+      988,
+      1046
+     ],
+     [
+      705,
+      720,
+      794,
+      1056
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      437,
+      490,
+      460,
+      625
+     ],
+     [
+      430,
+      812,
+      450,
+      1038
+     ],
+     [
+      375,
+      646,
+      385,
+      775
+     ],
+     [
+      364,
+      923,
+      374,
+      1068
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
     "grid": [
      2,
      1
     ],
-    "both": true,
-    "box": [
-     6.25,
-     9.88,
-     14.52,
-     20.51
-    ]
+    "both": true
    },
-   {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -23.8,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     -0.7,
-     3.04,
-     14.55,
-     20.52
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 3",
-    "wall": "front",
-    "at": -23.8,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     -7.38,
-     -3.8,
-     14.5,
-     20.44
-    ]
-   },
-   {
-    "type": "door",
-    "name": "front A door 1",
-    "wall": "front",
-    "at": -23.8,
-    "from": "photo",
-    "box": [
-     -7.31,
-     -3.19,
-     2.43,
-     10.22
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 4",
-    "wall": "front",
-    "at": -23.8,
-    "from": "photo",
+   "front A window 4": {
     "grid": [
      0,
      0
-    ],
-    "both": true,
-    "box": [
-     -0.88,
-     2.83,
-     23.87,
-     28.71
     ]
-   },
+   }
+  },
+  "paint": [
    {
-    "type": "window",
-    "name": "front bay 1 window 1",
-    "wall": "front",
-    "at": -25.7,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     3.64,
-     6.56,
-     3.41,
-     10.28
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left A window 1",
-    "wall": "left",
-    "at": 13.0,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     -18.02,
-     -14.92,
-     14.24,
-     20.34
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left A window 2",
-    "wall": "left",
-    "at": 13.0,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     -18.67,
-     -15.57,
-     4.52,
-     10.31
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left A window 3",
-    "wall": "left",
-    "at": 13.0,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     -3.94,
-     -0.84,
-     13.81,
-     20.54
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left A window 4",
-    "wall": "left",
-    "at": 13.0,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     -5.4,
-     -2.3,
-     4.36,
-     9.36
-    ]
-   },
-   {
-    "type": "window",
-    "name": "side bay 1 side 1",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -0.9935028842544399,
-     0.9935028842544399,
-     3.4,
-     10.3
-    ],
-    "turn": [
-     -24.75,
-     1.15,
-     -315.0
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay 1 side 2",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -0.9586252328302393,
-     0.9586252328302393,
-     3.5,
-     10.2
-    ],
-    "turn": [
-     -24.75,
-     7.8,
-     -46.548157698977946
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 8.1,
-    "centers": [
-     9.9
-    ],
-    "width": 3.1,
+    "on": "A",
     "z": [
-     4.4,
-     10.3
+     -5,
+     1.9
     ],
-    "grid": [
-     2,
-     1
-    ],
-    "both": true
+    "color": "#6a4038"
    },
    {
-    "type": "fill",
-    "name": "back A 1",
-    "wall": "back",
-    "at": 8.1,
-    "centers": [
-     9.9
-    ],
-    "width": 3.1,
+    "on": "B",
     "z": [
-     14.5,
-     20.5
+     -5,
+     1.9
     ],
-    "grid": [
-     2,
-     1
-    ],
-    "both": true
-   },
-   {
-    "type": "fill",
-    "name": "right A 2",
-    "wall": "right",
-    "at": -11.1,
-    "centers": [
-     -18.1,
-     -7.8,
-     2.5
-    ],
-    "width": 2.9,
-    "z": [
-     4.4,
-     10.3
-    ],
-    "grid": [
-     2,
-     1
-    ],
-    "both": true
-   },
-   {
-    "type": "fill",
-    "name": "right A 3",
-    "wall": "right",
-    "at": -11.1,
-    "centers": [
-     -18.1,
-     -7.8,
-     2.5
-    ],
-    "width": 3.6,
-    "z": [
-     14.5,
-     20.5
-    ],
-    "grid": [
-     2,
-     1
-    ],
-    "both": true
-   },
-   {
-    "type": "fill",
-    "name": "back B 4",
-    "wall": "back",
-    "at": 28.8,
-    "centers": [
-     -5.8,
-     2.2
-    ],
-    "width": 3.1,
-    "z": [
-     4.4,
-     10.3
-    ],
-    "grid": [
-     2,
-     1
-    ],
-    "both": true
-   },
-   {
-    "type": "fill",
-    "name": "back B 5",
-    "wall": "back",
-    "at": 28.8,
-    "centers": [
-     -5.8,
-     2.2
-    ],
-    "width": 3.1,
-    "z": [
-     14.5,
-     20.5
-    ],
-    "grid": [
-     2,
-     1
-    ],
-    "both": true
-   },
-   {
-    "type": "fill",
-    "name": "left B 6",
-    "wall": "left",
-    "at": 6.6,
-    "centers": [
-     13.5,
-     23.5
-    ],
-    "width": 3.1,
-    "z": [
-     4.4,
-     10.3
-    ],
-    "grid": [
-     2,
-     1
-    ],
-    "both": true
-   },
-   {
-    "type": "fill",
-    "name": "right B 7",
-    "wall": "right",
-    "at": -10.3,
-    "centers": [
-     13.5,
-     23.5
-    ],
-    "width": 3.1,
-    "z": [
-     4.4,
-     10.3
-    ],
-    "grid": [
-     2,
-     1
-    ],
-    "both": true
+    "color": "#6a4038"
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -24.5,
-    6.8,
-    29.4
-   ],
-   "A.fr": [
-    -24.5,
-    -10.7,
-    25.1
-   ],
-   "A.bl": [
-    7.9,
-    6.8,
-    29.4
-   ],
-   "A.br": [
-    7.9,
-    -10.7,
-    25.1
-   ],
-   "A.r0": [
-    -24.5,
-    1.3,
-    32.8
-   ],
-   "A.r1": [
-    7.9,
-    1.3,
-    32.8
-   ],
-   "B.fl": [
-    7.9,
-    6.8,
-    20.0
-   ],
-   "B.fr": [
-    7.9,
-    -10.7,
-    20.0
-   ],
-   "B.bl": [
-    29.5,
-    6.8,
-    20.0
-   ],
-   "B.br": [
-    29.5,
-    -10.7,
-    20.0
-   ],
-   "B.r0": [
-    7.9,
-    -1.9,
-    24.5
-   ],
-   "B.r1": [
-    29.5,
-    -1.9,
-    24.5
-   ],
-   "C.fl": [
-    -24.5,
-    13.8,
-    24.3
-   ],
-   "C.fr": [
-    -24.5,
-    6.8,
-    28.7
-   ],
-   "C.bl": [
-    9.0,
-    13.8,
-    24.3
-   ],
-   "C.br": [
-    9.0,
-    6.8,
-    28.7
-   ],
-   "C.r0": [
-    -24.5,
-    7.6,
-    29.1
-   ],
-   "C.r1": [
-    9.0,
-    7.6,
-    29.1
-   ]
-  }
+  "fill": true
  }
 }

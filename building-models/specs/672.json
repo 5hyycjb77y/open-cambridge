@@ -37,9 +37,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -89,17 +89,34 @@
  "gate": {
   "pass": false,
   "why": [
-   "no camera"
+   "almost no openings read"
   ]
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.4839003679873735,
+    -0.6695457627939368,
+    0.6834048264001871,
+    -45.22414896904908,
+    -48.97085874321449,
+    3.429109753645837,
+    1215.1405955313587
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 0.3229703450700442,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "350R Cambridge St",
   "notes": [
    "Assessor photo, undated (saved copy, file time May 2019). Match: a flat-roofed garage row in the inner corner of the large brick building at 350 Cambridge St, with a second brick building front left. The footprint is 36 by 20 ft; three garage doors and one block side wall fit it, and the three marked corners fit the laser roof. The lot's record is a parking lot.",
    "Front wall brick with a parapet a few inches above the flat roof (laser). Right side is concrete block. Three doors measured; the left one is a wider, plain roll-up door drawn as a flat panel.",
    "The photo check says almost no openings were read because the building has garage doors and no windows.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/191979.jpg (SHA-256 daf29d8b04001539583dc37c09000c919a9015f41e1528357ce19abcad6954e3, date unknown), corners missed by a median 0.3 px of 1600. Photo check before that: flagged (almost no openings read).",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -107,20 +124,73 @@
    "The lowest part of the left door is behind a parked truck.",
    "The camera rests on three roof corners and two wall edges, so its small miss is not a strong test."
   ],
-  "colors": {
-   "brick": "#7d5a50",
-   "concrete": "#8b897b",
-   "trim": "#a7a08c",
-   "door": "#9c9580",
-   "frame": "#9c9580",
-   "roof": "#77787a"
+  "corners": {
+   "A.fl": [
+    -10.2,
+    18.2,
+    10.2
+   ],
+   "A.fr": [
+    -10.2,
+    -18.3,
+    9.7
+   ],
+   "A.bl": [
+    10.3,
+    18.2,
+    10.2
+   ],
+   "A.br": [
+    10.3,
+    -18.3,
+    9.7
+   ]
   },
-  "blank": [
-   "right A",
-   "left A",
-   "back A"
-  ],
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      785,
+      401,
+      -10.3,
+      -18.1,
+      10.35
+     ],
+     [
+      311,
+      449,
+      -10.3,
+      18.1,
+      10.65
+     ],
+     [
+      1049,
+      464,
+      10.2,
+      -18.2,
+      9.65
+     ]
+    ],
+    "edges": [
+     [
+      784,
+      406,
+      775,
+      654,
+      -10.2,
+      -18.1
+     ],
+     [
+      311,
+      455,
+      315,
+      638,
+      -10.2,
+      18.1
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -189,53 +259,46 @@
     "name": "garage door 2",
     "wall": "front",
     "at": -10.2,
+    "px": [
+     "photo-0",
+     500,
+     481,
+     592,
+     651
+    ],
     "glass_from": 0.76,
-    "from": "photo",
-    "box": [
-     -6.96,
-     0.01,
-     0.22,
-     8.05
-    ]
+    "from": "photo"
    },
    {
     "type": "door",
     "name": "garage door 3",
     "wall": "front",
     "at": -10.2,
+    "px": [
+     "photo-0",
+     626,
+     473,
+     748,
+     667
+    ],
     "glass_from": 0.76,
-    "from": "photo",
-    "box": [
-     -16.42,
-     -9.06,
-     0.06,
-     8.02
-    ]
+    "from": "photo"
    }
   ],
-  "fill": false,
+  "colors": {
+   "brick": "#7d5a50",
+   "concrete": "#8b897b",
+   "trim": "#a7a08c",
+   "door": "#9c9580",
+   "frame": "#9c9580",
+   "roof": "#77787a"
+  },
+  "blank": [
+   "right A",
+   "left A",
+   "back A"
+  ],
   "stoop": false,
-  "corners": {
-   "A.fl": [
-    -10.2,
-    18.2,
-    10.2
-   ],
-   "A.fr": [
-    -10.2,
-    -18.3,
-    9.7
-   ],
-   "A.bl": [
-    10.3,
-    18.2,
-    10.2
-   ],
-   "A.br": [
-    10.3,
-    -18.3,
-    9.7
-   ]
-  }
+  "fill": true
  }
 }

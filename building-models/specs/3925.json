@@ -44,9 +44,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "commit": "d53691c16d972194e27d369cfe4692171031fe43",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "f97d6a04a29e"
   },
   "built": "2026-12-28",
   "reading": {
@@ -95,12 +95,28 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.3014757523891909,
+    -0.7837784260481045,
+    0.8552318441305169,
+    -60.670351117477985,
+    -29.115941245832854,
+    6.417721474650535,
+    921.574860349387
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.9546876119979766,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "149 Hamilton St",
   "notes": [
@@ -109,7 +125,6 @@
    "The roof slopes gently down to the back in the laser survey.",
    "The bay's right and front windows were measured in the photo. The far left side is seen nearly edge-on, so its window width copies the others.",
    "The right wall also has one bricked-up upper opening, which is left out.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/cambma-images-2021/194624.jpg (SHA-256 fbe9217ffc64c7ae1595a55b144e6b159d9c025303de18b41386be3c21571617, taken 2019-04-18), corners missed by a median 4.0 px of 1024. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -118,30 +133,160 @@
    "The laser shows a small object about 2 ft above the roof near the right wall. The photo shows only its top. It is drawn as a chimney.",
    "The storm doors are drawn as plain red doors with glass above."
   ],
-  "colors": {
-   "wood": "#718578",
-   "brick": "#7a4a3f",
-   "trim": "#dcdccd",
-   "frame": "#e4e1c8",
-   "door": "#8c2b26",
-   "roof": "#5b5c5e",
-   "deck": "#dfddc8",
-   "concrete": "#b9b5ab"
+  "corners": {
+   "A.fl": [
+    -23.6,
+    10.5,
+    24.2
+   ],
+   "A.fr": [
+    -23.6,
+    -10.5,
+    24.2
+   ],
+   "A.bl": [
+    21.4,
+    10.5,
+    22.1
+   ],
+   "A.br": [
+    21.4,
+    -10.5,
+    22.1
+   ],
+   "A.r0": [
+    -21.4,
+    -10.5,
+    24.1
+   ],
+   "A.r1": [
+    -21.4,
+    10.5,
+    24.1
+   ],
+   "B.fl": [
+    21.4,
+    9.0,
+    21.9
+   ],
+   "B.fr": [
+    21.4,
+    -6.0,
+    21.9
+   ],
+   "B.bl": [
+    27.9,
+    9.0,
+    21.9
+   ],
+   "B.br": [
+    27.9,
+    -6.0,
+    21.9
+   ],
+   "c1.fl": [
+    10.0,
+    -5.8,
+    25.6
+   ],
+   "c1.fr": [
+    10.0,
+    -10.2,
+    25.6
+   ],
+   "c1.bl": [
+    13.0,
+    -5.8,
+    25.6
+   ],
+   "c1.br": [
+    13.0,
+    -10.2,
+    25.6
+   ]
   },
-  "paint": [
-   {
-    "on": "front section",
-    "z": [
-     -5,
-     2.0
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      239,
+      151,
+      -26.2,
+      6.0,
+      24.5
+     ],
+     [
+      305,
+      132,
+      -26.2,
+      1.8,
+      24.5
+     ],
+     [
+      385,
+      133,
+      -24.1,
+      -1.8,
+      24.4
+     ],
+     [
+      770,
+      303,
+      21.2,
+      -10.6,
+      22.0
+     ],
+     [
+      522,
+      377,
+      -26.6,
+      -11.0,
+      10.9
+     ],
+     [
+      347,
+      391,
+      -26.6,
+      -2.0,
+      10.9
+     ]
     ],
-    "color": "#d6d4ca"
+    "edges": [
+     [
+      547,
+      134,
+      554,
+      559,
+      -23.1,
+      -10.5
+     ],
+     [
+      770,
+      307,
+      775,
+      488,
+      21.0,
+      -10.5
+     ],
+     [
+      253,
+      177,
+      243,
+      512,
+      -25.4,
+      5.6
+     ],
+     [
+      309,
+      161,
+      304,
+      512,
+      -25.4,
+      2.0
+     ]
+    ]
    }
-  ],
-  "blank": [
-   "left A"
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -298,7 +443,7 @@
    },
    {
     "type": "window",
-    "name": "side bay window up 1",
+    "name": "bay window up 1",
     "wall": "front",
     "at": 0,
     "box": [
@@ -316,7 +461,7 @@
    },
    {
     "type": "window",
-    "name": "side bay window low 1",
+    "name": "bay window low 1",
     "wall": "front",
     "at": 0,
     "box": [
@@ -334,7 +479,7 @@
    },
    {
     "type": "window",
-    "name": "side bay window up 2",
+    "name": "bay window up 2",
     "wall": "front",
     "at": 0,
     "box": [
@@ -352,7 +497,7 @@
    },
    {
     "type": "window",
-    "name": "side bay window low 2",
+    "name": "bay window low 2",
     "wall": "front",
     "at": 0,
     "box": [
@@ -370,7 +515,7 @@
    },
    {
     "type": "window",
-    "name": "side bay window up 3",
+    "name": "bay window up 3",
     "wall": "front",
     "at": 0,
     "box": [
@@ -388,7 +533,7 @@
    },
    {
     "type": "window",
-    "name": "side bay window low 3",
+    "name": "bay window low 3",
     "wall": "front",
     "at": 0,
     "box": [
@@ -617,274 +762,108 @@
     "square": true,
     "material": "trim",
     "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -23.2,
-    "from": "photo",
-    "box": [
-     -7.74,
-     -5.09,
-     14.07,
-     20.46
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 1",
-    "wall": "right",
-    "at": -10.5,
-    "from": "photo",
-    "style": "hung",
-    "trim": "none",
-    "box": [
-     -10.09,
-     -7.69,
-     13.93,
-     18.44
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 2",
-    "wall": "right",
-    "at": -10.5,
-    "from": "photo",
-    "style": "hung",
-    "trim": "none",
-    "box": [
-     6.48,
-     8.88,
-     14.37,
-     19.1
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 3",
-    "wall": "right",
-    "at": -10.5,
-    "from": "photo",
-    "style": "hung",
-    "trim": "none",
-    "box": [
-     16.13,
-     18.55,
-     13.61,
-     17.45
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 4",
-    "wall": "right",
-    "at": -10.5,
-    "from": "photo",
-    "style": "hung",
-    "trim": "none",
-    "box": [
-     -3.56,
-     -1.16,
-     5.09,
-     10.12
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 5",
-    "wall": "right",
-    "at": -10.5,
-    "from": "photo",
-    "style": "hung",
-    "trim": "none",
-    "box": [
-     5.54,
-     7.94,
-     4.88,
-     9.91
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 6",
-    "wall": "right",
-    "at": -10.5,
-    "from": "photo",
-    "style": "hung",
-    "trim": "none",
-    "box": [
-     14.75,
-     17.15,
-     3.68,
-     8.1
-    ]
-   },
-   {
-    "type": "door",
-    "name": "front A door 1",
-    "wall": "front",
-    "at": -23.2,
-    "from": "photo",
-    "box": [
-     -5.64,
-     -2.9,
-     2.94,
-     9.89
-    ]
-   },
-   {
-    "type": "door",
-    "name": "front A door 2",
-    "wall": "front",
-    "at": -23.2,
-    "from": "photo",
-    "box": [
-     -9.37,
-     -6.87,
-     3.04,
-     9.55
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 27.5,
-    "centers": [
-     -1.9,
-     5.4
-    ],
-    "width": 2.4,
-    "z": [
-     4.9,
-     9.9
-    ],
-    "style": "hung",
-    "trim": "none"
-   },
-   {
-    "type": "fill",
-    "name": "back A 1",
-    "wall": "back",
-    "at": 27.5,
-    "centers": [
-     -1.9,
-     5.4
-    ],
-    "width": 2.4,
-    "z": [
-     14.0,
-     18.8
-    ],
-    "style": "hung",
-    "trim": "none"
-   },
-   {
-    "type": "fill",
-    "name": "front front section 2",
-    "wall": "front",
-    "at": -23.2,
-    "centers": [
-     3.8
-    ],
-    "width": 2.4,
-    "z": [
-     4.9,
-     9.9
-    ],
-    "style": "hung",
-    "trim": "none"
-   },
-   {
-    "type": "fill",
-    "name": "front front section 3",
-    "wall": "front",
-    "at": -23.2,
-    "centers": [
-     3.8
-    ],
-    "width": 2.7,
-    "z": [
-     14.0,
-     18.8
-    ]
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -23.6,
-    10.5,
-    24.2
-   ],
-   "A.fr": [
-    -23.6,
-    -10.5,
-    24.2
-   ],
-   "A.bl": [
-    21.4,
-    10.5,
-    22.1
-   ],
-   "A.br": [
-    21.4,
-    -10.5,
-    22.1
-   ],
-   "A.r0": [
-    -21.4,
-    -10.5,
-    24.1
-   ],
-   "A.r1": [
-    -21.4,
-    10.5,
-    24.1
-   ],
-   "B.fl": [
-    21.4,
-    9.0,
-    21.9
-   ],
-   "B.fr": [
-    21.4,
-    -6.0,
-    21.9
-   ],
-   "B.bl": [
-    27.9,
-    9.0,
-    21.9
-   ],
-   "B.br": [
-    27.9,
-    -6.0,
-    21.9
-   ],
-   "c1.fl": [
-    10.0,
-    -5.8,
-    25.6
-   ],
-   "c1.fr": [
-    10.0,
-    -10.2,
-    25.6
-   ],
-   "c1.bl": [
-    13.0,
-    -5.8,
-    25.6
-   ],
-   "c1.br": [
-    13.0,
-    -10.2,
-    25.6
-   ]
-  }
+  "colors": {
+   "wood": "#718578",
+   "brick": "#7a4a3f",
+   "trim": "#dcdccd",
+   "frame": "#e4e1c8",
+   "door": "#8c2b26",
+   "roof": "#5b5c5e",
+   "deck": "#dfddc8",
+   "concrete": "#b9b5ab"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      447,
+      202,
+      495,
+      324
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "trim": "none",
+    "style": "hung",
+    "px": [
+     [
+      647,
+      280,
+      660,
+      359
+     ],
+     [
+      725,
+      313,
+      734,
+      378
+     ],
+     [
+      757,
+      350,
+      766,
+      398
+     ],
+     [
+      687,
+      426,
+      698,
+      504
+     ],
+     [
+      726,
+      435,
+      736,
+      504
+     ],
+     [
+      759,
+      462,
+      766,
+      516
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "door": [
+     [
+      411,
+      417,
+      459,
+      561
+     ],
+     [
+      480,
+      420,
+      529,
+      561
+     ]
+    ],
+    "glass_from": 0.3,
+    "px": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "front section",
+    "z": [
+     -5,
+     2.0
+    ],
+    "color": "#d6d4ca"
+   }
+  ],
+  "blank": [
+   "left A"
+  ],
+  "fill": true
  }
 }

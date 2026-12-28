@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -121,18 +121,33 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -4.269367235842429,
+    1.457125934578282,
+    -1.5391122967189446,
+    -23.4110307952082,
+    -34.51566413974224,
+    3.696775479161246,
+    1101.1630844740637
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 15.101145047285616,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "169R Elm St",
   "notes": [
    "Assessor photo, undated (saved copy, file time May 2019). Match: only house on lot 85-98 with this footprint. Seen from the right side: long two-story wall with a one-story lean-to at the back, a taller house almost touching the front left and a masonry commercial building behind, all as on the City plan.",
    "Main gable, the lean-to in three parts and two chimneys come from the laser. Right and front openings are read from the photo.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/4131.jpg (SHA-256 f49bc868d4117bcdad69909ef6f04259032e1d78609384d73f29e45d768d9b2a, date unknown), corners missed by a median 15.1 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -141,16 +156,105 @@
    "The front wall is seen almost edge-on, so its window widths may be off by a foot. The two lower ones may be cut off by the fence, and one could be a door.",
    "A window at the back of the right wall falls about where the main house meets the lean-to."
   ],
-  "colors": {
-   "wood": "#5f6978",
-   "trim": "#dcdfe6",
-   "frame": "#dfe2ea",
-   "door": "#d6dbe6",
-   "brick": "#84665f",
-   "roof": "#6d6a68",
-   "concrete": "#a8a49a"
+  "corners": {
+   "A.fl": [
+    -20.4,
+    11.9,
+    17.7
+   ],
+   "A.fr": [
+    -20.4,
+    -12.1,
+    17.8
+   ],
+   "A.bl": [
+    20.6,
+    11.9,
+    17.7
+   ],
+   "A.br": [
+    20.6,
+    -12.1,
+    17.8
+   ],
+   "A.r0": [
+    -20.4,
+    -0.1,
+    24.1
+   ],
+   "A.r1": [
+    20.6,
+    -0.1,
+    24.1
+   ]
   },
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      266,
+      74,
+      -20.4,
+      -13,
+      17.2
+     ],
+     [
+      187,
+      84,
+      -20.4,
+      0,
+      24.1
+     ],
+     [
+      132,
+      450,
+      -20.4,
+      13,
+      17.1
+     ],
+     [
+      1312,
+      396,
+      15.7,
+      -13,
+      17.2
+     ],
+     [
+      1378,
+      588,
+      21.1,
+      -12.8,
+      10.0
+     ]
+    ],
+    "edges": [
+     [
+      274,
+      138,
+      263,
+      769,
+      -19.6,
+      -12.2
+     ],
+     [
+      145,
+      463,
+      133,
+      773,
+      -19.6,
+      12.2
+     ],
+     [
+      1360,
+      598,
+      1372,
+      710,
+      20.5,
+      -12.2
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -286,14 +390,15 @@
     "name": "side door",
     "wall": "right",
     "at": -12.2,
+    "px": [
+     "photo-0",
+     908,
+     596,
+     986,
+     844
+    ],
     "glass_from": 0.72,
-    "from": "photo",
-    "box": [
-     -3.65,
-     -1.22,
-     1.52,
-     8.3
-    ]
+    "from": "photo"
    },
    {
     "type": "block",
@@ -318,239 +423,105 @@
     "at": -15.2,
     "z": 1.5,
     "span": [
-     -4.29,
-     -0.59
+     -4.3,
+     -0.6
     ],
     "count": 2,
     "material": "concrete",
     "from": "guess"
-   },
-   {
-    "type": "window",
-    "name": "right A window 1",
-    "wall": "right",
-    "at": -12.2,
-    "from": "photo",
-    "box": [
-     -14.32,
-     -11.28,
-     11.75,
-     16.25
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 2",
-    "wall": "right",
-    "at": -12.2,
-    "from": "photo",
-    "box": [
-     4.4,
-     7.52,
-     11.97,
-     16.43
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 3",
-    "wall": "right",
-    "at": -12.2,
-    "from": "photo",
-    "box": [
-     9.81,
-     12.89,
-     12.09,
-     16.56
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 4",
-    "wall": "right",
-    "at": -12.2,
-    "from": "photo",
-    "box": [
-     -14.28,
-     -11.13,
-     3.8,
-     8.47
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 5",
-    "wall": "right",
-    "at": -12.2,
-    "from": "photo",
-    "box": [
-     13.62,
-     17.24,
-     6.15,
-     9.59
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 6",
-    "wall": "right",
-    "at": -12.2,
-    "from": "photo",
-    "panes": 3,
-    "style": "casement",
-    "box": [
-     3.21,
-     9.12,
-     4.9,
-     8.34
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -19.6,
-    "from": "photo",
-    "box": [
-     -4.96,
-     -1.86,
-     12.38,
-     17.0
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -19.6,
-    "from": "photo",
-    "box": [
-     6.22,
-     9.32,
-     12.1,
-     16.98
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 3",
-    "wall": "front",
-    "at": -19.6,
-    "from": "photo",
-    "box": [
-     -5.99,
-     -2.89,
-     4.15,
-     8.46
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 4",
-    "wall": "front",
-    "at": -19.6,
-    "from": "photo",
-    "box": [
-     5.04,
-     8.14,
-     4.18,
-     8.54
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "left A 0",
-    "wall": "left",
-    "at": 12.2,
-    "centers": [
-     -9.8,
-     -0.1,
-     9.6
-    ],
-    "width": 3.1,
-    "z": [
-     4.2,
-     8.5
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "left A 1",
-    "wall": "left",
-    "at": 12.2,
-    "centers": [
-     -9.8,
-     -0.1,
-     9.6
-    ],
-    "width": 3.1,
-    "z": [
-     12.1,
-     16.6
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back L1 2",
-    "wall": "back",
-    "at": 20.5,
-    "centers": [
-     -8.2
-    ],
-    "width": 3.1,
-    "z": [
-     4.2,
-     8.5
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back L2 3",
-    "wall": "back",
-    "at": 20.5,
-    "centers": [
-     8.4
-    ],
-    "width": 3.1,
-    "z": [
-     4.2,
-     8.5
-    ]
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -20.4,
-    11.9,
-    17.7
-   ],
-   "A.fr": [
-    -20.4,
-    -12.1,
-    17.8
-   ],
-   "A.bl": [
-    20.6,
-    11.9,
-    17.7
-   ],
-   "A.br": [
-    20.6,
-    -12.1,
-    17.8
-   ],
-   "A.r0": [
-    -20.4,
-    -0.1,
-    24.1
-   ],
-   "A.r1": [
-    20.6,
-    -0.1,
-    24.1
-   ]
-  }
+  "colors": {
+   "wood": "#5f6978",
+   "trim": "#dcdfe6",
+   "frame": "#dfe2ea",
+   "door": "#d6dbe6",
+   "brick": "#84665f",
+   "roof": "#6d6a68",
+   "concrete": "#a8a49a"
+  },
+  "openings": [
+   {
+    "on": "right A",
+    "px": [
+     [
+      537,
+      220,
+      658,
+      431
+     ],
+     [
+      1083,
+      366,
+      1154,
+      510
+     ],
+     [
+      1184,
+      391,
+      1246,
+      523
+     ],
+     [
+      537,
+      556,
+      668,
+      770
+     ],
+     [
+      1264,
+      592,
+      1327,
+      688
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1076,
+      609,
+      1201,
+      721
+     ]
+    ],
+    "panes": 3,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      208,
+      304,
+      220,
+      431
+     ],
+     [
+      161,
+      416,
+      165,
+      530
+     ],
+     [
+      197,
+      603,
+      210,
+      769
+     ],
+     [
+      150,
+      647,
+      156,
+      775
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "fill": true
  }
 }

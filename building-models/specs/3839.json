@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -121,19 +121,34 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8635019070592526,
+    -1.20650326195683,
+    1.5987706219691993,
+    -53.85348161408223,
+    12.825937606062572,
+    4.6578212696977115,
+    1145.1882190138672
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.335214933844952,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "214 Brookline St",
   "notes": [
    "Photo match: a two-story flat-roofed house with a one-story brick front on the right, an entry porch on the left and an upper bay above the brick. The brick block's footprint and 14 ft height, the porch roof slope and the 26.6 ft main roof are all in the laser.",
    "Read from the photo: both doors, the porch, concrete steps, the three-part window in the brick front and the upper front windows. The porch roof, upper bay and brick block come from the laser and footprint.",
    "The two chimneys are compact groups of laser points near 31 ft, partly labeled as vegetation. The City peak of 31.2 ft agrees with them.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/5254.jpg (SHA-256 0b9eeb89131c5b147002301d2eb61b5306d54c32319afa0cc18b4bcf8e991b36, date unknown), corners missed by a median 8.3 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -142,21 +157,102 @@
    "The back steps on the City's map are not modeled, since no photo shows them.",
    "Corner marks miss by a median of 8 px of 1600, so front sizes may be off by a few inches."
   ],
-  "colors": {
-   "shingle": "#56525b",
-   "brick": "#8c4a3e",
-   "trim": "#8fbfe6",
-   "frame": "#e8e6e4",
-   "door": "#5b3020",
-   "roof": "#4a4240",
-   "concrete": "#a7a28f",
-   "panel": "#e4e2de"
+  "corners": {
+   "A.fl": [
+    -26.4,
+    12.8,
+    26.4
+   ],
+   "A.fr": [
+    -26.4,
+    -12.2,
+    26.4
+   ],
+   "A.bl": [
+    29.1,
+    12.8,
+    26.4
+   ],
+   "A.br": [
+    29.1,
+    -12.2,
+    26.4
+   ]
   },
-  "blank": [
-   "left bay 1",
-   "right bay 1"
-  ],
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      832,
+      512,
+      -30.4,
+      3.5,
+      13.9
+     ],
+     [
+      1384,
+      578,
+      -30.4,
+      -12.3,
+      13.9
+     ],
+     [
+      432,
+      122,
+      -23.8,
+      14.0,
+      26.9
+     ],
+     [
+      404,
+      576,
+      -27.4,
+      13.4,
+      12.2
+     ],
+     [
+      876,
+      1162,
+      -30.3,
+      3.4,
+      0.1
+     ],
+     [
+      1444,
+      1118,
+      -30.3,
+      -12.2,
+      0.1
+     ]
+    ],
+    "edges": [
+     [
+      836,
+      532,
+      876,
+      1160,
+      -30.3,
+      3.4
+     ],
+     [
+      1386,
+      588,
+      1444,
+      1116,
+      -30.3,
+      -12.2
+     ],
+     [
+      432,
+      256,
+      416,
+      570,
+      -22.0,
+      12.6
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -182,7 +278,7 @@
    },
    {
     "type": "mass",
-    "name": "side bay 1",
+    "name": "bay 1",
     "area": [
      -30.3,
      -21.8,
@@ -201,30 +297,32 @@
     "name": "door left",
     "wall": "front",
     "at": -22.0,
+    "px": [
+     "photo-0",
+     470,
+     694,
+     572,
+     954
+    ],
     "glass_from": 0.58,
     "trim": "none",
-    "from": "photo",
-    "box": [
-     8.18,
-     11.32,
-     3.87,
-     10.63
-    ]
+    "from": "photo"
    },
    {
     "type": "door",
     "name": "door right",
     "wall": "front",
     "at": -22.0,
+    "px": [
+     "photo-0",
+     618,
+     700,
+     718,
+     952
+    ],
     "glass_from": 0.58,
     "trim": "none",
-    "from": "photo",
-    "box": [
-     4.2,
-     7.28,
-     3.9,
-     10.73
-    ]
+    "from": "photo"
    },
    {
     "type": "block",
@@ -336,7 +434,7 @@
    },
    {
     "type": "mass",
-    "name": "side bay up",
+    "name": "bay up",
     "area": [
      [
       -21.5,
@@ -473,233 +571,90 @@
     ],
     "material": "brick",
     "from": "laser"
-   },
-   {
-    "type": "block",
-    "name": "porch floor 1",
-    "area": [
-     [
-      -22.0,
-      3.6
-     ],
-     [
-      -27.0,
-      3.6
-     ],
-     [
-      -27.0,
-      12.6
-     ],
-     [
-      -22.0,
-      12.6
-     ]
-    ],
-    "z": [
-     "ground",
-     3.6
-    ],
-    "material": "concrete",
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -22.0,
-    "from": "photo",
-    "box": [
-     5.66,
-     9.63,
-     16.0,
-     21.94
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front bay up window 2",
-    "wall": "front",
-    "at": -25.3,
-    "from": "photo",
-    "box": [
-     -5.79,
-     -2.69,
-     15.29,
-     21.72
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front bay 1 window 1",
-    "wall": "front",
-    "at": -30.3,
-    "from": "photo",
-    "panes": 3,
-    "box": [
-     -10.38,
-     2.62,
-     6.22,
-     10.83
-    ]
-   },
-   {
-    "type": "window",
-    "name": "side bay up side 1",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     15.2,
-     21.0
-    ],
-    "turn": [
-     -23.65,
-     0.7,
-     -45.88140399658215
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay up side 2",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     16.6,
-     22.4
-    ],
-    "turn": [
-     -23.65,
-     -9.45,
-     -315.0
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 28.0,
-    "centers": [
-     -7.8,
-     0.2,
-     8.2
-    ],
-    "width": 2.8,
-    "z": [
-     5.9,
-     12.1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 1",
-    "wall": "back",
-    "at": 28.0,
-    "centers": [
-     -7.8,
-     0.2,
-     8.2
-    ],
-    "width": 4.0,
-    "z": [
-     15.6,
-     21.8
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "left A 2",
-    "wall": "left",
-    "at": 12.6,
-    "centers": [
-     12.5,
-     22.5
-    ],
-    "width": 2.8,
-    "z": [
-     5.9,
-     12.1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "left A 3",
-    "wall": "left",
-    "at": 12.6,
-    "centers": [
-     12.5,
-     22.5
-    ],
-    "width": 4.0,
-    "z": [
-     15.6,
-     21.8
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 4",
-    "wall": "right",
-    "at": -12.3,
-    "centers": [
-     -16.6,
-     -6.8,
-     3.0,
-     12.8,
-     22.6
-    ],
-    "width": 2.8,
-    "z": [
-     5.9,
-     12.1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 5",
-    "wall": "right",
-    "at": -12.3,
-    "centers": [
-     -16.6,
-     -6.8,
-     3.0,
-     12.8,
-     22.6
-    ],
-    "width": 3.1,
-    "z": [
-     15.6,
-     21.8
-    ]
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -26.4,
-    12.8,
-    26.4
-   ],
-   "A.fr": [
-    -26.4,
-    -12.2,
-    26.4
-   ],
-   "A.bl": [
-    29.1,
-    12.8,
-    26.4
-   ],
-   "A.br": [
-    29.1,
-    -12.2,
-    26.4
-   ]
-  }
+  "colors": {
+   "shingle": "#56525b",
+   "brick": "#8c4a3e",
+   "trim": "#8fbfe6",
+   "frame": "#e8e6e4",
+   "door": "#5b3020",
+   "roof": "#4a4240",
+   "concrete": "#a7a28f",
+   "panel": "#e4e2de"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      558,
+      330,
+      680,
+      530
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay up",
+    "px": [
+     [
+      802,
+      344,
+      878,
+      540
+     ],
+     [
+      974,
+      352,
+      1074,
+      560
+     ],
+     [
+      1140,
+      392,
+      1162,
+      552
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "panes": 3,
+    "px": [
+     [
+      886,
+      645,
+      1360,
+      862
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "porch": {
+    "area": [
+     -27.0,
+     -22.0,
+     3.6,
+     12.6
+    ],
+    "top": 12.2,
+    "levels": [
+     3.6
+    ],
+    "rail": false,
+    "roof": false,
+    "floor": "concrete"
+   }
+  },
+  "blank": [
+   "left bay 1",
+   "right bay 1"
+  ],
+  "fill": true
  }
 }

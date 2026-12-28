@@ -62,11 +62,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
-  "built": "2026-12-27",
+  "built": "2026-12-28",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -114,15 +114,32 @@
  "gate": {
   "pass": false,
   "why": [
-   "no camera"
+   "almost no openings read"
   ]
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -2.9673769193107136,
+    1.9863725506685965,
+    -2.54262176468553,
+    -65.80575416702997,
+    -0.5988699158666527,
+    -0.5615567685984838,
+    1409.8689396150376
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.806010010601277,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "9 Birch St",
   "notes": [
    "One-story two-car garage with a gable to the street, lap siding in the gable and two sectional doors with no glass.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/21365.jpg (SHA-256 efc12af36fba5c47b6d84e41ca7c3a76f7c59ab9acc0aeebde79e4735652e6e4, date unknown), corners missed by a median 5.8 px of 1600. Photo check before that: flagged (almost no openings read).",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -130,16 +147,82 @@
    "A parked van hides the lower half of the right door. Its sill is assumed level with the left one.",
    "The photo check flagged that almost no openings were read. The front has only the two garage doors, and both are drawn."
   ],
-  "colors": {
-   "wood": "#a9b3b5",
-   "trim": "#c3cacc",
-   "door": "#d3dbe0",
-   "roof": "#6f7274"
+  "corners": {
+   "A.fl": [
+    -12.9,
+    10.8,
+    10.1
+   ],
+   "A.fr": [
+    -12.9,
+    -10.7,
+    10.2
+   ],
+   "A.bl": [
+    13.1,
+    10.8,
+    10.1
+   ],
+   "A.br": [
+    13.1,
+    -10.7,
+    10.2
+   ],
+   "A.r0": [
+    -12.9,
+    0.1,
+    14.3
+   ],
+   "A.r1": [
+    13.1,
+    0.1,
+    14.3
+   ]
   },
-  "blank": [
-   "front A"
-  ],
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1225,
+      404,
+      "A.r0"
+     ],
+     [
+      938,
+      512,
+      "A.fl"
+     ],
+     [
+      1526,
+      527,
+      "A.fr"
+     ],
+     [
+      961,
+      773,
+      -12.1,
+      8.9,
+      0.0
+     ]
+    ],
+    "edges": [
+     [
+      949,
+      519,
+      943,
+      738,
+      "A.fl"
+     ],
+     [
+      1516,
+      529,
+      1513,
+      677,
+      "A.fr"
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -187,63 +270,43 @@
     "name": "garage door left",
     "wall": "front",
     "at": -12.1,
+    "px": [
+     "photo-0",
+     964,
+     544,
+     1205,
+     774
+    ],
     "glass_from": 0.93,
-    "from": "photo",
-    "box": [
-     0.04,
-     9.53,
-     0.78,
-     8.91
-    ]
+    "from": "photo"
    },
    {
     "type": "door",
     "name": "garage door right",
     "wall": "front",
     "at": -12.1,
+    "px": [
+     "photo-0",
+     1235,
+     549,
+     1492,
+     797
+    ],
     "glass_from": 0.93,
-    "from": "photo",
-    "box": [
-     -9.47,
-     -0.59,
-     0.82,
-     9.12
-    ]
+    "from": "photo"
    }
   ],
-  "fill": false,
+  "colors": {
+   "wood": "#a9b3b5",
+   "trim": "#c3cacc",
+   "door": "#d3dbe0",
+   "roof": "#6f7274"
+  },
+  "openings": [],
+  "blank": [
+   "front A"
+  ],
   "stoop": false,
-  "corners": {
-   "A.fl": [
-    -12.9,
-    10.8,
-    10.1
-   ],
-   "A.fr": [
-    -12.9,
-    -10.7,
-    10.2
-   ],
-   "A.bl": [
-    13.1,
-    10.8,
-    10.1
-   ],
-   "A.br": [
-    13.1,
-    -10.7,
-    10.2
-   ],
-   "A.r0": [
-    -12.9,
-    0.1,
-    14.3
-   ],
-   "A.r1": [
-    13.1,
-    0.1,
-    14.3
-   ]
-  }
+  "fill": false
  }
 }

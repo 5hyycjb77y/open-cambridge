@@ -37,9 +37,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -90,15 +90,32 @@
  "gate": {
   "pass": false,
   "why": [
-   "no camera"
+   "almost no openings read"
   ]
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.6473499031089633,
+    -0.18442697364106103,
+    0.1405427605137902,
+    -19.987618617914016,
+    -26.498624542945695,
+    4.509565211100471,
+    1441.5731971446405
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.912006424344178,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "27 Harris St",
   "notes": [
    "Open carport for two cars: a flat roof with a deep brown fascia on brown posts, a rough stone wall along the right side, and stone piers along the open left side. The roof, its slope and its size match the laser and this lot has no other building.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/12192.jpg (SHA-256 b4a23d61530f2d29abde4aa251a21cd642ef190b994944909f87bd4738e5f6ad, date unknown), corners missed by a median 1.9 px of 1600. Photo check before that: flagged (almost no openings read).",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -106,15 +123,72 @@
    "The back side and the back left corner are not visible. The back is drawn open with one guessed pier at the corner.",
    "The photo suggests the floor rises about 1 ft toward the middle pier. The floor is not drawn."
   ],
-  "colors": {
-   "stone": "#76736a",
-   "wood": "#6d4a47",
-   "trim": "#6d4a47",
-   "metal": "#7b5552",
-   "roof": "#77736e",
-   "deck": "#8b8983"
+  "corners": {
+   "A.fl": [
+    -10.8,
+    12.3,
+    8.7
+   ],
+   "A.fr": [
+    -10.8,
+    -12.2,
+    8.0
+   ],
+   "A.bl": [
+    10.7,
+    12.3,
+    8.7
+   ],
+   "A.br": [
+    10.7,
+    -12.2,
+    8.0
+   ]
   },
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1361,
+      122,
+      -10.75,
+      -12.2,
+      8.2
+     ],
+     [
+      841,
+      322,
+      -10.75,
+      12.2,
+      8.7
+     ],
+     [
+      1342,
+      865,
+      -10.75,
+      -12.0,
+      0.0
+     ],
+     [
+      844,
+      640,
+      -10.75,
+      12.0,
+      0.0
+     ]
+    ],
+    "edges": [
+     [
+      1355,
+      185,
+      1342,
+      862,
+      -10.75,
+      -12.0
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -254,29 +328,15 @@
     "from": "photo"
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -10.8,
-    12.3,
-    8.7
-   ],
-   "A.fr": [
-    -10.8,
-    -12.2,
-    8.0
-   ],
-   "A.bl": [
-    10.7,
-    12.3,
-    8.7
-   ],
-   "A.br": [
-    10.7,
-    -12.2,
-    8.0
-   ]
-  }
+  "colors": {
+   "stone": "#76736a",
+   "wood": "#6d4a47",
+   "trim": "#6d4a47",
+   "metal": "#7b5552",
+   "roof": "#77736e",
+   "deck": "#8b8983"
+  },
+  "openings": [],
+  "fill": false
  }
 }

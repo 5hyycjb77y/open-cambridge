@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -121,18 +121,33 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2571016311225254,
+    -0.5203938628280759,
+    0.6223869882900929,
+    -36.177947471749036,
+    -29.691532283482427,
+    6.268504709813047,
+    1322.266543010457
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.1587491061491209,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "510 Putnam Ave",
   "notes": [
    "The photo shows the long right side of the house, seen from beside its front corner. The camera was solved from the eave at the back corner, the two outer corners of the City-mapped side stoop, and wall corners. The two doors, which were not used for the fit, then land above that stoop and measure 7 ft tall.",
    "The last 9.5 ft of the right side at the back is an open two-story porch under the main roof, which the City footprint does not separate. Its post lands on the footprint corner.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/5396.jpg (SHA-256 783a5779c34834ebe92a3c3377239e1de04f5c8a02039180ac7fef6b581533bc, date unknown), corners missed by a median 1.2 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -140,25 +155,81 @@
    "Leaves cover part of the second-floor windows near the front, so the head of the first and most of the second are lined up with their neighbors. Shrubs hide the sills of the three first-floor windows toward the back; the sills copy the others.",
    "How deep the rear porch runs across the house, its lower floor and its lower rail are guesses. A photo from the back would settle it."
   ],
-  "colors": {
-   "wood": "#d3d8df",
-   "trim": "#e4e8ec",
-   "frame": "#c9ced4",
-   "door": "#e6eaee",
-   "concrete": "#b9b8b0",
-   "roof": "#8d9092"
+  "corners": {
+   "A.fl": [
+    -32.6,
+    10.4,
+    24.6
+   ],
+   "A.fr": [
+    -32.6,
+    -10.6,
+    25.2
+   ],
+   "A.bl": [
+    29.4,
+    10.4,
+    24.6
+   ],
+   "A.br": [
+    29.4,
+    -10.6,
+    25.2
+   ]
   },
-  "paint": [
-   {
-    "on": "A",
-    "z": [
-     -5,
-     2.7
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1548,
+      490,
+      30.2,
+      -11.0,
+      25.1
+     ],
+     [
+      1275,
+      1163,
+      -6.2,
+      -13.5,
+      0.6
+     ],
+     [
+      1264,
+      1044,
+      -6.2,
+      -13.5,
+      3.2
+     ]
     ],
-    "color": "#7b7d7e"
+    "edges": [
+     [
+      76,
+      246,
+      10,
+      985,
+      -31.6,
+      -10.3
+     ],
+     [
+      1526,
+      566,
+      1582,
+      886,
+      29.4,
+      -10.2
+     ],
+     [
+      1442,
+      492,
+      1520,
+      935,
+      20.0,
+      -10.2
+     ]
+    ]
    }
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -211,7 +282,7 @@
    },
    {
     "type": "mass",
-    "name": "side bay 1",
+    "name": "bay 1",
     "area": [
      [
       28.3,
@@ -470,421 +541,158 @@
      ]
     ],
     "from": "photo"
-   },
+   }
+  ],
+  "colors": {
+   "wood": "#d3d8df",
+   "trim": "#e4e8ec",
+   "frame": "#c9ced4",
+   "door": "#e6eaee",
+   "concrete": "#b9b8b0",
+   "roof": "#8d9092"
+  },
+  "openings": [
    {
-    "type": "window",
-    "name": "right A window 1",
-    "wall": "right",
-    "at": -10.290387596899226,
-    "from": "photo",
-    "grid": [
-     2,
-     1
+    "on": "right A",
+    "px": [
+     [
+      283,
+      638,
+      474,
+      972
+     ],
+     [
+      588,
+      673,
+      736,
+      958
+     ],
+     [
+      1167,
+      741,
+      1246,
+      916
+     ],
+     [
+      1274,
+      748,
+      1338,
+      910
+     ],
+     [
+      1412,
+      766,
+      1462,
+      901
+     ],
+     [
+      316,
+      154,
+      492,
+      471
+     ],
+     [
+      597,
+      261,
+      732,
+      524
+     ],
+     [
+      926,
+      382,
+      1015,
+      572
+     ],
+     [
+      1135,
+      449,
+      1212,
+      634
+     ],
+     [
+      1237,
+      492,
+      1298,
+      647
+     ],
+     [
+      1372,
+      535,
+      1428,
+      672
+     ]
     ],
-    "both": true,
-    "box": [
-     -28.44,
-     -25.04,
-     5.58,
-     10.56
+    "door": [
+     [
+      858,
+      745,
+      932,
+      1068
+     ],
+     [
+      945,
+      748,
+      1028,
+      1061
+     ]
     ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 2",
-    "wall": "right",
-    "at": -10.279757751937986,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     -22.95,
-     -19.56,
-     5.6,
-     10.62
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 3",
-    "wall": "right",
-    "at": -10.242722868217054,
-    "from": "photo",
-    "grid": [
-     0,
-     0
-    ],
-    "both": false,
-    "box": [
-     -3.83,
-     -0.46,
-     6.06,
-     10.81
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 4",
-    "wall": "right",
-    "at": -10.231162790697674,
-    "from": "photo",
-    "grid": [
-     0,
-     0
-    ],
-    "both": false,
-    "box": [
-     2.3,
-     5.34,
-     6.16,
-     11.04
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 5",
-    "wall": "right",
-    "at": -10.211540697674417,
-    "from": "photo",
-    "grid": [
-     0,
-     0
-    ],
-    "both": false,
-    "box": [
-     12.51,
-     15.38,
-     6.35,
-     11.11
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 6",
-    "wall": "right",
-    "at": -10.290368217054263,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     -28.45,
-     -25.01,
-     13.96,
-     18.69
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 7",
-    "wall": "right",
-    "at": -10.279670542635658,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     -22.88,
-     -19.54,
-     14.04,
-     18.7
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 8",
-    "wall": "right",
-    "at": -10.261375968992247,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     -13.3,
-     -10.24,
-     14.57,
-     18.82
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 9",
-    "wall": "right",
-    "at": -10.243362403100775,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "both": true,
-    "box": [
-     -4.15,
-     -0.8,
-     14.22,
-     19.25
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 10",
-    "wall": "right",
-    "at": -10.232432170542635,
-    "from": "photo",
-    "grid": [
-     0,
-     0
-    ],
-    "both": false,
-    "box": [
-     1.67,
-     4.66,
-     14.5,
-     19.16
-    ]
-   },
-   {
-    "type": "window",
-    "name": "right A window 11",
-    "wall": "right",
-    "at": -10.212616279069767,
-    "from": "photo",
-    "grid": [
-     0,
-     0
-    ],
-    "both": false,
-    "box": [
-     11.84,
-     14.94,
-     14.82,
-     19.59
-    ]
-   },
-   {
-    "type": "door",
-    "name": "right A door 1",
-    "wall": "right",
-    "at": -10.267906976744186,
-    "from": "photo",
-    "box": [
-     -16.09,
-     -14.19,
-     3.18,
-     9.82
-    ]
-   },
-   {
-    "type": "door",
-    "name": "right A door 2",
-    "wall": "right",
-    "at": -10.261996124031008,
-    "from": "photo",
-    "box": [
-     -13.26,
-     -10.92,
-     3.04,
-     9.96
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "front A 0",
-    "wall": "front",
-    "at": -31.7,
-    "centers": [
-     -4.9,
-     4.8
-    ],
-    "width": 3.4,
-    "z": [
-     6.1,
-     10.8
-    ],
+   }
+  ],
+  "windows": {
+   "*": {
     "grid": [
      2,
      1
     ],
     "both": true
    },
-   {
-    "type": "fill",
-    "name": "front A 1",
-    "wall": "front",
-    "at": -31.7,
-    "centers": [
-     -4.9,
-     4.8
-    ],
-    "width": 3.4,
-    "z": [
-     14.4,
-     19.0
-    ],
-    "grid": [
-     2,
-     1
-    ],
-    "both": true
-   },
-   {
-    "type": "fill",
-    "name": "left A 2",
-    "wall": "left",
-    "at": 10.0,
-    "centers": [
-     -26.9,
-     -18.2,
-     -9.6,
-     -0.9,
-     7.7,
-     16.3,
-     25.0
-    ],
-    "width": 3.4,
-    "z": [
-     6.1,
-     10.8
-    ],
+   "right A window 3": {
     "grid": [
      0,
      0
     ],
     "both": false
    },
-   {
-    "type": "fill",
-    "name": "left A 3",
-    "wall": "left",
-    "at": 10.0,
-    "centers": [
-     -26.9,
-     -18.2,
-     -9.6,
-     -0.9,
-     7.7,
-     16.3,
-     25.0
-    ],
-    "width": 3.4,
-    "z": [
-     14.4,
-     19.0
-    ],
-    "grid": [
-     2,
-     1
-    ],
-    "both": true
-   },
-   {
-    "type": "fill",
-    "name": "back bay 1 4",
-    "wall": "back",
-    "at": 35.0,
-    "centers": [
-     4.6
-    ],
-    "width": 2.9,
-    "z": [
-     6.1,
-     10.8
-    ],
+   "right A window 4": {
     "grid": [
      0,
      0
     ],
     "both": false
    },
-   {
-    "type": "fill",
-    "name": "back bay 1 5",
-    "wall": "back",
-    "at": 35.0,
-    "centers": [
-     4.6
-    ],
-    "width": 3.1,
-    "z": [
-     14.4,
-     19.0
-    ],
+   "right A window 5": {
     "grid": [
      0,
      0
     ],
     "both": false
    },
-   {
-    "type": "fill",
-    "name": "left bay 1 6",
-    "wall": "left",
-    "at": 10.05,
-    "centers": [
-     31.8
-    ],
-    "width": 2.9,
-    "z": [
-     6.1,
-     10.8
-    ],
+   "right A window 10": {
     "grid": [
      0,
      0
     ],
     "both": false
    },
-   {
-    "type": "fill",
-    "name": "left bay 1 7",
-    "wall": "left",
-    "at": 10.05,
-    "centers": [
-     31.8
-    ],
-    "width": 3.1,
-    "z": [
-     14.4,
-     19.0
-    ],
+   "right A window 11": {
     "grid": [
      0,
      0
     ],
     "both": false
    }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.7
+    ],
+    "color": "#7b7d7e"
+   }
   ],
-  "fill": false,
   "stoop": false,
-  "corners": {
-   "A.fl": [
-    -32.6,
-    10.4,
-    24.6
-   ],
-   "A.fr": [
-    -32.6,
-    -10.6,
-    25.2
-   ],
-   "A.bl": [
-    29.4,
-    10.4,
-    24.6
-   ],
-   "A.br": [
-    29.4,
-    -10.6,
-    25.2
-   ]
-  }
+  "fill": true
  }
 }

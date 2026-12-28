@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -121,19 +121,34 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.9714417022545315,
+    -0.8696315429663763,
+    1.2738648056121498,
+    -58.83744249134865,
+    -5.016744275339843,
+    4.673754653515405,
+    1333.8874923248072
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.258427497407053,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "187 Brookline St",
   "notes": [
    "Matched by the three-story bay that fills the narrow front, the set-back right corner with the small entry porch, and a flat roof at 33 ft: three cornice corners land within 4 px, and the solved camera sits at eye level across the sidewalk.",
    "The laser shows the bay rising the full three floors; the automatic draft had stopped it at 21 ft. Roof is slightly dished, 33.3 ft at the edge and about 32.5 ft in the middle.",
    "Read from the photo: bay windows, windows in the set-back front wall, red cornice and casings, yellow entry porch.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/4938.jpg (SHA-256 1cc74cb45c9abc445826407d9e35db194893ca740e5340ee8822c004ed87c8a7, date unknown), corners missed by a median 3.3 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -142,19 +157,137 @@
    "The front steps are below the photo; their number and run are guesses.",
    "The foundation is out of view."
   ],
-  "colors": {
-   "wood": "#d5d2cd",
-   "trim": "#8f4b46",
-   "frame": "#dcdde0",
-   "door": "#8b8a80",
-   "roof": "#6b6b6a",
-   "brick": "#7c4a3c",
-   "deck": "#7a4636",
-   "stone": "#8f4b46",
-   "panel": "#d9ae4c",
-   "metal": "#c9c8c6"
+  "corners": {
+   "A.fl": [
+    -17.8,
+    9.2,
+    32.9
+   ],
+   "A.fr": [
+    -17.8,
+    -9.8,
+    32.9
+   ],
+   "A.bl": [
+    25.7,
+    9.2,
+    32.9
+   ],
+   "A.br": [
+    25.7,
+    -9.8,
+    32.9
+   ],
+   "B.fl": [
+    -25.3,
+    8.7,
+    33.0
+   ],
+   "B.fr": [
+    -25.3,
+    -5.3,
+    33.0
+   ],
+   "B.bl": [
+    -17.8,
+    8.7,
+    33.0
+   ],
+   "B.br": [
+    -17.8,
+    -5.3,
+    33.0
+   ],
+   "c1.fl": [
+    -11.4,
+    4.0,
+    36.4
+   ],
+   "c1.fr": [
+    -11.4,
+    1.2,
+    36.4
+   ],
+   "c1.bl": [
+    -8.9,
+    4.0,
+    36.4
+   ],
+   "c1.br": [
+    -8.9,
+    1.2,
+    36.4
+   ]
   },
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      928,
+      135,
+      -25.0,
+      -5.3,
+      33.35
+     ],
+     [
+      1052,
+      262,
+      -17.6,
+      -9.8,
+      33.4
+     ],
+     [
+      932,
+      272,
+      -17.6,
+      -5.5,
+      33.3
+     ]
+    ],
+    "edges": [
+     [
+      905,
+      169,
+      932,
+      1071,
+      -24.3,
+      -4.6
+     ],
+     [
+      767,
+      382,
+      742,
+      1083,
+      -27.7,
+      -0.75
+     ],
+     [
+      567,
+      394,
+      505,
+      1182,
+      -27.7,
+      4.75
+     ],
+     [
+      1030,
+      299,
+      1065,
+      726,
+      -16.6,
+      -8.9
+     ],
+     [
+      492,
+      406,
+      422,
+      1182,
+      -24.1,
+      8.2
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -214,7 +347,7 @@
    },
    {
     "type": "mass",
-    "name": "side bay F",
+    "name": "bay F",
     "area": [
      [
       -24.1,
@@ -616,26 +749,28 @@
     "name": "front recess window 3",
     "wall": "front",
     "at": -16.6,
-    "from": "photo",
-    "box": [
-     -7.86,
-     -5.07,
-     23.89,
-     29.69
-    ]
+    "px": [
+     "photo-0",
+     927,
+     374,
+     1014,
+     517
+    ],
+    "from": "photo"
    },
    {
     "type": "window",
     "name": "front recess window 2",
     "wall": "front",
     "at": -16.6,
-    "from": "photo",
-    "box": [
-     -7.91,
-     -5.15,
-     14.84,
-     20.57
-    ]
+    "px": [
+     "photo-0",
+     938,
+     610,
+     1031,
+     775
+    ],
+    "from": "photo"
    },
    {
     "type": "window",
@@ -834,250 +969,77 @@
     ],
     "material": "metal",
     "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "front bay F window 1",
-    "wall": "front",
-    "at": -27.7,
-    "from": "photo",
-    "box": [
-     0.66,
-     3.77,
-     5.33,
-     11.11
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front bay F window 2",
-    "wall": "front",
-    "at": -27.7,
-    "from": "photo",
-    "box": [
-     0.61,
-     3.58,
-     14.8,
-     20.58
-    ]
-   },
-   {
-    "type": "window",
-    "name": "side bay F side 1",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     5.7,
-     10.9
-    ],
-    "turn": [
-     -25.9,
-     6.48,
-     -46.21887523513129
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay F side 2",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     14.6,
-     20.4
-    ],
-    "turn": [
-     -25.9,
-     6.48,
-     -46.21887523513129
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay F side 3",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     23.9,
-     29.4
-    ],
-    "turn": [
-     -25.9,
-     6.48,
-     -46.21887523513129
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay F side 4",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     5.7,
-     11.0
-    ],
-    "turn": [
-     -26.05,
-     -2.68,
-     -319.3987053549955
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay F side 5",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     14.7,
-     20.4
-    ],
-    "turn": [
-     -26.05,
-     -2.68,
-     -319.3987053549955
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay F side 6",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     23.8,
-     29.7
-    ],
-    "turn": [
-     -26.05,
-     -2.68,
-     -319.3987053549955
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 25.0,
-    "centers": [
-     -4.4,
-     3.6
-    ],
-    "width": 3.1,
-    "z": [
-     5.1,
-     10.9
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 1",
-    "wall": "back",
-    "at": 25.0,
-    "centers": [
-     -4.4,
-     3.6
-    ],
-    "width": 2.8,
-    "z": [
-     14.8,
-     20.6
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 2",
-    "wall": "back",
-    "at": 25.0,
-    "centers": [
-     -4.4,
-     3.6
-    ],
-    "width": 2.8,
-    "z": [
-     24.5,
-     30.3
-    ]
    }
   ],
-  "fill": false,
+  "colors": {
+   "wood": "#d5d2cd",
+   "trim": "#8f4b46",
+   "frame": "#dcdde0",
+   "door": "#8b8a80",
+   "roof": "#6b6b6a",
+   "brick": "#7c4a3c",
+   "deck": "#7a4636",
+   "stone": "#8f4b46",
+   "panel": "#d9ae4c",
+   "metal": "#c9c8c6"
+  },
+  "openings": [
+   {
+    "on": "front bay F",
+    "px": [
+     [
+      574,
+      828,
+      694,
+      1084
+     ],
+     [
+      604,
+      474,
+      708,
+      678
+     ],
+     [
+      816,
+      842,
+      876,
+      1071
+     ],
+     [
+      814,
+      495,
+      868,
+      695
+     ],
+     [
+      814,
+      215,
+      865,
+      386
+     ],
+     [
+      452,
+      855,
+      492,
+      1068
+     ],
+     [
+      492,
+      511,
+      532,
+      708
+     ],
+     [
+      507,
+      252,
+      539,
+      406
+     ]
+    ],
+    "door": []
+   }
+  ],
   "stoop": false,
-  "corners": {
-   "A.fl": [
-    -17.8,
-    9.2,
-    32.9
-   ],
-   "A.fr": [
-    -17.8,
-    -9.8,
-    32.9
-   ],
-   "A.bl": [
-    25.7,
-    9.2,
-    32.9
-   ],
-   "A.br": [
-    25.7,
-    -9.8,
-    32.9
-   ],
-   "B.fl": [
-    -25.3,
-    8.7,
-    33.0
-   ],
-   "B.fr": [
-    -25.3,
-    -5.3,
-    33.0
-   ],
-   "B.bl": [
-    -17.8,
-    8.7,
-    33.0
-   ],
-   "B.br": [
-    -17.8,
-    -5.3,
-    33.0
-   ],
-   "c1.fl": [
-    -11.4,
-    4.0,
-    36.4
-   ],
-   "c1.fr": [
-    -11.4,
-    1.2,
-    36.4
-   ],
-   "c1.bl": [
-    -8.9,
-    4.0,
-    36.4
-   ],
-   "c1.br": [
-    -8.9,
-    1.2,
-    36.4
-   ]
-  }
+  "fill": true
  }
 }

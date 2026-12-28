@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "b28d53f56fcffdd0124d2765060b59b5cd26413a",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -123,10 +123,28 @@
  "gate": {
   "pass": false,
   "why": [
-   "no camera"
+   "almost no openings read"
   ]
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.24201227138606,
+    -0.9941215929104822,
+    1.0651578815132448,
+    -47.24092082860547,
+    -5.905170071354236,
+    6.052147866474041,
+    1054.7500003376888
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.7488682665273867,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "383 Harvard St",
   "notes": [
@@ -134,7 +152,6 @@
    "Three roof corners of that building, 58 ft behind this wall, helped set the camera. The gable, its eaves and this building's own parapet and wing roof all agree with the laser and City footprints.",
    "The laser shows brick parapets along the front and back edges, about 0.9 ft above a nearly flat roof. The front one matches the photo.",
    "The left wing has a shingled gable roof, a dark red wall and two narrow glazed doors, each with ten panes, behind a low platform.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/10770.jpg (SHA-256 3e9fb91a6e37c26e0923de438447a7cdb76c61e423fad9816ea2e9dc9a938bb0, date unknown), corners missed by a median 3.7 px of 1600. Photo check before that: flagged (almost no openings read).",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -145,31 +162,129 @@
    "The automatic photo check flags too few openings. This front has only two windows. The two glazed doors were entered in feet, so the check does not count them.",
    "Faint bars in the upper right window may be muntins, a second window inside or a reflection. Both front windows are drawn one over one."
   ],
-  "colors": {
-   "brick": "#664139",
-   "trim": "#dcd8cc",
-   "frame": "#d9d6cc",
-   "door": "#cdb98f",
-   "roof": "#77787a",
-   "stone": "#a18e78",
-   "concrete": "#9a958a",
-   "wood": "#5f342f"
+  "corners": {
+   "A.fl": [
+    -15.6,
+    8.4,
+    12.8
+   ],
+   "A.fr": [
+    -15.6,
+    -14.1,
+    12.1
+   ],
+   "A.bl": [
+    15.9,
+    8.4,
+    12.8
+   ],
+   "A.br": [
+    15.9,
+    -14.1,
+    12.1
+   ],
+   "B.fl": [
+    -9.1,
+    17.9,
+    9.3
+   ],
+   "B.fr": [
+    -9.1,
+    8.4,
+    9.3
+   ],
+   "B.bl": [
+    6.4,
+    17.9,
+    9.2
+   ],
+   "B.br": [
+    6.4,
+    8.4,
+    9.2
+   ],
+   "B.r0": [
+    -1.3,
+    8.4,
+    12.6
+   ],
+   "B.r1": [
+    -1.3,
+    17.9,
+    12.6
+   ]
   },
-  "paint": [
-   {
-    "on": "A",
-    "z": [
-     -5,
-     0.6
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      588,
+      455,
+      -15.5,
+      8.6,
+      13.4
+     ],
+     [
+      1332,
+      414,
+      -15.5,
+      -14.0,
+      13.4
+     ],
+     [
+      436,
+      613,
+      -9.1,
+      18.0,
+      9.1
+     ],
+     [
+      526,
+      549,
+      "B.r1"
+     ],
+     [
+      1061,
+      145,
+      42.3,
+      -8.2,
+      51.7
+     ],
+     [
+      812,
+      315,
+      42.3,
+      14.1,
+      38.4
+     ],
+     [
+      1348,
+      268,
+      42.3,
+      -30.4,
+      38.4
+     ]
     ],
-    "color": "#51493f",
-    "wall": "front"
+    "edges": [
+     [
+      588,
+      460,
+      586,
+      854,
+      -15.5,
+      8.6
+     ],
+     [
+      1333,
+      420,
+      1344,
+      860,
+      -15.5,
+      -14.0
+     ]
+    ]
    }
-  ],
-  "blank": [
-   "left B"
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -340,158 +455,54 @@
     ],
     "trim": "casing",
     "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -15.38,
-    "from": "photo",
-    "trim": "stone",
-    "lintel": 0.9,
-    "box": [
-     0.65,
-     4.02,
-     3.22,
-     9.27
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -15.38,
-    "from": "photo",
-    "trim": "stone",
-    "lintel": 0.9,
-    "box": [
-     -9.19,
-     -6.1,
-     3.33,
-     9.28
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 15.88,
-    "centers": [
-     -8.0,
-     3.0
-    ],
-    "width": 3.4,
-    "z": [
-     3.3,
-     9.3
-    ],
-    "trim": "stone",
-    "lintel": 0.9
-   },
-   {
-    "type": "fill",
-    "name": "left A 1",
-    "wall": "left",
-    "at": 8.6,
-    "centers": [
-     -11.4
-    ],
-    "width": 3.4,
-    "z": [
-     3.3,
-     9.3
-    ],
-    "trim": "stone",
-    "lintel": 0.9
-   },
-   {
-    "type": "fill",
-    "name": "left A 2",
-    "wall": "left",
-    "at": 8.6,
-    "centers": [
-     10.4
-    ],
-    "width": 3.4,
-    "z": [
-     3.3,
-     9.3
-    ],
-    "trim": "stone",
-    "lintel": 0.9
-   },
-   {
-    "type": "fill",
-    "name": "right A 3",
-    "wall": "right",
-    "at": -14.0,
-    "centers": [
-     -9.8,
-     0.4,
-     10.5
-    ],
-    "width": 3.1,
-    "z": [
-     3.3,
-     9.3
-    ],
-    "trim": "stone",
-    "lintel": 0.9
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -15.6,
-    8.4,
-    12.8
-   ],
-   "A.fr": [
-    -15.6,
-    -14.1,
-    12.1
-   ],
-   "A.bl": [
-    15.9,
-    8.4,
-    12.8
-   ],
-   "A.br": [
-    15.9,
-    -14.1,
-    12.1
-   ],
-   "B.fl": [
-    -9.1,
-    17.9,
-    9.3
-   ],
-   "B.fr": [
-    -9.1,
-    8.4,
-    9.3
-   ],
-   "B.bl": [
-    6.4,
-    17.9,
-    9.2
-   ],
-   "B.br": [
-    6.4,
-    8.4,
-    9.2
-   ],
-   "B.r0": [
-    -1.3,
-    8.4,
-    12.6
-   ],
-   "B.r1": [
-    -1.3,
-    17.9,
-    12.6
-   ]
-  }
+  "colors": {
+   "brick": "#664139",
+   "trim": "#dcd8cc",
+   "frame": "#d9d6cc",
+   "door": "#cdb98f",
+   "roof": "#77787a",
+   "stone": "#a18e78",
+   "concrete": "#9a958a",
+   "wood": "#5f342f"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      721,
+      580,
+      827,
+      774
+     ],
+     [
+      1049,
+      570,
+      1166,
+      775
+     ]
+    ],
+    "trim": "stone",
+    "lintel": 0.9,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.6
+    ],
+    "color": "#51493f",
+    "wall": "front"
+   }
+  ],
+  "blank": [
+   "left B"
+  ],
+  "fill": true
  }
 }

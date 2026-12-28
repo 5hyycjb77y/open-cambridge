@@ -66,9 +66,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -117,19 +117,34 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.0149841823876042,
+    -0.9832895425378293,
+    1.3013775221330666,
+    -67.42099865889176,
+    -1.265225217970181,
+    7.353603916805297,
+    894.1302139095995
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.3321732187935424,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "251 Pearl St",
   "notes": [
    "Matched by the two three-story front bays, the central porch, flat roof and cornice corners: ten roof corners and wall edges fix the camera, and the front cornice corners from the City outline and laser land within a few pixels.",
    "The roof is slightly dished: laser heights fall from 37.4 ft at the cornice to about 35.7 ft in the middle. Four chimneys are from the laser; they cannot be seen from the street.",
    "Read from the photo: bays, windows, cornice pediment dated 1899, porch with paired round columns, front steps and door surround. The assessor lists 1920 as the year built; the pediment says 1899.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/6014.jpg (SHA-256 49eae8fa742ff5def9af7a76ab5ef659a69e0de4e27645719140ab2933d609e0, date unknown), corners missed by a median 5.3 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -138,16 +153,128 @@
    "The rear 8 ft is narrower on the City footprint, and laser returns at several heights there suggest porches or stairs; it is modeled as plain walls.",
    "Hedges and a fence hide the foundation and the porch skirt."
   ],
-  "colors": {
-   "shingle": "#d2c391",
-   "trim": "#dfe0df",
-   "frame": "#dcdcda",
-   "door": "#20312c",
-   "roof": "#5a5a58",
-   "brick": "#7c4a3c",
-   "deck": "#8b9092"
+  "corners": {
+   "A.fl": [
+    -33.8,
+    21.7,
+    36.9
+   ],
+   "A.fr": [
+    -33.8,
+    -22.5,
+    36.9
+   ],
+   "A.bl": [
+    37.2,
+    21.7,
+    36.9
+   ],
+   "A.br": [
+    37.2,
+    -22.5,
+    36.9
+   ],
+   "c1.fl": [
+    -19.0,
+    -12.5,
+    42.1
+   ],
+   "c1.fr": [
+    -19.0,
+    -14.7,
+    42.1
+   ],
+   "c1.bl": [
+    -15.9,
+    -12.5,
+    42.1
+   ],
+   "c1.br": [
+    -15.9,
+    -14.7,
+    42.1
+   ]
   },
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      281,
+      172,
+      -34,
+      24,
+      37.4
+     ],
+     [
+      391,
+      124,
+      -36.95,
+      17.3,
+      37.4
+     ],
+     [
+      564,
+      118,
+      -36.95,
+      9.9,
+      37.4
+     ],
+     [
+      1019,
+      103,
+      -36.95,
+      -10.2,
+      37.4
+     ],
+     [
+      1200,
+      98,
+      -36.95,
+      -16.8,
+      37.4
+     ],
+     [
+      1332,
+      146,
+      -34,
+      -23.9,
+      37.4
+     ],
+     [
+      615,
+      673,
+      -38.9,
+      5.6,
+      13.1
+     ],
+     [
+      943,
+      670,
+      -38.9,
+      -4.6,
+      13.1
+     ]
+    ],
+    "edges": [
+     [
+      322,
+      246,
+      222,
+      960,
+      -31.9,
+      21.9
+     ],
+     [
+      1285,
+      234,
+      1329,
+      615,
+      -31.9,
+      -21.9
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -167,7 +294,7 @@
    },
    {
     "type": "mass",
-    "name": "side bay L",
+    "name": "bay L",
     "area": [
      [
       -31.4,
@@ -202,7 +329,7 @@
    },
    {
     "type": "mass",
-    "name": "side bay R",
+    "name": "bay R",
     "area": [
      [
       -31.4,
@@ -1110,664 +1237,112 @@
     ],
     "glass_from": 0.5,
     "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "front bay L window 1",
-    "wall": "front",
-    "at": -35.1,
-    "from": "photo",
-    "grid": [
-     0,
-     0
-    ],
-    "box": [
-     11.68,
-     15.6,
-     25.72,
-     31.76
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front bay L window 2",
-    "wall": "front",
-    "at": -35.1,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "box": [
-     11.45,
-     15.64,
-     15.55,
-     21.59
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front bay L window 3",
-    "wall": "front",
-    "at": -35.1,
-    "from": "photo",
-    "grid": [
-     0,
-     0
-    ],
-    "box": [
-     11.63,
-     15.59,
-     5.36,
-     11.29
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front bay R window 1",
-    "wall": "front",
-    "at": -35.1,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "box": [
-     -14.58,
-     -11.72,
-     25.74,
-     31.8
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front bay R window 2",
-    "wall": "front",
-    "at": -35.1,
-    "from": "photo",
-    "grid": [
-     0,
-     0
-    ],
-    "box": [
-     -14.56,
-     -11.78,
-     15.49,
-     21.5
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front bay R window 3",
-    "wall": "front",
-    "at": -35.1,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "box": [
-     -14.43,
-     -11.58,
-     5.31,
-     11.08
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -31.9,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "box": [
-     -1.5,
-     2.16,
-     25.82,
-     32.06
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -31.9,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "box": [
-     -1.44,
-     2.17,
-     15.28,
-     21.45
-    ]
-   },
-   {
-    "type": "window",
-    "name": "side bay L side 1",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     5.4,
-     11.3
-    ],
-    "turn": [
-     -33.5,
-     9.3,
-     -311.1859251657096
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay L side 2",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     15.6,
-     21.6
-    ],
-    "turn": [
-     -33.5,
-     9.3,
-     -311.1859251657096
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay L side 3",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     25.7,
-     31.8
-    ],
-    "turn": [
-     -33.5,
-     9.3,
-     -311.1859251657096
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay L side 4",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     5.4,
-     11.3
-    ],
-    "turn": [
-     -33.5,
-     17.9,
-     -46.84761026599463
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay L side 5",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     15.6,
-     21.6
-    ],
-    "turn": [
-     -33.5,
-     17.9,
-     -46.84761026599463
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay L side 6",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     25.7,
-     31.8
-    ],
-    "turn": [
-     -33.5,
-     17.9,
-     -46.84761026599463
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay R side 7",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     5.3,
-     11.1
-    ],
-    "turn": [
-     -33.5,
-     -17.5,
-     -313.1523897340054
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay R side 8",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     15.5,
-     21.5
-    ],
-    "turn": [
-     -33.5,
-     -17.5,
-     -313.1523897340054
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay R side 9",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     25.7,
-     31.8
-    ],
-    "turn": [
-     -33.5,
-     -17.5,
-     -313.1523897340054
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay R side 10",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     5.3,
-     11.1
-    ],
-    "turn": [
-     -33.5,
-     -9.05,
-     -47.81555668421123
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay R side 11",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     15.5,
-     21.5
-    ],
-    "turn": [
-     -33.5,
-     -9.05,
-     -47.81555668421123
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay R side 12",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -1.3,
-     1.3,
-     25.7,
-     31.8
-    ],
-    "turn": [
-     -33.5,
-     -9.05,
-     -47.81555668421123
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "fill",
-    "name": "left A 0",
-    "wall": "left",
-    "at": 21.9,
-    "centers": [
-     -27.2,
-     -18.8,
-     -10.3,
-     -1.9,
-     6.5,
-     15.0,
-     23.4
-    ],
-    "width": 4.0,
-    "z": [
-     5.3,
-     11.2
-    ],
-    "grid": [
-     0,
-     0
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "left A 1",
-    "wall": "left",
-    "at": 21.9,
-    "centers": [
-     -27.2,
-     -18.8,
-     -10.3,
-     -1.9,
-     6.5,
-     15.0,
-     23.4
-    ],
-    "width": 4.2,
-    "z": [
-     15.5,
-     21.5
-    ],
-    "grid": [
-     2,
-     1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "left A 2",
-    "wall": "left",
-    "at": 21.9,
-    "centers": [
-     -27.2,
-     -18.8,
-     -10.3,
-     -1.9,
-     6.5,
-     15.0,
-     23.4
-    ],
-    "width": 3.9,
-    "z": [
-     25.7,
-     31.8
-    ],
-    "grid": [
-     0,
-     0
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 3",
-    "wall": "right",
-    "at": -21.9,
-    "centers": [
-     -27.2,
-     -18.8,
-     -10.3,
-     -1.9,
-     6.5,
-     15.0,
-     23.4
-    ],
-    "width": 2.8,
-    "z": [
-     5.3,
-     11.2
-    ],
-    "grid": [
-     2,
-     1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 4",
-    "wall": "right",
-    "at": -21.9,
-    "centers": [
-     -27.2,
-     -18.8,
-     -10.3,
-     -1.9,
-     6.5,
-     15.0,
-     23.4
-    ],
-    "width": 2.8,
-    "z": [
-     15.5,
-     21.5
-    ],
-    "grid": [
-     0,
-     0
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 5",
-    "wall": "right",
-    "at": -21.9,
-    "centers": [
-     -27.2,
-     -18.8,
-     -10.3,
-     -1.9,
-     6.5,
-     15.0,
-     23.4
-    ],
-    "width": 2.9,
-    "z": [
-     25.7,
-     31.8
-    ],
-    "grid": [
-     2,
-     1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back rear 6",
-    "wall": "back",
-    "at": 36.5,
-    "centers": [
-     -15.4,
-     -5.3,
-     4.8,
-     14.9
-    ],
-    "width": 2.8,
-    "z": [
-     5.3,
-     11.2
-    ],
-    "grid": [
-     2,
-     1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back rear 7",
-    "wall": "back",
-    "at": 36.5,
-    "centers": [
-     -15.4,
-     -5.3,
-     4.8,
-     14.9
-    ],
-    "width": 3.6,
-    "z": [
-     15.5,
-     21.5
-    ],
-    "grid": [
-     2,
-     1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back rear 8",
-    "wall": "back",
-    "at": 36.5,
-    "centers": [
-     -15.4,
-     -5.3,
-     4.8,
-     14.9
-    ],
-    "width": 3.7,
-    "z": [
-     25.7,
-     31.8
-    ],
-    "grid": [
-     2,
-     1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right rear 9",
-    "wall": "right",
-    "at": -21.0,
-    "centers": [
-     32.4
-    ],
-    "width": 2.8,
-    "z": [
-     5.3,
-     11.2
-    ],
-    "grid": [
-     2,
-     1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right rear 10",
-    "wall": "right",
-    "at": -21.0,
-    "centers": [
-     32.4
-    ],
-    "width": 3.6,
-    "z": [
-     15.5,
-     21.5
-    ],
-    "grid": [
-     2,
-     1
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right rear 11",
-    "wall": "right",
-    "at": -21.0,
-    "centers": [
-     32.4
-    ],
-    "width": 3.7,
-    "z": [
-     25.7,
-     31.8
-    ],
-    "grid": [
-     2,
-     1
-    ]
    }
   ],
-  "fill": false,
+  "colors": {
+   "shingle": "#d2c391",
+   "trim": "#dfe0df",
+   "frame": "#dcdcda",
+   "door": "#20312c",
+   "roof": "#5a5a58",
+   "brick": "#7c4a3c",
+   "deck": "#8b9092"
+  },
+  "openings": [
+   {
+    "on": "front bay L",
+    "px": [
+     [
+      430,
+      261,
+      508,
+      386
+     ],
+     [
+      400,
+      481,
+      490,
+      628
+     ],
+     [
+      367,
+      742,
+      457,
+      914
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay R",
+    "px": [
+     [
+      1074,
+      247,
+      1159,
+      375
+     ],
+     [
+      1098,
+      474,
+      1189,
+      624
+     ],
+     [
+      1119,
+      745,
+      1221,
+      917
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      750,
+      294,
+      831,
+      416
+     ],
+     [
+      746,
+      510,
+      832,
+      651
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "front bay L window 1": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "front bay L window 3": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "front bay R window 2": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
   "stoop": false,
-  "corners": {
-   "A.fl": [
-    -33.8,
-    21.7,
-    36.9
-   ],
-   "A.fr": [
-    -33.8,
-    -22.5,
-    36.9
-   ],
-   "A.bl": [
-    37.2,
-    21.7,
-    36.9
-   ],
-   "A.br": [
-    37.2,
-    -22.5,
-    36.9
-   ],
-   "c1.fl": [
-    -19.0,
-    -12.5,
-    42.1
-   ],
-   "c1.fr": [
-    -19.0,
-    -14.7,
-    42.1
-   ],
-   "c1.bl": [
-    -15.9,
-    -12.5,
-    42.1
-   ],
-   "c1.br": [
-    -15.9,
-    -14.7,
-    42.1
-   ]
-  }
+  "fill": true
  }
 }

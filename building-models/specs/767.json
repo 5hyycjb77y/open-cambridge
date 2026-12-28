@@ -66,9 +66,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -117,18 +117,33 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.4413885933429518,
+    2.2684183285793793,
+    -3.1455739522828843,
+    -31.246778779510475,
+    11.346725508760121,
+    10.709572503863113,
+    1230.5264070674473
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.181122950882848,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "387 Cambridge St",
   "notes": [
    "Assessor photo, undated (saved copy, file time May 2019). Match: this is the rear building. The laser shows a flat roof at 28 to 30 ft, a small door hood 17 ft up at the right end of the front wall and steps going down to the left, all as in the photo, with the front building's eave close on the right. Two stories at 673 sq ft also agree with the recorded 1,300 sq ft living area.",
    "The camera uses the left wall corner, the hood, the front building's eave corner and three points on the front eave line. Positions along that eave line were set by requiring the window heads on each floor to be level, so those three points are not independent checks.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/1050.jpg (SHA-256 423a486492d75030e54db1f8fb9ef688c8257d295c76c16ec4bccd0a16b4ebd1, date unknown), corners missed by a median 1.2 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -137,15 +152,99 @@
    "The 37 ft roof structure at the back right is from the laser; its purpose is not known.",
    "The foot of the front wall is below the photo."
   ],
-  "colors": {
-   "wood": "#dfe0d8",
-   "trim": "#cfd4d8",
-   "frame": "#c5cbd0",
-   "door": "#4a4644",
-   "deck": "#4f3a33",
-   "roof": "#b9bcc0"
+  "corners": {
+   "A.fl": [
+    -13.8,
+    12.3,
+    29.9
+   ],
+   "A.fr": [
+    -13.8,
+    -12.2,
+    29.9
+   ],
+   "A.bl": [
+    13.7,
+    12.3,
+    28.3
+   ],
+   "A.br": [
+    13.7,
+    -12.2,
+    28.3
+   ],
+   "d1.fl": [
+    -3.2,
+    -5.7,
+    37.1
+   ],
+   "d1.fr": [
+    -3.2,
+    -11.9,
+    37.1
+   ],
+   "d1.bl": [
+    4.6,
+    -5.7,
+    36.2
+   ],
+   "d1.br": [
+    4.6,
+    -11.9,
+    36.2
+   ]
   },
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1184,
+      677,
+      -13.0,
+      -3.9,
+      17.2
+     ],
+     [
+      672,
+      0,
+      -13.8,
+      6.26,
+      29.85
+     ],
+     [
+      985,
+      81,
+      -13.8,
+      -0.54,
+      29.83
+     ],
+     [
+      1323,
+      171,
+      -13.8,
+      -9.66,
+      29.8
+     ],
+     [
+      1316,
+      155,
+      -19.0,
+      -3.3,
+      24.3
+     ]
+    ],
+    "edges": [
+     [
+      369,
+      37,
+      267,
+      1194,
+      -13.0,
+      11.6
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -326,235 +425,69 @@
     ],
     "from": "photo",
     "material": "deck"
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -13.0,
-    "from": "photo",
-    "trim": "none",
-    "box": [
-     5.81,
-     8.34,
-     20.82,
-     25.08
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -13.0,
-    "from": "photo",
-    "trim": "none",
-    "box": [
-     -0.76,
-     1.8,
-     20.9,
-     25.28
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 3",
-    "wall": "front",
-    "at": -13.0,
-    "from": "photo",
-    "trim": "none",
-    "style": "casement",
-    "box": [
-     -7.37,
-     -4.63,
-     23.55,
-     25.39
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 4",
-    "wall": "front",
-    "at": -13.0,
-    "from": "photo",
-    "trim": "none",
-    "box": [
-     5.83,
-     8.39,
-     10.96,
-     15.38
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 5",
-    "wall": "front",
-    "at": -13.0,
-    "from": "photo",
-    "trim": "none",
-    "box": [
-     -0.36,
-     1.92,
-     11.01,
-     15.42
-    ]
-   },
-   {
-    "type": "door",
-    "name": "front A door 1",
-    "wall": "front",
-    "at": -13.0,
-    "from": "photo",
-    "box": [
-     -7.75,
-     -5.54,
-     8.13,
-     14.71
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 13.0,
-    "centers": [
-     -5.5,
-     5.8
-    ],
-    "width": 2.3,
-    "z": [
-     11.0,
-     15.4
-    ],
-    "trim": "none"
-   },
-   {
-    "type": "fill",
-    "name": "back A 1",
-    "wall": "back",
-    "at": 13.0,
-    "centers": [
-     -5.5,
-     5.8
-    ],
-    "width": 2.6,
-    "z": [
-     20.9,
-     25.2
-    ],
-    "trim": "none"
-   },
-   {
-    "type": "fill",
-    "name": "left A 2",
-    "wall": "left",
-    "at": 11.6,
-    "centers": [
-     -8.3,
-     0.0,
-     8.3
-    ],
-    "width": 2.6,
-    "z": [
-     11.0,
-     15.4
-    ],
-    "trim": "none"
-   },
-   {
-    "type": "fill",
-    "name": "left A 3",
-    "wall": "left",
-    "at": 11.6,
-    "centers": [
-     -8.3,
-     0.0,
-     8.3
-    ],
-    "width": 2.5,
-    "z": [
-     20.9,
-     25.2
-    ],
-    "trim": "none"
-   },
-   {
-    "type": "fill",
-    "name": "right A 4",
-    "wall": "right",
-    "at": -11.6,
-    "centers": [
-     -7.5,
-     0.5,
-     8.5
-    ],
-    "width": 2.3,
-    "z": [
-     11.0,
-     15.4
-    ],
-    "trim": "none"
-   },
-   {
-    "type": "fill",
-    "name": "right A 5",
-    "wall": "right",
-    "at": -11.6,
-    "centers": [
-     -7.5,
-     0.5,
-     8.5
-    ],
-    "width": 2.6,
-    "z": [
-     20.9,
-     25.2
-    ],
-    "trim": "none"
    }
   ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -13.8,
-    12.3,
-    29.9
-   ],
-   "A.fr": [
-    -13.8,
-    -12.2,
-    29.9
-   ],
-   "A.bl": [
-    13.7,
-    12.3,
-    28.3
-   ],
-   "A.br": [
-    13.7,
-    -12.2,
-    28.3
-   ],
-   "d1.fl": [
-    -3.2,
-    -5.7,
-    37.1
-   ],
-   "d1.fr": [
-    -3.2,
-    -11.9,
-    37.1
-   ],
-   "d1.bl": [
-    4.6,
-    -5.7,
-    36.2
-   ],
-   "d1.br": [
-    4.6,
-    -11.9,
-    36.2
-   ]
-  }
+  "colors": {
+   "wood": "#dfe0d8",
+   "trim": "#cfd4d8",
+   "frame": "#c5cbd0",
+   "door": "#4a4644",
+   "deck": "#4f3a33",
+   "roof": "#b9bcc0"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      551,
+      210,
+      693,
+      441
+     ],
+     [
+      884,
+      265,
+      1022,
+      480
+     ],
+     [
+      1154,
+      313,
+      1271,
+      405
+     ],
+     [
+      535,
+      741,
+      706,
+      1045
+     ],
+     [
+      921,
+      754,
+      1070,
+      1024
+     ]
+    ],
+    "door": [
+     [
+      1280,
+      805,
+      1450,
+      1179
+     ]
+    ]
+   }
+  ],
+  "windows": {
+   "*": {
+    "trim": "none"
+   },
+   "front A window 3": {
+    "style": "casement"
+   }
+  },
+  "fill": true
  }
 }

@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -123,10 +123,28 @@
  "gate": {
   "pass": false,
   "why": [
-   "no camera"
+   "outline does not match the photo"
   ]
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -3.2750413197132753,
+    1.9376379245638127,
+    -2.4569949669540057,
+    -42.81902180635307,
+    -22.017841035006935,
+    4.980736797662985,
+    1772.8740522655487
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.025002718441531,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "112R Magazine St",
   "notes": [
@@ -134,7 +152,6 @@
    "Camera check: two points on the upper eave on the right side, not used in the fit, come out at 22.3 ft, the height the laser gives.",
    "The steep mansard faces, both eaves, the wing roof, the entry canopy and the deck come from the laser. The front dormer, the two dormers on the right, the front windows and the door come from the photo.",
    "The wall lines were moved from the City outline, which follows the gutters, to the corners seen in the photo.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/6128.jpg (SHA-256 69e03ca05e1d19ceea791b09c39cbbb9515507c9c1beacdefa6597b9d08b7674, date unknown), corners missed by a median 8.0 px of 1600. Photo check before that: flagged (outline does not match the photo).",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -146,31 +163,133 @@
    "The entry canopy is measured, but what holds it up is hidden. Its brackets are guesses.",
    "The City maps a second small deck behind the wing. No photo shows it, so it is left out."
   ],
-  "colors": {
-   "wood": "#c9ae86",
-   "trim": "#e4e7ec",
-   "frame": "#e4e7ec",
-   "door": "#6a2320",
-   "roof": "#77747c",
-   "slate": "#85818c",
-   "shutter": "#56191d",
-   "deck": "#8b857c"
+  "corners": {
+   "A.fl": [
+    -13.6,
+    16.6,
+    21.9
+   ],
+   "A.fr": [
+    -13.6,
+    -12.4,
+    21.9
+   ],
+   "A.bl": [
+    15.4,
+    16.6,
+    22.0
+   ],
+   "A.br": [
+    15.4,
+    -12.4,
+    21.9
+   ],
+   "A.r0": [
+    1.3,
+    1.4,
+    26.8
+   ],
+   "A.r1": [
+    1.3,
+    2.8,
+    26.8
+   ],
+   "B.fl": [
+    -10.6,
+    -12.4,
+    12.2
+   ],
+   "B.fr": [
+    -10.6,
+    -19.4,
+    11.1
+   ],
+   "B.bl": [
+    5.9,
+    -12.4,
+    12.2
+   ],
+   "B.br": [
+    5.9,
+    -19.4,
+    11.1
+   ]
   },
-  "paint": [
-   {
-    "on": "A",
-    "z": [
-     13.7,
-     15.8
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1082,
+      305,
+      -14.0,
+      -13.0,
+      15.4
+     ],
+     [
+      1033,
+      6,
+      -12.4,
+      -11.4,
+      22.3
+     ],
+     [
+      1060,
+      526,
+      -11.0,
+      -11.9,
+      12.25
+     ],
+     [
+      1489,
+      556,
+      -11.0,
+      -19.5,
+      11.06
+     ],
+     [
+      1369,
+      869,
+      -18.9,
+      -18.4,
+      5.7
+     ]
     ],
-    "color": "#e4e7ec"
+    "edges": [
+     [
+      1029,
+      418,
+      1012,
+      985,
+      -12.9,
+      -11.65
+     ],
+     [
+      1060,
+      542,
+      1052,
+      911,
+      -10.3,
+      -11.65
+     ],
+     [
+      1472,
+      615,
+      1472,
+      1083,
+      -10.3,
+      -19.1
+     ],
+     [
+      1543,
+      738,
+      1541,
+      985,
+      5.2,
+      -19.1
+     ]
+    ]
    }
-  ],
-  "blank": [
-   "right B",
-   "right oriel 1"
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -533,14 +652,15 @@
     "name": "front door",
     "wall": "front",
     "at": -12.9,
+    "px": [
+     "photo-0",
+     548,
+     624,
+     655,
+     932
+    ],
     "glass_from": 0.35,
-    "from": "photo",
-    "box": [
-     -4.45,
-     -1.51,
-     4.23,
-     10.3
-    ]
+    "from": "photo"
    },
    {
     "type": "window",
@@ -916,203 +1036,70 @@
     ],
     "h": 2.95,
     "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -12.9,
-    "from": "photo",
-    "shutters": true,
-    "grid": [
-     3,
-     4
-    ],
-    "both": true,
-    "box": [
-     -9.76,
-     -7.0,
-     5.5,
-     10.68
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front B window 1",
-    "wall": "front",
-    "at": -10.3,
-    "from": "photo",
-    "shutters": true,
-    "grid": [
-     3,
-     4
-    ],
-    "both": true,
-    "box": [
-     -16.2,
-     -13.39,
-     5.48,
-     10.15
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 14.6,
-    "centers": [
-     -6.7,
-     2.1,
-     10.9
-    ],
-    "width": 2.8,
-    "z": [
-     5.5,
-     10.4
-    ],
-    "grid": [
-     3,
-     4
-    ],
-    "both": true,
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "left A 1",
-    "wall": "left",
-    "at": 15.6,
-    "centers": [
-     -8.0,
-     0.8,
-     9.7
-    ],
-    "width": 2.8,
-    "z": [
-     5.5,
-     10.4
-    ],
-    "grid": [
-     3,
-     4
-    ],
-    "both": true,
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "right A 2",
-    "wall": "right",
-    "at": -11.65,
-    "centers": [
-     9.8
-    ],
-    "width": 2.8,
-    "z": [
-     5.5,
-     10.4
-    ],
-    "grid": [
-     3,
-     4
-    ],
-    "both": true,
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "back B 3",
-    "wall": "back",
-    "at": 5.2,
-    "centers": [
-     -15.4
-    ],
-    "width": 2.8,
-    "z": [
-     5.5,
-     10.4
-    ],
-    "grid": [
-     3,
-     4
-    ],
-    "both": true,
-    "shutters": true
-   },
-   {
-    "type": "fill",
-    "name": "front oriel 1 4",
-    "wall": "front",
-    "at": -15.5,
-    "centers": [
-     8.0
-    ],
-    "width": 2.8,
-    "z": [
-     5.5,
-     10.4
-    ],
-    "grid": [
-     3,
-     4
-    ],
-    "both": true,
-    "shutters": true
    }
   ],
-  "fill": false,
+  "colors": {
+   "wood": "#c9ae86",
+   "trim": "#e4e7ec",
+   "frame": "#e4e7ec",
+   "door": "#6a2320",
+   "roof": "#77747c",
+   "slate": "#85818c",
+   "shutter": "#56191d",
+   "deck": "#8b857c"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      789,
+      596,
+      914,
+      874
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      1153,
+      635,
+      1307,
+      892
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     13.7,
+     15.8
+    ],
+    "color": "#e4e7ec"
+   }
+  ],
+  "blank": [
+   "right B",
+   "right oriel 1"
+  ],
   "stoop": false,
-  "corners": {
-   "A.fl": [
-    -13.6,
-    16.6,
-    21.9
-   ],
-   "A.fr": [
-    -13.6,
-    -12.4,
-    21.9
-   ],
-   "A.bl": [
-    15.4,
-    16.6,
-    22.0
-   ],
-   "A.br": [
-    15.4,
-    -12.4,
-    21.9
-   ],
-   "A.r0": [
-    1.3,
-    1.4,
-    26.8
-   ],
-   "A.r1": [
-    1.3,
-    2.8,
-    26.8
-   ],
-   "B.fl": [
-    -10.6,
-    -12.4,
-    12.2
-   ],
-   "B.fr": [
-    -10.6,
-    -19.4,
-    11.1
-   ],
-   "B.bl": [
-    5.9,
-    -12.4,
-    12.2
-   ],
-   "B.br": [
-    5.9,
-    -19.4,
-    11.1
-   ]
-  }
+  "fill": true
  }
 }

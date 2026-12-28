@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -121,19 +121,34 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -2.4464039418198915,
+    2.370926316613802,
+    -2.68854803991164,
+    -37.860835173651154,
+    -3.873544879483218,
+    5.8978906518588605,
+    1031.2082725752368
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.139584819655305,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "166 Hampshire St",
   "notes": [
    "The deck front follows the slant of the street, as the laser shows.",
    "The photo was matched to this building by the number on the door, the front mansard, two front dormers and the wide front deck. The laser shows the same cornice, dormer roofs and deck.",
    "The City outline follows the flat roof. The laser puts the cornice edge about 3.4 ft in front of it, so the front wall is set about 2.2 ft in front of the outline.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/4267.jpg (SHA-256 c89737ea979963823b4c407c9b9a1845f12f0be9ca7423bcfce98a92f787be58, date unknown), corners missed by a median 8.1 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -143,28 +158,128 @@
    "The deck hides the sills of the two lower front windows. The deck railing is drawn in the trim color, but in the photo it is dark weathered wood.",
    "The exact depth of the front wall behind the cornice is estimated from the laser and the photo, to about 1 ft."
   ],
-  "colors": {
-   "wood": "#8f8271",
-   "trim": "#d3c6a8",
-   "frame": "#dfe2e4",
-   "door": "#7d2a2c",
-   "roof": "#4b5140",
-   "concrete": "#c4a78f",
-   "stone": "#6e6c60",
-   "brick": "#8a5a4a",
-   "deck": "#5b5748"
+  "corners": {
+   "A.fl": [
+    -13.8,
+    7.7,
+    23.0
+   ],
+   "A.fr": [
+    -13.8,
+    -7.8,
+    23.0
+   ],
+   "A.bl": [
+    13.7,
+    7.7,
+    23.0
+   ],
+   "A.br": [
+    13.7,
+    -7.8,
+    23.0
+   ],
+   "c1.fl": [
+    5.6,
+    7.4,
+    28.6
+   ],
+   "c1.fr": [
+    5.6,
+    4.0,
+    28.6
+   ],
+   "c1.bl": [
+    7.6,
+    7.4,
+    28.6
+   ],
+   "c1.br": [
+    7.6,
+    4.0,
+    28.6
+   ]
   },
-  "paint": [
-   {
-    "on": "deck",
-    "z": [
-     2.9,
-     4.2
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1015,
+      42,
+      -15.0,
+      -8.0,
+      23.0
+     ],
+     [
+      1056,
+      345,
+      -17.2,
+      -8.1,
+      14.4
+     ],
+     [
+      320,
+      378,
+      -17.2,
+      8.1,
+      14.4
+     ],
+     [
+      812,
+      62,
+      -16.9,
+      -3.9,
+      21.8
+     ],
+     [
+      375,
+      82,
+      -16.9,
+      6.9,
+      21.8
+     ],
+     [
+      231,
+      1105,
+      -18.9,
+      8.0,
+      0.3
+     ],
+     [
+      922,
+      1190,
+      -22.9,
+      -4.5,
+      0.3
+     ],
+     [
+      930,
+      880,
+      -22.9,
+      -4.5,
+      4.2
+     ]
     ],
-    "color": "#d0c3a4"
+    "edges": [
+     [
+      345,
+      430,
+      332,
+      689,
+      -16.0,
+      7.8
+     ],
+     [
+      1045,
+      420,
+      1065,
+      700,
+      -16.0,
+      -7.9
+     ]
+    ]
    }
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -441,26 +556,28 @@
     "name": "dormer L window",
     "wall": "front",
     "at": -16.5,
-    "from": "photo",
-    "box": [
-     3.03,
-     5.91,
-     15.9,
-     21.19
-    ]
+    "px": [
+     "photo-0",
+     425,
+     116,
+     544,
+     322
+    ],
+    "from": "photo"
    },
    {
     "type": "window",
     "name": "dormer R window",
     "wall": "front",
     "at": -16.5,
-    "from": "photo",
-    "box": [
-     -2.58,
-     0.07,
-     15.83,
-     21.0
-    ]
+    "px": [
+     "photo-0",
+     672,
+     105,
+     794,
+     310
+    ],
+    "from": "photo"
    },
    {
     "type": "mass",
@@ -589,122 +706,64 @@
     "run": 0.86,
     "material": "stone",
     "from": "laser"
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -16.0,
-    "from": "photo",
-    "box": [
-     2.8,
-     6.23,
-     6.08,
-     11.98
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -16.0,
-    "from": "photo",
-    "box": [
-     -2.67,
-     0.49,
-     6.01,
-     11.85
-    ]
-   },
-   {
-    "type": "door",
-    "name": "front A door 1",
-    "wall": "front",
-    "at": -16.0,
-    "from": "photo",
-    "hood": true,
-    "box": [
-     -7.12,
-     -4.58,
-     4.3,
-     10.97
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 13.9,
-    "centers": [
-     -4.0,
-     2.7
-    ],
-    "width": 3.2,
-    "z": [
-     6.0,
-     11.9
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 1",
-    "wall": "right",
-    "at": -7.9,
-    "centers": [
-     -10.7,
-     -1.0,
-     8.7
-    ],
-    "width": 3.2,
-    "z": [
-     6.0,
-     11.9
-    ]
    }
   ],
-  "fill": false,
+  "colors": {
+   "wood": "#8f8271",
+   "trim": "#d3c6a8",
+   "frame": "#dfe2e4",
+   "door": "#7d2a2c",
+   "roof": "#4b5140",
+   "concrete": "#c4a78f",
+   "stone": "#6e6c60",
+   "brick": "#8a5a4a",
+   "deck": "#5b5748"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      410,
+      505,
+      559,
+      766
+     ],
+     [
+      663,
+      498,
+      815,
+      761
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "door": [
+     [
+      895,
+      526,
+      1035,
+      838
+     ]
+    ],
+    "hood": true,
+    "px": []
+   }
+  ],
+  "windows": {},
+  "paint": [
+   {
+    "on": "deck",
+    "z": [
+     2.9,
+     4.2
+    ],
+    "color": "#d0c3a4"
+   }
+  ],
   "stoop": false,
-  "corners": {
-   "A.fl": [
-    -13.8,
-    7.7,
-    23.0
-   ],
-   "A.fr": [
-    -13.8,
-    -7.8,
-    23.0
-   ],
-   "A.bl": [
-    13.7,
-    7.7,
-    23.0
-   ],
-   "A.br": [
-    13.7,
-    -7.8,
-    23.0
-   ],
-   "c1.fl": [
-    5.6,
-    7.4,
-    28.6
-   ],
-   "c1.fr": [
-    5.6,
-    4.0,
-    28.6
-   ],
-   "c1.bl": [
-    7.6,
-    7.4,
-    28.6
-   ],
-   "c1.br": [
-    7.6,
-    4.0,
-    28.6
-   ]
-  }
+  "fill": true
  }
 }

@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -121,19 +121,34 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8040451448693531,
+    -1.5065990677322156,
+    1.6828338450066571,
+    -30.40235527457666,
+    27.55548157028558,
+    6.318742568526284,
+    1166.0978796370218
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.525502825609877,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "9.5 Madison St",
   "notes": [
    "Assessor photo, undated (saved copy, file time May 2019). Match: only building on the lot. Seen from the front left: the left gable, a deck and steps where the City maps them, and a front dormer, all in the laser.",
    "The laser shows a wide shed dormer on the back slope, set in from both ends. The front dormer's roof falls to the back at both sides; its planes are fitted to the laser.",
    "The two-part greenhouse at the left front corner is outside the City footprint. Its height and outline are from the laser and photo; it is drawn as a solid tan shape, without its curved eave, frame or door.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/19162.jpg (SHA-256 55f67b9c698e45de5005cbcd05bb75e602bdaa5a62c8a447496fab1c77fee6b9, date unknown), corners missed by a median 7.5 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -142,15 +157,170 @@
    "The greenhouse hides the bottoms of two ground-floor windows.",
    "Whether the greenhouse still stands is known only to the 2021 laser date."
   ],
-  "colors": {
-   "wood": "#7a4a30",
-   "trim": "#dcdde2",
-   "frame": "#d9dadd",
-   "roof": "#8d5a4c",
-   "deck": "#8d8072",
-   "greenhouse": "#a39c7e"
+  "corners": {
+   "A.fl": [
+    -11.1,
+    6.0,
+    16.3
+   ],
+   "A.fr": [
+    -11.1,
+    -15.3,
+    16.3
+   ],
+   "A.bl": [
+    -0.1,
+    6.0,
+    22.4
+   ],
+   "A.br": [
+    -0.1,
+    -15.3,
+    22.4
+   ],
+   "A.r0": [
+    -1.1,
+    -15.3,
+    22.8
+   ],
+   "A.r1": [
+    -1.1,
+    6.0,
+    22.8
+   ],
+   "B.fl": [
+    -11.1,
+    15.2,
+    19.9
+   ],
+   "B.fr": [
+    -11.1,
+    6.0,
+    21.7
+   ],
+   "B.bl": [
+    -0.1,
+    15.2,
+    19.9
+   ],
+   "B.br": [
+    -0.1,
+    6.0,
+    21.7
+   ],
+   "B.r0": [
+    -11.1,
+    8.8,
+    23.0
+   ],
+   "B.r1": [
+    -0.1,
+    8.8,
+    23.0
+   ],
+   "C.fl": [
+    -0.1,
+    15.2,
+    23.8
+   ],
+   "C.fr": [
+    -0.1,
+    -15.3,
+    24.6
+   ],
+   "C.bl": [
+    10.9,
+    15.2,
+    19.4
+   ],
+   "C.br": [
+    10.9,
+    -15.3,
+    20.2
+   ],
+   "C.r0": [
+    0.2,
+    -15.3,
+    24.5
+   ],
+   "C.r1": [
+    -0.1,
+    -6.2,
+    24.4
+   ],
+   "c1.fl": [
+    -3.1,
+    14.8,
+    23.5
+   ],
+   "c1.fr": [
+    -3.1,
+    10.7,
+    23.5
+   ],
+   "c1.bl": [
+    0.1,
+    14.8,
+    23.5
+   ],
+   "c1.br": [
+    0.1,
+    10.7,
+    23.5
+   ]
   },
-  "photos": {},
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      569,
+      137,
+      0.2,
+      15.4,
+      24.0
+     ],
+     [
+      766,
+      246,
+      -11.2,
+      15.4,
+      16.3
+     ],
+     [
+      863,
+      60,
+      -10.2,
+      12.8,
+      21.8
+     ],
+     [
+      1082,
+      139,
+      -10.2,
+      5.4,
+      21.8
+     ]
+    ],
+    "edges": [
+     [
+      801,
+      324,
+      804,
+      604,
+      -10.3,
+      14.5
+     ],
+     [
+      491,
+      492,
+      484,
+      768,
+      10.3,
+      14.5
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -331,80 +501,105 @@
      ]
     ],
     "from": "photo"
-   },
+   }
+  ],
+  "colors": {
+   "wood": "#7a4a30",
+   "trim": "#dcdde2",
+   "frame": "#d9dadd",
+   "roof": "#8d5a4c",
+   "deck": "#8d8072",
+   "greenhouse": "#a39c7e"
+  },
+  "openings": [
    {
-    "type": "window",
-    "name": "left A window 1",
-    "wall": "left",
-    "at": 14.5,
-    "from": "photo",
-    "style": "casement",
-    "box": [
-     -0.9,
-     1.5,
-     19.72,
-     21.74
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left A window 2",
-    "wall": "left",
-    "at": 14.5,
-    "from": "photo",
-    "grid": [
-     2,
-     1
+    "on": "left A",
+    "px": [
+     [
+      588,
+      231,
+      615,
+      272
+     ],
+     [
+      620,
+      315,
+      676,
+      460
+     ],
+     [
+      542,
+      380,
+      582,
+      512
+     ],
+     [
+      663,
+      602,
+      732,
+      725
+     ]
     ],
-    "box": [
-     -4.51,
-     -1.06,
-     13.4,
-     18.33
-    ]
+    "door": []
    },
    {
-    "type": "window",
-    "name": "left A window 3",
-    "wall": "left",
-    "at": 14.5,
-    "from": "photo",
-    "grid": [
-     2,
-     1
+    "on": "left A",
+    "px": [
+     [
+      516,
+      658,
+      596,
+      878
+     ]
     ],
-    "box": [
-     1.85,
-     4.95,
-     13.15,
-     18.14
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left A window 4",
-    "wall": "left",
-    "at": 14.5,
-    "from": "photo",
-    "grid": [
-     2,
-     1
-    ],
-    "box": [
-     -7.25,
-     -3.74,
-     6.69,
-     9.87
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left A window 5",
-    "wall": "left",
-    "at": 14.5,
-    "from": "photo",
     "panes": 2,
     "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      926,
+      576,
+      1044,
+      711
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front D",
+    "px": [
+     [
+      898,
+      110,
+      1068,
+      297
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "windows": {
+   "front A window 1": {
+    "grid": [
+     4,
+     2
+    ]
+   },
+   "left A window 1": {
+    "style": "casement"
+   },
+   "left A window [234]": {
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "left A window 5": {
     "grid": [
      [
       0,
@@ -414,210 +609,9 @@
       2,
       4
      ]
-    ],
-    "box": [
-     0.51,
-     7.33,
-     2.62,
-     9.2
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -10.3,
-    "from": "photo",
-    "grid": [
-     4,
-     2
-    ],
-    "box": [
-     7.79,
-     11.23,
-     6.91,
-     9.9
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front D window 1",
-    "wall": "front",
-    "at": -9.9,
-    "from": "photo",
-    "panes": 2,
-    "style": "casement",
-    "box": [
-     5.93,
-     11.32,
-     17.55,
-     21.09
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 10.3,
-    "centers": [
-     -9.3,
-     0.0,
-     9.3
-    ],
-    "width": 2.8,
-    "z": [
-     3.6,
-     8.5
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 1",
-    "wall": "right",
-    "at": -14.5,
-    "centers": [
-     -4.8,
-     5.2
-    ],
-    "width": 2.8,
-    "z": [
-     3.6,
-     8.5
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 2",
-    "wall": "right",
-    "at": -14.5,
-    "centers": [
-     -4.8,
-     5.2
-    ],
-    "width": 3.4,
-    "z": [
-     13.3,
-     18.2
-    ],
-    "grid": [
-     2,
-     1
     ]
    }
-  ],
-  "fill": false,
-  "stoop": false,
-  "corners": {
-   "A.fl": [
-    -11.1,
-    6.0,
-    16.3
-   ],
-   "A.fr": [
-    -11.1,
-    -15.3,
-    16.3
-   ],
-   "A.bl": [
-    -0.1,
-    6.0,
-    22.4
-   ],
-   "A.br": [
-    -0.1,
-    -15.3,
-    22.4
-   ],
-   "A.r0": [
-    -1.1,
-    -15.3,
-    22.8
-   ],
-   "A.r1": [
-    -1.1,
-    6.0,
-    22.8
-   ],
-   "B.fl": [
-    -11.1,
-    15.2,
-    19.9
-   ],
-   "B.fr": [
-    -11.1,
-    6.0,
-    21.7
-   ],
-   "B.bl": [
-    -0.1,
-    15.2,
-    19.9
-   ],
-   "B.br": [
-    -0.1,
-    6.0,
-    21.7
-   ],
-   "B.r0": [
-    -11.1,
-    8.8,
-    23.0
-   ],
-   "B.r1": [
-    -0.1,
-    8.8,
-    23.0
-   ],
-   "C.fl": [
-    -0.1,
-    15.2,
-    23.8
-   ],
-   "C.fr": [
-    -0.1,
-    -15.3,
-    24.6
-   ],
-   "C.bl": [
-    10.9,
-    15.2,
-    19.4
-   ],
-   "C.br": [
-    10.9,
-    -15.3,
-    20.2
-   ],
-   "C.r0": [
-    0.2,
-    -15.3,
-    24.5
-   ],
-   "C.r1": [
-    -0.1,
-    -6.2,
-    24.4
-   ],
-   "c1.fl": [
-    -3.1,
-    14.8,
-    23.5
-   ],
-   "c1.fr": [
-    -3.1,
-    10.7,
-    23.5
-   ],
-   "c1.bl": [
-    0.1,
-    14.8,
-    23.5
-   ],
-   "c1.br": [
-    0.1,
-    10.7,
-    23.5
-   ]
-  }
+  },
+  "fill": true
  }
 }

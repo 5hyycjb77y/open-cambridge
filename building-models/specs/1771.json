@@ -66,9 +66,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -119,16 +119,34 @@
  "gate": {
   "pass": false,
   "why": [
-   "no camera"
+   "a door 13.8 ft tall",
+   "almost no openings read"
   ]
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3624887395936809,
+    -0.7029453494918838,
+    0.765697101967974,
+    -39.56360820700225,
+    -30.74313646167917,
+    4.553311064667384,
+    1147.9419168656525
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.9371533585007747,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "8 Mellen St",
   "notes": [
    "The photo is matched by position and shape: a one-story brick building with a flat roof and parapet, the only building on its lot, 1.5 ft from a much larger building on its far side, with another house close on the near left. The laser shows the same parapet rising about 1.2 ft above a 17.9 ft roof.",
    "Read from the photo: the green garage door on the right wall, the single gray door on the street wall, the stone band, the coping, the raised corner and the pilasters.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/12617.jpg (SHA-256 baaad07e8ef3bf70e9d56a6ca0fe185fa70e99544dfa57c17d6f6739268d5653, date unknown), corners missed by a median 3.9 px of 1600. Photo check before that: flagged (a door 13.8 ft tall; almost no openings read).",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -139,25 +157,80 @@
    "The gate flags the garage door as 13.7 ft tall and the building as having few openings. Both are true of the building: it has a tall garage door and one other door on the two walls in view.",
    "The middle and left pilaster widths and depths are approximate."
   ],
-  "colors": {
-   "brick": "#7d4d44",
-   "trim": "#8b8f92",
-   "door": "#2c3a35",
-   "stone": "#a39a8c",
-   "slate": "#4c4a48",
-   "concrete": "#8f8a80"
+  "corners": {
+   "A.fl": [
+    -14.2,
+    18.5,
+    17.9
+   ],
+   "A.fr": [
+    -14.2,
+    -18.5,
+    17.9
+   ],
+   "A.bl": [
+    14.3,
+    18.5,
+    17.9
+   ],
+   "A.br": [
+    14.3,
+    -18.5,
+    17.9
+   ]
   },
-  "paint": [
-   {
-    "on": "A",
-    "z": [
-     -5,
-     1.2
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      988,
+      101,
+      -14.3,
+      -18.6,
+      19.5
+     ],
+     [
+      222,
+      373,
+      -14.2,
+      18.5,
+      19.2
+     ],
+     [
+      1269,
+      373,
+      14.2,
+      -18.5,
+      19.2
+     ],
+     [
+      207,
+      800,
+      -14,
+      18.3,
+      0
+     ]
     ],
-    "color": "#8f8a80"
+    "edges": [
+     [
+      988,
+      209,
+      988,
+      868,
+      -14.1,
+      -18.3
+     ],
+     [
+      217,
+      431,
+      207,
+      785,
+      -14.1,
+      18.3
+     ]
+    ]
    }
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -453,53 +526,51 @@
     "name": "garage door",
     "wall": "right",
     "at": -18.3,
+    "px": [
+     "photo-0",
+     1113,
+     373,
+     1202,
+     800
+    ],
     "glass_from": 0.962,
-    "from": "photo",
-    "box": [
-     -5.13,
-     2.91,
-     0.91,
-     14.73
-    ]
+    "from": "photo"
    },
    {
     "type": "door",
     "name": "street wall door",
     "wall": "front",
     "at": -14.0,
+    "px": [
+     "photo-0",
+     772,
+     591,
+     889,
+     858
+    ],
     "glass_from": 0.92,
-    "from": "photo",
-    "box": [
-     -15.34,
-     -11.6,
-     0.5,
-     7.55
-    ]
+    "from": "photo"
    }
   ],
-  "fill": false,
+  "colors": {
+   "brick": "#7d4d44",
+   "trim": "#8b8f92",
+   "door": "#2c3a35",
+   "stone": "#a39a8c",
+   "slate": "#4c4a48",
+   "concrete": "#8f8a80"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.2
+    ],
+    "color": "#8f8a80"
+   }
+  ],
   "stoop": false,
-  "corners": {
-   "A.fl": [
-    -14.2,
-    18.5,
-    17.9
-   ],
-   "A.fr": [
-    -14.2,
-    -18.5,
-    17.9
-   ],
-   "A.bl": [
-    14.3,
-    18.5,
-    17.9
-   ],
-   "A.br": [
-    14.3,
-    -18.5,
-    17.9
-   ]
-  }
+  "fill": false
  }
 }

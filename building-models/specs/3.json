@@ -73,11 +73,11 @@
  },
  "made_with": {
   "kit": {
-   "commit": "c31a9a029805614a7206326a5cdc47bd9bc8583d",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
-  "built": "2026-12-27",
+  "built": "2026-12-28",
   "reading": {
    "by": "model",
    "model": "claude-opus-5-6",
@@ -126,10 +126,28 @@
  "gate": {
   "pass": false,
   "why": [
-   "no camera"
+   "0 openings off the wall, 2 an odd size"
   ]
  },
- "cameras": {},
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -1.3692214169735575,
+    2.474936675434227,
+    -2.678954503187844,
+    -154.73112999782006,
+    44.854030138996734,
+    3.8253985931740866,
+    827.626394289446
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 0.5032862521667674,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "42-44 Spinelli Pl",
   "notes": [
@@ -137,7 +155,6 @@
    "The other saved photo shows brick and gray walls across a parking lot. It could not be placed on this footprint and was not used.",
    "Measured in the photo: the front window strip, the front service door and end window, four window strips on the left side, the corner canopy, and the concrete base below about 6.8 ft. The left side changes from metal panels to brick a little past the entry.",
    "The raised boxes on the roof are mechanical units measured by the laser. Their metal color is a guess.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/cambma-images-2021/22560.jpg (SHA-256 77c7eb0b4fd742481ff6edcef60fe7dd2001bb88ff0aefe621d4ccb36114d930, taken 2018-12-11), corners missed by a median 0.5 px of 1024. Photo check before that: flagged (0 openings off the wall, 2 an odd size).",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -148,27 +165,271 @@
    "The front service door is partly hidden by a utility box. How it is reached is not shown, so it has no steps.",
    "The front bank and the block retaining wall are not modeled."
   ],
-  "colors": {
-   "panel": "#bfc2cc",
-   "brick": "#7b5547",
-   "concrete": "#8f8e8b",
-   "metal": "#a7a9aa",
-   "trim": "#3a3d42",
-   "frame": "#43464b",
-   "door": "#3a3230",
-   "roof": "#9a9a97"
+  "corners": {
+   "A.fl": [
+    -111.3,
+    31.0,
+    22.1
+   ],
+   "A.fr": [
+    -111.3,
+    -31.0,
+    22.1
+   ],
+   "A.bl": [
+    110.0,
+    31.0,
+    22.1
+   ],
+   "A.br": [
+    110.0,
+    -31.0,
+    22.1
+   ],
+   "d1.fl": [
+    3.8,
+    -0.8,
+    25.2
+   ],
+   "d1.fr": [
+    3.8,
+    -24.1,
+    25.2
+   ],
+   "d1.bl": [
+    22.5,
+    -0.8,
+    30.4
+   ],
+   "d1.br": [
+    22.5,
+    -24.1,
+    30.4
+   ],
+   "d1.r0": [
+    18.3,
+    -24.1,
+    32.1
+   ],
+   "d1.r1": [
+    18.3,
+    -0.8,
+    32.1
+   ],
+   "d2.fl": [
+    -36.3,
+    -1.7,
+    25.3
+   ],
+   "d2.fr": [
+    -36.3,
+    -22.5,
+    25.3
+   ],
+   "d2.bl": [
+    -16.0,
+    -1.7,
+    30.5
+   ],
+   "d2.br": [
+    -16.0,
+    -22.5,
+    30.5
+   ],
+   "d2.r0": [
+    -20.1,
+    -22.5,
+    32.0
+   ],
+   "d2.r1": [
+    -20.1,
+    -1.7,
+    32.0
+   ],
+   "d3.fl": [
+    -80.5,
+    3.1,
+    30.6
+   ],
+   "d3.fr": [
+    -80.5,
+    -1.4,
+    30.6
+   ],
+   "d3.bl": [
+    -67.9,
+    3.1,
+    30.6
+   ],
+   "d3.br": [
+    -67.9,
+    -1.4,
+    30.6
+   ],
+   "d4.fl": [
+    23.1,
+    7.2,
+    26.4
+   ],
+   "d4.fr": [
+    23.1,
+    -18.7,
+    26.4
+   ],
+   "d4.bl": [
+    29.3,
+    7.2,
+    26.4
+   ],
+   "d4.br": [
+    29.3,
+    -18.7,
+    26.4
+   ],
+   "d5.fl": [
+    -57.3,
+    22.0,
+    27.1
+   ],
+   "d5.fr": [
+    -57.3,
+    16.0,
+    27.1
+   ],
+   "d5.bl": [
+    -48.3,
+    22.0,
+    27.1
+   ],
+   "d5.br": [
+    -48.3,
+    16.0,
+    27.1
+   ],
+   "d6.fl": [
+    54.1,
+    -5.0,
+    26.1
+   ],
+   "d6.fr": [
+    54.1,
+    -18.3,
+    26.1
+   ],
+   "d6.bl": [
+    59.2,
+    -5.0,
+    26.1
+   ],
+   "d6.br": [
+    59.2,
+    -18.3,
+    26.1
+   ],
+   "d7.fl": [
+    -60.2,
+    0.1,
+    24.1
+   ],
+   "d7.fr": [
+    -60.2,
+    -12.7,
+    24.1
+   ],
+   "d7.bl": [
+    -50.7,
+    0.1,
+    25.6
+   ],
+   "d7.br": [
+    -50.7,
+    -12.7,
+    25.6
+   ],
+   "d7.r0": [
+    -53.4,
+    -12.7,
+    26.4
+   ],
+   "d7.r1": [
+    -53.4,
+    0.1,
+    26.4
+   ],
+   "c8.fl": [
+    -96.1,
+    -17.3,
+    26.8
+   ],
+   "c8.fr": [
+    -96.1,
+    -23.8,
+    26.8
+   ],
+   "c8.bl": [
+    -91.9,
+    -17.3,
+    26.8
+   ],
+   "c8.br": [
+    -91.9,
+    -23.8,
+    26.8
+   ]
   },
-  "paint": [
-   {
-    "on": "A",
-    "z": [
-     -5,
-     6.8
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      325,
+      131,
+      -111.3,
+      30.5,
+      22.1
+     ],
+     [
+      961,
+      255,
+      -111.3,
+      -31,
+      22.1
+     ],
+     [
+      68,
+      400,
+      110,
+      31.9,
+      22.1
+     ]
     ],
-    "color": "#8f8e8b"
+    "edges": [
+     [
+      325,
+      131,
+      325,
+      508,
+      -111.3,
+      30.5
+     ],
+     [
+      961,
+      255,
+      968,
+      315,
+      -111.3,
+      -31
+     ],
+     [
+      69,
+      399,
+      65,
+      441,
+      110,
+      31.9
+     ]
+    ]
    }
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "type": "mass",
@@ -639,351 +900,123 @@
     "style": "casement",
     "trim": "none",
     "from": "guess"
-   },
+   }
+  ],
+  "colors": {
+   "panel": "#bfc2cc",
+   "brick": "#7b5547",
+   "concrete": "#8f8e8b",
+   "metal": "#a7a9aa",
+   "trim": "#3a3d42",
+   "frame": "#43464b",
+   "door": "#3a3230",
+   "roof": "#9a9a97"
+  },
+  "openings": [
    {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -111.3,
-    "from": "photo",
+    "on": "front A",
+    "px": [
+     [
+      935,
+      323,
+      955,
+      377
+     ]
+    ],
     "style": "casement",
     "trim": "none",
-    "box": [
-     -28.48,
-     -25.91,
-     10.45,
-     15.24
-    ]
+    "door": []
    },
    {
-    "type": "window",
-    "name": "front A window 2",
-    "wall": "front",
-    "at": -111.3,
-    "from": "photo",
+    "on": "front A",
+    "px": [
+     [
+      357,
+      259,
+      621,
+      355
+     ],
+     [
+      622,
+      294,
+      822,
+      370
+     ]
+    ],
     "panes": 3,
     "post": 0.2,
     "style": "casement",
     "trim": "none",
-    "box": [
-     10.06,
-     28.65,
-     10.56,
-     15.06
-    ]
+    "door": []
    },
    {
-    "type": "window",
-    "name": "front A window 3",
-    "wall": "front",
-    "at": -111.3,
-    "from": "photo",
-    "panes": 3,
-    "post": 0.2,
-    "style": "casement",
-    "trim": "none",
-    "box": [
-     -10.23,
-     9.83,
-     10.36,
-     14.74
-    ]
+    "on": "front A",
+    "door": [
+     [
+      888,
+      336,
+      907,
+      413
+     ]
+    ],
+    "px": []
    },
    {
-    "type": "door",
-    "name": "front A door 1",
-    "wall": "front",
-    "at": -111.3,
-    "from": "photo",
-    "box": [
-     -21.0,
-     -18.98,
-     7.07,
-     13.64
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left A window 1",
-    "wall": "left",
-    "at": 30.5,
-    "from": "photo",
+    "on": "left A",
+    "px": [
+     [
+      239,
+      308,
+      315,
+      354
+     ]
+    ],
     "panes": 5,
     "post": 0.3,
     "style": "casement",
     "trim": "none",
-    "box": [
-     -109.64,
-     -91.15,
-     9.8,
-     15.46
-    ]
+    "door": []
    },
    {
-    "type": "window",
-    "name": "left A window 2",
-    "wall": "left",
-    "at": 30.5,
-    "from": "photo",
+    "on": "left A",
+    "px": [
+     [
+      187,
+      340,
+      233,
+      379
+     ],
+     [
+      158,
+      362,
+      185,
+      395
+     ],
+     [
+      134,
+      375,
+      154,
+      405
+     ]
+    ],
     "panes": 4,
     "post": 0.3,
     "style": "casement",
     "trim": "none",
-    "box": [
-     -89.45,
-     -69.29,
-     10.22,
-     15.89
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left A window 3",
-    "wall": "left",
-    "at": 30.5,
-    "from": "photo",
-    "panes": 4,
-    "post": 0.3,
-    "style": "casement",
-    "trim": "none",
-    "box": [
-     -68.73,
-     -50.37,
-     10.51,
-     15.76
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left A window 4",
-    "wall": "left",
-    "at": 30.5,
-    "from": "photo",
-    "panes": 4,
-    "post": 0.3,
-    "style": "casement",
-    "trim": "none",
-    "box": [
-     -47.87,
-     -27.8,
-     10.85,
-     16.36
-    ]
+    "door": []
    }
   ],
-  "fill": false,
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     6.8
+    ],
+    "color": "#8f8e8b"
+   }
+  ],
   "stoop": false,
-  "corners": {
-   "A.fl": [
-    -111.3,
-    31.0,
-    22.1
-   ],
-   "A.fr": [
-    -111.3,
-    -31.0,
-    22.1
-   ],
-   "A.bl": [
-    110.0,
-    31.0,
-    22.1
-   ],
-   "A.br": [
-    110.0,
-    -31.0,
-    22.1
-   ],
-   "d1.fl": [
-    3.8,
-    -0.8,
-    25.2
-   ],
-   "d1.fr": [
-    3.8,
-    -24.1,
-    25.2
-   ],
-   "d1.bl": [
-    22.5,
-    -0.8,
-    30.4
-   ],
-   "d1.br": [
-    22.5,
-    -24.1,
-    30.4
-   ],
-   "d1.r0": [
-    18.3,
-    -24.1,
-    32.1
-   ],
-   "d1.r1": [
-    18.3,
-    -0.8,
-    32.1
-   ],
-   "d2.fl": [
-    -36.3,
-    -1.7,
-    25.3
-   ],
-   "d2.fr": [
-    -36.3,
-    -22.5,
-    25.3
-   ],
-   "d2.bl": [
-    -16.0,
-    -1.7,
-    30.5
-   ],
-   "d2.br": [
-    -16.0,
-    -22.5,
-    30.5
-   ],
-   "d2.r0": [
-    -20.1,
-    -22.5,
-    32.0
-   ],
-   "d2.r1": [
-    -20.1,
-    -1.7,
-    32.0
-   ],
-   "d3.fl": [
-    -80.5,
-    3.1,
-    30.6
-   ],
-   "d3.fr": [
-    -80.5,
-    -1.4,
-    30.6
-   ],
-   "d3.bl": [
-    -67.9,
-    3.1,
-    30.6
-   ],
-   "d3.br": [
-    -67.9,
-    -1.4,
-    30.6
-   ],
-   "d4.fl": [
-    23.1,
-    7.2,
-    26.4
-   ],
-   "d4.fr": [
-    23.1,
-    -18.7,
-    26.4
-   ],
-   "d4.bl": [
-    29.3,
-    7.2,
-    26.4
-   ],
-   "d4.br": [
-    29.3,
-    -18.7,
-    26.4
-   ],
-   "d5.fl": [
-    -57.3,
-    22.0,
-    27.1
-   ],
-   "d5.fr": [
-    -57.3,
-    16.0,
-    27.1
-   ],
-   "d5.bl": [
-    -48.3,
-    22.0,
-    27.1
-   ],
-   "d5.br": [
-    -48.3,
-    16.0,
-    27.1
-   ],
-   "d6.fl": [
-    54.1,
-    -5.0,
-    26.1
-   ],
-   "d6.fr": [
-    54.1,
-    -18.3,
-    26.1
-   ],
-   "d6.bl": [
-    59.2,
-    -5.0,
-    26.1
-   ],
-   "d6.br": [
-    59.2,
-    -18.3,
-    26.1
-   ],
-   "d7.fl": [
-    -60.2,
-    0.1,
-    24.1
-   ],
-   "d7.fr": [
-    -60.2,
-    -12.7,
-    24.1
-   ],
-   "d7.bl": [
-    -50.7,
-    0.1,
-    25.6
-   ],
-   "d7.br": [
-    -50.7,
-    -12.7,
-    25.6
-   ],
-   "d7.r0": [
-    -53.4,
-    -12.7,
-    26.4
-   ],
-   "d7.r1": [
-    -53.4,
-    0.1,
-    26.4
-   ],
-   "c8.fl": [
-    -96.1,
-    -17.3,
-    26.8
-   ],
-   "c8.fr": [
-    -96.1,
-    -23.8,
-    26.8
-   ],
-   "c8.bl": [
-    -91.9,
-    -17.3,
-    26.8
-   ],
-   "c8.br": [
-    -91.9,
-    -23.8,
-    26.8
-   ]
-  }
+  "fill": false
  }
 }

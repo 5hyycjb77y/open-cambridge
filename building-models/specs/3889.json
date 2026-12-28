@@ -70,9 +70,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -121,18 +121,33 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -0.9925973635127444,
+    2.316226517013882,
+    -2.8253785659191406,
+    -31.130966156228773,
+    25.56509523875143,
+    6.196629716901594,
+    1155.6885043260054
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.778480457606367,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "2 Allston Ct",
   "notes": [
    "Photo taken from the front left corner. Match: the mansard's four visible roof and eave corners fit the laser; the hood over the door and the front bay fall within about 1 ft of the two bumps the City footprint shows on the front; the shed bay on the left is missing from the footprint, but the laser hits its roof 11 ft up at the same place.",
    "Mansard: a steep lower slope from 13.7 to 20.2 ft with recessed upright windows, then the shallow hip the laser measured.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/6011.jpg (SHA-256 a772f81ddca777a3880e522c5e077bcd4438e7009b8093d2a36fe8517f5d0df3, date unknown), corners missed by a median 5.8 px of 1600. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -141,36 +156,96 @@
    "The window trim beside the glass is dark red in the photo and white in the model. The small left window has diamond panes the model leaves plain.",
    "The brick landing and steps are partly hidden by plants and a fence, so their size is approximate."
   ],
-  "colors": {
-   "wood": "#68707d",
-   "trim": "#e9e7e3",
-   "frame": "#dfe2e4",
-   "door": "#dfe0e0",
-   "roof": "#6b605e"
+  "corners": {
+   "A.fl": [
+    -14.9,
+    15.1,
+    20.4
+   ],
+   "A.fr": [
+    -14.9,
+    -14.4,
+    20.4
+   ],
+   "A.bl": [
+    15.1,
+    15.1,
+    20.4
+   ],
+   "A.br": [
+    15.1,
+    -14.4,
+    20.4
+   ],
+   "A.r0": [
+    -0.6,
+    0.4,
+    25.4
+   ],
+   "A.r1": [
+    0.9,
+    0.4,
+    25.4
+   ]
   },
-  "paint": [
-   {
-    "on": "side bay 2",
-    "z": [
-     4.2,
-     12
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      630,
+      89,
+      -14.2,
+      14.3,
+      20.6
+     ],
+     [
+      1289,
+      416,
+      -14.2,
+      -14.1,
+      20.6
+     ],
+     [
+      197,
+      449,
+      14.5,
+      14.3,
+      20.6
+     ],
+     [
+      609,
+      389,
+      -15.4,
+      15.5,
+      13.7
+     ],
+     [
+      1358,
+      612,
+      -15.4,
+      -15.2,
+      13.7
+     ],
+     [
+      129,
+      649,
+      15.3,
+      15.5,
+      13.7
+     ]
     ],
-    "color": "#e6e3de"
-   },
-   {
-    "on": "roof",
-    "z": [
-     20.15,
-     20.75
-    ],
-    "color": "#6d343a"
+    "edges": [
+     [
+      617,
+      505,
+      612,
+      1028,
+      -14.2,
+      14.3
+     ]
+    ]
    }
-  ],
-  "blank": [
-   "front bay 3",
-   "back bay 3"
-  ],
-  "photos": {},
+  },
   "parts": [
    {
     "material": "wood",
@@ -616,28 +691,30 @@
     "name": "mansard front window 1",
     "wall": "front",
     "at": -13.6,
+    "px": [
+     "photo-0",
+     818.5,
+     253.5,
+     898.5,
+     472.6
+    ],
     "trim": "none",
-    "from": "photo",
-    "box": [
-     6.17,
-     8.64,
-     14.61,
-     19.35
-    ]
+    "from": "photo"
    },
    {
     "type": "window",
     "name": "mansard front window 2",
     "wall": "front",
     "at": -13.6,
+    "px": [
+     "photo-0",
+     1136.0,
+     398.8,
+     1184.0,
+     555.1
+    ],
     "trim": "none",
-    "from": "photo",
-    "box": [
-     -6.86,
-     -4.75,
-     14.65,
-     19.25
-    ]
+    "from": "photo"
    },
    {
     "type": "window",
@@ -657,7 +734,7 @@
     "material": "wood",
     "roof": "roof",
     "type": "mass",
-    "name": "side bay 1",
+    "name": "bay 1",
     "area": [
      1.9,
      9.4,
@@ -672,7 +749,7 @@
     "material": "wood",
     "roof": "roof",
     "type": "mass",
-    "name": "side bay 2",
+    "name": "bay 2",
     "area": [
      [
       -14.0,
@@ -708,7 +785,7 @@
     "material": "wood",
     "roof": "roof",
     "type": "mass",
-    "name": "side bay 3",
+    "name": "bay 3",
     "area": [
      -2.2,
      9.8,
@@ -839,175 +916,89 @@
     ],
     "material": "metal",
     "from": "photo"
-   },
-   {
-    "type": "door",
-    "name": "front A door 1",
-    "wall": "front",
-    "at": -14.2,
-    "from": "photo",
-    "box": [
-     6.85,
-     9.55,
-     2.23,
-     9.5
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left A window 1",
-    "wall": "left",
-    "at": 14.35,
-    "from": "photo",
-    "style": "casement",
-    "box": [
-     -12.53,
-     -8.44,
-     6.84,
-     9.86
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front bay 2 window 1",
-    "wall": "front",
-    "at": -15.9,
-    "from": "photo",
-    "box": [
-     -6.4,
-     -3.77,
-     4.01,
-     9.7
-    ]
-   },
-   {
-    "type": "window",
-    "name": "left bay 3 window 1",
-    "wall": "left",
-    "at": 16.7,
-    "from": "photo",
-    "box": [
-     2.15,
-     5.25,
-     5.95,
-     9.98
-    ]
-   },
-   {
-    "type": "window",
-    "name": "side bay 2 side 1",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -0.887941840313995,
-     0.887941840313995,
-     4.0,
-     9.7
-    ],
-    "turn": [
-     -15.05,
-     -1.7,
-     -43.36342295838327
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "window",
-    "name": "side bay 2 side 2",
-    "wall": "front",
-    "at": 0,
-    "box": [
-     -0.8879418403139953,
-     0.8879418403139953,
-     4.0,
-     9.7
-    ],
-    "turn": [
-     -15.05,
-     -8.5,
-     -316.63657704161676
-    ],
-    "from": "photo"
-   },
-   {
-    "type": "fill",
-    "name": "back A 0",
-    "wall": "back",
-    "at": 14.45,
-    "centers": [
-     -9.0,
-     0.2,
-     9.4
-    ],
-    "width": 3.1,
-    "z": [
-     6.0,
-     9.9
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right A 1",
-    "wall": "right",
-    "at": -14.05,
-    "centers": [
-     -9.8,
-     -2.1
-    ],
-    "width": 2.6,
-    "z": [
-     6.0,
-     9.9
-    ]
-   },
-   {
-    "type": "fill",
-    "name": "right bay 1 2",
-    "wall": "right",
-    "at": -16.4,
-    "centers": [
-     5.6
-    ],
-    "width": 2.6,
-    "z": [
-     6.0,
-     9.9
-    ]
    }
   ],
-  "fill": false,
+  "colors": {
+   "wood": "#68707d",
+   "trim": "#e9e7e3",
+   "frame": "#dfe2e4",
+   "door": "#dfe0e0",
+   "roof": "#6b605e"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "door": [
+     [
+      815,
+      673,
+      917,
+      1034
+     ]
+    ],
+    "px": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      464,
+      668,
+      562,
+      807
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front bay 2",
+    "px": [
+     [
+      1218,
+      700,
+      1284,
+      913
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left bay 3",
+    "px": [
+     [
+      154,
+      716,
+      191,
+      859
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "bay 2",
+    "z": [
+     4.2,
+     12
+    ],
+    "color": "#e6e3de"
+   },
+   {
+    "on": "roof",
+    "z": [
+     20.15,
+     20.75
+    ],
+    "color": "#6d343a"
+   }
+  ],
+  "blank": [
+   "front bay 3",
+   "back bay 3"
+  ],
   "stoop": false,
-  "corners": {
-   "A.fl": [
-    -14.9,
-    15.1,
-    20.4
-   ],
-   "A.fr": [
-    -14.9,
-    -14.4,
-    20.4
-   ],
-   "A.bl": [
-    15.1,
-    15.1,
-    20.4
-   ],
-   "A.br": [
-    15.1,
-    -14.4,
-    20.4
-   ],
-   "A.r0": [
-    -0.6,
-    0.4,
-    25.4
-   ],
-   "A.r1": [
-    0.9,
-    0.4,
-    25.4
-   ]
-  }
+  "fill": true
  }
 }

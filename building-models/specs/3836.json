@@ -77,9 +77,9 @@
  },
  "made_with": {
   "kit": {
-   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
    "local_edits": false,
-   "fingerprint": "e9b2ab5284ba"
+   "fingerprint": "102a508dbe89"
   },
   "built": "2026-12-28",
   "reading": {
@@ -128,17 +128,32 @@
   }
  },
  "gate": {
-  "pass": false,
-  "why": [
-   "no camera"
-  ]
+  "pass": true,
+  "why": []
  },
- "cameras": {},
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.8623230583044182,
+    -1.3376544801309522,
+    1.5125546004437436,
+    -45.5925268367943,
+    11.310290039053333,
+    7.777543461269805,
+    747.0064873926627
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 4.993869903065906,
+   "renamed": {}
+  }
+ },
  "spec": {
   "title": "114 Hamilton St",
   "notes": [
    "Uses the clearer 2016 photo. Match: with that photo's own recorded focal length, the gable ridge, both eave corners and the slope of the left eave fit the laser roof, and the ground at the front corner comes out level with the laser ground. The arched porch roof, absent from the City footprint, lands where a few laser hits show a curved roof at 10.8 to 11.7 ft.",
-   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/cambma-images-2021/5409.jpg (SHA-256 1fbf6be921b351114040a1069338e05c6040e3fd867a891e3411158af6cdce0f, taken 2016-06-06), corners missed by a median 5.0 px of 1024. Photo check before that: passed.",
    "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
   ],
   "unresolved": [
@@ -147,21 +162,90 @@
    "The right and rear walls are not visible and the left wall is seen only edge on. Their windows are guesses.",
    "How far the porch and front bay stand out, about 3.5 ft, is read from the photo and a few laser hits; the City footprint leaves them out."
   ],
-  "colors": {
-   "shingle": "#7d3036",
-   "wood": "#8b2f2f",
-   "trim": "#8b2f2f",
-   "frame": "#2a3634",
-   "door": "#33302f",
-   "roof": "#6c6964"
+  "corners": {
+   "A.fl": [
+    -17.9,
+    8.9,
+    19.5
+   ],
+   "A.fr": [
+    -17.9,
+    -9.1,
+    19.2
+   ],
+   "A.bl": [
+    18.1,
+    8.9,
+    19.5
+   ],
+   "A.br": [
+    18.1,
+    -9.1,
+    19.2
+   ],
+   "A.r0": [
+    -17.9,
+    0.1,
+    25.5
+   ],
+   "A.r1": [
+    18.1,
+    0.1,
+    25.5
+   ]
   },
-  "blank": [
-   "right bay 1",
-   "left A",
-   "right A",
-   "back A"
-  ],
-  "photos": {},
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      510,
+      81,
+      -18.2,
+      0.1,
+      25.6
+     ],
+     [
+      278,
+      217,
+      -18.2,
+      9.8,
+      19.0
+     ],
+     [
+      720,
+      252,
+      -18.2,
+      -9.7,
+      19.0
+     ],
+     [
+      319,
+      220,
+      -17.5,
+      8.4,
+      19.6
+     ]
+    ],
+    "edges": [
+     [
+      319,
+      220,
+      315,
+      670,
+      -17.5,
+      8.4
+     ],
+     [
+      688,
+      270,
+      703,
+      387,
+      -17.5,
+      -8.3
+     ]
+    ]
+   }
+  },
   "parts": [
    {
     "type": "mass",
@@ -251,7 +335,7 @@
    },
    {
     "type": "mass",
-    "name": "side bay 1",
+    "name": "bay 1",
     "area": [
      -20.3,
      -17.4,
@@ -265,7 +349,7 @@
    },
    {
     "type": "block",
-    "name": "side bay apron",
+    "name": "bay apron",
     "area": [
      -20.8,
      -17.4,
@@ -436,7 +520,7 @@
    },
    {
     "type": "window",
-    "name": "side bay side window",
+    "name": "bay side window",
     "wall": "left",
     "at": 6.7,
     "box": [
@@ -475,93 +559,63 @@
     "run": 0.9,
     "material": "wood",
     "from": "photo"
-   },
+   }
+  ],
+  "colors": {
+   "shingle": "#7d3036",
+   "wood": "#8b2f2f",
+   "trim": "#8b2f2f",
+   "frame": "#2a3634",
+   "door": "#33302f",
+   "roof": "#6c6964"
+  },
+  "openings": [
    {
-    "type": "window",
-    "name": "front A window 1",
-    "wall": "front",
-    "at": -17.5,
-    "from": "photo",
+    "on": "front A",
+    "px": [
+     [
+      465,
+      256,
+      580,
+      332
+     ]
+    ],
     "panes": 2,
     "style": "casement",
     "trim": "none",
-    "box": [
-     -2.5,
-     2.45,
-     15.12,
-     18.23
-    ]
+    "door": []
    },
    {
-    "type": "window",
-    "name": "front bay 1 window 1",
-    "wall": "front",
-    "at": -20.3,
-    "from": "photo",
+    "on": "front bay 1",
+    "px": [
+     [
+      443,
+      474,
+      538,
+      630
+     ],
+     [
+      548,
+      477,
+      636,
+      625
+     ]
+    ],
     "grid": [
      3,
      1
     ],
     "trim": "none",
-    "box": [
-     1.45,
-     4.58,
-     3.63,
-     9.2
-    ]
-   },
-   {
-    "type": "window",
-    "name": "front bay 1 window 2",
-    "wall": "front",
-    "at": -20.3,
-    "from": "photo",
-    "grid": [
-     3,
-     1
-    ],
-    "trim": "none",
-    "box": [
-     -2.41,
-     0.65,
-     3.37,
-     8.91
-    ]
+    "door": []
    }
   ],
-  "fill": false,
+  "blank": [
+   "right bay 1",
+   "left A",
+   "right A",
+   "back A"
+  ],
   "stoop": false,
-  "corners": {
-   "A.fl": [
-    -17.9,
-    8.9,
-    19.5
-   ],
-   "A.fr": [
-    -17.9,
-    -9.1,
-    19.2
-   ],
-   "A.bl": [
-    18.1,
-    8.9,
-    19.5
-   ],
-   "A.br": [
-    18.1,
-    -9.1,
-    19.2
-   ],
-   "A.r0": [
-    -17.9,
-    0.1,
-    25.5
-   ],
-   "A.r1": [
-    18.1,
-    0.1,
-    25.5
-   ]
-  }
+  "fill": true
  }
 }
