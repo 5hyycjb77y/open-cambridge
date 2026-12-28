@@ -26,7 +26,7 @@ import { studyFor, illustrationHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
-import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
+import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap, farDensity, farReach } from "./walk-visibility.mjs";
 import { bridgeBackdrop } from "./avenue-bridge.mjs";
 import { avenueDistance, onAvenue, avenueLayerSteps, skylineSteps, isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
@@ -833,6 +833,35 @@ function advanceDrive(dt) {
 // Drone: the visitor becomes a small camera drone over the same streets (viewer/drone.mjs).
 let drone = null, roofs = null, below = null, beyond = null, shownBlock = null;
 const droneRange = () => innerWidth < 700 ? 4500 : 9000;
+// On foot, on the bike or in a car the view runs down streets and over the river, so the rest of
+// the city matters there too. Buildings close by hide most of it, and a shorter reach is enough.
+const streetRange = () => farReach(innerWidth < 700);
+let farTiles = 0;
+const farStreets = () => !state.roof && !state.plain && !localView && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
+function farCity(s) {
+  const flying = !!ride?.drone, show = flying || farStreets();
+  if (show && !beyond && (flying || !sceneBusy)) {
+    beyond = new T.Group();
+    beyond.name = "The rest of the city";
+    runSlices(farCitySteps({
+      buildings: B, trees: streets.trees, from: [s.x, s.y], terrain, compact: innerWidth < 700, group: beyond,
+      heightOf: (b) => (state.districts ? districtHeight(b) : illustrationHeight(b)) || bankPeaks.get(b[4]) || 0,
+      colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
+    }), () => true).catch(console.error);
+  }
+  if (!beyond) return false;
+  if (show !== !!beyond.parent) show ? city.add(beyond) : beyond.removeFromParent();
+  const far = beyond.userData.city;
+  if (!show || !far) return false;
+  if (shownBlock !== solids) {
+    shownBlock = solids;
+    far.hide([...(solids.userData.drawn ?? []), ...(skyline?.userData.modeled ?? [])]);
+  }
+  far.see(s.x, s.y, flying ? droneRange() : streetRange());
+  far.tint(state.light === "autumn" ? 0xffb060 : 0xffffff);
+  farTiles = far.tiles.length;
+  return true;
+}
 const pads = {};
 const survey = (x, y) => {
   const land = terrain.elevationAt(x, y);
@@ -867,20 +896,10 @@ function flyOff() {
   hideTreeCard();
   showTrainCard(null);
   held.clear();
-  const s0 = at();
   roofs ??= roofMap(renderer);
   drone ??= droneModel();
   below ??= farGround(streets, water, terrain, innerWidth < 700);
-  if (!beyond) {
-    beyond = new T.Group();
-    beyond.name = "City from the air";
-    runSlices(farCitySteps({
-      buildings: B, trees: streets.trees, from: [s0.x, s0.y], terrain, compact: innerWidth < 700, group: beyond,
-      heightOf: (b) => (state.districts ? districtHeight(b) : illustrationHeight(b)) || bankPeaks.get(b[4]) || 0,
-      colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
-    }), () => true).catch(console.error);
-  }
-  city.add(drone.group, below.group, beyond);
+  city.add(drone.group, below.group);
   // Start over the street, clear of awnings and front steps.
   const s = nav.sample(pos), craft = launch(s.x, s.y, terrain.elevationAt(s.x, s.y), state.yaw);
   ride = { drone: true, craft, pose: { at: [s.x, s.y] }, yaw: state.yaw, target: { route: s.name }, seat: false, orbit: 0, elevation: 0, zoom: 1 };
@@ -909,15 +928,6 @@ function advanceDrone(dt) {
   const typing = document.activeElement?.matches?.("input, select, textarea");
   roofs.update(solids, before.x, before.y);
   below.update(before.x, before.y).catch(console.error);
-  const far = beyond.userData.city;
-  if (far) {
-    if (shownBlock !== solids) {
-      shownBlock = solids;
-      far.hide([...(solids.userData.drawn ?? []), ...(skyline?.userData.modeled ?? [])]);
-    }
-    far.see(before.x, before.y, droneRange());
-    far.tint(state.light === "autumn" ? 0xffb060 : 0xffffff);
-  }
   const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey);
   if (toBridge(before, next, 1.4) < Infinity) Object.assign(next, { x: before.x, y: before.y, z: before.z, vx: 0, vy: 0, vz: 0 });
   // Streets are only mapped around Cambridge. Hold the drone at that edge.
@@ -976,7 +986,6 @@ function landDrone(message, dropOff) {
   ride = null;
   drone.group.removeFromParent();
   below.group.removeFromParent();
-  beyond.removeFromParent();
   delete document.body.dataset.riding;
   delete pads.left;
   delete pads.right;
@@ -2909,13 +2918,16 @@ function draw() {
     if (!roof && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light))
       city.fog.density = streetDensity(city.fog.density, distance, state.light === "springAfterRain");
   }
-  const far = ride?.drone ? droneRange() + 500 : state.plain || roof ? 1450 : 2200;
+  const farther = farCity(s);
+  const far = ride?.drone ? droneRange() + 500 : state.plain || roof ? 1450 : farther ? streetRange() + 500 : 2200;
   if (cam.far !== far) {
     cam.far = far;
     cam.updateProjectionMatrix();
   }
   // The story page frames wider rooftop views, so its embedded view uses thinner haze.
   if (state.roof && document.body.classList.contains("embed")) city.fog.density *= 0.45;
+  // Let clear air reach about as far as the city does.
+  if (farther) city.fog.density = farDensity(city.fog.density, state.light, innerWidth < 700);
   // Looking across the roofs, thin the street's haze until it only softens the edge of the city.
   if (ride?.drone) {
     const up = clamp((ride.craft.z - terrain.elevationAt(s.x, s.y) - 20) / 130, 0, 1);
@@ -3482,6 +3494,8 @@ function frame() {
     if (streetWait >= interval) dirty = true;
     if (dirty) streetWait = 0;
   }
+  // Show each part of the far city as it is ready.
+  if (beyond?.parent && beyond.userData.city?.tiles.length !== farTiles) dirty = true;
   const weatherFrame = liveLook && animateWeather(dt);
   if (dirty) draw();
   else {

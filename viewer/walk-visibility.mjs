@@ -107,3 +107,11 @@ export function needsBlock(point, anchor, pending) {
   if (pending) return outsideOverlap(point, pending);
   return Math.hypot(point[0] - anchor[0], point[1] - anchor[1]) >= stride;
 }
+
+// How far the simple city reaches from the street, in feet, and the haze that goes with it.
+// Night, rain and live weather keep their own haze. Low sun keeps a little more of it.
+export const farReach = (phone) => phone ? 3000 : 6500;
+const CLEAR = { day: 1, springAfterRain: 1, autumn: 1, morning: 1.35, golden: 1.35 };
+export function farDensity(base, light, phone) {
+  return CLEAR[light] ? Math.min(base, (phone ? .0006 : .00036) * CLEAR[light]) : base;
+}
