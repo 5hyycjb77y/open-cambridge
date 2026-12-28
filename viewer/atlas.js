@@ -1,7 +1,7 @@
 import { westBuilding, arc, world as mitWorld, paintWest, rect, pavilions, pbeTower, unit as mitUnit } from "./campus/west-plan.mjs";
 import campusRoofs from "./campus/west-roofs.json";
 import eastRoofs from "./campus/east-roofs.json";
-import { paintEast, domeProfiles, eastBuilding, site4 } from "./campus/east-plan.mjs";
+import { paintEast, domeProfiles, eastBuilding, bushPlan, site4 } from "./campus/east-plan.mjs";
 const mitBuilding = b => eastBuilding(b) || westBuilding(b);
 // Preserve the shipped atlas triangulation independently of the Walk mesh builder.
 import earcut from "earcut-atlas";
@@ -464,6 +464,11 @@ function build(water) {
         mesh(buildings, mitPolygon(arc(x,z,radius,0,Math.PI*2,36).slice(0,-1)),buildingOffset + i,top,false,base);
         base = top;
       }
+    } else if (mit && b[4] === 15722) {
+      const { roof, headhouse, passage, sill, top } = bushPlan;
+      mesh(buildings, mitPolygon(headhouse), buildingOffset + i, feet, false, roof);
+      mesh(buildings, mitPolygon(passage), buildingOffset + i, top, false, sill);
+      feet = roof;
     } else if (mit && b[4] === 18213) {
       const poly = mitPolygon(site4);
       mesh(buildings,poly,buildingOffset+i,feet,false,14*mitUnit);
