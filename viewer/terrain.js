@@ -12,6 +12,7 @@
 import { boundTrim } from "./trim-cells.mjs";
 import { seatDrop } from "./building-seats.mjs";
 import * as T from "three";
+import { stageReuse } from "./dispose.js";
 import { finishNow } from "./slices.mjs";
 import { streetDirection } from "./entry.js";
 import { raisedAt, station, streetLevel } from "./harvard-deck.mjs";
@@ -722,7 +723,9 @@ export function seatBuildings(...args) {
   return finishNow(seatBuildingsSteps(...args));
 }
 
-export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats, plain, appearances, sites = new Map(), seats }) {
+const seatedHouses = new WeakMap();
+
+export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats, plain, appearances, sites = new Map(), seats, previous }) {
   if (!terrain.enabled) return sites;
   function site(b) {
     const cached = (!plain && seats?.get(b)) || sites.get(b);
@@ -731,6 +734,7 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
     sites.set(b, result);
     return result;
   }
+  const prior = seatedHouses.get(previous);
   const brick = foundation(plain ? mats.solid : mats.brick), stone = foundation(mats.solid);
   // The finish of a building's own footing course wins, so corners show one material.
   const course = new Map();
@@ -924,6 +928,31 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
   // A mesh in which each face belongs to one building.
   function* seatShell(mesh, owner) {
     const p = mesh.geometry.attributes.position, index = mesh.geometry.index?.array;
+    const row = mesh.userData.measuredRow;
+    let edges;
+    if (row !== undefined) {
+      const b = find(row);
+      if (!b) return;
+      const base = site(b).base;
+      if (!seatedHouses.has(group)) seatedHouses.set(group, new Map());
+      const current = seatedHouses.get(group);
+      const cached = prior?.get(row);
+      if (cached && cached.source === p.array && cached.base === base) {
+        // Like a retained landmark, leave the active mesh in place until
+        // publication. Only the foundation belongs to the replacement block.
+        for (const edge of cached.edges) skirt(b, ...edge);
+        const staged = new T.Group();
+        stageReuse(staged, cached.mesh);
+        group.remove(mesh);
+        group.add(staged);
+        current.set(row, cached);
+        return;
+      }
+      edges = [];
+      current.set(row, { source: p.array, base, mesh, edges });
+      // Never add an elevation to the cached local positions.
+      p.array = p.array.slice();
+    }
     const faces = (index ? index.length : p.count) / 3, moved = index && new Uint8Array(p.count);
     // A stoop's own boxes start just below ground. Deepen those instead of adding a wall.
     const solid = mesh.name === "Illustrated entry";
@@ -964,7 +993,9 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
           // A measured house has steps and post bases lower than this. Only their bottom edges go
           // down to the ground. A skirt from the top edge would lie on the face itself.
           if (own(b) && p.getY(o) <= Math.max(p.getY(a), p.getY(e))) continue;
-          skirt(b, p.getX(a), p.getZ(a), p.getX(e), p.getZ(e), Math.min(p.getY(a), p.getY(e)));
+          const top = Math.min(p.getY(a), p.getY(e));
+          if (edges) edges.push([p.getX(a), p.getZ(a), p.getX(e), p.getZ(e), top]);
+          skirt(b, p.getX(a), p.getZ(a), p.getX(e), p.getZ(e), top);
           if (windows && !(appearances?.get(b) ?? b).detailed) blankWall(b, blank, p, uv, color, a, e, o);
         }
       }

@@ -31,6 +31,22 @@ export function frameRide(cam, { pose, yaw, orbit, elevation, zoom, rail }, pane
   cam.lookAt(x, lift + 6, -y);
 }
 
+// Follow the visitor's boat from astern, or look out from the bow seat. `duck`
+// rises to 1 near a bridge and brings the camera down to pass under the arch.
+export function frameBoat(cam, { pose, yaw, orbit, elevation, zoom, seat, duck }) {
+  const { at: [x, y], lift, heading, reach } = pose, look = yaw + orbit;
+  cam.clearViewOffset();
+  if (seat) {
+    const e = x + Math.sin(heading) * reach, n = y + Math.cos(heading) * reach, eye = lift + 3.7;
+    cam.position.set(e, eye, -n);
+    return cam.lookAt(e + Math.sin(look), eye + Math.tan(Math.max(-1, Math.min(1, elevation - 0.05))), -n - Math.cos(look));
+  }
+  const range = zoom * 72 * (1 - 0.12 * duck), pitch = Math.max(0.02, Math.min(1.4, (0.27 + elevation) * (1 - duck) + 0.05 * duck));
+  const back = Math.cos(pitch) * range;
+  cam.position.set(x - Math.sin(look) * back, lift + 3.4 + Math.sin(pitch) * range, -y + Math.cos(look) * back);
+  cam.lookAt(x, lift + 3.4 + 1.6 * (1 - duck), -y);
+}
+
 // Look out from the driver's seat, left of the middle. Dragging turns the head.
 export function seatRide(cam, { pose, yaw, orbit, elevation, eye }) {
   const { at: [x, y], lift = 0, climb = 0 } = pose, look = yaw + orbit;

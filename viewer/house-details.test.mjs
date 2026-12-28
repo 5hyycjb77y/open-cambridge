@@ -3,7 +3,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import index from "../walk/house-details/index.json" with { type: "json" };
 import houses from "../walk/house-models/index.json" with { type: "json" };
-import { detailFor, detailsNear, drawDetail, isMeasured, readDetail } from "./house-details.mjs";
+import { detailFor, detailsNear, drawDetail, drawDetailSteps, isMeasured, readDetail } from "./house-details.mjs";
+import { wallTone } from "./building-geometry.mjs";
 import { modelNote } from "./house-models.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -89,4 +90,64 @@ test("The building panel separates measured openings from Walk's estimates", () 
   assert.match(modelNote(b, true), /Hidden openings.*estimates/);
   assert.doesNotMatch(modelNote(b, true), /Walk estimates/);
   assert.match(modelNote(b), /Walk estimates the openings/);
+});
+
+test("a broken corner index rejects the entire drawing before it can replace a house", () => {
+  const data = sample.data.slice(0), { entry } = sample;
+  new Uint32Array(data, Math.ceil(entry.vertices * 6 / 4) * 4, 1)[0] = entry.vertices;
+  assert.throws(() => readDetail(data, entry), /index/);
+});
+
+test("measured paint keeps winding, UVs, tint and selection through overlapping blocks", () => {
+  const { data, entry } = sample;
+  const detail = readDetail(data, entry);
+  const batch = { mat: { uuid: "m" }, extend() {} };
+  const surfaces = Object.fromEntries(["wall", "roof", "brick", "paint"].map((k) => [k, { batch, tint: [1, 1, 1] }]));
+  const linear = () => [.24, .32, .86];
+  function draw(group, previous) {
+    let painted;
+    drawDetail(detail, +row, {
+      surfaces, group, previous, linear, pane() {},
+      paintMesh(list, owner) {
+        assert.equal(owner, +row);
+        painted = list;
+      },
+    });
+    return painted;
+  }
+  const a = {}, b = {}, c = {};
+  const first = draw(a);
+  const points = detail.groups.flatMap(({ faces }) => faces).filter((_, i) => i !== 1).flat();
+  // The first triangle is joinery. The horizontal cap in the wall group
+  // also belongs to the painted batch, in source order.
+  assert.deepEqual(first.xyz, new Float32Array(points.flatMap(([x, y, z]) => [x, z, -y])));
+  assert.deepEqual(first.uv, new Float32Array(points.flatMap(([x, y]) => [x / 8, y / 8])));
+  assert.deepEqual(first.cols, new Float32Array(points.flatMap(([, , z]) => linear().map(v => v * wallTone(z)))));
+  assert.equal(draw(b, a), first);
+  assert.equal(draw(c, b), first);
+  assert.notEqual(draw({}, {}), first, "do not pin an expanded mesh to its downloaded source");
+  surfaces.wall.tint = [.5, 1, 1];
+  assert.notEqual(draw({}, c), first, "a finish change replaces the prepared data");
+});
+
+test("an interrupted paint pass never publishes partial arrays", () => {
+  const { data, entry } = sample;
+  const detail = readDetail(data, entry);
+  const group = {}, work = detail.groups[0];
+  const count = 5000;
+  const indices = new Uint32Array(count * 3);
+  for (let i = 0; i < count; i++) indices.set(work.indices, i * 3);
+  detail.groups = [{ kind: "paint", paint: work.paint, indices }];
+  detail.triangles = count;
+  let painted;
+  const options = {
+    group, surfaces: { paint: { batch: { mat: { uuid: "paint" } } } },
+    linear: () => [1, 1, 1], pane() {}, paintMesh(list) { painted = list; },
+  };
+  const steps = drawDetailSteps(detail, +row, options);
+  assert.equal(steps.next().done, false);
+  steps.return();
+  assert.equal(painted, undefined);
+  drawDetail(detail, +row, options);
+  assert.equal(painted.xyz.length, count * 9);
 });

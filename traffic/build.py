@@ -12,7 +12,7 @@ ROOT = HERE.parent
 INPUTS = HERE / "inputs"
 OX, OY = 761000, 2963000  # the project's local origin, US survey feet, EPSG:2249
 DAYS = ("weekday", "saturday", "sunday")
-# Harvard Square, Mass Ave through Central to MIT, Kendall and East Cambridge.
+# All of Cambridge, from Alewife to East Cambridge.
 VIEW = (-71.1610, 42.3515, -71.0630, 42.4045)
 COMPASS = dict(N=0, NE=45, E=90, SE=135, S=180, SW=225, W=270, NW=315)
 # Counter leg to the bearing of the street it watches. "i" arrivals, "o" departures.
