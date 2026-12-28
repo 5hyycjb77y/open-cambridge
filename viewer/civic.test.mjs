@@ -16,6 +16,7 @@ import { schoolRacks } from "./district-racks.mjs";
 import { pyramids } from "./civic/school-lights.mjs";
 import { standingSeams } from "./civic/anthony-roof.mjs";
 import { glassBlock } from "./glass-blocks.mjs";
+import { screenedGlass, smokedBlinds } from "./screened-glass.mjs";
 import { seamedPlane } from "./civic/standing-seams.mjs";
 import { mooreRoof } from "./civic/moore.mjs";
 import { solar } from "./civic/king-solar.mjs";
@@ -1463,5 +1464,65 @@ test("At Russell and Elm the stair reaches the measured landing between four rou
       assert.ok(now >= previous && (!i || now - previous < 0.13));
       previous = now;
     }
+  }
+});
+
+test("Broadway keeps the clipped entrance, curved glass notch and two measured deck heights", () => {
+  const { display, model, study } = rows.get(6865);
+  const size = dimensions(model);
+  assert.ok(Math.abs(size.h - 28.206) < 0.001);
+  assert.ok(Math.abs(dimensions(display).h - 26.74) < 0.001);
+  assert.equal(display.index, model.index);
+  const changed = [];
+  for (const [i, n] of display.vertices.entries()) {
+    if (model.vertices[i] === n) continue;
+    assert.equal(i % 3, 2);
+    changed.push(i);
+  }
+  assert.equal(changed.length, 63);
+  const vertices = Array.from(model.vertices);
+  vertices[changed[0]] += 0.12;
+  const edited = { ...model, vertices };
+  assert.equal(study.displayShape(edited, size), edited);
+  for (const mobile of [false, true]) {
+    const log = trace(6865, 23, mobile);
+    const walls = log.filter(({ f }) => f.base > 0);
+    assert.equal(walls.length, 28);
+    assert.equal(walls.flatMap((t) => t.glass).length, 67);
+    for (const { f, glass } of walls) {
+      assert.ok(glass.length && glass.every((g) => g[5] === screenedGlass));
+      assert.ok(Math.abs(glass.reduce((s, g) => s + g[3] - 0.011, 0) - f.w) < 0.001);
+    }
+    assert.equal(log.flatMap((t) => t.glass).filter((g) => g[5] === smokedBlinds).length, 6);
+    const door = log.find((t) => t.glass.some((g) => g[5] === 3));
+    assert.ok(Math.abs(door.f.w - 9.17) < 0.01 && door.f.recess);
+    assert.equal(door.sign.map((s) => s[5]).join(""), "420");
+    const { f, form } = log.find((t) => t.f.front);
+    const level = f.walkLevel;
+    assert.equal(level(73, 1), 0.813);
+    assert.ok(Math.abs(level(73, 6.756) - f.rise(73, 6.756) - 0.395) < 1e-6);
+    assert.equal(level(73, 7), undefined);
+    assert.ok(level(36, 2.4) < level(54, 2.4) && level(54, 2.4) < level(62, 2.4));
+    // Check all corners of the tilted panels against the upper triangles.
+    const panels = form.filter(([, , tint]) => tint === 0x283043);
+    assert.equal(panels.length, 32);
+    const { X, Y, u, v } = f;
+    const roof = f.roof
+      .filter((t) => t.every((q) => q[2] > 26))
+      .map((t) => t.map(([a, b]) => [(a - X) * u + (b - Y) * v, (a - X) * v - (b - Y) * u]));
+    for (const [path] of panels)
+      for (const [x, h, z] of path) {
+        assert.ok(h > 26.74);
+        assert.ok(
+          roof.some(([[a, b], [c, d], [e, g]]) => {
+            const D = (c - a) * (g - b) - (e - a) * (d - b);
+            if (Math.abs(D) < 0.001) return false;
+            const s = ((x - a) * (g - b) - (z - b) * (e - a)) / D,
+              t = ((c - a) * (z - b) - (d - b) * (x - a)) / D;
+            return s >= -1e-5 && t >= -1e-5 && s + t <= 1.00001;
+          }),
+          [x, z].join(", "),
+        );
+      }
   }
 });

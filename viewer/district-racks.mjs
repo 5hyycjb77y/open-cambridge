@@ -36,6 +36,8 @@ export const racks = [
 // Racks on civic property include school, recreation and library approaches.
 // They use the same City source as the sidewalk racks above.
 export const schoolRacks = [
+  // Swissnex. Records 244–246 coincide, with three rings in the photo.
+  [6865, 244, 683.7, -1952.9, 118, 0],
   // 356–363 share one point on the Windsor curb extension.
   [17483, 356, 4254.0, -4780.4, 16, 0],
   // Russell Field, alongside the bleachers east of the building.
@@ -103,6 +105,14 @@ function rail(parts, shape, tint) {
 }
 
 function rack(parts, id, fine, side) {
+  if (id === 244) {
+    for (const z of [-2.58, 0, 2.58]) {
+      rail(parts, new T.CylinderGeometry(.103, .103, 3.49, 8).translate(0, 1.49, z), 0x758183);
+      rail(parts, new T.TorusGeometry(.98, .095, 5, 21).rotateY(Math.PI / 2).translate(0, 1.77, z), 0x929a98);
+      if (fine) rail(parts, new T.CylinderGeometry(.205, .224, .096, 9).translate(0, .042, z), 0x53676c);
+    }
+    return;
+  }
   const hitch = id === 2407 || (id >= 1714 && id <= 1721);
   const tint = id % 3 === 0 ? 0x677475 : 0x394846;
   const path = new T.CurvePath();

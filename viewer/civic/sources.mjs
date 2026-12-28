@@ -142,4 +142,8 @@ export const sources = {
   12179: property(21762),
   15001: property(4168),
   12861: ["City property record", city + "/propertydatabase/14648", "52 Russell St"],
+  6865: [
+    "Glass pavilion · Cambridge Historical Commission",
+    "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/mcmeetingfiles/mcdecennialreview/mc_preliminary_decennial_report_09302026.pdf#page=32",
+  ],
 };

@@ -5,6 +5,7 @@
 // The room artwork is original to this viewer.
 import { streetSkyGLSL } from "./street-sky.js";
 import { glassBlock, glassBlockGLSL } from "./glass-blocks.mjs";
+import { smokedBlinds, screenedGlass, screenedGlassGLSL } from "./screened-glass.mjs";
 import { roomAtlas } from "./avenue-rooms.mjs";
 
 // Keep room contents consistent across a shop, but let the glazing vary.
@@ -273,6 +274,7 @@ const fragmentShader = `
   ${projection}
   ${mirror}
   ${glassBlockGLSL}
+  ${screenedGlassGLSL}
   void main() {
     vec3 eye = normalize(point-cameraPosition);
     vec3 n = normalize(outward);
@@ -293,6 +295,11 @@ const fragmentShader = `
     float twilight = (1.-smoothstep(.06,.33,towardSun.y))*.58;
     dark = max(nightFactor,max(twilight,dusk*.78));
 
+    #ifdef SCREENED_GLASS
+    if (pane.w==${screenedGlass}.||pane.w==${smokedBlinds}.) {
+      gl_FragColor = vec4(screenedPane(pane.w==${smokedBlinds}.,n,reflected,ray,at,size,id,pixel),1.);
+    } else {
+    #endif
     #ifdef BLOCK_GLASS
     if (pane.w==${glassBlock}.) {
       gl_FragColor = vec4(blockLight(eye,n,tangent,id,pixel),1.);
@@ -346,6 +353,9 @@ const fragmentShader = `
     #ifdef BLOCK_GLASS
     }
     #endif
+    #ifdef SCREENED_GLASS
+    }
+    #endif
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     #include <fog_fragment>
@@ -358,7 +368,7 @@ const fragmentShader = `
 // 6 additional street display, 7 matching door, 8 library / gallery, 9 its door,
 // 10 translucent glass block).
 // The caller owns the shared roof field.
-export function avenueGlass(T, sky, field, mobile = false, clear = false, blocks = false) {
+export function avenueGlass(T, sky, field, mobile = false, clear = false, finishes = {}) {
   const atlas = clear ? null : roomAtlas(T, mobile);
   const material = new T.ShaderMaterial({
     name: "Mass Ave • room and street glazing",
@@ -366,7 +376,7 @@ export function avenueGlass(T, sky, field, mobile = false, clear = false, blocks
     transparent: clear,
     depthWrite: !clear,
     fog: true,
-    defines: { ...(mobile && { COMPACT_GLASS: 1 }), ...(clear && { CLEAR_ATRIUM: 1 }), ...(blocks && { BLOCK_GLASS: 1 }) },
+    defines: { ...(mobile && { COMPACT_GLASS: 1 }), ...(clear && { CLEAR_ATRIUM: 1 }), ...finishes },
     uniforms: {
       ...T.UniformsUtils.clone(T.UniformsLib.fog),
       high: sky.high,

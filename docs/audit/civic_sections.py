@@ -12,6 +12,10 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    6865: ((696.548, -1981.1055, -.885, .4656),
+           {"upper roof": (18.66, -31.3, 60.39, -11.45), "lower roof": (2.11, -37.15, 11.42, -4.2),
+            "corner landing": (75.16, -3.88, 78.13, 1.12), "Broadway walk": (65.17, 7.47, 77, 11.11),
+            "left hedge": (4, 1.83, 11.4, 7.13), "right hedge": (23.37, 1.6, 29.61, 7.18)}),
     12861: (json.loads((ROOT / "viewer/civic/elm-section.json").read_text())["wall"],
             {"landing": (3.6, -6.7, 25.11, -3.16), "lower tread": (5, 7.47, 23.2, 8.15),
              "left cheek": (.68, .4, 2.6, 6.9), "right cheek": (26, .6, 27.94, 7),
@@ -206,6 +210,13 @@ def compare():
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 6865:
+                    if name.endswith("roof"):
+                        sample = roof
+                    elif name.endswith("hedge"):
+                        sample = (echo == 1) & (z > base + 2.6) & (z < base + 6.2)
+                    else:
+                        sample = (z > base - 1.5) & (z < base + 1.5)
                 if i == 12861:
                     if name == "chimney top":
                         sample = roof & (z > base + 38)

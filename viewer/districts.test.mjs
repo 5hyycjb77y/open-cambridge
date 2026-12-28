@@ -17,6 +17,7 @@ import { districtStop, districtStops, districtFocus } from "./district-stops.mjs
 import { stationWork, districtSites, districts, neighborhoods, districtStudy, districtHeight } from "./districts.mjs";
 import { districtFrames } from "./district-frames.mjs";
 import { finishes } from "./district-wall.mjs";
+import { smokedBlinds, screenedGlass } from "./screened-glass.mjs";
 import { glassBlock } from "./glass-blocks.mjs";
 import { frontage } from "./district-frontage.mjs";
 
@@ -203,7 +204,7 @@ function trace(row) {
     },
     glass(x, y, z, w, h, kind = 1, seed, turn = 0) {
       stamp(x, y, z, w, h, kind, seed ?? 0, turn);
-      if (w <= 0 || h <= 0 || !Number.isInteger(kind) || kind < 0 || (kind > 9 && kind !== glassBlock)) throw Error("Invalid pane " + [row, x, y, z, w, h, kind]);
+      if (w <= 0 || h <= 0 || !Number.isInteger(kind) || kind < 0 || (kind > 9 && kind !== glassBlock && kind !== screenedGlass && kind !== smokedBlinds)) throw Error("Invalid pane " + [row, x, y, z, w, h, kind]);
     },
     sign(x, y, z, w, h, label, bg, ink, turn = 0) {
       stamp(x, y, z, w, h, bg ?? 0, ink, turn);

@@ -40,6 +40,7 @@ import { montessori } from "./montessori.mjs";
 import { store } from "./montessori.mjs";
 import { columbia } from "./columbia.mjs";
 import { elmChurch } from "./elm-church.mjs";
+import { swiss } from "./swissnex.mjs";
 
 const schedule = {
   3438: plaza,
@@ -51,6 +52,7 @@ const schedule = {
   5885: oconnell,
   6089: baptist,
   6492: anthony,
+  6865: swiss,
   7296: simoni,
   8517: collins,
   8998: haggerty,
