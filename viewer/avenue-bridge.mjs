@@ -6,7 +6,8 @@ import * as T from "three";
 import { greenery } from "./green.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { createActor, poseActor, disposeActor } from "./vehicles.js";
-import { smoots, smootStation } from "./smoots.mjs";
+import { smootSteps, smootStation } from "./smoots.mjs";
+import { finishNow } from "./slices.mjs";
 import { underside } from "./harvard-deck.mjs";
 
 const start = -39,
@@ -874,7 +875,11 @@ export function bridgeBackdrop(group, streets, x, y, mobile) {
   return underside(view.parent, { mid, grade, eye: view.t, mobile, backdrop: true });
 }
 
-export function avenueBridge(group, streets, x, y, mats, mobile, ground) {
+export function avenueBridge(...args) {
+  return finishNow(avenueBridgeSteps(...args));
+}
+
+export function* avenueBridgeSteps(group, streets, x, y, mats, mobile, ground) {
   const view = bridgeView(group, streets, x, y, false);
   if (!view) return;
   const { axis, parent, t, d } = view;
@@ -899,11 +904,14 @@ export function avenueBridge(group, streets, x, y, mats, mobile, ground) {
   markings.finish();
   rails(post, rods.rod, t, mobile);
   riverRailing(parent, post, rods.rod, [t, d], mobile);
+  yield;
   underside(parent, { mid, grade, eye: t, mobile });
   for (const panel of panels) panel.finish();
   rods.finish();
   decals(parent);
-  smoots(parent, { mid, grade, mobile });
+  yield;
+  yield* smootSteps(parent, { mid, grade, mobile });
+  yield;
   passers(parent, t, mobile);
   river(group, ground);
   replaceFences(ground, axis);
