@@ -9,7 +9,11 @@ import { showChecks } from "./site-checks.mjs";
 import { scenarioPanel, wireProposal } from "./scenarios.mjs";
 import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
 import { parkwayTraffic } from "./parkway-traffic.mjs";
-import { streetsideLife } from "./streetside-life.mjs";
+import { figureBatch, streetsideLife } from "./streetside-life.mjs";
+import { streetFigure } from "./streetside-figure.mjs";
+import { createMotion, facing, followCamera, loadWalker, saveWalker, stepMotion } from "./walker.mjs";
+import { walkerPanel } from "./walker-panel.mjs";
+import { levelSurfaces, levelSurfaceSteps } from "./walker-footing.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { nearBrook } from "./avenue-brook.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
@@ -202,6 +206,15 @@ let state = {
   terrain: new URLSearchParams(location.search).get("terrain") !== "0",
   envelope: "",
 };
+// The visitor's character (walker.mjs). First person hides it.
+const embedded = new URLSearchParams(location.search).get("embed") === "1",
+  walker = loadWalker(() => localStorage, new URLSearchParams(location.search)),
+  footing = { x: Infinity, y: Infinity, ground: null, surface: null, search: null, height: -Infinity, lift: 0, to: 0 };
+let person = null,
+  motion = createMotion(),
+  walkerDt = 0,
+  cameraSettling = false,
+  wardrobe = null; // The street view to return to while the character is being dressed
 let bike = createBikeState(),
   bikeMouseYaw = 0,
   lastMph = -1,
@@ -2679,20 +2692,19 @@ function draw() {
       cam.updateProjectionMatrix();
     }
     const riding = bikeActive();
-    const groundY = terrain.elevationAt(s.x, s.y);
-    const eyeY = groundY + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT);
+    const eyeY = standingHeight(s.x, s.y) + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT);
     cam.up.set(0, 1, 0);
-    // Keep the river comparison at one elevation. Use a drawn landing
-    // only in the block and mode in which the walker can see it.
-    const floor = ((riverDesign&&!state.plain) || onRiverWalk()) ? walkingHeight(s.x,s.y)
-      : !state.plain && state.districts && district?.terraces?.length
-        ? terraceLift(district.terraces, s.x, s.y, groundY) : 0;
-    cam.position.set(s.x, eyeY+floor, -s.y);
-    const dip = riding ? bike.brakeDip * 0.012 : 0;
-    cam.lookAt(s.x + dx, eyeY + floor + Math.tan(state.tilt - dip), -s.y - dy);
-    const roll = riding ? cameraRoll(bike.lean, wet) : 0;
-    if (roll) cam.rotateZ(roll);
+    if (thirdPerson()) followWalker(s);
+    else {
+      cam.position.set(s.x, eyeY, -s.y);
+      const dip = riding ? bike.brakeDip * 0.012 : 0;
+      cam.lookAt(s.x + dx, eyeY + Math.tan(state.tilt - dip), -s.y - dy);
+      const roll = riding ? cameraRoll(bike.lean, wet) : 0;
+      if (roll) cam.rotateZ(roll);
+    }
   }
+  if (person && !thirdPerson()) person.group.visible = false;
+  showWalkerControls();
   yieldTraffic(roof ? null : s, solids, carsShown());
   if (cars) {
     cars.night = Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.7 : 0);
@@ -2749,7 +2761,7 @@ function draw() {
     !(trains?.visible && trains.xray) && $("activity").checked;
   streetMotion = !!longView && moving;
   if (streetMotion) {
-    const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible };
+    const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible, walker: thirdPerson() ? [s.x, s.y] : null };
     life ??= streetsideLife(city, pocket.matches);
     life.update(cam, streetTime, areas);
     if (!$("buses").checked && !carsShown()) {
@@ -2783,6 +2795,129 @@ function draw() {
   refreshHUD(s);
   if (sceneBusy) sceneStatus();
   dirty = !roof && !!canopy?.settling;
+}
+// Keep the river comparison at one elevation. Use a drawn landing
+// only in the block and mode in which the walker can see it.
+function standingHeight(x, y) {
+  const ground = terrain.elevationAt(x, y);
+  return ground + (((riverDesign && !state.plain) || onRiverWalk()) ? walkingHeight(x, y)
+    : !state.plain && state.districts && district?.terraces?.length
+      ? terraceLift(district.terraces, x, y, ground) : 0);
+}
+// The underground layers, rides, the bicycle and other pages' embeds have cameras of their own.
+const onFoot = () => !embedded && !state.roof && !localView && !ride && !state.bike && !utilities?.mode && !network?.mode;
+const thirdPerson = () => walker.view === "third" && onFoot();
+// Sidewalks, stairs and terraces are drawn above the height field. Gather the
+// level surfaces nearby once, then set the shoes on the one underfoot.
+function findFooting(x, y, base, dt) {
+  const fresh = footing.ground !== ground || Math.hypot(x - footing.x, y - footing.y) > 30;
+  if (fresh) {
+    footing.surface = levelSurfaces([ground, solids], x, y, base);
+    footing.search = null;
+  } else if (!footing.surface.covers(x, y)) footing.search ??= levelSurfaceSteps([ground, solids], x, y, base);
+  // Keep using the last patch, which reaches well past here, until the next is ready.
+  for (const until = performance.now() + 1.5; footing.search && performance.now() < until; ) {
+    const next = footing.search.next();
+    if (next.done) Object.assign(footing, { surface: next.value, search: null });
+  }
+  if (fresh || Math.hypot(x - footing.x, y - footing.y) > 0.4) {
+    // A walker climbs one drawn stair at a time, but not a wall, bench or planter.
+    const top = fresh ? base + 1.4 : Math.max(base, footing.height) + 0.95;
+    Object.assign(footing, { x, y, ground, height: footing.surface.under(x, y, top) ?? -Infinity });
+  }
+  footing.to = Math.max(0, footing.height - base);
+  if (fresh) footing.lift = footing.to;
+  const gap = footing.to - footing.lift;
+  footing.lift = Math.abs(gap) < 0.01 ? footing.to : footing.lift + gap * (1 - Math.exp(-14 * dt));
+  return footing.lift;
+}
+function followWalker(s) {
+  motion = stepMotion(motion, { ...s, yaw: state.yaw, dt: 0 });
+  const base = standingHeight(s.x, s.y), lift = findFooting(s.x, s.y, base, walkerDt);
+  // Dress the character above the phone sheet, or beside the desktop panel.
+  const sheet = wardrobe && innerWidth < 791;
+  const view = followCamera(motion, {
+    x: s.x, y: s.y, yaw: state.yaw, tilt: state.tilt, reach: walls.reach, dt: walkerDt,
+    range: wardrobe ? (sheet ? 11 : 8.5) : undefined,
+  });
+  walkerDt = 0;
+  motion = { ...motion, range: view.range };
+  cameraSettling = view.settling || footing.lift !== footing.to;
+  const eye = Math.max(base + lift + view.height, standingHeight(view.x, view.y) + 1.4);
+  cam.position.set(view.x, eye, -view.y);
+  cam.lookAt(view.x + Math.sin(state.yaw), eye + Math.tan(view.tilt), -view.y - Math.cos(state.yaw));
+  if (sheet) cam.setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.24, innerWidth, innerHeight);
+  if (!person) {
+    const group = new T.Group();
+    group.name = "Your character";
+    city.add(group);
+    person = { group, draws: figureBatch(group, true, "Your character") };
+  }
+  if (person.look !== walker.look) {
+    person.figure?.geometry.dispose();
+    person.look = walker.look;
+    person.figure = streetFigure("walk", 0, true, false, walker.look);
+  }
+  person.group.visible = view.fade > 0;
+  // Figures turn counterclockwise, the reverse of a compass heading.
+  person.draws.begin(city.children.find((o) => o.isDirectionalLight));
+  person.draws.add({
+    x: s.x, y: s.y, ground: base, h: lift, yaw: -motion.heading, role: "walk", fade: view.fade,
+    cycle: motion.cycle, effort: motion.effort, sprint: motion.sprint,
+  }, 0, true, person.figure);
+  person.draws.finish();
+}
+function moveWalker(dt) {
+  if (!thirdPerson()) return;
+  motion = stepMotion(motion, { ...at(), yaw: state.yaw, dt });
+  walkerDt = dt;
+  if (motion.active || cameraSettling) dirty = true;
+}
+function showWalkerControls() {
+  const on = onFoot(), third = walker.view === "third";
+  if ($("walkerCard").hidden === on) $("walkerCard").hidden = !on;
+  if (!on && wardrobe) openWardrobe(false);
+  const label = third ? "First person" : "Third person";
+  if ($("walkerView").textContent !== label) {
+    $("walkerView").textContent = label;
+    $("walkerView").title = `Switch to ${label.toLowerCase()} (V)`;
+  }
+}
+function setWalkerView(view) {
+  walker.view = view;
+  if (view === "first") openWardrobe(false);
+  motion = createMotion();
+  saveWalker(() => localStorage, walker);
+  const url = new URL(location.href);
+  if (url.searchParams.has("view")) {
+    url.searchParams.delete("view");
+    history.replaceState(null, "", url);
+  }
+  dirty = true;
+}
+function openWardrobe(open) {
+  if (open === !!wardrobe) return;
+  if (open) {
+    setWalk(false);
+    closeDetails();
+    closeTurnMenu();
+    if (document.pointerLockElement) document.exitPointerLock();
+    if (walker.view !== "third") setWalkerView("third");
+    const { x, y } = at();
+    motion = stepMotion(motion, { x, y, yaw: state.yaw, dt: 0 });
+    wardrobe = { yaw: state.yaw, tilt: state.tilt, x, y };
+    motion.arriving = false;
+    state.yaw = facing(motion, walls.reach, 9);
+    state.tilt = 0;
+  } else {
+    // Turn back to the street unless the visitor has already walked on.
+    const { x, y } = at();
+    if (Math.hypot(x - wardrobe.x, y - wardrobe.y) < 1) Object.assign(state, { yaw: wardrobe.yaw, tilt: wardrobe.tilt });
+    wardrobe = null;
+  }
+  $("walkerPanel").hidden = !open;
+  $("walkerLook").setAttribute("aria-expanded", String(open));
+  dirty = true;
 }
 function bikeActive() {
   return state.bike && !state.roof && !localView && !ride;
@@ -2914,6 +3049,7 @@ function step(feet) {
     if (!pendingTurn) clearTurn();
   } else if (feet) pos = nav.advance(pos, feet);
   const next = at();
+  motion.arriving = false;
   focusB = null;
   if (Math.hypot(next.x - prev.x, next.y - prev.y) < 0.0001) {
     setWalk(false);
@@ -2942,6 +3078,7 @@ function roam(dir, feet) {
     step = [dir[0] * feet, dir[1] * feet];
   const next = state.roof ? [from[0] + step[0], from[1] + step[1]] : walls.move(...from, ...step);
   if (Math.hypot(next[0] - from[0], next[1] - from[1]) < 0.0001) return;
+  motion.arriving = false;
   // Keep the nearest street current for its name, turns and guided travel.
   const road = nav.nearest(...next, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });
   if (road.dist > farthest && road.dist > nav.nearest(...from).dist) return;
@@ -3295,6 +3432,7 @@ function frame() {
     if (streetWait >= interval) dirty = true;
     if (dirty) streetWait = 0;
   }
+  moveWalker(dt);
   const weatherFrame = liveLook && animateWeather(dt);
   if (dirty) draw();
   else {
@@ -3515,6 +3653,7 @@ async function goPoint(x, y, { address = "", building, riverbend = false, stop, 
   setWalk(false);
   clearBike();
   clearTurn();
+  motion = createMotion();
   showTrainCard(null);
   $("detail").hidden = true;
   $("search").value = "";
@@ -3570,6 +3709,7 @@ async function jump(i, initial = false, targetRow, address) {
   setWalk(false);
   clearBike();
   clearTurn();
+  motion = createMotion();
   showTrainCard(null);
   $("detail").hidden = true;
   $("search").value = "";
@@ -4394,6 +4534,7 @@ function controls(locate) {
     if (!captured() || state.roof || placeBusy) return;
     const prevYaw = state.yaw;
     Object.assign(state, look(state, e.movementX, e.movementY));
+    motion.arriving = false;
     if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     dirty = true;
   });
@@ -4460,6 +4601,7 @@ function controls(locate) {
     }
     const prevYaw = state.yaw;
     state.yaw = pointer[2] - dx * 0.005;
+    if (Math.abs(dx) > 4) motion.arriving = false;
     if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     if (domeOrbit()) domePose.angle = clamp(pointer[3] + dy * .004, domePose.range < 150 ? -.04 : -.11, 84 * rad);
     else if (state.roof) state.angle = clamp(pointer[3] + dy * 0.004, 16 * rad, 84 * rad);
@@ -4523,6 +4665,7 @@ function controls(locate) {
     if (
       ($("views").open && $("views").contains(e.target)) ||
       ($("placeSettings").open && $("placeSettings").contains(e.target)) ||
+      ($("walkerPanel").contains(e.target) && !/^([wasdv]|Escape)$/i.test(e.key)) ||
       skyMenu.isOpen ||
       ($("lightPicker").contains(e.target) && e.defaultPrevented) ||
       (e.target === $("carDay") && e.key !== "Escape") ||
@@ -4541,6 +4684,10 @@ function controls(locate) {
       if (!$("carOffers").hidden) {
         offerCars(false);
         return $("drive").focus();
+      }
+      if (wardrobe) {
+        openWardrobe(false);
+        return $("walkerLook").focus();
       }
       if (trips.visible) return trips.close();
       if(network.selected){network.clear();return;}
@@ -4566,6 +4713,7 @@ function controls(locate) {
         setWalk(false);
       }
     }
+    if (key(e) === "v" && !e.repeat && onFoot()) setWalkerView(walker.view === "third" ? "first" : "third");
     if (bikeActive() && key(e) === "b" && !e.repeat) {
       e.preventDefault();
       soundBell();
@@ -4618,6 +4766,20 @@ function controls(locate) {
     if (!localView && !state.auto && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
     setWalk(!state.auto);
   };
+  $("walkerView").onclick = () => setWalkerView(walker.view === "third" ? "first" : "third");
+  $("walkerLook").onclick = () => openWardrobe(!wardrobe);
+  walkerPanel($("walkerPanel"), {
+    look: walker.look,
+    change(look) {
+      walker.look = look;
+      saveWalker(() => localStorage, walker);
+      dirty = true;
+    },
+    close() {
+      openWardrobe(false);
+      $("walkerLook").focus();
+    },
+  });
   $("bike").onclick = () => {
     if (ride) trips.stopFollowing();
     setBike(!bikeActive());

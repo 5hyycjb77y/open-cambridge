@@ -95,7 +95,7 @@ export function streetPose(index, seconds) {
 
 // Dynamic geometry and index buffers are allocated once. Upload only the
 // occupied prefix. All moving figures use one lit draw plus one contact pass.
-function batch(group, mobile) {
+export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail users") {
   const max = mobile ? 12288 : 24576;
   const geometry = new T.BufferGeometry();
   const attribute = (a, size) => new T.BufferAttribute(a, size).setUsage(T.DynamicDrawUsage);
@@ -127,7 +127,7 @@ function batch(group, mobile) {
       );
   };
   const mesh = new T.Mesh(geometry, cloth);
-  mesh.name = "Cambridge sidewalk and trail users";
+  mesh.name = name;
   mesh.receiveShadow = true;
   mesh.frustumCulled = false;
   group.add(mesh);
@@ -200,15 +200,16 @@ function batch(group, mobile) {
         .clampLength(0, 1.98);
     } else drop.set(0, 0);
   };
-  function add(point, id, detail) {
+  // Pass `chosen` to draw one dressed figure instead of a seeded passer-by.
+  function add(point, id, detail, chosen) {
     const { x, y, h, yaw, role, travel, effort } = point;
     const seed = (id * 37) % 31,
       key = role + seed + detail;
-    if (!templates.has(key)) templates.set(key, streetFigure(role, seed + 97, detail));
-    const model = templates.get(key),
+    if (!chosen && !templates.has(key)) templates.set(key, streetFigure(role, seed + 97, detail));
+    const model = chosen ?? templates.get(key),
       g = model.geometry;
     if (vertices + g.attributes.position.count > max || count >= feet.count) return;
-    model.pose(travel / model.stride, effort);
+    model.pose(point.cycle ?? travel / model.stride, effort, point.sprint);
     const pos = g.attributes.position.array,
       nor = g.attributes.normal.array;
     const u = Math.cos(yaw),
@@ -265,7 +266,7 @@ export function streetsideLife(scene, mobile = false) {
   group.name = "Illustrated street life";
   group.visible = false;
   scene.add(group);
-  const draws = batch(group, mobile),
+  const draws = figureBatch(group, mobile),
     view = new T.Matrix4(),
     frustum = new T.Frustum(),
     sphere = new T.Sphere();
