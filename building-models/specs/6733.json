@@ -1,0 +1,359 @@
+{
+ "address": "28 Sciarappa St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6733,
+ "lot": "21-50",
+ "building_id": "400-25",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769423.0022689655,
+   2960929.2156765326
+  ],
+  "x_axis_deg": -9.989114200749,
+  "z0_navd88_ft": 16.33855000000006
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/71/41.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "ea69267dc0e61d894e0c2ae7f8f4ec82c19fd230fb83e203c5da852992933e55"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_899_10766.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/899",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "756"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      504.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      48.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      504.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      6.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      504.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "d29db218e04d6070abed03844bcec5075ed1ebc8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 687,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 687,
+   "covered": 1.0,
+   "median_ft": 0.41,
+   "bias_ft": 0.1,
+   "within_1ft": 0.585,
+   "over_3ft": 0.007
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 488,
+   "assessor_sqft": 504,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 18
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "28 Sciarappa St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -9.1,
+    15.6,
+    15.0
+   ],
+   "A.fr": [
+    -9.1,
+    -15.4,
+    15.0
+   ],
+   "A.bl": [
+    8.9,
+    15.6,
+    15.0
+   ],
+   "A.br": [
+    8.9,
+    -15.4,
+    15.0
+   ],
+   "A.r0": [
+    -0.1,
+    -15.4,
+    22.2
+   ],
+   "A.r1": [
+    -0.1,
+    15.6,
+    22.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -9.1,
+    "z": 2.6,
+    "span": [
+     -9.0,
+     -4.7
+    ],
+    "count": 6,
+    "run": 1.02,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "front",
+    "at": -9.1,
+    "z": 2.6,
+    "span": [
+     8.8,
+     13.2
+    ],
+    "count": 6,
+    "run": 0.92,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -8.34,
+      -14.64
+     ],
+     [
+      -8.34,
+      14.64
+     ],
+     [
+      8.34,
+      14.64
+     ],
+     [
+      8.34,
+      -14.64
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7923,
+       -0.0055,
+       22.2133
+      ],
+      [
+       -0.8006,
+       0.0035,
+       22.1424
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -14.64,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     14.64,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.76,
+     9.76
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -8.34,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -8.34,
+    "box": [
+     -1.6,
+     1.6,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -8.34,
+    "z": 2.8,
+    "span": [
+     -2.3,
+     2.3
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcd8cc",
+   "trim": "#e4e4dc",
+   "roof": "#8c6c60"
+  },
+  "fill": false
+ }
+}

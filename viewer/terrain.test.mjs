@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as T from "three";
+import { dispose, publishReused } from "./dispose.js";
 import { BURY, LIFT, MARGIN, buildingSite, createTerrain, drapeDetails, drapeSquareDetails, drapeGeometry, drapeGround, drapeProps, drapeTrees,
   sampleGrid, seatBuildings } from "./terrain.js";
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
@@ -762,4 +763,53 @@ test("a failed or cancelled pavement job retains intact source buffers and never
     else assert.deepEqual(serializeGround(road.geometry), serializeGround(drapeGeometry(original, city, [x, y])));
     assert.equal(request(3, group, city, x, y), undefined);
   }
+});
+
+test("a measured house stays live while staging, keeps its skirt and can change elevation", () => {
+  const terrain = slope(), b = box(0, 0), finish = { mat: new T.MeshBasicMaterial(), w: 1, h: 1 };
+  finish.mat.userData.shared = true;
+  const source = new T.BoxGeometry(7, 3.1, 2).translate(10, -1.05, -10).toNonIndexed().attributes.position.array;
+  const original = source.slice(), placements = buildingSite(b, terrain, null);
+  const build = (previous, positions = source, rise = 0) => {
+    const group = new T.Group(), geo = new T.BufferGeometry();
+    geo.setAttribute("position", new T.BufferAttribute(positions, 3));
+    const step = new T.Mesh(geo, finish.mat);
+    step.userData.rows = new Uint32Array(12).fill(7);
+    step.userData.measuredRow = 7;
+    group.add(step);
+    const sites = new Map([[b, { ...placements, base: placements.base + rise }]]);
+    seatBuildings(group, terrain, {
+      previous, sites, find: row => row === 7 && b, mats: { brick: finish, solid: finish },
+      appearances: new Map([[b, { footing: new T.Color() }]]),
+    });
+    return group;
+  };
+  const trim = group => group.children.find(m => m.userData.measuredRow === 7);
+  const skirt = group => group.getObjectByName("Foundations").geometry.attributes.position.array;
+  const old = build(), live = trim(old);
+  const height = live.geometry.attributes.position.getY(0);
+  let disposed = 0;
+  live.geometry.addEventListener("dispose", () => disposed++);
+  const cancelled = build(old);
+  assert.equal(trim(cancelled), undefined);
+  dispose(cancelled);
+  assert.equal(trim(old), live);
+  assert.equal(disposed, 0);
+  const next = build(old);
+  assert.deepEqual(skirt(next), skirt(old));
+  publishReused(next);
+  dispose(old);
+  assert.equal(trim(next), live);
+  assert.equal(disposed, 0);
+  const changed = build(next, source.slice());
+  publishReused(changed);
+  assert.notEqual(trim(changed), live);
+  assert.equal(trim(next), live);
+  const uphill = build(next, source, 2);
+  publishReused(uphill);
+  assert.notEqual(trim(uphill), live);
+  close(trim(uphill).geometry.attributes.position.getY(0), height + 2, .001);
+  assert.deepEqual(source, original);
+  dispose(next);
+  assert.equal(disposed, 1);
 });

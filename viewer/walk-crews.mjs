@@ -56,7 +56,7 @@ export function riverCrews(scene, mobile = false) {
     water.setMatrixAt(water.count, matrix);
     water.geometry.attributes.mark.setXYZ(water.count++, shape, strength, seed);
   };
-  const life = { group: fleet.group, shown: [], nearest: Infinity, seconds: 0, chosen: null };
+  const life = { group: fleet.group, shown: [], nearest: Infinity, seconds: 0, chosen: null, drive: fleet.drive, guest: null };
 
   life.update = (cam, seconds, dim = 0) => {
     life.seconds = seconds;
@@ -98,11 +98,37 @@ export function riverCrews(scene, mobile = false) {
         }
       }
     }
+    if (life.guest) welcome(life.guest, x, y, 1 - 0.75 * dim);
     fleet.update(shown);
     water.instanceMatrix.needsUpdate = true;
     water.geometry.attributes.mark.needsUpdate = true;
     life.group.visible = shown.length > 0;
   };
+
+  // The visitor's quad, which quad-outing.mjs moves.
+  function welcome(g, x, y, light) {
+    const people = g.first ? g.people.with(-1, "empty") : g.people;
+    const far = hypot(g.x - x, g.y - y), pace = Math.min(1.2, Math.max(0, g.speed) / 14), ux = sin(g.heading), uy = cos(g.heading);
+    if (far > reach) return;
+    life.nearest = Math.min(life.nearest, far);
+    const idle = 1 - Math.min(1, Math.abs(g.speed) / 4);
+    Object.assign(g, {
+      seen: Math.min(1, (reach - far) / 160), level: LEVEL + 0.02 * sin(life.seconds * 0.9), pitch: g.still ? 0 : 0.003 * sin(2 * PI * g.phase),
+      // It leans a little in a turn, and rocks at rest.
+      roll: 0.012 * idle * sin(life.seconds * 1.3) - g.turn * 0.16 - (g.shove === undefined ? 0 : 0.018 * sin(PI * Math.min(1, g.shove * 1.4))),
+    });
+    life.shown.push(g.first ? { ...g, people } : g);
+    const { length } = TYPES[g.type], wake = length * 2.3, places = seats(g.type);
+    stamp(g.x - ux * (wake / 2 - length * 0.46), g.y - uy * (wake / 2 - length * 0.46), g.heading, wake * 0.42, wake, 0, pace * pace * 0.85 * light, 0);
+    if (far > detail) return;
+    for (const [k, m] of g.marks.entries()) {
+      const a = sin(m.heading), b = cos(m.heading), fade = Math.min(1, m.age * 5) * (1 - m.age / 11) ** 1.5;
+      for (const [i, seat] of places.entries()) for (const [side, back] of exits[seat.kind]) {
+        const z = -(seat.z + back);
+        stamp(m.x + b * side + a * z, m.y - a * side + b * z, m.heading + m.age * 0.25 * Math.sign(side), 1.8 + m.age * 0.42, 1.8 + m.age * 0.42, 1, fade * 1.1 * light, i * 1.7 + k);
+      }
+    }
+  }
 
   // The crew under a ray, if nothing solid is in front.
   const ray = new T.Ray(), box = new T.Box3(), spot = new T.Vector3(), local = new T.Matrix4();
@@ -123,6 +149,7 @@ export function riverCrews(scene, mobile = false) {
     return best;
   };
   life.card = (c) => {
+    if (c.guest) return { title: "Riverside quad", lines: ["The bow seat is free", "Cross the drawbridge, then press F beside the boat", "Simulated crew"] };
     const { title, rows } = describeCrew(c, life.seconds);
     return { title, lines: [...rows.map(([a, b]) => a + ": " + b), "Simulated crew"] };
   };

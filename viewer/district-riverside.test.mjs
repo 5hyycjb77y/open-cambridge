@@ -10,6 +10,7 @@ import { openPorch, stationWork } from "./districts.mjs";
 import { stripVertices } from "./district-gravel.mjs";
 import { createWalls } from "./roam.mjs";
 import { buildingSite, createTerrain } from "./terrain.js";
+import { dockApproach, float, gangway, landingHeight, landingStep, toStudy, toWorld } from "./riverside-landing.mjs";
 import { studies, draw, dock, grove, porchDepth, posts, ramps } from "./district-riverside.mjs";
 
 const read = (path) => readFileSync(new URL("../" + path.split("?")[0], import.meta.url));
@@ -134,10 +135,46 @@ test("gravel and trees stay on dry land, clear of the building", () => {
   for (const [x, y] of grove) assert.ok(!river.inside(x, y) && !house.inside(x, y), `${x}, ${y}`);
 });
 
-test("the drawbridge stands alone, with open water between it and the dock", () => {
-  const river = trace().filter(({ f, name }) => name === "box" && f.h > 24 && f.h < 28 && f.bearing > 270);
-  const between = river.filter(({ args: [x, , z, w, , d] }) => Math.abs(x + 14) < w / 2 && z - d / 2 > 15 && z - d / 2 < dock.near - 1);
-  assert.equal(between.length, 0);
+test("the lowered drawbridge joins the bank to the float", () => {
+  const { f } = walls().frames.find(({ f }) => f.h > 24 && f.h < 28 && f.bearing > 270), river = polygons(water);
+  for (const [x, z] of [[0, 0], [150, 32], [-14, 6]]) world(f, x, z).forEach((v, i) => assert.ok(Math.abs(v - toWorld(x, z)[i]) < 0.02));
+  // The bank end stands on dry ground, and no step along the way is higher than a stair.
+  const { x, line } = gangway, start = toWorld(x, line[0][0] - 0.2);
+  assert.ok(Math.abs(terrain.elevationAt(...start) - line[0][1]) < 0.6);
+  let last = line[0][1];
+  for (let z = line[0][0] + 0.1; z < 31; z += 0.25) {
+    const y = landingHeight(...toWorld(x, z));
+    assert.ok(Math.abs(y - last) < 0.25, `${z}: ${last} to ${y}`);
+    last = y;
+  }
+  assert.equal(last, float.top);
+  assert.equal(landingHeight(...toWorld(x + 6, 14)), null);
+  assert.ok(river.inside(...toWorld(x, 18)));
+});
+
+test("the drawbridge boards are drawn under the walker's feet", () => {
+  const boards = trace().filter(({ name, args }) => name === "box" && Math.abs(args[0] - gangway.x) < 0.01 && Math.abs(args[5] - gangway.wide + 0.3) < 1e-6);
+  assert.equal(boards.length, 2);
+  for (const { args: [x, y, z] } of boards) assert.ok(Math.abs(y + base - landingHeight(...toWorld(x, z))) < 0.3, `${z}: ${y + base}`);
+});
+
+test("a walker cannot step off the float, and can walk back ashore", () => {
+  let at = toWorld(-14, 26);
+  const go = (dx, dz, n) => { for (let i = 0; i < n; i++) { const [x, z] = toStudy(...at); at = landingStep(at, toWorld(x + dx, z + dz)); } return toStudy(...at); };
+  assert.ok(go(0, 0.3, 60)[1] < float.far);
+  assert.ok(go(0.3, 0.3, 700)[0] < float.to);
+  assert.ok(go(0.1, -0.3, 60)[1] > float.near);
+  at = toWorld(-14, 26);
+  assert.ok(go(0, -0.3, 90)[1] < 3);
+});
+
+test("the coaching launches lie clear of the ramps and the crews' edge", () => {
+  const hulls = trace().filter(({ name, args }) => name === "box" && args[3] === 17 && args[5] === 4.7).map(({ args }) => args);
+  assert.equal(hulls.length, 2);
+  for (const [x, , z] of hulls) {
+    assert.ok(z + 2.5 < dock.near && z - 2.5 > 5);
+    assert.ok(ramps.every(([at, w]) => Math.abs(at - x) > w / 2 + 10));
+  }
 });
 
 test("the City lists 769 Memorial Drive at this building, and only its absent fence is hidden", () => {
@@ -148,4 +185,23 @@ test("the City lists 769 Memorial Drive at this building, and only its absent fe
   assert.equal(stationWork(sites, run[0], run[1], run[3]), true);
   assert.equal(stationWork(new Map(), run[0], run[1], run[3]), false);
   assert.equal(stationWork(sites, run[0], run[1], run[3].slice(2)), false);
+});
+
+test("Riverside’s forward button and guided walk stop beside the free seat", () => {
+  const start = [-1043.5, -7211.2], yaw = 279.3 * Math.PI / 180;
+  for (const stride of [0.17, 28, 112]) {
+    let p = start;
+    for (let i = 0; i < 200; i++) {
+      const { dir, feet, arrived } = dockApproach(p, yaw, stride);
+      p = landingStep(p, p.map((v, j) => v + dir[j] * feet));
+      if (arrived) break;
+    }
+    const [x, z] = toStudy(...p);
+    assert.ok(Math.abs(x - gangway.x) < 1 && z > float.near && z < float.far);
+    assert.equal(landingHeight(...p), float.top);
+    assert.equal(dockApproach(p, yaw, -28), null);
+  }
+  assert.equal(dockApproach(start, yaw, -28), null);
+  assert.equal(dockApproach(start, yaw + Math.PI, 28), null);
+  assert.equal(dockApproach(toWorld(gangway.x + 5, 6), yaw, 28), null);
 });

@@ -41,7 +41,7 @@ function markings() {
 
 // Bake the many fixed pieces into a handful of meshes. Keep the two
 // independently lit halves of the light bar and the glass separate.
-function parts(group) {
+export function parts(group) {
   const batches = new Map();
   const solid = new T.MeshPhongMaterial({ vertexColors: true, shininess: 38, specular: 0x25272a });
   function add(g, finish, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {

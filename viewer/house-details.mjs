@@ -2,6 +2,7 @@
 // Up close, Illustrated draws the finished model from building-models/
 // instead of placing its own openings. See building-models/walk_details.py.
 import index from "../walk/house-details/index.json" with { type: "json" };
+import { finishNow } from "./slices.mjs";
 import { wallTone } from "./building-geometry.mjs";
 import { residentialRoofUV } from "./residential-roofs.mjs";
 
@@ -24,19 +25,29 @@ export function readDetail(data, entry, scale = index.scale) {
   const glass = new Float32Array(data, at, entry.panes * 7);
   if (at + glass.byteLength !== data.byteLength) throw Error("Bad house detail");
   const [X, Y] = entry.origin;
-  const point = (i) => [X + shape[i * 3] / scale, Y + shape[i * 3 + 1] / scale, shape[i * 3 + 2] / scale];
+  // Keep the indexed source. On a block of measured houses hundreds of
+  // thousands of triangles used to retain three separate JS points each.
+  for (let i = 0; i < corners.length; i++)
+    if (corners[i] >= entry.vertices) throw Error("Bad house detail index");
+  const point = i => [X + shape[i * 3] / scale, Y + shape[i * 3 + 1] / scale, shape[i * 3 + 2] / scale];
   let n = 0;
   const groups = entry.groups.map(([kind, paint, count]) => {
-    const faces = [];
-    for (let i = 0; i < count; i++, n += 3) faces.push([corners[n], corners[n + 1], corners[n + 2]].map(point));
-    return { kind, paint, faces };
+    const indices = corners.subarray(n, n + count * 3);
+    n += count * 3;
+    return {
+      kind, paint, indices,
+      get faces() {
+        return Array.from({ length: count }, (_, i) =>
+          [point(indices[3 * i]), point(indices[3 * i + 1]), point(indices[3 * i + 2])]);
+      },
+    };
   });
   const panes = [];
   for (let i = 0; i < glass.length; i += 7) {
     const [x, y, low, u, v, width, height] = glass.subarray(i, i + 7);
     panes.push({ X: X + x, Y: Y + y, u, v, low, width, height });
   }
-  return { groups, panes, footing: entry.footing };
+  return { groups, panes, footing: entry.footing, X, Y, shape, scale, triangles };
 }
 
 async function load(row, entry) {
@@ -72,14 +83,33 @@ function wallUV(tri, [nx, ny]) {
 }
 const flatUV = (tri) => tri.map(([x, y]) => [x / 8, y / 8]);
 
-// Flat arrays for a batch, in the viewer's axes. Blocks are rebuilt while
-// walking, so keep them for as long as the finish of the house is the same.
+// Keep the expanded arrays with the block. A walk past more houses
+// should leave only their compact source in the download cache.
 const prepared = new WeakMap();
-function prepare(detail, surfaces, linear) {
+function* prepare(detail, { surfaces, linear, group = detail, previous }) {
   const key = Object.values(surfaces).map(({ batch, tint }) => batch.mat.uuid + (tint ?? "")).join();
-  const kept = prepared.get(detail);
-  if (kept?.key === key) return kept.lists;
+  if (!prepared.has(group)) prepared.set(group, new Map());
+  const here = prepared.get(group);
+  const kept = here.get(detail) ?? prepared.get(previous)?.get(detail);
+  if (kept?.key === key) {
+    here.set(detail, kept);
+    return kept.lists;
+  }
   const lists = new Map();
+  // Painted joinery accounts for most triangles. It uses flat UVs, no
+  // slope test and no wall texture. Write it directly into GPU arrays.
+  // A wall cap or steep roof can also use paint, so allow every face.
+  const { shape, scale, X, Y, triangles } = detail;
+  const xyz = new Float32Array(9 * triangles), cols = new Float32Array(xyz.length);
+  const uv = new Float32Array(6 * triangles);
+  let count = 0;
+  function painted(x, y, z, color) {
+    const p = count * 3, q = count * 2, tint = wallTone(z);
+    xyz[p] = x;      cols[p] = color[0] * tint;     uv[q] = x / 8;
+    xyz[p+1] = z;    cols[p+1] = color[1] * tint;   uv[q+1] = y / 8;
+    xyz[p+2] = -y;   cols[p+2] = color[2] * tint;
+    count++;
+  }
   function put(name, tri, colors, uv) {
     if (!lists.has(name)) lists.set(name, { xyz: [], cols: [], uv: [] });
     const list = lists.get(name);
@@ -89,9 +119,18 @@ function prepare(detail, surfaces, linear) {
       list.uv.push(...uv[i]);
     }
   }
-  for (const { kind, paint, faces } of detail.groups) {
+  for (const group of detail.groups) {
+    const { kind, paint, indices } = group;
     const tint = surfaces[kind].tint, color = linear(paint);
-    for (const tri of faces) {
+    if (kind === "paint") {
+      for (let i = 0; i < indices.length; i++) {
+        const p = 3 * indices[i];
+        painted(X + shape[p] / scale, Y + shape[p+1] / scale, shape[p+2] / scale, color);
+        if (count % (2048 * 3) === 0) yield;
+      }
+      continue;
+    }
+    for (const tri of group.faces) {
       const n = normal(tri), level = Math.abs(n[2]);
       if (kind === "roof" && level > .23) {
         const shade = tint.map((v) => v * (level > .988 ? .53 : .33));
@@ -101,18 +140,29 @@ function prepare(detail, surfaces, linear) {
       } else if (kind === "brick") {
         put("brick", tri, [tint, tint, tint], level < .5 ? wallUV(tri, n) : flatUV(tri));
       } else {
-        put("paint", tri, tri.map((p) => color.map((v) => v * wallTone(p[2]))), flatUV(tri));
+        for (const [x, y, z] of tri) painted(x, y, z, color);
       }
     }
   }
-  prepared.set(detail, { key, lists });
+  if (count) lists.set("paint", {
+    xyz: xyz.subarray(0, 3 * count), cols: cols.subarray(0, 3 * count), uv: uv.subarray(0, 2 * count),
+  });
+  here.set(detail, { key, lists });
   return lists;
 }
 
 // `surfaces` holds the batch and material tint of each kind. `pane` receives
 // one upright rectangle of glass.
-export function drawDetail(detail, row, { surfaces, pane, linear }) {
-  for (const [kind, list] of prepare(detail, surfaces, linear)) surfaces[kind].batch.extend(list, row);
+export function drawDetail(...args) {
+  return finishNow(drawDetailSteps(...args));
+}
+export function* drawDetailSteps(detail, row, options) {
+  const { surfaces, pane, paintMesh } = options;
+  const lists = yield* prepare(detail, options);
+  for (const [kind, list] of lists) {
+    if (kind === "paint" && paintMesh) paintMesh(list, row);
+    else surfaces[kind].batch.extend(list, row);
+  }
   for (const glass of detail.panes) pane(glass);
   return detail.panes.length;
 }

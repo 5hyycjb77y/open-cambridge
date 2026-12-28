@@ -1,0 +1,425 @@
+{
+ "address": "17 Michael Way",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17656,
+ "lot": "39-130",
+ "building_id": "500-6",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767037.5167555925,
+   2959960.2434676294
+  ],
+  "x_axis_deg": -113.08848391678845,
+  "z0_navd88_ft": 9.350375000000074
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/69/08.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "13b09df8a0346080bd60dd775dc30e53a81c813d8b420324d0ea2254b574208f"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2341_11479.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2341",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHSE-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,296"
+     ],
+     [
+      "Year Built",
+      "1984"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      624.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      25.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      672.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c1594b67c784587b91731a0f594e3ce1351692f0",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 901,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.01,
+   "within_1ft": 0.993,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 901,
+   "covered": 1.0,
+   "median_ft": 0.38,
+   "bias_ft": 0.37,
+   "within_1ft": 0.99,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 690,
+   "assessor_sqft": 624,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 43
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "17 Michael Way",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.3,
+    12.3,
+    19.4
+   ],
+   "A.fr": [
+    -15.3,
+    -12.2,
+    19.4
+   ],
+   "A.bl": [
+    15.2,
+    12.3,
+    19.2
+   ],
+   "A.br": [
+    15.2,
+    -12.2,
+    19.2
+   ],
+   "A.r0": [
+    -0.4,
+    -12.2,
+    28.0
+   ],
+   "A.r1": [
+    -0.4,
+    12.3,
+    28.0
+   ],
+   "c1.fl": [
+    1.1,
+    8.9,
+    30.0
+   ],
+   "c1.fr": [
+    1.1,
+    6.6,
+    30.0
+   ],
+   "c1.bl": [
+    3.3,
+    8.9,
+    30.0
+   ],
+   "c1.br": [
+    3.3,
+    6.6,
+    30.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      14.79,
+      11.59
+     ],
+     [
+      14.89,
+      -11.59
+     ],
+     [
+      -14.79,
+      -11.69
+     ],
+     [
+      -14.79,
+      11.69
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5861,
+       0.0044,
+       28.3803
+      ],
+      [
+       -0.5842,
+       -0.0046,
+       28.1059
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.55,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     1.1,
+     3.4,
+     6.7,
+     8.8
+    ],
+    "z": [
+     24.9,
+     29.9
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.84
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.93
+    ],
+    "turn": [
+     -14.79,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.84,
+     5.85
+    ],
+    "width": 2.9,
+    "z": [
+     13.33,
+     17.76
+    ],
+    "turn": [
+     -14.79,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.89,
+     0.0,
+     9.89
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.83
+    ],
+    "turn": [
+     0.05,
+     -11.64,
+     90.19
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.89,
+     0.0,
+     9.89
+    ],
+    "width": 2.9,
+    "z": [
+     13.23,
+     17.56
+    ],
+    "turn": [
+     0.05,
+     -11.64,
+     90.19
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.8,
+     5.8
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.81
+    ],
+    "turn": [
+     14.84,
+     0.0,
+     -179.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.8,
+     5.8
+    ],
+    "width": 2.9,
+    "z": [
+     13.21,
+     17.51
+    ],
+    "turn": [
+     14.84,
+     0.0,
+     -179.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -14.79,
+    "box": [
+     4.25,
+     7.45,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -14.79,
+    "z": 2.8,
+    "span": [
+     3.55,
+     8.14
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#8a92a0",
+   "trim": "#ececec",
+   "roof": "#6a6260"
+  },
+  "fill": false
+ }
+}

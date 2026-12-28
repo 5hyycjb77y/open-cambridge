@@ -32,7 +32,7 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
       assert.ok(byRow.get(n)[5].some(([i]) => b[5].some(([j]) => i === j)));
     }
   }
-  for (const n of [4413, 5442, 8527, 11193]) {
+  for (const n of [368, 548, 1295, 3924, 4226, 4413, 5062, 5442, 8527, 8925, 9490, 11193, 11258, 14313, 14495]) {
     const finish = match(byRow.get(n), P);
     assert.ok(finish.wing && !finish.spec);
   }

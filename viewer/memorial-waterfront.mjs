@@ -1112,8 +1112,8 @@ function launches(scene, weld, landingOnly = false) {
   const front = weld ? -58 : -38;
   box(0, front, -4.65, weld ? 161 : 132, 11, 1.39, timber);
   box(0, front - 5.56, -4.56, weld ? 161 : 132, 0.56, 0.63, darkStone);
-  for (const sign of [-1, 1]) {
-    // Narrow racing shells alongside the float.
+  // Narrow racing shells alongside the float. Walk's own crews launch there.
+  if (!landingOnly) for (const sign of [-1, 1]) {
     for (let j = -12; j < 12; j++) {
       const pt = (i, r, t) => [sign * 31 + i * 1.32, front - 8.2 + r * (1 - Math.pow(i / 12, 2)), -4.1 + t];
       const color = sign > 0 ? 0xe6af36 : chalk;

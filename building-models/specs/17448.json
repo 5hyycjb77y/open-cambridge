@@ -1,0 +1,436 @@
+{
+ "address": "17 Jackson St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17448,
+ "lot": "193-55",
+ "building_id": "51-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   754789.3073228637,
+   2968862.7398629873
+  ],
+  "x_axis_deg": 2.115438888181759,
+  "z0_navd88_ft": 17.125950000000092
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0135/IMG_3378_135752.JPG",
+    "taken": "2019-12-09",
+    "server_date": null,
+    "sha256": "3d917743561e96f196c39120fbcdb6194e3af60a9d332876185cb1419ebd60be"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0135/IMG_3379_135753.JPG",
+    "taken": "2019-12-09",
+    "server_date": null,
+    "sha256": "9057313b9f74b1131e7c247d92da5068f09374ed0d8a19e5cb34d25b74b64832"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/16049",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      546.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      9.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      546.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      476.0
+     ],
+     [
+      "BAS",
+      "First Floor",
+      720.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      720.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      720.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "d29db218e04d6070abed03844bcec5075ed1ebc8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 899,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 899,
+   "covered": 1.0,
+   "median_ft": 0.26,
+   "bias_ft": 0.22,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 698,
+   "assessor_sqft": 1266,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 62
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "17 Jackson St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.2,
+    15.6,
+    20.9
+   ],
+   "A.fr": [
+    -13.2,
+    -15.4,
+    20.9
+   ],
+   "A.bl": [
+    12.8,
+    15.6,
+    22.3
+   ],
+   "A.br": [
+    12.8,
+    -15.4,
+    22.3
+   ],
+   "A.r0": [
+    0.8,
+    -15.4,
+    30.3
+   ],
+   "A.r1": [
+    0.8,
+    15.6,
+    30.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -14.7,
+    "z": 2.6,
+    "span": [
+     5.8,
+     10.3
+    ],
+    "count": 8,
+    "run": 0.96,
+    "back": 2.8247526015948385,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      11.76,
+      14.55
+     ],
+     [
+      12.14,
+      -14.73
+     ],
+     [
+      -11.95,
+      -14.37
+     ],
+     [
+      -12.05,
+      14.65
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.6671,
+       -0.0018,
+       29.916
+      ],
+      [
+       -0.6654,
+       0.0035,
+       30.8984
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.19,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.95,
+     5.95
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.15,
+     14.6,
+     -90.24
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.95,
+     5.95
+    ],
+    "width": 2.9,
+    "z": [
+     14.43,
+     19.63
+    ],
+    "turn": [
+     -0.15,
+     14.6,
+     -90.24
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.67,
+     9.67
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -12.0,
+     0.14,
+     0.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.67,
+     0.0,
+     9.67
+    ],
+    "width": 2.9,
+    "z": [
+     14.43,
+     19.63
+    ],
+    "turn": [
+     -12.0,
+     0.14,
+     0.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.02,
+     6.02
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.1,
+     -14.55,
+     89.14
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.02,
+     6.02
+    ],
+    "width": 2.9,
+    "z": [
+     14.49,
+     19.69
+    ],
+    "turn": [
+     0.1,
+     -14.55,
+     89.14
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.76,
+     0.0,
+     9.76
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     11.95,
+     -0.09,
+     -179.26
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.76,
+     0.0,
+     9.76
+    ],
+    "width": 2.9,
+    "z": [
+     14.88,
+     20.08
+    ],
+    "turn": [
+     11.95,
+     -0.09,
+     -179.26
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -12.0,
+    "box": [
+     -1.46,
+     1.74,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -12.0,
+    "z": 2.8,
+    "span": [
+     -2.16,
+     2.44
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#c4c4c4",
+   "trim": "#e4e4e4",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

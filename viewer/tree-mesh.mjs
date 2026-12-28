@@ -1,6 +1,8 @@
 // Turn grown skeletons into wood and foliage batches for green.js, so grown
 // trees share its bark, leaf sheet, lighting and autumn color.
 import { crowd, crownTop, growTree, habitFor, habits, leafLayers, random, reach } from "./tree-growth.mjs";
+import { cells, groupCells, leafHang, leafKind, sheetUV, stemHeight } from "./leaf-shapes.mjs";
+import { coreFaces, coreSpots, crownCore, inCore } from "./tree-core.mjs";
 import { afterSurvey } from "../trees/history.mjs";
 const TAU = 2 * Math.PI;
 const cube = (size) => Math.cbrt((size.height - size.base) * Math.max(...size.spread) ** 2);
@@ -250,72 +252,171 @@ const fall = {
 };
 const autumn = (name) => fall[name.split(" ").slice(0, 2).join(" ")] ?? fall[name.split(" ")[0]] ?? 0.52;
 
-// One tilted leaf card. The raised middle vertex keeps it from looking flat.
-function painter(b, { x: ox, z: oz, size, habit, seed, scientific }) {
-  const rand = random(seed * 31 + 7);
+// How a level's leaves change with distance, as four numbers for each corner. Close up,
+// they are the offset of a card's raised middle from flat, then 0. After that they are the
+// offset from the point where a card shrinks or grows, then its turn from 0.01 to 1. Without
+// a point, a flat card never changes. A close card with a point draws in to the core.
+export function fade(list, pos, start, corners, at, turn = 0) {
+  for (let i = start; i < pos.length; i += 3 * corners) for (let n = 0, j = i; n < corners; n++, j += 3) {
+    if (at && corners === 5) list.push(pos[j] - at[0], pos[j + 1] - at[1], pos[j + 2] - at[2]);
+    else if (n === 4) for (let k = 0; k < 3; k++) list.push(pos[j + k] - (pos[i + k] + pos[i + 3 + k] + pos[i + 6 + k] + pos[i + 9 + k]) / 4);
+    else if (at) list.push(pos[j] - at[0], pos[j + 1] - at[1], pos[j + 2] - at[2]);
+    else list.push(0, 0, 0);
+    list.push(turn);
+  }
+}
+// A steady value from 0.01 to 1 for a place, so an order never changes between visits.
+function scatter(x, y, z) {
+  const v = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453;
+  return 0.01 + 0.99 * (v - Math.floor(v));
+}
+
+const corners = [[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0.5]];
+// One spray of leaves on a card. It starts on the wood, runs along the twig and sinks
+// under its own weight. The leaves painted on it hang down, so the card never turns over.
+function painter(b, { x: ox, z: oz, size, habit, seed, scientific }, level) {
+  const own = random(seed * 31 + 7), needles = habits[habit].needles;
   const crown = size.height - size.base, cy = size.base + crown / 2;
   const scale = Math.max(1, crown / 2, ...size.spread);
-  const flat = habits[habit].needles;
-  const spray = flat ? 7 : /^Ginkgo/.test(scientific) ? 6 : /^(Gleditsia|Robinia|Gymnocladus|Styphnolobium)/.test(scientific) ? 8 : -1;
-  const tone = habits[habit].needles && habit !== "Redwood" ? 1 : Math.max(0, autumn(scientific) + (rand() - 0.5) * 0.14);
+  const kind = leafKind(scientific, needles), sheet = level === 2 ? groupCells(kind) : cells[kind], hang = leafHang(scientific, needles);
+  const evergreen = needles && habit !== "Redwood";
+  const tone = evergreen ? 1 : Math.max(0, autumn(scientific) + (own() - 0.5) * 0.14);
   // Evergreen needles are darker and bluer than summer leaves.
-  const tint = habits[habit].needles && habit !== "Redwood" ? [0.66, 0.84, 0.88] : [[1.04, 1.02, 0.82], [0.84, 1, 0.87], [1.12, 1.07, 0.82], [0.86, 0.94, 0.8]][Math.floor(rand() * 4)];
-  return (x, y, z, w, jitter) => {
-    w *= 0.8 + 0.5 * rand();
-    const h = w * (0.85 + 0.35 * rand());
-    // Needles lie in flat layers along the bough. Broad leaves face every way.
-    const az = rand() * TAU, tilt = flat ? 1.05 + rand() * 0.45 : 0.25 + rand() * 1.2, roll = (rand() - 0.5) * (flat ? 0.5 : 1.2);
-    const A = [Math.cos(az), 0, -Math.sin(az)];
-    const B = [Math.sin(az) * Math.sin(tilt), Math.cos(tilt), Math.cos(az) * Math.sin(tilt)];
-    const cr = Math.cos(roll), sr = Math.sin(roll);
-    const S = A.map((v, n) => (v * cr - B[n] * sr) * w), U = A.map((v, n) => (v * sr + B[n] * cr) * h);
-    const N = [S[1] * U[2] - S[2] * U[1], S[2] * U[0] - S[0] * U[2], S[0] * U[1] - S[1] * U[0]];
-    const nl = Math.hypot(...N) || 1;
-    const c = [x + (rand() - 0.5) * jitter, y + (rand() - 0.5) * jitter, z + (rand() - 0.5) * jitter];
-    const variant = spray >= 0 ? spray : Math.floor(rand() * 4);
-    const shade = 1.3 * (0.82 + 0.34 * rand()) * (0.9 + (0.32 * (c[1] - size.base)) / Math.max(1, crown));
+  const tint = evergreen ? [0.66, 0.84, 0.88] : [[1.04, 1.02, 0.82], [0.84, 1, 0.87], [1.12, 1.07, 0.82], [0.86, 0.94, 0.8]][Math.floor(own() * 4)];
+  // Steepest climb of a spray, as a slope. Firm twigs hold theirs up.
+  const climb = 0.75 - 0.6 * hang;
+  // at: a point on the wood. way: the direction the twig grows. held: the share of the
+  // spray that lies back along its twig. turn: see fade(). Each spray has its own random
+  // numbers, by its number n, so the first two levels draw it alike. tip: the most it leans.
+  return (n, at, way, wide, { held, turn = 0, tip = 1.05, buried = false }) => {
+    const rand = random(seed * 31 + 7919 * (n + 1));
+    const w = wide * (0.85 + 0.35 * rand()), h = w * (0.88 + 0.24 * rand());
+    let dx = way[0], dz = way[2], flat = Math.hypot(dx, dz);
+    if (flat < 0.15) {
+      // A twig that points straight up flops over to some side.
+      const a = rand() * TAU;
+      (dx = Math.cos(a)), (dz = Math.sin(a)), (flat = 1);
+    }
+    dx /= flat; dz /= flat;
+    const slope = Math.max(-1, Math.min(climb, way[1] / Math.max(0.3, flat)) - 0.55 * hang), m = Math.hypot(1, slope);
+    // Axes along the twig (A), up the card (B) and out of it (N), in plain numbers since
+    // a street can hold a hundred thousand sprays.
+    const ax = dx / m, ay = slope / m, az = dz / m, ux = -dx * ay, uy = 1 / m, uz = -dz * ay;
+    // Lean to either side, so crowns look full from below. Needles lie almost level.
+    const lean = (rand() < 0.5 ? -1 : 1) * (needles ? 1.1 + rand() * 0.35 : 0.25 + (tip - 0.35 * hang) * rand());
+    const c = Math.cos(lean), s = Math.sin(lean);
+    const bx = ux * c - dz * s, by = uy * c, bz = uz * c + dx * s, nx = -dz * c - ux * s, ny = -uy * s, nz = dx * c - uz * s;
+    const cell = sheet[Math.floor(rand() * sheet.length)], sink = w * (0.06 + 0.2 * hang), bulge = w * 0.13 * (rand() < 0.5 ? -1 : 1);
+    const middle = at[1] + ay * w * (0.5 - held) + by * h * (0.5 - stemHeight) + ny * bulge - sink * 0.25;
+    const shade = 1.3 * (0.82 + 0.34 * rand()) * (0.9 + (0.32 * (middle - size.base)) / Math.max(1, crown));
     const start = b.pos.length / 3;
-    for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0.5]]) {
-      const lift = v === 0.5 ? (w * 0.16) / nl : 0;
-      const p = c.map((q, n) => q + S[n] * (u - 0.5) + U[n] * (v - 0.5) + N[n] * lift);
-      b.pos.push(ox + p[0], Math.max(0.2, p[1]), oz + p[2]);
-      b.uv.push(((variant % 3) + 0.005 + u * 0.99) / 3, (2 - Math.floor(variant / 3) + 0.005 + v * 0.99) / 3);
+    // Close up, the raised middle gives a spray some depth. Flat, it needs half the triangles.
+    for (let q = 0; q < (level ? 4 : 5); q++) {
+      const [u, v] = corners[q], along = w * (u - held), over = h * (v - stemHeight), bow = q === 4 ? bulge : 0;
+      const x = at[0] + ax * along + bx * over + nx * bow, z = at[2] + az * along + bz * over + nz * bow;
+      const y = Math.max(0.2, at[1] + ay * along + by * over + ny * bow - sink * u * u);
+      b.pos.push(ox + x, y, oz + z);
+      const spot = sheetUV(cell, u, v);
+      b.uv.push(spot[0], spot[1]);
       // Measured crowns are tall. Soften the dark-to-gold fade from bottom to top.
-      b.off.push(p[0] / scale, 0.1 + (0.62 * (p[1] - cy)) / scale, p[2] / scale);
+      b.off.push(x / scale, 0.1 + (0.62 * (y - cy)) / scale, z / scale);
       b.tone.push(tone);
       const l = shade * (0.68 + v * 0.54);
       b.col.push(l * tint[0], l * tint[1], l * tint[2]);
     }
-    b.ix.push(start, start + 1, start + 4, start + 1, start + 2, start + 4, start + 2, start + 3, start + 4, start + 3, start, start + 4);
+    if (b.fade) fade(b.fade, b.pos, 3 * start, level ? 4 : 5, level || buried ? [ox + at[0], at[1], oz + at[2]] : null, buried ? 1 : turn);
+    if (level) b.ix.push(start, start + 1, start + 2, start, start + 2, start + 3);
+    else b.ix.push(start, start + 1, start + 4, start + 1, start + 2, start + 4, start + 2, start + 3, start + 4, start + 3, start, start + 4);
   };
 }
 
+// The first two levels draw every spray, in the same place and at the same size. Only the
+// triangles differ, so no leaves come or go between them.
 function foliage(b, g, item, level) {
-  const { size } = item, card = painter(b, item), step = cube(size) / 23;
+  const { size } = item, step = cube(size) / 23, card = painter(b, item, level), rand = random(item.seed + 77);
   // Beech and maple crowns are dense, honeylocust and birch airy. 1 is a middling tree.
   const dense = leafLayers(habits[item.habit]) / 3.7;
-  // Every twig end carries three tips. Across the street fewer, larger cards cover them.
-  if (level) return g.tips.forEach((i, n) => n % 2 || card(g.x[i], g.y[i], g.z[i], step * 5.8 * Math.sqrt(dense), step));
-  // Close up, a spray is a few feet wide on any tree, so a big crown gets more of
-  // them. Most sit along the shoots, so that leaves do not bunch at the twig ends.
-  const wide = Math.min(step * 3.4, 2.7 + step * 0.45), more = Math.min(4.5, dense ** 1.5 * ((step * 3.4) / wide) ** 1.9), rand = random(item.seed + 77);
-  const spray = (i, share, loose) => {
-    for (let n = more * share, first = true; n > 0; n--, first = false)
-      if (n >= 1 || rand() < n) card(g.x[i], g.y[i], g.z[i], wide, step * (first ? loose : loose + 1.3));
+  // Close up, a spray is a few feet wide on any tree, so a big crown gets more of them.
+  const wide = sprayWidth(size), more = Math.min(5.5, 1.25 * dense ** 1.3 * ((step * 3.6) / wide) ** 1.9);
+  const list = [];
+  const spray = (i, share, tip) => {
+    const p = g.parent[i], way = [g.x[i] - g.x[p], g.y[i] - g.y[p], g.z[i] - g.z[p]], l = Math.hypot(...way) || 1;
+    for (let n = more * share, k = 0; n > 0; n--, k++) {
+      if (n < 1 && rand() >= n) break;
+      // The first spray carries a twig on past its end. The others branch off it, on
+      // alternate sides, from points back along the wood.
+      const first = tip && !k, turn = first ? (rand() - 0.5) * 0.5 : ((k + i) % 2 ? 1 : -1) * (0.5 + 0.8 * rand()), back = first ? 0 : rand();
+      const c = Math.cos(turn), s = Math.sin(turn), x = way[0] / l, z = way[2] / l;
+      list.push([[g.x[i] - way[0] * back, g.y[i] - way[1] * back, g.z[i] - way[2] * back], [x * c - z * s, way[1] / l + (rand() - 0.5) * 0.3, x * s + z * c], first ? 0.3 : 0.1]);
+    }
   };
-  for (const i of g.tips) spray(i, 0.85, 0.5);
-  for (const i of g.shoots) spray(i, 0.8, 1);
+  for (const i of g.tips) spray(i, 0.85, true);
+  for (const i of g.shoots) spray(i, 0.8, false);
+  // A spray gives way together with its neighbors, once the card for their group is there.
+  const { cards: far, core: farCore } = level && b.fade ? groupCards(item, true) : {};
+  // Walk fills the crown with a core before a tree reaches the lighter level, which can then
+  // leave out the sprays inside it.
+  const core = b.fade ? coreFor(item, list.map(([at]) => at)) : null;
+  // If the distant crown has a core too, that one arrives first and this one leaves early.
+  if (core) body(b, item, core, !level ? -1 : farCore ? 0.15 : 1);
+  list.forEach(([at, way, held], n) => {
+    const buried = !!core && inCore(core, at);
+    if (level && buried) return;
+    let turn = 0, least = Infinity;
+    if (far) for (const c of far) {
+      const d = (c.at[0] - at[0]) ** 2 + (c.at[1] - at[1]) ** 2 + (c.at[2] - at[2]) ** 2;
+      if (d < least) (least = d), (turn = c.turn);
+    }
+    card(n, at, way, wide, { held, turn, buried });
+  });
 }
 
-// A trunk and a few large sprays inside the same measured outline.
+// Far away, one card shows a whole group of sprays. The groups fill the measured outline,
+// and are placed without growing the tree, since hundreds can come into range together.
+function groupCards(item, filled) {
+  const { size, habit, seed } = item, rand = random(seed), crown = size.height - size.base, count = 96;
+  const profile = size.profile || habits[habit].profile;
+  const cards = Array.from({ length: count }, (_, i) => {
+    const y = size.base + crown * (0.1 + (0.86 * (i + 0.5)) / count), a = i * 2.4 + rand();
+    const d = reach(size, profile, y, a) * (i % 5 === 4 ? 0.3 : 0.6 + 0.3 * rand()), at = [Math.cos(a) * d, y, -Math.sin(a) * d];
+    // Some point outward and some run around the crown, so no side is seen only edge-on.
+    const face = a + [0, 1.3, -1.3][i % 3];
+    return { at, way: [Math.cos(face), 0.4, -Math.sin(face)], turn: scatter(...at) };
+  });
+  const core = filled ? coreFor(item, cards.map((c) => c.at)) : null;
+  // Every fifth card is near the middle and only fills gaps, which a core does better.
+  return { cards: core ? cards.filter((_, i) => i % 5 !== 4) : cards, core };
+}
+const sprayWidth = (size) => Math.min((cube(size) / 23) * 3.6, 2.9 + (cube(size) / 23) * 0.45);
+function coreFor({ size, habit }, points) {
+  // Needles grow in open layers, so conifers have no core. Airy crowns get a smaller one.
+  if (habits[habit].needles) return null;
+  const core = crownCore(points, 0.74 * Math.min(1, 0.55 + (0.45 * leafLayers(habits[habit])) / 3.7));
+  // A small crown is only a few sprays deep, so they could not cover a core.
+  return core.deep > Math.max(6, 2.2 * sprayWidth(size)) ? core : null;
+}
+// Draw a core with the middle of a group's cell, which is solid.
+function body(b, { x: ox, z: oz, size, habit, seed, scientific }, core, code) {
+  const needles = habits[habit].needles, cell = groupCells(leafKind(scientific, needles))[seed & 1], start = b.pos.length / 3;
+  const crown = size.height - size.base, cy = size.base + crown / 2, scale = Math.max(1, crown / 2, ...size.spread), tone = Math.max(0, autumn(scientific));
+  core.corners.forEach(([x, y, z], i) => {
+    const dx = x - core.center[0], dz = z - core.center[2], spot = coreSpots[i];
+    b.pos.push(ox + x, y, oz + z);
+    b.uv.push(...sheetUV(cell, spot & 1 ? 0.7 : 0.3, spot & 2 ? 0.7 : 0.3));
+    b.off.push(x / scale, 0.1 + (0.62 * (y - cy)) / scale, z / scale);
+    b.tone.push(tone);
+    // The shade deep inside a crown.
+    const l = 0.46 + (0.3 * (y - size.base)) / crown;
+    b.col.push(l, l, l * 0.9);
+    b.fade.push(dx, y - core.center[1], dz, code);
+  });
+  for (const f of coreFaces) b.ix.push(start + f[0], start + f[1], start + f[2]);
+}
 function distant(wood, leaves, item) {
-  const { size, habit } = item, rand = random(item.seed), crown = size.height - size.base;
-  const profile = size.profile || habits[habit].profile, card = painter(leaves, item);
+  const { size, habit } = item, crown = size.height - size.base, card = painter(leaves, item, 2);
   tube(wood, item, [{ x: 0, y: 0, z: 0, r: size.dbh / 24, root: true }, { x: 0, y: size.base + crown * 0.55, z: 0, r: size.dbh / 60 }], size.dbh / 24, 5, 0, 1);
-  const width = cube(size) * 0.7;
-  for (let i = 0; i < 16; i++) {
-    const y = size.base + crown * (0.12 + (0.76 * (i + 0.5)) / 16), a = i * 2.4 + rand();
-    const d = reach(size, profile, y, a) * (i % 4 === 3 ? 0.15 : 0.62);
-    card(Math.cos(a) * d, y, -Math.sin(a) * d, width, 0);
-  }
+  const width = cube(size) * (habits[habit].needles ? 0.3 : 0.44);
+  const { cards, core } = groupCards(item, !!leaves.fade);
+  if (core) body(leaves, item, core, 0.01);
+  cards.forEach(({ at, way, turn }, i) => card(i, at, way, width, { held: 0.45, turn, tip: 0.7 }));
 }

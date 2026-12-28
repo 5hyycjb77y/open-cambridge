@@ -10,7 +10,7 @@ function mockCanvas(t) {
   const ctx = {
     createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
     putImageData: t.mock.fn(), save: noop, translate: noop, scale: noop, restore: noop,
-    beginPath: noop, moveTo: noop, quadraticCurveTo: noop, lineTo: noop, fill: noop, stroke: noop,
+    beginPath: noop, moveTo: noop, quadraticCurveTo: noop, lineTo: noop, fill: noop, stroke: noop, rect: noop, clip: noop, ellipse: noop,
   };
   const createElement = t.mock.fn(() => ({ getContext: () => ctx }));
   globalThis.document = { createElement };

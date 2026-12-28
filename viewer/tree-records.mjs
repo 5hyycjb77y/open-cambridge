@@ -137,10 +137,13 @@ function visibleLeaf(hit) {
   const { width, height } = map.image;
   if (!masks.has(map)) {
     const pixels = map.image.getContext("2d").getImageData(0, 0, width, height).data;
-    masks.set(map, pixels);
+    // Picking needs only alpha. Keep one byte per texel after the first tap.
+    const alpha = new Uint8Array(width * height);
+    for (let i = 0; i < alpha.length; i++) alpha[i] = pixels[4 * i + 3];
+    masks.set(map, alpha);
   }
   const uv = map.transformUv(hit.uv.clone());
-  return masks.get(map)[4 * (Math.floor(uv.y * height) * width + Math.floor(uv.x * width)) + 3] >= 255 * alphaTest;
+  return masks.get(map)[Math.floor(uv.y * height) * width + Math.floor(uv.x * width)] >= 255 * alphaTest;
 }
 export function treeHit(ray, group, limit = Infinity) {
   if (!group?.visible) return;

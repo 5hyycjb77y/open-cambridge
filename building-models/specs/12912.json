@@ -1,0 +1,657 @@
+{
+ "address": "21 Normandy Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 12912,
+ "lot": "267A-162",
+ "building_id": "58-6",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   748774.0290241296,
+   2968728.698456148
+  ],
+  "x_axis_deg": -64.09442604294102,
+  "z0_navd88_ft": 11.154833333333258
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0141/IMG_3339_141353.JPG",
+    "taken": "2018-01-31",
+    "server_date": null,
+    "sha256": "379222b9adc257eea68442697c7198d3f8493c8152ee1fe2c65f9e61682a894a"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_22376_19050.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/22376",
+    "exterior": [
+     [
+      "Style",
+      "RANCH"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "850"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      850.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      850.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      68.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c7cf2c1c9dc0742ff477a45b89ba607251a12e1c",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 677,
+   "covered": 1.0,
+   "median_ft": 0.03,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 677,
+   "covered": 1.0,
+   "median_ft": 0.35,
+   "bias_ft": 0.13,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 834,
+   "assessor_sqft": 850,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "guess": 50
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "21 Normandy Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.3,
+    18.3,
+    11.6
+   ],
+   "A.fr": [
+    -14.3,
+    -16.2,
+    11.6
+   ],
+   "A.bl": [
+    12.2,
+    18.3,
+    11.9
+   ],
+   "A.br": [
+    12.2,
+    -16.2,
+    11.9
+   ],
+   "A.r0": [
+    -0.7,
+    -16.2,
+    18.2
+   ],
+   "A.r1": [
+    -0.7,
+    18.3,
+    18.2
+   ],
+   "B.fl": [
+    12.2,
+    -2.7,
+    11.7
+   ],
+   "B.fr": [
+    12.2,
+    -16.2,
+    11.7
+   ],
+   "B.bl": [
+    17.2,
+    -2.7,
+    10.8
+   ],
+   "B.br": [
+    17.2,
+    -16.2,
+    10.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -14.3,
+      -1.3
+     ],
+     [
+      -17.6,
+      -1.3
+     ],
+     [
+      -17.6,
+      5.1
+     ],
+     [
+      -14.2,
+      5.4
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      -13.9,
+      -1.7
+     ],
+     [
+      -18.0,
+      -1.7
+     ],
+     [
+      -18.0,
+      5.5
+     ],
+     [
+      -13.8,
+      5.8
+     ]
+    ],
+    "z": [
+     10.9,
+     11.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      -17.1,
+      -0.8
+     ],
+     [
+      -17.1,
+      4.9
+     ],
+     [
+      -14.7,
+      -0.8
+     ],
+     [
+      -14.7,
+      4.9
+     ]
+    ],
+    "z": [
+     2.6,
+     11.0
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 17.3,
+    "z": 2.6,
+    "span": [
+     -16.2,
+     -12.2
+    ],
+    "count": 4,
+    "run": 1.07,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "front",
+    "at": -17.6,
+    "z": 2.6,
+    "span": [
+     -0.1,
+     5.1
+    ],
+    "count": 4,
+    "run": 1.1,
+    "back": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      11.24,
+      -3.26
+     ],
+     [
+      11.32,
+      -3.26
+     ],
+     [
+      11.31,
+      -15.44
+     ],
+     [
+      -1.56,
+      -15.44
+     ],
+     [
+      -1.56,
+      -19.44
+     ],
+     [
+      -4.74,
+      -19.44
+     ],
+     [
+      -4.74,
+      -15.44
+     ],
+     [
+      -13.54,
+      -15.44
+     ],
+     [
+      -13.44,
+      17.64
+     ],
+     [
+      11.33,
+      17.74
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.4974,
+       -0.003,
+       18.7085
+      ],
+      [
+       -0.495,
+       0.0003,
+       17.9629
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      16.54,
+      -3.26
+     ],
+     [
+      16.54,
+      -15.44
+     ],
+     [
+      11.23,
+      -15.44
+     ],
+     [
+      11.24,
+      -3.26
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.2496,
+       0.0001,
+       15.0458
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.25,
+     5.25
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.46
+    ],
+    "turn": [
+     11.29,
+     7.24,
+     179.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.19,
+     6.19
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.07
+    ],
+    "turn": [
+     -1.05,
+     17.69,
+     -89.77
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.03,
+     11.03
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.07
+    ],
+    "turn": [
+     -13.49,
+     1.1,
+     -0.17
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.12
+    ],
+    "turn": [
+     -9.14,
+     -15.44,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -4.74,
+     -17.44,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -1.56,
+     -17.44,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.46
+    ],
+    "turn": [
+     4.88,
+     -15.44,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.02
+    ],
+    "turn": [
+     13.89,
+     -3.26,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.02
+    ],
+    "turn": [
+     13.88,
+     -15.44,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.02
+    ],
+    "turn": [
+     16.54,
+     -9.35,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -13.49,
+    "box": [
+     -0.5,
+     2.7,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -13.49,
+    "z": 2.8,
+    "span": [
+     -1.2,
+     3.4
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#94a4bc",
+   "trim": "#e4e8f0",
+   "roof": "#8c8c90"
+  },
+  "fill": false
+ }
+}
