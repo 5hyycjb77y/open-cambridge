@@ -154,15 +154,15 @@ test("car details follow the records and never change", () => {
 });
 
 test("towns suit the direction a car is going", () => {
-  const spots = new Map(city.commutes.zones.map(([name, x, y]) => [name, [x, y]])), [x0, y0, x1, y1] = city.view;
-  const cars = m.traffic(city, "weekday", 6, none)(1050).filter((c) => !c.trip.startsParked && !c.trip.endsParked).filter((_, i) => i % 10 === 0);
+  const spots = new Map(city.commutes.zones.map(([name, x, y]) => [name, [x, y]]));
+  const cars = m.traffic(city, "weekday", 6, none)(1050).filter((c) => !c.trip.startsParked && !c.trip.endsParked).filter((_, i) => i % 4 === 0);
   let sensible = 0;
   for (const c of cars) {
     const d = m.details(city, c), a = spots.get(d.origin), b = spots.get(d.destination), start = m.locate(city, c, c.start), end = m.locate(city, c, c.end);
     assert.ok(a && b && d.origin !== d.destination);
     // Coming from the far side of the map would mean driving past the way in.
     sensible += (end.x - start.x) * (b[0] - a[0]) + (end.y - start.y) * (b[1] - a[1]) > 0;
-    for (const [x, y] of [a, b]) assert.ok(x < x0 || x > x1 || y < y0 || y > y1 || d.origin.includes("Cambridge") || d.destination.includes("Cambridge"));
+    assert.ok(d.origin !== "Cambridge" && d.destination !== "Cambridge"); // the whole city is on the map
   }
   assert.ok(sensible / cars.length > 0.85, `${sensible} of ${cars.length}`);
 });

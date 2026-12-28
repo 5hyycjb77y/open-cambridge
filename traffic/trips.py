@@ -12,8 +12,12 @@ SPEED = {"1": 25, "2": 22, "0": 16}  # miles per hour with nothing in the way
 PERIODS = {  # name: (day, hours the trips are fitted to)
     "morning": ("weekday", [7, 8, 9]), "midday": ("weekday", [10, 11, 12, 13, 14]), "evening": ("weekday", [15, 16, 17, 18]),
     "night": ("weekday", [19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6]), "weekend": ("saturday", list(range(8, 22)))}
-KEEP = 7000
+KEEP = 11000
+ENDS, PAIRS = 100, 5000  # places of each kind tried, and pairs of them, for every street
 SHORT = 1  # short trips offered for each street
+# Trips offered for each street, by whether they start and end parked. A few gates carry most
+# through traffic, so without a share for each kind most streets would be offered the same trips.
+OFFER = {(0, 0): 4, (0, 1): 7, (1, 0): 7, (1, 1): 4}
 PARKED = 0.03  # starting weight of each parked end, before fitting
 
 
@@ -88,6 +92,9 @@ def make(rows, ids, lengths, city_gate, flows):
     spaces = curb_spaces()
     # On-street spaces, plus a little for driveways, lots and garages on each named block.
     park = np.array([(spaces.get(i, 0) + 3 * (r[1] != "1")) * bool(r[0]) for r, i in zip(rows, ids)])
+    # The most cars an hour that can start or end parked on a block: its curb, driveways, lots and
+    # garages. A highway without curb parking has next to none. This is our rough limit.
+    room = np.array([4 if r[1] == "1" and not spaces.get(i, 0) else 20 + 1.5 * spaces.get(i, 0) + L / 8 for r, i, L in zip(rows, ids, lengths)])
     enter = np.array([average[k] if U[k] in gates else 0 for k in range(n)])
     leave = np.array([average[k] if V[k] in gates else 0 for k in range(n)])
     pick = lambda w, m: rng.choice(n, m, p=w / w.sum())
@@ -110,14 +117,17 @@ def make(rows, ids, lengths, city_gate, flows):
         return np.concatenate([a, b]), np.array([0] * m + [1] * m)
 
     for k in range(n):
-        first, start = ends(70)
-        b, c = pick(leave, 70), pick(park, 70)
-        last, end = np.concatenate([b, c]), np.array([0] * 70 + [1] * 70)
-        first[0], start[0], last[0], end[0] = k, int(U[k] not in gates), k, int(V[k] not in gates)
-        i, j = np.divmod(rng.permutation(140 * 140), 140)
-        i, j = i[:1500], j[:1500]
-        i[:140], j[140:280] = 0, 0
-        j[:140], i[140:280] = np.arange(140), np.arange(140)
+        first, start = ends(ENDS)
+        b, c = pick(leave, ENDS), pick(park, ENDS)
+        last, end = np.concatenate([b, c]), np.array([0] * ENDS + [1] * ENDS)
+        if U[k] in gates or room[k] > 4:
+            first[0], start[0] = k, int(U[k] not in gates)
+        if V[k] in gates or room[k] > 4:
+            last[0], end[0] = k, int(V[k] not in gates)
+        m = 2 * ENDS
+        i, j = np.divmod(rng.choice(m * m, PAIRS, replace=False), m)
+        i[:m], j[m : 2 * m] = 0, 0
+        j[:m], i[m : 2 * m] = np.arange(m), np.arange(m)
         f, l = first[i], last[j]
         a = np.where(f == k, 0, D[V[f], U[k]] + cost[k])
         z = np.where(l == k, 0, D[V[k], U[l]])
@@ -128,10 +138,12 @@ def make(rows, ids, lengths, city_gate, flows):
         extra[ok] = (a[ok] + z[ok] - direct[ok]) / (direct[ok] + 60)
         plain = np.where(np.isfinite(extra), extra, 9) + rng.random(len(f)) * 0.08
         # Mostly longer trips, then a few short ones that let quiet side streets fit too.
-        for order, wanted in ((plain + 0.12 * (start[i] + end[j]) + 0.6 * np.exp(-(a + z) / 90), 9), (plain, SHORT)):
+        longer = plain + 0.6 * np.exp(-(a + z) / 90)
+        kinds = [(np.where((start[i] == s) & (end[j] == e), longer, 9), wanted) for (s, e), wanted in OFFER.items()]
+        for order, wanted in (*kinds, (plain, SHORT)):
             made = 0
             for q in np.argsort(order)[:60]:
-                if made >= wanted or not np.isfinite(extra[q]) or extra[q] > 0.5:
+                if made >= wanted or order[q] >= 9 or not np.isfinite(extra[q]) or extra[q] > 0.5:
                     break
                 f1, l1 = int(f[q]), int(l[q])
                 left = [f1] if f1 == k else (lambda m: None if m is None else [f1, *m, k])(between(V[f1], U[k]))
@@ -173,6 +185,7 @@ def make(rows, ids, lengths, city_gate, flows):
         I = np.concatenate([t[2:] for t in trips])
         A = sp.csr_matrix((np.ones(len(I)), (I, J)), (n, len(trips)))
         size, out = np.asarray(A.sum(0)).ravel(), {}
+        begins, ends_at = np.array([t[2] for t in trips]), np.array([t[-1] for t in trips])
         # Many different trips could explain the same traffic. Start from a guess that favors
         # longer trips and passing through over parking, and let the counts change it.
         length = np.array([sum(lengths[k] for k in t[2:]) for t in trips])
@@ -181,6 +194,10 @@ def make(rows, ids, lengths, city_gate, flows):
             w = first * f.sum() / (first * size).sum()
             for _ in range(rounds):
                 w *= (A.T @ (f / np.maximum(A @ w, 1e-9))) / size
+                for at, parked in ((begins, [t[0] for t in trips]), (ends_at, [t[1] for t in trips])):
+                    parked = np.array(parked, bool)
+                    used = np.bincount(at[parked], w[parked], n)
+                    w[parked] *= np.minimum(1, room / np.maximum(used, 1e-9))[at[parked]]
             out[p] = w
         return A, out
 
