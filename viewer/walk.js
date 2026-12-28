@@ -539,16 +539,16 @@ async function showShops(on) {
 }
 // Sidewalk poems and public art. The module, its styles and its records are fetched the first time
 // the option is turned on, so this bundle carries only the switch.
-const artModule = "../viewer/walk-public-art.js?v=20261228-cast";
+const artModule = "../viewer/walk-public-art.js?v=20261228-foundry";
 let publicArt = null, artLoading = null, artRequest = 0;
 const artShown = () => $("publicArt").checked && !(state.roof && !ride?.pose) && !network?.mode && !utilities?.mode;
 function loadArt() {
   const { Group, Mesh, InstancedMesh, Object3D, Sprite, SpriteMaterial, CanvasTexture, BufferGeometry, BoxGeometry,
     PlaneGeometry, CylinderGeometry, Float32BufferAttribute, MeshBasicMaterial, MeshLambertMaterial,
-    MeshStandardMaterial, SRGBColorSpace, DataTexture, LinearFilter, LinearMipmapLinearFilter, Vector3, DoubleSide, AlwaysDepth } = T;
+    MeshPhysicalMaterial, MeshStandardMaterial, SRGBColorSpace, DataTexture, LinearFilter, LinearMipmapLinearFilter, Vector3, DoubleSide, AlwaysDepth } = T;
   artLoading ??= import(artModule).then((m) => m.walkPublicArt({ Group, Mesh, InstancedMesh, Object3D, Sprite,
     SpriteMaterial, CanvasTexture, BufferGeometry, BoxGeometry, PlaneGeometry, CylinderGeometry,
-    Float32BufferAttribute, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, SRGBColorSpace,
+    Float32BufferAttribute, MeshBasicMaterial, MeshLambertMaterial, MeshPhysicalMaterial, MeshStandardMaterial, SRGBColorSpace,
     DataTexture, LinearFilter, LinearMipmapLinearFilter, Vector3, DoubleSide, AlwaysDepth }, city, {
     drape: (geometry) => drapeGeometry(geometry, terrain),
     level: (p) => terrain.elevationAt(...p), street: (p) => shopStreet(p, ""), inside: (p) => walls.inside(...p),

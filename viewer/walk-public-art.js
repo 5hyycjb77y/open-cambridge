@@ -6,8 +6,10 @@
 // A small set of outdoor works have photo studies. The rest keep their location plaque.
 // Walk passes in the few Three.js classes used here, so this file has no copy of the library.
 import { CATEGORIES, artLinks, artStyles, drawIcon, existed, filterItems, lead, loadPublicArt, mapItems, showArt } from "./public-art.js?v=20261228-cast";
-import { reliefKey, castBronze } from "./valve-reliefs.mjs";
-import { site, studies, approach, makeSculpture, releaseSculpture } from "./public-art-models.mjs";
+import { reliefKey, castBronze } from "./valve-reliefs.mjs?v=20261228-foundry";
+import { site, studies, approach, makeSculpture, releaseSculpture } from "./public-art-models.mjs?v=20261228-foundry";
+
+import { makeSetting } from "./public-art-sites.mjs?v=20261228-foundry";
 
 export const RANGE = 300;
 // Signs over the markers, nearest first. Plain plaques stay visible for the full range.
@@ -117,7 +119,7 @@ function* drawPanel(poem, width, fine) {
     b.fillRect(x - r, y - r, 2 * r, 2 * r);
   }
   // Then the cement's own mottling, from coarse clouds to a sandy grain.
-  for (const [cell, strength] of fine ? [[0.42, 0.3], [0.11, 0.2], [0.026, 0.26]] : [[0.42, 0.26]]) {
+  for (const [cell, strength] of fine ? [[0.42, 0.36], [0.11, 0.32], [0.026, 0.56]] : [[0.42, 0.26]]) {
     const gw = Math.ceil(across / cell), gh = Math.ceil(along / cell), small = canvasOf(gw, gh), n = small.getContext("2d");
     const noise = n.createImageData(gw, gh);
     for (let i = 0; i < noise.data.length; i += 4) {
@@ -136,8 +138,8 @@ function* drawPanel(poem, width, fine) {
   const strokes = Math.round(along * (fine ? 520 : 40));
   for (let i = 0; i < strokes; i++) {
     if (i % 150 === 149) yield settle(b);
-    const y = random() * h, x = random() * w, length = (0.1 + random() * 0.8) * ft;
-    b.strokeStyle = random() < 0.5 ? "rgba(98,94,86,.09)" : "rgba(250,248,242,.12)";
+    const y = random() * h, x = random() * w, length = (0.22 + random() * 1.65) * ft;
+    b.strokeStyle = random() < 0.5 ? "rgba(78,74,68,.19)" : "rgba(250,248,242,.24)";
     b.lineWidth = Math.max(0.5, ft * 0.004);
     b.beginPath();
     b.moveTo(x - length / 2, y);
@@ -173,18 +175,29 @@ function* drawPanel(poem, width, fine) {
     }
   }
   const field = d.getImageData(0, 0, w, h).data;
+  // Taper the stamp towards the bottom of each stroke. Keep the original
+  // coverage in red for the chipped rim and the V section in green.
+  const row = w*4;
+  if (fine) for (let y=2; y<h-2; y++) {
+    if (y%64===63) yield;
+    for (let x=2,i=y*row+8; x<w-2; x++,i+=4) if (field[i]) {
+      const corners=(field[i-8]+field[i+8]+field[i-row*2]+field[i+row*2])*.25;
+      const core=Math.min(field[i-4],field[i+4],field[i-row],field[i+row]);
+      field[i+1]=.42*field[i]+.32*core+.26*corners;
+    }
+  }
   yield;
   // Depth increases into the concrete. Keep the two gradients in tangent space,
   // with canvas rows inverted relative to texture v. No baked light direction.
-  const cement = b.getImageData(0, 0, w, h).data, row = 4*w;
+  const cement = b.getImageData(0, 0, w, h).data;
   // Angular chips as in paving-grain. Write into the binder channel before
   // taking differences so the same flecks scatter light along their edges.
-  const pits = fine ? Math.round(across*along*(970 + worn*610)) : 0;
+  const pits = fine ? Math.round(across*along*(1850 + worn*1000)) : 0;
   for (let k = 0; k < pits; k++) {
     if (k % 1500 === 1499) yield;
     const cx = random()*w, cy = random()*h, skew = random()-0.5;
     const rx = ft*(0.003 + random()**4*0.011), ry = rx*(0.43 + random()*0.57);
-    const chip = 67 + 185*random()**0.72;
+    const chip = 36 + 216*random()**0.69;
     for (let y = Math.max(0, Math.floor(cy-ry)); y <= cy+ry && y < h; y++) {
       const v = (y-cy)/ry;
       for (let x = Math.max(0, Math.floor(cx-1.5*rx)); x <= cx+1.5*rx && x < w; x++) {
@@ -201,27 +214,29 @@ function* drawPanel(poem, width, fine) {
   for (let y = 0, i = 0; y < h; y++) {
     if (y % 24 === 23) yield;
     for (let x = 0; x < w; x++, i += 4) {
-      const v = field[i]/255;
+      const v = field[i+1]/255;
       const left = x ? i-4 : i, right = x+1 < w ? i+4 : i;
       const north = y ? i-row : i, south = y+1 < h ? i+row : i;
       const edgeX = Math.min(x, w-1-x), edgeY = Math.min(y, h-1-y);
       const rim = Math.min(edgeX, edgeY);
       const bevel = Math.max(0, 1-rim/roll), tooled = rim < ft*0.135;
       const grain = random()-0.5;
-      const amplitude = fine ? 0.012*ft*hold*(1+0.49*grain) : 0;
-      const grit = tooled ? 0.001 : 0.006;
-      let dx = amplitude*(field[right]-field[left])/255 + grit*(cement[left]-cement[right]);
-      let dy = amplitude*(field[north]-field[south])/255 + grit*(cement[south]-cement[north]);
+      const amplitude = fine ? 0.021*ft*hold*(1+0.64*grain) : 0;
+      const grit = tooled ? 0.003 : 0.009;
+      let dx = amplitude*(field[right+1]-field[left+1])/255 + grit*(cement[left]-cement[right]);
+      let dy = amplitude*(field[north+1]-field[south+1])/255 + grit*(cement[south]-cement[north]);
       if (edgeX < edgeY) dx += bevel*(x < w/2 ? -1 : 1);
       else dy += bevel*(y < h/2 ? 1 : -1);
       const norm = 127/Math.sqrt(1 + dx*dx + dy*dy);
       // The recess holds dust and receives less skylight. Smooth tooling at the
       // edges exposes less aggregate. Match paving-stone's lip and broom scale.
-      const tone = (cement[i+1] + grain*(tooled ? 8 : 40) + (tooled ? 6 : 0))/255;
+      const stain = Math.max(0, 1-rim/(ft*.29));
+      const dirt = stain*stain*(.14 + grain*.14 + (215-cement[i])*.003);
+      const tone = (cement[i+1] + grain*(tooled ? 32 : 60))/255 - dirt;
       // Crumbled, pale lip around the darker pressed floor.
       const wall = fine && x>1 && y>1 && x<w-2 && y<h-2 ?
-        Math.max(0,(field[i-8]+field[i+8]+field[i-2*row]+field[i+2*row])/1020-v) : 0;
-      const occlusion = 1 + (.94+grain*.5)*wall - (fine ? .46 + .48*grain : .61)*hold*v;
+        Math.max(0,(field[i-8]+field[i+8]+field[i-2*row]+field[i+2*row])/1020-field[i]/255) : 0;
+      const occlusion = 1 + (.87+grain*.66)*wall - (fine ? .77 + .36*grain : .61)*hold*v;
       pixels[i] = 128 + norm*dx;
       pixels[i+1] = 128 + norm*dy;
       pixels[i+2] = 255*tone*tone*occlusion*occlusion*(1-0.64*bevel*bevel);
@@ -249,11 +264,16 @@ function concreteMaps(shader) {
 function bronzeMaps(shader) {
   shader.fragmentShader = shader.fragmentShader.replace("#include <roughnessmap_fragment>",
     "float roughnessFactor = texture2D(normalMap, vNormalMapUv).a;")
+    .replace("#include <metalnessmap_fragment>",
+      "float metalnessFactor = metalness - .36*smoothstep(.38,.76,roughnessFactor);")
     .replace("#include <opaque_fragment>", `
-      // Broad sky reflection on the rubbed metal, even in building shade.
-      vec3 reflected = reflect(-normalize(vViewPosition),normal);
-      float sky = smoothstep(-.4,.85,inverseTransformDirection(reflected,viewMatrix).y);
-      outgoingLight += diffuseColor.rgb * (.24 + sky*(1.-roughnessFactor)*.62);
+      // Broad patch of sky and soft reflected horizon, following the eye.
+      vec3 r = inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
+      float worn = 1.-smoothstep(.26,.64,roughnessFactor);
+      float sky = smoothstep(-.15,.84,r.y);
+      float windowLight = pow(max(0.,dot(r,normalize(vec3(-.5,.76,.35)))),mix(4.,13.,worn));
+      float sheen = (.18 + .44*sky + .82*windowLight)*(.66+.68*worn);
+      outgoingLight += sheen*(diffuseColor.rgb + vec3(.24,.25,.27)*worn*windowLight);
       #include <opaque_fragment>`);
 }
 
@@ -507,7 +527,9 @@ export async function walkPublicArt(T, scene, options) {
   const group = new T.Group(), slabs = new T.Group(), plaques = new T.Group(), signs = new T.Group();
   group.name = "Sidewalk poems and public art";
   group.visible = false;
-  group.add(slabs, plaques, signs, sculptures);
+  const settings = new T.Group();
+  settings.name = "Public art surroundings";
+  group.add(slabs, plaques, signs, sculptures, settings);
   scene.add(group);
 
   // Plates and panels belong only to the art group, never the walker's
@@ -528,11 +550,14 @@ export async function walkPublicArt(T, scene, options) {
         q += dot(q,q.yzx+33.33);
         return fract((q.x+q.y)*q.z);
       }\n`+shader.fragmentShader.replace("#include <color_fragment>", `
-        float sand = grain(floor(repair*290.));
-        float grit = grain(floor(repair*103.+sand*.6));
+        float sand = grain(floor(repair*420.));
+        float grit = grain(floor(repair*131.+sand*.4));
+        float pebble = grain(floor(repair*59.+.2*grit));
         float d = length(repair);
-        diffuseColor.rgb *= (.48 + .79*sand + .31*grit) * (grit < .16 ? .39 : 1.)
-          * (.26+.74*smoothstep(1.,1.04,d+.018*sand));`);
+        float pit = smoothstep(.07,.22,grit+.08*sand);
+        float grooves = sin(188.*d+6.*sin(18.*repair.x+3.*repair.y)+sand);
+        diffuseColor.rgb *= (.36+.76*sand+.34*grit+.16*pebble+.075*grooves)
+          * (.26+.74*pit) * (.13+.87*smoothstep(1.005,1.052,d+.006*sand));`);
   };
   const height = options.drape ? () => 0 : level;
   const geometry = (shape) => {
@@ -609,7 +634,7 @@ export async function walkPublicArt(T, scene, options) {
   function lay(panel) {
     const shape = panel.plate ? plateShape(panel.slab, height, valveFacing(panel.item)) : slabShape(panel.slab, height, 1, 1);
     if (panel.plate) {
-      panel.dry = new T.MeshStandardMaterial({ metalness:.53, polygonOffset:true, polygonOffsetFactor:-3, polygonOffsetUnits:-3 });
+      panel.dry = new T.MeshStandardMaterial({ metalness:.82, polygonOffset:true, polygonOffsetFactor:-3, polygonOffsetUnits:-3 });
       panel.dry.onBeforeCompile = bronzeMaps;
       panel.joint = new T.Mesh(geometry(plateShape(panel.slab, height, 0, true)), collar);
     } else {
@@ -640,18 +665,57 @@ export async function walkPublicArt(T, scene, options) {
     panel.fine = false;
   }
 
-  const active = new Map();
+  const active = new Map(), surroundings = new Map();
+  const sites = [...models, ...panels.filter(p => !p.plate).map(p => p.item)];
+  function tendSettings(x,y,when) {
+    let changed = false;
+    for (const item of sites) {
+      const [a,b] = item.record.slab?.at || item.at;
+      const gap = Math.hypot(a-x,b-y);
+      const near = gap < 88 && existed(item,when);
+      if (near === surroundings.has(item)) continue;
+      if (near) {
+        const setting = makeSetting(T,item,level,seeded);
+        if (setting) {
+          soften(setting);
+          settings.add(setting);
+        }
+        surroundings.set(item,setting);
+      } else {
+        const setting = surroundings.get(item);
+        if (setting) releaseSculpture(setting);
+        surroundings.delete(item);
+      }
+      changed = true;
+    }
+    return changed;
+  }
   function clearModels() {
     for (const model of active.values()) releaseSculpture(model);
     active.clear();
+    for (const setting of surroundings.values()) if (setting) releaseSculpture(setting);
+    surroundings.clear();
   }
   function tendModels(x,y,when) {
-    let changed = false;
+    let changed = tendSettings(x,y,when);
     for (const item of models) {
       const near = Math.hypot(item.at[0]-x,item.at[1]-y) < RANGE && existed(item,when);
-      if (near === active.has(item)) continue;
+      // Transmission redraws the opaque scene. Use it only at reading range.
+      if (near && active.has(item)) {
+        const close = Math.hypot(item.at[0]-x,item.at[1]-y)<46;
+        for (const {material} of active.get(item).children) {
+          if (material.isMeshPhysicalMaterial && close !== (material.transmission>0)) {
+            material.transmission = close ? .58 : 0;
+            material.needsUpdate = changed = true;
+          }
+        }
+        continue;
+      }
+      if (!near && !active.has(item)) continue;
       if (near) {
         const model = makeSculpture(T,item,level);
+        if (Math.hypot(item.at[0]-x,item.at[1]-y)>=46) for (const {material} of model.children)
+          if (material.isMeshPhysicalMaterial) material.transmission = 0;
         soften(model);
         sculptures.add(model);
         active.set(item,model);

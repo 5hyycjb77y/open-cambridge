@@ -594,10 +594,101 @@ test("Quake spans an open walking route and its pick, date, and teardown follow 
   }
 });
 
+test("cast relief packs smooth high points and rough cavities into the same normal map", (t) => {
+  fakePage(t);
+  const size=64;
+  let scan=0;
+  // Synthetic raised ridge flanked by two recesses at four blur scales.
+  const canvas=()=>({getContext:()=>new Proxy(document.createElement("canvas").getContext("2d"),{
+    get(o,key) {
+      if(key!=="getImageData") return o[key];
+      return ()=>{
+        const data=new Uint8ClampedArray(4*size*size), radius=++scan;
+        if(radius<=4) for(let i=0;i<size*size;i++) {
+          const dist=Math.abs(i%size-32);
+          data[4*i]=dist<6 ? 237-radius*18 : dist<10 ? radius*14 : 96;
+        }
+        return {data};
+      };
+    }
+  })});
+  const steps=castBronze("h",size,seeded("h"),canvas);
+  let frame;
+  do frame=steps.next(); while(!frame.done);
+  const {color,normal}=frame.value, crest=4*(32*size+32), groove=crest+28;
+  assert.ok(normal[crest+3]>=66 && normal[crest+3]<102);
+  assert.ok(normal[groove+3]>normal[crest+3]+52);
+  assert.ok(color[crest]>color[groove]);
+  assert.ok(normal[crest-20]<128 && normal[crest+20]>128);
+});
+
+test("library settings follow grade, leave room for poems and disappear with the artwork", async (t) => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async()=>Response.json(data));
+  let when=null;
+  const level=([x,y])=>.02*x-.015*y;
+  const art=await walkPublicArt(T,new T.Scene(),{level,street:()=>null,date:()=>when,labels:labelMaterials});
+  const group=art.group.getObjectByName("Public art surroundings");
+  art.visible=true;
+  for(const id of ["030","031","036"]) {
+    const item=poem(id), slab=item.record.slab;
+    art.update(...slab.at);
+    group.updateMatrixWorld(true);
+    const setting=group.getObjectByName("Setting "+item.key);
+    assert.ok(setting?.getObjectByName(id==="030"?"bricks":id==="031"?"lamp":"details"));
+    const down = new T.Raycaster(new T.Vector3(slab.at[0],level(slab.at)+10,-slab.at[1]),new T.Vector3(0,-1,0));
+    assert.deepEqual(down.intersectObject(setting,true),[]);
+    let released=0;
+    for(const mesh of setting.children) {
+      const {position,uv}=mesh.geometry.attributes;
+      assert.equal(uv.count,position.count);
+      assert.ok(mesh.geometry.index.array.every(i=>i<position.count));
+      if (mesh.name==="details") assert.equal(mesh.geometry.attributes.color.count,position.count);
+      for(let i=0;i<position.count;i++) {
+        const p=mesh.localToWorld(new T.Vector3().fromBufferAttribute(position,i));
+        const rise=p.y-level([p.x,-p.z])-.39;
+        assert.ok(rise>-.25 && rise<4);
+        if(id==="036") assert.ok(Math.abs(position.getX(i))>slab.size[0]/2-.43);
+      }
+      for(const r of [mesh.geometry,mesh.material]) r.addEventListener("dispose",()=>released++);
+    }
+    when=new Date("2001-01-01T12:00:00Z");
+    art.update(...slab.at);
+    assert.equal(released,setting.children.length*2);
+    assert.ok(!setting.parent);
+    when=null;
+  }
+  art.update(...poem("030").record.slab.at);
+  art.visible=false;
+  assert.equal(group.children.length,0);
+});
+
+test("transmission is local to the curved polycarbonate at close range", async (t) => {
+  fakePage(t);
+  t.mock.method(globalThis,"fetch",async()=>Response.json(data));
+  const art=await walkPublicArt(T,new T.Scene(),{level:()=>0,street:()=>null,labels:labelMaterials});
+  art.visible=true;
+  const model=art.group.getObjectByName("Public art studies");
+  for(const key of ["CAC.17.02.1","CAC.17.02.2"]) {
+    const item=art.find(key),[x,y]=item.at;
+    art.update(x,y);
+    const parts=model.children.find(m=>m.children[0].userData.item===item).children;
+    const blue=parts.map(m=>m.material).filter(m=>m.isMeshPhysicalMaterial);
+    assert.equal(blue.length,1);
+    assert.ok(blue[0].clearcoat && blue[0].transmission);
+    art.update(x+64,y);
+    assert.equal(blue[0].transmission,0);
+    art.update(x,y);
+    assert.ok(blue[0].transmission);
+  }
+  art.look({geometry:true});
+  assert.equal(art.group.getObjectByName("Public art surroundings").children.length,0);
+});
+
 test("plain copy and quiet styles", () => {
   const css = read("viewer/public-art.css");
   assert.ok(!/border-left|gradient|text-shadow|box-shadow:[^n]/.test(css));
-  for (const file of ["viewer/public-art-models.mjs", "viewer/valve-reliefs.mjs", "viewer/public-art.css", "viewer/public-art.js", "viewer/walk-public-art.js", "viewer/public-art.test.mjs"])
+  for (const file of ["viewer/public-art-sites.mjs", "viewer/public-art-models.mjs", "viewer/valve-reliefs.mjs", "viewer/public-art.css", "viewer/public-art.js", "viewer/walk-public-art.js", "viewer/public-art.test.mjs"])
     assert.ok(!/[\u2013\u2014\r]/.test(read(file)), file);
   // Poems and City titles are quotations. Everything written here is plain.
   const quoted = new Set([...data.poems.flatMap((p) => [p.poem_text, p.title, p.author, p.location_description]),

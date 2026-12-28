@@ -58,76 +58,128 @@ export function approach(item, phone, clear) {
   return null;
 }
 
-// Materials share the scene lights. A small procedural finish breaks up
-// the polished steel, iron oxide and mineral grains in object space.
+// Object coordinates keep oxide streaks upright and mineral facets fixed
+// as the viewer moves. Only the two benches need the transmission pass.
 const finishes = {
-  rust:[0x9c4929,.72,.28], seam:[0x582e20,.81,.16],
-  bronze:[0x695343,.46,.45], casting:[0x756653,.52,.45], patina:[0x619c99,.55,.42],
-  granite:[0xbfbab4,.91,.02], iron:[0x373941,.59,.36],
-  steel:[0xd8dfe8,.19,.61], blue:[0x144fb9,.24,.21], edge:[0x082764,.29,.2],
-  silver:[0xd8e2df,.31,.32],
+  rust:[0x994324,.87,.09], seam:[0x542a1b,.9,.13],
+  bronze:[0x594335,.36,.68], casting:[0x635140,.43,.65], patina:[0x468f89,.58,.42],
+  granite:[0xbfbab4,.82,.02], iron:[0x303136,.51,.5],
+  steel:[0xd8dfe8,.24,.84], blue:[0x1052cd,.19,0], edge:[0x1d63cb,.19,.18],
+  silver:[0xe2edff,.17,.85],
 };
-function finish(T, name) {
-  const [color,roughness,metalness] = finishes[name];
-  const mat = new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
-  const effect = ({
-    granite: `
-      float grit = hashGrain(floor(p*8.));
-      float veins = hashGrain(floor(p*1.6));
-      diffuseColor.rgb *= (.65 + .74*grit + .22*(veins-.5)) * (grit < .095 ? .49 : 1.);
-      diffuseColor.rgb *= .78 + .22*smoothstep(0.,11.,p.y);`,
-    rust: `
-      diffuseColor.rgb *= .78 + .16*sin(p.x*.31+sin(p.y*.51)) + .23*hashGrain(floor(p*2.));
-      diffuseColor.r += .023*sin(p.y*.12+p.x*.18);`,
-    casting: `
-      float rub = .5+.5*sin(p.x*.08+sin(p.z*.12)*.43);
-      vec3 sky = inverseTransformDirection(normal,viewMatrix);
-      outgoingLight += vec3(.07,.08,.075)*(.42+.25*rub+.66*smoothstep(-1.,.1,sky.y))
-        + vec3(.02,.012,.005)*hashGrain(floor(p*5.));`,
-    bronze: `
-      vec3 sky = inverseTransformDirection(normal,viewMatrix);
-      float rim = pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);
-      outgoingLight *= .64+.36*smoothstep(0.,24.,p.y)+.08*hashGrain(floor(p*2.));
-      outgoingLight += vec3(.17,.145,.108)*(.28*rim+.84*max(0.,sky.y));`,
-    silver: `
-      vec3 r = reflect(-normalize(vViewPosition),normal);
-      outgoingLight += mix(vec3(.04,.06,.04),vec3(.53,.63,.79),smoothstep(-.4,.4,r.y));`,
-    steel: `
-      vec3 r = reflect(-normalize(vViewPosition),normal);
-      float horizon = r.y + .105*sin(12.*r.x+sin(5.*r.z)) + .034*sin(44.*r.y);
-      outgoingLight += mix(vec3(.12,.10,.08),vec3(.53,.63,.79),smoothstep(.0,.11,horizon))
-        * (.45+.26*cos(17.*horizon)) + .32*pow(abs(r.x),18.);`,
-    blue: `
-      float rim = 1.-abs(dot(normal,normalize(vViewPosition)));
-      outgoingLight += vec3(.005,.032,.17)*(.72+pow(rim,2.)+.21*sin(p.x*.52+p.y*.27));`,
-  })[name];
-  if (!effect) return mat;
-  mat.customProgramCacheKey = () => "art-"+name;
-  mat.onBeforeCompile = (shader) => {
-    shader.vertexShader = "attribute vec3 inches; varying vec3 p;\n"+shader.vertexShader
+
+// Mutate roughness and normal before Three evaluates the scene lights.
+const surfaces = {
+  granite: `
+    vec3 chips = floor(p*vec3(6.,7.,6.) + noise3(p*2.)*1.6);
+    float quartz = grain(chips);
+    float mica = grain(floor(1.7*p+quartz*.3));
+    float stone = noise3(p*.49);
+    diffuseColor.rgb *= (.71+.52*quartz+.27*(stone-.5)) * (mica<.14?.5:1.) * (quartz<.09?.41:1.);
+    diffuseColor.rgb += vec3(.12,.102,.09)*smoothstep(.76,.98,mica);
+    diffuseColor.rgb *= .6+.4*smoothstep(-1.,8.,p.y);
+    roughnessFactor = .92-.39*quartz*quartz;
+    normal = normalize(normal + mat3(viewMatrix)*vec3(quartz-.5,grain(chips.yzx)-.5,mica-.5)*.37);`,
+  rust: `
+    float mill = noise3(p*.11);
+    float streak = noise3(p*vec3(.78,.027,.45)+mill*.36);
+    float runs = noise3(p*vec3(.31,.013,.21));
+    float flake = grain(floor(p*5.));
+    float oxide = clamp(.23*mill+.32*streak+.29*runs+.09*flake+.066,0.,1.);
+    diffuseColor.rgb = mix(vec3(.098,.027,.014),vec3(.48,.131,.047),oxide*oxide);
+    diffuseColor.rgb *= .66+.34*smoothstep(0.,13.,p.y);
+    roughnessFactor = .72+.26*flake;
+    normal = normalize(normal + mat3(viewMatrix)*vec3(flake-.5,mill-.5,streak-.5)*.13);`,
+  steel: `
+    float curl = length(p.xy-vec2(sign(p.x)*27.,9.))+p.z*.35;
+    float brush = sin(curl*13.+2.7*sin(curl*3.)+3.*noise3(p*1.7));
+    float grit = grain(floor(p*16.));
+    roughnessFactor = .21+.044*brush+.092*grit;
+    normal = normalize(normal+mat3(viewMatrix)*vec3(.009*brush,.013*(grit-.5),.012*sin(curl*15.)));`,
+  iron: `
+    float wear = noise3(p*.91);
+    diffuseColor.rgb *= .68+.71*wear+.15*grain(floor(p*8.));
+    diffuseColor.r += .031*smoothstep(.71,.91,wear);
+    roughnessFactor += .18*(wear-.35);`,
+  patina: `
+    float verdigris = noise3(.45*p)*.71+.29*grain(floor(p*3.));
+    diffuseColor.rgb=mix(vec3(.072,.048,.03),vec3(.082,.44,.38),smoothstep(.16,.76,verdigris));`,
+};
+const reflections = {
+  bronze: `
+    float rub = .44*noise3(p*.27)+.56*noise3(p*1.3);
+    float gloss = pow(max(0.,dot(r,normalize(vec3(.4,.25,.8)))),13.);
+    outgoingLight *= .58+.64*rub;
+    outgoingLight += vec3(.15,.128,.097)*(.12+rim*.45+sky*.42+.61*gloss)*(.53+.74*rub);
+    outgoingLight *= .54+.46*smoothstep(0.,12.,p.y);`,
+  silver: `
+    float glint = pow(max(0.,dot(r,normalize(vec3(.22,.6,-.62)))),10.);
+    outgoingLight += mix(vec3(.035,.047,.034),vec3(.65,.78,1.),smoothstep(-.4,.28,r.y)) + 1.8*glint;`,
+  steel: `
+    float wave = r.y+.12*sin(14.*r.x+sin(7.*r.z))+.035*sin(28.*r.y);
+    vec3 reflected = mix(vec3(.17,.135,.103),vec3(.58,.68,.9),smoothstep(-.09,.12,wave));
+    reflected *= .73+.24*sin(wave*23.+r.x*7.)+.12*cos(wave*45.);
+    float shine = pow(max(0.,1.-abs(wave-.12)),24.);
+    outgoingLight += (reflected+.66*shine+.5*pow(abs(r.x),21.))*(.58+.42*smoothstep(0.,4.,p.y));`,
+  iron: `outgoingLight += vec3(.047,.063,.071)*(.22+sky*.68+rim*.42);`,
+  patina: `outgoingLight += vec3(.045,.15,.13)*(.4+sky+rim);`,
+  blue: `
+    float glow = pow(rim,2.);
+    outgoingLight += vec3(.003,.051,.23)*(.51+glow*1.68+.21*sin(p.x*.31+p.y*.33));
+    float light = noise3(p*.117)*.65+noise3(p*.32)*.35;
+    outgoingLight *= .51+.71*light;
+    outgoingLight += vec3(.043,.085,.18)*smoothstep(.4,.96,light)*(.29+sky);`,
+};
+
+function finish(T,name) {
+  const [color,roughness,metalness]=finishes[name];
+  const options={color,roughness,metalness,side:T.DoubleSide};
+  const mat=name==="blue" ? new T.MeshPhysicalMaterial({...options,
+    transmission:.58, thickness:.061, ior:1.58, attenuationColor:0x81b3ff,
+    attenuationDistance:.16, clearcoat:1, clearcoatRoughness:.13}) : new T.MeshStandardMaterial(options);
+  const surface=surfaces[name], shine=reflections[name==="casting"?"bronze":name];
+  if (!surface && !shine) return mat;
+  mat.customProgramCacheKey=()=>"art-"+name;
+  mat.onBeforeCompile=shader=>{
+    shader.vertexShader="attribute vec3 inches; varying vec3 p;\n"+shader.vertexShader
       .replace("#include <begin_vertex>", "#include <begin_vertex>\np = inches;");
-    const early = name==="granite" || name==="rust";
-    const anchor = early ? "#include <color_fragment>" : "#include <opaque_fragment>";
-    shader.fragmentShader = `varying vec3 p;
-      float hashGrain(vec3 q) {
+    shader.fragmentShader=`varying vec3 p;
+      float grain(vec3 q) {
         q = fract(q * .1031);
         q += dot(q,q.yzx+33.33);
         return fract((q.x+q.y)*q.z);
-      }\n`+shader.fragmentShader.replace(anchor,early ? anchor+ "\n"+effect : effect+"\n"+anchor);
+      }
+      float noise3(vec3 q) {
+        vec3 a=floor(q), f=smoothstep(vec3(0.),vec3(1.),fract(q));
+        vec3 x=vec3(1,0,0), y=x.zxy, z=x.yzx;
+        return mix(mix(mix(grain(a),grain(a+x),f.x),mix(grain(a+y),grain(a+x+y),f.x),f.y),
+          mix(mix(grain(a+z),grain(a+x+z),f.x),mix(grain(a+y+z),grain(a+1.),f.x),f.y),f.z);
+      }
+      `+shader.fragmentShader;
+    if (surface) shader.fragmentShader=shader.fragmentShader.replace("#include <normal_fragment_maps>",
+      "#include <normal_fragment_maps>\n"+surface);
+    if (shine) shader.fragmentShader=shader.fragmentShader.replace("#include <opaque_fragment>",`
+      vec3 r = inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
+      float rim = 1.-min(1.,abs(dot(normal,normalize(vViewPosition))));
+      float sky = smoothstep(-.04,.68,r.y);
+      ${shine}
+      #include <opaque_fragment>`);
   };
   return mat;
 }
 
 // Indexed parametric patches, batched by finish. Each patch has its own
 // normals so sheet edges stay sharp. The model stays in local coordinates.
-function workshop() {
+export function workshop(withUV=false) {
   const parts = new Map();
   function patch(mat,n,m,point) {
-    if (!parts.has(mat)) parts.set(mat,{xyz:[],tri:[]});
-    const {xyz,tri} = parts.get(mat);
+    if (!parts.has(mat)) parts.set(mat,{xyz:[],tri:[],uv:[]});
+    const {xyz,tri,uv} = parts.get(mat);
     for(let j=0;j<=m;j++) for(let i=0;i<=n;i++) {
       const k=xyz.length/3;
-      xyz.push(...point(i/n,j/m));
+      const p=point(i/n,j/m);
+      xyz.push(p[0],p[1],p[2]);
+      if (withUV) uv.push(p[3]??i/n,p[4]??j/m);
       if (i && j) tri.push(k-n-2,k-n-1,k,k,k-1,k-n-2);
     }
   }
@@ -291,8 +343,8 @@ function artesian({patch,beam}) {
   patch("steel",40,12,(t,v)=>[30+3*cos(t*turn)*sin(pi*v),22+2*v+1.4*sin(t*turn)*sin(pi*v),7-21*v]);
   for(const x of [-30,-11,11,30]) for(const y of abs(x)>20 ? [27] : [21,33]) {
     const z=-9-3*(y-27)/8+4*(x/31)**2+.46;
-    patch("silver",12,4,(t,v)=>[x+.48*cos(t*turn)*v,y+.48*sin(t*turn)*v,z+.26*(1-v)]);
-    patch("silver",12,4,(t,v)=>[x+.39*cos(t*turn)*v,16.8+.75*(x/34)**2,5+(y-27)+.39*sin(t*turn)*v]);
+    patch("silver",12,4,(t,v)=>[x+.51*cos(t*turn)*v,y+.51*sin(t*turn)*v,z+.29*sqrt(1-v*v)]);
+    patch("silver",12,4,(t,v)=>[x+.42*cos(t*turn)*v,16.74+.75*(x/34)**2+.21*sqrt(1-v*v),5+(y-27)+.42*sin(t*turn)*v]);
   }
 }
 

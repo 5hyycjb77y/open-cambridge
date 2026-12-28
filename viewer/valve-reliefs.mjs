@@ -240,8 +240,10 @@ function casting(g, key) {
   g.restore();
 }
 
-// Round the cast edges at two scales. Central differences on this same
-// surface drive the tangent normals. No photograph is sampled at runtime.
+// The same shaped relief drives the color, burnishing, cavities and normals.
+// Let the large forms rise smoothly, keeping the fine incisions in the casting.
+const clamp = x => Math.max(0, Math.min(1,x));
+
 export function* castBronze(key, size, random, canvas) {
   if (!(key in keys)) throw new Error("Missing Drawn Water study");
   const source = canvas(size,size), g = source.getContext("2d",{willReadFrequently:true});
@@ -249,51 +251,101 @@ export function* castBronze(key, size, random, canvas) {
   pattern(g,key,random);
   casting(g,key);
   const soft = canvas(size,size).getContext("2d",{willReadFrequently:true});
+  const count = size*size, heights = new Float32Array(count);
   function blur(radius) {
+    soft.globalCompositeOperation = "copy";
     soft.filter = "blur(" + radius*size/200 + "px)";
     soft.drawImage(source,0,0);
-    return soft.getImageData(0,0,size,size).data;
+    const rgba = soft.getImageData(0,0,size,size).data;
+    const field = new Uint8Array(count);
+    for(let i=0; i<count; i++) field[i]=rgba[4*i];
+    return field;
   }
-  // Short burnished marks follow foot traffic across the high parts.
-  for (let n=0;n<135;n++) {
-    const x=random()*200,y=random()*200;
-    g.beginPath();
-    g.moveTo(x,y);
-    g.lineTo(x+random()*11,y-6-random()*7);
-    g.lineWidth=.13+random()*.46;
-    g.strokeStyle="rgba(240,232,210,.17)";
-    g.stroke();
-  }
-  const fine = blur(.45);
+  const fine = blur(.51);
   yield;
-  const wide = blur(3.2), heights = new Float32Array(size*size);
-  const color = new Uint8ClampedArray(4*size*size), normal = new Uint8ClampedArray(color.length);
-  const copper = key==="q" || key==="p", green = "njv".includes(key);
-  for(let i=0;i<heights.length;i++) {
-    const x=i%size,y=Math.floor(i/size);
-    const ripple=Math.sin(x*.31+Math.sin(y*.19))+Math.cos(y*.14+Math.sin(x*.25));
-    heights[i]=.53*fine[4*i]+.47*wide[4*i]+(random()-.5)*4+2.7*ripple;
-  }
+  const bevel = blur(1.34);
   yield;
+  const dome = blur(3.9);
+  yield;
+  const broad = blur(8.4);
+  yield;
+  // Parallel hairlines in small irregular fans, as on the lip of the CRLS lid.
+  soft.globalCompositeOperation="source-over";
+  soft.filter="none";
+  soft.clearRect(0,0,size,size);
+  soft.scale(size/200,size/200);
+  for (let n=0;n<78;n++) {
+    const x=random()*200,y=random()*200, slope=.6+random()*1.1;
+    for (let j=0;j<18;j++) {
+      const t=random()*9, len=.3+random()**2*10;
+      soft.lineWidth=.11+random()*.24;
+      soft.strokeStyle="rgba(255,255,255,"+(.12+random()*.7)+")";
+      soft.beginPath();
+      const start=y+random()*4;
+      soft.moveTo(x+t,start);
+      soft.lineTo(x+t+len,start-len*slope+random()*.6);
+      soft.stroke();
+    }
+  }
+  const scuffs=soft.getImageData(0,0,size,size).data;
+  // Each pour has different islands of oxidation, from broad patches to
+  // small cloudy deposits. Interpolate at the same scale on either map.
+  const salts=Array.from({length:3},(_,k)=>{
+    const n=7<<k, grid=Float32Array.from({length:(n+1)**2},()=>2*random()-1);
+    return (x,y)=>{
+      const a=x*n/size,b=y*n/size,j=Math.floor(b)*(n+1)+Math.floor(a);
+      const u=a%1,v=b%1;
+      return (grid[j]*(1-u)+grid[j+1]*u)*(1-v)+(grid[j+n+1]*(1-u)+grid[j+n+2]*u)*v;
+    };
+  });
+  const copper = key==="q" || key==="p", green = "jv".includes(key);
+  const dark = "hoktL".includes(key);
+  const scale = 200/size;
   for(let y=0,i=0; y<size; y++) {
-    if (y%32===31) yield;
+    if (y%40===39) yield;
     for(let x=0; x<size; x++,i++) {
-      const diff = (step) => (heights[i-step]-heights[i+step])*size/31000;
-      const dx=x && x<size-1 ? diff(1) : 0, dy=y && y<size-1 ? -diff(size) : 0;
-      const norm=127/Math.sqrt(1+dx*dx+dy*dy), h=heights[i], j=i*4;
-      const grain=random()-.5, edge=h-wide[j];
-      const cloud=Math.sin(x*.056+Math.sin(y*.08)*3)+Math.sin(y*.047+x*.021);
-      const polish=Math.min(1,Math.max(0,(h-92+edge*1.8)/101));
-      const patina=Math.max(0,1-polish*3)*(green ? .9 : .32)*Math.max(0,cloud*.55+grain);
-      const tone=Math.max(14,32+h*.42+edge*.54+cloud*8+grain*27+polish*25);
-      color[j]=tone*(copper?1.4:green?.91:1.04)+polish*9-patina*18;
-      color[j+1]=tone*(copper?.93:.96)+patina*12;
-      color[j+2]=tone*(copper?.64:green?.99:.84)+patina*13;
+      const a=x*scale-100,b=y*scale-100,r2=a*a+b*b;
+      // Preserve the machined outside seam. Roll the lips of the casting.
+      let relief = .21*fine[i]+.33*bevel[i]+.29*dome[i]+.17*broad[i];
+      if (key==="h") {
+        // The eye swells under its lid. The pendant tear is convex too.
+        const lens = (x,y) => Math.max(0,1-x*x-y*y)**1.4;
+        relief += 42*lens((a-2)/53,(b+10)/24)+62*lens((a-4)/21,(b+13)/22)
+          + 68*lens((a-37+.16*(b-34))/11,(b-34)/18)
+          + 40*lens((a+22)/38,(b+39-.009*(a+13)**2)/7);
+      }
+      const cast = salts[2](x,y)*2+salts[1](x,y);
+      heights[i]=(r2>7700 ? .71*fine[i]+.29*bevel[i] : relief)
+        + cast*2.7 + (random()-.5)*3.25 - scuffs[4*i+3]*.054;
+    }
+  }
+  const color = new Uint8ClampedArray(4*count), normal = new Uint8ClampedArray(color.length);
+  for(let y=0,i=0; y<size; y++) {
+    if (y%24===23) yield;
+    for(let x=0; x<size; x++,i++) {
+      const j=4*i,h=heights[i],a=x*scale,b=y*scale;
+      const l=x?heights[i-1]:h, r=x+1<size?heights[i+1]:h;
+      const t=y?heights[i-size]:h, d=y+1<size?heights[i+size]:h;
+      const dx=(l-r)*size/22900,dy=(d-t)*size/22900;
+      const norm=127/Math.sqrt(1+dx*dx+dy*dy);
+      // Signed curvature of the sand cast surface, plus longer range occlusion.
+      const crest=(4*h-l-r-t-d)*.014+(bevel[i]-dome[i])*.019;
+      const cavity=clamp((broad[i]-bevel[i])*.013-crest*.25+(dome[i]-fine[i])*.004);
+      const rim=(a-100)**2+(b-100)**2>7600;
+      const clouds=salts[0](x,y)*1.23+salts[1](x,y)+salts[2](x,y)*.84;
+      const grain=random()-.5, scuff=scuffs[j+3]/390;
+      const polish=clamp((h-115)*.0063+crest*.44+clouds*.102+scuff*.98);
+      const oxide=cavity*cavity*clamp(.65+clouds*.4+grain*.32)*(green?.69:key==="n"?.44:.15);
+      const metal=(dark?80:green?92:copper?118:103)+clouds*9+grain*18;
+      const tone=(metal+polish*39+scuff*76)*(1-(rim?.69:.36)*cavity);
+      color[j]=tone*(copper?1.17:green?.91:dark?.97:1.01)+polish*8-oxide*17;
+      color[j+1]=tone*(copper?.87:green?1.02:.96)+oxide*52;
+      color[j+2]=tone*(copper?.71:green?1:dark?.94:.89)+oxide*43;
       color[j+3]=255;
       normal[j]=128+dx*norm;
       normal[j+1]=128+dy*norm;
       normal[j+2]=128+norm;
-      normal[j+3]=156-83*polish+grain*27;
+      normal[j+3]=Math.max(66,140+grain*25+50*cavity-68*polish-scuff*14);
     }
   }
   return { color:new Uint8Array(color.buffer), normal:new Uint8Array(normal.buffer), w:size,h:size };
