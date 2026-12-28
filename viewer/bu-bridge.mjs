@@ -596,6 +596,14 @@ const V = [(north[0] - south[0]) / R, (north[1] - south[1]) / R];
 export const railLevel = (u) => 11.4 + (0.6 * Math.max(-300, Math.min(R + 150, u))) / R;
 const railAt = (x, y) => (x - south[0]) * V[0] + (y - south[1]) * V[1];
 const piers = Array.from({ length: 7 }, (_, i) => 12 + (i * (R - 14)) / 6);
+// The ends of each river pier under the rail bridge, for boats to steer clear of.
+export const railPiers = piers.slice(1, 6).map((u) =>
+  [-29.6, 46.6].map((t) => {
+    const a = u + t * (E[0] * V[0] + E[1] * V[1]),
+      b = 8.5 + t * (E[1] * V[0] - E[0] * V[1]);
+    return [south[0] + V[0] * a - V[1] * b, south[1] + V[1] * a + V[0] * b];
+  }),
+);
 
 // Handoff for another layer that brings its own track and trains, such as the
 // Grand Junction layer proposed in #113. The structure stays. The other layer

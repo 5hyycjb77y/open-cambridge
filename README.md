@@ -52,6 +52,8 @@ This independent volunteer project uses a December 23, 2026 snapshot with 12,920
 
 [See typical traffic by time of day](https://burhanazeem.github.io/open-cambridge/traffic/) from Harvard Square to Kendall Square. Follow a simulated car until it parks or leaves the map, and explore simulated crashes based on historical rates. [What is measured and what is estimated](traffic/README.md).
 
+[Walk along the Charles](https://burhanazeem.github.io/open-cambridge/walk.html?light=morning#point=-1613,-3439) to see simulated crews row from each boathouse and MIT's dinghies sail, on water that follows typical or live wind and flow. [Sources and limits](river/README.md).
+
 ## Try it locally
 
 Run these commands in a fresh checkout with Python 3.13. The example and the checks use only the standard library. No accounts or package installation required.

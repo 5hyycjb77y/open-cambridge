@@ -20,15 +20,15 @@ export const moorings = [
   [2290, 337, 17, 2.4],
   [2530, 410, 23, -2.25, true],
   [2610, 550, 24, -2.1, true],
+  [2700, 392, 14, 2.3],
   [2780, 326, 12.5, 2.4],
   [2800, 324, 12.5, 2.4],
   [2820, 320, 12.5, 2.4],
   [2840, 318, 12.5, 2.4],
-  [2940, 392, 14, 2.3],
-  [3020, 410, 21, 2.5],
   [3120, 300, 12.5, 2.4],
   [3143, 306, 12.5, 2.4],
   [3170, 316, 12.5, 2.4],
+  [3240, 470, 21, 2.5],
   [3260, 389, 18, 2.3],
   [3420, 336, 15, -1.85, true],
   [3480, 391, 16, -1.88, true],
@@ -39,9 +39,15 @@ export const moorings = [
   [5200, 500, 23, 1.74, true],
   [5350, 430, 24, 1.79, true],
   [5460, 390, 19, 1.82, true],
-  [6000, 525, 21, -2, true],
-  [6280, 365, 18, -1.74, true],
+  [6000, 760, 21, -2, true],
+  [6280, 640, 18, -1.74, true],
 ];
+
+// The boats on moorings, as [east, north, half length]. The rest are under sail.
+export const moored = moorings.filter((m) => !m[4]).map(([station, delta, length]) => {
+  const p = sample(station, -delta);
+  return [p.x, p.y, length / 2];
+});
 
 // Cross sections from the transom to the bow of a 12½-foot hull. Scale
 // individual boats about their waterline. The keel is below the surface.
@@ -166,10 +172,12 @@ function flotilla(scene, material, group) {
   return boats;
 }
 
-export function addRiver(scene) {
+// Walk leaves out the still boats under sail, because its own ones move.
+export function addRiver(scene, sails = true) {
   const material = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
   const groups = new Map();
   moorings.forEach((spec, i) => {
+    if (spec[4] && !sails) return;
     const key = Math.floor(spec[0] / 1200);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push([i, spec]);
