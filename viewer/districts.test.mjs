@@ -47,6 +47,14 @@ async function fixture() {
 
 const { B, byRow, streets, shapes } = await fixture();
 
+test("skyline and block selection respect the same terrain requirement as fitted walls", () => {
+  for (const [row, study] of plans) {
+    const b = byRow.get(row);
+    assert.equal(districtStudy(b, true), study, String(row));
+    assert.equal(districtStudy(b, false), study.requiresTerrain ? undefined : study, String(row));
+  }
+});
+
 test("every study has a unique, current, previously generic wall", () => {
   assert.equal(wanted.size, plans.length);
   assert.equal(byRow.size, plans.length);

@@ -2,7 +2,7 @@
 
 Open [Walk](../walk.html), choose **Architecture tour** in the places menu and pick a view. Try the florist on Brattle Street, Simmons Hall, the Kendall/MIT canopy, the two sides of the Main Library and the Registry of Deeds. You can move around, look up, switch to a roof view or select a building to see its parcel and the illustration note.
 
-**Square and campus façades** in Settings controls these drawings. **Geometry** bypasses all building illustration layers. The Charles Circuit also uses these façades along the course. The standalone Memorial Drive ride keeps its own scenery.
+**Square and campus façades** in Settings controls these drawings. **Geometry** bypasses all building illustration layers. The Charles Circuit uses some of these façades along the course. The 38 higher education drawings require terrain in Walk and stay off in Circuit. The standalone Memorial Drive ride keeps its own scenery.
 
 A link such as `walk.html?light=day#district=sever` sets the position, direction and light. Append `~roof` or `~roof~geometry` to compare the same place from above. Use `walk.html?districts=0#district=sever` to isolate the new layer while retaining earlier illustrations. The terrain fix for the river path is independent. These public views are composed for the camera. A viewpoint or an illustrated door gives no indication of actual public access.
 
@@ -37,9 +37,10 @@ I used destinations, campus entrances, transfers between transit and walking, st
 | [Society of Saint John the Evangelist](society-of-st-john.md) | 1 | 1 | 0 |
 | [Cambridge Skating Club](skating-club.md) | 1 | 1 | 0 |
 | [Longfellow House](longfellow-house.md) | 1 | 1 | 0 |
-| **Total** | **248** | **206** | **42** |
+| [Higher education](../viewer/higher-ed/SOURCES.md) | 38 | 34 | 4 |
+| **Total** | **286** | **240** | **46** |
 
-The 248 entries include **244 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
+The 286 entries include **282 buildings and four overhead walkway rows**. The latter are 3444, 3452, 15504 and 15695. The existing parcel URL system gives building rows a direct link. For the four walkways, use the live selection card for the specific row. Each group has its own source notes. The most detailed places have purpose-built openings and profiles. Other blocks use a fitted kit with a building-specific schedule. These illustrations express proportions, color and material. They contain estimated details, interiors, signage, roof features and equipment. No photographs were turned into textures.
 
 ## Keeping the base intact
 
@@ -47,7 +48,7 @@ The source is the [December 23, 2026 snapshot](sites.dat), SHA-256 `0d7957915d24
 
 - [The registry](../viewer/districts.mjs) checks identity and claims eligible walls before the distant worker. A missing expected mesh falls back to the ordinary view. The coverage tests check existing Mass Ave, Harvard, Memorial, pilot, landmark and circuit work. Rows claimed by those drawings are outside the new schedules. The citywide coverage CSV measures the existing base pass and is unchanged.
 - The [face fit](../viewer/district-frames.mjs) groups connected wall triangles. It uses the footprint to determine outside and, where a raised wing projects over the ground floor, a vote from three cross-sections. Distances are local US survey feet. Windows, masonry, signs and shaped trim retain the original picking row. The store and gallery scenes behind the glass are invented. Selected entrances include short paving connections and the surrounding walks include a small [sample of bicycle racks](DISTRICT-SQUARES.md#frontage-kit-and-cycle-parking).
-- Thirty-six footprint illustrations have explicit height or underside adjustments. These operate on local display copies only when the source height still matches. Roof accents can extend above a shell. The parcel card identifies the illustration. Structure, overlap weights, public records, navigable surfaces and comparisons of zoning entitlements remain separate. Decorative stairs, ramps and doors have no new collision geometry.
+- Forty footprint illustrations have explicit height or underside adjustments. These operate on local display copies only when the source height still matches. Roof accents can extend above a shell. The parcel card identifies the illustration. Structure, overlap weights, public records, navigable surfaces and comparisons of zoning entitlements remain separate. Decorative stairs, ramps and doors have no new collision geometry.
 - The Riverside Boat Club porch is open. The display copy moves its outer river wall back to the measured house wall and omits the two short ends. The City solid, picking and navigation footprint stay closed.
 - The Kendall station displays a canopy instead of a solid wall under its roof. The dated construction fence is omitted only with the matching canopy and fence path. Its navigation footprint remains solid. Two adjacent Carleton studies, 18211 and 18213, are reused from [the waterfront schedule](memorial-buildings.json) when both relevant settings are on. They do not count toward the new studies.
 - The new wall and window batches follow the same level floor as their building. Upright supports extend down to the local pavement on hills. Ground surfaces are triangulated on the terrain grid, including the long path triangles by the boathouse. Bare-earth data can be coarse at bridges and retaining walls.
