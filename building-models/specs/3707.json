@@ -1,0 +1,635 @@
+{
+ "address": "261 Brookline St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3707,
+ "lot": "97-112",
+ "building_id": "719-28",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762162.5014076235,
+   2955640.185099556
+  ],
+  "x_axis_deg": 141.9379602863518,
+  "z0_navd88_ft": 15.452725000000118
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/70/81.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "613c24c8639b3b3387db5cbe0598033a47e972ba1e10b397c8fb7fcb326cfa78"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5463",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1276.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      1120.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      240.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1120.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "d29db218e04d6070abed03844bcec5075ed1ebc8",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1175,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.0,
+   "within_1ft": 0.991,
+   "over_3ft": 0.008,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1175,
+   "covered": 0.969,
+   "median_ft": 0.51,
+   "bias_ft": -0.21,
+   "within_1ft": 0.793,
+   "over_3ft": 0.003
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1350,
+   "assessor_sqft": 1276,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 67
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "261 Brookline St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.1,
+    21.4,
+    22.4
+   ],
+   "A.fr": [
+    -14.1,
+    -21.6,
+    22.4
+   ],
+   "A.bl": [
+    17.4,
+    21.4,
+    22.4
+   ],
+   "A.br": [
+    17.4,
+    -21.6,
+    22.4
+   ],
+   "A.r0": [
+    1.6,
+    -5.5,
+    30.5
+   ],
+   "A.r1": [
+    1.6,
+    5.3,
+    30.5
+   ],
+   "B.fl": [
+    -20.1,
+    7.9,
+    12.8
+   ],
+   "B.fr": [
+    -20.1,
+    -8.6,
+    12.8
+   ],
+   "B.bl": [
+    -14.1,
+    7.9,
+    13.6
+   ],
+   "B.br": [
+    -14.1,
+    -8.6,
+    13.6
+   ],
+   "d1.fl": [
+    -17.0,
+    6.2,
+    23.9
+   ],
+   "d1.fr": [
+    -17.0,
+    -4.7,
+    25.1
+   ],
+   "d1.bl": [
+    -7.4,
+    6.2,
+    23.9
+   ],
+   "d1.br": [
+    -7.4,
+    -4.7,
+    25.1
+   ],
+   "d1.r0": [
+    -17.0,
+    -0.2,
+    27.6
+   ],
+   "d1.r1": [
+    -7.4,
+    -0.2,
+    27.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "front",
+    "at": -21.7,
+    "z": 2.6,
+    "span": [
+     -5.8,
+     -1.5
+    ],
+    "count": 7,
+    "run": 0.9,
+    "back": 2.9542957223896336,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -12.9,
+      15.85
+     ],
+     [
+      -12.9,
+      19.98
+     ],
+     [
+      -13.02,
+      20.69
+     ],
+     [
+      16.47,
+      20.5
+     ],
+     [
+      16.6,
+      -20.41
+     ],
+     [
+      -12.9,
+      -20.59
+     ],
+     [
+      -12.9,
+      -17.13
+     ],
+     [
+      -14.62,
+      -16.1
+     ],
+     [
+      -14.7,
+      15.55
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.5152,
+       -0.0005,
+       31.5134
+      ],
+      [
+       0.5117,
+       0.0032,
+       29.5595
+      ],
+      [
+       0.0041,
+       -0.5024,
+       33.2188
+      ],
+      [
+       0.0022,
+       0.5101,
+       33.5013
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.04,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -14.7,
+      10.93
+     ],
+     [
+      -14.7,
+      15.72
+     ],
+     [
+      -14.62,
+      15.72
+     ],
+     [
+      -14.54,
+      -16.15
+     ],
+     [
+      -14.9,
+      -15.93
+     ],
+     [
+      -14.9,
+      -10.77
+     ],
+     [
+      -19.0,
+      -7.97
+     ],
+     [
+      -19.1,
+      1.31
+     ],
+     [
+      -19.1,
+      7.23
+     ]
+    ],
+    "top": 13.1,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.04,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     [
+      -14.5,
+      -5.57
+     ],
+     [
+      -14.53,
+      5.94
+     ],
+     [
+      -6.86,
+      5.96
+     ],
+     [
+      -6.83,
+      -5.55
+     ]
+    ],
+    "base": 20.8,
+    "top": {
+     "planes": [
+      [
+       -0.0018,
+       -0.5864,
+       27.5953
+      ],
+      [
+       -0.059,
+       0.6817,
+       27.4397
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.86,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -12.9,
+     -18.86,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.86,
+    "z": [
+     14.95,
+     20.15
+    ],
+    "turn": [
+     -12.9,
+     -18.86,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.83,
+     -0.0,
+     9.83
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     1.85,
+     -20.5,
+     90.35
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.83,
+     -0.0,
+     9.83
+    ],
+    "width": 2.9,
+    "z": [
+     14.95,
+     20.15
+    ],
+    "turn": [
+     1.85,
+     -20.5,
+     90.35
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.34,
+     -5.11,
+     5.11,
+     15.34
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.54,
+     0.04,
+     -179.82
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -15.34,
+     -5.11,
+     5.11,
+     15.34
+    ],
+    "width": 2.9,
+    "z": [
+     14.99,
+     20.19
+    ],
+    "turn": [
+     16.54,
+     0.04,
+     -179.82
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.9,
+     9.08,
+     -49.94
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -19.1,
+     4.27,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -19.05,
+     -3.33,
+     0.62
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.95,
+     -9.37,
+     55.67
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -14.9,
+     -13.35,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -14.7,
+     13.32,
+     0.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#6c94b0",
+   "trim": "#dcd4bc",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

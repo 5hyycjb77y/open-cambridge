@@ -1,6 +1,7 @@
 // Boston, seen across the Charles from Cambridge, its bridges and the drone. boston/build.py makes
 // the data: mapped outlines, measured roof heights, ground, trees and one picture of the streets.
-// Everything here is a light shell for a distant view. Nobody can walk in Boston.
+// Everything here is a light shell for a distant view. Boston is off the map, like Somerville: it has no
+// streets to walk, records to open or search results, and the drone stops at the usual edge.
 import * as T from "three";
 import earcut from "earcut";
 import { art } from "./architecture.js";

@@ -1,0 +1,707 @@
+{
+ "address": "7 Fulkerson St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 16683,
+ "lot": "34-4",
+ "building_id": "421-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767736.575841224,
+   2960724.086739325
+  ],
+  "x_axis_deg": 170.19594881574184,
+  "z0_navd88_ft": 8.79263333333317
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0132/IMG_1525_132620.JPG",
+    "taken": "2018-12-03",
+    "server_date": null,
+    "sha256": "46936cb8ecc8a9587ad0e88c4e447f0a61525f6ca497284c9a7599c760f307bb"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_1731_11229.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1731",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,083"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      973.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      2110.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      973.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "957fa632ca09f56379556b7035a471f73f273acd",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 423,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": 0.0,
+   "within_1ft": 0.962,
+   "over_3ft": 0.026,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 423,
+   "covered": 1.0,
+   "median_ft": 0.22,
+   "bias_ft": -0.19,
+   "within_1ft": 0.927,
+   "over_3ft": 0.047
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 922,
+   "assessor_sqft": 973,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 72
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "7 Fulkerson St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.2,
+    12.1,
+    33.5
+   ],
+   "A.fr": [
+    -19.2,
+    -10.9,
+    33.5
+   ],
+   "A.bl": [
+    21.3,
+    12.1,
+    33.5
+   ],
+   "A.br": [
+    21.3,
+    -10.9,
+    33.5
+   ],
+   "B.fl": [
+    -15.7,
+    -10.9,
+    32.3
+   ],
+   "B.fr": [
+    -15.7,
+    -13.9,
+    32.3
+   ],
+   "B.bl": [
+    2.8,
+    -10.9,
+    31.3
+   ],
+   "B.br": [
+    2.8,
+    -13.9,
+    31.3
+   ],
+   "B.r0": [
+    -8.8,
+    -13.9,
+    33.7
+   ],
+   "B.r1": [
+    -8.8,
+    -10.9,
+    33.7
+   ],
+   "c1.fl": [
+    -4.7,
+    1.0,
+    38.6
+   ],
+   "c1.fr": [
+    -4.7,
+    -1.8,
+    38.6
+   ],
+   "c1.bl": [
+    -2.4,
+    1.0,
+    38.6
+   ],
+   "c1.br": [
+    -2.4,
+    -1.8,
+    38.6
+   ],
+   "c2.fl": [
+    13.5,
+    4.0,
+    36.4
+   ],
+   "c2.fr": [
+    13.5,
+    2.7,
+    36.4
+   ],
+   "c2.bl": [
+    15.9,
+    4.0,
+    36.4
+   ],
+   "c2.br": [
+    15.9,
+    2.7,
+    36.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      20.7,
+      11.8
+     ],
+     [
+      20.2,
+      -10.1
+     ],
+     [
+      2.0,
+      -9.8
+     ],
+     [
+      1.9,
+      -12.9
+     ],
+     [
+      -18.3,
+      -12.7
+     ],
+     [
+      -18.7,
+      -7.1
+     ],
+     [
+      -21.2,
+      -4.6
+     ],
+     [
+      -21.1,
+      1.9
+     ],
+     [
+      -18.7,
+      4.1
+     ],
+     [
+      -18.5,
+      11.4
+     ]
+    ],
+    "top": 33.5,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.96,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -4.7,
+     -2.6,
+     -1.8,
+     1.0
+    ],
+    "z": [
+     32.5,
+     38.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     13.5,
+     15.9,
+     2.7,
+     4.0
+    ],
+    "z": [
+     32.7,
+     36.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -18.6,
+     7.75,
+     -1.57
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.33,
+     20.53
+    ],
+    "turn": [
+     -18.6,
+     7.75,
+     -1.57
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     25.17,
+     30.37
+    ],
+    "turn": [
+     -18.6,
+     7.75,
+     -1.57
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -21.15,
+     -1.35,
+     -0.88
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.33,
+     20.53
+    ],
+    "turn": [
+     -21.15,
+     -1.35,
+     -0.88
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     25.17,
+     30.37
+    ],
+    "turn": [
+     -21.15,
+     -1.35,
+     -0.88
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.94,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -19.95,
+     -5.85,
+     45.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.94,
+    "z": [
+     15.33,
+     20.53
+    ],
+    "turn": [
+     -19.95,
+     -5.85,
+     45.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.94,
+    "z": [
+     25.17,
+     30.37
+    ],
+    "turn": [
+     -19.95,
+     -5.85,
+     45.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -18.5,
+     -9.9,
+     4.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.33,
+     20.53
+    ],
+    "turn": [
+     -18.5,
+     -9.9,
+     4.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     25.17,
+     30.37
+    ],
+    "turn": [
+     -18.5,
+     -9.9,
+     4.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.55,
+     4.55
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     11.1,
+     -9.95,
+     89.06
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.55,
+     4.55
+    ],
+    "width": 2.9,
+    "z": [
+     15.33,
+     20.53
+    ],
+    "turn": [
+     11.1,
+     -9.95,
+     89.06
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.55,
+     4.55
+    ],
+    "width": 2.9,
+    "z": [
+     25.17,
+     30.37
+    ],
+    "turn": [
+     11.1,
+     -9.95,
+     89.06
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.48,
+     5.48
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     20.45,
+     0.85,
+     178.69
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.48,
+     5.48
+    ],
+    "width": 2.9,
+    "z": [
+     15.33,
+     20.53
+    ],
+    "turn": [
+     20.45,
+     0.85,
+     178.69
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.48,
+     5.48
+    ],
+    "width": 2.9,
+    "z": [
+     25.17,
+     30.37
+    ],
+    "turn": [
+     20.45,
+     0.85,
+     178.69
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#7c746c",
+   "trim": "#dcdcdc",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

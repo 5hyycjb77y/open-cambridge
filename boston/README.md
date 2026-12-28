@@ -1,6 +1,6 @@
 # Boston across the river
 
-Walk draws Boston and a little of Brookline as a view from Cambridge: from the riverbank, the bridges and the drone. It covers Allston, Boston University, Kenmore Square, the Fenway, Back Bay, Beacon Hill, the West End and downtown. You can fly over it. You cannot walk in it, and its buildings have no records to open.
+Walk draws Boston and a little of Brookline as a view from Cambridge: from the riverbank, the bridges and the drone. It covers Allston, Boston University, Kenmore Square, the Fenway, Back Bay, Beacon Hill, the West End and downtown. It is scenery beyond the edge of the map. As with Somerville and the other neighbors, it has no streets to walk or drive, no records to open and no search results, and the drone stops 1,500 feet past the last mapped street. No other page draws it.
 
 It loads the first time a visitor comes within 900 feet of the Charles or takes off with the drone, and adds about 820 KB. In rain and mist the haze still closes in.
 

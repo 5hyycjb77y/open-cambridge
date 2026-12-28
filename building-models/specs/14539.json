@@ -1,0 +1,395 @@
+{
+ "address": "36 Essex St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14539,
+ "lot": "90-86",
+ "building_id": "551-22",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763874.2012977776,
+   2958934.3684596866
+  ],
+  "x_axis_deg": -28.25500332133251,
+  "z0_navd88_ft": 10.433049999999836
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_5221_153628.JPG",
+    "taken": "2020-10-07",
+    "server_date": null,
+    "sha256": "e19a4771240c6d4fa655df45f29c5dcda6b9293e73067cf6c76c8de2141fb13b"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_4618_12370.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4618",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,463"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      649.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      651.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      10.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      651.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      651.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c7cf2c1c9dc0742ff477a45b89ba607251a12e1c",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 572,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 572,
+   "covered": 1.0,
+   "median_ft": 0.23,
+   "bias_ft": -0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 676,
+   "assessor_sqft": 649,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 43
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "36 Essex St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.0,
+    11.9,
+    26.4
+   ],
+   "A.fr": [
+    -17.0,
+    -12.1,
+    25.7
+   ],
+   "A.bl": [
+    17.0,
+    11.9,
+    26.4
+   ],
+   "A.br": [
+    17.0,
+    -12.1,
+    25.7
+   ],
+   "A.r0": [
+    -17.0,
+    0.5,
+    34.4
+   ],
+   "A.r1": [
+    17.0,
+    0.5,
+    34.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      15.68,
+      -10.78
+     ],
+     [
+      -15.68,
+      -10.78
+     ],
+     [
+      -15.68,
+      10.78
+     ],
+     [
+      15.68,
+      10.78
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.013,
+       0.693,
+       34.1778
+      ],
+      [
+       0.01,
+       -0.7016,
+       34.8328
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.39,
+     5.39
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.68,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.39,
+     5.39
+    ],
+    "width": 2.9,
+    "z": [
+     16.75,
+     21.95
+    ],
+    "turn": [
+     15.68,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.39
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.68,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.39,
+     5.39
+    ],
+    "width": 2.9,
+    "z": [
+     16.96,
+     22.16
+    ],
+    "turn": [
+     -15.68,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.45,
+     0.0,
+     10.45
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -10.78,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.45,
+     0.0,
+     10.45
+    ],
+    "width": 2.9,
+    "z": [
+     16.75,
+     21.95
+    ],
+    "turn": [
+     0.0,
+     -10.78,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.68,
+    "box": [
+     3.79,
+     6.99,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -15.68,
+    "z": 2.8,
+    "span": [
+     3.09,
+     7.69
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#5c3c38",
+   "trim": "#e4dca4",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

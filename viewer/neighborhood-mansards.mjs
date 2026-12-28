@@ -294,3 +294,19 @@ export function mansards(f, p) {
       return false;
   }
 }
+
+// The lower additions sometimes stop a full storey short of the
+// main roof. Keep a single row of sashes below their own cornice.
+export function lowWing(f, p) {
+  const { row, w, h, base } = f;
+  if (base || h < 9 || h >= 19) return;
+  const frame = row === 5635 ? 0x676352 : gray;
+  const n = Math.max(1, Math.round(w / 9.5)), sill = Math.min(4.24, h * 0.29);
+  const height = Math.min(6.14, h - sill - 1.96);
+  watertable(f, p, Math.min(sill - 0.94, 2.68), chalk);
+  cornice(f, p, chalk, 0.88);
+  for (let i = 0; i < n; i++) {
+    const a = w * (i + 0.5) / n;
+    doubleHung(f, p, a, sill, 3.06, height, chalk, frame, row === 5528 ? 0x87372c : undefined);
+  }
+}

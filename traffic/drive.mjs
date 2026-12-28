@@ -28,13 +28,15 @@ function corners(city) {
 }
 
 // One car's whole line of travel. Each leg covers the turn into its street and the street itself.
-export function route(city, car, setback, slots = {}) {
+export function route(city, car, setback, slots = {}, paths) {
   const points = [], at = [], legs = [], last = car.legs.length - 1;
-  const add = ([x, y]) => {
-    const p = points.at(-1), step = p ? Math.hypot(x - p[0], y - p[1]) : 0;
-    if (p && step < 0.05) return;
-    points.push([x, y]);
-    at.push(p ? at.at(-1) + step : 0);
+  const add = (point) => {
+    const p = points[points.length - 1];
+    const step = p ? Math.hypot(point[0] - p[0], point[1] - p[1]) : 0;
+    if (p && step < 0.05) return false;
+    points.push(point);
+    at.push(p ? at[at.length - 1] + step : 0);
+    return true;
   };
   car.legs.forEach(({ k, a, b }, i) => {
     const s = city.streets[k], L = s.length, room = (n) => Math.min(0.38 * L, (setback.get(n) ?? 12) + 8);
@@ -50,10 +52,31 @@ export function route(city, car, setback, slots = {}) {
       const size = Math.hypot(bx - ax, by - ay) || 1, o = off(d);
       return [x + ((by - ay) / size) * o, y - ((bx - ax) / size) * o];
     };
-    const end = Math.max(to, from + 1), first = put(from), start = at.at(-1) ?? 0;
+    const end = Math.max(to, from + 1), start = at[at.length - 1] ?? 0;
+    const steps = Math.max(1, Math.ceil((end - from) / 9));
+    const sample = (j) => put(from + ((end - from) * j) / steps);
+    // Through trips on the same lane have identical street samples.
+    // Share only immutable coordinates. Turns, curb spaces, endpoints
+    // and running distances all belong to the individual trip.
+    let lanePath;
+    if (paths && i > 0 && i < last) {
+      const lanes = (paths[k] ??= new Map()), offset = off(from);
+      lanePath = lanes.get(offset);
+      if (!lanePath) {
+        const line = [], gaps = [0];
+        for (let j = 0; j <= steps; j++) {
+          const p = Object.freeze(sample(j));
+          line.push(p);
+          if (j) gaps[j] = Math.hypot(p[0] - line[j - 1][0], p[1] - line[j - 1][1]);
+        }
+        lanePath = { line, gaps, tangent: put(Math.min(end, from + 3)) };
+        lanes.set(offset, lanePath);
+      }
+    }
+    const first = lanePath ? lanePath.line[0] : put(from);
     if (i) {
       // Swing through the corner on a curve that leaves one lane and joins the next.
-      const p = points.at(-1), q = points.at(-2) ?? p, r = put(Math.min(end, from + 3));
+      const p = points[points.length - 1], q = points[points.length - 2] ?? p, r = lanePath?.tangent ?? put(Math.min(end, from + 3));
       const ux = p[0] - q[0], uy = p[1] - q[1], vx = r[0] - first[0], vy = r[1] - first[1], cross = ux * vy - uy * vx;
       const gx = first[0] - p[0], gy = first[1] - p[1], reach = Math.hypot(gx, gy);
       let t = Math.abs(cross) > 0.2 * Math.hypot(ux, uy) * Math.hypot(vx, vy) ? ((gx * vy - gy * vx) / cross) * Math.hypot(ux, uy) : reach / 2;
@@ -62,8 +85,20 @@ export function route(city, car, setback, slots = {}) {
       for (let j = 1; j < 8; j++) { const f = j / 8, g = 1 - f; add([g * g * p[0] + 2 * g * f * mid[0] + f * f * first[0], g * g * p[1] + 2 * g * f * mid[1] + f * f * first[1]]); }
     }
     const turned = at.length;
-    const steps = Math.max(1, Math.ceil((end - from) / 9));
-    for (let j = 0; j <= steps; j++) add(put(from + ((end - from) * j) / steps));
+    if (lanePath) {
+      // A point too close to the preceding one can be skipped. Its
+      // successor then needs the distance from the last accepted point.
+      let kept = add(first);
+      for (let j = 1; j <= steps; j++) {
+        if (kept && lanePath.gaps[j] >= 0.05) {
+          points.push(lanePath.line[j]);
+          at.push(at[at.length - 1] + lanePath.gaps[j]);
+        } else kept = add(lanePath.line[j]);
+      }
+    } else {
+      add(first);
+      for (let j = 1; j <= steps; j++) add(sample(j));
+    }
     legs.push({ k, start, enter: at[Math.min(turned, at.length - 1)], end: at.at(-1) });
   });
   return { points, at, legs, length: at.at(-1) };
@@ -78,9 +113,10 @@ export function pose(path, d) {
 export function wanted(city, car, path, minute) {
   if (minute <= car.start) return 0;
   if (minute >= car.end) return path.length;
-  const { state } = locate(city, car, minute);
+  // Once a car has arrived it waits at the end of this street until
+  // leave. No need to interpolate its map coordinates to learn that.
   const i = car.legs.findIndex((l) => minute < l.leave), { start, end } = path.legs[i], l = car.legs[i];
-  return state === "waiting" || minute >= l.arrive ? end : start + ((end - start) * (minute - l.start)) / (l.arrive - l.start || 1);
+  return minute >= l.arrive ? end : start + ((end - start) * (minute - l.start)) / (l.arrive - l.start || 1);
 }
 
 const across = (a, b) => Math.abs(Math.sin(a - b)) > 0.6;
@@ -88,11 +124,11 @@ const across = (a, b) => Math.abs(Math.sin(a - b)) > 0.6;
 // Cars near one place. kindOf(car) names the body, which sets how long the car is.
 // blocked(street, space) leaves out curb already filled by something else in the scene.
 export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
-  const leaving = new Map();
+  const leaving = new Map(), paths = [];
   city.streets.forEach((s, k) => leaving.set(s.from, [...(leaving.get(s.from) ?? []), k]));
   const setback = corners(city), cars = new Map(), curb = new Map(), released = new Set();
   const inTheWay = []; // {x, y, size} of anything in the road that the model does not drive
-  let last = null, source = null, listed = -Infinity, listedAt = [0, 0], nearby = [];
+  let last = null, source = null, listed = -Infinity, listedAt = [0, 0], lastRange;
 
   // Give each parked car the nearest free curb space on its block, from the parking study.
   // With none free it turns off into a lot, garage or driveway instead.
@@ -150,7 +186,7 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
     const near = (n) => (setback.get(n) ?? 12) + 8;
     const leaves = c.trip.startsParked && !(done && c.trip.endsParked) ? park(first.k, first.a * L, 0, one ? L * 0.6 : Math.max(0.3 * L, L - near(city.streets[first.k].to) - 12)) : null;
     const spots = [leaves, c.trip.endsParked ? park(end.k, end.b * M, one ? Math.min(M, (leaves?.d ?? first.a * M) + 20) : Math.min(0.6 * M, near(city.streets[end.k].from) + 12), M) : null];
-    const path = route(city, c, setback, { start: spots[0], end: spots[1] }), kind = kindOf(c);
+    const path = route(city, c, setback, { start: spots[0], end: spots[1] }, paths), kind = kindOf(c);
     const car = { car: c, id: c.id, kind, size: LENGTH[kind], path, spots, d: wanted(city, c, path, minute), speed: 0, leg: 0, fresh: true };
     cars.set(c.id, car);
     return car;
@@ -219,23 +255,29 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
     if (carsAt !== source) released.clear();
     source = carsAt;
     last = minute;
-    // Looking through every car in the city is the slow part, so do it only now and then.
-    if (Math.abs(minute - listed) > 0.02 || Math.hypot(x - listedAt[0], y - listedAt[1]) > 60) {
+    // Refresh a moving view only at the normal time or distance step.
+    // Starting a ride or resizing can change its radius without moving.
+    let arrivals = false;
+    if (lastRange !== range || Math.abs(minute - listed) > 0.02 || Math.hypot(x - listedAt[0], y - listedAt[1]) > 60) {
       listed = minute;
+      lastRange = range;
       listedAt = [x, y];
-      nearby = carsAt(minute, AHEAD).filter((c) => {
-        if (cars.has(c.id) || released.has(c.id)) return false;
+      for (const c of carsAt(minute, AHEAD, x, y, range)) {
+        if (cars.has(c.id) || released.has(c.id)) continue;
         const p = locate(city, c, minute);
-        return p.state !== "gone" && Math.hypot(p.x - x, p.y - y) < range;
-      });
-      for (const c of nearby) take(c, minute);
+        if (p.state !== "gone" && Math.hypot(p.x - x, p.y - y) < range) take(c, minute);
+      }
       for (const [id, o] of cars) {
         const p = pose(o.path, o.d);
         if (Math.hypot(p.x - x, p.y - y) > range + 150) drop(id);
+        else if (o.fresh) arrivals = true;
       }
     }
     // New arrivals line up behind whoever is already there before anyone sees them.
-    if ([...cars.values()].some((o) => o.fresh)) { for (let n = 0; n < 4; n++) step(minute, 0); for (const o of cars.values()) o.fresh = false; }
+    if (arrivals) {
+      for (let n = 0; n < 4; n++) step(minute, 0);
+      for (const o of cars.values()) o.fresh = false;
+    }
     step(minute, dt);
     const out = [];
     for (const o of cars.values()) {

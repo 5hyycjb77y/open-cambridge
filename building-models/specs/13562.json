@@ -1,0 +1,349 @@
+{
+ "address": "128 Clifton St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13562,
+ "lot": "269-112",
+ "building_id": "29-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   754332.98574288,
+   2969999.283263333
+  ],
+  "x_axis_deg": -178.15166420532077,
+  "z0_navd88_ft": 9.481608333333288
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_5094_153932.JPG",
+    "taken": "2024-11-06",
+    "server_date": null,
+    "sha256": "2935f75ad1e79252d3fa6fef4782060507b2cc220d958199721674900569b94a"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21749_21443.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21749",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "ALUMNM-VINYL"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,520"
+     ],
+     [
+      "Year Built",
+      "1972"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1760.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      320.0
+     ],
+     [
+      "SBM",
+      "Semi-Basement Fin",
+      1760.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "99bf23781d8ff7334b3089cedb27e0d15051dac4",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 3307,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.01,
+   "within_1ft": 0.999,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 3307,
+   "covered": 1.0,
+   "median_ft": 0.37,
+   "bias_ft": -0.37,
+   "within_1ft": 0.999,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2052,
+   "assessor_sqft": 1760,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 61
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "128 Clifton St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -29.2,
+    20.2,
+    12.8
+   ],
+   "A.fr": [
+    -29.2,
+    -20.3,
+    12.8
+   ],
+   "A.bl": [
+    29.3,
+    20.2,
+    12.8
+   ],
+   "A.br": [
+    29.3,
+    -20.3,
+    12.8
+   ],
+   "A.r0": [
+    -29.2,
+    -0.1,
+    21.2
+   ],
+   "A.r1": [
+    29.3,
+    -0.1,
+    21.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      27.53,
+      -18.63
+     ],
+     [
+      -27.53,
+      -18.63
+     ],
+     [
+      -27.53,
+      18.63
+     ],
+     [
+      27.53,
+      18.63
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0006,
+       -0.4153,
+       21.2267
+      ],
+      [
+       -0.0,
+       0.4174,
+       21.2731
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.97,
+     -4.66,
+     4.66,
+     13.97
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     27.53,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -22.94,
+     -13.77,
+     -4.59,
+     4.59,
+     13.77,
+     22.94
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     18.63,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.97,
+     -4.66,
+     13.97
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -27.53,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -22.94,
+     -13.77,
+     -4.59,
+     4.59,
+     13.77,
+     22.94
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -18.63,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -27.53,
+    "box": [
+     3.06,
+     6.26,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -27.53,
+    "z": 2.8,
+    "span": [
+     2.36,
+     6.96
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d6cec4",
+   "trim": "#f2f2f0",
+   "roof": "#6a6866"
+  },
+  "fill": false
+ }
+}

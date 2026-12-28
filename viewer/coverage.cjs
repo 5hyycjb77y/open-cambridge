@@ -34,6 +34,7 @@ function csv(rows, fields = Object.keys(rows[0])) {
     "\n"
   );
 }
+const measuredHouses = () => JSON.parse(read("walk/house-details/index.json")).rows;
 const num = (v) => (v ? 1 : 0);
 const sum = (rows, f) => rows.reduce((n, r) => n + (Number(f(r)) || 0), 0);
 const cmp = (a, b) => (a === b ? 0 : a < b ? -1 : 1);
@@ -117,7 +118,7 @@ async function loadSnapshot(api) {
     } of [...tiles, ...models.tiles])
       assert.equal(await api.ensureTiles((a + c) / 2, (b + d) / 2), 0, "Missing or corrupt mesh tile");
     // Measured houses load only near the walker, not at every tile center.
-    const details = JSON.parse(read("walk/house-details/index.json")).rows;
+    const details = measuredHouses();
     for (const { origin: [x, y] } of Object.values(details))
       assert.equal(await api.ensureTiles(x, y), 0, "Missing or corrupt house detail");
     assert.equal(sum(data.B, (b) => api.hasOpenings(b)), Object.keys(details).length, "Unmatched house details");
@@ -236,8 +237,10 @@ function closeView(api, group, b, skip, mats, streets) {
   }
   group.clear();
   if (api.hasOpenings(b)) {
-    // The finished model brings its own sash, trim, doors and porches.
-    assert(b.windows && body && !panes && !trim && !entries, "Second set of openings on row " + row);
+    // The finished model brings its own sash, trim, doors and porches. It
+    // can also have no glass at all, if its photo shows blank walls.
+    assert.equal(b.windows, measuredHouses()[row].panes, "Glazing count mismatch on row " + row);
+    assert(body && !panes && !trim && !entries, "Second set of openings on row " + row);
     return {
       close_layout: "measured", window_bays: "", glass_planes: b.windows, trim_instances: "",
       shop_bays: 0, shop_planes: 0, shop_doors: 0, entry_added: 0, ...noGuide,
@@ -363,6 +366,9 @@ function aggregate(street, rows) {
   const added = all.filter((r) => !r.original_pilot);
   const count = (f) => sum(all, (r) => num(f(r)));
   const newer = (f) => sum(added, (r) => num(f(r)));
+  // Measured layouts supply their own walls and trim, even on a blank
+  // elevation. Do not infer regular window bays or extra doors from them.
+  const hasDetail = (r) => r.close_layout === "measured" || r.entry_added || r.window_bays || r.trim_instances;
   return {
     street,
     bldg: all.length,
@@ -394,8 +400,8 @@ function aggregate(street, rows) {
     new_canopies: newer((r) => r.hood_or_canopy),
     new_with_posts: newer((r) => r.porch_posts),
     new_with_bay_trim: newer((r) => r.bay_trim_count),
-    new_either_detail: newer((r) => r.entry_added || r.window_bays || r.trim_instances),
-    new_without_detail: newer((r) => !r.entry_added && !r.window_bays && !r.trim_instances),
+    new_either_detail: newer(hasDetail),
+    new_without_detail: newer((r) => !hasDetail(r)),
     site_hints: newer((r) => r.site_hint),
     batch_candidates: newer((r) => r.batch_candidate),
   };
