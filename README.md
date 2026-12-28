@@ -28,6 +28,7 @@ Try the [79-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yar
 
 ## Help get a block right
 
+- **Know a door, window or roof?** [Draw your block](https://burhanazeem.github.io/open-cambridge/buildings/) shows existing drawings and a few checks to try. Pick one wall and [compare notes](https://github.com/burhanazeem/open-cambridge/issues/173).
 - **Spotted a mistake?** [Point it out](https://github.com/burhanazeem/open-cambridge/issues/new?template=evidence.md). A place, a date and a source or [photo you took](evidence/README.md) can be enough. No coding required.
 - **Want a first task?** [Pick a small one](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Astarter) or [check a building](https://burhanazeem.github.io/open-cambridge/verify/).
 - **Starting something?** [See who's working on what](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+-label%3Aparcel-review+sort%3Aupdated-desc) and [post your plan](https://github.com/burhanazeem/open-cambridge/issues/new?template=working-on.md). Start right away. Nobody owns a block.
@@ -84,6 +85,7 @@ python3 envelopes.py
 python3 street_build.py
 python3 walk/check_facades.py
 python3 walk/check_porches.py
+python3 buildings/build.py
 python3 check_project.py --viewer
 ```
 
