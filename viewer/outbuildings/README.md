@@ -1,7 +1,7 @@
 # Detached buildings in Walk
 
 On the December 23, 2026 Cambridge snapshot, Illustrated adds detail
-to 330 existing outbuildings on 323 residential parcels. Switch to
+to 328 existing outbuildings on 321 residential parcels. Switch to
 Geometry to see the City's model or its flat footprint extrusion.
 The two views use the same building rows, addresses and collision data.
 
@@ -38,7 +38,7 @@ exterior ring and a separate eligible main house. Reconcile new claims
 against [the work notes](https://github.com/burhanazeem/open-cambridge/issues/173)
 and [building ledger](../../docs/audit/landmarks.csv) before extending this set.
 
-Of the original 1,212 candidates, 147 retained drawings use City meshes and 51 keep a
+Of the original 1,212 candidates, 146 retained drawings use City meshes and 50 keep a
 flat extrusion. On 132 more, the 2021 laser data supports a change in
 pitch. These include 92 gables, 21 hips and 19 single slopes. The
 footprint and peak remain fixed. The fitter checks ground returns and
@@ -58,7 +58,7 @@ silently move the opening around the corner. Solid raised panels and
 paired leaves share the trim batch with the houses. No rooms or lights
 are inferred.
 
-City aerials inform 111 roof colors. Two image dates help reject strong
+City aerials inform 110 roof colors. Two image dates help reject strong
 shadows and changes in cover. [Individual observations](evidence.json)
 record exceptions, including 17 sites withheld from the older scan
 because of apparent changes, occlusion or uncertain identity. An omission
