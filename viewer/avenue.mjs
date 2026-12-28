@@ -267,6 +267,8 @@ export function* skylineSteps({ group, all, near, x, y, mobile, skylineRange = 0
   const mesh = new T.Mesh(geo, material);
   mesh.name = corridor ? "Avenue distance" : "Neighborhood distance";
   mesh.userData.rows = rows.subarray(0, face);
+  // These follow the survey shape, roof included. The others are walls alone.
+  mesh.userData.modeled = plan.filter(({ model }) => model).map(({ b }) => b[4]);
   group.add(mesh);
   return mesh;
 }

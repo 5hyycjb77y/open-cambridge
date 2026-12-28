@@ -81,6 +81,7 @@ export function droneModel() {
 
   return {
     group,
+    at: craft.position,
     pose(d, { floor, normal, seat, night }) {
       craft.visible = !seat;
       craft.position.set(d.x, d.z, -d.y);

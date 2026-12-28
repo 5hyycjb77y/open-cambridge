@@ -119,6 +119,7 @@ import { frameRide, rideHeading, seatRide } from "./ride-camera.js";
 import { column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
+import { farCitySteps } from "./far-city.mjs";
 import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
 import { bikeCard } from "./bikes.js";
 import { walkTrains, CONSISTS } from "./walk-trains.js";
@@ -830,7 +831,8 @@ function advanceDrive(dt) {
   if (needsBlock(pose.at, anchor, pendingCenter)) loadBlock().catch(error);
 }
 // Drone: the visitor becomes a small camera drone over the same streets (viewer/drone.mjs).
-let drone = null, roofs = null, below = null;
+let drone = null, roofs = null, below = null, beyond = null, shownBlock = null;
+const droneRange = () => innerWidth < 700 ? 4500 : 9000;
 const pads = {};
 const survey = (x, y) => {
   const land = terrain.elevationAt(x, y);
@@ -865,10 +867,20 @@ function flyOff() {
   hideTreeCard();
   showTrainCard(null);
   held.clear();
+  const s0 = at();
   roofs ??= roofMap(renderer);
   drone ??= droneModel();
-  below ??= farGround(streets, water, terrain);
-  city.add(drone.group, below.mesh);
+  below ??= farGround(streets, water, terrain, innerWidth < 700);
+  if (!beyond) {
+    beyond = new T.Group();
+    beyond.name = "City from the air";
+    runSlices(farCitySteps({
+      buildings: B, trees: streets.trees, from: [s0.x, s0.y], terrain, compact: innerWidth < 700, group: beyond,
+      heightOf: (b) => (state.districts ? districtHeight(b) : illustrationHeight(b)) || bankPeaks.get(b[4]) || 0,
+      colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
+    }), () => true).catch(console.error);
+  }
+  city.add(drone.group, below.group, beyond);
   // Start over the street, clear of awnings and front steps.
   const s = nav.sample(pos), craft = launch(s.x, s.y, terrain.elevationAt(s.x, s.y), state.yaw);
   ride = { drone: true, craft, pose: { at: [s.x, s.y] }, yaw: state.yaw, target: { route: s.name }, seat: false, orbit: 0, elevation: 0, zoom: 1 };
@@ -896,7 +908,16 @@ function advanceDrone(dt) {
   const stick = sticks(held, pads, gamepad), before = ride.craft;
   const typing = document.activeElement?.matches?.("input, select, textarea");
   roofs.update(solids, before.x, before.y);
-  below.update(before.x, before.y);
+  below.update(before.x, before.y).catch(console.error);
+  const far = beyond.userData.city;
+  if (far) {
+    if (shownBlock !== solids) {
+      shownBlock = solids;
+      far.hide([...(solids.userData.drawn ?? []), ...(skyline?.userData.modeled ?? [])]);
+    }
+    far.see(before.x, before.y, droneRange());
+    far.tint(state.light === "autumn" ? 0xffb060 : 0xffffff);
+  }
   const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey);
   if (toBridge(before, next, 1.4) < Infinity) Object.assign(next, { x: before.x, y: before.y, z: before.z, vx: 0, vy: 0, vz: 0 });
   // Streets are only mapped around Cambridge. Hold the drone at that edge.
@@ -912,10 +933,14 @@ function advanceDrone(dt) {
   if (next.capped && !before.capped) notice("400 ft up, the usual legal limit for a drone.");
   ride.craft = next;
   ride.pose = { at: [next.x, next.y] };
-  const yaw = ride.seat ? next.yaw : rideHeading(ride.yaw, next.yaw, dt);
+  // The view turns with the drone. After a look around, it swings back behind once you fly on.
+  if (!ride.dragging && ride.orbit && (stick.turn || stick.ahead || stick.side)) {
+    ride.orbit = Math.atan2(Math.sin(ride.orbit), Math.cos(ride.orbit)) * Math.exp(-2.6 * dt);
+    if (Math.abs(ride.orbit) < 0.002) ride.orbit = 0;
+  }
   // Keep drawing while the propellers turn.
   dirty = true;
-  ride.yaw = yaw;
+  ride.yaw = next.yaw;
   if (performance.now() > (ride.streetWait ?? 0)) {
     ride.streetWait = performance.now() + 500;
     ride.target.route = nav.sample(road).name;
@@ -950,7 +975,8 @@ function landDrone(message, dropOff) {
   const { pose, yaw, orbit } = ride;
   ride = null;
   drone.group.removeFromParent();
-  below.mesh.removeFromParent();
+  below.group.removeFromParent();
+  beyond.removeFromParent();
   delete document.body.dataset.riding;
   delete pads.left;
   delete pads.right;
@@ -1533,6 +1559,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       worker.postMessage(ids);
       return worker;
     }, courtInView(x, y)) : null;
+  const drawnRows = [...group.map((b) => b[4]), ...gone, ...(cleared < 0 ? [] : B.filter((b) => !keep(b)).map((b) => b[4]))];
   // Killian Court can span the edge of the loaded block. Keep its far wings
   // out of the background wall batch as well.
   const loaded = nextBankRows || pilot.size ? new Set(group) : null;
@@ -1802,6 +1829,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     retiring.detach(ground, solids, trees);
   }
   ground = g;
+  h.userData.drawn = [...drawnRows, ...(nextBankRows ?? [])];
   // Keep the URL preference when a plan or Geometry hides estimates.
   $("stopSigns").disabled = !illustratedStreet;
   $("stopSigns").checked = illustratedStreet && state.stopSigns;
@@ -2775,12 +2803,14 @@ function draw() {
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
   if (ride?.drone) {
-    if (cam.near !== STREET_NEAR) {
-      cam.near = STREET_NEAR;
-      cam.updateProjectionMatrix();
-    }
     cam.up.set(0, 1, 0);
     poseDrone();
+    // Seeing for miles needs finer depth. Nothing is close to the lens up here except the drone.
+    const nearPlane = ride.craft.z - terrain.elevationAt(s.x, s.y) > 60 && (ride.seat || cam.position.distanceTo(drone.at) > 4.4) ? 2 : STREET_NEAR;
+    if (cam.near !== nearPlane) {
+      cam.near = nearPlane;
+      cam.updateProjectionMatrix();
+    }
   } else if (ride?.pose && ride.car) {
     if (cam.near !== STREET_NEAR) {
       cam.near = STREET_NEAR;
@@ -2879,7 +2909,7 @@ function draw() {
     if (!roof && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light))
       city.fog.density = streetDensity(city.fog.density, distance, state.light === "springAfterRain");
   }
-  const far = state.plain || roof ? 1450 : 2200;
+  const far = ride?.drone ? droneRange() + 500 : state.plain || roof ? 1450 : 2200;
   if (cam.far !== far) {
     cam.far = far;
     cam.updateProjectionMatrix();
@@ -2889,7 +2919,7 @@ function draw() {
   // Looking across the roofs, thin the street's haze until it only softens the edge of the city.
   if (ride?.drone) {
     const up = clamp((ride.craft.z - terrain.elevationAt(s.x, s.y) - 20) / 130, 0, 1);
-    city.fog.density += (Math.min(city.fog.density, 0.00085) - city.fog.density) * up;
+    city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * up;
   }
   visibleTrim(solids, cam, shadowFade.value);
   skybox.position.copy(cam.position);
@@ -4589,6 +4619,7 @@ function controls(locate) {
     canvas.setPointerCapture(e.pointerId);
     if (ride) {
       pointer = [e.clientX, e.clientY, ride.orbit, ride.elevation];
+      ride.dragging = true;
       return;
     }
     if (!utilities.mode && !network.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
@@ -4640,8 +4671,12 @@ function controls(locate) {
       }
     }
     pointer = null;
+    if (ride) ride.dragging = false;
   };
-  canvas.onpointercancel = () => (pointer = null);
+  canvas.onpointercancel = () => {
+    pointer = null;
+    if (ride) ride.dragging = false;
+  };
   canvas.addEventListener(
     "wheel",
     (e) => {

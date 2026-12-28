@@ -1,9 +1,11 @@
 // Ground for the view from the air. Walk draws pavement and lawns about 900 ft out, which is as far
 // as anyone on the street can see. From above, the same mapped streets, paths, parking, water and
-// trees continue here as one flat drawing laid over the hills, just under the detailed block.
+// trees continue here as flat drawings laid over the hills: a sharper one that follows the drone,
+// and one of the whole city beneath it.
 import * as T from "three";
+import { runSlices } from "./slices.mjs";
 
-const SPAN = 4800, CELLS = 80, SIZE = 2048, MOVE = 420, UNDER = 5.6;
+const MOVE = 420;
 const LAYERS = [["parking", "#7d7f80"], ["drives", "#85868a"], ["roads", "#717477"], ["footpaths", "#a9a69c"], ["walks", "#a9a69c"], ["islands", "#a9a69c"]];
 
 export function bounds(ring) {
@@ -17,30 +19,28 @@ export function bounds(ring) {
   return [w, s, e, n];
 }
 
-export function farGround(streets, water, terrain) {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = SIZE;
+function sheet(terrain, across, down, size, under, cell) {
+  const canvas = document.createElement("canvas"), k = size / Math.max(across, down);
+  canvas.width = Math.round(across * k);
+  canvas.height = Math.round(down * k);
   const ctx = canvas.getContext("2d"), map = new T.CanvasTexture(canvas);
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 8;
-  const geometry = new T.PlaneGeometry(SPAN, SPAN, CELLS, CELLS).rotateX(-Math.PI / 2);
+  const geometry = new T.PlaneGeometry(across, down, Math.round(across / cell), Math.round(down / cell)).rotateX(-Math.PI / 2);
   const mesh = new T.Mesh(geometry, new T.MeshLambertMaterial({ map }));
-  mesh.name = "Ground from the air";
-  mesh.frustumCulled = false;
-  // Measure every shape once, then skip whatever is outside the picture.
-  const layers = [...LAYERS.map(([key, color]) => [streets[key] ?? [], color]), [water, "#5b8599"]]
-    .map(([shapes, color]) => [shapes.map((poly) => [bounds(poly[0]), poly]), color]);
-  let at = null;
-  function draw(x, y) {
-    const k = SIZE / SPAN / 10, half = SPAN * 5, X = x * 10, Y = y * 10;
+  mesh.frustumCulled = mesh.visible = false;
+  function* draw(layers, trees, x, y) {
+    const X = x * 10, Y = y * 10, w = across * 5, h = down * 5;
+    let count = 0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = "#74904f";
-    ctx.fillRect(0, 0, SIZE, SIZE);
-    ctx.setTransform(k, 0, 0, -k, SIZE / 2 - k * X, SIZE / 2 + k * Y);
+    ctx.fillStyle = "#6c8450";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(k / 10, 0, 0, -k / 10, canvas.width / 2 - (k * X) / 10, canvas.height / 2 + (k * Y) / 10);
     for (const [shapes, color] of layers) {
-      ctx.fillStyle = color;
       for (const [b, poly] of shapes) {
-        if (b[0] > X + half || b[2] < X - half || b[1] > Y + half || b[3] < Y - half) continue;
+        if (b[0] > X + w || b[2] < X - w || b[1] > Y + h || b[3] < Y - h) continue;
+        if (++count % 100 === 0) yield;
+        ctx.fillStyle = color;
         ctx.beginPath(); // One at a time, so shapes that overlap do not cut holes in each other
         for (const ring of poly) {
           ctx.moveTo(ring[0], ring[1]);
@@ -51,26 +51,56 @@ export function farGround(streets, water, terrain) {
       }
     }
     ctx.fillStyle = "#55753c";
-    ctx.beginPath();
-    for (const [a, b, r] of streets.trees ?? []) {
-      if (Math.abs(a - X) > half || Math.abs(b - Y) > half) continue;
-      const wide = (r || 11) * 9;
-      ctx.moveTo(a + wide, b);
-      ctx.arc(a, b, wide, 0, 2 * Math.PI);
+    for (const [a, b, r] of trees) {
+      if (Math.abs(a - X) > w || Math.abs(b - Y) > h) continue;
+      if (++count % 400 === 0) yield;
+      ctx.beginPath();
+      ctx.arc(a, b, Math.min(24, r || 11) * 9, 0, 2 * Math.PI);
+      ctx.fill();
     }
-    ctx.fill();
-    map.needsUpdate = true;
-    const p = geometry.attributes.position, level = terrain.waterAt ?? terrain.elevationAt;
-    for (let i = 0; i < p.count; i++) p.setY(i, level.call(terrain, x + p.getX(i), y - p.getZ(i)) - UNDER);
+    const p = geometry.attributes.position, level = terrain.waterAt ?? terrain.elevationAt, heights = new Float32Array(p.count);
+    for (let i = 0; i < p.count; i++) {
+      if (i % 2000 === 1999) yield;
+      heights[i] = level.call(terrain, x + p.getX(i), y - p.getZ(i)) - under;
+    }
+    // Publish the picture, its heights and its place together.
+    for (let i = 0; i < p.count; i++) p.setY(i, heights[i]);
     p.needsUpdate = true;
     geometry.computeVertexNormals();
+    map.needsUpdate = true;
     mesh.position.set(x, 0, -y);
-    at = [x, y];
+    mesh.visible = true;
   }
+  return { mesh, draw };
+}
+
+export function farGround(streets, water, terrain, compact = false) {
+  // Measure every shape once, then skip whatever is outside the picture.
+  const layers = [...LAYERS.map(([key, color]) => [streets[key] ?? [], color]), [water, "#5b8599"]]
+    .map(([shapes, color]) => [shapes.map((poly) => [bounds(poly[0]), poly]), color]);
+  const trees = streets.trees ?? [], group = new T.Group();
+  const [west, south, east, north] = [-15500, -11500, 14500, 11500];
+  const near = sheet(terrain, 4800, 4800, 2048, 5.6, 60), all = sheet(terrain, east - west, north - south, compact ? 2048 : 4096, 9, 150);
+  group.name = "Ground from the air";
+  group.add(near.mesh, all.mesh);
+  let at = null, busy = false, whole = false;
   return {
-    mesh,
-    update(x, y) {
-      if (!at || Math.hypot(x - at[0], y - at[1]) > MOVE) draw(x, y);
+    group,
+    async update(x, y) {
+      if (busy || (at && whole && Math.hypot(x - at[0], y - at[1]) <= MOVE)) return;
+      busy = true;
+      const close = !at || Math.hypot(x - at[0], y - at[1]) > MOVE;
+      try {
+        if (close) {
+          await runSlices(near.draw(layers, trees, x, y), () => true);
+          at = [x, y];
+        } else {
+          await runSlices(all.draw(layers, trees, (west + east) / 2, (south + north) / 2), () => true);
+          whole = true;
+        }
+      } finally {
+        busy = false;
+      }
     },
   };
 }
