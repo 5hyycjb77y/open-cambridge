@@ -213,6 +213,9 @@ const embedded = new URLSearchParams(location.search).get("embed") === "1",
   footing = { x: Infinity, y: Infinity, ground: null, surface: null, search: null, height: -Infinity, lift: 0, to: 0 };
 let dressing = null, // the wardrobe form
   swing = 0, // radians the camera trails a turning bicycle
+  orbit = 0, // radians the visitor has turned the camera around a bicycle
+  orbiting = false, // while a drag is doing so
+  orbitIdle = 0, // seconds since that last changed
   person = null,
   trunks = () => 1, // keeps the camera in front of trees
   motion = createMotion(),
@@ -2845,7 +2848,7 @@ function findFooting(x, y, base, dt) {
 }
 function followWalker(s) {
   motion = stepMotion(motion, { ...s, yaw: state.yaw, dt: 0 });
-  const riding = cycling(), yaw = state.yaw + (riding ? swing : 0);
+  const riding = cycling(), yaw = state.yaw + (riding ? swing + orbit : 0);
   const base = standingHeight(s.x, s.y), lift = findFooting(s.x, s.y, base, walkerDt);
   // Dress the character above the phone sheet, or beside the desktop panel.
   const sheet = wardrobe && innerWidth < 791;
@@ -2933,10 +2936,14 @@ function moveWalker(dt) {
     const turned = motion.x === null ? 0 : state.yaw - motion.heading;
     swing = clamp(swing - Math.atan2(Math.sin(turned), Math.cos(turned)), -0.6, 0.6) * Math.exp(-5 * dt);
     if (Math.abs(swing) < 0.002) swing = 0;
+    // Look at the rider from any side. Riding on brings the camera back behind.
+    orbitIdle = orbiting || bike.speed < 1 ? 0 : orbitIdle + dt;
+    orbit = Math.atan2(Math.sin(orbit), Math.cos(orbit));
+    if (orbit && bike.speed > 1 && orbitIdle > 2.5) orbit = Math.abs(orbit) < 0.002 ? 0 : orbit * Math.exp(-2.6 * dt);
     motion = { ...stepMotion({ ...motion, steering: true, drive: 0, feet: null, rise: 0, arriving: false }, { ...s, yaw: state.yaw, dt }), heading: state.yaw, arriving: false };
     if (walker.view !== "third") return;
     walkerDt = dt;
-    if (motion.active || swing || cameraSettling) dirty = true;
+    if (motion.active || swing || cameraSettling || (orbit && bike.speed > 1)) dirty = true;
     return;
   }
   if (yawAhead) {
@@ -2971,7 +2978,7 @@ function setWalkerView(view) {
   walker.view = view;
   if (view === "first") openWardrobe(false);
   motion = createMotion();
-  stepsAhead = yawAhead = swing = 0;
+  stepsAhead = yawAhead = swing = orbit = 0;
   updateBikeUI();
   saveWalker(() => localStorage, walker);
   const url = new URL(location.href);
@@ -3060,13 +3067,14 @@ function setBike(on, announce = true) {
     if (!state.bike && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
   }
   state.bike = on;
+  orbit = 0;
   clearBike();
   history.replaceState(null, "", bikeLink(location.href, on));
   if (on && announce) {
     canvas.focus({ preventScroll: true });
     notice($("pedal").offsetWidth
       ? "Hold Pedal to ride · Drag to steer · Hold Brake to stop"
-      : "W/S to pedal and brake · Shift to sprint · A/D to steer · B for bell", 4200);
+      : "W/S to pedal and brake · Shift to sprint · A/D to steer · " + (chasing() ? "Drag to look around" : "B for bell"), 4200);
   }
   dirty = true;
 }
@@ -4619,7 +4627,7 @@ function controls(locate) {
     if (captured())
       notice(
         bikeActive()
-          ? "W/S to pedal and brake · Shift to sprint · Mouse to steer · B for bell · Esc to exit"
+          ? `W/S to pedal and brake · ${chasing() ? "A/D to steer · Mouse to look around" : "Shift to sprint · Mouse to steer"} · B for bell · Esc to exit`
           : "WASD to walk · Shift to run · Space to jump · Esc to release the mouse",
       );
   });
@@ -4629,7 +4637,11 @@ function controls(locate) {
     Object.assign(state, look(state, e.movementX, e.movementY));
     motion.arriving = false;
     yawAhead = 0;
-    if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
+    if (cycling() && chasing()) {
+      orbit += state.yaw - prevYaw;
+      orbitIdle = 0;
+      state.yaw = prevYaw;
+    } else if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     dirty = true;
   });
   document.addEventListener("pointerdown", hideTreeCard, true);
@@ -4671,6 +4683,11 @@ function controls(locate) {
     }
     if (!utilities.mode && !network.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
     pointer = [e.clientX, e.clientY, state.yaw, domeOrbit() ? domePose.angle : state.roof ? state.angle : state.tilt];
+    // In third person a drag circles the rider. A finger steers while the bike is moving.
+    if (cycling() && chasing() && (e.pointerType === "mouse" || bike.speed < 1)) {
+      orbiting = true;
+      pointer.orbit = orbit;
+    }
   };
   canvas.onpointerleave = (e) => {
     if (e.pointerType === "mouse") showTrainCard(null);
@@ -4690,6 +4707,12 @@ function controls(locate) {
     if (ride) {
       ride.orbit = pointer[2] - dx * 0.005;
       ride.elevation = clamp(pointer[3] + dy * 0.004, -0.38, 0.92);
+      dirty = true;
+      return;
+    }
+    if (pointer.orbit !== undefined) {
+      orbit = pointer.orbit - dx * 0.005;
+      state.tilt = clamp(pointer[3] + dy * 0.004, -1.05, 1.32);
       dirty = true;
       return;
     }
@@ -4722,6 +4745,7 @@ function controls(locate) {
     pointer = null;
   };
   canvas.onpointercancel = () => (pointer = null);
+  canvas.addEventListener("lostpointercapture", () => (orbiting = false));
   canvas.addEventListener(
     "wheel",
     (e) => {

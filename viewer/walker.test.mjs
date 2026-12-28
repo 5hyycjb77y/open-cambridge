@@ -148,6 +148,23 @@ test("Feet stay planted at every speed, and the legs always reach them", () => {
   assert(strideLength(RUN) > 2 * strideLength(WALK), "running opens the stride");
 });
 
+test("Running keeps a real runner's rhythm, leaves the ground and follows the measured legs", () => {
+  for (const speed of [9, 11, RUN]) {
+    const shape = gaitShape(speed), steps = (120 * speed) / strideLength(speed);
+    assert(steps > 155 && steps < 180, `${steps} steps a minute`);
+    assert(shape.duty < 0.4);
+    const hip = hipPath(shape), heights = Array.from({ length: 40 }, (_, i) => hip(i / 40));
+    const bounce = Math.max(...heights) - Math.min(...heights);
+    assert(bounce > 0.12 && bounce < 0.36, `${bounce} ft of rise and fall`);
+    assert(Math.min(...heights) > 2.6, "no crouching");
+    // The swinging heel folds up behind the body, then reaches ahead.
+    const swing = Array.from({ length: 60 }, (_, i) => footPath(shape.duty + ((1 - shape.duty) * i) / 60, shape));
+    const top = swing.reduce((best, foot) => (foot.y > best.y ? foot : best));
+    assert(top.y > 1.2 && top.y < 1.9 && top.f < -0.8, `heel at ${top.y}, ${top.f}`);
+    assert(Math.max(...swing.map((foot) => foot.f)) > 0.08 * speed, "reaches ahead");
+  }
+});
+
 test("Every pose is finite and stands on the ground", () => {
   const { geometry, rig } = streetFigure("walk", 0, true, false, { ...defaultLook, bottom: "skirt" });
   const p = geometry.attributes.position.array;

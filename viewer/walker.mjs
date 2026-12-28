@@ -148,8 +148,8 @@ function near(from, to, rate, dt) {
   return Math.abs(to - from) < 0.004 ? to : from + (to - from) * (1 - Math.exp(-rate * dt));
 }
 
-// Real walking and running speeds in ft/s, about 3 and 11 miles an hour.
-export const WALK = 4.6, RUN = 16;
+// Real walking and running speeds in ft/s, about 3 and 10 miles an hour.
+export const WALK = 4.6, RUN = 14.6;
 export function footSpeed(pace, running) {
   return pace === "stroll" ? (running ? 9 : 3.4) : (running ? RUN : WALK) * pace;
 }
