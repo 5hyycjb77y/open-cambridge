@@ -94,6 +94,7 @@ def coverage():
 
     protected = json.loads(subprocess.check_output(["node", "viewer/custom-rows.mjs"], cwd=ROOT))
     eligible = set(read("viewer/homes/rows.json"))
+    measured = read("walk/house-details/index.json")["rows"]
     models = {}
     for path in sorted((ROOT / "building-models/specs").glob("*.json"), key=lambda f: int(f.stem)):
         record = read(path)
@@ -115,20 +116,27 @@ def coverage():
         gap = None
         if area and floor.get("model_sqft") is not None:
             gap = (floor["model_sqft"] - area) / area
+        if str(row) in measured:
+            require(visible and measured[str(row)]["id"] == b[0], f"Check measured openings at {row}")
         models[row] = [
             int(bool(visible)), passed, score.get("median_ft"),
             int(gap is not None and abs(gap) > 0.2), int(bool(record["cameras"])),
         ]
+    require(measured.keys() <= packed["rows"].keys(), "Missing Walk shape for measured openings")
     require(set(map(int, packed["rows"])) <= models.keys(), "Walk contains orphaned models")
     # These drawings have their own source lists. Do not insert them into
     # the study ledger, whose row order determines the links to the CSV.
     layers = {"automatic": eligible - groups["residential-front"] - set(map(int, packed["rows"])),
               "outbuilding-drawing": set(), "roof-level": set()}
+    layers["measured"] = set(map(int, measured))
+    detached = read("viewer/outbuildings/measured.json")
     for row, data in read("viewer/outbuildings/drawings.json").items():
         b = check(row, data[0])
         lot, parent = data[1:3]
+        detail = measured.get(str(parent))
+        retained = detail and detached.get(row) == [data[0], lot, parent, detail["id"], detail["spec"], detail["file"]]
         require(b[2] == "OUTBLDG" and len(b[5]) == 1 and b[5][0][0] == lot and b[5][0][1] >= 94
-                and parent in eligible and rows[parent][5][0][0] == lot, f"Check detached drawing at row {row}")
+                and (parent in eligible or retained) and rows[parent][5][0][0] == lot, f"Check detached drawing at row {row}")
         layers["outbuilding-drawing"].add(int(row))
     for row, data in read("viewer/homes/roof-levels.json").items():
         check_house(row, data["link"])

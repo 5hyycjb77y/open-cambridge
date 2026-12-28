@@ -88,6 +88,20 @@ def on_posts(p, parts):
     return any(q["type"] == "column" and abs(q["z"][1] - base) < 0.5 and outline.covers(g.MultiPoint(q["at"])) for q in parts)
 
 
+def grounded(mass):
+    """Run walls that stand on a modeled foundation down to the ground.
+
+    Walk puts openings only on walls that start near grade. A foundation drawn
+    as its own set-back course would leave every wall above it blank.
+    """
+    stone = [p for p in mass if p["type"] == "mass" and "foundation" in p["name"]]
+    if not stone:
+        return mass
+    top = max(c for p in stone for *_, c in planes(p["top"]))
+    return [{k: v for k, v in p.items() if k != "base"} if p["type"] == "mass" and (p.get("base") or 0) <= top + 1 else p
+            for p in mass if p not in stone]
+
+
 def model(r, extra):
     spec = r["spec"]
     porches = set(spec.get("porches", {}))
@@ -95,6 +109,7 @@ def model(r, extra):
     # Walk leaves out porches and draws its own doors. Without its posts an upper floor would float,
     # and the front door would be lost, so carry that wall down to the ground.
     mass = [p | {"base": 0} if on_posts(p, spec["parts"]) else p for p in mass]
+    mass = grounded(mass)
     flues = [p for p in spec["parts"] if p["type"] == "block" and p["name"].startswith("chimney") and "top" not in p]
     body = mesh([solid(p) for p in mass], r["frame"])
     flue = mesh([slab(p["area"], max(0, p["z"][0] if p["z"][0] != "ground" else 0), p["z"][1]) for p in flues], r["frame"]) if flues else None

@@ -1,0 +1,92 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import test from "node:test";
+import index from "../walk/house-details/index.json" with { type: "json" };
+import houses from "../walk/house-models/index.json" with { type: "json" };
+import { detailFor, detailsNear, drawDetail, isMeasured, readDetail } from "./house-details.mjs";
+import { modelNote } from "./house-models.mjs";
+
+const root = new URL("../", import.meta.url);
+const bytes = (row) => {
+  const f = readFileSync(new URL("walk/house-details/" + row + ".bin", root));
+  return f.buffer.slice(f.byteOffset, f.byteOffset + f.length);
+};
+const rows = Object.entries(index.rows);
+
+// A small house for the loader: one wall, one step and one pane, packed as walk_details.py does.
+const [row, [id]] = Object.entries(houses.rows).find(([r]) => !index.rows[r]);
+const sample = (() => {
+  const s = index.scale ?? 200;
+  const shape = new Int16Array([[0, 0, 0], [0, 20, 0], [0, 20, 9], [0, 0, 9], [-3, 4, .5], [-3, 8, .5], [0, 8, .5]].flat().map((v) => v * s));
+  const corners = new Uint32Array([0, 1, 2, 0, 2, 3, 4, 5, 6]), glass = new Float32Array([-.1, 10, 3, -1, 0, 3, 5]);
+  const start = Math.ceil(shape.byteLength / 4) * 4, data = new Uint8Array(start + corners.byteLength + glass.byteLength);
+  data.set(new Uint8Array(shape.buffer));
+  data.set(new Uint8Array(corners.buffer), start);
+  data.set(new Uint8Array(glass.buffer), start + corners.byteLength);
+  const entry = { id, file: row + ".bin?v=sample", bytes: data.length, origin: [90000, 90000], bbox: [89997, 90000, 90000, 90020],
+    vertices: 7, panes: 1, footing: "#8b877d", groups: [["paint", "#777777", 1], ["wall", "#aabbcc", 2]] };
+  return { data: data.buffer, entry };
+})();
+
+test("Every measured house is complete and sits on its packed shape", () => {
+  assert.deepEqual(readdirSync(new URL("walk/house-details/", root)).sort(), [...rows.map(([r]) => r + ".bin"), "index.json"].sort());
+  for (const [row, entry] of rows) {
+    assert.equal(entry.id, houses.rows[row]?.[0], row);
+    const { groups, panes } = readDetail(bytes(row), entry), [a, b, c, d] = entry.bbox;
+    for (const { kind, paint, faces } of groups) {
+      assert.ok(["wall", "roof", "brick", "paint"].includes(kind));
+      assert.match(paint, /^#[0-9a-f]{6}$/i);
+      for (const p of faces.flat()) assert.ok(p.every(Number.isFinite) && p[0] > a - .1 && p[0] < c + .1 && p[1] > b - .1 && p[1] < d + .1, row);
+    }
+    assert.ok(panes.length);
+    for (const g of panes) {
+      assert.ok(Math.abs(Math.hypot(g.u, g.v) - 1) < 1e-5 && g.width > .2 && g.height > .2, row);
+      assert.ok(g.X > a - .1 && g.X < c + .1 && g.Y > b - .1 && g.Y < d + .1, row);
+    }
+  }
+  assert.throws(() => readDetail(sample.data.slice(4), sample.entry), /Incomplete/);
+});
+
+test("Drawing keeps every triangle and pane, and reuses the prepared house", () => {
+  const { data, entry } = sample, detail = readDetail(data, entry), lists = [];
+  const batch = { mat: { uuid: "m" }, extend: (list) => lists.push(list) };
+  const surfaces = Object.fromEntries(["wall", "roof", "brick", "paint"].map((k) => [k, { batch, tint: [1, 1, 1] }]));
+  let panes = 0;
+  const draw = () => drawDetail(detail, +row, { surfaces, pane: () => panes++, linear: () => [1, 1, 1] });
+  assert.equal(draw(), entry.panes);
+  assert.equal(panes, entry.panes);
+  const triangles = entry.groups.reduce((n, g) => n + g[2], 0);
+  assert.equal(lists.reduce((n, l) => n + l.xyz.length / 9, 0), triangles);
+  for (const l of lists) assert.ok(l.xyz.length === l.cols.length && l.uv.length * 3 === l.xyz.length * 2 && [...l.uv, ...l.cols].every(Number.isFinite));
+  const first = lists.splice(0);
+  draw();
+  assert.deepEqual(lists.map((l, i) => l === first[i]), first.map(() => true));
+});
+
+test("Another building ID or a failed request keeps Walk's own openings, then retries", async (t) => {
+  const { data, entry } = sample, b = [id, , , , +row], [x, y] = entry.origin;
+  index.rows[row] = entry;
+  t.after(() => { delete index.rows[row]; });
+  assert.ok(isMeasured(b) && !isMeasured(["another", , , , +row]));
+  const real = globalThis.fetch;
+  t.after(() => { globalThis.fetch = real; });
+  globalThis.fetch = async () => new Response("", { status: 503 });
+  assert.ok((await Promise.allSettled(detailsNear(x, y))).every((r) => r.status === "rejected"));
+  assert.equal(detailFor(b), undefined);
+  globalThis.fetch = async (path) => {
+    assert.equal(path, "walk/house-details/" + entry.file);
+    return new Response(data);
+  };
+  await Promise.all(detailsNear(x, y));
+  assert.equal(detailFor(b).panes.length, entry.panes);
+  assert.equal(detailFor(["another", , , , +row]), undefined);
+  assert.equal(detailsNear(x + 5000, y).length, 0);
+});
+
+test("The building panel separates measured openings from Walk's estimates", () => {
+  const b = [id, , , , +row];
+  assert.match(modelNote(b, true), /Street details use photo measurements/);
+  assert.match(modelNote(b, true), /Hidden openings.*estimates/);
+  assert.doesNotMatch(modelNote(b, true), /Walk estimates/);
+  assert.match(modelNote(b), /Walk estimates the openings/);
+});

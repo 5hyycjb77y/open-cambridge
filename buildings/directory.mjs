@@ -86,7 +86,8 @@ export function directory({ B, P }, coverage, addresses = []) {
 export const filters = {
   all: ["All structures", () => true],
   first: ["Good first checks", r => r.start],
-  openings: ["Estimated openings", r => r.model && !r.model.camera && !r.front],
+  openings: ["Estimated openings", r => r.model && !r.model.camera && !r.front && !r.groups.has("measured")],
+  measured: ["Measured house details", r => r.groups.has("measured")],
   roof: ["Roof discrepancies", r => r.roofCheck],
   height: ["Corrected roof heights", r => r.groups.has("roof-level")],
   area: ["Floor area to check", r => r.model?.areaGap],
@@ -130,6 +131,7 @@ export function advice(r) {
   if (r.type === "OUTBLDG") return "Find the detached structure by ID. Which wall faces the driveway?";
   if (r.groups.has("shopfront")) return "Check a sign date, the side entrance or where the wall meets the next building.";
   if (r.groups.has("residential-front")) return "Check the porch, stair landing or a side return from a second angle.";
+  if (r.groups.has("measured")) return "Compare the measured street side with a second view. Check which side and rear details are estimates.";
   if (r.model?.passed) return "Compare the saved reading to another view. Look for bays, steps or missing side windows.";
   if (r.model) return "Count windows on one visible floor and locate the entrance. Note what is hidden.";
   if (r.groups.has("roof-level")) return "Compare the corrected upper roof in Illustrated with the City roof in Geometry.";

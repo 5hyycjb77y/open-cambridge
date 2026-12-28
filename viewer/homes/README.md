@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 4,441 are eligible and 4,304 emit a detail,
+December 23, 2026 snapshot, 4,429 are eligible and 4,292 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -23,7 +23,7 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 2,627 buildings have roof color estimates from paired flights or
+- 2,624 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52
@@ -83,6 +83,12 @@ retain eligibility, including secondary structures. Run the selector,
 pair check and opening checks together after changing a model or parcel.
 The 2,193 saved records use estimated openings. Compare the roof and
 floor area with the source records before relying on the shape.
+
+The [Granville Road study](../../building-models/granville-road/README.md)
+subsequently replaced 13 of those models and added 12. Row 10154 has
+its own measured model, so the two fallback checks for its previous City
+walls have been retired. The other 122 reviewed pairs remain. See the
+street study for the limits of the front, side and rear measurements.
 
 ## Overlapping walls
 

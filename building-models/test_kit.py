@@ -77,6 +77,18 @@ class Kit(unittest.TestCase):
         self.assertAlmostEqual(floor(upper, posts | {"z": [3, 9]}), 12, places=3)  # posts stop short
         self.assertAlmostEqual(floor(upper, posts | {"at": [[-9, 1], [-4.5, 19]]}), 12, places=3)  # one stands elsewhere
 
+    def test_walls_on_a_foundation_reach_the_ground_in_walk(self):
+        from walk import grounded
+        flat = lambda name, z, **k: dict(type="mass", name=name, area=[0, 20, 0, 20], top=z, **k)
+        house, attic = flat("house", 24, base=3.6), flat("attic", 34, base=24)
+        out = {p["name"]: p for p in grounded([house, flat("house foundation", 3.65), attic])}
+        self.assertEqual(set(out), {"house", "attic"})
+        self.assertNotIn("base", out["house"])
+        self.assertEqual(out["attic"]["base"], 24)
+        self.assertEqual(house["base"], 3.6)
+        # Without a modeled foundation, a raised part keeps its height.
+        self.assertEqual(grounded([house, attic]), [house, attic])
+
     def test_porch_door_support(self):
         # Actual blocks made by shorthand, including a clipped floor and a railed top.
         spec = dict(parts=[dict(name="house", type="mass", area=[0, 25, -10, 10], top=32)],
