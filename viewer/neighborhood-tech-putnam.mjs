@@ -177,7 +177,7 @@ function porch(f, p, x, walk) {
 function green(f, p, s) {
   if (f.front) skyline(f, p, s);
   const { w, h } = f;
-  if (f.dist > (f.mobile ? 335 : 470) || w < 4) return true;
+  if (w < 4) return true;
   // The face center relative to the fourth floor. Exclude the west
   // court facing back toward Putnam and the lower section to its rear.
   const dx = f.X + (f.u * w) / 2 - 1599,
@@ -185,6 +185,8 @@ function green(f, p, s) {
   const u = -0.7943 * dx + 0.6077 * dy,
     depth = 0.6077 * dx + 0.7943 * dy;
   const tall = u < 81.9 && (depth > -61.75 || u < 22.05);
+  if (!tall) f.tone = 0x989678;
+  if (f.dist > (f.mobile ? 335 : 470)) return true;
   const main = faces(f, 37) && depth > -4;
   const right = main && w > 15.47 && w < 16.61;
   const bay = (main && (w < 11 || right)) || (!main && Math.abs(w - 11.25) < 0.39);
@@ -192,7 +194,6 @@ function green(f, p, s) {
   const paired = f.front || main || w < 12;
   const n = f.front ? 3 : Math.max(1, Math.round(w / (paired ? 13.35 : 11.92))),
     pitch = w / n;
-  if (!tall) f.tone = 0x989678;
   p.box(w / 2, -0.61, 0.13, w, 3.97, 0.4, 0x844930);
   p.box(w / 2, 3.29, 0.24, w, 0.58, 0.67, casing);
   p.box(w / 2, h - 0.6, 0.34, w, 0.5, 0.92, casing);

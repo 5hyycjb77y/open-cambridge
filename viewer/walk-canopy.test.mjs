@@ -7,7 +7,7 @@ import { dispose } from "./dispose.js";
 import { generateTrees, treeTransfers } from "./green.js";
 import { finishNow } from "./slices.mjs";
 import { treeShapes } from "./tree-mesh.mjs";
-import { treeIndex } from "./tree-records.mjs";
+import { treeHit, treeIndex } from "./tree-records.mjs";
 import { canopySizes, canopyWindow, streetCanopy } from "./walk-canopy.mjs";
 
 const describe = ([x, y, dbh], level) => [x / 10, -y / 10, dbh, level === 2, "rounded", dbh, null, level];
@@ -27,8 +27,8 @@ test("overlap includes every crown in the next step, across negative grid lines 
       assert.equal(set.size, visible.length);
       for (const p of points) {
         const d = Math.hypot(p[0] / 10 - x, p[1] / 10 + 3.2);
-        if (d <= end + 33) assert.ok(set.has(p), "missing tree in overlap");
-        if (d > end + 36 + Math.SQRT2 * canopySizes[level]) assert.ok(!set.has(p));
+        if (d <= end + 55) assert.ok(set.has(p), "missing tree in overlap");
+        if (d > end + 58 + Math.SQRT2 * canopySizes[level]) assert.ok(!set.has(p));
       }
     }
   }
@@ -37,7 +37,7 @@ test("overlap includes every crown in the next step, across negative grid lines 
 test("the worker transfers whole-tree heights and root positions on both wood and leaves", () => {
   const points = [[-11223.9, 17.3, 8, false, "rounded", 0, null, 1, 39.25],
     [6245.3, -8931.5, 11, true, "cone", 189, null, 2, -4]];
-  const ground = generateTrees(T, points, 0, true);
+  const ground = generateTrees(T, points.map((p) => [...p.slice(0, 8), 0]), 0, true, true);
   const patch = generateTrees(T, points, 0, true, true);
   const moved = structuredClone(patch, { transfer: treeTransfers(patch) });
   for (const part of ["wood", "leaves"]) {
@@ -46,7 +46,7 @@ test("the worker transfers whole-tree heights and root positions on both wood an
     assert.deepEqual(a.ix, b.ix);
     assert.deepEqual(a.ranges, b.ranges);
     assert.equal(b.root.length, (b.pos.length / 3) * 2);
-    assert.ok(b.col.byteLength <= a.col.byteLength);
+    assert.equal(b.col.byteLength, a.col.byteLength);
     for (let r = 0; r < points.length; r++) {
       const [x, z, , , , record, , , base] = points[r];
       const [start, end, id] = b.ranges.slice(3 * r, 3 * r + 3);
@@ -63,17 +63,46 @@ test("the worker transfers whole-tree heights and root positions on both wood an
   }
 });
 
-test("cancelling a refill keeps old GPU buffers usable until their replacements are ready", async t => {
+test("without native Float16Array, Walk still transfers compact WebGL channels", t => {
+  const native = globalThis.Float16Array;
+  t.after(() => { globalThis.Float16Array = native; });
+  const row = [250, 50, 15, 40, 40, 40, 40, 40, 40, 40, 40, 20, 20, 18, 16, 14, 12];
+  const input = [[170.3, -66.5, 25, true, "", 123, { row, seed: 42, scientific: "Acer rubrum" }, 2, 18]];
+  const exact = generateTrees(T, input, 0, true, true);
+  globalThis.Float16Array = undefined;
+  const compact = generateTrees(T, input, 0, true, true);
+  const result = structuredClone(compact, { transfer: treeTransfers(compact) });
+  for (const name of ["wood", "leaves"]) {
+    const a = exact[name], b = result[name];
+    for (const key of ["pos", "ix", "root", "ranges"]) assert.deepEqual(b[key], a[key]);
+    for (const key of ["uv", "col", "crownOffset", "leafTone", "leafFade"]) {
+      if (!a[key]) continue;
+      assert.ok(b[key] instanceof Uint16Array);
+      const attr = new T.Float16BufferAttribute(b[key].buffer, 1);
+      assert.equal(attr.count, a[key].length);
+      for (let i = 0; i < attr.count; i++) {
+        const v = native ? a[key][i] : T.DataUtils.fromHalfFloat(a[key][i]);
+        assert.ok(Math.abs(attr.getX(i) - v) <= .001 * Math.max(1, Math.abs(v)), key);
+      }
+    }
+  }
+});
+
+function mockCanvas(t) {
   const noop = () => {};
   const ctx = {
     createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
     putImageData: noop, save: noop, translate: noop, scale: noop, restore: noop,
-    beginPath: noop, moveTo: noop, quadraticCurveTo: noop, lineTo: noop, fill: noop, stroke: noop,
+    beginPath: noop, moveTo: noop, quadraticCurveTo: noop, lineTo: noop, fill: noop, stroke: noop, rect: noop, clip: noop, ellipse: noop,
   };
   globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
   t.after(() => { delete globalThis.document; });
+}
+
+test("cancelling a refill keeps old GPU buffers usable until their replacements are ready", async t => {
+  mockCanvas(t);
   const old = new T.Group(), current = new T.Group();
-  const canopy = streetCanopy([[10, 10, 8], [1100, 20, 9], [20000, 20, 10]], describe, true);
+  const canopy = streetCanopy([[10, 10, 8], [1320, 20, 9], [20000, 20, 10]], describe, true);
   finishNow(canopy.initial(old, 0, 0, flat, null));
   const initial = old.children.slice(), retired = [];
   for (const mesh of initial) mesh.geometry.addEventListener("dispose", () => retired.push(mesh));
@@ -91,6 +120,28 @@ test("cancelling a refill keeps old GPU buffers usable until their replacements 
   assert.ok(current.children.length > initial.length);
   assert.ok(initial.every(m => current.children.includes(m)));
   assert.equal(canopy.jumping, false);
+  // A stalled worker has left the eye at the last covered point.
+  // Once the refill arrives, stopping should finish the blend in small
+  // increments, without another input or a second jump.
+  const eye = initial[0].userData.canopy.eye;
+  const late = moveTo(54);
+  assert.ok(late);
+  moveTo(93);
+  const held = eye.x;
+  assert.ok(held < 93);
+  await late;
+  const finish = moveTo(93);
+  assert.ok(canopy.settling);
+  assert.equal(eye.x, held + 1);
+  await finish;
+  for (let i = 0; i < 45 && canopy.settling; i++) {
+    const previous = eye.x;
+    moveTo(93);
+    assert.ok(eye.x > previous && eye.x <= previous + 1);
+  }
+  assert.equal(eye.x, 93);
+  assert.equal(canopy.settling, false);
+  function moveTo(x) { return canopy.move(x, 0, flat, null, () => true, publish); }
   const jump = canopy.move(2000, 0, flat, null, () => true, publish);
   assert.equal(canopy.jumping, true);
   assert.deepEqual(retired, []);
@@ -100,6 +151,33 @@ test("cancelling a refill keeps old GPU buffers usable until their replacements 
   assert.equal(retired.length, initial.length);
   assert.ok(current.children.every(m => m.userData.treeRanges[2] === 10));
   dispose(current);
+});
+
+test("late tree windows stay covered through a long ride and a reversal", async t => {
+  mockCanvas(t);
+  const group = new T.Group(), canopy = streetCanopy([[0, 0, 8]], describe, true);
+  finishNow(canopy.initial(group, 0, 0, flat, null));
+  const eye = group.children[0].userData.canopy.eye;
+  const move = x => canopy.move(x, 0, flat, null, () => true, () => group);
+  const first = move(24);
+  for (let x = 25; x <= 167; x++) move(x);
+  await first;
+  for (let i = 0; i < 168 && eye.x < 167; i++) {
+    const x = eye.x;
+    await move(167);
+    assert.ok(eye.x > x && eye.x <= x + 1);
+    assert.ok(Math.abs(canopy.center[0] - eye.x) <= 55);
+  }
+  assert.equal(eye.x, 167);
+  await move(167);
+  const next = move(197);
+  assert.ok(next);
+  for (let x = 196; x >= 123; x--) move(x);
+  assert.equal(eye.x, 123);
+  await next;
+  assert.ok(Math.abs(canopy.center[0] - 123) < 21);
+  assert.equal(eye.x, 123);
+  dispose(group);
 });
 
 test("five quick manual steps wait for the camera's own tree window", async () => {
@@ -152,4 +230,40 @@ test("plantings newer than the survey keep their own roots and picking IDs throu
       }
     }
   }
+});
+
+test("picking follows a hidden, moving or fully grown leaf at each level", t => {
+  mockCanvas(t);
+  const canopy = streetCanopy([[0, 0, 8]], describe, true), original = new T.Group();
+  finishNow(canopy.initial(original, 0, 0, flat, null));
+  const levels = original.children.filter(m => m.geometry.attributes.leafFade);
+  assert.equal(levels.length, 3);
+  const trees = new T.Group(), back = new T.Mesh(new T.PlaneGeometry(4, 4));
+  back.position.z = -1;
+  back.userData.treeRanges = [0, 2, 41];
+  trees.add(back);
+  const click = (level, distance, code, x) => {
+    const front = levels[level], g = front.geometry = new T.PlaneGeometry(2, 2);
+    front.material = new T.MeshBasicMaterial();
+    front.userData.treeRanges = [0, 2, 8];
+    front.userData.canopy.eye.set(distance, 0);
+    g.setAttribute("treeRoot", new T.Int16BufferAttribute(new Int16Array(8), 2));
+    const fade = new T.Float32BufferAttribute(new Float32Array(16), 4);
+    const p = g.attributes.position;
+    for (let i = 0; i < 4; i++) fade.setXYZW(i, p.getX(i), p.getY(i), 0, code);
+    g.setAttribute("leafFade", fade);
+    trees.add(front);
+    trees.updateMatrixWorld();
+    const hit = treeHit(new T.Raycaster(new T.Vector3(x, 0, 3), new T.Vector3(0, 0, -1)), trees);
+    trees.remove(front);
+    return hit;
+  };
+  assert.equal(click(0, 20, -1, .1), 41, "collapsed crown core");
+  assert.equal(click(0, 55, -1, .8), 8, "core has filled out");
+  assert.equal(click(1, 57, .5, .1), 41, "middle foliage hidden until the handoff");
+  assert.equal(click(1, 58, .5, .1), 8, "middle foliage takes over at 58 feet");
+  assert.equal(click(1, 180, .5, .2), 8, "inside a shrinking spray");
+  assert.equal(click(1, 180, .5, .8), 41, "outside a shrinking spray");
+  assert.equal(click(2, 140, .5, .1), 41, "group card yet to grow");
+  assert.equal(click(2, 170, .5, .8), 8, "group card fully grown");
 });

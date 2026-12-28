@@ -1,0 +1,437 @@
+{
+ "address": "63 Reed St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13210,
+ "lot": "192-30",
+ "building_id": "47-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755586.4601903883,
+   2969264.988235953
+  ],
+  "x_axis_deg": 2.5026981532480295,
+  "z0_navd88_ft": 21.68630833333338
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0142/IMG_4251_142140.JPG",
+    "taken": "2022-03-29",
+    "server_date": null,
+    "sha256": "1022485c43cf96e12622764d974ef4cf13cc4f8369b9b91a009a72cb9f0559ef"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15896",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1074.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      96.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      1056.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      56.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1074.0
+     ],
+     [
+      "OPN",
+      "Open Area",
+      40.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1074.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "a19d3d9fcc7902a26a43280184acc89c164139c3",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1527,
+   "covered": 1.0,
+   "median_ft": 0.15,
+   "bias_ft": -0.01,
+   "within_1ft": 0.997,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1527,
+   "covered": 1.0,
+   "median_ft": 1.21,
+   "bias_ft": -1.21,
+   "within_1ft": 0.311,
+   "over_3ft": 0.003
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1184,
+   "assessor_sqft": 1074,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 86
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "63 Reed St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.0,
+    13.4,
+    23.5
+   ],
+   "A.fr": [
+    -24.0,
+    -13.6,
+    23.4
+   ],
+   "A.bl": [
+    24.0,
+    13.4,
+    23.5
+   ],
+   "A.br": [
+    24.0,
+    -13.6,
+    23.4
+   ],
+   "A.r0": [
+    -24.0,
+    -0.1,
+    35.7
+   ],
+   "A.r1": [
+    24.0,
+    -0.1,
+    35.7
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 24.0,
+    "z": 2.6,
+    "span": [
+     -3.2,
+     2.6
+    ],
+    "count": 8,
+    "run": 0.93,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -23.17,
+      -12.77
+     ],
+     [
+      -23.17,
+      12.77
+     ],
+     [
+      23.17,
+      12.77
+     ],
+     [
+      23.17,
+      -12.77
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0016,
+       -0.914,
+       35.7865
+      ],
+      [
+       -0.0042,
+       0.9143,
+       35.8776
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.87,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.54,
+     -9.27,
+     0.0,
+     9.27,
+     18.54
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -12.77,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.54,
+     -9.27,
+     0.0,
+     9.27,
+     18.54
+    ],
+    "width": 2.9,
+    "z": [
+     15.55,
+     20.75
+    ],
+    "turn": [
+     0.0,
+     -12.77,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.38,
+     6.39
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     23.17,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.38,
+     6.39
+    ],
+    "width": 2.9,
+    "z": [
+     15.54,
+     20.74
+    ],
+    "turn": [
+     23.17,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.54,
+     -9.27,
+     0.0,
+     9.27,
+     18.54
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     12.77,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.54,
+     -9.27,
+     0.0,
+     9.27,
+     18.54
+    ],
+    "width": 2.9,
+    "z": [
+     15.54,
+     20.74
+    ],
+    "turn": [
+     0.0,
+     12.77,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.38
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -23.17,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.38,
+     6.39
+    ],
+    "width": 2.9,
+    "z": [
+     15.58,
+     20.78
+    ],
+    "turn": [
+     -23.17,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -23.17,
+    "box": [
+     4.79,
+     7.99,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -23.17,
+    "z": 2.8,
+    "span": [
+     4.09,
+     8.69
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#6c7884",
+   "trim": "#dce0e4",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

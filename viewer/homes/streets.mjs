@@ -1,4 +1,5 @@
-import { nearestStreet, planEntry } from "../entry.js";
+import { finishNow } from "../slices.mjs";
+import { nearestStreet, planEntrySteps } from "../entry.js";
 import { local } from "./frame.mjs";
 import { groundAt, seatEntry } from "./grade.mjs";
 
@@ -16,8 +17,9 @@ export function perimeterRadius(id, kind, width) {
 // width. Testing only perimeter vertices misses most continuous fences.
 export function fenceClearance(f, free, lines) {
   const {X,Y}=f, edges=[];
-  for (const [w,e,s,n,id,kind,thick,path] of lines) {
-    if (w>X+27 || e<X-27 || s>Y+27 || n<Y-27) continue;
+  for (const line of lines) {
+    if (line[0]>X+27 || line[1]<X-27 || line[2]>Y+27 || line[3]<Y-27) continue;
+    const [,,,,id,kind,thick,path]=line;
     const margin=perimeterRadius(id,kind,thick);
     let [x,y]=local(f,path[0]/10,path[1]/10);
     for (let i=2; i<path.length; i+=2) {
@@ -46,7 +48,11 @@ function evidence(site) {
   return (site?.step ? 3 : 0) + (site?.porch?.kind==="porches" ? 2 : site?.porch ? 1 : 0);
 }
 
-export function homeEntrance(params, lines, riseAt, next) {
+export function homeEntrance(...args) {
+  return finishNow(homeEntranceSteps(...args));
+}
+
+export function* homeEntranceSteps(params, lines, riseAt, next) {
   if (!params.b.residential) return;
   if (riseAt) {
     const b=params.b;
@@ -56,17 +62,17 @@ export function homeEntrance(params, lines, riseAt, next) {
     const clear=fenceClearance(f,free,lines);
     return next ? next.entry(f,clear) : clear;
   };
-  const front=planEntry({...params,direction:nearestStreet,guard});
+  const front=yield* planEntrySteps({...params,direction:nearestStreet,guard});
   // A real side entry can have a more useful guide than the middle
   // of the street. Preserve that match when the new front loses it.
   const guides=params.b.entryFeatures;
   if (front && (front.step || !guides)) return front;
-  const previous=planEntry({...params,guard});
+  const previous=yield* planEntrySteps({...params,guard});
   let best=previous && (!front || evidence(previous)>evidence(front)) ? previous : front;
   if (!params.b.detailed || (best && (best.step || !guides?.steps?.length))) return best;
   const narrow={...params,guard,compact:true};
   for (const direction of [nearestStreet,undefined]) {
-    const site=planEntry({...narrow,direction});
+    const site=yield* planEntrySteps({...narrow,direction});
     if (site && (!best || evidence(site)>evidence(best))) best=site;
     if (best?.step) break;
   }

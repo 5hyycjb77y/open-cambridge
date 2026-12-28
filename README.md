@@ -8,7 +8,7 @@ We're recreating Cambridge, Massachusetts, block by block, as it looks today and
 
 The [Cambridge soundtrack](audio/README.md) changes with the ride, weather and era. Use the music note to choose a track, change volume or mute.
 
-Try the [47-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yard and MIT to neighborhood libraries, shops and stations.
+Try the [79-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yard and MIT to neighborhood libraries, schools, shops and recreation centers.
 
 [Walk Mass Ave](walk/MASS-AVE.md) from the Arlington line through Porter, Harvard, Central and MIT to the Harvard Bridge. Other starting points include the [Stata Center](https://burhanazeem.github.io/open-cambridge/walk.html#place=mit) and the [Harvard Square kiosk](https://burhanazeem.github.io/open-cambridge/walk.html#place=harvard). [Choose a turn or add another place](walk/PLACES.md).
 
@@ -24,10 +24,11 @@ Try the [47-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yar
 
 [**Explore curb parking estimates**](parking/) by street and block, with three scenarios and comparisons to City counts. [Method, checks and limits](parking/README.md).
 
-[**Cambridge on old maps**](topo/) lines up ten maps from 1854 to 1978 with today’s streets. Pick a building to see it on every date, or see where the Charles used to be. [Dates, method and limits](topo/README.md). The oldest is [H. F. Walling's map of 1854](https://burhanazeem.github.io/open-cambridge/topo/#date=1854), with houses and owners' names. [Source and fit](topo/OTHER-MAPS.md#walling-1854).
+[**Cambridge on old maps**](topo/) lines up eleven maps from 1854 to 1978 with today’s streets. Pick a building to see it on every date, or see where the Charles used to be. [Dates, method and limits](topo/README.md). The oldest is [H. F. Walling's map of 1854](https://burhanazeem.github.io/open-cambridge/topo/#date=1854), with houses and owners' names. [Source and fit](topo/OTHER-MAPS.md#walling-1854). The most detailed is the [Sanborn atlas of 1900](https://burhanazeem.github.io/open-cambridge/topo/#date=1900-sanborn), with the outline, material and height of each building. [Source and fit](topo/OTHER-MAPS.md#sanborn-1900).
 
 ## Help get a block right
 
+- **Know a door, window or roof?** [Draw your block](https://burhanazeem.github.io/open-cambridge/buildings/) shows existing drawings and a few checks to try. Pick one wall and [compare notes](https://github.com/burhanazeem/open-cambridge/issues/173).
 - **Spotted a mistake?** [Point it out](https://github.com/burhanazeem/open-cambridge/issues/new?template=evidence.md). A place, a date and a source or [photo you took](evidence/README.md) can be enough. No coding required.
 - **Want a first task?** [Pick a small one](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Astarter) or [check a building](https://burhanazeem.github.io/open-cambridge/verify/).
 - **Starting something?** [See who's working on what](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+-label%3Aparcel-review+sort%3Aupdated-desc) and [post your plan](https://github.com/burhanazeem/open-cambridge/issues/new?template=working-on.md). Start right away. Nobody owns a block.
@@ -50,6 +51,8 @@ This independent volunteer project uses a December 23, 2026 snapshot with 12,920
 [Replay traffic at 19 Cambridge intersections](https://burhanazeem.github.io/open-cambridge/central-traffic.html) using a day of City counts. Each 15-minute interval preserves the recorded mix and directions. [See the sources and simulation limits](docs/traffic-counts.md).
 
 [See typical traffic by time of day](https://burhanazeem.github.io/open-cambridge/traffic/) from Harvard Square to Kendall Square. Follow a simulated car until it parks or leaves the map, and explore simulated crashes based on historical rates. [What is measured and what is estimated](traffic/README.md).
+
+[Walk along the Charles](https://burhanazeem.github.io/open-cambridge/walk.html?light=morning#point=-1613,-3439) to see simulated crews row from each boathouse and MIT's dinghies sail, on water that follows typical or live wind and flow. [Sources and limits](river/README.md).
 
 ## Try it locally
 
@@ -84,6 +87,7 @@ python3 envelopes.py
 python3 street_build.py
 python3 walk/check_facades.py
 python3 walk/check_porches.py
+python3 buildings/build.py
 python3 check_project.py --viewer
 ```
 
@@ -109,4 +113,4 @@ The street trees use [MapSynth](https://github.com/xirtus/Matsynth) for bark det
 
 See [parcel metadata](PARCELS.md) and [building metadata](buildings.md). Additional Cambridge GIS layers include [street centerlines](https://www.cambridgema.gov/gis/gisdatadictionary/trans/trans_centerlines) dated October 29, 2026, and [water bodies](https://www.cambridgema.gov/gis/gisdatadictionary/hydro/hydro_waterbodies) dated July 27, 2021. The viewer uses street label points on named lines over 75 feet long and excludes wetland polygons from open water. The build omits an empty centerline. The seven original atlas layers carry the [Open Data Commons PDDL 1.0](https://opendatacommons.org/licenses/pddl/1.0/). This is an independent analysis. No City endorsement is implied. No owner data is necessary to use the atlas.
 
-The [MIT license](LICENSE) applies to original project code. The [seven camera studies](tour/) include a Central Square scene with [separate photo and render credits](tour/photos/README.md) and [CC0 vehicle models](tour/traffic/README.md). The bundled Earcut library carries the [ISC license](viewer/EARCUT-LICENSE). Three.js uses the [MIT license](viewer/THREE-LICENSE), as does [MiniSearch](viewer/MINISEARCH-LICENSE). The street navigation, facade texture, window, cornice and storefront modules were developed with Claude Duet. Source data retain their own terms. The [City of Cambridge GIS 3D collection](https://www.cambridgema.gov/gis/3d/3ddata) includes work by CyberCity 3D and Harvard Planning. See the [individual model credits](walk/tiles/models.csv) and [reuse notes](walk/MESHES.md). Check reuse rights separately before adding photos, survey scans or detailed 3D assets.
+The [MIT license](LICENSE) applies to original project code. The walking character’s [running motion](viewer/walker-gait.mjs) uses averages of joint angles from Fukuchi, Fukuchi and Duarte’s [public data set of running biomechanics](https://doi.org/10.6084/m9.figshare.4543435), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [seven camera studies](tour/) include a Central Square scene with [separate photo and render credits](tour/photos/README.md) and [CC0 vehicle models](tour/traffic/README.md). The bundled Earcut library carries the [ISC license](viewer/EARCUT-LICENSE). Three.js uses the [MIT license](viewer/THREE-LICENSE), as does [MiniSearch](viewer/MINISEARCH-LICENSE). The street navigation, facade texture, window, cornice and storefront modules were developed with Claude Duet. Source data retain their own terms. The [City of Cambridge GIS 3D collection](https://www.cambridgema.gov/gis/3d/3ddata) includes work by CyberCity 3D and Harvard Planning. See the [individual model credits](walk/tiles/models.csv) and [reuse notes](walk/MESHES.md). Check reuse rights separately before adding photos, survey scans or detailed 3D assets.

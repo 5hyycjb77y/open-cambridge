@@ -302,11 +302,11 @@ export function mount(group, list, glass, name) {
   group.add(mesh);
 }
 
-export function avenueTransit(life, streets, x, y, mats, mobile = false) {
+export function avenueTransit(life, streets, x, y, mats, mobile = false, overlap = 0) {
   const solid = [],
     screens = [],
     faces = [];
-  const nearby = ([, a, b]) => Math.hypot(a - x, b - y) < (mobile ? 510 : 625);
+  const nearby = ([, a, b]) => Math.hypot(a - x, b - y) < (mobile ? 510 : 625) + overlap;
   life.userData.avenueRoofs = transit.roofs.filter(nearby);
   for (const row of life.userData.avenueRoofs)
     shelter(frame(row[1], row[2], row[3], solid, screens, faces), row, mobile);

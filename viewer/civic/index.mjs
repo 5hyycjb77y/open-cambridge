@@ -1,0 +1,114 @@
+// Individual public buildings. All dimensions and offsets are in Walk feet.
+// The site guards run in districtStudy before either the full or distant pass.
+import snapshot from "./snapshot.json" with { type: "json" };
+import { sources } from "./sources.mjs";
+import { school } from "./tobin.mjs";
+import { lexington } from "./lexington.mjs";
+import { collins } from "./collins.mjs";
+import { oconnell } from "./oconnell.mjs";
+import { annex } from "./annex.mjs";
+import { inman } from "./inman.mjs";
+import { haggerty, plaza } from "./haggerty.mjs";
+import { fletcher } from "./fletcher.mjs";
+import { cambridgeport } from "./cambridgeport.mjs";
+import { oneill } from "./oneill.mjs";
+import { peabody } from "./peabody.mjs";
+import { gately } from "./gately.mjs";
+import { waterhouse } from "./waterhouse.mjs";
+import { king } from "./king.mjs";
+import { spring } from "./spring.mjs";
+import { reservoir } from "./reservoir.mjs";
+import { anthony } from "./anthony.mjs";
+import { korean } from "./magazine.mjs";
+import { tabernacle } from "./tabernacle.mjs";
+import { baptist } from "./avenue-baptist.mjs";
+import { paul } from "./saint-paul.mjs";
+import { bart } from "./bartholomew.mjs";
+import { highSchool } from "./essex-high.mjs";
+import { middleSchool } from "./essex-middle.mjs";
+import { annunciation } from "./annunciation.mjs";
+import { russell } from "./russell.mjs";
+import { freshPond } from "./fresh-pond.mjs";
+import { moore } from "./moore.mjs";
+import { moses } from "./moses.mjs";
+import { simoni } from "./simoni.mjs";
+import { fieldHouse } from "./russell-field.mjs";
+import { mccrehan } from "./mccrehan.mjs";
+import { boardman } from "./boardman.mjs";
+import { windsor } from "./windsor.mjs";
+import { montessori } from "./montessori.mjs";
+import { store } from "./montessori.mjs";
+import { columbia } from "./columbia.mjs";
+import { elmChurch } from "./elm-church.mjs";
+import { swiss } from "./swissnex.mjs";
+
+const schedule = {
+  3438: plaza,
+  4557: korean,
+  4638: moore,
+  5034: king,
+  5478: spring,
+  5636: annex,
+  5885: oconnell,
+  6089: baptist,
+  6492: anthony,
+  6865: swiss,
+  7296: simoni,
+  8517: collins,
+  8998: haggerty,
+  9581: lexington,
+  9703: russell,
+  9904: freshPond,
+  12179: store,
+  12193: montessori,
+  12741: reservoir,
+  12861: elmChurch,
+  13067: mccrehan,
+  13288: fieldHouse,
+  14212: boardman,
+  14241: paul,
+  14321: tabernacle,
+  14585: fletcher,
+  14654: middleSchool,
+  14668: annunciation,
+  14710: highSchool,
+  14838: bart,
+  14885: moses,
+  15001: columbia,
+  15200: cambridgeport,
+  15870: inman,
+  15899: peabody,
+  16945: oneill,
+  17004: waterhouse,
+  17074: gately,
+  17483: windsor,
+  18016: school,
+};
+
+export const studies = {};
+for (const [row, { draw, ...design }] of Object.entries(schedule)) {
+  const [id, sourceHeight, date, top, parcels, , ring] = snapshot[row];
+  const [label, url, address] = sources[row];
+  studies[row] = {
+    exteriorSource: { label, url },
+    address,
+    id,
+    sourceHeight,
+    sourceParcels: JSON.stringify(parcels),
+    ...(ring && { ring: JSON.stringify(ring) }),
+    ...(date && { sourceDate: date, sourcePeak: top }),
+    use: "civic",
+    blank: true,
+    entry: false,
+    upper: true,
+    section: true,
+    ...design,
+  };
+}
+export function draw(f, p, study) {
+  return schedule[f.row].draw(f, p, study);
+}
+export { schoolFence } from "./fletcher-yard.mjs";
+export { mosesFence, mosesWall } from "./moses-court.mjs";
+export { poolFence } from "./mccrehan-fence.mjs";
+export { courtWalls } from "./windsor-court.mjs";

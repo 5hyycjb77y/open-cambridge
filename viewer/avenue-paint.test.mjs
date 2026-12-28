@@ -50,3 +50,21 @@ test("paint batches stay local and do not appear on the river or off route", () 
     }
   }
 });
+
+test("both yellow lines survive a change of block on the Central Square approach", () => {
+  // At the second anchor the tail ends are 20 feet away. The starts
+  // are outside the first block even with its 40-foot marking margin.
+  for (const [x, y] of [[469, -3262], [328, -3194]]) {
+    const group = new T.Group();
+    avenuePaint(group, x, y, true, streets, axis);
+    const { position, color } = group.children[0].geometry.attributes;
+    const tips = [];
+    for (let i = 0; i < position.count; i += 4) {
+      if (color.getZ(i) > .1 || color.getX(i) < .99) continue;
+      tips.push([(position.getX(i+1) + position.getX(i+2))/2, -(position.getZ(i+1) + position.getZ(i+2))/2]);
+    }
+    for (const [u, v] of [[347.2, -3203.6], [346.9, -3204.3]])
+      assert.ok(tips.some(([a,b]) => Math.hypot(a-u, b-v) < .001), `missing yellow endpoint at ${u}, ${v}`);
+    dispose(group);
+  }
+});

@@ -1,0 +1,552 @@
+{
+ "address": "9 George St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13478,
+ "lot": "190-88",
+ "building_id": "32-21",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755115.766546615,
+   2969783.7489784444
+  ],
+  "x_axis_deg": 91.45581619768308,
+  "z0_navd88_ft": 17.355608333333215
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/03/97/25.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "6f90f9c7de3c7a735f691a2db9f809bb47bfba05f094294f156a2157f64f4be4"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15586_15678.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15586",
+    "exterior": [
+     [
+      "Style",
+      "CAPE-COD"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,198"
+     ],
+     [
+      "Year Built",
+      "1926"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      964.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      936.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      91.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      964.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "2fcd149c37ba803a4bfcba454bd146df289ab85d",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1425,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.02,
+   "within_1ft": 0.988,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1425,
+   "covered": 0.998,
+   "median_ft": 0.59,
+   "bias_ft": 0.51,
+   "within_1ft": 0.685,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1072,
+   "assessor_sqft": 964,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 46
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "9 George St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.9,
+    14.5,
+    10.5
+   ],
+   "A.fr": [
+    -17.9,
+    -14.0,
+    10.6
+   ],
+   "A.bl": [
+    20.6,
+    14.5,
+    10.5
+   ],
+   "A.br": [
+    20.6,
+    -14.0,
+    10.6
+   ],
+   "A.r0": [
+    -17.9,
+    0.2,
+    21.3
+   ],
+   "A.r1": [
+    20.6,
+    0.2,
+    21.3
+   ],
+   "B.fl": [
+    -24.9,
+    0.0,
+    10.8
+   ],
+   "B.fr": [
+    -24.9,
+    -14.0,
+    10.6
+   ],
+   "B.bl": [
+    -17.9,
+    0.0,
+    10.8
+   ],
+   "B.br": [
+    -17.9,
+    -14.0,
+    10.6
+   ],
+   "B.r0": [
+    -24.9,
+    -6.8,
+    15.9
+   ],
+   "B.r1": [
+    -17.9,
+    -6.8,
+    15.9
+   ],
+   "c1.fl": [
+    9.4,
+    1.4,
+    23.5
+   ],
+   "c1.fr": [
+    9.4,
+    -0.5,
+    23.5
+   ],
+   "c1.bl": [
+    11.5,
+    1.4,
+    23.5
+   ],
+   "c1.br": [
+    11.5,
+    -0.5,
+    23.5
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -24.9,
+    "z": 2.6,
+    "span": [
+     -5.9,
+     -0.8
+    ],
+    "count": 4,
+    "run": 1.07,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      19.98,
+      -13.28
+     ],
+     [
+      -18.63,
+      -13.12
+     ],
+     [
+      -18.64,
+      -0.72
+     ],
+     [
+      -17.28,
+      -0.72
+     ],
+     [
+      -17.28,
+      13.98
+     ],
+     [
+      20.18,
+      14.08
+     ],
+     [
+      20.18,
+      12.55
+     ],
+     [
+      22.98,
+      12.65
+     ],
+     [
+      22.98,
+      6.42
+     ],
+     [
+      19.98,
+      6.42
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0046,
+       -0.7546,
+       21.4514
+      ],
+      [
+       -0.003,
+       0.7584,
+       21.1975
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.76,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -24.09,
+      -13.08
+     ],
+     [
+      -24.18,
+      -0.72
+     ],
+     [
+      -18.56,
+      -0.72
+     ],
+     [
+      -18.55,
+      -13.12
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       0.7584,
+       21.1975
+      ],
+      [
+       0.1155,
+       -0.726,
+       13.4114
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.76,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     9.5,
+     11.4,
+     -0.6,
+     1.5
+    ],
+    "z": [
+     19.3,
+     23.5
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.92,
+     4.92
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.17
+    ],
+    "turn": [
+     19.98,
+     -3.43,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.11
+    ],
+    "turn": [
+     22.98,
+     9.54,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.05,
+     -4.68,
+     4.68,
+     14.05
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.92
+    ],
+    "turn": [
+     1.45,
+     14.03,
+     -89.85
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     8.92
+    ],
+    "turn": [
+     -17.28,
+     6.63,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.48,
+     -4.83,
+     4.83,
+     14.48
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.17
+    ],
+    "turn": [
+     0.68,
+     -13.2,
+     89.76
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.4
+    ],
+    "turn": [
+     -21.32,
+     -13.1,
+     89.59
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.24
+    ],
+    "turn": [
+     -21.37,
+     -0.72,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.24
+    ],
+    "turn": [
+     -24.13,
+     -6.9,
+     0.42
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dc7c6c",
+   "trim": "#e8e4e0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

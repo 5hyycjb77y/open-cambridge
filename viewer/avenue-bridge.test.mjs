@@ -5,7 +5,8 @@ import { gunzipSync } from "node:zlib";
 import * as T from "three";
 import { avenueBridge, bridgeBackdrop } from "./avenue-bridge.mjs";
 import { dispose } from "./dispose.js";
-import { footprint, layout, marks, smootStation, SMOOT } from "./smoots.mjs";
+import { finishNow } from "./slices.mjs";
+import { smootSteps, footprint, layout, marks, smootStation, SMOOT } from "./smoots.mjs";
 
 const paths = JSON.parse(gunzipSync(readFileSync(new URL("../walk/streets.json.gz", import.meta.url)))).paths;
 const streets = { paths };
@@ -113,6 +114,96 @@ test("Smoot marks count down toward Boston at their own stations on the upstream
   dispose(group);
 });
 
+test("Smoot paint survives a cancelled block and retires with the last bridge at each scale", (t) => {
+  const previous = globalThis.document, previousPath = globalThis.Path2D;
+  globalThis.Path2D = class {
+    rect() {}
+    ellipse() {}
+  };
+  const sheets = [];
+  globalThis.document = {
+    createElement(tag) {
+      assert.equal(tag, "canvas");
+      let chips = 0;
+      const ctx = {
+        arc() {
+          if (this.globalCompositeOperation === "destination-out") chips++;
+        },
+      };
+      for (const method of "beginPath clip ellipse fill fillRect fillText lineTo moveTo rect restore save scale stroke strokeRect translate".split(" "))
+        ctx[method] = () => {};
+      const sheet = { getContext: () => ctx, get chips() { return chips; } };
+      sheets.push(sheet);
+      return sheet;
+    },
+  };
+  t.after(() => {
+    if (previousPath === undefined) delete globalThis.Path2D;
+    else globalThis.Path2D = previousPath;
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  });
+
+  const build = (mobile = true) => {
+    const group = new T.Group();
+    const steps = smootSteps(group, { mid: () => 0, grade: () => 0, mobile });
+    return { group, steps };
+  };
+  const partial = build();
+  while (!sheets[0]?.chips) assert.equal(partial.steps.next().done, false);
+  assert.ok(sheets[0].chips < 2000, "yield partway through the wear pattern");
+  assert.equal(partial.group.children.length, 0);
+  partial.steps.return();
+  dispose(partial.group);
+
+  const finish = ({ group, steps }) => {
+    finishNow(steps);
+    return group.children[0].material.map;
+  };
+  // A forced visit can arrive between two checkpoints on approach.
+  // It must finish the same drawing and never display a partial sheet.
+  const current = build(), next = build(), desktop = build(false);
+  while (!sheets[1]?.chips) assert.equal(next.steps.next().done, false);
+  const paint = finish(current);
+  assert.equal(paint.image, sheets[1]);
+  assert.equal(next.group.children.length, 0);
+  assert.notEqual(paint.image, sheets[0]);
+  assert.equal(paint.image.chips, 187431);
+  assert.equal(paint.colorSpace, T.SRGBColorSpace);
+  assert.equal(paint.anisotropy, 8);
+  const size = (map) => [map.image.width, map.image.height];
+  assert.deepEqual(size(paint), [1344, 1546]);
+  const large = finish(desktop);
+  assert.deepEqual(size(large), [2044, 2351]);
+  assert.equal(large.image.chips, paint.image.chips);
+
+  let smallReleased = 0, largeReleased = 0;
+  paint.addEventListener("dispose", () => smallReleased++);
+  large.addEventListener("dispose", () => largeReleased++);
+  const abandoned = build();
+  assert.equal(finish(abandoned), paint);
+  dispose(abandoned.group);
+  assert.equal(finish(next), paint);
+  assert.equal(sheets.length, 3);
+  dispose(current.group);
+  dispose(desktop.group);
+  assert.equal(largeReleased, 1);
+  assert.equal(smallReleased, 0);
+  dispose(next.group);
+  assert.equal(smallReleased, 1);
+
+  const approach = build(), revisit = build();
+  while (!sheets[3]?.chips) assert.equal(approach.steps.next().done, false);
+  const fresh = finish(revisit);
+  assert.notEqual(fresh, paint);
+  fresh.addEventListener("dispose", () => smallReleased++);
+  dispose(revisit.group);
+  assert.equal(smallReleased, 1);
+  approach.steps.return();
+  assert.equal(smallReleased, 2);
+  assert.equal(sheets.length, 4);
+});
+
 test("no two marks share a place in the paint sheet", () => {
   const { cells, width, height } = layout();
   assert(width <= 28 && height <= 34);
@@ -133,8 +224,17 @@ test("the distant bank continues along Memorial Drive after the bridge furniture
   const group = new T.Group(), outside = new T.Group();
   const bridge = avenueBridge(group, streets, 4921.5, -7735.7, mats, true);
   assert.ok(bridge);
-  bridgeBackdrop(outside, streets, 4785.2, -7811.5, true);
-  assert.equal(outside.children[0].children.length, 3);
+  const supports = bridgeBackdrop(outside, streets, 4785.2, -7811.5, true);
+  assert.equal(outside.children[0].children.length, 4);
+  const full = bridge.getObjectByName("Bridge girders and piers");
+  assert.equal(outside.getObjectByName(full.name), supports);
+  assert.ok(supports.geometry.index.count < full.geometry.index.count / 2);
+  for (const m of [full, supports]) m.geometry.computeBoundingBox();
+  const close = full.geometry.boundingBox, distant = supports.geometry.boundingBox;
+  // The omitted stiffeners overhang the first girder by 0.3 ft.
+  assert.deepEqual(distant.max, close.max);
+  assert.ok(distant.min.distanceTo(close.min) < .31);
+  assert.equal(distant.min.y, close.min.y);
   for (const name of ["Back Bay backdrop", "Back Bay towers", "Esplanade canopy"]) {
     const a = bridge.getObjectByName(name), b = outside.getObjectByName(name);
     assert.deepEqual(b.instanceMatrix.array, a.instanceMatrix.array);
@@ -148,4 +248,46 @@ test("the distant bank continues along Memorial Drive after the bridge furniture
   assert.equal(outside.children.length, 1);
   dispose(group);
   dispose(outside);
+});
+
+test("the bridge overlaps actors and clips the far ends without changing the skyline", () => {
+  const a = new T.Group(), b = new T.Group(), c = new T.Group();
+  const [x, y] = [5322.9, -7665];
+  const at = t => [x + t * .3448, y - t * .9387];
+  const first = avenueBridge(a, streets, ...at(420), mats, true);
+  const second = avenueBridge(b, streets, ...at(576), mats, true);
+  const third = avenueBridge(c, streets, ...at(732), mats, true);
+  const skyline = "Back Bay backdrop", people = "Bridge walkers and cyclists";
+  assert.deepEqual(first.getObjectByName(skyline).instanceMatrix.array,
+    third.getObjectByName(skyline).instanceMatrix.array);
+  const panels = third.children.filter(child => child.name === "Bridge rails and posts");
+  assert.equal(panels.length, 3);
+  for (const mesh of panels) {
+    assert(mesh.count > 0 && mesh.frustumCulled);
+    const m = mesh.instanceMatrix.array;
+    for (let i = 12; i < m.length; i += 16)
+      assert.equal(m[i] < 567 ? 0 : m[i] > 897 ? 2 : 1, panels.indexOf(mesh));
+  }
+  const actors = first.getObjectByName(people);
+  const saved = actors.geometry.attributes.position.array.slice();
+  const program = { ...T.ShaderLib.lambert };
+  actors.material.onBeforeCompile(program);
+  assert.match(program.vertexShader, /bridgeRange/);
+  assert.match(program.fragmentShader, /vViewPosition/);
+  const count = mesh => {
+    const p = mesh.geometry.attributes.position;
+    let seen = 0;
+    for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i) - 576) < 220) seen++;
+    return seen;
+  };
+  const n = count(actors);
+  assert(n > 100);
+  assert.equal(n, count(second.getObjectByName(people)));
+  assert.equal(n, count(third.getObjectByName(people)));
+  actors.geometry.translate(0, 12, 0);
+  dispose(a);
+  const again = new T.Group();
+  const repeated = avenueBridge(again, streets, ...at(420), mats, true);
+  assert.deepEqual(repeated.getObjectByName(people).geometry.attributes.position.array, saved);
+  for (const group of [b, c, again]) dispose(group);
 });

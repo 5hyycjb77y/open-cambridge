@@ -102,7 +102,11 @@ const winter = '2026-12-21';
 const wall = site(-30, -20, 30, -10);
 const building = (row, h, ring) => ({ row, h, polys: [[ring]] });
 function scene(buildings, changes, cap = 100, ring = site(-5, 0, 5, 5), z = 0) {
-  return engine.prepare(engine.dataset({ buildings }), { changes, cap, target: { polys: [[ring]], z } });
+  return engine.prepare(engine.dataset({ buildings }), {
+    changes,
+    cap,
+    target: { polys: [[ring]], z },
+  });
 }
 
 test('demolition reverses new shade, and below-horizon hours are absent', () => {
@@ -232,4 +236,33 @@ test('digitized rings reject invalid shapes and allow concave and collinear outl
     [0, 0, 8, 0, 8, 8, 4, 0, 0, 8], // non-adjacent touching
   ])
     assert.equal(engine.valid(ring), false, String(ring));
+});
+
+test('instant samples retain the exact before, after and capped states for each point', () => {
+  const pts = [0, 1, 2, 3, 4, 5, 6, 7];
+  const study = { m: { loc }, pts, shade: (_, i) => i };
+  const bits = new Uint8Array(pts.length);
+  assert.deepEqual(engine.instant(study, winter, 720, bits), [4, 4, 4, 2, 2]);
+  assert.deepEqual([...bits], pts);
+  assert.equal(engine.instant(study, winter, 1080, bits), null);
+});
+
+test('exposure keeps separate runs and first ties, and integrates gross changes before netting', () => {
+  // [local minute, before, after, capped, new, regained]. Distinct points can change both ways.
+  const day = { step: 2, series: [
+    [601, 1, 2, 1, 2, 1],
+    [603, 2, 3, 1, 1, 0],
+    [605, 3, 2, 1, 0, 1],
+    [607, 1, 3, 1, 2, 0],
+  ] };
+  assert.deepEqual(engine.exposure(day, 4), {
+    runs: [{ start: 601, end: 603 }, { start: 607, end: 607 }],
+    total: 10, minutes: 6, peak: 2, at: 601,
+  });
+  const gain = engine.exposure(day, 5);
+  assert.equal(gain.total, 4);
+  assert.equal(gain.total - engine.exposure(day, 4).total,
+    day.series.reduce((sum, r) => sum + 2 * (r[1] - r[2]), 0));
+  assert.deepEqual(engine.exposure({ ...day, series: [] }, 4),
+    { runs: [], total: 0, minutes: 0, peak: 0, at: null });
 });

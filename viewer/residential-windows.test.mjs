@@ -120,3 +120,35 @@ test("trim remains pickable and follows the pane base across terrain and mobile 
     assert.ok(Math.abs(m.instanceMatrix.array[13]-origins[i]-sites.get(b).base)<1e-4);
   }
 });
+
+test("milled end caps retain the recessed profile on both sides", () => {
+  for (const [name,count] of [["cap",6],["sill",6],["frieze",7],["bracket",7],["casing",8]]) {
+    const g = windowProfile(name), { position,normal,color } = g.attributes;
+    const vertical = name === "casing";
+    const caps = [0,0];
+    for (let i=0; i<g.index.count; i+=3) {
+      const a = g.index.getX(i);
+      if (Math.abs(color.getX(a)-.74) > .00001) continue;
+      const side = vertical ? position.getY(a) : position.getX(a);
+      assert.equal(Math.abs(side),.5);
+      for (let j=i; j<i+3; j++) {
+        const k = g.index.getX(j);
+        assert.equal(vertical ? position.getY(k) : position.getX(k),side);
+        assert.equal(vertical ? normal.getY(k) : normal.getX(k),Math.sign(side));
+      }
+      caps[+(side>0)]++;
+    }
+    assert.deepEqual(caps,[count-2,count-2]);
+    if (vertical) {
+      const mesh = new T.Mesh(g,new T.MeshBasicMaterial());
+      for (const side of [-1,1]) {
+        const hit = (x,z) => new T.Raycaster(new T.Vector3(x,side,z),new T.Vector3(0,-side,0))
+          .intersectObject(mesh).length > 0;
+        assert.ok(hit(-.41,.4) && hit(.41,.4) && hit(0,.2));
+        assert.ok(!hit(0,.4));
+      }
+      mesh.material.dispose();
+    }
+    g.dispose();
+  }
+});

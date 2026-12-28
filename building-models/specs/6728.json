@@ -1,0 +1,436 @@
+{
+ "address": "69R Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6728,
+ "lot": "21-49",
+ "building_id": "400-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769440.772877253,
+   2960922.12432015
+  ],
+  "x_axis_deg": 79.02250098107007,
+  "z0_navd88_ft": 16.929099999999895
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0154/IMG_0015[1]_154727.JPG",
+    "taken": "2025-01-15",
+    "server_date": null,
+    "sha256": "178cc7619b6cb8b6983bb72da1661a94cecc76b71df9646fa273b299a38335c4"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_898_10765.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/898",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "954"
+     ],
+     [
+      "Year Built",
+      "1830"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      659.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      88.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      589.0
+     ],
+     [
+      "SLB",
+      "Slab",
+      70.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      589.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "20a1771c6616c1c218d149db965345d5ebb83790",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 774,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.02,
+   "within_1ft": 0.963,
+   "over_3ft": 0.037,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 774,
+   "covered": 1.0,
+   "median_ft": 0.82,
+   "bias_ft": 0.2,
+   "within_1ft": 0.901,
+   "over_3ft": 0.017
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 524,
+   "assessor_sqft": 659,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 21
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "69R Gore St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.5,
+    9.3,
+    17.8
+   ],
+   "A.fr": [
+    -13.5,
+    -10.2,
+    17.5
+   ],
+   "A.bl": [
+    17.5,
+    9.3,
+    17.8
+   ],
+   "A.br": [
+    17.5,
+    -10.2,
+    17.5
+   ],
+   "A.r0": [
+    -13.5,
+    -0.2,
+    25.8
+   ],
+   "A.r1": [
+    17.5,
+    -0.2,
+    25.8
+   ],
+   "B.fl": [
+    -20.0,
+    9.3,
+    13.7
+   ],
+   "B.fr": [
+    -20.0,
+    -2.7,
+    13.7
+   ],
+   "B.bl": [
+    -13.5,
+    9.3,
+    14.2
+   ],
+   "B.br": [
+    -13.5,
+    -2.7,
+    14.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -2.5,
+    "z": 2.6,
+    "span": [
+     -18.7,
+     -13.5
+    ],
+    "count": 9,
+    "run": 0.96,
+    "back": 1.3,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "right",
+    "at": -10.2,
+    "z": 2.6,
+    "span": [
+     -2.9,
+     4.0
+    ],
+    "count": 5,
+    "run": 0.93,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      16.6,
+      8.2
+     ],
+     [
+      16.6,
+      -9.01
+     ],
+     [
+      -12.4,
+      -9.1
+     ],
+     [
+      -12.4,
+      -1.4
+     ],
+     [
+      -14.84,
+      -1.4
+     ],
+     [
+      -14.86,
+      8.22
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0052,
+       -0.8616,
+       25.7287
+      ],
+      [
+       0.0046,
+       0.8573,
+       26.2502
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.14,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -18.81,
+      -1.4
+     ],
+     [
+      -18.89,
+      8.13
+     ],
+     [
+      -14.78,
+      8.23
+     ],
+     [
+      -14.76,
+      -1.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.1076,
+       -0.0408,
+       15.9174
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.14,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -12.4,
+     -5.25,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.67,
+     0.0,
+     9.67
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     2.1,
+     -9.05,
+     90.18
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.79,
+     -1.4,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.84,
+     8.18,
+     -88.61
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -18.85,
+     3.37,
+     0.48
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcd8c0",
+   "trim": "#e8e8e4",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

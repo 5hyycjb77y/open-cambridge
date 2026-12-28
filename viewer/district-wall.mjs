@@ -4,7 +4,7 @@
 import * as T from "three";
 import { shaded } from "./avenue-light.mjs";
 
-export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum", "shingle"];
+export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum", "shingle", "banded block"];
 
 const finish = `
   vec3 grid = cameraPosition - vViewPosition * mat3(viewMatrix);
@@ -55,6 +55,20 @@ const finish = `
     float lap=fract(q);
     float rib=1.-smoothstep(.04,.14+px*.83,min(lap,1.-lap));
     color*=1.+course*(.105*(lap-.5)-rib*.39)+fine*(pore*.076+streak*.086);
+  } else if(kind>8.5) {
+    // The fieldhouse has three courses of split-face concrete masonry
+    // between the narrower, light bands. Offset each second bed joint.
+    float lift=mod(ft.y-.316,7./3.);
+    vec2 q=vec2(ft.x*.75,lift*1.5);
+    q.x+=.5*mod(floor(q.y),2.);
+    float band=smoothstep(2.-px,2.+px,lift)*(1.-smoothstep(2.333-px,2.333+px,lift));
+    float along=(.5-abs(fract(q.x)-.5))*(4./3.);
+    float bed=min((.5-abs(fract(q.y)-.5))*(2./3.),7./3.-lift);
+    float joint=1.-smoothstep(.004,.026+.54*px,min(along,bed));
+    float unitTone=aveGrain(floor(q)+vec2(0.,floor(ft.y*3./7.)*4.))-.5;
+    color*=1.+course*unitTone*.21+fine*(pore*.63+streak*.087);
+    color=mix(color,vec3(.46,.408,.335),.77*mix(.143,band,relief));
+    color=mix(color,vec3(.39,.35,.31),.56*joint*course);
   } else if(kind>7.5) {
     // Cedar shingles in half-foot courses with uneven widths and butts.
     float row=floor(ft.y/.46), lap=fract(ft.y/.46);

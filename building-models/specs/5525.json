@@ -1,0 +1,520 @@
+{
+ "address": "25 Union St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5525,
+ "lot": "79-51",
+ "building_id": "443-43",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765502.7988303596,
+   2960056.088436105
+  ],
+  "x_axis_deg": 157.958268641698,
+  "z0_navd88_ft": 11.351683333333453
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0134/IMG_3202_134705.JPG",
+    "taken": "2019-07-17",
+    "server_date": null,
+    "sha256": "d04b8b0ae40bc0a4e50dcac04edd6fb596915a26161ad60c4599bc48e23aded6"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_3580_11916.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3580",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Ashalt Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,465"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      651.0
+     ],
+     [
+      "DKM",
+      "Deck Masonry",
+      16.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      120.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      651.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      12.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      651.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      651.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "02ac2acbeabb6cdcab92e30b5a5fe922872b6d67",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 470,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 470,
+   "covered": 1.0,
+   "median_ft": 1.29,
+   "bias_ft": -1.29,
+   "within_1ft": 0.317,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 680,
+   "assessor_sqft": 651,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 54
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "25 Union St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.5,
+    11.3,
+    21.1
+   ],
+   "A.fr": [
+    -16.5,
+    -11.7,
+    21.3
+   ],
+   "A.bl": [
+    16.5,
+    11.3,
+    21.1
+   ],
+   "A.br": [
+    16.5,
+    -11.7,
+    21.3
+   ],
+   "A.r0": [
+    -16.5,
+    -0.5,
+    28.8
+   ],
+   "A.r1": [
+    16.5,
+    -0.5,
+    28.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      0.53,
+      10.44
+     ],
+     [
+      0.63,
+      12.99
+     ],
+     [
+      1.23,
+      13.04
+     ],
+     [
+      4.17,
+      13.04
+     ],
+     [
+      4.27,
+      10.44
+     ],
+     [
+      15.64,
+      10.44
+     ],
+     [
+      15.64,
+      -10.94
+     ],
+     [
+      -15.54,
+      -10.94
+     ],
+     [
+      -15.74,
+      -1.79
+     ],
+     [
+      -15.74,
+      10.44
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0035,
+       -0.6782,
+       28.7194
+      ],
+      [
+       -0.0017,
+       0.6799,
+       29.204
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -7.61,
+     10.44,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.29,
+     19.49
+    ],
+    "turn": [
+     -7.61,
+     10.44,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.74,
+     4.32,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.29,
+     19.49
+    ],
+    "turn": [
+     -15.74,
+     4.32,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.64,
+     -6.37,
+     1.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.4,
+     19.6
+    ],
+    "turn": [
+     -15.64,
+     -6.37,
+     1.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.39,
+     -0.0,
+     10.39
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.05,
+     -10.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.39,
+     -0.0,
+     10.39
+    ],
+    "width": 2.9,
+    "z": [
+     14.37,
+     19.57
+    ],
+    "turn": [
+     0.05,
+     -10.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.34,
+     5.35
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.64,
+     -0.25,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.34,
+     5.35
+    ],
+    "width": 2.9,
+    "z": [
+     14.35,
+     19.55
+    ],
+    "turn": [
+     15.64,
+     -0.25,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     9.96,
+     10.44,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.33,
+     19.53
+    ],
+    "turn": [
+     9.96,
+     10.44,
+     -90.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#6c3434",
+   "trim": "#dcd4d0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

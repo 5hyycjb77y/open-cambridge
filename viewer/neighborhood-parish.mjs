@@ -267,6 +267,32 @@ function tower(f, p) {
   }
 }
 
+function rectoryCourses(f, p) {
+  const w = f.w, x = w / 2;
+  cornice(f, p, 0x716254, 1.299);
+  p.box(x, 0.082, 0.06, w, 2.65, 0.147, trim);
+  for (const y of [2.56, 9.193]) p.box(x, y, 0.17, w, 0.596, 0.44, soft);
+}
+
+function rectoryPair(f, p, a) {
+  // Each large brick arch contains a pair of smaller arches. The diamond
+  // and the continuous upper sill line up with the centre of the pair.
+  const brick = 0x705349;
+  head(p, a, 8.829, 5.61, 2.812, 3.48, 0xad8671, brick, 0.211);
+  if (f.fine) roundHead(p, a, 8.829, 0.389, 3.041, 3.061, 0.29, trim, brick, 15);
+  p.form([[a, 9.756], [a + 0.353, 10.342], [a, 10.994], [a - 0.353, 10.342]], 0.433, light);
+  p.box(a, 13.944, 0.24, 5.615, 0.366, 0.736, light);
+  const lower = pivot(p, 0, 0.248, 0);
+  for (const sign of [-1, 1]) {
+    const b = a + sign * 1.426;
+    arched(p, b, 8.391, 0.421, 0.914, 1.027, 8.204, shadow);
+    archTrim(p, b, 8.391, 0.509, 0.914, 1.027, 0.328, shade);
+    if (f.fine) archTrim(p, b, 8.391, 0.513, 1.242, 1.355, 0.156, brick);
+    doubleHung(f, lower, b, 3.744, 1.857, 4.647, shade, iron);
+    doubleHung(f, p, b, 14.326, 1.881, 5.283, trim, iron);
+  }
+}
+
 function rectory(f, p) {
   const { w, h, base } = f,
     x = w / 2;
@@ -278,19 +304,8 @@ function rectory(f, p) {
     return true;
   }
   if (!f.front || w < 56) return false;
-  cornice(f, p, 0x716254, 1.299);
-  p.box(x, 0.082, 0.06, w, 2.65, 0.147, trim);
-  for (const y of [2.56, 9.193]) p.box(x, y, 0.17, w, 0.596, 0.44, soft);
-  for (const u of [-1.5, -0.724, 0.724, 1.5]) {
-    const a = x + u * 14.84;
-    head(p, a, 8.829, 5.61, 2.812, 3.48, trim, trim, 0.211);
-    if (f.fine) roundHead(p, a, 8.829, 0.389, 3.041, 3.061, 0.57, shade, granite, 11);
-    for (const s of [-1, 1]) {
-      const b = a + s * 1.426;
-      doubleHung(f, pivot(p, 0, 0.248, 0), b, 3.744, 1.857, 4.647, shade, iron);
-      doubleHung(f, p, b, 14.326, 1.881, 5.283, trim, iron);
-    }
-  }
+  rectoryCourses(f, p);
+  for (const u of [-1.5, -0.724, 0.724, 1.5]) rectoryPair(f, p, x + u * 14.84);
   const y = 3.48;
   head(p, x, 10.32, 5.821, 2.91, y, shadow, light, 0.462);
   archTrim(p, x, 10.32, 0.638, 3.172, 3.178, 0.526, soft);
@@ -325,6 +340,40 @@ export function parish(f, p) {
   } else if (w > 7 && w < 9 && h < 11 && bearing < 100) greenDoors(f, p, w / 2, 0.27, 4.75, 7.49);
   else if (w > 26 && w < 28 && bearing > 300 && h < 11)
     for (const a of [6.6, 18.32]) sash(f, p, a, 2.691, 8.442, 4.91, iron, shade, 1, 4);
-  else if (bearing > 200 && w > 23 && h > 20 && base < 2) return false;
+  else if (bearing > 100 && w >= 12 && h >= 18 && h < 32 && !base) return false;
   return true;
+}
+
+// On the public side of the parish house the openings sit in threes.
+// Copy the rhythm around the building, keeping the board and entrance
+// on Mass Ave. The left and rear elevations are illustrative.
+export function parishSide(f, p) {
+  const { w, h, base } = f;
+  if (base || h < 20.8) return;
+  const count = Math.max(1, Math.round(w / 13.1));
+  rectoryCourses(f, p);
+  for (let j = 0; j < count; j++) {
+    const a = w * (j + 0.5) / count;
+    rectoryPair(f, p, a);
+    if (j && f.fine) p.box(w * j / count, 0.4, 0.48, 0.26, h - 1.18, 0.34, iron);
+  }
+}
+
+// The low wings behind the nave are a different height. Continue the
+// courses and use smaller paired lights below the eaves. Their number
+// and spacing are illustrative.
+export function churchWing(f, p) {
+  const { w, h, base } = f;
+  if (base || h < 18 || h >= 32) return;
+  const count = Math.max(1, Math.round(w / 14.8));
+  cornice(f, p, trim, 1.18);
+  p.box(w / 2, 2.61, 0.17, w, 0.59, 0.42, soft);
+  const sill = Math.max(5.21, h - 14.2);
+  for (let j = 0; j < count; j++) {
+    const x = w * (j + 0.5) / count;
+    head(p, x, sill + 5.76, 5.53, 2.81, sill - 0.23, shade, trim, 0.037);
+    for (const sign of [-1, 1])
+      sash(f, p, x + sign * 1.193, sill, 1.75, 5.46, iron, soft, 1, 1);
+    p.box(x, sill - 0.344, 0.33, 5.9, 0.36, 0.73, light);
+  }
 }

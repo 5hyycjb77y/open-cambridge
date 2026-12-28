@@ -146,7 +146,7 @@ export function commercialWalls(group, mats, {eye, commercial = 190, trim, finis
     for (const wall of walls) {
       const {reg, X,Y,u,v,side,mid,width,low,high,base,range,facing} = wall;
       const trimRange = trim ?? (mobile ? 110 : 160);
-      const near = range < trimRange;
+      const near = range < (overlap ? commercial : trimRange);
       const close = range < (finish ?? (mobile ? 64 : 115));
       const door = entry?.wall === wall;
       // Match the texture grid in wallTriangles, including truncated spans.

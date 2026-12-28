@@ -184,7 +184,7 @@ export function addPaths(...args) {
   return finishNow(addPathsSteps(...args));
 }
 
-export function* addPathsSteps(scene, route, grain = noise(), flat = false) {
+export function* addPathsSteps(scene, route, grain = noise(), flat = false, decks = []) {
   if (!route?.length) return;
   const layer = new T.Group();
   layer.name = "Dr. Paul Dudley White Path and Cambridge walks";
@@ -230,9 +230,10 @@ export function* addPathsSteps(scene, route, grain = noise(), flat = false) {
     }
     for (const i of earcut(xy)) batch.ix.push(start + i);
   }
-  // Walk uses flat bridges. Keep its adjoining sidewalks. In the race
+  // Walk keeps these sidewalks, except on the bridges it raises. In the race
   // those same sidewalks rise with the individually drawn bridge decks.
-  if (!flat) for (const batch of cells.values()) clipFlatDecks({ ...batch, kind: 0 });
+  for (const batch of cells.values())
+    if (!flat || decks.length) clipFlatDecks({ ...batch, kind: 0 }, flat ? decks : undefined);
   // The waterfront side is positive. Average the tangent at each station
   // so every pair of five-foot sections shares an edge, also across cells.
   // Continue the deck behind the starting gate so the following camera

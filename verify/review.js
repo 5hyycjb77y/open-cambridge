@@ -8,7 +8,7 @@ const choices={
   spatial_only:"Shape-only model match",unnumbered:"No numbered address",demo:"In the amendment viewer",unreviewed:"Missing source notes"
 };
 const size=20;
-let page=0, rows=[], selected=[], digest='';
+let page=0, rows=[], selected=[], digest='', snapshot='';
 function make(tag,text,cls){
   const n=document.createElement(tag);n.textContent=text;
   if(cls)n.className=cls;return n;
@@ -101,6 +101,7 @@ function paint(){
       go.append(link("Map ↗",url(r)));
       go.append(link("Street view ↗","../walk.html#"+encodeURIComponent(r.parcel)+"~row-"+r.row));
     }
+    go.append(link("Check drawings ↗","../buildings/?q=%23"+r.row+"&snapshot="+encodeURIComponent(snapshot)+"#find"));
     if(r.demo)go.append(link("Zoning amendments ↗",r.demo));
     for(const [name,source,checked] of r.sources){
       const a=link((name==="Assessment"?"Assessor card":"Source")+" ↗",source);a.title=name+" · checked "+checked;go.append(a);
@@ -117,6 +118,7 @@ async function start(){
   const res=await fetch("buildings.json");
   if(!res.ok)throw Error("Review index missing");
   const data=await res.json();digest=data.inputs["data/building-dates.csv"];
+  snapshot=data.snapshot;
   const city=data.addresses||{};
   rows=data.rows.map(vals=>{
     const r=Object.fromEntries(data.columns.map((c,i)=>[c,vals[i]]));

@@ -233,6 +233,8 @@ export function afterRain(city, renderer, ground, buildings, mats, dome, wet = t
   city.add(glow, ...lights);
   return {
     wet,
+    // Optional sidewalk inserts share this pass and own their cloned materials.
+    pavement: (source) => wetMaterial(source, target, size, street, true),
     // On measured terrain pass the street elevation under the camera and its normal.
     beforeDraw(camera, y0 = 0, normal) {
       renderer.getDrawingBufferSize(size);

@@ -39,7 +39,7 @@ export function rail({ box }, x, y, X, Y, z, size, depth, color) {
 }
 
 // The head springs from the jambs at y. Fit both sides to the desired rise.
-function arch(x, y, r, rise, pointed) {
+export function arch(x, y, r, rise, pointed) {
   if (!pointed) return arc(x, y, r, rise);
   const points = [];
   for (let i = -8; i <= 8; i++) {

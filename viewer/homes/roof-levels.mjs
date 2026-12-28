@@ -1,0 +1,39 @@
+import levels from "./roof-levels.json" with { type:"json" };
+import { current, sameHouse } from "./identity.mjs";
+import { dimensions } from "../building-geometry.mjs";
+import { pathHeight } from "./grade.mjs";
+
+// Detect a different triangle set even when the source ID is unchanged.
+// Hash the float32 bit patterns and the original indices in source order.
+export function signature(shape) {
+  const v=shape.vertices;
+  if (!(v instanceof Float32Array) || !(shape.index instanceof Uint32Array)) return;
+  let h=2166136261;
+  for (const words of [new Uint32Array(v.buffer,v.byteOffset,v.length),shape.index])
+    for (const word of words) h=Math.imul(h^word,16777619);
+  return h>>>0;
+}
+
+// The illustrated building still starts at Walk's seated base. Move
+// only the approved upper vertices together, keeping the measured pitch,
+// overhang, lower doors and survey floor. Never edit a cached City tile.
+export function seatedRoof(b,lots,model,riseAt) {
+  const record=levels[b[4]];
+  if (!current || !record || !model || !sameHouse(b,lots,record.link) ||
+      signature(model)!==record.signature || dimensions(model).base!==record.base) return;
+  const {cut,lower,hood}=record;
+  let change=0;
+  if (hood) {
+    // The covered entrance has its own laser returns. When the hill
+    // is switched off, retain enough space above the level approach.
+    const [x,y]=hood.at ?? [1066.028,-2714.094];
+    const base=pathHeight+.11+(riseAt?.(b,x,y)??0);
+    change=Math.max(0,hood.source-Math.max(hood.top,base+7.97));
+  }
+  const vertices=new Float64Array(model.vertices);
+  for (let k=2;k<vertices.length;k+=3) {
+    if (vertices[k]>=record.base+cut) vertices[k]-=lower;
+    else if (hood && vertices[k]>=record.base+hood.source-.02) vertices[k]-=change;
+  }
+  return {...model,vertices,lower};
+}

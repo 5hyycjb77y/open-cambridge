@@ -1,0 +1,566 @@
+{
+ "address": "45-5 Cogswell Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17513,
+ "lot": "199-125",
+ "building_id": "77-47",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   757211.3561037042,
+   2967426.678804544
+  ],
+  "x_axis_deg": 141.70381657958058,
+  "z0_navd88_ft": 17.683691666666622
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0146/IMG_3999_146746.JPG",
+    "taken": "2019-03-12",
+    "server_date": null,
+    "sha256": "8bc9161e173521fbfa5e6d3cfd611f39b0cb671809d3238af966c83a9892348b"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_16853_16349.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/16853",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHSE-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "756"
+     ],
+     [
+      "Year Built",
+      "1982"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      420.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      18.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      210.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      21.0
+     ],
+     [
+      "SBM",
+      "Semi-Basement Fin",
+      210.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      420.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "f0e0f884abfacc8245c2a3222ee2683f25dd14ef",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 316,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.01,
+   "within_1ft": 0.994,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 316,
+   "covered": 1.0,
+   "median_ft": 0.55,
+   "bias_ft": 0.46,
+   "within_1ft": 0.57,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 429,
+   "assessor_sqft": 420,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 49
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "45-5 Cogswell Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.5,
+    -0.5,
+    29.5
+   ],
+   "A.fr": [
+    -10.5,
+    -13.0,
+    24.3
+   ],
+   "A.bl": [
+    10.5,
+    -0.5,
+    29.5
+   ],
+   "A.br": [
+    10.5,
+    -13.0,
+    24.3
+   ],
+   "A.r0": [
+    -10.5,
+    -1.3,
+    29.8
+   ],
+   "A.r1": [
+    10.5,
+    -1.3,
+    29.8
+   ],
+   "B.fl": [
+    -10.5,
+    12.0,
+    20.8
+   ],
+   "B.fr": [
+    -10.5,
+    -0.5,
+    29.7
+   ],
+   "B.bl": [
+    10.5,
+    12.0,
+    20.8
+   ],
+   "B.br": [
+    10.5,
+    -0.5,
+    29.7
+   ],
+   "B.r0": [
+    -10.5,
+    0.3,
+    30.2
+   ],
+   "B.r1": [
+    10.5,
+    0.3,
+    30.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      9.48,
+      -7.2
+     ],
+     [
+      9.4,
+      -11.68
+     ],
+     [
+      -9.17,
+      -11.58
+     ],
+     [
+      -9.09,
+      10.65
+     ],
+     [
+      -7.88,
+      10.71
+     ],
+     [
+      -5.41,
+      13.48
+     ],
+     [
+      -2.16,
+      13.48
+     ],
+     [
+      0.43,
+      10.79
+     ],
+     [
+      9.2,
+      10.69
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0001,
+       -0.814,
+       30.5369
+      ],
+      [
+       0.0008,
+       0.4679,
+       30.4547
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     4.81,
+     10.74,
+     -90.65
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.38,
+     19.58
+    ],
+    "turn": [
+     4.81,
+     10.74,
+     -90.65
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.13,
+    "z": [
+     5.5,
+     9.88
+    ],
+    "turn": [
+     -0.87,
+     12.13,
+     -136.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.13,
+    "z": [
+     13.28,
+     17.66
+    ],
+    "turn": [
+     -0.87,
+     12.13,
+     -136.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.11,
+    "z": [
+     5.5,
+     9.88
+    ],
+    "turn": [
+     -6.64,
+     12.1,
+     -41.72
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.11,
+    "z": [
+     13.28,
+     17.66
+    ],
+    "turn": [
+     -6.64,
+     12.1,
+     -41.72
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.56
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -9.13,
+     -0.46,
+     -0.21
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.56,
+     5.56
+    ],
+    "width": 2.9,
+    "z": [
+     14.43,
+     19.63
+    ],
+    "turn": [
+     -9.13,
+     -0.46,
+     -0.21
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.64,
+     4.64
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.12,
+     -11.63,
+     89.69
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.64,
+     4.64
+    ],
+    "width": 2.9,
+    "z": [
+     16.0,
+     21.2
+    ],
+    "turn": [
+     0.12,
+     -11.63,
+     89.69
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     9.44,
+     -9.44,
+     178.98
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     16.0,
+     21.2
+    ],
+    "turn": [
+     9.44,
+     -9.44,
+     178.98
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -9.13,
+    "box": [
+     3.49,
+     6.69,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -9.13,
+    "z": 2.8,
+    "span": [
+     2.79,
+     7.39
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#b4a8a4",
+   "trim": "#5c5c60",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

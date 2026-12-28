@@ -1,0 +1,529 @@
+{
+ "address": "214 Broadway",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14462,
+ "lot": "42-95",
+ "building_id": "586-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765968.3651486636,
+   2958753.908959832
+  ],
+  "x_axis_deg": -118.08246381640414,
+  "z0_navd88_ft": 7.873999999999925
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0154/100_0053_154460.JPG",
+    "taken": "2024-12-18",
+    "server_date": null,
+    "sha256": "5dbb2f6f4252d407cca516ca680100be04ef410be0b2278cd61bac591c379d5c"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2563_11635.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2563",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,588"
+     ],
+     [
+      "Year Built",
+      "1890"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1196.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      478.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      2392.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      718.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "d9bcfab1fdd05ea1780061197a9e2d2c00182657",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 831,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": 0.04,
+   "within_1ft": 0.975,
+   "over_3ft": 0.014,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 831,
+   "covered": 1.0,
+   "median_ft": 0.8,
+   "bias_ft": 0.77,
+   "within_1ft": 0.892,
+   "over_3ft": 0.016
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1233,
+   "assessor_sqft": 1196,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 82
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "214 Broadway",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.1,
+    13.6,
+    34.1
+   ],
+   "A.fr": [
+    -24.1,
+    -13.9,
+    34.1
+   ],
+   "A.bl": [
+    23.9,
+    13.6,
+    34.1
+   ],
+   "A.br": [
+    23.9,
+    -13.9,
+    34.1
+   ],
+   "d1.fl": [
+    17.2,
+    11.5,
+    35.7
+   ],
+   "d1.fr": [
+    17.2,
+    2.7,
+    39.5
+   ],
+   "d1.bl": [
+    23.1,
+    11.5,
+    35.7
+   ],
+   "d1.br": [
+    23.1,
+    2.7,
+    39.5
+   ],
+   "d1.r0": [
+    17.2,
+    4.7,
+    41.0
+   ],
+   "d1.r1": [
+    23.1,
+    4.7,
+    41.0
+   ],
+   "c2.fl": [
+    1.6,
+    5.5,
+    37.7
+   ],
+   "c2.fr": [
+    1.6,
+    1.1,
+    37.7
+   ],
+   "c2.bl": [
+    4.3,
+    5.5,
+    37.7
+   ],
+   "c2.br": [
+    4.3,
+    1.1,
+    37.7
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      23.43,
+      -13.03
+     ],
+     [
+      -23.43,
+      -13.23
+     ],
+     [
+      -23.33,
+      13.23
+     ],
+     [
+      23.53,
+      13.13
+     ]
+    ],
+    "top": 34.1,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.71,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     [
+      17.22,
+      2.71
+     ],
+     [
+      17.22,
+      11.45
+     ],
+     [
+      23.08,
+      11.45
+     ],
+     [
+      23.07,
+      2.71
+     ]
+    ],
+    "base": 32.6,
+    "top": {
+     "planes": [
+      [
+       0.0292,
+       -0.9471,
+       45.6411
+      ],
+      [
+       0.0466,
+       -0.3271,
+       41.0613
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.54,
+     6.54
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     23.48,
+     0.05,
+     179.78
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.54,
+     6.54
+    ],
+    "width": 2.9,
+    "z": [
+     15.53,
+     20.73
+    ],
+    "turn": [
+     23.48,
+     0.05,
+     179.78
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.54,
+     6.54
+    ],
+    "width": 2.9,
+    "z": [
+     25.57,
+     30.77
+    ],
+    "turn": [
+     23.48,
+     0.05,
+     179.78
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.74,
+     -9.37,
+     0.0,
+     9.37,
+     18.74
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.1,
+     13.18,
+     -90.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.74,
+     -9.37,
+     0.0,
+     9.37,
+     18.74
+    ],
+    "width": 2.9,
+    "z": [
+     15.53,
+     20.73
+    ],
+    "turn": [
+     0.1,
+     13.18,
+     -90.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.74,
+     -9.37,
+     0.0,
+     9.37,
+     18.74
+    ],
+    "width": 2.9,
+    "z": [
+     25.57,
+     30.77
+    ],
+    "turn": [
+     0.1,
+     13.18,
+     -90.12
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.62
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -23.38,
+     0.0,
+     -0.22
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.62,
+     6.62
+    ],
+    "width": 2.9,
+    "z": [
+     15.53,
+     20.73
+    ],
+    "turn": [
+     -23.38,
+     0.0,
+     -0.22
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.62,
+     6.62
+    ],
+    "width": 2.9,
+    "z": [
+     25.57,
+     30.77
+    ],
+    "turn": [
+     -23.38,
+     0.0,
+     -0.22
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -23.38,
+    "box": [
+     5.01,
+     8.21,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -23.38,
+    "z": 2.8,
+    "span": [
+     4.31,
+     8.91
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#c4b4ac",
+   "trim": "#5c4444",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

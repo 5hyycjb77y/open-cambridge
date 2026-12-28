@@ -80,7 +80,7 @@ export function sideLayout(w, rise, style, end, seed) {
   return bays;
 }
 
-function side(f, p, frontage, floors, adjoining) {
+function side(f, p, frontage, floors, adjoining, mask) {
   const w = f.width, h = f.reg.cut, wood = p.kind === "wood";
   if (!wood || w < 24.5 || w > 91 || h < 14.7 || h > 40.5 ||
       f.reg.lo > .43 || f.reg.lo < -2.1) return;
@@ -118,6 +118,7 @@ function side(f, p, frontage, floors, adjoining) {
     for (const bay of bays) {
       const height = Math.min(bay.h,next-y-bay.sill-1.16);
       if (adjoining?.blocked(...point(f,bay.x),f.u,f.v,bay.w+.28,y+bay.sill)) continue;
+      if (mask?.blocked(...point(f,bay.x),f.u,f.v,bay.w/2,y+bay.sill,y+bay.sill+height,f.reg)) continue;
       const pattern = oldWood.test(p.style) && (p.seed & 2) ? "three" : undefined;
       if (windowGroup(p,bay.x,y,bay.w,bay.count,{sill:bay.sill,h:height,pattern})) count++;
     }
@@ -178,7 +179,7 @@ function corbels(f, p) {
   return true;
 }
 
-export function elevations(b, faces, style, site, streets, batch, fine, spec, adjoining) {
+export function elevations(b, faces, style, site, streets, batch, fine, spec, adjoining, mask) {
   if (style.kind !== "wood") return;
   const [w,s,e,n] = b.box;
   const a = spec && spec.bearing*Math.PI/180;
@@ -200,7 +201,7 @@ export function elevations(b, faces, style, site, streets, batch, fine, spec, ad
       // A corner lot can have another public face. Keep its full layout.
       const other = nearestStreet(streets, ...point(f,f.width/2));
       if (other && other.d < 49 && other.dx*f.u + other.dy*f.v > .8) continue;
-      const count = side(f,p,street,spec?.floors,adjoining);
+      const count = side(f,p,street,spec?.floors,adjoining,mask);
       if (count != null) {
         claimed.add(reg);
         windows += count;

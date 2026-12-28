@@ -1,0 +1,754 @@
+{
+ "address": "130 Cushing St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 9073,
+ "lot": "256-84",
+ "building_id": "273-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   750073.9209213273,
+   2963108.19526415
+  ],
+  "x_axis_deg": -169.27494128925258,
+  "z0_navd88_ft": 44.81618333333323
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0161/100_0015_161738.JPG",
+    "taken": "2026-05-13",
+    "server_date": null,
+    "sha256": "59613d84bab02be00da4f75fa5b08fa46e4610ffddc2fd1df06f482840141f20"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21110",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1930.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      1496.0
+     ],
+     [
+      "FQS",
+      "Finished Quarter Story",
+      1496.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1734.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "94cbd7d0bb6bc107091bf93e2621703bb91a51d4",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2270,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.915,
+   "over_3ft": 0.082
+  },
+  "walk_today": {
+   "returns": 2270,
+   "covered": 0.984,
+   "median_ft": 1.63,
+   "bias_ft": 1.62,
+   "within_1ft": 0.342,
+   "over_3ft": 0.073
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1973,
+   "assessor_sqft": 1930,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 101
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "130 Cushing St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -29.7,
+    16.3,
+    27.8
+   ],
+   "A.fr": [
+    -29.7,
+    -17.2,
+    27.5
+   ],
+   "A.bl": [
+    16.7,
+    16.3,
+    27.8
+   ],
+   "A.br": [
+    16.7,
+    -17.2,
+    27.5
+   ],
+   "A.r0": [
+    -29.7,
+    -0.0,
+    38.5
+   ],
+   "A.r1": [
+    16.7,
+    -0.0,
+    38.5
+   ],
+   "B.fl": [
+    16.7,
+    16.3,
+    22.6
+   ],
+   "B.fr": [
+    16.7,
+    -17.2,
+    22.6
+   ],
+   "B.bl": [
+    28.3,
+    16.3,
+    11.4
+   ],
+   "B.br": [
+    28.3,
+    -17.2,
+    11.4
+   ],
+   "B.r0": [
+    18.9,
+    -17.2,
+    25.8
+   ],
+   "B.r1": [
+    18.9,
+    16.3,
+    25.8
+   ],
+   "d1.fl": [
+    21.5,
+    15.1,
+    22.9
+   ],
+   "d1.fr": [
+    21.5,
+    -16.8,
+    22.9
+   ],
+   "d1.bl": [
+    25.6,
+    15.1,
+    20.7
+   ],
+   "d1.br": [
+    25.6,
+    -16.8,
+    20.7
+   ],
+   "d1.r0": [
+    21.7,
+    -16.8,
+    22.8
+   ],
+   "d1.r1": [
+    21.7,
+    15.1,
+    22.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -29.7,
+    "z": 2.6,
+    "span": [
+     7.5,
+     11.7
+    ],
+    "count": 4,
+    "run": 1.07,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -28.31,
+      -17.6
+     ],
+     [
+      -28.4,
+      16.9
+     ],
+     [
+      -26.3,
+      16.9
+     ],
+     [
+      -26.3,
+      19.32
+     ],
+     [
+      -15.4,
+      19.48
+     ],
+     [
+      -15.4,
+      16.8
+     ],
+     [
+      16.4,
+      16.8
+     ],
+     [
+      16.4,
+      -17.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0015,
+       0.6634,
+       38.8918
+      ],
+      [
+       -0.0054,
+       -0.6602,
+       38.6083
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      24.91,
+      14.9
+     ],
+     [
+      24.84,
+      -19.33
+     ],
+     [
+      19.7,
+      -19.23
+     ],
+     [
+      19.7,
+      -15.9
+     ],
+     [
+      16.4,
+      -15.9
+     ],
+     [
+      16.39,
+      -17.66
+     ],
+     [
+      16.32,
+      -17.66
+     ],
+     [
+      16.38,
+      15.14
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.4923,
+       0.0008,
+       33.3546
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      33.0,
+      14.73
+     ],
+     [
+      33.0,
+      5.24
+     ],
+     [
+      27.11,
+      4.94
+     ],
+     [
+      26.9,
+      -16.33
+     ],
+     [
+      26.62,
+      -19.37
+     ],
+     [
+      24.76,
+      -19.33
+     ],
+     [
+      24.83,
+      14.9
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.3233,
+       0.0296,
+       21.7334
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -17.88,
+     -8.94,
+     0.0,
+     8.94,
+     17.88
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -5.96,
+     -17.55,
+     90.13
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -17.88,
+     -8.94,
+     0.0,
+     8.94,
+     17.88
+    ],
+    "width": 2.9,
+    "z": [
+     17.09,
+     22.29
+    ],
+    "turn": [
+     -5.96,
+     -17.55,
+     90.13
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.6,
+     0.0,
+     10.6
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.5,
+     16.8,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.6,
+     0.0,
+     10.6
+    ],
+    "width": 2.9,
+    "z": [
+     17.21,
+     22.41
+    ],
+    "turn": [
+     0.5,
+     16.8,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -20.85,
+     19.4,
+     -89.16
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.42,
+     21.62
+    ],
+    "turn": [
+     -20.85,
+     19.4,
+     -89.16
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.5,
+     11.5
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -28.35,
+     -0.35,
+     0.15
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.5,
+     0.0,
+     11.5
+    ],
+    "width": 2.9,
+    "z": [
+     17.09,
+     22.29
+    ],
+    "turn": [
+     -28.35,
+     -0.35,
+     0.15
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.65
+    ],
+    "turn": [
+     20.64,
+     15.02,
+     -91.61
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.05,
+     19.2
+    ],
+    "turn": [
+     20.64,
+     15.02,
+     -91.61
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.66
+    ],
+    "turn": [
+     22.27,
+     -19.28,
+     88.89
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.06,
+     19.21
+    ],
+    "turn": [
+     22.27,
+     -19.28,
+     88.89
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.6
+    ],
+    "turn": [
+     28.91,
+     14.82,
+     -91.19
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.32,
+     5.32
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.65
+    ],
+    "turn": [
+     27.0,
+     -5.69,
+     179.43
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.32
+    ],
+    "turn": [
+     30.05,
+     5.09,
+     92.92
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "C wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.32
+    ],
+    "turn": [
+     33.0,
+     9.98,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -28.35,
+    "box": [
+     -1.95,
+     1.25,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -28.35,
+    "z": 2.8,
+    "span": [
+     -2.65,
+     1.95
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#6c707c",
+   "trim": "#5c5c64",
+   "roof": "#5a5a5c"
+  },
+  "fill": false
+ }
+}

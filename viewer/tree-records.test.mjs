@@ -118,7 +118,7 @@ test("worker transfer keeps the right face ranges around unrecorded decorative t
 });
 
 test("transparent leaf pixels let clicks through to the next visible record", () => {
-  const pixels = new Uint8ClampedArray([0, 0, 0, 0, 0, 0, 0, 255]);
+  const pixels = new Uint8ClampedArray([255, 255, 255, 96, 0, 0, 0, 97]);
   const map = new T.CanvasTexture({
     width: 2,
     height: 1,

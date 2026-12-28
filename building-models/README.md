@@ -4,6 +4,8 @@ Turn one Cambridge building into a GLB model and a small JSON file with the meas
 
 ## Ask for a building
 
+[Find the building](https://burhanazeem.github.io/open-cambridge/buildings/) and look for the same row on [the work board](https://github.com/burhanazeem/open-cambridge/issues/173). A roof can have a saved model while the windows still need checking. Add the side and date of your observation to the existing thread if you find one.
+
 [Open a request](https://github.com/burhanazeem/open-cambridge/issues/new?template=building-model.md) with the address or [property page link](https://www.cambridgema.gov/propertydatabase). No code needed. The most useful thing you can add is what the street photo cannot show: back porches, side windows, bays, and anything that has changed.
 
 ## Make one yourself
@@ -61,6 +63,8 @@ With an AI assistant, ask for "a model of 55 Fayerweather St" and point it to [W
 
 `gate.py` flags readings for review when the corners, outline or openings miss the photo, or the median roof error exceeds half a foot. These are screening rules. The roof must also cover at least 90% of sampled lidar returns so a small well-fitted part cannot pass for a whole roof. This coverage threshold is a project choice. Review `compare.png` for omissions such as a missing dormer even if the gate passes.
 
+To reduce wall hits, `check.py` samples roof returns at least 2.5 ft inside the footprint. If fewer than 50 remain, it uses 0.75 ft instead. The score can miss errors at the eaves. The saved `check.model.inset_ft` records the distance. Older scores without this field used 0.75 ft.
+
 The gate also checks door height and sill height. For a sill at least 7 ft above local ground, look at `upper_doors` in `gate.json`. An upper porch floor or a roof explicitly drawn as a deck can support the door. The platform must cover the threshold from 0.1 to 1.5 ft outward, allowing up to 0.14 ft for the jamb on each side. The drawn sill may sit from 0.2 ft below to 0.6 ft above the platform. These illustration tolerances allow for trim and reading error. Inspect the actual landing and the photo, especially where railings hide a sill. Ordinary roofs, ground slabs and guessed stoops cannot clear the warning.
 
 Known weak spots: recessed entries, angled footprints, facades behind trees, and roofs changed since the 2021 laser scan.
@@ -100,17 +104,22 @@ The project check runs `python3 building-models/test_records.py` without additio
 
 ## Show the models in Walk
 
-`python building-models/walk.py` packs the walls, roofs, bays, dormers and chimneys of every saved building into `walk/house-models/`, with the wall kind and the wall, roof, trim and brick colors. It reads only `specs/` and `walk-parts.json`, so it needs no photo. Then rebuild the pages that draw them:
+`python building-models/walk.py` packs the walls, roofs, bays, dormers and chimneys of every saved building into `walk/house-models/`, with the wall kind and the wall, roof, trim and brick colors. It checks the saved records and existing Walk drawings offline. No photo is required for packing. Then rebuild the pages that draw them:
 
 ```sh
 python building-models/walk.py
+python buildings/build.py
 python street_build.py
 (cd viewer && node circuit-build.mjs)
+node viewer/coverage.cjs
 ```
 
 - Illustrated Street, Rooftops, the street scenes and the race add finishes like those on neighboring buildings. The [postcards](../postcards/index.html) use the shapes with their own palette. **Geometry** keeps the City mesh or the original footprint fallback, including when switching back from Illustrated.
+- Houses whose windows, doors and porches were measured from photos can be shown as modeled. With the work folder in place, run `python building-models/walk_details.py ROW` after `walk.py`, then rebuild the pages. Within about 450 ft Walk then draws the finished model from `walk/house-details/` instead of its own openings. Beyond that, and if the file cannot be loaded, it uses the plain shape. A model without glass is packed the same way, so walls the photo shows blank stay blank up close. Each file is about 400 KB, so choose houses worth it. If the saved model changes, the tests ask for the file to be packed again.
 - The City's shapes stay in `walk/tiles`. The heights and dates in Walk's building panel are still the City's, and the panel links to the saved record in Illustrated. It calls out a median roof discrepancy over 0.5 ft. Also inspect individual roof planes where they meet low walls. A small bad section may barely change the median, as at [35 Follen and 7 Foch](https://github.com/burhanazeem/open-cambridge/pull/179).
-- Walk adds its own windows, doors and front steps. The model's own openings and porches are left out, and each building has one wall finish, so a dormer takes the finish of the walls.
+- Walk adds its own windows, doors and front steps. Unless a house is packed by `walk_details.py`, the model's own openings and porches are left out. An upper floor standing on porch posts is carried down to the ground, so it does not float and the front door has a wall. Walls that stand on a separately modeled foundation are packed down to the ground too, because Walk leaves a wall blank if it starts more than 4 ft up. Each building has one wall finish, so a dormer takes the finish of the walls.
 - An existing drawing takes priority. `viewer/custom-rows.mjs` checks site studies and individually drawn home fronts. For a tested example of fitting a storefront to both the City and model walls, see [883 Cambridge St](../walk/SHOPFRONTS.md#combining-a-frontage-with-a-saved-model). Other defenses, including published exterior records, still apply.
+- Buildings with surveyed rooftop equipment keep the original City surfaces. Equipment locations use those roof planes. The residential exceptions in [city-walls.json](../viewer/homes/city-walls.json) also retain their City walls.
+- For an elevated deck, the packer projects the replacement triangles and repeats the [wall fit checks](../viewer/neighborhoods/host_fit.py). A deck needs more than 2 ft of clearance below the peak, at most 8% overlap, a gap of at most 1.25 ft and at least 4 ft of boundary within that distance. If any platform fails, Walk keeps the City shell for the whole building.
 - A model is used only while its building ID still matches the row.
 - Some specs place bays or dormers by photo pixels. After saving one, run `walk.py --read` while its work folder is there. It stops if a folder is missing.

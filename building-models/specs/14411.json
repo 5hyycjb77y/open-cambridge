@@ -1,0 +1,511 @@
+{
+ "address": "6 Dickinson St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14411,
+ "lot": "42-93",
+ "building_id": "586-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765860.3017155153,
+   2958682.8567409776
+  ],
+  "x_axis_deg": -118.18250750565399,
+  "z0_navd88_ft": 9.251949999999791
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/91/91.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "a6e504e97436f8efde54cfb6bf74b5a99bfebaa0a99107985e39707b709a626a"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_2561_11634.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2561",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,000"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      800.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      42.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      800.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      800.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      800.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "5e0ad8e06c0c01bb87f51a8c7087f34ed3efe8fe",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 630,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.992,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 630,
+   "covered": 1.0,
+   "median_ft": 0.76,
+   "bias_ft": 0.76,
+   "within_1ft": 0.797,
+   "over_3ft": 0.005
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 829,
+   "assessor_sqft": 800,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 62
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "6 Dickinson St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.0,
+    14.0,
+    23.1
+   ],
+   "A.fr": [
+    -17.0,
+    -14.0,
+    23.5
+   ],
+   "A.bl": [
+    17.0,
+    14.0,
+    23.1
+   ],
+   "A.br": [
+    17.0,
+    -14.0,
+    23.5
+   ],
+   "A.r0": [
+    -17.0,
+    -0.4,
+    35.6
+   ],
+   "A.r1": [
+    17.0,
+    -0.4,
+    35.6
+   ],
+   "d1.fl": [
+    -6.4,
+    -7.9,
+    30.0
+   ],
+   "d1.fr": [
+    -6.4,
+    -12.9,
+    29.3
+   ],
+   "d1.bl": [
+    -0.2,
+    -7.9,
+    30.0
+   ],
+   "d1.br": [
+    -0.2,
+    -12.9,
+    29.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 17.0,
+    "z": 2.6,
+    "span": [
+     -3.9,
+     13.9
+    ],
+    "count": 7,
+    "run": 1.0,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      15.97,
+      12.97
+     ],
+     [
+      15.97,
+      -12.97
+     ],
+     [
+      -15.97,
+      -12.97
+     ],
+     [
+      -15.97,
+      12.97
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0042,
+       0.9027,
+       36.1285
+      ],
+      [
+       -0.0092,
+       -0.919,
+       35.8482
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.07,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     [
+      -6.39,
+      -7.87
+     ],
+     [
+      -0.24,
+      -7.87
+     ],
+     [
+      -0.24,
+      -12.93
+     ],
+     [
+      -6.39,
+      -12.93
+     ]
+    ],
+    "base": 23.1,
+    "top": {
+     "planes": [
+      [
+       0.0014,
+       0.1547,
+       31.3398
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.65,
+     0.0,
+     10.65
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     12.97,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.65,
+     0.0,
+     10.65
+    ],
+    "width": 2.9,
+    "z": [
+     15.39,
+     20.59
+    ],
+    "turn": [
+     0.0,
+     12.97,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.49
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.97,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.49,
+     6.49
+    ],
+    "width": 2.9,
+    "z": [
+     15.54,
+     20.74
+    ],
+    "turn": [
+     -15.97,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.65,
+     0.0,
+     10.65
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -12.97,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.65,
+     0.0,
+     10.65
+    ],
+    "width": 2.9,
+    "z": [
+     15.68,
+     20.88
+    ],
+    "turn": [
+     0.0,
+     -12.97,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.49,
+     6.49
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.97,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.49,
+     6.49
+    ],
+    "width": 2.9,
+    "z": [
+     15.39,
+     20.59
+    ],
+    "turn": [
+     15.97,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.97,
+    "box": [
+     4.89,
+     8.09,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -15.97,
+    "z": 2.8,
+    "span": [
+     4.19,
+     8.79
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcccb8",
+   "trim": "#e4e0d8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

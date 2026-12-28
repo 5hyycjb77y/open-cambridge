@@ -1,0 +1,529 @@
+{
+ "address": "48 Kirkland St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8609,
+ "lot": "142-123",
+ "building_id": "296-7",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761195.3186018801,
+   2962666.2146112723
+  ],
+  "x_axis_deg": -74.35811847563986,
+  "z0_navd88_ft": 18.831983333333365
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/04/48/44.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "db9a2bfbd46b2a0e783fc9bc2bd60a1f4e9d4427c6d8e30756a7d0a163b4f1a1"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_11650_20830.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/11650",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      ">8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4,320"
+     ],
+     [
+      "Year Built",
+      "1930"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1440.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      1440.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1440.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "de58c83d5de37d74e65778ce614bf3e027680dd1",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 922,
+   "covered": 1.0,
+   "median_ft": 0.03,
+   "bias_ft": -0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 922,
+   "covered": 1.0,
+   "median_ft": 0.96,
+   "bias_ft": 0.96,
+   "within_1ft": 0.531,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1504,
+   "assessor_sqft": 1440,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 93
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "48 Kirkland St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.0,
+    16.8,
+    20.8
+   ],
+   "A.fr": [
+    -24.0,
+    -16.7,
+    20.8
+   ],
+   "A.bl": [
+    24.0,
+    16.8,
+    20.8
+   ],
+   "A.br": [
+    24.0,
+    -16.7,
+    20.8
+   ],
+   "A.r0": [
+    -7.2,
+    0.5,
+    27.3
+   ],
+   "A.r1": [
+    7.2,
+    0.5,
+    27.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "left",
+    "at": 17.0,
+    "z": 2.6,
+    "span": [
+     -2.9,
+     2.5
+    ],
+    "count": 5,
+    "run": 0.97,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "right",
+    "at": -19.2,
+    "z": 2.6,
+    "span": [
+     -2.5,
+     2.4
+    ],
+    "count": 4,
+    "run": 1.07,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      23.24,
+      -15.94
+     ],
+     [
+      1.54,
+      -15.94
+     ],
+     [
+      1.54,
+      -18.44
+     ],
+     [
+      -1.74,
+      -18.44
+     ],
+     [
+      -1.74,
+      -15.94
+     ],
+     [
+      -23.24,
+      -15.94
+     ],
+     [
+      -23.24,
+      16.24
+     ],
+     [
+      23.24,
+      16.24
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0015,
+       0.3904,
+       27.406
+      ],
+      [
+       0.003,
+       -0.3909,
+       27.5527
+      ],
+      [
+       0.3953,
+       0.0028,
+       30.2813
+      ],
+      [
+       -0.395,
+       0.0013,
+       30.3436
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.73,
+     0.0,
+     10.73
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.67
+    ],
+    "turn": [
+     23.24,
+     0.15,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.73,
+     0.0,
+     10.73
+    ],
+    "width": 2.9,
+    "z": [
+     14.07,
+     19.24
+    ],
+    "turn": [
+     23.24,
+     0.15,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.59,
+     -9.3,
+     0.0,
+     9.3,
+     18.59
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.67
+    ],
+    "turn": [
+     0.0,
+     16.24,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.59,
+     -9.3,
+     0.0,
+     9.3,
+     18.59
+    ],
+    "width": 2.9,
+    "z": [
+     14.07,
+     19.23
+    ],
+    "turn": [
+     0.0,
+     16.24,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.73,
+     10.73
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.62
+    ],
+    "turn": [
+     -23.24,
+     0.15,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.73,
+     0.0,
+     10.73
+    ],
+    "width": 2.9,
+    "z": [
+     14.02,
+     19.15
+    ],
+    "turn": [
+     -23.24,
+     0.15,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.38,
+     5.38
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.62
+    ],
+    "turn": [
+     -12.49,
+     -15.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.38,
+     5.38
+    ],
+    "width": 2.9,
+    "z": [
+     14.02,
+     19.15
+    ],
+    "turn": [
+     -12.49,
+     -15.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.42,
+     5.42
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.67
+    ],
+    "turn": [
+     12.39,
+     -15.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.42,
+     5.42
+    ],
+    "width": 2.9,
+    "z": [
+     14.07,
+     19.24
+    ],
+    "turn": [
+     12.39,
+     -15.94,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -23.24,
+    "box": [
+     -1.45,
+     1.75,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -23.24,
+    "z": 2.8,
+    "span": [
+     -2.15,
+     2.45
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#9c644c",
+   "trim": "#dcd8d4",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

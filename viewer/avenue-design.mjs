@@ -252,12 +252,13 @@ function western(f, pen, labels) {
 function savings(f, pen) {
   const { w, h } = f,
     { box, column, glass, sign } = pen;
-  const pitch = w / 7;
+  const count = f.front ? 7 : Math.max(1, Math.round(w / 10.7));
+  const pitch = w / count;
   for (let j = 0; j < 15; j++) box(w / 2, 1 + j * 2.36, 0.05, w, 0.083, 0.14, 0x9e9182);
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < count; i++) {
     const x = (i + 0.5) * pitch;
     for (let k = 0; k < 3; k++) {
-      const door = i === 3 && k === 0,
+      const door = f.front && i === 3 && k === 0,
         y = k === 0 ? (door ? 0.48 : 4.1) : 18 + (k - 1) * 9.8;
       const width = door ? 8.5 : 6.6,
         height = k === 0 ? (door ? 14 : 10.5) : 6.87;
@@ -267,6 +268,8 @@ function savings(f, pen) {
       box(x, y - 0.48, 0.56, width + 1.53, 0.42, 0.78, ivory);
     }
   }
+  for (const y of [16.21, 35.38, h - 2.45, h - 0.92]) box(w / 2, y, 0.53, w + 0.2, 0.61, 1.44, 0xeee9dc);
+  if (!f.front) return;
   for (let j = 2; j <= 5; j++) {
     const x = j * pitch;
     column(x, 1.75, 1.36, 2.73, 32.22, 0xe8dfcd);
@@ -279,7 +282,6 @@ function savings(f, pen) {
     ])
       box(x, y, 1.42, fat, d, fat, ivory);
   }
-  for (const y of [16.21, 35.38, h - 2.45, h - 0.92]) box(w / 2, y, 0.53, w + 0.2, 0.61, 1.44, 0xeee9dc);
   sign(w / 2, 36.47, 0.65, Math.min(w * 0.62, 41), 2.52, "SAVINGS BANK BUILDING", 0xe1dbce, 0x877e72);
 }
 
@@ -327,22 +329,73 @@ function fanlights(f, { box, glass, sign }, height, label) {
   }
 }
 
-const tools = { storefront, arch };
+const tools = { storefront, arch, shopReturn };
+
+// Only use a treatment on a return if it can run without an entrance
+// or another copy of the street lettering.
+const harvardRows = new Set([16721, 6931, 12181]);
+const shopsWithReturns = new Set([
+  "shop", "office", "strip", "farm", "garage", "market", "leader",
+  "dowse", "essex", "station", "frieze",
+]);
+const returns = new Set([
+  ...shopsWithReturns, "hall", "rogers", "institute", "masonry", "ymca", "post", "engine",
+  "books", "ribbon", "lab", "college", "w11", "maseeh", "lee", "stratton", "exchange", "smith",
+  "rice", "restaurant", "winebar", "porter", "henderson", "read", "coop",
+  "cambridge-bank", "western", "savings", "panels",
+]);
+
+export function hasReturns(row, kind) {
+  // Keep the custom corner entrance at Plympton intact.
+  return row !== 16721 && returns.has(kind);
+}
+
+// Keep the base and upper courses in line with the street elevation.
+// The side lights sit over a solid sill. A rear service bay has a higher
+// sill and a deeper lintel. The widths are illustrative.
+function shopReturn(f, pen, level, kind) {
+  const { w, fine } = f, { box, glass } = pen;
+  const rear = f.returnWall === "rear";
+  const pitch = kind === "office" ? 8.7 : kind === "shop" ? 10.15 : 13.6;
+  const count = Math.max(1, Math.round(w / pitch)), span = w / count;
+  const width = span * (rear ? .57 : .76);
+  const sill = level * (rear ? .34 : .16), high = level * .77 - sill;
+  const trim = kind === "farm" ? green : kind === "office" ? bronze : iron;
+  box(w / 2, .22, .19, w, .94, .43, stone);
+  for (let i = 0; i < count; i++) {
+    const x = span * (i + .5);
+    box(x, sill - .23, .16, width + .53, high + .51, .41, trim);
+    glass(x, sill, .39, width, high, 1);
+    box(x, sill - .36, .34, width + .82, .26, .78, stone);
+    box(x, sill, .44, .14, high, .18, trim);
+    if (fine) box(x, sill + high * .73, .46, width, .13, .16, trim);
+  }
+  box(w / 2, level - .87, .18, w, .74, .46, trim);
+  box(w / 2, level - .61, .37, w, .49, .85, ivory);
+}
 
 export function design(f, pen, study, shops) {
-  if ([16721, 6931, 12181].includes(f.row) && harvard(f, pen, study, shops)) return;
+  if (harvardRows.has(f.row) && harvard(f, pen, study, shops)) return;
   if (northDesign(f, pen, study, shops, tools) || southDesign(f, pen, study, shops, tools)) return;
   const { w, h, fine, front } = f,
-    { box, glass } = pen;
+    { box, glass, detailBox = box } = pen;
   const [, kind, , , lettering, stories] = study;
   const labels = front ? lettering.split("|") : kind === "leader" && f.v > 0 ? ["Leader Bank", ""] : [""];
   if (kind === "leader" && h > 150 && w > 60) return tower(f, pen, labels);
   if (kind === "western" && h > 90 && w > 32) return western(f, pen, labels);
-  if (kind === "savings" && front && w > 70) return savings(f, pen);
+  if (kind === "savings" && (front ? w > 70 : w >= 16 && h > 37)) return savings(f, pen);
   const cafe = f.row === 14536 && front && w > 22 && w < 28;
-  const commercial = cafe || (shops && front);
+  const service = f.returnWall && shopsWithReturns.has(kind);
+  const commercial = cafe || (shops && front) || service;
   const base = commercial ? Math.min(14.16, h - 0.33) : 0.65;
-  if (cafe && f.X < 1805) fanlights(f, pen, base, "LIFE ALIVE");
+  if (service) {
+    const strip = kind === "strip" || kind === "garage" || kind === "farm" && h < 20;
+    shopReturn(f, pen, strip ? Math.min(13.36, h - .49) : base, kind);
+    if (strip) {
+      if (h > 14.2) box(w / 2, h - .68, .42, w, .58, .86, stone);
+      return;
+    }
+  } else if (cafe && f.X < 1805) fanlights(f, pen, base, "LIFE ALIVE");
   else if (cafe) {
     storefront(f, pen, base, ["1369 COFFEE HOUSE"], kind);
     for (const edge of [-1, 1]) {
@@ -355,7 +408,7 @@ export function design(f, pen, study, shops) {
     }
   } else if (commercial) storefront(f, pen, base, labels, kind);
   if (h - base < 5) return;
-  if (kind === "frieze" && front) {
+  if (kind === "frieze" && (front || h - base < 14)) {
     box(w / 2, base, 0.11, w, h - base, 0.3, 0xe5d5bb);
     const n = Math.round(w / 10);
     for (let j = 0; j < n; j++) {
@@ -375,7 +428,7 @@ export function design(f, pen, study, shops) {
       ? 8
       : essex
         ? 6
-        : kind === "market"
+        : kind === "market" && !f.returnWall
           ? 2
           : Math.max(1, Math.round(w / (kind === "office" ? 8.7 : 10.15)));
     const bw = (w - 1.07) / n;
@@ -392,8 +445,9 @@ export function design(f, pen, study, shops) {
         box(mid, y - 0.26, 0.24, ww + 0.54, wh + 0.52, 0.33, iron);
         glass(mid, y, 0.46, ww, wh, kind === "residence" ? 0 : 1);
         if (fine || essex || dowse) {
+          const jamb = essex || dowse ? box : detailBox;
           for (const k of [-1, 1])
-            box(
+            jamb(
               mid + k * (ww * 0.5 + 0.18),
               y - 0.31,
               0.453,
@@ -402,18 +456,18 @@ export function design(f, pen, study, shops) {
               0.33,
               dowse || essex ? ivory : stone,
             );
-          box(mid, y + wh * 0.5, 0.56, ww, 0.13, 0.16, dowse ? ivory : bronze);
-          if (essex || ww > 7) for (const k of [-1, 1]) box(mid + k * ww * 0.306, y, 0.56, 0.2, wh, 0.17, iron);
+          jamb(mid, y + wh * 0.5, 0.56, ww, 0.13, 0.16, dowse ? ivory : bronze);
+          if (essex || ww > 7) for (const k of [-1, 1]) jamb(mid + k * ww * 0.306, y, 0.56, 0.2, wh, 0.17, iron);
         }
         for (const h0 of [y - 0.53, y + wh + 0.18]) box(mid, h0, 0.42, ww + 1.01, 0.36, 0.93, ivory);
         if (fine && front && f.X>=-1860 && f.X<2340 && !essex && !dowse && kind==="shop" && wh>4.5) {
-          box(mid,y-.66,.64,ww+1.17,.19,1.04,bronze);
+          detailBox(mid,y-.66,.64,ww+1.17,.19,1.04,bronze);
           if(f.row%3===1){
-            for(const s of [-1,1])box(mid+s*ww*.17,y,.565,.072,wh,.14,iron);
-            box(mid,y+wh*.81,.56,ww,.104,.16,iron);
+            for(const s of [-1,1])detailBox(mid+s*ww*.17,y,.565,.072,wh,.14,iron);
+            detailBox(mid,y+wh*.81,.56,ww,.104,.16,iron);
           }else if(f.row%3===2 && sh-wh>2.44) {
-            arch(box,mid,y+wh+.51,ww+.85,.69,.62,.46,0xb5805a);
-            box(mid,y+wh+.67,.78,.62,.74,.55,stone);
+            arch(detailBox,mid,y+wh+.51,ww+.85,.69,.62,.46,0xb5805a);
+            detailBox(mid,y+wh+.67,.78,.62,.74,.55,stone);
           }
         }
         if (essex) arch(box, mid, y + wh + 0.11, ww + 0.8, 1.24, 0.55, 0.81, ivory);
@@ -439,5 +493,5 @@ export function design(f, pen, study, shops) {
   box(w / 2, h - 1.58, 0.32, w + 0.14, 0.43, 0.81, stone);
   box(w / 2, h - 0.96, 0.49, w + 0.47, 0.66, 1.36, ivory);
   if (fine && kind !== "office" && kind !== "residence")
-    for (let i = 1; i < w / 1.73; i++) box(1.73 * i, h - 2.1, 0.49, 0.59, 0.61, 0.88, ivory);
+    for (let i = 1; i < w / 1.73; i++) detailBox(1.73 * i, h - 2.1, 0.49, 0.59, 0.61, 0.88, ivory);
 }

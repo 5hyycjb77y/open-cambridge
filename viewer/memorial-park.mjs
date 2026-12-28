@@ -12,6 +12,7 @@ import { grove } from "./district-riverside.mjs";
 // This only filters illustrative placements, never City inventory points.
 export const beachTrees = beach.trees.filter(([x, y]) =>
   grove.every(([east, north]) => Math.hypot(x / 10 - east, y / 10 - north) >= 20));
+export const parkTrees = [...inventory.trees, ...inventory.illustrative, ...beachTrees];
 
 const pt = (x, y, z) => new T.Vector3(x, y, z);
 const radial = (theta, r, y) => pt(Math.sin(theta) * r, y, Math.cos(theta) * r);
@@ -518,7 +519,7 @@ export function addPark(...args) {
   return finishNow(addParkSteps(...args));
 }
 
-export function* addParkSteps(scene, route) {
+export function* addParkSteps(scene, route, decks = []) {
   if (!route?.length) return;
   const [bark, boughs] = swatch();
   const wood = new T.MeshLambertMaterial({ map: bark, vertexColors: true });
@@ -594,10 +595,12 @@ export function* addParkSteps(scene, route) {
     seat = bench();
   const park = new T.Group(),
     bins = new Map();
+  const cell = 540;
+  park.userData.cellSize = cell;
   park.name = "Memorial Drive • park layer";
   const one = new T.Color(1, 1, 1);
   function post(x, z, angle, w, h, d, g, m, c = one, lean = 0) {
-    const key = Math.floor(x / 540) + "/" + Math.floor(z / 540);
+    const key = Math.floor(x / cell) + "/" + Math.floor(z / cell);
     if (!bins.has(key)) bins.set(key, new Map());
     const bucket = bins.get(key);
     if (!bucket.has(g)) bucket.set(g, { material: m, draw: [] });
@@ -609,13 +612,13 @@ export function* addParkSteps(scene, route) {
     matrix.elements[6] += lean * Math.sin(angle);
     bucket.get(g).draw.push([matrix, c]);
   }
-  for (const [x, y, d] of [...inventory.trees, ...inventory.illustrative, ...beachTrees]) {
+  for (const [x, y, d] of parkTrees) {
     const rand = seeded(x * 13063 + y);
     const dbh = Math.min(45, d || 12 + rand() * 7);
     const kind = dbh < 12 ? 0 : dbh < 23 ? 1 : 2;
     // Switch templates by cell, not by draw. Adjacent cells give broad
     // riverside planes different forks while keeping the same batch count.
-    const variant = kind === 0 ? +(dbh >= 4.5) : (Math.floor(x / 5400) + Math.floor(-y / 5400)) & 1;
+    const variant = kind === 0 ? +(dbh >= 4.5) : (Math.floor(x / (cell * 10)) + Math.floor(-y / (cell * 10))) & 1;
     const pattern = forms[variant][kind];
     const size =
       (0.84 + 0.24 * rand()) *
@@ -638,6 +641,8 @@ export function* addParkSteps(scene, route) {
     post(x / 10, -y / 10, angle, radius, 1, radius * 0.92, shadow, contact);
   }
   for (const [x, y, a] of inventory.lamps) {
+    // Two City lamps stand on the Western Avenue Bridge, which draws its own.
+    if (decks.includes("Western Avenue") && x > -11470 && x < -11425 && y > -50160 && y < -49700) continue;
     post(x / 10, -y / 10, a / 1000, 1, 1, 1, lamp, painted);
     post(x / 10, -y / 10, 0, 4, 1, 4, shadow, contact);
   }
@@ -646,7 +651,7 @@ export function* addParkSteps(scene, route) {
   // In the distance skip fine branch tips, subdivision and ground contact.
   for (const [key, bucket] of bins) {
     yield;
-    const [cx, cz] = key.split("/").map((n) => (Number(n) + 0.5) * 540);
+    const [cx, cz] = key.split("/").map((n) => (Number(n) + 0.5) * cell);
     const lod = new T.LOD(),
       close = new T.Group(),
       distant = new T.Group();

@@ -1,6 +1,7 @@
 // An illustrative entry occupies one repeated window bay. Input faces and the
 // City's geometry stay untouched. East and north are local US survey feet.
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import { pointIndex } from "./point-index.mjs";
 import { shadeArchitecture } from "./architecture.js";
 
@@ -79,33 +80,41 @@ function frontage(streets, x, y, address, segment=false) {
 // Clip the projected triangles against the whole surround. A bounding box
 // alone can span a gap between two wings, a raised floor or a roof slope.
 function backed(triangles, center, width, top, bottom = 0.46) {
-  const target = width * (top - bottom);
-  let area = 0;
+  const half = width / 2, target = width * (top - bottom);
+  // Clip in the original edge order. Reuse two flat lists for the whole
+  // surround instead of allocating a polygon and a point per cut per face.
+  let poly = [], out = [], area = 0;
   for (const [pts, s] of triangles) {
-    let poly = pts.map((p, i) => [s[i] - center, p[2]]);
-    for (const [axis, sign, edge] of [
-      [0, 1, width / 2],
-      [0, -1, width / 2],
-      [1, 1, top],
-      [1, -1, -bottom],
-    ]) {
-      const out = [];
-      for (let i = 0; i < poly.length; i++) {
-        const a = poly[i],
-          b = poly[(i + 1) % poly.length];
-        const u = sign * a[axis] - edge,
-          v = sign * b[axis] - edge;
-        if (u <= 0) out.push(a);
-        if (u <= 0 !== v <= 0) out.push(a.map((q, j) => q + ((b[j] - q) * u) / (u - v)));
+    let n = 2 * pts.length;
+    for (let i = 0; i < pts.length; i++) {
+      poly[2 * i] = s[i] - center;
+      poly[2 * i + 1] = pts[i][2];
+    }
+    for (let side = 0; side < 4 && n; side++) {
+      const axis = side >> 1, sign = side % 2 ? -1 : 1;
+      const edge = side < 2 ? half : side === 2 ? top : -bottom;
+      let m = 0;
+      for (let i = 0; i < n; i += 2) {
+        const j = i + 2 === n ? 0 : i + 2;
+        const u = sign * poly[i + axis] - edge, v = sign * poly[j + axis] - edge;
+        if (u <= 0) {
+          out[m++] = poly[i];
+          out[m++] = poly[i + 1];
+        }
+        if (u <= 0 !== v <= 0) {
+          out[m++] = poly[i] + ((poly[j] - poly[i]) * u) / (u - v);
+          out[m++] = poly[i + 1] + ((poly[j + 1] - poly[i + 1]) * u) / (u - v);
+        }
       }
+      const old = poly;
       poly = out;
-      if (!poly.length) break;
+      out = old;
+      n = m;
     }
     let twice = 0;
-    for (let i = 0; i < poly.length; i++) {
-      const a = poly[i],
-        b = poly[(i + 1) % poly.length];
-      twice += a[0] * b[1] - a[1] * b[0];
+    for (let i = 0; i < n; i += 2) {
+      const j = i + 2 === n ? 0 : i + 2;
+      twice += poly[i] * poly[j + 1] - poly[i + 1] * poly[j];
     }
     area += Math.abs(twice) / 2;
   }
@@ -408,7 +417,11 @@ function layout(opt, faces, b, streets, hint, guard, fit) {
 // The result uses the same wall coordinate as houses.js. Omit windows on
 // site.reg within site.center ± site.radius up to site.top. Detailed walls
 // are blank, so a surveyed stair can place the opening between paint bays.
-export function planEntry({
+export function planEntry(params) {
+  return finishNow(planEntrySteps(params));
+}
+
+export function* planEntrySteps({
   row,
   faces,
   b,
@@ -553,10 +566,14 @@ export function planEntry({
     }
   }
   opts.sort((a, b) => b.score - a.score);
+  // A long wall can have dozens of candidate bays. Keep trying them in
+  // score order, but leave time to paint and handle input between groups.
+  let tried = 0;
   for (const opt of opts) {
     const { X, Y, u, v } = opt;
     const inHouse = (d) => inside(ring, 10 * (X + u * d), 10 * (Y + v * d));
     if (!inHouse(-2.5) || inHouse(2.5) || inHouse(6)) continue;
+    if (tried++ % 4 === 0) yield;
     const site = layout(opt, faces, b, streets, hint, guard, fit);
     if (site) {
       site.bays = bays.filter((t) => t.reg !== site.reg && t.edges.every((e) => e.reg !== site.reg));

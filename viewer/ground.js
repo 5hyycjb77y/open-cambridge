@@ -99,7 +99,7 @@ export class Batch {
     }
     for (const i of idx) this.ix.push(base + i);
   }
-  mount(group, name, cast = false) {
+  mount(group, name, cast = false, drape = false) {
     if (!this.ix.length) return;
     const geo = new T.BufferGeometry();
     geo.setAttribute("position", new T.Float32BufferAttribute(this.pos, 3));
@@ -107,7 +107,9 @@ export class Batch {
     geo.setAttribute("color", new T.Float32BufferAttribute(this.rgb, 3));
     if (this.types) geo.setAttribute("pavingType", new T.Float32BufferAttribute(this.types, 1));
     geo.setIndex(this.ix);
-    geo.computeVertexNormals();
+    // The terrain pass supplies these after ramp cuts, on the worker
+    // when available. Avoid calculating and copying a throwaway buffer.
+    if (!drape) geo.computeVertexNormals();
     const mesh = new T.Mesh(geo, this.f.mat);
     mesh.name = name;
     mesh.receiveShadow = true;
@@ -323,7 +325,7 @@ export function drawGround(...args) {
   return finishNow(drawGroundSteps(...args));
 }
 
-export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null, harvardDeck = nearDeck(x, y), basin = null) {
+export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null, harvardDeck = nearDeck(x, y), basin = null, drape = false) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
@@ -390,7 +392,13 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   surface(streets.roads, road, 0);
   surface(streets.drives, road, 0.33);
   surface(streets.parking, road, 0.34);
-  surface(streets.footpaths, walk, 0.365);
+  // A path that runs under a raised bridge stays with the bank below it.
+  const lower = new Batch(mats.walk);
+  lower.alignSlabs = walk.alignSlabs;
+  if (walk.types) lower.types = [];
+  nearby(streets.footpaths, "poly", x, y, radius, (poly) =>
+    (streets.passesBelow?.(poly) ? lower : walk).plane(poly, 0.365, white));
+  lower.mount(group, "Paths below bridges");
   yield;
   // Separate survey polygons can leave fractions of an inch between
   // adjoining sidewalk edges. A recessed dark bedding strip keeps the
@@ -402,8 +410,11 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
       walk.kind = label?.[1];
       // The drawing lays stretcher faces across the walk. UVs are
       // world-anchored and share a phase on either side of a tile cut.
-      const angle = label?.[2] == null ? null : label[2] / 1e5;
-      walk.plane(poly, .39, white, angle == null ? null : [-Math.sin(angle), Math.cos(angle)]);
+      // A walk around a corner has one section per curb direction.
+      for (const [bearing, part] of finish?.cuts.get(i) ?? [[label?.[2], poly]]) {
+        const angle = bearing == null ? null : bearing / 1e5;
+        walk.plane(part, .39, white, angle == null ? null : [-Math.sin(angle), Math.cos(angle)]);
+      }
       const ring = poly[0];
       for (let i = 0; i < ring.length; i += 2) {
         const j = (i+2) % ring.length;
@@ -468,13 +479,13 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   }
   yield;
   const fittings = study?.build(group, {grass, road, walk, solid});
-  grass.mount(group, "Ground and verges");
+  grass.mount(group, "Ground and verges", false, drape);
   yield;
-  road.mount(group, "Roads, parking and driveways");
+  road.mount(group, "Roads, parking and driveways", false, drape);
   yield;
-  walk.mount(group, "Sidewalks and footpaths");
+  walk.mount(group, "Sidewalks and footpaths", false, drape);
   yield;
-  solid.mount(group, "Curbs, paint and water");
+  solid.mount(group, "Curbs, paint and water", false, drape);
   yield;
   hardware.mount(group, "Street lights", true);
   yield;

@@ -1,0 +1,692 @@
+{
+ "address": "7 Traymore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 10830,
+ "lot": "151-49",
+ "building_id": "178-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   760130.7039760015,
+   2965100.1791243446
+  ],
+  "x_axis_deg": -178.85071268391627,
+  "z0_navd88_ft": 18.20862499999985
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/38/70.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "318a4746d7cb18beb7d7bff39d6f3b5996c4dd1be1316bf43cf2d61ad8790a57"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_12115_14661.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/12115",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Slate Clay"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,598"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      935.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      120.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      935.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      971.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      935.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1683d592d7112fb3b613eb740759276956ef989c",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 928,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.01,
+   "within_1ft": 0.944,
+   "over_3ft": 0.047
+  },
+  "walk_today": {
+   "returns": 928,
+   "covered": 0.974,
+   "median_ft": 1.16,
+   "bias_ft": 1.14,
+   "within_1ft": 0.302,
+   "over_3ft": 0.034
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 992,
+   "assessor_sqft": 935,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 68
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "7 Traymore St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.7,
+    13.9,
+    23.6
+   ],
+   "A.fr": [
+    -20.7,
+    -13.1,
+    24.4
+   ],
+   "A.bl": [
+    20.8,
+    13.9,
+    23.6
+   ],
+   "A.br": [
+    20.8,
+    -13.1,
+    24.4
+   ],
+   "A.r0": [
+    -20.7,
+    0.1,
+    36.9
+   ],
+   "A.r1": [
+    20.8,
+    0.1,
+    36.9
+   ],
+   "d1.fl": [
+    -2.2,
+    13.3,
+    31.0
+   ],
+   "d1.fr": [
+    -2.2,
+    6.0,
+    31.0
+   ],
+   "d1.bl": [
+    6.5,
+    13.3,
+    31.9
+   ],
+   "d1.br": [
+    6.5,
+    6.0,
+    31.9
+   ],
+   "d2.fl": [
+    -3.7,
+    -4.3,
+    31.8
+   ],
+   "d2.fr": [
+    -3.7,
+    -13.1,
+    31.8
+   ],
+   "d2.bl": [
+    7.2,
+    -4.3,
+    29.3
+   ],
+   "d2.br": [
+    7.2,
+    -13.1,
+    29.3
+   ],
+   "d2.r0": [
+    0.3,
+    -13.1,
+    35.5
+   ],
+   "d2.r1": [
+    0.3,
+    -4.3,
+    35.5
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -20.7,
+    "z": 2.6,
+    "span": [
+     0.9,
+     5.6
+    ],
+    "count": 4,
+    "run": 1.1,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -5.15,
+      -12.05
+     ],
+     [
+      -19.55,
+      -12.05
+     ],
+     [
+      -19.55,
+      12.75
+     ],
+     [
+      19.55,
+      12.75
+     ],
+     [
+      19.55,
+      -12.05
+     ],
+     [
+      6.55,
+      -12.05
+     ],
+     [
+      6.55,
+      -13.95
+     ],
+     [
+      -5.15,
+      -13.95
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0012,
+       -1.0047,
+       37.3334
+      ],
+      [
+       0.002,
+       0.9982,
+       37.2634
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.19,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     [
+      6.42,
+      5.87
+     ],
+     [
+      -2.15,
+      5.87
+     ],
+     [
+      -2.15,
+      12.71
+     ],
+     [
+      6.42,
+      12.71
+     ]
+    ],
+    "base": 22.4,
+    "top": {
+     "planes": [
+      [
+       0.0768,
+       -0.0891,
+       32.7649
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     [
+      -5.25,
+      -4.3
+     ],
+     [
+      7.04,
+      -4.3
+     ],
+     [
+      7.04,
+      -12.01
+     ],
+     [
+      6.51,
+      -12.01
+     ],
+     [
+      6.51,
+      -13.91
+     ],
+     [
+      -5.11,
+      -13.91
+     ],
+     [
+      -5.11,
+      -12.01
+     ],
+     [
+      -5.25,
+      -12.01
+     ]
+    ],
+    "base": 21.2,
+    "top": {
+     "planes": [
+      [
+       -0.9302,
+       -0.0315,
+       35.6346
+      ],
+      [
+       0.9863,
+       -0.025,
+       35.1499
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.7,
+     -13.95,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.16,
+     20.36
+    ],
+    "turn": [
+     0.7,
+     -13.95,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     13.05,
+     -12.05,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.12,
+     21.32
+    ],
+    "turn": [
+     13.05,
+     -12.05,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.2,
+     6.2
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     19.55,
+     0.35,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.2,
+     6.2
+    ],
+    "width": 2.9,
+    "z": [
+     15.77,
+     20.97
+    ],
+    "turn": [
+     19.55,
+     0.35,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.66,
+     -4.89,
+     4.89,
+     14.66
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     12.75,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.66,
+     -4.89,
+     4.89,
+     14.66
+    ],
+    "width": 2.9,
+    "z": [
+     15.75,
+     20.95
+    ],
+    "turn": [
+     0.0,
+     12.75,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.2
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -19.55,
+     0.35,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.2,
+     6.2
+    ],
+    "width": 2.9,
+    "z": [
+     15.75,
+     20.95
+    ],
+    "turn": [
+     -19.55,
+     0.35,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -12.35,
+     -12.05,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.1,
+     21.3
+    ],
+    "turn": [
+     -12.35,
+     -12.05,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -19.55,
+    "box": [
+     4.95,
+     8.15,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -19.55,
+    "z": 2.8,
+    "span": [
+     4.25,
+     8.85
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#b8b0a0",
+   "trim": "#e4e4e0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

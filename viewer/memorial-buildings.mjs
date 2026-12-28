@@ -1,7 +1,9 @@
 // Geometry and finishes for the river route. Inputs, accuracy and credits in
 // walk/memorial-buildings.md. No changes to the factual atlas or its picking.
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import { buildingFinish, profiles, layers } from "./memorial-buildings-finish.mjs";
+import { isMetal, isPowerStation, powerStation, wallColor } from "./memorial-power-station.mjs";
 
 const tones = {
   boards: [0xf8f6e3, 0xc4d5e2, 0xeac896, 0xded0ba, 0xb4cbc6, 0xeae1cf, 0x9faab4],
@@ -101,23 +103,22 @@ class Sector {
     this.vertex(d, 0, 1, layers.paint, tint, shade);
     this.index.push(offset, offset + 1, offset + 2, offset + 2, offset + 3, offset);
   }
-  finish(material) {
+  geometry() {
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(this.xyz, 3));
     g.setAttribute("surfaceIndex", new T.Uint8BufferAttribute(this.layer, 1));
-    g.setAttribute(
-      "color",
-      new T.Uint8BufferAttribute(
-        this.color.map((c) => Math.round(255 * clamp(c, 0, 1))),
-        3,
-        true,
-      ),
-    );
+    const colors = new Uint8Array(this.color.length);
+    for (let i = 0; i < colors.length; i++)
+      colors[i] = Math.round(255 * clamp(this.color[i], 0, 1));
+    g.setAttribute("color", new T.BufferAttribute(colors, 3, true));
     g.setAttribute("uv", new T.Float32BufferAttribute(this.uv, 2));
     g.setIndex(this.index);
     g.computeVertexNormals();
     g.computeBoundingSphere();
-    const mesh = new T.Mesh(g, material);
+    return g;
+  }
+  finish(material) {
+    const mesh = new T.Mesh(this.geometry(), material);
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.userData.buildingRows = this.rows;
     return mesh;
@@ -608,7 +609,8 @@ function dunsterTrim(batch, w) {
 }
 
 function building(batch, record, route, vertices, peak) {
-  const [row, dist, kind, levels, , , indices] = record;
+  const [row, dist, kind, levels, , , indices, id] = record;
+  const plant = isPowerStation(row, id);
   const palette = tones[kind] || [0xffffff];
   const tint = rgb(colorByRow[row] || palette[row % palette.length]);
   const { walls, roofs } = surfaces(vertices, indices);
@@ -642,6 +644,20 @@ function building(batch, record, route, vertices, peak) {
     const start = batch.layer.length;
     for (const p of [a, b, c]) batch.vertex(p, p[0] / 30, p[1] / 30, layer, paint, 0.87);
     batch.index.push(start, start + 1, start + 2);
+  }
+  if (plant) {
+    // Blank buff brick at one scale on every step of the shell.
+    const paint = rgb(wallColor);
+    for (const w of walls.values()) {
+      if (isMetal(row, w)) continue;
+      for (const p of w.points) {
+        const u = (p[0] - w.x) * w.dx + (p[1] - w.y) * w.dy;
+        batch.index.push(batch.layer.length);
+        batch.vertex(p, u / 32.1, -p[2] / 35.1, layers.first, paint, 0.63 + 0.37 * clamp(p[2] / 20, 0, 1));
+      }
+    }
+    powerStation(batch, row, walls.values());
+    return;
   }
   let doorway = null;
   for (const wall of walls.values()) {
@@ -839,29 +855,39 @@ function building(batch, record, route, vertices, peak) {
   }
 }
 
-export function buildingSectors(route, data) {
+// Plan before drawing. Each 570 ft sector keeps its original order and
+// can be checked against the last block before rebuilding any surfaces.
+export function sectorPlan(data) {
   const sectors = new Map();
   // Two current IDs once shared the Hyatt model. Draw the registered
   // hotel's low vault only if its separately selectable successor is absent.
   const hasPavilion = data.some((r) => r[0] === 16559 && r[7] === "999-4974");
   for (const record of data) {
-    const xyz = record[5],
-      vertices = [];
-    let x = 0,
-      y = 0,
-      h = 0;
+    const xyz = record[5], n = xyz.length / 3;
+    let x = 0, y = 0;
+    for (let i = 0; i < xyz.length; i += 3) {
+      x += xyz[i] / 10;
+      y += xyz[i + 1] / 10;
+    }
+    const key = Math.floor(x / n / 570) + "," + Math.floor(y / n / 570);
+    if (!sectors.has(key)) sectors.set(key, []);
+    sectors.get(key).push(record);
+  }
+  return { sectors, hasPavilion };
+}
+
+export function* sectorSteps(route, records, hasPavilion) {
+  const sector = new Sector();
+  for (const record of records) {
+    const xyz = record[5], vertices = [];
+    let h = 0;
     for (let i = 0; i < xyz.length; i += 3) {
       const a = xyz[i] / 10,
         b = xyz[i + 1] / 10,
         c = xyz[i + 2] / 10;
       vertices.push([a, b, c, Math.round(xyz[i] * 10) * 1e6 + Math.round(xyz[i + 1] * 10)]);
-      x += a;
-      y += b;
       h = Math.max(h, c);
     }
-    const key = Math.floor(x / vertices.length / 570) + "," + Math.floor(y / vertices.length / 570);
-    let sector = sectors.get(key);
-    if (!sector) sectors.set(key, (sector = new Sector()));
     sector.rows.push([sector.index.length / 3, record[0]]);
     if (hasPavilion && record[0] === 3476 && record[7] === "750-5") {
       const indices = record[6],
@@ -876,8 +902,17 @@ export function buildingSectors(route, data) {
       hotel[6] = kept;
       building(sector, hotel, route, vertices, h);
     } else building(sector, record, route, vertices, h);
+    yield;
   }
-  return sectors;
+  return sector;
+}
+
+export function buildingSectors(route, data) {
+  const { sectors, hasPavilion } = sectorPlan(data);
+  const result = new Map();
+  for (const [key, records] of sectors)
+    result.set(key, finishNow(sectorSteps(route, records, hasPavilion)));
+  return result;
 }
 
 export function addBuildings(scene, route, data) {

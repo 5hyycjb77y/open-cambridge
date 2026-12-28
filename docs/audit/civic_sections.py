@@ -1,0 +1,255 @@
+"""Recheck civic roof, wall and ground sections with the 2021 USGS survey."""
+import argparse
+import csv
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# Reference exterior wall start and unit tangent in Walk's local feet,
+# then bounds parallel and perpendicular to that wall. Outward is positive.
+SECTIONS = {
+    6865: ((696.548, -1981.1055, -.885, .4656),
+           {"upper roof": (18.66, -31.3, 60.39, -11.45), "lower roof": (2.11, -37.15, 11.42, -4.2),
+            "corner landing": (75.16, -3.88, 78.13, 1.12), "Broadway walk": (65.17, 7.47, 77, 11.11),
+            "left hedge": (4, 1.83, 11.4, 7.13), "right hedge": (23.37, 1.6, 29.61, 7.18)}),
+    12861: (json.loads((ROOT / "viewer/civic/elm-section.json").read_text())["wall"],
+            {"landing": (3.6, -6.7, 25.11, -3.16), "lower tread": (5, 7.47, 23.2, 8.15),
+             "left cheek": (.68, .4, 2.6, 6.9), "right cheek": (26, .6, 27.94, 7),
+             "chimney top": (.9, -68.71, 8.34, -64.23)}),
+    15001: (json.loads((ROOT / "viewer/civic/columbia-section.json").read_text())["wall"],
+            {"entry grade": (22, 2.5, 28, 6), "rear ledge": (18, -88.7, 33, -87.3)}),
+    7296: (json.loads((ROOT / "viewer/civic/simoni-section.json").read_text())["wall"],
+           {"lobby": (35, -30, 62, -5), "west bank": (9, -28, 16, -10),
+            "hall crown": (71.6, -270, 74.9, -65), "high plant": (68, -54, 76, -45)}),
+    12193: ((-5639.0884, 4349.0698, -.0818, .9966),
+            {"front roof": (4, -11.5, 46, -3.23), "left cap": (1, -.31, 9.63, .89),
+             "raised cap": (10.15, -.31, 32.72, .89), "right cap": (34.21, -.31, 39.29, .89),
+             "entry grade": (40.03, 3.51, 46.26, 10.47)}),
+    12179: ((-5887.9521, 4416.2959, .2252, .9743),
+            {"door hood": (0, -.7, 18.25, .53), "rear roof": (-7.99, -39.3, 24, -2.41)}),
+    17483: ((4208.7622, -4906.1221, .2676, .9635),
+            {"canopy": (-19.22, -55, -12.86, 1), "high roof": (3, -77, 56, -4),
+             "low roof": (116, -186, 142, -163), "arch": (3, -165.42, 60, -162.7),
+             "east ridge": (132.8, -77, 133.98, -12),
+             "wall 5729": (143.9, -113.3, 146.15, -90.5),
+             "wall 5753": (134, -126.6, 145.43, -124.45),
+             "dock": (124, -125, 129.2, -87)}),
+    14212: ((4149.0363, -5092.0874, .2676, .9635),
+            {"front landing": (37, 1.4, 45, 4.4), "walk": (37, 7.39, 45, 9.97),
+             "west landing": (37, -64.65, 46, -58.4), "outer run": (49, -69.26, 53, -65.3),
+             "turn": (71.53, -69, 76, -60.34), "west upper": (49, -64.48, 53, -60.4)}),
+    13067: ((-6849.105, 5961.8647, .9995, .0315),
+            {"main ridge": (4, -23.71, 33, -22.66), "chimney": (35.1, -25.3, 39.21, -21.1),
+             "west ledge": (-2.95, -33.6, 0, -18.3), "east chair": (75.61, -136, 80.7, -131.1),
+             "inner chair": (26.31, -119.12, 31.62, -114.12), "north chair": (10, -185, 15, -178.97),
+             "west chair": (-28.85, -122.8, -22.6, -119.2)}),
+    13288: ((-7042.8394, 6390.2061, .9995, .0331),
+            {"main ridge": (-43, -23, 35, -22), "four units": (10.65, -38.8, 18.18, -31.2),
+             "east stack": (52.3, -14.2, 55.2, -11.2), "south bank": (56.73, 10, 60.1, 25.5),
+             "east pad": (81, -13, 90, -3)}),
+    8998: ((-10860.1602, -19.1189, -0.1806, 0.9836),
+           {"approach": (5, 0, 40, 5), "terrace": (5, -20, 40, -10)}),
+    16945: ((-4504.3, 5364.9, -0.8939, 0.4483),
+            {"link": (-13, -66, 3, -46), "main roof": (-2, -37, 43, -4)}),
+    17074: ((-4479.4785, 5026.1104, 0.9999, -0.0112),
+            {"court": (25, 10, 45, 28), "east path": (56, 20, 73, 26)}),
+    3438: (None, {}),
+    12741: ((-5233.603, 5500.0171, -0.9994, -0.0354),
+            {"landing": (0, 1, 39, 7), "drive": (0, 11, 39, 13),
+             "east tower": (-16, -26, -2, -9), "west tower": (43, -17, 54, -4)}),
+    6492: ((6374.9263, -2226.1199, -0.1882, -0.9821),
+           {"canopy": (94, -52, 106, -32), "passage": (96, -29, 104, -16)}),
+    4638: ((189.949, -5028.5288, .0803, -.9968),
+           {"entrance": (62, 0.6, 70, 5), "pavilion": (89, -5.5, 91, 1.5),
+            "high ridge": (36, -52, 88, -50), "roof screen": (38, -4.8, 72, -4),
+            "roof well": (53, -12, 59, -6)}),
+    4557: ((1457.1639, -5362.0591, 0.6293, 0.7771),
+           {"tower cap": (-14, -15, -5, -4), "steps": (5, 1.2, 25, 4), "walk": (5, 7, 25, 11)}),
+    14321: ((3558.2034, -4605.6551, 0.37, 0.929),
+            {"spire": (27, -11, 37, -2)}),
+    6089: ((3866.4404, -2504.1199, -0.9073, 0.4206),
+           {"tower deck": (3, -12, 12, -3), "front coping": (.5, -1.1, 14.6, -.1)}),
+    14241: ((3386.6688, -4953.2585, 0.9272, -0.3745),
+            {"tower": (2, -14, 14, -2), "Columbia landing": (20.8, -60, 22.2, -34),
+             "Columbia walk": (25.5, -60, 27, -34)}),
+    9703: ((-11275.3145, 887.0715, -.9627, .2705),
+           {"entry paving": (14, 8, 24, 16), "front roof": (9, -12, 27, -2),
+            "canopy": (25, 3.4, 30.4, 11.6), "high glazing": (34, 10, 46, 14),
+            "gym roof": (80, -150, 121, -117)}),
+    9904: ((-11097.8008, 1100.8673, .9552, -.2958),
+           {"front walk": (14.5, 6.2, 20, 16), "stoop": (14.25, 0.8, 18.9, 3),
+            "ridge": (0, -14, 11, -13), "cupola": (14, -16.4, 19.2, -11),
+            "course side": (17, -39, 34, -34)}),
+    14885: ((2976.7302, -3562.5754, .9031, -.4295),
+            {"walk": (49, 7.7, 67, 11.3), "lower landing": (50, -2, 55.6, 4.7),
+             "upper landing": (51, -15, 61.3, -11), "entry court": (53, -51, 61.4, -38),
+             "outer ramp low": (70, -10, 73, -4), "outer ramp high": (70, -35, 73, -30),
+             "turn": (64, -42, 73.4, -36), "inner ramp low": (64, -35, 67, -30),
+             "inner ramp high": (64, -16, 67, -11), "rear walk": (13, -111, 35, -99),
+             "west cap": (-26.9, -24, -24.9, -3.5), "west paving": (-28.5, -23, -27, -4),
+             "high roof": (-4, -78, 26, -19)}),
+    14668: ((3282.3102, -3851.3489, .4422, .8969),
+            {"side landing": (39, -7.8, 48, -5), "porch": (4, 4, 33, 6.4),
+             "sidewalk": (5, 11, 33, 14), "gable porch": (16, 1.5, 20, 3.5)}),
+    14710: ((3158.0947, -3710.1506, -.9078, .4194),
+            {"central deck": (42, -45, 69, -19), "plant room": (11, -42, 31, -29),
+             "fan bank": (15, -49, 27, -43), "east units": (34.6, -43, 36.8, -38)}),
+    14654: ((3010.4303, -3751.5403, -.461, -.8874),
+            {"clear deck": (11, -63, 19, -12), "air handler": (22, -40, 28, -31)}),
+    5478: ((7076.8608, -3029.6733, -0.9861, 0.1661), {}),
+}
+
+
+def check_rink(x, z, h, roof):
+    """Fit a circle to 1 ft cross-section medians. Reserve two end strips."""
+    import numpy as np
+
+    m = json.loads((ROOT / "viewer/civic/simoni-section.json").read_text())
+    relevant = roof & (x > 14.5) & (x < 130.5) & (h > 20)
+    inside = relevant & (z > -270) & (z < -66)
+    ends = relevant & (z >= -276) & (z <= -60) & ~inside
+    a = np.arange(15, 131)
+    y = np.array([np.median(h[inside & (abs(x - j) < .5)]) for j in a])
+    # (a - u)^2 + (y - v)^2 = R^2
+    u, v, k = np.linalg.lstsq(np.column_stack((2*a, 2*y, np.ones_like(a))),
+                              a*a + y*y, rcond=None)[0]
+    r = np.sqrt(k + u*u + v*v)
+    if not np.allclose([u, r, v+r], [m["center"], m["radius"], m["peak"]], atol=.01):
+        raise ValueError("Review the Simoni section against the new laser points")
+    # Subdivide each of the eight spans, keeping both eave datums intact.
+    axis = np.arange(len(m["stations"]))
+    parts = m["segments"]
+    t = np.interp(np.arange(axis[-1]*parts + 1) / parts, axis, m["stations"])
+    level = m["peak"] - m["radius"] + np.sqrt(m["radius"]**2 - (t - m["center"])**2)
+    level[0], level[-1] = m["source"][0], m["source"][-1]
+    for label, mask in (("fit", inside), ("ends", ends)):
+        before = abs(np.interp(x[mask], m["stations"], m["source"]) - h[mask])
+        after = abs(np.interp(x[mask], t, level) - h[mask])
+        print(f"7296 {label}, {mask.sum()} returns, mean absolute vertical difference "
+              f"{before.mean():.3f} → {after.mean():.3f} ft, "
+              f"90th percentile {np.percentile(after, 90):.3f} ft", file=sys.stderr)
+
+
+def compare():
+    sys.path.insert(0, str(ROOT / "building-models"))
+    import gather
+    import numpy as np
+    import shapely as geo
+
+    data = (ROOT / "walk/sites.dat").read_bytes()
+    if hashlib.sha256(data).hexdigest() != "0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9":
+        raise ValueError("Review the civic sections against the new snapshot")
+    rows = {b[4]: b for b in json.loads(gzip.decompress(data))["B"]}
+    keys = json.loads((ROOT / "viewer/civic/snapshot.json").read_text())
+
+    def ring(a):
+        return np.array(a).reshape(-1, 2) / 10 + (761000, 2963000)
+
+    out = csv.writer(sys.stdout)
+    out.writerow(["row", "building_id", "sample", "points", "median_NAVD88_ft",
+                  "median_relative_ft", "p99_relative_ft", "median_along_wall_ft"])
+    for i, (wall, sections) in SECTIONS.items():
+        b = rows[i]
+        if b[0] != keys[str(i)][0]:
+            raise ValueError(f"Review building identity at row {i}")
+        footprint = geo.union_all([
+            geo.make_valid(geo.Polygon(ring(r), [ring(h) for h in holes]))
+            for r, *holes in b[3]])
+        nearby = footprint.buffer(30)
+        bounds = nearby.bounds
+        if i == 13067:
+            # Include the pool too. Keep the ground reference local to
+            # the bathhouse as for the other rows.
+            bounds = (754027, 2968910, 754269, 2969200)
+        x, y, z, cls, echo = gather.lidar(bounds).T
+        # Same height reference and inset as landmarks_lidar.py.
+        ground = (cls == 2) & geo.contains_xy(nearby, x, y) & ~geo.contains_xy(footprint.buffer(3), x, y)
+        roof = (cls == 6) & (echo == 1) & geo.contains_xy(footprint.buffer(-2), x, y)
+        if not ground.any():
+            raise ValueError(f"Missing ground sample at row {i}")
+        base = np.median(z[ground])
+
+        def report(label, mask, along=None):
+            count = int(mask.sum())
+            if count:
+                median, high = np.percentile(z[mask], [50, 99])
+                stats = [round(median, 2), round(median - base, 2), round(high - base, 2)]
+            else:
+                stats = [None, None, None]
+            offset = round(np.median(along[mask]), 2) if count and along is not None else None
+            out.writerow([i, b[0], label, count, *stats, offset])
+
+        report("ground", ground)
+        report("roof", roof)
+        if wall:
+            x0, y0, u, v = wall
+            a, d = x - (761000 + x0), y - (2963000 + y0)
+            s, t = a * u + d * v, a * v - d * u
+            if i == 12861:
+                from elm_church import check
+                check(s, t, z - base, roof)
+            if i == 15001:
+                from columbia_roof import check
+                check(s, t, z - base, roof)
+            if i == 7296:
+                check_rink(s, t, z - base, roof)
+            if i == 5478:
+                # Very few laser echoes strike these vertical surfaces. Use
+                # broad strips around the four visible right-hand reveals.
+                face = (echo == 1) & (t >= -3) & (t <= 0.26) & (z > base + 10) & (z < base + 32)
+                for j, center in enumerate((29, 59, 89, 119), 1):
+                    report(f"Spring right jamb {j}", face & (abs(s - center) < 6), s)
+            # Keep all first returns over paving, which can carry a variety of classes.
+            for name, (left, back, right, front) in sections.items():
+                sample = roof if i == 16945 else echo == 1
+                if i == 13067 and (name.endswith("chair") or name == "west ledge"):
+                    sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
+                if i == 12741:
+                    sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 6865:
+                    if name.endswith("roof"):
+                        sample = roof
+                    elif name.endswith("hedge"):
+                        sample = (echo == 1) & (z > base + 2.6) & (z < base + 6.2)
+                    else:
+                        sample = (z > base - 1.5) & (z < base + 1.5)
+                if i == 12861:
+                    if name == "chimney top":
+                        sample = roof & (z > base + 38)
+                    else:
+                        # Keep later echoes underneath the portico.
+                        sample = (z > base - 1) & (z < base + 8.5)
+                if i in (12179, 12193):
+                    if name.endswith("roof"):
+                        sample = roof
+                    elif name == "entry grade":
+                        sample = (echo == 1) & (abs(z - base) < 3)
+                    else:
+                        # Keep later echoes under branches over both roof edges.
+                        sample = (z > base + 14) & (z < base + 20)
+                if i == 17483 and name not in ("dock", "wall 5729", "wall 5753"):
+                    sample = roof
+                if i == 14212:
+                    sample = (echo == 1) & (abs(z - base) < 7)
+                if i == 14885:
+                    # The tree canopy crosses both legs of the east approach.
+                    # Keep the low paving returns apart from the high roof.
+                    sample = roof if name == "high roof" else (echo == 1) & (abs(z - base) < 7)
+                    if name in ("west cap", "west paving"):
+                        # Include later echoes beneath the west eave.
+                        sample = abs(z - base) < 12
+                if i == 14241:
+                    sample = (echo == 1) if name == "tower" else (echo == 1) & (abs(z - base) < 6)
+                report(name, sample & (s >= left) & (s < right) & (t >= back) & (t < front))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--online", action="store_true", required=True,
+                        help="Read USGS 2021 lidar for the illustrated building sections")
+    parser.parse_args()
+    compare()

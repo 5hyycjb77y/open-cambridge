@@ -14,9 +14,11 @@ import { selectPilot } from "./pilot.js";
 import { westHeight } from "./circuit-west.mjs";
 import { createWalls } from "./roam.mjs";
 import { districtStop, districtStops, districtFocus } from "./district-stops.mjs";
-import { stationWork, districtSites, districts, neighborhoods, districtStudy, districtHeight } from "./districts.mjs";
-import { districtFrames } from "./district-frames.mjs";
+import { returnBands, stationWork, districtSites, districts, neighborhoods, districtStudy, districtHeight } from "./districts.mjs";
+import { districtFrames, openWallRuns } from "./district-frames.mjs";
 import { finishes } from "./district-wall.mjs";
+import { smokedBlinds, screenedGlass } from "./screened-glass.mjs";
+import { glassBlock } from "./glass-blocks.mjs";
 import { frontage } from "./district-frontage.mjs";
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
@@ -45,6 +47,14 @@ async function fixture() {
 
 const { B, byRow, streets, shapes } = await fixture();
 
+test("skyline and block selection respect the same terrain requirement as fitted walls", () => {
+  for (const [row, study] of plans) {
+    const b = byRow.get(row);
+    assert.equal(districtStudy(b, true), study, String(row));
+    assert.equal(districtStudy(b, false), study.requiresTerrain ? undefined : study, String(row));
+  }
+});
+
 test("every study has a unique, current, previously generic wall", () => {
   assert.equal(wanted.size, plans.length);
   assert.equal(byRow.size, plans.length);
@@ -71,7 +81,8 @@ test("every study has a unique, current, previously generic wall", () => {
         !isNamedAvenueStudy(b) &&
         (!isAvenueStudy(b) || (row === 18176 && b[0] === "74-4" && b[1] === 83 && !b[6])) &&
         !westHeight(b) &&
-        !b[9] &&
+        // A study may sit beside an exterior record only by naming it.
+        (!b[9] || (study.recorded && study.recorded === b[9].name)) &&
         !reviewed.has(row),
       "already claimed " + row,
     );
@@ -201,7 +212,7 @@ function trace(row) {
     },
     glass(x, y, z, w, h, kind = 1, seed, turn = 0) {
       stamp(x, y, z, w, h, kind, seed ?? 0, turn);
-      if (w <= 0 || h <= 0 || kind < 0 || kind > 9) throw Error("Invalid pane " + [row, x, y, z, w, h, kind]);
+      if (w <= 0 || h <= 0 || !Number.isInteger(kind) || kind < 0 || (kind > 9 && kind !== glassBlock && kind !== screenedGlass && kind !== smokedBlinds)) throw Error("Invalid pane " + [row, x, y, z, w, h, kind]);
     },
     sign(x, y, z, w, h, label, bg, ink, turn = 0) {
       stamp(x, y, z, w, h, bg ?? 0, ink, turn);
@@ -224,7 +235,7 @@ test("all elevations fit their source triangles and draw at every detail level",
   for (const [row, study, draw] of plans) {
     try {
       const b = byRow.get(row);
-      const shape = shapes.get(row) ?? fallback(b, study.height);
+      const shape = shapes.get(row) ?? study.fittedFallback?.(b) ?? fallback(b, study.height);
       const size = dimensions(shape, study.supported);
       if (study.soffit) {
         assert.equal(study.type, "OVHD-WALKWAY");
@@ -261,11 +272,93 @@ test("all elevations fit their source triangles and draw at every detail level",
   assert.deepEqual(failed, []);
 });
 
+test("secondary elevations fit clear walls at both phone and desktop distances", () => {
+  // Each count is a run of windows on one unobstructed wall segment.
+  const expected = [[12860, 4], [12942, 3], [12987, 5], [13060, 7], [13150, 5], [5528, 1], [5635, 2], [5706, 1], [16942, 2], [12326, 2], [16833, 3]];
+  for (const [row, runs] of expected) {
+    const [, study, draw] = plans.find(([r]) => r === row);
+    const b = byRow.get(row), shape = shapes.get(row) ?? study.fittedFallback?.(b) ?? fallback(b, study.height);
+    const { faces } = wallPlanes(shape, dimensions(shape, study.supported), b[7]?.[2], b[8]?.[2], null, () => {});
+    const frames = districtFrames(b, faces, study, streets);
+    for (const [mobile, fine, dist] of [[false, true, 32], [true, true, 42], [true, false, 183], [false, false, 385]]) {
+      let lit = 0, pairs = 0;
+      for (const { f: ref } of frames) {
+        const f = { ...ref, mobile, fine, dist };
+        if (draw(f, trace(row), study)) continue;
+        for (const side of openWallRuns(b, f, B)) {
+          const p = trace(row), pane = p.glass;
+          let glass = 0;
+          p.glass = (x, y, z, w, h, ...rest) => {
+            pane(x, y, z, w, h, ...rest);
+            assert.ok(x - w / 2 >= 0 && x + w / 2 <= side.w, String(row));
+            assert.ok(y > 0 && y + h <= side.h && z > 0 && z < 1, String(row));
+            glass++;
+          };
+          p.sign = () => assert.fail("No duplicate street sign");
+          study.returns(side, p);
+          if (!glass) continue;
+          assert.ok(!side.front, String(row));
+          if (row === 12987 && Math.abs(side.bearing - 320) < 2 && side.w > 36) pairs = glass / 4;
+          lit++;
+        }
+      }
+      assert.equal(lit, runs, "secondary windows at " + row);
+      if (row === 12987) assert.equal(pairs, 3);
+    }
+  }
+});
+
+test("Russell Apartments keeps the street sign and the blank Walden end distinct from the garden", () => {
+  const [, study, draw] = plans.find(([r]) => r === 12326);
+  const b = byRow.get(12326), shape = shapes.get(12326);
+  const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
+  const signs = [];
+  let end = false, garden = false;
+  for (const { f: ref, tris } of districtFrames(b, faces, study, streets)) {
+    const f = { ...ref, mobile: true, fine: true, dist: 45 };
+    const p = trace(12326);
+    let windows = 0;
+    p.glass = () => windows++;
+    p.sign = (x, y, z, w, h, text) => {
+      assert.ok(f.front && x + w / 2 <= f.w);
+      signs.push(text);
+    };
+    const drawn = draw(f, p, study);
+    if (f.base || f.h < 50) continue;
+    if (Math.abs(f.bearing - 301) < 2) {
+      assert.ok(drawn && !windows);
+      end = true;
+    }
+    if (Math.abs(f.bearing - 211) < 2) {
+      assert.ok(!drawn);
+      const runs = openWallRuns(b, f, B);
+      assert.equal(runs.length, 2);
+      const bands = runs.flatMap((run) => {
+        const offset = (run.X - f.X) * f.u + (run.Y - f.Y) * f.v;
+        return study.returns(run, p).map(([a, b, top, tone]) => [a + offset, b + offset, top, tone]);
+      });
+      const split = tris.flatMap(returnBands(f, bands));
+      const area = (faces) => faces.reduce((sum, [tri]) => {
+        const [[a, b], [c, d], [x, y]] = tri.map(([u, v, z]) => [(u - f.X) * f.u + (v - f.Y) * f.v, z]);
+        return sum + Math.abs((c - a) * (y - b) - (x - a) * (d - b)) / 2;
+      }, 0);
+      assert.ok(Math.abs(area(split) - area(tris)) < 0.001);
+      const red = split.filter(([, , reg]) => reg.district === 0xa8624b);
+      assert.ok(area(red) > 0 && area(red) < area(tris));
+      for (const [tri] of red) assert.ok(tri.every(([, , z]) => z < 38.921));
+      assert.ok(windows > 40);
+      garden = true;
+    }
+  }
+  assert.ok(end && garden);
+  assert.deepEqual(signs, ["2050", "MASS AVE"]);
+});
+
 test("only CambridgeSide receives the paired skylight peaks, never the adjoining First Street garage", () => {
   for (const row of [15187, 16921]) {
     const [, s, draw] = plans.find(([r]) => r === row);
     const b = byRow.get(row),
-      shape = shapes.get(row) ?? fallback(b, s.height);
+      shape = shapes.get(row) ?? s.fittedFallback?.(b) ?? fallback(b, s.height);
     const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
     const peaks = new Set();
     const p = trace(row);
@@ -317,12 +410,13 @@ test("neighborhood fabric, trim and glazing survive projection onto the wall", (
   for (const { studies, draw } of neighborhoods) {
     for (const [id, study] of Object.entries(studies)) {
       const row = +id, b = byRow.get(row);
-      const shape = shapes.get(row) ?? fallback(b, study.height);
+      const shape = shapes.get(row) ?? study.fittedFallback?.(b) ?? fallback(b, study.height);
       const size = dimensions(shape, study.supported), roof = [];
       if (study.soffit) raiseLink(shape, study);
       const { faces } = wallPlanes(shape, size, b[7]?.[2], b[8]?.[2], null, (triangle) => roof.push(triangle));
       for (const { f: wall } of districtFrames(b, faces, study, streets)) {
-        for (const [fine, mobile, dist] of [[true, false, 36], [false, true, 173]]) {
+        let finish;
+        for (const [fine, mobile, dist] of [[true, false, 36], [false, true, 173], [false, true, 660]]) {
           const f = { ...wall, fine, mobile, dist };
           if (f.front) Object.assign(f, { roof, walls: faces });
           const boxes = [], windows = [];
@@ -342,6 +436,11 @@ test("neighborhood fabric, trim and glazing survive projection onto the wall", (
             column() {}, apron() {}, sign() {},
           };
           if (!draw(f, pen, study)) frontage(f, pen, study);
+          // A detail cutoff can retire trim, but not recolor the wall.
+          const paint = [f.tone ?? study.tone, f.kind ?? study.kind];
+          finish ??= paint;
+          if (finish[0] !== paint[0] || finish[1] !== paint[1])
+            failed.push([row, "changed finish", finish, paint, dist]);
           // Restrict this test to axis-aligned panes and solid trim in
           // the same local frame. Allow slim gaps around the edges.
           for (const [x, y, z, w, h] of windows) {

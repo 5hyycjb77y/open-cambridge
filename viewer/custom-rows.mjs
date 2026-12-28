@@ -5,6 +5,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
+import { eastBuilding } from "./campus/east-plan.mjs";
+import { westBuilding } from "./campus/west-plan.mjs";
 
 const root = new URL("../", import.meta.url);
 const { outputFiles: [{ contents }] } = await build({
@@ -57,6 +59,19 @@ export async function customRows() {
     if (landmarks.has(b[4])) claim(b[4], "landmark");
     // A published observation about the outside outranks a model's guess.
     if (b[9]) claim(b[4], "exterior record");
+  }
+  // Equipment footprints sit on specific City roof planes. A replacement
+  // shell skips commercialRoofs in houses.js, even when its height is close.
+  const equipment = JSON.parse(readFileSync(new URL("viewer/commercial-roofs.json", root)));
+  for (const row of Object.keys(equipment)) claim(row, "surveyed roof");
+  // Keep the working surfaces available for residential front drawings.
+  // A retained neighboring shell can be a secondary solid with no frontage of its own.
+  const neighborWalls = JSON.parse(readFileSync(new URL("viewer/homes/neighbor-walls.json", root)));
+  for (const b of B) if (neighborWalls[b[4]] === b[0]) claim(b[4], "Neighbor clearance");
+  const cityWalls = JSON.parse(readFileSync(new URL("viewer/homes/city-walls.json", root)));
+  for (const b of B) {
+    if (Object.hasOwn(cityWalls, b[4]) && cityWalls[b[4]] === b[0]) claim(b[4], "City walls");
+    if (eastBuilding(b) || westBuilding(b)) claim(b[4], "MIT area illustration");
   }
   return custom;
 }

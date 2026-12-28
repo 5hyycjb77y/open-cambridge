@@ -15,6 +15,9 @@ import sys
 import numpy as np
 import shapely as g
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from viewer.neighborhoods.host_fit import projection, wall_conflict
+
 OUT = Path(__file__).parent
 SNAPSHOT = "cambridge-2026-12-23"
 
@@ -59,8 +62,7 @@ def projections(needed):
             if needed.get(row) == tile["id"]:
                 vertices = np.frombuffer(raw, "<f4", 3*n, pos).reshape(-1, 3)
                 triangles = np.frombuffer(raw, "<u4", 3*m, pos + 12*n).reshape(-1, 3)
-                faces = g.polygons(vertices[triangles, :2].astype(float))
-                result[row] = g.union_all(faces[g.area(faces) > .00001])
+                result[row] = projection(vertices, triangles)
             pos += 12*(n + m)
     if result.keys() != needed.keys():
         raise ValueError("Missing deck host model")
@@ -211,11 +213,7 @@ def screen(p, height, owner, b, parcel, solid, tree, perimeter):
         return "neighbor"
     if len(perimeter.query(p.buffer(-.3), predicate="intersects")):
         return "wall_or_fence"
-    if p.intersection(solid).area > .08*p.area:
-        return "inside_host"
-    if solid.distance(p) > 1.25 or p.boundary.intersection(solid.boundary.buffer(1.25, quad_segs=2)).length < 4:
-        return "poor_wall_fit"
-    return None
+    return wall_conflict(p, solid)
 
 
 def build(areas=None):

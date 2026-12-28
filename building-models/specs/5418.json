@@ -1,0 +1,605 @@
+{
+ "address": "154-156 Spring St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5418,
+ "lot": "33-45",
+ "building_id": "496-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768180.5299790364,
+   2959949.045548785
+  ],
+  "x_axis_deg": -99.21200231053595,
+  "z0_navd88_ft": 9.514416666666591
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0154/100_0086_154412.JPG",
+    "taken": "2024-12-16",
+    "server_date": null,
+    "sha256": "aa162b52ae02b288d82109b24a34fb93a0bf33fd8e677e747c1747f4ded54786"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_1654_11200.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1654",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,474"
+     ],
+     [
+      "Year Built",
+      "1985"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1278.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      208.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1196.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1278.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1a062a19bcf02a2cac4522798326da8415207f77",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1453,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.01,
+   "within_1ft": 0.987,
+   "over_3ft": 0.012
+  },
+  "walk_today": {
+   "returns": 1453,
+   "covered": 0.99,
+   "median_ft": 1.34,
+   "bias_ft": -1.34,
+   "within_1ft": 0.348,
+   "over_3ft": 0.014
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1343,
+   "assessor_sqft": 1278,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 96
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "154-156 Spring St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.8,
+    24.3,
+    19.9
+   ],
+   "A.fr": [
+    -15.8,
+    -22.2,
+    19.9
+   ],
+   "A.bl": [
+    12.7,
+    24.3,
+    19.9
+   ],
+   "A.br": [
+    12.7,
+    -22.2,
+    19.9
+   ],
+   "A.r0": [
+    -1.6,
+    -22.2,
+    25.7
+   ],
+   "A.r1": [
+    -1.6,
+    24.3,
+    25.7
+   ],
+   "B.fl": [
+    12.7,
+    -5.2,
+    13.1
+   ],
+   "B.fr": [
+    12.7,
+    -22.2,
+    13.1
+   ],
+   "B.bl": [
+    19.7,
+    -5.2,
+    10.9
+   ],
+   "B.br": [
+    19.7,
+    -22.2,
+    10.9
+   ],
+   "B.r0": [
+    13.1,
+    -22.2,
+    13.1
+   ],
+   "B.r1": [
+    13.1,
+    -5.2,
+    13.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 19.9,
+    "z": 2.6,
+    "span": [
+     -9.3,
+     -5.4
+    ],
+    "count": 4,
+    "run": 0.97,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 12.9,
+    "z": 2.6,
+    "span": [
+     13.6,
+     19.3
+    ],
+    "count": 6,
+    "run": 1.04,
+    "back": 1.2500076928994996,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      12.42,
+      23.92
+     ],
+     [
+      12.32,
+      -5.98
+     ],
+     [
+      13.83,
+      -5.98
+     ],
+     [
+      13.81,
+      -21.62
+     ],
+     [
+      -15.12,
+      -21.52
+     ],
+     [
+      -15.22,
+      24.02
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.4083,
+       0.0024,
+       25.0727
+      ],
+      [
+       0.4086,
+       0.0002,
+       26.3251
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.62,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      19.32,
+      -5.98
+     ],
+     [
+      19.27,
+      -21.62
+     ],
+     [
+      13.73,
+      -21.62
+     ],
+     [
+      13.75,
+      -5.98
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.2957,
+       -0.0064,
+       16.7199
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.62,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.21,
+     0.0,
+     9.21
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.13
+    ],
+    "turn": [
+     -1.4,
+     23.97,
+     -90.21
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.21,
+     0.0,
+     9.21
+    ],
+    "width": 2.9,
+    "z": [
+     13.53,
+     18.16
+    ],
+    "turn": [
+     -1.4,
+     23.97,
+     -90.21
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.22,
+     -9.11,
+     9.11,
+     18.22
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.16
+    ],
+    "turn": [
+     -15.17,
+     1.25,
+     0.13
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.22,
+     -9.11,
+     0.0,
+     9.11,
+     18.22
+    ],
+    "width": 2.9,
+    "z": [
+     13.56,
+     18.21
+    ],
+    "turn": [
+     -15.17,
+     1.25,
+     0.13
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.64,
+     -0.0,
+     9.64
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.79
+    ],
+    "turn": [
+     -0.65,
+     -21.57,
+     89.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.64,
+     -0.0,
+     9.64
+    ],
+    "width": 2.9,
+    "z": [
+     13.19,
+     17.48
+    ],
+    "turn": [
+     -0.65,
+     -21.57,
+     89.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.97,
+     0.0,
+     9.97
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.11
+    ],
+    "turn": [
+     12.37,
+     8.97,
+     179.81
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.97,
+     0.0,
+     9.97
+    ],
+    "width": 2.9,
+    "z": [
+     13.51,
+     18.13
+    ],
+    "turn": [
+     12.37,
+     8.97,
+     179.81
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.15
+    ],
+    "turn": [
+     16.54,
+     -5.98,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.26
+    ],
+    "turn": [
+     16.5,
+     -21.62,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.15
+    ],
+    "turn": [
+     19.3,
+     -13.8,
+     179.82
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.17,
+    "box": [
+     -0.35,
+     2.85,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -15.17,
+    "z": 2.8,
+    "span": [
+     -1.05,
+     3.55
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcdce0",
+   "trim": "#2c2c30",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

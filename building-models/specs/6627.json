@@ -1,0 +1,593 @@
+{
+ "address": "9 Palermo St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6627,
+ "lot": "80-96",
+ "building_id": "397-11",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766208.5387651986,
+   2960843.955708397
+  ],
+  "x_axis_deg": 67.00132586729534,
+  "z0_navd88_ft": 9.8425
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/66/32.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "45dc5643fa23684c01ea18ab1ef216cc017e630289a6586700476b9ccf408a52"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3732",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1180.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      48.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1204.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1204.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "cec1968df65e2c87345a0f976b3c316358926de5",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 350,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": 0.02,
+   "within_1ft": 0.994,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 350,
+   "covered": 1.0,
+   "median_ft": 0.74,
+   "bias_ft": 0.74,
+   "within_1ft": 0.789,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1159,
+   "assessor_sqft": 1180,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 4,
+   "guess": 111
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "9 Palermo St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.4,
+    11.6,
+    23.8
+   ],
+   "A.fr": [
+    -26.4,
+    -11.4,
+    23.8
+   ],
+   "A.bl": [
+    28.1,
+    11.6,
+    23.8
+   ],
+   "A.br": [
+    28.1,
+    -11.4,
+    23.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -30.8,
+      2.9
+     ],
+     [
+      -30.8,
+      11.1
+     ],
+     [
+      -26.8,
+      11.5
+     ],
+     [
+      -26.7,
+      3.8
+     ],
+     [
+      -28.5,
+      0.7
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      -31.2,
+      2.7
+     ],
+     [
+      -31.2,
+      11.5
+     ],
+     [
+      -26.4,
+      11.9
+     ],
+     [
+      -26.3,
+      3.7
+     ],
+     [
+      -28.4,
+      0.1
+     ]
+    ],
+    "z": [
+     11.8,
+     12.6
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      -30.3,
+      11.0
+     ],
+     [
+      -27.2,
+      11.0
+     ]
+    ],
+    "z": [
+     2.6,
+     11.9
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -24.8,
+      12.0
+     ],
+     [
+      -24.8,
+      10.7
+     ],
+     [
+      27.2,
+      10.7
+     ],
+     [
+      27.2,
+      -10.6
+     ],
+     [
+      -25.6,
+      -10.6
+     ],
+     [
+      -28.6,
+      -6.1
+     ],
+     [
+      -28.6,
+      -0.8
+     ],
+     [
+      -25.9,
+      3.6
+     ],
+     [
+      -26.0,
+      12.0
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       -0.016,
+       23.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -25.95,
+     7.8,
+     0.68
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.28,
+     20.48
+    ],
+    "turn": [
+     -25.95,
+     7.8,
+     0.68
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -27.25,
+     1.4,
+     -31.53
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.35,
+     20.55
+    ],
+    "turn": [
+     -27.25,
+     1.4,
+     -31.53
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -28.6,
+     -3.45,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.38,
+     20.58
+    ],
+    "turn": [
+     -28.6,
+     -3.45,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -27.1,
+     -8.35,
+     33.69
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.42,
+     20.62
+    ],
+    "turn": [
+     -27.1,
+     -8.35,
+     33.69
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -22.0,
+     -13.2,
+     -4.4,
+     4.4,
+     13.2,
+     22.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.8,
+     -10.6,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -22.0,
+     -13.2,
+     -4.4,
+     4.4,
+     13.2,
+     22.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.46,
+     20.66
+    ],
+    "turn": [
+     0.8,
+     -10.6,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.32,
+     5.32
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     27.2,
+     0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.32,
+     5.32
+    ],
+    "width": 2.9,
+    "z": [
+     15.29,
+     20.49
+    ],
+    "turn": [
+     27.2,
+     0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -21.67,
+     -13.0,
+     -4.33,
+     4.33,
+     13.0,
+     21.67
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     1.2,
+     10.7,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -21.67,
+     -13.0,
+     -4.33,
+     4.33,
+     13.0,
+     21.67
+    ],
+    "width": 2.9,
+    "z": [
+     15.29,
+     20.49
+    ],
+    "turn": [
+     1.2,
+     10.7,
+     -90.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#9cb4d4",
+   "trim": "#e4e8f0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

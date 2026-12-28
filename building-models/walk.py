@@ -4,7 +4,7 @@
   python building-models/walk.py [--check]
   python building-models/walk.py --read      first, after saving a house whose bays or dormers were read from its photo
 
-Reads specs/*.json and walk-parts.json only. Writes walk/house-models/: tiles in the format of walk/tiles (see walk/MESHES.md) and index.json.
+Reads saved specs, walk-parts.json and existing Walk studies. Writes walk/house-models/: tiles in the format of walk/tiles (see walk/MESHES.md) and index.json.
 Chimneys are separate models, numbered CHIMNEY + the building row. Windows, doors, porches and steps stay out: Walk draws its own.
 viewer/custom-rows.mjs protects existing drawings, except a storefront fitted to this exact spec.
 
@@ -13,15 +13,19 @@ walk-parts.json, so packing needs no photo.
 """
 
 import hashlib, json, struct, subprocess, sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
+import shapely as g
 from manifold3d import Manifold, OpType
 from build import COLORS, SIDE, hull, planes, slab, under
 from shorthand import expand
 import identity
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from viewer.neighborhoods.host_fit import projection, wall_conflict
+
 OUT = ROOT / "walk/house-models"
 HERE = Path(__file__).resolve().parent
 PARTS = HERE / "walk-parts.json"
@@ -74,10 +78,38 @@ def read():
     print({k: [p["name"] for p in v] for k, v in out.items()})
 
 
+def on_posts(p, parts):
+    """An upper floor over an open porch: porch posts inside its outline reach its underside."""
+    base = p.get("base") or 0
+    if p["type"] != "mass" or not base:
+        return False
+    area = p["area"]
+    outline = g.box(area[0], area[2], area[1], area[3]) if np.ndim(area[0]) == 0 else g.Polygon(area)
+    return any(q["type"] == "column" and abs(q["z"][1] - base) < 0.5 and outline.covers(g.MultiPoint(q["at"])) for q in parts)
+
+
+def grounded(mass):
+    """Run walls that stand on a modeled foundation down to the ground.
+
+    Walk puts openings only on walls that start near grade. A foundation drawn
+    as its own set-back course would leave every wall above it blank.
+    """
+    stone = [p for p in mass if p["type"] == "mass" and "foundation" in p["name"]]
+    if not stone:
+        return mass
+    top = max(c for p in stone for *_, c in planes(p["top"]))
+    return [{k: v for k, v in p.items() if k != "base"} if p["type"] == "mass" and (p.get("base") or 0) <= top + 1 else p
+            for p in mass if p not in stone]
+
+
 def model(r, extra):
     spec = r["spec"]
     porches = set(spec.get("porches", {}))
     mass = [p for p in spec["parts"] if p["type"] in ("mass", "dormer") and p["name"] not in porches] + extra
+    # Walk leaves out porches and draws its own doors. Without its posts an upper floor would float,
+    # and the front door would be lost, so carry that wall down to the ground.
+    mass = [p | {"base": 0} if on_posts(p, spec["parts"]) else p for p in mass]
+    mass = grounded(mass)
     flues = [p for p in spec["parts"] if p["type"] == "block" and p["name"].startswith("chimney") and "top" not in p]
     body = mesh([solid(p) for p in mass], r["frame"])
     flue = mesh([slab(p["area"], max(0, p["z"][0] if p["z"][0] != "ground" else 0), p["z"][1]) for p in flues], r["frame"]) if flues else None
@@ -92,7 +124,26 @@ def model(r, extra):
     return body, flue, look
 
 
+def fits_decks(body, record, decks):
+    """Use the City shell if even one archived platform loses its wall."""
+    if not decks:
+        return True
+    solid = projection(*body)
+    peak = float(body[0][:, 2].max())
+    for deck in decks:
+        if deck["id"] != record["building_id"]:
+            raise ValueError(f"Check deck identity at row {record['row']}")
+        polygon = g.Polygon(np.array(deck["ring"]).reshape(-1, 2) * .1)
+        if deck["height"] + 2 >= peak or wall_conflict(polygon, solid):
+            return False
+    return True
+
+
 def pack():
+    decks = defaultdict(list)
+    for deck in json.loads((ROOT / "viewer/neighborhoods/decks.json").read_text()):
+        decks[deck["row"]].append(deck)
+    held = []
     custom = json.loads(subprocess.run(["node", "viewer/custom-rows.mjs"], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
     source, cells, index, extra = identity.source_rows(), {}, {}, json.loads(PARTS.read_text())
     for f in sorted((ROOT / "building-models/specs").glob("*.json"), key=lambda f: int(f.stem)):
@@ -101,6 +152,9 @@ def pack():
         if f.stem in custom:
             continue
         body, flue, look = model(r, extra.get(f.stem, []))
+        if not fits_decks(body, r, decks.get(r["row"])):
+            held.append(r["row"])
+            continue
         key = tuple(np.floor((np.array(r["frame"]["origin"]) - ORIGIN) / CELL).astype(int).tolist())
         cells.setdefault(key, []).append((r["row"], body))
         if flue:
@@ -109,6 +163,8 @@ def pack():
         # roof match does not turn the Walk windows into measurements.
         score = r["check"]["model"]
         index[r["row"]] = [r["building_id"], *look, int(r["gate"]["pass"]), score.get("median_ft")]
+    if held:
+        print(f"Kept City walls for {len(held)} deck hosts:", *held)
     files, tiles = {}, []
     for (i, j), models in sorted(cells.items()):
         data = struct.pack("<I", len(models))

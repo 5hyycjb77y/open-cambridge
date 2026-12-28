@@ -145,3 +145,20 @@ test("shared frontage batches keep commercial transforms, colors, rooms and sour
   assert.ok(split.calls > original.calls);
   assert.deepEqual(split.instances, original.instances);
 });
+
+test("the relief and glazing on painted commercial walls share the distance transition in Walk", () => {
+  const group = new T.Group(), commercial = commercialWalls(group, mats);
+  const trim = relief(group, { ...mats, brick: mats.solid }, { trimCell: 50, windowBlend: true });
+  build(commercial, tower("office"));
+  commercial.flush(trim);
+  trim.flush();
+  assert.ok(group.children.some(mesh => mesh.name === "Glazing"));
+  assert.ok(group.children.some(mesh => mesh.name === "Architectural trim"));
+  for (const mesh of group.children) {
+    const { projected } = mesh.geometry.attributes;
+    assert.equal(projected.count,mesh.count);
+    assert.ok(projected.array.every(flag => flag === 1));
+    mesh.dispose();
+    mesh.geometry.dispose();
+  }
+});

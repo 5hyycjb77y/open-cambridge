@@ -9,6 +9,8 @@
 // blank: true gives the same wall with no window. Results are cached, so repeat
 // calls return the same canvas; clone it if you plan to draw on it.
 
+import { finishNow } from "./slices.mjs";
+
 export const FACADE_KINDS = ["brick", "wood", "stucco", "stone", "metal", "glass"];
 export const FACADE_SIZE = { width: 384, height: 512, feetWide: 8, feetHigh: 512 / 48 };
 
@@ -17,7 +19,8 @@ const W = 384,
 let factory = null;
 const cache = new Map();
 // Clear glass drawn into the current tile, as [x, y, w, h]. See maskGlass.
-let openings = [];
+// A walk may pause halfway through a tile and start a different one.
+const openings = new WeakMap();
 
 /** Optional: supply (w,h) => canvas, e.g. for workers or tests. Clears the cache. */
 export function setCanvasFactory(fn) {
@@ -27,6 +30,10 @@ export function setCanvasFactory(fn) {
 }
 
 export function facadeCanvas(kind, variant = 0, blank = false) {
+  return finishNow(facadeCanvasSteps(kind, variant, blank));
+}
+
+export function* facadeCanvasSteps(kind, variant = 0, blank = false) {
   if (!FACADE_KINDS.includes(kind)) throw new RangeError("unknown facade kind: " + kind);
   const v = (((Math.floor(+variant) || 0) % 4) + 4) % 4;
   const key = kind + v + (blank ? "b" : "w");
@@ -37,17 +44,20 @@ export function facadeCanvas(kind, variant = 0, blank = false) {
   const ctx = c.getContext("2d", { willReadFrequently: !blank });
   const wallRng = rng(hash("wall:" + kind + v));
   const winRng = rng(hash("win:" + kind + v));
-  openings = [];
-  KINDS[kind](ctx, wallRng, winRng, v, !!blank);
-  if (openings.length) maskGlass(ctx);
+  const panes = [];
+  openings.set(ctx, panes);
+  yield* KINDS[kind](ctx, wallRng, winRng, v, !!blank);
+  if (panes.length) maskGlass(ctx, panes);
+  openings.delete(ctx);
+  if (cache.has(key)) return cache.get(key);
   cache.set(key, c);
   return c;
 }
 
 // Store the glass at half alpha. Opaque materials ignore it, while architecture.js reads it as
 // the place to show the room behind the painted window. Frames and muntins stay at full alpha.
-function maskGlass(ctx) {
-  for (const [x, y, w, h] of openings) {
+function maskGlass(ctx, panes) {
+  for (const [x, y, w, h] of panes) {
     const x0 = Math.ceil(x), y0 = Math.ceil(y), x1 = Math.floor(x + w), y1 = Math.floor(y + h);
     if (x1 <= x0 || y1 <= y0) continue;
     const img = ctx.getImageData(x0, y0, x1 - x0, y1 - y0);
@@ -118,8 +128,8 @@ function wrapX(x, w, draw) {
 }
 
 // periodic value-noise fBm over the tile: octaves [[cellsX, cellsY, amp], ...]
-function noise(seed, octaves) {
-  const out = new Float32Array(W * H),
+function* noise(seed, octaves, rows = H) {
+  const out = new Float32Array(W * rows),
     r = rng(seed);
   const X0 = new Int32Array(W),
     X1 = new Int32Array(W),
@@ -135,7 +145,8 @@ function noise(seed, octaves) {
       X1[x] = (ix + 1) % nx;
       UX[x] = t * t * (3 - 2 * t);
     }
-    for (let y = 0, p = 0; y < H; y++) {
+    for (let y = 0, p = 0; y < rows; y++) {
+      if (y % 64 === 0) yield;
       const fy = (y * ny) / H,
         iy = fy | 0,
         ty = fy - iy,
@@ -155,10 +166,10 @@ function noise(seed, octaves) {
   return out;
 }
 // grit: large mottling + fine speckle + optional vertical weathering streaks; tiles seamlessly
-function grit(ctx, seed, o) {
+function* grit(ctx, seed, o) {
   const img = ctx.getImageData(0, 0, W, H),
     d = img.data;
-  const n = noise(seed, [
+  const n = yield* noise(seed, [
     [3, 4, 0.5],
     [12, 16, 0.3],
     [48, 64, 0.2],
@@ -166,14 +177,16 @@ function grit(ctx, seed, o) {
   const r = rng(seed ^ 0x5bd1e995);
   const streak = new Float32Array(W);
   if (o.streak) {
-    const s = noise(seed ^ 77, [
+    // The streak seed varies along the width only.
+    const s = yield* noise(seed ^ 77, [
       [24, 1, 1],
       [96, 1, 0.6],
-    ]);
+    ], 1);
     for (let x = 0; x < W; x++) streak[x] = Math.max(0, s[x]) * o.streak;
   }
   const tint = o.tint || [1, 1, 1];
   for (let p = 0, i = 0; p < W * H; p++, i += 4) {
+    if (p % (W * 64) === 0) yield;
     const x = p % W;
     let f = 1 + o.mottle * n[p] + o.speckle * (r() - 0.5) - streak[x] * (0.6 + 0.4 * n[p]);
     if (o.salt && r() < o.salt) f *= r() < 0.5 ? 0.6 : 1.3;
@@ -374,7 +387,7 @@ function sashWindow(ctx, r, x, y, w, h, o) {
         panes.push([gx + c * (pw + mb), gy + k * (ph + mb), pw, ph]);
       }
   });
-  openings.push(...panes);
+  openings.get(ctx).push(...panes);
   panes.forEach((p) => paneShade(ctx, p[0], p[1], p[2], p[3], 0.9));
   sashes.forEach(([sy, sh], si) => {
     const sc = si ? mul(fc, 1.02) : fc;
@@ -835,7 +848,7 @@ function stuccoWindow(ctx, r, v) {
       gw = w - 36,
       gh = h - 18;
     glass(ctx, r, gx, gy, gw, gh, { sky: [176, 196, 212], mirror: 0.45 });
-    openings.push([gx + 6, gy + 6, gw - 12, 50], [gx + 6, gy + 62, gw / 2 - 9, gh - 68], [gx + gw / 2 + 3, gy + 62, gw / 2 - 9, gh - 68]);
+    openings.get(ctx).push([gx + 6, gy + 6, gw - 12, 50], [gx + 6, gy + 62, gw / 2 - 9, gh - 68], [gx + gw / 2 + 3, gy + 62, gw / 2 - 9, gh - 68]);
     paneShade(ctx, gx, gy, gw, gh, 1.2);
     bar(ctx, gx, gy, gw, 6, P.frame);
     bar(ctx, gx, gy + gh - 6, gw, 6, P.frame);
@@ -1162,7 +1175,7 @@ function metalWindow(ctx, r, v) {
         const l = x + (c ? (c * w) / cols + 2 : 8), r1 = x + (c < cols - 1 ? ((c + 1) * w) / cols - 2 : w - 8);
         const t = y + (k ? (k * h) / rows + 2 : 8), b1 = y + (k < rows - 1 ? ((k + 1) * h) / rows - 2 : h - 8);
         const vt = (c === 1 || c === 2) && k === 3 ? 2 : 0, vb = (c === 1 || c === 2) && k === 1 ? 2 : 0;
-        openings.push([l, t + vt, r1 - l, b1 - t - vt - vb]);
+        openings.get(ctx).push([l, t + vt, r1 - l, b1 - t - vt - vb]);
       }
     for (let c = 1; c < cols; c++) bar(ctx, x + (c * w) / cols - mb / 2, y, mb, h, fc);
     for (let k = 1; k < rows; k++) bar(ctx, x, y + (k * h) / rows - mb / 2, w, mb, fc);
@@ -1172,7 +1185,7 @@ function metalWindow(ctx, r, v) {
     paneShade(ctx, x, y, w, h, 1.1);
     for (const l of [x + 8, x + w / 2 + 4])
       for (const [t, b1] of v !== 0 ? [[y + 8, y + 62], [y + 70, y + h - 8]] : [[y + 8, y + h - 8]])
-        openings.push([l, t, w / 2 - 12, b1 - t]);
+        openings.get(ctx).push([l, t, w / 2 - 12, b1 - t]);
     bar(ctx, x + w / 2 - 4, y, 8, h, fc);
     if (v !== 0) bar(ctx, x, y + 62, w, 8, fc);
   }
@@ -1218,7 +1231,7 @@ const GLASS = [
     mirror: 0.9,
   },
 ];
-function glassWall(ctx, r, wr, v, blank) {
+function* glassWall(ctx, r, wr, v, blank) {
   const P = GLASS[v],
     span0 = 424,
     mw = 12; // spandrel from y=424 to the top of the next tile at y=+12
@@ -1228,7 +1241,7 @@ function glassWall(ctx, r, wr, v, blank) {
   ];
   let clouds = walls.get("clouds" + v);
   if (!clouds) {
-    clouds = noise(hash("cloud" + v), [
+    clouds = yield* noise(hash("cloud" + v), [
       [2, 3, 0.6],
       [6, 8, 0.3],
       [24, 32, 0.1],
@@ -1300,6 +1313,7 @@ function glassWall(ctx, r, wr, v, blank) {
     cm = blank ? 0.5 : 1,
     sr = rng(hash("speck" + v));
   for (let p = 0, i = 0; p < W * H; p++, i += 4) {
+    if (p % (W * 64) === 0) yield;
     const c = Math.max(0, clouds[p] + 0.15) * 70 * P.mirror * cm + (sr() - 0.5) * 4;
     d[i] += c;
     d[i + 1] += c;
@@ -1364,7 +1378,7 @@ function glassWall(ctx, r, wr, v, blank) {
       [1, rgb(mul(P.mull, 0.68))],
     ]),
   );
-  if (!blank) openings.push([mw / 2, mw, 192 - mw, span0 - mw * 1.5], [192 + mw / 2, mw, 192 - mw, span0 - mw * 1.5]);
+  if (!blank) openings.get(ctx).push([mw / 2, mw, 192 - mw, span0 - mw * 1.5], [192 + mw / 2, mw, 192 - mw, span0 - mw * 1.5]);
   mull(192 - mw / 2);
   mull(-mw / 2);
   mull(W - mw / 2);
@@ -1395,7 +1409,7 @@ const GRIT = {
 };
 const walls = new Map();
 function build(wall, win, kind) {
-  return (ctx, r, wr, v, blank) => {
+  return function* (ctx, r, wr, v, blank) {
     const key = kind + v;
     let base = walls.get(key);
     if (!base) {
@@ -1403,7 +1417,7 @@ function build(wall, win, kind) {
       base = makeCanvas();
       const b = base.getContext("2d");
       wall(b, r, v);
-      grit(b, hash("grit:" + kind + v), GRIT[kind](v)); // grit before windows keeps glass and trim clean
+      yield* grit(b, hash("grit:" + kind + v), GRIT[kind](v)); // grit before windows keeps glass and trim clean
       walls.set(key, base);
     }
     ctx.drawImage(base, 0, 0);
@@ -1420,5 +1434,5 @@ const KINDS = {
   stucco: build(stuccoWall, stuccoWindow, "stucco"),
   stone: build(stoneWall, stoneWindow, "stone"),
   metal: build(metalWall, metalWindow, "metal"),
-  glass: (ctx, r, wr, v, blank) => glassWall(ctx, r, wr, v, blank),
+  glass: glassWall,
 };

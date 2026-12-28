@@ -34,6 +34,7 @@ function csv(rows, fields = Object.keys(rows[0])) {
     "\n"
   );
 }
+const measuredHouses = () => JSON.parse(read("walk/house-details/index.json")).rows;
 const num = (v) => (v ? 1 : 0);
 const sum = (rows, f) => rows.reduce((n, r) => n + (Number(f(r)) || 0), 0);
 const cmp = (a, b) => (a === b ? 0 : a < b ? -1 : 1);
@@ -47,7 +48,7 @@ async function loadRenderer() {
       resolveDir: viewer,
       contents: `
       export * as T from 'three';
-      export {houses,ensureTiles,hasModel} from './houses.js';
+      export {houses,ensureTiles,hasModel,hasHouse,hasOpenings} from './houses.js';
       export {readCity} from './context.js';
       export {addPilot} from './pilot.js';`,
     },
@@ -70,10 +71,13 @@ async function loadRenderer() {
                 ? `
           export {FACADE_KINDS} from './facades.js';
           export function facadeCanvas(){return null}
+          export function* facadeCanvasSteps(){return facadeCanvas()}
         `
                 : `
           import {planEntry as plan,addEntry} from './entry.js';
           export {addEntry};
+          // --root can also point at a renderer with the synchronous entry API.
+          export function* planEntrySteps(params){return planEntry(params)}
           export function planEntry(params){
             const site=plan(params);
             if(site)params.b.auditEntry={
@@ -106,14 +110,27 @@ async function loadSnapshot(api) {
     };
     const data = await api.readCity();
     const { tiles } = JSON.parse(read("walk/tiles/index.json"));
+    // The two tile grids have different bounds. Loading only at City
+    // tile centers leaves some illustrated houses on their fallback.
+    const models = JSON.parse(read("walk/house-models/index.json"));
     for (const {
       bbox: [a, b, c, d],
-    } of tiles)
+    } of [...tiles, ...models.tiles])
       assert.equal(await api.ensureTiles((a + c) / 2, (b + d) / 2), 0, "Missing or corrupt mesh tile");
+    // Measured houses load only near the walker, not at every tile center.
+    const details = measuredHouses();
+    for (const { origin: [x, y] } of Object.values(details))
+      assert.equal(await api.ensureTiles(x, y), 0, "Missing or corrupt house detail");
+    assert.equal(sum(data.B, (b) => api.hasOpenings(b)), Object.keys(details).length, "Unmatched house details");
     assert.equal(
       sum(data.B, (b) => api.hasModel(b[4])),
       sum(tiles, (t) => t.count),
       "Unmatched mesh rows",
+    );
+    assert.equal(
+      sum(data.B, (b) => api.hasHouse(b)),
+      Object.keys(models.rows).length,
+      "Unmatched illustrated house rows",
     );
     return data;
   } finally {
@@ -219,6 +236,16 @@ function closeView(api, group, b, skip, mats, streets) {
     mesh.geometry.dispose();
   }
   group.clear();
+  if (api.hasOpenings(b)) {
+    // The finished model brings its own sash, trim, doors and porches. It
+    // can also have no glass at all, if its photo shows blank walls.
+    assert.equal(b.windows, measuredHouses()[row].panes, "Glazing count mismatch on row " + row);
+    assert(body && !panes && !trim && !entries, "Second set of openings on row " + row);
+    return {
+      close_layout: "measured", window_bays: "", glass_planes: b.windows, trim_instances: "",
+      shop_bays: 0, shop_planes: 0, shop_doors: 0, entry_added: 0, ...noGuide,
+    };
+  }
   const { bays = 0, panes: shopPlanes = 0, doors = 0 } = b.shop || {};
   const curtain = group.userData.commercialDetails?.get(row)?.walls?.panes ?? 0;
   assert.equal(panes, b.windows * 2 + shopPlanes + curtain, "Glazing count mismatch on row " + row);
@@ -339,6 +366,9 @@ function aggregate(street, rows) {
   const added = all.filter((r) => !r.original_pilot);
   const count = (f) => sum(all, (r) => num(f(r)));
   const newer = (f) => sum(added, (r) => num(f(r)));
+  // Measured layouts supply their own walls and trim, even on a blank
+  // elevation. Do not infer regular window bays or extra doors from them.
+  const hasDetail = (r) => r.close_layout === "measured" || r.entry_added || r.window_bays || r.trim_instances;
   return {
     street,
     bldg: all.length,
@@ -370,8 +400,8 @@ function aggregate(street, rows) {
     new_canopies: newer((r) => r.hood_or_canopy),
     new_with_posts: newer((r) => r.porch_posts),
     new_with_bay_trim: newer((r) => r.bay_trim_count),
-    new_either_detail: newer((r) => r.entry_added || r.window_bays || r.trim_instances),
-    new_without_detail: newer((r) => !r.entry_added && !r.window_bays && !r.trim_instances),
+    new_either_detail: newer(hasDetail),
+    new_without_detail: newer((r) => !hasDetail(r)),
     site_hints: newer((r) => r.site_hint),
     batch_candidates: newer((r) => r.batch_candidate),
   };

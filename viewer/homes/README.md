@@ -9,24 +9,30 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 6,673 are eligible and 6,480 emit a detail,
+December 23, 2026 snapshot, 3,931 are eligible and 3,801 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
-- 86 elevations in `studies.mjs` refer to exterior photographs. 50 have
-  individually drawn porches. `openings.mjs` gives façade coordinates in
-  feet for 46 of the studies. Sill elevations are relative to the Walk
+- 120 elevations in `studies.mjs` refer to exterior photographs. 61 include
+  porch studies. The balconies and lower landing at 85 Sherman have
+  their own drawing. `openings.mjs` gives façade coordinates in
+  feet for 80 of the studies. Sill elevations are relative to the Walk
   building seat. Materials, unseen faces and small details are estimates.
 - Other homes use estimates constrained by actual wall triangles, neighbor
   roofs, grade, steps, decks, perimeters and the street. A wing gets no
   automatic entrance. Separate City address points support the three
-  Columbia Terrace studies. The pointers do not assign a door to a unit.
-- 3,727 roof colors have paired aerial readings or an explicit reviewed
-  exception. 183 roofs have panels. The 2018 survey provides outlines,
-  not a module count. On 16 additional roofs, 588 panel positions are
-  estimated from major joints or rail spacing in a newer image. 19
+  Columbia Terrace studies and the 267 Norfolk wing on the assessor's
+  265 Norfolk lot. The pointers do not assign a door to a unit.
+- 2,624 buildings have roof color estimates from paired flights or
+  reviewed exceptions. 186 roofs have panels. The 2018 survey provides
+  outlines for 374 banks. On 19 roofs, 716 panel positions are
+  estimated from major joints or rail spacing in newer images. 52
   openings are drawn as roof lights. Lidar projections are capped shapes
   of uncertain purpose. Neither installations nor capacities are certified.
+- 22 upper roofs have a measured height correction in Illustrated.
+  `roof-levels.json` identifies the exact mesh, parcel links, original
+  height cutoff, seated base and change in feet. Geometry keeps the
+  source triangles. See [Roof heights](#roof-heights) below.
 
 ## Adding or retiring a building
 
@@ -37,10 +43,87 @@ run `node viewer/homes/select.mjs --write` to refresh the eligible list
 and links. Do not add a finished model until its row and conflicting
 details are removed from this fallback. Selection reads the saved models in
 [the kit](../../building-models/specs/) directly, including the estimated
-openings from [#170](https://github.com/burhanazeem/open-cambridge/pull/170).
+openings from [#170](https://github.com/burhanazeem/open-cambridge/pull/170)
+and [#196](https://github.com/burhanazeem/open-cambridge/pull/196).
+
+`city-walls.json` keeps the City walls available for measured elevations
+at 329 Harvard and 61–69 Bolton. Match both the footprint row and building
+ID. The model packer and selection use the same exceptions, so the other
+Bolton wing stays eligible too. Recheck all parcel overlaps before removing
+an exception. By default, saved models reserve overlapping parcels even
+when a deck or another drawing rules out their replacement shells.
+
 Check [the work board](https://github.com/burhanazeem/open-cambridge/issues/173)
 for other contributions. See `select.mjs`
 for the reviewed 0.0008% corner overlap at 243 Columbia.
+
+For [#196](https://github.com/burhanazeem/open-cambridge/pull/196),
+`evidence/neighbors.json` lists the City ID followed by each independently
+checked neighbor, the horizontal gap in feet and the SHA-256 of its spec.
+Check these pairs with `python viewer/homes/check_neighbors.py` in the
+building-models environment. It uses the same body builder as Walk.
+The 50 pairs have at least 1.52 feet of clearance between projected roofs.
+Their 47 illustrations and one dependent wing have the same 4,102
+opening checks with the City and replacement shapes. Eight of the
+original 4,110 panes were behind another wall of 112A Inman. Three
+doorless wings stand beside models on their own lots. No modeled
+building gets a second drawing. Selection drops the exception for a new neighbor,
+a changed spec or any extra mass or dormer in `walk-parts.json`. Recheck
+entry, stair and trim clearance in both views before restoring it.
+
+### Additional house models
+
+For [#233](https://github.com/burhanazeem/open-cambridge/pull/233), the
+same clearance check accepts 74 new pairs across 65 neighboring homes.
+The smallest accepted gap is 1.526 feet. Another 52 saved models in `neighbor-walls.json` keep
+City walls to protect tight overlaps and dependent wings. The deck fit
+check also keeps 63 of the new models out of Walk. The remaining 2,078
+new shapes appear in Illustrated. All 112 neighbors without a new model
+retain eligibility, including secondary structures. Run the selector,
+pair check and opening checks together after changing a model or parcel.
+The 2,193 saved records use estimated openings. Compare the roof and
+floor area with the source records before relying on the shape.
+
+For [#274](https://github.com/burhanazeem/open-cambridge/pull/274),
+Walk uses 867 of 930 additional models with estimated openings. The deck
+check retains 51 City shapes. Another 12 stay on City walls to protect
+four close neighbors, three dependent wings and three shopfronts, and to
+exclude two roofs extending past their walls (6047 and 13598). Of 33 homes
+sharing parcels with the new records, all remain eligible. The 26 additional
+clearance checks include six doorless wings on the same lot as a new model.
+Their gaps exceed eight feet. The smallest gap across all 26 is 2.507 feet.
+
+[73–75 Otis Street](../../walk.html?light=day#F_769423_2960370~row-5972)
+is a separate measured drawing from [#249](https://github.com/burhanazeem/open-cambridge/pull/249).
+Its 41 panes come from the saved detail, outside the automatic window count.
+
+The [Granville Road study](../../building-models/granville-road/README.md)
+subsequently replaced 13 of those models and added 12. Row 10154 has
+its own measured model, so the two fallback checks for its previous City
+walls have been retired. The other 122 reviewed pairs remain. See the
+street study for the limits of the front, side and rear measurements.
+
+## Overlapping walls
+
+Some solids have almost coincident exterior faces. At 6 Holden St, two
+complete window grids and their trim were drawn in the same place.
+`overlap.json` identifies 47 reviewed rows by the source mesh signature
+and all parcel links. A change to either disables the correction. The
+filter only applies to estimated openings on these houses. It leaves
+site-specific elevations and the source solids alone.
+
+For a fully backed wall the trim can go with the inner grid. On partial
+overlaps, test each opening against the triangles in front of it. Keep
+both sashes, their frames and the original head where a higher sill
+clears a lower roof and still leaves at least three feet and half the
+height. Check both near and distant views. The first clearance pass
+reduced the near-view pane count from 6,901 to 5,735. The three porch
+studies below bring the count to 5,645. On those houses, replace the
+estimated entrance and use the filter on the remaining sides only.
+The other 37 entrances and all 30 dormer lights remain. Window counts
+on faces without photographs are estimates.
+
+## Checking a photograph
 
 For a new photo reading use the [model kit](../../building-models/WORKFLOW.md).
 Identify the correct solid and visible wall, solve camera controls where
@@ -50,6 +133,82 @@ the same camera in both views. A good façade fit is not a whole-model
 gate result. If the evidence no longer fits, keep the generic illustration
 and flag the site for review. Never batch-fetch the assessor database.
 
+For a local reprojection check, run
+`node viewer/homes/check.mjs --panes 6225 11876`. The JSON groups the
+near glazing by row. Each entry has a horizontal centre `xy` in Walk's
+local survey feet, an outward unit normal `n`, centre height `h` above
+the seated building base, width `w` and height `H`. The horizontal ends
+are `xy ± w/2 × [-n[1],n[0]]`. Transform the four corners to the kit's
+frame before projecting. Check the actual glass as well as the casings,
+including any generic windows left on the same elevation. This check
+uses rectangular bounds for round lights. Reflections, frames, plants,
+view angle and changes after the photo can all affect the comparison.
+
+At 43–49 Ellery (6532) check both flights and the sloping porch seam.
+At 85 Sherman (11876) the photograph shows temporary barriers at the
+entrance. The landing turns at the common edge of the surveyed deck and
+stair. The stair layout uses those polygons, with estimated risers. At
+10 Ellery (5668) the screen and basement windows are read from a winter
+1965–66 print. The survey catalog's acceptance dates are not photo dates.
+
+### Recheck the apartment and house elevations
+
+Use the Commission links in `evidence/sources.json`. Match the wall
+endpoints as well as the street name. Some photographs show two
+buildings and some scans include several camera positions.
+
+| Row | Place | What to compare |
+| --- | --- | --- |
+| 3987 | 38–40 Speridakis Ter | [124507](https://cdash.cambridgema.gov/s/cdash/item/124507) shows the canopy, braces and rail. Check the two short, opposing flights against the mapped steps and sidewalk. The left doorway is in shadow. Both door leaves and the dark siding color are estimates. |
+| 11159 | 36–40 Huron Ave | [182795](https://cdash.cambridgema.gov/s/cdash/item/182795) and [182796](https://cdash.cambridgema.gov/s/cdash/item/182796) show the portico at 40, the bent rail, the arched centre light and the round attic window. Preserve the two City chimney bodies. The third stack and side terrace lengths are estimated. |
+| 13297 | 24 Meacham Rd | [63876](https://cdash.cambridgema.gov/s/cdash/item/63876) and [63875](https://cdash.cambridgema.gov/s/cdash/item/63875) show the three-light and two-light bays and the upper shingles. The lowest side bay, doors, colors and stair dimensions are inferred. The aerial path and first ground returns locate the approach. |
+| 9427 | 29 Reservoir St | [196796](https://cdash.cambridgema.gov/s/cdash/item/196796) shows the stepped porch, unlike the earlier survey. The two mapped stair runs land on separate faces. Check the paired posts around the large flight and the balusters on the connecting span. |
+| 11226 | 37 Huron Ave | Use [181248](https://cdash.cambridgema.gov/s/cdash/item/181248) for the two tripartite windows, blind arch and open portico. The upper window over the portico is shortened to fit the City roof. |
+| 5960 | 329 Harvard St | Four rows of sliding windows on either side of the stair strip. Check the separate canopy with terrain both on and off. |
+| 12236 and 12225 | 61 and 69 Bolton St | Shared view in [50354](https://cdash.cambridgema.gov/s/cdash/item/50354). Use [50356](https://cdash.cambridgema.gov/s/cdash/item/50356) and 50358 for the east bays. Compare the two entrances and the driveway between them. Parts of the west court are inferred. |
+| 15473 | Union House, Bishop Allen Dr | Check the 2021 entrance against the gap in the illustrated fence. Only the matching segment of run 13908 can open. |
+| 14145 | 821–823 Main St | Twelve balcony triangles move down to the deck. Five adjoining triangles at the old height stay in place. The rail, piers and panel divisions are estimates. |
+| 6543 | 39–41 Dana St | Use the two March 2019 staff views in 10334. Check the projecting window and the glass block strips separately. The screens follow runs 3234 and 3292 with the lane open. Keep the hidden entrances unassigned. |
+| 10160 | 46 Hudson Pl | Use [182318](https://cdash.cambridgema.gov/s/cdash/item/182318) with 182319. The adjoining porch belongs to another house. |
+| 8400 and 8259 | 182 and 192 Brattle St | At 182 check both arches and the garden path between two fence ends. At 192 compare the hood, fan vents and shutters. The side openings are estimates where the old view and current wing differ. |
+
+At 29 Reservoir and 37 Huron the porch drawings depend on the original
+mesh and mapped stairs. Check both before carrying them to another
+snapshot. The paths illustrate connections to the sidewalk. Compare
+the chimneys with the 2023 and 2026 aerials and street views. Their
+profiles and heights are estimates, particularly the rear stack at
+Reservoir and the tree-covered stack at Huron. The roof check here
+only verifies that all four corners of each stack meet the City roof.
+
+### Roof heights
+
+On sloping lots the lowest wall and the seated ground can differ by
+several feet. Compare the **displayed** height of the roof in local
+survey feet to the [2021 laser survey](#sources-and-limits). Keep the
+original roof shape and move every vertex above the reviewed cut by
+the same vertical distance. Check that the cut crosses no roof face.
+The entrance canopy at 329 Harvard has its own returns. Its clearance
+also has a lower bound when the terrain is level.
+
+`roof_levels.py` uses alternate five-foot grid cells to fit and check
+the offset. For these 22 selected roofs the median of the per-roof
+median absolute errors fell from 2.18 to 0.22 ft on 32,909 held-out
+returns. This checks the vertical correction on these sites only.
+Selection included visual review of the surveys. It does not validate
+the whole building or tell us what changed after the flight.
+
+At Meacham the low surface has its own support. Seventeen returns on
+the porch give a median of 12.11 ft above the seated base. Keep the
+three triangles together at that level and draw the railing above
+them. This separate fit is excluded from the upper roof score.
+
+Upper roof details use the same correction once. A missing or stale
+mesh disables the correction and dependent details. At 19–21 Agassiz
+compare the red slopes, the white deck and five roof lights across the
+two flights. The tile sizes and glazing profiles are estimates. At
+Columbia Street row 14285 check the cap against both slopes of the
+ridge. Eight elevated laser returns support its position and height.
+
 ## Sources and limits
 
 Checked December 27, 2026. No photographs or lidar tiles ship with the
@@ -57,9 +216,9 @@ viewer. Source hashes refer to the inputs used for reading, not to the
 HTML around them.
 
 - `evidence/sources.json` stores kind, public record number, capture date
-  if known and SHA-256 by row. `evidence.mjs` builds the links. The 79
+  if known and SHA-256 by row. `evidence.mjs` builds the links. The 81
   City of Cambridge [assessor](https://www.cambridgema.gov/propertydatabase)
-  readings used saved exterior material. Four additional readings use
+  readings used saved exterior material. Another 36 readings use
   [Historical Commission](https://cdash.cambridgema.gov/s/cdash) survey
   views. Older photos can predate changes. No claim of current paint color.
 - [HRI](https://www.homeownersrehab.org/properties/columbia-terrace)
@@ -78,7 +237,11 @@ HTML around them.
   shadows, vegetation and low coverage. `evidence/finishes.json` gives
   reviewed image bounds, sizes, hashes and exceptions. `arrays.json` in
   that directory gives occupied positions, spacing and dimensions in feet,
-  angles in milliradians and roof-light boxes in tenths of a foot. A
+  angles in milliradians and roof-light boxes in tenths of a foot.
+  Its `surveys` entries identify the paired 2023 and 2026 JPEGs for new
+  readings. A pair of touching skylight surrounds needs two separate
+  seats on one continuous plane. The chimney cap height at 101 Pearl is
+  estimated from the exterior view and checked against elevated returns. A
   surveyed block can differ from the 2021 roof. Check the entire final
   rectangle, including across changes of pitch. At row 6291 only, test
   individual rigid frames across a shallow drainage change with less than
@@ -111,6 +274,7 @@ python3 viewer/homes/test_roofs.py
 python3 viewer/homes/laser.py "$cache/laser"
 python3 viewer/homes/aerial.py "$cache/flights"
 python3 viewer/homes/roof_fit.py "$cache/laser" "$cache"
+python3 viewer/homes/roof_levels.py "$cache/laser"
 python3 viewer/homes/mansards.py "$cache/laser"
 python3 viewer/homes/roof_colors.py "$cache/laser" "$cache" "$cache/flights"
 ```
@@ -118,5 +282,5 @@ python3 viewer/homes/roof_colors.py "$cache/laser" "$cache" "$cache/flights"
 Compare the printed source fingerprints before refreshing a snapshot.
 USGS tiles gave `c5e010c2d3858881a51c3537358b862d0e726f2280d293d0cf79e3ec653407b6`.
 The paired City images gave `5b250b58109a69e5ca53bff3a0447ac2a832cc8bb1f9ef8540064ac1225bca09`.
-The last three commands compare with the tracked results. Use `--write`
+The last four commands compare with the tracked results. Use `--write`
 only after reviewing changes to the inputs and protected rows.

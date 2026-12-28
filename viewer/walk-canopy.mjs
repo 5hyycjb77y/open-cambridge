@@ -9,7 +9,9 @@ import { runSlices } from "./slices.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { uploadSteps } from "./walk-upload.mjs";
 
-const margin = 36;
+// Allow one more refill interval for fast movement on a busy phone.
+// Two quick 28 ft taps still wait for the next complete window.
+const margin = 58;
 const refresh = 21;
 const follow = margin - 3;
 export const canopySizes = [32, 96, 448];
@@ -61,29 +63,86 @@ const generate = geometryJobs(
   () => new Worker("walk/tree-worker.js?v=@@WORKER@@"),
   (result, input) => result.patches?.length === input.patches.length &&
     result.patches.every(p => p.wood && p.leaves),
+  // A fast move can request an entire crown layer. Give the worker time
+  // to finish before falling back to rebuilding that layer on the UI thread.
+  5000,
 );
 let serial = 0;
 
-// Complementary screen-door masks let the three levels of a tree exchange
-// coverage gradually without depth sorting translucent leaves. The middle
-// level supplies stable shadows, even while walking through a transition.
+// Three calls getVertexPosition when raycasting. Match the vertex shader below
+// so that a collapsed core or a spray that has drawn in cannot take a tap
+// from the next tree. The source buffers stay unchanged for the shadow pass.
+function leafVertex(i, target) {
+  const { treeRoot, leafFade, position } = this.geometry.attributes;
+  const { level, from, to, eye } = this.userData.canopy;
+  const dx = treeRoot.getX(i) - eye.x, dz = treeRoot.getY(i) - eye.y;
+  const d = Math.sqrt(dx * dx + dz * dz);
+  if (d >= to[1] || d < (level === 1 ? from[1] : from[0])) return target.set(0, 0, 0);
+  const [lo, hi] = level === 2 ? from : to;
+  const t = T.MathUtils.clamp((d - lo) / (hi - lo), 0, 1);
+  const code = leafFade.getW(i);
+  let shift;
+  if (level === 0) {
+    shift = code < 0 ? 1 - T.MathUtils.smoothstep(t, .25, .8)
+      : code > 0 ? T.MathUtils.smoothstep(t, .65, 1) : t;
+  } else {
+    // Trees without a measured shape keep the same flat cards throughout.
+    if (!code) return target.fromBufferAttribute(position, i);
+    const start = .5 * code + (level === 1 ? .25 : 0);
+    const done = T.MathUtils.smoothstep(t, start, start + .25);
+    shift = level === 1 ? done : 1 - done;
+  }
+  if (shift === 1) return target.set(0, 0, 0);
+  target.fromBufferAttribute(position, i);
+  if (shift) {
+    target.x -= leafFade.getX(i) * shift;
+    target.y -= leafFade.getY(i) * shift;
+    target.z -= leafFade.getZ(i) * shift;
+  }
+  return target;
+}
+
+// Distance costs triangles, not leaves. The first two levels hold the same sprays, and the
+// raised middle of each settles flat before the lighter level takes over. By then a solid,
+// dark core fills a deep crown, and only the sprays buried in it are left out. Farther out,
+// each group of sprays shares one card. It grows into place before its sprays draw in, so
+// that part of the crown is always covered. Wood follows the same lines at each level, so
+// complementary screen-door masks are enough there. They also fade whole trees at the far
+// edge. The middle level supplies stable shadows, even while walking through a transition.
 function blend(mesh, level, ranges, eye) {
-  const from = ranges[level - 1] ?? [-2, -1], to = ranges[level];
-  const material = mesh.material, compile = material.onBeforeCompile;
+  const material = mesh.material, compile = material.onBeforeCompile, leaves = !!mesh.geometry.attributes.leafFade;
+  // Leaves change over a long stretch. Wood keeps its dotted mask to a short one.
+  const band = (k) => ranges[k] && [ranges[k][leaves ? 0 : 2] ?? ranges[k][0], ranges[k][1]];
+  const from = band(level - 1) ?? [-2, -1], to = band(level);
   mesh.castShadow = level === 1;
-  const key = material.customProgramCacheKey() + "-walk";
+  const key = material.customProgramCacheKey() + "-walk" + (leaves ? "-" + level : "");
   material.customProgramCacheKey = () => key;
-  mesh.userData.canopy = { from, to, eye };
+  mesh.userData.canopy = { from, to, eye, level };
+  if (leaves) mesh.getVertexPosition = leafVertex;
+  // The first two levels meet at one distance, where both are drawn the same.
+  const cover = !leaves ? "treeCoverage = smoothstep(treeBand.xz, treeBand.yw, vec2(treeDistance));"
+    : level === 0 ? "treeCoverage = vec2(1., step(treeBand.w, treeDistance));"
+    : level === 1 ? "treeCoverage = step(treeBand.yw, vec2(treeDistance));"
+    : "treeCoverage = vec2(step(treeBand.x, treeDistance), smoothstep(treeBand.z, treeBand.w, treeDistance));";
+  const turn = (a, b) => `clamp((treeDistance - treeBand.${a}) / (treeBand.${b} - treeBand.${a}), 0., 1.)`;
+  const change = !leaves ? "" : level === 0 ? `
+        float treeTurn = ${turn("z", "w")};
+        // The core fills out, then the sprays inside it draw in. Other cards settle flat.
+        transformed -= leafFade.xyz * (leafFade.w < 0. ? 1. - smoothstep(.25, .8, treeTurn) : leafFade.w > 0. ? smoothstep(.65, 1., treeTurn) : treeTurn);`
+    : `
+        float treeStart = .5 * leafFade.w${level === 1 ? " + .25" : ""};
+        float treeDone = smoothstep(treeStart, treeStart + .25, ${level === 1 ? turn("z", "w") : turn("x", "y")});
+        transformed -= leafFade.xyz * ${level === 1 ? "treeDone" : "(1. - treeDone)"};`;
   material.onBeforeCompile = (shader) => {
     compile(shader);
     shader.uniforms.treeEye = { value: eye };
     shader.uniforms.treeBand = { value: new T.Vector4(...from, ...to) };
     const vary = "varying vec2 treeCoverage;\n";
-    shader.vertexShader = vary + "attribute vec2 treeRoot; uniform vec2 treeEye; uniform vec4 treeBand;\n" +
+    shader.vertexShader = vary + (leaves ? "attribute vec4 leafFade;\n" : "") + "attribute vec2 treeRoot; uniform vec2 treeEye; uniform vec4 treeBand;\n" +
       shader.vertexShader.replace("#include <begin_vertex>", `
         #include <begin_vertex>
         float treeDistance = distance(treeRoot, treeEye);
-        treeCoverage = smoothstep(treeBand.xz, treeBand.yw, vec2(treeDistance));`)
+        ${cover}${change}`)
       .replace("#include <project_vertex>", `
         #include <project_vertex>
         // Reject entire invisible crowns before paying for leaf fragments.
@@ -95,10 +154,13 @@ function blend(mesh, level, ranges, eye) {
   };
 }
 
+// Each level, in feet: where its leaves start to change, where the level ends, and
+// where its wood starts to fade.
 export function streetCanopy(points, describe, compact) {
-  const ranges = compact ? [[32, 58], [113, 165], [555, 730]] : [[48, 78], [148, 209], [720, 1050]];
+  const ranges = compact ? [[14, 58, 32], [130, 210, 158], [555, 730]] : [[18, 78, 48], [190, 300, 235], [720, 1050]];
   const eye = new T.Vector2(), here = new T.Vector2(), last = new T.Vector2();
   let live = new Map(), center, pending = false, jump = false;
+  let behind = false, settling = false;
   function* prepare(group, x, y, terrain, renderer) {
     const wanted = canopyWindow(points, x, y, ranges, live);
     const fresh = [...wanted].filter(([key]) => !live.has(key));
@@ -175,18 +237,36 @@ export function streetCanopy(points, describe, compact) {
       }
       const next = await runSlices(refill(), current, undefined, 3);
       if (!next || !current()) return;
-      const group = publish(temp);
-      adopt(next);
-      center = [x, y];
-      if (temp.children.length) group.add(...temp.children.slice());
+      // A U-turn while the worker was busy can put the current blend
+      // outside this refill. Keep the last complete window in that case.
+      if (jump || Math.hypot(x - eye.x, y + eye.y) <= follow) {
+        const group = publish(temp);
+        adopt(next);
+        center = [x, y];
+        if (temp.children.length) group.add(...temp.children.slice());
+        return;
+      }
     } finally {
       pending = false;
       dispose(temp);
     }
+    return refillAtEye(terrain, renderer, current, publish);
+  }
+  function refillAtEye(terrain, renderer, current, publish) {
+    // After a long delay, a refill at the camera can drop trees that are
+    // still fading. Advance by covered steps until the camera is in range.
+    const dx = last.x - eye.x, dy = last.y + eye.y;
+    const gap = Math.hypot(dx, dy);
+    const step = follow - 1;
+    const t = !jump && gap > step ? step / gap : 1;
+    const x = eye.x + t * dx, y = -eye.y + t * dy;
+    if (Math.hypot(x - center[0], y - center[1]) >= refresh)
+      return extend(x, y, terrain, renderer, current, publish);
   }
   // Several 28 ft taps may arrive before the previous refill finishes.
   // Check the last complete window, not the length of the last tap.
   function stepTo(x, y) {
+    behind = settling = false;
     jump = Math.hypot(x - center[0], y - center[1]) > follow;
   }
   function move(x, y, terrain, renderer, current, publish) {
@@ -195,11 +275,26 @@ export function streetCanopy(points, describe, compact) {
     // already available. Keep drawing the previous crowns until ready.
     // On a discontinuous location fix, don't flash the wrong neighborhood
     // for one frame. Ordinary steps and rides keep drawing during refill.
-    if (Math.hypot(x - last.x, y - last.y) > 112) jump = true;
+    const travel = Math.hypot(x - last.x, y - last.y);
+    if (travel > 112) jump = true;
     last.set(x, y);
     if (d <= follow) jump = false;
     const k = d > follow ? follow / d : 1;
-    eye.set(center[0] + k * dx, -center[1] - k * dy);
+    const tx = center[0] + k * dx, tz = -center[1] - k * dy;
+    // A late refill can free a whole block of held detail on a single
+    // frame. Catch up a foot at a time, on top of normal camera travel.
+    // Only interpolate inside the loaded disk. Jumps go there directly.
+    settling = false;
+    if (behind && !jump && Math.hypot(eye.x - center[0], eye.y + center[1]) <= follow) {
+      const gap = Math.hypot(tx - eye.x, tz - eye.y);
+      if (gap > travel + 1) {
+        const t = (travel + 1) / gap;
+        eye.set(eye.x + (tx - eye.x) * t, eye.y + (tz - eye.y) * t);
+        settling = true;
+      }
+    }
+    if (!settling) eye.set(tx, tz);
+    behind = !jump && (settling || d > follow);
     // Skip entire cells outside the blend. Retain the middle layer for
     // the cached shadow map, including trees behind the camera.
     here.set(eye.x, -eye.y);
@@ -208,7 +303,12 @@ export function streetCanopy(points, describe, compact) {
       const visible = bounds.distanceToPoint(here) < ranges[level][1] + 1;
       for (const mesh of meshes) mesh.visible = visible;
     }
-    if (d >= refresh && !pending) return extend(x, y, terrain, renderer, current, publish);
+    if (d >= refresh && !pending) return refillAtEye(terrain, renderer, current, publish);
   }
-  return { points, initial, attach, move, stepTo, get center() { return center; }, get jumping() { return jump; } };
+  return {
+    points, initial, attach, move, stepTo,
+    get center() { return center; },
+    get jumping() { return jump; },
+    get settling() { return settling; },
+  };
 }

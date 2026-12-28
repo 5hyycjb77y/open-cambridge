@@ -1,0 +1,743 @@
+{
+ "address": "148-154 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6841,
+ "lot": "35-70",
+ "building_id": "402-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768293.4465172074,
+   2961004.7841592846
+  ],
+  "x_axis_deg": -115.37801003228928,
+  "z0_navd88_ft": 10.892366666666458
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0132/IMG_1492_132570.JPG",
+    "taken": "2018-12-03",
+    "server_date": null,
+    "sha256": "8a217a9acc0de857d7232962cccf55e1f3c9fbcdde27fad2a785db26c4dd5058"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1918",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      2019.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      68.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      60.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      4158.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      2019.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "fc928343865d7ad6d122afa211f0fadec3a0e475",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1300,
+   "covered": 1.0,
+   "median_ft": 0.18,
+   "bias_ft": 0.05,
+   "within_1ft": 0.982,
+   "over_3ft": 0.009,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1300,
+   "covered": 1.0,
+   "median_ft": 0.84,
+   "bias_ft": 0.84,
+   "within_1ft": 0.715,
+   "over_3ft": 0.011
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2028,
+   "assessor_sqft": 2019,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 168
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "148-154 Gore St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.9,
+    31.6,
+    34.7
+   ],
+   "A.fr": [
+    -16.9,
+    -31.9,
+    34.7
+   ],
+   "A.bl": [
+    16.6,
+    31.6,
+    34.7
+   ],
+   "A.br": [
+    16.6,
+    -31.9,
+    34.7
+   ],
+   "d1.fl": [
+    7.9,
+    6.4,
+    41.3
+   ],
+   "d1.fr": [
+    7.9,
+    -5.7,
+    41.3
+   ],
+   "d1.bl": [
+    16.5,
+    6.4,
+    42.3
+   ],
+   "d1.br": [
+    16.5,
+    -5.7,
+    42.3
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 16.9,
+    "z": 2.6,
+    "span": [
+     7.9,
+     11.0
+    ],
+    "count": 4,
+    "run": 1.0,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 16.8,
+    "z": 2.6,
+    "span": [
+     -10.7,
+     -7.8
+    ],
+    "count": 4,
+    "run": 0.93,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      16.1,
+      -31.2
+     ],
+     [
+      -16.2,
+      -31.3
+     ],
+     [
+      -16.3,
+      31.1
+     ],
+     [
+      16.5,
+      31.1
+     ],
+     [
+      16.3,
+      5.8
+     ],
+     [
+      10.1,
+      5.1
+     ],
+     [
+      9.2,
+      4.2
+     ],
+     [
+      9.2,
+      -3.9
+     ],
+     [
+      10.6,
+      -6.0
+     ],
+     [
+      16.2,
+      -6.6
+     ]
+    ],
+    "top": 34.7,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.62,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      16.2,
+      -6.6
+     ],
+     [
+      10.5,
+      -6.0
+     ],
+     [
+      9.1,
+      -3.9
+     ],
+     [
+      9.1,
+      4.1
+     ],
+     [
+      10.2,
+      5.2
+     ],
+     [
+      16.3,
+      5.8
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.122,
+       -0.011,
+       40.46
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.62,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.15,
+     6.15
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.15,
+     -18.9,
+     179.77
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.15,
+     6.15
+    ],
+    "width": 2.9,
+    "z": [
+     15.73,
+     20.93
+    ],
+    "turn": [
+     16.15,
+     -18.9,
+     179.77
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.15,
+     6.15
+    ],
+    "width": 2.9,
+    "z": [
+     25.97,
+     31.17
+    ],
+    "turn": [
+     16.15,
+     -18.9,
+     179.77
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.33,
+     6.33
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.4,
+     18.45,
+     179.55
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.33,
+     6.33
+    ],
+    "width": 2.9,
+    "z": [
+     15.73,
+     20.93
+    ],
+    "turn": [
+     16.4,
+     18.45,
+     179.55
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.33,
+     6.33
+    ],
+    "width": 2.9,
+    "z": [
+     25.97,
+     31.17
+    ],
+    "turn": [
+     16.4,
+     18.45,
+     179.55
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.93,
+     0.0,
+     10.93
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.1,
+     31.1,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.93,
+     0.0,
+     10.93
+    ],
+    "width": 2.9,
+    "z": [
+     15.73,
+     20.93
+    ],
+    "turn": [
+     0.1,
+     31.1,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.93,
+     0.0,
+     10.93
+    ],
+    "width": 2.9,
+    "z": [
+     25.97,
+     31.17
+    ],
+    "turn": [
+     0.1,
+     31.1,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -26.74,
+     -17.83,
+     -8.91,
+     8.91,
+     17.83,
+     26.74
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.25,
+     -0.1,
+     0.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -26.74,
+     -17.83,
+     -8.91,
+     -0.0,
+     8.91,
+     17.83,
+     26.74
+    ],
+    "width": 2.9,
+    "z": [
+     15.73,
+     20.93
+    ],
+    "turn": [
+     -16.25,
+     -0.1,
+     0.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -26.74,
+     -17.83,
+     -8.91,
+     -0.0,
+     8.91,
+     17.83,
+     26.74
+    ],
+    "width": 2.9,
+    "z": [
+     25.97,
+     31.17
+    ],
+    "turn": [
+     -16.25,
+     -0.1,
+     0.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.77,
+     0.0,
+     10.77
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.05,
+     -31.25,
+     90.18
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.77,
+     0.0,
+     10.77
+    ],
+    "width": 2.9,
+    "z": [
+     15.73,
+     20.93
+    ],
+    "turn": [
+     -0.05,
+     -31.25,
+     90.18
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.77,
+     0.0,
+     10.77
+    ],
+    "width": 2.9,
+    "z": [
+     25.97,
+     31.17
+    ],
+    "turn": [
+     -0.05,
+     -31.25,
+     90.18
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.25,
+     -0.4,
+     179.54
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.1,
+     20.3
+    ],
+    "turn": [
+     16.25,
+     -0.4,
+     179.54
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     24.69,
+     29.89
+    ],
+    "turn": [
+     16.25,
+     -0.4,
+     179.54
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 4",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     34.29,
+     39.49
+    ],
+    "turn": [
+     16.25,
+     -0.4,
+     179.54
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -16.25,
+    "box": [
+     -1.7,
+     1.5,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -16.25,
+    "z": 2.8,
+    "span": [
+     -2.4,
+     2.2
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#b4b4b4",
+   "trim": "#e4e4e4",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

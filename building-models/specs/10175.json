@@ -1,0 +1,424 @@
+{
+ "address": "23 Manassas Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 10175,
+ "lot": "226-55",
+ "building_id": "216-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755826.4813086159,
+   2964429.5432564835
+  ],
+  "x_axis_deg": 50.75345646240967,
+  "z0_navd88_ft": 60.925074999999794
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0158/IMG_0001[1]_158770.JPG",
+    "taken": "2025-11-25",
+    "server_date": null,
+    "sha256": "7a571587c9b0b974bc8d25e2fb9baad1842263220c7f99c9176130640c8201a4"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_19100_17222.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/19100",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "540"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      432.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      64.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      432.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      216.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      20.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      216.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "deb369d47fb38ca8aeba55e29f8e5f1765a58f6d",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 293,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.01,
+   "within_1ft": 0.993,
+   "over_3ft": 0.007,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 293,
+   "covered": 1.0,
+   "median_ft": 1.11,
+   "bias_ft": -0.79,
+   "within_1ft": 0.348,
+   "over_3ft": 0.007
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 512,
+   "assessor_sqft": 432,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 33
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "23 Manassas Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.4,
+    10.5,
+    14.4
+   ],
+   "A.fr": [
+    -12.4,
+    -10.0,
+    13.8
+   ],
+   "A.bl": [
+    13.6,
+    10.5,
+    14.4
+   ],
+   "A.br": [
+    13.6,
+    -10.0,
+    13.8
+   ],
+   "A.r0": [
+    -12.4,
+    0.5,
+    23.2
+   ],
+   "A.r1": [
+    13.6,
+    0.5,
+    23.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -11.64,
+      -9.44
+     ],
+     [
+      -11.64,
+      -8.64
+     ],
+     [
+      -15.34,
+      -8.64
+     ],
+     [
+      -15.34,
+      -1.32
+     ],
+     [
+      -11.64,
+      -1.02
+     ],
+     [
+      -11.64,
+      10.04
+     ],
+     [
+      13.24,
+      10.04
+     ],
+     [
+      13.24,
+      -9.44
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0067,
+       0.9121,
+       22.9189
+      ],
+      [
+       -0.0011,
+       -0.8922,
+       23.8235
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.22,
+     6.22
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.8,
+     -9.44,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.87,
+     4.87
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     13.24,
+     0.3,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.22,
+     6.22
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.8,
+     10.04,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -11.64,
+     4.51,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.11,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -13.49,
+     -1.17,
+     -85.36
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.11,
+    "z": [
+     14.31,
+     19.51
+    ],
+    "turn": [
+     -13.49,
+     -1.17,
+     -85.36
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.34,
+     -4.98,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.1,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -13.49,
+     -8.64,
+     90.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#94b4a0",
+   "trim": "#e4ece8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

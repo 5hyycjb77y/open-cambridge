@@ -1,4 +1,5 @@
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import { trimCells } from "./trim-cells.mjs";
 
 // The City's linework locates each run. Heights, materials and detailing are illustrative.
@@ -33,8 +34,9 @@ function boundsFor(data) {
 // share the cached linework and retain the same post spacing.
 export function* visibleRuns(data, x, y, radius, omitRun, splitRun) {
   for (const run of boundsFor(data)) {
+    // Most of the city is outside the block. Only unpack local runs.
+    if (run[0] > x + radius || run[1] < x - radius || run[2] > y + radius || run[3] < y - radius) continue;
     const [left, right, bottom, top, id, kind, width, path] = run;
-    if (left > x + radius || right < x - radius || bottom > y + radius || top < y - radius) continue;
     if (omitRun?.(id, kind, path)) continue;
     const parts = splitRun?.(id, kind, path);
     if (!parts) yield run;
@@ -42,7 +44,11 @@ export function* visibleRuns(data, x, y, radius, omitRun, splitRun) {
   }
 }
 
-export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun, overlap = 0) {
+export function drawPerimeters(...args) {
+  return finishNow(drawPerimeterSteps(...args));
+}
+
+export function* drawPerimeterSteps(group, ancillaries, x, y, mats, omitRun, splitRun, overlap = 0) {
   if (!ancillaries?.walls || !ancillaries?.fences) return;
   const boxes = [],
     foliage = [];
@@ -54,7 +60,9 @@ export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun
   function emit(batch, px, py, h, w, height, depth, angle, c) {
     batch.push([px, py, h, w, height, depth, angle, c]);
   }
+  let runs = 0;
   for (const [, , , , id, kind, width, path] of visibleRuns(ancillaries, x, y, radius, omitRun, splitRun)) {
+    if (++runs % 96 === 0) yield;
     const timber = id % 7 < 2;
     const tint = timber ? woodColors[id % 4] : metalColors[id % 4];
     const H = timber ? 3.25 : 3.1;
@@ -105,7 +113,7 @@ export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun
         } else {
           rail(0.96, 0.12, 0.14, tint);
           rail(H - 0.16, 0.14, 0.14, tint);
-          if (d < 250 + trim) {
+          if (d < 250 + overlap) {
             intervals(timber ? 0.68 : 0.66, (t, step) => {
               if (step < 0.24) return;
               const z = timber ? 0.092 : 0;
@@ -176,10 +184,13 @@ export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun
       }
     }
   }
-  function finish(rows, geometry, name) {
+  function* finish(rows, geometry, name) {
     const cells = trimCells(overlap && rows.length > 1600 ? 270 : 0);
     for (const row of rows) cells.at(row[0], row[1]).push(row);
-    for (const items of cells.lists()) mount(items, geometry(), name);
+    for (const items of cells.lists()) {
+      yield;
+      mount(items, geometry(), name);
+    }
   }
   function mount(rows, geometry, name) {
     if (material.vertexColors)
@@ -200,6 +211,6 @@ export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun
     });
     group.add(mesh);
   }
-  finish(boxes, () => new T.BoxGeometry(), "Mapped fences, hedges and walls");
-  finish(foliage, () => new T.IcosahedronGeometry(0.5, 0), "Hedge foliage");
+  yield* finish(boxes, () => new T.BoxGeometry(), "Mapped fences, hedges and walls");
+  yield* finish(foliage, () => new T.IcosahedronGeometry(0.5, 0), "Hedge foliage");
 }

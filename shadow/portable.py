@@ -12,14 +12,21 @@ def uri(path, media):
     return "data:" + media + ";base64," + base64.b64encode(path.read_bytes()).decode()
 
 
-def assemble():
+def assemble(embed_example=False):
     html = (HERE / "index.html").read_text()
-    css = (HERE / "style.css").read_text()
+    css = (HERE / "style.css").read_text() + "\n" + (HERE / "print.css").read_text()
+    html = html.replace('<link rel="stylesheet" href="print.css">', "")
     for font in (HOME / "fonts").glob("*.ttf"):
         ref = "../home/fonts/" + font.name
         if ref in css:
             css = css.replace(ref, uri(font, "font/ttf"))
-    html = html.replace('href="market-street-park.pdf"', 'href="https://burhanazeem.github.io/open-cambridge/shadow/market-street-park.pdf"')
+    example = "market-street-park.pdf"
+    if embed_example:
+        href = uri(HERE / example, "application/pdf")
+        html = html.replace(f'href="{example}"', f'download="{example}" href="{href}"')
+    else:
+        href = f"https://burhanazeem.github.io/open-cambridge/shadow/{example}"
+        html = html.replace(f'href="{example}"', f'href="{href}"')
     html = html.replace('../home/block.svg', uri(HOME / "block.svg", "image/svg+xml"))
     html = html.replace('class="brand" href="../"', 'class="brand" href="https://burhanazeem.github.io/open-cambridge/"')
     html = re.sub(r'<link rel="stylesheet" href="style.css"\s*/?>', lambda _: "<style>"+css+"</style>", html)
@@ -38,5 +45,6 @@ def assemble():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    path = parser.parse_args().output
-    path.write_text(assemble(), encoding="utf-8")
+    parser.add_argument("--embed-example", action="store_true", help="Include the example PDF for offline download")
+    args = parser.parse_args()
+    args.output.write_text(assemble(args.embed_example), encoding="utf-8")

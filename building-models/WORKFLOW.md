@@ -8,6 +8,8 @@ Use a Python 3.13 environment with `building-models/requirements.txt` (`PY` belo
 
 ## 1. Gather
 
+Look up the [footprint and existing drawings](https://burhanazeem.github.io/open-cambridge/buildings/) and check [current work](https://github.com/burhanazeem/open-cambridge/issues/173). Match the snapshot, row, building ID and parcel. If the row already has a spec, read it first and preserve its sources. Pick a part, such as a missing side porch, or compare an existing measurement with another view.
+
 ```sh
 PY building-models/model.py start <link | address | row:N> --assessor-dir DIR_WITH_SAVED_PAGES
 ```

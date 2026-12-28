@@ -100,9 +100,12 @@ export function overBridge(terrain) {
   });
   return top;
 }
-export function nearBridge(x, y, radius = 525) {
+export function bridgeDistance(x, y) {
   const [s, o] = station(x, y);
-  return Math.hypot(Math.max(0, -s, s - END), o) < radius;
+  return Math.hypot(Math.max(0, -s, s - END), o);
+}
+export function nearBridge(x, y, radius = 525) {
+  return bridgeDistance(x, y) < radius;
 }
 
 const steel = 0xa4a996,
@@ -131,7 +134,7 @@ export function clearer(material) {
 }
 
 // Boxes and rods between two points in a local frame of [along, up, offset].
-function kit(parent) {
+export function kit(parent) {
   const lists = { box: [], rod: [], ball: [] };
   const X = new T.Vector3(),
     Y = new T.Vector3(),
@@ -176,7 +179,7 @@ function kit(parent) {
   };
   return { beam, block, rod, ball, finish };
 }
-function sheets(parent) {
+export function sheets(parent) {
   const pos = [],
     rgb = [],
     c = new T.Color();
@@ -593,6 +596,14 @@ const V = [(north[0] - south[0]) / R, (north[1] - south[1]) / R];
 export const railLevel = (u) => 11.4 + (0.6 * Math.max(-300, Math.min(R + 150, u))) / R;
 const railAt = (x, y) => (x - south[0]) * V[0] + (y - south[1]) * V[1];
 const piers = Array.from({ length: 7 }, (_, i) => 12 + (i * (R - 14)) / 6);
+// The ends of each river pier under the rail bridge, for boats to steer clear of.
+export const railPiers = piers.slice(1, 6).map((u) =>
+  [-29.6, 46.6].map((t) => {
+    const a = u + t * (E[0] * V[0] + E[1] * V[1]),
+      b = 8.5 + t * (E[1] * V[0] - E[0] * V[1]);
+    return [south[0] + V[0] * a - V[1] * b, south[1] + V[1] * a + V[0] * b];
+  }),
+);
 
 // Handoff for another layer that brings its own track and trains, such as the
 // Grand Junction layer proposed in #113. The structure stays. The other layer

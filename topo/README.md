@@ -2,7 +2,7 @@
 
 [Open the map](https://burhanazeem.github.io/open-cambridge/topo/) · [Kendall in 1970](https://burhanazeem.github.io/open-cambridge/topo/#date=1970&at=82000,-46000,0.02) · [Alewife in 1978](https://burhanazeem.github.io/open-cambridge/topo/#building=1978-057) · [The Charles in 1886](https://burhanazeem.github.io/open-cambridge/topo/#date=1886)
 
-Ten dates from 1854 to 1978, lined up with today's City data. Eight are federal survey maps and photographs. The other two are H. F. Walling's map of 1854 and the Bromley atlas of 1916. Each building drawn from 1943 to 1978 is outlined and compared with the City's current footprints. Select one, or any other spot, then choose **See this spot on every map** for a full-screen comparison. **Closer** and **Wider**, or plus and minus, change all ten pictures together. Pick a picture to open that date. Search for a street or for a name printed on the maps, such as Clay pit or Drive-in Theater.
+Eleven maps from 1854 to 1978, lined up with today's City data. Eight are federal survey maps and photographs. The other three are H. F. Walling's map of 1854, the Sanborn insurance atlas of 1900 and the Bromley atlas of 1916. Each building drawn from 1943 to 1978 is outlined and compared with the City's current footprints. Select one, or any other spot, then choose **See this spot on every map** for a full-screen comparison. **Closer** and **Wider**, or plus and minus, change all eleven pictures together. Pick a picture to open that date. Search for a street or for a name printed on the maps, such as Clay pit or Drive-in Theater.
 
 **Status:** provisional. The outlines were traced by computer and looked over against the scans by an AI coding agent. On December 27, 2026, [@crschmidt](https://github.com/crschmidt) checked a random sample of 10 against the maps, two from each date, and found all 10 right. A second person has not checked the rest. Please open the map before relying on any single building.
 
@@ -10,7 +10,7 @@ The sample covers buildings of 250 m² and up: 1943-170, 1943-234, 1949-015, 194
 
 The same maps are in **Compare years** on the [parcel map](https://burhanazeem.github.io/open-cambridge/baseline.html#place=kendall&year=usgs-1970), where a divider slides between an old map and 2026.
 
-The rest of this page is about the USGS maps. [Maps from other sources](OTHER-MAPS.md) covers 1854 and 1916, and how to add another map.
+The rest of this page is about the USGS maps. [Maps from other sources](OTHER-MAPS.md) covers 1854, the 1900 Sanborn atlas and 1916, and how to add another map.
 
 ## The year in the title is not the year of the map
 
@@ -81,9 +81,10 @@ These buildings also helped set the shifts, so expect slightly larger errors els
 | [places.csv](places.csv) | Names as printed, with the date and position |
 | [street-fit.json](street-fit.json) | The street fit for 1886 and 1900, with the corners used for 1886 |
 | [dates.json](dates.json), [sheets.csv](sheets.csv) | USGS dates, notes and the full list of sheets |
-| [other-maps.json](other-maps.json), `fits/` | Maps from [other sources](OTHER-MAPS.md) and their street corners |
+| [other-maps.json](other-maps.json), `fits/` | Maps from [other sources](OTHER-MAPS.md) and the points that place them |
 | [other-scans.mjs](other-scans.mjs) | The same maps for the parcel map. Made by `build.py`. |
 | [smooth.py](smooth.py) | The warp that fits the 1854 and 1886 maps to street corners |
+| [atlas.py](atlas.py) | Joins the sheets of the [1900 Sanborn atlas](OTHER-MAPS.md#sanborn-1900) into one map |
 | [cog.mjs](cog.mjs) | Loads those maps one tile at a time. [How it works](OTHER-MAPS.md#how-the-locally-served-maps-load). |
 | `scans/` | The aligned maps. The USGS maps are at 2 m per pixel, clipped to 250 m around the city. The 1977 photograph is in gray. |
 

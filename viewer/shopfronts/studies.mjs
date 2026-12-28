@@ -1,23 +1,43 @@
 // snapshot.json stores [building ID, street label, footprint peak, mesh
-// acquisition date, mesh peak, all [parcel index, overlap %] pairs, primary Lot ID].
+// acquisition date, mesh peak, all [parcel index, overlap %] pairs, primary Lot ID,
+// optional exact footprint]. A null date and peak require the exact footprint.
 // These locks and the ordinary district checks keep a drawing off a new
-// building at the same address. Heights are comparisons only.
+// building at the same address. Source heights are comparisons only.
 import snapshot from "./snapshot.json" with { type: "json" };
 import { secondary } from "./joinery.mjs";
+
+// Explicit row links only. A lot centre can point into the blank side
+// of the showroom, or at the office in front of either storage shed.
+// First pair on a mapped street, second just inside the selected solid.
+// Coordinates in Walk east and north feet, checked by street picking.
+const views = {
+  12471: [-9239,4912,-9284,4889],
+  12682: [-9350,5394,-9404,5378],
+  12779: [-10396,5596,-10367,5565],
+  12890: [-10183,5563,-10124,5652],
+  12923: [-9822,5507,-9879,5559],
+  12958: [-9965,5528,-9970,5737],
+  12960: [-10389,5595,-10322,5619],
+  12963: [-10162,5560,-10144,5760],
+  16835: [-10035,5540,-10020,5507],
+};
 
 export function studies(...groups) {
   const sites = {};
   for (const group of groups)
     for (const [row, style] of Object.entries(group)) {
       if (sites[row]) throw Error("Duplicate shopfront on row " + row);
-      const [id, name, sourceHeight, sourceDate, sourcePeak, links] = snapshot[row];
+      const [id, name, sourceHeight, sourceDate, sourcePeak, links, , ring] = snapshot[row];
       sites[row] = {
         id,
         name,
         sourceHeight,
         sourceDate,
         sourcePeak,
+        shopSources: name.slice(name.indexOf(" ") + 1).toLowerCase().replaceAll(" ", "-"),
+        streetView: views[row],
         sourceParcels: JSON.stringify(links),
+        ...(ring ? { ring: JSON.stringify(ring) } : {}),
         upper: true,
         section: true,
         blank: true,

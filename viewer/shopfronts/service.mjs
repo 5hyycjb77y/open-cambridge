@@ -1,11 +1,22 @@
-// Concord Avenue service buildings. Keep the doors on the return that
-// faces the pumps. Neither street address gives the actual approach.
+// Service buildings. On Concord Ave both shop doors are on a return.
+// On Cambridge St the shop faces the street, behind a separate canopy.
 import { rail } from "../district-stonework.mjs";
+import { door } from "../neighborhood-east-joinery.mjs";
+import { roofAt } from "./shed-parts.mjs";
 import { band, entrance, facing, garage, ink, iron, letters, light, white } from "./joinery.mjs";
 import { coversRoof } from "./flat-roof.mjs";
 
 const flat = { minW: 2.2, minH: 5, kind: "metal", seams: true, floors: 1, use: "industrial" };
 export const service = {
+  7175: {
+    ...flat,
+    bearing: 189.2,
+    tone: 0xe4e2db,
+    address: "1001 Cambridge St",
+    paint: foodMart,
+    exteriorNote:
+      "The City places 1001 Cambridge St on the shop, on the parcel labeled 1025. The windows and signs follow a July 2017 view. The little louvered cupola is a drawing based on that view and the 2021 laser scan.",
+  },
   11618: { ...flat, bearing: 335, tone: 0xd6d5ce, paint: pond },
   11809: { ...flat, bearing: 148, tone: 0xcfccc4, paint: sunoco },
 };
@@ -17,6 +28,116 @@ const steel = 0x7b807d,
 const yellow = 0xffd53b,
   red = 0xc13e38,
   blue = 0x22579b;
+
+// The historic fan survey belongs on the flat rear wing. This vent is
+// on the main ridge, over 20 ft away, and disappears with its support.
+function cupola(f, p) {
+  if (!f.roof) return;
+  const x = 28.21,
+    d = 17.99,
+    at = roofAt(f),
+    ridge = at(x, d);
+  if (Math.abs(ridge - 21) > 0.04) return;
+  const feet = [-1.58, 1.58].flatMap((a) => [-1.58, 1.58].map((b) => at(x + a, d + b)));
+  if (!feet.every((y) => y > 20.21 && y < 20.42)) return;
+  const y = Math.min(...feet) - 0.08;
+  p.box(x, y, -d, 3.2, 21.72 - y, 3.2, pearl);
+  p.box(x, 21.65, -d, 3.49, 0.26, 3.49, white);
+  p.box(x, 21.86, -d, 2.91, 1.54, 2.91, steel);
+  for (const side of [-1, 1]) {
+    for (const edge of [-1, 1]) {
+      p.box(x + side * 1.46, 21.84, -d + edge * 1.46, 0.29, 1.6, 0.3, pearl);
+    }
+    if (f.fine)
+      for (let i = 0; i < 5; i++) {
+        p.box(x, 22.05 + i * 0.266, -d + side * 1.51, 2.78, 0.093, 0.21, ash);
+        p.box(x + side * 1.51, 22.05 + i * 0.266, -d, 0.21, 0.093, 2.78, ash);
+      }
+  }
+  p.box(x, 23.33, -d, 3.78, 0.21, 3.78, pearl);
+  const rim = [
+    [-2, -2],
+    [2, -2],
+    [2, 2],
+    [-2, 2],
+  ];
+  for (const [i, [a, b]] of rim.entries()) {
+    const [c, e] = rim[(i + 1) % 4];
+    p.form(
+      [
+        [x + a, 23.53, -d + b],
+        [x + c, 23.53, -d + e],
+        [x, 24.57, -d],
+      ],
+      0,
+      0x85887c,
+      "plan",
+    );
+  }
+  if (f.fine) {
+    p.column(x, 24.43, -d, 0.116, 3.17, white);
+    p.box(x, 26.21, -d, 2.19, 0.089, 0.101, steel);
+    p.box(x - 0.79, 26.04, -d, 0.58, 0.42, 0.1, steel);
+  }
+}
+
+function foodMart(f, p) {
+  if (f.base) return true;
+  band(f, p, -0.12, 2.93, 0.14, ash);
+  if (!f.front) {
+    if (f.w > 30 && (facing(f, 99) || facing(f, 279))) {
+      const peak = facing(f, 99) ? 17.99 : f.w - 17.99;
+      const left = facing(f, 99) ? 13 : 14.54;
+      const right = facing(f, 99) ? 13.29 : 13;
+      rail(p, 0, left - 0.26, peak, 20.74, 0.132, 0.52, 0.46, pearl);
+      rail(p, peak, 20.74, f.w, right - 0.26, 0.132, 0.52, 0.46, pearl);
+    }
+    return true;
+  }
+  band(f, p, 11.42, 1.11, 0.29, white);
+  band(f, p, 12.45, 0.41, 0.54, steel);
+  p.box(29.01, 8.72, 0.237, 34.36, 2.61, 0.62, yellow);
+  p.box(16.1, 8.71, 0.339, 8.61, 2.62, 0.49, red);
+  letters(f, p, 23.74, 9.03, 0.621, 6.22, 1.96, "Food Mart", 0x96302c);
+  p.box(6.97, 5.37, 0.121, 7.21, 2.47, 0.253, pearl);
+  letters(f, p, 7.61, 6.47, 0.293, 5.66, 1.25, "DUNKIN’", 0xe76a20);
+  letters(f, p, 7.61, 5.41, 0.293, 5.66, 1.19, "DONUTS", 0xab205c);
+  p.box(4.06, 5.62, 0.31, 0.94, 1.52, 0.16, 0xd37a28, 0.23);
+  p.box(4.0, 6.96, 0.32, 1.18, 0.33, 0.19, white, 0.23);
+  for (const x of [11.85, 23.66, 29.23, 46.19]) p.box(x, 0.06, 0.12, 0.32, 8.74, 0.43, pearl);
+  for (const [a, b, count] of [
+    [12.13, 23.39, 3],
+    [29.53, 45.91, 4],
+  ]) {
+    const x = (a + b) / 2,
+      w = b - a;
+    p.box(x, 2.01, 0.13, w, 1.01, 0.25, steel);
+    p.box(x, 3.01, 0.19, w, 0.61, 0.39, white);
+    light(f, p, x, 3.82, w, 4.67, { kind: 6, frame: ash, cols: count, seed: 0.115, bar: 0.189, z: 0.35 });
+    p.box(x, 6.61, 0.45, w, 0.123, 0.12, ash);
+  }
+  // Only 0.69 ft separate the entrance plane and the first corner of
+  // the pump roof. Keep both handles and all trim within that gap.
+  door(f, p, 26.43, 5.21, 6.83, steel, 0.17);
+  light(f, p, 26.43, 7.81, 5.08, 0.76, { kind: 4, frame: steel, z: 0.359 });
+  p.apron(
+    [
+      [-2.97, -0.45],
+      [55.78, -0.45],
+      [55.78, 2.15],
+      [-2.97, 1.21],
+    ],
+    0xc8c3bb,
+  );
+  if (f.fine) {
+    for (let x = 0.37; x < 11.67; x += 0.46) p.box(x, 2.79, 0.069, 0.036, 8.84, 0.061, 0xc7c5c0);
+    for (const x of [1.86, 50.69]) p.box(x, 0.12, 0.644, 1.54, 2.79, 1.31, steel);
+    p.box(1.86, 2.86, 0.584, 1.69, 3.61, 1.06, 0xbca735);
+    letters(f, p, 1.86, 5.29, 1.19, 1.37, 1.12, "AIR", white);
+  }
+  cupola(f, p);
+  return true;
+}
 
 // A wide opening crosses two slightly offset wall runs. Divide at the
 // actual change of plane. Keep the jambs at the two outside edges.

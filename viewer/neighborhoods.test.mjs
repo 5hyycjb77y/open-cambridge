@@ -206,3 +206,19 @@ test("Memorial Drive hosts still receive their decks when the river cache owns t
     assert.ok(["Raised decks", "Deck joinery"].includes(first?.object.name), String(row));
   }
 });
+
+test("deck joinery uses this block's finish on the first frame", () => {
+  const b = { ...city.get(15563), entryHint: { trim: 0xff0000 } }; // 35 Orchard
+  const { ring } = deckRows.get(b[4])[0];
+  const next = Object.assign(Object.create(b), { entryHint: { trim: 0x263544 } });
+  function colors(host, appearances) {
+    const group = new T.Group();
+    addDecks(group, [host], terrain, streets, ring[0] / 10, ring[1] / 10, 155, appearances);
+    return group.getObjectByName("Deck joinery").instanceColor.array;
+  }
+  const first = colors(b, new Map([[b, next]]));
+  assert.deepEqual(first, colors(next));
+  assert.notDeepEqual(first, colors(b));
+  assert.equal(b.entryHint.trim, 0xff0000);
+  assert.deepEqual(colors(b, new Map()), colors({ ...b, entryHint: null }));
+});

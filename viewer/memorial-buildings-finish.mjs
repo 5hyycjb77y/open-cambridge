@@ -42,7 +42,7 @@ export const profiles = {
   whiteSash: [9.4, 11.8, 0.437, 0.59, "#fffcf5", 4, 6],
   green: [9.6, 12.9, 0.82, 0.68, "#373b39", 1, 1],
   fins: [6.1, 11, 0.685, 0.78, "#4a453f", 1, 1],
-  first: [10.7, 11.7, 0.55, 0.855, "#653732", 2, 1],
+  first: [10.7, 11.7, 0, 0],
   plinth: [11.6, 9, 0.47, 0.391, "#8a877e", 3, 1],
 };
 const names = Object.keys(profiles);
@@ -109,7 +109,7 @@ function patternedWall(kind, surface, mask, random) {
   if (ctx) paint(0, 0, size, size, kind === "paint" ? "#ffffff" : mortar);
   if (kind === "paint") return;
   const localTone = {
-    first: [209, 191, 159],
+    first: [246, 238, 222],
     green: [193, 183, 163],
     fins: [198, 184, 159],
     arch: [223, 206, 174],
@@ -169,7 +169,9 @@ function patternedWall(kind, surface, mask, random) {
       }
     }
   }
-  if (!fw) return;
+  // The station now has hand-drawn openings. Still advance its old nine
+  // bays so the shared random sequence for the next finish stays stable.
+  if (!fw && kind !== "first") return;
   // A nine-bay repeat with varied interior luminance, curtains, mullions
   // and shadows. Alpha is a glazing mask, never surface transparency.
   for (let i = 0; i < 3; i++)
@@ -184,7 +186,7 @@ function patternedWall(kind, surface, mask, random) {
       const blind = down && pick(["#8f8b77", "#686761", "#ae9e7f", "#706b66"]);
       const cw = random() > 0.47 && !modern && !arched && !["cage", "green", "fins"].includes(kind)
         ? w * (random() * 0.2 + 0.1) : 0;
-      if (!ctx) continue;
+      if (!ctx || !fw) continue;
       const left = j * tile,
         top = i * tile;
       if (kind === "green" || kind === "fins") {

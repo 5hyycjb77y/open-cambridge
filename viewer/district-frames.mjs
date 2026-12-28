@@ -2,7 +2,7 @@
 // north, height and drawing dimensions are all in US survey feet.
 import { streetDirection } from "./entry.js";
 
-function inside(r, x, y) {
+export function insideRing(r, x, y) {
   let hit = false;
   for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
     if (r[i + 1] > y !== r[j + 1] > y && x < r[i] + ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1]))
@@ -17,7 +17,7 @@ export function wallDirection(b, X, Y, nx, ny, w, inset) {
     b[3].some((poly) => {
       const x = (X + nx * t + ny * s) * 10,
         y = (Y + ny * t - nx * s) * 10;
-      return inside(poly[0], x, y) && !poly.slice(1).some((r) => inside(r, x, y));
+      return insideRing(poly[0], x, y) && !poly.slice(1).some((r) => insideRing(r, x, y));
     });
   // Footprints and roof models can be from different years. A centre sample
   // alone can land inside a porch. Never guess which side of an interior
@@ -31,17 +31,80 @@ export function wallDirection(b, X, Y, nx, ny, w, inset) {
   }
 }
 
+// A deep courtyard can face away from the road or meet a second wing
+// halfway along a side. Keep the supported plane and split the ornament
+// wherever a wall (including a return of this building) meets it.
+export function openWallRuns(b, f, near) {
+  const { X, Y, u, v, w } = f;
+  if (w < 12 || wallDirection(b, X + u * w / 2, Y + v * w / 2, v, -u, w) !== 1) return [];
+  const endX = X + u * w, endY = Y + v * w;
+  const lowX = Math.min(X, endX) - 4, lowY = Math.min(Y, endY) - 4;
+  const highX = Math.max(X, endX) + 4, highY = Math.max(Y, endY) + 4;
+  const polygons = [];
+  for (const other of near) {
+    if (other[2] !== "BLDG") continue;
+    const [l, s, r, n] = other.box;
+    if (l <= highX && r >= lowX && s <= highY && n >= lowY)
+      for (const polygon of other[3]) polygons.push(polygon);
+  }
+  function blocked(d, offset) {
+    const x = 10 * (X + u * d + v * offset), y = 10 * (Y + v * d - u * offset);
+    for (const polygon of polygons) {
+      if (!insideRing(polygon[0], x, y)) continue;
+      let hole = false;
+      for (let j = 1; j < polygon.length; j++)
+        if (insideRing(polygon[j], x, y)) { hole = true; break; }
+      if (!hole) return true;
+    }
+    return false;
+  }
+  const parts = [], n = Math.ceil(w), step = w / n;
+  let start = 0;
+  for (let i = 0; i <= n; i++) {
+    const sample = (i + .5) * step;
+    if (i < n && !blocked(sample, 1.25) && !blocked(sample, 4)) continue;
+    const length = (i - start) * step;
+    if (length >= 12) {
+      // Keep the existing end caps at MIT and the continuous corners
+      // of City Hall. Other drawings stop at the first and last clear samples.
+      const mainGroup = f.row === 17064 || f.row === 17065 || f.row === 17066;
+      const inset = f.row === 5030 ? 0 : mainGroup ? .35 : step / 2;
+      const d = start * step + inset;
+      parts.push({ ...f, X: X + u * d, Y: Y + v * d, w: length - 2 * inset });
+    }
+    start = i + 1;
+  }
+  return parts;
+}
+
 // Refit drawing spans separately from wall UV regions. Keep the original
 // triangles and their identity for rendering and picking.
-function planes(faces) {
+function planes(faces, pairedWall) {
   const result = [];
+  let paired;
   for (const face of faces) {
     const [pts, , r] = face;
-    let plane = result.find(
-      (p) =>
-        Math.abs(p.nx * r.nx + p.ny * r.ny) > 0.99999 &&
-        pts.every(([x, y]) => Math.abs(p.nx * x + p.ny * y - p.d) < 0.038),
-    );
+    // A surveyed panel can twist slightly along its diagonal. An
+    // elevation may identify the two triangles by their exact corners.
+    // They share a drawing axis only. Retain both original surfaces.
+    const match = pairedWall?.(pts);
+    let plane = match
+      ? paired
+      : result.find(
+          (p) =>
+            p !== paired &&
+            Math.abs(p.nx * r.nx + p.ny * r.ny) > 0.99999 &&
+            pts.every(([x, y]) => Math.abs(p.nx * x + p.ny * y - p.d) < 0.038),
+        );
+    if (!plane && match) {
+      const [[x, y], [u, v]] = match;
+      const length = Math.hypot(u - x, v - y);
+      if (length < 1e-6) continue;
+      const nx = (y - v) / length,
+        ny = (u - x) / length;
+      paired = plane = { nx, ny, d: nx * x + ny * y, tris: [] };
+      result.push(plane);
+    }
     if (!plane) {
       let { nx, ny } = r,
         d = nx * pts[0][0] + ny * pts[0][1];
@@ -200,8 +263,14 @@ function fit(b, { nx, ny, d }, span, study, minH, faces) {
   const mid = (a + end) / 2,
     cx = d * nx + mid * ny,
     cy = d * ny - mid * nx;
-  const upper = study.section && base ? sectionDirection(faces, cx, cy, nx, ny, w, base, h) : undefined;
-  let sign = upper ?? wallDirection(b, cx, cy, nx, ny, w, base ? study.inset : study.groundInset);
+  // A canopy footprint can enclose both sides of each narrow post.
+  // In that case take the outside of the pier itself, never the outline
+  // of the entire roof. Leave ambiguous sections undrawn.
+  const pier = !base && study.groundSection === "piers";
+  const outside =
+    pier || (study.section && base) ? sectionDirection(faces, cx, cy, nx, ny, w, base, h) : undefined;
+  if (pier && !outside) return;
+  let sign = outside ?? wallDirection(b, cx, cy, nx, ny, w, base ? study.inset : study.groundInset);
   // An open porch can project entirely beyond the ground footprint.
   // Only a drawing that checked the closed sections can use those ends.
   if (!sign && !base && study.groundSection) sign = sectionDirection(faces, cx, cy, nx, ny, w, base, h);
@@ -231,7 +300,7 @@ function fit(b, { nx, ny, d }, span, study, minH, faces) {
 export function districtFrames(b, faces, study, streets) {
   const result = [];
   const minH = study.minH ?? 8;
-  for (const plane of planes(faces))
+  for (const plane of planes(faces, study.pairedWall))
     for (const span of runs(plane, minH)) {
       const f = fit(b, plane, span, study, minH, faces);
       if (!f) continue;

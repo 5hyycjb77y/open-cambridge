@@ -86,6 +86,7 @@ function shade(f, p) {
 }
 
 function gallery(f, p, x, y, w, h, levels, color = steel, style = 5, gauge = 0.6) {
+  const detail = p.detailBox ?? p.box;
   if (w < 2 || h < 3) return;
   const n = Math.max(1, Math.round(w / 5.92)),
     dx = w / n,
@@ -99,23 +100,24 @@ function gallery(f, p, x, y, w, h, levels, color = steel, style = 5, gauge = 0.6
     for (let i = 0; i < n; i++) {
       p.glass(x + (i + 0.5) * dx, bottom + 0.49, depth, dx - 0.24, dy - 0.64, style, 0.29);
     }
-    if (f.fine) p.box(cx, bottom + dy * 0.73, depth + 0.26, w, 0.16, 0.26, color);
+    if (f.fine) detail(cx, bottom + dy * 0.73, depth + 0.26, w, 0.16, 0.26, color);
   }
   if (near(f))
     for (let i = 0; i <= n; i++) {
-      p.box(x + i * dx, y, depth + 0.25, 0.18, h, 0.51, color);
+      detail(x + i * dx, y, depth + 0.25, 0.18, h, 0.51, color);
     }
 }
 
 function pane(f, p, x, y, w, h, trim, kind = 1, pair = true) {
   p.glass(x, y, 0.21, w, h, kind);
   if (!near(f)) return;
-  p.box(x, y - 0.19, 0.12, w + 0.58, h + 0.47, 0.14, shadow);
-  p.box(x, y - 0.32, 0.35, w + 0.73, 0.27, 0.76, trim);
-  if (pair) p.box(x, y, 0.33, 0.16, h, 0.23, trim);
+  const detail = p.detailBox ?? p.box;
+  detail(x, y - 0.19, 0.12, w + 0.58, h + 0.47, 0.14, shadow);
+  detail(x, y - 0.32, 0.35, w + 0.73, 0.27, 0.76, trim);
+  if (pair) detail(x, y, 0.33, 0.16, h, 0.23, trim);
   if (f.fine) {
-    p.box(x, y + h * 0.79, 0.33, w, 0.173, 0.18, trim);
-    for (let k of [-1, 1]) p.box(x + k * w * 0.5, y, 0.26, 0.17, h + 0.14, 0.43, trim);
+    detail(x, y + h * 0.79, 0.33, w, 0.173, 0.18, trim);
+    for (let k of [-1, 1]) detail(x + k * w * 0.5, y, 0.26, 0.17, h + 0.14, 0.43, trim);
   }
 }
 
@@ -293,14 +295,17 @@ export function university(f, p) {
 function terrace(f, p) {
   const { w, h } = f;
   p.box(w / 2, h - 0.74, 0.47, w, 0.69, 1.01, steel);
-  if (!near(f) || w < 18 || h < 9) return;
+  // The dark screen covers a whole storey. Keep it with the facade,
+  // allowing only its thin slats to fade with the camera.
+  if (w < 18 || h < 9) return;
+  const slat = p.detailBox ?? p.box;
   const n = Math.round(w / 18.17),
     dx = w / n;
   for (let i = 0; i < n; i++) {
     p.box((i + 0.5) * dx, h * 0.17, 0.12, dx - 0.67, h * 0.59, 0.39, 0x64655f);
     if (f.fine)
       for (let j = 1; j < 10; j++) {
-        p.box((i + 0.5) * dx, h * (0.17 + j * 0.059), 0.46, dx - 0.65, 0.19, 0.34, 0x808583);
+        slat((i + 0.5) * dx, h * (0.17 + j * 0.059), 0.46, dx - 0.65, 0.19, 0.34, 0x808583);
       }
   }
 }

@@ -1,0 +1,414 @@
+{
+ "address": "9-4 Bellis Cir",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18093,
+ "lot": "271-76",
+ "building_id": "92-29",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755346.2712025323,
+   2967327.582362829
+  ],
+  "x_axis_deg": 77.0996172991039,
+  "z0_navd88_ft": 11.318874999999776
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0146/IMG_4027_146683.JPG",
+    "taken": "2019-03-20",
+    "server_date": "Thu, 21 Mar 2019 03:05:26 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21811_18838.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21811",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHSE-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Shed"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,191"
+     ],
+     [
+      "Year Built",
+      "1979"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      471.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      480.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      9.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      480.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "43bce37895ef9ba1c39e2bb8eb756d950bfa5aa6",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 918,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.01,
+   "within_1ft": 0.877,
+   "over_3ft": 0.122
+  },
+  "walk_today": {
+   "returns": 918,
+   "covered": 1.0,
+   "median_ft": 7.46,
+   "bias_ft": 7.46,
+   "within_1ft": 0.0,
+   "over_3ft": 0.861
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 414,
+   "assessor_sqft": 471,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 18
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "9-4 Bellis Cir",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -9.8,
+    -5.9,
+    21.7
+   ],
+   "A.fr": [
+    -9.8,
+    -14.4,
+    16.3
+   ],
+   "A.bl": [
+    10.2,
+    -5.9,
+    21.7
+   ],
+   "A.br": [
+    10.2,
+    -14.4,
+    16.3
+   ],
+   "A.r0": [
+    -9.8,
+    -6.0,
+    21.7
+   ],
+   "A.r1": [
+    10.2,
+    -6.0,
+    21.7
+   ],
+   "B.fl": [
+    -9.8,
+    14.1,
+    22.7
+   ],
+   "B.fr": [
+    -9.8,
+    -5.9,
+    31.6
+   ],
+   "B.bl": [
+    10.2,
+    14.1,
+    22.7
+   ],
+   "B.br": [
+    10.2,
+    -5.9,
+    31.6
+   ],
+   "B.r0": [
+    -9.8,
+    -5.6,
+    31.5
+   ],
+   "B.r1": [
+    10.2,
+    -5.6,
+    31.5
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -8.29,
+      -2.64
+     ],
+     [
+      -8.54,
+      12.42
+     ],
+     [
+      8.43,
+      12.26
+     ],
+     [
+      8.32,
+      -2.64
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0038,
+       -0.4557,
+       29.1214
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -8.29,
+      -2.56
+     ],
+     [
+      8.32,
+      -2.56
+     ],
+     [
+      8.25,
+      -12.62
+     ],
+     [
+      -8.07,
+      -12.45
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.006,
+       0.6171,
+       25.2732
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     8.38,
+     4.81,
+     179.58
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.28,
+     20.48
+    ],
+    "turn": [
+     8.38,
+     4.81,
+     179.58
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.05,
+     12.34,
+     -90.54
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.21,
+     20.41
+    ],
+    "turn": [
+     -0.05,
+     12.34,
+     -90.54
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.09,
+     -12.54,
+     89.4
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     8.29,
+     -7.59,
+     179.6
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#5a6068",
+   "trim": "#4a5058",
+   "roof": "#6a6a6c"
+  },
+  "fill": false
+ }
+}

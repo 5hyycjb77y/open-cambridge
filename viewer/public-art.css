@@ -1,0 +1,57 @@
+/* Sidewalk poem and public art cards, shared by the street view and the parcel map. Loaded the
+   first time either page turns the layer on. */
+.artRecord{color:#263752;font-size:14px;line-height:1.5}
+.artIcon{flex:none;display:block}
+.artRecord .artKind{display:flex;align-items:center;gap:9px;margin:0 30px 11px 0;font-size:13px;font-weight:600}
+:is(#detail,#artCard) .artRecord h2{margin:0;padding:0;font:600 28px/1.1 Barlow,Arial,sans-serif;letter-spacing:-.2px;color:#263752;overflow-wrap:anywhere;text-wrap:balance}
+.artRecord .artBy{margin:7px 0 0;font-size:15px;color:#3d4d66}
+.artRecord .artStatus{margin:15px 0 0;font-size:14px;font-weight:600}
+.artRecord .artPlace{margin:3px 0 0}
+.artRecord .artQuiet{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#526763}
+.artRecord figure{margin:16px 0 0}
+.artRecord figure a{display:block;padding:0;border-radius:8px;overflow:hidden;background:#f1e7d3}
+.artRecord figure img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain}
+.artRecord figure:not(.ready) a{aspect-ratio:4/3}
+.artRecord figure:not(.ready) :is(img,figcaption){visibility:hidden}
+.artRecord figcaption{margin-top:5px;font-size:12px;color:#526763}
+.artRecord .artFacts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:13px 0 0;font-size:13px}
+.artRecord .artFacts dt{color:#526763}
+.artRecord .artFacts dd{margin:0;text-align:left;font-weight:400;overflow-wrap:anywhere}
+
+/* A poem is set as a page: the title and every line in the same quiet serif, with room around it. */
+:is(#detail,#artCard) .poemCard h2{font:400 27px/1.18 Georgia,"Times New Roman",serif;letter-spacing:-.2px}
+.poemCard .artBy{font:italic 400 15px/1.4 Georgia,"Times New Roman",serif}
+.poemCard .artVerse{margin:19px 0 21px;font:400 17px/1.56 Georgia,"Times New Roman",serif;color:#1f2c43}
+.artVerse p{margin:0}
+.artVerse p+p{margin-top:.85em}
+.artVerse span{display:block;padding-left:1.1em;text-indent:-1.1em;overflow-wrap:break-word}
+
+.artPills,.artOthers{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.artPills:empty,.artOthers:empty{display:none}
+.artRecord .artPills a{padding:7px 14px;border:0;border-radius:99px;background:#f3e6c9;color:#263752;font-size:13px;font-weight:600;line-height:1.3;text-decoration:none}
+.artRecord .artPills a:hover{background:#ecdab3}
+.artRecord :is(a,button,summary):focus-visible{outline:2px solid #176e7b;outline-offset:2px}
+.artRecord .artOthers{gap:3px}
+.artOthers>.artQuiet{width:100%;margin-bottom:3px}
+:is(#detail,#artCard) .artOthers button{display:flex;align-items:center;justify-content:flex-start;gap:9px;width:100%;min-height:32px;padding:4px 6px;margin:0 -6px;border:0;border-radius:8px;background:none;color:#263752;font-size:13.5px;font-weight:600;line-height:1.35;text-align:left;white-space:normal;overflow-wrap:anywhere}
+:is(#detail,#artCard) .artOthers button:hover{background:#f3e6c9}
+.artRecord .artMore{margin-top:15px;border-top:1px solid #26375222}
+.artRecord .artMore+.artMore{margin-top:0}
+:is(#detail,#artCard) .artMore summary{display:flex;align-items:center;justify-content:space-between;height:auto;padding:12px 3px 9px 0;border-radius:4px;background:none;box-shadow:none;color:#263752;font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+.artMore summary::-webkit-details-marker{display:none}
+:is(#detail,#artCard) .artMore summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+:is(#detail,#artCard) .artMore[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.artMore .artOthers{margin:0 0 8px}
+.artRecord .artMore dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:13px}
+.artRecord .artMore dt{color:#526763}
+.artRecord .artMore dd{margin:0;text-align:right;font-weight:500;overflow-wrap:anywhere}
+.artRecord .artLinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0}
+.artRecord .artLinks a{padding:0;font-size:13px;font-weight:600;color:#176e7b;text-decoration:underline;text-underline-offset:3px}
+.artRecord .artMore small{display:block;margin:9px 0 6px;font-size:12px;line-height:1.45;color:#526763}
+
+/* On a phone the card is a sheet over the lower half, so the stamp or marker stays in sight. */
+@media(max-width:650px){
+  #detail:has(.artRecord){top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:8px;right:8px;width:auto;max-height:52dvh;padding:15px 16px 12px}
+  body:has(#detail:not([hidden]) .artRecord) :is(#junction,#map,#nav,#mini,#placeBar){display:none}
+  .poemCard .artVerse{margin:14px 0 16px;font-size:16px}
+}

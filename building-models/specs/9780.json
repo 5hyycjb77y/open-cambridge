@@ -1,0 +1,529 @@
+{
+ "address": "53 Reservoir St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 9780,
+ "lot": "237-50",
+ "building_id": "234-19",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   754466.2421350649,
+   2963970.1374460855
+  ],
+  "x_axis_deg": 170.8984990403062,
+  "z0_navd88_ft": 40.944800000000065
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0134/IMG_0731_134260.JPG",
+    "taken": "2019-06-30",
+    "server_date": null,
+    "sha256": "2d03d67dad8113f09df470d73f878e51165a03985132fdc8722db9630306fb53"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_20166_17817.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20166",
+    "exterior": [
+     [
+      "Style",
+      "COLONIAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Slate Clay"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,163"
+     ],
+     [
+      "Year Built",
+      "1914"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1032.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      81.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      99.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1131.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1032.0
+     ],
+     [
+      "UHS",
+      "Half Story, Unfinished",
+      1131.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "a19d3d9fcc7902a26a43280184acc89c164139c3",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2119,
+   "covered": 1.0,
+   "median_ft": 0.13,
+   "bias_ft": 0.02,
+   "within_1ft": 0.944,
+   "over_3ft": 0.055
+  },
+  "walk_today": {
+   "returns": 2119,
+   "covered": 0.993,
+   "median_ft": 0.75,
+   "bias_ft": 0.71,
+   "within_1ft": 0.586,
+   "over_3ft": 0.053
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1151,
+   "assessor_sqft": 1032,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 79
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "53 Reservoir St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.0,
+    19.5,
+    19.8
+   ],
+   "A.fr": [
+    -17.0,
+    -19.5,
+    19.8
+   ],
+   "A.bl": [
+    17.5,
+    19.5,
+    19.3
+   ],
+   "A.br": [
+    17.5,
+    -19.5,
+    19.3
+   ],
+   "A.r0": [
+    0.2,
+    -19.5,
+    33.4
+   ],
+   "A.r1": [
+    0.2,
+    19.5,
+    33.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -17.8,
+    "z": 2.6,
+    "span": [
+     -1.5,
+     2.4
+    ],
+    "count": 4,
+    "run": 0.8,
+    "back": 1.7484053559811341,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -15.73,
+      18.2
+     ],
+     [
+      15.8,
+      18.2
+     ],
+     [
+      15.8,
+      -18.2
+     ],
+     [
+      -11.87,
+      -18.2
+     ],
+     [
+      -15.15,
+      -18.49
+     ],
+     [
+      -15.7,
+      -18.41
+     ],
+     [
+      -15.7,
+      -4.88
+     ],
+     [
+      -16.0,
+      5.71
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.8066,
+       0.0091,
+       33.5601
+      ],
+      [
+       -0.8011,
+       0.0147,
+       33.4738
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.45
+    ],
+    "turn": [
+     -15.87,
+     11.96,
+     -1.24
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.85,
+     18.81
+    ],
+    "turn": [
+     -15.87,
+     11.96,
+     -1.24
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.45
+    ],
+    "turn": [
+     -15.85,
+     0.42,
+     1.62
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.85,
+     18.81
+    ],
+    "turn": [
+     -15.85,
+     0.42,
+     1.62
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.46
+    ],
+    "turn": [
+     -15.7,
+     -11.64,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.86,
+     18.83
+    ],
+    "turn": [
+     -15.7,
+     -11.64,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.22,
+     0.0,
+     9.22
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.37
+    ],
+    "turn": [
+     1.97,
+     -18.2,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.22,
+     0.0,
+     9.22
+    ],
+    "width": 2.9,
+    "z": [
+     13.77,
+     18.65
+    ],
+    "turn": [
+     1.97,
+     -18.2,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.65,
+     -4.55,
+     4.55,
+     13.65
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.37
+    ],
+    "turn": [
+     15.8,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.65,
+     -4.55,
+     4.55,
+     13.65
+    ],
+    "width": 2.9,
+    "z": [
+     13.77,
+     18.65
+    ],
+    "turn": [
+     15.8,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.51,
+     0.0,
+     10.51
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.62
+    ],
+    "turn": [
+     0.04,
+     18.2,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 8 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.51,
+     0.0,
+     10.51
+    ],
+    "width": 2.9,
+    "z": [
+     14.02,
+     19.14
+    ],
+    "turn": [
+     0.04,
+     18.2,
+     -90.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dce0e0",
+   "trim": "#3c4c44",
+   "roof": "#8a8c8c"
+  },
+  "fill": false
+ }
+}

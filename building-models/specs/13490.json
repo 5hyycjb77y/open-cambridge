@@ -1,0 +1,505 @@
+{
+ "address": "5 Theriault Ct",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13490,
+ "lot": "190-37",
+ "building_id": "30-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   754548.0721160235,
+   2969805.575963615
+  ],
+  "x_axis_deg": 92.60776792390122,
+  "z0_navd88_ft": 12.467166666666516
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0137/IMG_2654_137880.JPG",
+    "taken": "2016-09-06",
+    "server_date": null,
+    "sha256": "b952c7c1b27f822a6d8aacb011bca0b16c17a2ad39f2ea791d5c2542c526e452"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_15549_15647.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15549",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,170"
+     ],
+     [
+      "Year Built",
+      "1895"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      720.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      360.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      72.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      600.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      360.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "93650f0e69196221a247cbd90b1765d25a493b53",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 849,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.0,
+   "within_1ft": 0.948,
+   "over_3ft": 0.052,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 849,
+   "covered": 1.0,
+   "median_ft": 0.83,
+   "bias_ft": -0.59,
+   "within_1ft": 0.675,
+   "over_3ft": 0.028
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 616,
+   "assessor_sqft": 720,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 34
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "5 Theriault Ct",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.7,
+    8.7,
+    17.7
+   ],
+   "A.fr": [
+    -18.7,
+    -8.8,
+    17.8
+   ],
+   "A.bl": [
+    18.8,
+    8.7,
+    17.7
+   ],
+   "A.br": [
+    18.8,
+    -8.8,
+    17.8
+   ],
+   "A.r0": [
+    -18.7,
+    -0.1,
+    26.4
+   ],
+   "A.r1": [
+    18.8,
+    -0.1,
+    26.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -18.7,
+    "z": 2.6,
+    "span": [
+     2.9,
+     8.0
+    ],
+    "count": 4,
+    "run": 0.87,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      12.09,
+      9.19
+     ],
+     [
+      12.09,
+      7.29
+     ],
+     [
+      13.5,
+      7.29
+     ],
+     [
+      13.59,
+      -8.32
+     ],
+     [
+      11.79,
+      -8.23
+     ],
+     [
+      11.79,
+      -8.99
+     ],
+     [
+      -13.39,
+      -9.09
+     ],
+     [
+      -13.39,
+      -7.59
+     ],
+     [
+      -17.49,
+      -7.59
+     ],
+     [
+      -17.49,
+      8.19
+     ],
+     [
+      -13.39,
+      8.19
+     ],
+     [
+      -13.39,
+      9.19
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.01,
+       0.9863,
+       26.6371
+      ],
+      [
+       -0.0087,
+       -0.9869,
+       26.4209
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      17.6,
+      7.29
+     ],
+     [
+      17.69,
+      -8.53
+     ],
+     [
+      13.51,
+      -8.31
+     ],
+     [
+      13.42,
+      7.29
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.4765,
+       0.0026,
+       20.2624
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.37,
+     6.37
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.65,
+     9.19,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.44,
+     8.19,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -17.49,
+     0.3,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     9.59
+    ],
+    "turn": [
+     -15.44,
+     -7.59,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     12.99,
+     17.08
+    ],
+    "turn": [
+     -15.44,
+     -7.59,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.3,
+     6.3
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.8,
+     -9.04,
+     90.23
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     9.99
+    ],
+    "turn": [
+     15.51,
+     7.29,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     9.91
+    ],
+    "turn": [
+     15.6,
+     -8.42,
+     86.99
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.91
+    ],
+    "turn": [
+     17.65,
+     -0.62,
+     -179.67
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#5cc4a4",
+   "trim": "#e4ece8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

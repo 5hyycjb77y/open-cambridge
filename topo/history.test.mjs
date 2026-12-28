@@ -76,8 +76,11 @@ test("the parcel map offers every fitted map from other sources, in the right pl
   for (const d of fitted) {
     const s = scan(d.key), foot = 1200 / 3937;
     assert.ok(html.includes(`<option value="${d.key}">${s.year} · ${s.kind}</option>`), d.key);
-    assert.equal(s.url, `topo/${d.file}`);
-    assert.ok(readFileSync(new URL(`../${s.url.split("?")[0]}`, import.meta.url)).length > 0);
+    if (d.file.startsWith("https:")) assert.equal(s.url, d.file);
+    else {
+      assert.equal(s.url, `topo/${d.file}`);
+      assert.ok(readFileSync(new URL(`../${s.url.split("?")[0]}`, import.meta.url)).length > 0);
+    }
     assert.ok(Math.abs((s.view[0] + 761000) * foot - d.grid.west_m) < 0.1);
     assert.ok(Math.abs((s.view[3] + 2963000) * foot - d.grid.north_m) < 0.1);
   }

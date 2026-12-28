@@ -4,7 +4,12 @@
 import { dimensions, fallback } from "../building-geometry.mjs";
 import { local, point } from "./frame.mjs";
 
-function clip(poly, axis, limit, sign) {
+// A garden path may cross up to 55 feet from the entrance to the sidewalk.
+export function neighborRange(spec) {
+  return spec?.garden || spec?.porch?.walk?.garden ? 60 : 26;
+}
+
+export function clip(poly, axis, limit, sign) {
   const out=[];
   let a=poly.at(-1), da=(a[axis]-limit)*sign;
   for (const b of poly) {
@@ -69,11 +74,11 @@ export function neighbors(buildings, models, riseAt) {
       grid.get(key).push(b);
     });
   }
-  return b=>{
+  return (b,reach=26)=>{
     const [w,s,e,n]=b.box, found=new Set(), nearby=[];
-    bins(b.box,26,key=>{
+    bins(b.box,reach,key=>{
       for (const t of grid.get(key) ?? []) {
-        if (t[4]===b[4] || found.has(t) || !boxHit(t.box,w-26,s-26,e+26,n+26)) continue;
+        if (t[4]===b[4] || found.has(t) || !boxHit(t.box,w-reach,s-reach,e+reach,n+reach)) continue;
         found.add(t);
         nearby.push({b:t,box:t.box});
       }

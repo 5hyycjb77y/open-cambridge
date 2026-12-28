@@ -5,6 +5,8 @@ import * as T from "three";
 import index from "../walk/house-models/index.json" with { type: "json" };
 import { averageColor, chimneyRow, houseLook, modelNote, paintOver, tiles } from "./house-models.mjs";
 import { ensureTiles, hasHouse, houses, shellInputs } from "./houses.js";
+import { eastSchedule } from "./campus/east-plan.mjs";
+import { schedule as westSchedule } from "./campus/west-plan.mjs";
 import { customRows } from "./custom-rows.mjs";
 import { FACADE_KINDS, setCanvasFactory } from "./facades.js";
 
@@ -44,10 +46,10 @@ function fakeCanvas(t) {
   setCanvasFactory((width, height) => ({ width, height, getContext: () => ctx }));
   t.after(() => setCanvasFactory(null));
 }
-function draw(b, plain) {
-  const mats = {}, group = new T.Group(), [x, y] = centerOf(b[4]);
+function draw(b, plain, group = new T.Group(), detail) {
+  const mats = {}, [x, y] = centerOf(b[4]);
   for (const key of ["shingle", "boards", "brick", "solid", "glass"]) mats[key] = { mat: new T.MeshLambertMaterial() };
-  houses(group, [b], new Set(), mats, plain, {}, x + 300, y);
+  houses(group, [b], new Set(), mats, plain, {}, x + 300, y, null, null, null, null, detail);
   let top = -Infinity;
   const colors = new Set(), maps = [], positions = [];
   for (const mesh of group.children) {
@@ -96,11 +98,66 @@ test("An uncertain roof stays flagged even when a shape is available", () => {
 test("A model never replaces a protected drawing", async () => {
   const custom = await customRows();
   assert.ok(custom.size > 2000);
+  for (const schedule of [eastSchedule, westSchedule])
+    for (const row of Object.keys(schedule)) assert.ok(custom.has(+row), "Campus illustration " + row);
   const studies = JSON.parse(readFileSync(new URL("viewer/homes/links.json", root)));
   for (const row of Object.keys(studies)) assert.equal(custom.get(+row), "residential elevation", row);
+  const equipment = JSON.parse(readFileSync(new URL("viewer/commercial-roofs.json", root)));
+  for (const row of Object.keys(equipment)) assert.ok(custom.has(+row), "City roof " + row);
   const ordinary = JSON.parse(readFileSync(new URL("viewer/homes/rows.json", root)));
+  const cityWalls = JSON.parse(readFileSync(new URL("viewer/homes/city-walls.json", root)));
+  for (const row of Object.keys(cityWalls)) {
+    assert.ok(custom.has(+row), "City walls " + row);
+    assert.ok(ordinary.includes(+row), "Keep the residential frontage available on row " + row);
+  }
+  // These holds protect another building. A held model itself may be ineligible.
+  const held = JSON.parse(readFileSync(new URL("viewer/homes/neighbor-walls.json", root)));
+  for (const [row, id] of Object.entries(held)) {
+    assert.ok(custom.has(+row), "Protect the neighboring home beside " + row);
+    const saved = JSON.parse(readFileSync(new URL("building-models/specs/" + row + ".json", root)));
+    assert.equal(saved.building_id, id);
+    assert.equal(index.rows[row], undefined);
+  }
+  // 5093 needs the primary homes on both overlapping lots to remain eligible.
+  for (const row of [5093, 5086, 5117]) assert.ok(ordinary.includes(row), "Green Street wing " + row);
   assert.ok(ordinary.some(row => !custom.has(row)), "defaults remain open to a model");
   assert.deepEqual(Object.keys(index.rows).filter((row) => custom.has(+row)).map((row) => [row, custom.get(+row)]), []);
+});
+
+test("a failed illustrated tile and its retry keep the same palette in Illustrated", async t => {
+  fakeCanvas(t);
+  const row = 13103, [id] = index.rows[row], [x, y] = centerOf(row);
+  const b = lot(row, id, [x, y]), original = globalThis.fetch;
+  const { wall, trim } = houseLook(b);
+  let unavailable = true;
+  t.mock.method(globalThis, "fetch", path => unavailable && path.startsWith("walk/house-models/")
+    ? Promise.resolve(new Response(null, { status: 404 })) : original(path));
+  assert.ok(await ensureTiles(x, y));
+  assert.ok(!hasHouse(b));
+  const reference = draw(b, true);
+  const current = new T.Group();
+  const before = draw(b, false, current);
+  assert.deepEqual(current.userData.fallbackHouses, new Set([row]));
+  assert.equal(b.entryHint.trim, trim);
+  assert.ok(before.colors.includes("modeled"), wall);
+  unavailable = false;
+  assert.equal(await ensureTiles(x, y), 0);
+  assert.ok(hasHouse(b));
+  assert.equal(hasHouse(b, current), false);
+  const next = new T.Group(), keepFallback = current.userData.fallbackHouses;
+  const walking = draw(b, false, next, { entry: 449, windows: 210, keepFallback });
+  assert.deepEqual(walking.positions, before.positions);
+  assert.equal(hasHouse(b, next), false);
+  assert.notEqual(next.userData.fallbackHouses, keepFallback);
+  const after = draw(b, false);
+  assert.notDeepEqual(after.positions, before.positions);
+  const distant = new T.Group();
+  assert.deepEqual(draw(b, false, distant, { entry: 250, windows: 210, keepFallback }).positions,
+    after.positions);
+  assert.ok(hasHouse(b, distant));
+  assert.ok(after.colors.includes("modeled"), wall);
+  assert.equal(b.entryHint.trim, trim);
+  assert.deepEqual(draw(b, true), reference);
 });
 
 test("A row with another building ID keeps the City's shape", async () => {

@@ -69,11 +69,20 @@ function spaceMap(streets, way) {
   for (const s of streets) exits.set(s[enter], (exits.get(s[enter]) ?? 0) + 1);
   streets.forEach((s, k) => feeds.set(s[leave], [...(feeds.get(s[leave]) ?? []), k]));
   const feet = streets.map((s) => (s.spaces.length ? 0 : Infinity)), next = streets.map(() => -1);
-  const open = new Set(feet.flatMap((f, k) => (f ? [] : [k])));
-  while (open.size) {
+  // Roads with parking are all at distance zero. Settle them in street
+  // order before searching positive distances. Repeatedly scanning the
+  // whole set to find the next zero was quadratic in the parking supply.
+  const parked = [];
+  for (let k = 0; k < streets.length; k++) if (feet[k] === 0) parked.push(k);
+  const open = new Set();
+  let first = 0;
+  while (first < parked.length || open.size) {
     let k = -1;
-    for (const j of open) if (k < 0 || feet[j] < feet[k]) k = j;
-    open.delete(k);
+    if (first < parked.length) k = parked[first++];
+    else {
+      for (const j of open) if (k < 0 || feet[j] < feet[k]) k = j;
+      open.delete(k);
+    }
     if (feet[k] > CRUISE) break;
     for (const j of feeds.get(streets[k][enter]) ?? []) {
       if (streets[j][enter] === streets[k][leave] && exits.get(streets[j][leave]) > 1) continue; // turn around only at a dead end
@@ -162,15 +171,25 @@ function block(city, k, day, minute, list, next) {
   return [drive, city.busy.has(s.to) ? next() * 22 : next() * 5];
 }
 
-function car(city, day, seed, list, bucket, n, period) {
-  const next = random("car", seed, day, bucket, n), sums = city.sums[period], target = next() * sums.at(-1);
+function tripPath(city, trip) {
+  if (!trip.startsParked && !trip.endsParked) return trip.path;
+  const before = trip.startsParked ? downhill(city.fromSpace, trip.path[0]).reverse() : [];
+  return [...before, ...trip.path, ...(trip.endsParked ? downhill(city.toSpace, trip.path.at(-1)) : [])];
+}
+
+function tripIndex(sums, roll) {
+  const target = roll * sums.at(-1);
   let low = 0, high = sums.length - 1;
   while (low < high) {
     const middle = (low + high) >> 1;
     if (sums[middle] > target) high = middle; else low = middle + 1;
   }
-  const trip = city.routes[low], start = bucket * STEP + next() * STEP, before = trip.startsParked ? downhill(city.fromSpace, trip.path[0]).reverse() : [];
-  const path = [...before, ...trip.path, ...(trip.endsParked ? downhill(city.toSpace, trip.path.at(-1)) : [])], last = path.length - 1;
+  return low;
+}
+
+function car(city, day, seed, list, bucket, n, trip, next) {
+  const start = bucket * STEP + next() * STEP;
+  const path = tripPath(city, trip), last = path.length - 1;
   const from = trip.startsParked ? 0.15 + next() * 0.3 : 0, to = trip.endsParked ? 0.55 + next() * 0.3 : 1;
   const legs = [];
   let clock = start;
@@ -192,9 +211,39 @@ export function departureRates(city, day, minute) {
   return { left, right, before, after, total: before + after };
 }
 
+// Walk only needs departures that could pass near the camera. Index a
+// route under every street it can use, including the search for parking
+// before and after its main trip. The final test still uses locate().
+const routeIndex = new WeakMap();
+function nearbyRoutes(city, x, y, range) {
+  let streets = routeIndex.get(city);
+  if (!streets) {
+    streets = city.streets.map(s => {
+      let left = Infinity, bottom = Infinity, right = -Infinity, top = -Infinity;
+      for (const [a, b] of s.points) {
+        left = Math.min(left, a);
+        bottom = Math.min(bottom, b);
+        right = Math.max(right, a);
+        top = Math.max(top, b);
+      }
+      return { left, bottom, right, top, routes: [] };
+    });
+    city.routes.forEach((trip, i) => {
+      for (const k of tripPath(city, trip)) streets[k].routes.push(i);
+    });
+    routeIndex.set(city, streets);
+  }
+  const possible = new Uint8Array(city.routes.length);
+  for (const street of streets) {
+    if (street.left > x + range || street.right < x - range || street.bottom > y + range || street.top < y - range) continue;
+    for (const i of street.routes) possible[i] = 1;
+  }
+  return possible;
+}
+
 export function traffic(city, day, seed, list) {
   const made = new Map();
-  const bucket = (b) => {
+  const bucket = (b, possible) => {
     // Keep the most recently viewed buckets when scrubbing backwards.
     if (made.has(b)) {
       const cached = made.get(b);
@@ -205,22 +254,53 @@ export function traffic(city, day, seed, list) {
     const rates = departureRates(city, day, b * STEP);
     const count = Math.floor((rates.total * STEP) / 60 + random("count", seed, day, b)());
     const mix = random("period", seed, day, b);
-    const cars = Array.from({ length: count }, (_, n) => {
+    const trips = new Uint32Array(count), cars = new Array(count);
+    for (let n = 0; n < count; n++) {
+      // The mixture is shared by the whole bucket. Select every trip
+      // in order even when its route never enters the current view.
       const period = rates.left === rates.right || mix() * rates.total < rates.before ? rates.left : rates.right;
-      return car(city, day, seed, list, b, n, period);
-    });
+      const next = random("car", seed, day, b, n);
+      const i = tripIndex(city.sums[period], next());
+      trips[n] = i;
+      if (!possible || possible[i]) cars[n] = car(city, day, seed, list, b, n, city.routes[i], next);
+    }
     // Keep a little more than one hour of trips and ten minutes of upcoming
     // departures. A time jump can reproduce older buckets from the seed.
     if (made.size >= 42) made.delete(made.keys().next().value);
-    made.set(b, cars);
-    return cars;
+    const batch = { trips, cars };
+    made.set(b, batch);
+    return batch;
   };
-  // Cars that have set off in the last hour, finished trips included. With ahead, also cars
-  // still parked that will set off within that many minutes.
-  return (minute, ahead = 0) => {
+  // Departures in the last hour (even finished trips), plus parked
+  // cars setting off in the next "ahead" minutes. Without a location
+  // the map receives the whole fleet.
+  let area;
+  return (minute, ahead = 0, x, y, range) => {
+    let possible;
+    if (Number.isFinite(range) && Number.isFinite(x) && Number.isFinite(y)) {
+      if (!area || range + Math.hypot(x - area.x, y - area.y) > area.range) {
+        const reach = range + 90;
+        area = { x, y, range: reach, routes: nearbyRoutes(city, x, y, reach) };
+      }
+      possible = area.routes;
+    }
     const cars = [];
-    for (let b = Math.floor((minute - LOOKBACK) / STEP); b <= Math.floor((minute + ahead) / STEP); b++)
-      for (const c of bucket(b)) if (c.start <= minute || (c.trip.startsParked && c.start <= minute + ahead)) cars.push(c);
+    for (let b = Math.floor((minute - LOOKBACK) / STEP); b <= Math.floor((minute + ahead) / STEP); b++) {
+      const batch = bucket(b, possible);
+      for (let n = 0; n < batch.trips.length; n++) {
+        const i = batch.trips[n];
+        if (possible && !possible[i]) continue;
+        let c = batch.cars[n];
+        if (!c) {
+          // We have moved closer. Restore this car's own generator
+          // just after the draw that picked its route.
+          const next = random("car", seed, day, b, n);
+          next();
+          c = batch.cars[n] = car(city, day, seed, list, b, n, city.routes[i], next);
+        }
+        if (c.start <= minute || (c.trip.startsParked && c.start <= minute + ahead)) cars.push(c);
+      }
+    }
     return cars;
   };
 }

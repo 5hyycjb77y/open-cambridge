@@ -1,0 +1,565 @@
+{
+ "address": "306 Columbia St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5848,
+ "lot": "79-30",
+ "building_id": "443-25",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765437.8163943087,
+   2960290.669410412
+  ],
+  "x_axis_deg": -22.507321650001252,
+  "z0_navd88_ft": 11.614149999999881
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0131/IMG_1690_131720.JPG",
+    "taken": "2019-01-18",
+    "server_date": null,
+    "sha256": "27b83dac3abf1275790f50369d0c19464ccb957e7aec97077ee7203b6c1f2106"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_3569_11908.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3569",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,231"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      826.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      424.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      530.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      10.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      540.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      10.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "543f8815f8f13900e7ae3fcdad5bfbe56325d54e",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 444,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.03,
+   "within_1ft": 0.966,
+   "over_3ft": 0.009,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 444,
+   "covered": 1.0,
+   "median_ft": 0.93,
+   "bias_ft": -0.93,
+   "within_1ft": 0.563,
+   "over_3ft": 0.05
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 853,
+   "assessor_sqft": 826,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 62
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "306 Columbia St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -21.9,
+    10.0,
+    20.2
+   ],
+   "A.fr": [
+    -21.9,
+    -10.0,
+    19.8
+   ],
+   "A.bl": [
+    9.2,
+    10.0,
+    20.2
+   ],
+   "A.br": [
+    9.2,
+    -10.0,
+    19.8
+   ],
+   "A.r0": [
+    -21.9,
+    0.2,
+    27.2
+   ],
+   "A.r1": [
+    9.2,
+    0.2,
+    27.2
+   ],
+   "B.fl": [
+    9.2,
+    10.0,
+    16.2
+   ],
+   "B.fr": [
+    9.2,
+    -10.0,
+    16.2
+   ],
+   "B.bl": [
+    22.6,
+    10.0,
+    16.2
+   ],
+   "B.br": [
+    22.6,
+    -10.0,
+    16.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "front",
+    "at": -21.8,
+    "z": 2.6,
+    "span": [
+     2.7,
+     7.8
+    ],
+    "count": 6,
+    "run": 0.96,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      5.84,
+      10.24
+     ],
+     [
+      5.84,
+      9.34
+     ],
+     [
+      7.55,
+      9.34
+     ],
+     [
+      7.53,
+      -9.44
+     ],
+     [
+      5.74,
+      -9.44
+     ],
+     [
+      5.74,
+      -10.24
+     ],
+     [
+      -21.13,
+      -10.14
+     ],
+     [
+      -21.04,
+      10.34
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0059,
+       0.7361,
+       27.2117
+      ],
+      [
+       -0.0098,
+       -0.7326,
+       27.5246
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      7.47,
+      9.34
+     ],
+     [
+      21.68,
+      9.25
+     ],
+     [
+      22.04,
+      1.98
+     ],
+     [
+      21.99,
+      -9.44
+     ],
+     [
+      7.45,
+      -9.44
+     ]
+    ],
+    "top": 16.1,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.96,
+     0.0,
+     8.96
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.08
+    ],
+    "turn": [
+     -7.6,
+     10.29,
+     -90.21
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.96,
+     0.0,
+     8.96
+    ],
+    "width": 2.9,
+    "z": [
+     13.48,
+     18.07
+    ],
+    "turn": [
+     -7.6,
+     10.29,
+     -90.21
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.12
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.91
+    ],
+    "turn": [
+     -21.09,
+     0.1,
+     -0.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.12,
+     5.12
+    ],
+    "width": 2.9,
+    "z": [
+     13.31,
+     17.72
+    ],
+    "turn": [
+     -21.09,
+     0.1,
+     -0.25
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.96,
+     0.0,
+     8.96
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.91
+    ],
+    "turn": [
+     -7.69,
+     -10.19,
+     89.79
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.96,
+     0.0,
+     8.96
+    ],
+    "width": 2.9,
+    "z": [
+     13.31,
+     17.72
+    ],
+    "turn": [
+     -7.69,
+     -10.19,
+     89.79
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.72,
+     -9.44,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     22.02,
+     -3.73,
+     179.75
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     21.86,
+     5.62,
+     -177.17
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.57,
+     9.29,
+     -90.36
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -21.09,
+    "box": [
+     3.62,
+     6.82,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -21.09,
+    "z": 2.8,
+    "span": [
+     2.92,
+     7.52
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d4d0c4",
+   "trim": "#e8e4e0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

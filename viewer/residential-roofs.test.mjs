@@ -169,3 +169,57 @@ test("roof tints vary by cover and stay deterministic for each row", () => {
   assert.ok(color("membrane")[0] > color("asphalt")[0]);
   assert.ok(residentialRoofTint(home().slice(0, 6)).every(Number.isFinite));
 });
+
+test("roof cells retain every strip, owner, finish and pick after seating", () => {
+  const homes = [-480, 120, -430, 405].map((x, i) => {
+    const b = home("gable", "asphalt", 90200 + i);
+    b.box = [x, 0, x + 30, 20];
+    const shape = gable();
+    for (let k = 0; k < shape.vertices.length; k += 3) shape.vertices[k] += x;
+    return { b, shape };
+  });
+  // Unboxed inputs (for example, a stand-alone preview) still draw.
+  delete homes[1].b.box;
+  const find = row => homes[row - 90200].b;
+  const sites = new Map(homes.map(({ b }, i) => [b, { base: 13 + 2 * i, bottom: 9 }]));
+  const stone = { mat: new T.MeshLambertMaterial(), w: 1, h: 1 };
+  function drawCells(width) {
+    const group = new T.Group(), batch = residentialRoofs(group, width);
+    for (const { b, shape } of homes) batch.building(b, shape, dimensions(shape), 20, style);
+    batch.flush();
+    batch.flush();
+    seatBuildings(group, { enabled: true }, { find, sites, mats: { solid: stone, brick: stone } });
+    return group.children;
+  }
+  function strips(meshes) {
+    const result = [];
+    for (const mesh of meshes) {
+      const bases = mesh.geometry.attributes.wallBase;
+      assert.equal(bases.count, mesh.count);
+      assert.ok(mesh.castShadow && mesh.receiveShadow);
+      for (let i = 0; i < mesh.count; i++) {
+        const row = mesh.userData.instances[i];
+        assert.equal(bases.getX(i), sites.get(find(row)).base);
+        const m = new T.Matrix4(), color = new T.Color();
+        mesh.getMatrixAt(i, m);
+        mesh.getColorAt(i, color);
+        result.push([row, ...m.elements, ...color.toArray()]);
+      }
+    }
+    return result.sort((a, b) => a[0] - b[0]);
+  }
+  const whole = drawCells(), cells = drawCells(200);
+  assert.equal(whole.length, 1);
+  assert.equal(cells.length, 3);
+  assert.deepEqual(strips(cells), strips(whole));
+  for (const mesh of cells.slice(1)) {
+    assert.notEqual(mesh.geometry, cells[0].geometry);
+    assert.equal(mesh.geometry.attributes.position, cells[0].geometry.attributes.position);
+    assert.notEqual(mesh.geometry.attributes.wallBase, cells[0].geometry.attributes.wallBase);
+  }
+  for (const { b, shape } of homes) {
+    const ray = new T.Raycaster(new T.Vector3(shape.vertices[0] + 15, 100, -10), new T.Vector3(0, -1, 0));
+    const hit = ray.intersectObjects(cells)[0];
+    assert.equal(hit.object.userData.instances[hit.instanceId], b[4]);
+  }
+});

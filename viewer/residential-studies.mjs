@@ -16,9 +16,14 @@ export function useHouseShell(b, record, matched) {
   return z.size===2 && b[1]>7 && Math.abs(Math.max(...z)-b[1])<.3;
 }
 
-export function studyRoofs(group, byId, byRow, rows, records, x, y) {
+export function studyRoofs(group, byId, byRow, rows, records, x, y, overlap = 0) {
   const roofs = residentialRoofs(group), parts=new Map(), targets = new Set();
-  const distance = b=>Math.hypot(Math.max(b.box[0]-x,x-b.box[2],0),Math.max(b.box[1]-y,y-b.box[3],0));
+  // Pilot and waterfront roofs meet the same moving camera as ordinary
+  // houses. Retain their trim for a full stride on either side of a swap.
+  const distance = b => Math.max(0, Math.hypot(
+    Math.max(b.box[0] - x, x - b.box[2], 0),
+    Math.max(b.box[1] - y, y - b.box[3], 0),
+  ) - overlap);
   const survey = commercialRoofs(group);
   function detail(b, shape, waterfront = false) {
     let h=0;

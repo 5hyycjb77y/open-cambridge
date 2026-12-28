@@ -1,0 +1,539 @@
+{
+ "address": "195 Franklin St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14150,
+ "lot": "93-69",
+ "building_id": "640-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763475.9667470194,
+   2957752.8548617265
+  ],
+  "x_axis_deg": 50.664841507626114,
+  "z0_navd88_ft": 9.973733333333215
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/54/27.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "05c11d0a923eb41adada1a4fd179944aef0fb241169005731878c723c98e6651"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_4881_12464.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4881",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,330"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1228.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1102.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1228.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "2e7cae6fe62013a32681e992d8e9bff1b4d1129d",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 510,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.03,
+   "within_1ft": 0.951,
+   "over_3ft": 0.049,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 510,
+   "covered": 1.0,
+   "median_ft": 0.52,
+   "bias_ft": 0.48,
+   "within_1ft": 0.831,
+   "over_3ft": 0.049
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1247,
+   "assessor_sqft": 1228,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 86
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "195 Franklin St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.5,
+    23.1,
+    22.5
+   ],
+   "A.fr": [
+    -16.5,
+    -18.4,
+    22.5
+   ],
+   "A.bl": [
+    15.5,
+    23.1,
+    22.5
+   ],
+   "A.br": [
+    15.5,
+    -18.4,
+    22.5
+   ],
+   "B.fl": [
+    0.0,
+    -18.4,
+    12.3
+   ],
+   "B.fr": [
+    0.0,
+    -26.9,
+    12.0
+   ],
+   "B.bl": [
+    14.0,
+    -18.4,
+    12.3
+   ],
+   "B.br": [
+    14.0,
+    -26.9,
+    12.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -16.5,
+    "z": 2.6,
+    "span": [
+     -6.8,
+     -4.1
+    ],
+    "count": 3,
+    "run": 1.15,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -15.26,
+      21.66
+     ],
+     [
+      14.06,
+      21.66
+     ],
+     [
+      14.06,
+      -17.16
+     ],
+     [
+      12.56,
+      -17.16
+     ],
+     [
+      12.56,
+      -17.26
+     ],
+     [
+      -15.26,
+      -17.26
+     ]
+    ],
+    "top": 22.8,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      12.56,
+      -25.66
+     ],
+     [
+      1.04,
+      -25.66
+     ],
+     [
+      1.04,
+      -20.36
+     ],
+     [
+      -1.86,
+      -20.36
+     ],
+     [
+      -1.86,
+      -17.18
+     ],
+     [
+      12.56,
+      -17.18
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0013,
+       0.0729,
+       13.8734
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.6,
+     -4.87,
+     14.59
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.26,
+     2.2,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.6,
+     -4.87,
+     4.87,
+     14.59
+    ],
+    "width": 2.9,
+    "z": [
+     14.9,
+     20.1
+    ],
+    "turn": [
+     -15.26,
+     2.2,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.27,
+     0.0,
+     9.27
+    ],
+    "width": 2.9,
+    "z": [
+     14.9,
+     20.1
+    ],
+    "turn": [
+     -1.35,
+     -17.26,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.56,
+     -4.85,
+     4.85,
+     14.56
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.06,
+     2.25,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.56,
+     -4.85,
+     4.85,
+     14.56
+    ],
+    "width": 2.9,
+    "z": [
+     14.9,
+     20.1
+    ],
+    "turn": [
+     14.06,
+     2.25,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.77,
+     0.0,
+     9.77
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.6,
+     21.66,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.77,
+     0.0,
+     9.77
+    ],
+    "width": 2.9,
+    "z": [
+     14.9,
+     20.1
+    ],
+    "turn": [
+     -0.6,
+     21.66,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.12
+    ],
+    "turn": [
+     12.56,
+     -21.42,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.1
+    ],
+    "turn": [
+     1.04,
+     -23.01,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.1
+    ],
+    "turn": [
+     6.8,
+     -25.66,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.26,
+    "box": [
+     5.47,
+     8.67,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -15.26,
+    "z": 2.8,
+    "span": [
+     4.77,
+     9.37
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#b8c8bc",
+   "trim": "#e0e4e0",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

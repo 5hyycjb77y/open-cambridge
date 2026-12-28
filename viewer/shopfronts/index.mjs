@@ -21,6 +21,36 @@ import { service } from "./service.mjs";
 import { forecourts } from "./forecourts.mjs";
 import { medical } from "./medical.mjs";
 import { rugs } from "./rugs.mjs";
+import { offices } from "./offices.mjs";
+import { stockyard } from "./stockyard.mjs";
+import { mill } from "./mill.mjs";
+import { fawcett } from "./fawcett.mjs";
+import { lumber } from "./lumber.mjs";
+import { smith } from "./smith.mjs";
+import { brickworks } from "./brickworks.mjs";
+import { solarYard } from "./fawcett-solar.mjs";
+import { yard } from "./fawcett-yard.mjs";
+import { smithCorner } from "./smith-corner.mjs";
+import { concordWest } from "./concord-west.mjs";
+import { driveThrough } from "./drive-through.mjs";
+import { repairs } from "./repairs.mjs";
+import { showroom } from "./showroom.mjs";
+import { reservoir } from "./reservoir.mjs";
+import { fawcettOffice } from "./fawcett-office.mjs";
+import { smithYard } from "./smith-yard.mjs";
+import { smithLobby } from "./smith-lobby.mjs";
+import { smithWarehouse } from "./smith-warehouse.mjs";
+import { dental } from "./concord-dental.mjs";
+import { oldSchool } from "./concord-school.mjs";
+import { auburnOffice } from "./auburn-office.mjs";
+import { auburnMarket } from "./auburn-market.mjs";
+import { prospectCorner } from "./prospect-corner.mjs";
+import { rogers } from "./rogers.mjs";
+import { royalPastry } from "./royal-pastry.mjs";
+import { idealView } from "./ideal-view.mjs";
+import { cambridgeCorner } from "./cambridge-corner.mjs";
+import { mills } from "./mills.mjs";
+import { tremont } from "./tremont.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -46,4 +76,34 @@ export const studies = studiesFor(
   forecourts,
   medical,
   rugs,
+  offices,
+  stockyard,
+  mill,
+  fawcett,
+  lumber,
+  smith,
+  brickworks,
+  solarYard,
+  yard,
+  smithCorner,
+  concordWest,
+  driveThrough,
+  repairs,
+  showroom,
+  reservoir,
+  fawcettOffice,
+  smithYard,
+  smithLobby,
+  smithWarehouse,
+  dental,
+  oldSchool,
+  auburnOffice,
+  auburnMarket,
+  prospectCorner,
+  rogers,
+  royalPastry,
+  idealView,
+  cambridgeCorner,
+  mills,
+  tremont,
 );

@@ -1,0 +1,474 @@
+{
+ "address": "28 Crescent St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 10560,
+ "lot": "150-131",
+ "building_id": "204-6",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   760175.2388238161,
+   2964796.1522943666
+  ],
+  "x_axis_deg": -93.26864640519577,
+  "z0_navd88_ft": 14.468474999999895
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0134/IMG_0034_134599.JPG",
+    "taken": "2019-06-12",
+    "server_date": null,
+    "sha256": "c49246220c1a934f61bc6c5b9140ad615b7250b2d4ee7adf1e63ce14e26efd4b"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_12061_14631.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/12061",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "980"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      560.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      9.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      9.0
+     ],
+     [
+      "SBM",
+      "Semi-Basement Fin",
+      560.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      560.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "2906875a2afd7bf0cb24e9cdbcb610384c1d1b80",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 418,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 418,
+   "covered": 1.0,
+   "median_ft": 1.59,
+   "bias_ft": -1.59,
+   "within_1ft": 0.359,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 538,
+   "assessor_sqft": 560,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 60
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "28 Crescent St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.0,
+    10.4,
+    20.5
+   ],
+   "A.fr": [
+    -14.0,
+    -11.1,
+    20.4
+   ],
+   "A.bl": [
+    15.0,
+    10.4,
+    20.5
+   ],
+   "A.br": [
+    15.0,
+    -11.1,
+    20.4
+   ],
+   "A.r0": [
+    -14.0,
+    -0.3,
+    27.9
+   ],
+   "A.r1": [
+    15.0,
+    -0.3,
+    27.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -14.1,
+      6.6
+     ],
+     [
+      -14.1,
+      7.4
+     ],
+     [
+      -12.9,
+      7.4
+     ],
+     [
+      -12.9,
+      9.59
+     ],
+     [
+      14.1,
+      9.41
+     ],
+     [
+      14.02,
+      -9.71
+     ],
+     [
+      -12.79,
+      -9.89
+     ],
+     [
+      -12.69,
+      -0.9
+     ],
+     [
+      -15.28,
+      -0.9
+     ],
+     [
+      -15.2,
+      6.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0085,
+       -0.6842,
+       27.7764
+      ],
+      [
+       0.0053,
+       0.6995,
+       28.195
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.24,
+     2.85,
+     -0.61
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.19,
+     20.39
+    ],
+    "turn": [
+     -15.24,
+     2.85,
+     -0.61
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -12.74,
+     -5.4,
+     -0.64
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.1,
+     19.3
+    ],
+    "turn": [
+     -12.74,
+     -5.4,
+     -0.64
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.94,
+     -0.0,
+     8.94
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.62,
+     -9.8,
+     90.38
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -8.94,
+     -0.0,
+     8.94
+    ],
+    "width": 2.9,
+    "z": [
+     14.1,
+     19.3
+    ],
+    "turn": [
+     0.62,
+     -9.8,
+     90.38
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.78,
+     4.78
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.06,
+     -0.15,
+     179.76
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.78,
+     4.78
+    ],
+    "width": 2.9,
+    "z": [
+     14.11,
+     19.31
+    ],
+    "turn": [
+     14.06,
+     -0.15,
+     179.76
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.0,
+     0.0,
+     9.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.6,
+     9.5,
+     -90.38
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.0,
+     0.0,
+     9.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.11,
+     19.31
+    ],
+    "turn": [
+     0.6,
+     9.5,
+     -90.38
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#ecd468",
+   "trim": "#e8e8dc",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

@@ -8,7 +8,20 @@ import { studies as harvard } from "./neighborhood-harvard.mjs";
 import { studies as mid } from "./neighborhood-mid.mjs";
 import { studies as tech } from "./neighborhood-tech.mjs";
 import { studies as west } from "./neighborhood-west.mjs";
-const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe };
+import { auburnOffice } from "./shopfronts/auburn-office.mjs";
+const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice };
+
+test("625 Mt Auburn only replaces the two long picket runs beside the bridge", () => {
+  const found = gates.filter((g) => g.row === 8198);
+  assert.equal(found.length, 2);
+  const split = gateOpenings(new Map([[8198, auburnOffice[8198]]]), gates);
+  for (const { id, path } of found) {
+    assert.deepEqual(split(id, "FENCE", path), [id === 8645 ? path.slice(0, 4) : path.slice(2)]);
+    assert.equal(split(id, "FENCE", path.with(0, path[0] + 1)), undefined);
+    assert.equal(split(id, "RETWALL", path), undefined);
+    assert.equal(gateOpenings(new Map([[3819, {}]]), gates)(id, "FENCE", path), undefined);
+  }
+});
 
 test("break only identified fence spans and keep the original vertices and winding", () => {
   const path = Object.freeze([0, 0, 100, 0, 100, 80, 180, 80]);

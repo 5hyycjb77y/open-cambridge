@@ -33,9 +33,48 @@ export const racks = [
   [5832, 2310, 2275.1, -2745.2, 118, 1],
 ];
 
-// The school racks are on the two private approaches beside the court.
+// Racks on civic property include school, recreation and library approaches.
 // They use the same City source as the sidewalk racks above.
 export const schoolRacks = [
+  // Swissnex. Records 244–246 coincide, with three rings in the photo.
+  [6865, 244, 683.7, -1952.9, 118, 0],
+  // 356–363 share one point on the Windsor curb extension.
+  [17483, 356, 4254.0, -4780.4, 16, 0],
+  // Russell Field, alongside the bleachers east of the building.
+  [13288, 1242, -6953.4, 6392.6, 88, 0],
+  [13288, 1243, -6953.8, 6396.7, 88, -1],
+  [13288, 1244, -6953.7, 6400.7, 88, 0],
+  [13288, 1245, -6953.8, 6404.6, 88, 1],
+  [13288, 1246, -6954.0, 6408.6, 88, 0],
+  // The six clubhouse stands run across the short end of the lot.
+  [9904, 2230, -11061.2, 1075.2, 17, 0],
+  [9904, 2231, -11057.9, 1074.0, 17, -1],
+  [9904, 2232, -11055.1, 1073.1, 17, 0],
+  [9904, 2233, -11052.2, 1072.1, 17, 0],
+  [9904, 2235, -11049.3, 1071.0, 17, 1],
+  [9904, 2234, -11046.4, 1069.7, 17, 0],
+  [9703, 1309, -11259.5, 898.9, 105, 1],
+  [9703, 1310, -11258.6, 901.6, 105, 0],
+  // Spring St has repeated addresses in each group. One stand at each point.
+  [5478, 654, 6954.6, -2989.6, 100, -1],
+  [5478, 975, 6925.0, -3031.3, 10, 0],
+  [5478, 979, 6814.3, -3004.1, 10, 0],
+  // Four distinct survey points by the Peabody canopy and four west
+  // of O’Neill. Exclude the coincident markers at the road.
+  [15899, 1217, -4392.7, 5254.6, 26, 0],
+  [15899, 1218, -4390.8, 5253.8, 26, 1],
+  [15899, 1219, -4387.9, 5251.8, 26, 0],
+  [15899, 1220, -4385.8, 5250.6, 26, -1],
+  [16945, 1223, -4550.7, 5376, 117, 1],
+  [16945, 1224, -4549.7, 5378.3, 117, 0],
+  [16945, 1225, -4548.3, 5381.1, 117, -1],
+  [16945, 1226, -4547.1, 5383.2, 117, 0],
+  // Hoyt Field. The five stands follow the angled Moore entrance bay.
+  [4638, 1775, 187.0, -5101.8, 131, 0],
+  [4638, 1776, 185.9, -5103.0, 131, -1],
+  [4638, 1777, 184.6, -5104.5, 131, 0],
+  [4638, 1778, 183.5, -5105.9, 131, 1],
+  [4638, 1779, 182.4, -5107.1, 131, 0],
   [6162, 1714, 2171.3, -2671.5, 118, 0],
   [6162, 1715, 2173.2, -2667.7, 118, 0],
   [6162, 1716, 2174.8, -2664.8, 118, 0],
@@ -66,6 +105,14 @@ function rail(parts, shape, tint) {
 }
 
 function rack(parts, id, fine, side) {
+  if (id === 244) {
+    for (const z of [-2.58, 0, 2.58]) {
+      rail(parts, new T.CylinderGeometry(.103, .103, 3.49, 8).translate(0, 1.49, z), 0x758183);
+      rail(parts, new T.TorusGeometry(.98, .095, 5, 21).rotateY(Math.PI / 2).translate(0, 1.77, z), 0x929a98);
+      if (fine) rail(parts, new T.CylinderGeometry(.205, .224, .096, 9).translate(0, .042, z), 0x53676c);
+    }
+    return;
+  }
   const hitch = id === 2407 || (id >= 1714 && id <= 1721);
   const tint = id % 3 === 0 ? 0x677475 : 0x394846;
   const path = new T.CurvePath();

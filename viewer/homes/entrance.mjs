@@ -1,11 +1,11 @@
-import { point, supported, recess, local } from "./frame.mjs";
-import { column, door, rail, stairs, sconce, sideLights } from "./joinery.mjs";
+import { point, supported, recess, local, openWalls, wallFrame, backing } from "./frame.mjs";
+import { column, door, latticework, rail, stairs, sconce, sideLights } from "./joinery.mjs";
 import { entryClearance } from "../entry.js";
 import { HOME } from "../rooms.js";
 
 // A landing is located by the measured steps when they touch this front.
 // Do not use a stair across the house or one on a different side.
-export function stairRun(b, frame, faces, streets, guess, z = 0) {
+export function stairRun(b, frame, faces, streets, guess, z = 0, maxWidth = 9.5, minWidth = 2.7) {
   const [at, width, run] = guess;
   let nearest, score = Infinity;
   for (const r of b.entryFeatures?.steps ?? []) {
@@ -19,8 +19,8 @@ export function stairRun(b, frame, faces, streets, guess, z = 0) {
     }
     const center = (left+right)/2, span = right-left;
     const delta = Math.abs(center-at) + Math.abs(back);
-    if (back < -1.5 || back > 2 || front < 1.1 || front > 11 || span < 2.7 ||
-        span > 9.5 || Math.abs(center-at) > 2.6 || delta >= score) continue;
+    if (back < -1.5 || back > 2 || front < 1.1 || front > 11 || span < minWidth ||
+        span > maxWidth || Math.abs(center-at) > 2.6 || delta >= score) continue;
     nearest = [center, span, front];
     score = delta;
   }
@@ -64,6 +64,112 @@ export function canopy(p, x, width, z, bottom, kind, paint = p.trim) {
   }
 }
 
+// A small hood can appear in the City mesh as three walls all the way
+// to grade. Check both ends of both returns before freeing the space
+// beneath it. Keep the roof and close its underside at the measured rake.
+function underHood(b, ctx, main, ids, x) {
+  if (!Array.isArray(ids) || ids.length!==3 || !ids.every(Number.isInteger)) return;
+  const [front,left,right]=ids;
+  const face = wallFrame(b,ctx.walls[front],ctx.bearing);
+  if (!face || face.reg===main.reg || face.width<3 || face.width>12) return;
+  const w=face.width, h=face.reg.cut;
+  const [a,d]=local(main,face.X,face.Y);
+  const [end,far]=local(main,...point(face,w));
+  if (d<.7 || d>5 || Math.abs(far-d)>.15 || Math.abs((a+end)/2-x)>.62 ||
+      a<-.1 || end>main.width+.1 || h<ctx.floors[0]+7.65 || face.reg.lo>1.2) return;
+  const cut=new Map([[face.reg,Infinity]]);
+  const jambs=[];
+  let rise=0;
+  for (const [j,index] of [left,right].entries()) {
+    const side=wallFrame(b,ctx.walls[index],ctx.bearing+(j ? -90 : 90));
+    if (!side || side.reg===main.reg || cut.has(side.reg)) return;
+    const corners=[local(face,side.X,side.Y),local(face,...point(side,side.width))];
+    corners.sort((p,q)=>q[1]-p[1]);
+    const [[u,v],[s,t]]=corners;
+    if (Math.hypot(u-j*w,v)>.17 || Math.hypot(s-j*w,t+d)>.22 ||
+        Math.abs(side.reg.hi-h)>1.5 || side.reg.lo>1.2) return;
+    rise+=(side.reg.hi-h)/2;
+    jambs.push(local(main,...point(face,s,t))[0]);
+    cut.set(side.reg,Infinity);
+  }
+  const shell=openWalls(ctx.faces,cut);
+  const [l,r]=jambs;
+  // Restore only the missing strip. Express the two new triangles
+  // in the main wall's coordinates for full door and sidelight checks.
+  const start=shell.length;
+  backing(shell,main,l,r,0,main.reg.lo,h+rise);
+  const added=shell.slice(start).map(([points])=>[points,points.map(([x,y])=>
+    main.start-main.sign*local(main,x,y)[0])]);
+  const frame={...main,tris:[...main.tris,...added]};
+  if (!supported(frame,(l+r)/2,r-l+.25,ctx.floors[0],h-.2)) return;
+  for (const reg of cut.keys()) ctx.taken.add(reg);
+  const p=ctx.brush(face);
+  p.box(w/2,h+rise/2-.19,-d/2,w+.04,.18,d+.04,p.trim,0,-rise/d);
+  p.box(w/2,h-.23,0,w+.15,.232,.168,p.trim);
+  return {shell,frame};
+}
+
+// Both flights at 38–40 Speridakis run parallel to the facade, in
+// opposite directions. The mapped landing is slightly to the left of
+// the hood. Use its actual ends, not the ends of the roof above it.
+export function crossLanding(b, ctx, main, opt) {
+  const front=underHood(b,ctx,main,[11,10,12],19.26);
+  if (!front || Math.abs(main.width-38.32)>.03) return;
+  const {shell}=front, [y]=ctx.floors, p=ctx.brush(main);
+  const left=12.88, right=23.75;
+  const flights=[];
+  // The outer edges share vertices with the sidewalk. Allow the
+  // projecting nosing to stay inside the narrower end of each flight.
+  for (const [sign,x,w,guess] of [[1,left,2.62,opt.steps],[-1,right,2.82,opt.right]]) {
+    const at=sign>0 ? 0 : w;
+    const [X,Y]=point(main,x,at);
+    const frame={X,Y,u:sign*main.v,v:-sign*main.u,width:w};
+    const step=stairRun(b,frame,shell,ctx.streets,guess,0,2.68,2.2);
+    if (!step.mapped || Math.abs(step.x-guess[0])>.13 || Math.abs(step.width-guess[1])>.21 ||
+        Math.abs(step.run-guess[2])>.16) return;
+    const q={...ctx.brush(frame),narrowFlight:true};
+    step.flight=stairs(q,step.x,step.width,0,y,step.run);
+    if (!step.flight) return;
+    flights.push({frame,stair:step});
+  }
+  // A second shell ends just behind both studied elevations. Retain
+  // the walls but do not lay out another window grid behind the sash.
+  for (const i of [18,19]) ctx.taken.add(ctx.walls[i].reg);
+  const {box,trim}=p, c=(left+right)/2, w=right-left;
+  box(c,-.18,1.84,w,y-.09,3.74,0x574c48);
+  box(c,y-.31,1.926,w+.095,.271,3.86,p.riser);
+  box(c,y-.085,1.945,w+.148,.096,3.982,p.tread);
+  rail(p,left,right,3.77,y,false,p.rail,2.82);
+  for (const x of [left,c,right]) box(x,y,3.77,.117,2.94,.117,p.rail);
+  if (p.fine) latticework({...p,trim:0x776960},left+.18,right-.18,.16,y-.34,3.768);
+  for (const x of [17.01,21.57]) {
+    if (!supported(front.frame,x,3.94,y,y+7.37)) return;
+    door(p,x,y,0,3.64,x<19 ? 0x383435 : p.accent);
+  }
+  for (const h of [5.33,6.22]) box(19.28,h,.318,.881,.497,.491,p.rail);
+  // Curved knee braces under the shallow sloping roof.
+  for (const [x,s] of [[14.3,1],[23.43,-1]]) {
+    box(x,y,3.225,.29,7.49,.31,trim);
+    box(x,9.74,3.225,.436,.419,.416,trim);
+    const n=p.fine ? 9 : 5, delta=Math.PI/(2*n);
+    for (let j=0;j<n;j++) {
+      const a=(j+.5)*delta;
+      p.radial(x+s*2.06*(1-Math.cos(a)),7.948+2.06*Math.sin(a),3.237,
+        .18,4.3*Math.tan(delta/2)+.01,.246,-s*a,trim);
+    }
+  }
+  box(19.25,9.951,3.43,10.86,.24,.32,trim);
+  box(19.25,10.226,3.47,10.99,.107,.417,0x454048);
+  for (const frame of [main,ctx.use(6,309)]) {
+    if (!frame) return;
+    const q=ctx.brush(frame), w=frame.width, h=frame.reg.cut;
+    q.box(w/2,h-1.43,.076,w+.11,1.243,.268,trim);
+    q.box(w/2,h-.4,.284,w+.65,.427,.742,trim);
+    q.box(w/2,h-.49,.291,w+.69,.089,.763,0xaaa49c);
+  }
+  return {shell,...flights[0],secondFrame:flights[1].frame,second:flights[1].stair};
+}
+
 export function flatEntry(b, spec, ctx, frame) {
   const { floors, streets, brush } = ctx;
   let faces=ctx.faces;
@@ -72,6 +178,12 @@ export function flatEntry(b, spec, ctx, frame) {
   const span = spec.span ?? Math.max(steps[1]+.31,leaves===2 ? 6.81 : 4.92);
   const width = spec.doorWidth ?? (leaves===2 ? 3.01 : 3.47);
   const center=spec.doorX ?? x;
+  if (spec.underHood) {
+    const front=underHood(b,ctx,frame,spec.underHood,x);
+    if (!front) return;
+    faces=front.shell;
+    frame=front.frame;
+  }
   if (Math.abs(center-x)+width*leaves/2>span/2 ||
       !supported(frame,center,width*leaves+.13,base+.023,top-.35)) return;
   if (spec.inset) {
@@ -165,6 +277,16 @@ export function flatEntry(b, spec, ctx, frame) {
     if (!stair.flight) return;
     stair.run+=d;
   }
+  if (spec.screen) {
+    const [l,r]=spec.screen;
+    if (!spec.inset || d<spec.inset || l<x-span/2 || r>x+span/2 || r-l<.45 ||
+        (l<stair.x+stair.width/2+.17 && r>stair.x-stair.width/2-.17) ||
+        (l<center+width/2 && r>center-width/2)) return;
+    const z=spec.inset-.22;
+    for (const a of [l,r]) p.box(a,base,z,.24,top-base,.25,p.trim);
+    for (const y of [base+.06,base+2.8,top-.32]) p.box((l+r)/2,y,z,r-l,.224,.288,p.trim);
+    latticework(p,l,r,base+.24,top-.29,z);
+  }
   p.box(x,-.13,d/2,span-.08,base-.09,d+.17,spec.apron ?? 0xa59a89);
   p.box(x,base-.22,d/2,span+.098,.22,d+.1,p.tread);
   for (let i=0; i<leaves; i++)
@@ -216,12 +338,39 @@ export function flatEntry(b, spec, ctx, frame) {
       p.box(x,base+7.24,.095,span-.15,h-7.24,.251,p.trim);
     }
     const hoodBrush=spec.brackets ? {...p,trim:spec.brackets} : p;
-    canopy(hoodBrush,x,span+.16,depth,top,hood,spec.canopyColor);
+    if (hood==="hip") {
+      const rise=spec.hoodRise??2.12;
+      if (spec.inset || depth<1.5 || !(rise>.6 && rise<3) ||
+          !supported(frame,x,span+.47,top-.5,top+rise+.25)) return;
+      const half=span/2+.2, edge=top+.11;
+      p.box(x,top-.42,depth/2,span+.24,.46,depth+.1,p.trim);
+      p.box(x,top-.059,depth/2,2*half,.17,depth+.28,p.trim);
+      const at=(i,j,h=edge)=>[...point(frame,x+i,j),h];
+      const a=at(-half,-.11), b=at(-half,depth+.14), c=at(half,depth+.14), e=at(half,-.11);
+      // On Brattle the sides of the hood run into the two jambs
+      // of the stair light. Keep a ridge across the full sill.
+      if (spec.ridge==null) {
+        const peak=at(0,-.11,edge+rise);
+        ctx.caps.push([a,b,peak],[b,c,peak],[c,e,peak]);
+      } else {
+        const ridge=spec.ridge/2;
+        if (!(ridge>0 && ridge<half)) return;
+        const left=at(-ridge,-.11,edge+rise), right=at(ridge,-.11,edge+rise);
+        ctx.caps.push([a,b,left],[b,c,right],[b,right,left],[c,e,right]);
+      }
+      if (p.fine && spec.ridge) {
+        for (let i=-3;i<=3;i++) p.box(x+i*(span-.49)/6,top-.472,depth+.067,.197,.331,.197,p.accent);
+        for (const s of [-1,1]) for (let i=0;i<2;i++)
+          p.box(x+s*(span/2+.129),top-.472,depth*(.31+i*.43),.21,.331,.193,p.accent);
+      }
+    } else canopy(hoodBrush,x,span+.16,depth,top,hood,spec.canopyColor);
     if (!posts && !spec.pilasters && !spec.transom && hood!=="awning") for (const s of [-1,1]) {
       const a=x+s*(span/2-.31);
       p.box(a,top-1.32,.154,.22,1.19,.378,hoodBrush.trim);
       p.box(a,top-.975,depth*.34,.211,.238,depth*.65,hoodBrush.trim,0,1.31/depth);
     }
   }
-  return { frame:approach, stair, shell:faces };
+  const walk=spec.drive && stair && {x:stair.x,run:stair.run,width:stair.width,
+    drive:spec.drive,concrete:true,verge:0};
+  return { frame:approach, stair, shell:faces, walk };
 }

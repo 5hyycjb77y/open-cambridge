@@ -8,6 +8,14 @@ Pick a place you know. A single observation can be useful, even if you never tou
 
 For a photo you took, read [how to share it](evidence/README.md) before uploading. A link is fine. Keep faces, plates, contact details, private spaces and location metadata out. Choose whether to offer a reusable copy and how to credit it.
 
+## Improve a building
+
+[Draw your block](https://burhanazeem.github.io/open-cambridge/buildings/) shows the footprint, existing studies and saved model. Search by address or building row. Check the ID and lot, especially for a shared address. **This street** lets you divide a block by odd and even numbers. Pick one or a few places to make a shareable list.
+
+Search open issues and PRs and check [the building work board](https://github.com/burhanazeem/open-cambridge/issues/173). Share the snapshot, row and part you are checking. Someone measuring the roof can use a second pair of eyes on the entrance. If someone has already drawn your wall, check another view or date and add it to their thread.
+
+For example, at [883 Cambridge St](https://burhanazeem.github.io/open-cambridge/buildings/?q=%236984#find) one contributor supplied the roof shape and another drew the shop windows. [See how they fit together](walk/SHOPFRONTS.md#combining-a-frontage-with-a-saved-model). Keep the City geometry available and say which details are estimates. For code and rebuild steps see the [finder notes](buildings/README.md).
+
 ## Find people working nearby
 
 [Work notes](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aworking-on+sort%3Aupdated-desc) · [Project proposals](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aproposal+sort%3Aupdated-desc) · [Source checks](https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Aevidence+sort%3Aupdated-desc)

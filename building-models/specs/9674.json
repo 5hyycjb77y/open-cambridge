@@ -1,0 +1,566 @@
+{
+ "address": "25-27 Healey St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 9674,
+ "lot": "225-17",
+ "building_id": "239-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   756363.579130042,
+   2963845.6862170007
+  ],
+  "x_axis_deg": 79.41795081591756,
+  "z0_navd88_ft": 14.66532500000009
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0148/IMG_0006_148610.JPG",
+    "taken": "2023-08-07",
+    "server_date": null,
+    "sha256": "4932e66adeec2211e9fae3aee809da9a8243b95d01e0a777f12bed06cefccce8"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_19050_17191.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/19050",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Hip"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,592"
+     ],
+     [
+      "Year Built",
+      "1930"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1296.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      45.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1296.0
+     ],
+     [
+      "PTO",
+      "Patio",
+      188.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1296.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "9ac6594ea95f871d56d0d5112da0cb089947106b",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1116,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.0,
+   "within_1ft": 0.998,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1116,
+   "covered": 1.0,
+   "median_ft": 1.17,
+   "bias_ft": -1.06,
+   "within_1ft": 0.406,
+   "over_3ft": 0.053
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1441,
+   "assessor_sqft": 1296,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 102
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "25-27 Healey St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.8,
+    15.6,
+    21.7
+   ],
+   "A.fr": [
+    -24.8,
+    -15.4,
+    21.7
+   ],
+   "A.bl": [
+    25.7,
+    15.6,
+    21.7
+   ],
+   "A.br": [
+    25.7,
+    -15.4,
+    21.7
+   ],
+   "A.r0": [
+    -9.7,
+    0.1,
+    33.1
+   ],
+   "A.r1": [
+    10.6,
+    0.1,
+    33.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -24.24,
+      -6.53
+     ],
+     [
+      -27.34,
+      -6.23
+     ],
+     [
+      -27.34,
+      -0.03
+     ],
+     [
+      -23.94,
+      0.07
+     ],
+     [
+      -23.94,
+      14.54
+     ],
+     [
+      24.94,
+      14.54
+     ],
+     [
+      24.94,
+      -14.44
+     ],
+     [
+      -24.24,
+      -14.44
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0079,
+       0.744,
+       33.1127
+      ],
+      [
+       0.002,
+       -0.7306,
+       33.1189
+      ],
+      [
+       0.7362,
+       -0.0025,
+       39.8769
+      ],
+      [
+       -0.7185,
+       0.0045,
+       40.801
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -24.24,
+     -10.48,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.52,
+     19.72
+    ],
+    "turn": [
+     -24.24,
+     -10.48,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.67,
+     -9.84,
+     0.0,
+     9.84,
+     19.67
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.35,
+     -14.44,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.67,
+     -9.84,
+     0.0,
+     9.84,
+     19.67
+    ],
+    "width": 2.9,
+    "z": [
+     14.53,
+     19.73
+    ],
+    "turn": [
+     0.35,
+     -14.44,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.66,
+     0.0,
+     9.66
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     24.94,
+     0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.66,
+     0.0,
+     9.66
+    ],
+    "width": 2.9,
+    "z": [
+     14.77,
+     19.97
+    ],
+    "turn": [
+     24.94,
+     0.05,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.55,
+     -9.78,
+     0.0,
+     9.78,
+     19.55
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.5,
+     14.54,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.55,
+     -9.78,
+     0.0,
+     9.78,
+     19.55
+    ],
+    "width": 2.9,
+    "z": [
+     14.61,
+     19.81
+    ],
+    "turn": [
+     0.5,
+     14.54,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -23.94,
+     7.3,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.61,
+     19.81
+    ],
+    "turn": [
+     -23.94,
+     7.3,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.8,
+    "z": [
+     5.5,
+     9.97
+    ],
+    "turn": [
+     -25.64,
+     0.02,
+     -88.32
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.8,
+    "z": [
+     13.37,
+     17.85
+    ],
+    "turn": [
+     -25.64,
+     0.02,
+     -88.32
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.97
+    ],
+    "turn": [
+     -27.34,
+     -3.13,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.37,
+     17.85
+    ],
+    "turn": [
+     -27.34,
+     -3.13,
+     0.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#5c6c84",
+   "trim": "#dce0e4",
+   "roof": "#6a6c70"
+  },
+  "fill": false
+ }
+}

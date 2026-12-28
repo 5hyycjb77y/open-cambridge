@@ -4,6 +4,7 @@
 // memorial-park.mjs, the bank by memorial-waterfront.mjs. Photographs, sources
 // and estimates are listed in walk/magazine-beach.md.
 import * as T from "three";
+import { fences } from "./chain-link.mjs";
 import { finishNow } from "./slices.mjs";
 import beach from "../walk/magazine-beach.json" with { type: "json" };
 
@@ -167,60 +168,6 @@ function tables() {
 
 const black = 0x26292a,
   white = 0xe6e5df;
-
-// Transparent diamond mesh for the chain-link fences.
-let link;
-function chain() {
-  if (link) return link;
-  const n = 32,
-    data = new Uint8Array(n * n * 4);
-  for (let i = 0; i < n * n; i++) {
-    const x = i % n,
-      y = Math.floor(i / n),
-      wire = Math.min((x + y) % 16, 16 - ((x + y) % 16), (x - y + n) % 16, 16 - ((x - y + n) % 16)) < 1.5;
-    data.set([44, 47, 48, wire ? 255 : 0], i * 4);
-  }
-  link = new T.DataTexture(data, n, n);
-  link.wrapS = link.wrapT = T.RepeatWrapping;
-  link.colorSpace = T.SRGBColorSpace;
-  link.magFilter = T.LinearFilter;
-  link.minFilter = T.LinearMipmapLinearFilter;
-  link.generateMipmaps = true;
-  link.needsUpdate = true;
-  return link;
-}
-
-function fences(b, runs) {
-  const p = [],
-    uv = [];
-  for (const [line, height] of runs)
-    for (let i = 1; i < line.length; i++) {
-      const [x, y] = line[i - 1],
-        [X, Y] = line[i],
-        l = Math.hypot(X - x, Y - y),
-        n = Math.max(1, Math.round(l / 9));
-      b.bar([x, y, height], [X, Y, height], 0.16, 0.16, black);
-      b.bar([x, y, 0.45], [X, Y, 0.45], 0.1, 0.1, black);
-      if (height > 6) b.bar([x, y, height / 2], [X, Y, height / 2], 0.13, 0.13, black);
-      for (let k = 0; k < n + (i === line.length - 1); k++) b.post([x + ((X - x) * k) / n, y + ((Y - y) * k) / n, -0.4], height + 0.6, 0.24, black);
-      for (let k = 0; k < n; k++) {
-        const c = (q, h) => [x + ((X - x) * q) / n, h, -(y + ((Y - y) * q) / n)],
-          t = (q, h) => [(q * l) / n / 0.75, h / 0.75];
-        for (const [q, h] of [[k, 0.45], [k + 1, 0.45], [k + 1, height], [k, 0.45], [k + 1, height], [k, height]]) {
-          p.push(...c(q, h));
-          uv.push(...t(q, h));
-        }
-      }
-    }
-  const g = new T.BufferGeometry();
-  g.setAttribute("position", new T.Float32BufferAttribute(p, 3));
-  g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
-  g.computeVertexNormals();
-  const m = new T.Mesh(g, new T.MeshLambertMaterial({ map: chain(), transparent: true, depthWrite: false, side: T.DoubleSide }));
-  m.name = "Magazine Beach chain link";
-  m.matrixAutoUpdate = false;
-  return m;
-}
 
 // Dry ornamental grass: a small fan of tapering blades.
 function tuft(b, x, y, size, seed) {

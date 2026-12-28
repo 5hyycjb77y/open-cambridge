@@ -10,7 +10,7 @@ import { addLandmarks } from "./memorial-landmarks.mjs";
 import { finishNow } from "./slices.mjs";
 import { oneShotWorker } from "./one-shot-worker.mjs";
 import { atlasBytes, layerBytes, paintAtlas, facadeAtlas, buildingFinish } from "./memorial-buildings-finish.mjs";
-import { buildingSectors } from "./memorial-buildings.mjs";
+import { sectorPlan, sectorSteps } from "./memorial-buildings.mjs";
 import { addPathsSteps, walkExclusions } from "./memorial-paths.mjs";
 import { addWaterfrontSteps } from "./memorial-waterfront.mjs";
 import { addBeachSteps } from "./magazine-beach.mjs";
@@ -24,17 +24,19 @@ export function riverPark(scene, flat = false) {
 
 // Walk builds a private bank over several frames. The time trial and
 // circuit still use the same geometry in the synchronous entry point.
-export function* riverParkSteps(bank, flat) {
+export function* riverParkSteps(bank, flat, decks, { boathouses, clearing, sails = true } = {}) {
   bank.name = "Cambridge waterfront";
-  bank.userData.autumn = (yield* addParkSteps(bank, route)).userData.autumn;
+  const park = yield* addParkSteps(bank, route, decks);
+  bank.userData.autumn = park.userData.autumn;
   yield;
-  yield* addPathsSteps(bank, route, undefined, flat);
+  yield* addPathsSteps(bank, route, undefined, flat, decks);
   yield;
-  addRiver(bank, route);
+  addRiver(bank, sails);
   yield;
-  yield* addWaterfrontSteps(bank, route, { flat });
+  yield* addWaterfrontSteps(bank, route, { flat, boathouses, clearing });
   yield;
   yield* addBeachSteps(bank);
+  return park;
 }
 const contains = (table) => {
   const set = new Set(table.map(([x, y]) => x + "/" + y));
@@ -74,6 +76,44 @@ export function localStreets(streets) {
     trees: streets.trees.filter((p) => !planted(p)),
   };
 }
+// Bridges, islands and the eastern end of the Charles can be well
+// beyond the Memorial Drive centerline. Index the outer water boundary
+// once, in feet. Skip whole runs of shoreline for each camera sample.
+export function riverDistance(water) {
+  const outer = water.find(isCharles)?.[0];
+  if (!outer) return () => Infinity;
+  const ring = Float64Array.from(outer, v => v / 10), runs = [];
+  for (let start = 0; start < ring.length; start += 128) {
+    const end = Math.min(start + 128, ring.length), prev = start || ring.length;
+    let l = ring[prev - 2], r = l, s = ring[prev - 1], n = s;
+    for (let i = start; i < end; i += 2) {
+      l = Math.min(l, ring[i]);
+      r = Math.max(r, ring[i]);
+      s = Math.min(s, ring[i + 1]);
+      n = Math.max(n, ring[i + 1]);
+    }
+    runs.push({ l, r, s, n, start, end, prev });
+  }
+  return (x, y, limit) => {
+    let inside = false, best = limit * limit;
+    for (const run of runs) {
+      const dx = Math.max(0, run.l - x, x - run.r), dy = Math.max(0, run.s - y, y - run.n);
+      // Keep runs that can cross a ray to the east for the inside test.
+      if (dx * dx + dy * dy >= best && (dy || x > run.r)) continue;
+      let a = ring[run.prev - 2], b = ring[run.prev - 1];
+      for (let i = run.start; i < run.end; i += 2) {
+        const c = ring[i], d = ring[i + 1], u = c - a, v = d - b;
+        if ((b > y) !== (d > y) && x < a + (y - b) * u / v) inside = !inside;
+        const t = Math.min(1, Math.max(0, ((x - a) * u + (y - b) * v) / (u * u + v * v || 1)));
+        best = Math.min(best, (x - a - u * t) ** 2 + (y - b - v * t) ** 2);
+        a = c;
+        b = d;
+      }
+    }
+    return inside ? 0 : Math.sqrt(best);
+  };
+}
+
 export function nearMemorial(x, y, radius = 525) {
   return memorialDistance(x, y) < radius;
 }
@@ -154,7 +194,7 @@ function* streetFinish(sectors, renderer, launch) {
   return finish;
 }
 
-const mit = new Map([
+export const courtBuildings = new Map([
   [17066, "668-1"],
   [17068, "668-2"],
   [17067, "668-3"],
@@ -162,12 +202,86 @@ const mit = new Map([
   [17173, "668-10"],
 ]);
 
+// The City lists the Great Dome peak for all five parts of the complex.
+// In the illustrated skyline only the centre rises above the court wings.
+// Match the main roof in campusSide() before the detailed block arrives.
+export function courtWingHeight(b) {
+  if (b[4] !== 17173 && courtBuildings.get(b[4]) === b[0]) return 62;
+}
+
+// Consecutive blocks share these fixed models, but the ground, picking
+// and roof view may all mutate the active mesh. Retain only the original
+// geometry and atlas until the last overlapping block is retired.
+const drawings = new WeakMap();
+function bankLandmarks(group, renderer, court, walker, avenueFront) {
+  const cache = drawings.get(renderer) ?? { shapes: new Map(), users: 0 };
+  const material = new T.MeshLambertMaterial({ vertexColors: true });
+  function mount(key) {
+    let template = cache.shapes.get(key);
+    if (!template) {
+      [template] = addLandmarks(new T.Group(), {
+        court: key !== "walker", walker: key === "walker", avenueFront, map: cache.map,
+      });
+      cache.map = template.material.map;
+      cache.shapes.set(key, template);
+    }
+    const mesh = new T.Mesh(template.geometry.clone(), material);
+    mesh.name = template.name;
+    mesh.position.copy(template.position);
+    mesh.quaternion.copy(template.quaternion);
+    mesh.receiveShadow = mesh.castShadow = true;
+    mesh.userData = { ...template.userData };
+    group.add(mesh);
+  }
+  if (court) mount(avenueFront ? "wings" : "court");
+  if (walker) mount("walker");
+  material.map = cache.map;
+  material.userData.sharedMap = true;
+  drawings.set(renderer, cache);
+  cache.users++;
+  function release() {
+    material.removeEventListener("dispose", release);
+    if (!--cache.users) {
+      cache.map?.dispose();
+      drawings.delete(renderer);
+    }
+  }
+  material.addEventListener("dispose", release);
+}
+
+// The survey records are immutable. Consecutive blocks can share the
+// unseated sector for the same records, in the same picking order.
+// A renderer may raise and cut its own copy during terrain seating.
+const bankShapes = new WeakMap();
+function* prepareBank(selection, previous) {
+  const { sectors, hasPavilion } = sectorPlan(selection);
+  const last = bankShapes.get(previous), current = new Map();
+  for (const [key, records] of sectors) {
+    const cached = last?.get(key);
+    if (cached && cached.hasPavilion === hasPavilion && cached.records.length === records.length &&
+        records.every((r, i) => r === cached.records[i])) {
+      current.set(key, cached);
+      continue;
+    }
+    const steps = sectorSteps(route, records, hasPavilion);
+    const batch = previous ? yield* steps : finishNow(steps);
+    const geometry = batch.geometry();
+    const rows = new Uint32Array(geometry.index.count / 3);
+    batch.rows.forEach(([start, id], i) => rows.fill(id, start, batch.rows[i + 1]?.[0] ?? rows.length));
+    current.set(key, {
+      records, hasPavilion, geometry, rows, buildingRows: batch.rows,
+      layer: new Set(geometry.attributes.surfaceIndex.array),
+    });
+    if (previous) yield;
+  }
+  return current;
+}
 
 export function illustrateBank(group, nearby, byRow, records, skip, reserved) {
   return finishNow(illustrateBankSteps(group, nearby, byRow, records, skip, reserved));
 }
 
-export function* illustrateBankSteps(group, nearby, byRow, records, skip, reserved = new Set(), renderer, launch) {
+export function* illustrateBankSteps(group, nearby, byRow, records, skip, reserved = new Set(), renderer, launch, skylineCourt = false, previous) {
   const rows = new Set(),
     selection = [];
   const eligible = (b) => b && !skip.has(b[0]) && !reserved.has(b[4]);
@@ -178,26 +292,32 @@ export function* illustrateBankSteps(group, nearby, byRow, records, skip, reserv
     selection.push(data);
   }
   if (selection.length) {
-    const sectors = buildingSectors(route, selection);
+    const sectors = yield* prepareBank(selection, renderer && previous);
+    if (renderer) bankShapes.set(group, sectors);
     const material = renderer ? yield* streetFinish(sectors, renderer, launch) : bankFinish();
     for (const sector of sectors.values()) {
-      const mesh = sector.finish(material);
-      const ids = (mesh.userData.rows = new Uint32Array(mesh.geometry.index.count / 3));
-      sector.rows.forEach(([start, id], i) => ids.fill(id, start, sector.rows[i + 1]?.[0] ?? ids.length));
+      const mesh = new T.Mesh(renderer ? sector.geometry.clone() : sector.geometry, material);
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.userData.buildingRows = sector.buildingRows;
+      mesh.userData.rows = sector.rows;
       group.add(mesh);
+      if (previous) yield;
     }
   }
   // Building 1 has a separate Mass Ave facade. In the overlap keep the
   // other four wings, including the dome, with the waterfront model.
   const avenueFront = reserved.has(17066);
   const court =
-    nearby.some((b) => mit.has(b[4])) &&
-    [...mit].every(([id, key]) => {
+    (skylineCourt || nearby.some((b) => courtBuildings.has(b[4]))) &&
+    [...courtBuildings].every(([id, key]) => {
       const b = byRow.get(id);
       return b?.[0] === key && !skip.has(key) && (id === 17066 || !reserved.has(id));
     });
-  if (court) for (const row of mit.keys()) if (!reserved.has(row)) rows.add(row);
+  if (court) for (const row of courtBuildings.keys()) if (!reserved.has(row)) rows.add(row);
   const walker = rows.has(3970) && byRow.get(3970)?.[0] === "668-50";
-  if (court || walker) addLandmarks(group, { court, walker, avenueFront });
+  if (court || walker) {
+    if (renderer) bankLandmarks(group, renderer, court, walker, avenueFront);
+    else addLandmarks(group, { court, walker, avenueFront });
+  }
   return rows;
 }

@@ -1,57 +1,78 @@
 // Render many fronts with a single window mesh, instanced trim and a type atlas.
 // All positions are in feet. Preserve row ownership even on projecting signs.
 import * as T from "three";
+import { smokedBlinds, screenedGlass } from "./screened-glass.mjs";
+import { glassBlock } from "./glass-blocks.mjs";
 import { avenueGlass } from "./avenue-glass.mjs";
 import { shaded } from "./avenue-light.mjs";
+import { finishNow } from "./slices.mjs";
+import { fadeTrim } from "./window-mask.mjs";
 import { trimCells, trimShapes } from "./trim-cells.mjs";
 
+// Record a quad once, then write its four corners directly to the final
+// GPU buffers. Otherwise the large glass batch grows six temporary JS
+// arrays and copies each one again before it can be uploaded.
+const fullUV = [0, 0, 1, 1];
 class Panels {
   constructor() {
-    this.p = [];
-    this.n = [];
-    this.uv = [];
-    this.tag = [];
-    this.owner = [];
-    this.indices = [];
+    this.quads = [];
   }
-  add(frame, x, y, z, w, h, tag, uv = [0, 0, 1, 1], roll = 0) {
-    const c = Math.cos(roll),
-      s = Math.sin(roll);
-    const i = this.p.length / 3;
-    for (const [a, b] of [
-      [0, 0],
-      [1, 0],
-      [1, 1],
-      [0, 1],
-    ]) {
-      const { X, Y, u, v } = frame;
-      let d = x + (a - 0.5) * w,
-        e = y + b * h;
-      // Letters on an arched sign turn about their own center.
-      if (roll) {
-        const across = (a - 0.5) * w,
-          up = (b - 0.5) * h;
-        d = x + across * c - up * s;
-        e = y + h / 2 + across * s + up * c;
-      }
-      this.p.push(X + d * u + z * v, e, -Y - d * v + z * u);
-      this.n.push(v, 0, u);
-      this.uv.push(uv[2 * a], uv[1 + 2 * b]);
-      if (tag) this.tag.push(...tag);
-    }
-    this.indices.push(i, i + 1, i + 2, i, i + 2, i + 3);
-    this.owner.push(frame.row, frame.row);
+  add({ X, Y, u, v, row }, x, y, z, w, h, tag, uv = fullUV, roll = 0) {
+    this.quads.push({ X, Y, u, v, row, x, y, z, w, h, tag, uv, roll });
   }
   mount(group, material, name) {
+    const count = this.quads.length;
+    const position = new Float32Array(count * 12), normal = new Float32Array(count * 12);
+    const tex = new Float32Array(count * 8), owner = new Uint32Array(count * 2);
+    const indices = count * 4 > 65535 ? new Uint32Array(count * 6) : new Uint16Array(count * 6);
+    // Glass has a room tag. Lettering uses separate batches and UVs.
+    const room = this.quads[0].tag ? new Float32Array(count * 16) : null;
+    for (let i = 0; i < count; i++) {
+      const { X, Y, u, v, row, x, y, z, w, h, tag, uv, roll } = this.quads[i];
+      const c = Math.cos(roll), s = Math.sin(roll);
+      const first = i * 4;
+      for (let j = 0; j < 4; j++) {
+        const right = j === 1 || j === 2, top = j >= 2;
+        const across = right ? w / 2 : -w / 2;
+        let d = x + across, e = top ? y + h : y;
+        if (roll) {
+          // Letters on an arched sign turn about their own center.
+          const up = top ? h / 2 : -h / 2;
+          d = x + across * c - up * s;
+          e = y + h / 2 + across * s + up * c;
+        }
+        const k = first + j;
+        position[3 * k] = X + d * u + z * v;
+        position[3 * k + 1] = e;
+        position[3 * k + 2] = -Y - d * v + z * u;
+        normal[3 * k] = v;
+        normal[3 * k + 2] = u;
+        tex[2 * k] = uv[right ? 2 : 0];
+        tex[2 * k + 1] = uv[top ? 3 : 1];
+        if (room) {
+          room[4 * k] = tag[0];
+          room[4 * k + 1] = tag[1];
+          room[4 * k + 2] = tag[2];
+          room[4 * k + 3] = tag[3];
+        }
+      }
+      const k = i * 6;
+      indices[k] = indices[k + 3] = first;
+      indices[k + 1] = first + 1;
+      indices[k + 2] = indices[k + 4] = first + 2;
+      indices[k + 5] = first + 3;
+      owner[2 * i] = owner[2 * i + 1] = row;
+    }
+    this.quads.length = 0;
     const g = new T.BufferGeometry();
-    g.setAttribute("position", new T.Float32BufferAttribute(this.p, 3));
-    g.setAttribute("normal", new T.Float32BufferAttribute(this.n, 3));
-    g.setAttribute("uv", new T.Float32BufferAttribute(this.uv, 2));
-    if (this.tag.length) g.setAttribute("room", new T.Float32BufferAttribute(this.tag, 4));
-    g.setIndex(this.indices);
+    g.setAttribute("position", new T.BufferAttribute(position, 3));
+    g.setAttribute("normal", new T.BufferAttribute(normal, 3));
+    g.setAttribute("uv", new T.BufferAttribute(tex, 2));
+    if (room) g.setAttribute("room", new T.BufferAttribute(room, 4));
+    g.setIndex(new T.BufferAttribute(indices, 1));
     const mesh = new T.Mesh(g, material);
     mesh.name = name;
-    mesh.userData.rows = new Uint32Array(this.owner);
+    mesh.userData.rows = owner;
     mesh.receiveShadow = true;
     group.add(mesh);
   }
@@ -126,27 +147,75 @@ function signFace(ctx, idx, text, bg, fg, ratio, oval, serif) {
   ctx.restore();
 }
 
-export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimCell) {
+// Adjacent blocks often have identical pages. Share their pixels while
+// both blocks exist. The last owner retires the texture, including when
+// a staged move is cancelled before the next block is drawn.
+const liveSigns = new Map();
+function signSheet(page, reuse) {
+  const keys = page.map(item => item.key);
+  const key = reuse && JSON.stringify(keys);
+  let sheet = reuse && liveSigns.get(key);
+  if (!sheet) {
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.min(page.length, 4) * 512;
+    canvas.height = Math.ceil(page.length / 4) * 96;
+    const ctx = canvas.getContext("2d");
+    for (const [i, { text, bg, fg, ratio, oval, serif }] of page.entries())
+      signFace(ctx, i, text, bg, fg, ratio, oval, serif);
+    const map = new T.CanvasTexture(canvas);
+    map.colorSpace = T.SRGBColorSpace;
+    map.anisotropy = 4;
+    sheet = { keys, map, users: 0 };
+    if (reuse) liveSigns.set(key, sheet);
+  }
+  const material = new T.MeshBasicMaterial({ map: sheet.map, transparent: true, alphaTest: 0.015, depthWrite: false });
+  if (reuse) {
+    sheet.users++;
+    material.userData.sharedMap = true;
+    material.addEventListener("dispose", function release() {
+      material.removeEventListener("dispose", release);
+      if (--sheet.users === 0) {
+        liveSigns.delete(key);
+        sheet.map.dispose();
+      }
+    });
+  }
+  return material;
+}
+
+export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimCell, trimEnd = 0) {
   const cells = trimCells(trimCell),
     rounds = [],
     panes = new Panels(),
     // A single 2048 × 1536 sign sheet can block a WebKit frame while it
     // uploads. Keep full-resolution type and let a phone submit one row
-    // per checkpoint. Desktop can still batch all 64 signs in one draw.
+    // per checkpoint. Desktop can batch up to 64 signs per draw.
     perSheet = mobile ? 4 : 64,
-    sheets = [],
+    faces = [],
     labels = new Map();
+  // A street contains thousands of repeated courses, piers and rails.
+  // Reuse the wall rotation and compose directly into the final buffers.
+  const euler = new T.Euler(0, 0, 0, "YXZ");
+  const matrix = new T.Matrix4();
+  const pos = new T.Vector3(), scale = new T.Vector3(), colors = new Map();
+  const finishes = {};
+  let atrium;
   function writer(frame) {
     const { X, Y, u, v, row, base = 0 } = frame;
+    const yaw = Math.atan2(v, u);
+    const aligned = new T.Quaternion().setFromEuler(euler.set(0, yaw, 0));
     const cubes = cells.at(X + u * (frame.w ?? 0) / 2, Y + v * (frame.w ?? 0) / 2);
-    const place = (list, x, y, z, w, h, d, color, tilt = 0, turn = 0) => {
+    const place = (list, x, y, z, w, h, d, color, tilt = 0, turn = 0, detail = false) => {
       if (Math.min(w, h, d) <= 0.001) return;
-      const pos = new T.Vector3(X + u * x + v * z, y + base + h / 2, -Y - v * x + u * z);
-      const rotation = new T.Quaternion().setFromEuler(new T.Euler(0, Math.atan2(v, u) + turn, tilt, "YXZ"));
-      list.push([new T.Matrix4().compose(pos, rotation, new T.Vector3(w, h, d)), color, row, frame.trimGrade]);
+      const q = tilt || turn ? new T.Quaternion().setFromEuler(euler.set(0, yaw + turn, tilt)) : aligned;
+      list.push([X + u * x + v * z, y + base + h / 2, -Y - v * x + u * z,
+        w, h, d, q, color, row, frame.trimGrade, detail]);
     };
     function box(x, y, z, w, h, d, color, tilt = 0, turn = 0) {
       place(cubes, x, y, z, w, h, d, color, tilt, turn);
+    }
+    function detailBox(x, y, z, w, h, d, color, tilt = 0, turn = 0) {
+      place(cubes, x, y, z, w, h, d, color, tilt, turn, true);
     }
     function column(x, y, z, d, h, color) {
       place(rounds, x, y, z, d, h, d, color);
@@ -167,77 +236,109 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     function glass(x, y, z, w, h, kind = 1, seed = null, turn = 0) {
       if (w < 0.25 || h < 0.25) return;
       const id = seed ?? Math.abs(Math.sin(row * 34.7 + x * 1.427 + y * 0.17) * 137.54) % 1;
+      if (kind === glassBlock) finishes.BLOCK_GLASS = 1;
+      if (kind === screenedGlass || kind === smokedBlinds) finishes.SCREENED_GLASS = 1;
       panel(panes, x, y, z, w, h, [w, h, id, kind], turn);
     }
     // Passing a roll, even zero, selects the serif face.
     function sign(x, y, z, w, h, text, bg, fg, turn = 0, oval = false, roll = null) {
       const serif = roll !== null;
-      const key = text + "/" + bg + "/" + fg + "/" + oval + (serif ? "/serif" : "");
-      if (!labels.has(key)) {
-        if (labels.size >= 64) return;
-        labels.set(key, { i: labels.size, text, bg, fg, ratio: w / h, oval, serif });
-      }
-      // Store pixel coordinates until the final number of signs is known.
-      const n = labels.get(key).i;
-      const sheet = Math.floor(n / perSheet);
-      const type = sheets[sheet] ??= new Panels();
-      const i = n % perSheet,
-        l = (i % 4) * 512,
-        t = (i >> 2) * 96;
-      panel(type, x, y, z, w, h, null, turn, [l + 3, t + 93, l + 509, t + 3], roll ?? 0);
+      // The capacity belongs to one sheet. A dense block can exceed
+      // 64 labels and the next one may be directly beside the camera.
+      // Include proportions so a second face cannot resize the first.
+      const ratio = w / h;
+      const key = JSON.stringify([text, bg, fg, ratio, oval, serif]);
+      if (!labels.has(key))
+        labels.set(key, { key, text, bg, fg, ratio, oval, serif });
+      const item = labels.get(key);
+      faces.push(sheets => {
+        const sheet = Math.floor(item.index / perSheet);
+        const type = sheets[sheet] ??= new Panels();
+        const i = item.index % perSheet, l = (i % 4) * 512, t = (i >> 2) * 96;
+        panel(type, x, y, z, w, h, null, turn, [l + 3, t + 93, l + 509, t + 3], roll ?? 0);
+      });
     }
-    return { box, column, glass, sign };
+    // Keep transparency off the ordinary, opaque window batch. One
+    // optional draw holds all the clear panes with their picking rows.
+    function clearGlass(x, y, z, w, h) {
+      if (w < 0.25 || h < 0.25) return;
+      atrium ??= new Panels();
+      panel(atrium, x, y, z, w, h, [w, h, Math.abs(Math.sin(x * 4.83)), 5], 0);
+    }
+    return { box, column, glass, sign, clearGlass, detailBox: trimEnd ? detailBox : box };
   }
   let mat;
   function mount(list, shape, name) {
     mat ??= shaded(new T.MeshLambertMaterial(), field, mobile, label === "District" ? "trim" : "facade");
     const mesh = new T.InstancedMesh(shape, mat, list.length);
     const rows = (mesh.userData.instances = new Uint32Array(list.length));
-    const color = new T.Color();
-    list.forEach(([transform, finish, row, grade], i) => {
+    let fading;
+    for (let i = 0; i < list.length; i++) {
+      const [x, y, z, w, h, d, q, finish, row, grade, detail] = list[i];
+      mesh.setMatrixAt(i, matrix.compose(pos.set(x, y, z), q, scale.set(w, h, d)));
+      if (detail) (fading ??= new Uint8Array(list.length))[i] = 1;
       // A lower entrance can have a different threshold from the rest
       // of its block. Keep a sparse exception only on affected batches.
       if (grade) (mesh.userData.trimGrades ??= new Float32Array(list.length))[i] = grade;
-      mesh.setMatrixAt(i, transform);
-      mesh.setColorAt(i, color.setHex(finish));
+      let paint = colors.get(finish);
+      if (!paint) {
+        paint = new T.Color().setHex(finish);
+        colors.set(finish, paint);
+      }
+      mesh.setColorAt(i, paint);
       rows[i] = row;
-    });
+    }
+    list.length = 0;
+    if (fading) fadeTrim(mesh, fading, trimEnd);
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.name = name;
     if (label === "District") mesh.userData.seatTrim = true;
     group.add(mesh);
   }
-  function finish() {
+  // Mount the same buffers in the same order. Walk can yield between
+  // cells and lettering sheets instead of finishing the whole street at once.
+  function* finishSteps() {
     const shape = trimShapes();
-    for (const cubes of cells.lists())
-      if (cubes.length) mount(cubes, shape("box", () => new T.BoxGeometry()), label + " masonry and trim");
+    for (const cubes of cells.lists()) {
+      if (!cubes.length) continue;
+      mount(cubes, shape("box", () => new T.BoxGeometry()), label + " masonry and trim");
+      yield;
+    }
     if (rounds.length) mount(rounds, new T.CylinderGeometry(0.5, 0.5, 1, 16), label === "Avenue" ? "Savings Bank columns" : label + " columns");
-    if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile), label + " glass");
-    const entries = [...labels.values()];
-    return sheets.map((type, index) => {
+    if (panes.quads.length) panes.mount(group, avenueGlass(T, sky, field, mobile, false, finishes), label + " glass");
+    if (atrium) atrium.mount(group, avenueGlass(T, sky, field, mobile, true), label + " atrium glass");
+    // An extra sign at one end of the block needn't shift every
+    // other page. Keep complete live pages together, then pack the
+    // remaining labels tightly. Geometry still follows the new rows.
+    const entries = [], sheets = [], maps = [];
+    function place(item) {
+      item.index = entries.length;
+      entries.push(item);
+    }
+    if (trimCell && labels.size) for (const { keys } of liveSigns.values()) {
+      if (keys.length !== perSheet || !keys.every(k => labels.has(k) && labels.get(k).index === undefined)) continue;
+      for (const k of keys) place(labels.get(k));
+    }
+    for (const item of labels.values()) if (item.index === undefined) place(item);
+    for (const face of faces) face(sheets);
+    for (const [index, type] of sheets.entries()) {
+      yield;
       const page = entries.slice(index * perSheet, (index + 1) * perSheet);
-      // Each label keeps its full resolution. Avoid allocating and uploading
-      // a full 64-label canvas on blocks with just a handful of signs.
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.min(page.length, 4) * 512;
-      canvas.height = Math.ceil(page.length / 4) * 96;
-      const ctx = canvas.getContext("2d");
-      for (const { i, text, bg, fg, ratio, oval, serif } of page)
-        signFace(ctx, i % perSheet, text, bg, fg, ratio, oval, serif);
-      for (let i = 0; i < type.uv.length; i += 2) {
-        type.uv[i] /= canvas.width;
-        type.uv[i + 1] = 1 - type.uv[i + 1] / canvas.height;
+      const material = signSheet(page, !!trimCell);
+      const { map } = material;
+      for (const { uv } of type.quads) {
+        uv[0] /= map.image.width;
+        uv[2] /= map.image.width;
+        uv[1] = 1 - uv[1] / map.image.height;
+        uv[3] = 1 - uv[3] / map.image.height;
       }
-      const map = new T.CanvasTexture(canvas);
-      map.colorSpace = T.SRGBColorSpace;
-      map.anisotropy = 4;
-      type.mount(
-        group,
-        new T.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.015, depthWrite: false }),
-        label + " lettering",
-      );
-      return map;
-    });
+      type.mount(group, material, label + " lettering");
+      maps.push(map);
+    }
+    faces.length = 0;
+    labels.clear();
+    colors.clear();
+    return maps;
   }
-  return { writer, finish };
+  return { writer, finishSteps, finish: () => finishNow(finishSteps()) };
 }

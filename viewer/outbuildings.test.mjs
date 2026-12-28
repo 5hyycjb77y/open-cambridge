@@ -8,6 +8,8 @@ import { visibleRuns } from "./perimeters.js";
 import { houseBatch } from "./homes/batch.mjs";
 import { point } from "./homes/frame.mjs";
 import { residentialFronts } from "./homes/index.mjs";
+import measured from "./outbuildings/measured.json" with {type:"json"};
+import detailIndex from "../walk/house-details/index.json" with {type:"json"};
 import rows from "./homes/rows.json" with {type:"json"};
 import drawings from "./outbuildings/drawings.json" with {type:"json"};
 import evidence from "./outbuildings/evidence.json" with {type:"json"};
@@ -29,9 +31,38 @@ test("only detached, unclaimed residential rows with an independent main buildin
   const records=readFileSync("docs/audit/landmarks.csv","utf8").trim().split("\n").slice(1);
   const ledger=new Set(records.map(line=>+line.split(",")[1]));
   for (const [key,[id,i,parent,form,angle,drop,color,ends]] of Object.entries(drawings)) {
-    const n=+key,{b,model,walls}=inspect(n);
-    assert.ok(city.eligible.has(n) && !ordinary.has(n) && ordinary.has(parent));
-    assert.ok(!ledger.has(n) && !ledger.has(parent));
+    const n=+key,{b,model,walls,shape}=inspect(n);
+    assert.ok(city.eligible.has(n) && !ordinary.has(n));
+    if (measured[n]) {
+      assert.equal(measured[n][2], parent);
+      assert.ok(!ordinary.has(parent));
+      // The entire measured house, including steps and trim, is clear of this roof.
+      const entry = detailIndex.rows[parent];
+      const north = Array.from(shape.vertices).filter((_,j) => j%3===1);
+      const gap = n===2050 ? Math.min(...north) - entry.bbox[3] : entry.bbox[1] - Math.max(...north);
+      assert.ok(gap > (n===2050 ? 23 : 5), n + " measured clearance " + gap);
+    } else assert.ok(ordinary.has(parent));
+    assert.ok(!ledger.has(n) && (!ledger.has(parent) || n===2282 && parent===11226));
+    if (n===15271) {
+      assert.equal(parent,14308);
+      assert.match(records.find(line=>+line.split(",")[1]===14321),
+        /,602-16,BLDG,77 Columbia St,F_764534_2958426,F_764504_2958397,/);
+      // The church crosses the parcel line. Its westernmost wall still
+      // clears the shed's easternmost roof vertex by over 22 feet.
+      const eastings=solid=>Array.from(solid.vertices).filter((_,j)=>j%3===0);
+      assert.ok(Math.min(...eastings(city.solids.get(14321)))-Math.max(...eastings(shape))>22);
+    }
+    if (n===2282 || n===2288) {
+      assert.match(records.find(line=>+line.split(",")[1]===11226),
+        /,141-41,BLDG,37 Huron Ave,F_756731_2965538,F_756768_2965560,99\.9895,residential-front,/);
+      // The bounding boxes overlap. Project the actual roofs toward
+      // the back yard to verify a clear strip between the two solids.
+      const angle=(n===2282 ? 330.7 : 33.4)*Math.PI/180;
+      const depths=({vertices:v})=>Array.from(v).flatMap((x,j)=>
+        j%3===0 ? [x*Math.sin(angle)+v[j+1]*Math.cos(angle)] : []);
+      const house=city.solids.get(11226);
+      assert.ok(Math.min(...depths(shape))-Math.max(...depths(house))>(n===2282 ? 3.5 : 24.2));
+    }
     assert.equal(b[2],"OUTBLDG");
     assert.equal(b[0],id);
     assert.equal(b[5].length,1);

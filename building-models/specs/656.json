@@ -1,0 +1,444 @@
+{
+ "address": "26R Antrim St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 656,
+ "lot": "114-144",
+ "building_id": "368-69",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763456.880944099,
+   2960435.6380210402
+  ],
+  "x_axis_deg": -24.1604511253061,
+  "z0_navd88_ft": 14.76375
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0147/IMG_1330_147565.JPG",
+    "taken": "2023-06-14",
+    "server_date": null,
+    "sha256": "72fa775ddf9968d290f07b0846a77f86bbfa2afa808699fd8d25934d0e031755"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_7739_13446.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/7739",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,200"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      600.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      36.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      600.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      600.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e8a3d57705e04061f72aa08fa7c441439b0b1005",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 936,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.03,
+   "within_1ft": 0.876,
+   "over_3ft": 0.123
+  },
+  "walk_today": {
+   "returns": 936,
+   "covered": 0.941,
+   "median_ft": 1.13,
+   "bias_ft": -0.41,
+   "within_1ft": 0.436,
+   "over_3ft": 0.092
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 555,
+   "assessor_sqft": 600,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 50
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "26R Antrim St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.2,
+    12.2,
+    19.0
+   ],
+   "A.fr": [
+    -13.2,
+    -12.3,
+    19.0
+   ],
+   "A.bl": [
+    13.3,
+    12.2,
+    19.1
+   ],
+   "A.br": [
+    13.3,
+    -12.3,
+    19.1
+   ],
+   "A.r0": [
+    0.4,
+    -12.3,
+    25.9
+   ],
+   "A.r1": [
+    0.4,
+    12.2,
+    25.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 13.2,
+    "z": 2.6,
+    "span": [
+     -5.6,
+     1.9
+    ],
+    "count": 4,
+    "run": 0.87,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -12.24,
+      -11.34
+     ],
+     [
+      -12.24,
+      11.34
+     ],
+     [
+      12.24,
+      11.34
+     ],
+     [
+      12.24,
+      -11.34
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.4891,
+       -0.0146,
+       25.9289
+      ],
+      [
+       0.4977,
+       -0.0257,
+       25.7977
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.12,
+     6.12
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.1
+    ],
+    "turn": [
+     0.0,
+     -11.34,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.12,
+     6.12
+    ],
+    "width": 2.9,
+    "z": [
+     13.5,
+     18.1
+    ],
+    "turn": [
+     0.0,
+     -11.34,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.67,
+     5.67
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.99
+    ],
+    "turn": [
+     12.24,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.67,
+     5.67
+    ],
+    "width": 2.9,
+    "z": [
+     13.39,
+     17.88
+    ],
+    "turn": [
+     12.24,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.12,
+     6.12
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.81
+    ],
+    "turn": [
+     0.0,
+     11.34,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.12,
+     6.12
+    ],
+    "width": 2.9,
+    "z": [
+     13.21,
+     17.51
+    ],
+    "turn": [
+     0.0,
+     11.34,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.67
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     9.81
+    ],
+    "turn": [
+     -12.24,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.67,
+     5.67
+    ],
+    "width": 2.9,
+    "z": [
+     13.21,
+     17.51
+    ],
+    "turn": [
+     -12.24,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -12.24,
+    "box": [
+     4.07,
+     7.27,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -12.24,
+    "z": 2.8,
+    "span": [
+     3.37,
+     7.97
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#a89880",
+   "trim": "#8c5c48",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

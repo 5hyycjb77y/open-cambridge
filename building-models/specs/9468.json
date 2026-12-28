@@ -1,0 +1,1540 @@
+{
+ "address": "654 Huron Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 9468,
+ "lot": "258-44",
+ "building_id": "254-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   750108.4928981457,
+   2963572.84394002
+  ],
+  "x_axis_deg": -78.27965872515803,
+  "z0_navd88_ft": 48.9500333333332
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0134/IMG_3129_134229.JPG",
+    "taken": "2019-07-01",
+    "server_date": null,
+    "sha256": "b3f7c5a120a6c168b61affc3b0d7ce8a85077f4e6b72c7700f7ff45fe800250a"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21254_18512.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21254",
+    "exterior": [
+     [
+      "Style",
+      "COLONIAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Slate Clay"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,798"
+     ],
+     [
+      "Year Built",
+      "1870"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      896.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      72.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      358.0
+     ],
+     [
+      "FEP",
+      "Porch, Enclosed",
+      27.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      902.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      538.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "2bc17f4ed3a543b6b2f90117325691b33385e899",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 656,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.02,
+   "within_1ft": 0.954,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 656,
+   "covered": 1.0,
+   "median_ft": 0.73,
+   "bias_ft": 0.73,
+   "within_1ft": 0.552,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 906,
+   "assessor_sqft": 896,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 21,
+   "guess": 90
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "654 Huron Ave",
+  "notes": [
+   "Walls come from the City outline and the upper roof from the 2021 laser. The photo shows a mansard. The eave height comes from laser returns along the edge."
+  ],
+  "unresolved": [
+   "The dormers, windows and doors are guesses. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.9,
+    18.2,
+    24.3
+   ],
+   "A.fr": [
+    -12.9,
+    -18.3,
+    24.3
+   ],
+   "A.bl": [
+    13.1,
+    18.2,
+    24.3
+   ],
+   "A.br": [
+    13.1,
+    -18.3,
+    24.3
+   ],
+   "A.r0": [
+    0.1,
+    -5.5,
+    29.2
+   ],
+   "A.r1": [
+    0.1,
+    5.4,
+    29.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -12.9,
+    "z": 2.6,
+    "span": [
+     -14.3,
+     -9.0
+    ],
+    "count": 7,
+    "run": 0.98,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "left",
+    "at": 4.8,
+    "z": 2.6,
+    "span": [
+     -17.8,
+     -12.7
+    ],
+    "count": 4,
+    "run": 0.83,
+    "back": 0.6500000000000004,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      12.5,
+      -17.6
+     ],
+     [
+      -5.6,
+      -17.6
+     ],
+     [
+      -5.1,
+      -14.4
+     ],
+     [
+      -6.0,
+      -17.6
+     ],
+     [
+      -12.2,
+      -17.6
+     ],
+     [
+      -12.2,
+      -4.8
+     ],
+     [
+      -15.2,
+      -4.8
+     ],
+     [
+      -15.2,
+      4.9
+     ],
+     [
+      -12.0,
+      4.9
+     ],
+     [
+      -12.0,
+      17.3
+     ],
+     [
+      12.7,
+      17.3
+     ],
+     [
+      12.7,
+      8.6
+     ],
+     [
+      16.1,
+      8.6
+     ],
+     [
+      16.1,
+      4.4
+     ],
+     [
+      12.5,
+      4.4
+     ]
+    ],
+    "top": 18.5,
+    "material": "wood",
+    "roof": "trim",
+    "overhang": 0.7,
+    "note": "outline from the City, eave from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 1",
+    "area": [
+     [
+      -12.04,
+      -4.82
+     ],
+     [
+      -15.22,
+      -4.82
+     ],
+     [
+      -15.22,
+      4.69
+     ],
+     [
+      -12.04,
+      4.69
+     ]
+    ],
+    "base": 18.3,
+    "top": {
+     "planes": [
+      [
+       0.321,
+       -0.001,
+       29.01
+      ],
+      [
+       -0.0,
+       -2.4788,
+       30.026
+      ],
+      [
+       2.4788,
+       0.0,
+       56.128
+      ],
+      [
+       -0.0,
+       2.4788,
+       30.349
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep lower slope, its angle is assumed",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 2",
+    "area": [
+     [
+      -5.44,
+      -17.62
+     ],
+     [
+      -12.12,
+      -17.62
+     ],
+     [
+      -12.12,
+      -14.41
+     ],
+     [
+      -5.44,
+      -14.41
+     ]
+    ],
+    "base": 18.3,
+    "top": {
+     "planes": [
+      [
+       0.321,
+       -0.001,
+       29.01
+      ],
+      [
+       2.4788,
+       0.0,
+       48.444
+      ],
+      [
+       -0.0,
+       2.4788,
+       62.077
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep lower slope, its angle is assumed",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 3",
+    "area": [
+     [
+      -5.44,
+      -14.49
+     ],
+     [
+      -12.12,
+      -14.49
+     ],
+     [
+      -12.12,
+      -4.74
+     ],
+     [
+      -5.44,
+      -4.74
+     ]
+    ],
+    "base": 18.3,
+    "top": {
+     "planes": [
+      [
+       0.3738,
+       0.0176,
+       29.49
+      ],
+      [
+       2.4788,
+       0.0,
+       48.444
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep lower slope, its angle is assumed",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 4",
+    "area": [
+     [
+      -5.44,
+      -4.82
+     ],
+     [
+      -12.12,
+      -4.82
+     ],
+     [
+      -12.12,
+      4.69
+     ],
+     [
+      -5.44,
+      4.69
+     ]
+    ],
+    "base": 18.3,
+    "top": {
+     "planes": [
+      [
+       0.2385,
+       0.0041,
+       28.4528
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep lower slope, its angle is assumed",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 5",
+    "area": [
+     [
+      -5.44,
+      4.61
+     ],
+     [
+      -12.12,
+      4.61
+     ],
+     [
+      -12.12,
+      17.32
+     ],
+     [
+      -5.44,
+      17.32
+     ]
+    ],
+    "base": 18.3,
+    "top": {
+     "planes": [
+      [
+       0.326,
+       -0.0317,
+       29.2473
+      ],
+      [
+       -0.0,
+       -2.4788,
+       61.333
+      ],
+      [
+       2.4788,
+       0.0,
+       48.444
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep lower slope, its angle is assumed",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 6",
+    "area": [
+     [
+      12.72,
+      -17.62
+     ],
+     [
+      -5.52,
+      -17.62
+     ],
+     [
+      -5.52,
+      -14.41
+     ],
+     [
+      12.72,
+      -14.41
+     ]
+    ],
+    "base": 18.3,
+    "top": {
+     "planes": [
+      [
+       0.001,
+       0.38,
+       31.28
+      ],
+      [
+       -2.4788,
+       0.0,
+       49.931
+      ],
+      [
+       -0.0,
+       2.4788,
+       62.077
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep lower slope, its angle is assumed",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 7",
+    "area": [
+     [
+      12.72,
+      -14.49
+     ],
+     [
+      -5.52,
+      -14.49
+     ],
+     [
+      -5.52,
+      -4.74
+     ],
+     [
+      12.72,
+      -4.74
+     ]
+    ],
+    "base": 18.3,
+    "top": {
+     "planes": [
+      [
+       -0.0297,
+       0.3231,
+       30.5856
+      ],
+      [
+       -0.354,
+       0.007,
+       29.16
+      ],
+      [
+       0.321,
+       -0.001,
+       29.01
+      ],
+      [
+       -2.4788,
+       0.0,
+       49.931
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep lower slope, its angle is assumed",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 8",
+    "area": [
+     [
+      12.72,
+      -4.82
+     ],
+     [
+      -5.52,
+      -4.82
+     ],
+     [
+      -5.52,
+      4.69
+     ],
+     [
+      12.72,
+      4.69
+     ]
+    ],
+    "base": 18.3,
+    "top": {
+     "planes": [
+      [
+       -0.3682,
+       0.0049,
+       29.3255
+      ],
+      [
+       0.398,
+       0.0017,
+       29.523
+      ],
+      [
+       -2.4788,
+       0.0,
+       49.931
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep lower slope, its angle is assumed",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 9",
+    "area": [
+     [
+      12.72,
+      4.61
+     ],
+     [
+      -5.52,
+      4.61
+     ],
+     [
+      -5.52,
+      17.32
+     ],
+     [
+      12.72,
+      17.32
+     ]
+    ],
+    "base": 18.3,
+    "top": {
+     "planes": [
+      [
+       -0.0345,
+       -0.3171,
+       30.6327
+      ],
+      [
+       -0.3741,
+       0.0047,
+       29.3334
+      ],
+      [
+       -2.4788,
+       0.0,
+       49.931
+      ],
+      [
+       -0.0,
+       -2.4788,
+       61.333
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep lower slope, its angle is assumed",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 1",
+    "area": [
+     [
+      -14.83,
+      1.83
+     ],
+     [
+      -14.83,
+      -1.97
+     ],
+     [
+      -11.63,
+      -1.97
+     ],
+     [
+      -11.63,
+      1.83
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     -14.83,
+     -0.07,
+     0.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 2",
+    "area": [
+     [
+      -10.68,
+      -17.23
+     ],
+     [
+      -6.88,
+      -17.23
+     ],
+     [
+      -6.88,
+      -14.03
+     ],
+     [
+      -10.68,
+      -14.03
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     -8.78,
+     -17.23,
+     90.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 3",
+    "area": [
+     [
+      -11.73,
+      -7.71
+     ],
+     [
+      -11.73,
+      -11.51
+     ],
+     [
+      -8.53,
+      -11.51
+     ],
+     [
+      -8.53,
+      -7.71
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 3",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     -11.73,
+     -9.61,
+     0.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 4",
+    "area": [
+     [
+      -6.88,
+      16.93
+     ],
+     [
+      -10.68,
+      16.93
+     ],
+     [
+      -10.68,
+      13.73
+     ],
+     [
+      -6.88,
+      13.73
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 4",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     -8.78,
+     16.93,
+     -90.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 5",
+    "area": [
+     [
+      -11.73,
+      12.86
+     ],
+     [
+      -11.73,
+      9.06
+     ],
+     [
+      -8.53,
+      9.06
+     ],
+     [
+      -8.53,
+      12.86
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 5",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     -11.73,
+     10.96,
+     0.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 6",
+    "area": [
+     [
+      -2.84,
+      -17.23
+     ],
+     [
+      0.96,
+      -17.23
+     ],
+     [
+      0.96,
+      -14.03
+     ],
+     [
+      -2.84,
+      -14.03
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 6",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     -0.94,
+     -17.23,
+     90.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 7",
+    "area": [
+     [
+      6.24,
+      -17.23
+     ],
+     [
+      10.04,
+      -17.23
+     ],
+     [
+      10.04,
+      -14.03
+     ],
+     [
+      6.24,
+      -14.03
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 7",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     8.14,
+     -17.23,
+     90.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 8",
+    "area": [
+     [
+      12.33,
+      -11.51
+     ],
+     [
+      12.33,
+      -7.71
+     ],
+     [
+      9.13,
+      -7.71
+     ],
+     [
+      9.13,
+      -11.51
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 8",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     12.33,
+     -9.61,
+     180.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 9",
+    "area": [
+     [
+      12.33,
+      -1.97
+     ],
+     [
+      12.33,
+      1.83
+     ],
+     [
+      9.13,
+      1.83
+     ],
+     [
+      9.13,
+      -1.97
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 9",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     12.33,
+     -0.07,
+     180.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 10",
+    "area": [
+     [
+      12.33,
+      9.06
+     ],
+     [
+      12.33,
+      12.86
+     ],
+     [
+      9.13,
+      12.86
+     ],
+     [
+      9.13,
+      9.06
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 10",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     12.33,
+     10.96,
+     180.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 11",
+    "area": [
+     [
+      10.04,
+      16.93
+     ],
+     [
+      6.24,
+      16.93
+     ],
+     [
+      6.24,
+      13.73
+     ],
+     [
+      10.04,
+      13.73
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 11",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     8.14,
+     16.93,
+     -90.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "dormer box 12",
+    "area": [
+     [
+      0.96,
+      16.93
+     ],
+     [
+      -2.84,
+      16.93
+     ],
+     [
+      -2.84,
+      13.73
+     ],
+     [
+      0.96,
+      13.73
+     ]
+    ],
+    "base": 19.1,
+    "top": 25.7,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "dormer window 12",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0
+    ],
+    "width": 2.5,
+    "z": [
+     20.2,
+     24.8
+    ],
+    "turn": [
+     -0.94,
+     16.93,
+     -90.0
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.5,
+     5.5
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     12.5,
+     -6.6,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.0,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.3,
+     4.4,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.1,
+     6.5,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.8,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.4,
+     8.6,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     12.7,
+     12.95,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.17,
+     6.17
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.35,
+     17.3,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -12.0,
+     11.1,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 9 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -15.2,
+     0.05,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 11 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -12.2,
+     -11.2,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 12 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -9.1,
+     -17.6,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 15 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.53,
+     4.53
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     3.45,
+     -17.6,
+     90.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcdce0",
+   "trim": "#2c3430",
+   "roof": "#5c5450"
+  },
+  "fill": false
+ }
+}

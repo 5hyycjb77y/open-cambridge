@@ -40,10 +40,13 @@ def all_maps():
     for m in read("other-maps.json")["maps"]:
         m = dict(m)
         if "service" not in m:
-            m["grid"] = read(f"fits/{m['key']}.json")["grid"]
+            fit = read(f"fits/{m['key']}.json")
+            m["grid"] = fit["grid"]
+            # A map too large for this repository is kept on another site.
+            file = fit.get("hosted") or {"url": f"scans/{m['key']}.tif"}
+            sha256 = file.get("sha256") or hashlib.sha256((HERE / file["url"]).read_bytes()).hexdigest()
             # The version keeps a browser from mixing tiles of an old file with a new one.
-            version = hashlib.sha256((HERE / "scans" / f"{m['key']}.tif").read_bytes()).hexdigest()[:8]
-            m["file"] = f"scans/{m['key']}.tif?v={version}"
+            m["file"] = f"{file['url']}?v={sha256[:8]}"
         others.append(m)
     return sorted(read("dates.json")["dates"] + others, key=lambda d: d["key"])
 

@@ -11,6 +11,283 @@ function aberdeen(id, main, width, face, bearing, paint, floors, opt) {
 }
 
 export const studies = {
+  // 22–24 Meacham Road. The 2023 and 2026 flights show the same
+  // central path. A hedge hides the stair treads in both surveys.
+  13297:{
+    id:"45-2",main:9,bearing:320,mesh:395613727,adjusted:true,lap:true,roofCaps:3,
+    paint:"8c938f f9f7ee 312e30 29292b",floors:[2.13,12.11,22.27],
+    porch:{meacham:true,face:22,turned:true,steps:[8.92,4.74,2.16],
+      railColor:0x434344,tread:0x655f5c,riser:0xddd9cd},
+    garden:{edge:[-38767,64956,-39832,64093]},
+  },
+  // 38–40 Speridakis Terrace. Two side flights land on the same
+  // porch. The dark paint is an estimate from the monochrome survey.
+  3987:{
+    id:"700-44",main:9,bearing:39,mesh:1791333034,adjusted:true,lap:true,
+    paint:"535961 f5f2ea d1c5b3 23252b",floors:[2.62,12.53],pattern:"plain",windows:[],
+    porch:{crossLanding:true,face:11,iron:true,tread:0x6b645f,riser:0x555055,
+      railColor:0x302f34,steps:[1.48,2.32,2.48],right:[1.27,2.61,2.94]},
+  },
+  // The City groups 36–40 Huron. CHC 182794–96 show the same
+  // north-facing portico, including the return behind the left rail.
+  11159:{
+    id:"159-9",main:72,bearing:328,paint:"e7e2db fff9ec 151d2a 30313a",
+    mesh:4182586271,adjusted:true,huron:true,lap:true,roofCaps:11,floors:[3.08,14.24,25.26],
+    porch:{face:72,turned:true,tread:0xaca99e,riser:0x8f8a7f,
+      steps:[6.04,5.19,3.69],
+      walk:{width:4.87,concrete:true,verge:1,garden:{edge:[-41136,25290,-42851,24249]}}},
+  },
+  // 29 Reservoir. Read the present stepped porch and the two stair
+  // openings in 196796. The earlier survey predates the extended mansard.
+  9427:{
+    id:"234-36",main:48,bearing:83,paint:"a2a4d1 f7f4ed 212a44 282b34",
+    mesh:4157985530,
+    chimneys:[[24.46,-19.32,5.28,2.82,38.2,47.96,"pots"],[2.56,-38.39,3.09,3.23,37.2,47.39]],
+    floors:[3.74,14.98,26.35],pattern:"plain",windows:[],
+    porch:{reservoir:true,face:43,tread:0x394054,riser:0x262e42,
+      steps:[8.09,9.77,5.03],left:[2.94,5.34,3.58],
+      walk:{width:6.6,verge:1.04,concrete:true,garden:{edge:[-65761,5090,-65642,5791]}}},
+    colors:[[[18,19,20,21,22,23,35,36,37,0,1,2,3,26,27],"#f3efe9"]],
+  },
+  // 37 Huron. The porch roof has three walls down to the ground
+  // in the tile. The door in CHC 181248 faces the mapped front stair.
+  11226:{
+    id:"141-41",main:11,bearing:151,paint:"833f35 f6f2eb 593028 faf8ee",masonry:"#bd988c",
+    mesh:3247065812,chimneys:[[-13.27,-9.04,2.35,3.06,21,28.62,"hood"]],
+    floors:[4.12,13.56],pattern:"three",windows:[],
+    colors:[[[17,2,3,18,19,20],"#f2efe8",null,"boards"]],
+    porch:{face:18,width:8.54,returns:[20,19],open:1,cap:14.49,doors:[2.98],
+      steps:[4.85,4.84,5.42],post:.64,posts:[.53,8.01],turned:true,
+      stairColor:0x393a39,iron:true,apron:0x885547,
+      walk:{x:5.25,width:4.5,verge:.55,concrete:true}},
+  },
+  // Paired March 2019 staff views in CHC 10334. The older white
+  // house in 10345 is a different building. Keep the private entrances
+  // behind the fences unmarked.
+  6543:{
+    id:"399-32",main:9,bearing:116,paint:"d1b48b f5f1e8 565954 fafafa",adjusted:true,
+    floors:[.23,9.59,18.94],pattern:"picture",windows:[],
+    dana:{axis:19.08,project:.73,belt:9.06,columns:[6.85,16.15,26.03,33.58]},
+  },
+  // 182 Brattle. The front faces the garden path on the east. The
+  // mapped platform to the left belongs to the setback wing.
+  8400:{
+    id:"306-2",main:36,bearing:73,paint:"67574b ece2cf 624236 f0eadd",adjusted:true,
+    floors:[2.14,12.81],pattern:"plain",windows:[],
+    arch:{x:9.27,radius:6.45,rise:3.59,spring:18.51,depth:5.46},
+    garden:{edge:[-68339,-5415,-68436,-4997],bands:[[15.52,1.18],[23.17,1.16]]},
+    bay:{x:30.88,width:7.06,face:3.87,depth:1.98,bottom:.85,top:23.52,rise:.48,
+      lights:[[3.95,6.35,3.11,0],[15.84,6.38,3.07,0]]},
+  },
+  14145:{
+    id:"645-8",main:20,bearing:185,lap:true,floors:[.31,10.86,20.23,29.85],
+    paint:"a19b8c f0eade 573f30 202122",balconies:{height:15.49,deck:10.86},
+  },
+  // 61 and 69 share a lot. These are the separate City address
+  // points on either side of the court. Each house has its own
+  // balcony widths, roof elevations and folded corner.
+  12236:{
+    id:"97-5",addresses:[32042],main:51,bearing:192,lap:true,
+    paint:"d5a391 f1dfb5 713622 faf6e9",floors:[1.25,11.04,22.18],
+    bolton:{
+      axis:63,angle:102,apron:.1,returns:[62,64],bands:[10.93,21.86],
+      court:[[84,83,61,60,true],[81,82,65,66,false]],
+      tower:36.71,turn:[[79,236],[68,192],[69,149],[70,192],[71,102],[72,158],[73,102],[74,63]],
+      inside:[[33.7,1.55],[38.04,1.55],[40.9,-.94],[42.88,-.94],[42.88,-4.21],[45.51,-6.85],[45.51,-11.4]],
+    },
+  },
+  12225:{
+    id:"97-1",addresses:[31816],main:73,bearing:193,lap:true,
+    paint:"d9a895 f5e3bd 784130 faf6e9",floors:[1.37,11.37,22.58],
+    bolton:{
+      axis:65,angle:283,apron:2.13,returns:[64,66],bands:[11.19,22.18],
+      court:[[53,52,63,62,false],[84,85,67,68,true]],
+      tower:39.54,turn:[[3,334],[4,283],[5,220],[6,283],[7,193],[8,247],[9,193],[10,142]],
+      inside:[[-19.71,-11.61],[-19.71,-7.37],[-16.54,-4.58],[-16.54,-2.02],
+        [-13.51,-2.02],[-10.46,1.03],[-6.06,1.03]],
+    },
+  },
+  15473:{
+    id:"602-34",main:59,bearing:218,paint:"e3e2dd 384044 79382e 3a4144",lap:true,
+    floors:[1.26,11.14,21.92,32.74],pattern:"transom",windows:[],
+    unionHouse:{left:20,right:14,depth:4.36},
+    colors:[[[59,60,20,14,6,16],"#838582"]],
+  },
+  // The red street gable at 46 Hudson Place has three lights. The
+  // survey photo shows no entrance on it. Keep that end doorless.
+  10160:{
+    id:"212-25",main:6,bearing:58,paint:"b43529 e9ddc5 a1392e d8cec0",
+    lap:true,pattern:"six",floors:[3.03],noVisibleEntry:true,windows:[],
+  },
+  // The small light between the paired windows and the door is the
+  // stair landing. The lower two openings are almost at grade.
+  8259:{
+    id:"306-11",main:15,bearing:17,paint:"e6e4de 525957 343d37 55554a",adjusted:true,
+    stucco:true,pattern:"six",floors:[1.06,10.68],windows:[],
+    entry:{x:14.11,doorX:14.21,steps:[14.14,4.81,1.01],span:5.66,landing:.95,
+      drive:[-70346,-6698,-70640,-6597],
+      projection:1.89,doorWidth:3.37,hoodHeight:8.91,hood:"hip",hoodRise:1.06,ridge:3.1,lite:true,rails:[],
+      finish:{riser:0x91887a,tread:0xaaa393}},
+  },
+  // The two views look diagonally across the same wall from opposite
+  // sides of Harvard Street. The canopy already has a roof in Walk.
+  5960:{
+    id:"440-18",main:21,bearing:204,paint:"914f42 bebab1 373e43 9caaac",masonry:"#ebcbc2",adjusted:true,
+    floors:[.2,6.17,14.91,23.65],windows:[],pattern:"slider",
+    lobby:{hood:[24,23,25],x:29.63,w:7.21,head:30.29,rails:[7.09,13.33,15.14,21.99,30.29]},
+  },
+  11876:{
+    id:"92-60",main:37,bearing:64,paint:"b0a589 f2ecde 25343a 252a34",floors:[5.32,15.76,25.56],
+    sherman:true,windows:[],colors:[[[48,49,50,51,52,57,58,59,60,61,62],"#343d4b"],
+      [[32,33,34,40,41,42,76,77,78,79],"#eee9df"]],
+  },
+  6225:{
+    id:"436-4",main:14,bearing:28,paint:"e3b969 f5e6c6 793438 744239",floors:[6.12,17.8,27.6],windows:[],
+    bay:{x:17.21,width:6.29,face:0,bottom:18.92,top:25.5,depth:.5,rise:.11,
+      lights:[[19.25,5.55,0,2.87]],panels:true},
+    porch:{face:24,width:24.83,returns:[23,22],open:1,cap:17.8,depthRight:3.79,
+      closeBay:[[15,93],[16,28,0,.978]],steps:[17.86,9.23,7.51],doors:[13.86],doorWidth:3.86,
+      groundLite:false,groundPaint:0x37292a,backSurround:6.37,iron:true,tread:0x753f3c,riser:0xe6d6b9,
+      posts:[1.12,10.31,11.72,22.98,24.36],post:.46,turned:true,
+      piers:[[1.12,2.18],[11.01,3.01],[23.62,2.32]],apron:"lattice",rail:false,roofDoor:9.2},
+  },
+  12396:{
+    id:"64-21",main:8,bearing:88,paint:"554b56 efe9da 432e38",floors:[3.55,12.31],windows:[],
+    porch:{face:12,width:19.88,partial:9.818,returns:[null,18],closeBay:[[13,178]],
+      open:1,cap:11.316,backEave:13.207,posts:[.36,4.26,9.77],post:.32,apron:"lattice",
+      steps:[6.91,4.64,7.27],doors:[7.34],doorWidth:3.43,groundLite:false},
+  },
+  // Both Ellery flights have their own City steps polygon. They lead
+  // through separate breaks in the rail under a single sloping roof.
+  6532:{
+    id:"384-28",main:26,bearing:116,paint:"d3cdc5 756359 463731 ece8df",floors:[3.56,14.18],windows:[],
+    porch:{face:14,width:16.95,returns:[13,15],open:1,cap:13.746,backEave:16.746,
+      steps:[3.32,3.43,3.5],secondSteps:[14.72,3.94,3.69],doors:[3.35,14.21],
+      posts:[.34,5.63,11.89,16.62],post:.29,apron:"lattice",turned:true},
+  },
+  // The winter view at 10 Ellery is monochrome. The dark field and
+  // pale casings are visible, the hues are illustrative.
+  5668:{
+    id:"453-23",main:10,bearing:295,paint:"918780 bfb4a9 352d2b eae5d9",floors:[5.36,16.8],
+    pattern:"six",windows:[],
+    entry:{x:4.71,steps:[5.6,4.65,5.24],span:7.56,landing:1.12,doorWidth:3.77,
+      hoodHeight:14.8,projection:2.11,pilasters:true,surround:5.85,sideLights:true,
+      railColor:0x373033,finish:{iron:true},lite:true},
+  },
+  // The porch is inside the older front gable. The columns sit in
+  // front of the two windows, with the steps at the far right.
+  5369:{
+    id:"462-31",main:17,bearing:118,paint:"b4aca1 ece8e0 483d36",floors:[3.81,15.24],windows:[],
+    porch:{face:17,width:24.22,depth:6.2,returns:[16,13],shared:[16,13],open:1,cap:16.06,
+      doors:[20.99],doorWidth:3.85,posts:[1.07,8.57,16.4,23.29],turned:true,post:.98,
+      steps:[20.24,4.43,5.91],rail:false,apron:0x85796e,groundLite:false,
+      backWindows:[[6.43,3.99,1,{sill:1.91,h:6.19}],[14.68,2.97,1,{sill:2.14,h:5.81}]]},
+  },
+  5403:{
+    id:"462-4",main:0,bearing:118,paint:"99938d e7e4de 343535",floors:[4.37,13.23],windows:[],
+    porch:{face:4,width:24.93,returns:[6,5],open:0,doors:[22.26],doorWidth:3.53,
+      steps:[22.27,4.65,6.81],apron:0x847b70,post:.39,railColor:0x4a413d,groundLite:"french",
+      balcony:[22.31,.29,7.86,16.05,24.61]},
+  },
+  8890:{
+    id:"261-17",main:20,bearing:58,paint:"e9dfca f8f3e7 242623",floors:[3.47,14.56],
+    pattern:"six",windows:[],
+    entry:{x:20.56,doorX:19.91,steps:[20.59,5.78,4.55],span:8.11,landing:1.74,inset:1.47,
+      piers:.68,lintel:1.15,hood:false,hoodHeight:11.83,doorWidth:3.68,lite:"french",rails:[]},
+  },
+  9733:{
+    id:"239-8",main:3,bearing:37,paint:"867065 e7e2d6 6a3528",floors:[5.72,16.91],
+    pattern:"six",windows:[],gambrel:true,
+    colors:[[[3],"#d5cdba","#785f52"]],
+    entry:{x:18.56,steps:[18.56,9.82,4.07],span:11.47,landing:4.19,projection:5.44,
+      hoodHeight:15.21,hood:"hip",doorWidth:3.67,transom:1.19,lights:5,surround:7.35,
+      sideLights:true,posts:true,post:.41,lite:false,rails:[],finish:{tread:0xa49787}},
+  },
+  11269:{
+    id:"150-13",main:3,bearing:301,paint:"e5e3dc f8f6ed 383631",floors:[2.37,11.82],
+    pattern:"six",windows:[],
+    porch:{face:7,width:18.23,returns:[6,8],open:1,cap:10.18,doors:[3.42],doorWidth:3.16,
+      steps:[3.29,4.07,3.8],posts:[.27,6.2,12.18,17.94],post:.47,rail:false,apron:0x7c736c,
+      backWindows:[[8.69,2.94,1,{sill:1.74,h:5.28}],[14.55,2.93,1,{sill:1.88,h:5.39}]]},
+  },
+  11318:{
+    id:"141-30",main:13,bearing:148,paint:"92999a f0ede5 faf8ef",floors:[5.57,14.75],windows:[],
+    entry:{x:6.21,doorX:3.72,steps:[3.35,4.58,6.38],landing:4.16,span:10.83,
+      inset:3.88,hood:false,hoodHeight:14.19,doorWidth:3.02,screen:[6.68,11.51],
+      finish:{riser:0xa9a19a,tread:0x777b7f}},
+  },
+  // The archive view at 232 Norfolk is monochrome. The siding tone
+  // is an estimate. Its flanking bays are already in the City shell.
+  5493:{
+    id:"456-27",main:13,bearing:297,paint:"86878a f3f1eb 413e3e",floors:[2.04,13.03,23.96],windows:[],
+    entry:{x:9.34,steps:[9.07,5.58,2.75],span:6.02,landing:1.49,inset:2.32,transom:1.05,
+      hood:false,hoodHeight:11.09,doorWidth:4.44,lite:"french"},
+    bay:{x:9.44,width:9.73,face:9.73,depth:1.11,bottom:13.68,top:21.46,pediment:true,
+      panels:true,lights:[[14.68,6.23,8.49,0,2]]},
+  },
+  5608:{
+    id:"448-34",main:7,bearing:200,paint:"e7d785 f4f2e8 63997a",
+    floors:[4.38,14.1],windows:[],
+    entry:{x:27.04,steps:[26.4,4.33,4.31],landing:1.94,span:5.99,hood:"pediment",
+      hoodHeight:12.68,projection:2.8,posts:true,post:.34,doorWidth:3.78,railColor:0x303036,
+      finish:{iron:true,riser:0x904a38,tread:0xa4654c}},
+    bays:[
+      {x:7.99,width:10.94,face:10.94,depth:1.4,bottom:4.55,top:12.87,panels:true,
+        lights:[[6.34,5.58,9.5,0,3,"parlor"]]},
+      {x:7.99,width:10.94,face:10.94,depth:1.4,bottom:15.86,top:22.19,panels:true,
+        brackets:[-4,0,4],lights:[[16.2,5.36,9.78,0,3,"parlor"]]},
+    ],
+  },
+  7403:{
+    id:"347-13",main:5,bearing:294,paint:"34465a f4f1eb 419fb2",floors:[1.67,11.52],windows:[],
+    entry:{x:4.86,steps:[4.86,4.77,1.86],landing:1.14,span:5.32,projection:1.72,
+      hoodHeight:10.35,pilasters:true,doorWidth:3.47,lite:false},
+  },
+  7523:{
+    id:"342-10",main:2,bearing:114,paint:"c2ad90 f6f2eb 242222",floors:[2.33,12.6],windows:[],
+    entry:{x:19.51,steps:[19.44,4.55,3],span:5.03,landing:1.92,hood:false,doorWidth:4.2},
+    moreEntries:[{wall:1,bearing:204,x:27.71,steps:[28,5.31,2.3],span:5.62,
+      landing:1.76,hood:false,doorWidth:3.67}],
+    bay:{x:6.79,width:8.22,face:8.22,depth:1.69,bottom:12.76,top:21.07,rise:.51,
+      panels:true,brackets:[-3.31,3.31],lights:[[14.35,5.81,6.73,0,3]]},
+  },
+  7642:{
+    id:"342-2",main:6,bearing:113,paint:"797f88 f8f5ef b79651",floors:[4.15,13.54],
+    colors:[[[6],"#797f88","#ab7450"]],windows:[],
+    entry:{x:18.88,steps:[18.88,2.65,6.33],stairSide:"left",landing:2.91,span:6.64,
+      hood:"pediment",hoodHeight:12.86,projection:3.08,doorWidth:3.67,lite:true,
+      finish:{iron:true,riser:0x78462c,tread:0x985a38},railColor:0x222327,apron:0x754932},
+  },
+  // The photo on the 265 Norfolk lot shows the street building, 267.
+  // The larger rear building has a different ID and address points.
+  5955:{
+    id:"441-12",addresses:[31381],main:0,bearing:113,paint:"725767 f7f3ea efb424 f2f0e8",
+    floors:[1.5,11.26],windows:[],
+    entry:{x:19.99,steps:[20.08,6.03,3.66],landing:1.55,span:7.53,projection:2.51,
+      hoodHeight:11.11,lite:false,doorWidth:3.57,sideLights:true,surround:5.69,lights:5,
+      transom:.9,finish:{riser:0xd1c8b8,tread:0xa79784}},
+  },
+  5995:{
+    id:"456-7",main:8,bearing:293,paint:"dad294 f8f5e9 e6ddbd",
+    floors:[1.23,11.82,22.53,33.13],windows:[],
+    entry:{x:39.88,steps:[39.88,4.41,1.14],inset:2.26,landing:1.06,span:5.4,projection:2.78,
+      hood:"pediment",hoodHeight:10.31,doorWidth:3.72,pilasters:true,rails:[]},
+  },
+  14050:{
+    id:"649-23",main:1,bearing:129,paint:"f1e1b5 f6f5ec 222c36",floors:[2.08],windows:[],
+    entry:{underHood:[4,6,5],x:17.28,steps:[17.77,5.68,2.11],landing:2.43,span:6.24,
+      projection:2.84,hood:"pediment",hoodHeight:10.28,doorWidth:3.64,sideLights:true,
+      rails:[],apron:0x968879,finish:{riser:0x90847b,tread:0xa5968d}},
+  },
+  14435:{
+    id:"588-1",main:0,bearing:24,paint:"a38e8a 75655b b44e5c 30292a",
+    floors:[3.57,12.64],windows:[],
+    entry:{underHood:[12,14,13],x:6.68,steps:[5.18,5.74,4.44],span:7.98,landing:2.43,
+      doorWidth:3.49,hoodHeight:12.91,projection:2.25,pilasters:true,lite:false,sideLights:true,
+      surround:5.85,finish:{riser:0x9d928c,tread:0xb2a7a0}},
+    bay:{x:17.79,width:10.56,face:6.22,depth:2.22,bottom:2.87,top:21.92,rise:.54,
+      lights:[[4.26,5.62,3.61,1.88],[14.25,5.82,3.57,1.87]]},
+  },
   3968:{
     id:"704-23",main:2,bearing:218,paint:"b4b9bd f5f1e7 302a28",floors:[1.86,12.19],
     entry:{steps:[4.58,3.89,1.92],x:3.28,landing:1.92,span:6.17,projection:2.31,hoodHeight:11.72,

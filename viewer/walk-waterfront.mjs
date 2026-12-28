@@ -48,3 +48,18 @@ export function walkWaterfront(modelFor) {
       return full;
     });
 }
+
+// Some older studies have a tower on a much wider podium. The peak is
+// unsuitable for extruding the whole parcel. Reuse the same registered
+// triangles as the waterfront when that record is already on hand.
+const profiles = new WeakMap();
+export function waterfrontProfile(records, b) {
+  const record = records?.get(b[4]);
+  if (!record || record[7] !== b[0] || !record[5]) return;
+  if (!profiles.has(record)) profiles.set(record, {
+    vertices: Float32Array.from(record[5], n => n / 10),
+    index: record[6],
+    floor: 0,
+  });
+  return profiles.get(record);
+}

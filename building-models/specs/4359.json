@@ -1,0 +1,454 @@
+{
+ "address": "119 Pearl St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4359,
+ "lot": "103-67",
+ "building_id": "660-34",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762676.0441292882,
+   2957162.898496997
+  ],
+  "x_axis_deg": 141.7332691382107,
+  "z0_navd88_ft": 11.679766666666488
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/16/98.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "1a3efc4926cc46d16b8ad6f3f0d85314037d6f2296036c76d08976e02850bcaf"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_6189_20312.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6189",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK-VENEER"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4,752"
+     ],
+     [
+      "Year Built",
+      "1963"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1584.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      25.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      3168.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c271467c66ac89a5c228c713e372bab8261108a2",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1551,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.03,
+   "within_1ft": 0.992,
+   "over_3ft": 0.005,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1551,
+   "covered": 1.0,
+   "median_ft": 0.98,
+   "bias_ft": 0.98,
+   "within_1ft": 0.509,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1571,
+   "assessor_sqft": 1584,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 97
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "119 Pearl St",
+  "notes": [
+   "Walls come from the City outline. Roof heights come from level areas in the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.7,
+    17.1,
+    22.9
+   ],
+   "A.fr": [
+    -24.7,
+    -16.9,
+    22.9
+   ],
+   "A.bl": [
+    24.8,
+    17.1,
+    22.9
+   ],
+   "A.br": [
+    24.8,
+    -16.9,
+    22.9
+   ],
+   "c1.fl": [
+    1.4,
+    1.6,
+    26.6
+   ],
+   "c1.fr": [
+    1.4,
+    -1.7,
+    26.6
+   ],
+   "c1.bl": [
+    4.7,
+    1.6,
+    26.6
+   ],
+   "c1.br": [
+    4.7,
+    -1.7,
+    26.6
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      24.1,
+      16.3
+     ],
+     [
+      24.1,
+      -16.3
+     ],
+     [
+      -24.1,
+      -16.3
+     ],
+     [
+      -24.1,
+      16.3
+     ]
+    ],
+    "top": 22.9,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.59,
+    "note": "level roof area from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     1.5,
+     4.7,
+     -1.7,
+     1.6
+    ],
+    "z": [
+     21.9,
+     26.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.28,
+     -9.64,
+     0.0,
+     9.64,
+     19.28
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     16.3,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.28,
+     -9.64,
+     0.0,
+     9.64,
+     19.28
+    ],
+    "width": 2.9,
+    "z": [
+     14.95,
+     20.15
+    ],
+    "turn": [
+     0.0,
+     16.3,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.87,
+     10.87
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -24.1,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.87,
+     0.0,
+     10.87
+    ],
+    "width": 2.9,
+    "z": [
+     14.95,
+     20.15
+    ],
+    "turn": [
+     -24.1,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.28,
+     -9.64,
+     0.0,
+     9.64,
+     19.28
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -16.3,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -19.28,
+     -9.64,
+     0.0,
+     9.64,
+     19.28
+    ],
+    "width": 2.9,
+    "z": [
+     14.95,
+     20.15
+    ],
+    "turn": [
+     0.0,
+     -16.3,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.87,
+     0.0,
+     10.87
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     24.1,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.87,
+     0.0,
+     10.87
+    ],
+    "width": 2.9,
+    "z": [
+     14.95,
+     20.15
+    ],
+    "turn": [
+     24.1,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -24.1,
+    "box": [
+     -1.6,
+     1.6,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -24.1,
+    "z": 2.8,
+    "span": [
+     -2.3,
+     2.3
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#9c7464",
+   "trim": "#dcdcd8",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

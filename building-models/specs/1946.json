@@ -1,0 +1,522 @@
+{
+ "address": "3 Wendell St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 1946,
+ "lot": "156-99",
+ "building_id": "214-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   759188.701451,
+   2964487.5194197614
+  ],
+  "x_axis_deg": 85.58878378319918,
+  "z0_navd88_ft": 21.456649999999883
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/50/06.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "2d817d7665808717f44f48f51690e7c6e1ede85da56690339b9f93c7a2f8ffbc"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_12570_14796.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/12570",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE THREE FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Hip"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,775"
+     ],
+     [
+      "Year Built",
+      "1890"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      859.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      28.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      80.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      664.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      105.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      896.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      195.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "17ed41b5a593133b8e35e5ec518a538184dd716b",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 548,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.02,
+   "within_1ft": 0.991,
+   "over_3ft": 0.009,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 548,
+   "covered": 1.0,
+   "median_ft": 0.58,
+   "bias_ft": -0.57,
+   "within_1ft": 0.876,
+   "over_3ft": 0.009
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 916,
+   "assessor_sqft": 859,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 66
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "3 Wendell St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.2,
+    14.1,
+    22.8
+   ],
+   "A.fr": [
+    -17.2,
+    -14.4,
+    22.8
+   ],
+   "A.bl": [
+    18.3,
+    14.1,
+    22.8
+   ],
+   "A.br": [
+    18.3,
+    -14.4,
+    22.8
+   ],
+   "A.r0": [
+    -3.9,
+    -0.2,
+    30.8
+   ],
+   "A.r1": [
+    4.1,
+    -0.2,
+    31.0
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -16.43,
+      -13.43
+     ],
+     [
+      -16.43,
+      0.1
+     ],
+     [
+      -18.64,
+      2.31
+     ],
+     [
+      -18.73,
+      9.61
+     ],
+     [
+      -16.39,
+      13.03
+     ],
+     [
+      17.33,
+      13.13
+     ],
+     [
+      17.33,
+      -13.33
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5357,
+       0.0396,
+       32.4922
+      ],
+      [
+       -0.0047,
+       -0.5578,
+       30.7933
+      ],
+      [
+       0.0079,
+       0.57,
+       31.174
+      ],
+      [
+       -0.5651,
+       0.0049,
+       33.3265
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.01,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.25,
+     0.0,
+     11.25
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.45,
+     -13.38,
+     90.17
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.25,
+     0.0,
+     11.25
+    ],
+    "width": 2.9,
+    "z": [
+     15.08,
+     20.28
+    ],
+    "turn": [
+     0.45,
+     -13.38,
+     90.17
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.62,
+     6.61
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     17.33,
+     -0.1,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.62,
+     6.61
+    ],
+    "width": 2.9,
+    "z": [
+     15.19,
+     20.39
+    ],
+    "turn": [
+     17.33,
+     -0.1,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.24,
+     0.0,
+     11.24
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.47,
+     13.08,
+     -89.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -11.24,
+     0.0,
+     11.24
+    ],
+    "width": 2.9,
+    "z": [
+     15.19,
+     20.39
+    ],
+    "turn": [
+     0.47,
+     13.08,
+     -89.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -17.56,
+     11.32,
+     -34.38
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     14.92,
+     20.12
+    ],
+    "turn": [
+     -17.56,
+     11.32,
+     -34.38
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -18.69,
+     5.96,
+     0.71
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     14.8,
+     20.0
+    ],
+    "turn": [
+     -18.69,
+     5.96,
+     0.71
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.43,
+     -6.67,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.08,
+     20.28
+    ],
+    "turn": [
+     -16.43,
+     -6.67,
+     0.0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#c46434",
+   "trim": "#4c5c5c",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

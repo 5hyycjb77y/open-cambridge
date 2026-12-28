@@ -1,0 +1,676 @@
+{
+ "address": "135 Western Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17804,
+ "lot": "124-25",
+ "building_id": "572-48",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761955.7643672336,
+   2958340.957501546
+  ],
+  "x_axis_deg": 96.44257935979233,
+  "z0_navd88_ft": 11.712574999999791
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0145/IMG_4450_145355.JPG",
+    "taken": "2022-12-27",
+    "server_date": null,
+    "sha256": "eff0bf51065b108fc3939408d231897ae8054da0d27c63db3aac465bb3a9a997"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9565",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1625.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      118.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      713.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      1553.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      276.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1553.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "a41a376d14647741af19fbd017f9689047ea955e",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1134,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.0,
+   "within_1ft": 0.922,
+   "over_3ft": 0.075
+  },
+  "walk_today": {
+   "returns": 1134,
+   "covered": 0.94,
+   "median_ft": 1.65,
+   "bias_ft": -0.83,
+   "within_1ft": 0.436,
+   "over_3ft": 0.121
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2011,
+   "assessor_sqft": 1625,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 98
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "135 Western Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -39.8,
+    12.5,
+    23.6
+   ],
+   "A.fr": [
+    -39.8,
+    -12.8,
+    23.9
+   ],
+   "A.bl": [
+    -2.2,
+    12.5,
+    23.6
+   ],
+   "A.br": [
+    -2.2,
+    -12.8,
+    23.9
+   ],
+   "A.r0": [
+    -39.8,
+    -0.4,
+    33.3
+   ],
+   "A.r1": [
+    -2.2,
+    -0.4,
+    33.3
+   ],
+   "B.fl": [
+    -2.2,
+    12.5,
+    19.4
+   ],
+   "B.fr": [
+    -2.2,
+    -12.8,
+    14.5
+   ],
+   "B.bl": [
+    35.5,
+    12.5,
+    19.4
+   ],
+   "B.br": [
+    35.5,
+    -12.8,
+    14.5
+   ],
+   "B.r0": [
+    -2.2,
+    3.4,
+    25.8
+   ],
+   "B.r1": [
+    35.5,
+    3.4,
+    25.8
+   ],
+   "C.fl": [
+    -23.1,
+    15.5,
+    12.7
+   ],
+   "C.fr": [
+    -23.1,
+    12.5,
+    13.1
+   ],
+   "C.bl": [
+    35.5,
+    15.5,
+    12.7
+   ],
+   "C.br": [
+    35.5,
+    12.5,
+    13.1
+   ],
+   "c1.fl": [
+    -22.2,
+    15.5,
+    23.4
+   ],
+   "c1.fr": [
+    -22.2,
+    12.3,
+    23.4
+   ],
+   "c1.bl": [
+    -15.9,
+    15.5,
+    23.4
+   ],
+   "c1.br": [
+    -15.9,
+    12.3,
+    23.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -39.8,
+    "z": 2.6,
+    "span": [
+     4.6,
+     9.5
+    ],
+    "count": 5,
+    "run": 0.88,
+    "back": 1.2999999999999972,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -1.37,
+      -11.45
+     ],
+     [
+      -3.02,
+      -11.46
+     ],
+     [
+      -3.07,
+      14.75
+     ],
+     [
+      34.18,
+      14.47
+     ],
+     [
+      34.74,
+      -16.05
+     ],
+     [
+      -1.67,
+      -15.67
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0112,
+       -0.6983,
+       28.2895
+      ],
+      [
+       0.0137,
+       0.744,
+       23.6583
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -38.56,
+      -11.65
+     ],
+     [
+      -38.56,
+      11.17
+     ],
+     [
+      -21.82,
+      11.27
+     ],
+     [
+      -21.92,
+      14.67
+     ],
+     [
+      -2.99,
+      14.75
+     ],
+     [
+      -2.94,
+      -11.46
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0044,
+       -0.7683,
+       33.3622
+      ],
+      [
+       -0.0013,
+       0.7795,
+       33.7919
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.4,
+    "z": [
+     5.5,
+     10.08
+    ],
+    "turn": [
+     -1.52,
+     -13.56,
+     -4.07
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.65,
+     -4.55,
+     4.55,
+     13.65
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.08
+    ],
+    "turn": [
+     16.54,
+     -15.86,
+     89.4
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.18,
+     0.0,
+     10.18
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.29
+    ],
+    "turn": [
+     34.46,
+     -0.79,
+     -178.95
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.97,
+     -4.66,
+     4.66,
+     13.97
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     15.55,
+     14.61,
+     -90.43
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.36,
+     -4.45,
+     4.45,
+     13.36
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -20.75,
+     -11.55,
+     90.31
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -13.36,
+     -4.45,
+     4.45,
+     13.36
+    ],
+    "width": 2.9,
+    "z": [
+     15.88,
+     21.08
+    ],
+    "turn": [
+     -20.75,
+     -11.55,
+     90.31
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.73,
+     4.73
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -12.46,
+     14.71,
+     -89.76
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -4.73,
+     4.73
+    ],
+    "width": 2.9,
+    "z": [
+     14.5,
+     19.7
+    ],
+    "turn": [
+     -12.46,
+     14.71,
+     -89.76
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.8,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -21.87,
+     12.97,
+     1.68
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 1.8,
+    "z": [
+     14.5,
+     19.7
+    ],
+    "turn": [
+     -21.87,
+     12.97,
+     1.68
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -30.19,
+     11.22,
+     -89.66
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.8,
+     21.0
+    ],
+    "turn": [
+     -30.19,
+     11.22,
+     -89.66
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 6 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.71
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -38.56,
+     -0.24,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "B wall 6 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.71,
+     5.71
+    ],
+    "width": 2.9,
+    "z": [
+     15.81,
+     21.01
+    ],
+    "turn": [
+     -38.56,
+     -0.24,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -38.56,
+    "box": [
+     3.87,
+     7.07,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -38.56,
+    "z": 2.8,
+    "span": [
+     3.17,
+     7.77
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#74747c",
+   "trim": "#e8e8e8",
+   "roof": "#4c4c50"
+  },
+  "fill": false
+ }
+}

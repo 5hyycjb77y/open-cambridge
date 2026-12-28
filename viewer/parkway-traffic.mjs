@@ -226,9 +226,15 @@ export function parkwayTraffic(scene, mobile, sun = new T.Vector3(0, 1, 0)) {
       if (!frustum.intersectsSphere(sphere)) continue;
       // The user can roam anywhere on foot. Keep a clear personal space
       // even for a camera deliberately placed in the path of a vehicle.
-      const along = Math.abs(dx * Math.sin(p.yaw) + dy * Math.cos(p.yaw));
-      const side = Math.abs(dx * Math.cos(p.yaw) - dy * Math.sin(p.yaw));
-      const clearance = Math.max(along - (p.bus ? 20 : 8), side - (p.bus ? 5 : 3.45));
+      const room = (dx, dy) => Math.max(
+        Math.abs(dx * Math.sin(p.yaw) + dy * Math.cos(p.yaw)) - (p.bus ? 20 : 8),
+        Math.abs(dx * Math.cos(p.yaw) - dy * Math.sin(p.yaw)) - (p.bus ? 5 : 3.45));
+      let clearance = room(dx, dy);
+      // In third person, also keep clear of the character and its camera's line of sight.
+      if (areas.walker) {
+        const [x, y] = areas.walker;
+        for (const k of [0.5, 1]) clearance = Math.min(clearance, room(p.x - a - (x - a) * k, p.y - b - (y - b) * k));
+      }
       p.fade *=
         T.MathUtils.smoothstep(clearance, 0.42, 1.95) *
         (1 - T.MathUtils.smoothstep(distance, range * 0.76, range));

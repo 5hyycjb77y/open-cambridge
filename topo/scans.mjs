@@ -15,8 +15,8 @@ export const VIEW = view(GRID);
 
 export function scan(value) {
   if (Object.hasOwn(others, value)) {
-    const {label, kind, credit, file, grid} = others[value];
-    return {year: label, kind, credit, url: `topo/${file}`, view: view(grid), tiled: true};
+    const {kind, credit, file, grid} = others[value];
+    return {year: value.slice(0, 4), kind, credit, url: file.startsWith("https:") ? file : `topo/${file}`, view: view(grid), tiled: true};
   }
   const year = /^usgs-(1886|1900|1943|1949|1956|1970|1977|1978)$/.exec(value)?.[1];
   return year ? {year, kind: `USGS ${KINDS[year] || "map"}`, url: `topo/scans/${year}.webp`, view: VIEW, credit: "U.S. Geological Survey"} : null;

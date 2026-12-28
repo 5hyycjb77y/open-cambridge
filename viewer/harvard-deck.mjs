@@ -147,7 +147,7 @@ for (let t = 67, wide = false; t < BOSTON - 45; wide = !wide) {
 
 // Steel girders with curved lower edges, brackets under the walks, bearings
 // and dark masonry piers. Heights here are below the deck at each station.
-export function underside(parent, { mid, grade, eye, mobile }) {
+export function underside(parent, { mid, grade, eye, mobile, backdrop = false }) {
   const p = [], c = [], ix = [], tint = new T.Color();
   function face(corners, color) {
     const i = p.length / 3;
@@ -166,12 +166,14 @@ export function underside(parent, { mid, grade, eye, mobile }) {
     face(b, cap);
   }
   const steel = 0x73756d, dark = 0x4b4e4a, stone = 0x5b554c, wet = 0x3b3933, ledge = 0x777064;
-  const lines = [-30.5, -18.5, -6, 6, 18.5, 30.5];
+  // Seen from across the river the outer girders hide the inner steel.
+  // Keep the profile of each span and the same stepped masonry below it.
+  const lines = backdrop ? [-30.5, 30.5] : [-30.5, -18.5, -6, 6, 18.5, 30.5];
   const ends = [shore(0) - 1, ...piers, BOSTON + 2];
   const depth = (f) => 3.7 + 3.9 * (2 * f - 1) ** 2;
   for (let i = 1; i < ends.length; i++) {
     const a = ends[i - 1], b = ends[i], far = Math.max(a - eye, eye - b, 0) > (mobile ? 500 : 900);
-    const n = far ? 6 : 12;
+    const n = backdrop ? 4 : far ? 6 : 12;
     for (let k = 0; k < n; k++) {
       const f = k / n, g = (k + 1) / n, s = a + (b - a) * f, e = a + (b - a) * g;
       const at = (t, d, h) => [t, mid(t) + d, grade(t) + h];
@@ -182,7 +184,7 @@ export function underside(parent, { mid, grade, eye, mobile }) {
         const outer = Math.abs(d) > 30;
         face([at(s, d, -0.5), at(e, d, -0.5), at(e, d, -depth(g)), at(s, d, -depth(f))], outer ? steel : dark);
         face([at(s, d - 0.7, -depth(f)), at(e, d - 0.7, -depth(g)), at(e, d + 0.7, -depth(g)), at(s, d + 0.7, -depth(f))], dark);
-        if (!outer || (far && k % 2)) continue;
+        if (backdrop || !outer || (far && k % 2)) continue;
         // A stiffener and the bracket that carries the edge of the walk.
         const o = Math.sign(d), q = d + 0.3 * o;
         if (k % 2 === 0) {
@@ -225,4 +227,5 @@ export function underside(parent, { mid, grade, eye, mobile }) {
   mesh.name = "Bridge girders and piers";
   mesh.receiveShadow = true;
   parent.add(mesh);
+  return mesh;
 }

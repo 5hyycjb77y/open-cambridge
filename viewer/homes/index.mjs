@@ -2,8 +2,11 @@ import links from "./links.json" with { type:"json" };
 import { current, sameHouse } from "./identity.mjs";
 import { roofDetails } from "./roofs.mjs";
 import { roofFinishes } from "./finishes.mjs";
+import { seatedRoof, signature } from "./roof-levels.mjs";
+import { windowMask } from "./overlap.mjs";
 import { readings } from "./openings.mjs";
-import { flatEntry } from "./entrance.mjs";
+import { chimney, fanPanel } from "./masonry.mjs";
+import { crossLanding, flatEntry } from "./entrance.mjs";
 import { paths } from "./paths.mjs";
 import rows from "./rows.json" with { type:"json" };
 import { studies } from "./studies.mjs";
@@ -11,17 +14,27 @@ import { houseBatch } from "./batch.mjs";
 import { planes, wallFrame, supported } from "./frame.mjs";
 import { elevations, gambrel } from "./elevations.mjs";
 import { porch } from "./porch.mjs";
+import { reservoir } from "./reservoir.mjs";
+import { huron } from "./huron.mjs";
+import { meacham } from "./meacham.mjs";
 import { windowGroup } from "./joinery.mjs";
 import { cantedBay } from "./bay.mjs";
 import { dormers } from "./dormers.mjs";
 import { steepRoof } from "./mansards.mjs";
 import { fishScaleShingles } from "./shingles.mjs";
-import { homeEntrance } from "./streets.mjs";
+import { homeEntrance, homeEntranceSteps } from "./streets.mjs";
 import { groundAt } from "./grade.mjs";
-import { neighbors } from "./neighbors.mjs";
-import { residentialShell, residentialWing } from "./scope.mjs";
+import { neighborRange, neighbors } from "./neighbors.mjs";
+import { residentialShell, residentialWing, separateWing } from "./scope.mjs";
 import { exteriorSource } from "./evidence.mjs";
 import { terrace } from "./terrace.mjs";
+import { sherman } from "./sherman.mjs";
+import { brattle } from "./brattle.mjs";
+import { dana } from "./dana.mjs";
+import { glassLobby, slider } from "./apartment.mjs";
+import { unionHouse, fixedLight, unionGate } from "./union-house.mjs";
+import { bolton } from "./bolton.mjs";
+import { mainStreet } from "./main-street.mjs";
 import { outbuilding, finishOutbuilding, roofColor } from "../outbuildings/index.mjs";
 
 const eligible = new Set(rows);
@@ -31,11 +44,16 @@ function paint(spec) {
   return spec.masonry ? {wall,trim,accent,sash,masonry:spec.masonry} : {wall,trim,accent,sash};
 }
 
-export function match(b, lots) {
+export function match(b, lots, adjusted=true, model) {
   if (!current || !eligible.has(b[4]) || !residentialShell(b)) return;
   const spec = studies[b[4]];
+  if (spec?.mesh && model!==undefined && (!model || signature(model)!==spec.mesh)) return;
+  // These openings were read against the adjusted eave. An altered
+  // tile must also retire the facade until both can be checked again.
+  if (spec?.adjusted && !adjusted) return;
   if (!b.residential) {
-    if (!residentialWing(b,lots) || !b[5].every(([i])=>eligible.has(lots[i].main[4]))) return;
+    if (!residentialWing(b,lots) || !b[5].every(([i])=>
+      eligible.has(lots[i].main[4]) || separateWing(b,lots[i].main))) return;
     // An individually addressed wing may have observed doors. With no
     // separate address evidence retain the usual doorless treatment.
     if (!spec?.addresses) return { wing:true, steep:steepRoof(b) };
@@ -45,7 +63,13 @@ export function match(b, lots) {
   return { spec, source:exteriorSource(b[4]), paint:paint(spec), steep:steepRoof(b) };
 }
 
-function front(b, faces, style, spec, batch, streets, fine, riseAt) {
+export function houseOpenings(group,lots,hasModel,frontages,other) {
+  const b=group.find(b=>b[4]===15473);
+  if (!b || frontages?.has(b[4]) || !hasModel(b[4]) || !match(b,lots)?.spec?.unionHouse) return other;
+  return (...run)=>unionGate(...run) ?? other?.(...run);
+}
+
+function front(b, faces, style, spec, batch, streets, fine, riseAt, panels) {
   const walls = planes(faces), taken = new Set(), frames = new Map(), row = b[4];
   const { bearing, floors, porch:deck } = spec;
   function use(i, angle = bearing) {
@@ -69,16 +93,30 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt) {
   if (!main) return;
   if (spec.gambrel && !gambrel(main,brush(main))) return;
   const ctx = { walls, use, taken, faces, floors, bearing, brush, streets, seen, caps:[], finishes:new Map() };
+  if (spec.balconies) return mainStreet(ctx,main,spec.balconies,panels);
+  if (spec.huron) return huron(b,ctx,main,spec.porch,panels);
+  if (deck?.meacham) return meacham(b,ctx,main,spec,panels);
+  if (spec.bolton) return bolton(ctx,main,spec);
   if (spec.terrace) return terrace(b,ctx,spec);
-  const entry = deck ? porch(b,deck,ctx,main) : spec.noVisibleEntry ?
+  const entry = spec.unionHouse ? unionHouse(b,ctx,main,spec.unionHouse) :
+    deck?.reservoir ? reservoir(b,ctx,main,deck) :
+    deck?.crossLanding ? crossLanding(b,ctx,main,deck) :
+    spec.arch ? brattle(b,ctx,main,spec.arch,spec.garden) :
+    spec.dana ? dana(ctx,main,spec.dana) :
+    spec.lobby ? glassLobby(b,ctx,main,spec.lobby) :
+    spec.sherman ? sherman(b,ctx,main) : deck ? porch(b,deck,ctx,main) : spec.noVisibleEntry ?
     {frame:main,shell:faces} : flatEntry(b,spec.entry,ctx,main);
-  if (!entry) return;
+  if (!entry || (deck?.walk && !entry.stair?.mapped)) return;
+  for (const stack of spec.chimneys ?? []) chimney(brush(main),...stack);
   const { stair } = entry, { caps } = ctx;
   const bays=spec.bays ?? (spec.bay ? [spec.bay] : []);
   let shell = bays.length ? entry.shell.slice() : entry.shell;
   const entrances=stair ? [{stair,frame:entry.frame}] : [];
+  if (entry.second) entrances.push({stair:entry.second,frame:entry.secondFrame ?? entry.frame});
   for (const opt of spec.moreEntries ?? []) {
-    const next=flatEntry(b,opt,{...ctx,faces:shell},main);
+    const wall=opt.wall==null ? main : use(opt.wall,opt.bearing);
+    if (!wall) return;
+    const next=flatEntry(b,opt,{...ctx,faces:shell},wall);
     if (!next) return;
     shell=next.shell;
     entrances.push({stair:next.stair,frame:next.frame});
@@ -112,6 +150,11 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt) {
     const f = use(i, angle);
     if (!f) return;
     const p = brush(f);
+    if (opt.fan) {
+      const [x,y,w,h]=opt.fan;
+      if (!(h>0 && h<=w/2 && w>1.8) || !supported(f,x,w+1.2,y-.1,y+h+.54)) return;
+      fanPanel(p,x,y,w,h);
+    }
     if (opt.cornice) {
       const w=f.width,h=f.reg.cut;
       const c=opt.cornice===true ? p.trim : opt.cornice;
@@ -144,10 +187,9 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt) {
       for (const y of [bottom,bottom+height-.13]) p.box(w/2,y,.14,w+.03,.141,.256,p.trim);
     }
     if (opt.base != null) {
-      const openings=i===spec.main && spec.entry?.inset ?
-        [spec.entry,...(spec.moreEntries ?? [])].map(({steps,span})=>[
-          steps[0]-span/2-.26,steps[0]+span/2+.26,
-        ]).sort(([a],[b])=>a-b) : [];
+      const openings=[spec.entry,...(spec.moreEntries ?? [])]
+        .filter(e=>e?.inset && (e.wall??spec.main)===i)
+        .map(({steps,span,x=steps[0]})=>[x-span/2-.26,x+span/2+.26]).sort(([a],[b])=>a-b);
       let start=0;
       for (const [end,next] of [...openings,[f.width,f.width]]) {
         const w=end-start, x=(start+end)/2;
@@ -159,8 +201,25 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt) {
         start=next;
       }
     }
-    for (const [x,y,w,h] of opt.vents ?? []) {
+    for (const [x,y,w,h,round] of opt.vents ?? []) {
       if (!supported(f,x,w,y,y+h)) return;
+      if (round) {
+        // Keep louver blades inside the rim, including at the two
+        // narrow ends. These are solid vents, with no lit glass.
+        p.disk(x,y,.144,w,h,p.trim);
+        p.disk(x,y+.144,.169,w-.288,h-.288,0x272628);
+        if (fine) {
+          for (let j=-3;j<=3;j++) {
+            const span=(w-.31)*Math.sqrt(1-(Math.abs(j)/4+.047)**2);
+            p.box(x,y+h/2+j*(h-.31)/8,.19,span,.05,.066,p.sash,0,-.31);
+          }
+          for (const s of [-1,1]) {
+            p.box(x+s*w/2,y+h/2-.085,.17,.454,.17,.138,p.trim);
+            p.box(x,y+h/2+s*h/2-.191,.17,.179,.382,.133,p.trim);
+          }
+        }
+        continue;
+      }
       p.box(x,y,.091,w,h,.101,0x6c6159);
       p.box(x,y+.072,.15,w-.162,h-.149,.042,0x2a2826);
       if (fine) for (let a=.21; a<h-.11; a+=.172)
@@ -171,10 +230,33 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt) {
       p.box(opt.leader,.07,.196,.218,height-.12,.238,p.trim);
       for (let y=2; y<height-.5; y+=8) p.box(opt.leader,y,.194,.277,.112,.269,0xada494);
     }
-    for (const [x,y,w,h,count=1,pattern=p.pattern] of openings) {
+    if (opt.screen) {
+      const [bottom,top,bays]=opt.screen, w=f.width-.53, h=top-bottom;
+      if (bays<1 || w/bays<1.2 || !supported(f,f.width/2,w,bottom-.31,top+.34)) return;
+      // A fine screen looks into a dark porch. It should not glow
+      // like a room at dusk or carry a second set of ordinary sash.
+      p.box(f.width/2,bottom,.086,w,h,.21,0x383636);
+      for (let j=0;j<=bays;j++) {
+        const x=.265+j*w/bays, edge=j===0 || j===bays;
+        p.box(x,bottom-.27,.189,edge ? .38 : .152,h+.55,.224,edge ? p.trim : 0x242329);
+      }
+      for (const y of [bottom-.21,top]) p.box(f.width/2,y,.117,w+.45,.24,.38,p.trim);
+      p.box(f.width/2,bottom+.51*h,.201,w,.115,.138,0x212023);
+      if (fine) for (let i=0;i<5;i++) p.box(f.width/2,bottom-1.21+i*.186,.093,w-.21,.114,.189,0x514d48);
+    }
+    for (const [x,y,w,h,count=1,pattern=opt.pattern??p.pattern] of openings) {
       if (!supported(f,x,w+.16,y-.18,y+h+.16)) return;
-      if (opt.shutters && !supported(f,x,w+2.27,y+.09,y+h-.08)) return;
-      if (!windowGroup(p,x,y,w,count,{ h,pattern,sill:0,z:opt.out??0,shutters:opt.shutters,
+      if (pattern==="transom") {
+        if (!fixedLight(p,x,y,w,h,count,opt.out)) return;
+        continue;
+      }
+      if (pattern==="slider") {
+        if (!slider(p,x,y,w,h,count)) return;
+        continue;
+      }
+      const shutters=opt.shutters && (opt.shutterTop==null || y<opt.shutterTop) && opt.shutters;
+      if (shutters && !supported(f,x,w+2.27,y+.09,y+h-.08)) return;
+      if (!windowGroup(p,x,y,w,count,{ h,pattern,sill:0,z:opt.out??0,shutters,
         trim:opt.trim })) return;
     }
   }
@@ -186,34 +268,43 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt) {
     const run=seen.find(([idx])=>idx===i);
     const stop=Math.min(1.75,floors[0]-.43,...(run?.[2] ?? []).map(w=>w[1]-.45));
     const w=f.width, h=f.reg.cut, p=brush(f);
+    if (spec.dana || deck?.reservoir && i>=38 && i<=47) continue;
     if (run?.[3]?.base == null && !spec.masonry && !spec.entry?.inset &&
         stop>.58 && supported(f,w/2,w-.09,.45,stop)) {
       p.footing(w/2,w,stop);
       p.box(w/2,stop-.04,.086,w,.16,.195,p.trim);
     }
-    if (spec.masonry || w<4.5 || f.reg.lo>1.4 || h<8) continue;
+    if (spec.masonry || spec.stucco || spec.unionHouse || w<4.5 || f.reg.lo>1.4 || h<8) continue;
     const base=run?.[3]?.base ?? Math.max(.24,stop);
-    for (const x of [.184,w-.184]) {
-      if (supported(f,x,.309,base,h-.34))
-        p.box(x,base,.065,.365,h-base-.22,.176,p.trim);
+    const width=run?.[3]?.corner ?? .365, a=width/2+.0015;
+    for (const x of [a,w-a]) {
+      if (supported(f,x,width-.056,base,h-.34)) {
+        p.box(x,base,.065,width,h-base-.22,.176,p.trim);
+        if (width>.8) {
+          p.box(x,h-2.52,.136,width+.22,.31,.346,p.trim);
+          p.box(x,h-2.21,.167,width+.39,.15,.433,p.trim);
+          p.box(x,h-2.06,.105,width,1.57,.31,p.trim);
+        }
+      }
     }
   }
   const relief = faces.filter(f => !taken.has(f[2]));
   if (ctx.returnFaces) relief.push(...ctx.returnFaces);
   const { finishes }=ctx;
   if (spec.colors) {
-    for (const [ids,color,gable] of spec.colors) for (const i of ids) {
+    for (const [ids,...finish] of spec.colors) for (const i of ids) {
       if (!walls[i]) return;
-      finishes.set(walls[i].reg,[color,gable]);
+      finishes.set(walls[i].reg,finish);
     }
   }
-  return { shell, caps, stair, frame:entry.frame, entrances, relief, finishes };
+  const walk=deck?.walk && stair ? {x:stair.x,run:stair.run,...deck.walk} : entry.walk;
+  return { shell, caps, stair, frame:entry.frame, entrances, relief, finishes, walk };
 }
 
-export function drawStudy(b, faces, style, spec, batch, streets, fine = true, riseAt) {
+export function drawStudy(b, faces, style, spec, batch, streets, fine = true, riseAt, panels) {
   const trim = batch.trim.length, glass = batch.panes.length, lamps = batch.lamps.length;
   const footings = batch.footings.length;
-  const made = front(b, faces, style, spec, batch, streets, fine, riseAt);
+  const made = front(b, faces, style, spec, batch, streets, fine, riseAt, panels);
   if (!made) {
     // Keep the standard wall, entrance and windows together if a measured
     // attachment ceases to fit after an update to the source geometry.
@@ -228,10 +319,12 @@ export function drawStudy(b, faces, style, spec, batch, streets, fine = true, ri
 
 export function residentialFronts(group, mats, streets, detail, lots, ground, x, y, riseAt, buildings) {
   const paving = paths(streets,lots,ground,mats.walk,x,y,Math.max(detail.windows,detail.entry));
-  const batch = houseBatch();
+  const batch = houseBatch(detail.facadeCell);
   let nearby;
   return {
-    match: b => match(b,lots),
+    match: (b,adjusted,model) => match(b,lots,adjusted,model ?? null),
+    upperRoof: (b,model) => eligible.has(b[4]) && seatedRoof(b,lots,model,riseAt),
+    windowMask: (b,model,faces) => windowMask(b,lots,model,faces),
     outbuilding: (b,model)=>outbuilding(b,lots,model),
     roofColor,
     finishOutbuilding(b,faces,yard,distance,next) {
@@ -242,19 +335,20 @@ export function residentialFronts(group, mats, streets, detail, lots, ground, x,
     footings:batch.footings,
     entry:batch.entry,
     adjacent(b,models) {
-      if (buildings) return (nearby ??= neighbors(buildings,models,riseAt))(b);
+      if (buildings) return (nearby ??= neighbors(buildings,models,riseAt))(b,neighborRange(studies[b[4]]));
     },
     plan: (params,next) => homeEntrance(params,paving.nearby(),riseAt,next),
-    draw(b, faces, style, spec, distance) {
-      return drawStudy(b,faces,style,spec,batch,streets,distance<detail.trim,riseAt);
+    planSteps: (params,next) => homeEntranceSteps(params,paving.nearby(),riseAt,next),
+    draw(b, faces, style, spec, distance, panels) {
+      return drawStudy(b,faces,style,spec,batch,streets,distance<detail.trim,riseAt,panels);
     },
     paving,
     dormers: (b, faces, style, slopes, distance, next) =>
       dormers(b,faces,style,slopes,batch,distance<detail.trim,next),
-    elevations(b, faces, style, site, distance, spec, next) {
+    elevations(b, faces, style, site, distance, spec, next, upper, mask) {
       const fine = distance < detail.trim;
-      const roof=roofDetails(b,batch,fine);
-      const more=elevations(b,faces,style,site,streets,batch,fine,spec,next);
+      const roof=roofDetails(b,batch,fine,upper);
+      const more=elevations(b,faces,style,site,streets,batch,fine,spec,next,mask);
       return roof ? { ...more, roof } : more;
     },
     flush() { return batch.flush(group,mats); },

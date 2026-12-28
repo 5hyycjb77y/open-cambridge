@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { localCity, separateBuildings } from "./homes/select.mjs";
+import { match } from "./homes/index.mjs";
+import reviewed from "./homes/evidence/neighbors.json" with { type: "json" };
+import rows from "./homes/rows.json" with { type: "json" };
+
+test("Independent roof and frontage checks apply only to the reviewed pair", async () => {
+  const { B, P } = await localCity(),
+    byRow = new Map(B.map((b) => [b[4], b]));
+  const selected = new Set(rows);
+  const parts = JSON.parse(readFileSync("building-models/walk-parts.json"));
+  const digest = (n) =>
+    createHash("sha256")
+      .update(readFileSync("building-models/specs/" + n + ".json"))
+      .digest("hex");
+  for (const [key, [id, ...pairs]] of Object.entries(reviewed)) {
+    const b = byRow.get(+key),
+      other = new Set(pairs.map(([n]) => n));
+    assert.equal(b[0], id);
+    assert.equal(other.size, pairs.length);
+    assert.ok(selected.has(+key) && separateBuildings(b, other, digest, parts));
+    assert.ok(!separateBuildings(b, other, () => "changed", parts));
+    assert.ok(!separateBuildings(b, new Set([...other, -1]), digest, parts));
+    assert.ok(!separateBuildings(b, new Set([b[4]]), digest, parts));
+    assert.ok(!separateBuildings({ 0: id + "a", 4: +key }, other, digest, parts));
+    for (const n of other) {
+      assert.ok(!separateBuildings(b, other, digest, { [n]: [{ type: "dormer" }] }));
+      assert.ok(!selected.has(n));
+      assert.ok(byRow.get(n)[5].some(([i]) => b[5].some(([j]) => i === j)));
+    }
+  }
+  for (const n of [368, 548, 1295, 3924, 4226, 4413, 5062, 5442, 8527, 8925, 9490, 11193, 11258, 14313, 14495]) {
+    const finish = match(byRow.get(n), P);
+    assert.ok(finish.wing && !finish.spec);
+  }
+  for (const n of [7062, 16836, 17585, 17611, 17616]) assert.ok(!selected.has(n));
+});

@@ -1,0 +1,509 @@
+{
+ "address": "264 Huron Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 9984,
+ "lot": "232-25",
+ "building_id": "229-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   754930.2189532425,
+   2964194.074833821
+  ],
+  "x_axis_deg": -90.66111387880723,
+  "z0_navd88_ft": 30.938258333333167
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0163/IMG_6290[1]_163175.JPG",
+    "taken": "2022-07-27",
+    "server_date": null,
+    "sha256": "6812d309d8364c36495ea7299ec2690a3815684e239f48d9b2059c7e5b7e07fd"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/19612",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1412.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      498.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1436.0
+     ],
+     [
+      "UAT",
+      "Attic, Unfinished",
+      1572.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1412.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "dd4e20b517be810325f96a837e891cff039bbc87",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2954,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.953,
+   "over_3ft": 0.045,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2954,
+   "covered": 1.0,
+   "median_ft": 0.7,
+   "bias_ft": 0.31,
+   "within_1ft": 0.703,
+   "over_3ft": 0.045
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1757,
+   "assessor_sqft": 1412,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 122
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "264 Huron Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -32.6,
+    15.9,
+    25.6
+   ],
+   "A.fr": [
+    -32.6,
+    -16.1,
+    25.2
+   ],
+   "A.bl": [
+    6.4,
+    15.9,
+    25.6
+   ],
+   "A.br": [
+    6.4,
+    -16.1,
+    25.2
+   ],
+   "A.r0": [
+    -32.6,
+    0.3,
+    36.9
+   ],
+   "A.r1": [
+    6.4,
+    0.3,
+    36.9
+   ],
+   "B.fl": [
+    6.4,
+    15.9,
+    25.7
+   ],
+   "B.fr": [
+    6.4,
+    -16.1,
+    25.3
+   ],
+   "B.bl": [
+    32.4,
+    15.9,
+    25.7
+   ],
+   "B.br": [
+    32.4,
+    -16.1,
+    25.3
+   ],
+   "B.r0": [
+    6.4,
+    -0.1,
+    37.2
+   ],
+   "B.r1": [
+    32.4,
+    -0.1,
+    37.2
+   ],
+   "c1.fl": [
+    -16.4,
+    -13.0,
+    30.2
+   ],
+   "c1.fr": [
+    -16.4,
+    -15.5,
+    30.2
+   ],
+   "c1.bl": [
+    -13.9,
+    -13.0,
+    30.2
+   ],
+   "c1.br": [
+    -13.9,
+    -15.5,
+    30.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -32.6,
+    "z": 2.6,
+    "span": [
+     5.4,
+     12.5
+    ],
+    "count": 7,
+    "run": 0.9,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      30.74,
+      14.33
+     ],
+     [
+      30.74,
+      -14.34
+     ],
+     [
+      -30.84,
+      -14.24
+     ],
+     [
+      -30.84,
+      14.15
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0056,
+       0.7236,
+       37.0975
+      ],
+      [
+       0.0026,
+       -0.7185,
+       37.2563
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -16.4,
+     -13.9,
+     -15.5,
+     -13.0
+    ],
+    "z": [
+     24.6,
+     29.9
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -26.39,
+     -17.59,
+     -8.8,
+     0.0,
+     8.8,
+     17.59,
+     26.39
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.05,
+     14.24,
+     -89.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -26.39,
+     -17.59,
+     -8.8,
+     0.0,
+     8.8,
+     17.59,
+     26.39
+    ],
+    "width": 2.9,
+    "z": [
+     17.0,
+     22.2
+    ],
+    "turn": [
+     -0.05,
+     14.24,
+     -89.83
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.46,
+     9.46
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -30.84,
+     -0.04,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.46,
+     0.0,
+     9.46
+    ],
+    "width": 2.9,
+    "z": [
+     16.81,
+     22.01
+    ],
+    "turn": [
+     -30.84,
+     -0.04,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -26.39,
+     -17.59,
+     -8.8,
+     0.0,
+     8.8,
+     17.59,
+     26.39
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -0.05,
+     -14.29,
+     89.91
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -26.39,
+     -17.59,
+     -8.8,
+     0.0,
+     8.8,
+     17.59,
+     26.39
+    ],
+    "width": 2.9,
+    "z": [
+     16.81,
+     22.01
+    ],
+    "turn": [
+     -0.05,
+     -14.29,
+     89.91
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.56,
+     0.0,
+     9.56
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     30.74,
+     -0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.56,
+     0.0,
+     9.56
+    ],
+    "width": 2.9,
+    "z": [
+     16.95,
+     22.15
+    ],
+    "turn": [
+     30.74,
+     -0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -30.84,
+    "box": [
+     -1.65,
+     1.56,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -30.84,
+    "z": 2.8,
+    "span": [
+     -2.34,
+     2.25
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#b07c54",
+   "trim": "#3c6c64",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

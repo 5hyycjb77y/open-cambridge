@@ -3,7 +3,7 @@
 // A general reader such as geotiff.js also handles other compression, pixel types, band layouts and projections. We need
 // none of that: we make these files ourselves, all of one kind, so finding the tiles and drawing them is enough.
 // OTHER-MAPS.md explains how to make one.
-const START = 65536;   // The index and the smallest overviews come first in the file.
+const START = 65536;   // The index and the smallest overviews come first in the file. A very large map has a longer index.
 const SPARE = 32;      // Tiles to keep after they leave the screen. Each takes about 1 MB.
 const AT_ONCE = 6;
 const RETRY = 4000;    // milliseconds
@@ -129,8 +129,17 @@ export function openCog(url, changed = () => {}) {
       tiles.clear();
     },
   };
-  map.opened = bytes(0, START).then(data => {
-    levels = readIndex(data);
+  async function open() {
+    for (let length = START; ; length *= 4) {
+      const data = await bytes(0, length);
+      try { levels = readIndex(data); } catch (e) {
+        if (e instanceof RangeError && data.byteLength === length) continue;   // The index goes on past what we have.
+        throw e;
+      }
+      return data;
+    }
+  }
+  map.opened = open().then(data => {
     start = data;
     if (closed) return;
     map.ready = true;

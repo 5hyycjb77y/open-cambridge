@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Pack the measured windows, doors, porches and trim of chosen houses for Walk. No AI, no downloads.
+
+  python building-models/walk_details.py 10683 [more rows]   packs or refreshes these rows from their work folders
+  python building-models/walk_details.py --check             compares the packed rows with their saved specs, offline
+
+walk.py packs the plain shape of every saved building, and Walk adds its own openings. Rows packed here are drawn close up
+from the finished model instead. Choose houses whose openings were measured from photos. Writes walk/house-details/.
+
+Each file holds triangles (vertices as int16 at SCALE to the foot from the origin in index.json, then uint32 corners) and
+panes of glass (float32: x, y, bottom, outward normal x and y, width, height). A model
+with only blank walls has no panes. index.json lists the groups in triangle order.
+`footing` colors the wall that Walk extends below the model on a sloping lot.
+"""
+
+import json, pickle, struct, sys
+from pathlib import Path
+import numpy as np
+import identity, made
+from build import COLORS
+from walk import MASONRY, ORIGIN, ROOT
+
+HERE = Path(__file__).resolve().parent
+OUT = ROOT / "walk/house-details"
+SCALE = 200
+WALLS = MASONRY | {"wood", "wall", "shingle"}
+
+
+def fingerprint(row):
+    return made.digest(json.dumps(json.loads((HERE / "specs" / f"{row}.json").read_text())["spec"], sort_keys=True).encode())
+
+
+def turn(v, frame):
+    a = np.radians(frame["x_axis_deg"])
+    out = np.array(v, float)
+    out[:, :2] = out[:, :2] @ np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]]) + np.array(frame["origin"]) - ORIGIN
+    return out
+
+
+def pane(v, f, middle):
+    """A flat box of glass as one rectangle on its outer face. None if it leans, as a skylight does."""
+    t = v[f]
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    area = np.linalg.norm(n, axis=1)
+    n = n[area.argmax()] / area.max()
+    if abs(n[2]) > .02:
+        return None
+    n = n[:2] / np.linalg.norm(n[:2])
+    c = (v.min(0) + v.max(0)) / 2
+    if n @ (c[:2] - middle) < 0:
+        n = -n
+    along, out = v[:, :2] @ np.array([-n[1], n[0]]), v[:, :2] @ n
+    u, d = (along.min() + along.max()) / 2, out.max()
+    return [*(u * np.array([-n[1], n[0]]) + d * n), v[:, 2].min(), *n, np.ptp(along), np.ptp(v[:, 2])]
+
+
+def pack(row):
+    saved, d = json.loads((HERE / "specs" / f"{row}.json").read_text()), HERE / "work" / str(row)
+    if made.load(d / "made.json").get("spec") != made.digest(json.dumps(saved["spec"], sort_keys=True).encode()):
+        sys.exit(f"Rebuild {row} with model.py rebuild first. Its work folder does not hold the saved model.")
+    built = pickle.load(open(d / "parts.pkl", "rb"))
+    look = json.loads((ROOT / "walk/house-models/index.json").read_text())["rows"].get(str(row))
+    if not look:
+        sys.exit(f"Walk does not draw row {row} from a saved model. Run walk.py first.")
+    color = COLORS | built["colors"]
+    middle = np.array(saved["frame"]["origin"]) - ORIGIN
+    groups, panes = {}, []
+    for name, material, _, v, f in built["parts"]:
+        if material == "ground":
+            continue
+        v, f = turn(v, saved["frame"]), np.asarray(f)
+        if material == "glass" and (flat := pane(v, f, middle)):
+            panes.append(flat)
+            continue
+        paint = color.get(material, color["wall"])
+        kind = "roof" if material in ("roof", "slate") else "brick" if material == "brick" else "wall" if material in WALLS and paint == look[2] else "paint"
+        groups.setdefault((kind, paint), []).append((v, f))
+    vertices, corners, listed, n = [], [], [], 0
+    for (kind, paint), parts in sorted(groups.items()):
+        t = np.concatenate([v[f] for v, f in parts])
+        q = np.round((t - [*middle, 0]) * SCALE).astype(int)
+        if abs(q).max() > 32767:
+            sys.exit(f"Row {row} is too large for this format.")
+        area = np.linalg.norm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]), axis=1)
+        q = q[area > 0]
+        v, f = np.unique(q.reshape(-1, 3), axis=0, return_inverse=True)
+        listed.append([kind, paint, len(f) // 3])
+        vertices.append(v)
+        corners.append(f.reshape(-1) + n)
+        n += len(v)
+    v, f = np.concatenate(vertices), np.concatenate(corners)
+    g = np.array(panes, float).reshape(-1, 7)  # a photo can show only blank walls
+    # Keep the panes in the local frame too. City coordinates lose precision as float32.
+    g[:, :2] -= middle
+    shape = v.astype("<i2").tobytes()
+    data = shape + bytes(-len(shape) % 4) + f.astype("<u4").tobytes() + g.astype("<f4").tobytes()
+    box = v / SCALE + [*middle, 0]
+    entry = dict(id=saved["building_id"], spec=fingerprint(row), file=f"{row}.bin?v={made.digest(data)}", bytes=len(data),
+                 origin=[round(float(c), 3) for c in middle], bbox=[round(float(c), 1) for c in (*box[:, :2].min(0), *box[:, :2].max(0))],
+                 vertices=len(v), panes=len(g), footing=color["stone"], groups=listed)
+    return data, entry
+
+
+def load():
+    f = OUT / "index.json"
+    return json.loads(f.read_text())["rows"] if f.exists() else {}
+
+
+def check():
+    source, rows = identity.source_rows(), load()
+    files = {f.name for f in OUT.iterdir()} - {"index.json"}
+    if files != {f"{r}.bin" for r in rows}:
+        sys.exit("walk/house-details and its index list different files.")
+    for row, e in rows.items():
+        saved, data = json.loads((HERE / "specs" / f"{row}.json").read_text()), (OUT / f"{row}.bin").read_bytes()
+        identity.require_row(saved, source)
+        if e["id"] != saved["building_id"] or e["spec"] != fingerprint(row):
+            sys.exit(f"The saved model of row {row} changed. Run python building-models/walk_details.py {row}.")
+        if len(data) != e["bytes"] or made.digest(data) != e["file"].split("=")[1]:
+            sys.exit(f"{row}.bin does not match its index entry.")
+    print(f"{len(rows)} houses with measured openings")
+
+
+def main(args):
+    if args == ["--check"]:
+        return check()
+    if not args or not all(a.isdigit() for a in args):
+        sys.exit(__doc__)
+    rows = load()
+    OUT.mkdir(exist_ok=True)
+    for row in args:
+        data, rows[row] = pack(int(row))
+        (OUT / f"{row}.bin").write_bytes(data)
+        print(row, f"{len(data) / 1024:.0f} KB, {sum(g[2] for g in rows[row]['groups'])} triangles, {rows[row]['panes']} panes")
+    text = "{\n" + f'"scale": {SCALE},\n"rows": {{\n' + ",\n".join(f'"{r}": {json.dumps(rows[r])}' for r in sorted(rows, key=int)) + "\n}\n}\n"
+    (OUT / "index.json").write_text(text)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

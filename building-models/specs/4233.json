@@ -1,0 +1,476 @@
+{
+ "address": "105 Brookline St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4233,
+ "lot": "94-156",
+ "building_id": "675-27",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763161.8870828025,
+   2956930.654571345
+  ],
+  "x_axis_deg": 143.31625633283775,
+  "z0_navd88_ft": 8.202083333333333
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_5081_153912.JPG",
+    "taken": "2024-10-21",
+    "server_date": null,
+    "sha256": "cfe4ca352649c5706e4ba76bedb71c8b6725da1e2e371c94688a1d5cc7b5bd44"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_5054_20204.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5054",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "ALUMNM-VINYL"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,625"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1439.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      1457.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      43.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1457.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1439.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "02ac2acbeabb6cdcab92e30b5a5fe922872b6d67",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 3206,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.03,
+   "within_1ft": 0.857,
+   "over_3ft": 0.142
+  },
+  "walk_today": {
+   "returns": 3206,
+   "covered": 0.952,
+   "median_ft": 0.86,
+   "bias_ft": 0.07,
+   "within_1ft": 0.576,
+   "over_3ft": 0.124
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1532,
+   "assessor_sqft": 1439,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 99
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "105 Brookline St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.3,
+    24.8,
+    25.6
+   ],
+   "A.fr": [
+    -17.3,
+    -24.7,
+    25.6
+   ],
+   "A.bl": [
+    17.2,
+    24.8,
+    25.5
+   ],
+   "A.br": [
+    17.2,
+    -24.7,
+    25.5
+   ],
+   "A.r0": [
+    -0.1,
+    -24.7,
+    36.2
+   ],
+   "A.r1": [
+    -0.1,
+    24.8,
+    36.2
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 17.3,
+    "z": 2.6,
+    "span": [
+     19.0,
+     24.7
+    ],
+    "count": 5,
+    "run": 1.0,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 3",
+    "wall": "back",
+    "at": 17.3,
+    "z": 2.6,
+    "span": [
+     -3.2,
+     11.5
+    ],
+    "count": 4,
+    "run": 1.1,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      16.21,
+      23.61
+     ],
+     [
+      16.21,
+      -23.61
+     ],
+     [
+      -16.21,
+      -23.61
+     ],
+     [
+      -16.21,
+      23.71
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.6117,
+       0.0038,
+       36.1852
+      ],
+      [
+       0.6109,
+       0.001,
+       36.3491
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.13,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.81,
+     0.0,
+     10.81
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     23.66,
+     -90.18
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.81,
+     0.0,
+     10.81
+    ],
+    "width": 2.9,
+    "z": [
+     16.68,
+     21.88
+    ],
+    "turn": [
+     0.0,
+     23.66,
+     -90.18
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.93,
+     -9.46,
+     9.46,
+     18.93
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -16.21,
+     0.05,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.93,
+     -9.46,
+     0.0,
+     9.46,
+     18.93
+    ],
+    "width": 2.9,
+    "z": [
+     16.71,
+     21.91
+    ],
+    "turn": [
+     -16.21,
+     0.05,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.81,
+     0.0,
+     10.81
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -23.61,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -10.81,
+     0.0,
+     10.81
+    ],
+    "width": 2.9,
+    "z": [
+     16.59,
+     21.79
+    ],
+    "turn": [
+     0.0,
+     -23.61,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.89,
+     -9.44,
+     0.0,
+     9.44,
+     18.89
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     16.21,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -18.89,
+     -9.44,
+     0.0,
+     9.44,
+     18.89
+    ],
+    "width": 2.9,
+    "z": [
+     16.59,
+     21.79
+    ],
+    "turn": [
+     16.21,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -16.21,
+    "box": [
+     -1.55,
+     1.65,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -16.21,
+    "z": 2.8,
+    "span": [
+     -2.25,
+     2.35
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#e4d8bc",
+   "trim": "#e8e4d8",
+   "roof": "#6a5c54"
+  },
+  "fill": false
+ }
+}

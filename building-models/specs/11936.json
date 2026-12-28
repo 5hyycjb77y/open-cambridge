@@ -1,0 +1,684 @@
+{
+ "address": "70 Richdale Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 11936,
+ "lot": "201-37",
+ "building_id": "115-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   757789.9493542429,
+   2966818.9806647715
+  ],
+  "x_axis_deg": -103.09049359433159,
+  "z0_navd88_ft": 26.64036666666668
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/36/85.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "5e6cbd24369fb5efc150aa6d213716eb0a2594e191766d578cc5706dc7c1b916"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_17026_16448.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/17026",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Ashalt Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,208"
+     ],
+     [
+      "Year Built",
+      "1899"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1281.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      53.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      1292.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      53.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1281.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1281.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "17ed41b5a593133b8e35e5ec518a538184dd716b",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1085,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.01,
+   "within_1ft": 0.998,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1085,
+   "covered": 0.998,
+   "median_ft": 0.9,
+   "bias_ft": 0.78,
+   "within_1ft": 0.67,
+   "over_3ft": 0.008
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1351,
+   "assessor_sqft": 1281,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "guess": 79
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "70 Richdale Ave",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -28.1,
+    13.2,
+    25.9
+   ],
+   "A.fr": [
+    -28.1,
+    -12.8,
+    26.2
+   ],
+   "A.bl": [
+    27.4,
+    13.2,
+    25.9
+   ],
+   "A.br": [
+    27.4,
+    -12.8,
+    26.2
+   ],
+   "A.r0": [
+    -28.1,
+    0.2,
+    38.6
+   ],
+   "A.r1": [
+    27.4,
+    0.2,
+    38.6
+   ],
+   "d1.fl": [
+    -12.8,
+    12.8,
+    31.8
+   ],
+   "d1.fr": [
+    -12.8,
+    2.5,
+    31.8
+   ],
+   "d1.bl": [
+    3.9,
+    12.8,
+    32.0
+   ],
+   "d1.br": [
+    3.9,
+    2.5,
+    32.0
+   ],
+   "d1.r0": [
+    -4.2,
+    2.5,
+    38.1
+   ],
+   "d1.r1": [
+    -4.2,
+    12.8,
+    38.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      2.37,
+      13.87
+     ],
+     [
+      2.37,
+      12.37
+     ],
+     [
+      26.27,
+      12.37
+     ],
+     [
+      26.27,
+      -11.47
+     ],
+     [
+      24.17,
+      -11.47
+     ],
+     [
+      24.17,
+      -13.67
+     ],
+     [
+      0.03,
+      -13.67
+     ],
+     [
+      0.03,
+      -11.87
+     ],
+     [
+      -26.97,
+      -11.87
+     ],
+     [
+      -26.97,
+      12.17
+     ],
+     [
+      -11.67,
+      12.17
+     ],
+     [
+      -11.67,
+      13.87
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0032,
+       0.9997,
+       38.805
+      ],
+      [
+       0.0039,
+       -0.9936,
+       38.7212
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 1.17,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     [
+      3.89,
+      2.5
+     ],
+     [
+      -12.8,
+      2.5
+     ],
+     [
+      -12.8,
+      12.13
+     ],
+     [
+      -11.63,
+      12.13
+     ],
+     [
+      -11.63,
+      12.83
+     ],
+     [
+      2.33,
+      12.83
+     ],
+     [
+      2.33,
+      12.33
+     ],
+     [
+      3.89,
+      12.33
+     ]
+    ],
+    "base": 24.6,
+    "top": {
+     "planes": [
+      [
+       0.7583,
+       -0.0123,
+       41.6825
+      ],
+      [
+       -0.7696,
+       0.0001,
+       34.9229
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "raised part of the roof",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -4.65,
+     13.87,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     15.95,
+     21.15
+    ],
+    "turn": [
+     -4.65,
+     13.87,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -19.32,
+     12.17,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     0.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.76,
+     21.96
+    ],
+    "turn": [
+     -19.32,
+     12.17,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.01
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -26.97,
+     0.15,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.01,
+     6.01
+    ],
+    "width": 2.9,
+    "z": [
+     16.76,
+     21.96
+    ],
+    "turn": [
+     -26.97,
+     0.15,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.0,
+     0.0,
+     9.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -13.47,
+     -11.87,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 5 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.0,
+     0.0,
+     9.0
+    ],
+    "width": 2.9,
+    "z": [
+     16.97,
+     22.17
+    ],
+    "turn": [
+     -13.47,
+     -11.87,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.04,
+     6.04
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     12.1,
+     -13.67,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 7 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -6.04,
+     6.04
+    ],
+    "width": 2.9,
+    "z": [
+     16.03,
+     21.23
+    ],
+    "turn": [
+     12.1,
+     -13.67,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.96,
+     5.96
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     26.27,
+     0.45,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 10 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.96,
+     5.96
+    ],
+    "width": 2.9,
+    "z": [
+     16.77,
+     21.97
+    ],
+    "turn": [
+     26.27,
+     0.45,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 11 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.97,
+     5.97
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.32,
+     12.37,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 11 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -5.97,
+     5.97
+    ],
+    "width": 2.9,
+    "z": [
+     16.72,
+     21.92
+    ],
+    "turn": [
+     14.32,
+     12.37,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -26.97,
+    "box": [
+     4.56,
+     7.76,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -26.97,
+    "z": 2.8,
+    "span": [
+     3.86,
+     8.46
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#3c4044",
+   "trim": "#e4e4e4",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

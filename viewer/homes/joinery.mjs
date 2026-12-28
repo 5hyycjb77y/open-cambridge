@@ -17,6 +17,9 @@ export function windowGroup(p, x, floor, w, count, {
   if (!fits(inner, count, 1.18, gap) || h < 1.6) return false;
   const y = floor + sill, pitch = (inner + gap)/count;
   const parlor = pattern==="parlor" && count===3 && w>=7.4;
+  // Three double-hung sash share one casing at 37 Huron. The wider
+  // middle sash has three upper lights and each flanking one has two.
+  const triplet = pattern==="triplet" && count===3 && w>=7.4;
   const room = [w + 3, Math.max(8.5, sill + h + .7), (p.row % 997) * 3.7 + x + floor*2.4, HOME];
   if (pattern==="roundHead") {
     if (count!==1 || h-w*.5<2.6) return false;
@@ -45,18 +48,21 @@ export function windowGroup(p, x, floor, w, count, {
   }
   let at=-inner*.5;
   for (let i = 0; i < count; i++) {
-    const pane=parlor ? (inner-2*gap)*(i===1 ? .58 : .21) : pitch-gap;
+    const pane=parlor ? (inner-2*gap)*(i===1 ? .58 : .21) :
+      triplet ? (inner-2*gap)*(i===1 ? .48 : .26) : pitch-gap;
     const dx=at+pane*.5, a=x+dx;
     if (i) box(x+at-gap*.5, y+.05, z+.176, gap-.045, h-.125, .21, trim);
     at+=pane+gap;
     const light = pane - .14, full = h-.56;
     box(a, y+.2, z+.17, pane+.075, h-.4, .085, sash);
-    const slider = pattern === "picture" || (parlor && i!==1);
+    const slider = pattern === "picture" || pattern==="hopper" || (parlor && i!==1);
     const half = slider ? full : (full - .12)*.5;
     for (let j = 0; j < (slider ? 1 : 2); j++) {
       const base = .28 + (half+.12)*j;
       p.glass(a, y+base, z+.222+.012*j, light, half, glass, room, [dx, sill+base+half/2, light, half]);
-      if (fine && (pattern === "six" || (j && pattern === "three"))) {
+      if (fine && (pattern==="two" || (j && triplet && i!==1)))
+        box(a,y+base,z+.259,.05,half,.052,sash);
+      if (fine && (pattern === "six" || pattern==="hopper" || (j && (pattern === "three" || triplet && i===1)))) {
         for (const k of [-1,1]) box(a+k*light/6, y+base, z+.259, .05, half, .052, sash);
         if (pattern === "six") box(a, y+base+half/2-.025, z+.261, light, .05, .054, sash);
       }
@@ -66,17 +72,17 @@ export function windowGroup(p, x, floor, w, count, {
   return true;
 }
 
-export function sideLights(p, x, base, span, doorWidth) {
+export function sideLights(p, x, base, span, doorWidth, z=0) {
   const w=(span-doorWidth)/2-.44;
   if (w<.58 || w>2.41) return false;
   const room=[span+2.5,9.4,p.row%793+x+base*2,HOME];
   for (const s of [-1,1]) {
     const dx=s*(doorWidth+w+.13)/2, a=x+dx;
-    p.box(a,base,.11,w+.37,7.24,.2,p.trim);
-    p.box(a,base+3.09,.214,w+.072,3.58,.08,shade);
-    p.glass(a,base+3.16,.272,w-.056,3.43,0x364959,room,[dx,4.875,w-.056,3.43]);
-    for (const h of [4.26,5.46]) p.box(a,base+h,.289,w,.072,.09,p.trim);
-    p.box(a,base+2.97,.17,w+.24,.17,.376,p.trim);
+    p.box(a,base,z+.11,w+.37,7.24,.2,p.trim);
+    p.box(a,base+3.09,z+.214,w+.072,3.58,.08,shade);
+    p.glass(a,base+3.16,z+.272,w-.056,3.43,0x364959,room,[dx,4.875,w-.056,3.43]);
+    for (const h of [4.26,5.46]) p.box(a,base+h,z+.289,w,.072,.09,p.trim);
+    p.box(a,base+2.97,z+.17,w+.24,.17,.376,p.trim);
   }
   return true;
 }
@@ -91,7 +97,9 @@ export function door(p, x, base, z, width = 3.3, paint = p.accent, lite = true) 
   box(x, base+7.18, z+.2, width+.18, .19, .34, trim);
   if (lite==="fan") {
     const span=w-.91, y=base+5.35, room=[7.45,8.7,p.row%793+x+base*2,HOME];
-    p.oval(x,y,.369+z,span,span,0x6d5449,0x354958,room,[0,5.35,span,span]);
+    // oval takes the bottom of the disc. Centre it on the horizontal
+    // rail so only the upper semicircle shows below the door head.
+    p.oval(x,y-span/2,.369+z,span,span,0x6d5449,0x354958,room,[0,5.35,span,span]);
     // The upper half is glass. A solid raised door panel covers the rest.
     box(x,y-span*.54-.13,z+.412,span+.28,span*.54+.14,.097,paint);
     box(x,y-.03,z+.422,span+.19,.087,.106,paint);
@@ -181,11 +189,20 @@ export function rail(p, a, b, z, base, side = false, paint = p.rail, h = 2.89) {
     bar(a+width*i/(n+1), .33, .088, h-.43, .1, paint);
 }
 
+export function latticework(p, start, end, floor, ceiling, z) {
+  for (const s of [-1,1]) for (let y=floor-(end-start); y<ceiling; y+=.81) {
+    const a=Math.max(0,floor-y), d=Math.min(end-start,ceiling-y);
+    if (d-a<.1) continue;
+    const t=(d+a)/2;
+    p.box(s>0?start+t:end-t,y+t-.045,z+s*.04,d-a,.107,.084,p.trim,s);
+  }
+}
+
 // The front of each tread has a small overhanging nosing. The rake on
 // each side is the actual rise/run, including any shortened last flight.
 export function stairs(p, center, width, z, base, run, paint = p.rail, divider = false, rails) {
   const { box, fine } = p;
-  if (run < .53 || width < 2.5 || base < .4) return false;
+  if (run < .53 || width < (p.narrowFlight ? 2.15 : 2.5) || base < .4) return false;
   const ground=p.ground?.(center,z+run) ?? 0;
   const layout=flight(base,ground,run);
   if (!layout) return false;

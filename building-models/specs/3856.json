@@ -1,0 +1,500 @@
+{
+ "address": "217 Brookline St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3856,
+ "lot": "97-107",
+ "building_id": "710-17",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762463.6065414586,
+   2956020.5006332654
+  ],
+  "x_axis_deg": 142.15195925349053,
+  "z0_navd88_ft": 9.055099999999971
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0137/IMG_2523_137734.JPG",
+    "taken": "2016-07-26",
+    "server_date": null,
+    "sha256": "42304eb0bfd706c7709ade1608c0fecd6308bd7ce094c06094dd7d315ac86909"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_5460_12684.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5460",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Ashalt Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,925"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1170.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      48.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      360.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      1170.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      36.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1170.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      810.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "5a9adf2b4b2f9e82de372090cbf3f60edcf1d0f2",
+   "local_edits": false,
+   "fingerprint": "cc8510f9c531"
+  },
+  "built": "2026-12-27",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-27"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1012,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.998,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1012,
+   "covered": 1.0,
+   "median_ft": 0.91,
+   "bias_ft": 0.85,
+   "within_1ft": 0.715,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1178,
+   "assessor_sqft": 1170,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 87
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "217 Brookline St",
+  "notes": [
+   "Walls come from the City outline. The roof is made of flat planes fitted to the 2021 laser. Only colors were read from the photo."
+  ],
+  "unresolved": [
+   "Every window and door is a guess. Reading the photo or a visit would settle them."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.0,
+    20.9,
+    25.4
+   ],
+   "A.fr": [
+    -16.0,
+    -21.1,
+    25.4
+   ],
+   "A.bl": [
+    16.0,
+    20.9,
+    25.2
+   ],
+   "A.br": [
+    16.0,
+    -21.1,
+    25.2
+   ],
+   "A.r0": [
+    0.0,
+    -21.1,
+    40.7
+   ],
+   "A.r1": [
+    0.0,
+    20.9,
+    40.7
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -18.1,
+      7.6
+     ],
+     [
+      -16.0,
+      7.6
+     ],
+     [
+      -16.0,
+      -5.6
+     ],
+     [
+      -18.1,
+      -5.5
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -18.1,
+    "z": 2.6,
+    "span": [
+     -5.5,
+     5.8
+    ],
+    "count": 6,
+    "run": 1.04,
+    "back": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      14.8,
+      19.9
+     ],
+     [
+      14.8,
+      -19.9
+     ],
+     [
+      -14.8,
+      -19.9
+     ],
+     [
+      -14.8,
+      19.9
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.9683,
+       -0.0049,
+       40.7573
+      ],
+      [
+       0.9741,
+       0.0043,
+       41.0202
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof planes from the laser",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.87,
+     0.0,
+     9.87
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     19.9,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 1 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.87,
+     0.0,
+     9.87
+    ],
+    "width": 2.9,
+    "z": [
+     16.66,
+     21.86
+    ],
+    "turn": [
+     0.0,
+     19.9,
+     -90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.92,
+     -4.97,
+     14.92
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     -14.8,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 2 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.92,
+     -4.97,
+     4.98,
+     14.92
+    ],
+    "width": 2.9,
+    "z": [
+     16.76,
+     21.96
+    ],
+    "turn": [
+     -14.8,
+     0.0,
+     0.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.87,
+     0.0,
+     9.87
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     0.0,
+     -19.9,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 3 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -9.87,
+     0.0,
+     9.87
+    ],
+    "width": 2.9,
+    "z": [
+     16.76,
+     21.96
+    ],
+    "turn": [
+     0.0,
+     -19.9,
+     90.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 1",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.92,
+     -4.97,
+     4.98,
+     14.92
+    ],
+    "width": 2.9,
+    "z": [
+     5.5,
+     10.7
+    ],
+    "turn": [
+     14.8,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "A wall 4 floor 2",
+    "wall": "front",
+    "at": 0,
+    "centers": [
+     -14.92,
+     -4.97,
+     4.98,
+     14.92
+    ],
+    "width": 2.9,
+    "z": [
+     16.66,
+     21.86
+    ],
+    "turn": [
+     14.8,
+     0.0,
+     180.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -14.8,
+    "box": [
+     3.38,
+     6.58,
+     2.8,
+     9.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -14.8,
+    "z": 2.8,
+    "span": [
+     2.68,
+     7.28
+    ],
+    "count": 4,
+    "run": 0.95,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#94483c",
+   "trim": "#dcd0a4",
+   "roof": "#6a6a6a"
+  },
+  "fill": false
+ }
+}

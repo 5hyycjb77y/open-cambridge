@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { startRide, advance, travel, routePoint } from "./memorial-mobility.mjs";
 import { end, segments, sector } from "./memorial-course.mjs";
-import { nearMemorial, localStreets, illustrateBank, illustrateBankSteps } from "./memorial-layer.mjs";
+import { courtWingHeight, nearMemorial, riverDistance, localStreets, illustrateBank, illustrateBankSteps } from "./memorial-layer.mjs";
+import { finishNow } from "./slices.mjs";
 import { atlasBytes, layerBytes } from "./memorial-buildings-finish.mjs";
 import { Box3, Group } from "three";
 import { studyFor } from "./avenue-catalog.mjs";
@@ -77,6 +78,25 @@ test("Walk's optional layer respects existing owners, the row/ID pair, and the c
   assert.ok(!nearMemorial(0, 0));
 });
 
+test("the river remains near on open water well past the end of Memorial Drive", () => {
+  const { water } = JSON.parse(gunzipSync(readFileSync(new URL("../walk/sites.dat", import.meta.url))));
+  const distance = riverDistance(water);
+  assert.equal(riverDistance([])(0, 0, 1200), Infinity);
+  assert.equal(distance(0, 0, 1200), 1200);
+  for (const [x, y] of [[5182, -8953], [5182, -8797]]) {
+    assert.ok(!nearMemorial(x, y, 1150));
+    assert.equal(distance(x, y, 1200), 0);
+  }
+  // Run past two index boundaries, including a repeated point and
+  // a closing edge that spans the entire height.
+  const points = Array.from({ length: 131 }, (_, i) => [-60000 + i * 1200, -10000]).flat();
+  const edge = riverDistance([[[...points, 96000, -10000, 96000, -95000, -60000, -95000]]]);
+  assert.equal(edge(0, -3000, 1200), 0);
+  assert.equal(edge(-6001, -3000, 1200), 1);
+  assert.equal(edge(9603, -9504, 1200), 5);
+  assert.equal(edge(0, -995, 1200), 5);
+});
+
 test("Mass Ave keeps its named studies and Building 1 while the rest of Killian Court retains the dome", () => {
   const sites = JSON.parse(gunzipSync(readFileSync(new URL("../walk/sites.dat", import.meta.url))));
   const byRow = new Map(sites.B.map((b) => [b[4], b]));
@@ -122,7 +142,7 @@ test("Walk uploads just the missing waterfront layers once, after a real match a
       uploads++;
     },
   };
-  function draw(group, rows = nearby) {
+  function draw(group, rows = nearby, previous) {
     return illustrateBankSteps(group, rows, byRow, records, new Set(), new Set(), renderer, ids => {
       requested = ids;
       pixels = new Uint8Array(ids.length * layerBytes);
@@ -130,7 +150,7 @@ test("Walk uploads just the missing waterfront layers once, after a real match a
       launches++;
       worker = { terminate() { terminated++; } };
       return worker;
-    });
+    }, false, previous);
   }
   assert(draw(new Group(), []).next().done);
   assert.equal(launches, 0);
@@ -154,6 +174,28 @@ test("Walk uploads just the missing waterfront layers once, after a real match a
   assert.equal(launches, 1);
   assert.equal(uploads, 1);
 
+  // A moving block can reuse the raw sectors even after seating the
+  // original meshes. Abandoning a replacement must leave them intact.
+  const mesh = second.children[0];
+  const y = mesh.geometry.attributes.position.getY(0);
+  mesh.geometry.attributes.position.setY(0, y + 7);
+  const abandoned = draw(new Group(), nearby, second);
+  assert(!abandoned.next().done);
+  abandoned.return();
+  assert.equal(mesh.parent, second);
+  const warmed = new Group();
+  assert.deepEqual(finishNow(draw(warmed, nearby, second)), new Set([18211, 18213]));
+  assert.equal(warmed.children[0].userData.rows, mesh.userData.rows);
+  assert.equal(warmed.children[0].geometry.attributes.position.getY(0), y);
+  assert.equal(mesh.geometry.attributes.position.getY(0), y + 7);
+  const owner = mesh.userData.rows[0];
+  records.set(owner, records.get(owner).slice());
+  const changed = new Group();
+  finishNow(draw(changed, nearby, warmed));
+  assert.notEqual(changed.children[0].userData.rows, mesh.userData.rows);
+  assert.deepEqual(changed.children[0].userData.rows, mesh.userData.rows);
+  assert.equal(uploads, 1);
+
   // A different group of buildings adds layers in place. Never rewrite
   // the slots still being sampled by the previous block.
   const bank = data.find(d => d[0] === 5036);
@@ -168,4 +210,49 @@ test("Walk uploads just the missing waterfront layers once, after a real match a
   assert.equal(uploads, 2);
   for (const id of used) assert.equal(atlas.image.data[id * layerBytes], id + 1);
   assert(later.next().done);
+});
+
+test("the illustrated skyline keeps the Great Dome peak off the four wings", () => {
+  for (const [row, id] of [[17066, "668-1"], [17068, "668-2"], [17067, "668-3"], [17172, "668-4"]]) {
+    const b = [id, 146.8, "BLDG", [], row];
+    assert.equal(courtWingHeight(b), 62);
+    assert.equal(b[1], 146.8);
+    assert.equal(courtWingHeight(["stale", 146.8, "BLDG", [], row]), undefined);
+  }
+  assert.equal(courtWingHeight(["668-10", 146.8, "BLDG", [], 17173]), undefined);
+});
+
+test("the skyline keeps the same court while the detailed block moves along the river", () => {
+  const { B } = JSON.parse(gunzipSync(readFileSync(new URL("../walk/sites.dat", import.meta.url))));
+  const byRow = new Map(B.map(b => [b[4], b])), renderer = {};
+  const wings = new Set([17068, 17067, 17172, 17173]);
+  function view({ close = false, distant = true, skip = new Set(), reserved = new Set([17066]) } = {}) {
+    const group = new Group(), near = close ? [byRow.get(17067)] : [];
+    const result = illustrateBankSteps(group, near, byRow, new Map(), skip, reserved, renderer, null, distant).next();
+    assert.ok(result.done);
+    if (!result.value.size) return assert.equal(group.children.length, 0);
+    const [mesh] = group.children;
+    assert.deepEqual(new Set(mesh.userData.rows), result.value);
+    return mesh;
+  }
+  assert.equal(view({ distant: false }), undefined);
+  assert.equal(view({ skip: new Set([byRow.get(17173)[0]]) }), undefined);
+  assert.equal(view({ reserved: new Set([17067]) }), undefined);
+  const a = view(), b = view({ close: true, distant: false });
+  assert.deepEqual(new Set(a.userData.rows), wings);
+  assert.notEqual(a.geometry, b.geometry);
+  assert.notEqual(a.material, b.material);
+  const x = a.geometry.attributes.position, y = b.geometry.attributes.position;
+  assert.deepEqual(x.array, y.array);
+  x.setY(0, y.getY(0) + 20);
+  assert.notEqual(x.getY(0), y.getY(0));
+  a.geometry.dispose();
+  a.material.dispose();
+  const c = view(), full = view({ reserved: new Set() });
+  assert.deepEqual(c.geometry.attributes.position.array, y.array);
+  assert.deepEqual(new Set(full.userData.rows), new Set([...wings, 17066]));
+  for (const mesh of [b, c, full]) {
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+  }
 });

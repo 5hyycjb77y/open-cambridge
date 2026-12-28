@@ -149,14 +149,18 @@ test("the snapshot has outward glazing at three known blank sides and a supporte
   const { B, streets } = await readCity();
   const cases = [
     [13425, -5991.69, 6698.97, 0.9993, 0.0366],
-    [16585, 2198.3, -6007.05, -0.5938, -0.8046],
+    // At 99 Brookline the City mesh and saved model have distinct walls.
+    // Keep the original regression point and also check the midpoint of
+    // mass A's 40.5 ft edge in building-models/specs/16585.json.
+    [16585, 2198.3, -6007.05, -0.5938, -0.8046, true],
+    [16585, 2199.2535, -6004.9197, -0.6097, -0.7926],
     [14878, 3960.04, -3500.21, 0.4429, 0.8965],
     [11891],
   ];
-  for (const [row, x, y, nx, ny] of cases) {
+  for (const [row, x, y, nx, ny, plain = false] of cases) {
     const b = B.find(b => b[4] === row);
     assert.equal(await ensureTiles(b.box[0], b.box[1]), 0);
-    const { model } = shellInputs([b], 1e5, 1e5).houses[0];
+    const { model } = shellInputs([b], 1e5, 1e5, undefined, undefined, plain).houses[0];
     assert.ok(model);
     if (row === 11891) {
       const lines = axisSegments(streets.paths);
@@ -169,6 +173,6 @@ test("the snapshot has outward glazing at three known blank sides and a supporte
       Math.abs((p.x - x) * nx + (p.y - y) * ny) < 1 &&
       Math.abs((p.x - x) * ny - (p.y - y) * nx) < 18 &&
       p.nx * nx + p.ny * ny > 0.99);
-    assert.ok(side.length >= 4, "missing panes on row " + row);
+    assert.ok(side.length >= 4, `missing panes on row ${row} (${plain ? "City" : "Illustrated"})`);
   }
 });

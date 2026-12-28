@@ -19,11 +19,13 @@ export function houseLook(b) {
 }
 // This describes the *saved* shape. Openings drawn in Walk come from
 // the viewer's own wall layout, even on a photo-read house.
-export function modelNote(b) {
+export function modelNote(b, measured = false) {
   const look = houseLook(b);
   if (!look) return "";
   const caution = !Number.isFinite(look.roofError) ? " This roof needs a laser comparison."
     : look.roofError > 0.5 ? " Check the roof. The median difference from the scan is " + look.roofError + " ft." : "";
+  if (measured) return "Illustrated shape from the City footprint and 2021 laser scan." + caution +
+    " Street details use photo measurements. Hidden openings, including some doors, and colors are estimates. Choose Geometry for the City reference.";
   return "Illustrated shape from the City footprint and 2021 laser scan." + caution +
     " Walk estimates the openings. Choose Geometry for the City reference.";
 }

@@ -5,7 +5,7 @@ import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { studies } from "./studies.mjs";
-import { residentialShell, residentialWing } from "./scope.mjs";
+import { residentialShell, residentialWing, separateWing } from "./scope.mjs";
 import { sites, footprint, links } from "./identity.mjs";
 import { readCity } from "../context.js";
 import { districts } from "../districts.mjs";
@@ -19,7 +19,10 @@ import mechanicals from "../commercial-roofs.json" with { type: "json" };
 import profiles from "../../data/assessment-notes.json" with { type: "json" };
 import history from "../../data/site-history.json" with { type: "json" };
 import exterior from "../../data/exterior-observations.json" with { type: "json" };
+import cityWalls from "./city-walls.json" with { type: "json" };
 import reserved from "./reserved.json" with { type: "json" };
+import neighborWalls from "./neighbor-walls.json" with { type: "json" };
+import reviewed from "./evidence/neighbors.json" with { type:"json" };
 import bank from "../../walk/memorial-buildings.json" with { type: "json" };
 import decks from "../neighborhoods/decks.json" with { type: "json" };
 
@@ -42,8 +45,28 @@ export async function localCity() {
 // Derive exclusions from the same saved records used to pack Walk.
 // A model with estimated openings is still a starting point for that row.
 export function savedModelRows() {
-  return new Set(readdirSync("building-models/specs").filter(f => f.endsWith(".json"))
-    .map(f => JSON.parse(readFileSync("building-models/specs/" + f)).row));
+  const rows = new Set();
+  for (const file of readdirSync("building-models/specs")) {
+    if (!file.endsWith(".json")) continue;
+    const { row, building_id } = JSON.parse(readFileSync("building-models/specs/" + file));
+    // Match the packing exception by ID too. Keep adjoining wings on the
+    // same parcel eligible when the saved shell won't be installed.
+    if (cityWalls[row] !== building_id && neighborWalls[row] !== building_id) rows.add(row);
+  }
+  return rows;
+}
+
+// A parcel can clip a neighbouring house without its walls, glazing,
+// stairs or roof touching the new model. Only the individual, reviewed
+// pairs qualify. Replay their roof gaps with check_neighbors.py.
+// Another model, a changed spec or a new mass or dormer supplied by
+// walk-parts.json changes the clearance we checked. The reviewed models
+// use only the geometry in their specs.
+export function separateBuildings(b, adjacent, digest, parts) {
+  const record=reviewed[b[4]];
+  if (!record || record[0]!==b[0] || !adjacent.size) return false;
+  return [...adjacent].every(row=>row!==b[4] && record.slice(1).some(([id,gap,hash])=>
+    id===row && gap>=1.5 && !parts[id]?.length && hash===digest(id)));
 }
 
 // Keep the entire lot clear for a proposed building, including small
@@ -51,10 +74,16 @@ export function savedModelRows() {
 export function protectedSites(B, P) {
   const permits = JSON.parse(gunzipSync(readFileSync("walk/permits.json.gz")));
   const modeled = savedModelRows();
-  const lots = new Set(Object.keys(permits)), neighbors=new Set();
+  const parts = JSON.parse(readFileSync("building-models/walk-parts.json"));
+  const lots = new Set(Object.keys(permits)), neighbors=new Map();
   for (const b of B) if (modeled.has(b[4])) {
-    for (const [i] of b[5]) neighbors.add(P[i][2]);
+    for (const [i] of b[5]) {
+      const lot=P[i][2];
+      if (!neighbors.has(lot)) neighbors.set(lot,new Set());
+      neighbors.get(lot).add(b[4]);
+    }
   }
+  const digest=row=>hash("building-models/specs/"+row+".json");
   return new Set(B.filter(b => modeled.has(b[4]) || b[5].some(([i,pct]) => {
     const parcel=P[i][2];
     if (lots.has(parcel)) return true;
@@ -62,7 +91,7 @@ export function protectedSites(B, P) {
     // sits on 86-64, a separate lot from the model on 86-107.
     if (b[4]===5326 && b[0]==="475-22" && P[b[5][0][0]][1]==="86-64" &&
         parcel==="F_765153_2960022" && pct===.0008) return false;
-    return neighbors.has(parcel);
+    return neighbors.has(parcel) && !separateBuildings(b,neighbors.get(parcel),digest,parts);
   })).map(b => b[4]));
 }
 
@@ -99,7 +128,7 @@ export function select(B, P) {
   // Only decorate it if *every* overlapping lot has a clear main building.
   const mains = new Set(available.filter(b => b.residential));
   return available.filter(b => mains.has(b) || residentialWing(b,P) &&
-    b[5].every(([i]) => mains.has(P[i].main)));
+    b[5].every(([i]) => mains.has(P[i].main) || separateWing(b,P[i].main)));
 }
 
 export function serialize(rows) {

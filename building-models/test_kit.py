@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Offline tests on an invented house: python building-models/test_kit.py"""
 
-import json, sys, tempfile, unittest
+import json, pickle, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import cv2
 import numpy as np
+from shapely.geometry import Polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
 import apply, build, check, draft, gate, gather, made, model, pack, paint, shorthand, solve, survey
@@ -40,6 +41,54 @@ def house(d):
 
 
 class Kit(unittest.TestCase):
+    def test_packed_decks_must_still_meet_the_wall(self):
+        from walk import fits_decks
+        # A 20 ft square roof at 25 ft. Deck rings are in tenths of a foot.
+        body = (np.array([[0, 0, 25], [20, 0, 25], [20, 20, 25], [0, 20, 25]]),
+                np.array([[0, 1, 2], [0, 2, 3]]))
+        record = {"row": 1, "building_id": "1-1"}
+        def platform(x, y=50):
+            return dict(id="1-1", height=10, ring=[x, y, x+80, y, x+80, y+80, x, y+80])
+        def fits(*decks):
+            return fits_decks(body, record, decks)
+
+        self.assertTrue(fits())
+        self.assertTrue(fits(platform(200), platform(210)))
+        self.assertFalse(fits(platform(200), platform(215)))  # gap
+        self.assertFalse(fits(platform(180)))  # overlaps the building
+        self.assertFalse(fits(platform(210, 195)))  # only a corner touches
+        self.assertFalse(fits(dict(platform(200), height=23)))
+        with self.assertRaisesRegex(ValueError, "deck identity"):
+            fits(dict(platform(200), id="2-2"))
+
+    def test_upper_floor_on_porch_posts_reaches_the_ground_in_walk(self):
+        import walk
+        frame = dict(origin=walk.ORIGIN.tolist(), x_axis_deg=0)
+        main = dict(type="mass", name="main", area=[0, 20, 0, 20], top=25)
+        upper = dict(type="mass", name="over the porch", area=[-5, 0, 0, 20], base=12, top=25)
+        posts = dict(type="column", name="posts", at=[[-4.5, 1], [-4.5, 19]], z=[3, 12], d=0.5)
+
+        def floor(*parts):  # the lowest point of the packed walls in front of the main house
+            v = walk.model(dict(spec=dict(parts=[main, *parts]), frame=frame), [])[0][0]
+            return v[v[:, 0] < -1][:, 2].min()
+
+        self.assertAlmostEqual(floor(upper, posts), 0, places=3)
+        self.assertAlmostEqual(floor(upper), 12, places=3)  # a bay or overhang without posts stays up
+        self.assertAlmostEqual(floor(upper, posts | {"z": [3, 9]}), 12, places=3)  # posts stop short
+        self.assertAlmostEqual(floor(upper, posts | {"at": [[-9, 1], [-4.5, 19]]}), 12, places=3)  # one stands elsewhere
+
+    def test_walls_on_a_foundation_reach_the_ground_in_walk(self):
+        from walk import grounded
+        flat = lambda name, z, **k: dict(type="mass", name=name, area=[0, 20, 0, 20], top=z, **k)
+        house, attic = flat("house", 24, base=3.6), flat("attic", 34, base=24)
+        out = {p["name"]: p for p in grounded([house, flat("house foundation", 3.65), attic])}
+        self.assertEqual(set(out), {"house", "attic"})
+        self.assertNotIn("base", out["house"])
+        self.assertEqual(out["attic"]["base"], 24)
+        self.assertEqual(house["base"], 3.6)
+        # Without a modeled foundation, a raised part keeps its height.
+        self.assertEqual(grounded([house, attic]), [house, attic])
+
     def test_porch_door_support(self):
         # Actual blocks made by shorthand, including a clipped floor and a railed top.
         spec = dict(parts=[dict(name="house", type="mass", area=[0, 25, -10, 10], top=32)],
@@ -182,6 +231,59 @@ class Kit(unittest.TestCase):
         self.assertEqual(len(sides), 2)  # one on each slanted side
         self.assertEqual([p.get("hidden", False) for p in parts[1:]], [False, True])
 
+    def test_door_glass_does_not_share_a_plane_with_the_door(self):
+        """Two faces in one plane flicker. The pane belongs between the recessed face and the front of the door."""
+        for wall, (ax, sg) in build.SIDE.items():
+            with self.subTest(wall=wall):
+                b = build.Building.__new__(build.Building)
+                b.out, b.holes, b.boxes = [], [], {}
+                b.door({"name": "door", "wall": wall, "at": 0, "box": [0, 3, 0, 7], "from": "guess"})
+                depths = {}
+                for name, _, _, m in b.out:
+                    t = build.as_mesh(m)
+                    out = t.face_normals[:, ax] * sg > 0.99
+                    depths[name] = set(np.round(t.triangles[out][:, 0, ax] * sg, 4).tolist())
+                recess, front = sorted(depths["door"])
+                (glass,) = depths["door glass"]
+                self.assertGreater(glass, recess + 0.01)
+                self.assertLess(glass, front - 0.01)
+
+    def test_walk_packs_a_model_with_or_without_glass(self):
+        import walk_details
+        square = np.array([[0, 0, 0], [10, 0, 0], [10, 0, 9], [0, 0, 9]], float)
+        faces = [[0, 1, 2], [0, 2, 3]]
+        wall = ("wall", "wood", None, square, faces)
+        glass = ("window glass", "glass", None, square * [.3, 1, .5] + [2, -.1, 3], faces)
+        leaning = ("skylight glass", "glass", None, square * [.3, 1, .5] + [[2, 0, 9], [2, 0, 9], [2, 3, 9], [2, 3, 9]], faces)
+        spec = dict(parts=[])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for d in ("specs", "work/1", "walk/house-models"):
+                (root / d).mkdir(parents=True)
+            frame = dict(origin=(walk_details.ORIGIN + [500, 500]).tolist(), x_axis_deg=0)
+            (root / "specs/1.json").write_text(json.dumps(dict(building_id="1-1", spec=spec, frame=frame)))
+            (root / "work/1/made.json").write_text(json.dumps(dict(spec=made.digest(json.dumps(spec, sort_keys=True).encode()))))
+            look = ["1-1", "wood", build.COLORS["wood"]]
+            (root / "walk/house-models/index.json").write_text(json.dumps(dict(rows={"1": look})))
+
+            def packed(*parts):
+                (root / "work/1/parts.pkl").write_bytes(pickle.dumps(dict(colors={}, parts=parts)))
+                with patch.multiple(walk_details, HERE=root, ROOT=root):
+                    data, entry = walk_details.pack(1)
+                corners = 12 * sum(g[2] for g in entry["groups"])
+                self.assertEqual(len(data), entry["bytes"])
+                self.assertEqual(len(data), -(-entry["vertices"] * 6 // 4) * 4 + corners + 28 * entry["panes"])
+                return data, entry
+
+            blank, none = packed(wall)
+            data, one = packed(wall, glass)
+            self.assertEqual((none["panes"], one["panes"]), (0, 1))
+            self.assertEqual(none["groups"], [["wall", build.COLORS["wood"], 2]])
+            self.assertEqual((blank, none["groups"]), (data[:-28], one["groups"]))
+            # Leaning glass is kept as triangles, not as an upright pane.
+            _, sloped = packed(wall, leaning)
+            self.assertEqual((sloped["panes"], sum(g[2] for g in sloped["groups"])), (0, 4))
+
     def test_paint_finds_a_foundation(self):
         n = np.random.default_rng(1)
         z, u = n.uniform(0, 20, 60000), n.uniform(0, 20, 60000)
@@ -201,6 +303,17 @@ class Kit(unittest.TestCase):
     def test_shared_buildings_say_how_they_were_made(self):
         for f in (Path(__file__).parent / "specs").glob("*.json"):
             self.assertEqual(made.problems(json.load(open(f))), [], f.name)
+
+    def test_wall_hits_inside_the_outline_are_not_scored_as_roof(self):
+        """16 Marney St: the outline sat a foot outside the walls, and wall hits outnumbered the roof."""
+        roof = [(x, y, 30, 6, 1) for x in range(-12, 13, 2) for y in range(-8, 9, 2)]
+        wall = [(x / 4, y, 6 + (x % 23), 6, 1) for x in range(-48, 49) for y in (-9, 9)]
+        q, inset = check.roof_returns(np.array(roof + wall, float), Polygon([(-15, -10), (15, -10), (15, 10), (-15, 10)]))
+        self.assertEqual((inset, set(q[:, 2])), (2.5, {30.0}))
+        # A narrow building keeps the old edge instead of losing its sample.
+        strip = np.array([(x / 4, 0, 12, 6, 1) for x in range(-40, 41)], float)
+        q, inset = check.roof_returns(strip, Polygon([(-15, -2), (15, -2), (15, 2), (-15, 2)]))
+        self.assertEqual((inset, len(q)), (.75, 81))
 
     def test_roof_score_requires_usable_returns_and_gate_checks_coverage(self):
         for z in ([], [-np.inf], [np.nan, -np.inf]):

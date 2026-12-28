@@ -313,7 +313,7 @@ const art = {
   },
 };
 
-function draw(c, m, random) {
+function* draw(c, m, random) {
   const [w, h] = footprint(m),
     size = sizeOf(m),
     x = -wide(m.text, size) / 2;
@@ -345,6 +345,7 @@ function draw(c, m, random) {
   c.globalCompositeOperation = "destination-out";
   const worn = m.worn ?? 0.05;
   for (let i = 0; i < w * h * (90 + 1500 * worn); i++) {
+    if (i && i % 512 === 0) yield;
     const r = 0.008 + 0.014 * random();
     c.globalAlpha = 0.35 + 0.6 * random();
     c.beginPath();
@@ -383,8 +384,80 @@ function plaque(c, w, h) {
   line("October 4, 2008 by the MIT Class of 1962", 1.52, 8);
 }
 
-export function smoots(parent, { mid, grade, mobile }) {
-  const { cells, width, height } = layout();
+// One sheet per scale while the bridge is visible or under construction.
+// Only finished artwork is attached to a mesh.
+const sheets = new Map();
+
+function* paint(scale, { cells, width, height }) {
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  const c = canvas.getContext("2d");
+  let state = 3644;
+  const random = () => (state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296;
+  for (const [i, cell] of cells.entries()) {
+    yield;
+    c.save();
+    c.scale(scale, scale);
+    c.beginPath();
+    c.rect(cell.x, cell.y, cell.w, cell.h);
+    c.clip();
+    c.translate(cell.x + cell.w / 2, cell.y);
+    if (marks[i]) yield* draw(c, marks[i], random);
+    else plaque(c, cell.w, cell.h);
+    c.restore();
+  }
+  return canvas;
+}
+
+function* texture(material, scale, sheet) {
+  if (typeof document === "undefined") return;
+  let entry = sheets.get(scale);
+  if (!entry) {
+    entry = { drawing: paint(scale, sheet), map: null, users: 0 };
+    sheets.set(scale, entry);
+  }
+  entry.users++;
+  function release() {
+    material.removeEventListener("dispose", release);
+    if (--entry.users === 0) {
+      sheets.delete(scale);
+      entry.drawing?.return();
+      entry.map?.dispose();
+    }
+  }
+
+  try {
+    // A forced visit can finish a suspended block's drawing. Check the
+    // cache at each checkpoint before advancing the shared iterator.
+    while (!entry.map) {
+      const step = entry.drawing.next();
+      if (!step.done) {
+        yield;
+        continue;
+      }
+      const map = new T.CanvasTexture(step.value);
+      map.colorSpace = T.SRGBColorSpace;
+      map.anisotropy = 8;
+      entry.map = map;
+      entry.drawing = null;
+    }
+    material.map = entry.map;
+    material.userData.sharedMap = true;
+    material.addEventListener("dispose", release);
+  } finally {
+    // A cancelled block may have no mesh to dispose yet.
+    if (!material.map) release();
+  }
+}
+
+export function* smootSteps(parent, { mid, grade, mobile }) {
+  const sheet = layout();
+  const { cells, width, height } = sheet;
+  const material = new T.MeshLambertMaterial({
+    transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, side: T.DoubleSide,
+  });
+  yield* texture(material, mobile ? 48 : 73, sheet);
   const pos = [], uv = [], index = [], normal = [];
   function quad(corners, cell, n) {
     const i = pos.length / 3;
@@ -416,34 +489,7 @@ export function smoots(parent, { mid, grade, mobile }) {
   geometry.setAttribute("normal", new T.Float32BufferAttribute(normal, 3));
   geometry.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
   geometry.setIndex(index);
-  let map = null;
-  if (typeof document !== "undefined") {
-    const scale = mobile ? 48 : 73;
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    const c = canvas.getContext("2d");
-    let state = 3644;
-    const random = () => (state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296;
-    cells.forEach((cell, i) => {
-      c.save();
-      c.scale(scale, scale);
-      c.beginPath();
-      c.rect(cell.x, cell.y, cell.w, cell.h);
-      c.clip();
-      c.translate(cell.x + cell.w / 2, cell.y);
-      if (marks[i]) draw(c, marks[i], random);
-      else plaque(c, cell.w, cell.h);
-      c.restore();
-    });
-    map = new T.CanvasTexture(canvas);
-    map.colorSpace = T.SRGBColorSpace;
-    map.anisotropy = 8;
-  }
-  const mesh = new T.Mesh(
-    geometry,
-    new T.MeshLambertMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, side: T.DoubleSide }),
-  );
+  const mesh = new T.Mesh(geometry, material);
   mesh.name = "Smoot marks and plaque";
   mesh.receiveShadow = true;
   parent.add(mesh);

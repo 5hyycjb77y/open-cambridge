@@ -4,11 +4,11 @@ import {readFileSync} from "node:fs";
 import {levelFor, openCog, readIndex, tilesOn} from "./cog.mjs";
 import others from "./other-scans.mjs";
 
-const files = Object.entries(others).map(([key, m]) => [key, m, readFileSync(new URL(`./${m.file.split("?")[0]}`, import.meta.url))]);
+const files = Object.entries(others).filter(([, m]) => m.file.startsWith("scans/")).map(([key, m]) => [key, m, readFileSync(new URL(`./${m.file.split("?")[0]}`, import.meta.url))]);
 const slice = (b, from, to) => b.buffer.slice(b.byteOffset + from, b.byteOffset + to);
 const settle = async (map, draw) => { for (let i = 0; i < 200; i++) { draw(); await new Promise(r => setTimeout(r, 1)); if (!map.busy) return; } throw new Error("never finished"); };
 
-test("every fitted map opens from its first 64 KB, and each tile is an image by itself", () => {
+test("every saved map opens from its first 64 KB, and each tile is an image by itself", () => {
   for (const [key, m, file] of files) {
     const levels = readIndex(slice(file, 0, 65536));
     assert.deepEqual([levels[0].width, levels[0].height], [m.grid.width, m.grid.height], key);
@@ -80,6 +80,25 @@ test("a server that ignores ranges is asked only once", async t => {
   assert.equal(b.asked.length, 1);
   assert.equal(map.failed, false);
   map.close();
+});
+
+test("a longer index is read in full, and a broken file is not read forever", async t => {
+  // One level of 100 by 100 tiles: 80 KB of index.
+  const count = 10000, size = 8 + 2 + 7 * 12 + 4 + count * 8, v = new DataView(new ArrayBuffer(size));
+  v.setUint32(0, 0x49492a00); v.setUint32(4, 8, true); v.setUint16(8, 7, true);
+  const at = size - count * 8;
+  [[256, 1, 51200], [257, 1, 51200], [259, 1, 50001], [322, 1, 512], [323, 1, 512], [324, count, at], [325, count, at + count * 4]]
+    .forEach(([tag, n, value], i) => { const p = 10 + i * 12; v.setUint16(p, tag, true); v.setUint16(p + 2, 4, true); v.setUint32(p + 4, n, true); v.setUint32(p + 8, value, true); });
+  const long = Buffer.concat([Buffer.from(v.buffer), Buffer.alloc(300000)]);
+  let file = long;
+  const b = browser(t, (from, to) => new Response(slice(file, from, Math.min(to, file.length)), {status: 206}));
+  const map = openCog("map.tif");
+  await map.opened;
+  assert.deepEqual(b.asked, [[0, 65535], [0, 262143]]);
+  assert.equal(map.ready, true);
+  map.close();
+  file = Buffer.from(long.subarray(0, 70000));
+  await assert.rejects(openCog("map.tif").opened, RangeError);
 });
 
 test("a lost connection is reported, not retried in a loop", async t => {
