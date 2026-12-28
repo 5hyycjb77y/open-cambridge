@@ -23,7 +23,7 @@ It loads the first time a visitor comes within 900 feet of the Charles or takes 
 
 ## Landmarks drawn by hand
 
-Newell Boathouse and the river bridges have their own models, made from photographs. Nothing here is drawn on top of them, and `../viewer/hand-drawn.test.mjs` checks that. A bridge added to `riverCrossings` is protected the same way.
+Newell Boathouse, the river bridges and the Museum of Science have their own models. Nothing here is drawn on top of them, and `../viewer/hand-drawn.test.mjs` checks that. A bridge added to `riverCrossings` is protected the same way.
 
 WHOOP's headquarters, the Citgo sign, BU's Center for Computing & Data Sciences, the Prudential Tower, the old John Hancock building and its beacon, the State House, the Custom House roof, Harvard Stadium, Baker Library's cupola, the Zakim Bridge and the Hatch Shell. Their details are simplified. Signs are redrawn from scratch and show where things are; they suggest no sponsorship.
 
