@@ -189,6 +189,12 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 | [176 Fawcett St](../walk.html#F_750869_2968701~row-12911) · 12911 | 999-3781 | [267.4-285](https://www.cambridgema.gov/propertydatabase/22823) · `IMG_5018_153564.JPG` · 2024-10-03 | 5.1 / 7.4 | The card looks down the long side of this shed. The [supplier’s dimensions](https://sunwardsteel.com/massachusetts/cambridge/prefabricated-metal-shop-and-warehouse/) support six 20 by 18 ft openings here. Stock and rack depths are illustrative. |
 | [176 Fawcett St](../walk.html#F_750869_2968701~row-12963) · 12963 | 999-3783 | 267.4-285 · scan and aerials | — | Twelve raised strips and ventilators on the rear shop. The location of each strip follows the aerials. The open shed visible on the card is row 12911. |
 
+### Green St
+
+| Address and row | Building | City map-lot, image and date | Fit (px) | Visible details and limits |
+| --- | --- | --- | --- | --- |
+| [488 Green St](../walk.html#F_761995_2959009~row-5006) · 5006 | 558-17 | 119-95 · [leasing sheet, pp. 1–2](https://s3.us-east-2.amazonaws.com/media.myelisting.com/listings/9/228975/488greenstreet1-nHq-7p4.pdf) · 2021-01-08 (PDF date) | 17.6 / 23.4 | The sheet shows the two tiers of studio windows, recessed door, brick approach and planting beds at 488. The plan places the garage aisle beside seven indoor spaces. The photo fit uses column lines and planter corners read from that drawing. City points [8303 and 13530](../data/addresses.csv) sit on this building. The USGS 2021 scan places a raised roof about 19 ft behind Green. The [2023 and 2026 flights](../viewer/commercial-roofs.md#matching-and-display) show six groups of lights near the rear and the two metal screens up front. Door finish, west windows, plants, clerestory spacing and rear wall are illustrative. |
+
 ### Hampshire St
 
 | Address and row | Building | City map-lot, image and date | Fit (px) | Visible details and limits |

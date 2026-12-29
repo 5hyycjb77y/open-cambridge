@@ -276,6 +276,7 @@ test("each special street view starts on a mapped road and aims into the selecte
     const road = nav.nearest(x,y,{maxDist:4});
     assert.ok(road,String(row));
     if ([6990, 7140, 7282, 7290, 16715].includes(row)) assert.equal(nav.sample(road).name, "Cambridge St");
+    else if (row === 5006) assert.equal(nav.sample(road).name, "Green St");
     else if (row === 4767) assert.equal(nav.sample(road).name, "Franklin St");
     else if (row === 14374) assert.equal(nav.sample(road).name, "Columbia St");
     else if (row === 14152 || row === 14155) assert.equal(nav.sample(road).name, "Main St");
@@ -1223,6 +1224,68 @@ test("Main and Bishop Allen preserve the sloping bay between the restaurant and 
       for (const [x, h, d] of [...path, center]) assert.ok(Math.abs(at(x, -d) + 0.137 - h) < 0.002);
     }
   }
+});
+
+test("Green Street fits the long workshop, two screens and six triplets around the covered garage", () => {
+  const {
+    frames: [f],
+    s,
+  } = cases.get(5006);
+  assert.deepEqual(
+    survey[5006][2].map((q) => q[1]),
+    [3153, 3154, 3155, 3156],
+  );
+  assert.deepEqual(s.fanTops, { 3153: 18.56, 3154: 18.66, 3155: 18.5, 3156: 18.5 });
+  const at = roofAt(f);
+  const skins = (forms) =>
+    forms
+      .filter(
+        ([path, , c, face]) =>
+          face === "plan" && path.length === 4 && [0x707173, 0x797a7d, 0x808084, 0x77797d, 0x6b6e72].includes(c),
+      )
+      .map((q) => q[0]);
+  for (const mode of [close, { fine: false, mobile: true, dist: 254 }, { fine: false, mobile: false, dist: 322 }]) {
+    const { forms, panes, boxes, aprons, drawn } = trace(f, s, mode);
+    const roof = skins(forms);
+    assert.equal(roof.length, 5);
+    for (const [i, quad] of roof.entries()) {
+      for (const [x, y, d] of quad) {
+        assert.ok(Math.abs(at(x, -d) - 14.196) < 0.01);
+        assert.ok(y > 18.9 && y < 20.01);
+      }
+      if (i) assert.deepEqual(quad.slice(0, 2), roof[i - 1].slice(2).reverse());
+    }
+    assert.equal(roof[0][0][2], -18.64);
+    assert.equal(roof[4][2][2], -66.97);
+    const caps = boxes.filter(([, y, , , h]) => Math.abs(y + h - 20.23) < 1e-6 && h === 0.14);
+    assert.equal(caps.length, 4);
+    for (const [x, , d, w, , length] of caps) {
+      assert.ok(coversRoof(f, x, d, w, length));
+      assert.ok(d - length / 2 > -18.64);
+    }
+    assert.equal(boxes.filter((q) => q[3] === 12.45).length, 6);
+    const lights = boxes.filter((q) => q[3] === 3.68);
+    assert.equal(lights.length, 18);
+    for (const [x, , d] of lights) assert.ok(d < -79 && coversRoof(f, x, d, 3.8, 2.4));
+    assert.ok(drawn.recess);
+    assert.deepEqual(
+      panes
+        .filter((q) => q[5] === 3)
+        .map((q) => q[0])
+        .sort((a, b) => a - b),
+      [90.47, 140.524],
+    );
+    const door = panes.find((q) => q[0] === 140.524);
+    assert.ok(door[2] < -1.69 && door[1] > f.rise(door[0], 0) + 0.36);
+    assert.equal(panes.filter(([x, , d, w]) => x >= 95.63 && x <= 112.46 && d < 0 && w === 2.281).length, 6);
+    assert.equal(panes.filter(([x, y, , w]) => x > 115 && y === 5.755 && w < 3.4).length, 4);
+    const soil = aprons.filter(([, color]) => color === 0x65523c);
+    assert.equal(soil.length, 2);
+    assert.ok(soil[0][0][1][0] < 138.78 && soil[1][0][0][0] > 144.97);
+  }
+  const blank = trace({ ...f, roof: [] }, s, close);
+  assert.equal(skins(blank.forms).length, 0);
+  assert.equal(blank.boxes.filter((q) => q[1] > f.h).length, 0);
 });
 
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {
