@@ -11,6 +11,8 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // The default view at 59 Moulton shows a service door at the back.
+  12450: [-9698,4806,-9827,4898],
   // The intervening building hides 733 Concord from the avenue.
   12401: [-11324,4723,-11228,4768],
   12470: [-11251,5046,-11171,5028],

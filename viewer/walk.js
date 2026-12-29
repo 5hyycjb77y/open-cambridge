@@ -5359,8 +5359,10 @@ async function jump(i, initial = false, targetRow, address) {
   // Only a direct link to a drawn exterior needs this sight line.
   // Searches still approach from the named street. Keep the lot's
   // original focus for roof mode and the existing Geometry camera.
-  const view = initial && targetRow && !address && !state.envelope && !state.roof &&
-    !state.plain && state.districts && !hasHouse(targetRow) && districtStudy(targetRow)?.streetView;
+  const exterior = initial && targetRow && !address && !state.envelope && !state.roof &&
+    !state.plain && state.districts && !hasHouse(targetRow) && districtStudy(targetRow);
+  const view = exterior?.streetView;
+  const court = terrain.enabled && exterior?.courtView;
   const street = view && nav.nearest(view[0], view[1], {
     dx: view[2] - view[0], dy: view[3] - view[1], maxDist: 4,
   });
@@ -5378,6 +5380,13 @@ async function jump(i, initial = false, targetRow, address) {
     pos = street;
     x = view[2];
     y = view[3];
+  } else if (court && !walls.inside(court[0], court[1])) {
+    // 51 Moulton faces a parking court over 300 feet from the road.
+    // Keep the nearest path for returning to street navigation.
+    x = court[2];
+    y = court[3];
+    pos = nav.nearest(court[0], court[1], { dx: x - court[0], dy: y - court[1] });
+    foot = court.slice(0, 2);
   } else {
     // A corner lot can have doors on two streets. Face the one that was searched.
     approach(x, y, address ? splitAddress(address).street : p[0]);

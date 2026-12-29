@@ -11,7 +11,22 @@ import { studies as west } from "./neighborhood-west.mjs";
 import { auburnOffice } from "./shopfronts/auburn-office.mjs";
 import { hancock } from "./shopfronts/hancock.mjs";
 import { brickShops } from "./shopfronts/spinelli-brick.mjs";
-const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops };
+import { moulton } from "./shopfronts/moulton.mjs";
+const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton };
+
+test("the Moulton rails follow four fences and only the matching wall of the switchback", () => {
+  const lines = gates.filter(({row}) => row in moulton);
+  assert.deepEqual(lines.map(({id}) => id), [6567, 9054, 9055, 9056, 9057]);
+  for (const {row, id, path} of lines) {
+    const type = row === 12324 ? "WALL" : "FENCE";
+    const single = gateOpenings(new Map([[row, moulton[row]]]), gates);
+    const other = row === 12324 ? 12450 : 12324;
+    assert.deepEqual(single(id, type, path), []);
+    assert.equal(single(id, type === "WALL" ? "FENCE" : "WALL", path), undefined);
+    assert.equal(single(id, type, path.with(-1, path.at(-1) + 1)), undefined);
+    assert.equal(gateOpenings(new Map([[other, moulton[other]]]), gates)(id, type, path), undefined);
+  }
+});
 
 test("only 30 Spinelli lifts the two complete deck rails", () => {
   const split = gateOpenings(new Map([[12470, brickShops[12470]]]), gates);
@@ -70,18 +85,18 @@ test("break only identified fence spans and keep the original vertices and windi
   assert.equal(gateOpenings(null, cuts), undefined);
 });
 
-test("each illustrated approach matches an existing fence in this snapshot", async () => {
+test("each illustrated approach matches an existing perimeter in this snapshot", async () => {
   const original = globalThis.fetch;
   globalThis.fetch = async (path) => new Response(readFileSync(new URL("../" + path, import.meta.url)));
   try {
     const { streets } = await readCity(),
-      lines = streets.perimeters.fences;
+      lines = [...streets.perimeters.fences, ...streets.perimeters.walls];
     const sites = new Map(Object.entries(studies).map(([row, study]) => [+row, study]));
     const split = gateOpenings(sites, gates);
     const segmentIds = new Map();
-    for (const { row, id, path, segment, from, to } of gates) {
+    for (const { row, id, kind: type = "FENCE", path, segment, from, to } of gates) {
       assert.ok(sites.has(row), "No study for row " + row);
-      const where = [id, segment].join("/");
+      const where = [type, id, segment].join("/");
       const existing = segmentIds.get(where) ?? [];
       assert.ok(
         existing.every((g) => g.to <= from || g.from >= to),
@@ -93,11 +108,11 @@ test("each illustrated approach matches an existing fence in this snapshot", asy
       assert.ok(0 <= from && from < to && to <= 1);
       const hit = lines.filter(
         ([key, kind, , run]) =>
-          key === id && kind === "FENCE" && run.length === path.length && run.every((v, i) => v === path[i]),
+          key === id && kind === type && run.length === path.length && run.every((v, i) => v === path[i]),
       );
       assert.equal(hit.length, 1, "Changed survey line " + id);
       const original = hit[0][3].slice(),
-        parts = split(id, "FENCE", hit[0][3]);
+        parts = split(id, type, hit[0][3]);
       assert.deepEqual(hit[0][3], original);
       const length = (run) =>
         run.reduce(
@@ -107,7 +122,7 @@ test("each illustrated approach matches an existing fence in this snapshot", asy
         );
       const diff = length(original) - parts.reduce((total, p) => total + length(p), 0);
       const removed = gates
-        .filter((gate) => gate.id === id)
+        .filter((gate) => gate.id === id && (gate.kind ?? "FENCE") === type)
         .reduce(
           (total, g) => total + length(g.path.slice(g.segment * 2, g.segment * 2 + 4)) * (g.to - g.from),
           0,
