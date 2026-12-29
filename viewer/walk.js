@@ -5205,9 +5205,11 @@ async function jump(i, initial = false, targetRow, address) {
     notice((address || p[0] || p[1]) + " · " + (state.roof ? "Roof view" : "From " + s.name), 2300);
   if (!p.main && (!initial || state.envelope)) describeLot(i);
   else if (!initial && state.envelope) describe(target);
-  // Open the card on arrival when a lot has permits, from the street as well as the roof.
-  loadPermits().then((all) => {
-    if (selected !== i || localView || !$("detail").hidden || !permitsFor(all, p[2]).length) return;
+  // A row link opens its own card after jump returns. A cached permit
+  // must not select the main building and rewrite that link first.
+  if (!initial || !targetRow) loadPermits().then((all) => {
+    if (selected !== i || matched !== (targetRow || null) || localView || !$("detail").hidden ||
+        !permitsFor(all, p[2]).length) return;
     if (p.main?.[5][0]?.[0] === i) describe(p.main);
     else describeLot(i);
     $("detail").classList.add("arrival");

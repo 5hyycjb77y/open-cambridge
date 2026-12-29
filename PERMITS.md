@@ -8,7 +8,7 @@ Choose **New construction** in the atlas to see every lot with an active permit.
 
 In the walk, **New construction** under Display puts every building with a 3D model on its lot at the same time. **Previous** and **Next** on the card go from one site to the next, and teal dots mark them on the little map. The atlas and the walk keep the view on when you move between them. If a drawing can't load, the walk keeps today's site, says so and offers to try again. Add `construction=1` to link to it, such as `Cambridge.html?construction=1` or `walk.html?construction=1#F_769180_2959123~roof`.
 
-This command blocks a drawing in Chrome to check that message and the retry. Run it after `street_build.py`.
+After `street_build.py`, run this Chrome check. It follows a link to a second building on a lot with a permit, then blocks a drawing to check the message and retry.
 
 ```sh
 node viewer/check-permit-failure.mjs
