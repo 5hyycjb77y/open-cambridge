@@ -1,0 +1,496 @@
+{
+ "address": "25 Charlestown Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5943,
+ "lot": "1A-195",
+ "building_id": "999-3474",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   772380.8377112336,
+   2960338.161041307
+  ],
+  "x_axis_deg": -39.49893466792056,
+  "z0_navd88_ft": 12.434358333333215
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/04/17/02.jpg",
+    "taken": "",
+    "server_date": "Wed, 12 Sep 2012 18:58:06 GMT",
+    "sha256": "bf81b3324730c5639d6a2addaefa5f66363f94c5e3cbe2dc7a8b8b3dd4acaaba"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/55/52.jpg",
+    "taken": "",
+    "server_date": "Mon, 09 Jul 2018 21:50:26 GMT",
+    "sha256": "6306625d4784952ccaf3b7a7507dc8f061eef6d33b59d7294dced4e497388243"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/801",
+    "exterior": [
+     [
+      "Style",
+      "WATER PLANT"
+     ],
+     [
+      "Occupancy",
+      "DCR- State Parks and Rec"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "CONCR PANEL"
+     ],
+     [
+      "Roof Material",
+      "ROLL-ROOFING"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2591"
+     ],
+     [
+      "Year Built",
+      "1990"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1776,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.03,
+   "within_1ft": 0.995,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1776,
+   "covered": 1.0,
+   "median_ft": 1.87,
+   "bias_ft": 1.87,
+   "within_1ft": 0.01,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 3051,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "photo": 7,
+   "guess": 1
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.562588981681684,
+    -0.00326189138684166,
+    0.004293858660906686,
+    0.08953297463537581,
+    -91.37866015864063,
+    8.436733577734383,
+    1200.7582199071169
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.9422842396030267,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "25 Charlestown Ave",
+  "notes": [
+   "Photo-0, on the City server since September 2012, shows the right end wall of this building square on. The visible wall is 1.9 times as wide as it is tall. The City outline is 34.6 ft wide at this end and the laser puts the roof edge about 18.6 ft above the pavement, the same ratio.",
+   "It is the right end and not the left one: the laser has the hedge at the left of this wall, open pavement at its right, two trees in front, and the elevated road behind the far end, all as in the photo.",
+   "Photo-1, July 2018, mostly shows row 5808. This building is the low tan block at its far left, with the same dark strip at the left of the end wall."
+  ],
+  "unresolved": [
+   "The front, left and back walls are drawn plain. The first two are unseen, not known to be blank. Photo-1 shows part of the back wall from far away, in shade behind a fence, with small signs and no opening that can be read.",
+   "The dark roof edge is seen on the right end only and repeated on the other sides as a guess.",
+   "The left top corner of the end wall is behind a tree. All camera marks lie on one wall, so the camera distance is loose, but sizes on that wall are not.",
+   "The photo check finds only two openings. The end wall has no others: one door, one glass panel above it and a dark panel with a lamp.",
+   "The bollards, a small vent low on the wall and the ribbed wall texture are left out.",
+   "Four things on the roof are known only from laser returns and are not identified."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.3,
+    43.9,
+    17.7
+   ],
+   "A.fr": [
+    -17.3,
+    -44.1,
+    17.7
+   ],
+   "A.bl": [
+    17.2,
+    43.9,
+    17.7
+   ],
+   "A.br": [
+    17.2,
+    -44.1,
+    17.7
+   ],
+   "c1.fl": [
+    -3.0,
+    6.5,
+    20.0
+   ],
+   "c1.fr": [
+    -3.0,
+    2.4,
+    20.0
+   ],
+   "c1.bl": [
+    0.4,
+    6.5,
+    20.0
+   ],
+   "c1.br": [
+    0.4,
+    2.4,
+    20.0
+   ],
+   "c2.fl": [
+    8.4,
+    -26.7,
+    20.4
+   ],
+   "c2.fr": [
+    8.4,
+    -29.6,
+    20.4
+   ],
+   "c2.bl": [
+    11.2,
+    -26.7,
+    20.4
+   ],
+   "c2.br": [
+    11.2,
+    -29.6,
+    20.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1232,
+      333,
+      17.3,
+      -44.1,
+      19.5
+     ],
+     [
+      490,
+      333,
+      -11.85,
+      -44.1,
+      19.5
+     ],
+     [
+      1231,
+      797,
+      17.3,
+      -44.1,
+      0.9
+     ],
+     [
+      350,
+      799,
+      -17.3,
+      -44.1,
+      0.9
+     ]
+    ],
+    "edges": [
+     [
+      1232,
+      345,
+      1231,
+      790,
+      17.3,
+      -44.1
+     ],
+     [
+      352,
+      505,
+      350,
+      795,
+      -17.3,
+      -44.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     -17.3,
+     17.3,
+     -44.1,
+     44.1
+    ],
+    "top": 17.65,
+    "overhang": 0,
+    "lip": 1.6,
+    "thick": 0.04,
+    "material": "concrete",
+    "roof": "roof",
+    "note": "flat roof at the median of the laser returns; the raised edge is about 19.5 ft in the laser on all four sides",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof edge right",
+    "area": [
+     -17.4,
+     17.4,
+     -44.25,
+     -43.5
+    ],
+    "z": [
+     19.2,
+     19.55
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge other sides",
+    "area": [
+     [
+      -17.4,
+      -43.5
+     ],
+     [
+      -16.7,
+      -43.5
+     ],
+     [
+      -16.7,
+      43.5
+     ],
+     [
+      16.7,
+      43.5
+     ],
+     [
+      16.7,
+      -43.5
+     ],
+     [
+      17.4,
+      -43.5
+     ],
+     [
+      17.4,
+      44.25
+     ],
+     [
+      -17.4,
+      44.25
+     ]
+    ],
+    "z": [
+     19.2,
+     19.55
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel over door",
+    "area": [
+     -15,
+     -11.95,
+     -44.2,
+     -44.05
+    ],
+    "z": [
+     12.95,
+     18.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "light",
+    "area": [
+     -14.1,
+     -12.8,
+     -44.7,
+     -44.2
+    ],
+    "z": [
+     14.4,
+     15.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "end wall door",
+    "wall": "right",
+    "at": -44.1,
+    "px": [
+     "photo-0",
+     408,
+     617,
+     483,
+     800
+    ],
+    "glass_from": 0.9,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof object 1",
+    "area": [
+     -3.1,
+     0.6,
+     2.1,
+     6.3
+    ],
+    "z": [
+     17.4,
+     20
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 2",
+    "area": [
+     -1.3,
+     0.5,
+     -2.7,
+     -0.8
+    ],
+    "z": [
+     17.4,
+     20
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 3",
+    "area": [
+     2.7,
+     7.1,
+     27.3,
+     29.5
+    ],
+    "z": [
+     17.4,
+     22.7
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 4",
+    "area": [
+     8.5,
+     11.1,
+     -29.4,
+     -27
+    ],
+    "z": [
+     17.4,
+     20.4
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, not identified",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "concrete": "#c3a588",
+   "trim": "#54474a",
+   "door": "#3b3638",
+   "frame": "#3b3638",
+   "roof": "#8d8a84",
+   "metal": "#8f8f8c"
+  },
+  "openings": [
+   {
+    "on": "right main",
+    "px": [
+     [
+      410,
+      506,
+      484,
+      613
+     ]
+    ],
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "blank": [],
+  "stoop": false,
+  "fill": false
+ }
+}

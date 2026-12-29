@@ -1,3 +1,16 @@
+import { summerTurfSteps } from "./summer-turf.mjs";
+import { summerBank } from "./summer-bank.mjs";
+import { riverPortrait, riverZoom } from "./summer-river.mjs";
+import { onPhotoLoad, appendPhotos } from "./summer-photos.mjs";
+import { review } from "./summer-review.mjs";
+import { performanceBudget } from "./summer-performance.mjs";
+import { summerPlantingSteps } from "./summer-planting.mjs";
+import { riverTile, riverSightlines, retainRiverStudies } from "./summer-sightlines.mjs";
+import { summerPreview, graphics } from "./summer-preview.mjs";
+import { summerCanopy, summerTime } from "./summer-canopy.mjs";
+import { summerGround, summerWater, summerPonds } from "./summer-ground.mjs";
+import { publishSummerFacades } from "./summer-facades.mjs";
+import { summerLight, summerSky } from "./summer-light.mjs";
 import { covers } from "./walk-parcel.mjs";
 import { campusGate, beaver } from "./mit-beaver.mjs";
 import { walkWaterfront, waterfrontProfile } from "./walk-waterfront.mjs";
@@ -14,8 +27,9 @@ import { scenarioPanel, wireProposal } from "./scenarios.mjs";
 import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
 import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { figureBatch, streetsideLife } from "./streetside-life.mjs";
+import { crewFleet } from "./rowing-crews.mjs";
 import { streetFigure } from "./streetside-figure.mjs";
-import { RANGE, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
+import { RANGE, SHOULDER, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
 import { walkerPanel } from "./walker-panel.mjs";
 import { parkTrees } from "./memorial-park.mjs";
 import { createFooting } from "./walker-footing.mjs";
@@ -36,7 +50,7 @@ import { studyFor, estimatedHeight, illustrationHeight } from "./avenue-catalog.
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
-import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap, farDensity, farReach } from "./walk-visibility.mjs";
+import { stride, walkDetail, avenueRange, corridorWeight, streetDensity, shadowTile, snapShadow, shadowFade, streetShadows, needsBlock, outsideOverlap, ridingReach, aimAhead, farDensity, farReach } from "./walk-visibility.mjs";
 import { bridgeBackdrop } from "./avenue-bridge.mjs";
 import { avenueDistance, onAvenue, avenueLayerSteps, skylineSteps, isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
@@ -102,7 +116,7 @@ import {
   stepBike,
   treadPath,
 } from "./bike.mjs";
-import { finishNow, runSlices } from "./slices.mjs";
+import { finishNow, resumeSoon, runSlices } from "./slices.mjs";
 import { drawGroundSteps } from "./ground.js";
 import { nearDeck, riverWall } from "./harvard-deck.mjs";
 import { riverBank, nearBasin } from "./river-level.mjs";
@@ -157,6 +171,8 @@ import { techDinghies } from "./tech-dinghies.mjs";
 import { moored } from "./memorial-river.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
 import { commuteCar, DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
+import { ridersPanel } from "./riders-panel.mjs";
+import { walkRiders } from "./walk-riders.js";
 import { createRouter } from "./commute-route.mjs";
 import { buildPath, createSurfaces } from "./commute-path.mjs";
 import { allowance, createCommute, drawnSpeed, nextBlock, rollBike, substeps, tripInstant, tripStatus, turnRate, duck, underBridge } from "./commute.mjs";
@@ -368,8 +384,21 @@ let cars = null,
 // pedestrian plaza and the River Street design, including on shared links.
 const carScenario = () => riverDesign || visiblePlaza(square, false, ...anchor);
 const carsShown = () => !!cars?.group.visible;
-const rideInCar = () => !!ride?.car && !ride.boat && !ride.trip; // one of the simulated cars
+const rideInCar = () => !!ride?.car && !ride.boat && !ride.trip && !ride.rider; // one of the simulated cars
 const parkedCars = () => avenue?.life?.visible ? avenue.life.userData.parkedCars ?? [] : [];
+// Simulated bikes (viewer/walk-riders.js). The panel keeps their clock, which cars share when both are on.
+const riders = ridersPanel({
+  $, camera: cam, solids: () => solids, load: () => walkRiders(city, terrain, pocket.matches), notice: (...words) => notice(...words), changed: () => { dirty = true; },
+  scene: () => ({
+    ...at(), above: state.roof, still: reducedMotion.matches && !ride?.car && !ride?.trip,
+    trip: ride?.trip ? { day: ride.trip.day, minute: ride.trip.minute, seconds: ride.seconds, guest: ride.self } : null,
+    available: !localView && !state.plain && !utilities.mode && !network.mode && !carScenario(),
+    sky: state.light === "time" && !ride?.car ? timeMachine : null, cars: $("cars").checked || ride?.trip ? cars : null, carsShown: carsShown(), riding: !!ride?.rider,
+  }),
+  setCars: (day, minute) => setCarTime(day, minute, true, cars.seed),
+  opened: () => { showTrainCard(null); closeDetails(); cars?.choose(null); },
+  getOn: (o) => getOn(o), leave: () => { if (ride?.rider) getOut(); },
+});
 // The card for the train car under the pointer, as on the parcel map (viewer/rail.js trainCard).
 function trainAt(x, y) {
   if (!trains?.visible || localView) return null;
@@ -545,6 +574,44 @@ async function showShops(on) {
     if ($("parcel").querySelector(".storeClock")) closeDetails();
   }
   dirty = true;
+}
+const meetModule = "../viewer/walk-multiplayer.js?v=20261229";
+const invite = new URLSearchParams(location.search);
+let meetup, meetLoading;
+function loadMeetup() {
+  const { Group, Mesh, BoxGeometry, PlaneGeometry, CanvasTexture, TorusGeometry, MeshBasicMaterial, MeshLambertMaterial, Vector3, DoubleSide } = T;
+  meetLoading ??= import(meetModule).then(m => {
+    meetup = m.walkMultiplayer({ Group, Mesh, BoxGeometry, PlaneGeometry, CanvasTexture, TorusGeometry,
+      MeshBasicMaterial,
+      MeshLambertMaterial, Vector3, DoubleSide, streetFigure, droneModel, commuteCar, crewFleet, beaver },
+    { city, cam, invite, notice, standingHeight, read: () => ({ ...at(), state, ride, bike, walker, motion, costumed,
+      input: bikeInput(held), lift: chasing() ? footing.lift : 0 }),
+      go({ x, y, z, mode, yaw }) {
+        // A forced rebuild can freeze the page for 20 seconds and drop it from the
+        // room. Load in slices, as riding does, and keep a block already here.
+        const reload = !!localView || state.roof || !!network.mode || !!utilities.mode || building || cleared >= 0;
+        getOut();
+        toStreet(false);
+        setBike(false, false);
+        setWalkerView("third", false);
+        const ready = goPoint(x, y, { reload, stop: { focus: [x, y], yaw, tilt: .06 } });
+        if (mode === "bike") setBike(true, false);
+        state.yaw = yaw;
+        if (mode === "drone") {
+          flyOff(false);
+          Object.assign(ride.craft, { x, y, z, rise: null, home: [x, y] });
+          ride.pose.at = [x, y];
+          advanceDrone(0);
+        }
+        canvas.focus({ preventScroll: true });
+        dirty = true;
+        return ready;
+      } });
+  }).catch(() => {
+    meetLoading = null;
+    $("meet").open = false;
+    notice("Could not load Meet up. Try again.");
+  });
 }
 // Sidewalk poems and public art. The module, its styles and its records are fetched the first time
 // the option is turned on, so this bundle carries only the switch.
@@ -763,7 +830,7 @@ async function showCars(on, asked) {
   const request = ++carsRequest;
   dirty = true;
   if (!on) {
-    getOut();
+    if (!ride?.rider) getOut();
     offerCars(false);
     $("carPanel").hidden = true;
     if (cars) cars.choose(null);
@@ -791,7 +858,8 @@ async function showCars(on, asked) {
 }
 function setCarTime(day, minute, keep = false, seed = 1) {
   if (ride?.trip) return void (ride.before.cars = { day, minute, seed }); // for after the commute
-  getOut();
+  // Cars may join a bike ride at its own time.
+  if (!(ride?.rider && riders.sameTime(day, minute))) getOut();
   offerCars(false);
   cars.setTime(day, minute, seed);
   cars.choose(null);
@@ -875,6 +943,12 @@ function carPanel(machine, paused = false) {
 function carAt(x, y) {
   return carsShown() ? cars.pick(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam, solids) : null;
 }
+// The simulated bike at a point on the screen, unless a car is in front of it.
+function riderAt(x, y, touch) {
+  if (!riders.shown || ride || utilities.mode || network.mode) return null;
+  const found = riders.find(x, y, { touch }), car = found && carAt(x, y);
+  return !car ? found : riders.find(x, y, { touch, car: Math.hypot(car.pose.x - cam.position.x, car.pose.y + cam.position.z) });
+}
 function chooseCar(x, y) {
   const found = carAt(x, y);
   if (!found) return false;
@@ -887,21 +961,21 @@ function chooseCar(x, y) {
 }
 // Drive: sit in one of the simulated cars. It keeps to its own trip. You look around, and get out
 // where you like, or where it parks or leaves the map.
-function toStreet() {
+function toStreet(illustrate = true) {
   trips?.close();
   closeDetails();
   clearTurn();
   if (localView) releasePlace();
   if (network.mode) setNetwork("");
   if (utilities.mode) setUnderground("");
-  if (state.plain) $("art").click();
+  if (illustrate && state.plain) $("art").click();
   if (state.roof) changeView(false);
   setWalk(false);
 }
 async function drive() {
   if (!$("carOffers").hidden) return offerCars(false);
   if (carScenario()) return notice("Switch to today’s streets to ride in a simulated car.");
-  if (ride?.drone || ride?.boat || ride?.trip) getOut();
+  if (ride?.drone || ride?.boat || ride?.trip || ride?.rider) getOut();
   timeMachine.pause();
   toStreet();
   if (state.bike) clearBike(); // coast to a stop, and stay on the bike until a car is chosen
@@ -1085,6 +1159,7 @@ function advanceQuad(dt) {
 function advanceDrive(dt) {
   if (ride.boat) return advanceQuad(dt);
   if (ride.trip) return advanceTrip(dt);
+  if (ride.rider) return advanceRider(dt);
   const pose = carsShown() ? cars.ridden() : null;
   if (!pose) return getOut(carsShown() ? "Your car left the map, so you're back on foot." : "");
   if (pose.hidden) return getOut("Your car turned into a lot or driveway, so you're back on foot.");
@@ -1111,6 +1186,86 @@ function showDashboard(speed) {
   if ($("carMph").textContent !== mph) $("carMph").textContent = mph;
   // Looking away from the road moves the dashboard out of view.
   $("carRig").style.transform = `translate3d(calc(-50% - ${(ride.orbit * innerWidth * 0.7).toFixed(0)}px), ${(ride.elevation * innerHeight * 0.8).toFixed(0)}px, 0)`;
+}
+// Ride along with a simulated bike. Like the quad it counts as a car for the view and the exits, and
+// `ride.rider` marks what differs. The bike keeps to its own trip, and you look around.
+function getOn(o) {
+  if (!o || !riders.shown) return;
+  getOut("", false);
+  if (ride) trips.stopFollowing();
+  timeMachine.pause();
+  toStreet();
+  if (document.pointerLockElement) document.exitPointerLock();
+  if (state.bike) setBike(false, false);
+  hideTreeCard();
+  showTrainCard(null);
+  openWardrobe(false);
+  offerCars(false);
+  if (cars) cars.choose(null);
+  if (!riders.board(o)) { riders.board(null); return notice("That bike has gone. Choose another."); }
+  ride = { car: true, rider: { mode: "bike" }, route: { legs: [{ points: riders.route }] }, target: { route: "" }, seat: true, orbit: 0, elevation: 0, zoom: 1, bike: createBikeState() };
+  document.body.dataset.riding = "rider";
+  motion = createMotion();
+  clearBike();
+  riderSeat(true);
+  advanceRider(0);
+  if (!ride?.rider) return;
+  lastUI = 0;
+  $("riderOut").focus({ preventScroll: true });
+  notice("This simulated ride runs in real time. Drag to look around. Press Esc or Get off to walk from here.", 5000);
+}
+function riderSeat(seat) {
+  ride.seat = seat;
+  ride.orbit = ride.elevation = 0;
+  cam.clearViewOffset();
+  $("riderView").textContent = seat ? "Outside view" : "Rider's view";
+  dirty = true;
+}
+function advanceRider(dt) {
+  const pose = riders.ridden();
+  if (!pose) return getOut(riders.shown ? `This ride is over${ride.to ? " at " + ride.to : ""}, so you're back on foot.` : "");
+  const { at: [x, y], heading, speed } = pose, last = ride.pose?.heading ?? heading;
+  const turn = dt ? clamp(Math.atan2(Math.sin(heading - last), Math.cos(heading - last)) / dt, -1.5, 1.5) : 0;
+  ride.pose = pose;
+  ride.to = pose.to;
+  ride.yaw = rideHeading(ride.yaw, heading, dt);
+  ride.target.route = pose.street;
+  motion = stepMotion({ ...motion, steering: true, arriving: false, drive: 0, feet: null, rise: 0 }, { x, y, yaw: heading, dt });
+  motion = { ...motion, heading, speed };
+  walkerDt = dt;
+  ride.bike = rollBike(ride.bike, { speed, rate: 1, turn: reducedMotion.matches ? 0 : turn, dt });
+  $("bikeRig").hidden = !ride.seat || !state.showBars;
+  if (ride.seat) showHandlebars(ride.bike, ride.orbit, ride.elevation);
+  dirty = true;
+  if (needsBlock(pose.at, anchor, pendingCenter)) loadBlock().catch(error);
+}
+// From here the bike is yours, with the same keys as the Bike button.
+function steerMyself() {
+  if (!ride?.rider) return;
+  const { speed } = ride.bike;
+  riders.release();
+  getOut();
+  setBike(true);
+  bike = { ...bike, speed };
+  updateBikeUI();
+}
+function getOff(message, dropOff) {
+  const { pose, yaw } = ride;
+  ride = null;
+  delete document.body.dataset.riding;
+  cam.clearViewOffset();
+  riders.board(null);
+  held.clear();
+  motion = createMotion();
+  carsMoved = true;
+  carsUI = lastUI = 0;
+  if (pose && dropOff) {
+    stepOut(pose.at, yaw);
+    if (!walls.inside(...pose.at)) foot = [...pose.at];
+  }
+  updateBikeUI();
+  if (message) notice(message, 4500);
+  dirty = true;
 }
 // My commute: a trip along a route found in the browser. Like the quad it counts as a car for the
 // view and the exits, and `ride.trip` marks what differs. viewer/commute.mjs keeps its time.
@@ -1210,7 +1365,7 @@ function advanceTrip(dt) {
   // Wait for the city rather than leave the picture behind.
   const share = canopy?.jumping ? 0 : allowance(trip, anchor, dt, pendingCenter), going = !trip.paused && !trip.arrived;
   ride.wait = share < 1 && going ? ride.wait + dt : 0;
-  const seconds = trip.advance(dt * share), { x, y, heading, speed, street } = trip.pose, rate = trip.rate * share;
+  const seconds = ride.seconds = trip.advance(dt * share), { x, y, heading, speed, street } = trip.pose, rate = trip.rate * share;
   const lift = trip.mode === "drive" ? tripGround(x, y) : standingHeight(x, y);
   const [east, north] = !terrain.enabled ? [0, 0] : !underBridge(trip.pose, x, y) ? terrain.slopeAt(x, y)
     : [(tripGround(x + 1, y) - tripGround(x - 1, y)) / 2, (tripGround(x, y + 1) - tripGround(x, y - 1)) / 2];
@@ -1297,7 +1452,7 @@ function endTrip(message, dropOff) {
 // The traveler on foot or on a bike, from behind or through their eyes.
 function seeTraveler(s, wet) {
   if (!ride.seat) return followWalker(s);
-  const riding = ride.trip.mode === "bike", look = ride.yaw + ride.orbit;
+  const riding = (ride.trip ?? ride.rider).mode === "bike", look = ride.yaw + ride.orbit;
   const eye = ride.pose.lift + (riding ? BIKE_EYE_HEIGHT : WALK_EYE_HEIGHT);
   cam.clearViewOffset();
   cam.position.set(s.x, eye, -s.y);
@@ -1368,14 +1523,28 @@ const CLEAR_AIR = new Set(["day", "morning", "golden", "springAfterRain", "autum
 const BOSTON_NEAR = 900, standIns = new Set(["Back Bay stand-in", "Back Bay stand-in trees", "Back Bay towers"]);
 let riverShape = null, boston = null, bostonLoading = null, standInsOf = [];
 const bostonFar = () => innerWidth < 700 ? 9000 : 17000;
+// A reflection can see a distant ground map before the main camera ever does.
+// Decode off the draw path so the first water pass never has to unpack a
+// full-size WebP. ImageBitmap uploads ignore texture.flipY.
+async function townTexture(url) {
+  const map = await new T.TextureLoader().loadAsync(url).catch(() => null);
+  if (!map) return null;
+  map.colorSpace = T.SRGBColorSpace;
+  map.anisotropy = 8;
+  if (typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(map.image, { imageOrientation: "flipY", premultiplyAlpha: "none" });
+      map.image = bitmap;
+      map.flipY = false;
+      map.addEventListener("dispose", () => bitmap.close());
+    } catch { /* Keep the original image on browsers without bitmap options. */ }
+  }
+  return map;
+}
 function loadBoston() {
   return bostonLoading ??= Promise.all([
     dataFile("walk/boston.json.gz?v=@@BOSTON@@"),
-    new T.TextureLoader().loadAsync("walk/boston-ground.webp?v=@@BOSTON_GROUND@@").then((map) => {
-      map.colorSpace = T.SRGBColorSpace;
-      map.anisotropy = 8;
-      return map;
-    }, () => null),
+    townTexture("walk/boston-ground.webp?v=@@BOSTON_GROUND@@"),
   ]).then(([data, map]) => runSlices(bostonSteps({ data, map, river: riverShape, compact: innerWidth < 700 }), () => true)).then((made) => {
     boston = made;
     dirty = true;
@@ -1403,11 +1572,7 @@ function acrossTheRiver(cx, cy, roof) {
 // The other towns past the city line (viewer/neighbors.mjs). street_build.py lists whichever are built.
 const neighbors = neighborhood(OC_NEIGHBORS, (town, air) => Promise.all([
   dataFile(town.data),
-  new T.TextureLoader().loadAsync(town.picture).then((map) => {
-    map.colorSpace = T.SRGBColorSpace;
-    map.anisotropy = 8;
-    return map;
-  }, () => null),
+  townTexture(town.picture),
 ]).then(([data, map]) => runSlices(neighborSteps({ data, map, terrain, air, compact: innerWidth < 700 }), () => true)).finally(() => { dirty = true; }));
 // Drone: the visitor becomes a small camera drone over the same streets (viewer/drone.mjs).
 let flights, airTime = 0, airWait = 0, flightIndex = 0;
@@ -1443,6 +1608,7 @@ function farCity(s) {
     beyond = new T.Group();
     beyond.name = "The rest of the city";
     runSlices(farCitySteps({
+      summer: summerPreview, describeTree,
       buildings: B, trees: streets.trees, from: [s.x, s.y], terrain, compact: innerWidth < 700, group: beyond,
       heightOf: (b) => (state.districts ? districtHeight(b) : illustrationHeight(b)) || bankPeaks.get(b[4]) || 0,
       colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
@@ -1489,11 +1655,11 @@ function toBridge(a, b, room) {
   return flight.intersectObjects(near, true)[0]?.distance ?? Infinity;
 }
 const touchSticks = () => $("dronePads").offsetWidth > 0;
-function flyOff() {
+function flyOff(illustrate = true) {
   if (ride?.drone) return getOut("Back on foot.");
   getOut();
   offerCars(false);
-  toStreet();
+  toStreet(illustrate);
   if (ride || localView) return;
   if (state.bike) setBike(false, false);
   if (document.pointerLockElement) document.exitPointerLock();
@@ -1502,7 +1668,7 @@ function flyOff() {
   held.clear();
   roofs ??= roofMap(renderer);
   drone ??= droneModel();
-  below ??= farGround(streets, water, terrain, innerWidth < 700);
+  below ??= farGround(streets, water, terrain, innerWidth < 700, summerPreview, B);
   city.add(drone.group, below.group);
   // Start over the street, clear of awnings and front steps.
   const s = nav.sample(pos), craft = launch(s.x, s.y, terrain.elevationAt(s.x, s.y), state.yaw);
@@ -1637,6 +1803,7 @@ function getOut(message, dropOff = true) {
   if (!ride?.car) return;
   if (ride.boat) return stepAshore(message, dropOff);
   if (ride.trip) return endTrip(message, dropOff);
+  if (ride.rider) return getOff(message, dropOff);
   const { pose, yaw } = ride;
   ride = null;
   delete document.body.dataset.riding;
@@ -1817,12 +1984,28 @@ function advanceRide(dt) {
   if (needsBlock(pose.at, anchor, pendingCenter)) loadBlock().catch(error);
 }
 
+let fieldLight;
+const summerBudget = summerPreview && performanceBudget(graphics);
+function resolution() {
+  const dpr = summerBudget ? summerBudget.ratio(innerWidth,innerHeight,devicePixelRatio)
+    : Math.min(devicePixelRatio,innerWidth < 700 ? 1.45 : 1.55);
+  if (dpr !== renderer.getPixelRatio()) renderer.setPixelRatio(dpr);
+}
 function setup() {
+  if (summerPreview) {
+    onPhotoLoad(() => { dirty = true; });
+    fieldLight = summerLight(() => { dirty = true; });
+    addEventListener("keydown", e => {
+      if (e.key.toLowerCase() !== "g" || e.repeat || e.altKey || e.metaKey || e.ctrlKey ||
+        e.target.matches?.("input,textarea,select,[contenteditable]")) return;
+      notice(fieldLight.toggle() ? "Bounced light on" : "Bounced light off", 1350);
+    });
+  }
   renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.45 : 1.55));
+  resolution();
   // On dense desktop displays the street view is already supersampled.
   // Avoid an additional multisample resolve above a full HD frame.
-  contact = streetContact(renderer, { highDensityLimit: 2100000 });
+  contact = streetContact(renderer, { highDensityLimit: summerPreview ? 1750000 : 2100000, summer: fieldLight });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -1833,9 +2016,10 @@ function setup() {
   sun = new T.DirectionalLight();
   const fill = new T.HemisphereLight();
   city.add(sun, sun.target, fill);
-  lighting = createLighting(sun, fill, skybox, city.fog, city.background);
+  lighting = createLighting(sun, fill, skybox, city.fog, city.background,
+    summerPreview && summerSky(() => { dirty = true; }));
   sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048);
+  sun.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : summerBudget && summerBudget.tier === 2 ? Math.min(4096, renderer.capabilities.maxTextureSize) : 2048);
   Object.assign(sun.shadow.camera, {
     left: -165,
     right: 165,
@@ -1854,6 +2038,7 @@ function setup() {
   for (const { mat } of Object.values(mats)) if (mat.map) mat.map.anisotropy = sharpness;
   for (const v of Object.values(mats)) v.mat.userData.shared = true;
   function size() {
+    if (summerBudget) resolution();
     renderer.setSize(innerWidth, innerHeight, false);
     cam.aspect = innerWidth / innerHeight;
     cam.fov = innerWidth < 640 ? 73 : 66;
@@ -1941,10 +2126,17 @@ function blockTrees(x, y) {
   return ordered;
 }
 // A commute loads the road ahead of it. Everything else loads around the camera.
-const loadCenter = () => (ride?.trip && ride.center) || blockCenter(at());
+let buildSeconds = 8; // how long the last block took while the visitor kept moving
+const riding = () => bikeActive() || !!ride?.drone;
+function loadCenter() {
+  const s = at(), d = ride?.craft;
+  if (ride?.trip && ride.center) return ride.center;
+  if (!riding()) return blockCenter(s);
+  return aimAhead([s.x, s.y], d ? [d.vx, d.vy] : [bike.speed * Math.sin(state.yaw), bike.speed * Math.cos(state.yaw)], buildSeconds);
+}
 async function loadBlock(force = false) {
   const center = loadCenter();
-  if (!force && !needsBlock(center, anchor, pendingCenter)) return;
+  if (!force && !needsBlock(center, anchor, pendingCenter, riding() ? ridingReach : undefined)) return;
   retiring.flush();
   pendingCenter = center;
   const [x, y] = center;
@@ -2029,8 +2221,12 @@ async function buildBlock(seq, x, y, force) {
   const studies = !state.plain && state.memorial && (bank || waterfrontBuildings.some(b => inBlock(b, x, y)));
   const station = !bank && !state.plain && state.districts && state.memorial &&
     byRow.has(17920) && near(byRow.get(17920).box, x, y, 750);
+  // High keeps a handful of authored river landmarks in sight from
+  // either bank and from the drone, without widening the city grid.
+  const sightlines = graphics === "full" && !state.plain && state.districts
+    ? riverSightlines(byRow, x, y, innerWidth < 700, stride) : null;
   const [missing, waterfront] = await Promise.all([
-    ensureTiles(x, y, state.plain), studies ? walkWaterfront(modelFor) : null,
+    ensureTiles(x, y, state.plain, sightlines?.size ? riverTile : null), studies ? walkWaterfront(modelFor) : null,
   ]);
   if (seq !== stamp) return;
   // A cached full study can cover a missing tile. Keep valid compact
@@ -2045,11 +2241,15 @@ async function buildBlock(seq, x, y, force) {
   // estimate shows the estimate alone.
   const standing = (state.plain ? [] : await approvedNear(x, y)).filter((m) => cleared < 0 || m.lot !== cleared);
   if (seq !== stamp) return;
-  const stage = { g: new T.Group(), h: new T.Group(), t: new T.Group() };
+  if (sightlines) for (const row of sightlines)
+    if (!hasModel(row) || !districtStudy(byRow.get(row), terrain.enabled)) sightlines.delete(row);
+  const stage = { g: new T.Group(), h: new T.Group(), t: new T.Group(), sightlines };
   const steps = assembleBlockSteps(seq, x, y, force, bank, records === carleton, missing, records, stage, standing);
   try {
+    const began = performance.now();
     if (force) finishNow(steps);
-    else await runSlices(steps, () => seq === stamp);
+    else await runSlices(steps, () => seq === stamp, riding() ? resumeSoon : undefined, riding() ? 8 : undefined);
+    if (!force && seq === stamp) buildSeconds = Math.min(20, (performance.now() - began) / 1000);
   } finally {
     if (stage.g !== ground) {
       stage.district?.dispose();
@@ -2080,7 +2280,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // Only the skyline reaches beyond the detailed block. Reject distant
   // boxes once, before either pass does model or frontage lookups. Keep
   // the source order for picking, overlap and material batches.
-  const nearby = B.filter(b => near(b.box, x, y, walkDetail.skyline) && keep(b));
+  const { sightlines } = stage;
+  const nearby = B.filter(b => (near(b.box, x, y, walkDetail.skyline) || sightlines?.has(b[4])) && keep(b));
   const west = !state.plain && westNear(x, y);
   const east = !state.plain && eastNear(x, y);
   // Reserve each illustrated footprint once, before pilot and worker selection.
@@ -2095,7 +2296,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   };
   // Retain the silhouette past the survey tile edge only for self-contained
   // towers. A district, Court or named avenue drawing still takes precedence.
-  const localRows = nearby.filter(b => inBlock(b, x, y) ||
+  const localRows = nearby.filter(b => inBlock(b, x, y) || sightlines?.has(b[4]) ||
     (east && inTowerRange(b, x, y) && campusOwns(b)));
   const campusRows = west || east ? localRows.filter(campusOwns) : [];
   const campus = new Set(campusRows);
@@ -2124,6 +2325,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const frontages = !state.plain && state.districts
     ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites, terrain.enabled, walkDetail.district) : null;
   if (frontages) {
+    retainRiverStudies(sightlines, frontages, distantSites);
     frontages.hiker = nearHiker(x, y);
     frontages.common = nearCircle(x, y);
     frontages.park = nearPark(x, y);
@@ -2134,8 +2336,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     const [e, n] = mitWorld(u, v);
     if (Math.hypot(e - x, n - y) < 1050) points.push([e, -n, h]);
   });
-  const reuseCanopy = !force && canopy?.points === local.trees && !outsideOverlap([x, y], canopy.center);
-  const nextCanopy = state.plain ? null : reuseCanopy ? canopy : streetCanopy(local.trees, describeTree, innerWidth < 700);
+  // Trees follow the visitor. A block aimed ahead of a rider must not move them.
+  const crowns = riding() ? blockCenter(at()) : [x, y];
+  const reuseCanopy = !force && canopy?.points === local.trees && !outsideOverlap(crowns, canopy.center);
+  const nextCanopy = state.plain ? null : reuseCanopy ? canopy : streetCanopy(local.trees, describeTree, innerWidth < 700, summerPreview);
   if (frontages?.has(3751)) boathouseGrove({ tree: (...point) => points.push(point) }, x, y, stride);
   courtPlantings(frontages, {
     tree: (...point) => points.push(point),
@@ -2178,7 +2382,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
   const deck = !state.plain && state.avenue && nearDeck(x, y);
-  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled);
+  const drawnWater = summerPreview && illustratedStreet ? summerPonds(g,water,x,y,bank || deck, !!local.riverWater) : water;
+  const fittings = yield* drawGroundSteps(g, local, drawnWater, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled);
   if (finish) {
     drawTactile(g, x, y);
     yield;
@@ -2189,7 +2394,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // Only the full version shows the plaza finished. The Brattle block leaves the rest as it is today.
   const finished = !!plaza?.service_lanes;
   if (harvard) {
-    paveSquare(g, x, y, finished);
+    paveSquare(g, x, y, finished, !!finish);
     squareLamps(g, streets.lights);
   }
   if (plaza) pavePlaza(g, plaza, nextMats);
@@ -2334,7 +2539,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const nextDistrict = stage.district = districtLayer({
     // Reflections need the campus roofs even when a district does not draw
     // their walls. Otherwise leaving the Avenue batch changes nearby glass.
-    sites: frontages, group: h, near: group, roofRows: localRows, streets, x, y, ground: g, walk: nextMats.walk, terrain,
+    textured: detail, sites: frontages, group: h, near: group, roofRows: localRows, streets, x, y, ground: g, walk: nextMats.walk, terrain,
     sky: lighting.windowSky, mobile: innerWidth < 700, fineRange: walkDetail.residential + 60, trimCell: walkDetail.facadeCell, drawRange: walkDetail.district, overlap: stride + 125, field: street?.field,
     riseAt,
   });
@@ -2396,10 +2601,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     yield;
     yield* drapeTreeSteps(t, terrain);
     canopyLight(t);
+    if (summerPreview) summerCanopy(t);
     // Keep Harvard Plaza independent of the supplemental campus trees.
     // The measured inventory has its own overlapping cells.
     for (let i = 0; i < campusEnd; i++) campusFade(t.children[i], innerWidth < 700);
-    if (nextCanopy !== canopy) yield* nextCanopy.initial(t, x, y, terrain, force ? null : renderer, !canopy);
+    if (nextCanopy !== canopy) yield* nextCanopy.initial(t, ...crowns, terrain, force ? null : renderer, !canopy);
     yield;
     if (along) {
       g.userData.leaves = autumnVerge(g.userData.localCurbs, x, y, pocket.matches);
@@ -2417,7 +2623,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     shore.userData.boathouses = state.districts;
     const decks = terrain.enabled && terrain.raised ? terrain.decks : [];
     const park = yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: (e, n, r) => newellGround(e, n, r) || longfellowGround(e, n, r), sails: false });
-    shore.userData.updateGrove = parkFade(park, shore.getObjectByName("Riverbend canopy"));
+    shore.userData.updateGrove = parkFade(park, shore.getObjectByName("Riverbend canopy"), summerPreview);
     yield* drapeDetailsSteps(shore, terrain.land ?? terrain);
     streetShadows(shore);
     if (!force) {
@@ -2432,7 +2638,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   }
   const warmGround = !force && innerWidth < 700 ? renderer : null;
   if (draping) yield* draping.finish();
+  if (summerPreview && detail && illustratedStreet && summerBudget.tier > 0) yield* summerTurfSteps(g, terrain, x, y, pocket.matches);
+  if (summerPreview && detail && illustratedStreet && !pocket.matches && summerBudget.tier > 0) summerBank(g,terrain,x,y,bank ? (stage.river ?? river) : null, water);
+  if (summerPreview && finish) yield* summerPlantingSteps(g, local.trees, x, y, innerWidth < 700);
   const paintGround = detail ? yield* surfaces.prepare(pavement, group, x, y, warmGround, g) : null;
+  if (summerPreview && detail && illustratedStreet) summerGround(pavement, pocket.matches, () => { dirty = true; });
   yield;
   if (!state.plain) {
     streetShadows(g);
@@ -2479,6 +2689,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   for (const [b, appearance] of appearances) Object.assign(b, appearance);
   groundMats = street?.mats ?? nextMats;
   art.on.value = detail ? 1 : 0;
+  publishSummerFacades(detail, street?.field ?? nextDistrict?.field, localRows, x, y, local.trees);
   if (detail) nearestFirst(g, h);
   disposeMaterials(previousMaterials);
   evening?.dispose(previousMaterials);
@@ -2599,7 +2810,7 @@ function updateMap(s) {
   ctx.strokeStyle = "#fffef7";
   ctx.lineWidth = 152;
   ctx.stroke(mapRoads);
-  if (ride?.trip) drawRoute(ride.route.legs, 110);
+  if (ride?.route) drawRoute(ride.route.legs, 110);
   ctx.restore();
   ctx.save();
   ctx.translate(center, center);
@@ -3183,7 +3394,7 @@ function syncPlaces(s){
 function restoreCity(){
   renderer.shadowMap.autoUpdate=false;
   renderer.toneMapping=T.NoToneMapping;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.45:1.55));
+  resolution();
   renderer.setSize(innerWidth,innerHeight,false);
   delete document.body.dataset.place;
   $("localBar").hidden=true;
@@ -3448,6 +3659,7 @@ function refreshHUD(s) {
   lastUI = now;
   pendingHUD = null;
 }
+let drawnAt;
 function draw() {
   const orbit = domeOrbit() && !localView;
   if (!state.roof || state.plain || focusB !== domeStop.focus) exhibit = null;
@@ -3458,7 +3670,9 @@ function draw() {
   const framing = orbit ? domeCamera(domePose.range, cam.aspect) : null;
   const cardHeight = orbit ? $("domeBar").offsetHeight : 0;
   const room = Math.max(.42, 1 - (cardHeight + 72) / innerHeight);
-  const zoom = framing ? Math.min(framing.zoom, 2.48 * room) : 1;
+  const portrait = focusB === riverPortrait.focus && !state.roof && !localView && !ride &&
+    foot && foot[0] === riverPortrait.x && foot[1] === riverPortrait.y && !chasing() && !bikeActive();
+  const zoom = portrait ? riverZoom(cam) : framing ? Math.min(framing.zoom, 2.48 * room) : 1;
   if (cam.zoom !== zoom) {
     cam.zoom = zoom;
     cam.updateProjectionMatrix();
@@ -3474,8 +3688,11 @@ function draw() {
     return;
   }
   // A ride, a trip change, or a return to the sidewalk can jump miles.
-  // Never render the new camera against the previous neighborhood.
-  if (pendingCenter && ground && outsideOverlap(blockCenter(at()), anchor)) return;
+  // Never render the new camera against the previous neighborhood. Someone who
+  // rides past the edge has not jumped, so their picture keeps moving.
+  const here = blockCenter(at()), jumped = outsideOverlap(here, anchor) && outsideOverlap(here, drawnAt ?? anchor);
+  if (pendingCenter && ground && jumped) return;
+  if (!jumped) drawnAt = here;
   if (utilities.mode&&!utilities.valid(at())) setUnderground("");
   const wet = !state.plain && (state.light === "rain" || liveLook?.precipitation === "rain");
   parcelOverlay();
@@ -3531,6 +3748,7 @@ function draw() {
     cam.up.set(0, 1, 0);
     if (ride.boat) frameBoat(cam, ride);
     else if (ride.trip) ride.trip.mode === "drive" ? seeOwnCar() : seeTraveler(s, wet);
+    else if (ride.rider) seeTraveler(s, wet);
     else if (ride.seat) seatRide(cam, ride);
     else frameRide(cam, ride, null, innerWidth, innerHeight);
   } else if (ride?.pose) {
@@ -3586,19 +3804,26 @@ function draw() {
       cam.position.set(s.x, eyeY + hop, -s.y);
       const dip = riding ? bike.brakeDip * 0.012 : 0;
       cam.lookAt(s.x + dx, eyeY + hop + Math.tan(state.tilt - dip), -s.y - dy);
+      if (portrait) {
+        const { east, north } = riverPortrait;
+        const eye = terrain.elevationAt(east,north) + 4.5 + .9/.3048;
+        cam.position.set(east,eye,-north);
+        cam.lookAt(east+dx,eye+Math.tan(state.tilt),-north-dy);
+      }
       const roll = riding ? cameraRoll(bike.lean, wet) : 0;
       if (roll) cam.rotateZ(roll);
       if (!riding && publicArt?.visible && !$("detail").hidden && $("parcel").querySelector(".artRecord"))
         publicArt.inspect(cam, s, state, innerWidth < 650);
     }
   }
-  const abroad = !!ride?.trip && !ride.seat && ride.trip.mode !== "drive";
+  const abroad = !!ride && !ride.seat && (!!ride.rider || (!!ride.trip && ride.trip.mode !== "drive"));
   if (person && !chasing() && !abroad) person.group.visible = false;
   showWalkerControls();
   yieldTraffic(roof ? null : s, solids, carsShown());
   if (cars) {
     cars.night = Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.7 : 0);
   }
+  if (summerPreview) summerTime.value = streetTime;
   lighting.setFog(state.plain, roof);
   if (avenue?.life) avenue.life.visible = !roof;
   if (skyline) skyline.visible = !roof;
@@ -3611,7 +3836,7 @@ function draw() {
   }
   const rowing = riverOpen();
   if (rowing) {
-    crews ??= Object.assign(riverCrews(city, pocket.matches), { guest: quad.guest });
+    crews ??= Object.assign(riverCrews(city, pocket.matches, summerPreview && !pocket.matches), { guest: quad.guest });
     // From the bow seat, draw the oars without the rower the eye belongs to.
     quad.guest.first = !!ride?.boat && ride.seat;
     sails ??= techDinghies(city, moored, pocket.matches);
@@ -3664,7 +3889,7 @@ function draw() {
     city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * up;
   }
   // From over the river or Boston, Cambridge shows through the same clear air as the skyline does.
-  const airy = nearRiver && CLEAR_AIR.has(state.light) && !liveLook?.precipitation;
+  const airy = nearRiver && (CLEAR_AIR.has(state.light) || (graphics === "full" && state.light === "time")) && !liveLook?.precipitation;
   if (airy) {
     // On foot, thin it only enough for the bridges to reach the far bank.
     const reach = 400, out = boston?.on(cx, cy) ? 1 : 1 - Math.min(reach, distanceToWater(cx, cy, reach)) / reach;
@@ -3701,7 +3926,7 @@ function draw() {
     !(trains?.visible && trains.xray) && $("activity").checked;
   streetMotion = !!longView && moving;
   if (streetMotion) {
-    const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible, walker: chasing() || ride?.trip ? [s.x, s.y] : null };
+    const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible, simulatedBikes: riders.shown, walker: chasing() || ride?.trip || ride?.rider ? [s.x, s.y] : null };
     life ??= streetsideLife(city, pocket.matches);
     life.update(cam, streetTime, areas);
     if (!$("buses").checked && !carsShown() && !ride?.trip) {
@@ -3733,11 +3958,26 @@ function draw() {
     if (reflective && publicArt?.visible) publicArt.reflect(reflect);
     else reflect();
   }
+  let summerPass = !pocket.matches;
+  if (summerPreview) {
+    const illustrated = !roof && !state.plain && !network.mode && !utilities.mode && !(trains?.visible && trains.xray);
+    const enabled = !wet && (state.light === "day" || state.light === "morning" ||
+      state.light === "golden" || state.light === "blueHourEmber" || !!timedLook || !!liveLook || !!embedNight);
+    summerPass ||= illustrated && enabled;
+    const ready = fieldLight.update(cam, illustrated && state.grade && enabled,
+      embedNight ? "live" : state.light, timedLook ?? liveLook ?? embedNight);
+    const status = ready ? "ready" : "ambient";
+    if(canvas.dataset.summerLight !== status) canvas.dataset.summerLight = status;
+    summerWater(renderer, city, cam, illustrated && !wet, ground, skybox,
+      pocket.matches ? Math.min(1,summerBudget.tier) : summerBudget.tier, streetTime);
+  }
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life?.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
+  // Keep the same render target while the light tile loads. Switching
+  // destinations recompiles the visible scene on the first lit phone frame.
   else contact.draw(city, cam, !roof && state.grade && !state.plain &&
-    !pocket.matches && !wet && state.light !== "live" && !timedLook);
-  poolMotion = moving && !!pool?.active;
+    !wet && (summerPreview ? summerPass : (!pocket.matches && state.light !== "live" && !timedLook)));
+  poolMotion = moving && (!!pool?.active || !!ground.userData.pondMotion);
   disposeMaterials(previousMaterials);
   retiring.afterDraw();
   refreshHUD(s);
@@ -3774,8 +4014,9 @@ const thirdPerson = () => walker.view === "third" && onFoot();
 const cycling = () => bikeActive() && !embedded && !utilities?.mode && !network?.mode;
 const cameraReach = (...line) => Math.min(walls.reach(...line), state.plain ? 1 : trunks(...line));
 const chasing = () => walker.view === "third" && (onFoot() || cycling());
+let shoulder = SHOULDER;
 function followWalker(s) {
-  const trip = ride?.trip, front = trip ? ride.pose.heading : state.yaw;
+  const trip = ride?.trip ?? ride?.rider, front = trip ? ride.pose.heading : state.yaw;
   motion = stepMotion(motion, { ...s, yaw: front, dt: 0 });
   const riding = trip ? trip.mode === "bike" : cycling(), rider = trip ? ride.bike : bike;
   const yaw = trip ? ride.yaw + ride.orbit : state.yaw + (riding ? swing + orbit : 0);
@@ -3785,13 +4026,17 @@ function followWalker(s) {
   const sheet = wardrobe && innerWidth < 791;
   if (trip) motion = { ...motion, px: s.x, py: s.y }; // sped up, a trailing camera would fall behind
   motion = trail(motion, { height: base + lift, inside: walls.inside, dt: walkerDt });
+  // Gates and the race line are centered, so the rider is too. Ease across.
+  const side = document.body.dataset.racing ? 0 : SHOULDER, off = (shoulder - side) * Math.exp(-4 * walkerDt);
+  shoulder = Math.abs(off) < .01 ? side : side + off;
   const view = followCamera(motion, {
+    side: shoulder,
     x: motion.px, y: motion.py, yaw, tilt: trip ? clamp(5 * rad - ride.elevation, -1.05, 1.32) : state.tilt, reach: cameraReach, dt: walkerDt,
     range: wardrobe ? (sheet ? 11 : 8.5) : RANGE * (trip ? ride.zoom : walkerZoom) * (riding ? 1.2 : 1),
   });
   walkerDt = 0;
   motion = { ...motion, range: view.range };
-  cameraSettling = view.settling || motion.trailing || footing.settling;
+  cameraSettling = view.settling || motion.trailing || footing.settling || shoulder !== side;
   const eye = Math.max(motion.eye + view.height, standingHeight(view.x, view.y) + 1.4);
   cam.position.set(view.x, eye, -view.y);
   cam.lookAt(view.x + Math.sin(yaw), eye + Math.tan(view.tilt), -view.y - Math.cos(yaw));
@@ -4020,6 +4265,7 @@ function setBike(on, announce = true) {
 }
 function soundBell() {
   if (!bikeActive()) return;
+  meetup?.bell();
   if (ringBell()) $("music").duck?.();
   const bell = $("bikeBell");
   if (!bell) return;
@@ -4378,7 +4624,7 @@ function frame() {
     }
   }
   if(localView?.animate(dt))dirty=true;
-  if (bikeActive()) {
+  if (bikeActive() && !meetup?.waiting) {
     // Pedal along the selected route until the junction. Steering takes over immediately.
     if (pendingTurn && (bikeMouseYaw || bikeInput(held).steer)) clearTurn();
     const s = at(),
@@ -4415,7 +4661,7 @@ function frame() {
       dirty = true;
     }
     if (dirty || out.active) updateBikeUI();
-  } else if (!ride) {
+  } else if (!ride && !meetup?.waiting) {
     if (held.has("ArrowLeft")) {
       state.yaw -= 1.25 * dt;
       dirty = true;
@@ -4469,8 +4715,10 @@ function frame() {
   }
   steerCar(dt);
   tickCars(dt);
+  riders.tick(dt);
   tickQuad(dt);
-  advanceRide(dt);
+  if (!ride?.drone || !meetup?.waiting) advanceRide(dt);
+  if (riding() && needsBlock(loadCenter(), anchor, pendingCenter, ridingReach)) loadBlock().catch(error);
   if (bikes?.visible && !localView) {
     const s = at();
     if (bikes.update(s.x, s.y)) {
@@ -4504,9 +4752,12 @@ function frame() {
     }
   }
   moveWalker(dt);
+  if (meetup?.frame(dt)) dirty = true;
   // Show each part of the far city as it is ready.
   if (beyond?.parent && beyond.userData.city?.tiles.length !== farTiles) dirty = true;
   const weatherFrame = liveLook && animateWeather(dt);
+  if (summerBudget && summerBudget.sample(performance.now(), dirty && !document.hidden &&
+      !building && !sceneBusy && !localView && !state.plain)) resolution();
   if (dirty) draw();
   else {
     if (pendingHUD) refreshHUD(pendingHUD);
@@ -4747,7 +4998,7 @@ function approach(x, y, street) {
   if (nav.sample(pos2).name === q.name) pos = pos2;
 }
 // Some doors have no lot, such as a park or kiosk in the street. Show the City's point alone.
-async function goPoint(x, y, { address = "", building, riverbend = false, stop, transitStop = false } = {}) {
+async function goPoint(x, y, { address = "", building, riverbend = false, stop, transitStop = false, reload = true } = {}) {
   getOut();
   if (!transitStop) trips?.close();
   else {
@@ -4801,7 +5052,7 @@ async function goPoint(x, y, { address = "", building, riverbend = false, stop, 
   showMode();
   if (stop === domeStop && timeMachine.active) timeMachine.collapse();
   if (!riverbend && !stop) history.replaceState(null, "", viewLink(point, state));
-  await loadBlock(true);
+  await loadBlock(reload);
   if (focusB !== target || !trees) return;
   trees.visible = !state.roof;
   if (!riverbend && !stop && !transitStop) {
@@ -5056,6 +5307,7 @@ async function reportEvidence(panel, b, p) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
+  appendPhotos(panel,b);
   for (const photo of photoLinks(b)) {
     const link = append("a", photo.name + " ↗");
     link.href = photo.url;
@@ -5196,6 +5448,9 @@ function describe(b) {
   else if (display?.housing)
     flags.push("Height unknown. The illustration estimates " + fmt(display.peak) +
       " ft from the recorded floor count.");
+  else if (display?.inferred)
+    flags.push("Height unknown. The illustration estimates " + fmt(display.peak) +
+      " ft from the median of nine similar City buildings.");
   else if (display)
     flags.push("Height unknown. The " + display.peak.toFixed(2) + " ft thickness only marks the footprint.");
   const work = solids?.userData.commercialDetails?.get(b[4]);
@@ -5630,6 +5885,7 @@ function controls(locate) {
     }
   };
   document.addEventListener("pointerdown", (e) => {
+    if (!e.target.closest("#meet")) $("meet").open=false;
     if (!e.target.closest("#views")) $("views").open=false;
     if (!e.target.closest("#placeSettings"))$("placeSettings").open=false;
     if (!e.target.closest("#searchbox")) list.replaceChildren();
@@ -5703,7 +5959,9 @@ function controls(locate) {
     }
     return true;
   }
+  let aimed = null;
   canvas.onpointerdown = (e) => {
+    aimed = null;
     if (captured()) {
       if (e.button === 0) {
         immediate();
@@ -5711,7 +5969,7 @@ function controls(locate) {
         pauseRide();
         if (!utilities.mode && !network.mode &&
             selectVehicle(vehicleAt(innerWidth / 2, innerHeight / 2), innerWidth / 2, innerHeight / 2)) return;
-        if (chooseCar(innerWidth / 2, innerHeight / 2)) return;
+        if (riders.choose(riderAt(innerWidth / 2, innerHeight / 2)) || chooseCar(innerWidth / 2, innerHeight / 2)) return;
         const sign = !utilities.mode && !network.mode && shopAt(innerWidth / 2, innerHeight / 2);
         const work = !sign && !utilities.mode && !network.mode && artAt(innerWidth / 2, innerHeight / 2);
         if (sign) showShopCard(sign);
@@ -5729,6 +5987,8 @@ function controls(locate) {
       return;
     }
     if (!utilities.mode && !network.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
+    // A bike rides on while the button is down, so note which one was under the pointer first.
+    aimed = riderAt(e.clientX, e.clientY, e.pointerType === "touch");
     pointer = [e.clientX, e.clientY, state.yaw, domeOrbit() ? domePose.angle : state.roof ? state.angle : state.tilt];
     // In third person a drag circles the rider. A finger steers while the bike is moving.
     if (cycling() && chasing() && (e.pointerType === "mouse" || bike.speed < 1)) {
@@ -5739,9 +5999,13 @@ function controls(locate) {
   canvas.onpointerleave = (e) => {
     if (e.pointerType === "mouse") showTrainCard(null);
   };
-  let hoverWait = 0;
+  let hoverWait = 0, riderWait = 0;
   canvas.onpointermove = (e) => {
     if (!pointer) {
+      if (e.pointerType === "mouse" && performance.now() - riderWait > 80) {
+        riderWait = performance.now();
+        canvas.classList.toggle("onRider", !!riderAt(e.clientX, e.clientY));
+      }
       if ($("treeTip").hidden && !utilities.mode && !network.mode && e.pointerType === "mouse" && (trains?.visible || buses?.visible || bikes?.visible) && performance.now() - hoverWait > 80) {
         hoverWait = performance.now();
         showTrainCard(vehicleAt(e.clientX, e.clientY), e.clientX, e.clientY);
@@ -5782,7 +6046,7 @@ function controls(locate) {
       const sign = !utilities.mode && !network.mode && !car && shopAt(e.clientX, e.clientY);
       const work = !utilities.mode && !network.mode && !car && !sign && !ride && artAt(e.clientX, e.clientY);
       if (car) selectVehicle(car, e.clientX, e.clientY);
-      else if (!ride && chooseCar(e.clientX, e.clientY)) { /* shown in its panel */ }
+      else if (!ride && (riders.choose(aimed) || chooseCar(e.clientX, e.clientY))) { /* shown in its panel */ }
       else if (ride) trips.stopFollowing();
       else if (sign) showShopCard(sign);
       else if (work) showArtCard(work);
@@ -5832,7 +6096,7 @@ function controls(locate) {
     if ($("timeMachine").contains(e.target)) return;
     if (e.key === "Escape") {
       if (skyMenu.isOpen) return skyMenu.close(true);
-      for (const menu of [$("views"), $("placeSettings")]) {
+      for (const menu of [$("views"), $("placeSettings"), $("meet")]) {
         if (menu.open) {
           menu.open=false;
           menu.querySelector("summary").focus();
@@ -5842,12 +6106,13 @@ function controls(locate) {
     }
     if (
       ($("domeBar").contains(e.target) && e.key !== "Escape") ||
+      ($("meet").open && $("meet").contains(e.target)) ||
       ($("views").open && $("views").contains(e.target)) ||
       ($("placeSettings").open && $("placeSettings").contains(e.target)) ||
       ($("walkerPanel").contains(e.target) && !/^([wasdv]|Escape)$/i.test(e.key)) ||
       skyMenu.isOpen ||
       ($("lightPicker").contains(e.target) && e.defaultPrevented) ||
-      (e.target === $("carDay") && e.key !== "Escape") ||
+      ([$("carDay"), $("riderMonth"), $("riderDay")].includes(e.target) && e.key !== "Escape") ||
       (e.target.type === "range" && e.key.startsWith("Arrow")) ||
       (e.target.type === "number" && e.key !== "Escape") ||
       (e.target === $("riverStop") && e.key !== "Escape") ||
@@ -5885,7 +6150,8 @@ function controls(locate) {
       if (ride?.car) {
         if (ride.wheel || ride.boat) return;
         held.clear();
-        if (!e.repeat) notice(ride.trip ? "Your commute follows its route. Drag to look around, or press Esc to get out." : "The car drives itself. Choose Take the wheel to drive.");
+        if (!e.repeat) notice(ride.trip ? "Your commute follows its route. Drag to look around, or press Esc to get out."
+          : ride.rider ? "This bike follows its own route. Choose Steer myself to ride where you like." : "The car drives itself. Choose Take the wheel to drive.");
         return;
       }
       if (!e.repeat) {
@@ -5905,6 +6171,7 @@ function controls(locate) {
     }
     if (key(e) === "v" && !e.repeat && ride?.boat) quadView();
     if (key(e) === "v" && !e.repeat && ride?.trip) return tripView();
+    if (key(e) === "v" && !e.repeat && ride?.rider) return riderSeat(!ride.seat);
     if (ride?.drone && key(e) === "v" && !e.repeat) return droneView();
     if (key(e) === "v" && !e.repeat && (onFoot() || cycling())) setWalkerView(walker.view === "third" ? "first" : "third");
     if (bikeActive() && key(e) === "b" && !e.repeat) {
@@ -5912,7 +6179,7 @@ function controls(locate) {
       soundBell();
     }
     if (e.key === " ") {
-      if (ride?.boat || ride?.trip) {
+      if (ride?.boat || ride?.trip || ride?.rider) {
         if (e.target !== canvas && e.target !== document.body) return;
         e.preventDefault();
         if (ride.trip && !e.repeat) steerTrip((trip) => (trip.paused ? trip.resume() : trip.pause()));
@@ -5937,7 +6204,7 @@ function controls(locate) {
     pointer = null;
   });
   $("close").onclick = closeDetails;
-  for (const menu of [$("views"), $("placeSettings")]) {
+  for (const menu of [$("views"), $("placeSettings"), $("meet")]) {
     menu.addEventListener("toggle", () => {
       if (!menu.open) return;
       setWalk(false);
@@ -5945,7 +6212,8 @@ function controls(locate) {
       closeTurnMenu();
       list.replaceChildren();
       skyMenu.close();
-      (menu.id === "views" ? $("placeSettings") : $("views")).open=false;
+      for (const other of [$("views"), $("placeSettings"), $("meet")]) if (other !== menu) other.open=false;
+      if (menu.id === "meet") loadMeetup();
     });
     menu.addEventListener("focusout", e => {
       if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open=false;
@@ -5959,7 +6227,7 @@ function controls(locate) {
   compact.addEventListener("change", fitDisplay);
   fitDisplay();
   $("walk").onclick = () => {
-    if (ride?.drone || ride?.trip) return getOut("Back on foot.");
+    if (ride?.drone || ride?.trip || ride?.rider) return getOut("Back on foot.");
     if (ride) trips.stopFollowing();
     if (state.roof) changeView(false);
     if (state.bike) setBike(false, false);
@@ -5993,6 +6261,7 @@ function controls(locate) {
     },
   });
   $("bike").onclick = () => {
+    if (ride?.rider) return steerMyself();
     if (ride?.drone || ride?.trip) getOut();
     if (ride) trips.stopFollowing();
     setBike(!bikeActive());
@@ -6035,7 +6304,7 @@ function controls(locate) {
     updateBikeUI();
   };
   function stepOnce(feet) {
-    if (ride?.trip) return;
+    if (ride?.trip || ride?.rider) return;
     if (thirdPerson() && !onRiverWalk()) {
       // Jog the distance, so the character is seen to cover it.
       const left = stepsAhead;
@@ -6178,12 +6447,13 @@ function controls(locate) {
       notice("The Grand Junction proposal could not load.");
     });
   $("cars").onchange = (e) =>
-    showCars(e.target.checked, e.asked).catch((err) => {
+    showCars(e.target.checked, e.asked ?? riders.carTime).catch((err) => {
       console.error(err);
       e.target.checked = false;
       showCars(false);
       notice("Simulated traffic could not load.");
     });
+  $("riders").onchange = (e) => riders.show(e.target.checked, e.asked);
   $("carsOff").onclick = () => {
     $("cars").checked = false;
     showCars(false);
@@ -6240,6 +6510,9 @@ function controls(locate) {
     canvas.focus({ preventScroll: true });
   };
   $("carTake").onclick = takeTheWheel;
+  $("riderTake").onclick = steerMyself;
+  $("riderOut").onclick = () => getOut("Back on foot.");
+  $("riderView").onclick = () => { if (ride?.rider) riderSeat(!ride.seat); };
   for (const button of [...$("carPad").children, ...$("quadPad").children]) {
     const key = button.dataset.key;
     button.onpointerdown = (e) => {
@@ -6285,6 +6558,7 @@ function controls(locate) {
       $("cars").checked = asked.on;
       $("cars").onchange({ target: $("cars"), asked });
     }
+    riders.restore(params.get("riders"));
     if (trains?.visible && trains.xray !== xray) {
       trains.xray = xray;
       xrayGround(xray);
@@ -6606,7 +6880,11 @@ async function start() {
     if (loc === "dome") return goPoint(domeStop.x, domeStop.y, { stop: domeStop });
     const crossing = loc.startsWith("crossing=") && crossingView(loc.slice(9));
     if (crossing) return goPoint(crossing.x, crossing.y, { stop: crossing });
-    const view = loc.startsWith("district=") && districtStop(loc.slice(9));
+    if (loc==="district=kiosk-plaza") {
+      const stop={x:-1915,y:-1579,row:945,yaw:Math.atan2(42.7,-33.8),tilt:.089,focus:[-1872.3,-1612.8]};
+      return goPoint(stop.x, stop.y, {stop});
+    }
+    const view = loc === "district=riverside-water" ? riverPortrait : loc.startsWith("district=") && districtStop(loc.slice(9));
     if (view && byRow.has(view.row)) return goPoint(view.x, view.y, { stop: view });
     const asked = loc.startsWith("art=") && await askedArt(loc.slice(4));
     if (location.hash !== requestedHash) return;
@@ -6664,6 +6942,8 @@ async function start() {
   frame();
   if (new URLSearchParams(location.search).get("embed") === "1") embedMode();
   $("cover").hidden = true;
+  if (!embedded && invite.has("room")) $("meet").open = true;
+  review(canvas,fieldLight);
   await trips.startFromUrl();
 }
 start().catch(error);

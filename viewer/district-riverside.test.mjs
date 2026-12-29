@@ -40,7 +40,7 @@ function polygons(polys) {
 }
 const world = ({ X, Y, u, v }, x, z) => [X + x * u + z * v, Y + x * v - z * u];
 
-function trace({ dist = 45, mobile = false, hills = true } = {}) {
+function trace({ dist = 45, mobile = false, hills = true, photoGroup } = {}) {
   const ops = [],
     { frames } = walls();
   for (const { f } of frames) {
@@ -49,6 +49,7 @@ function trace({ dist = 45, mobile = false, hills = true } = {}) {
     const p = {};
     for (const name of ["box", "column", "glass", "form", "object", "sign", "apron", "gravel"])
       p[name] = (...args) => ops.push({ f, name, args });
+    if (photoGroup) study.photoDetails(f, photoGroup);
     assert.equal(draw(f, p, study), true);
   }
   return ops;
@@ -204,4 +205,26 @@ test("Riverside’s forward button and guided walk stop beside the free seat", (
   assert.equal(dockApproach(start, yaw, -28), null);
   assert.equal(dockApproach(start, yaw + Math.PI, 28), null);
   assert.equal(dockApproach(toWorld(gangway.x + 5, 6), yaw, 28), null);
+});
+
+test("nearby photographic paint follows both doorways without adding distant geometry", async (t) => {
+  const { Group, Texture, TextureLoader } = await import("three");
+  const loader = t.mock.method(TextureLoader.prototype, "load", () => new Texture());
+  const sample = (fine) => {
+    const group = new Group();
+    trace({ dist: fine ? 45 : 380, photoGroup: group });
+    return group.children;
+  };
+  assert.equal(sample(false).length, 0);
+  assert.equal(loader.mock.callCount(), 0);
+  const near = sample(true);
+  assert.equal(loader.mock.callCount(), 1);
+  assert.equal(loader.mock.calls[0].arguments[0], "walk/summer-photos/riverside/doors.jpg");
+  assert.deepEqual(near.map((m) => m.geometry.index.count / 3).sort((a, b) => a - b), [4, 16]);
+  for (const mesh of near) {
+    assert.equal(mesh.userData.rows.length, mesh.geometry.index.count / 3);
+    assert.ok(mesh.userData.rows.every((row) => row === 3751));
+    assert.ok(mesh.geometry.attributes.uv.array.every((v) => v > 0 && v < 1));
+    assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite));
+  }
 });

@@ -1,0 +1,664 @@
+{
+ "address": "460-462 Putnam Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3869,
+ "lot": "102-45",
+ "building_id": "711-28",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761455.4820125719,
+   2956063.9404231114
+  ],
+  "x_axis_deg": 53.434134110110975,
+  "z0_navd88_ft": 15.452725000000118
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6018.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:36:46 GMT",
+    "sha256": "519432473a002be3f1da1e2c1f1b19e9f9259da9f57ea139e4002565b988c7bc"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6018",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2413"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "local_edits": false,
+   "fingerprint": "102a508dbe89"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1184,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.0,
+   "within_1ft": 0.966,
+   "over_3ft": 0.034,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1184,
+   "covered": 1.0,
+   "median_ft": 0.78,
+   "bias_ft": 0.59,
+   "within_1ft": 0.563,
+   "over_3ft": 0.03
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1499,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "guess": 61,
+   "photo": 38
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.123117967840324,
+    -0.6921688914476797,
+    0.9102602732902767,
+    -51.833102737850254,
+    -25.937824654557023,
+    5.4090564303795095,
+    1224.3205111562759
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.253991386192752,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "460-462 Putnam Ave",
+  "notes": [
+   "Photo match: gable front, right front corner, eave length along the right side, one-story wing and bay on the left, center door under a canopy, and a front bay on the right match this footprint and laser (eaves 25 ft, ridge 34 ft). The other building on the lot, row 3887, is a 36 ft flat-roofed block with two bays, so the photo cannot be it.",
+   "Main walls were set inside the laser roof edge by 0.8 to 1.5 ft, as the photo shows eaves.",
+   "The right front bay was placed from the photo. Its right end is about 1.4 ft farther right than in the City footprint. The camera marks for roof corners were moved up to 0.8 ft from the drafted corners toward the laser's outermost points, and the front bay's by up to 0.3 ft.",
+   "Read from the photo: attic window, one second-floor window, right bay windows, left bay front window, door, two upper and one lower window on the right wall.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The left half of the front is behind a tree. A second-floor window is likely there but was not added.",
+   "The left and back walls and the rear wing are not in the photo. Their windows are guesses.",
+   "The left bay is mostly behind leaves. Its shape is from the laser and footprint, adjusted to the photo, and its slanted windows are repeated from the front one.",
+   "The lower edge of the door is behind a rail and the bottom of the lower right window is behind a hedge. Both are extrapolated.",
+   "The entry steps are generic. The real ones have a landing with railings.",
+   "A small red-roofed canopy near the back of the right wall is mostly behind trees and was left out. The small hood over the lower right window is also not modeled."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.6,
+    8.8,
+    25.2
+   ],
+   "A.fr": [
+    -24.6,
+    -16.8,
+    25.2
+   ],
+   "A.bl": [
+    9.4,
+    8.8,
+    25.2
+   ],
+   "A.br": [
+    9.4,
+    -16.8,
+    25.2
+   ],
+   "A.r0": [
+    -24.6,
+    -4.0,
+    33.6
+   ],
+   "A.r1": [
+    9.4,
+    -4.0,
+    33.6
+   ],
+   "B.fl": [
+    -24.6,
+    15.2,
+    13.0
+   ],
+   "B.fr": [
+    -24.6,
+    8.8,
+    13.6
+   ],
+   "B.bl": [
+    9.4,
+    15.2,
+    13.0
+   ],
+   "B.br": [
+    9.4,
+    8.8,
+    13.6
+   ],
+   "C.fl": [
+    9.4,
+    7.2,
+    22.2
+   ],
+   "C.fr": [
+    9.4,
+    -8.3,
+    22.2
+   ],
+   "C.bl": [
+    33.4,
+    7.2,
+    21.0
+   ],
+   "C.br": [
+    33.4,
+    -8.3,
+    21.0
+   ],
+   "C.r0": [
+    9.4,
+    -0.6,
+    23.2
+   ],
+   "C.r1": [
+    18.4,
+    -0.6,
+    23.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      949,
+      164,
+      -26.3,
+      -17.2,
+      25.4
+     ],
+     [
+      583,
+      86,
+      -25.6,
+      -4.2,
+      33.7
+     ],
+     [
+      1217,
+      578,
+      10.0,
+      -17.3,
+      24.8
+     ],
+     [
+      699,
+      692,
+      -27.4,
+      -9.9,
+      12.5
+     ],
+     [
+      532,
+      714,
+      -25.6,
+      -3.4,
+      12.8
+     ]
+    ],
+    "edges": [
+     [
+      945,
+      418,
+      976,
+      948,
+      -24.7,
+      -15.9
+     ],
+     [
+      1200,
+      640,
+      1221,
+      788,
+      9.2,
+      -15.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -24.7,
+     9.2,
+     -15.9,
+     8.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.659,
+       36.27
+      ],
+      [
+       0.0,
+       -0.659,
+       30.96
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.6,
+     0.8,
+     1.5
+    ],
+    "note": "gable roof, mean miss 0.11 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -24.7,
+     9.5,
+     7.6,
+     15.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.111,
+       12.65
+      ],
+      [
+       0.0,
+       -0.111,
+       14.73
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.22 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      8.2,
+      7.3
+     ],
+     [
+      32.4,
+      7.3
+     ],
+     [
+      32.4,
+      -8.4
+     ],
+     [
+      8.2,
+      -8.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.14,
+       0.0,
+       21.98
+      ],
+      [
+       -0.14,
+       0.0,
+       25.67
+      ],
+      [
+       0.0,
+       0.14,
+       23.41
+      ],
+      [
+       0.0,
+       -0.14,
+       23.25
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "hip roof, mean miss 0.26 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      28.5,
+      6.1
+     ],
+     [
+      8.3,
+      6.1
+     ],
+     [
+      8.3,
+      14.8
+     ],
+     [
+      19.1,
+      14.8
+     ],
+     [
+      19.1,
+      8.1
+     ],
+     [
+      26.4,
+      8.1
+     ],
+     [
+      26.4,
+      6.8
+     ],
+     [
+      28.5,
+      6.8
+     ]
+    ],
+    "top": 13.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -26.0,
+    "z": 2.6,
+    "span": [
+     1.9,
+     7.0
+    ],
+    "count": 3,
+    "run": 1.15,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "bay r",
+    "area": [
+     [
+      -24.2,
+      -3.2
+     ],
+     [
+      -24.7,
+      -3.2
+     ],
+     [
+      -26.8,
+      -5.6
+     ],
+     [
+      -26.8,
+      -9.5
+     ],
+     [
+      -24.7,
+      -12.0
+     ],
+     [
+      -24.2,
+      -12.0
+     ]
+    ],
+    "top": 12.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.7,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "bay l",
+    "area": [
+     [
+      -24.2,
+      6.0
+     ],
+     [
+      -24.7,
+      6.0
+     ],
+     [
+      -26.4,
+      8.2
+     ],
+     [
+      -26.4,
+      12.8
+     ],
+     [
+      -24.7,
+      15.1
+     ],
+     [
+      -24.2,
+      15.1
+     ]
+    ],
+    "top": 12.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "canopy",
+    "area": [
+     -27.0,
+     -24.5,
+     -1.4,
+     8.6
+    ],
+    "z": [
+     11.3,
+     12.2
+    ],
+    "material": "trim",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#d3dae4",
+   "trim": "#e6ecf2",
+   "frame": "#e6ecf2",
+   "door": "#33302f"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      571,
+      231,
+      641,
+      336
+     ],
+     [
+      638,
+      457,
+      738,
+      615
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "door": [
+     [
+      351,
+      859,
+      439,
+      1083
+     ]
+    ],
+    "px": []
+   },
+   {
+    "on": "front bay r",
+    "px": [
+     [
+      596,
+      807,
+      682,
+      1042
+     ],
+     [
+      735,
+      794,
+      788,
+      1038
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay l",
+    "px": [
+     [
+      133,
+      881,
+      185,
+      1068
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1022,
+      481,
+      1065,
+      647
+     ],
+     [
+      1159,
+      612,
+      1189,
+      757
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1052,
+      791,
+      1097,
+      1015
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "fill": true
+ }
+}

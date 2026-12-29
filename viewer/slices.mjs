@@ -6,13 +6,14 @@ export function finishNow(steps) {
   return result.value;
 }
 
-function resumeLater() {
-  // Yield to input and painting before resuming another batch. Ordinary
-  // background tasks avoid the minimum delay of repeated nested timers.
-  if (globalThis.scheduler?.postTask)
-    return globalThis.scheduler.postTask(() => {}, { priority: "background" });
-  return new Promise(resolve => setTimeout(resolve, 0));
-}
+// Yield to input and painting before resuming another batch. Ordinary
+// background tasks avoid the minimum delay of repeated nested timers.
+const resume = (priority) => globalThis.scheduler?.postTask
+  ? globalThis.scheduler.postTask(() => {}, { priority })
+  : new Promise(resolve => setTimeout(resolve, 0));
+const resumeLater = () => resume("background");
+// Ahead of the skyline and other scenery, for a block someone is riding into.
+export const resumeSoon = () => resume("user-visible");
 
 // A bare yield is a budget checkpoint. A promise waits for a worker. Always
 // close a superseded iterator so its finally can release the unfinished block.

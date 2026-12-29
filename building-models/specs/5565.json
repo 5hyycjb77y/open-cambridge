@@ -1,0 +1,705 @@
+{
+ "address": "157 Spring St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5565,
+ "lot": "33-36",
+ "building_id": "477-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768096.8964157114,
+   2960076.9898488945
+  ],
+  "x_axis_deg": 80.7261933911571,
+  "z0_navd88_ft": 9.481608333333288
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1652.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:44:45 GMT",
+    "sha256": "61e8369fafb9a491c9e4130542340d0e37ee538bef31ccb7ae335aa0750b76b9"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1652.jpg",
+    "taken": "2019-02-14",
+    "server_date": "Wed, 24 Feb 2021 19:45:29 GMT",
+    "sha256": "7439745ecfdb5d96d6770c4a5ef130063c1ad2ff7cc23a9f57f4df401f461679"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1652",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2928"
+     ],
+     [
+      "Year Built",
+      "1991"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1322,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1322,
+   "covered": 1.0,
+   "median_ft": 1.03,
+   "bias_ft": -1.03,
+   "within_1ft": 0.491,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1646,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 58,
+   "guess": 27
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "1 windows buried in a wall"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.6890281754306803,
+    -1.6637391472145648,
+    1.7750314659492235,
+    -57.289753956948005,
+    46.38408936334147,
+    5.478464210403697,
+    1599.4810085504919
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.6838421239820125,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "157 Spring St",
+  "notes": [
+   "Match: the photo shows the corner of Spring St and Seventh St by its street signs. The City addresses 155 and 157 Spring St both belong to this building, and the photo shows two front doors. The laser gable, 36 ft wide at the eaves with its ridge at 30.4 ft, lands on the photographed gable. A 2019 photo of the same record shows the same house.",
+   "The doors face Seventh St, which is the left side here. The upper floor overhangs the brick first floor by about 1.8 ft on that side, measured from the photo."
+  ],
+  "unresolved": [
+   "The back and right walls are not visible. Their first-floor windows are guesses, and no upper windows were added there. The plain upper walls are unseen, not known to be blank.",
+   "The City maps two sets of steps on the right side and a low deck at the right front corner. They are left out because no photo shows them.",
+   "The porch position, depth and steps come from one photo, about 0.5 ft uncertain. The laser has no returns on the porch roof.",
+   "The iron porch rail, downspouts and open window screens are left out. A sign post hides the left divider of the near picture window, so equal side panes are assumed.",
+   "The gate calls left A window 1 buried. It is seen almost edge-on, and it shows in the model picture, so the flag is harmless."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.4,
+    17.4,
+    20.3
+   ],
+   "A.fr": [
+    -24.4,
+    -17.1,
+    20.2
+   ],
+   "A.bl": [
+    24.6,
+    17.4,
+    20.3
+   ],
+   "A.br": [
+    24.6,
+    -17.1,
+    20.2
+   ],
+   "A.r0": [
+    -24.4,
+    0.1,
+    30.3
+   ],
+   "A.r1": [
+    24.6,
+    0.1,
+    30.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      726,
+      202,
+      -24.8,
+      18.1,
+      19.9
+     ],
+     [
+      1099,
+      15,
+      -24.8,
+      0.3,
+      30.4
+     ],
+     [
+      1353,
+      345,
+      -24.8,
+      -18.1,
+      19.6
+     ],
+     [
+      86,
+      457,
+      24.8,
+      18.1,
+      19.9
+     ],
+     [
+      1370,
+      837,
+      -24.2,
+      -17,
+      0.8
+     ]
+    ],
+    "edges": [
+     [
+      748,
+      265,
+      754,
+      556,
+      -24.2,
+      17
+     ],
+     [
+      1344,
+      369,
+      1369,
+      812,
+      -24.2,
+      -17
+     ],
+     [
+      112,
+      474,
+      108,
+      645,
+      24.2,
+      17
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -24.2,
+     24.2,
+     -17,
+     17
+    ],
+    "base": 10.1,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.589,
+       30.23
+      ],
+      [
+       0,
+       -0.589,
+       30.52
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0.6,
+     1.1,
+     1.1
+    ],
+    "note": "planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "lower",
+    "area": [
+     -24.2,
+     24.2,
+     -17,
+     15.2
+    ],
+    "top": 10.1,
+    "material": "wood",
+    "roof": "wood",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch gable",
+    "area": [
+     -6.0,
+     6.1,
+     17,
+     19.5
+    ],
+    "base": 10.7,
+    "top": {
+     "planes": [
+      [
+       -0.63,
+       0,
+       15.1
+      ],
+      [
+       0.63,
+       0,
+       15.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "thick": 0.4,
+    "overhang": 0.3,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch beam",
+    "area": [
+     -6.2,
+     6.3,
+     17.1,
+     19.7
+    ],
+    "z": [
+     10.4,
+     10.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      5.4,
+      19.3
+     ],
+     [
+      -5.8,
+      19.3
+     ]
+    ],
+    "d": 0.75,
+    "z": [
+     1.9,
+     10.5
+    ],
+    "order": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -6.8,
+     6.4,
+     15.2,
+     20.2
+    ],
+    "z": [
+     "ground",
+     1.9
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "left",
+    "at": 20.2,
+    "z": 1.9,
+    "span": [
+     -6.8,
+     6.4
+    ],
+    "count": 4,
+    "run": 1,
+    "wrap": [
+     1,
+     1
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "overhang band",
+    "area": [
+     -24.2,
+     24.2,
+     16.9,
+     17.1
+    ],
+    "z": [
+     9.95,
+     10.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board upper",
+    "area": [
+     -24.3,
+     -23.8,
+     16.6,
+     17.1
+    ],
+    "z": [
+     10,
+     19.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board lower",
+    "area": [
+     -24.3,
+     -23.9,
+     14.8,
+     15.3
+    ],
+    "z": [
+     "ground",
+     10
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "front rake",
+    "area": [
+     -24.9,
+     -24.75,
+     -18,
+     18
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.589,
+       30.2
+      ],
+      [
+       0,
+       -0.589,
+       30.49
+      ]
+     ]
+    },
+    "thick": 0.8,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left gutter",
+    "area": [
+     -24.8,
+     24.8,
+     18.0,
+     18.35
+    ],
+    "z": [
+     19.35,
+     19.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "picture window shutter 1",
+    "area": [
+     -12.2,
+     -10.9,
+     15.2,
+     15.35
+    ],
+    "z": [
+     4.9,
+     9.2
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "picture window shutter 2",
+    "area": [
+     -22.4,
+     -21.3,
+     15.2,
+     15.35
+    ],
+    "z": [
+     4.9,
+     9.2
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "picture window shutter 3",
+    "area": [
+     20.6,
+     21.8,
+     15.2,
+     15.35
+    ],
+    "z": [
+     4.9,
+     9.2
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "picture window shutter 4",
+    "area": [
+     11.7,
+     12.9,
+     15.2,
+     15.35
+    ],
+    "z": [
+     4.9,
+     9.2
+    ],
+    "material": "shutter",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#8fb9bd",
+   "trim": "#e4e6ea",
+   "frame": "#e4e6ea",
+   "door": "#d9dce0",
+   "roof": "#5a5d63",
+   "brick": "#a08a70",
+   "shutter": "#dcdfe4",
+   "deck": "#6b4a3d"
+  },
+  "openings": [
+   {
+    "on": "left A",
+    "px": [
+     [
+      134,
+      478,
+      170,
+      564
+     ],
+     [
+      225,
+      444,
+      270,
+      539
+     ],
+     [
+      405,
+      377,
+      466,
+      492
+     ],
+     [
+      583,
+      311,
+      668,
+      448
+     ]
+    ],
+    "panes": 2,
+    "post": 0.25,
+    "shutters": true,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "left lower",
+    "px": [
+     [
+      564,
+      615,
+      737,
+      750
+     ]
+    ],
+    "panes": [
+     1,
+     2,
+     1
+    ],
+    "post": 0.3,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "left lower",
+    "px": [
+     [
+      174,
+      665,
+      244,
+      752
+     ]
+    ],
+    "panes": [
+     1,
+     2,
+     1
+    ],
+    "post": 0.3,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "left lower",
+    "px": [],
+    "door": [
+     [
+      396,
+      642,
+      439,
+      822
+     ],
+     [
+      335,
+      650,
+      366,
+      825
+     ]
+    ]
+   },
+   {
+    "on": "front lower",
+    "px": [
+     [
+      942,
+      606,
+      1040,
+      747
+     ],
+     [
+      1196,
+      625,
+      1266,
+      745
+     ]
+    ],
+    "panes": 2,
+    "post": 0.25,
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "lower",
+    "wall": "left",
+    "z": [
+     -5,
+     10.1
+    ],
+    "color": "#a08a70"
+   }
+  ],
+  "fill": true
+ }
+}

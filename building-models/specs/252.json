@@ -1,0 +1,674 @@
+{
+ "address": "15 Chalk St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 252,
+ "lot": "104-37",
+ "building_id": "670-24",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761796.8734458559,
+   2957146.375450621
+  ],
+  "x_axis_deg": 51.73843431351761,
+  "z0_navd88_ft": 15.419916666666444
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6268.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:57:32 GMT",
+    "sha256": "33947eed8665116d6b3e981739f91209c473241cc4524f5d69c2d07b7485687c"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6268",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2168"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "88aff44e86610d8c5ca0e02332f31dab24516758",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 655,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": 0.03,
+   "within_1ft": 0.988,
+   "over_3ft": 0.009,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 655,
+   "covered": 1.0,
+   "median_ft": 0.93,
+   "bias_ft": -0.24,
+   "within_1ft": 0.537,
+   "over_3ft": 0.151
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 892,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 26,
+   "guess": 8
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "15 Chalk St, rear building",
+  "notes": [
+   "Rear garage building behind the house at 15 Chalk St (row 4338). The canopy over its door is as wide as the bump on the front of the City footprint, and the eave and ridge heights in the photo agree with the laser.",
+   "The front was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/6268.jpg (SHA-256 33947eed8665116d6b3e981739f91209c473241cc4524f5d69c2d07b7485687c, date unknown). No corner of this building is in the photo. The camera was solved outside the kit from the roof corners and wall edges of the house in front, plus this building's own ridge, eave, canopy ends and floor line. Those points miss by a median of about 4 px of 4000. Feature positions could be off by about half a foot.",
+   "The assessor record describes the house in front, not this building."
+  ],
+  "unresolved": [
+   "No photo shows the left, right and back walls. They are drawn plain, not seen to be blank. The back dormer probably has windows.",
+   "The far edge of each garage door is hidden or cut off. The 8.8 ft width is estimated from the spacing of the panes. A parked car hides the lower part of the left door.",
+   "Four of the eight garage door panes were seen. The others repeat their spacing.",
+   "The entry door is in shadow. Its glazed upper half is an estimate.",
+   "The left edge of the leftmost skylight is hidden. Its width copies the others. There may be more skylights outside the photo.",
+   "The side walls are taken as 0.8 ft inside the City outline, which follows the roof."
+  ],
+  "colors": {
+   "wood": "#5f615c",
+   "trim": "#cfc7b7",
+   "frame": "#3a3a3c",
+   "door": "#5a3a30",
+   "roof": "#5f5d66"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.45
+    ],
+    "color": "#cfc7b7",
+    "wall": "front"
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.6,
+     12.9,
+     -17.5,
+     17.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.704,
+       0,
+       22.2
+      ],
+      [
+       -0.732,
+       0,
+       22.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.3,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "gable along the street",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back dormer",
+    "area": [
+     1.5,
+     12.9,
+     -9.6,
+     6.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.236,
+       0,
+       21.96
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.7,
+     0.4,
+     0.4
+    ],
+    "note": "wide low-pitched dormer across the back",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "door canopy",
+    "area": [
+     -15,
+     -12.6,
+     -4.2,
+     4.0
+    ],
+    "z": [
+     7.95,
+     8.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -12.6,
+    "box": [
+     -1.3,
+     1.35,
+     0.6,
+     7.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "garage door right",
+    "wall": "front",
+    "at": -12.6,
+    "box": [
+     -13.8,
+     -5.05,
+     0.1,
+     7.3
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "garage door left",
+    "wall": "front",
+    "at": -12.6,
+    "box": [
+     5.0,
+     13.8,
+     0.1,
+     7.3
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "garage door right pane 1",
+    "wall": "front",
+    "at": -12.65,
+    "box": [
+     -7.1,
+     -5.72,
+     6.0,
+     6.87
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "garage door right pane 2",
+    "wall": "front",
+    "at": -12.65,
+    "box": [
+     -9.1,
+     -7.72,
+     6.0,
+     6.87
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door right pane 3",
+    "wall": "front",
+    "at": -12.65,
+    "box": [
+     -11.099999999999998,
+     -9.719999999999999,
+     6.0,
+     6.87
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "garage door right pane 4",
+    "wall": "front",
+    "at": -12.65,
+    "box": [
+     -13.099999999999998,
+     -11.719999999999999,
+     6.0,
+     6.87
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door left pane 1",
+    "wall": "front",
+    "at": -12.65,
+    "box": [
+     5.72,
+     7.1,
+     6.0,
+     6.87
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "garage door left pane 2",
+    "wall": "front",
+    "at": -12.65,
+    "box": [
+     7.72,
+     9.1,
+     6.0,
+     6.87
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "garage door left pane 3",
+    "wall": "front",
+    "at": -12.65,
+    "box": [
+     9.719999999999999,
+     11.099999999999998,
+     6.0,
+     6.87
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door left pane 4",
+    "wall": "front",
+    "at": -12.65,
+    "box": [
+     11.719999999999999,
+     13.099999999999998,
+     6.0,
+     6.87
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "skylight frame 1",
+    "area": [
+     -10.55,
+     -6.85,
+     8.65,
+     11.15
+    ],
+    "top": {
+     "planes": [
+      [
+       0.704,
+       0,
+       22.45
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "skylight 1",
+    "area": [
+     -10.35,
+     -7.05,
+     8.85,
+     10.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0.704,
+       0,
+       22.52
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "skylight frame 2",
+    "area": [
+     -10.55,
+     -6.85,
+     3.65,
+     6.18
+    ],
+    "top": {
+     "planes": [
+      [
+       0.704,
+       0,
+       22.45
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "skylight 2",
+    "area": [
+     -10.35,
+     -7.05,
+     3.85,
+     5.98
+    ],
+    "top": {
+     "planes": [
+      [
+       0.704,
+       0,
+       22.52
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "skylight frame 3",
+    "area": [
+     -10.55,
+     -6.85,
+     -6.1,
+     -3.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0.704,
+       0,
+       22.45
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "skylight 3",
+    "area": [
+     -10.35,
+     -7.05,
+     -5.9,
+     -3.72
+    ],
+    "top": {
+     "planes": [
+      [
+       0.704,
+       0,
+       22.52
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "skylight frame 4",
+    "area": [
+     -10.55,
+     -6.85,
+     -11.15,
+     -8.64
+    ],
+    "top": {
+     "planes": [
+      [
+       0.704,
+       0,
+       22.45
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "skylight 4",
+    "area": [
+     -10.35,
+     -7.05,
+     -10.95,
+     -8.84
+    ],
+    "top": {
+     "planes": [
+      [
+       0.704,
+       0,
+       22.52
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "glass",
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -13.5,
+    -11.0,
+    12.8
+   ],
+   "A.fr": [
+    -13.5,
+    -18.3,
+    12.8
+   ],
+   "A.bl": [
+    13.5,
+    -11.0,
+    13.1
+   ],
+   "A.br": [
+    13.5,
+    -18.3,
+    13.1
+   ],
+   "A.r0": [
+    0.3,
+    -18.3,
+    22.4
+   ],
+   "A.r1": [
+    0.3,
+    -11.0,
+    22.4
+   ],
+   "B.fl": [
+    -13.5,
+    6.5,
+    13.0
+   ],
+   "B.fr": [
+    -13.5,
+    -11.0,
+    13.0
+   ],
+   "B.bl": [
+    13.5,
+    6.5,
+    16.9
+   ],
+   "B.br": [
+    13.5,
+    -11.0,
+    16.9
+   ],
+   "B.r0": [
+    3.0,
+    -5.3,
+    23.2
+   ],
+   "B.r1": [
+    3.0,
+    0.8,
+    23.2
+   ],
+   "C.fl": [
+    -13.5,
+    18.2,
+    12.6
+   ],
+   "C.fr": [
+    -13.5,
+    6.5,
+    12.6
+   ],
+   "C.bl": [
+    13.5,
+    18.2,
+    12.8
+   ],
+   "C.br": [
+    13.5,
+    6.5,
+    12.8
+   ],
+   "C.r0": [
+    0.0,
+    6.5,
+    22.2
+   ],
+   "C.r1": [
+    0.0,
+    18.2,
+    22.2
+   ]
+  }
+ }
+}

@@ -147,6 +147,8 @@ const fragmentShader = `
   #include <fog_pars_fragment>
   uniform sampler2D slopes, shore, mirrored;
   uniform mat4 mirrorVP;
+  // x = selected basin height in local feet, y = summer optics enabled.
+  uniform vec2 mirrorPlane, mirrorScale;
   uniform sampler2D surfaceMap;
   uniform vec4 surfaceBox;
   uniform vec3 breeze; // Downwind in x and z, then speed in meters a second.
@@ -220,9 +222,31 @@ const fragmentShader = `
       vec4 h = mirrorVP*vec4(waterPosition,1.);
       vec4 k = mirrorVP*vec4(skyRay,0.);
       vec2 uv = .5+.5*mix(h.xy/h.w,k.xy/max(.05,k.w),.78);
-      vec2 rim = min(uv,1.-uv);
-      mirrorWeight = reflection * smoothstep(-.05,-.002,min(rim.x,rim.y));
-      vec3 reflected = texture2D(mirrored,clamp(uv,.001,.999)).rgb;
+      if (mirrorPlane.y>.5) {
+        // Project the ripple displacement about the actual point on the
+        // water, rather than a ray at infinity. This keeps the feet of
+        // bridge piers and narrow racing shells registered to the waterline.
+        vec3 flatRay = vec3(eye.x,-eye.y,eye.z);
+        vec3 offset = (ray-flatRay)*min(.135*range,6.5);
+        vec4 reflectedPoint = h + mirrorVP*vec4(offset,0.);
+        uv = .5+.5*reflectedPoint.xy/max(.05,reflectedPoint.w);
+        vec2 rim = min(uv,1.-uv);
+        // Avoid sampling behind the mirror or smearing the last column
+        // over the edge of the image. A second basin keeps the sky.
+        mirrorWeight = reflection * smoothstep(.002,.038,min(rim.x,rim.y))
+          * step(.05,reflectedPoint.w)*(1.-smoothstep(.43,.82,abs(waterPosition.y-mirrorPlane.x)));
+      } else {
+        vec2 rim = min(uv,1.-uv);
+        mirrorWeight = reflection * smoothstep(-.05,-.002,min(rim.x,rim.y));
+      }
+      // The planar mirror may occupy only the lower left of its texture.
+      // Clamp inside that viewport before sampling a bilinear footprint.
+      vec2 lookup = clamp(uv,.001,.999);
+      if (mirrorPlane.y>.5) {
+        vec2 texel = .5 / vec2(textureSize(mirrored,0));
+        lookup = clamp(uv*mirrorScale,texel,mirrorScale-texel);
+      }
+      vec3 reflected = texture2D(mirrored,lookup).rgb;
       light = mix(light,reflected,mirrorWeight);
     }
     if (mirrorWeight < 1.) {
@@ -241,6 +265,15 @@ const fragmentShader = `
     }
     // Rough patches show more of the dark water and less of the low sky.
     vec3 pigment = mix(water,light*vec3(.51,.63,.71),(.22+.54*fresnel)*(1.-.2*paw*min(1.,chop)));
+    if (mirrorPlane.y>.5) {
+      // Deep green light in the water, neutral highlights at low angles.
+      // Use the broader swell normal for Fresnel to avoid sparkling holes
+      // in dark reflections where little ripples tip away from the camera.
+      float angle = clamp(-eye.y + dot(-eye.xz,slope)*.36,0.,1.);
+      float specular = .165+.79*pow(1.-angle,3.65);
+      vec3 deep = water*vec3(.69,.56,.39);
+      pigment = mix(deep,light*vec3(.93,.974,1.),specular*(1.-.07*paw*min(1.,chop)));
+    }
     pigment = mix(pigment,vec3(.72,.79,.8)*daylight*(.45+.55*lit),crest*.62);
     // Broad diffuse shimmer under the sun and broken pinprick reflections.
     float glint = max(0.,dot(ray,sun));
@@ -295,6 +328,8 @@ export function riverWater(view) {
   uniforms.riverClear = clear;
   uniforms.reflection = view?.reflection ?? { value: 0 };
   uniforms.mirrored = view?.mirrored ?? { value: null };
+  uniforms.mirrorPlane = { value: new T.Vector2() };
+  uniforms.mirrorScale = { value: new T.Vector2(1,1) };
   uniforms.mirrorVP = view?.mirrorVP ?? { value: new T.Matrix4() };
   const material = new T.ShaderMaterial({
     name: "Charles River ripples",

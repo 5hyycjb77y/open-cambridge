@@ -1,0 +1,1280 @@
+{
+ "address": "57 Reed St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3441,
+ "lot": "192-28",
+ "building_id": "47-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755620.4754257714,
+   2969174.3496465525
+  ],
+  "x_axis_deg": 2.769753873491622,
+  "z0_navd88_ft": 22.736174999999836
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/15894.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:09:08 GMT",
+    "sha256": "0294209dd16862fb848be42b5af938a47df30937f20c5dca4c4bfa30ace8ac95"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/15894.jpg",
+    "taken": "2020-04-28",
+    "server_date": "Wed, 24 Feb 2021 18:32:24 GMT",
+    "sha256": "dd69e5776df082a84c02c9a4a0e1838cc457fbcedb9b7709bc8b19f14305a5e3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15894",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "b28d53f56fcffdd0124d2765060b59b5cd26413a",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 400,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.02,
+   "within_1ft": 0.973,
+   "over_3ft": 0.025,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 400,
+   "covered": 1.0,
+   "median_ft": 2.07,
+   "bias_ft": 2.07,
+   "within_1ft": 0.367,
+   "over_3ft": 0.037
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 565,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "photo": 41,
+   "guess": 13
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "57 Reed St, rear building",
+  "notes": [
+   "Modern three-story flat-roofed building behind the house at 57 Reed St, with a roof deck over its two-story right end. The City record gives no height for it.",
+   "The March to April 2021 laser survey shows it finished: a flat roof at 33.5 ft, a flat deck at 23.1 ft, and canopies at three levels.",
+   "The front was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/cambma-images-2021/15894.jpg (SHA-256 dd69e5776df082a84c02c9a4a0e1838cc457fbcedb9b7709bc8b19f14305a5e3, taken 2020-04-28). The camera was solved outside the kit from the gable peak, eave ends, bay and wall corners of the house in front. With no help from this building, it put the deck corners, the upper roof corners and the canopy corner within 5 px of 1024 left to right, but 11 to 16 px too high, about 1.5 ft. The camera was then turned about 1 degree to fit one deck corner.",
+   "After that turn, the other four corners miss by 4 to 9 px (up to about 1 ft). The two front canopies, which were not used in the fit, come out about 0.6 ft (lower) and 1.1 ft (upper) above their laser heights. Window positions could be off by about a foot.",
+   "The older 2018 photo shows only the house in front, during construction work."
+  ],
+  "unresolved": [
+   "No photo shows the left and back walls, or most of the front to the left of the first window. They are drawn plain, not seen to be blank. The canopies there, measured by the laser, probably shelter doors and windows.",
+   "The front wall below the lower canopy is very dark in the photo. A recessed entry or a door may be there.",
+   "The right wall is seen almost edge-on. Its window position and width, the downspout and the end of the canopy could be off by a few feet.",
+   "The right wall of the third floor may have a door or window onto the deck. The photo is too bright and small to read it.",
+   "The third floor looks pale on the right and wood-colored on the front. Its left and back colors are guesses.",
+   "The deck railing is seen on the front and right. The railing along the back is a guess.",
+   "Panel joints are visible but not modeled."
+  ],
+  "colors": {
+   "panel": "#363d40",
+   "trim": "#94714c",
+   "frame": "#1f2224",
+   "deck": "#8b8378",
+   "roof": "#a9a9a6",
+   "metal": "#8d9291"
+  },
+  "paint": [
+   {
+    "on": "B",
+    "z": [
+     23.1,
+     34
+    ],
+    "color": "#93694a",
+    "wall": "front"
+   },
+   {
+    "on": "B",
+    "z": [
+     23.1,
+     34
+    ],
+    "color": "#d3c1b2"
+   }
+  ],
+  "blank": [
+   "left A",
+   "back A",
+   "left B",
+   "right B",
+   "back B"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -9.1,
+     9.5,
+     -15.3,
+     -4.4
+    ],
+    "top": 23.08,
+    "material": "panel",
+    "roof": "deck",
+    "overhang": [
+     0.4,
+     0.5,
+     0,
+     0.35
+    ],
+    "note": "two stories, roof deck",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -9.1,
+     9.5,
+     -4.4,
+     15.1
+    ],
+    "top": 33.52,
+    "material": "panel",
+    "roof": "roof",
+    "overhang": [
+     0.45,
+     0.6,
+     0.5,
+     0.8
+    ],
+    "note": "three stories, flat roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "canopy front, over first floor",
+    "area": [
+     -11.4,
+     -9.1,
+     -12.3,
+     9.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       14.9
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "canopy front right, over second floor",
+    "area": [
+     -10.7,
+     -9.1,
+     -16.0,
+     -9.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7,
+       0,
+       27.2
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "canopy right side, over second floor",
+    "area": [
+     -9.1,
+     1,
+     -16.0,
+     -15.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.5,
+       28.3
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "canopy front left, over second floor",
+    "area": [
+     -10.6,
+     -9.1,
+     1.3,
+     9.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7,
+       0,
+       27.2
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "canopy front, over third floor",
+    "area": [
+     -10.3,
+     -9.1,
+     -6.3,
+     15.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.7,
+       0,
+       37.4
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "canopy right side, over third floor",
+    "area": [
+     -9.1,
+     5.5,
+     -6.3,
+     -4.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3,
+       32.8
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "canopy back, over third floor",
+    "area": [
+     9.5,
+     11.1,
+     -2,
+     10.5
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.7,
+       0,
+       38.0
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "canopy back, over second floor",
+    "area": [
+     9.5,
+     11.2,
+     -4,
+     10.5
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.7,
+       0,
+       28.1
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "canopy back, over first floor",
+    "area": [
+     9.5,
+     11.7,
+     -9.6,
+     1.5
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.3,
+       0,
+       13.85
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "canopy left side, over third floor",
+    "area": [
+     4.8,
+     8.5,
+     15.1,
+     16.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.25,
+       35.1
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "canopy left side, over first floor",
+    "area": [
+     4.5,
+     7,
+     15.1,
+     16.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1,
+       12.65
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "wood edge of the deck",
+    "area": [
+     -9.6,
+     -9.1,
+     -15.600000000000001,
+     -4.800000000000001
+    ],
+    "z": [
+     22.4,
+     22.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "second floor window",
+    "wall": "front",
+    "at": -9.1,
+    "box": [
+     -11.85,
+     -9.5,
+     15.65,
+     19.7
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "second floor window, top pane",
+    "wall": "front",
+    "at": -9.1,
+    "box": [
+     -11.85,
+     -9.5,
+     19.75,
+     20.7
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "first floor window",
+    "wall": "front",
+    "at": -9.1,
+    "box": [
+     -11.85,
+     -9.5,
+     8.0,
+     10.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right side window",
+    "wall": "right",
+    "at": -15.3,
+    "box": [
+     0.3,
+     2.6,
+     16.0,
+     20.7
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout",
+    "area": [
+     4.8,
+     5.05,
+     -15.55,
+     -15.3
+    ],
+    "z": [
+     1.0,
+     22.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front rail post 1",
+    "area": [
+     -9.35,
+     -9.23,
+     -15.26,
+     -15.139999999999999
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front rail post 2",
+    "area": [
+     -9.35,
+     -9.23,
+     -12.66,
+     -12.54
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front rail post 3",
+    "area": [
+     -9.35,
+     -9.23,
+     -10.06,
+     -9.94
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front rail post 4",
+    "area": [
+     -9.35,
+     -9.23,
+     -7.46,
+     -7.340000000000001
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front rail post 5",
+    "area": [
+     -9.35,
+     -9.23,
+     -5.01,
+     -4.890000000000001
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail post 1",
+    "area": [
+     -6.574285714285713,
+     -6.454285714285714,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail post 2",
+    "area": [
+     -3.8885714285714275,
+     -3.7685714285714274,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail post 3",
+    "area": [
+     -1.2028571428571406,
+     -1.0828571428571405,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail post 4",
+    "area": [
+     1.4828571428571444,
+     1.6028571428571445,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail post 5",
+    "area": [
+     4.16857142857143,
+     4.288571428571429,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail post 6",
+    "area": [
+     6.8542857142857185,
+     6.974285714285718,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail post 7",
+    "area": [
+     9.540000000000001,
+     9.660000000000002,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back rail post 1",
+    "area": [
+     9.54,
+     9.66,
+     -12.66,
+     -12.54
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back rail post 2",
+    "area": [
+     9.54,
+     9.66,
+     -10.06,
+     -9.94
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back rail post 3",
+    "area": [
+     9.54,
+     9.66,
+     -7.46,
+     -7.340000000000001
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back rail post 4",
+    "area": [
+     9.54,
+     9.66,
+     -5.01,
+     -4.890000000000001
+    ],
+    "z": [
+     23.1,
+     26.95
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front rail bar 1",
+    "area": [
+     -9.35,
+     -9.23,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     23.450000000000003,
+     23.490000000000002
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail bar 1",
+    "area": [
+     -9.35,
+     9.66,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     23.450000000000003,
+     23.490000000000002
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back rail bar 1",
+    "area": [
+     9.54,
+     9.66,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     23.450000000000003,
+     23.490000000000002
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front rail bar 2",
+    "area": [
+     -9.35,
+     -9.23,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     23.860000000000003,
+     23.900000000000002
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail bar 2",
+    "area": [
+     -9.35,
+     9.66,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     23.860000000000003,
+     23.900000000000002
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back rail bar 2",
+    "area": [
+     9.54,
+     9.66,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     23.860000000000003,
+     23.900000000000002
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front rail bar 3",
+    "area": [
+     -9.35,
+     -9.23,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     24.270000000000003,
+     24.310000000000002
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail bar 3",
+    "area": [
+     -9.35,
+     9.66,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     24.270000000000003,
+     24.310000000000002
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back rail bar 3",
+    "area": [
+     9.54,
+     9.66,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     24.270000000000003,
+     24.310000000000002
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front rail bar 4",
+    "area": [
+     -9.35,
+     -9.23,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     24.680000000000003,
+     24.720000000000002
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail bar 4",
+    "area": [
+     -9.35,
+     9.66,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     24.680000000000003,
+     24.720000000000002
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back rail bar 4",
+    "area": [
+     9.54,
+     9.66,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     24.680000000000003,
+     24.720000000000002
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front rail bar 5",
+    "area": [
+     -9.35,
+     -9.23,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     25.090000000000003,
+     25.130000000000003
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail bar 5",
+    "area": [
+     -9.35,
+     9.66,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     25.090000000000003,
+     25.130000000000003
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back rail bar 5",
+    "area": [
+     9.54,
+     9.66,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     25.090000000000003,
+     25.130000000000003
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front rail bar 6",
+    "area": [
+     -9.35,
+     -9.23,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     25.500000000000004,
+     25.540000000000003
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail bar 6",
+    "area": [
+     -9.35,
+     9.66,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     25.500000000000004,
+     25.540000000000003
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back rail bar 6",
+    "area": [
+     9.54,
+     9.66,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     25.500000000000004,
+     25.540000000000003
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front rail bar 7",
+    "area": [
+     -9.35,
+     -9.23,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     25.910000000000004,
+     25.950000000000003
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail bar 7",
+    "area": [
+     -9.35,
+     9.66,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     25.910000000000004,
+     25.950000000000003
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back rail bar 7",
+    "area": [
+     9.54,
+     9.66,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     25.910000000000004,
+     25.950000000000003
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front rail bar 8",
+    "area": [
+     -9.35,
+     -9.23,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     26.320000000000004,
+     26.360000000000003
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail bar 8",
+    "area": [
+     -9.35,
+     9.66,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     26.320000000000004,
+     26.360000000000003
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back rail bar 8",
+    "area": [
+     9.54,
+     9.66,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     26.320000000000004,
+     26.360000000000003
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front rail bar 9",
+    "area": [
+     -9.35,
+     -9.23,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     26.83,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail bar 9",
+    "area": [
+     -9.35,
+     9.66,
+     -15.26,
+     -15.14
+    ],
+    "z": [
+     26.83,
+     26.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back rail bar 9",
+    "area": [
+     9.54,
+     9.66,
+     -15.26,
+     -4.45
+    ],
+    "z": [
+     26.83,
+     26.95
+    ],
+    "material": "frame",
+    "from": "guess"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -9.9,
+    -3.2,
+    23.1
+   ],
+   "A.fr": [
+    -9.9,
+    -15.6,
+    23.1
+   ],
+   "A.bl": [
+    9.6,
+    -3.2,
+    23.1
+   ],
+   "A.br": [
+    9.6,
+    -15.6,
+    23.1
+   ],
+   "B.fl": [
+    -9.9,
+    15.4,
+    33.4
+   ],
+   "B.fr": [
+    -9.9,
+    -3.2,
+    33.4
+   ],
+   "B.bl": [
+    9.6,
+    15.4,
+    33.4
+   ],
+   "B.br": [
+    9.6,
+    -3.2,
+    33.4
+   ],
+   "d1.fl": [
+    -9.3,
+    -3.0,
+    33.4
+   ],
+   "d1.fr": [
+    -9.3,
+    -6.2,
+    33.4
+   ],
+   "d1.bl": [
+    9.2,
+    -3.0,
+    33.4
+   ],
+   "d1.br": [
+    9.2,
+    -6.2,
+    33.4
+   ]
+  }
+ }
+}

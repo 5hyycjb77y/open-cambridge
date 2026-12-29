@@ -1,0 +1,544 @@
+{
+ "address": "46 Highland Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 873,
+ "lot": "112-96",
+ "building_id": "365-27",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762806.9222451879,
+   2961122.184132806
+  ],
+  "x_axis_deg": -30.23921718957439,
+  "z0_navd88_ft": 32.70990833333342
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/190202.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:50:25 GMT",
+    "sha256": "d564a7a8632c8f24a3556c05fade17ffb97ebab1030bd19679c0b6dd8879507a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/190202",
+    "exterior": [
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1220"
+     ],
+     [
+      "Year Built",
+      "1920"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "b28d53f56fcffdd0124d2765060b59b5cd26413a",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 679,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.03,
+   "within_1ft": 0.934,
+   "over_3ft": 0.059,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 679,
+   "covered": 1.0,
+   "median_ft": 0.9,
+   "bias_ft": 0.77,
+   "within_1ft": 0.573,
+   "over_3ft": 0.11
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 814,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 37,
+   "photo": 7,
+   "guess": 1
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "46 Highland Ave, rear house",
+  "notes": [
+   "Rear house on the lot at 46 Highland Ave, seen past the right side of the green front house. The photo shows a gray mansard roof with a dormer near its right front corner. The laser has the same roof there, with dormers in the same places.",
+   "One front dormer and its window were measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/190202.jpg (SHA-256 d564a7a8632c8f24a3556c05fade17ffb97ebab1030bd19679c0b6dd8879507a, date unknown). The camera was solved outside the kit from roof corners and wall edges of the front house alone. That camera placed this building's roof corner about 110 px and its far eave corner about 80 px of 5184 from where the photo shows them, 2.5 to 3 ft. For measuring, those two corners and the far wall edge were added and the camera solved again: median miss 19 px of 5184, about 0.5 ft here.",
+   "The walls, both parts of the mansard, the raised square roof in the middle, the dormer positions and the flat-roofed projection at the back come from the laser. Laser returns at 45 ft and above are trees.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "An evergreen hides most of the front wall and part of the right wall below the roof. No photo shows the left or back walls. All walls are drawn plain: unseen, not known to be blank. There is probably a front door, and a window head may show through the tree on the right wall.",
+   "Only the front dormer nearest the right corner was measured in the photo. A right side dormer is partly in view with a window, too oblique to measure. The other dormers are placed from a few laser returns each. Their shape copies the measured one, and their windows are left out.",
+   "The raised square roof in the middle probably has windows. The front house hides it.",
+   "The back projection could be a bay, an enclosed entry or a porch. Only its flat top near 12 ft and a few returns on its sides are known. The back steps are drawn from the City outline with a guessed height.",
+   "The assessor fields say 2 stories, 1,220 sq ft and built in 1920. They may describe this house or a unit in the front house."
+  ],
+  "colors": {
+   "wood": "#b5b096",
+   "trim": "#bdb29f",
+   "frame": "#3c3f3e",
+   "roof": "#7c7e7c"
+  },
+  "blank": [],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -13.3,
+     14.0,
+     -14.7,
+     15.1
+    ],
+    "top": {
+     "planes": [
+      [
+       2,
+       0,
+       41.2
+      ],
+      [
+       -2,
+       0,
+       42.6
+      ],
+      [
+       0,
+       2,
+       44.0
+      ],
+      [
+       0,
+       -2,
+       44.9
+      ]
+     ],
+     "cap": 14.6
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.6,
+    "note": "walls and the flared foot of the mansard",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard",
+    "area": [
+     -13.75,
+     14.2,
+     -15.0,
+     15.5
+    ],
+    "base": 13.5,
+    "top": {
+     "planes": [
+      [
+       10,
+       0,
+       151.1
+      ],
+      [
+       -10,
+       0,
+       155.0
+      ],
+      [
+       0,
+       10,
+       162.5
+      ],
+      [
+       0,
+       -10,
+       167.5
+      ],
+      [
+       0.187,
+       -0.017,
+       23.41
+      ],
+      [
+       -0.202,
+       -0.003,
+       23.6
+      ],
+      [
+       0.014,
+       0.163,
+       23.31
+      ],
+      [
+       -0.006,
+       -0.161,
+       23.31
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "steep slopes and the shallow hip above",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof monitor",
+    "area": [
+     -3.7,
+     4.0,
+     -3.8,
+     4.0
+    ],
+    "base": 21.5,
+    "top": {
+     "planes": [
+      [
+       0.2,
+       0,
+       27.65
+      ],
+      [
+       -0.2,
+       0,
+       27.75
+      ],
+      [
+       0,
+       0.2,
+       27.7
+      ],
+      [
+       0,
+       -0.2,
+       27.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "note": "raised square roof in the middle",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back projection",
+    "area": [
+     13.5,
+     17.0,
+     -3.0,
+     2.7
+    ],
+    "top": 11.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "note": "flat roof on the back wall, laser only",
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "front dormer 1",
+    "wall": "front",
+    "at": -14.0,
+    "center": -9.7,
+    "width": 4.1,
+    "depth": 3.2,
+    "z0": 13.3,
+    "eave": 19.3,
+    "peak": 20.2,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.35,
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "front dormer 2",
+    "wall": "front",
+    "at": -14.0,
+    "center": 0.1,
+    "width": 4.1,
+    "depth": 3.2,
+    "z0": 13.3,
+    "eave": 19.3,
+    "peak": 20.2,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.35,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "front dormer 3",
+    "wall": "front",
+    "at": -14.0,
+    "center": 9.9,
+    "width": 4.1,
+    "depth": 3.2,
+    "z0": 13.3,
+    "eave": 19.3,
+    "peak": 20.2,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.35,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "back dormer 1",
+    "wall": "back",
+    "at": 14.6,
+    "center": -9.9,
+    "width": 4.1,
+    "depth": 3.2,
+    "z0": 13.3,
+    "eave": 19.3,
+    "peak": 20.2,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.35,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "back dormer 2",
+    "wall": "back",
+    "at": 14.6,
+    "center": -0.5,
+    "width": 4.1,
+    "depth": 3.2,
+    "z0": 13.3,
+    "eave": 19.3,
+    "peak": 20.2,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.35,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "back dormer 3",
+    "wall": "back",
+    "at": 14.6,
+    "center": 9.9,
+    "width": 4.1,
+    "depth": 3.2,
+    "z0": 13.3,
+    "eave": 19.3,
+    "peak": 20.2,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.35,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "left dormer 1",
+    "wall": "left",
+    "at": 15.5,
+    "center": -6.5,
+    "width": 5.6,
+    "depth": 3.2,
+    "z0": 13.5,
+    "eave": 19.3,
+    "peak": 20.2,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.35,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "right dormer 1",
+    "wall": "right",
+    "at": -15.3,
+    "center": -5.9,
+    "width": 5.0,
+    "depth": 3.2,
+    "z0": 13.5,
+    "eave": 19.3,
+    "peak": 20.2,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "trim",
+    "roof": "roof",
+    "overhang": 0.35,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front dormer 1 window",
+    "wall": "front",
+    "at": -14.0,
+    "box": [
+     -11.0,
+     -8.4,
+     13.85,
+     18.5
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 15.6,
+    "z": 2.6,
+    "span": [
+     -14.0,
+     -8.8
+    ],
+    "count": 6,
+    "run": 0.98,
+    "back": 1.6,
+    "from": "guess"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -15.6,
+    16.2,
+    17.7
+   ],
+   "A.fr": [
+    -15.6,
+    -16.3,
+    17.7
+   ],
+   "A.bl": [
+    15.4,
+    16.2,
+    17.7
+   ],
+   "A.br": [
+    15.4,
+    -16.3,
+    17.7
+   ],
+   "A.r0": [
+    -0.1,
+    -0.9,
+    27.6
+   ],
+   "A.r1": [
+    -0.1,
+    1.6,
+    27.6
+   ],
+   "d1.fl": [
+    11.1,
+    14.3,
+    21.1
+   ],
+   "d1.fr": [
+    11.1,
+    -4.7,
+    21.1
+   ],
+   "d1.bl": [
+    15.1,
+    14.3,
+    19.6
+   ],
+   "d1.br": [
+    15.1,
+    -4.7,
+    19.6
+   ],
+   "d2.fl": [
+    7.4,
+    -7.3,
+    20.2
+   ],
+   "d2.fr": [
+    7.4,
+    -14.1,
+    20.2
+   ],
+   "d2.bl": [
+    15.0,
+    -7.3,
+    19.8
+   ],
+   "d2.br": [
+    15.0,
+    -14.1,
+    19.8
+   ]
+  }
+ }
+}

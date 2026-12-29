@@ -1,0 +1,854 @@
+{
+ "address": "322-326 Harvard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 520,
+ "lot": "116-65",
+ "building_id": "466-26",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762146.569247946,
+   2960059.283374513
+  ],
+  "x_axis_deg": -109.48738379641959,
+  "z0_navd88_ft": 37.10622499999982
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/194491.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:24:17 GMT",
+    "sha256": "683ac5ec25dc36686e0eb5e87fb91430b89943d6d342c551f5f89ca5a56d25ba"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/194491",
+    "exterior": [
+     [
+      "Style",
+      "TWO-FLOORS"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4158"
+     ],
+     [
+      "Year Built",
+      "1880"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1970,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.06,
+   "within_1ft": 0.979,
+   "over_3ft": 0.017,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1970,
+   "covered": 0.94,
+   "median_ft": 0.17,
+   "bias_ft": -0.14,
+   "within_1ft": 0.942,
+   "over_3ft": 0.046
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2387,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 23,
+   "photo": 43,
+   "guess": 9
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "322-326 Harvard St, rear building",
+  "notes": [
+   "Rear building on the lot, behind the two houses at 322-326 Harvard St (rows 5634 and 5663). The front houses fill most of the photo. This building shows through the driveway between them, over about 19 to 23 ft of its 66 ft front, depending on the height.",
+   "The front was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/194491.jpg (SHA-256 683ac5ec25dc36686e0eb5e87fb91430b89943d6d342c551f5f89ca5a56d25ba, date unknown). The camera was solved outside the kit from the two front houses (porch columns, wall edges, eave corners) plus five level lines of this building.",
+   "Match test. With a camera solved from the front houses alone, the five level lines (ground, deck floor, lower eave, top of the low roof, upper roof edge) all land 21 to 37 px of 1300 too high, as from a small tilt error, and their spacing agrees within about 6 percent. With the lines included, all five fit within 5 px and the front houses still fit within 8 px, except one eave corner at about 20 px. Positions across the front were never fitted: the edge of the right roof terrace reads 7.5 to 7.9 ft right of center, where the laser puts it 7.6 to 8.1 ft, and the left terrace starts at 6.7 ft, where the laser puts it between 5.8 and 7.6 ft.",
+   "Laser: flat roof at 38 ft, the low pitched roof across the middle of the front (20 to 29 ft), two sunken roof terraces at 29.6 ft with screens to 35 ft, the deck at 9 ft, and the boxes and stacks on the roof.",
+   "The assessor photo is mostly of the houses in front. The record lists two stories; the photo and laser show more levels than that."
+  ],
+  "unresolved": [
+   "The two ends of the front, both sides and the back are not in the photo. They are drawn plain because they are unseen, not because they are known to be blank. A view from the driveway or the rear lots would settle this.",
+   "The front houses hide the outer parts of the left sliding door, left high window and lower doors 3 and 4. Their far edges are copied from the matching ones.",
+   "The lower doors stand in shadow under the deck. They are drawn on the main wall, but they could be nearer the deck edge. Whether they lead to parking, storage or homes is not known. Supports under the deck are guesses.",
+   "The upper wall positions could be off by about a foot, since the building is about 140 ft from the camera.",
+   "What the raised boxes and stacks on the roof are is not known. Their material is a guess.",
+   "The flues pass in front of the wall. Their distance from it is an estimate."
+  ],
+  "colors": {
+   "wood": "#3f5a78",
+   "trim": "#d3d8da",
+   "frame": "#d3d8da",
+   "door": "#a89d8a",
+   "roof": "#8b8b89",
+   "asphalt": "#a9adad",
+   "deck": "#6e3a37",
+   "metal": "#a5abb2"
+  },
+  "blank": [
+   "left main",
+   "right main",
+   "back main"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     [
+      -0.9,
+      32.8
+     ],
+     [
+      17.0,
+      32.8
+     ],
+     [
+      17.0,
+      30.7
+     ],
+     [
+      18.5,
+      30.7
+     ],
+     [
+      18.6,
+      14.4
+     ],
+     [
+      19.6,
+      14.4
+     ],
+     [
+      19.8,
+      -17.0
+     ],
+     [
+      17.8,
+      -17.1
+     ],
+     [
+      17.6,
+      -32.3
+     ],
+     [
+      15.0,
+      -33.2
+     ],
+     [
+      -0.9,
+      -33.2
+     ]
+    ],
+    "top": 37.95,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front left end",
+    "area": [
+     -18.95,
+     0,
+     15.1,
+     32.8
+    ],
+    "top": 38.05,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front right end",
+    "area": [
+     -18.95,
+     0,
+     -33.2,
+     -17.3
+    ],
+    "top": 38.05,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front middle top",
+    "area": [
+     -6.6,
+     0,
+     -7.8,
+     6.6
+    ],
+    "top": 37.95,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "low front",
+    "area": [
+     -18.95,
+     -6.6,
+     -17.3,
+     15.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.681,
+       0,
+       33.32
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "asphalt",
+    "overhang": [
+     0.35,
+     0,
+     0,
+     0
+    ],
+    "note": "pitched roof in front of the set-back upper floors",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "terrace left",
+    "area": [
+     -6.6,
+     -0.9,
+     6.6,
+     15.1
+    ],
+    "top": 29.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "terrace right",
+    "area": [
+     -6.6,
+     -0.9,
+     -17.3,
+     -7.8
+    ],
+    "top": 29.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "terrace screen right",
+    "area": [
+     -6.699999999999999,
+     -6.3999999999999995,
+     -17.3,
+     -7.8
+    ],
+    "z": [
+     28.6,
+     34.9
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "terrace screen left",
+    "area": [
+     -6.699999999999999,
+     -6.3999999999999995,
+     6.6,
+     15.1
+    ],
+    "z": [
+     28.6,
+     34.9
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "deck floor",
+    "area": [
+     -25.8,
+     -18.95,
+     -32.4,
+     29.8
+    ],
+    "z": [
+     7.0,
+     8.8
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail",
+    "line": [
+     [
+      -25.7,
+      -32.3,
+      8.8
+     ],
+     [
+      -25.7,
+      29.7,
+      8.8
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail end right",
+    "line": [
+     [
+      -25.7,
+      -32.3,
+      8.8
+     ],
+     [
+      -18.95,
+      -32.3,
+      8.8
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail end left",
+    "line": [
+     [
+      -25.7,
+      29.7,
+      8.8
+     ],
+     [
+      -18.95,
+      29.7,
+      8.8
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "deck rail posts",
+    "at": [
+     [
+      -25.85,
+      4.4
+     ],
+     [
+      -25.85,
+      -0.8
+     ],
+     [
+      -25.85,
+      -6.0
+     ]
+    ],
+    "d": 0.55,
+    "square": true,
+    "z": [
+     7.0,
+     12.2
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "deck supports",
+    "at": [
+     [
+      -25.3,
+      -32
+     ],
+     [
+      -25.3,
+      -21.7
+     ],
+     [
+      -25.3,
+      -11.2
+     ],
+     [
+      -25.3,
+      -0.8
+     ],
+     [
+      -25.3,
+      9.6
+     ],
+     [
+      -25.3,
+      19.8
+     ],
+     [
+      -25.3,
+      29.4
+     ]
+    ],
+    "d": 0.6,
+    "square": true,
+    "z": [
+     -1,
+     7.0
+    ],
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "flue 1",
+    "at": [
+     [
+      -19.75,
+      1.0
+     ]
+    ],
+    "d": 1.0,
+    "z": [
+     13.8,
+     31.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "flue 2",
+    "at": [
+     [
+      -19.75,
+      -2.0
+     ]
+    ],
+    "d": 1.0,
+    "z": [
+     13.8,
+     33.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "flue 3",
+    "at": [
+     [
+      -19.75,
+      -0.6
+     ]
+    ],
+    "d": 0.75,
+    "square": true,
+    "z": [
+     8.8,
+     28.9
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     2.2,
+     5.1,
+     13.5,
+     15.9
+    ],
+    "z": [
+     36,
+     40.8
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     2.3,
+     5.3,
+     -18.6,
+     -16.4
+    ],
+    "z": [
+     36,
+     40.2
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof box 1",
+    "area": [
+     9.0,
+     10.9,
+     16.6,
+     19.9
+    ],
+    "z": [
+     36,
+     42.6
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof box 2",
+    "area": [
+     11.6,
+     13.6,
+     3.2,
+     7.6
+    ],
+    "z": [
+     36,
+     42.8
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof box 3",
+    "area": [
+     12.2,
+     14.3,
+     -3.8,
+     -0.1
+    ],
+    "z": [
+     36,
+     42.5
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "upper window high left",
+    "wall": "front",
+    "at": -6.6,
+    "box": [
+     1.1,
+     5.1,
+     34.3,
+     36.1
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window high right",
+    "wall": "front",
+    "at": -6.6,
+    "box": [
+     -5.9,
+     -2.0,
+     34.3,
+     36.1
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window low left",
+    "wall": "front",
+    "at": -6.6,
+    "box": [
+     1.2,
+     5.0,
+     30.9,
+     32.6
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window low right",
+    "wall": "front",
+    "at": -6.6,
+    "box": [
+     -5.9,
+     -2.2,
+     30.9,
+     32.6
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "deck high window right",
+    "wall": "front",
+    "at": -18.95,
+    "box": [
+     -11.4,
+     -5.5,
+     17.2,
+     19.05
+    ],
+    "panes": 3,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "deck high window left",
+    "wall": "front",
+    "at": -18.95,
+    "box": [
+     4.1,
+     10.0,
+     17.2,
+     19.05
+    ],
+    "panes": 3,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "sliding door right",
+    "wall": "front",
+    "at": -18.95,
+    "box": [
+     -11.6,
+     -5.4,
+     8.9,
+     15.5
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "sliding door left",
+    "wall": "front",
+    "at": -18.95,
+    "box": [
+     4.1,
+     10.3,
+     8.9,
+     15.5
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "lower door 1",
+    "wall": "front",
+    "at": -18.95,
+    "box": [
+     0.0,
+     3.0,
+     0.1,
+     6.8
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "lower door 2",
+    "wall": "front",
+    "at": -18.95,
+    "box": [
+     -4.8,
+     -1.8,
+     0.1,
+     6.8
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "lower door 3",
+    "wall": "front",
+    "at": -18.95,
+    "box": [
+     -9.5,
+     -6.4,
+     0.1,
+     6.8
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "lower door 4",
+    "wall": "front",
+    "at": -18.95,
+    "box": [
+     5.0,
+     8.0,
+     0.1,
+     6.8
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -18.0,
+    33.4,
+    37.8
+   ],
+   "A.fr": [
+    -18.0,
+    -33.1,
+    37.8
+   ],
+   "A.bl": [
+    17.5,
+    33.4,
+    37.8
+   ],
+   "A.br": [
+    17.5,
+    -33.1,
+    37.8
+   ],
+   "c1.fl": [
+    2.2,
+    15.9,
+    40.8
+   ],
+   "c1.fr": [
+    2.2,
+    13.5,
+    40.8
+   ],
+   "c1.bl": [
+    5.1,
+    15.9,
+    40.8
+   ],
+   "c1.br": [
+    5.1,
+    13.5,
+    40.8
+   ],
+   "c2.fl": [
+    2.3,
+    -16.4,
+    40.2
+   ],
+   "c2.fr": [
+    2.3,
+    -18.6,
+    40.2
+   ],
+   "c2.bl": [
+    5.3,
+    -16.4,
+    40.2
+   ],
+   "c2.br": [
+    5.3,
+    -18.6,
+    40.2
+   ]
+  }
+ }
+}
