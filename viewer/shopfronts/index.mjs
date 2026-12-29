@@ -58,6 +58,9 @@ import { cambridgeAtrium } from "./cambridge-atrium.mjs";
 import { satellite } from "./satellite.mjs";
 import { cambridgeGallery } from "./cambridge-gallery.mjs";
 import { broadwayColumbia } from "./broadway-columbia.mjs";
+import { martin } from "./martin.mjs";
+import { cityPaint } from "./city-paint.mjs";
+import { faialense } from "./faialense.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -120,4 +123,7 @@ export const studies = studiesFor(
   satellite,
   cambridgeGallery,
   broadwayColumbia,
+  martin,
+  cityPaint,
+  faialense,
 );
