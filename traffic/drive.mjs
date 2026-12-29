@@ -12,7 +12,13 @@ const TURN = 10; // seconds a car waits at a corner before it takes its turn
 const PATIENCE = 220; // feet behind schedule before a car stops giving way, so no corner locks up
 const AHEAD = 10; // minutes a car is shown parked before it sets off
 
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// Zero curvature as well as zero slope at the two ends. The parked
+// body should sit parallel to the curb instead of poking into the lane.
+function smooth(t) {
+  t = clamp(t, 0, 1);
+  return t * t * t * (10 - 15 * t + 6 * t * t);
+}
 
 function along(points, at, d) {
   let low = 0, high = points.length - 1;
@@ -47,7 +53,9 @@ export function route(city, car, setback, slots = {}, paths) {
   };
   car.legs.forEach(({ k, a, b }, i) => {
     const s = city.streets[k], L = s.length, room = (n) => Math.min(0.38 * L, (setback.get(n) ?? 12) + 8);
-    const from = i ? room(s.from) : slots.start?.d ?? a * L, to = i < last ? L - room(s.to) : slots.end?.d ?? b * L;
+    const from = i ? room(s.from) : slots.start?.d ?? a * L;
+    const stop = slots.long && setback.get(s.to) ? Math.min(.42 * L, room(s.to) + 3) : room(s.to);
+    const to = i < last ? L - stop : slots.end?.d ?? b * L;
     // Half the cars take the inner lane where there is one. Those using the curb keep to the outer.
     const curbside = (!i && car.trip.startsParked) || (i === last && car.trip.endsParked);
     const inside = s.inner !== null && !curbside && car.shade * 1000 % 2 < 1, lane = inside ? s.inner : s.lane;
@@ -143,15 +151,46 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
 
   // Give each parked car the nearest free curb space on its block, from the parking study.
   // With none free it turns off into a lot, garage or driveway instead.
-  function park(k, wish, low, high) {
+  function park(k, wish, low, high, departing = false) {
     const s = city.streets[k], taken = curb.get(k) ?? curb.set(k, new Set()).get(k);
     let best = null;
     s.spaces.forEach(([d], n) => {
       if (s.usable[n] && !taken.has(n) && !blocked(k, n) && d >= low && d <= high && (best === null || Math.abs(d - wish) < Math.abs(s.spaces[best][0] - wish))) best = n;
     });
-    if (best === null) return { k, n: null, d: clamp(wish, Math.min(low, s.length), Math.max(high, 0)), off: s.parked + DRIVEWAY };
+    if (best === null) {
+      // A driveway crosses the parking strip halfway through the pull.
+      // Try the nearest gap wide enough for the sweep of the whole body.
+      const start = Math.min(low, s.length), end = Math.max(start, Math.min(s.length, high));
+      const crossing = departing ? PULL / 2 : -PULL / 2;
+      let d = clamp(wish, start, end), left = -Infinity, score = -Infinity;
+      function gap(right) {
+        const lo = Math.max(start, left), hi = Math.min(end, right);
+        if (lo <= hi) {
+          const ideal = right - left < 52 ? (left + right) / 2 : clamp(wish, left + 26, right - 26);
+          const at = clamp(ideal, lo, hi);
+          const value = Math.min(26, at - left, right - at) - Math.abs(at - wish) * .04;
+          if (value > score) { score = value; d = at; }
+        }
+        left = right;
+      }
+      // The source stores spaces in increasing distance along the road.
+      s.spaces.forEach(([at, side], i) => { if (side > s.lane && (taken.has(i) || blocked(k, i))) gap(at - crossing); });
+      gap(Infinity);
+      return { k, n: null, d, off: s.parked + DRIVEWAY };
+    }
     taken.add(best);
-    return { k, n: best, d: s.spaces[best][0], off: s.spaces[best][1] };
+    let [d, off] = s.spaces[best];
+    // Leave a little shoulder room on the lane side where both
+    // estimates put the parking strip to the right of traffic.
+    if (off > s.lane) off += clamp(s.parked - off, 0, .75);
+    // Use spare curb length past the last slot on this side. That
+    // keeps the rear end clear of the preceding car when pulling in.
+    if (!departing && !s.spaces.some(([at, side]) => at > d && Math.abs(side - off) < 8)) {
+      const room = Math.max(23, (setback.get(s.to) ?? 12) + 8);
+      d += clamp(high - d - room, 0, 5);
+    }
+    if (blocked(k, best, d, off)) [d, off] = s.spaces[best];
+    return { k, n: best, d, off };
   }
   const open = (k, low = 0) => city.streets[k].spaces.some(([d], n) => d >= low && !blocked(k, n) && !curb.get(k)?.has(n));
   const entry = (k) => Math.min(0.6 * city.streets[k].length, (setback.get(city.streets[k].from) ?? 12) + 20);
@@ -195,9 +234,12 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
     const first = c.legs[0], end = c.legs.at(-1), done = minute >= c.end;
     const L = city.streets[first.k].length, M = city.streets[end.k].length, one = c.legs.length === 1;
     const near = (n) => (setback.get(n) ?? 12) + 8;
-    const leaves = c.trip.startsParked && !(done && c.trip.endsParked) ? park(first.k, first.a * L, 0, one ? L * 0.6 : Math.max(0.3 * L, L - near(city.streets[first.k].to) - 12)) : null;
+    const leaves = c.trip.startsParked && !(done && c.trip.endsParked) ? park(first.k, first.a * L, 0, one ? L * 0.6 : Math.max(0.3 * L, L - near(city.streets[first.k].to) - 12), true) : null;
     const spots = [leaves, c.trip.endsParked ? park(end.k, end.b * M, one ? Math.min(M, (leaves?.d ?? first.a * M) + 20) : Math.min(0.6 * M, near(city.streets[end.k].from) + 12), M) : null];
-    const path = route(city, c, setback, { start: spots[0], end: spots[1] }, paths), kind = kindOf(c);
+    // Reserve space for the engine's front overhang at junctions. Its
+    // stops differ from the shared lane samples used by other cars.
+    const kind = kindOf(c), long = c.service === "fire";
+    const path = route(city, c, setback, { start: spots[0], end: spots[1], long }, long ? null : paths);
     const car = { car: c, id: c.id, kind, size: LENGTH[kind], path, spots, d: wanted(city, c, path, minute), speed: 0, leg: 0, fresh: true };
     cars.set(c.id, car);
     return car;
@@ -225,9 +267,12 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
     // If a car waiting at an acute corner occupies the turn itself, it
     // must clear before the responder can commit to this turn.
     if (b.d <= leg.enter) {
-      if (a.d > ahead.start + .001 || b.d > leg.start + .001 || !a.car.service) return;
+      if (b.d > leg.start + b.size / 2 || !a.car.service) return;
       for (let d = a.d + 4; d < ahead.enter; d += 4) {
-        if (overlaps(a, pose(a.path, d), b, b.pose)) { a.stop = a.d; break; }
+        if (overlaps(a, pose(a.path, d), b, b.pose)) {
+          a.stop = a.d <= ahead.start + .001 ? a.d : Math.min(a.stop, d - 6);
+          break;
+        }
       }
       return;
     }

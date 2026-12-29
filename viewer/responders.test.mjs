@@ -87,7 +87,7 @@ test("A narrow block keeps the oncoming lane and fits the curb without changing 
   assert.ok(a.spaces.every(([,off]) => off - a.lane >= 9));
 });
 
-test("Responder previews pass parked cars on Chestnut and queue for crossing traffic on Mass Ave", () => {
+test("Responder previews pass parked cars, queue at crossings and keep the engine clear after arrival", () => {
   const city = read(data()), rates = responseRates(city);
   const at = traffic(city, "weekday", 1, crashes(city, "weekday", 1));
   for (const [role, [minute, x, y]] of Object.entries(samples)) {
@@ -98,17 +98,26 @@ test("Responder previews pass parked cars on Chestnut and queue for crossing tra
     });
     const trip = crowd.update(at, minute, x, y, 950, 0).find(o => o.car.service === role && !o.parked);
     const start = trip.d;
-    let passing = 0;
-    for (let frame = 1; frame <= 1800; frame++) {
+    let passing = 0, arrivals = 0;
+    // Follow the engine to the end of its trip and watch other cars
+    // pull out around it on Huron Ave. The other previews cover 3 min.
+    const frames = role === "fire" ? 11000 : 1800;
+    for (let frame = 1; frame <= frames; frame++) {
       const nearby = crowd.update(at, minute + frame / 600, trip.pose.x, trip.pose.y, 950, .1);
       assert.ok(nearby.includes(trip));
       for (const o of nearby) {
         if (o === trip || o.away >= 1) continue;
-        if (o.parked && Math.hypot(o.pose.x - trip.pose.x, o.pose.y - trip.pose.y) < 35) passing++;
+        if (Math.abs(o.pose.x - trip.pose.x) > 40 || Math.abs(o.pose.y - trip.pose.y) > 40) continue;
+        if (o.parked && !trip.parked) passing++;
+        if (trip.parked && !o.parked && o.speed > 2) arrivals++;
         assert.ok(!overlaps(trip, trip.pose, o, o.pose), role + " hit " + o.id + " at frame " + frame);
       }
     }
-    if (role === "fire") assert.ok(passing > 50);
+    if (role === "fire") {
+      assert.ok(passing > 50);
+      assert.ok(trip.parked && !trip.away, "engine parked at the curb");
+      assert.ok(arrivals > 20, "traffic kept moving after arrival");
+    }
     assert.ok(trip.d - start > 600, role + " made progress");
   }
 });

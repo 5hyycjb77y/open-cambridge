@@ -138,10 +138,11 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   const detail = c => c.details ??= details(city, c);
   // Reserve only visible parked props. At most ten are drawn, and the
   // selection changes with the active block and Mass Ave detail switch.
-  const crowd = drivers(city, c => paintOf(c).body, (k, n) => {
+  const crowd = drivers(city, c => paintOf(c).body, (k, n, d, off) => {
     const cars = parked();
     if (!cars.length) return false;
-    const s = city.streets[k], [d, off] = s.spaces[n];
+    const s = city.streets[k];
+    if (d === undefined) [d, off] = s.spaces[n];
     const [x, y, dx, dy] = beside(s, d);
     return cars.some(c => Math.hypot(c.x - (x + dy * off), c.y - (y - dx * off)) < 17);
   });
