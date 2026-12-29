@@ -2,6 +2,12 @@ import { gates as harvard } from "./neighborhood-harvard-gates.mjs";
 
 export const gates = [
   ...harvard,
+  // The white front pickets at 49 Hancock follow one existing length.
+  // Keep the three side lengths, the gate and the driveway fence.
+  {
+    row: 5155, id: 4930, path: [7653, -36201, 7537, -36340, 7367, -36224, 6984, -35981, 6933, -35953],
+    segment: 0, from: 0, to: 1,
+  },
   // The open sides of the bridge at 625 Mt Auburn have their own
   // railings on the deck. Keep the segments around both light wells.
   {
