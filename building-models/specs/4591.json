@@ -1,0 +1,1889 @@
+{
+ "address": "195-207 River St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4591,
+ "lot": "126-173",
+ "building_id": "630-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761342.6357173182,
+   2957780.4315647082
+  ],
+  "x_axis_deg": 97.38343394745279,
+  "z0_navd88_ft": 15.518341666666727
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9880.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:25:07 GMT",
+    "sha256": "5af031891991309691e55d92c831be99c66340629bb1645a0a6ab78ab60d4978"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9880",
+    "exterior": [
+     [
+      "Style",
+      "APARTMENTS"
+     ],
+     [
+      "Occupancy",
+      "Housing Authority"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "WOOD-SHN-SHK"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "6275"
+     ],
+     [
+      "Year Built",
+      "1985"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 3027,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": -0.04,
+   "within_1ft": 0.973,
+   "over_3ft": 0.026,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 3027,
+   "covered": 0.996,
+   "median_ft": 0.61,
+   "bias_ft": 0.36,
+   "within_1ft": 0.591,
+   "over_3ft": 0.083
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 3202,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 30,
+   "photo": 67,
+   "guess": 93
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "a door sill -0.6 ft above the ground",
+   "outline does not match the photo"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3409764772758923,
+    -0.5966492793413732,
+    0.6343456321289911,
+    -54.06827319464122,
+    -54.4949532518455,
+    4.803082175841434,
+    1108.0376543486573
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.8322261901930461,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "195-207 River St",
+  "notes": [
+   "Match: the photo looks north along Howard St. The low link between the two blocks, the two second-floor bays that hang 2.5 ft over the ground floor, the sloping south wing and the flue on it all stand where the laser and City outline put them. The number 1A on the wall is 1-A Howard St, an address of building 630-2.",
+   "The assessor's photo is filed under 195-207 River St and also stands for two other buildings of the same development, 630-6 and 630-11, which it does not show.",
+   "The draft had a chimney at the north end. Those laser points are scattered tree returns with the plain roof measured under them, so it was removed. The draft missed the flue on the south wing: the laser has a flat cluster at 31 ft there and the photo shows the shaft.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/9880.jpg (SHA-256 5af031891991309691e55d92c831be99c66340629bb1645a0a6ab78ab60d4978, date unknown), corners missed by a median 1.8 px of 1600.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the west (courtyard) side, the north end or the south face of the low wing. Windows there are guesses.",
+   "A tree trunk hides the wall under the first upper bay and deep shade hides the wall under the second. A door in each place is a guess.",
+   "The three low sheds on the west side come from the laser roof and City outline. They may be open canopies on posts. They are modeled solid.",
+   "The upper bay near the north end is copied from the two in the photo: the laser gives its roof, but its underside is a guess.",
+   "The outline check fails because trees cover the roof edges and the sky; the corners land within 7 px of 1600 and the windows line up. One door sill reads about half a foot under the laser ground, which there is a raised planting bed.",
+   "Leaves hide much of the first block's roof edge, and the window air conditioners in the photo are left out."
+  ],
+  "colors": {
+   "wood": "#a89c80",
+   "panel": "#ddcb86",
+   "trim": "#ddd5bd",
+   "frame": "#8d8468",
+   "door": "#a8402a",
+   "roof": "#7d5550",
+   "metal": "#b9b8b2"
+  },
+  "blank": [
+   "front A",
+   "front B",
+   "right A",
+   "right B",
+   "right C",
+   "right C north",
+   "right upper bay 1",
+   "right upper bay 2",
+   "front A ground floor",
+   "right south shed",
+   "front C",
+   "right A ground floor",
+   "right link",
+   "front upper bay 1",
+   "front upper bay 2",
+   "back upper bay 1",
+   "back upper bay 2",
+   "front canopy",
+   "back canopy",
+   "right canopy"
+  ],
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      841,
+      434,
+      -18.0,
+      -22.7,
+      18.7
+     ],
+     [
+      938,
+      464,
+      -10.9,
+      -22.7,
+      18.5
+     ],
+     [
+      1092,
+      516,
+      0,
+      -25.3,
+      16.8
+     ],
+     [
+      1225,
+      549,
+      16,
+      -25.3,
+      16.8
+     ],
+     [
+      273,
+      896,
+      -41.6,
+      -21.8,
+      1.2
+     ],
+     [
+      956,
+      649,
+      -9.7,
+      -22.7,
+      9.6
+     ]
+    ],
+    "edges": [
+     [
+      288,
+      316,
+      273,
+      896,
+      -41.6,
+      -21.8
+     ],
+     [
+      934,
+      476,
+      943,
+      638,
+      -9.9,
+      -21.8
+     ],
+     [
+      827,
+      446,
+      826,
+      622,
+      -18.6,
+      -21.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "from": "laser",
+    "area": [
+     -41.6,
+     -31.7,
+     -21.8,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.665,
+       33.8
+      ],
+      [
+       0,
+       -0.672,
+       19.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "base": 8.8,
+    "overhang": 0.8
+   },
+   {
+    "type": "mass",
+    "name": "A ground floor",
+    "from": "photo",
+    "area": [
+     [
+      -41.6,
+      -21.8
+     ],
+     [
+      -35.6,
+      -21.8
+     ],
+     [
+      -35.6,
+      -19.6
+     ],
+     [
+      -31.7,
+      -19.6
+     ],
+     [
+      -31.7,
+      14.6
+     ],
+     [
+      -41.6,
+      14.6
+     ]
+    ],
+    "top": 9.0,
+    "material": "wood",
+    "roof": null,
+    "overhang": 0
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "from": "laser",
+    "area": [
+     -31.75,
+     -18.8,
+     -21.8,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.665,
+       33.8
+      ],
+      [
+       0,
+       -0.667,
+       28.74
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8
+   },
+   {
+    "type": "mass",
+    "name": "link",
+    "from": "laser",
+    "area": [
+     -19,
+     -9.8,
+     -21.8,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.661,
+       24.62
+      ],
+      [
+       0,
+       -0.661,
+       37.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "from": "laser",
+    "area": [
+     -9.9,
+     5.9,
+     -21.8,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.664,
+       33.53
+      ],
+      [
+       0,
+       -0.664,
+       37.4
+      ]
+     ]
+    },
+    "material": "panel",
+    "roof": "roof",
+    "overhang": 0.8
+   },
+   {
+    "type": "mass",
+    "name": "C north",
+    "from": "laser",
+    "area": [
+     5.85,
+     22.0,
+     -21.8,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.664,
+       33.53
+      ],
+      [
+       0,
+       -0.664,
+       37.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8
+   },
+   {
+    "type": "mass",
+    "name": "upper bay 1",
+    "from": "laser",
+    "area": [
+     0.8,
+     5.9,
+     -24.4,
+     -21.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.664,
+       33.53
+      ],
+      [
+       0,
+       -0.664,
+       37.4
+      ]
+     ]
+    },
+    "material": "panel",
+    "roof": "roof",
+    "base": 8.9,
+    "overhang": 0.8
+   },
+   {
+    "type": "mass",
+    "name": "upper bay 2",
+    "from": "laser",
+    "area": [
+     16.8,
+     22.0,
+     -24.4,
+     -21.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.664,
+       33.53
+      ],
+      [
+       0,
+       -0.664,
+       37.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "base": 8.9,
+    "overhang": 0.8
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "from": "laser",
+    "area": [
+     21.9,
+     38.2,
+     -9.0,
+     27.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.664,
+       24.7
+      ],
+      [
+       0,
+       -0.668,
+       37.65
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8
+   },
+   {
+    "type": "mass",
+    "name": "upper bay 3",
+    "from": "laser",
+    "area": [
+     32.7,
+     38.2,
+     -11.2,
+     -8.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.664,
+       24.7
+      ],
+      [
+       0,
+       -0.668,
+       37.65
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "base": 8.9,
+    "overhang": 0.8
+   },
+   {
+    "type": "mass",
+    "name": "E",
+    "from": "laser",
+    "area": [
+     38.1,
+     49.1,
+     1.5,
+     24.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.635,
+       0,
+       41.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8
+   },
+   {
+    "type": "mass",
+    "name": "south shed",
+    "from": "laser",
+    "area": [
+     -51.0,
+     -41.5,
+     -15.7,
+     1.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.655,
+       0,
+       43.64
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8
+   },
+   {
+    "type": "mass",
+    "name": "west shed 1",
+    "from": "laser",
+    "area": [
+     -9.1,
+     -3.4,
+     14.4,
+     18.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.62,
+       20.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5
+   },
+   {
+    "type": "mass",
+    "name": "west shed 2",
+    "from": "laser",
+    "area": [
+     6.8,
+     12.4,
+     14.4,
+     18.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.6,
+       20.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5
+   },
+   {
+    "type": "mass",
+    "name": "west shed 3",
+    "from": "laser",
+    "area": [
+     22.8,
+     28.8,
+     27.4,
+     31.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.613,
+       28.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6
+   },
+   {
+    "type": "block",
+    "name": "flue",
+    "from": "laser",
+    "area": [
+     -44.75,
+     -43.55,
+     -14.85,
+     -13.6
+    ],
+    "z": [
+     14,
+     31.0
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "flue base",
+    "from": "photo",
+    "area": [
+     -45.05,
+     -43.2,
+     -15.2,
+     -13.2
+    ],
+    "z": [
+     13.5,
+     16.0
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "mass",
+    "name": "canopy",
+    "from": "photo",
+    "area": [
+     -36.4,
+     -30.7,
+     -23.6,
+     -21.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.2,
+       37.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "base": 8.9,
+    "overhang": [
+     0.05,
+     0.05,
+     0.05,
+     0.05
+    ]
+   },
+   {
+    "type": "block",
+    "name": "canopy post left",
+    "from": "photo",
+    "area": [
+     -36.2,
+     -35.6,
+     -21.92,
+     -21.400000000000002
+    ],
+    "z": [
+     "ground",
+     9.0
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "canopy post right",
+    "from": "photo",
+    "area": [
+     -31.7,
+     -30.8,
+     -21.92,
+     -21.400000000000002
+    ],
+    "z": [
+     "ground",
+     9.0
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board A east",
+    "from": "photo",
+    "area": [
+     -41.7,
+     -41.0,
+     -21.900000000000002,
+     -21.400000000000002
+    ],
+    "z": [
+     "ground",
+     17.8
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board A south",
+    "from": "photo",
+    "area": [
+     -41.7,
+     -41.3,
+     -21.900000000000002,
+     -21.2
+    ],
+    "z": [
+     "ground",
+     17.8
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board B",
+    "from": "photo",
+    "area": [
+     -19.4,
+     -18.75,
+     -21.900000000000002,
+     -21.400000000000002
+    ],
+    "z": [
+     "ground",
+     17.8
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board C",
+    "from": "photo",
+    "area": [
+     -10.0,
+     -9.3,
+     -21.900000000000002,
+     -21.400000000000002
+    ],
+    "z": [
+     "ground",
+     17.8
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board C south",
+    "from": "photo",
+    "area": [
+     -10.0,
+     -9.6,
+     -21.900000000000002,
+     -21.2
+    ],
+    "z": [
+     9.0,
+     17.8
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "color change board",
+    "from": "photo",
+    "area": [
+     5.6,
+     6.2,
+     -21.900000000000002,
+     -21.5
+    ],
+    "z": [
+     "ground",
+     8.95
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "upper bay 1 board",
+    "from": "photo",
+    "area": [
+     5.45,
+     6.0,
+     -24.5,
+     -24.0
+    ],
+    "z": [
+     8.9,
+     16.0
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "upper bay 2 board",
+    "from": "photo",
+    "area": [
+     16.7,
+     17.2,
+     -24.5,
+     -23.8
+    ],
+    "z": [
+     8.9,
+     16.0
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "upper bay 2 board right",
+    "from": "photo",
+    "area": [
+     21.6,
+     22.1,
+     -24.5,
+     -24.0
+    ],
+    "z": [
+     8.9,
+     16.0
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "end board",
+    "from": "photo",
+    "area": [
+     21.5,
+     22.1,
+     -21.900000000000002,
+     -21.5
+    ],
+    "z": [
+     "ground",
+     8.95
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "downspout B",
+    "from": "photo",
+    "area": [
+     -20.029999999999998,
+     -19.77,
+     -22.05,
+     -21.75
+    ],
+    "z": [
+     "ground",
+     17.9
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "downspout link",
+    "from": "photo",
+    "area": [
+     -17.63,
+     -17.37,
+     -22.05,
+     -21.75
+    ],
+    "z": [
+     "ground",
+     9.0
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "downspout C",
+    "from": "photo",
+    "area": [
+     -0.73,
+     -0.47,
+     -22.05,
+     -21.75
+    ],
+    "z": [
+     "ground",
+     17.9
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "downspout C north",
+    "from": "photo",
+    "area": [
+     15.469999999999999,
+     15.73,
+     -22.05,
+     -21.75
+    ],
+    "z": [
+     "ground",
+     17.9
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "wall unit upper trim",
+    "from": "photo",
+    "area": [
+     -28.8,
+     -25.9,
+     -21.88,
+     -21.7
+    ],
+    "z": [
+     11.4,
+     13.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "wall unit upper",
+    "from": "photo",
+    "area": [
+     -28.400000000000002,
+     -26.2,
+     -21.95,
+     -21.7
+    ],
+    "z": [
+     11.8,
+     13.2
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "wall unit lower trim",
+    "from": "photo",
+    "area": [
+     -28.5,
+     -25.9,
+     -21.88,
+     -21.7
+    ],
+    "z": [
+     1.4,
+     3.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "wall unit lower",
+    "from": "photo",
+    "area": [
+     -28.1,
+     -26.2,
+     -21.95,
+     -21.7
+    ],
+    "z": [
+     1.7999999999999998,
+     3.2
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "window",
+    "name": "A window 2F",
+    "from": "photo",
+    "wall": "right",
+    "at": -21.8,
+    "trim": "casing",
+    "panes": 2,
+    "px": [
+     "photo-0",
+     378,
+     347,
+     530,
+     523
+    ]
+   },
+   {
+    "type": "window",
+    "name": "B window 2F",
+    "from": "photo",
+    "wall": "right",
+    "at": -21.8,
+    "trim": "casing",
+    "panes": 2,
+    "px": [
+     "photo-0",
+     687,
+     425,
+     790,
+     560
+    ]
+   },
+   {
+    "type": "window",
+    "name": "B window 1F single",
+    "from": "photo",
+    "wall": "right",
+    "at": -21.8,
+    "trim": "casing",
+    "px": [
+     "photo-0",
+     638,
+     656,
+     690,
+     780
+    ]
+   },
+   {
+    "type": "window",
+    "name": "B window 1F pair",
+    "from": "photo",
+    "wall": "right",
+    "at": -21.8,
+    "trim": "casing",
+    "panes": 2,
+    "px": [
+     "photo-0",
+     689,
+     661,
+     794,
+     785
+    ]
+   },
+   {
+    "type": "window",
+    "name": "link window",
+    "from": "photo",
+    "wall": "right",
+    "at": -21.8,
+    "trim": "casing",
+    "px": [
+     "photo-0",
+     857,
+     673,
+     895,
+     773
+    ]
+   },
+   {
+    "type": "window",
+    "name": "C window 2F",
+    "from": "photo",
+    "wall": "right",
+    "at": -21.8,
+    "trim": "casing",
+    "px": [
+     "photo-0",
+     971,
+     497,
+     1006,
+     582
+    ]
+   },
+   {
+    "type": "window",
+    "name": "C window 1F",
+    "from": "photo",
+    "wall": "right",
+    "at": -21.8,
+    "trim": "casing",
+    "panes": 2,
+    "px": [
+     "photo-0",
+     978,
+     679,
+     1034,
+     764
+    ]
+   },
+   {
+    "type": "window",
+    "name": "C north window 1F",
+    "from": "photo",
+    "wall": "right",
+    "at": -21.8,
+    "trim": "casing",
+    "panes": 2,
+    "px": [
+     "photo-0",
+     1125,
+     682,
+     1173,
+     763
+    ]
+   },
+   {
+    "type": "window",
+    "name": "upper bay 1 window",
+    "from": "photo",
+    "wall": "right",
+    "at": -24.4,
+    "trim": "casing",
+    "panes": 2,
+    "px": [
+     "photo-0",
+     1098,
+     526,
+     1138,
+     591
+    ]
+   },
+   {
+    "type": "window",
+    "name": "upper bay 2 window",
+    "from": "photo",
+    "wall": "right",
+    "at": -24.4,
+    "trim": "casing",
+    "panes": 2,
+    "px": [
+     "photo-0",
+     1225,
+     561,
+     1252,
+     613
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "from": "photo",
+    "wall": "right",
+    "at": -19.6,
+    "glass_from": 0.9,
+    "px": [
+     "photo-0",
+     470,
+     668,
+     534,
+     868
+    ]
+   },
+   {
+    "type": "door",
+    "name": "link door",
+    "from": "photo",
+    "wall": "right",
+    "at": -21.8,
+    "glass_from": 0.9,
+    "px": [
+     "photo-0",
+     901,
+     678,
+     945,
+     816
+    ]
+   },
+   {
+    "type": "door",
+    "name": "door under upper bay 1",
+    "from": "guess",
+    "wall": "right",
+    "at": -21.8,
+    "box": [
+     0.9,
+     3.8,
+     1.4,
+     8.0
+    ],
+    "glass_from": 0.9
+   },
+   {
+    "type": "door",
+    "name": "door under upper bay 2",
+    "from": "guess",
+    "wall": "right",
+    "at": -21.8,
+    "box": [
+     17.4,
+     20.3,
+     1.4,
+     8.0
+    ],
+    "glass_from": 0.9
+   },
+   {
+    "type": "fill",
+    "name": "left A ground floor 0",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     -36.6
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left B 1",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     -25.2
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left B 2",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     -25.2
+    ],
+    "width": 2.8,
+    "z": [
+     13.2,
+     17.6
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left link 3",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     -14.2
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left link 4",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     -14.2
+    ],
+    "width": 2.8,
+    "z": [
+     13.2,
+     17.6
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left C 5",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     1.3
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left C 6",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     1.3
+    ],
+    "width": 2.8,
+    "z": [
+     13.2,
+     17.6
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "back C north 7",
+    "wall": "back",
+    "at": 22.0,
+    "centers": [
+     -15.3
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "back C north 8",
+    "wall": "back",
+    "at": 22.0,
+    "centers": [
+     -15.3
+    ],
+    "width": 2.8,
+    "z": [
+     13.2,
+     17.6
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left C north 9",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     17.4
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left C north 10",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     17.4
+    ],
+    "width": 2.8,
+    "z": [
+     13.2,
+     17.6
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "front D 11",
+    "wall": "front",
+    "at": 21.9,
+    "centers": [
+     21.0
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "front D 12",
+    "wall": "front",
+    "at": 21.9,
+    "centers": [
+     21.0
+    ],
+    "width": 2.8,
+    "z": [
+     13.2,
+     17.6
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "back D 13",
+    "wall": "back",
+    "at": 38.2,
+    "centers": [
+     -3.5
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "back D 14",
+    "wall": "back",
+    "at": 38.2,
+    "centers": [
+     -3.5
+    ],
+    "width": 2.8,
+    "z": [
+     13.2,
+     17.6
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left D 15",
+    "wall": "left",
+    "at": 27.5,
+    "centers": [
+     33.4
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left D 16",
+    "wall": "left",
+    "at": 27.5,
+    "centers": [
+     33.4
+    ],
+    "width": 2.8,
+    "z": [
+     13.2,
+     17.6
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "right D 17",
+    "wall": "right",
+    "at": -9.0,
+    "centers": [
+     27.4
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "right D 18",
+    "wall": "right",
+    "at": -9.0,
+    "centers": [
+     27.4
+    ],
+    "width": 2.8,
+    "z": [
+     13.2,
+     17.6
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "back E 19",
+    "wall": "back",
+    "at": 49.1,
+    "centers": [
+     7.5,
+     18.5
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left E 20",
+    "wall": "left",
+    "at": 24.4,
+    "centers": [
+     43.6
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "right E 21",
+    "wall": "right",
+    "at": 1.5,
+    "centers": [
+     43.6
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "front south shed 22",
+    "wall": "front",
+    "at": -51.0,
+    "centers": [
+     -11.1,
+     -2.8
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left south shed 23",
+    "wall": "left",
+    "at": 1.7,
+    "centers": [
+     -46.2
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left west shed 1 24",
+    "wall": "left",
+    "at": 18.7,
+    "centers": [
+     -6.1
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left west shed 2 25",
+    "wall": "left",
+    "at": 18.7,
+    "centers": [
+     9.8
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left west shed 3 26",
+    "wall": "left",
+    "at": 31.8,
+    "centers": [
+     25.8
+    ],
+    "width": 2.4,
+    "z": [
+     3.6,
+     8.3
+    ],
+    "trim": "casing"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -42.3,
+    14.8,
+    10.1
+   ],
+   "A.fr": [
+    -42.3,
+    -22.5,
+    18.6
+   ],
+   "A.bl": [
+    -31.9,
+    14.8,
+    10.1
+   ],
+   "A.br": [
+    -31.9,
+    -22.5,
+    18.6
+   ],
+   "A.r0": [
+    -42.3,
+    -10.4,
+    26.7
+   ],
+   "A.r1": [
+    -31.9,
+    -10.4,
+    26.7
+   ],
+   "B.fl": [
+    -31.9,
+    14.8,
+    19.1
+   ],
+   "B.fr": [
+    -31.9,
+    -22.5,
+    18.7
+   ],
+   "B.bl": [
+    -16.3,
+    14.8,
+    19.1
+   ],
+   "B.br": [
+    -16.3,
+    -22.5,
+    18.7
+   ],
+   "B.r0": [
+    -31.9,
+    -3.4,
+    30.9
+   ],
+   "B.r1": [
+    -16.3,
+    -3.4,
+    30.9
+   ],
+   "C.fl": [
+    -16.3,
+    14.8,
+    27.6
+   ],
+   "C.fr": [
+    -16.3,
+    -22.5,
+    18.6
+   ],
+   "C.bl": [
+    22.8,
+    14.8,
+    27.6
+   ],
+   "C.br": [
+    22.8,
+    -22.5,
+    18.6
+   ],
+   "C.r0": [
+    -16.3,
+    2.7,
+    35.3
+   ],
+   "C.r1": [
+    22.8,
+    2.7,
+    35.3
+   ],
+   "D.fl": [
+    22.8,
+    25.0,
+    20.8
+   ],
+   "D.fr": [
+    22.8,
+    0.6,
+    25.4
+   ],
+   "D.bl": [
+    39.1,
+    25.0,
+    20.8
+   ],
+   "D.br": [
+    39.1,
+    0.6,
+    25.4
+   ],
+   "D.r0": [
+    22.8,
+    9.4,
+    31.0
+   ],
+   "D.r1": [
+    39.1,
+    9.4,
+    31.0
+   ],
+   "E.fl": [
+    39.1,
+    25.0,
+    16.7
+   ],
+   "E.fr": [
+    39.1,
+    0.6,
+    16.7
+   ],
+   "E.bl": [
+    49.9,
+    25.0,
+    9.8
+   ],
+   "E.br": [
+    49.9,
+    0.6,
+    9.8
+   ],
+   "E.r0": [
+    39.2,
+    0.6,
+    16.6
+   ],
+   "E.r1": [
+    39.2,
+    25.0,
+    16.6
+   ],
+   "d1.fl": [
+    -19.8,
+    14.9,
+    27.7
+   ],
+   "d1.fr": [
+    -19.8,
+    4.0,
+    27.3
+   ],
+   "d1.bl": [
+    -16.0,
+    14.9,
+    27.7
+   ],
+   "d1.br": [
+    -16.0,
+    4.0,
+    27.3
+   ],
+   "d1.r0": [
+    -19.8,
+    9.7,
+    30.9
+   ],
+   "d1.r1": [
+    -16.0,
+    9.7,
+    30.9
+   ],
+   "c2.fl": [
+    34.7,
+    10.0,
+    33.8
+   ],
+   "c2.fr": [
+    34.7,
+    5.3,
+    33.8
+   ],
+   "c2.bl": [
+    39.7,
+    10.0,
+    33.8
+   ],
+   "c2.br": [
+    39.7,
+    5.3,
+    33.8
+   ]
+  }
+ }
+}

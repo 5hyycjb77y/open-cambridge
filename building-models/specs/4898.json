@@ -1,0 +1,921 @@
+{
+ "address": "49 Jay St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4898,
+ "lot": "123-30",
+ "building_id": "578-20",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761495.1725209344,
+   2958636.0478496267
+  ],
+  "x_axis_deg": -173.66206039466195,
+  "z0_navd88_ft": 7.8083833333333175
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9475.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:43:30 GMT",
+    "sha256": "7179023e46ad87efa1b84619ea4b2e176558d283c1f3ccfd2d2743672dd4ab80"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/9475.jpg",
+    "taken": "2016-07-26",
+    "server_date": "Wed, 24 Feb 2021 17:42:01 GMT",
+    "sha256": "f0c3b5b17d5dfca525e786084519f1303f5a7b80cf3e194638c0960af3f40152"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9475",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2576"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 787,
+   "covered": 1.0,
+   "median_ft": 0.19,
+   "bias_ft": 0.06,
+   "within_1ft": 0.994,
+   "over_3ft": 0.006,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 787,
+   "covered": 1.0,
+   "median_ft": 0.24,
+   "bias_ft": -0.24,
+   "within_1ft": 0.959,
+   "over_3ft": 0.009
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1263,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "guess": 52,
+   "photo": 44
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.7736065368694328,
+    -1.3924192975617973,
+    1.6851221134644403,
+    -46.684135074393325,
+    23.11363351207145,
+    5.695009002441176,
+    752.7592234275563
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 2.1284522407930724,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "49 Jay St",
+  "notes": [
+   "The number 47 reads over the left entry. The record gives 49 Jay St; the City address file lists 47 Jay St on the same lot, 123-30, so these are the two entries of one house. The City map has a small porch in the middle of each side, which fits.",
+   "The eave corners of the front and the step in at the rear of the left side fall on the City outline and on 2021 laser returns.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/cambma-images-2021/9475.jpg (SHA-256 f0c3b5b17d5dfca525e786084519f1303f5a7b80cf3e194638c0960af3f40152, taken 2016-07-26), corners missed by a median 2.1 px of 1024.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "Walls no photo shows: the right side and the rear. Windows there are guesses. The right porch is from the laser and the City outline; its posts, floor and any door are guesses.",
+   "A fence hides the ground at the left porch, so its floor and steps are guesses. A sloping white rail runs from the porch toward the street and is not modeled.",
+   "Trees and the porch hide part of the rear left wall; the small windows there are seen at a steep angle and can be off by about two feet along the wall.",
+   "The color of the foundation is a guess; the fence covers it."
+  ],
+  "colors": {
+   "wood": "#a6abb2",
+   "trim": "#e4e4e4",
+   "frame": "#dfe2e4",
+   "door": "#55504a",
+   "roof": "#6d6c6a",
+   "deck": "#a9a9a6"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     4.3
+    ],
+    "color": "#a5a6a8"
+   },
+   {
+    "on": "rear part",
+    "z": [
+     -5,
+     4.3
+    ],
+    "color": "#a5a6a8"
+   }
+  ],
+  "blank": [
+   "left rear part"
+  ],
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      361,
+      47,
+      -23.1,
+      15.4,
+      23.6
+     ],
+     [
+      890,
+      206,
+      -23.1,
+      -15.4,
+      23.5
+     ],
+     [
+      214,
+      309,
+      10.5,
+      15.4,
+      23.6
+     ]
+    ],
+    "edges": [
+     [
+      380,
+      98,
+      370,
+      583,
+      -22.1,
+      14.4
+     ],
+     [
+      865,
+      228,
+      903,
+      563,
+      -22.1,
+      -14.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.1,
+     9.6,
+     -14.4,
+     14.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.016,
+       0.0,
+       24.19
+      ],
+      [
+       -0.016,
+       0.0,
+       23.06
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.0,
+     0.3,
+     1.0,
+     1.0
+    ],
+    "note": "gable roof, mean miss 0.29 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     15.3,
+     18.1,
+     -1.4,
+     1.8
+    ],
+    "z": [
+     19.8,
+     26.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch 2 floor",
+    "area": [
+     [
+      -3.0,
+      -15.4
+     ],
+     [
+      -3.0,
+      -19.1
+     ],
+     [
+      -9.8,
+      -18.8
+     ],
+     [
+      -9.8,
+      -15.4
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 2 roof",
+    "area": [
+     [
+      -2.6,
+      -15.0
+     ],
+     [
+      -2.6,
+      -19.5
+     ],
+     [
+      -10.2,
+      -19.2
+     ],
+     [
+      -10.2,
+      -15.0
+     ]
+    ],
+    "z": [
+     12.0,
+     12.8
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 2 post",
+    "at": [
+     [
+      -9.3,
+      -18.6
+     ],
+     [
+      -9.3,
+      -15.9
+     ],
+     [
+      -3.5,
+      -18.6
+     ],
+     [
+      -3.5,
+      -15.9
+     ]
+    ],
+    "z": [
+     2.6,
+     12.1
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "rear part",
+    "area": [
+     9.0,
+     23.0,
+     -13.4,
+     13.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.016,
+       0,
+       24.19
+      ],
+      [
+       -0.016,
+       0,
+       23.06
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser",
+    "overhang": [
+     0,
+     0.8,
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "type": "block",
+    "name": "front eave board",
+    "area": [
+     -23.0,
+     -22.0,
+     -15.3,
+     15.3
+    ],
+    "z": [
+     22.1,
+     22.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left front eave board",
+    "area": [
+     -23.0,
+     9.7,
+     14.3,
+     15.3
+    ],
+    "z": [
+     22.15,
+     22.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right front eave board",
+    "area": [
+     -23.0,
+     9.7,
+     -15.3,
+     -14.3
+    ],
+    "z": [
+     22.15,
+     22.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left rear eave board",
+    "area": [
+     9.6,
+     23.7,
+     13.3,
+     14.3
+    ],
+    "z": [
+     22.0,
+     22.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right rear eave board",
+    "area": [
+     9.6,
+     23.7,
+     -14.3,
+     -13.3
+    ],
+    "z": [
+     22.0,
+     22.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back eave board",
+    "area": [
+     22.9,
+     23.7,
+     -14.3,
+     14.3
+    ],
+    "z": [
+     21.9,
+     22.65
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     -13.4,
+     -5.0,
+     14.2,
+     19.7
+    ],
+    "z": [
+     11.0,
+     12.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     -13.2,
+     -5.4,
+     14.2,
+     19.2
+    ],
+    "z": [
+     "ground",
+     3.9
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      -12.8,
+      18.8
+     ],
+     [
+      -5.8,
+      18.8
+     ]
+    ],
+    "d": 0.35,
+    "square": true,
+    "z": [
+     3.8,
+     11.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -13.2,
+    "z": 3.9,
+    "span": [
+     14.9,
+     18.7
+    ],
+    "count": 6,
+    "run": 0.9,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear part left window 1",
+    "wall": "left",
+    "at": 13.4,
+    "box": [
+     15.0,
+     17.2,
+     18.6,
+     21.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear part left window 2",
+    "wall": "left",
+    "at": 13.4,
+    "box": [
+     19.8,
+     22.0,
+     18.6,
+     21.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear part left window 3",
+    "wall": "left",
+    "at": 13.4,
+    "box": [
+     15.0,
+     17.2,
+     8.0,
+     11.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -22.1,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     505,
+     167,
+     578,
+     306
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -22.1,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     758,
+     230,
+     815,
+     342
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -22.1,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     510,
+     376,
+     588,
+     529
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 4",
+    "wall": "front",
+    "at": -22.1,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     774,
+     400,
+     834,
+     524
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 1",
+    "wall": "left",
+    "at": 14.4,
+    "from": "photo",
+    "box": [
+     -17.11,
+     -14.01,
+     15.44,
+     20.58
+    ],
+    "px": [
+     "photo-1",
+     318,
+     223,
+     336,
+     310
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 2",
+    "wall": "left",
+    "at": 14.4,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     275,
+     276,
+     284,
+     358
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 3",
+    "wall": "left",
+    "at": 14.4,
+    "from": "photo",
+    "box": [
+     0.97,
+     4.07,
+     15.53,
+     20.99
+    ],
+    "px": [
+     "photo-1",
+     244,
+     319,
+     250,
+     390
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 4",
+    "wall": "left",
+    "at": 14.4,
+    "from": "photo",
+    "box": [
+     -17.3,
+     -14.2,
+     6.21,
+     12.07
+    ],
+    "px": [
+     "photo-1",
+     315,
+     402,
+     334,
+     536
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 5",
+    "wall": "left",
+    "at": 14.4,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     238,
+     453,
+     242,
+     542
+    ]
+   },
+   {
+    "type": "door",
+    "name": "left A door 1",
+    "wall": "left",
+    "at": 14.4,
+    "from": "photo",
+    "px": [
+     "photo-1",
+     265,
+     441,
+     277,
+     573
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 0",
+    "wall": "right",
+    "at": -14.4,
+    "centers": [
+     -16.4,
+     -6.1,
+     4.2
+    ],
+    "width": 3.3,
+    "z": [
+     6.2,
+     12.0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right A 1",
+    "wall": "right",
+    "at": -14.4,
+    "centers": [
+     -16.4,
+     -6.1,
+     4.2
+    ],
+    "width": 3.3,
+    "z": [
+     15.4,
+     20.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back rear part 2",
+    "wall": "back",
+    "at": 23.0,
+    "centers": [
+     -8.6,
+     0.1,
+     8.8
+    ],
+    "width": 2.6,
+    "z": [
+     6.2,
+     12.0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back rear part 3",
+    "wall": "back",
+    "at": 23.0,
+    "centers": [
+     -8.6,
+     0.1,
+     8.8
+    ],
+    "width": 3.1,
+    "z": [
+     15.4,
+     20.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right rear part 4",
+    "wall": "right",
+    "at": -13.4,
+    "centers": [
+     16.2
+    ],
+    "width": 2.6,
+    "z": [
+     6.2,
+     12.0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right rear part 5",
+    "wall": "right",
+    "at": -13.4,
+    "centers": [
+     16.2
+    ],
+    "width": 3.1,
+    "z": [
+     15.4,
+     20.8
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -23.1,
+    14.6,
+    23.4
+   ],
+   "A.fr": [
+    -23.1,
+    -14.4,
+    23.4
+   ],
+   "A.bl": [
+    23.9,
+    14.6,
+    22.7
+   ],
+   "A.br": [
+    23.9,
+    -14.4,
+    22.7
+   ],
+   "c1.fl": [
+    15.3,
+    1.8,
+    26.2
+   ],
+   "c1.fr": [
+    15.3,
+    -1.4,
+    26.2
+   ],
+   "c1.bl": [
+    18.1,
+    1.8,
+    26.2
+   ],
+   "c1.br": [
+    18.1,
+    -1.4,
+    26.2
+   ]
+  }
+ }
+}
