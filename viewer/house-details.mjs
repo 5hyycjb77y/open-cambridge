@@ -15,6 +15,30 @@ const entryFor = (b) => {
 export const isMeasured = (b) => !!entryFor(b);
 export const detailFor = (b) => entryFor(b) && loaded.get(b[4]);
 
+// Centre of the foot of each measured flight in Walk feet, and the grade
+// there in the model's local Z. The laser and Walk's smoother terrain can
+// disagree by several feet. Tie both levels of detail to the same stair,
+// including when the detailed mesh has not streamed in yet.
+const stairGrades = [
+  [18042, "4151b946fb90", [[-4159.751, 6682.592, .490]]],
+  [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
+  [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
+  [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
+  [18226, "5383611de116", [[-5147.908, 353.336, 4.560]]],
+];
+
+export function houseSeats(byRow, active, terrain, site, seats) {
+  for (const [row, version, grades] of stairGrades) {
+    const b = byRow.get(row);
+    if (!b || b[2] !== "BLDG" || seats?.has(b) || entryFor(b)?.file !== row + ".bin?v=" + version || !active(b)) continue;
+    // A shared landing stays level. Split the small residual across both flights.
+    const base = grades.reduce((sum, [x, y, z]) => sum + terrain.elevationAt(x, y) - z, 0) / grades.length;
+    const ordinary = site(b);
+    (seats ??= new Map()).set(b, { ...ordinary, base, bottom: Math.min(ordinary.bottom, base) });
+  }
+  return seats;
+}
+
 export function readDetail(data, entry, scale = index.scale) {
   if (data.byteLength !== entry.bytes) throw Error("Incomplete house detail");
   const shape = new Int16Array(data, 0, entry.vertices * 3);

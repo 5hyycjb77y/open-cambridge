@@ -3,7 +3,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import index from "../walk/house-details/index.json" with { type: "json" };
 import houses from "../walk/house-models/index.json" with { type: "json" };
-import { detailFor, detailsNear, drawDetail, drawDetailSteps, isMeasured, readDetail } from "./house-details.mjs";
+import { detailFor, detailsNear, drawDetail, drawDetailSteps, houseSeats, isMeasured, readDetail } from "./house-details.mjs";
+import { createTerrain } from "./terrain.js";
 import { wallTone } from "./building-geometry.mjs";
 import { modelNote } from "./house-models.mjs";
 
@@ -46,6 +47,59 @@ test("Every measured house is complete and sits on its packed shape", () => {
     }
   }
   assert.throws(() => readDetail(sample.data.slice(4), sample.entry), /Incomplete/);
+});
+
+test("The six stair mouths meet Walk's grade at both ends of the bottom tread", () => {
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  terrain.enabled = true;
+  const targets = [18042, 18107, 18112, 18185, 18226];
+  const byRow = new Map(targets.map(r => [r, [index.rows[r].id, , "BLDG", , r]]));
+  const ordinary = Object.freeze({ base: 30, bottom: 28 });
+  const seats = houseSeats(byRow, () => true, terrain, () => ordinary);
+  assert.equal(seats.size, targets.length);
+  let flights = 0;
+  for (const [row, b] of byRow) {
+    const { base, bottom } = seats.get(b);
+    assert.equal(bottom, Math.min(base, ordinary.bottom));
+    const detail = readDetail(bytes(row), index.rows[row]);
+    const vertices = detail.groups.flatMap(g => g.faces.flat());
+    const { spec, frame } = JSON.parse(readFileSync(new URL("building-models/specs/" + row + ".json", root)));
+    const a = frame.x_axis_deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    for (const flight of spec.parts.filter(p => p.type === "steps")) {
+      flights++;
+      const reach = flight.run * (flight.count - 1);
+      for (const end of flight.span) {
+        const [x, y] = flight.wall === "front" ? [flight.at - reach, end] : [end, flight.at + reach];
+        const X = detail.X + x * c - y * s, Y = detail.Y + x * s + y * c;
+        const edge = vertices.filter(([u, v]) => Math.hypot(X - u, Y - v) < .01);
+        const top = Math.max(...edge.map(p => p[2]));
+        const rise = base + top - terrain.elevationAt(X, Y);
+        const expected = (flight.z - top) / (flight.count - 1);
+        assert.ok(rise > .25 && rise < .8 && Math.abs(rise - expected) < .22, row + " bottom rise " + rise);
+      }
+    }
+  }
+  assert.equal(flights, 6);
+});
+
+test("Stair placement skips a fallback, a changed building or mesh, and a district seat", () => {
+  const row = 18226, entry = index.rows[row], b = [entry.id, , "BLDG", , row];
+  const byRow = new Map([[row, b]]);
+  const unexpected = () => assert.fail("should not sample the site");
+  const place = (active, seats) => houseSeats(byRow, () => active, {}, unexpected, seats);
+  assert.equal(place(false), undefined);
+  const prior = new Map([[b, { base: 15 }]]);
+  assert.equal(place(true, prior), prior);
+  assert.equal(prior.get(b).base, 15);
+  byRow.set(row, ["other", , "BLDG", , row]);
+  assert.equal(place(true), undefined);
+  byRow.set(row, b);
+  try {
+    index.rows[row] = { ...entry, file: "18226.bin?v=another" };
+    assert.equal(place(true), undefined);
+  } finally {
+    index.rows[row] = entry;
+  }
 });
 
 test("Drawing keeps every triangle and pane, and reuses the prepared house", () => {
