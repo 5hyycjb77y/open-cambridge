@@ -248,7 +248,7 @@ test("wall studies keep the existing roof surveys and site notes available", () 
     if (!survey[row]) continue;
     assert.ok(useCityRoof(b, s), String(row));
     const display = s.displayShape?.(shape, dimensions(shape)) ?? shape;
-    assert.equal(useCityRoof(b, s, display), row !== 10541, String(row));
+    assert.equal(useCityRoof(b, s, display), row !== 10541 && row !== 4588, String(row));
     const counts = kit.building(b, shape, dimensions(shape), 0);
     const fitted = counts.fans + counts.generators + counts.housings + counts.arrays;
     assert.equal(fitted, survey[row][2].length, String(row));
@@ -276,6 +276,8 @@ test("each special street view starts on a mapped road and aims into the selecte
     const road = nav.nearest(x,y,{maxDist:4});
     assert.ok(road,String(row));
     if ([6990, 7140, 7282, 7290, 16715].includes(row)) assert.equal(nav.sample(road).name, "Cambridge St");
+    else if (row === 4588) assert.equal(nav.sample(road).name, "River St");
+    else if (row === 5006) assert.equal(nav.sample(road).name, "Green St");
     else if (row === 4767) assert.equal(nav.sample(road).name, "Franklin St");
     else if (row === 14374) assert.equal(nav.sample(road).name, "Columbia St");
     else if (row === 14152 || row === 14155) assert.equal(nav.sample(road).name, "Main St");
@@ -1221,6 +1223,139 @@ test("Main and Bishop Allen preserve the sloping bay between the restaurant and 
     for (const [path] of glass) {
       const center = [0, 1, 2].map((i) => path.reduce((s, q) => s + q[i], 0) / path.length);
       for (const [x, h, d] of [...path, center]) assert.ok(Math.abs(at(x, -d) + 0.137 - h) < 0.002);
+    }
+  }
+});
+
+test("Green Street fits the long workshop, two screens and six triplets around the covered garage", () => {
+  const {
+    frames: [f],
+    s,
+  } = cases.get(5006);
+  assert.deepEqual(
+    survey[5006][2].map((q) => q[1]),
+    [3153, 3154, 3155, 3156],
+  );
+  assert.deepEqual(s.fanTops, { 3153: 18.56, 3154: 18.66, 3155: 18.5, 3156: 18.5 });
+  const at = roofAt(f);
+  const skins = (forms) =>
+    forms
+      .filter(
+        ([path, , c, face]) =>
+          face === "plan" && path.length === 4 && [0x707173, 0x797a7d, 0x808084, 0x77797d, 0x6b6e72].includes(c),
+      )
+      .map((q) => q[0]);
+  for (const mode of [close, { fine: false, mobile: true, dist: 254 }, { fine: false, mobile: false, dist: 322 }]) {
+    const { forms, panes, boxes, aprons, drawn } = trace(f, s, mode);
+    const roof = skins(forms);
+    assert.equal(roof.length, 5);
+    for (const [i, quad] of roof.entries()) {
+      for (const [x, y, d] of quad) {
+        assert.ok(Math.abs(at(x, -d) - 14.196) < 0.01);
+        assert.ok(y > 18.9 && y < 20.01);
+      }
+      if (i) assert.deepEqual(quad.slice(0, 2), roof[i - 1].slice(2).reverse());
+    }
+    assert.equal(roof[0][0][2], -18.64);
+    assert.equal(roof[4][2][2], -66.97);
+    const caps = boxes.filter(([, y, , , h]) => Math.abs(y + h - 20.23) < 1e-6 && h === 0.14);
+    assert.equal(caps.length, 4);
+    for (const [x, , d, w, , length] of caps) {
+      assert.ok(coversRoof(f, x, d, w, length));
+      assert.ok(d - length / 2 > -18.64);
+    }
+    assert.equal(boxes.filter((q) => q[3] === 12.45).length, 6);
+    const lights = boxes.filter((q) => q[3] === 3.68);
+    assert.equal(lights.length, 18);
+    for (const [x, , d] of lights) assert.ok(d < -79 && coversRoof(f, x, d, 3.8, 2.4));
+    assert.ok(drawn.recess);
+    assert.deepEqual(
+      panes
+        .filter((q) => q[5] === 3)
+        .map((q) => q[0])
+        .sort((a, b) => a - b),
+      [90.47, 140.524],
+    );
+    const door = panes.find((q) => q[0] === 140.524);
+    assert.ok(door[2] < -1.69 && door[1] > f.rise(door[0], 0) + 0.36);
+    assert.equal(panes.filter(([x, , d, w]) => x >= 95.63 && x <= 112.46 && d < 0 && w === 2.281).length, 6);
+    assert.equal(panes.filter(([x, y, , w]) => x > 115 && y === 5.755 && w < 3.4).length, 4);
+    const soil = aprons.filter(([, color]) => color === 0x65523c);
+    assert.equal(soil.length, 2);
+    assert.ok(soil[0][0][1][0] < 138.78 && soil[1][0][0][0] > 144.97);
+  }
+  const blank = trace({ ...f, roof: [] }, s, close);
+  assert.equal(skins(blank.forms).length, 0);
+  assert.equal(blank.boxes.filter((q) => q[1] > f.h).length, 0);
+});
+
+test("River and Pleasant open the shop corner and set the later equipment on the two drainage planes", () => {
+  const { b, shape, s, frames, roof } = cases.get(4588);
+  assert.equal(s.address, "140 River St");
+  const original = structuredClone(shape);
+  const display = s.displayShape(shape, dimensions(shape));
+  assert.notEqual(display, shape);
+  assert.deepEqual(shape, original);
+  assert.ok(useCityRoof(b, s, shape));
+  assert.equal(useCityRoof(b, s, display), false);
+  assert.deepEqual(
+    survey[4588][2].map((row) => row[1]),
+    [2946, 2947, 2948],
+  );
+  for (const key of ["vertices", "index"]) {
+    const changed = structuredClone(shape);
+    changed[key][0]++;
+    assert.equal(s.displayShape(changed, dimensions(changed)), changed);
+    assert.ok(useCityRoof(b, s, changed));
+  }
+  assert.equal(openEdges(display).size, 0);
+  assert.equal(roof.length, 16);
+  const f = frames[0],
+    at = roofAt(f);
+  for (const [x, y, h] of [
+    [32, 32, 15.408],
+    [12, 30, 15.874],
+    [31, 40, 15.616],
+    [45, 19, 15.919],
+    [50.44, 36.79, 14.38],
+  ])
+    assert.ok(Math.abs(at(x, y) - h) < 0.025, "roof at " + x);
+  const city = [];
+  wallPlanes(shape, dimensions(shape), 0, 1, null, (t) => city.push(t));
+  assert.ok(Math.abs(roofAt({ ...f, roof: city })(32, 32) - 16.297) < 0.003);
+  const old = trace({ ...f, roof: city }, s, close);
+  assert.equal(old.columns.filter((q) => q[1] > 14).length, 0);
+  assert.equal(old.boxes.filter((q) => q[1] > 16.1).length, 0);
+  for (const mode of [close, { fine: false, mobile: true, dist: 248 }, { fine: false, mobile: false, dist: 334 }]) {
+    const walls = frames.map((w) => trace(w, s, mode));
+    const { drawn, boxes, columns, panes, aprons } = walls[0];
+    const side = walls.find((w) => Math.abs(w.drawn.bearing - 243.67) < 0.01);
+    const low = walls.find((w) => Math.abs(w.drawn.bearing - 228.85) < 0.01);
+    assert.ok(drawn.recess && side.drawn.recess && low.drawn.recess);
+    const tilted = panes.filter((q) => q[7] > 0.3);
+    assert.equal(tilted.length, 2);
+    assert.ok(tilted[0][2] > tilted[1][2] && tilted[1][2] < -1.91);
+    assert.equal(panes.filter((q) => q[5] === 5 && q[0] > 40 && q[0] < 50).length, 3);
+    assert.deepEqual(
+      panes.filter((q) => q[5] === 3).map((q) => q[0]),
+      [25.36],
+    );
+    assert.ok(panes.find((q) => q[5] === 3)[2] < -2.2);
+    for (const [x, d] of aprons[0][0]) assert.ok(d < 1.3 && x <= f.w);
+    assert.equal(side.panes.length, 2);
+    assert.ok(side.panes.every((q) => q[2] < -2.35 && q[1] === 9.06));
+    const soffit = side.forms.find((q) => q[2] === 0x786f60)[0];
+    assert.equal(soffit.length, 4);
+    assert.ok(soffit[2][2] < -2.1 && soffit[3][2] < -3.45);
+    assert.equal(columns.filter((q) => q[3] === 2.16).length, 2);
+    const curbs = boxes.filter(([, y, , , h]) => y > 15 && y < 16.01 && h > 0.6);
+    assert.equal(curbs.length, 5);
+    for (const [x, y, d, w, h, l, , tilt = 0, t = 0] of curbs) {
+      for (const a of [-w / 2, w / 2])
+        for (const e of [-l / 2, l / 2]) {
+          const z = at(x + a * Math.cos(t) + e * Math.sin(t), -d + a * Math.sin(t) - e * Math.cos(t));
+          assert.ok(y <= z && z < y + h, "curb at " + x);
+        }
     }
   }
 });
