@@ -1,5 +1,7 @@
 // Free movement for held keys. Coordinates are local east/north feet, and yaw
 // runs clockwise from grid north, matching the Walk camera.
+import { pointIndex } from "./point-index.mjs";
+
 const SOLID = new Set(["BLDG", "OUTBLDG", "MOBILE"]);
 const BODY = 2; // ft kept between the eye and a footprint edge
 const STRIDE = 1; // ft per collision step. Must stay below BODY.
@@ -58,26 +60,22 @@ export function rejoin(walls, foot, rail, feet) {
 
 // Footprint records use rings of alternating east/north tenths of a foot.
 export function createWalls(footprints, cell = 100) {
-  const grid = new Map();
+  const grid = pointIndex(cell);
   for (const f of footprints) {
     if (!SOLID.has(f[2])) continue;
-    const [x0, y0, x1, y1] = f.box.map((v, i) => Math.floor((v + (i < 2 ? -BODY : BODY)) / cell));
-    for (let x = x0; x <= x1; x++)
-      for (let y = y0; y <= y1; y++) {
-        const id = x + "," + y;
-        if (!grid.has(id)) grid.set(id, []);
-        grid.get(id).push(f);
-      }
+    const [x0, y0, x1, y1] = f.box;
+    grid.add(x0 - BODY, y0 - BODY, x1 + BODY, y1 + BODY, f);
   }
-  const around = (x, y) => grid.get(Math.floor(x / cell) + "," + Math.floor(y / cell)) ?? [];
 
   // Nearest edge point, plus whether the location is inside any footprint.
-  function probe(x, y) {
+  // Route planning checks many consecutive points for containment.
+  // Only collision and clearance queries need the nearest point too.
+  function probe(x, y, nearest = true) {
     let dist = Infinity,
       px = x,
       py = y,
       inside = false;
-    for (const f of around(x, y)) {
+    for (const f of grid.at(x, y)) {
       const b = f.box;
       if (x < b[0] - BODY || x > b[2] + BODY || y < b[1] - BODY || y > b[3] + BODY) continue;
       for (const polygon of f[3]) {
@@ -89,17 +87,21 @@ export function createWalls(footprints, cell = 100) {
               ux = r[i] / 10 - ax,
               uy = r[i + 1] / 10 - ay;
             if (ay > y !== ay + uy > y && x < ax + (ux * (y - ay)) / uy) odd = !odd;
+            if (!nearest) continue;
             const t = Math.min(1, Math.max(0, ((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy || 1)));
             const ex = ax + t * ux,
               ey = ay + t * uy,
               e = Math.hypot(x - ex, y - ey);
             if (e < dist) [dist, px, py] = [e, ex, ey];
           }
+        if (odd && !nearest) return { inside: true };
         inside ||= odd;
       }
     }
     return { dist, px, py, inside };
   }
+
+  const inside = (x, y) => probe(x, y, false).inside;
 
   function stride(x, y, dx, dy) {
     const from = probe(x, y);
@@ -126,7 +128,7 @@ export function createWalls(footprints, cell = 100) {
   // How much of a straight line stays a foot clear of every building, from 0 to 1.
   // Streets that run beneath a building start inside its footprint and are not blocked.
   function reach(x, y, dx, dy) {
-    if (probe(x, y).inside) return 1;
+    if (inside(x, y)) return 1;
     const n = Math.ceil(Math.hypot(dx, dy) / 0.5);
     for (let i = 1; i <= n; i++) {
       const hit = probe(x + (dx * i) / n, y + (dy * i) / n);
@@ -134,5 +136,5 @@ export function createWalls(footprints, cell = 100) {
     }
     return 1;
   }
-  return { move, reach, inside: (x, y) => probe(x, y).inside };
+  return { move, reach, inside };
 }

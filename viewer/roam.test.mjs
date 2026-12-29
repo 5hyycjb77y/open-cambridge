@@ -94,3 +94,17 @@ test("pausing discards held movement until a fresh key press", () => {
   assert.equal(pressMovement(held, "b", false), false);
   assert.equal(held.size, 0);
 });
+
+test("a courtyard and an adjoining wing keep the same clearance across negative cells", () => {
+  const site = block([-60, -20, -20, -20, -20, 20, -60, 20, -60, -20]);
+  site[3][0].push([-500, -100, -300, -100, -300, 100, -500, 100]);
+  const wing = block([-41, -5, -39, -5, -39, 5, -41, 5]);
+  const walls = createWalls([site, wing], 10);
+  assert.ok(walls.inside(-55, 0));
+  assert.ok(!walls.inside(-48, 0));
+  assert.ok(walls.inside(-40, 0));
+  assert.ok(!walls.inside(-49, 0));
+  assert.ok(walls.reach(-48, 0, 8, 0) < 1);
+  close(walls.move(-48, 0, 8, 0), [-43, 0]);
+  close(walls.move(-55, 0, 2, 0), [-53, 0]);
+});
