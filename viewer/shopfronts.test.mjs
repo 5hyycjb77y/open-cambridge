@@ -247,6 +247,8 @@ test("wall studies keep the existing roof surveys and site notes available", () 
     );
     if (!survey[row]) continue;
     assert.ok(useCityRoof(b, s), String(row));
+    const display = s.displayShape?.(shape, dimensions(shape)) ?? shape;
+    assert.equal(useCityRoof(b, s, display), row !== 10541, String(row));
     const counts = kit.building(b, shape, dimensions(shape), 0);
     const fitted = counts.fans + counts.generators + counts.housings + counts.arrays;
     assert.equal(fitted, survey[row][2].length, String(row));
@@ -274,8 +276,8 @@ test("each special street view starts on a mapped road and aims into the selecte
     const road = nav.nearest(x,y,{maxDist:4});
     assert.ok(road,String(row));
     if ([6990, 7140, 7282, 7290, 16715].includes(row)) assert.equal(nav.sample(road).name, "Cambridge St");
-    else if (row === 10288) assert.equal(nav.sample(road).name, "Huron Ave");
-    else if (row === 16803) assert.equal(nav.sample(road).name, "Concord Ave");
+    else if (row === 10288 || row === 10444) assert.equal(nav.sample(road).name, "Huron Ave");
+    else if (row === 16803 || row === 10541) assert.equal(nav.sample(road).name, "Concord Ave");
     else if (row === 17038) assert.equal(nav.sample(road).name, "Broadway");
     else assert.match(nav.sample(road).name,/^(Smith Pl|Fawcett St)$/);
     const at = roofAt({...f,roof});
@@ -846,6 +848,158 @@ test("Three Observatory Hill entrances follow separate walls of 209-23 on the sh
   const extras = (q) => q.boxes.filter(([, y, d]) => Math.abs(y - front.h) < 0.1 && d < -10);
   assert.equal(extras(row).length, 6);
   assert.equal(extras(trace({ ...front, roof: [] }, s, close)).length, 0);
+});
+
+test("The 148 Huron shop doors sit behind splayed glass on either side of a paneled entrance", () => {
+  const { frames, s } = cases.get(10444);
+  assert.equal(survey[10444][2].length, 1);
+  for (const mode of [close, { fine: false, dist: 335, mobile: true }]) {
+    const { panes, boxes, drawn, columns } = trace(frames[0], s, mode);
+    const entries = panes.filter((q) => q[5] === 3);
+    assert.equal(entries.length, 2);
+    assert.ok(entries[1][1] - entries[0][1] > 0.45);
+    for (const [cx, y, z, w] of entries) {
+      assert.ok(z < -2.96);
+      const returns = panes.filter(
+        ([x, , d, , , kind, , angle]) => kind === 6 && angle && Math.abs(x - cx) < 3 && d > z && d < 0,
+      );
+      assert.equal(returns.length, 2);
+      for (const [x, , d, width, , , , a] of returns) {
+        const dir = Math.sign(a);
+        const offset = (width / 2) * Math.abs(Math.sin(a));
+        assert.ok((cx - x) * dir > 0);
+        assert.ok(d + offset > -0.2 && Math.abs(d - offset - z) < 0.3);
+        assert.ok(Math.abs(x - cx) - (width / 2) * Math.cos(a) > w / 2);
+      }
+    }
+    const sides = panes.filter(([x, y, z]) => x > 14.98 && x < 21.39 && z < 0 && y < 4);
+    assert.equal(sides.length, 2);
+    assert.ok(sides.every(([x]) => Math.abs(x - 18.187) > 2));
+    assert.ok(boxes.some(([x, y, d, w, h]) => x === 18.187 && y < 1 && d < -0.9 && w > 3 && w < 3.4 && h > 6));
+    const caps = boxes.filter(([, , d, w]) => d < -55 && w === 1.859);
+    assert.equal(caps.length, mode.fine ? 2 : 0);
+    for (const [x, , d, w, , l] of caps) assert.ok(coversRoof(drawn, x, d, w, l));
+    assert.equal(columns.filter(([, , d]) => d < -15).length, mode.fine ? 2 : 0);
+    assert.ok(boxes.some(([, y, , w, h]) => w > 14 && w < 15 && Math.abs(y + h - 35.715) < 0.01));
+  }
+});
+
+test("The Concord courtyard opens only on the measured commercial solid", () => {
+  const { shape, s, b, frames } = cases.get(10541);
+  const old = structuredClone(shape);
+  const display = s.displayShape(shape, dimensions(shape));
+  assert.deepEqual(shape, old);
+  assert.notEqual(display, shape);
+  assert.ok(useCityRoof(b, s, shape));
+  assert.equal(useCityRoof(b, s, display), false);
+  assert.deepEqual(
+    survey[10541][2].map((q) => q[1]),
+    [7206],
+  );
+  for (const k of ["vertices", "index"]) {
+    const other = structuredClone(shape);
+    other[k][2]++;
+    const stale = s.displayShape(other, dimensions(other));
+    assert.equal(stale, other);
+    assert.ok(useCityRoof(b, s, stale));
+  }
+  // Check the steps between roof levels and the underside as well as
+  // the outer walls. Every edge is paired with its reverse exactly once.
+  const edges = new Map();
+  for (let i = 0; i < display.index.length; i += 3) {
+    for (let j = 0; j < 3; j++) {
+      const a = display.index[i + j],
+        b = display.index[i + ((j + 1) % 3)];
+      const id = a + ":" + b;
+      assert.ok(a !== b && b * 3 < display.vertices.length && !edges.has(id));
+      edges.set(id, b + ":" + a);
+    }
+  }
+  for (const reverse of edges.values()) assert.ok(edges.has(reverse));
+  const front = frames[0],
+    at = roofAt(front);
+  assert.equal(at(15, 48), -Infinity);
+  assert.ok(Math.abs(at(33.46, 48) - 28.753) < 0.003);
+  assert.ok(at(27.58, 37.01) > 25);
+  assert.ok(Math.abs(at(40.123, 28) - 15.98) < 0.003);
+  const side = frames.find((q) => Math.abs(q.w - 30.234) < 0.01);
+  for (const mode of [close, { fine: false, mobile: true, dist: 332 }]) {
+    const { panes, boxes, columns } = trace(front, s, mode);
+    const returns = panes.filter((q) => Math.abs(q[7]) > 1.46 && q[2] < 0);
+    assert.equal(returns.length, 2);
+    assert.ok(returns[0][7] * returns[1][7] < 0);
+    assert.ok(panes.some((q) => q[5] === 7 && q[2] < -2.17));
+    const rear = trace(side, s, mode);
+    assert.equal(rear.panes.filter((q) => q[1] > 17).length, 5);
+    assert.ok(rear.panes.some((q) => q[3] === 3.028 && q[1] < 11));
+    const units = boxes.filter((q) => q[6] === 0x70757a && q[2] === -14.779);
+    assert.equal(units.length, mode.fine ? 4 : 0);
+    for (const [x, y, d] of units) assert.ok(Math.abs(y + 0.144 - at(x, -d)) < 0.002);
+    assert.equal(columns.filter((q) => q[2] === -21.137).length, mode.fine ? 2 : 0);
+  }
+  const noRoof = trace(front, s, { ...close, roof: [] });
+  assert.ok(!noRoof.boxes.some((q) => q[2] === -14.779));
+  assert.ok(!noRoof.columns.some((q) => q[2] === -21.137));
+});
+
+test("Walden and Concord keep three thresholds at grade and one laser-height fan", () => {
+  const { b, s, base, ordinary, frames, shape } = cases.get(10795);
+  assert.equal(base, s.surveyBase);
+  assert.ok(Math.abs(ordinary.base - base - 3.652) < 0.01);
+  assert.equal(districtStudy(b, false), undefined);
+  const [front] = frames;
+  const corner = frames.find((f) => Math.abs(f.w - 10.615) < 0.01);
+  const walden = frames.find((f) => Math.abs(f.w - 38.759) < 0.01);
+  const at = roofAt(front);
+  for (const mode of [close, { ...close, mobile: true }, { fine: false, dist: 318, mobile: true }]) {
+    const main = trace(front, s, mode),
+      entry = trace(corner, s, mode);
+    const doors = main.panes.concat(entry.panes).filter((v) => v[5] === 3);
+    assert.equal(doors.length, 3);
+    assert.ok(doors[0][1] > doors[1][1] + 0.55 && doors[1][1] > doors[2][1] + 0.5);
+    for (const [j, [x, y, d]] of doors.entries()) {
+      const f = j === 2 ? corner : front;
+      assert.ok(Math.abs(y - 0.88 - f.rise(x, d + 0.094)) < 0.003);
+      const sidelights = (j === 2 ? entry : main).panes.filter(
+        (q) => Math.abs(q[7]) > 1.56 && Math.abs(q[0] - x) < 4,
+      );
+      assert.equal(sidelights.length, 2);
+      for (const [u, v, depth, w, h, , , angle] of sidelights) {
+        assert.ok(Math.abs(u - x) > 1.445);
+        assert.ok(depth + w / 2 < 0.001 && depth - w / 2 > d - 0.027);
+        // At 90 degrees to the street the backing is the full-height
+        // return inside the lobby. Check both ends and both levels.
+        const backed = (j === 2 ? entry : main).boxes.some(([a,b,c,width,height,thickness,,,turn]) =>
+          turn === angle && (u-a)*Math.sin(angle) > thickness/2 && Math.abs(u-a) < .25 &&
+          Math.abs(depth-c)+w/2 < width/2 && b < v && b+height > v+h);
+        assert.ok(backed);
+      }
+    }
+    assert.equal(trace(walden, s, mode).panes.length, 1);
+    for (const { forms } of [main, entry]) {
+      const tops = forms.flatMap((q) => q[0].map((pt) => pt[1]));
+      assert.ok(Math.max(...tops) > 22.39 && Math.max(...tops) < 22.562);
+    }
+    const caps = main.boxes.filter((q) => q[6] === 0x9d6c50);
+    assert.equal(caps.length, mode.fine ? 3 : 0);
+    for (const [x, y, d] of caps) assert.ok(Math.abs(y + 0.116 - at(x, -d)) < 0.002);
+  }
+  assert.ok(Math.abs(at(38.35, 19.13) - 16.66) < 0.01);
+  for (const measured of [true, false]) {
+    const group = new Group(),
+      kit = commercialRoofs(group);
+    assert.equal(kit.building(b, shape, dimensions(shape), 0, false, measured ? s.fanTops : undefined).fans, 1);
+    kit.flush();
+    const heights = [];
+    for (const mesh of group.children) {
+      const a = mesh.instanceMatrix.array;
+      for (let i = 0; i < mesh.count; i++) {
+        assert.equal(mesh.userData.rooftopFeatures[i], 7235);
+        heights.push(a[16 * i + 13] + a[16 * i + 5] / 2);
+      }
+    }
+    assert.ok(Math.abs(Math.max(...heights) - (measured ? 18.86 : 16.86)) < 0.002);
+  }
 });
 
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {
@@ -1987,7 +2141,9 @@ test("the selected wall receives its own storefront and panes stay on the origin
       for (const [i, [x, y, z, w, h, kind, , turn]] of panes.entries()) {
         // Inclined returns are measured along their own plane.
         const half = (Math.abs(Math.cos(turn ?? 0)) * w) / 2;
-        if (x - half < -0.02 || x + half > f.w + 0.02 || !covers(f, x, y, half, h)) {
+        // A perpendicular return projects to a line. Test at least
+        // an inch of backing around its center to avoid zero area.
+        if (x - half < -0.02 || x + half > f.w + 0.02 || !covers(f, x, y, Math.max(half, 1/24), h)) {
           failures.push([row, f.bearing, f.w, f.h, x, y, w, h]);
         }
         // The trim and threshold are below the door glass. A shared

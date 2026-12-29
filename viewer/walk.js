@@ -1961,6 +1961,14 @@ function advanceRide(dt) {
 }
 
 let fieldLight;
+function summerStreet(roof) {
+  return !roof && !state.plain && !network.mode && !utilities.mode && !(trains?.visible && trains.xray);
+}
+function fieldEnabled() {
+  return liveLook?.precipitation !== "rain" && state.light !== "rain" &&
+    (state.light === "day" || state.light === "morning" || state.light === "golden" ||
+      state.light === "blueHourEmber" || !!timedLook || !!liveLook || !!embedNight);
+}
 const summerBudget = summerPreview && performanceBudget(graphics);
 function resolution() {
   const dpr = summerBudget ? summerBudget.ratio(innerWidth,innerHeight,devicePixelRatio)
@@ -2120,6 +2128,12 @@ async function loadBlock(force = false) {
   building = true;
   sceneStatus();
   try {
+    // Start the light request alongside the building work. Use the eye
+    // because the block center can run well ahead of a bike or a drone.
+    if (fieldLight && state.grade && summerStreet(state.roof && !ride?.pose) && fieldEnabled()) {
+      const eye = at();
+      fieldLight.prepare(eye.x, eye.y, embedNight ? "live" : state.light, timedLook ?? liveLook ?? embedNight);
+    }
     await buildBlock(seq, x, y, force);
   } finally {
     if (seq === stamp) {
@@ -3928,13 +3942,12 @@ function draw() {
   }
   let summerPass = !pocket.matches;
   if (summerPreview) {
-    const illustrated = !roof && !state.plain && !network.mode && !utilities.mode && !(trains?.visible && trains.xray);
-    const enabled = !wet && (state.light === "day" || state.light === "morning" ||
-      state.light === "golden" || state.light === "blueHourEmber" || !!timedLook || !!liveLook || !!embedNight);
+    const illustrated = summerStreet(roof);
+    const enabled = fieldEnabled();
     summerPass ||= illustrated && enabled;
     const ready = fieldLight.update(cam, illustrated && state.grade && enabled,
       embedNight ? "live" : state.light, timedLook ?? liveLook ?? embedNight);
-    const status = ready ? "ready" : "ambient";
+    const status = ready && !fieldLight.settling ? "ready" : "ambient";
     if(canvas.dataset.summerLight !== status) canvas.dataset.summerLight = status;
     summerWater(renderer, city, cam, illustrated && !wet, ground, skybox,
       pocket.matches ? Math.min(1,summerBudget.tier) : summerBudget.tier, streetTime);
@@ -3950,7 +3963,7 @@ function draw() {
   retiring.afterDraw();
   refreshHUD(s);
   if (sceneBusy) sceneStatus();
-  dirty = !roof && !!canopy?.settling;
+  dirty = !roof && !!(canopy?.settling || fieldLight?.settling);
 }
 // Keep the river comparison at one elevation. Use a drawn landing
 // only in the block and mode in which the walker can see it.
@@ -4278,9 +4291,13 @@ function turnToPath() {
 function towardDock(feet) {
   return foot && onFoot() && state.districts && riverOpen() && !pendingTurn && dockApproach(foot, state.yaw, feet);
 }
+const stepTolerance = .0001;
 function step(feet) {
   if(placeBusy||localStep(feet))return;
   if (!$("turns").hidden) closeTurnMenu();
+  // During acceleration the first frame can ask for less than the
+  // distance we use to detect a dead end. Let the next frame move us.
+  if (Math.abs(feet) <= stepTolerance) return;
   if(onRiverWalk()&&!pendingTurn&&!state.roof)return stepRiver(feet);
   const approach = towardDock(feet);
   if (approach) {
@@ -4311,7 +4328,7 @@ function step(feet) {
   const next = at();
   motion.arriving = false;
   focusB = null;
-  if (Math.hypot(next.x - prev.x, next.y - prev.y) < 0.0001) {
+  if (Math.hypot(next.x - prev.x, next.y - prev.y) < stepTolerance) {
     setWalk(false);
     if (!held.size) notice("End of this route. Reverse direction or select a nearby street.");
     return;

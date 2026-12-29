@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { tileAt, unpack } from "./summer-light.mjs";
+import { streetContact } from "./street-contact.mjs";
 import { graphicsMode } from "./summer-preview.mjs";
 import { performanceBudget } from "./summer-performance.mjs";
 const file = name => readFileSync(new URL("../walk/summer/" + name, import.meta.url));
@@ -127,5 +128,130 @@ test("The five planes of the six-foot field agree across all seams", () => {
       }
       above[x]=left=d;
     }
+  }
+});
+
+// These tests use steady clocks and deliberately late responses. Only the
+// requested light field may change, including after a rapid return.
+test("Building work can prepare a light tile without changing the current view", async t => {
+  const requests=[];
+  t.mock.method(globalThis,"fetch",async (url,{signal})=>{
+    requests.push({url,signal});
+    return new Response(new Uint8Array(320*320*72));
+  });
+  let refresh;
+  const field=summerLight(()=>refresh());
+  const camera=new PerspectiveCamera();
+  const ready=new Promise(resolve=>refresh=resolve);
+  field.prepare(0,0);
+  field.prepare(0,0);
+  await ready;
+  const {lightReady,neighborhood}=field.uniforms;
+  assert.equal(neighborhood.value,null);
+  assert.equal(requests.length,1);
+  assert.ok(field.update(camera,true));
+  assert.equal(lightReady.value,1);
+  const first=neighborhood.value;
+  let disposed=0;
+  first.addEventListener("dispose",()=>disposed++);
+  // A stale preparation may finish, but never reaches a different camera.
+  const waiting=new Promise(resolve=>refresh=resolve);
+  field.prepare(4000,0);
+  await waiting;
+  assert.equal(neighborhood.value,first);
+  assert.ok(field.update(camera,true));
+  assert.ok(requests[1].signal.aborted);
+  assert.equal(neighborhood.value,first);
+  assert.equal(disposed,0);
+  field.prepare(4000,0);
+  field.update(camera,false);
+  assert.ok(requests[2].signal.aborted);
+  assert.equal(lightReady.value,0);
+  assert.equal(field.settling,false);
+  first.dispose();
+});
+
+test("A late light blends in, but walking across overlapping tiles keeps the light steady", async t => {
+  let now=100;
+  t.mock.method(performance,"now",()=>now);
+  t.mock.method(globalThis,"fetch",async ()=>new Response(new Uint8Array(320*320*72)));
+  let refresh;
+  const field=summerLight(()=>refresh());
+  const camera=new PerspectiveCamera();
+  const ready=new Promise(resolve=>refresh=resolve);
+  const weight=field.uniforms.lightReady;
+  field.update(camera,true);
+  assert.equal(field.settling,false);
+  assert.equal(weight.value,0);
+  await ready;
+  now+=500;
+  for(let i=0;i<16;i++) {
+    const previous=weight.value;
+    field.update(camera,true);
+    assert.ok(weight.value>=previous && weight.value<=previous+.15);
+    assert.equal(field.settling,weight.value<1);
+    now+=16;
+  }
+  assert.equal(weight.value,1);
+  // Start of tile 5 is 1024. The light from tile 4 still covers the seam.
+  camera.position.x=1100;
+  const next=new Promise(resolve=>refresh=resolve);
+  assert.ok(!field.update(camera,true));
+  assert.equal(weight.value,1);
+  await next;
+  assert.ok(field.update(camera,true));
+  assert.equal(weight.value,1);
+  assert.equal(field.settling,false);
+  field.uniforms.neighborhood.value.dispose();
+});
+
+test("A cancelled daylight response cannot overwrite a newer twilight request", async t => {
+  const tasks=[];
+  t.mock.method(globalThis,"fetch",(url,{signal})=>new Promise(resolve=>{
+    tasks.push({signal, deliver:bytes=>resolve(new Response(new Uint8Array(bytes)))});
+  }));
+  let done, paints=0;
+  const nextPaint=new Promise(resolve=>done=resolve);
+  const field=summerLight(()=>{ paints++; done(); });
+  const camera=new PerspectiveCamera();
+  field.prepare(0,0);
+  field.prepare(0,0,"morning");
+  assert.ok(tasks[0].signal.aborted);
+  tasks[1].deliver(640*640*20);
+  await nextPaint;
+  assert.ok(field.update(camera,true,"morning"));
+  const current=field.uniforms.neighborhood.value;
+  tasks[0].deliver(320*320*72);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.ok(field.update(camera,true,"golden"));
+  assert.equal(field.uniforms.neighborhood.value,current);
+  assert.equal(field.uniforms.twilight.value,1);
+  assert.equal(field.uniforms.lightReady.value,1);
+  assert.equal(paints,1);
+  current.dispose();
+});
+
+test("Only a view with a light field installs the field shader and its uniforms", () => {
+  const scene={}, camera=new PerspectiveCamera();
+  let material;
+  const renderer={
+    getDrawingBufferSize: v=>v.set(780,1688),
+    getPixelRatio: ()=>2,
+    getRenderTarget: ()=>null,
+    setRenderTarget() {},
+    render(obj) { if (obj!==scene) material=obj.material; },
+  };
+  for (const summer of [null, summerLight(()=>{})]) {
+    const pass=streetContact(renderer,{summer});
+    pass.draw(scene,camera);
+    if (summer) {
+      assert.match(material.fragmentShader,/col=afternoonLight\(col,P\);/);
+      assert.match(material.fragmentShader,/vec3 afternoonLight\(/);
+      assert.equal(material.uniforms.lightReady,summer.uniforms.lightReady);
+    } else {
+      assert.doesNotMatch(material.fragmentShader,/afternoonLight/);
+      assert.equal(material.uniforms.lightReady,undefined);
+    }
+    pass.dispose();
   }
 });
