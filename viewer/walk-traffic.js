@@ -8,6 +8,7 @@ import { bodyGeometry, PAINT_MARK } from "./vehicles.js";
 import { services, responseRates } from "./response-rates.mjs";
 import { responderGeometry, signalPart } from "./response-vehicles.mjs";
 import { drive, pavement, roadway, takeWheel } from "./take-wheel.mjs";
+import { initDamage, writeDamage } from "./car-damage.mjs";
 
 const RANGE = { street: 950, phone: 620, above: 1500 }, MAX = 220, HOLD = 20;
 // Plain paints for the colors in the City's tow log. No badges, plates or logos.
@@ -186,6 +187,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     const mesh = (batches[key] = new T.InstancedMesh(shape(kind, key !== kind), material, MAX));
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
     for (const [name, size] of [["tint", 4], ["roll", 2]]) mesh.geometry.setAttribute(name, new T.InstancedBufferAttribute(new Float32Array(MAX * size), size).setUsage(T.DynamicDrawUsage));
+    initDamage(mesh);
     mesh.receiveShadow = true;
     mesh.frustumCulled = false;
     mesh.count = 0;
@@ -206,6 +208,10 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
 
   let day = "weekday", minute = 0, seed = 1, carsAt, list, chosen = null, shown = [], held = 0, aboard = null, seated = false, mine = null, road = null, paved = null, traveler = null;
   const pose = new T.Object3D(), paint = new T.Color(), level = new T.Color(), ray = new T.Raycaster();
+
+  // A struck vehicle leaves its scripted route, just like the player's.
+  // Keep its original body, paint and identity for the rest of this drive.
+  const struck = new Map();
 
   function setTime(nextDay, nextMinute, nextSeed = seed) {
     if (nextDay !== day || nextSeed !== seed || !carsAt) {
@@ -238,7 +244,14 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     let n = 0, moving = 0;
     marker.visible = false;
     // Reserve the player's place in the batch even on crowded streets.
-    const cars = mine ? [mine, ...nearby] : nearby;
+    if (mine && struck.size) {
+      for (const [o, body] of struck) if (Math.hypot(x - body.x, y - body.y) > range + 150) {
+        struck.delete(o);
+        const i = crowd.inTheWay.indexOf(body);
+        if (i >= 0) crowd.inTheWay.splice(i, 1);
+      }
+    }
+    const cars = mine ? [mine, ...struck.keys(), ...nearby] : nearby;
     const close = above ? null : closeCars(cars, camera.position, phone, mine ?? aboard);
     let reserved = close?.size ?? 0;
     for (const o of cars) {
@@ -269,6 +282,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       paint.set(PAINTS[services[o.car.service]?.color ?? paintOf(o.car).color] ?? PAINTS.Gray);
       mesh.geometry.attributes.tint.setXYZW(i, paint.r, paint.g, paint.b, fade);
       mesh.geometry.attributes.roll.setXY(i, o.d, o.parked && o.car.service ? -1 : o === mine ? +mine.wheel.braking : !o.parked && o.speed < 1 ? 1 : 0);
+      writeDamage(mesh, i, o.damage);
       mesh.userData.cars[i] = o;
       if (o.id === chosen?.id && !own) {
         marker.visible = true;
@@ -317,19 +331,42 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     if (!o || mine) return false;
     road ??= roadway(city.streets);
     paved ??= pavement(outlines);
-    mine = { ...o, pose: { ...o.pose }, parked: false, away: 0, age: 1, wheel: takeWheel(o.pose, o.speed, o.size) };
+    mine = { ...o, pose: { ...o.pose }, parked: false, away: 0, age: 1, wheel: takeWheel(o.pose, o.speed, o.size, o.kind, o.car.service) };
+    mine.damage = mine.wheel.damage;
     crowd.release(o.id);
     crowd.inTheWay.push(mine.wheel);
     aboard = chosen = mine;
     return true;
   }
-  function steer(input, dt) {
+  function steer(input, dt, blocked) {
     const w = mine.wheel;
-    const obstacles = [...parked(), ...crowd.bikes];
+    // Decorative avenue cars are baked into the scenery. Bikes remain
+    // independent (including their normal braking and yielding logic).
+    const loose = [...struck.values()], obstacles = loose.slice();
+    const close = ({ x, y }) => Math.hypot(x - w.x, y - w.y) < 85 ||
+      loose.some(b => Math.hypot(x - b.x, y - b.y) < 55);
+    for (const o of parked()) if (close(o)) obstacles.push({ ...o, fixed: true });
+    for (const o of crowd.bikes) if (close(o)) obstacles.push({ heading: 0, ...o, fixed: true, bike: true });
+    const candidates = [];
     for (const o of shown) {
-      if (o.id !== mine.id && Math.hypot(o.pose.x - w.x, o.pose.y - w.y) < 75) obstacles.push({ ...o.pose, size: o.size });
+      if (o.id === mine.id || struck.has(o) || !close(o.pose)) continue;
+      const body = { ...o.pose, size: o.size, kind: o.kind, service: o.car.service, speed: o.speed, rolled: o.d };
+      candidates.push([o, body]);
+      obstacles.push(body);
     }
-    drive(w, input, dt, road, obstacles, paved);
+    drive(w, input, dt, road, obstacles, paved, blocked);
+    for (const [o, body] of candidates) if (body.loose) {
+      crowd.release(o.id);
+      crowd.inTheWay.push(body);
+      struck.set(o, body);
+      o.parked = true;
+    }
+    for (const [o, body] of struck) {
+      Object.assign(o.pose, { x: body.x, y: body.y, heading: body.heading });
+      o.damage = body.damage;
+      o.speed = Math.hypot(body.vx, body.vy);
+      o.d = body.rolled;
+    }
     Object.assign(mine.pose, { x: w.x, y: w.y, heading: w.heading });
     mine.d = w.rolled;
     mine.speed = w.speed;
@@ -394,7 +431,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       aboard = o;
       seated = seat;
       if (o) chosen = o;
-      else if (mine) { mine = null; crowd.inTheWay.length = 0; }
+      else if (mine) { mine = null; struck.clear(); crowd.inTheWay.length = 0; }
     },
     takeOver, steer,
     // Someone on a commute, as {x, y, size}, or null. The caller moves it, and cars behind it brake.

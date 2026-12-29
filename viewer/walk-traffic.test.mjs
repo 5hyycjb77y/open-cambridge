@@ -131,3 +131,44 @@ test("My commute uses the detailed sedan with working wheel, brake and night att
   assert.equal(body.material.userData.night.value, .75);
   assert.ok(body.instanceMatrix.array.every(Number.isFinite));
 });
+
+test("struck traffic keeps its new pose and damage across traffic updates", async t => {
+  const data = JSON.parse(readFileSync(new URL("../traffic/data.json", import.meta.url)));
+  t.mock.method(globalThis, "fetch", async () => ({ ok: true, json: async () => data }));
+  const camera = new PerspectiveCamera(), x = 4000, y = -5946;
+  camera.position.set(x, 5, -y);
+  const cars = await walkTraffic(new Group(), { enabled: false, elevationAt: () => 0 }, true);
+  cars.setTime("weekday", 780);
+  const frame = () => cars.update(x, y, 1 / 30, false, camera);
+  const drawn = () => cars.group.children.flatMap(mesh => mesh.userData.cars ?? []);
+  frame();
+  const [{ o: driver }] = cars.offers(x, y);
+  const target = drawn().find(o => o.parked && !o.away);
+  assert.ok(target);
+  // Stage a rear-end collision in a gap between the real trips.
+  const gap = Array.from({ length: 11 }, (_, i) => x - 500 + i * 100)
+    .find(a => drawn().every(o => Math.hypot(o.pose.x - a, o.pose.y - y - 20) > 60));
+  assert.ok(gap);
+  driver.pose = { x: gap, y, heading: 0 };
+  driver.speed = 48;
+  const start = y + (driver.size + target.size) / 2 + 1;
+  target.pose = { x: gap, y: start, heading: 0 };
+  cars.board(driver, false);
+  assert.ok(cars.takeOver());
+  const w = cars.steer({}, .1);
+  assert.ok(w.damage.front > 0 && target.damage.rear > 0);
+  assert.equal(cars.chosen.damage, w.damage);
+  for (let i = 0; i < 15; i++) {
+    cars.advance(1 / 30);
+    cars.steer({ brake: true }, 1 / 30);
+    frame();
+  }
+  assert.ok(target.pose.y > start + 3 && target.pose.y < start + 40);
+  assert.equal(drawn().filter(o => o.id === target.id).length, 1);
+  const mesh = cars.group.children.find(m => m.userData.cars?.includes(target));
+  assert.ok(mesh.geometry.attributes.damage.getY(mesh.userData.cars.indexOf(target)) > 0);
+  assert.ok(!cars.offers(x, y).some(({ o }) => o.id === target.id));
+  cars.board(null, false);
+  frame();
+  assert.ok(!drawn().includes(target));
+});
