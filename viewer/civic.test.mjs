@@ -3555,3 +3555,84 @@ test("Marsh Post follows both arms of footpath 554 from the lot to the green doo
     ],
   );
 });
+
+test("Parsons has two approaches and a shared landing under the open porch", () => {
+  checkApproaches(
+    7717,
+    [
+      [
+        [25.492, 48],
+        [25.492, 5.32],
+      ],
+      [
+        [-32, 6.59],
+        [25.492, 6.59],
+        [25.492, 5.32],
+      ],
+    ],
+    [
+      [0, 16],
+      [19, 19],
+      [29, 26],
+      [30, 35],
+      [-18, 11],
+    ],
+    [
+      [25.492, 5.32, 7.074],
+      [25.492, 18.1, 6.748],
+      [25.492, 24.681, 5.699],
+      [-5.1, 6.59, 6.849],
+      [-17, 6.59, 4.623],
+    ],
+  );
+  for (const mobile of [false, true]) {
+    const front = trace(7717, 24, mobile).find(({ f }) => f.front);
+    assert.deepEqual(
+      front.sign.map((s) => s[5]),
+      ["PARSONS BUILDING", "MOUNT AUBURN HOSPITAL", "Parsons", "Building"],
+    );
+    assert.equal(front.column.filter((c) => c[3] === 0.827 && c[4] > 6).length, 2);
+    assert.equal(front.glass.filter((g) => g[5] === 3).length, 1);
+    assert.ok(front.glass.some((g) => g[5] === 3 && g[2] < 1));
+  }
+});
+
+test("Parsons retains the separate four chimneys and fits walls inside both side eaves", () => {
+  const { model, display, study } = rows.get(7717),
+    size = dimensions(model);
+  assert.notEqual(display.vertices, model.vertices);
+  assert.notEqual(display.index, model.index);
+  assert.equal(display.vertices.length, 250 * 3);
+  assert.equal(model.vertices.length, 246 * 3);
+  assert.equal(model.index.length, 435 * 3);
+  assert.equal(study.displayShape(model, { ...size, base: size.base - 0.48 }), model);
+  const altered = { ...model, index: model.index.slice(0, -3) };
+  assert.equal(study.displayShape(altered, size), altered);
+  const log = trace(7717);
+  const { f } = log.find((g) => g.f.front);
+  const align = (i) => {
+    const x = display.vertices[i * 3] - f.X,
+      y = display.vertices[i * 3 + 1] - f.Y;
+    return [x * f.u + y * f.v, x * f.v - y * f.u, display.vertices[i * 3 + 2] - size.base];
+  };
+  for (const [i, x, z, h] of [
+    [156, -2.32, 2.81, 43.318],
+    [48, 53.13, 2.81, 41.839],
+    [246, 0, 0, 43.318],
+    [248, 49.28, 0, 41.839],
+    [53, 16.28, 13.84, 18.967],
+  ]) {
+    assert.ok(align(i).every((value, j) => Math.abs(value - [x, z, h][j]) < 0.025));
+  }
+  const glazed = (w, h) => log.find((g) => Math.abs(g.f.w - w) < 0.04 && Math.abs(g.f.h - h) < 0.04);
+  assert.equal(glazed(19.68, 24.49).glass.filter((g) => g[4] > 12).length, 3);
+  assert.equal(glazed(61.59, 18.92).glass.length, 8);
+  assert.equal(glazed(46.66, 19.07).glass.length, 5);
+  assert.equal(log.filter(({ f }) => f.base > 43 && f.base < 46 && f.bearing < 10 && f.w < 4.6).length, 4);
+  assert.equal(log.filter((q) => q.f.base && q.f.h > 19 && q.f.w > 45).length, 1);
+  for (const key of [10122, 10124, 10125, 10130, 10131]) {
+    const [buildings, , , , fit] = crowns[key];
+    assert.deepEqual(buildings, [7717]);
+    assert.deepEqual(Object.keys(fit), ["reach"]);
+  }
+});

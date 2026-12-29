@@ -55,6 +55,21 @@ test("only 30 Spinelli lifts the two complete deck rails", () => {
   }
 });
 
+test("the Parsons stair retains the cross fence and both hedges", () => {
+  const {id, path} = gates.find(g => g.id === 11496);
+  const split = gateOpenings(new Map([[7717, civic[7717]]]), gates);
+  assert.deepEqual(split(id, "FENCE", path), [path.slice(0, 4)]);
+  const run = gates.find(g => g.id === 10417);
+  const east = split(run.id, "FENCE", run.path);
+  assert.equal(east.length, 1);
+  assert.deepEqual(east[0].slice(2), run.path.slice(4));
+  assert.ok(Math.abs(east[0][0] - (-60979 + .37 * 1031)) < 1e-6);
+  assert.equal(split(run.id, "FENCE", run.path.with(7, 0)), undefined);
+  for (const hedge of [22050, 22051]) assert.equal(split(hedge, "HEDGE", path), undefined);
+  assert.equal(split(id, "FENCE", path.with(4, path[4] + 1)), undefined);
+  assert.equal(gateOpenings(new Map([[6069, civic[6069]]]), gates)(id, "FENCE", path), undefined);
+});
+
 test("Marsh Post keeps the river fence, the south fence and the service pen", () => {
   const cuts = gates.filter((g) => g.row === 6069);
   assert.equal(cuts.length, 3);

@@ -14,6 +14,12 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    7717: (json.loads((ROOT / "viewer/civic/parsons-roof.json").read_text())["wall"],
+           {"porch lip": (-36.85, 48, -18.41, 50), "porch": (-26.8, 38, -22, 46),
+            "walk head": (-30, 51, -26, 55), "first landing": (-30, 59, -26, 62),
+            "last step": (-30, 70, -26, 72), "side walk": (-58, 40, -42, 45),
+            "entrance to court": (-81, 41, -77, 44), "west vent": (34, -22, 39, -17),
+            "east vent": (-94, -21, -90, -17), "surgery lantern": (-155, 15, -146, 19)}),
     6069: (json.loads((ROOT / "viewer/civic/marsh-roof.json").read_text())["wall"],
            {"flagpole": (-13.41, 14.12, -12.4, 15.18), "flue": (5.95, -20.95, 10.75, -16.82),
             "porch": (-6.65, .2, -.24, 4.35), "walk": (-5, 5, 0, 9),
@@ -266,6 +272,9 @@ def compare():
                 check_rink(s, t, z - base, roof)
             if i in shady_sections.SECTIONS:
                 shady_sections.check(i, s, t, z, roof, base, cls, footprint)
+            if i == 7717:
+                from parsons import check
+                check(s, t, z, roof, cls)
             if i == 6069:
                 from marsh_post import check, grove
                 check(s, t, z, roof)
@@ -316,6 +325,17 @@ def compare():
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
                 if i in shady_sections.SECTIONS:
                     sample = shady_sections.samples(i, name, z, base, roof)
+                if i == 7717:
+                    from parsons import BASE
+                    above = z - BASE
+                    if name == "porch lip":
+                        sample = (above > 18) & (above < 20) & (s % 6 >= 2)
+                    elif name == "porch":
+                        sample = (above > 5) & (above < 8.1)
+                    elif name.endswith(("vent", "lantern")):
+                        sample = (above > 33) & (above < 43) & (echo == 1)
+                    else:
+                        sample = (above > .5) & (above < 8) & (echo == 1)
                 if i == 6069:
                     from marsh_post import BASE
                     above = z - BASE

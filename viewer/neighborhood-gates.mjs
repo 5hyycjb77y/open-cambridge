@@ -15,6 +15,18 @@ export const gates = [
     [17915, [-110948, 50240, -110942, 50268, -110837, 50244]],
     [17916, [-110748, 50224, -110743, 50223, -110757, 50151]],
   ].flatMap(([id, path]) => [0, 1].map((segment) => ({ row: 12470, id, path, segment, from: 0, to: 1 }))),
+  // Across the surgery, the assessor photograph shows iron uprights.
+  // The rest of this run crosses the hospital grounds to the east.
+  ...[1,.37].map((to, segment) => ({
+    row: 7717, id: 10417, path: [-61553,-11918,-60979,-11966,-59948,-12046,-59929,-11796,-61012,-11714],
+    segment, from: 0, to,
+  })),
+  // Keep the return into the court. The long side follows the
+  // two flights at the east end of the Parsons walk.
+  {
+    row: 7717, id: 11496, path: [-61539,-11676,-61554,-11924,-62037,-11890],
+    segment: 1, from: 0, to: 1,
+  },
   // The short enclosure next to the bridge and the timber runs
   // at the Marsh Post entry. Keep both long sides of the picnic lawn.
   ...[2,3].map((segment) => ({

@@ -214,4 +214,8 @@ export const sources = {
     "25 Lowell St",
   ],
   6069: property(22170),
+  7717: [
+    "Mount Auburn Hospital · Parsons Building, July 2012",
+    "https://commons.wikimedia.org/wiki/File:Parsons_Building_of_Mount_Auburn_Hospital.jpg",
+  ],
 };
