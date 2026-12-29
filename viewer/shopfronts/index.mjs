@@ -54,6 +54,7 @@ import { tremont } from "./tremont.mjs";
 import { turretSalon } from "./turret-salon.mjs";
 import { windsorCorner } from "./windsor-corner.mjs";
 import { broadwayAwning } from "./broadway-awning.mjs";
+import { cambridgeAtrium } from "./cambridge-atrium.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -112,4 +113,5 @@ export const studies = studiesFor(
   turretSalon,
   windsorCorner,
   broadwayAwning,
+  cambridgeAtrium,
 );

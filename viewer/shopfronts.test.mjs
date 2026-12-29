@@ -454,6 +454,47 @@ test("The rebuilt 228 Broadway canopy spans both old projections and leaves the 
   }
 });
 
+test("The Cambridge court stair turns with the survey and both glass slopes bear on the roof", () => {
+  const { frames, s } = cases.get(7536);
+  const lobby = frames[0],
+    at = roofAt(lobby);
+  assert.ok(Math.abs(lobby.w - 14.844) < 0.002 && Math.abs(lobby.bearing - 204.91) < 0.01);
+  assert.equal(survey[7536][2].length, 21);
+  for (const mode of [close, { fine: false, mobile: true, dist: 335 }]) {
+    const { panes, forms, aprons } = trace(lobby, s, mode);
+    const doors = panes.filter((q) => q[5] === 3);
+    assert.equal(doors.length, 2);
+    assert.ok(doors.every(([x, y]) => x > 5 && x < 10 && y > 4 && y < 4.3));
+    const runs = forms.filter((q) => q[2] === 0x9b9386);
+    assert.equal(runs.length, 12);
+    // Neighbouring treads join through the two bends. Each of the
+    // three flights finishes on the actual slope of the paving.
+    for (let j = 0; j < 3; j++) {
+      if (j)
+        for (let i = 0; i < 4; i++) {
+          const a = runs[(j - 1) * 4 + i][0],
+            b = runs[j * 4 + i][0];
+          assert.deepEqual(a[1], b[0]);
+          assert.deepEqual(a[2], b[3]);
+        }
+      for (const [x, y, z] of runs[j * 4 + 3][0].slice(2)) assert.ok(Math.abs(y - lobby.rise(x, z) - 0.357) < 0.001);
+    }
+    assert.ok(aprons.some(([path]) => path.some(([x, d]) => x < -70 && d > 8)));
+    const panels = forms.filter((q) => q[2] === 0x344956);
+    assert.equal(panels.length, 32);
+    for (const [path] of panels) for (const [x, y, z] of path) assert.ok(Math.abs(y - at(x, -z) - 0.23) < 0.002);
+    for (const width of [73.16, 75.73]) {
+      const { panes } = trace(
+        frames.find((f) => Math.abs(f.w - width) < 0.01),
+        s,
+        mode,
+      );
+      assert.equal(panes.length, 20);
+      assert.equal(panes.filter((q) => q[1] > 17).length, 10);
+    }
+  }
+});
+
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {
   const { frames, b, shape, s } = cases.get(7320);
   const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
@@ -1600,7 +1641,8 @@ test("the selected wall receives its own storefront and panes stay on the origin
         // threshold should clear the grade at both leaves of a double door.
         if (kind === 3 || kind === 7 || kind === 9) {
           let support = f.rise(x, z);
-          const stairDoor = row === 12690 && (f.front ? x > 97 : Math.abs(f.w - 52.7) < 0.12);
+          const stairDoor = (row === 12690 && (f.front ? x > 97 : Math.abs(f.w - 52.7) < 0.12)) ||
+            (row === 7536 && (f.front || (Math.abs(f.w - 101.99) < 0.02 && x < 5)));
           const lobby = f.front && ((row === 12316 && z < -4) || [12471, 12231, 12612].includes(row));
           const auburnLanding = row === 8198 && (f.front || f.h > 44 || (f.h > 24 && f.h < 25));
           const marketLanding = row === 8058 && Math.abs(f.w - 21.47) < 0.02 && z < -7;
