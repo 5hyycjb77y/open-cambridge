@@ -1573,6 +1573,9 @@ test("320 Charles keeps two separate approaches and seats all 22 fixtures on the
       assert.ok(wall.boxes.flat().every(Number.isFinite));
     }
     assert.equal(charles.forms.filter(([q]) => q.every(([, y]) => y > 11 && y < 17)).length, 6);
+    const flues = charles.columns.filter(([, y, , , h]) => y + h > 57 && h > 15);
+    assert.equal(flues.length, 8);
+    assert.deepEqual(flues.map(([x]) => x), [26.8, 68.94, 89.08, 43.15, 61.16, 298.69, 301.74, 306.78]);
     assert.equal(sixth.panes.filter(([, y]) => y === 21.02).length, 20);
     const steps = sixth.boxes.filter(([, y, , , h, d]) => y === 0 && h < 4.44 && Math.abs(d - 0.792) < 0.002);
     assert.equal(steps.length, 7);

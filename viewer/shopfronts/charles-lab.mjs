@@ -166,8 +166,8 @@ function equipment(f, p) {
   }
   pad(21.27, 97.69, 61.5, 94.85, 35.27);
   pad(33.68, 93.48, 94.8, 109.45, 35.24);
-  pad(250.13, 297.44, 104.53, 165.35, 32.46);
-  pad(297.42, 321.21, 120.33, 159.92, 32.43);
+  pad(250.13, 296.16, 104.53, 165.35, 32.46);
+  pad(296.14, 321.21, 120.33, 159.92, 32.43);
 
   function screen(x1, y1, x2, y2, top) {
     const dx = x2 - x1,
@@ -196,7 +196,7 @@ function equipment(f, p) {
   }
   cover(270.78, 162.98, 40.11, 5.08, 36.76, 32.46, duct);
   cover(302.39, 147.89, 22.34, 5.31, 39.51, 32.43, iron);
-  cover(294.26, 155.31, 5.44, 9.78, 39.45, 32.43);
+  cover(293.86, 155.31, 4.49, 9.78, 39.45, 32.43);
   cover(294.94, 141.45, 6.38, 7.43, 39.45, 32.46);
   cover(311.64, 139.04, 4.12, 11.96, 39.49, 32.43);
   cover(286.79, 154.81, 4.72, 9.18, 39.12, 32.46);
@@ -253,6 +253,8 @@ function equipment(f, p) {
   bank(75.1, 85.99, 43.53, 5, 3.03, 0.007);
   bank(306.36, 127.33, 40.22, 9, 3.03, 0.006);
 
+  highWork(f, p);
+
   // The thin ties at the back of the service roof turn at the risers.
   if (f.fine) {
     for (const x of [121, 137.7, 157.7, 178.66, 199.45])
@@ -274,8 +276,105 @@ const berry = 0x753035,
   doorSill = 1.61,
   entry = 324.81;
 
-// Cut two individual jambs into the long face. The mapped address
-// falls in the opening at the *other* end, below the first stair tower.
+// Roof runs from the overhead views and the developer aerial. The
+// thin returns on several photographed stacks are classified as high
+// vegetation. Use their plan positions only where both views agree.
+// Heights at the open ends are estimates from the oblique photograph.
+function highWork(f, p) {
+  const pipe = 0x34363b,
+    silver = 0xb1bac1,
+    collar = 0x747c83;
+  for (const [x, y, foot, top, width] of [
+    [26.8, 78.53, 35.27, 57.6, 1.56],
+    [68.94, 98.32, 35.24, 58.03, 2.09],
+    [89.08, 98.87, 35.24, 58.07, 2.06],
+    [43.15, 125.13, south, 57.6, 2.19],
+    [61.16, 124.55, south, 57.55, 2.09],
+    [298.69, 139.21, 32.43, 57.26, 1.92],
+    [301.74, 139.68, 32.43, 57.2, 1.89],
+    [306.78, 139.72, 32.43, 57.29, 2.17],
+  ]) {
+    const rise = top - foot;
+    p.column(x, foot - 0.04, -y, width * 1.35, 0.28 * rise, collar);
+    p.column(x, foot + 0.23 * rise, -y, width, 0.77 * rise, silver);
+    p.column(x, top - 0.23, -y, width * 1.09, 0.27, collar);
+    p.column(x, top + 0.035, -y, width * 0.86, 0.061, charcoal);
+    if (f.fine)
+      for (const y0 of [0.29, 0.52, 0.78]) p.column(x, foot + y0 * rise, -y, width + 0.1, 0.18, collar);
+  }
+  // Runs turn independently into the two corrugated housings. Model
+  // the elbow and support piers, leaving daylight beneath the longer
+  // spans. The narrow upper cross run goes between fixtures 5643–51.
+  function run(top, w, h, points) {
+    for (let i = 1; i < points.length; i++) {
+      const [a, b] = points[i - 1],
+        [c, d] = points[i];
+      const length = Math.hypot(c - a, d - b);
+      const q = pivot(p, a, -b, Math.atan2(d - b, c - a));
+      q.box(length / 2, top - h, 0, length + 0.08, h, w, pipe);
+      if (i < points.length - 1) q.column(length, top - h - 0.03, 0, w * 1.045, h + 0.058, pipe);
+      if (length > 11) {
+        const count = Math.ceil(length / 18);
+        for (let j = 0; j < count; j++) {
+          const x = (length * (j + 0.5)) / count;
+          q.box(x, spine - 0.03, 0, 0.39, top - h - spine + 0.09, w * 0.82, iron);
+          if (f.fine) q.box(x, top - h - 0.074, 0, 0.166, h + 0.135, w + 0.143, grilleColor);
+        }
+      }
+    }
+  }
+  run(37.7, 3.41, 3.58, [
+    [204.59, 112.74],
+    [204.39, 48.71],
+    [180.63, 48.6],
+    [176.4, 52.8],
+  ]);
+  run(36.47, 3.08, 3.34, [
+    [177, 57.5],
+    [185.59, 57.48],
+    [185.53, 71.35],
+    [128.81, 71.12],
+    [128.87, 54.11],
+    [137.13, 54.14],
+  ]);
+  run(34.38, 2.81, 2.69, [
+    [219.07, 108.81],
+    [219.18, 54.21],
+    [212.35, 54.19],
+    [212.42, 47.14],
+    [206.1, 47.19],
+  ]);
+  run(37.54, 3.16, 3.09, [
+    [123.71, 109.33],
+    [164.02, 109.49],
+  ]);
+  run(38.29, 3.2, 3.37, [
+    [184.28, 109.57],
+    [201.2, 109.54],
+    [204.59, 112.55],
+  ]);
+  run(34.08, 2.73, 3.06, [
+    [21.45, 48.18],
+    [107.82, 48.32],
+    [111.84, 52.66],
+    [111.81, 97.23],
+    [108.44, 100.1],
+  ]);
+  run(36.52, 3.44, 3.12, [
+    [97.68, 63.51],
+    [112.72, 55.95],
+    [118.3, 55.98],
+    [124.95, 49.2],
+    [136.92, 49.28],
+  ]);
+  run(34.56, 1.44, 1.73, [
+    [122.4, 84.38],
+    [160.04, 84.41],
+    [179.47, 103.77],
+  ]);
+}
+
+// Return each jamb and the head to the inset panel.
 function reveal(p, l, r, top, inset, tone) {
   for (const x of [l, r]) p.box(x, 0, -inset / 2, 0.109, top, inset + 0.09, tone);
   p.box((l + r) / 2, top - 0.08, -inset / 2, r - l, 0.09, inset + 0.03, stone);
