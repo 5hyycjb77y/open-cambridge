@@ -66,6 +66,7 @@ import { lowell } from "./lowell.mjs";
 import { marshPost } from "./marsh-post.mjs";
 import { parsons } from "./parsons.mjs";
 import { clark } from "./clark.mjs";
+import { hospitalYard } from "./hospital-yard.mjs";
 
 const schedule = {
   3438: plaza,
@@ -126,6 +127,7 @@ const schedule = {
   14885: moses,
   15001: columbia,
   15200: cambridgeport,
+  15609: hospitalYard,
   15870: inman,
   15899: peabody,
   16945: oneill,

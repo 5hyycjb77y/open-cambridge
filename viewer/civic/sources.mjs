@@ -222,4 +222,8 @@ export const sources = {
     "Mount Auburn Hospital · Clark Building and west garage, site plan",
     "https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/330mtauburnstreetbza1189668documents.pdf#page=7",
   ],
+  15609: [
+    "City of Cambridge · 2026 aerial, west yard",
+    "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=754680,2961492,754860,2961672&bboxSR=2249&imageSR=2249&size=760,760&format=jpg&f=image",
+  ],
 };

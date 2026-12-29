@@ -3753,3 +3753,46 @@ test("the lower door at Clark has a separate cover in the river-side angle", () 
       assert.ok(bay.box.some(([x, y, z, w, h]) => x === 8.193 && y < 0.082 && h > 8));
     }
 });
+
+test("the West Garage yard shelter keeps the mapped ring and pitches away from the open side", () => {
+  const { model, display, study, b } = rows.get(15609);
+  assert.equal(b[6], null);
+  assert.equal(study.canopy, true);
+  assert.notEqual(display.vertices, model.vertices);
+  assert.deepEqual(display.index, model.index);
+  assert.equal(display.vertices.length, 45 * 3);
+  for (let i = 0; i < model.vertices.length; i += 3) {
+    const [a, d, h] = model.vertices.slice(i, i + 3);
+    const [x, z, y] = display.vertices.slice(i, i + 3);
+    assert.equal(a, x);
+    assert.equal(d, z);
+    if (h === 0) assert.equal(y, 0);
+    else {
+      assert.equal(h, 13.7);
+      assert.ok(y > 10.99 && y < 13.73);
+    }
+  }
+  const size = dimensions(model);
+  assert.equal(study.displayShape(model, { ...size, base: 0.4 }), model);
+  const altered = { ...model, index: model.index.slice(3) };
+  assert.equal(study.displayShape(altered, size), altered);
+  assert.equal(districtStudy(b.with(3, [b[3][0].map((r) => r.with(3, r[3] + 1))])), undefined);
+  for (const [dist, phone] of [
+    [21, false],
+    [32, true],
+    [335, true],
+  ]) {
+    const log = trace(15609, dist, phone),
+      { f, box, form, apron } = log.find((d) => d.f.front);
+    assert.equal(log.flatMap((s) => s.glass).length, 0);
+    assert.equal(apron.length, 1);
+    assert.equal(f.roof.length, 7);
+    const z = f.roof.flat().map((p) => p[2]);
+    assert.ok(Math.max(...z) - Math.min(...z) > 2.59);
+    assert.equal(form.filter((a) => a[3] === "plan").length, 9);
+    const posts = box.filter(([x, y, d, w, h]) => w === 0.578 && h > 12);
+    assert.equal(posts.length, 2);
+    assert.ok(posts[0][0] < 0 && posts[1][0] > 18);
+    assert.ok(box.some(([x, y, d, w, h]) => Math.abs(y - 7.958) < 0.002 && d < -12 && w > 20 && h < 0.52));
+  }
+});

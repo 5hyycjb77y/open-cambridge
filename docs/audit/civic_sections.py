@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    15609: ([-6236.8, -1408.9, -.0404, -.9992],
+            {"high edge": (-.75, -3, 18.1, -2), "low edge": (0, -11.65, 18.1, -10.85),
+             "back": (-1.84, -14.5, 19, -12)}),
     7683: (json.loads((ROOT / "viewer/civic/clark-roof.json").read_text())["wall"],
            {"east landing": (-78, 2, -69, 6), "east approach": (-76, 7, -71, 17),
             "east bend": (-64, 23, -58, 27), "east foot": (-62, 42, -56, 46),
@@ -190,6 +193,26 @@ def check_rink(x, z, h, roof):
               f"90th percentile {np.percentile(after, 90):.3f} ft", file=sys.stderr)
 
 
+def check_hospital_yard(s, t, h, roof, base):
+    from roof_sections import plane
+    import numpy as np
+
+    assert abs(base - 16.73225) < .001
+    held = roof & (s % 6 < 2)
+    fit = plane(s, t, h, roof & ~held)
+    published = [-.00508, .18546, 13.71232]
+    assert np.allclose(fit, published, rtol=0, atol=.000005)
+    a, b, c = published
+    diff = abs(h - (a * s + b * t + c))
+    for mask in (roof, held):
+        old = abs(h[mask] - 13.7)
+        print(f"15609 {mask.sum()} returns, mean absolute vertical difference "
+              f"{old.mean():.3f} → {diff[mask].mean():.3f} ft, "
+              f"90th percentile {np.percentile(old, 90):.3f} → "
+              f"{np.percentile(diff[mask], 90):.3f} ft", file=sys.stderr)
+    assert held.sum() == 103 and diff[held].mean() < .035
+
+
 def compare():
     sys.path.insert(0, str(ROOT / "building-models"))
     import gather
@@ -285,6 +308,8 @@ def compare():
                 check_rink(s, t, z - base, roof)
             if i in shady_sections.SECTIONS:
                 shady_sections.check(i, s, t, z, roof, base, cls, footprint)
+            if i == 15609:
+                check_hospital_yard(s, t, z - base, roof, base)
             if i == 7683:
                 from clark import check
                 check(s, t, z, roof, cls)
@@ -341,6 +366,8 @@ def compare():
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
                 if i in shady_sections.SECTIONS:
                     sample = shady_sections.samples(i, name, z, base, roof)
+                if i == 15609:
+                    sample = ((z - base > 7) & (z - base < 9)) if name == "back" else roof
                 if i == 7683:
                     from clark import BASE
                     above = z - BASE
