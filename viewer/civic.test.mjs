@@ -2802,3 +2802,119 @@ test("Only the two matching fence segments at 503 give way to the fitted rails",
     assert.ok(!stationWork(sites, id, k, path.with(0, path[0] - 1)));
   }
 });
+
+test("504 replaces two slope triangles with an attached hipped light above the play side", () => {
+  const { study, model, display } = rows.get(6421),
+    size = dimensions(model);
+  assert.notEqual(model, display);
+  assert.equal(display.vertices.length, 102 * 3);
+  assert.equal(display.index.length, 179 * 3);
+  const moved = { ...model, vertices: Array.from(model.vertices) };
+  moved.vertices[86 * 3 + 1] += 0.25;
+  assert.equal(study.displayShape(moved, size), moved);
+  // Only edges shared with the old slope may remain on the boundary.
+  // Internal seams must have two opposite half-edges.
+  const boundary = (indices) => {
+    const map = new Map();
+    for (let i = 0; i < indices.length; i += 3)
+      for (let j = 0; j < 3; j++) {
+        const a = indices[i + j],
+          b = indices[i + ((j + 1) % 3)];
+        assert.notEqual(a, b);
+        const key = Math.min(a, b) + "/" + Math.max(a, b);
+        const list = map.get(key) || [];
+        list.push(a < b ? 1 : -1);
+        assert.ok(list.length <= 2);
+        map.set(key, list);
+      }
+    for (const [key, dirs] of map)
+      if (dirs.length === 2) {
+        assert.equal(dirs[0], -dirs[1]);
+        map.delete(key);
+      }
+    return map;
+  };
+  assert.deepEqual(boundary(display.index.slice(-42)), boundary(model.index.slice(93 * 3, 95 * 3)));
+  assert.ok(Math.abs(display.vertices[3 * 100 + 2] - size.base - 20.134) < 0.005);
+  const log = trace(6421);
+  const light = log.find(({ f }) => f.base > 12 && f.bearing > 160 && f.bearing < 170 && f.w > 18);
+  assert.equal(light.glass.length, 6);
+  assert.equal(log.find(({ f }) => f.front).glass.length, 30);
+  const pairs = log.find(({ f }) => f.w > 16 && f.w < 17 && f.bearing > 250);
+  assert.equal(pairs.glass.length, 6);
+  assert.equal(log.filter(({ f }) => f.walkLevel).length, 3);
+  for (const entry of log.filter(({ f }) => f.walkLevel)) {
+    assert.equal(entry.glass.filter((q) => q[5] === 3).length, 1);
+    assert.ok(entry.f.recess);
+    if (entry.f.bearing < 180) {
+      assert.equal(entry.apron.length, 1);
+      // No grass gap between the last tread and the two short mapped spurs.
+      const ring = entry.apron[0][0];
+      const { X, Y, u, v, walkLevel } = entry.f;
+      const [path] = JSON.parse(gunzipSync(read("walk/streets.json.gz"))).footpaths[224];
+      for (const t of [0.12, 0.5, 0.88]) {
+        const x = ring[0][0] * (1 - t) + ring[1][0] * t;
+        assert.ok(Number.isFinite(walkLevel(x, ring[0][1])));
+        const s = ring[3][0] * (1 - t) + ring[2][0] * t,
+          d = ring[2][1];
+        assert.ok(insideRing(path, 10 * (X + u * s + v * d), 10 * (Y + v * s - u * d)));
+      }
+    }
+  }
+});
+test("504 follows the north rail and both independent southern stair spurs", () => {
+  const { fences } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const sites = new Map([[6421, studies[6421]]]);
+  const found = fences.filter(([id, k, , path]) => stationWork(sites, id, k, path));
+  assert.deepEqual(
+    found.map((q) => q[0]),
+    [11501],
+  );
+  const [id, kind, , path] = found[0];
+  for (const alt of [new Map(), new Map([[6421, studies[6489]]])]) assert.ok(!stationWork(alt, id, kind, path));
+  assert.ok(!stationWork(sites, id, "WALL", path));
+  assert.ok(!stationWork(sites, id, kind, path.with(0, path[0] + 1)));
+  assert.ok(!stationWork(sites, id, kind, path.slice(2)));
+  checkApproaches(
+    6421,
+    [
+      [
+        [-27.219, -2.92],
+        [-18.44, -2.92],
+        [-2.631, -2.92],
+      ],
+    ],
+    [
+      [-22.741, -3.144],
+      [-17, -0.588],
+      [-7.955, -5.318],
+      [4, 1.16],
+    ],
+    [
+      [-3.211, -3.132, 2.262],
+      [3.957, -3.462, 2.262],
+    ],
+    (f) => f.walkLevel && f.bearing > 340,
+  );
+  for (const [east, x, h] of [
+    [false, 3.067, 1.503],
+    [true, 6.161, 1.675],
+  ]) {
+    checkApproaches(
+      6421,
+      [
+        [
+          [x, 9.221],
+          [x, 2.562],
+        ],
+      ],
+      [
+        [x, 5.616],
+        [x + 2.732, 2.911],
+        [x - 2.521, 0.152],
+      ],
+      [[x, 0.417, h]],
+      (f) => f.walkLevel && f.bearing < 180 && f.w < 10.2 === east,
+    );
+  }
+});

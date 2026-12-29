@@ -67,6 +67,13 @@ SECTIONS = {
             "ramp foot": (113, -43.3, 115.8, -40),
             "hall ridge": (8, -20, 60, -18.8), "north ridge": (2.3, -55, 4.5, -37),
             "skylight": (91, -20.4, 98.3, -18.1)}),
+    6421: (wall("fifth"),
+           {"south ridge": (17, -7.95, 26, -6.82), "light": (14, -3.62, 29, -2.95),
+            "eave": (14, -2.38, 29, -1.14), "north light": (13, -28.1, 27, -26.98),
+            "head": (25, -49, 28, -45.1), "mid": (32.5, -49.35, 36.5, -45.45),
+            "toe": (43.5, -49.5, 47, -44.43), "walk": (43.5, -53.5, 47, -50),
+            "west step": (-8.88, -15.79, -5.1, -13.7), "west path": (-9, -9.8, -5, -6),
+            "east step": (46, -15.3, 50, -13.38), "east path": (46, -10, 50, -6)}),
     6489: (wall("fourth"),
            {"east ridge": (-43, -19, -38, -17.75), "central ridge": (-22, -18.7, -8, -17.6),
             "west ridge": (8, -18.6, 14, -17.3), "porch": (-19, 3.5, -11.5, 6.7),
@@ -86,9 +93,23 @@ SECTIONS = {
 
 def check(i, s, t, z, roof, base, cls, footprint):
     from shady_roofs import (sixth, seventh, eighth, flex, classroom, admissions, green,
-                             beehive, beginners, kindergarten, second, fourth)
+                             beehive, beginners, kindergarten, second, fourth, fifth)
     studies = {6185: second, 6195: beehive, 6216: seventh, 6269: beginners, 6361: eighth, 6380: flex,
                6443: classroom, 6445: sixth, 6458: kindergarten, 6592: green}
+    if i == 6421:
+        # Below the canopy near the projecting hip. The stem is
+        # estimated from the lower branches, excluding the hedge.
+        plant = (cls >= 3) & (cls <= 5)
+        strip = (s > -36.5) & (s < -22.21)
+        low = (plant & strip & (t > -41.3) & (t < -35.97)
+               & (z > base + 6) & (z < base + 14))
+        assert low.sum() == 9
+        x, y, u, v = wall("fifth")
+        a, b = np.median(s[low]), np.median(t[low])
+        assert (round((x + u*a + v*b)*10), round((y + v*a - u*b)*10)) == (-68111, -22972)
+        over = plant & strip & (t >= -35.97) & (t < -17.25) & (z > base + 6)
+        assert over.sum() == 212 and z[over].min() > base + 21
+        return fifth(s, t, z, roof, footprint)
     if i == 6489:
         return fourth(s, t, z, roof, footprint)
     if i == 6551:
@@ -158,6 +179,8 @@ def samples(i, name, z, base, roof):
             sample = (z > 6.5) & (z < 9.73)
     elif i == 6592:
         sample = roof if name.endswith("ridge") or name == "skylight" else (z > 10) & (z < 15)
+    elif i == 6421:
+        sample = roof if name in ("south ridge", "light", "eave", "north light") else abs(z - base) < 3
     elif i == 6489:
         sample = roof if name.endswith("ridge") else abs(z - base) < 3
     elif i == 6551:

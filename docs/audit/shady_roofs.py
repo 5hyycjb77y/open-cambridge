@@ -332,6 +332,15 @@ def green(s, t, height, roof, write=False):
             x, z, h, held, write, add=added)
 
 
+def cut(take, axis, after):
+    """Find the break with the fewest high or low returns on the wrong side."""
+    order = np.argsort(axis[take])
+    values, high = axis[take][order], after[take][order]
+    assert min(sum(high), sum(~high)) >= 6
+    cost = high.cumsum()[:-1] + (~high)[::-1].cumsum()[::-1][1:]
+    return np.median(((values[:-1] + values[1:])/2)[cost == cost.min()])
+
+
 BEEHIVE = [-6877.6455, -2514.6365, .9781, .2081]
 
 
@@ -346,11 +355,7 @@ def beehive(s, t, height, roof, write=False):
     # the fewest high or low points on the wrong side of it.
     def step(left, right, back, front, axis, after):
         take = ~held & (x > left) & (x < right) & (z > back) & (z < front)
-        order = np.argsort(axis[take])
-        values, high = axis[take][order], after[take][order]
-        assert min(sum(high), sum(~high)) >= 6
-        cost = high.cumsum()[:-1] + (~high)[::-1].cumsum()[::-1][1:]
-        return np.median(((values[:-1] + values[1:])/2)[cost == cost.min()])
+        return cut(take, axis, after)
 
     west = step(19, 35, -49.2, -38.2, x, h > 27)
     shoulder = step(53, 74, -33, -16, x, h < 19 - .37*z)
@@ -527,8 +532,8 @@ def second(s, t, height, roof, write=False):
             x, z, h, held, write)
 
 
-def center_on_plan(row, wall, footprint, old, faces):
-    """Translate a shell to the City footprint's area center, without turning or stretching it."""
+def center_on_plan(row, wall, footprint, old, faces, returns=()):
+    """Center a shell on the City footprint, then align any measured returns."""
     import shapely as geo
     from shapely.affinity import affine_transform, translate
 
@@ -544,14 +549,19 @@ def center_on_plan(row, wall, footprint, old, faces):
     def overlap(shape):
         return shape.intersection(plan).area / shape.union(plan).area
 
-    before, after = overlap(mesh), overlap(translate(mesh, dx, dz))
+    new = old.copy()
+    new[:, :2] += [dx, dz]
+    for group, x, z in returns:
+        hit = plan.boundary.intersection(geo.LineString([(x-3, z), (x+3, z)]))
+        if hit.is_empty or hit.geom_type != "Point":
+            raise ValueError(f"Review the projecting bay at {row}")
+        new[group, 0] = hit.x
+    fitted = geo.union_all([geo.Polygon(new[f, :2]).buffer(0) for f in faces])
+    before, after = overlap(mesh), overlap(fitted)
     if after <= before or after < .96:
         raise ValueError(f"Review the footprint match for {row}")
     print(f"{row} moved by ({dx:.3f}, {dz:.3f}) ft, overlap {before:.1%} → {after:.1%}", file=sys.stderr)
-    new = old.copy()
-    new[:, :2] += [dx, dz]
     return new
-
 
 FOURTH = [-6772.4531, -2230.4035, -.9774, -.2113]
 
@@ -572,3 +582,63 @@ def fourth(s, t, height, roof, footprint, write=False):
         [24, 25], [26, 27, 28, 29], [32, 80, 81],
     ], limit=1.75)
     section(6489, FOLDER / "fourth-roof.json", FOURTH, old, faces, new, x, z, h, held, write)
+
+
+FIFTH = [-6769.0151, -2328.9617, .9764, .2162]
+
+
+def fifth(s, t, height, roof, footprint, write=False):
+    """Reconstruct the fourth, south-facing light above the long hip on 504."""
+    old, faces = city_mesh(6421, FIFTH)
+    assert old.shape == (96, 3) and faces.shape == (167, 3)
+    # The walls flanking the south projection sit in two narrow
+    # notches of the footprint. Sample halfway along each return for
+    # the paired eave and ground corners.
+    aligned = center_on_plan(6421, FIFTH, footprint, old, faces, returns=(
+        ([44, 45, 46, 47], 1, -7.41),
+        ([48, 49, 50, 51], 41.5, -7.71),
+    ))
+    x, z, h = s[roof], t[roof], height[roof] - 7.9724
+    held = (x + .721*z) % 6 < 2
+    front = cut(~held & (x > 13) & (x < 30) & (z > -6.5) & (z < -1), z, h < 17)
+    band = ~held & (z > -9.9) & (z < front-.08)
+    left = cut(band & (x > 7) & (x < 20), x, h > 17.35)
+    right = cut(band & (x > 23) & (x < 36), x, h < 17.35)
+    # Two roof pitches meet along a short ridge. Stay clear of
+    # the hips when fitting the planes. Level each across its width.
+    across = ~held & (x > left+3.13) & (x < right-3.16)
+    back = plane(x, z, h, across & (z > -11) & (z < -7.21))
+    face = plane(x, z, h, across & (z > -6.99) & (z < front-.06))
+    mid = (left+right)/2
+    ridge = ((face[0]-back[0])*mid + face[2]-back[2])/(back[1]-face[1])
+    high = face @ [mid, ridge, 1]
+    top = face @ [mid, front, 1]
+    if not (11.5 < left < 13 and 30 < right < 31.5 and -3.5 < front < -2.1 and
+            -8.2 < ridge < -6.3 and 17.65 < top < 18.7 and 19.5 < high < 20.7):
+        raise ValueError("Review the 504 roof light")
+
+    aligned[[84, 86], 0] = [left, right]
+    # Keep the new high returns out of the fit to the original planes.
+    raised = (x > left) & (x < right) & (z > aligned[84, 1]) & (z < front)
+    new = tied_levels(aligned, faces, x, z, h, held | raised, [
+        [30, 31, 40, 80, 78], [36, 38, 55, 60, 62],
+        [32, 37, 83, 87, 90, 91, 92, 93, 94, 95], [35, 88], [39, 54, 85, 89],
+        [41, 45, 47, 49, 51, 53], [64, 76], [84, 86], [0, 3],
+        [2, 4, 6, 7, 9, 11], [12, 13, 15, 17], [18, 19, 21, 23],
+        [24, 25], [26, 27], [28, 29],
+    ], limit=1.75)
+    # Cut just the two triangles of the original south slope. The
+    # back corners share its old ridge and the front keeps a strip
+    # of pitched roof above the windows. No buried second roof.
+    assert faces[[93, 94]].tolist() == [[86, 47, 49], [86, 84, 47]]
+    bottom = np.interp(front, new[[84, 47], 1], new[[84, 47], 2])
+    hip = (high-top)/abs(face[1])
+    new = np.vstack([new, [left, front, bottom], [right, front, bottom],
+                     [left, front, top], [right, front, top],
+                     [left+hip, ridge, high], [right-hip, ridge, high]])
+    added = [[96, 47, 49], [97, 96, 49], [84, 47, 96], [86, 97, 49],
+             [96, 97, 98], [98, 97, 99], [84, 96, 98], [86, 99, 97],
+             [100, 98, 99], [101, 100, 99], [84, 98, 100], [86, 101, 99],
+             [100, 101, 86], [84, 100, 86]]
+    section(6421, FOLDER / "fifth-roof.json", FIFTH, old, faces, new,
+            x, z, h, held, write, remove=[93, 94], add=added)

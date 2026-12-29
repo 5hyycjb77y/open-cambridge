@@ -116,6 +116,7 @@ export function addExtraTrees(points, inventory, shapes, extra) {
   for (const t of extra) {
     const i = points.length;
     let x = Math.round((t.e - 761000) * 10), y = Math.round((t.n - 2963000) * 10);
+    let shape = illustratedCrown(t, x, y);
     // Shady Hill 505. The canopy center puts the trunk through the west
     // wall. Estimate its foot from the low vegetation returns in this bed.
     if (knownYard(t) && x === -69693 && y === -22804 &&
@@ -123,12 +124,20 @@ export function addExtraTrees(points, inventory, shapes, extra) {
       x = -69727;
       y = -22902;
     }
+    // At 504 the lower branches are farther out in the bed. Keep
+    // the same reaches and top, lifting the sprays off both hips.
+    if (knownYard(t) && x === -68066 && y === -22999 &&
+        t.row.join() === "196,42,14,43,64,65,55,28,24,62,42,20,20,11,10,10,9") {
+      x = -68111;
+      y = -22972;
+      shape = t.row.with(2, 22);
+    }
     points.push([x, y, t.dbh]);
     if (!named.has(t.name)) named.set(t.name, inventory.names.push(t.name) - 1);
     // City source rows are positive. A separate seed keeps the extra
     // tree out of the inventory's skeleton cache even when its size agrees.
     inventory.records.push([x, y, t.dbh, named.get(t.name), "", -1 - i, t]);
-    shapes.rows.push(illustratedCrown(t, x, y));
+    shapes.rows.push(shape);
   }
 }
 // Trees from the City's canopy map. They have a place, height and outline, but no

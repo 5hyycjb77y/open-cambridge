@@ -195,4 +195,8 @@ export const sources = {
     "Shady Hill School · Grade IV windows",
     "https://bbk12e1-cdn.myschoolcdn.com/22/photo/orig_photo2369579_13271769.JPG",
   ],
+  6421: [
+    "Cambridge Assessing · Shady Hill School",
+    "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/03/54/77.jpg",
+  ],
 };

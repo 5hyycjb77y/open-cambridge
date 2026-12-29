@@ -554,3 +554,33 @@ test("each level samples its own leaf cells after switching species", () => {
       assert.ok(allowed.some(coords => coords.every((v, j) => Math.abs(v - uv[i + j]) < 0.0005)), name);
   }
 });
+
+test("the 504 yard trunk stays in the bed and its low sprays clear the classroom roofs", () => {
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const points = inventory.records.map((r) => r.slice(0, 3));
+  const extra = [...extraTrees.trees, ...yardTrees(packed("yard-trees.json.gz"))];
+  const j = extra.findIndex((t) => t.e === 754193.4 && t.n === 2960700.1);
+  assert.ok(j >= 0);
+  const i = points.length + j, original = structuredClone(extra[j]);
+  addExtraTrees(points, inventory, shapes, extra);
+  assert.deepEqual(points[i], [-68111, -22972, original.dbh]);
+  assert.deepEqual(inventory.records[i][6], original);
+  const crown = treeShapes(inventory, shapes)(i);
+  assert.equal(original.row[2], 14);
+  assert.deepEqual(crown.row, original.row.with(2, 22));
+  eachTreeVertex(toItem(-6811.1, 2297.2, crown), (pos, k) => {
+    const x = pos[k] + 6769.0151, y = 2328.9617 - pos[k + 2];
+    const a = .9764*x + .2162*y, z = .2162*x - .9764*y;
+    const h = pos[k + 1] + 9.082 - 7.9724;
+    // Include the eave overhangs on both sides of the corner.
+    if (a > -36.66 && a < -22 && z > -36.35 && z < -18.42)
+      assert.ok(h > 14.45, "spray through west hip at 504");
+    if (a > -23.81 && a < -10 && z > -43.53 && z < -19.02)
+      assert.ok(h > 16.95, "spray through shoulder at 504");
+  });
+  for (const revised of [{ ...original, yard: false }, { ...original, row: original.row.with(0, 190) }]) {
+    addExtraTrees(points, inventory, shapes, [revised]);
+    assert.deepEqual(points.at(-1).slice(0, 2), [-68066, -22999]);
+    assert.deepEqual(shapes.rows.at(-1), revised.row);
+  }
+});

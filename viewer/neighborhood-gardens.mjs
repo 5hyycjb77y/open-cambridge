@@ -2,6 +2,15 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // West border and the small tree just inside the bend of walk 226, opposite 503.
+  [6421, {
+    trees: [
+      [-6699.5, -2272.4, 5.76],
+    ],
+    shrubs: [
+      [-6804.3, -2298.6, 3.457, 2.491], [-6802.1, -2298.2, 3.589, 2.567],
+    ],
+  }],
   // Small trees and low borders by the garden, mural and two openings onto the play circuit.
   [6185, {
     trees: [

@@ -231,6 +231,7 @@ export function stationWork(sites, id, kind, path) {
   let fence;
   if (id === 16655 && sites.get(6195) === civic.studies[6195]) fence = civic.beehiveFence;
   if (civic.beginnersRails.has(id) && sites.get(6269) === civic.studies[6269]) fence = civic.beginnersRails.get(id);
+  if (id === 11501 && sites.get(6421) === civic.studies[6421]) fence = civic.fifthRail;
   if (civic.fourthRails.has(id) && sites.get(6489) === civic.studies[6489]) fence = civic.fourthRails.get(id);
   if (civic.admissionRails.has(id) && sites.get(6551) === civic.studies[6551]) fence = civic.admissionRails.get(id);
   if (id === 15994 && sites.get(13067) === civic.studies[13067]) fence = civic.poolFence;
