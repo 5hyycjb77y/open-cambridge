@@ -17,6 +17,7 @@ import { walkWaterfront, waterfrontProfile } from "./walk-waterfront.mjs";
 import { setRiverConditions } from "./memorial-water.mjs";
 import { describe as describeRiver, gauge, live as liveRiver, lookConditions } from "../river/conditions.mjs";
 import { campusFade, parkFade, parkRange, parkWeight } from "./walk-groves.mjs";
+import { distantHeight, skylineHeight, skylineStyle } from "./walk-heights.mjs";
 import { streetCanopy } from "./walk-canopy.mjs";
 import { visibleTrim } from "./window-mask.mjs";
 import { groundJobs } from "./walk-ground.mjs";
@@ -45,9 +46,9 @@ import { projectSources } from "./commercial.mjs";
 import { exteriorSource } from "./district-sources.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
 import { gateOpenings, gates } from "./neighborhood-gates.mjs";
-import { stationWork, districtStudy, districtSites, districtSeats, districtLayer, terraceLift, districtHeight } from "./districts.mjs";
+import { stationWork, districtStudy, districtSites, districtSeats, districtLayer, terraceLift } from "./districts.mjs";
 import { drawnOnFootprint } from "./shared-peak.mjs";
-import { studyFor, estimatedHeight, illustrationHeight } from "./avenue-catalog.mjs";
+import { studyFor, estimatedHeight } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { bridgeAt, bridgeLink, matchBridges, namesBridge } from "./bridge-search.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
@@ -61,7 +62,7 @@ import { riverPatch, walkingHeight } from "./river-street.js";
 import { bearing as riverYaw, grid as riverGrid, onBlock, sidewalk, stops } from "./river-route.mjs";
 import { placeView } from "./place-view.js";
 import { addHarvardSquare, drawnHere, oldPlaza, paveSquare, squareLamps, squareTrees, twinGlobe, yieldTraffic } from "./harvard-square.js";
-import { nearHarvard, squareBuilding, specHeight } from "./harvard-square-data.mjs";
+import { nearHarvard, squareBuilding } from "./harvard-square-data.mjs";
 import { addLandmarks, prepareStata, landmarkFor, landmarks } from "./campus/landmarks.mjs";
 import { createFoundryFront, foundryDoor, foundryLot, foundryPhoto, foundryRow, oldFence,
   isFoundry, oldVestibule } from "./foundry.mjs";
@@ -144,7 +145,7 @@ import { eliotUnderpass } from "./eliot-bridge.mjs";
 import { besideTracks, belowLongfellow, clearing as longfellowGround } from "./longfellow-bridge.mjs";
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
-import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtBuildings, courtWingHeight, localStreets } from "./memorial-layer.mjs";
+import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtBuildings, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot, cityShapes, walkPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
@@ -1580,13 +1581,6 @@ const droneRange = () => innerWidth < 700 ? 4500 : 9000;
 // the city matters there too. Buildings close by hide most of it, and a shorter reach is enough.
 const streetRange = () => farReach(innerWidth < 700);
 const farStreets = () => !state.roof && !state.plain && !localView && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
-// Only settings that change the vertices or wall colors belong here.
-// The street grid changes height at the two raised bridge approaches.
-function distantStyle() {
-  const finish = (state.districts ? 1 : 0) | (state.textures ? 2 : 0);
-  if (!terrain.enabled) return finish;
-  return finish | 4 | (!state.plain && state.avenue ? 8 : 0) | (!state.plain && state.memorial ? 16 : 0);
-}
 function farCity(s) {
   const flying = !!ride?.drone, show = flying || farStreets();
   if (show && !beyond && (flying || !sceneBusy)) {
@@ -1596,9 +1590,9 @@ function farCity(s) {
       summer: summerPreview, describeTree,
       buildings: B, trees: streets.trees, from: [s.x, s.y], terrain, compact: innerWidth < 700, group: beyond,
       range: flying ? droneRange() : streetRange(),
-      settings: distantStyle,
+      settings: () => skylineStyle(state, terrain.enabled),
       onChange: () => { if (beyond.parent) dirty = true; },
-      heightOf: (b) => (state.districts ? districtHeight(b) : illustrationHeight(b)) || bankPeaks.get(b[4]) || 0,
+      heightOf: b => distantHeight(b, state, bankPeaks, terrain.enabled),
       colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
     }), () => true).catch(console.error);
   }
@@ -2459,19 +2453,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       // A color for one front must not cover the rest of the shell.
       return study?.blank ? study.tone : skylinePaint(b, height, state.textures);
     },
-    displayHeight(b) {
-      const square = squareBuilding(b);
-      if (square && !isAvenueStudy(b)) return specHeight(square);
-      const wing = state.memorial && courtWingHeight(b);
-      if (wing) return wing;
-      const h = state.districts ? districtHeight(b, frontages) : illustrationHeight(b);
-      // Where the waterfront study supplies the illustrated shell,
-      // its roof must meet the skyline even outside the downloaded area.
-      const peak = state.memorial && bankPeaks.get(b[4]);
-      if (peak && !b.business?.peak && !(state.avenue && studyFor(b)) &&
-          !(state.districts && districtStudy(b, terrain.enabled))) return peak;
-      return h || peak || 0;
-    },
+    displayHeight: b => skylineHeight(b, state, bankPeaks, terrain.enabled, frontages),
   };
   const street = stage.street = avenueFronts
     ? yield* avenueLayerSteps({
