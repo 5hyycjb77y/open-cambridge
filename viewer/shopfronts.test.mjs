@@ -276,6 +276,7 @@ test("each special street view starts on a mapped road and aims into the selecte
     const road = nav.nearest(x,y,{maxDist:4});
     assert.ok(road,String(row));
     if ([6990, 7140, 7282, 7290, 16715].includes(row)) assert.equal(nav.sample(road).name, "Cambridge St");
+    else if (row === 4767) assert.equal(nav.sample(road).name, "Franklin St");
     else if (row === 10288 || row === 10444) assert.equal(nav.sample(road).name, "Huron Ave");
     else if (row === 16803 || row === 10541) assert.equal(nav.sample(road).name, "Concord Ave");
     else if (row === 17038) assert.equal(nav.sample(road).name, "Broadway");
@@ -999,6 +1000,59 @@ test("Walden and Concord keep three thresholds at grade and one laser-height fan
       }
     }
     assert.ok(Math.abs(Math.max(...heights) - (measured ? 18.86 : 16.86)) < 0.002);
+  }
+});
+
+test("River keeps the two rental doors outside the four sash pairs and opens both rear bays", () => {
+  const { frames, s, b } = cases.get(4767);
+  const f = frames[0],
+    rear = frames.find((v) => Math.abs(v.bearing - 331.61) < 0.01);
+  assert.equal(districtStudy(b, false), s);
+  assert.ok(s.paintedYard);
+  assert.ok(Math.abs(f.w - 58.39) < 0.01);
+  assert.deepEqual(
+    survey[4767][2].map((q) => q[1]),
+    [3033],
+  );
+  assert.equal(s.fanTops[3033], 18.17);
+  const at = roofAt(f);
+  assert.ok(Math.abs(at(27.74, 15.71) - 14.77) < 0.011);
+  const stack = (v) => trace(v, s, close).boxes.filter((q) => q[6] === 0xb6afa0);
+  assert.equal(stack(f).length, 1);
+  assert.ok(coversRoof(f, 23.18, -26.28, 2.53, 2.1, 14.765));
+  assert.equal(stack({ ...f, roof: [] }).length, 0);
+  for (const mode of [close, { ...close, mobile: true }, { fine: false, mobile: true, dist: 318 }]) {
+    const front = trace(f, s, mode),
+      garage = trace(rear, s, mode);
+    const doors = front.panes.filter((q) => q[5] === 3);
+    assert.deepEqual(
+      doors.map((q) => q[0]),
+      [9.86, 54.12],
+    );
+    const row = (y) => front.panes.filter((q) => q[1] === y).map((q) => q[0]);
+    assert.deepEqual(row(3.69), [17.53, 26.51, 39.15, 48.25]);
+    assert.deepEqual(row(11.33), row(3.69));
+    assert.equal(front.forms.filter((q) => q[3] === "plan").length, 6);
+    assert.equal(front.aprons.filter(([path, , marked]) => marked && path.length === 7).length, mode.fine ? 4 : 0);
+    assert.equal(garage.aprons.filter(([, , marked]) => marked).length, mode.fine ? 9 : 0);
+    for (const [x, y, d] of doors) assert.ok(Math.abs(y - f.rise(x, d - 0.136) - 0.88) < 0.002);
+    for (const face of frames)
+      for (const [x, y, , w, h] of trace(face, s, mode).panes) assert.ok(covers(face, x, y, w / 2, h));
+    // Sample the same wall above each door and through the post.
+    for (const [x, y, depth] of [
+      [5, 2, 19.1],
+      [5, 11, 0],
+      [11.8, 2, 0],
+      [17, 8, 19.1],
+      [17, 12, 0],
+    ]) {
+      const pt = (u, v) => [rear.X + u * rear.u, rear.Y + u * rear.v, v];
+      const tri = [[pt(x, y), pt(x + 0.22, y), pt(x, y + 0.3)], [], { nx: rear.v, ny: -rear.u }];
+      const cut = garage.drawn.recess(tri);
+      assert.equal(cut.length, 1);
+      for (const [a, c] of cut[0][0])
+        assert.ok(Math.abs((a - rear.X) * rear.v - (c - rear.Y) * rear.u + depth) < 0.001);
+    }
   }
 });
 
