@@ -71,6 +71,51 @@ function shape(kind) {
   return g;
 }
 
+// Soft shade under a car, so moving cars do not redraw the city's shadows.
+function shading(count) {
+  const shade = new T.InstancedMesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.ShaderMaterial({
+    transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1,
+    vertexShader: "varying vec2 at; varying float fade; void main(){at=uv;fade=instanceColor.r;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}",
+    fragmentShader: "varying vec2 at; varying float fade; void main(){vec2 d=abs(at-.5)*2.;gl_FragColor=vec4(.02,.024,.03,.6*fade*(1.-smoothstep(.55,1.,d.x))*(1.-smoothstep(.8,1.,d.y)));}",
+  }), count);
+  shade.frustumCulled = false;
+  shade.raycast = () => {};
+  shade.setColorAt(0, new T.Color(1, 1, 1));
+  return shade;
+}
+
+// The visitor's own car on My commute, painted like the simulated ones but not one of them.
+export function commuteCar() {
+  const group = new T.Group(), material = paintwork(), body = new T.InstancedMesh(shape("sedan"), material, 1), shade = shading(1);
+  const pose = new T.Object3D(), paint = new T.Color(PAINTS.Orange);
+  const tint = new T.InstancedBufferAttribute(new Float32Array([paint.r, paint.g, paint.b, 1]), 4), roll = new T.InstancedBufferAttribute(new Float32Array(2), 2);
+  body.geometry.setAttribute("tint", tint);
+  body.geometry.setAttribute("roll", roll);
+  body.receiveShadow = true;
+  body.frustumCulled = false;
+  group.name = "Your car";
+  group.add(body, shade);
+  return {
+    group,
+    // rolled is feet covered, for the wheels. climb is the street's slope along the car.
+    place({ at: [x, y], heading, lift, climb }, rolled, braking, night) {
+      material.userData.night.value = night;
+      roll.setXY(0, rolled, +braking);
+      roll.needsUpdate = true;
+      pose.position.set(x, lift + 0.03, -y);
+      pose.rotation.set(climb, -heading, 0, "YXZ");
+      pose.scale.set(1, 1, 1);
+      pose.updateMatrix();
+      body.setMatrixAt(0, pose.matrix);
+      pose.position.y += 0.05;
+      pose.scale.set(8.4, 1, LENGTH.sedan + 3.5);
+      pose.updateMatrix();
+      shade.setMatrixAt(0, pose.matrix);
+      body.instanceMatrix.needsUpdate = shade.instanceMatrix.needsUpdate = true;
+    },
+  };
+}
+
 export async function walkTraffic(scene, terrain, phone, outlines, parked = () => []) {
   const response = await fetch("traffic/data.json");
   if (!response.ok) throw Error("Missing traffic data");
@@ -101,15 +146,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     mesh.userData.cars = [];
     group.add(mesh);
   }
-  // Soft shade under each car, so moving cars do not redraw the city's shadows.
-  const shade = new T.InstancedMesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.ShaderMaterial({
-    transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1,
-    vertexShader: "varying vec2 at; varying float fade; void main(){at=uv;fade=instanceColor.r;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}",
-    fragmentShader: "varying vec2 at; varying float fade; void main(){vec2 d=abs(at-.5)*2.;gl_FragColor=vec4(.02,.024,.03,.6*fade*(1.-smoothstep(.55,1.,d.x))*(1.-smoothstep(.8,1.,d.y)));}",
-  }), MAX * 2);
-  shade.frustumCulled = false;
-  shade.raycast = () => {};
-  shade.setColorAt(0, new T.Color(1, 1, 1));
+  const shade = shading(MAX * 2);
   shade.count = 0;
   group.add(shade);
   const marker = new T.Mesh(new T.ConeGeometry(1.5, 2.8, 4).rotateX(Math.PI), new T.MeshBasicMaterial({ color: 0x1b62c4, fog: false }));
@@ -118,7 +155,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   group.add(marker);
   scene.add(group);
 
-  let day = "weekday", minute = 0, seed = 1, carsAt, list, chosen = null, shown = [], held = 0, aboard = null, seated = false, mine = null, road = null, paved = null;
+  let day = "weekday", minute = 0, seed = 1, carsAt, list, chosen = null, shown = [], held = 0, aboard = null, seated = false, mine = null, road = null, paved = null, traveler = null;
   const pose = new T.Object3D(), paint = new T.Color(), level = new T.Color(), ray = new T.Raycaster();
 
   function setTime(nextDay, nextMinute, nextSeed = seed) {
@@ -132,10 +169,20 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     minute = nextMinute;
   }
 
+  // A commute keeps its own time and never waits, so a car it would run into fades out of the way.
+  function room(o) {
+    if (!traveler) return 1;
+    const { x, y, heading } = o.pose, dx = traveler.x - x, dy = traveler.y - y, sin = Math.sin(heading), cos = Math.cos(heading);
+    const along = Math.abs(dx * sin + dy * cos) - (o.size + traveler.size) / 2, side = Math.abs(dx * cos - dy * sin) - (traveler.size > 10 ? 6.2 : 4);
+    return T.MathUtils.smoothstep(Math.max(along / 6, side), 0, 1);
+  }
+
   // Move every nearby car on by dt seconds and place it. Returns how many are near.
-  function update(x, y, dt, above, camera) {
+  // A sped-up trip passes more than one step, since the cars brake for things in short steps.
+  function update(x, y, dt, above, camera, steps = 1) {
     const range = above ? RANGE.above : phone ? RANGE.phone : RANGE.street;
-    const nearby = crowd.update(carsAt, minute, x, y, range, dt);
+    for (let i = steps - 1; i > 0; i--) crowd.update(carsAt, minute - (i * dt) / steps / 60, x, y, range, dt / steps);
+    const nearby = crowd.update(carsAt, minute, x, y, range, dt / steps);
     shown = [];
     const counts = Object.fromEntries(Object.keys(batches).map((k) => [k, 0]));
     let n = 0, moving = 0;
@@ -154,7 +201,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       // Keep the walker's own space clear, even for someone standing in the road.
       const along = Math.abs(dx * Math.sin(heading) + dy * Math.cos(heading)), side = Math.abs(dx * Math.cos(heading) - dy * Math.sin(heading));
       const own = o.id === aboard?.id, clear = above || own ? 9 : Math.max(along - o.size / 2 - 0.5, side - (o.kind === "truck" ? 4.6 : 3.5));
-      const fade = own ? (seated ? 0 : 1) : o.age * (1 - o.away) * T.MathUtils.smoothstep(clear, 0.42, 1.95) * (1 - T.MathUtils.smoothstep(away, range * 0.85, range));
+      const fade = own ? (seated ? 0 : 1) : room(o) * o.age * (1 - o.away) * T.MathUtils.smoothstep(clear, 0.42, 1.95) * (1 - T.MathUtils.smoothstep(away, range * 0.85, range));
       const [east, north] = terrain.enabled ? terrain.slopeAt(cx, cy) : [0, 0];
       pose.position.set(cx, terrain.elevationAt(cx, cy) + 0.03, -cy);
       pose.rotation.set(Math.atan(east * Math.sin(heading) + north * Math.cos(heading)), -heading, 0, "YXZ");
@@ -281,6 +328,12 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       else if (mine) { mine = null; crowd.inTheWay.length = 0; }
     },
     takeOver, steer,
+    // Someone on a commute, as {x, y, size}, or null. The caller moves it, and cars behind it brake.
+    yieldTo(o) {
+      crowd.inTheWay.length = 0;
+      if (o) crowd.inTheWay.push(o);
+      traveler = o;
+    },
     ended: () => !!chosen && !mine && minute >= chosen.car.end,
     // A selected car that has left the area is forgotten.
     settle() { if (chosen && !aboard && !shown.includes(chosen)) chosen = null; },

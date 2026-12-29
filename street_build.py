@@ -111,6 +111,7 @@ def main():
         .replace(b'@@YARD_TREES@@',hashlib.sha256((output/'yard-trees.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@SIDEWALKS@@',hashlib.sha256((output/'sidewalks.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@PAINT@@',hashlib.sha256((output/'neighborhood-paint.json.gz').read_bytes()).hexdigest()[:12].encode())
+        .replace(b'@@COMMUTE@@',hashlib.sha256((output/'commute-graph.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@ADDRESSES@@',hashlib.sha256((output/'addresses.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@BOSTON@@',hashlib.sha256((output/'boston.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@BOSTON_GROUND@@',hashlib.sha256((output/'boston-ground.webp').read_bytes()).hexdigest()[:12].encode())
