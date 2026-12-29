@@ -1,12 +1,32 @@
 # Detached buildings in Walk
 
 On the December 23, 2026 Cambridge snapshot, Illustrated adds detail
-to 495 existing outbuildings on 486 residential parcels. Switch to
+to 517 existing outbuildings on 508 residential parcels. Switch to
 Geometry to see the City's model or its flat footprint extrusion.
 The two views use the same building rows, addresses and collision data.
 
 ## What to look for
 
+- The roof at [17 St Sauveur Ct](https://burhanazeem.github.io/open-cambridge/walk.html#F_750025_2962701~roof~row-1329)
+  changes pitch twice near the ridge. Look down its length to see
+  four slopes and the thin dark cap. Compare the shallow extension
+  below the steep gable at
+  [54 Garden St](https://burhanazeem.github.io/open-cambridge/walk.html#F_757272_2963873~roof~row-1756).
+  Two dark rectangles recur in three flights. Their purpose is unclear.
+- At [64 Lexington Ave](https://burhanazeem.github.io/open-cambridge/walk.html#F_753285_2962877~roof~row-1385)
+  the lower roof ends in two short hips. At
+  [39 Fenno St](https://burhanazeem.github.io/open-cambridge/walk.html#F_756166_2965708~roof~row-2322)
+  the parallel seams stop at the tapered addition. The narrower end at
+  [160 River St](https://burhanazeem.github.io/open-cambridge/walk.html#F_761665_2957689~roof~row-303)
+  slopes toward the driveway.
+- Compare the end and side pitches of the short hip at
+  [97 Garden St](https://burhanazeem.github.io/open-cambridge/walk.html#F_756573_2965173~roof~row-2158).
+  The end slopes rise about 0.84 ft per foot of run and the sides
+  about 0.58 ft. Each side meets the same short ridge.
+- Look for the pale offset cap on the narrow gable at
+  [9 Sargent St](https://burhanazeem.github.io/open-cambridge/walk.html#F_755513_2968385~roof~row-2830)
+  and the raised edge along the low roof at
+  [86 Wendell St](https://burhanazeem.github.io/open-cambridge/walk.html#F_760644_2964454~roof~row-1912).
 - Follow the seams over both slopes behind
   [337 Walden St](https://burhanazeem.github.io/open-cambridge/walk.html#F_755171_2965424~roof~row-2242).
   In the 2023 aerial the exposed lines repeat about every 2.7 ft.
@@ -191,11 +211,75 @@ check on the roof outlines and visible details. Thirty-three of the
 new buildings share a parcel with a saved house model. The smallest
 checked gap to those models is 4.5 ft.
 
+### Fitting individual slopes on 17 City footprints
+
+For seven hips, seven gables and three single slopes, the City
+supplies a plan and height without a solid. [The survey](slopes.py)
+starts each pitch at the nearest eave and fits it to the 2021 laser
+heights above the terrain used in Walk. It then reassigns each return
+to the lowest of the fitted planes and repeats until the folds hold
+still. The two sides of a gable can differ in pitch. A tilted crest
+can also run obliquely across the plan. The drawing splits the walls
+and roof along those folds and retains every point of the outline.
+
+The fit uses alternating three-foot squares. Each pitch needs nine
+returns within 0.34 ft, at least three on each half. The good points
+must span 14 of 16 cells and three in every quarter. Each half needs
+at least 83 percent within tolerance, a median error at most 0.157 ft
+and at least 0.11 ft better than the flat extrusion. The 90th percentile
+must also hold or improve. A connected group of misses can still
+reject a fit. At 54 Garden St a band along one side needs a different
+pitch. At 160 River St a lower section would be lost.
+
+Across 1,930 returns set aside from the height fit the median of
+the 17 roof medians falls from 2.323 to 0.056 ft. At 97 Garden St
+the difference on 170 points falls from 5.299 to 0.056 ft. These
+checks helped select the drawings. They measure agreement with the
+same scan. Four City flights from 2018 through 2026 provide a second
+look at the outlines, cover and approaches. Three roofs keep the
+ordinary palette where later photographs are inconclusive. Nine new
+neighbor checks retain separate buildings on the same lot.
+
+### Changes of pitch and lower additions on five more footprints
+
+The 2021 scan shows where a simple ridge or hip would miss part of
+the roof. [The profile fit](folded.py) uses a continuous slope between
+each pair of breaks. At St Sauveur the breaks are roughly two feet
+either side of the ridge. At Garden one slope changes again about
+2.2 ft from the ridge. At River, Lexington and Fenno, a separate lower
+roof follows a return in the outline. Only the height difference
+between the two edges gets a wall. At Lexington, few points land
+on the short hips. The two ends share an estimated slope. Each end
+needs at least four points within 0.34 ft, including two fitting
+points and one reserved point.
+
+The main sample starts 1.2 ft inside the footprint. To resolve the
+narrower wings, a second sample starts 0.35 ft inside the outline
+and 0.11 ft inside the wing. Both use the same alternating three-foot
+squares. The second sample helps check the wing separately. It adds
+no points to the overall comparison. Each side of a break and each
+wing needs at least three good interior points per half of the scan.
+For each half, at least 88 percent of all interior points must agree
+within 0.34 ft. The median must be at most 0.14 ft and improve by
+at least 0.10 ft, with no loss at the 90th percentile.
+
+On 632 interior returns reserved from the height fit, the median of
+the five median absolute vertical differences falls from 1.548 ft
+to 0.044 ft. The largest remaining difference is about a foot at
+Garden. The same survey informed the choice of profiles and breaks.
+The four aerial dates help check that the outlines and details persist.
+Four of the five lots have saved house models. The closest gap is
+9.5 ft at Fenno.
+
 ### Approaches and covers
 
-Paving supports 131 illustrative panel openings, including 28 in the
-second survey, three on the ten additional City roofs and 16 on the
-53 roofs with individual pitch readings.
+Paving supports 137 illustrative panel openings, including 28 in the
+second survey, three on the ten additional City roofs, 16 on the
+53 roofs with individual pitch readings, four on the 17 footprints
+and two at River and Garden. At River the low addition leaves room
+for long horizontal panels. The gable at Garden takes paired doors.
+At 155 Lexington Ave the drive reaches the wall but the eave leaves
+too little room above a panel. That end stays closed.
 The driveway must have a continuous clear run and
 terminate at a single suitable wall. The wall, slope at the sill,
 headroom, adjacent roofs and mapped fences are checked again in Walk.
@@ -237,6 +321,15 @@ Larch Rd. The position is an estimate. The source tree stays intact.
 The test checks the leaves against both roofs at all three distances.
 City street trees retain their shapes.
 
+On 15 of the 17 footprint drawings, 21 more yard crowns need clearance.
+At 17 Buckingham St the estimated 2.64 ft diameter trunk flares into
+a wall 1.57 ft from its center. The vegetation at 4 to 8 ft above
+the site clusters farther southwest. The drawing moves the trunk
+0.5 ft west and 0.3 ft south. The exact location is uncertain.
+At all three levels of detail the tests clip the full wood and leaf
+triangles against each roof pitch and the approaches. A distant
+leaf card can cut through an eave even when its corners lie outside.
+
 For example, at 234 Concord Ave (row 2011) the generated leaves used
 to cross the door. Between 3 and 12 ft behind the front wall,
 the 2021 scan has 268 building returns at the flat roof and 101
@@ -248,13 +341,20 @@ The test checks the resulting leaves against the buildings on Walk's
 terrain. This is a drawing choice. A scan cannot resolve every twig
 or show all the pruning since 2021.
 
+Eight more yard trees have adjusted lower sprays beside the five
+roofs. A ninth, already fitted for Lawn Street, needs clearance over
+the St Sauveur gambrel in the distant view too. At Garden the wall
+turns 5.5 ft from a small tree. The northwest, west and southwest
+reaches are limited to 4, 3 and 3.5 ft to clear the wall and trim.
+These are estimates. The nine trunks keep their original positions.
+
 ### Roof finishes
 
-City aerials inform 242 roof colors. Two image dates help reject strong
+City aerials inform 261 roof colors. Two image dates help reject strong
 shadows and changes in cover. [Individual observations](evidence.json)
 record exceptions, including 34 sites withheld from the older scan
 because of apparent changes, occlusion or uncertain identity. An omission
-does not establish demolition. On 39 roofs the drawings include small
+does not establish demolition. On 53 roofs the drawings include small
 features such as curbs, a raised object, coping and seams. Each full
 span must fit a surface of the displayed mesh after rounding. Relief,
 material and the function of any raised feature remain uncertain.
@@ -303,9 +403,9 @@ node viewer/circuit-build.mjs
 python3 check_project.py --viewer
 ```
 
-For the 816 candidates after checking the new neighbors,
-1,567 USGS tiles gave
-`5c3cfaa10250cf0fcbde4e5c4821f0da8e44bfec6b82fa8746dc54ff03961430`.
+For the 830 candidates after checking the new neighbors,
+1,582 USGS tiles gave
+`10b0f1a4c86524cfabd11fc04f28dada3d31347ec85c0b27e29bd89710c9e872`.
 The 92 paired image files used here gave
 `8f5371218fb1c3091d23e5ffc249e2c6e82e5d3e219c3cabf79dbe5e04ccaf27`.
 Check new images before repeating any manual reading.
@@ -327,6 +427,20 @@ evidence rules out guessing an opening from the paving alone.
 The optional ninth field in a
 drawing stores the source peak, illustrated peak and ridge offset in
 twentieths of a foot. Positive offsets run left of the roof axis.
+For a footprint with individual slopes the ninth field instead holds
+the original height, exact City ring, peak and lowest eave in feet,
+and a list of `planes`. For local distances east and north of the
+center of the ring's axis-aligned bounds, compute
+`(a * east + b * north + c) / 100000` feet for each triple.
+Take the minimum. A changed ring, height or new City mesh disables
+that illustration.
+For a change of pitch or a lower addition, `profile` identifies
+the form and `sections` replaces `planes`. Each section lists
+east, north and height in hundred-thousandths of a foot. Horizontal
+coordinates use the Walk origin and heights start at the building
+seat. Matching edges meet at a fold or bound the exposed wall between
+the two roof levels. [The renderer](sections.mjs) checks the panel
+planes, perimeter and total area before applying the drawing.
 On an adjusted City mesh the ninth field holds the vertex and index
 signature, original base in feet and either a signed vertical offset
 in twentieths of a foot or a list of `facets`. Each item in that list

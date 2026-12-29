@@ -2,6 +2,19 @@ import { gates as harvard } from "./neighborhood-harvard-gates.mjs";
 
 export const gates = [
   ...harvard,
+  // The wall at 51 Moulton follows the low leg of the switchback.
+  // At 59 the mapped fences are the two edges of the entrance ramp.
+  { row: 12324, id: 6567, kind: "WALL", path: [-100457, 47780, -100280, 47760], segment: 0, from: 0, to: 1 },
+  { row: 12450, id: 9054, path: [-97632, 48905, -97635, 48976], segment: 0, from: 0, to: 1 },
+  { row: 12450, id: 9055, path: [-97579, 48908, -97583, 48979], segment: 0, from: 0, to: 1 },
+  { row: 12450, id: 9056, path: [-98043, 48928, -98220, 48915], segment: 0, from: 0, to: 1 },
+  { row: 12450, id: 9057, path: [-98342, 48871, -98049, 48877], segment: 0, from: 0, to: 1 },
+  // At 30 Spinelli the two short returns sit on the side deck.
+  // Draw the rail at deck height with gaps for both lateral flights.
+  ...[
+    [17915, [-110948, 50240, -110942, 50268, -110837, 50244]],
+    [17916, [-110748, 50224, -110743, 50223, -110757, 50151]],
+  ].flatMap(([id, path]) => [0, 1].map((segment) => ({ row: 12470, id, path, segment, from: 0, to: 1 }))),
   // The white front pickets at 49 Hancock follow one existing length.
   // Keep the three side lengths, the gate and the driveway fence.
   {
@@ -79,10 +92,11 @@ export function gateOpenings(sites, gates) {
   }
   if (!cuts.size) return;
   return (id, kind, path) => {
-    if (kind !== "FENCE" || !cuts.has(id)) return;
+    if (!cuts.has(id)) return;
     const matched = cuts
       .get(id)
-      .filter((gate) => gate.path.length === path.length && gate.path.every((a, i) => a === path[i]));
+      .filter((gate) => (gate.kind ?? "FENCE") === kind && gate.path.length === path.length &&
+        gate.path.every((a, i) => a === path[i]));
     if (!matched.length) return;
     const parts = [];
     let run = path.slice(0, 2);

@@ -20,7 +20,6 @@ export function roofFinish(material, mixed = false) {
   const compile = material.onBeforeCompile;
   const key = material.customProgramCacheKey();
   material.customProgramCacheKey = () => key + "-roof-scan-" + Number(mixed);
-  if (mixed) material.defaultAttributeValues = { roofCourse: [0] };
   material.onBeforeCompile = function(shader, renderer) {
     compile.call(this, shader, renderer);
     const relief = graphics !== "light";

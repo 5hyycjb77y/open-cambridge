@@ -149,9 +149,8 @@ export function distantWindows(body, wood, shape) {
   shadeArchitecture(mat, "facade");
   const compile = mat.onBeforeCompile;
   mat.customProgramCacheKey = () => "oc-cladding-windows";
-  // The short strips used on hills have no openings and no frame attribute.
-  // The missing fourth component defaults to 1 in WebGL. Only walls
-  // tagged with an explicit zero have a matching set of 3D windows.
+  // Both the house batch and hillside strips supply frame colors.
+  // Only an explicit fourth component of zero signals matching 3D windows.
   mat.defaultAttributeValues.framePaint = [1, 1, 1];
   mat.onBeforeCompile = (shader) => {
     compile(shader);

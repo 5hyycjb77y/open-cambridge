@@ -11,6 +11,18 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // The default view at 59 Moulton shows a service door at the back.
+  12450: [-9698,4806,-9827,4898],
+  // The intervening building hides 733 Concord from the avenue.
+  12401: [-11324,4723,-11228,4768],
+  12470: [-11251,5046,-11171,5028],
+  12522: [-11238,5104,-11166,5088],
+  12548: [-11235,5117,-11276,5126],
+  // The two-tier canopy faces the courtyard on Hurley.
+  15020: [9120,-3588,9121,-3525],
+  // The City address point falls near the east shutter. Face the
+  // red canopy and double door at the west end on Charles instead.
+  14907: [6656,-3427,6648,-3458],
   // The parcel pin faces the side drive. Keep the post and the
   // timber entrance in view on the narrow portrait screen.
   5155: [775,-3629,756,-3610],

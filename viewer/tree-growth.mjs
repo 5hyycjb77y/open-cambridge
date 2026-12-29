@@ -240,11 +240,15 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
 
   // An old tree was once a young one. Size runs from 0 to 1 as the tree grows to
   // today's crown. born holds the size at which each piece of wood appeared.
+  // The end of a shoot has three terminal sprays that never
+  // carry another branch. Keep them off the next wood search.
+  const forks = [];
   const stem = new Set([0]), born = [0], length = [0], main = [0], way = [[0, 1, 0]];
   // main numbers the main limb each piece belongs to. 0 is the trunk.
   let limbNumber = 0;
   const put = (x, y, z, p, size) => {
     const dx = x - X[p], dy = y - Y[p], dz = z - Z[p], l = Math.hypot(dx, dy, dz) || 0.01;
+    if (size <= 1 && y >= fork) forks.push(X.length);
     born.push(size);
     main.push(main[p] || limbNumber);
     length.push(length[p] + l);
@@ -286,10 +290,13 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     for (let i = 1; i <= n; i++) {
       // Hermite curve that starts along dir and arrives heading outward.
       const t = i / n, a = t * (1 - t) ** 2, b = t * t * (3 - 2 * t), c = t * t * (t - 1);
-      const w = Math.sin(t * Math.PI) * wave, p = [0, 1, 2].map((k) => dir[k] * l * keep * a * 1.6 + q[k] * (b + a * (1 - keep) + c));
+      const w = Math.sin(t * Math.PI) * wave, along = b + a * (1 - keep) + c;
+      const px = dir[0] * l * keep * a * 1.6 + q[0] * along;
+      const py = dir[1] * l * keep * a * 1.6 + q[1] * along;
+      const pz = dir[2] * l * keep * a * 1.6 + q[2] * along;
       const jog = i < n ? step * 0.07 : 0;
-      at = put(x + p[0] + Math.sin(turn + t * 5) * w + (rand() - 0.5) * jog, y + p[1] + Math.sin(turn * 2 + t * 6) * w * 0.7 + (rand() - 0.5) * jog,
-        z + p[2] + Math.cos(turn + t * 4) * w + (rand() - 0.5) * jog, at, first + (last - first) * t);
+      at = put(x + px + Math.sin(turn + t * 5) * w + (rand() - 0.5) * jog, y + py + Math.sin(turn * 2 + t * 6) * w * 0.7 + (rand() - 0.5) * jog,
+        z + pz + Math.cos(turn + t * 4) * w + (rand() - 0.5) * jog, at, first + (last - first) * t);
     }
     return at;
   };
@@ -348,9 +355,11 @@ export function growTree(size, habit = "rounded", seed = 1, detail = 1) {
     const slope = ((rule.low + ((rule.high - rule.low) * Math.max(0, p[1] - size.base)) / crown) * Math.PI) / 180;
     const own = ((0.7 + 0.28 * rule.leader) * out) / (out + widest * 0.15);
     const side = ((1 - own) * out) / far + own * Math.sin(slope), f = [(p[0] / out) * side, ((1 - own) * (p[1] - fork * 0.7)) / far + own * Math.cos(slope), (p[2] / out) * side];
-    for (let i = 1; i < X.length; i++) {
+    for (let j = 0; j < forks.length; j++) {
+      const i = forks[j];
+      if (born[i] > t) continue;
       const dx = p[0] - X[i], dy = p[1] - Y[i], dz = p[2] - Z[i], d2 = dx * dx + dy * dy + dz * dz;
-      if (d2 > least * least || born[i] > t || Y[i] < fork) continue;
+      if (d2 > least * least) continue;
       const d = Math.sqrt(d2) || 0.01, w = way[i];
       // Shoots grow only so fast. Wood that is too young could not have got here in
       // time, which stops twigs creeping around the outside of the crown.

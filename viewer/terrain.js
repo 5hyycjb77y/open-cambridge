@@ -1055,6 +1055,11 @@ function wallMesh({ pos, uv, color, rows, bases }, material, name) {
   g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
   g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
   g.setAttribute("color", new T.Float32BufferAttribute(color, 3));
+  // The window shader also draws the short strips below a hill. Bind
+  // white explicitly so the frame color cannot leak into the next wall's
+  // eave height through a shared WebGL attribute slot. RGB implies A = 1.
+  if (material.defaultAttributeValues?.framePaint)
+    g.setAttribute("framePaint", new T.BufferAttribute(new Uint8Array(pos.length).fill(255), 3, true));
   if (bases) g.setAttribute("wallBase", new T.Float32BufferAttribute(bases, 1));
   g.computeVertexNormals();
   const mesh = new T.Mesh(g, material);

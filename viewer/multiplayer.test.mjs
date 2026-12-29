@@ -43,6 +43,21 @@ test("the public site keeps invites local, with a loopback relay only for local 
   assert.equal(allowedRelay("wss://example.org/room"), null);
 });
 
+test("rooms exchange the original outfit in both directions even with a local dog", () => {
+  // Captured from the 13-field writer before companion links were added.
+  const legacy = "2.3.6.1.3.4.0.1.0.0.0.19.12";
+  const outfit = { ...defaultLook, top: "polo", hair: "crop", scarf: true, belt: true, extraColor: 0x545a46 };
+  const received = decode(encode({ ...sample, look: legacy }));
+  assert.deepEqual(readCharacter(received.look), outfit);
+  for (const dog of ["none", "lab"]) {
+    const look = { ...outfit, dog };
+    const shared = sharedPose({ x: 1, y: 2, state: { yaw: 0 }, motion: { feet: null, speed: 0 },
+      walker: { look } }, () => 10);
+    assert.equal(decode(encode({ ...sample, ...shared })).look, legacy);
+    assert.equal(writeCharacter(look), dog === "lab" ? legacy + ".1" : legacy);
+  }
+});
+
 test("other players see the actual ride or commute mode and speed despite the shared car camera", () => {
   const camera = { car: true, pose: { lift: 10, heading: 1, speed: 12 } };
   const share = ride => sharedPose({ x: 1, y: 2, state: {}, ride, motion: { feet: null },
@@ -156,6 +171,15 @@ async function pair(relay) {
     a = { ...pose, mode: "bike", waveAt: Date.now(), bellAt: Date.now() };
     await until(() => received()?.bellAt === a.bellAt);
     assert.deepEqual(received(), { ...a, id: left.id });
+    // One client flies above the old cutoff and back. The other must see
+    // each altitude, even over the highest supported ground.
+    for (const z of [1999, 2000, 2001, 5200, 5370, 7200, 5200, 2001, 2000, 1999]) {
+      a = { ...pose, mode: "drone", z };
+      await until(() => received()?.z === z);
+      assert.equal(received().mode, "drone");
+    }
+    a = pose;
+    await until(() => received()?.mode === "walk");
     const countdown = { ...race, start: Date.now() + 450, splits: [], course: courses[1].id };
     a = { ...pose, mode: "drone", race: countdown };
     await until(() => received()?.mode === "drone");
@@ -174,6 +198,16 @@ async function pair(relay) {
     await until(() => !right.peers.size);
   } finally { links.forEach(l => l.close()); }
 }
+
+test("only drones get extra height and the ground floor stays bounded", () => {
+  for (const mode of ["drive", "walk", "bike", "row", "drone"]) {
+    const max = mode === "drone" ? 7200 : 2000;
+    const height = z => decode(encode({ ...sample, mode, z }), tick);
+    assert.equal(height(max).z, max);
+    assert.equal(height(max + .01), null);
+    assert.equal(height(-2000.01), null);
+  }
+});
 
 test("BroadcastChannel sends modes, events, one countdown and finish order", () => pair(""));
 test("two live clients synchronize through the loopback relay", async () => {

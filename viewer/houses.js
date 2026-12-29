@@ -184,7 +184,7 @@ class Batch {
     if (this.info) g.setAttribute("wallInfo", new T.Float32BufferAttribute(this.info, 2));
     if (this.frames) g.setAttribute("framePaint", new T.Float32BufferAttribute(this.frames, 4));
     g.setAttribute("normal", flatNormals(g.attributes.position.array));
-    const m = new T.Mesh(g, this.mat);
+    const m = new T.Mesh(g, this.roofFaces ? coursed : this.mat);
     m.userData.rows = new Uint32Array(this.owners);
     m.castShadow = m.receiveShadow = true;
     group.add(m);
@@ -213,7 +213,11 @@ function paintedHouse(group, list, row) {
 }
 const neutral = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
 neutral.userData.shared = true;
-roofFinish(neutral, true);
+// Constant vertex attributes belong to the WebGL context. A different
+// draw can change a missing roofCourse from zero to one between frames.
+// Only a batch with explicit per-vertex flags can use the roof shader.
+const coursed = neutral.clone();
+roofFinish(coursed, true);
 const rgb = (v, t = 1) => [v * t, v * t, v * t];
 function distanceTo(b, x, y) {
   return Math.hypot(
@@ -628,7 +632,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const walls = closeWork && !view.detailed ?
       workWalls.building(view, faces, levels, style, distance, streets) : null;
     const equipment = official && !own && !plain && !replaceFront && !aux && useCityRoof(b, design, display)
-      ? workRoofs.building(b, shape, size, trimDistance, false, design?.fanTops) : null;
+      ? workRoofs.building(b, shape, size, trimDistance, false, design?.fanTops, display) : null;
     const edge = closeWork && !housing ?
       roofs.building({...b, homeDetail:true}, shape, size, trimDistance, style) : null;
     if (housing && !aux && distance < (detail.residential ?? 230)) {

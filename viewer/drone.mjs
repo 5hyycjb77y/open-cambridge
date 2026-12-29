@@ -2,6 +2,8 @@
 // and yaw runs clockwise from grid north. The sticks follow the usual Mode 2 layout: the left stick
 // climbs and turns, the right stick flies forward, back and sideways. Let go and it holds its place.
 export const CEILING = 400; // ft above the ground, the usual U.S. limit for small drones
+// Optional Walk simulation range. Keep the original low-altitude controls.
+export const AIR_CEILING = 5200;
 export const GEAR = 0.4; // ft from the middle of the drone to its feet
 const RADIUS = 2, DECK = 4, G = 32.2;
 const PACE = {
@@ -44,7 +46,7 @@ export function column({ land, water = land, top = -Infinity }, z) {
   return { floor, ceiling, solid: false };
 }
 
-export function flyDrone(from, stick, dt, survey) {
+export function flyDrone(from, stick, dt, survey, highFlight = false) {
   const d = { ...from }, pace = stick.sport ? PACE.sport : PACE.normal;
   const here = (x, y) => column(survey(x, y), d.z);
   const active = !!(stick.climb || stick.turn || stick.ahead || stick.side);
@@ -65,8 +67,9 @@ export function flyDrone(from, stick, dt, survey) {
   d.vx += ax * dt;
   d.vy += ay * dt;
   if (!wx && !wy && Math.hypot(d.vx, d.vy) < 0.05) d.vx = d.vy = 0;
+  const boost = highFlight ? clamp((d.z - survey(d.x, d.y).land - 270) / 480, 0, 1) : 0;
   const lift = d.landed ? 0 : d.rise !== null ? Math.min(12, (d.rise - d.z) * 2.2 + 0.5)
-    : stick.climb * (stick.climb > 0 ? pace.climb : pace.sink);
+    : stick.climb * (stick.climb > 0 ? pace.climb : pace.sink) * (1 + boost * (stick.sport ? 8 : 5));
   d.vz += (lift - d.vz) * ease(4.5, dt);
   if (!lift && Math.abs(d.vz) < 0.02) d.vz = 0;
 
@@ -95,7 +98,7 @@ export function flyDrone(from, stick, dt, survey) {
     }
     const land = survey(d.x, d.y).land, { floor, ceiling } = here(d.x, d.y);
     d.z += d.vz * h;
-    const high = Math.min(land + CEILING, ceiling - GEAR);
+    const high = Math.min(land + (highFlight ? AIR_CEILING : CEILING), ceiling - GEAR);
     if (d.z > high) {
       d.z = Math.max(floor + GEAR, high);
       d.vz = Math.min(0, d.vz);
