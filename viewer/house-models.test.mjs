@@ -132,7 +132,7 @@ test("A model never replaces a protected drawing", async () => {
   // would hide two 2018 surveys and the newer 36-panel array. At 256 and
   // 251 Pearl it would hide two solar banks and a projected roof feature.
   const homeRoofs = JSON.parse(readFileSync(new URL("viewer/homes/roofs.json", root)));
-  for (const [row, banks] of [[13696, 2], [13716, 1], [13753, 11], [3808, 2], [3843, 1]]) {
+  for (const [row, banks] of [[13696, 2], [13716, 1], [13753, 11], [3808, 2], [3843, 1], [8101, 1], [8113, 2], [8117, 7]]) {
     const [id, , racks] = homeRoofs[row];
     assert.equal(cityWalls[row], id);
     assert.equal(racks.length, banks);
@@ -145,6 +145,9 @@ test("A model never replaces a protected drawing", async () => {
     assert.equal(saved.building_id, id);
     assert.equal(index.rows[row], undefined);
   }
+  assert.ok(index.rows[5442] && !ordinary.includes(5442), "Former secondary wing 5442");
+  assert.ok(index.rows[252] && !ordinary.includes(252), "15 Chalk rear model");
+  assert.ok(ordinary.includes(4338), "15 Chalk front house");
   // 5093 and 5086 have their own models. 5117 beside them stays eligible.
   for (const row of [5093, 5086]) assert.ok(index.rows[row] && !ordinary.includes(row), "Green Street model " + row);
   assert.ok(ordinary.includes(5117), "Green Street home 5117");

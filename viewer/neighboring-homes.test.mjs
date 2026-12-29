@@ -22,7 +22,14 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
     assert.equal(b[0], id);
     assert.equal(other.size, pairs.length);
     // A detached outbuilding has no residential drawing of its own.
-    assert.ok((selected.has(+key) || b[2] === "OUTBLDG") && separateBuildings(b, other, digest, parts));
+    // These City shells bound the shed lot at 138 Spring. Their checked
+    // gaps to both models on the parcel keep the detached drawing eligible.
+    const spring = (+key === 5305 && b[0] === "504-24") || (+key === 17142 && b[0] === "999-5031");
+    if (spring) {
+      assert.ok(!selected.has(+key) && b[5].some(([i]) => i === 4463));
+      assert.deepEqual([...other], [5368, 5374]);
+    }
+    assert.ok((selected.has(+key) || b[2] === "OUTBLDG" || spring) && separateBuildings(b, other, digest, parts));
     assert.ok(!separateBuildings(b, other, () => "changed", parts));
     assert.ok(!separateBuildings(b, new Set([...other, -1]), digest, parts));
     assert.ok(!separateBuildings(b, new Set([b[4]]), digest, parts));
@@ -33,9 +40,12 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
       assert.ok(byRow.get(n)[5].some(([i]) => b[5].some(([j]) => i === j)));
     }
   }
-  for (const n of [368, 820, 1295, 3924, 4162, 4413, 4917, 5062, 5442, 5634, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571]) {
+  // One shared wing spans a #289 main and a #306 wing. Both gaps matter.
+  assert.deepEqual(reviewed[5634].slice(1).map(([n]) => n), [520, 5663]);
+  for (const n of [4338, 5571, 15735]) assert.ok(selected.has(n));
+  for (const n of [368, 820, 1295, 3778, 3924, 4162, 4413, 4917, 5062, 5153, 5584, 5634, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
     const finish = match(byRow.get(n), P);
-    assert.ok(finish.wing && !finish.spec);
+    assert.ok(finish?.wing && !finish.spec, "Doorless wing " + n);
   }
   for (const n of [7062, 16836, 17585, 17611, 17616]) assert.ok(!selected.has(n));
 });

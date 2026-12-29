@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,570 are eligible and 3,450 emit a detail,
+December 23, 2026 snapshot, 3,370 are eligible and 3,257 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -23,13 +23,13 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 2,455 buildings have roof color estimates from paired flights or
+- 2,293 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52
   openings are drawn as roof lights. Lidar projections are capped shapes
   of uncertain purpose. Neither installations nor capacities are certified.
-- 22 upper roofs have a measured height correction in Illustrated.
+- 21 upper roofs have a measured height correction in Illustrated.
   `roof-levels.json` identifies the exact mesh, parcel links, original
   height cutoff, seated base and change in feet. Geometry keeps the
   source triangles. See [Roof heights](#roof-heights) below.
@@ -123,10 +123,9 @@ wing. All 128 automatic drawings that leave the list have a packed shape.
 Row 4882 rejoins the list after five parcel checks.
 
 The 157 new clearance checks cover 101 neighbors. The smallest gap is
-1.579 feet. The rear wing at 15 Chalk Street (252) crosses two modeled
-parcels. Its roof clears 4309 by 28.984 feet and 4382 by 28.128 feet.
-Row 252 has since been modeled itself, so that exception is retired. Wings 4162 and 4917 also clear
-their new neighboring models by more than ten feet.
+1.579 feet. Wings 4162 and 4917 clear their neighboring models by
+more than ten feet. The earlier gap checks for the rear wing at 15 Chalk
+Street (252) were retired when its own model became available.
 
 These are interpretations of assessor photos and laser data. Unseen
 sides may have estimated openings, including those at 35 William Street
@@ -152,24 +151,47 @@ its own measured model, so the two fallback checks for its previous City
 walls have been retired. The other 122 reviewed pairs remain. See the
 street study for the limits of the front, side and rear measurements.
 
-Of the 104 measured models in rows 3 to 3994, 97 appear in Walk and replace
-64 of these drawings. Another 42 entries, for 37 houses and five
-outbuildings, keep their drawings beside the models. The smallest gap is
-1.63 feet, at outbuilding 16554. Model 3880 keeps Walk's own openings,
-because its measured trim comes within a foot of 16554.
+### Pearl Street, Spring Street and the western neighborhoods
 
-The other seven keep City walls. `city-walls.json` holds 256 Pearl (3808)
-for its two 2018 solar banks and 251 Pearl (3843) for a projected roof
-feature. `neighbor-walls.json` holds 684, 985 and 2607, which come within
-1.31 feet of 6068, 0.83 of 7483 and 0.39 of 16556. It also holds 3817 and
-3857, which stand just under eight feet from the doorless wings 3811 and
-3860. All five neighbors keep their details.
+[#289](https://github.com/burhanazeem/open-cambridge/pull/289) adds 104
+records. Walk uses 97, including 49 with close details. The new model of
+15 Chalk Street replaces only the rear wing. The front house on 4338
+and shed on 246 retain their drawings. At 256 Pearl (3808) and 251 Pearl
+(3843), City surfaces support two surveyed solar banks and a projected
+roof feature. Five more records (684, 985, 2607, 3817 and 3857) retain
+City walls to protect neighbors. Model 3880 uses automatic openings
+because its measured trim comes within a foot of outbuilding 16554.
+
+[#306](https://github.com/burhanazeem/open-cambridge/pull/306) adds 276
+records. Walk uses 261, including 33 with close details. Eight keep
+surveyed roofs, six protect neighboring buildings and 5039 fails the
+deck fit. These holds preserve the wings at 61 Sixth Street and 129
+Spring Street, and the detached drawing at 138 Spring Street. The City
+wall on 5305 clears 5368 and 5374. Another wall on that lot (17142)
+would come within a foot of the replacement for 5305. The new models
+of 5496, 5500 and 5684 supply their own dormers. The model of 5867
+supersedes an earlier height correction.
+
+[#307](https://github.com/burhanazeem/open-cambridge/pull/307) adds 23
+records. Walk uses 20. The roof projection at 8 Irving Terrace (8101)
+and surveyed solar banks at 8 Fresh Pond Lane (8113) and 9 Adams
+Terrace (8117) remain on City surfaces. The 200 Brattle Street study
+uses design plans. The 5–7 Irving Terrace study interprets a mirrored
+plan. Finished work may differ.
+
+Across the three groups, all 264 automatic drawings leaving this list
+have replacement shapes. The 597 checked pairs include two independent
+neighbors of 5634. No model replaces a drawn home elevation. The numbers
+of records failing automatic review are 33, 58 and six respectively.
+The close drawings can include estimated openings, and blank walls can
+mean that photographs did not show those sides. See the individual
+model notes before interpreting a door, an opening or a color.
 
 ## Overlapping walls
 
 Some solids have almost coincident exterior faces. At 6 Holden St, two
 complete window grids and their trim were drawn in the same place.
-`overlap.json` identifies 46 reviewed rows by the source mesh signature
+`overlap.json` identifies 44 reviewed rows by the source mesh signature
 and all parcel links. A change to either disables the correction. The
 filter only applies to estimated openings on these houses. It leaves
 site-specific elevations and the source solids alone.
@@ -253,7 +275,7 @@ The entrance canopy at 329 Harvard has its own returns. Its clearance
 also has a lower bound when the terrain is level.
 
 `roof_levels.py` uses alternate five-foot grid cells to fit and check
-the offset. For these 22 selected roofs the median of the per-roof
+the offset. For the original 22 selected roofs the median of the per-roof
 median absolute errors fell from 2.18 to 0.22 ft on 32,909 held-out
 returns. This checks the vertical correction on these sites only.
 Selection included visual review of the surveys. It does not validate
