@@ -49,8 +49,15 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
   }
   // One shared wing spans a #289 main and a #306 wing. Both gaps matter.
   assert.deepEqual(reviewed[5634].slice(1).map(([n]) => n), [520, 5663]);
+  // These close wings keep their details beside bare models only.
+  const details = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
+  for (const [wing, model, gap] of [[6279, 6250, 5.185], [7009, 6958, 3.084]]) {
+    assert.ok(selected.has(wing));
+    assert.deepEqual(reviewed[wing].slice(1), [[model, gap, digest(model)]]);
+    assert.ok(!details[model]);
+  }
   for (const n of [4338, 5571, 15735]) assert.ok(selected.has(n));
-  for (const n of [368, 782, 820, 825, 1295, 3778, 3924, 4162, 4413, 4917, 5062, 5153, 5584, 5634, 6155, 6248, 6744, 6888, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
+  for (const n of [368, 782, 820, 825, 1295, 3778, 3924, 4162, 4413, 4917, 5062, 5153, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
     const finish = match(byRow.get(n), P);
     assert.ok(finish?.wing && !finish.spec, "Doorless wing " + n);
   }
