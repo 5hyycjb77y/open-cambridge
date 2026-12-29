@@ -67,6 +67,7 @@ import { marshPost } from "./marsh-post.mjs";
 import { parsons } from "./parsons.mjs";
 import { clark } from "./clark.mjs";
 import { hospitalYard } from "./hospital-yard.mjs";
+import { auburn } from "./auburn.mjs";
 
 const schedule = {
   3438: plaza,
@@ -102,6 +103,7 @@ const schedule = {
   7221: northCampus,
   7296: simoni,
   7683: clark,
+  7688: auburn,
   7717: parsons,
   7932: lowell,
   8160: macht,

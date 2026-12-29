@@ -14,6 +14,12 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    7688: (json.loads((ROOT / "viewer/civic/auburn-roof.json").read_text())["wall"],
+           {"canopy roof": (-136, -80, -20, -68), "ward roof": (-122, -103, -25, -86),
+            "upper roof": (-85, -119, 5, -110), "penthouse roof": (-95, -180, -17, -129),
+            "east roof": (-395, -52, -250, 13), "west wing roof": (107, -225, 130, -200),
+            "entrance": (-120, -67, -37, -63), "drive": (-116, -45, -35, -39),
+            "east walk": (-159, 51, -151, 71), "canopy edge": (-126, -84, -19, -81)}),
     15609: ([-6236.8, -1408.9, -.0404, -.9992],
             {"high edge": (-.75, -3, 18.1, -2), "low edge": (0, -11.65, 18.1, -10.85),
              "back": (-1.84, -14.5, 19, -12)}),
@@ -308,6 +314,9 @@ def compare():
                 check_rink(s, t, z - base, roof)
             if i in shady_sections.SECTIONS:
                 shady_sections.check(i, s, t, z, roof, base, cls, footprint)
+            if i == 7688:
+                from auburn import check
+                check(s, t, z, roof, cls)
             if i == 15609:
                 check_hospital_yard(s, t, z - base, roof, base)
             if i == 7683:
@@ -366,6 +375,14 @@ def compare():
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
                 if i in shady_sections.SECTIONS:
                     sample = shady_sections.samples(i, name, z, base, roof)
+                if i == 7688:
+                    from auburn import BASE
+                    if name.endswith("roof"):
+                        sample = roof
+                    elif name == "canopy edge":
+                        sample = (cls == 6) & (s % 6 >= 2) & (z - BASE > 40) & (z - BASE < 80)
+                    else:
+                        sample = (echo == 1) & (z - BASE > 10) & (z - BASE < 20)
                 if i == 15609:
                     sample = ((z - base > 7) & (z - base < 9)) if name == "back" else roof
                 if i == 7683:

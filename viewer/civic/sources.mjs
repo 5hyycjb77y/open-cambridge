@@ -226,4 +226,9 @@ export const sources = {
     "City of Cambridge · 2026 aerial, west yard",
     "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=754680,2961492,754860,2961672&bboxSR=2249&imageSR=2249&size=760,760&format=jpg&f=image",
   ],
+  7688: [
+    "Tsoi Kobus Design · Frank Stanton Building",
+    "https://tsoikobus.design/project_mah_stanton.html",
+    "330 Mt Auburn St",
+  ],
 };

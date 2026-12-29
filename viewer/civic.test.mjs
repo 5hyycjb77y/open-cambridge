@@ -3796,3 +3796,138 @@ test("the West Garage yard shelter keeps the mapped ring and pitches away from t
     assert.ok(box.some(([x, y, d, w, h]) => Math.abs(y - 7.958) < 0.002 && d < -12 && w > 20 && h < 0.52));
   }
 });
+
+test("Mount Auburn keeps its single City identity across the four main wings and both garages", () => {
+  const { model, display, study, b } = rows.get(7688);
+  const size = dimensions(model);
+  assert.equal(b[0], "330-3");
+  assert.equal(model.vertices.length, 1121 * 3);
+  assert.equal(model.index.length, 1745 * 3);
+  assert.equal(display.vertices.length, 1220 * 3);
+  assert.equal(display.index.length, 1802 * 3);
+  assert.notEqual(model.vertices, display.vertices);
+  assert.notEqual(model.index, display.index);
+  assert.equal(study.displayShape(model, { ...size, base: size.base + 0.1 }), model);
+  const other = { ...model, vertices: model.vertices.with(527 * 3 + 1, model.vertices[527 * 3 + 1] - 0.25) };
+  assert.equal(study.displayShape(other, size), other);
+  const levels = display.vertices.filter((_, i) => i % 3 === 2).map((h) => h - size.base);
+  for (const [y, n] of [
+    [14.923, 9],
+    [14.956, 9],
+    [15.087, 9],
+  ])
+    assert.equal(levels.filter((h) => Math.abs(h - y) < 0.0007).length, n);
+  for (const [d, phone] of [
+    [0, false],
+    [86, true],
+    [211, false],
+    [390, true],
+  ]) {
+    const all = trace(7688, d, phone);
+    const entry = all.find((q) => q.f.front);
+    const signs = all.flatMap(({ sign }) => sign.map((s) => s[5]));
+    for (const label of [
+      "MAIN ENTRANCE",
+      "MEDICAL OFFICE",
+      "NEEDHAM ENTRANCE",
+      "WEST GARAGE",
+      "MOUNT AUBURN HOSPITAL",
+    ])
+      assert.ok(signs.includes(label), label);
+    assert.equal(entry.f.recess, 24.51);
+    assert.equal(entry.clearGlass.filter((a) => a[4] === 7.755).length, d < 266 ? 12 : 0);
+    assert.equal(entry.clearGlass.filter((a) => a[4] === 7.366).length, d < 183 ? 3 : 0);
+    assert.equal(all.filter((q) => q.f.walkLevel).length, 2);
+    const deck = entry.form.filter(([, , c]) => c === 0x9d9c94);
+    assert.ok(deck.length >= 60);
+    const office = all.find((w) => w.sign.some((a) => a[5] === "MEDICAL OFFICE"));
+    assert.equal(office.glass.filter(([x, y]) => y >= 38).length, 12);
+    assert.equal(office.column.filter(([, y, z, d, h]) => h > 40 && d === 0.376).length, 2);
+    assert.equal(typeof office.f.recess, "function");
+    assert.ok(
+      office.apron.some(
+        ([path, tint]) => tint === 0x747471 && path[0][0] < -80 && path[1][1] <= -23.43 && path[2][1] > 52,
+      ),
+    );
+    const arcade = all.find(({ f }) => Math.abs(f.w - 148.64) < 0.1 && Math.abs(f.base - 7.66) < 0.1);
+    assert.ok(
+      arcade.box.some(
+        ([x, y, z, w, h, d]) =>
+          x - w / 2 <= 0 && x + w / 2 >= arcade.f.w && y < 0 && y + h >= 0 && z + d / 2 >= 0 && z - d / 2 <= -23.43,
+      ),
+    );
+    for (const { form, glass, clearGlass } of all) {
+      for (const [poly, z] of form)
+        assert.ok(Number.isFinite(z) && poly.length >= 3 && poly.flat().every(Number.isFinite));
+      for (const [x, y, z, w, h] of [...glass, ...clearGlass])
+        assert.ok(Number.isFinite(x + y + z + w + h) && Math.min(w, h) > 0);
+    }
+  }
+});
+
+test("the two Stanton walks, office walk, crosswalk and drive meet the public grade", () => {
+  checkApproaches(
+    7688,
+    [
+      [
+        [17.54, 97.41],
+        [17.55, 72.1],
+        [20.91, 37.14],
+        [33.08, 26.27],
+        [54.159, 14],
+        [54.159, 2.54],
+      ],
+      [
+        [97.42, 89.74],
+        [102.1, 66.5],
+        [101.62, 47.34],
+        [91, 28],
+        [64.5, 17.1],
+        [44.92, 6.32],
+        [44.92, 2.42],
+      ],
+    ],
+    [
+      [-0.2, 55],
+      [125, 8],
+      [62, 87.1],
+    ],
+    [],
+    (f) => f.front,
+  );
+  checkApproaches(
+    7688,
+    [
+      [
+        [110.33, 103.781],
+        [111.75, 85],
+        [109.72, 55],
+        [109.1, 30],
+        [110.91, 4],
+        [111.14, -12],
+        [111.08, -39.44],
+      ],
+      [
+        [142, -23],
+        [134.62, -26.59],
+        [120.56, -27.662],
+        [110.433, -31.88],
+        [111.36, -38.8],
+      ],
+      [
+        [11.9, 96.4],
+        [12.22, 62.55],
+        [12.038, 27.67],
+        [11.65, 3.09],
+      ],
+    ],
+    [
+      [109, 97.32],
+      [52, -24],
+      [99, -54],
+      [128, -18],
+    ],
+    [],
+    (f) => !f.front && f.walkLevel,
+  );
+});

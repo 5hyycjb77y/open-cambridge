@@ -23,6 +23,7 @@ export const districtStops = [
   ["beginners", "Shady Hill · Beginners Building", 6269, -6801.08, -2358.48, 121.28, 5.79],
   ["classroom-boat", "Shady Hill · Grade III boat", 6629, -6731.61, -2108.55, 154.05, 4.99],
   ["arts-court", "Shady Hill · Music at the Arts Court", 6453, -7189.31, -2358.03, 37.7, 13.01],
+  ["stanton", "Mount Auburn Hospital · Stanton Building", 7688, -5953.82, -1271.47, -150.43, 14.49],
   ["st-john", "Society of Saint John the Evangelist", 6831, -3548, -2142, 50, 14],
   ["skating-club", "Cambridge Skating Club", 7713, -4396, -1266, 30, 9],
   ["longfellow", "Longfellow House", 8639, -3935, -535, 19, 6],
