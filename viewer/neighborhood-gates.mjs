@@ -15,6 +15,12 @@ export const gates = [
     [17915, [-110948, 50240, -110942, 50268, -110837, 50244]],
     [17916, [-110748, 50224, -110743, 50223, -110757, 50151]],
   ].flatMap(([id, path]) => [0, 1].map((segment) => ({ row: 12470, id, path, segment, from: 0, to: 1 }))),
+  // Only the end of this long run is visible as dark wire in the
+  // photograph of the little green building on Edmunds.
+  {
+    row: 3232, id: 7133, path: [-56498,77273,-56478,77258,-56444,76161,-56443,75367,-55743,75382],
+    segment: 3, from: .58, to: 1,
+  },
   // Across the surgery, the assessor photograph shows iron uprights.
   // The rest of this run crosses the hospital grounds to the east.
   ...[1,.37].map((to, segment) => ({

@@ -200,3 +200,16 @@ test("separate shared approaches retain the fence between the porches", () => {
     [20, 0, 100, 0, 100, 80],
   ]);
 });
+
+test("the wire above the Edmunds drive stops at the same survey point as the original pickets", () => {
+  const { id, path } = gates.find(g => g.id === 7133);
+  const cut = gateOpenings(new Map([[3232, civic[3232]]]), gates);
+  const [line] = cut(id, "FENCE", path);
+  assert.deepEqual(line.slice(0, -2), path.slice(0, -2));
+  assert.equal(line.at(-2), -56443 + .58 * 700);
+  assert.equal(line.at(-1), 75367 + .58 * 15);
+  assert.equal(cut(id, "WALL", path), undefined);
+  assert.equal(cut(id, "FENCE", path.with(0, 0)), undefined);
+  assert.equal(cut(8368, "FENCE", path), undefined);
+  assert.equal(gateOpenings(new Map([[875, civic[875]]]), gates)?.(id, "FENCE", path), undefined);
+});

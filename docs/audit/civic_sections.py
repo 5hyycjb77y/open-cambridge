@@ -14,6 +14,13 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    755: ([3960.2063, -2311.9414, .4078, .9131],
+          {"open treads": (11, 1, 14.8, 4.78), "landing": (15.3, 2, 20.35, 4.82),
+           "asphalt": (-4, -20, -1, -3), "rail line": (17.5, 4.6, 21, 39)}),
+    875: ([6286.8013, -1859.6809, .9851, -.172],
+          {"street edge": (2.13, -8.12, 2.8, -.4), "far edge": (12.15, -8.2, 13.59, -.5)}),
+    3232: ([-5604.3325, 7549.9287, .7072, .707],
+           {"walk": (3.46, .65, 5.1, 4.09), "roof screen": (3.2, -18, 9.62, -1.26)}),
     7688: (json.loads((ROOT / "viewer/civic/auburn-roof.json").read_text())["wall"],
            {"canopy roof": (-136, -80, -20, -68), "ward roof": (-122, -103, -25, -86),
             "upper roof": (-85, -119, 5, -110), "penthouse roof": (-95, -180, -17, -129),
@@ -314,6 +321,12 @@ def compare():
                 check_rink(s, t, z - base, roof)
             if i in shady_sections.SECTIONS:
                 shady_sections.check(i, s, t, z, roof, base, cls, footprint)
+            if i == 755:
+                from norfolk_trailer import check
+                check(s, t, z, roof)
+            if i == 875:
+                from jefferson import check
+                check(s, t, z, cls, echo, footprint)
             if i == 7688:
                 from auburn import check
                 check(s, t, z, roof, cls)
@@ -369,6 +382,10 @@ def compare():
             # Keep all first returns over paving, which can carry a variety of classes.
             for name, (left, back, right, front) in sections.items():
                 sample = roof if i == 16945 else echo == 1
+                if i == 755:
+                    sample = (z - base > 4.5) if name == "rail line" else (z - base < 3.65) & (z - base > -1.5)
+                if i == 3232:
+                    sample = (z - base < 2) if name == "walk" else (echo == 1)
                 if i == 13067 and (name.endswith("chair") or name == "west ledge"):
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:

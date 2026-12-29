@@ -231,4 +231,7 @@ export const sources = {
     "https://tsoikobus.design/project_mah_stanton.html",
     "330 Mt Auburn St",
   ],
+  755: property(4064),
+  875: property(184093),
+  3232: property(15518),
 };

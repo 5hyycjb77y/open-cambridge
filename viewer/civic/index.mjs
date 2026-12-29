@@ -68,8 +68,14 @@ import { parsons } from "./parsons.mjs";
 import { clark } from "./clark.mjs";
 import { hospitalYard } from "./hospital-yard.mjs";
 import { auburn } from "./auburn.mjs";
+import { norfolkTrailer } from "./norfolk-trailer.mjs";
+import { jefferson } from "./jefferson.mjs";
+import { edmunds } from "./edmunds.mjs";
 
 const schedule = {
+  755: norfolkTrailer,
+  875: jefferson,
+  3232: edmunds,
   3438: plaza,
   4557: korean,
   4638: moore,

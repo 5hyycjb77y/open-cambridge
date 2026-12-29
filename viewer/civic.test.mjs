@@ -14,7 +14,9 @@ import { buildingSite, createTerrain } from "./terrain.js";
 import { dimensions, wallPlanes, fallback } from "./building-geometry.mjs";
 import { ensureTiles, shellInputs } from "./houses.js";
 import { districtSeats, districtSites, districtStudy, stationWork, terraceLift } from "./districts.mjs";
-import { createWalls } from "./roam.mjs";
+import { createWalls, rejoin } from "./roam.mjs";
+import { createNavigator } from "./navigation.mjs";
+import { insidePolygon } from "./footprint.mjs";
 import { districtFrames, insideRing } from "./district-frames.mjs";
 import { drawnOnFootprint } from "./shared-peak.mjs";
 import { studies, draw } from "./civic/index.mjs";
@@ -34,11 +36,12 @@ const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
 const fetch = globalThis.fetch;
 const hospitalNeighbors = [];
 const courtNeighbor = [];
-let fieldShed, shopShell, lowellNeighbor;
+let civicNav, fieldShed, shopShell, lowellNeighbor;
 async function fixture() {
   globalThis.fetch = async (path) => new Response(read(path.split("?")[0]));
   try {
     const { B, P, streets, water } = await readCity();
+    civicNav = createNavigator(streets.paths);
     fieldShed = B.find((b) => b[4] === 657);
     courtNeighbor.push(...B.filter((b) => b[4] === 6393));
     hospitalNeighbors.push(...B.filter((b) => b[4] === 1095 || b[4] === 7916));
@@ -73,7 +76,8 @@ async function fixture() {
           ...(f.front ? { roof, walls: faces } : {}),
           rise: (x, z = 0) => terrain.elevationAt(f.X + x * f.u + z * f.v, f.Y + x * f.v - z * f.u) - ground,
         }));
-        return [n, { b, study, lot: P[b[5][0][0]][2], frames, display, model }];
+        const court = study.courtView ? { nav: civicNav, parking: streets.parking, walls: createWalls(B) } : null;
+        return [n, { b, study, court, lot: P[b[5][0][0]][2], frames, display, model }];
       }),
     );
   } finally {
@@ -3936,4 +3940,96 @@ test("the two Stanton walks, office walk, crosswalk and drive meet the public gr
     [],
     (f) => !f.front && f.walkLevel,
   );
+});
+
+test("Norfolk Street keeps a separate DPW trailer with six sashes, two condensers and a walkable timber stair", () => {
+  for (const mobile of [false, true]) {
+    const log = trace(755, 28, mobile);
+    const a = log.find((d) => d.f.front),
+      b = log.find((d) => d.f.w < 25 && d.f.bearing > 180);
+    assert.equal(a.glass.length, 5);
+    assert.equal(b.glass.length, 2);
+    assert.equal(log.flatMap((d) => d.glass).length, 7);
+    assert.deepEqual(
+      a.box.filter((v) => v[6] === 0x3a4144).map((v) => v[0]),
+      [5.011, 41.935],
+    );
+    assert.equal(log.flatMap((d) => d.column).filter((v) => v[5] === 0xe5b117).length, 3);
+    assert.equal(a.box.filter((v) => v[6] === 0x635c53 && v[4] === 0.117).length, 4);
+    assert.equal(log.filter((d) => d.f.walkLevel).length, 1);
+  }
+  checkApproaches(
+    755,
+    [
+      [
+        [5, 3.13],
+        [10.952, 3.16],
+        [15.18, 3.16],
+        [17.94, 3.16],
+        [17.94, 2.81],
+      ],
+    ],
+    [
+      [8, 2],
+      [21.5, 3],
+      [18, 6],
+    ],
+    [[17.94, 3.16, 2.586]],
+  );
+});
+test("Jefferson Street keeps its window on the drive side, round screen posts and the split parcel outline", () => {
+  const { b, study } = rows.get(875);
+  const [x, y, e, north] = study.streetView;
+  const stop = civicNav.nearest(x, y, { dx: e - x, dy: north - y, maxDist: 4 });
+  assert.equal(civicNav.sample(stop).name, "Marion St");
+  assert.ok(createWalls([b]).inside(e, north));
+  assert.equal(b[5].length, 2);
+  assert.equal(districtStudy(b.with(3, [])), undefined);
+  const log = trace(875),
+    front = log.find((d) => d.f.front),
+    drive = log.find((d) => d.f.bearing < 15);
+  assert.equal(log.flatMap((d) => d.glass).length, 1);
+  assert.equal(drive.glass.length, 1);
+  assert.equal(drive.column.length, 4);
+  assert.equal(front.column.length, 8);
+  assert.ok(front.box.length > trace(875, 230).find((d) => d.f.front).box.length + 55);
+  assert.equal(log.flatMap((d) => d.sign).length, 0);
+});
+test("Edmunds Street shows the two paint losses on the door end and one turning walk inside the fence", () => {
+  const log = trace(3232),
+    front = log.find((d) => d.f.front);
+  assert.equal(log.flatMap((d) => d.form).length, 50);
+  assert.equal(front.form.length, 50);
+  assert.equal(front.column.length, 10);
+  assert.equal(trace(3232, 275).flatMap((d) => d.form).length, 0);
+  assert.equal(log.flatMap((d) => d.apron).length, 1);
+  assert.deepEqual(front.apron[0][0].slice(3, 5), [
+    [13.089, 15.399],
+    [10.303, 17.074],
+  ]);
+  assert.equal(log.flatMap((d) => d.glass).length, 0);
+  assert.equal(front.box.filter((v) => v[6] === 0xb55737).length, 1);
+});
+
+test("civic court views open on mapped parking with a clear path back to the street", () => {
+  for (const { court, study } of rows.values()) {
+    if (!court) continue;
+    const { nav, parking, walls } = court,
+      [x, y, e, n] = study.courtView;
+    for (const a of [-3, 0, 3])
+      for (const b of [-3, 0, 3]) assert.ok(parking.some((r) => insidePolygon(r, 10 * (x + a), 10 * (y + b))));
+    const road = nav.sample(nav.nearest(x, y, { dx: e - x, dy: n - y }));
+    assert.ok(!walls.inside(x, y));
+    assert.equal(rejoin(walls, [x, y], road, 300).foot, null);
+  }
+  const {
+    court,
+    study: {
+      courtView: [x, y, e, n],
+    },
+  } = rows.get(755);
+  assert.equal(court.nav.sample(court.nav.nearest(x, y, { dx: e - x, dy: n - y })).name, "Norfolk St");
+  const yard = trace(755).find((a) => a.f.front);
+  assert.equal(yard.apron.filter((a) => a[3] === "asphalt").length, 2);
+  assert.equal(yard.apron.filter((a) => a[3] === "stripe").length, 7);
 });
