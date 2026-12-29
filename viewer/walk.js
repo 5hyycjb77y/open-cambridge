@@ -1581,8 +1581,14 @@ const droneRange = () => innerWidth < 700 ? 4500 : 9000;
 // On foot, on the bike or in a car the view runs down streets and over the river, so the rest of
 // the city matters there too. Buildings close by hide most of it, and a shorter reach is enough.
 const streetRange = () => farReach(innerWidth < 700);
-let farTiles = 0;
 const farStreets = () => !state.roof && !state.plain && !localView && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
+// Only settings that change the vertices or wall colors belong here.
+// The street grid changes height at the two raised bridge approaches.
+function distantStyle() {
+  const finish = (state.districts ? 1 : 0) | (state.textures ? 2 : 0);
+  if (!terrain.enabled) return finish;
+  return finish | 4 | (!state.plain && state.avenue ? 8 : 0) | (!state.plain && state.memorial ? 16 : 0);
+}
 function farCity(s) {
   const flying = !!ride?.drone, show = flying || farStreets();
   if (show && !beyond && (flying || !sceneBusy)) {
@@ -1591,6 +1597,9 @@ function farCity(s) {
     runSlices(farCitySteps({
       summer: summerPreview, describeTree,
       buildings: B, trees: streets.trees, from: [s.x, s.y], terrain, compact: innerWidth < 700, group: beyond,
+      range: flying ? droneRange() : streetRange(),
+      settings: distantStyle,
+      onChange: () => { if (beyond.parent) dirty = true; },
       heightOf: (b) => (state.districts ? districtHeight(b) : illustrationHeight(b)) || bankPeaks.get(b[4]) || 0,
       colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
     }), () => true).catch(console.error);
@@ -1598,14 +1607,17 @@ function farCity(s) {
   if (!beyond) return show;
   if (show !== !!beyond.parent) show ? city.add(beyond) : beyond.removeFromParent();
   const far = beyond.userData.city;
-  if (!show || !far) return show;
+  if (!far) return show;
+  if (!show) {
+    far.pause();
+    return false;
+  }
   if (shownBlock !== solids) {
     shownBlock = solids;
     far.hide([...(solids.userData.drawn ?? []), ...(skyline?.userData.modeled ?? [])]);
   }
   far.see(s.x, s.y, flying ? droneRange() : streetRange());
   far.tint(state.light === "autumn" ? 0xffb060 : 0xffffff);
-  farTiles = far.tiles.length;
   return true;
 }
 const pads = {};
@@ -3645,6 +3657,7 @@ function draw() {
   }
   if (onCampus && (wardrobe || costumed)) syncCostume();
   if(localView){
+    beyond?.userData.city?.pause();
     disposeMaterials(previousMaterials);
     localView.render(state);
     retiring.afterDraw();
@@ -4706,8 +4719,6 @@ function frame() {
   }
   moveWalker(dt);
   if (meetup?.frame(dt)) dirty = true;
-  // Show each part of the far city as it is ready.
-  if (beyond?.parent && beyond.userData.city?.tiles.length !== farTiles) dirty = true;
   const weatherFrame = liveLook && animateWeather(dt);
   if (summerBudget && summerBudget.sample(performance.now(), dirty && !document.hidden &&
       !building && !sceneBusy && !localView && !state.plain)) resolution();
