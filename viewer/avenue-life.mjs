@@ -3,6 +3,7 @@ import traffic from "../walk/parkway-traffic.json" with { type: "json" };
 // Only for the illustrative street layer. This snapshot does not modify the
 // navigation graph, camera, parking inventory or live transportation feeds.
 import * as T from "three";
+import { trimCells } from "./trim-cells.mjs";
 import { streetBodies } from "./street-bodies.mjs";
 import { createActor, poseActor, disposeActor } from "./vehicles.js";
 import { streetFigure } from "./streetside-figure.mjs";
@@ -61,11 +62,14 @@ export function selectFigures(x, y, mobile = false, overlap = 0) {
 }
 
 function* snapshot(group, figures, mobile, x, y, overlap) {
+  // In dense blocks one block-wide bounding sphere draws parked cars
+  // behind the viewer. Shorter groups also keep most indices at 16 bits.
+  const lots = overlap && figures.cars.length >= 6 ? trimCells(150) : null;
   const bodies = [],
     contacts = [];
   const up = new T.Vector3(0, 1, 0);
   for (const [kind, items] of [
-    // The stationary cars occupy an unchanged prefix of the index.
+    // In a mixed batch the stationary vehicles occupy the index prefix.
     // Switching a pedestrian's detail never reuploads the vehicles.
     ["car", figures.cars],
     ["ped", figures.people.concat(figures.distant)],
@@ -77,7 +81,7 @@ function* snapshot(group, figures, mobile, x, y, overlap) {
       const friend = walker && items.find((p) => p.id !== id && (p.a - a) ** 2 + (p.b - b) ** 2 < 4.1 ** 2);
       const angle = friend ? Math.atan2(friend.b - b, friend.a - a) + 0.17 : bearing;
       const heading = angle - Math.PI / 2;
-      if (bodies.length && bodies.length % 4 === 0) yield;
+      if (contacts.length && contacts.length % 4 === 0) yield;
       const detailRange = walker ? (mobile ? 36 : 60) : (mobile ? 75 : 165);
       function level(detail, distant, distance = Infinity) {
         return { body: portrait(kind, id, detail, distant), limit: distance * distance };
@@ -100,7 +104,8 @@ function* snapshot(group, figures, mobile, x, y, overlap) {
         if (nearest < middle) parts.push(level(false, false, middle));
         parts.push(level(false, true));
       }
-      bodies.push({ east: a, north: b, heading, height: walker ? step : 0, car: !walker, parts });
+      const batch = lots && !walker ? lots.at(a, b) : bodies;
+      batch.push({ east: a, north: b, heading, height: walker ? step : 0, car: !walker, parts });
       const scale = walker ? new T.Vector3(2.9, 1, 4.2) : new T.Vector3(8.9, 1, 18.8);
       contacts.push(
         new T.Matrix4().compose(
@@ -111,17 +116,18 @@ function* snapshot(group, figures, mobile, x, y, overlap) {
       );
     }
   }
-  if (!bodies.length) return;
+  if (!contacts.length) return;
   yield;
-  const { geometry, focus } = yield* streetBodies(bodies, x, y);
-  group.userData.focusFigures = focus;
-  const mesh = new T.Mesh(
-    geometry,
-    vehicleFinish(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), true),
-  );
-  mesh.name = "Mass Ave · illustrative pedestrians and parked cars";
-  mesh.castShadow = mesh.receiveShadow = true;
-  group.add(mesh);
+  const material = vehicleFinish(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), true);
+  for (const batch of lots ? [bodies, ...lots.lists()] : [bodies]) {
+    if (!batch.length) continue;
+    const { geometry, focus } = yield* streetBodies(batch, x, y);
+    if (batch === bodies) group.userData.focusFigures = focus;
+    const mesh = new T.Mesh(geometry, material);
+    mesh.name = batch === bodies ? "Mass Ave · illustrative pedestrians and parked cars" : "Mass Ave · parked cars";
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  }
 
   // Soft contact under feet and tires remains when phones drop cast shadows.
   const shadows = new T.InstancedMesh(

@@ -1,6 +1,6 @@
 import * as T from "three";
 
-// All pedestrians and parked cars in this block still share one draw.
+// Each batch of figures shares a draw.
 // The camera can only see one close-up in a set of disjoint view circles,
 // so those figures can reuse the same part of the vertex buffer.
 function reserve(actors) {
@@ -48,13 +48,15 @@ export function* streetBodies(actors, x, y) {
   const position = new Float32Array(3 * vertices), normal = new Float32Array(3 * vertices);
   const color = new Float32Array(3 * vertices), automobile = new Uint8Array(vertices);
   const index = new (vertices >= 65535 ? Uint32Array : Uint16Array)(capacity);
-  const dynamic = (buffer, n) => new T.BufferAttribute(buffer, n).setUsage(T.DynamicDrawUsage);
-  const updates = [dynamic(position, 3), dynamic(normal, 3), dynamic(color, 3)];
+  const first = actors.findIndex(actor => actor.parts.length > 1);
+  const usage = first < 0 ? T.StaticDrawUsage : T.DynamicDrawUsage;
+  const attribute = (buffer, n) => new T.BufferAttribute(buffer, n).setUsage(usage);
+  const updates = [attribute(position, 3), attribute(normal, 3), attribute(color, 3)];
   geometry.setAttribute("position", updates[0]);
   geometry.setAttribute("normal", updates[1]);
   geometry.setAttribute("color", updates[2]);
   geometry.setAttribute("automobile", new T.BufferAttribute(automobile, 1));
-  geometry.setIndex(dynamic(index, 1));
+  geometry.setIndex(attribute(index, 1));
 
   function choose(actor, east, north) {
     const d = (east - actor.east)**2 + (north - actor.north)**2;
@@ -130,7 +132,6 @@ export function* streetBodies(actors, x, y) {
 
   // Stationary drawings already have their final vertices and indices.
   // Skip their prefix on every frame.
-  const first = actors.findIndex(actor => actor.parts.length > 1);
   if (first < 0) return { geometry, focus() {} };
   let prefix = 0;
   for (let i = 0; i < first; i++) prefix += actors[i].active.body.index.count;

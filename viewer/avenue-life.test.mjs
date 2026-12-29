@@ -186,3 +186,36 @@ test("A block refresh cannot change nearby parked cars or standing pedestrians",
     dispose(arrived);
   }
 });
+
+test("parked rows outside the view can be culled without changing their draw as a pedestrian moves", () => {
+  const here = [-566.60, -2528.93], next = [-671.92, -2413.84];
+  const grade = { enabled: true, elevationAt: (x, y) => 38 + x * .013 + y * .002 };
+  for (const mobile of [true, false]) {
+    const group = new T.Group();
+    avenueLife(group, {}, ...here, mats, mobile, false, 155);
+    drapeDetails(group, grade);
+    const lots = group.children.filter(o => o.name === "Mass Ave · parked cars");
+    assert.ok(lots.length > 1);
+    const cars = selectFigures(...here, mobile, 155).cars;
+    assert.equal(group.userData.parkedCars.length, cars.length);
+    const expected = new Set(cars.map(c => [Math.floor(c.a / 150), Math.floor(c.b / 150)].join()));
+    assert.equal(lots.length, expected.size);
+    const versions = [];
+    for (const lot of lots) {
+      const g = lot.geometry;
+      g.computeBoundingSphere();
+      assert.ok(lot.frustumCulled && g.boundingSphere.radius < 180);
+      assert.ok(g.attributes.automobile.array.every(c => c === 1));
+      assert.equal(g.index.array.BYTES_PER_ELEMENT, 2);
+      assert.equal(g.drawRange.count, g.index.count);
+      assert.equal(lot.material, lots[0].material);
+      versions.push([g.index.version, g.attributes.position.version]);
+    }
+    group.userData.focusFigures(...next, grade);
+    for (const [i, { geometry: g }] of lots.entries()) {
+      assert.deepEqual([g.index.version, g.attributes.position.version], versions[i]);
+      assert.equal(g.index.updateRanges.length, 0);
+    }
+    dispose(group);
+  }
+});
