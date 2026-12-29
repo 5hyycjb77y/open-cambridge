@@ -274,7 +274,7 @@ test("each special street view starts on a mapped road and aims into the selecte
     const road = nav.nearest(x,y,{maxDist:4});
     assert.ok(road,String(row));
     if ([6990, 7140, 7282, 7290, 16715].includes(row)) assert.equal(nav.sample(road).name, "Cambridge St");
-    else if (row === 10288) assert.equal(nav.sample(road).name, "Huron Ave");
+    else if (row === 10288 || row === 10444) assert.equal(nav.sample(road).name, "Huron Ave");
     else if (row === 16803) assert.equal(nav.sample(road).name, "Concord Ave");
     else if (row === 17038) assert.equal(nav.sample(road).name, "Broadway");
     else assert.match(nav.sample(road).name,/^(Smith Pl|Fawcett St)$/);
@@ -846,6 +846,40 @@ test("Three Observatory Hill entrances follow separate walls of 209-23 on the sh
   const extras = (q) => q.boxes.filter(([, y, d]) => Math.abs(y - front.h) < 0.1 && d < -10);
   assert.equal(extras(row).length, 6);
   assert.equal(extras(trace({ ...front, roof: [] }, s, close)).length, 0);
+});
+
+test("The 148 Huron shop doors sit behind splayed glass on either side of a paneled entrance", () => {
+  const { frames, s } = cases.get(10444);
+  assert.equal(survey[10444][2].length, 1);
+  for (const mode of [close, { fine: false, dist: 335, mobile: true }]) {
+    const { panes, boxes, drawn, columns } = trace(frames[0], s, mode);
+    const entries = panes.filter((q) => q[5] === 3);
+    assert.equal(entries.length, 2);
+    assert.ok(entries[1][1] - entries[0][1] > 0.45);
+    for (const [cx, y, z, w] of entries) {
+      assert.ok(z < -2.96);
+      const returns = panes.filter(
+        ([x, , d, , , kind, , angle]) => kind === 6 && angle && Math.abs(x - cx) < 3 && d > z && d < 0,
+      );
+      assert.equal(returns.length, 2);
+      for (const [x, , d, width, , , , a] of returns) {
+        const dir = Math.sign(a);
+        const offset = (width / 2) * Math.abs(Math.sin(a));
+        assert.ok((cx - x) * dir > 0);
+        assert.ok(d + offset > -0.2 && Math.abs(d - offset - z) < 0.3);
+        assert.ok(Math.abs(x - cx) - (width / 2) * Math.cos(a) > w / 2);
+      }
+    }
+    const sides = panes.filter(([x, y, z]) => x > 14.98 && x < 21.39 && z < 0 && y < 4);
+    assert.equal(sides.length, 2);
+    assert.ok(sides.every(([x]) => Math.abs(x - 18.187) > 2));
+    assert.ok(boxes.some(([x, y, d, w, h]) => x === 18.187 && y < 1 && d < -0.9 && w > 3 && w < 3.4 && h > 6));
+    const caps = boxes.filter(([, , d, w]) => d < -55 && w === 1.859);
+    assert.equal(caps.length, mode.fine ? 2 : 0);
+    for (const [x, , d, w, , l] of caps) assert.ok(coversRoof(drawn, x, d, w, l));
+    assert.equal(columns.filter(([, , d]) => d < -15).length, mode.fine ? 2 : 0);
+    assert.ok(boxes.some(([, y, , w, h]) => w > 14 && w < 15 && Math.abs(y + h - 35.715) < 0.01));
+  }
 });
 
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {

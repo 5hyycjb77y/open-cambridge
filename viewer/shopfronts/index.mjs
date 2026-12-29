@@ -64,6 +64,7 @@ import { faialense } from "./faialense.mjs";
 import { huronShops } from "./huron-shops.mjs";
 import { marketCorner } from "./market-corner.mjs";
 import { observatoryShops } from "./observatory-shops.mjs";
+import { huronAntiques } from "./huron-antiques.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -132,4 +133,5 @@ export const studies = studiesFor(
   huronShops,
   marketCorner,
   observatoryShops,
+  huronAntiques,
 );
