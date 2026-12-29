@@ -66,11 +66,21 @@ test("Weld shares one registered photo sheet while leaving the existing solids a
   const [mesh] = group.children;
   const n = mesh.geometry.index.count;
   add({...front,front:false,w:25.5,X:-2683.8,Y:-3079.8});
+  add({...front,front:false,w:25.4,bearing:171,X:-2750,Y:-3172,u:-front.u,v:-front.v});
   assert.deepEqual(requests,["weld/details.webp"]);
   assert.equal(group.children.length,1);
   assert.equal(mesh.material.map,sheet);
   assert.ok(mesh.material.userData.sharedMap);
   assert.ok(mesh.geometry.index.count>n);
+  const {position,normal,uv} = mesh.geometry.attributes;
+  assert.equal(normal.count,position.count);
+  assert.equal(uv.count,position.count);
+  assert.ok(mesh.geometry.index.array.every(i=>i<normal.count));
+  // The last wall faces back across the river. New vertices must have
+  // their own lighting, including those beyond the first wall's buffer.
+  const direction = new T.Vector3().fromBufferAttribute(normal,0);
+  const opposite = new T.Vector3().fromBufferAttribute(normal,normal.count-1);
+  assert.ok(direction.dot(opposite)<-.999);
   assert.equal(mesh.userData.rows.length,mesh.geometry.index.count/3);
   assert.ok(mesh.userData.rows.every(n=>n===5365));
   assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite));
