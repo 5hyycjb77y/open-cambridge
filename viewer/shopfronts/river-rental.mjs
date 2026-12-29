@@ -118,7 +118,7 @@ function rooftop(f, p) {
 }
 
 const paving = 0x736f69,
-  paint = 0xd3d0bf;
+  paint = 0xf5efdc;
 
 function stripe(p, a, b, x, y, w) {
   const r = w / (2 * Math.hypot(y - b, x - a)),
@@ -139,6 +139,38 @@ function stripe(p, a, b, x, y, w) {
 // Each queue runs toward River. The last two stop short of Franklin
 // where the lot narrows. Keep the arrowheads off the sidewalk.
 function forecourt(f, p) {
+  // The two sidewalk edges miss the parking polygon by up to three
+  // feet. Both aerials show continuous paving across the driveway.
+  p.apron(
+    [
+      [-7.22, 2.81],
+      [-5.66, 2.7],
+      [-9.72, 54.55],
+      [-11.5, 53.79],
+    ],
+    0xaca28e,
+  );
+  p.apron(
+    [
+      [-11.5, 53.79],
+      [-9.72, 54.55],
+      [69.55, 21.26],
+      [74.3, 12.87],
+      [70.86, 21.32],
+      [-9.9, 55.53],
+    ],
+    0xaca28e,
+  );
+  p.apron(
+    [
+      [-7.04, 0],
+      [0, 0],
+      [0, 1.46],
+      [-5.66, 2.7],
+      [-7.22, 2.81],
+    ],
+    paving,
+  );
   p.apron(
     [
       [0, 0],
@@ -275,8 +307,8 @@ function endWall(f, p) {
   p.apron(
     [
       [0, 0],
-      [10.72, 0],
-      [10.72, 5.36],
+      [f.w, 0],
+      [f.w, 7.039],
       [0, 5.87],
     ],
     0xafa895,
