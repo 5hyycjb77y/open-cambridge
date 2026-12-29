@@ -40,8 +40,8 @@ export function marks(count) {
   return mesh;
 }
 
-export function riverCrews(scene, mobile = false) {
-  const fleet = crewFleet(scene), water = marks(900), reach = mobile ? REACH.mobile : REACH.desk, detail = mobile ? DETAIL.mobile : DETAIL.desk;
+export function riverCrews(scene, mobile = false, detailed = !mobile) {
+  const fleet = crewFleet(scene, 20, detailed), water = marks(900), reach = mobile ? REACH.mobile : REACH.desk, detail = mobile ? DETAIL.mobile : DETAIL.desk;
   water.name = "Wakes and puddles";
   fleet.group.add(water);
   // Where a blade leaves the water, out from the boat and along it.
