@@ -34,6 +34,23 @@ class Drives:
         self.drives = drives, geo.STRtree(drives)
         self.walks = walks, geo.STRtree(walks)
 
+    def apron(self, b, parcel, points):
+        """A traced surface can meet a sidewalk, but cannot establish access."""
+        pad = geo.Polygon(points)
+        lot = geo.union_all([polygon(poly) for poly in parcel[8]])
+        roof = ROOFS["footprint"](b)
+        if not pad.is_valid or pad.is_empty or not lot.covers(pad):
+            raise ValueError("Check the apron against the lot")
+        if pad.intersects(roof) or pad.distance(roof) > 0.25:
+            raise ValueError("Check the apron against the structure")
+        # Points in the drawing are rounded to hundredths of a foot.
+        region = pad.buffer(0.12)
+        walk = nearby(*self.walks, region)
+        drive = nearby(*self.drives, region)
+        if walk.is_empty or pad.intersection(walk).area > 0.01 or pad.intersects(drive):
+            raise ValueError("Reconcile the apron with mapped paving")
+        return points
+
     def opening(self, b, parcel, frames, approach=None):
         if not frames:
             return

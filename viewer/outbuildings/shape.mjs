@@ -1,9 +1,31 @@
 import { clippedRoof } from "../residential.mjs";
-import { fallback } from "../building-geometry.mjs";
+import { dimensions, fallback } from "../building-geometry.mjs";
+import { signature } from "../homes/roof-levels.mjs";
+
+// For a measured solid, keep the wall feet, plan, slopes and every
+// intermediate fold. Only the upper ring moves. A new tile, survey floor
+// or vertex between the ground and the eaves needs a fresh reading.
+function atLevel(b,model,level) {
+  const {base,offset}=level;
+  if (b[2]!=="OUTBLDG" || !b[6] || !model || !Number.isInteger(offset) ||
+      Math.abs(offset)<9 || Math.abs(offset)>55 ||
+      !Number.isInteger(level.signature) || signature(model)!==level.signature ||
+      dimensions(model).base!==base) return null;
+  const vertices=new Float64Array(model.vertices);
+  for (let i=2;i<vertices.length;i+=3) {
+    const z=vertices[i]-base;
+    if (z<=.5) continue;
+    const h=z+offset/20;
+    if (z<5 || h<4.8 || h>21) return null;
+    vertices[i]+=offset/20;
+  }
+  return {shape:{...model,vertices}};
+}
 
 // A second set of roofs has a height relative to Walk's terrain. Keep
 // the old peak as a guard. Only the Illustrated copy gets new vertices.
-export function surveyedRoof(b,form,angle,drop,level) {
+export function surveyedRoof(b,form,angle,drop,level,model) {
+  if (form==="mesh") return level && !angle && !drop ? atLevel(b,model,level) : null;
   if (!level) return drop ? {shape:pitchedOutbuilding(b,form,angle,drop)} : null;
   if (b[2]!=="OUTBLDG" || b[6] || b[3].length!==1 || b[3][0].length!==1 ||
       !Array.isArray(level) || level.length!==3 || !level.every(Number.isSafeInteger)) return null;
@@ -14,8 +36,8 @@ export function surveyedRoof(b,form,angle,drop,level) {
   return pitch(b,form,angle,drop,top/20,shift/20);
 }
 
-export function surveyedShape(b,form,angle,drop,level) {
-  return surveyedRoof(b,form,angle,drop,level)?.shape ?? null;
+export function surveyedShape(b,form,angle,drop,level,model) {
+  return surveyedRoof(b,form,angle,drop,level,model)?.shape ?? null;
 }
 
 export function pitchedOutbuilding(b,form,angle,drop) {

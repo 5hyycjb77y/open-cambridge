@@ -6,7 +6,7 @@ import numpy as np
 import shapely as geo
 from drive import Drives, fit, observed
 from fit import read
-from grade import fit_at_grade
+from grade import fit_at_grade, move_eaves
 from make_drawings import check_height, panel_span, place, ridge_bands
 
 
@@ -111,6 +111,24 @@ class TestSurvey(unittest.TestCase):
         drives.drives = indexed(a, geo.box(-5, 8, 5, 21))
         self.assertIsNone(drives.opening(building(), lot, both))
 
+    def test_traced_paving_stays_inside_the_lot_and_ends_at_the_walk(self):
+        lot = [None] * 8 + [[[[-200, -250, 200, -250, 200, 250, -200, 250]]]]
+        drives = Drives.__new__(Drives)
+        walk = [geo.box(-20, -23, 20, -20)]
+        drives.drives = [], geo.STRtree([])
+        drives.walks = walk, geo.STRtree(walk)
+        pad = [[-5, -8.1], [-5, -20], [5, -20], [5, -8.1]]
+        self.assertEqual(drives.apron(building(), lot, pad), pad)
+        for point in [[-21, -20], [-5, -21], [-5, -7], [6, -19]]:
+            with self.assertRaises(ValueError):
+                drives.apron(building(), lot, [pad[0], point, *pad[2:]])
+        with self.assertRaises(ValueError):
+            drives.apron(building(), lot, [[-5, -9], *pad[1:3], [5, -9]])
+        drive = [geo.box(-1, -17, 1, -16)]
+        drives.drives = drive, geo.STRtree(drive)
+        with self.assertRaises(ValueError):
+            drives.apron(building(), lot, pad)
+
     def test_inset_wall_requires_a_continuous_apron_to_the_drive(self):
         g = geo.box(-12, -8, 12, 8)
         f = [-12, -7, 0, -1, 24]
@@ -167,7 +185,9 @@ class TerrainTest(unittest.TestCase):
         result = fit_at_grade(self.site, data, self.frame())
         self.assertEqual(result.level, [240, 240, 0])
         self.assertAlmostEqual(result.check(12, self.frame())[1], 0)
-        self.assertIsNone(fit_at_grade(self.site, scan(lambda x, y: 12), self.frame()).level)
+        self.assertIsNone(
+            fit_at_grade(self.site, scan(lambda x, y: 12), self.frame()).level
+        )
 
     def test_disjoint_squares_check_the_fit_without_setting_its_height(self):
         data = scan(lambda x, y: 10.5)
@@ -202,6 +222,36 @@ class TerrainTest(unittest.TestCase):
         self.assertIsNone(result.check(12, frame))
         self.assertIsNone(fit_at_grade(mesh, data, self.frame(peak=10)))
 
+    def test_one_offset_follows_the_actual_old_and_drawn_triangles(self):
+        b = self.site[:-1] + [["existing"]]
+        reading = {"signature": 123, "base": 0}
+        for delta in (-1.5, 1.25):
+            data = scan(lambda x, y, shift=delta: gable(x, y) + shift)
+            held = np.sum(np.floor(data[:, :2] / 3), axis=1) % 2 == 1
+            check = held & (data[:, 3] == 6)
+            data[check, 2] += 0.08
+            fit = move_eaves(b, data, self.frame(), reading)
+            self.assertEqual(fit.level["offset"], round(20 * delta))
+            self.assertNotIn("offset", reading)
+            errors = fit.check(self.frame(), self.frame(peak=12 + delta))
+            np.testing.assert_allclose(errors, [abs(delta + 0.08), 0.08])
+            with self.assertRaisesRegex(ValueError, "facets disagree"):
+                fit.check(self.frame(), self.frame(peak=12 + delta, shift=0.6))
+            data[check, 2] += 0.85
+            self.assertIsNone(move_eaves(b, data, self.frame(), reading))
+
+    def test_a_new_pitch_or_incomplete_end_cannot_move_the_eaves(self):
+        b = self.site[:-1] + [["existing"]]
+        reading = {"signature": 123, "base": 0}
+        data = scan(lambda x, y: gable(x, y) - 1.5)
+        self.assertIsNone(move_eaves(self.site, data, self.frame(), reading))
+        self.assertIsNone(move_eaves(b, data, self.frame(high=18), reading))
+        self.assertIsNone(move_eaves(b, data, self.frame(high=np.nan), reading))
+        self.assertIsNone(move_eaves(b, data, self.frame(), dict(reading, base=0.1)))
+        self.assertIsNone(move_eaves(b, data[data[:, 0] < 4], self.frame(), reading))
+        data[(data[:, 3] == 6) & (data[:, 0] > 0) & (data[:, 1] > 0), 2] += 0.38
+        self.assertIsNone(move_eaves(b, data, self.frame(), reading))
+
     def test_narrowing_keeps_the_center_direction_and_approach(self):
         ends = [-500, -650, 460, 630]
         self.assertEqual(panel_span(ends, 15), [-470, -610, 430, 590])
@@ -212,6 +262,18 @@ class TerrainTest(unittest.TestCase):
 
 
 class CoverTest(unittest.TestCase):
+    def test_the_checked_rectangle_contains_both_end_seams(self):
+        points = [[x, y, 9] for y in (-6, 6) for x in (-8, 8)]
+        faces = np.array(points)[[[0, 1, 2], [1, 2, 3]]]
+        for count, expected in [(9, 116), (4, 45)]:
+            row = ["seams", 0, 0, count, 8, 1.42]
+            strip = place(row, faces, 0, np.zeros(2), 0)
+            self.assertEqual(strip[4], expected)
+            self.assertGreaterEqual(strip[4] / 10, (count - 1) * 1.42 + 0.166)
+            center = np.array([8 - (expected - 1) / 20, 0])
+            with self.assertRaisesRegex(ValueError, "roof boundary"):
+                place(row, faces, 0, center, 0)
+
     def test_cap_needs_two_opposed_planes_under_both_halves(self):
         points = [[x, y, 12 - abs(y) / 2] for y in (-8, 0, 8) for x in (-12, 12)]
         faces = np.array(points)[[[0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5]]]

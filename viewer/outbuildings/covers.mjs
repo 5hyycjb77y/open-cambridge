@@ -8,7 +8,12 @@ export function roofColor({sample},tint) {
   const [rgb,flat,material]=sample;
   const colors={ [flat ? "flat" : "pitched"]:channel(rgb,tint,flat) };
   if (sample[4]) colors.slope=bySlope(sample[4],tint);
-  else if (material==="sheet" || material==="pyramid" || material==="rim") {
+  else if (material==="folded") {
+    // One continuous cover, even where the crown of the barrel passes
+    // through the slope threshold for a low roof.
+    const surface={smooth:true,tint:colors.flat};
+    colors.slope=()=>surface;
+  } else if (material==="sheet" || material==="pyramid" || material==="rim") {
     const cover=material==="pyramid" ? "8f9391" : material==="rim" ? "797a73" : null;
     const surface={smooth:true,tint:cover ? channel(cover,tint,false) : colors.pitched};
     colors.slope=()=>surface;

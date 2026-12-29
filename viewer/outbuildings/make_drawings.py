@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import re
 import subprocess
 from collections import Counter
@@ -17,7 +18,7 @@ from scan_yards import HERE, ROOFS, targets
 from aerial import WIDTH, address, group_by_cell
 from drive import Drives
 from fit import read, rectangle, rotation
-from grade import fit_at_grade
+from grade import fit_at_grade, move_eaves
 from roof_colors import match, measure, patch
 from roof_fit import models, plane, top
 
@@ -95,7 +96,11 @@ def place(record, faces, base, center, angle):
         raise ValueError("A round mark needs equal spans")
     # Fit all ribs together including the two outer half seams. Test the
     # same rounded centers, widths and directions that Walk will draw.
-    if kind in ("ribs", "seams"):
+    if kind == "seams":
+        # End seams occupy 0.166 ft together beyond their centerlines.
+        # Test the rounded spacing and round the outer span outwards.
+        length = math.ceil(((count - 1) * round(rise * 100) + 16.6) / 10) / 10
+    elif kind == "ribs":
         length = (count - 1) * rise + 0.18
     else:
         length = count
@@ -126,19 +131,32 @@ def reviewed(b, record, frames):
     keep = (area > 0.0001) & (q[:, :, 2].max(axis=1) > base + 3) & (slope > 0.23)
     low = area[keep & (slope > 0.988)].sum() / area[keep].sum()
     material = record["cover"]
-    flat = material in ("flat", "pyramid", "rim")
+    flat = material in ("flat", "pyramid", "rim", "folded")
     mixed = material in ("rim", "pyramid")
-    if mixed and not 0.8 < low < 0.98:
+    if material == "folded":
+        # A barrel crown and a raised shed each have shallow upper
+        # panels and steep sides made of the same sheet material.
+        if not record.get("mesh") or not 0.08 < low < 0.92:
+            raise ValueError("Check the observed folds on the City solid")
+    elif mixed and not 0.8 < low < 0.98:
         raise ValueError("Missing the known change in roof pitch")
-    if not mixed and abs(low - int(flat)) > 0.08:
+    elif not mixed and abs(low - int(flat)) > 0.08:
         raise ValueError("Cover disagrees with the rendered roof material")
     result = [record["color"], int(flat)]
-    if mixed or material == "sheet" or "readings" in record:
+    if mixed or material in ("sheet", "folded") or "readings" in record:
         result.append(material)
     if "readings" in record:
-        angle, center, _ = rectangle(ROOFS["footprint"](b))
-        if angle != record["axis"]:
-            raise ValueError("Footprint axis changed")
+        g = ROOFS["footprint"](b)
+        if material == "folded":
+            # The measured panel direction can differ from the long
+            # footprint axis, particularly over a recessed bay.
+            angle = record["axis"]
+            uv = geo.get_coordinates(g.exterior) @ rotation(angle).T
+            center = (uv.min(axis=0) + uv.max(axis=0)) / 2
+        else:
+            angle, center, _ = rectangle(g)
+            if angle != record["axis"]:
+                raise ValueError("Footprint axis changed")
         details = []
         for reading in record["readings"]:
             args = (reading, q[keep], base, center, angle)
@@ -294,7 +312,10 @@ def drawings(cache, flights):
             continue
         scan = np.load(cache / "outbuildings" / f"{n}.npy")
         if n in graded:
-            fit = fit_at_grade(buildings[n], scan, original[n])
+            if "mesh" in review[n]:
+                fit = move_eaves(buildings[n], scan, original[n], review[n]["mesh"])
+            else:
+                fit = fit_at_grade(buildings[n], scan, original[n])
             if not fit or fit.form != review[n]["form"]:
                 raise ValueError(f"Review the terrain fit for {n}")
             if fit.level:
@@ -309,7 +330,8 @@ def drawings(cache, flights):
     accuracy, checked, count = [], [], 0
     for n, (_, drawn, _) in records.items():
         if n in graded:
-            pair = fits[n].check(buildings[n][1], records[n])
+            old = original[n] if buildings[n][6] else buildings[n][1]
+            pair = fits[n].check(old, records[n])
             if pair is not None:
                 checked.append(pair)
                 count += int(fits[n].test.sum())
@@ -377,6 +399,10 @@ def drawings(cache, flights):
             rows[n].append(doors.get(n))
         if n in levels:
             rows[n].append(levels[n])
+        if apron := review.get(n, {}).get("apron"):
+            if n not in levels or n in doors:
+                raise ValueError(f"Check the surveyed apron and access for {n}")
+            rows[n].append(drive.apron(buildings[n], lots[i], apron))
     return rows
 
 

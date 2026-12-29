@@ -11,6 +11,10 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // From Franklin, both canopied entrances face the camera across the lot.
+  4767: [1652,-4718,1592,-4748],
+  // The lot centre is behind the tree in the phone view.
+  14374: [3675,-4384,3699,-4394],
   // Look back along Huron to see both returns and the hanging sign.
   10444: [-5060,1684,-5018,1691],
   // Look between the street trees toward the deep entrance at 221.

@@ -390,7 +390,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       customHeight == null && !project && needsFittedRoof(b) ? cityFallback(b) : null;
     const pitch = !estimatedRoof && housing && !ready && !official && customHeight == null ?
       pitchedHouse(b, b[1] || estimate) : null;
-    const shape = ready ? null : upperRoof || official || roofFit || yard?.shape || estimatedRoof || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);
+    const shape = ready ? null : upperRoof || yard?.shape || official || roofFit || estimatedRoof || pitch || (project && kendallTiers(b)) || fallback(b, customHeight ?? estimate);
     const size = ready ?? dimensions(shape, design?.supported);
     const { h, drop } = size;
     if (drop > 0 || (!official && !b[1] && !design?.height))
