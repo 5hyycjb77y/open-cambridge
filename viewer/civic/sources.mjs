@@ -178,4 +178,5 @@ export const sources = {
     "Shady Hill School · The Green",
     "https://bbk12e1-cdn.myschoolcdn.com/22/photo/orig_photo2369579_13271844.JPG",
   ],
+  6195: ["Shady Hill School · The Beehive", "https://www.shs.org/about/our-campus"],
 };

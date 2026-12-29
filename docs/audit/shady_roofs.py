@@ -330,3 +330,67 @@ def green(s, t, height, roof, write=False):
     ], limit=2.1)
     section(6592, FOLDER / "green-roof.json", GREEN, old, faces, new,
             x, z, h, held, write, add=added)
+
+
+BEEHIVE = [-6877.6455, -2514.6365, .9781, .2081]
+
+
+def beehive(s, t, height, roof, write=False):
+    """Find the steps between the Beehive's separate sloping roofs."""
+    old, faces = city_mesh(6195, BEEHIVE)
+    assert old.shape == (64, 3) and faces.shape == (122, 3)
+    x, z, h = s[roof], t[roof], height[roof] - 5.315
+    held = (x + .721*z) % 6 < 2
+
+    # Order the returns across each step and find the cut that puts
+    # the fewest high or low points on the wrong side of it.
+    def step(left, right, back, front, axis, after):
+        take = ~held & (x > left) & (x < right) & (z > back) & (z < front)
+        order = np.argsort(axis[take])
+        values, high = axis[take][order], after[take][order]
+        assert min(sum(high), sum(~high)) >= 6
+        cost = high.cumsum()[:-1] + (~high)[::-1].cumsum()[::-1][1:]
+        return np.median(((values[:-1] + values[1:])/2)[cost == cost.min()])
+
+    west = step(19, 35, -49.2, -38.2, x, h > 27)
+    shoulder = step(53, 74, -33, -16, x, h < 19 - .37*z)
+    lip = step(67, 81, -39, -30, z, h < 31.5)
+    light = step(79, 88, -34.5, -31, x, h > 33)
+    end = step(85, 92, -35, -25, z, h < 33)
+    east = step(96, 119, -40, -34, z, h > 27.5)
+    eave = step(99, 119, -14, -8, z, h < 18)
+    # The right edge borders a gap in the returns. Take the last
+    # high return as a lower bound on the reach of the upper roof.
+    right = x[~held & (x > 88) & (x < 99) & (z > -46) & (z < -31) & (h > 30)].max()
+    assert 28 < west < 30 and 62 < shoulder < 64 and -36 < lip < -34
+    assert 84 < light < 86 and 93 < right < 96 and -31 < end < -28 and -38 < east < -37
+
+    assert -12 < eave < -11
+    # Keep the positions of every opening and the outline at grade.
+    # Split the high wall at the turn over the west doors, then carry
+    # the ridge out over the gap between the two field-side slopes.
+    new = old.copy()
+    new[[21, 23], 0] = west
+    new[[1, 3], 0] = shoulder
+    new[[0, 2, 4, 5], 0] = light
+    new[[6, 7, 11, 12], 0] = right
+    new[[4, 5, 6, 7], 1] = end
+    new[[11, 12, 39, 41], 1] = east
+    south = plane(x, z, h, ~held & (x > 66) & (x < 118) & (z > -27) & (z < -15))
+    level = south @ [93, eave, 1]
+    new = np.vstack([new, [old[20, 0], old[20, 1], 29.5], [west, old[20, 1], 29.5],
+                     [shoulder, lip, 33.4], [light, lip, 33.4], [west, old[20, 1], old[20, 2]],
+                     [shoulder, eave, level], [old[35, 0], eave, level]])
+    remove = [19, 21, 71]
+    add = [[19, 20, 64], [64, 20, 65], [65, 20, 68], [21, 65, 68],
+           [21, 68, 23], [20, 23, 68],
+           [21, 3, 65], [65, 3, 19], [65, 19, 64],
+           [0, 3, 66], [0, 66, 67], [32, 69, 35], [69, 70, 35]]
+    revised = np.vstack([np.delete(faces, remove, axis=0), add])
+    new = tied_levels(new, revised, x, z, h, held, [
+        [48, 50], [34, 37], [57, 59, 44, 45], [9, 15], [29, 31, 32, 35],
+        [20, 47, 54, 55, 13, 61, 68], [17, 19], [23, 26, 12, 41, 62], [4, 7],
+        [1, 2, 11, 39], [0, 3, 21, 27], [5, 6], [64, 65], [66, 67],
+    ], limit=2)
+    section(6195, FOLDER / "beehive-roof.json", BEEHIVE, old, faces, new,
+            x, z, h, held, write, remove=remove, add=add)

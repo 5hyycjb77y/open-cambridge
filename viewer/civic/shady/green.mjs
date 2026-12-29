@@ -1,6 +1,6 @@
 // Shady Hill 500. The Assembly Hall doors face the Green and
 // the projecting entrance faces the east approach to the campus.
-import { seamedPlane } from "../standing-seams.mjs";
+import { shingles } from "./shallow-roofs.mjs";
 import { sectionShell } from "../survey-section.mjs";
 import fitted from "./green-roof.json" with { type: "json" };
 import { glazing } from "../glazing.mjs";
@@ -211,23 +211,4 @@ function draw(f, p) {
     } else if (h > 17) for (const y of [3.579, 12.067]) sash(f, p, w / 2, y, 3.297, 4.874, 1, 2, trim);
   } else if (a > 340) back(f, p);
   else end(f, p);
-}
-
-function shingles(f, p) {
-  const { X, Y, u, v } = f;
-  for (const face of f.roof ?? []) {
-    const tri = face.map(([a, b, y]) => [(a - X) * u + (b - Y) * v, (a - X) * v - (b - Y) * u, y]);
-    const [[x, z, h], [a, b, s], [c, d, t]] = tri;
-    const area = (a - x) * (d - z) - (b - z) * (c - x);
-    if (Math.abs(area) < 1 || Math.min(h, s, t) < 8) continue;
-    const gradient =
-      Math.hypot((s - h) * (d - z) - (t - h) * (b - z), (a - x) * (t - h) - (c - x) * (s - h)) / Math.abs(area);
-    if (gradient < 0.18 || gradient > 1.12) continue;
-    seamedPlane(f, p, tri, ({ dz }) => ({
-      tone: dz < -0.25 ? 0x6e6c69 : 0x64635f,
-      seam: 0x585654,
-      courses: true,
-      spacing: 0.677,
-    }));
-  }
 }

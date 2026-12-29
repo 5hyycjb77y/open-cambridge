@@ -28,3 +28,23 @@ export function paleRoofs(f, p, back = -Infinity) {
     } else seamedPlane(f, p, tri, finish);
   }
 }
+
+// Dark shingle courses follow the steeper stepped roofs on the Green and at the field.
+export function shingles(f, p) {
+  const { X, Y, u, v } = f;
+  for (const face of f.roof ?? []) {
+    const tri = face.map(([a, b, y]) => [(a - X) * u + (b - Y) * v, (a - X) * v - (b - Y) * u, y]);
+    const [[x, z, h], [a, b, s], [c, d, t]] = tri;
+    const area = (a - x) * (d - z) - (b - z) * (c - x);
+    if (Math.abs(area) < 1 || Math.min(h, s, t) < 8) continue;
+    const gradient =
+      Math.hypot((s - h) * (d - z) - (t - h) * (b - z), (a - x) * (t - h) - (c - x) * (s - h)) / Math.abs(area);
+    if (gradient < 0.18 || gradient > 1.12) continue;
+    seamedPlane(f, p, tri, ({ dz }) => ({
+      tone: dz < -0.25 ? 0x6e6c69 : 0x64635f,
+      seam: 0x585654,
+      courses: true,
+      spacing: 0.677,
+    }));
+  }
+}

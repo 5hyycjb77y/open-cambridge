@@ -12,6 +12,13 @@ def wall(name):
 
 
 SECTIONS = {
+    6195: (wall("beehive"),
+           {"east door": (95, -57, 104, -51), "east walk": (96, -99, 104, -84),
+            "west door": (17, -56, 27, -51), "west walk": (17, -84, 27, -73),
+            "ridge": (5, -37.4, 58, -36.3), "upper light": (86, -32.4, 92, -29.5),
+            "west skylight": (5.2, -46, 14.7, -41.4), "east skylight": (105, -46, 114.4, -41.4),
+            "service box": (101, 2.5, 112, 9.5), "duct": (118, 1, 120.5, 8),
+            "yard screen": (97, 15.5, 121.5, 16.6)}),
     6216: (wall("seventh"),
            {"field landing": (-28.6, -3.2, -25.9, 1.6), "field stair": (-34, -3, -33.2, 1.5),
             "west landing": (-37, -31, -34, -27), "west stair": (-42.4, -31, -41.2, -27),
@@ -49,8 +56,8 @@ SECTIONS = {
 
 
 def check(i, s, t, z, roof, base, cls):
-    from shady_roofs import sixth, seventh, eighth, flex, classroom, admissions, green
-    studies = {6216: seventh, 6361: eighth, 6380: flex, 6443: classroom, 6445: sixth, 6592: green}
+    from shady_roofs import sixth, seventh, eighth, flex, classroom, admissions, green, beehive
+    studies = {6195: beehive, 6216: seventh, 6361: eighth, 6380: flex, 6443: classroom, 6445: sixth, 6592: green}
     if i == 6551:
         return admissions(s, t, z, roof, cls)
     studies[i](s, t, z, roof)
@@ -67,7 +74,14 @@ def check(i, s, t, z, roof, base, cls):
 
 def samples(i, name, z, base, roof):
     """Separate the low returns under each porch from its roof."""
-    if i == 6216:
+    if i == 6195:
+        if name == "yard screen":
+            sample = (z > 12.8) & (z < 14)
+        elif name in ("service box", "duct"):
+            sample = (z > 10) & (z < 15)
+        else:
+            sample = (z > 3) & (z < 8) if name.endswith(("door", "walk")) else roof
+    elif i == 6216:
         sample = roof if name == "roof light" else (z > 3) & (z < 10)
     elif i == 6361:
         if name == "canopy":

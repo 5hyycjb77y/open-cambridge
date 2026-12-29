@@ -2349,3 +2349,104 @@ test("Assembly Hall keeps its three thresholds, curved bay, open portico and fit
       );
   }
 });
+
+test("Beehive openings and landings follow the two paths between the stepped wings", () => {
+  const { study, model, display } = rows.get(6195);
+  assert.equal(display.vertices.length, 213);
+  assert.equal(display.index.length, model.index.length + 30);
+  const { base } = dimensions(model);
+  for (let i = 0; i < model.vertices.length; i += 3) {
+    if (model.vertices[i + 2] - base < 1)
+      assert.deepEqual(display.vertices.slice(i, i + 3), Array.from(model.vertices.slice(i, i + 3)));
+  }
+  const other = { ...model, vertices: Array.from(model.vertices) };
+  other.vertices[27 * 3 + 2] += 0.062;
+  assert.equal(study.displayShape(other, dimensions(model)), other);
+  const east = [
+      [5.932, 42.611],
+      [5.932, 31.214],
+      [5.932, 17.242],
+      [5.932, 4.475],
+      [5.932, 2.407],
+    ],
+    west = [
+      [5.943, 31.614],
+      [5.943, 21.051],
+      [5.943, 12.436],
+      [5.943, 3.231],
+      [5.943, 2.419],
+    ];
+  // The two entrances have almost the same width and face the same way.
+  checkApproaches(
+    6195,
+    [east, east.toReversed()],
+    [
+      [1.44, 5.135],
+      [5.932, 31.287],
+      [10.285, 4.1],
+    ],
+    [[5.932, 2.407, 1.366]],
+    (f) => f.walkLevel && f.X > -6810,
+  );
+  checkApproaches(
+    6195,
+    [west, west.toReversed()],
+    [
+      [1.535, 5.135],
+      [5.943, 21.233],
+      [10.224, 2.419],
+    ],
+    [[5.943, 2.419, 0.828]],
+    (f) => f.walkLevel && f.X < -6810,
+  );
+  for (const mobile of [true, false])
+    for (const grade of [true, false]) {
+      const parts = trace(6195, 22, mobile, grade);
+      const entries = parts.filter((t) => t.f.walkLevel);
+      assert.equal(entries.length, 2);
+      for (const part of entries) {
+        assert.equal(typeof part.f.recess, "function");
+        assert.equal(part.glass.filter((g) => g[5] === 3).length, 2);
+        assert.equal(part.glass.filter((g) => g[2] < -0.6).length, 4);
+        assert.equal(part.apron.filter((a) => a[3] === "bed").length, 2);
+      }
+      const signed = entries.find((t) => t.sign.length);
+      assert.ok(signed.f.X > -6810);
+      assert.deepEqual(
+        signed.sign.map((s) => s[5]),
+        ["Beehive", "511"],
+      );
+      assert.equal(parts[0].form.filter((p) => p[2] === 0x627381).length, 10);
+      for (const part of parts) {
+        assert.ok(part.box.every((a) => a.every(Number.isFinite)));
+        assert.ok(
+          part.form
+            .flatMap((a) => a[0])
+            .flat()
+            .every(Number.isFinite),
+        );
+      }
+    }
+});
+
+test("Only the Beehive service screen replaces a mapped fence and the court keeps its perimeter", () => {
+  const { fences } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const study = rows.get(6195).study,
+    sites = new Map([[6195, study]]);
+  const matches = fences.filter(([id, kind, , edge]) => stationWork(sites, id, kind, edge));
+  assert.equal(study.kind, "vertical siding");
+  assert.deepEqual(
+    matches.map((a) => a[0]),
+    [16655],
+  );
+  const [[id, kind, , edge]] = matches;
+  assert.ok(!stationWork(sites, id, "WALL", edge));
+  assert.ok(!stationWork(sites, id, kind, edge.with(0, edge[0] + 1)));
+  assert.ok(!stationWork(sites, id, kind, edge.slice(0, -2)));
+  assert.ok(!stationWork(new Map(), id, kind, edge));
+  assert.ok(!stationWork(new Map([[6195, studies[6443]]]), id, kind, edge));
+  const front = trace(6195)[0];
+  assert.equal(front.apron.filter((p) => p[3] === "asphalt").length, 2);
+  assert.ok(front.box.some(([x, y, z, w, h]) => Math.abs(x - 106.38) < 0.012 && Math.abs(y + h - 7.12) < 0.024));
+  assert.ok(front.box.some(([x, y, z, w, h]) => Math.abs(x - 119.34) < 0.012 && Math.abs(y + h - 8.53) < 0.075));
+});
