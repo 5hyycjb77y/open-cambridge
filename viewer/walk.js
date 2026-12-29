@@ -148,6 +148,7 @@ import { walkTrains, CONSISTS } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
 import { walkBuses, stopStatus } from "./walk-buses.js";
 import { walkGrandJunction } from "./walk-gj.js";
+import { yachtTraffic } from "./basin-cruisers.mjs";
 import { riverCrews } from "./walk-crews.mjs";
 import { quadOuting } from "./quad-outing.mjs";
 import { dockApproach, landingHeight, landingStep } from "./riverside-landing.mjs";
@@ -3581,7 +3582,12 @@ function draw() {
     const dim = Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.6 : 0);
     crews.update(cam, riverClock(), dim);
     sails.update(cam, riverClock(), riverNow, dim);
+    if ($("launches").checked) {
+      launches ??= yachtTraffic(city, pocket.matches);
+      launches.update(cam, riverClock());
+    }
   } else if (crews) crews.group.visible = sails.group.visible = false;
+  if (launches && (!rowing || !$("launches").checked)) launches.group.visible = false;
   const pool = district?.poolTime;
   if (pool) {
     pool.value = streetTime;
@@ -4560,6 +4566,7 @@ function syncPrecipitation(kind) {
 // Time Machine its own month and hour, and Live the weather and the USGS gauge.
 let riverNow, riverKey, riverGauge, riverAsked = 0;
 // Crews follow the same clock, running on from the hour of the chosen light.
+let launches = null;
 let crews = null, sails = null, riverLight, riverHour, riverSeconds = 0, riverSince = 0;
 const riverClock = () => riverSeconds + streetTime - riverSince;
 function syncRiver() {
@@ -6558,6 +6565,9 @@ async function start() {
       if (publicArt.there(asked.item)) showArtCard(publicArt.withNeighbors(asked.item));
       else notice("Not here yet on the date you chose.");
       return;
+    }
+    if (loc === "yacht-club") {
+      return goPoint(7485, -6580, { stop: { focus: [7470, -6910], yaw: 3.18, tilt: .045 } });
     }
     if (loc === "riverbend") return goPoint(-3716.99, -1971.95, { riverbend: true });
     const point = /^point=(-?\d{1,5}),(-?\d{1,5})$/.exec(loc);
