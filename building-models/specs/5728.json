@@ -1,0 +1,709 @@
+{
+ "address": "158 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5728,
+ "lot": "33-31",
+ "building_id": "477-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768162.5794267894,
+   2960202.90314173
+  ],
+  "x_axis_deg": -99.87251875480136,
+  "z0_navd88_ft": 13.352991666666458
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1649.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:47:31 GMT",
+    "sha256": "c68245aeff894e9e362a2d62217b06ba64cc620984ce27cf07d7673a9259555d"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/1650.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:04:16 GMT",
+    "sha256": "ead890e203c891bf4e41c357e5547035c092edd023bb11dec8736bdfc10bb506"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1650.jpg",
+    "taken": "2020-02-27",
+    "server_date": "Wed, 24 Feb 2021 19:45:28 GMT",
+    "sha256": "8266e9526da79747987e78058b8f5cd4cd331087e943b3b1e707a96e4897d6c5"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1649",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1420"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 445,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.998,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 445,
+   "covered": 1.0,
+   "median_ft": 0.81,
+   "bias_ft": -0.81,
+   "within_1ft": 0.584,
+   "over_3ft": 0.018
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 702,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 48,
+   "guess": 43
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.221099822830017,
+    -0.6625931154500295,
+    0.6758502182438982,
+    -37.920986419751024,
+    -23.25910103753175,
+    3.737491918123986,
+    1232.3110553558395
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 10.311477051077938,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "158 Thorndike St",
+  "notes": [
+   "Match: the photo shows a narrow two story gable end on the street with a long right side, a side door with stone steps and no neighbor close on that side. The laser has one gable with its ridge at 24.9 ft over the same 17 by 31 ft block, and the City outline has steps at the same place. Photos of the next house from 2018 or later and from February 2020 show this blue house on its right, with the same gable vent and front windows.",
+   "The draft split the front block into two gables. It was replaced with one gable fitted to laser returns.",
+   "The front is in shade in the photo, so the wall color comes from the sunlit right side."
+  ],
+  "unresolved": [
+   "No photo shows the back, the left side or the lower rear block. Their windows are guesses.",
+   "The camera misses the left eave corner by about 18 px, near half a foot, while the right side fits within a few pixels.",
+   "The side door leaf measures only about 2.2 ft wide because a deep casing hides part of it. The step count at the side door is partly hidden by plants.",
+   "The rear steps are a guess built around a platform the laser measured at 2.1 ft. The main photo has no date."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.4,
+    7.9,
+    18.3
+   ],
+   "A.fr": [
+    -23.4,
+    -3.6,
+    22.9
+   ],
+   "A.bl": [
+    7.5,
+    7.9,
+    18.3
+   ],
+   "A.br": [
+    7.5,
+    -3.6,
+    22.9
+   ],
+   "A.r0": [
+    -23.4,
+    -1.0,
+    24.8
+   ],
+   "A.r1": [
+    7.5,
+    -1.0,
+    24.8
+   ],
+   "B.fl": [
+    7.5,
+    7.9,
+    15.7
+   ],
+   "B.fr": [
+    7.5,
+    -3.6,
+    16.1
+   ],
+   "B.bl": [
+    28.1,
+    7.9,
+    15.7
+   ],
+   "B.br": [
+    28.1,
+    -3.6,
+    16.1
+   ],
+   "B.r0": [
+    7.5,
+    1.9,
+    19.9
+   ],
+   "B.r1": [
+    28.1,
+    1.9,
+    19.9
+   ],
+   "C.fl": [
+    -23.4,
+    -3.6,
+    22.1
+   ],
+   "C.fr": [
+    -23.4,
+    -9.6,
+    18.6
+   ],
+   "C.bl": [
+    8.1,
+    -3.6,
+    22.1
+   ],
+   "C.br": [
+    8.1,
+    -9.6,
+    18.6
+   ],
+   "C.r0": [
+    -23.4,
+    -4.2,
+    22.4
+   ],
+   "C.r1": [
+    8.1,
+    -4.2,
+    22.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      697,
+      30,
+      -23.1,
+      -10.4,
+      18.7
+     ],
+     [
+      1271,
+      415,
+      8.4,
+      -10.4,
+      18.7
+     ],
+     [
+      238,
+      351,
+      -23.2,
+      7.4,
+      18.7
+     ]
+    ],
+    "edges": [
+     [
+      681,
+      74,
+      757,
+      1034,
+      -22.7,
+      -9.5
+     ],
+     [
+      1274,
+      425,
+      1314,
+      862,
+      7.9,
+      -9.5
+     ],
+     [
+      244,
+      382,
+      246,
+      800,
+      -22.7,
+      6.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.7,
+     7.9,
+     -9.5,
+     6.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.736,
+       25.64
+      ],
+      [
+       0,
+       -0.756,
+       24.25
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.5,
+     0.5,
+     0.8
+    ],
+    "note": "one gable over the whole front block, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     7.5,
+     27.4,
+     -3.6,
+     6.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.8,
+       18.62
+      ],
+      [
+       0,
+       -0.687,
+       21.54
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.5,
+     0.2
+    ],
+    "note": "lower rear gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "B right eave",
+    "area": [
+     8,
+     27.8,
+     -4.8,
+     -3.2
+    ],
+    "z": [
+     15.6,
+     16.1
+    ],
+    "material": "trim",
+    "note": "flat strip along the eave in the laser",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "right",
+    "at": -9.5,
+    "box": [
+     -7.85,
+     -5.6,
+     2.5,
+     9.2
+    ],
+    "glass_from": 0.7,
+    "grid": [
+     3,
+     2
+    ],
+    "trim": "casing",
+    "note": "placed in feet from the outside of its casing, since the deep frame hides one side of the leaf",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "side door steps",
+    "wall": "right",
+    "at": -9.5,
+    "z": 2.4,
+    "span": [
+     -9.4,
+     -5.4
+    ],
+    "count": 3,
+    "run": 1.1,
+    "back": 1.2,
+    "material": "stone",
+    "note": "outline from the City stairs, stone blocks seen in the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear platform",
+    "area": [
+     23.3,
+     27.2,
+     -9.0,
+     -3.5
+    ],
+    "z": [
+     "ground",
+     2.1
+    ],
+    "material": "stone",
+    "note": "laser returns at 2.1 ft",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "rear steps",
+    "wall": "right",
+    "at": -9.0,
+    "z": 2.1,
+    "span": [
+     23.3,
+     27.2
+    ],
+    "count": 4,
+    "run": 1.3,
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gable vent frame",
+    "area": [
+     -22.85,
+     -22.6,
+     -1.8,
+     -0.2
+    ],
+    "z": [
+     20.9,
+     23.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable vent",
+    "area": [
+     -22.9,
+     -22.6,
+     -1.55,
+     -0.45
+    ],
+    "z": [
+     21.15,
+     22.75
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "flower box 1",
+    "area": [
+     -23.5,
+     -22.6,
+     -0.4,
+     3.4
+    ],
+    "z": [
+     3.5,
+     4.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "flower box 2",
+    "area": [
+     -23.5,
+     -22.6,
+     -6.8,
+     -2.8
+    ],
+    "z": [
+     3.5,
+     4.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front corner board left",
+    "area": [
+     -22.8,
+     -22.2,
+     6.4,
+     6.9
+    ],
+    "z": [
+     1.3,
+     18.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front corner board right",
+    "area": [
+     -22.8,
+     -22.2,
+     -9.6,
+     -9.0
+    ],
+    "z": [
+     1.3,
+     17.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear corner board",
+    "area": [
+     7.6,
+     8.0,
+     -9.6,
+     -9.2
+    ],
+    "z": [
+     1.3,
+     17.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right frieze",
+    "area": [
+     -22.2,
+     7.6,
+     -9.65,
+     -9.3
+    ],
+    "z": [
+     17.4,
+     18.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#5f7f93",
+   "trim": "#e4e6ea",
+   "frame": "#e4e6ea",
+   "door": "#8a3a48",
+   "roof": "#6a6a6c",
+   "stone": "#a89a86"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      374,
+      273,
+      470,
+      455
+     ],
+     [
+      326,
+      646,
+      416,
+      858
+     ],
+     [
+      489,
+      593,
+      619,
+      839
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      763,
+      138,
+      889,
+      406
+     ],
+     [
+      923,
+      228,
+      1020,
+      459
+     ],
+     [
+      1060,
+      313,
+      1131,
+      498
+     ],
+     [
+      1156,
+      372,
+      1214,
+      523
+     ],
+     [
+      1215,
+      412,
+      1263,
+      537
+     ],
+     [
+      796,
+      529,
+      932,
+      822
+     ],
+     [
+      962,
+      566,
+      1065,
+      806
+     ],
+     [
+      1188,
+      620,
+      1254,
+      791
+     ],
+     [
+      1250,
+      635,
+      1305,
+      780
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.3
+    ],
+    "color": "#b0a18a"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1.3
+    ],
+    "color": "#b0a18a"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

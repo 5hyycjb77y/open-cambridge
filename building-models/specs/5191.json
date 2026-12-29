@@ -1,0 +1,810 @@
+{
+ "address": "5 Lee St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5191,
+ "lot": "117-58",
+ "building_id": "490-34",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762210.609799769,
+   2959495.3267202727
+  ],
+  "x_axis_deg": 145.0085654019325,
+  "z0_navd88_ft": 35.59704166666674
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/8594.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:58:11 GMT",
+    "sha256": "e1988babb6fe346db37d9762213bb0c7cf427f0bcc8c22a59157c70d91872413"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/8594",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "DORM-RS-HALL"
+     ],
+     [
+      "Number of Stories",
+      "2.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "WOOD-SHN-SHK"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "5532"
+     ],
+     [
+      "Year Built",
+      "1896"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1695,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.03,
+   "within_1ft": 0.939,
+   "over_3ft": 0.037,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1695,
+   "covered": 1.0,
+   "median_ft": 1.33,
+   "bias_ft": 1.31,
+   "within_1ft": 0.209,
+   "over_3ft": 0.034
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2386,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 19,
+   "photo": 43,
+   "guess": 155
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "a door 9.0 ft tall"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.8182653240119715,
+    2.421404466013054,
+    -2.747914261056773,
+    -86.02679902401222,
+    23.65966851981166,
+    7.120309252241225,
+    1251.7952419214903
+   ],
+   "size": [
+    1600,
+    1069
+   ],
+   "median_px": 8.58503491731541,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "5 Lee St",
+  "notes": [
+   "Match: the photo shows a wide yellow gabled house with the number 5 over an enclosed entry. The laser has the same gable with a clipped peak, the flat-roofed left dormer with a raised skylight on it, and a chimney at the dormer front corner. The City outline has the entry in the same place.",
+   "The chimney and skylight stand 12 ft behind the front wall and land within about 10 pixels of their laser places in a separate camera solution.",
+   "Four camera marks are window corners. Their height is an average of the left and right windows from that first solution, on the assumption that the rows are level."
+  ],
+  "unresolved": [
+   "Only the front is visible. Windows and shutters on the left, right and back walls and on the rear blocks are guesses.",
+   "A tree hides most of the upper left window. Its position is copied from the window below. Another tree hides the right eave.",
+   "The entry door measures about 9 ft tall including its lower panels. It is a tall pair of doors, so the gate flag is accepted. The panels under the sidelights and the timber truss over the door are simplified.",
+   "The right dormer and second skylight are known only from the laser. Their siding color is copied from the left dormer.",
+   "The roof brackets and the board along the sloping eaves are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -29.0,
+    24.9,
+    23.7
+   ],
+   "A.fr": [
+    -29.0,
+    -21.6,
+    23.7
+   ],
+   "A.bl": [
+    16.0,
+    24.9,
+    23.7
+   ],
+   "A.br": [
+    16.0,
+    -21.6,
+    23.7
+   ],
+   "A.r0": [
+    -29.0,
+    1.6,
+    35.6
+   ],
+   "A.r1": [
+    16.0,
+    1.6,
+    35.6
+   ],
+   "B.fl": [
+    16.0,
+    -1.1,
+    23.9
+   ],
+   "B.fr": [
+    16.0,
+    -19.6,
+    23.0
+   ],
+   "B.bl": [
+    35.5,
+    -1.1,
+    23.9
+   ],
+   "B.br": [
+    35.5,
+    -19.6,
+    23.0
+   ],
+   "C.fl": [
+    16.0,
+    6.9,
+    33.3
+   ],
+   "C.fr": [
+    16.0,
+    -1.1,
+    33.3
+   ],
+   "C.bl": [
+    27.7,
+    6.9,
+    33.3
+   ],
+   "C.br": [
+    27.7,
+    -1.1,
+    33.3
+   ],
+   "D.fl": [
+    27.7,
+    6.9,
+    23.2
+   ],
+   "D.fr": [
+    27.7,
+    -1.1,
+    23.4
+   ],
+   "D.bl": [
+    35.5,
+    6.9,
+    23.2
+   ],
+   "D.br": [
+    35.5,
+    -1.1,
+    23.4
+   ],
+   "d1.fl": [
+    -16.1,
+    22.4,
+    32.7
+   ],
+   "d1.fr": [
+    -16.1,
+    9.7,
+    32.7
+   ],
+   "d1.bl": [
+    3.6,
+    22.4,
+    32.7
+   ],
+   "d1.br": [
+    3.6,
+    9.7,
+    32.7
+   ],
+   "d2.fl": [
+    -17.9,
+    -6.1,
+    32.5
+   ],
+   "d2.fr": [
+    -17.9,
+    -19.8,
+    32.5
+   ],
+   "d2.bl": [
+    5.9,
+    -6.1,
+    32.5
+   ],
+   "d2.br": [
+    5.9,
+    -19.8,
+    32.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      415,
+      348,
+      -30.9,
+      25,
+      22.7
+     ],
+     [
+      825,
+      156,
+      -30.9,
+      7,
+      32.75
+     ],
+     [
+      1009,
+      174,
+      -30.9,
+      -3.45,
+      32.75
+     ],
+     [
+      566,
+      174,
+      -16.7,
+      17.7,
+      37.6
+     ],
+     [
+      658,
+      181,
+      -16.7,
+      12.8,
+      37.6
+     ],
+     [
+      496,
+      135,
+      -18.8,
+      21.9,
+      37.8
+     ],
+     [
+      529,
+      139,
+      -18.8,
+      19.9,
+      37.8
+     ],
+     [
+      640,
+      636,
+      -29,
+      15.1,
+      10.05
+     ],
+     [
+      1178,
+      644,
+      -29,
+      -12.15,
+      10.05
+     ],
+     [
+      710,
+      775,
+      -29,
+      11.95,
+      3.55
+     ],
+     [
+      1108,
+      778,
+      -29,
+      -8.55,
+      3.55
+     ]
+    ],
+    "edges": [
+     [
+      471,
+      363,
+      455,
+      782,
+      -29,
+      23.3
+     ],
+     [
+      1298,
+      566,
+      1307,
+      800,
+      -29,
+      -20.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -29,
+     15.2,
+     -20.4,
+     23.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.563,
+       36.75
+      ],
+      [
+       0,
+       0.567,
+       34.7
+      ],
+      [
+       0.429,
+       0,
+       45.98
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.9,
+     0.8,
+     1.7,
+     1.6
+    ],
+    "note": "gable with a clipped front peak, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -16.8,
+     3.2,
+     6.5,
+     22.4
+    ],
+    "top": 32.6,
+    "material": "slate",
+    "roof": "roof",
+    "overhang": 0.3,
+    "base": 22,
+    "note": "flat-roofed dormer, height and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     -17,
+     3.3,
+     -19.8,
+     -3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.019,
+       32.8
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "roof",
+    "overhang": 0.3,
+    "base": 22,
+    "note": "flat-roofed dormer, height and ends from laser returns; not visible in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 1",
+    "area": [
+     -16.6,
+     -9.6,
+     12.9,
+     17.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.59,
+       0,
+       28.1
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 32,
+    "note": "raised skylight with a sloped roof, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skylight 2",
+    "area": [
+     -7.2,
+     0.2,
+     13.2,
+     17.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.53,
+       0,
+       34.1
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 32,
+    "note": "same form as skylight 1, fitted to laser returns; hidden in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     15,
+     35,
+     -18.6,
+     0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.084,
+       24.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "low-slope roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     15,
+     28.6,
+     -1.4,
+     6.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.053,
+       33.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "flat-roofed block, laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     28,
+     35,
+     -1.4,
+     6.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.052,
+       0,
+       25.15
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "low-slope roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -18.8,
+     -17,
+     19.9,
+     21.9
+    ],
+    "z": [
+     24,
+     37.8
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.6,
+     "out": 0.12,
+     "material": "brick"
+    },
+    "note": "place and height from about eight laser returns, checked in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry",
+    "area": [
+     -31.5,
+     -28.8,
+     -3.4,
+     6.6
+    ],
+    "top": 12.9,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 1.1,
+    "note": "enclosed glazed entry on the City porch outline",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -31.5,
+    "z": 2.4,
+    "span": [
+     -3,
+     6.2
+    ],
+    "count": 4,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -29.12,
+     -28.5,
+     22.7,
+     23.42
+    ],
+    "z": [
+     "ground",
+     22.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -29.12,
+     -28.5,
+     -20.52,
+     -19.8
+    ],
+    "z": [
+     "ground",
+     21.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window hood",
+    "area": [
+     -30.1,
+     -28.9,
+     -1.9,
+     5
+    ],
+    "z": [
+     21.2,
+     21.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#e9d98f",
+   "trim": "#e6e9ec",
+   "frame": "#2b2e2d",
+   "door": "#2b2e2d",
+   "roof": "#4b4d50",
+   "slate": "#3b3e42",
+   "shutter": "#232625"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      841,
+      230,
+      975,
+      359
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      869,
+      414,
+      967,
+      567
+     ]
+    ],
+    "hood": true,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1105,
+      421,
+      1167,
+      544
+     ],
+     [
+      1108,
+      644,
+      1178,
+      778
+     ],
+     [
+      640,
+      636,
+      710,
+      775
+     ],
+     [
+      641,
+      418,
+      709,
+      544
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front entry",
+    "px": [
+     [
+      860,
+      634,
+      892,
+      772
+     ],
+     [
+      1006,
+      638,
+      1039,
+      772
+     ]
+    ],
+    "door": [
+     [
+      907,
+      634,
+      996,
+      830
+     ]
+    ],
+    "style": "casement"
+   },
+   {
+    "on": "front skylight 1",
+    "px": [
+     [
+      574,
+      192,
+      652,
+      245
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "entry",
+    "z": [
+     10.9,
+     12.3
+    ],
+    "color": "#d9c679",
+    "wall": "front"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

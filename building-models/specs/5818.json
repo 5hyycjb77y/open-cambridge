@@ -1,0 +1,880 @@
+{
+ "address": "131 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5818,
+ "lot": "25-20",
+ "building_id": "458-35",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768539.0022755411,
+   2960248.173499922
+  ],
+  "x_axis_deg": 80.80901486006896,
+  "z0_navd88_ft": 22.900216666666726
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1275.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:48:04 GMT",
+    "sha256": "94d593f435d02154dc250cb3d0c1c928c1593f0a9e55a9db7337357b50bf7f73"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1275.jpg",
+    "taken": "2019-04-09",
+    "server_date": "Wed, 24 Feb 2021 19:21:32 GMT",
+    "sha256": "2892dcec40763a1426ec9f01a487def40db0e72ee413afcf5382c4c4e5f35f3c"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1275",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-3FAM"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2453"
+     ],
+     [
+      "Year Built",
+      "1840"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 758,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.01,
+   "within_1ft": 0.997,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 758,
+   "covered": 1.0,
+   "median_ft": 0.67,
+   "bias_ft": -0.67,
+   "within_1ft": 0.621,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1218,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 38,
+   "guess": 69
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.794429230027008,
+    -1.3040827416305174,
+    1.627663327844684,
+    -64.05485603097817,
+    13.370636923491505,
+    3.74489976703654,
+    829.5077208686922
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 1.83229473200141,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "131 Thorndike St",
+  "notes": [
+   "Match: photo-1 and photo-0 show a front gable numbered 131. data/addresses.csv gives 131 Thorndike St to building 458-35, this row. The laser has the same front gable (ridge 30.9 ft, eaves 21.4 ft) and the City outline the same 23.6 ft front. The other row sharing the photo, 5857, is 131-A, a flat-roofed building behind.",
+   "The camera uses the ridge, both front eave tips, the back end of the gable roof and the far end of the rear roof. The City stair outline was not used and the bottom step in the photo falls within 0.6 ft of it.",
+   "Two rows of numbers by the right corner are not modeled."
+  ],
+  "unresolved": [
+   "The object on the roof near x -15, y -6 (1.7 ft square, top at 34.6 ft) is known only from the laser. No photo shows it, so it could be a chimney, a vent or something else. A picture from the back or right would settle it.",
+   "The right wall, the back wall and most of the rear wing are not seen in the photos. Their windows are guesses.",
+   "The left wall is seen almost edge-on. Three windows are real but their sizes and heights are good only to about 1 ft. More may be hidden behind the pipe and at the steep angle, and none are guessed there. Any window on the left side of the rear wing is a guess.",
+   "The entry is recessed about 1 ft in the photo. The model has the door flush with the wall.",
+   "The two-level porch beside the rear wing comes from the laser and the City deck outline. Its posts are guesses, and no steps are modeled."
+  ],
+  "corners": {
+   "A.fl": [
+    -30.9,
+    9.7,
+    21.5
+   ],
+   "A.fr": [
+    -30.9,
+    -4.8,
+    28.6
+   ],
+   "A.bl": [
+    3.9,
+    9.7,
+    21.5
+   ],
+   "A.br": [
+    3.9,
+    -4.8,
+    28.6
+   ],
+   "A.r0": [
+    -30.9,
+    -2.1,
+    30.6
+   ],
+   "A.r1": [
+    3.9,
+    -2.1,
+    30.6
+   ],
+   "B.fl": [
+    3.9,
+    9.7,
+    21.6
+   ],
+   "B.fr": [
+    3.9,
+    -4.8,
+    22.2
+   ],
+   "B.bl": [
+    38.6,
+    9.7,
+    21.6
+   ],
+   "B.br": [
+    38.6,
+    -4.8,
+    22.2
+   ],
+   "C.fl": [
+    -30.9,
+    -4.8,
+    27.7
+   ],
+   "C.fr": [
+    -30.9,
+    -13.8,
+    21.4
+   ],
+   "C.bl": [
+    0.6,
+    -4.8,
+    27.7
+   ],
+   "C.br": [
+    0.6,
+    -13.8,
+    21.4
+   ],
+   "C.r0": [
+    -30.9,
+    -5.5,
+    28.1
+   ],
+   "C.r1": [
+    0.6,
+    -5.5,
+    28.1
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      498,
+      41,
+      -30.9,
+      -2.15,
+      30.86
+     ],
+     [
+      251,
+      173,
+      -30.9,
+      9.9,
+      21.36
+     ],
+     [
+      705,
+      243,
+      -30.9,
+      -13.7,
+      21.6
+     ],
+     [
+      195,
+      368,
+      0.6,
+      9.9,
+      21.3
+     ],
+     [
+      167,
+      450,
+      38.9,
+      10.1,
+      21.5
+     ]
+    ],
+    "edges": [
+     [
+      264,
+      203,
+      249,
+      630,
+      -30,
+      9.0
+     ],
+     [
+      683,
+      265,
+      712,
+      566,
+      -30,
+      -12.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -30,
+     0.3,
+     -12.8,
+     9.0
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0015,
+       0.8,
+       32.44
+      ],
+      [
+       -0.0015,
+       -0.788,
+       29.12
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.3,
+     0.9,
+     0.9
+    ],
+    "note": "front gable, both planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     0.2,
+     38.7,
+     -4.6,
+     9.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.004,
+       -0.062,
+       22.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "note": "nearly flat rear roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rooftop object",
+    "area": [
+     -15.7,
+     -13.9,
+     -7.2,
+     -5.4
+    ],
+    "z": [
+     24,
+     34.6
+    ],
+    "material": "panel",
+    "note": "seen only by the laser; what it is is not known",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake board",
+    "area": [
+     -31.0,
+     -30.6,
+     -13.65,
+     9.85
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0015,
+       0.8,
+       32.36
+      ],
+      [
+       -0.0015,
+       -0.788,
+       29.04
+      ]
+     ]
+    },
+    "thick": 1.0,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front pent",
+    "area": [
+     -30.85,
+     -30,
+     -12.9,
+     9.2
+    ],
+    "z": [
+     20.0,
+     20.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gutter left",
+    "area": [
+     -30.9,
+     0.3,
+     9.85,
+     10.2
+    ],
+    "z": [
+     21.0,
+     21.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner front left",
+    "area": [
+     -30.12,
+     -29.6,
+     8.62,
+     9.12
+    ],
+    "z": [
+     2.7,
+     20.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner front right",
+    "area": [
+     -30.12,
+     -29.6,
+     -12.92,
+     -12.42
+    ],
+    "z": [
+     2.7,
+     20.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry pilaster left",
+    "area": [
+     -30.4,
+     -30,
+     7.65,
+     8.55
+    ],
+    "z": [
+     2.9,
+     10.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry pilaster right",
+    "area": [
+     -30.4,
+     -30,
+     1.4,
+     2.35
+    ],
+    "z": [
+     2.9,
+     10.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry frieze",
+    "area": [
+     -30.4,
+     -30,
+     1.4,
+     8.6
+    ],
+    "z": [
+     10.6,
+     11.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry cornice",
+    "area": [
+     -30.95,
+     -30,
+     0.75,
+     9.3
+    ],
+    "z": [
+     11.75,
+     12.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -32,
+    "z": 3.0,
+    "span": [
+     2.3,
+     7.8
+    ],
+    "count": 5,
+    "run": 0.97,
+    "back": 2,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "line": [
+     [
+      -32,
+      7.5,
+      3.0
+     ],
+     [
+      -35.5,
+      7.5,
+      0.6
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "line": [
+     [
+      -32,
+      2.6,
+      3.0
+     ],
+     [
+      -35.5,
+      2.6,
+      0.6
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left A window 1",
+    "wall": "left",
+    "at": 9.0,
+    "box": [
+     -19.4,
+     -16.6,
+     17.0,
+     20.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left A window 2",
+    "wall": "left",
+    "at": 9.0,
+    "box": [
+     -8.0,
+     -5.2,
+     16.9,
+     19.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left A window 3",
+    "wall": "left",
+    "at": 9.0,
+    "box": [
+     -8.8,
+     -6.2,
+     8.0,
+     10.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back porch deck",
+    "area": [
+     9.8,
+     22.7,
+     -9.6,
+     -4.6
+    ],
+    "z": [
+     12.1,
+     12.75
+    ],
+    "material": "deck",
+    "note": "height from laser returns, outline from the City deck layer",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "back porch floor",
+    "area": [
+     9.8,
+     22.7,
+     -9.6,
+     -4.6
+    ],
+    "z": [
+     1.7,
+     2.3
+    ],
+    "material": "deck",
+    "note": "a few laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "back porch posts",
+    "at": [
+     [
+      10.1,
+      -9.3
+     ],
+     [
+      16.2,
+      -9.3
+     ],
+     [
+      22.4,
+      -9.3
+     ]
+    ],
+    "d": 0.45,
+    "square": true,
+    "z": [
+     2.3,
+     16.2
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "back porch rail 0 right",
+    "line": [
+     [
+      9.9,
+      -9.45,
+      12.75
+     ],
+     [
+      22.6,
+      -9.45,
+      12.75
+     ]
+    ],
+    "h": 3.4,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back porch rail 0 back",
+    "line": [
+     [
+      22.55,
+      -9.4,
+      12.75
+     ],
+     [
+      22.55,
+      -4.7,
+      12.75
+     ]
+    ],
+    "h": 3.4,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back porch rail 0 front",
+    "line": [
+     [
+      9.95,
+      -9.4,
+      12.75
+     ],
+     [
+      9.95,
+      -4.7,
+      12.75
+     ]
+    ],
+    "h": 3.4,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back porch rail 1 right",
+    "line": [
+     [
+      9.9,
+      -9.45,
+      2.3
+     ],
+     [
+      22.6,
+      -9.45,
+      2.3
+     ]
+    ],
+    "h": 3.5,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back porch rail 1 back",
+    "line": [
+     [
+      22.55,
+      -9.4,
+      2.3
+     ],
+     [
+      22.55,
+      -4.7,
+      2.3
+     ]
+    ],
+    "h": 3.5,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back porch rail 1 front",
+    "line": [
+     [
+      9.95,
+      -9.4,
+      2.3
+     ],
+     [
+      9.95,
+      -4.7,
+      2.3
+     ]
+    ],
+    "h": 3.5,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -30,
+    "px": [
+     "photo-1",
+     316,
+     443,
+     387,
+     606
+    ],
+    "glass_from": 0.8,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#b4b5b8",
+   "trim": "#cfd1d6",
+   "frame": "#dfe0e4",
+   "door": "#dcdfe8",
+   "roof": "#6f6c68",
+   "stone": "#8d8a86",
+   "metal": "#2b2c30",
+   "panel": "#77757a",
+   "deck": "#8a8078"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      321,
+      231,
+      382,
+      336
+     ],
+     [
+      471,
+      113,
+      518,
+      195
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      515,
+      261,
+      607,
+      335
+     ],
+     [
+      522,
+      443,
+      623,
+      535
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.7
+    ],
+    "color": "#8a8d94"
+   }
+  ],
+  "blank": [
+   "left A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

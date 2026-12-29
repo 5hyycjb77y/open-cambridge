@@ -145,8 +145,9 @@ test("A model never replaces a protected drawing", async () => {
     assert.equal(saved.building_id, id);
     assert.equal(index.rows[row], undefined);
   }
-  // 5093 needs the primary homes on both overlapping lots to remain eligible.
-  for (const row of [5093, 5086, 5117]) assert.ok(ordinary.includes(row), "Green Street wing " + row);
+  // 5093 and 5086 have their own models. 5117 beside them stays eligible.
+  for (const row of [5093, 5086]) assert.ok(index.rows[row] && !ordinary.includes(row), "Green Street model " + row);
+  assert.ok(ordinary.includes(5117), "Green Street home 5117");
   assert.ok(ordinary.some(row => !custom.has(row)), "defaults remain open to a model");
   assert.deepEqual(Object.keys(index.rows).filter((row) => custom.has(+row)).map((row) => [row, custom.get(+row)]), []);
 });

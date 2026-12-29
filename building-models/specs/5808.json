@@ -1,0 +1,816 @@
+{
+ "address": "25 Charlestown Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5808,
+ "lot": "1A-195",
+ "building_id": "409-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   772464.4237634466,
+   2960245.9311758587
+  ],
+  "x_axis_deg": -38.94293444687514,
+  "z0_navd88_ft": 12.532783333333125
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/801.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:56:04 GMT",
+    "sha256": "6306625d4784952ccaf3b7a7507dc8f061eef6d33b59d7294dced4e497388243"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/801",
+    "exterior": [
+     [
+      "Style",
+      "WATER PLANT"
+     ],
+     [
+      "Occupancy",
+      "DCR- State Parks and Rec"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "CONCR PANEL"
+     ],
+     [
+      "Roof Material",
+      "ROLL-ROOFING"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2591"
+     ],
+     [
+      "Year Built",
+      "1990"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1639,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.04,
+   "within_1ft": 0.933,
+   "over_3ft": 0.04,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1639,
+   "covered": 1.0,
+   "median_ft": 1.04,
+   "bias_ft": 1.04,
+   "within_1ft": 0.287,
+   "over_3ft": 0.023
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 3050,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 14,
+   "photo": 6
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "a door 11.4 ft tall",
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2986888557075373,
+    0.7143958837548963,
+    -0.7666142488738278,
+    115.72405507189522,
+    -63.41689324012838,
+    5.204417202436345,
+    1180.2670869704614
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.149721228762711,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "25 Charlestown Ave",
+  "notes": [
+   "Match: the photo shows two tall windowless concrete slabs with rounded ends and sloping tops, a lower wall between them and a sign for the Prison Point CSO. The City outline has the same rounded slabs and the laser finds the same slopes. The other large building on the lot, row 5943, is a plain 88 by 35 ft box 18 ft high. It is the low tan block at the left edge of the photo, not the slabs.",
+   "The photo is taken from the back right of the drafted model, not from the side the kit calls the front. A search over all directions compared the roof line of the City outline and laser heights with the photo. The best view, from the back right, missed by about 4 px of 1300. Views from the drafted front missed by 14 px or more."
+  ],
+  "unresolved": [
+   "Only the back wall, the right end of the rear slab and part of the front right slab show in the photo. The other walls are left plain. They are unseen, not known to be blank.",
+   "The gate flags a door 11.3 ft tall and almost no openings. Both are expected: it is a rolling vehicle door, and the photo shows only one garage door and one dark opening on otherwise solid concrete.",
+   "The sign, dark opening and light panel are entered in feet from the solved camera and may be off by about 1 ft.",
+   "Four things on the low roof are known only from laser returns and are not identified.",
+   "The flagpole, fences and low rounded structures nearby on the right are not part of this outline and are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -27.9,
+    20.6,
+    14.3
+   ],
+   "A.fr": [
+    -27.9,
+    -16.9,
+    14.3
+   ],
+   "A.bl": [
+    14.8,
+    20.6,
+    14.3
+   ],
+   "A.br": [
+    14.8,
+    -16.9,
+    14.3
+   ],
+   "B.fl": [
+    14.8,
+    20.6,
+    33.2
+   ],
+   "B.fr": [
+    14.8,
+    -16.9,
+    33.2
+   ],
+   "B.bl": [
+    33.1,
+    20.6,
+    28.1
+   ],
+   "B.br": [
+    33.1,
+    -16.9,
+    28.1
+   ],
+   "B.r0": [
+    15.0,
+    -16.9,
+    33.1
+   ],
+   "B.r1": [
+    15.0,
+    20.6,
+    33.1
+   ],
+   "C.fl": [
+    -31.4,
+    -16.9,
+    24.7
+   ],
+   "C.fr": [
+    -31.4,
+    -29.9,
+    21.3
+   ],
+   "C.bl": [
+    -7.4,
+    -16.9,
+    24.7
+   ],
+   "C.br": [
+    -7.4,
+    -29.9,
+    21.3
+   ],
+   "C.r0": [
+    -31.4,
+    -17.2,
+    24.6
+   ],
+   "C.r1": [
+    -7.4,
+    -17.2,
+    24.6
+   ],
+   "d1.fl": [
+    -27.4,
+    -0.4,
+    29.3
+   ],
+   "d1.fr": [
+    -27.4,
+    -16.7,
+    24.7
+   ],
+   "d1.bl": [
+    -7.3,
+    -0.4,
+    29.3
+   ],
+   "d1.br": [
+    -7.3,
+    -16.7,
+    24.7
+   ],
+   "d1.r0": [
+    -27.4,
+    -0.8,
+    29.2
+   ],
+   "d1.r1": [
+    -7.3,
+    -0.8,
+    29.2
+   ],
+   "d2.fl": [
+    -25.9,
+    20.4,
+    15.8
+   ],
+   "d2.fr": [
+    -25.9,
+    6.4,
+    15.8
+   ],
+   "d2.bl": [
+    3.3,
+    20.4,
+    15.6
+   ],
+   "d2.br": [
+    3.3,
+    6.4,
+    15.6
+   ],
+   "d2.r0": [
+    -11.7,
+    6.4,
+    18.7
+   ],
+   "d2.r1": [
+    -11.7,
+    20.4,
+    18.7
+   ],
+   "c3.fl": [
+    -12.3,
+    5.1,
+    17.0
+   ],
+   "c3.fr": [
+    -12.3,
+    2.9,
+    17.0
+   ],
+   "c3.bl": [
+    -8.7,
+    5.1,
+    17.0
+   ],
+   "c3.br": [
+    -8.7,
+    2.9,
+    17.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      578,
+      447,
+      17.1,
+      -20.8,
+      32.5
+     ],
+     [
+      1078,
+      538,
+      32.7,
+      27.6,
+      28.8
+     ],
+     [
+      338,
+      604,
+      -31.1,
+      -29.9,
+      21.3
+     ],
+     [
+      565,
+      800,
+      17.1,
+      -20.8,
+      1.0
+     ],
+     [
+      325,
+      788,
+      -31.1,
+      -29.9,
+      0.7
+     ],
+     [
+      1074,
+      818,
+      32.7,
+      27.6,
+      0.7
+     ]
+    ],
+    "edges": [
+     [
+      578,
+      447,
+      565,
+      800,
+      17.1,
+      -20.8
+     ],
+     [
+      1078,
+      538,
+      1074,
+      818,
+      32.7,
+      27.6
+     ],
+     [
+      338,
+      604,
+      325,
+      788,
+      -31.1,
+      -29.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     -27.9,
+     15.6,
+     -17.1,
+     21.0
+    ],
+    "top": 13.9,
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "lip": 0.8,
+    "thick": 0.04,
+    "note": "flat roof at the median of the laser returns, with a raised edge",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear slab",
+    "area": [
+     [
+      15.5,
+      21.1
+     ],
+     [
+      15.6,
+      25.1
+     ],
+     [
+      15.7,
+      26.4
+     ],
+     [
+      16.3,
+      27.8
+     ],
+     [
+      17.6,
+      28.5
+     ],
+     [
+      19.3,
+      28.9
+     ],
+     [
+      30.4,
+      28.8
+     ],
+     [
+      31.9,
+      28.3
+     ],
+     [
+      32.7,
+      27.6
+     ],
+     [
+      33.3,
+      26.6
+     ],
+     [
+      33.5,
+      25.3
+     ],
+     [
+      33.4,
+      4.7
+     ],
+     [
+      33.3,
+      -16.9
+     ],
+     [
+      33.1,
+      -18.5
+     ],
+     [
+      32.5,
+      -19.7
+     ],
+     [
+      31.6,
+      -20.4
+     ],
+     [
+      30.3,
+      -21
+     ],
+     [
+      18.6,
+      -21
+     ],
+     [
+      17.1,
+      -20.8
+     ],
+     [
+      16.1,
+      -20.1
+     ],
+     [
+      15.6,
+      -18.9
+     ],
+     [
+      15.4,
+      -17.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.268,
+       0,
+       37.15
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "tall slab with rounded ends, roof plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front right slab",
+    "area": [
+     [
+      -6.6,
+      0.1
+     ],
+     [
+      -6.6,
+      -27.9
+     ],
+     [
+      -7.1,
+      -29
+     ],
+     [
+      -7.9,
+      -30
+     ],
+     [
+      -9,
+      -30.7
+     ],
+     [
+      -10.6,
+      -30.9
+     ],
+     [
+      -28.3,
+      -30.9
+     ],
+     [
+      -29.9,
+      -30.7
+     ],
+     [
+      -31.1,
+      -29.9
+     ],
+     [
+      -31.8,
+      -28.7
+     ],
+     [
+      -31.9,
+      -26.8
+     ],
+     [
+      -31.9,
+      -3.4
+     ],
+     [
+      -31.5,
+      -1.8
+     ],
+     [
+      -30.7,
+      -0.6
+     ],
+     [
+      -29.4,
+      0
+     ],
+     [
+      -27.9,
+      0.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.269,
+       29.3
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "tall slab with rounded ends, roof plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front left block",
+    "area": [
+     [
+      -11.2,
+      8.2
+     ],
+     [
+      -27.9,
+      8.2
+     ],
+     [
+      -29.5,
+      8.4
+     ],
+     [
+      -30.6,
+      9
+     ],
+     [
+      -31.3,
+      9.9
+     ],
+     [
+      -31.7,
+      11.3
+     ],
+     [
+      -31.5,
+      21.1
+     ],
+     [
+      -31.2,
+      22.7
+     ],
+     [
+      -30,
+      23.8
+     ],
+     [
+      -28.5,
+      24.4
+     ],
+     [
+      -13.5,
+      24.2
+     ],
+     [
+      -12.1,
+      24
+     ],
+     [
+      -11.2,
+      23.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.264,
+       0.007,
+       22.18
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 1",
+    "area": [
+     -11.2,
+     -0.5,
+     14.5,
+     18.7
+    ],
+    "z": [
+     13.5,
+     16.8
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 2",
+    "area": [
+     -11.2,
+     -3,
+     6.3,
+     13.7
+    ],
+    "z": [
+     13.5,
+     16.2
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 3",
+    "area": [
+     -3,
+     3.4,
+     5,
+     13.9
+    ],
+    "z": [
+     13.5,
+     17.4
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 4",
+    "area": [
+     -12.3,
+     -11,
+     3,
+     8.2
+    ],
+    "z": [
+     13.5,
+     20.3
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "garage door",
+    "px": [
+     "photo-0",
+     753,
+     674,
+     868,
+     815
+    ],
+    "wall": "back",
+    "at": 33.4,
+    "glass_from": 0.954,
+    "note": "rolling door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "name sign",
+    "area": [
+     33.2,
+     33.55,
+     -7.4,
+     -3.2
+    ],
+    "z": [
+     13.1,
+     16
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "tall dark opening",
+    "area": [
+     -6.6,
+     -2.6,
+     -17.2,
+     -16.9
+    ],
+    "z": [
+     1,
+     14.4
+    ],
+    "material": "slate",
+    "note": "dark recess or door beside the front slab",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "light wall panel",
+    "area": [
+     -2.6,
+     15.5,
+     -17.17,
+     -16.9
+    ],
+    "z": [
+     1,
+     14.4
+    ],
+    "material": "stone",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "concrete": "#8c7862",
+   "trim": "#d9dde0",
+   "door": "#a9a59b",
+   "slate": "#2b2724",
+   "stone": "#94887a",
+   "metal": "#8f8f8c",
+   "roof": "#8d8a84"
+  },
+  "openings": [],
+  "paint": [],
+  "stoop": false,
+  "fill": false
+ }
+}

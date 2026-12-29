@@ -1,0 +1,2243 @@
+{
+ "address": "Coolidge Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5254,
+ "lot": "243-1",
+ "building_id": "999-3457",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753381.8817005085,
+   2959698.252901045
+  ],
+  "x_axis_deg": 3.2467456402790713,
+  "z0_navd88_ft": 16.929099999999895
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0140/IMG_0005_140219.JPG",
+    "taken": "2021-09-07",
+    "server_date": "Tue, 07 Sep 2021 17:51:16 GMT",
+    "sha256": "990210c213c068192c68eed7d9aaa1c54ab4724a410f0579d0a3103600e06c08"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0140/IMG_0006_140220.JPG",
+    "taken": "2021-09-07",
+    "server_date": "Tue, 07 Sep 2021 17:52:12 GMT",
+    "sha256": "6ace7770c037d66caa2f012c7c9df48294721ccb84755ee61feac56fdcb8f1a1"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20313",
+    "exterior": [
+     [
+      "Style",
+      "GEN-OFFICE"
+     ],
+     [
+      "Occupancy",
+      "Improved City"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "SLATE-CLAY"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1072"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 503,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": 0.08,
+   "within_1ft": 0.982,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 503,
+   "covered": 1.0,
+   "median_ft": 0.21,
+   "bias_ft": -0.06,
+   "within_1ft": 0.936,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 765,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 19,
+   "photo": 52,
+   "guess": 30
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.6230760915801349,
+    1.6037728132241353,
+    -1.9016360096360787,
+    41.742067643121,
+    42.80002887148574,
+    2.7245023328202302,
+    1233.7523136651841
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.097425606715694,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "Coolidge Ave",
+  "notes": [
+   "Photo taken 7 September 2021, after the March to April 2021 laser scan. No change is visible between them.",
+   "Match: the tall stone chimney in the photo stands on a long wall beside the porch. The laser has one chimney that rises to 26 ft, on the north wall only. The camera solved from laser roof corners has a focal length of 1,240 px against 1,266 px from the photo file, and a median miss of 4 px. The view is from the northeast, which also fits the shaded walls and the shadow toward the camera at 13:52.",
+   "The other photo on this record shows row 5310, a brick building.",
+   "The assessor record describes brick walls. The photo shows dark rubble stone with light granite trim. The record may describe the other building.",
+   "The double door stands on the main wall inside the open porch. It is seen through the north arch."
+  ],
+  "unresolved": [
+   "The south and west walls and the west arm are not visible. The windows on the south wall and the one south of the porch are guesses copied from the walls that show. The west arm is left plain, which means unseen, not known to be blank.",
+   "The south arch of the porch is a guess based on a patch of sun on the porch floor.",
+   "The buttresses at the two south corners of the main block are guesses. Any on the west arm are not modeled.",
+   "The small gabled feature on the south roof slope is from the laser alone and its use is not known.",
+   "Heights below about 1 ft, the porch steps and the foot of the chimney are read from the photo and may be off by half a foot. A car hides the northwest foot.",
+   "Window tracery (diamond panes) is not modeled."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.9,
+    12.5,
+    14.2
+   ],
+   "A.fr": [
+    -12.9,
+    -13.0,
+    14.2
+   ],
+   "A.bl": [
+    13.1,
+    12.5,
+    14.2
+   ],
+   "A.br": [
+    13.1,
+    -13.0,
+    14.2
+   ],
+   "A.r0": [
+    -7.0,
+    -0.3,
+    23.9
+   ],
+   "A.r1": [
+    7.3,
+    -0.3,
+    23.9
+   ],
+   "B.fl": [
+    -19.9,
+    5.0,
+    10.7
+   ],
+   "B.fr": [
+    -19.9,
+    -6.0,
+    10.7
+   ],
+   "B.bl": [
+    -12.9,
+    5.0,
+    11.0
+   ],
+   "B.br": [
+    -12.9,
+    -6.0,
+    11.0
+   ],
+   "B.r0": [
+    -14.6,
+    -0.8,
+    20.0
+   ],
+   "B.r1": [
+    -14.6,
+    -0.2,
+    20.0
+   ],
+   "C.fl": [
+    13.1,
+    6.0,
+    10.9
+   ],
+   "C.fr": [
+    13.1,
+    -5.5,
+    10.9
+   ],
+   "C.bl": [
+    19.6,
+    6.0,
+    10.9
+   ],
+   "C.br": [
+    19.6,
+    -5.5,
+    10.9
+   ],
+   "C.r0": [
+    15.0,
+    -0.6,
+    19.7
+   ],
+   "C.r1": [
+    15.0,
+    1.1,
+    19.7
+   ],
+   "c1.fl": [
+    -2.0,
+    -9.1,
+    21.4
+   ],
+   "c1.fr": [
+    -2.0,
+    -11.9,
+    21.4
+   ],
+   "c1.bl": [
+    1.1,
+    -9.1,
+    21.4
+   ],
+   "c1.br": [
+    1.1,
+    -11.9,
+    21.4
+   ],
+   "c2.fl": [
+    10.9,
+    2.1,
+    19.6
+   ],
+   "c2.fr": [
+    10.9,
+    -2.2,
+    19.6
+   ],
+   "c2.bl": [
+    13.7,
+    2.1,
+    19.6
+   ],
+   "c2.br": [
+    13.7,
+    -2.2,
+    19.6
+   ],
+   "c3.fl": [
+    -13.7,
+    4.4,
+    19.3
+   ],
+   "c3.fr": [
+    -13.7,
+    -0.5,
+    19.3
+   ],
+   "c3.bl": [
+    -10.6,
+    4.4,
+    19.3
+   ],
+   "c3.br": [
+    -10.6,
+    -0.5,
+    19.3
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      825,
+      314,
+      7.0,
+      6.9,
+      24.0
+     ],
+     [
+      822,
+      483,
+      13.3,
+      13.4,
+      13.9
+     ],
+     [
+      1209,
+      582,
+      -13.2,
+      13.4,
+      13.9
+     ],
+     [
+      526,
+      562,
+      20.2,
+      6.2,
+      11.2
+     ],
+     [
+      377,
+      613,
+      20.2,
+      -5.9,
+      11.2
+     ],
+     [
+      532,
+      375,
+      16.9,
+      0,
+      20.3
+     ],
+     [
+      1037,
+      270,
+      0.9,
+      13.4,
+      26.0
+     ],
+     [
+      679,
+      421,
+      9.5,
+      0,
+      20.1
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.5,
+     12.5,
+     -12.6,
+     12.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.685,
+       35.6
+      ],
+      [
+       0,
+       1.71,
+       36.25
+      ],
+      [
+       -1.661,
+       0,
+       35.66
+      ],
+      [
+       1.735,
+       0,
+       36.2
+      ],
+      [
+       0,
+       0,
+       24.0
+      ]
+     ]
+    },
+    "material": "stone",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "steep hip cut off flat at 24 ft, five planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     12.0,
+     19.4,
+     -5.1,
+     5.4
+    ],
+    "base": 9.6,
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.65,
+       20.75
+      ],
+      [
+       0,
+       1.72,
+       20.75
+      ],
+      [
+       -1.665,
+       0,
+       44.23
+      ],
+      [
+       0,
+       0,
+       20.1
+      ]
+     ]
+    },
+    "material": "stone",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "east porch, hipped end",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C gablet",
+    "area": [
+     9,
+     16.9,
+     -2.9,
+     2.9
+    ],
+    "base": 15.4,
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.65,
+       20.75
+      ],
+      [
+       0,
+       1.72,
+       20.75
+      ],
+      [
+       0,
+       0,
+       20.1
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "upright gablet above the hipped end",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -19.1,
+     -12.0,
+     -5.2,
+     4.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.55,
+       19.4
+      ],
+      [
+       0,
+       1.62,
+       20.1
+      ],
+      [
+       1.816,
+       0,
+       46.84
+      ],
+      [
+       0,
+       0,
+       19.7
+      ]
+     ]
+    },
+    "material": "stone",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.8,
+     0.8
+    ],
+    "note": "west arm, hipped end",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B gablet",
+    "area": [
+     -16.8,
+     -9,
+     -2.8,
+     2.6
+    ],
+    "base": 15.6,
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.55,
+       19.4
+      ],
+      [
+       0,
+       1.62,
+       20.1
+      ],
+      [
+       0,
+       0,
+       19.7
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "south gablet",
+    "wall": "right",
+    "at": -12.0,
+    "center": -0.1,
+    "width": 3.2,
+    "depth": 4.5,
+    "z0": 15,
+    "eave": 17.6,
+    "peak": 21.7,
+    "head": "triangle",
+    "material": "slate",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch east pier 1",
+    "area": [
+     18.2,
+     19.4,
+     -5.1,
+     -3.2
+    ],
+    "z": [
+     "ground",
+     9.8
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch east pier 2",
+    "area": [
+     18.2,
+     19.4,
+     2.5,
+     5.4
+    ],
+    "z": [
+     "ground",
+     9.8
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "porch east head",
+    "area": [
+     18.2,
+     19.4,
+     -3.2,
+     2.5
+    ],
+    "top": {
+     "gable": "x",
+     "at": -0.3500000000000001,
+     "z": 11.6,
+     "slope": 0.561
+    },
+    "thick": 2.9,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "porch east arch",
+    "area": [
+     19.2,
+     19.5,
+     -3.95,
+     3.25
+    ],
+    "top": {
+     "gable": "x",
+     "at": -0.3500000000000001,
+     "z": 9.8,
+     "slope": 0.561
+    },
+    "thick": 1.1,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch east jamb 1",
+    "area": [
+     19.2,
+     19.5,
+     -3.95,
+     -3.2
+    ],
+    "z": [
+     "ground",
+     7.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch east jamb 2",
+    "area": [
+     19.2,
+     19.5,
+     2.5,
+     3.25
+    ],
+    "z": [
+     "ground",
+     7.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch north pier 1",
+    "area": [
+     12.5,
+     13.8,
+     4.2,
+     5.4
+    ],
+    "z": [
+     "ground",
+     9.8
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch north pier 2",
+    "area": [
+     17.6,
+     18.2,
+     4.2,
+     5.4
+    ],
+    "z": [
+     "ground",
+     9.8
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "porch north head",
+    "area": [
+     13.8,
+     17.6,
+     4.2,
+     5.4
+    ],
+    "top": {
+     "gable": "y",
+     "at": 15.700000000000001,
+     "z": 11.4,
+     "slope": 0.789
+    },
+    "thick": 2.9,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "porch north arch",
+    "area": [
+     13.05,
+     18.35,
+     5.2,
+     5.5
+    ],
+    "top": {
+     "gable": "y",
+     "at": 15.700000000000001,
+     "z": 9.6,
+     "slope": 0.789
+    },
+    "thick": 1.1,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch north jamb 1",
+    "area": [
+     13.05,
+     13.8,
+     5.2,
+     5.5
+    ],
+    "z": [
+     "ground",
+     7.1
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch north jamb 2",
+    "area": [
+     17.6,
+     18.35,
+     5.2,
+     5.5
+    ],
+    "z": [
+     "ground",
+     7.1
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch south pier 1",
+    "area": [
+     12.5,
+     13.8,
+     -5.1,
+     -3.9
+    ],
+    "z": [
+     "ground",
+     9.8
+    ],
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch south pier 2",
+    "area": [
+     17.6,
+     18.2,
+     -5.1,
+     -3.9
+    ],
+    "z": [
+     "ground",
+     9.8
+    ],
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "porch south head",
+    "area": [
+     13.8,
+     17.6,
+     -5.1,
+     -3.9
+    ],
+    "top": {
+     "gable": "y",
+     "at": 15.700000000000001,
+     "z": 11.4,
+     "slope": 0.789
+    },
+    "thick": 2.9,
+    "material": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "porch south arch",
+    "area": [
+     13.05,
+     18.35,
+     -5.2,
+     -4.9
+    ],
+    "top": {
+     "gable": "y",
+     "at": 15.700000000000001,
+     "z": 9.6,
+     "slope": 0.789
+    },
+    "thick": 1.1,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch south jamb 1",
+    "area": [
+     13.05,
+     13.8,
+     -5.2,
+     -4.9
+    ],
+    "z": [
+     "ground",
+     7.1
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch south jamb 2",
+    "area": [
+     17.6,
+     18.35,
+     -5.2,
+     -4.9
+    ],
+    "z": [
+     "ground",
+     7.1
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     12.5,
+     19.4,
+     -5.1,
+     5.4
+    ],
+    "z": [
+     "ground",
+     0.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch step east",
+    "area": [
+     19.4,
+     20.7,
+     -3.2,
+     2.8
+    ],
+    "z": [
+     "ground",
+     0.05
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch step north",
+    "area": [
+     13.6,
+     17.8,
+     5.4,
+     6.6
+    ],
+    "z": [
+     "ground",
+     -0.05
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "porch double door",
+    "wall": "back",
+    "at": 12.5,
+    "px": [
+     "photo-1",
+     572,
+     679,
+     636,
+     868
+    ],
+    "glass_from": 0.9,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "door surround arch",
+    "area": [
+     12.3,
+     12.6,
+     -2.8,
+     2.8
+    ],
+    "top": {
+     "gable": "x",
+     "at": 0.0,
+     "z": 9.7,
+     "slope": 0.522
+    },
+    "thick": 1.3,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "door surround jamb 1",
+    "area": [
+     12.3,
+     12.6,
+     -2.8,
+     -2.3
+    ],
+    "z": [
+     0.5,
+     7.3
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "door surround jamb 2",
+    "area": [
+     12.3,
+     12.6,
+     2.3,
+     2.8
+    ],
+    "z": [
+     0.5,
+     7.3
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "window E1 arch",
+    "area": [
+     12.3,
+     12.6,
+     6.75,
+     10.35
+    ],
+    "top": {
+     "gable": "x",
+     "at": 8.55,
+     "z": 11.1,
+     "slope": 1.048
+    },
+    "thick": 1.3,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window E1 jamb 1",
+    "area": [
+     12.3,
+     12.6,
+     6.75,
+     7.5
+    ],
+    "z": [
+     3,
+     8.8
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window E1 jamb 2",
+    "area": [
+     12.3,
+     12.6,
+     9.6,
+     10.35
+    ],
+    "z": [
+     3,
+     8.8
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window E1 sill",
+    "area": [
+     12.45,
+     12.8,
+     6.75,
+     10.35
+    ],
+    "z": [
+     2.55,
+     3
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "window N1 arch",
+    "area": [
+     3.65,
+     8.15,
+     12.4,
+     12.7
+    ],
+    "top": {
+     "gable": "y",
+     "at": 5.9,
+     "z": 11.6,
+     "slope": 0.8
+    },
+    "thick": 1.3,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window N1 jamb 1",
+    "area": [
+     3.65,
+     4.4,
+     12.4,
+     12.7
+    ],
+    "z": [
+     3.1,
+     9.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window N1 jamb 2",
+    "area": [
+     7.4,
+     8.15,
+     12.4,
+     12.7
+    ],
+    "z": [
+     3.1,
+     9.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window N1 sill",
+    "area": [
+     3.6500000000000004,
+     8.15,
+     12.55,
+     12.9
+    ],
+    "z": [
+     2.65,
+     3.1
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "window N2 arch",
+    "area": [
+     -8.85,
+     -4.85,
+     12.4,
+     12.7
+    ],
+    "top": {
+     "gable": "y",
+     "at": -6.85,
+     "z": 11.5,
+     "slope": 1.04
+    },
+    "thick": 1.3,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window N2 jamb 1",
+    "area": [
+     -8.85,
+     -8.1,
+     12.4,
+     12.7
+    ],
+    "z": [
+     3.2,
+     9.0
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window N2 jamb 2",
+    "area": [
+     -5.6,
+     -4.85,
+     12.4,
+     12.7
+    ],
+    "z": [
+     3.2,
+     9.0
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window N2 sill",
+    "area": [
+     -8.85,
+     -4.85,
+     12.55,
+     12.9
+    ],
+    "z": [
+     2.75,
+     3.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "window E2 arch",
+    "area": [
+     12.3,
+     12.6,
+     -10.35,
+     -6.75
+    ],
+    "top": {
+     "gable": "x",
+     "at": -8.55,
+     "z": 11.1,
+     "slope": 1.048
+    },
+    "thick": 1.3,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "window E2 jamb 1",
+    "area": [
+     12.3,
+     12.6,
+     -10.35,
+     -9.6
+    ],
+    "z": [
+     3,
+     8.8
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "window E2 jamb 2",
+    "area": [
+     12.3,
+     12.6,
+     -7.5,
+     -6.75
+    ],
+    "z": [
+     3,
+     8.8
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "guessed window E2",
+    "wall": "back",
+    "at": 12.5,
+    "box": [
+     -9.6,
+     -7.5,
+     3,
+     9.8
+    ],
+    "trim": "none",
+    "note": "no photo shows this wall; copied from the opposite wall",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "window S1 arch",
+    "area": [
+     3.65,
+     8.15,
+     -12.7,
+     -12.4
+    ],
+    "top": {
+     "gable": "y",
+     "at": 5.9,
+     "z": 11.6,
+     "slope": 0.8
+    },
+    "thick": 1.3,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "window S1 jamb 1",
+    "area": [
+     3.65,
+     4.4,
+     -12.7,
+     -12.4
+    ],
+    "z": [
+     3.1,
+     9.2
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "window S1 jamb 2",
+    "area": [
+     7.4,
+     8.15,
+     -12.7,
+     -12.4
+    ],
+    "z": [
+     3.1,
+     9.2
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "guessed window S1",
+    "wall": "right",
+    "at": -12.6,
+    "box": [
+     4.4,
+     7.4,
+     3.1,
+     10.3
+    ],
+    "trim": "none",
+    "note": "no photo shows this wall; copied from the opposite wall",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "window S2 arch",
+    "area": [
+     -8.15,
+     -3.65,
+     -12.7,
+     -12.4
+    ],
+    "top": {
+     "gable": "y",
+     "at": -5.9,
+     "z": 11.6,
+     "slope": 0.8
+    },
+    "thick": 1.3,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "window S2 jamb 1",
+    "area": [
+     -8.15,
+     -7.4,
+     -12.7,
+     -12.4
+    ],
+    "z": [
+     3.1,
+     9.2
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "window S2 jamb 2",
+    "area": [
+     -4.4,
+     -3.65,
+     -12.7,
+     -12.4
+    ],
+    "z": [
+     3.1,
+     9.2
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "guessed window S2",
+    "wall": "right",
+    "at": -12.6,
+    "box": [
+     -7.4,
+     -4.4,
+     3.1,
+     10.3
+    ],
+    "trim": "none",
+    "note": "no photo shows this wall; copied from the opposite wall",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "chimney shaft",
+    "area": [
+     -0.95,
+     0.95,
+     12.1,
+     13.6
+    ],
+    "z": [
+     20,
+     26.0
+    ],
+    "material": "concrete",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney shoulder",
+    "area": [
+     -1.7,
+     1.7,
+     11.9,
+     14.1
+    ],
+    "z": [
+     9,
+     22.2
+    ],
+    "top": {
+     "planes": [
+      [
+       2.6,
+       0,
+       24.6
+      ],
+      [
+       -2.6,
+       0,
+       24.6
+      ],
+      [
+       0,
+       -3.6,
+       71.2
+      ],
+      [
+       0,
+       0,
+       22.2
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney stack",
+    "area": [
+     -2.0,
+     2.0,
+     11.9,
+     14.2
+    ],
+    "z": [
+     "ground",
+     13.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       13.4
+      ],
+      [
+       0,
+       -3,
+       56
+      ]
+     ]
+    },
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney foot",
+    "area": [
+     -2.6,
+     2.6,
+     12.0,
+     15.0
+    ],
+    "z": [
+     "ground",
+     7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.8,
+       31.7
+      ],
+      [
+       0,
+       0,
+       6.4
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "NE buttress upper",
+    "area": [
+     [
+      12.43,
+      10.97
+     ],
+     [
+      13.6,
+      12.14
+     ],
+     [
+      12.04,
+      13.7
+     ],
+     [
+      10.87,
+      12.53
+     ]
+    ],
+    "z": [
+     "ground",
+     12.6
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "NE buttress lower",
+    "area": [
+     [
+      12.46,
+      10.94
+     ],
+     [
+      14.23,
+      12.71
+     ],
+     [
+      12.61,
+      14.33
+     ],
+     [
+      10.84,
+      12.56
+     ]
+    ],
+    "z": [
+     "ground",
+     12.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -3.744,
+       -3.744,
+       105.844
+      ],
+      [
+       0,
+       0,
+       9.5
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "NE buttress foot",
+    "area": [
+     [
+      12.64,
+      10.76
+     ],
+     [
+      14.62,
+      12.74
+     ],
+     [
+      12.64,
+      14.72
+     ],
+     [
+      10.66,
+      12.74
+     ]
+    ],
+    "z": [
+     "ground",
+     0.3
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "NW buttress upper",
+    "area": [
+     [
+      -10.87,
+      12.53
+     ],
+     [
+      -12.04,
+      13.7
+     ],
+     [
+      -13.6,
+      12.14
+     ],
+     [
+      -12.43,
+      10.97
+     ]
+    ],
+    "z": [
+     "ground",
+     12.6
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "NW buttress lower",
+    "area": [
+     [
+      -10.84,
+      12.56
+     ],
+     [
+      -12.61,
+      14.33
+     ],
+     [
+      -14.23,
+      12.71
+     ],
+     [
+      -12.46,
+      10.94
+     ]
+    ],
+    "z": [
+     "ground",
+     12.6
+    ],
+    "top": {
+     "planes": [
+      [
+       3.744,
+       -3.744,
+       105.844
+      ],
+      [
+       0,
+       0,
+       9.5
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "NW buttress foot",
+    "area": [
+     [
+      -10.66,
+      12.74
+     ],
+     [
+      -12.64,
+      14.72
+     ],
+     [
+      -14.62,
+      12.74
+     ],
+     [
+      -12.64,
+      10.76
+     ]
+    ],
+    "z": [
+     "ground",
+     0.3
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "SE buttress upper",
+    "area": [
+     [
+      10.87,
+      -12.53
+     ],
+     [
+      12.04,
+      -13.7
+     ],
+     [
+      13.6,
+      -12.14
+     ],
+     [
+      12.43,
+      -10.97
+     ]
+    ],
+    "z": [
+     "ground",
+     12.6
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "SE buttress lower",
+    "area": [
+     [
+      10.84,
+      -12.56
+     ],
+     [
+      12.61,
+      -14.33
+     ],
+     [
+      14.23,
+      -12.71
+     ],
+     [
+      12.46,
+      -10.94
+     ]
+    ],
+    "z": [
+     "ground",
+     12.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -3.744,
+       3.744,
+       105.844
+      ],
+      [
+       0,
+       0,
+       9.5
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "SE buttress foot",
+    "area": [
+     [
+      10.66,
+      -12.74
+     ],
+     [
+      12.64,
+      -14.72
+     ],
+     [
+      14.62,
+      -12.74
+     ],
+     [
+      12.64,
+      -10.76
+     ]
+    ],
+    "z": [
+     "ground",
+     0.3
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "SW buttress upper",
+    "area": [
+     [
+      -12.43,
+      -10.97
+     ],
+     [
+      -13.6,
+      -12.14
+     ],
+     [
+      -12.04,
+      -13.7
+     ],
+     [
+      -10.87,
+      -12.53
+     ]
+    ],
+    "z": [
+     "ground",
+     12.6
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "SW buttress lower",
+    "area": [
+     [
+      -12.46,
+      -10.94
+     ],
+     [
+      -14.23,
+      -12.71
+     ],
+     [
+      -12.61,
+      -14.33
+     ],
+     [
+      -10.84,
+      -12.56
+     ]
+    ],
+    "z": [
+     "ground",
+     12.6
+    ],
+    "top": {
+     "planes": [
+      [
+       3.744,
+       3.744,
+       105.844
+      ],
+      [
+       0,
+       0,
+       9.5
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "SW buttress foot",
+    "area": [
+     [
+      -12.64,
+      -10.76
+     ],
+     [
+      -14.62,
+      -12.74
+     ],
+     [
+      -12.64,
+      -14.72
+     ],
+     [
+      -10.66,
+      -12.74
+     ]
+    ],
+    "z": [
+     "ground",
+     0.3
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch NE buttress upper",
+    "area": [
+     [
+      19.33,
+      3.77
+     ],
+     [
+      20.5,
+      4.94
+     ],
+     [
+      18.94,
+      6.5
+     ],
+     [
+      17.77,
+      5.33
+     ]
+    ],
+    "z": [
+     "ground",
+     10.0
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch NE buttress lower",
+    "area": [
+     [
+      19.36,
+      3.74
+     ],
+     [
+      21.13,
+      5.51
+     ],
+     [
+      19.51,
+      7.13
+     ],
+     [
+      17.74,
+      5.36
+     ]
+    ],
+    "z": [
+     "ground",
+     10.0
+    ],
+    "top": {
+     "planes": [
+      [
+       -3.161,
+       -3.161,
+       88.009
+      ],
+      [
+       0,
+       0,
+       7.6
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch NE buttress foot",
+    "area": [
+     [
+      19.54,
+      3.56
+     ],
+     [
+      21.52,
+      5.54
+     ],
+     [
+      19.54,
+      7.52
+     ],
+     [
+      17.56,
+      5.54
+     ]
+    ],
+    "z": [
+     "ground",
+     0.3
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch SE buttress upper",
+    "area": [
+     [
+      17.77,
+      -5.03
+     ],
+     [
+      18.94,
+      -6.2
+     ],
+     [
+      20.5,
+      -4.64
+     ],
+     [
+      19.33,
+      -3.47
+     ]
+    ],
+    "z": [
+     "ground",
+     10.0
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch SE buttress lower",
+    "area": [
+     [
+      17.74,
+      -5.06
+     ],
+     [
+      19.51,
+      -6.83
+     ],
+     [
+      21.13,
+      -5.21
+     ],
+     [
+      19.36,
+      -3.44
+     ]
+    ],
+    "z": [
+     "ground",
+     10.0
+    ],
+    "top": {
+     "planes": [
+      [
+       -3.161,
+       3.161,
+       87.061
+      ],
+      [
+       0,
+       0,
+       7.6
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch SE buttress foot",
+    "area": [
+     [
+      17.56,
+      -5.24
+     ],
+     [
+      19.54,
+      -7.22
+     ],
+     [
+      21.52,
+      -5.24
+     ],
+     [
+      19.54,
+      -3.26
+     ]
+    ],
+    "z": [
+     "ground",
+     0.3
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "gablet panel",
+    "area": [
+     16.85,
+     17.02,
+     -1.1,
+     1.1
+    ],
+    "base": 17.3,
+    "top": {
+     "gable": "x",
+     "at": 0,
+     "z": 19.4,
+     "slope": 1.9
+    },
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "gablet panel dark",
+    "area": [
+     16.85,
+     17.06,
+     -0.65,
+     0.65
+    ],
+    "base": 17.6,
+    "top": {
+     "gable": "x",
+     "at": 0,
+     "z": 18.85,
+     "slope": 1.9
+    },
+    "material": "slate",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "stone": "#5d5a5c",
+   "concrete": "#a39c98",
+   "slate": "#76727a",
+   "roof": "#76727a",
+   "trim": "#a39c98",
+   "frame": "#3a3a40",
+   "door": "#2c3038"
+  },
+  "openings": [
+   {
+    "on": "back A",
+    "px": [
+     [
+      722,
+      622,
+      759,
+      809
+     ]
+    ],
+    "trim": "none",
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      921,
+      615,
+      972,
+      810
+     ],
+     [
+      1116,
+      652,
+      1151,
+      809
+     ]
+    ],
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     12.7,
+     15
+    ],
+    "color": "#a39c98"
+   },
+   {
+    "on": "A",
+    "z": [
+     2.1,
+     2.6
+    ],
+    "color": "#a39c98"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.2
+    ],
+    "color": "#a39c98"
+   },
+   {
+    "on": "C",
+    "z": [
+     9,
+     13
+    ],
+    "color": "#a39c98"
+   }
+  ],
+  "blank": [
+   "front A",
+   "right A",
+   "front B",
+   "left B",
+   "right B",
+   "right C"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

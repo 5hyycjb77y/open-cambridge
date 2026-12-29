@@ -1,0 +1,895 @@
+{
+ "address": "113 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5793,
+ "lot": "25-117",
+ "building_id": "465-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768830.6905024126,
+   2960242.5499964524
+  ],
+  "x_axis_deg": 80.10341251914906,
+  "z0_navd88_ft": 38.64821666666658
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0393_143937.JPG",
+    "taken": "2022-07-07",
+    "server_date": "Thu, 07 Jul 2022 06:32:38 GMT",
+    "sha256": "83b3013adadc5b5a502ef1b77ca6f17ca33f9a6996d54596e8db4f657f05ac0b"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0392_143938.JPG",
+    "taken": "2022-07-07",
+    "server_date": "Mon, 11 Jul 2022 12:19:23 GMT",
+    "sha256": "4676ae11f7f4606aaca700e41da82265b8f222f48691f081df255e0435d2e7ef"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1354",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-1FAM"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1711"
+     ],
+     [
+      "Year Built",
+      "1845"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1186,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.01,
+   "within_1ft": 0.978,
+   "over_3ft": 0.019,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1186,
+   "covered": 1.0,
+   "median_ft": 0.68,
+   "bias_ft": -0.22,
+   "within_1ft": 0.701,
+   "over_3ft": 0.036
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 844,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 18,
+   "photo": 36,
+   "guess": 14
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -2.744200071088345,
+    2.268887135949043,
+    -2.6024549999228093,
+    -88.13308512136318,
+    -12.13165121865321,
+    0.5970800283317552,
+    3035.6516702133968
+   ],
+   "size": [
+    1600,
+    1067
+   ],
+   "median_px": 9.161250441521554,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "113 Thorndike St",
+  "notes": [
+   "Match: photo-1 (7 July 2022) shows a brown shingled house numbered 113 1/2 behind the front house at 113 Thorndike St (row 5739). data/addresses.csv gives 113-1/2 Thorndike St as building 465-15, which is this row, and 113 as 465-22.",
+   "The laser and City outline have the same uneven gable with the ridge 5 ft left of center at 20.5 ft, the long right slope over a corner porch, two dormers on that slope, the chimney left of the ridge and the low wing at the right rear.",
+   "The camera uses three points on the front roof edge, one corner of each dormer and two of the chimney, at three depths.",
+   "The photo is a year after the laser scan. The roof agrees."
+  ],
+  "unresolved": [
+   "The automatic check may flag almost no openings read. Only the attic window shows in full. Bushes hide the lower half of both first floor windows, so their sills are guesses.",
+   "The low part in front of the wall is known from the City outline and laser at about 7 ft. The photo shows one pale edge of it through the bushes. It is drawn as a closed cellar entry, which is a guess.",
+   "Windows and door on the porch wall are seen almost edge-on. Their widths are rough. The side rail, the back post and the porch steps were not clearly seen, and steps are left out.",
+   "The two windows on the right side of the wing are placed by eye from photo-0.",
+   "The left side and the back are not visible. Windows on them are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.3,
+    13.0,
+    14.8
+   ],
+   "A.fr": [
+    -18.3,
+    -9.0,
+    11.4
+   ],
+   "A.bl": [
+    16.2,
+    13.0,
+    14.8
+   ],
+   "A.br": [
+    16.2,
+    -9.0,
+    11.4
+   ],
+   "A.r0": [
+    -18.3,
+    4.5,
+    20.3
+   ],
+   "A.r1": [
+    16.2,
+    4.5,
+    20.3
+   ],
+   "B.fl": [
+    2.7,
+    -9.0,
+    13.8
+   ],
+   "B.fr": [
+    2.7,
+    -18.0,
+    12.9
+   ],
+   "B.bl": [
+    15.7,
+    -9.0,
+    13.8
+   ],
+   "B.br": [
+    15.7,
+    -18.0,
+    12.9
+   ],
+   "d1.fl": [
+    5.5,
+    2.6,
+    19.9
+   ],
+   "d1.fr": [
+    5.5,
+    -3.0,
+    19.9
+   ],
+   "d1.bl": [
+    12.2,
+    2.6,
+    19.9
+   ],
+   "d1.br": [
+    12.2,
+    -3.0,
+    19.9
+   ],
+   "d2.fl": [
+    2.9,
+    -6.1,
+    14.0
+   ],
+   "d2.fr": [
+    2.9,
+    -9.3,
+    14.0
+   ],
+   "d2.bl": [
+    15.3,
+    -6.1,
+    14.0
+   ],
+   "d2.br": [
+    15.3,
+    -9.3,
+    14.0
+   ],
+   "d3.fl": [
+    -14.8,
+    2.9,
+    20.0
+   ],
+   "d3.fr": [
+    -14.8,
+    -2.9,
+    20.0
+   ],
+   "d3.bl": [
+    -8.2,
+    2.9,
+    19.9
+   ],
+   "d3.br": [
+    -8.2,
+    -2.9,
+    19.9
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      694,
+      165,
+      -18.9,
+      4.8,
+      20.5
+     ],
+     [
+      343,
+      463,
+      -18.9,
+      13.8,
+      14.0
+     ],
+     [
+      1293,
+      524,
+      -18.9,
+      -9.4,
+      11.2
+     ],
+     [
+      1026,
+      221,
+      -14.8,
+      -2.8,
+      20.3
+     ],
+     [
+      464,
+      140,
+      -12.7,
+      12.3,
+      23.6
+     ],
+     [
+      528,
+      140,
+      -12.7,
+      10.5,
+      23.6
+     ],
+     [
+      1109,
+      390,
+      5.8,
+      -2.6,
+      19.9
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -18.2,
+     15.4,
+     -4.6,
+     13.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       -0.715,
+       23.87
+      ],
+      [
+       -0.006,
+       0.663,
+       17.25
+      ]
+     ]
+    },
+    "overhang": [
+     0.7,
+     0.6,
+     0.8,
+     0
+    ],
+    "note": "gable roof, both slopes fitted to laser returns",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -18.2,
+     2.7,
+     -9.4,
+     -4.5
+    ],
+    "base": 10.5,
+    "top": {
+     "planes": [
+      [
+       -0.006,
+       0.663,
+       17.25
+      ]
+     ]
+    },
+    "overhang": [
+     0.7,
+     0,
+     0,
+     0.3
+    ],
+    "note": "the right slope runs on over the porch, laser returns",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "wing",
+    "area": [
+     2.6,
+     15.4,
+     -17.3,
+     -4.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.009,
+       0.118,
+       14.84
+      ]
+     ]
+    },
+    "overhang": [
+     0.3,
+     0.5,
+     0,
+     0.7
+    ],
+    "note": "low sloped roof, laser returns",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back bump",
+    "area": [
+     15.3,
+     18.2,
+     -9.3,
+     -4.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.317,
+       0,
+       17.7
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.5,
+     0.4,
+     0.4
+    ],
+    "note": "City outline and laser returns",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer",
+    "area": [
+     -14.6,
+     -9.5,
+     -2.5,
+     4.8
+    ],
+    "base": 14.6,
+    "top": {
+     "planes": [
+      [
+       0.12,
+       0,
+       21.9
+      ],
+      [
+       -0.15,
+       0,
+       18.65
+      ]
+     ]
+    },
+    "overhang": [
+     0.3,
+     0.3,
+     0,
+     0.4
+    ],
+    "note": "wide dormer on the right slope, laser returns",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear dormer",
+    "area": [
+     6.1,
+     11.6,
+     -2.3,
+     4.8
+    ],
+    "base": 14.6,
+    "top": {
+     "planes": [
+      [
+       0.12,
+       0,
+       19.2
+      ],
+      [
+       -0.15,
+       0,
+       21.75
+      ]
+     ]
+    },
+    "overhang": [
+     0.3,
+     0.3,
+     0,
+     0.4
+    ],
+    "note": "second dormer on the right slope, laser returns",
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney front",
+    "area": [
+     -12.7,
+     -10.2,
+     10.5,
+     12.3
+    ],
+    "z": [
+     14,
+     23.6
+    ],
+    "material": "concrete",
+    "note": "laser returns, seen in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney rear",
+    "area": [
+     7.1,
+     9.8,
+     11.2,
+     12.9
+    ],
+    "z": [
+     14,
+     21.7
+    ],
+    "material": "concrete",
+    "note": "laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "cellar entry",
+    "area": [
+     -22.1,
+     -18.2,
+     -3.3,
+     1.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.17,
+       7.1
+      ],
+      [
+       0,
+       -0.25,
+       6.8
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "low front projection, City outline and laser. Bushes hide all but one edge",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake board left",
+    "area": [
+     -18.85,
+     -18.2,
+     4.8,
+     13.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       -0.715,
+       23.62
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "rake board right",
+    "area": [
+     -18.85,
+     -18.2,
+     -9.4,
+     4.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.006,
+       0.663,
+       17.0
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -18.2,
+     2.7,
+     -8.9,
+     -4.5
+    ],
+    "z": [
+     1.9,
+     2.7
+    ],
+    "material": "deck",
+    "note": "extent from the City outline, height from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -17.7,
+      -8.6
+     ],
+     [
+      -11,
+      -8.6
+     ],
+     [
+      -4.9,
+      -8.6
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     2.7,
+     10.6
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch post back",
+    "at": [
+     [
+      2.2,
+      -8.6
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     2.7,
+     10.6
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "porch end rail",
+    "line": [
+     [
+      -17.9,
+      -4.7,
+      2.7
+     ],
+     [
+      -17.9,
+      -8.4,
+      2.7
+     ]
+    ],
+    "h": 2.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch side rail",
+    "line": [
+     [
+      -17.7,
+      -8.6,
+      2.7
+     ],
+     [
+      -4.9,
+      -8.6,
+      2.7
+     ]
+    ],
+    "h": 2.5,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "front lower right",
+    "wall": "front",
+    "at": -18.2,
+    "box": [
+     0,
+     3.3,
+     5.9,
+     11.3
+    ],
+    "trim": "casing",
+    "note": "bushes hide the sill, so the bottom is a guess",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front lower left",
+    "wall": "front",
+    "at": -18.2,
+    "box": [
+     6.5,
+     9.9,
+     5.9,
+     11.2
+    ],
+    "trim": "casing",
+    "note": "only the top of the casing shows above the bushes",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch window 1",
+    "wall": "right",
+    "at": -4.6,
+    "box": [
+     -16.1,
+     -13.0,
+     5.8,
+     10.4
+    ],
+    "trim": "casing",
+    "note": "seen almost edge-on",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch window 2",
+    "wall": "right",
+    "at": -4.6,
+    "box": [
+     -10.6,
+     -7.4,
+     5.8,
+     10.4
+    ],
+    "trim": "casing",
+    "note": "seen almost edge-on",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "porch door",
+    "wall": "right",
+    "at": -4.6,
+    "box": [
+     -3.6,
+     -0.6,
+     2.8,
+     9.6
+    ],
+    "note": "a tall casing seen almost edge-on, taken as the door",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front dormer window",
+    "wall": "right",
+    "at": -2.5,
+    "box": [
+     -13.3,
+     -10.9,
+     16.6,
+     19.4
+    ],
+    "trim": "casing",
+    "note": "seen almost edge-on",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "wing front window",
+    "wall": "front",
+    "at": 2.6,
+    "box": [
+     -14.4,
+     -11.3,
+     6.2,
+     10.8
+    ],
+    "trim": "casing",
+    "note": "its right side is hidden by the front house",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "wing side window 1",
+    "wall": "right",
+    "at": -17.3,
+    "box": [
+     4.2,
+     7.0,
+     6.3,
+     10.9
+    ],
+    "trim": "casing",
+    "note": "seen from the street in photo-0, place read by eye",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "wing side window 2",
+    "wall": "right",
+    "at": -17.3,
+    "box": [
+     11.0,
+     13.8,
+     6.3,
+     10.9
+    ],
+    "trim": "casing",
+    "note": "seen from the street in photo-0, place read by eye",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#64514a",
+   "trim": "#d8cfb8",
+   "frame": "#dfe3e8",
+   "door": "#5a4a42",
+   "roof": "#4b4543",
+   "concrete": "#9c9484",
+   "deck": "#7b7670"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      642,
+      244,
+      771,
+      444
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "blank": [
+   "right front dormer",
+   "front wing",
+   "right wing"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -1,0 +1,1078 @@
+{
+ "address": "474 Franklin St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5003,
+ "lot": "120-9",
+ "building_id": "562-22",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761467.1445027271,
+   2959059.838426238
+  ],
+  "x_axis_deg": -124.5602934089003,
+  "z0_navd88_ft": 8.431741666666458
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0310_143767.JPG",
+    "taken": "2022-06-30",
+    "server_date": "Fri, 01 Jul 2022 01:21:54 GMT",
+    "sha256": "e189729c9fc61fa11e4a09ef53954b7a244e46d5836f94525ace3d5db9e7e7c0"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0311_143768.JPG",
+    "taken": "2022-06-30",
+    "server_date": "Fri, 01 Jul 2022 01:22:24 GMT",
+    "sha256": "88e980feab7149e66f6975803304760f30ae5f1f3f49b51eb9bd78709f5d3eb7"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9003",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-3FAM"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3321"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 381,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 381,
+   "covered": 1.0,
+   "median_ft": 0.38,
+   "bias_ft": -0.05,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 713,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 65,
+   "guess": 38
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.2775389815636453,
+    -0.5388032623088694,
+    0.6623816074429275,
+    -22.9265558171171,
+    -28.22128526977611,
+    5.315444867118251,
+    1024.4472812358642
+   ],
+   "size": [
+    1600,
+    1067
+   ],
+   "median_px": 8.471702929131485,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "474 Franklin St",
+  "notes": [
+   "Read from photo-1, taken June 30, 2022, after the 2021 laser scan. No change between them was found. Photo-0 shows the front building, 476 Franklin St (row 5023).",
+   "Match: number 474 is on the wall. The photo shows a low gable near the front with a long, nearly flat roof behind it, a 29 ft front and a small entry porch off center. The laser and the City outline have the same roof shape, front length and porch place. The assessor record describes the three-story front building instead.",
+   "The roof corners, porch corner and wall corners fit the photo with a median miss near 9 pixels of 1600. The largest miss is at the peak, about 20 pixels, or under a foot."
+  ],
+  "unresolved": [
+   "The left and back walls are not visible. Their windows are guesses.",
+   "A fire escape hides much of the right wall. The rear door and the window ends behind it are partly seen, and other openings may be hidden. The lower landing, its rails and all posts are partly guesses.",
+   "A spiral stair at the back right corner is seen in the photo and is left out.",
+   "The foundation is brick at the front and changes to concrete on the right wall. The place where it changes is read from the photo. The left and back foundations are guesses.",
+   "The low deck on the left follows the City outline and ground-level laser returns. It is not in the photo."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.1,
+    14.3,
+    18.8
+   ],
+   "A.fr": [
+    -12.1,
+    -14.2,
+    18.8
+   ],
+   "A.bl": [
+    -1.9,
+    14.3,
+    20.2
+   ],
+   "A.br": [
+    -1.9,
+    -14.2,
+    20.2
+   ],
+   "A.r0": [
+    -5.5,
+    -14.2,
+    21.7
+   ],
+   "A.r1": [
+    -5.5,
+    14.3,
+    21.7
+   ],
+   "B.fl": [
+    -1.9,
+    14.3,
+    19.4
+   ],
+   "B.fr": [
+    -1.9,
+    -14.2,
+    19.4
+   ],
+   "B.bl": [
+    13.4,
+    14.3,
+    19.4
+   ],
+   "B.br": [
+    13.4,
+    -14.2,
+    19.4
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      677,
+      32,
+      -12.7,
+      -14.8,
+      18.6
+     ],
+     [
+      885,
+      50,
+      -5.6,
+      -14.8,
+      21.9
+     ],
+     [
+      189,
+      407,
+      -13.2,
+      14.7,
+      18.3
+     ],
+     [
+      1227,
+      375,
+      13.4,
+      -14.7,
+      19.2
+     ],
+     [
+      182,
+      494,
+      -16.2,
+      -0.4,
+      11.75
+     ]
+    ],
+    "edges": [
+     [
+      668,
+      85,
+      652,
+      858,
+      -12.2,
+      -14.2
+     ],
+     [
+      195,
+      412,
+      178,
+      670,
+      -12.2,
+      14.1
+     ],
+     [
+      1217,
+      390,
+      1232,
+      535,
+      13.0,
+      -14.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.2,
+     -3.6,
+     -14.2,
+     14.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.471,
+       0,
+       24.5
+      ],
+      [
+       -0.557,
+       0,
+       18.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0,
+     0.5,
+     0.5
+    ],
+    "note": "gable roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A2",
+    "area": [
+     -3.6,
+     -0.9,
+     -14.2,
+     14.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.471,
+       0,
+       24.5
+      ],
+      [
+       -0.557,
+       0,
+       18.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0.5,
+     0.5
+    ],
+    "note": "rear slope of the gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -1,
+     13.0,
+     -14.2,
+     14.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.008,
+       0.008,
+       19.45
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.4,
+     0.4
+    ],
+    "note": "nearly flat rear roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gutter",
+    "area": [
+     -13.3,
+     -12.75,
+     -14.6,
+     14.6
+    ],
+    "z": [
+     17.95,
+     18.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board front",
+    "area": [
+     -12.299999999999999,
+     -12.2,
+     -14.2,
+     -13.799999999999999
+    ],
+    "z": [
+     3.6,
+     18
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board side",
+    "area": [
+     -12.299999999999999,
+     -11.7,
+     -14.299999999999999,
+     -14.2
+    ],
+    "z": [
+     3.6,
+     18
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck",
+    "area": [
+     -2.7,
+     10.1,
+     14.1,
+     22.6
+    ],
+    "z": [
+     0.6,
+     1.0
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "fire escape landing 1",
+    "area": [
+     -8.1,
+     2.2,
+     -16.8,
+     -14.2
+    ],
+    "z": [
+     11.45,
+     11.65
+    ],
+    "material": "metal",
+    "note": "iron fire escape; height from laser returns, extent from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fire escape landing 2",
+    "area": [
+     7.6,
+     12.2,
+     -18.2,
+     -14.2
+    ],
+    "z": [
+     11.45,
+     11.65
+    ],
+    "material": "metal",
+    "note": "iron fire escape; height from laser returns, extent from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower landing",
+    "area": [
+     9.8,
+     12.9,
+     -17,
+     -14.2
+    ],
+    "z": [
+     5.85,
+     6.05
+    ],
+    "material": "metal",
+    "note": "iron fire escape; height from laser returns, extent from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "escape tread 1",
+    "area": [
+     2.2,
+     3.1500000000000004,
+     -16.8,
+     -14.58
+    ],
+    "z": [
+     10.93,
+     11.03
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "escape tread 2",
+    "area": [
+     3.1500000000000004,
+     4.1,
+     -16.8,
+     -14.58
+    ],
+    "z": [
+     10.31,
+     10.41
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "escape tread 3",
+    "area": [
+     4.1,
+     5.05,
+     -16.8,
+     -14.58
+    ],
+    "z": [
+     9.68,
+     9.78
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "escape tread 4",
+    "area": [
+     5.05,
+     6.0,
+     -16.8,
+     -14.58
+    ],
+    "z": [
+     9.06,
+     9.16
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "escape tread 5",
+    "area": [
+     6.0,
+     6.95,
+     -16.8,
+     -14.58
+    ],
+    "z": [
+     8.44,
+     8.54
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "escape tread 6",
+    "area": [
+     6.95,
+     7.8999999999999995,
+     -16.8,
+     -14.58
+    ],
+    "z": [
+     7.82,
+     7.92
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "escape tread 7",
+    "area": [
+     7.8999999999999995,
+     8.85,
+     -16.8,
+     -14.58
+    ],
+    "z": [
+     7.2,
+     7.3
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "escape tread 8",
+    "area": [
+     8.85,
+     9.8,
+     -16.8,
+     -14.58
+    ],
+    "z": [
+     6.57,
+     6.67
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "escape stringer 1",
+    "area": [
+     2.2,
+     9.8,
+     -16.85,
+     -16.73
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.7368421052631579,
+       0,
+       13.371
+      ]
+     ]
+    },
+    "thick": 0.8,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "escape stringer 2",
+    "area": [
+     2.2,
+     9.8,
+     -14.65,
+     -14.530000000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.7368421052631579,
+       0,
+       13.371
+      ]
+     ]
+    },
+    "thick": 0.8,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "escape rail 1",
+    "line": [
+     [
+      -8.1,
+      -14.2,
+      11.65
+     ],
+     [
+      -8.1,
+      -16.8,
+      11.65
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "escape rail 2",
+    "line": [
+     [
+      -8.1,
+      -16.8,
+      11.65
+     ],
+     [
+      2.2,
+      -16.8,
+      11.65
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "escape rail 3",
+    "line": [
+     [
+      2.2,
+      -16.8,
+      11.65
+     ],
+     [
+      9.8,
+      -16.8,
+      6.05
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "escape rail 4",
+    "line": [
+     [
+      7.6,
+      -18.2,
+      11.65
+     ],
+     [
+      12.2,
+      -18.2,
+      11.65
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "escape rail 5",
+    "line": [
+     [
+      7.6,
+      -16.8,
+      11.65
+     ],
+     [
+      7.6,
+      -18.2,
+      11.65
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "escape rail 6",
+    "line": [
+     [
+      12.9,
+      -14.2,
+      6.05
+     ],
+     [
+      12.9,
+      -17,
+      6.05
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "escape rail 7",
+    "line": [
+     [
+      9.8,
+      -17,
+      6.05
+     ],
+     [
+      12.9,
+      -17,
+      6.05
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "escape posts",
+    "at": [
+     [
+      12.7,
+      -16.8
+     ],
+     [
+      10,
+      -16.8
+     ]
+    ],
+    "d": 0.25,
+    "z": [
+     0.2,
+     5.95
+    ],
+    "material": "metal",
+    "square": true,
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "landing posts",
+    "at": [
+     [
+      12,
+      -18
+     ],
+     [
+      7.8,
+      -18
+     ]
+    ],
+    "d": 0.25,
+    "z": [
+     0.2,
+     11.55
+    ],
+    "material": "metal",
+    "square": true,
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "landing rail posts",
+    "at": [
+     [
+      7.6,
+      -18.15
+     ],
+     [
+      12.15,
+      -18.15
+     ]
+    ],
+    "d": 0.2,
+    "z": [
+     11.5,
+     14.65
+    ],
+    "material": "metal",
+    "square": true,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -12.2,
+    "box": [
+     -0.8,
+     2.1,
+     4.1,
+     10.6
+    ],
+    "glass_from": 0.6,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front window behind porch",
+    "wall": "front",
+    "at": -12.2,
+    "box": [
+     7,
+     9.7,
+     5.8,
+     10.9
+    ],
+    "note": "seen through the open storm door",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "upper side door",
+    "wall": "right",
+    "at": -14.2,
+    "box": [
+     -7.4,
+     -5.1,
+     11.65,
+     18
+    ],
+    "glass_from": 0.45,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "upper rear door",
+    "wall": "right",
+    "at": -14.2,
+    "box": [
+     5.8,
+     8.4,
+     11.65,
+     17.7
+    ],
+    "glass_from": 0.45,
+    "note": "dark opening behind the stair",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper side window",
+    "wall": "right",
+    "at": -14.2,
+    "box": [
+     1.1,
+     3.4,
+     13.4,
+     18
+    ],
+    "note": "partly hidden by the fire escape rail",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower side window 2",
+    "wall": "right",
+    "at": -14.2,
+    "box": [
+     1.2,
+     3.9,
+     6.3,
+     10.1
+    ],
+    "note": "left part seen, the stair hides the rest",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "cellar door",
+    "wall": "right",
+    "at": -14.2,
+    "box": [
+     -6.6,
+     -4.2,
+     0.1,
+     3.25
+    ],
+    "glass_from": 0.8,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#d9dade",
+   "trim": "#e2e3e6",
+   "frame": "#e2e3e6",
+   "door": "#dcdcdc",
+   "roof": "#6a6a6a",
+   "metal": "#1f1f22",
+   "deck": "#8a5a3c"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      474,
+      238,
+      535,
+      367
+     ],
+     [
+      462,
+      516,
+      519,
+      716
+     ],
+     [
+      257,
+      400,
+      278,
+      490
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      436,
+      848,
+      516,
+      950
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      831,
+      500,
+      917,
+      717
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "entry": {
+    "area": [
+     -16.1,
+     -12.2,
+     -0.4,
+     4.6
+    ],
+    "top": 11.95,
+    "levels": [
+     4.1
+    ],
+    "steps": "right"
+   }
+  },
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#7b3d35"
+   },
+   {
+    "on": "A2",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#8f8c87"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#8f8c87"
+   }
+  ],
+  "blank": [
+   "right A2",
+   "right B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

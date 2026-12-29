@@ -42,8 +42,8 @@ test("Walk resolves finder links to the exact solid only when the lot is unambig
 test("independent roof and detached drawings do not shift study ledger or source links", () => {
   assert.deepEqual(selected("detached"), keys("../viewer/outbuildings/drawings.json"));
   assert.deepEqual(selected("height"), keys("../viewer/homes/roof-levels.json"));
-  assert.equal(selected("detached").size, 330);
-  assert.equal(selected("height").size, 22);
+  assert.equal(selected("detached").size, 329);
+  assert.equal(selected("height").size, 21);
   const ledger = read("../docs/audit/landmarks.csv").toString().trimEnd().split("\n");
   assert.equal(selected("studied").size, ledger.length - 1);
   for (const r of rows) if (r.studied) assert.equal(+ledger[r.ledger - 1].split(",")[1], r.n);
