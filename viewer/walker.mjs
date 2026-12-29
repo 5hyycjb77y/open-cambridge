@@ -4,6 +4,7 @@
 import { strideLength } from "./walker-gait.mjs";
 
 export const RANGE = 13.5; // ft from the character to the camera on open ground
+export const SHOULDER = 1.3;
 const NEAREST = 2.6; // ft. Closer than this the character would fill the view.
 const FAR = 30; // ft in one frame is a new place, not a step
 const KEY = "open-cambridge-walker-v1";
@@ -217,10 +218,10 @@ export function trail(m, { height, inside, dt }) {
   return { ...m, px, py, eye, trailing: px !== m.x || py !== m.y || eye !== target };
 }
 
-// Behind the right shoulder. The visitor's look angle turns the camera about the
-// character. Buildings pull it closer at once, and it eases back in the open.
-export function followCamera(m, { x, y, yaw, tilt, reach, range = RANGE, dt = 0 }) {
-  const s = Math.sin(yaw), c = Math.cos(yaw), side = 1.3;
+// Behind the right shoulder, or straight behind in a race. The visitor's look
+// angle turns the camera about the character. Buildings pull it closer at once, and it eases back in the open.
+export function followCamera(m, { x, y, yaw, tilt, reach, range = RANGE, side = SHOULDER, dt = 0 }) {
+  const s = Math.sin(yaw), c = Math.cos(yaw);
   const dx = -s * range + c * side, dy = -c * range - s * side;
   const free = range * reach(x, y, dx, dy);
   const next = free <= m.range ? free : free - (free - m.range) * Math.exp(-5 * dt);

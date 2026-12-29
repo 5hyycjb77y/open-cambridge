@@ -1,0 +1,654 @@
+{
+ "address": "19 Hardwick St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5603,
+ "lot": "39-32",
+ "building_id": "469-23",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766870.6882954972,
+   2960105.196328256
+  ],
+  "x_axis_deg": 66.92285246485453,
+  "z0_navd88_ft": 9.022291666666666
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/2290.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:29:20 GMT",
+    "sha256": "69fde92a1a648355e4bdc93d044632c8f8b895be34069cacdee245b4932eb1d5"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/2290.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:52:24 GMT",
+    "sha256": "b6a2969938d5688e48dc80af97146e95c2df08579178cafa85897f5f2c728bf9"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2290",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3615"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 297,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.98,
+   "over_3ft": 0.007,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 297,
+   "covered": 1.0,
+   "median_ft": 0.9,
+   "bias_ft": 0.9,
+   "within_1ft": 0.771,
+   "over_3ft": 0.007
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1101,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 48,
+   "guess": 117
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -2.6811771399273634,
+    2.189748264276313,
+    -2.726675542056095,
+    -67.48678962715374,
+    -8.21830144013553,
+    5.647025080663733,
+    817.1842889933579
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 4.331459802056857,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "19 Hardwick St",
+  "notes": [
+   "Match: the 2018 photo shows a flat-roofed three-story house with a flat left half and a full-height slanted bay on the right. The City outline has the same bay and the same small porch at the left front. The laser has one flat roof near 36 ft and a porch roof near 13 ft. The camera fits the roof and porch corners of the City outline at those heights. The neighbor stands about 3 ft to the left, as mapped, and the right side is open.",
+   "The older 2019 file shows the same house and was used only to compare.",
+   "A check not used for the camera: the three floors come out 10 ft apart and the windows of all three floors line up within a few inches."
+  ],
+  "unresolved": [
+   "No photo shows the left, right or back walls. Their windows are guesses, and the pale foundation color there is copied from the front.",
+   "The windows on the slanted sides of the bay were measured on its front face and turned, so their widths are approximate.",
+   "The object on the roof is known only from the laser. What it is remains unknown.",
+   "The City maps a low deck and stairs behind the house. They are left out because no photo shows them.",
+   "The air conditioners, mailboxes and the crossed panels on the doors are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.5,
+    -5.1,
+    10.8
+   ],
+   "A.fr": [
+    -22.5,
+    -12.6,
+    10.8
+   ],
+   "A.bl": [
+    25.5,
+    -5.1,
+    10.8
+   ],
+   "A.br": [
+    25.5,
+    -12.6,
+    10.8
+   ],
+   "A.r0": [
+    -20.1,
+    -8.8,
+    36.1
+   ],
+   "A.r1": [
+    23.1,
+    -8.8,
+    36.1
+   ],
+   "B.fl": [
+    -22.5,
+    12.4,
+    35.9
+   ],
+   "B.fr": [
+    -22.5,
+    -5.1,
+    35.9
+   ],
+   "B.bl": [
+    25.5,
+    12.4,
+    35.9
+   ],
+   "B.br": [
+    25.5,
+    -5.1,
+    35.9
+   ],
+   "c1.fl": [
+    8.9,
+    -0.6,
+    38.5
+   ],
+   "c1.fr": [
+    8.9,
+    -3.3,
+    38.5
+   ],
+   "c1.bl": [
+    11.3,
+    -0.6,
+    38.5
+   ],
+   "c1.br": [
+    11.3,
+    -3.3,
+    38.5
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      332,
+      64,
+      -23,
+      12.6,
+      36.0
+     ],
+     [
+      489,
+      48,
+      -23.7,
+      1.3,
+      36.0
+     ],
+     [
+      543,
+      8,
+      -26,
+      -1.8,
+      36.0
+     ],
+     [
+      652,
+      0,
+      -26,
+      -8.2,
+      36.0
+     ],
+     [
+      733,
+      30,
+      -22.5,
+      -12.6,
+      36.0
+     ],
+     [
+      286,
+      408,
+      -25.5,
+      12.5,
+      13
+     ],
+     [
+      494,
+      411,
+      -25.1,
+      1.3,
+      13
+     ]
+    ],
+    "edges": [
+     [
+      338,
+      82,
+      318,
+      400,
+      -22.3,
+      11.8
+     ],
+     [
+      547,
+      32,
+      545,
+      590,
+      -25.2,
+      -2.1
+     ],
+     [
+      648,
+      24,
+      655,
+      592,
+      -25.2,
+      -7.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.3,
+     24.7,
+     -11.8,
+     11.8
+    ],
+    "top": 35.93,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.6,
+     0.7,
+     0.7
+    ],
+    "note": "flat roof at the median of the laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -21.3,
+      0.9
+     ],
+     [
+      -22.3,
+      0.9
+     ],
+     [
+      -25.2,
+      -2.1
+     ],
+     [
+      -25.2,
+      -7.9
+     ],
+     [
+      -22.2,
+      -11.8
+     ],
+     [
+      -21.3,
+      -11.8
+     ]
+    ],
+    "top": 35.93,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.75,
+    "note": "full-height slanted bay on the City outline",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object",
+    "area": [
+     8.9,
+     11.3,
+     -3.3,
+     -0.6
+    ],
+    "z": [
+     35,
+     38.4
+    ],
+    "material": "roof",
+    "note": "tight group of laser returns near 38 ft; what it is remains unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -24.9,
+     -22.3,
+     1.4,
+     11.6
+    ],
+    "z": [
+     "ground",
+     3.9
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch pier left",
+    "area": [
+     -25.5,
+     -24.5,
+     10.5,
+     11.7
+    ],
+    "z": [
+     "ground",
+     4.3
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch pier right",
+    "area": [
+     -25.5,
+     -24.5,
+     1.2,
+     2.6
+    ],
+    "z": [
+     "ground",
+     4.3
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -25,
+      11.0
+     ],
+     [
+      -25,
+      1.9
+     ]
+    ],
+    "d": 0.75,
+    "z": [
+     4.3,
+     11.8
+    ],
+    "order": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch beam",
+    "area": [
+     -25.4,
+     -22.3,
+     1.4,
+     11.6
+    ],
+    "z": [
+     11.8,
+     12.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch roof",
+    "area": [
+     -25.9,
+     -22.3,
+     0.9,
+     12.5
+    ],
+    "z": [
+     12.5,
+     13.1
+    ],
+    "material": "trim",
+    "note": "height from laser returns, edges from the City outline",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -24.9,
+    "z": 3.9,
+    "span": [
+     2.6,
+     10.5
+    ],
+    "count": 5,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement grille",
+    "wall": "front",
+    "at": -25.2,
+    "box": [
+     -6.2,
+     -3.7,
+     1.9,
+     3.45
+    ],
+    "trim": "none",
+    "style": "casement",
+    "grid": [
+     6,
+     4
+    ],
+    "both": true,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#b5aeac",
+   "trim": "#e2e2e4",
+   "frame": "#e6e6e8",
+   "door": "#dfdfe2",
+   "roof": "#8d8d8c"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      383,
+      125,
+      437,
+      211
+     ],
+     [
+      376,
+      275,
+      432,
+      368
+     ]
+    ],
+    "door": [
+     [
+      330,
+      449,
+      378,
+      563
+     ],
+     [
+      411,
+      449,
+      459,
+      564
+     ]
+    ]
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      568,
+      80,
+      628,
+      181
+     ],
+     [
+      566,
+      247,
+      630,
+      353
+     ],
+     [
+      565,
+      426,
+      634,
+      542
+     ],
+     [
+      499,
+      100,
+      537,
+      205
+     ],
+     [
+      495,
+      255,
+      534,
+      365
+     ],
+     [
+      491,
+      430,
+      532,
+      539
+     ],
+     [
+      662,
+      82,
+      710,
+      190
+     ],
+     [
+      666,
+      248,
+      715,
+      360
+     ],
+     [
+      669,
+      428,
+      718,
+      542
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     3.5
+    ],
+    "color": "#d2ced0"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.5
+    ],
+    "color": "#d2ced0"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

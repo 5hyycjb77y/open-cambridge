@@ -1,0 +1,869 @@
+{
+ "address": "96 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5725,
+ "lot": "25-48",
+ "building_id": "465-25",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768786.2903981587,
+   2960208.606252972
+  ],
+  "x_axis_deg": -10.697467170981085,
+  "z0_navd88_ft": 33.464499999999774
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1297.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:54:22 GMT",
+    "sha256": "d19c9694ce58d1db089f9d39fa5085ad7b389ed64c433b8008928b1b930a8559"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1297",
+    "exterior": [
+     [
+      "Style",
+      "STACK"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1704"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 735,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.02,
+   "within_1ft": 0.99,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 735,
+   "covered": 1.0,
+   "median_ft": 0.49,
+   "bias_ft": 0.46,
+   "within_1ft": 0.946,
+   "over_3ft": 0.018
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 850,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 31,
+   "guess": 46
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8761637990807505,
+    -1.1947982644030695,
+    1.528578715468985,
+    -65.49121018551017,
+    15.438665798174096,
+    1.2842920994434905,
+    1587.7872402602527
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.338832307241031,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "96 Fifth St",
+  "notes": [
+   "Match: the number 94 is beside the door. The City address file gives 94 and 96 Fifth St the same building ID, 465-25, which is this row. The photo shows a flat-roofed house one room wide with three levels of openings, and the laser roof is 17 ft wide and 24 to 25.6 ft up. The white house at the right fits its own City footprint and a laser roof edge at 24 ft.",
+   "The camera was solved from the front roof corner, two roof corners of the white house next door and three wall corners (median miss about 7 px).",
+   "The City model gives a peak of 21.7 ft; the 2021 laser roof is 24 to 25.6 ft."
+  ],
+  "unresolved": [
+   "The right and rear walls and most of the left wall are not visible. Their windows are guesses.",
+   "A parked car hides the bottom of the door and the low front window. The door sill and window sill heights are guesses.",
+   "Leaves hide the right end of the front cornice; it is continued at the same height, with one bracket guessed.",
+   "A satellite dish on the right front corner is left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.0,
+    9.9,
+    24.5
+   ],
+   "A.fr": [
+    -26.0,
+    -7.1,
+    23.8
+   ],
+   "A.bl": [
+    24.0,
+    9.9,
+    25.5
+   ],
+   "A.br": [
+    24.0,
+    -7.1,
+    24.8
+   ],
+   "B.fl": [
+    6.5,
+    -7.1,
+    24.4
+   ],
+   "B.fr": [
+    6.5,
+    -12.1,
+    24.4
+   ],
+   "B.bl": [
+    23.5,
+    -7.1,
+    25.4
+   ],
+   "B.br": [
+    23.5,
+    -12.1,
+    25.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      594,
+      138,
+      -26.6,
+      10.1,
+      25.0
+     ],
+     [
+      1344,
+      267,
+      -26.6,
+      -13.6,
+      24.0
+     ],
+     [
+      1297,
+      286,
+      -24.4,
+      -13.5,
+      24.0
+     ]
+    ],
+    "edges": [
+     [
+      596,
+      185,
+      601,
+      948,
+      -25.3,
+      9.4
+     ],
+     [
+      1114,
+      338,
+      1162,
+      935,
+      -25.3,
+      -6.4
+     ],
+     [
+      1348,
+      369,
+      1428,
+      880,
+      -25.4,
+      -14.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -25.3,
+     4.8,
+     -6.4,
+     9.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       0.046,
+       24.37
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.3,
+     0,
+     0.5,
+     0.5
+    ],
+    "note": "nearly flat roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A rear",
+    "area": [
+     4.7,
+     23.6,
+     -6.5,
+     9.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.058,
+       0.028,
+       24.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "note": "nearly flat roof rising to the back, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     7,
+     23.2,
+     -11.5,
+     -6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.066,
+       0.015,
+       24.06
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.4,
+     0.5,
+     0.5,
+     0
+    ],
+    "note": "right rear projection, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay",
+    "area": [
+     -13.7,
+     -3.3,
+     -11.4,
+     -6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.011,
+       0.099,
+       24.66
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.4,
+     0.4,
+     0.5,
+     0
+    ],
+    "note": "right side projection, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "cornice face",
+    "area": [
+     -26.6,
+     -26.4,
+     -6.9,
+     9.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.046,
+       24.2
+      ]
+     ]
+    },
+    "thick": 0.7,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice underside",
+    "area": [
+     -26.6,
+     -25.2,
+     -6.9,
+     9.9
+    ],
+    "z": [
+     23.55,
+     23.75
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 1",
+    "area": [
+     -26.0,
+     -25.2,
+     8.65,
+     9.15
+    ],
+    "z": [
+     22.9,
+     23.8
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 2",
+    "area": [
+     -26.0,
+     -25.2,
+     5.15,
+     5.65
+    ],
+    "z": [
+     22.9,
+     23.8
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 3",
+    "area": [
+     -26.0,
+     -25.2,
+     1.45,
+     1.95
+    ],
+    "z": [
+     22.9,
+     23.8
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 4",
+    "area": [
+     -26.0,
+     -25.2,
+     -2.25,
+     -1.75
+    ],
+    "z": [
+     22.9,
+     23.8
+    ],
+    "material": "panel",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "window sill 1",
+    "area": [
+     -25.55,
+     -25.2,
+     4.0,
+     6.95
+    ],
+    "z": [
+     16.9,
+     17.25
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window sill 2",
+    "area": [
+     -25.55,
+     -25.2,
+     -3.9,
+     -1.1
+    ],
+    "z": [
+     16.85,
+     17.200000000000003
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window sill 3",
+    "area": [
+     -25.55,
+     -25.2,
+     3.9,
+     6.75
+    ],
+    "z": [
+     9.2,
+     9.549999999999999
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window sill 4",
+    "area": [
+     -25.55,
+     -25.2,
+     -3.85,
+     -1.05
+    ],
+    "z": [
+     9.25,
+     9.6
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel over low window",
+    "area": [
+     -25.4,
+     -25.2,
+     4.0,
+     6.9
+    ],
+    "z": [
+     6.0,
+     6.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -25.3,
+    "box": [
+     -4.35,
+     -1.8,
+     -0.2,
+     6.5
+    ],
+    "glass_from": 0.9,
+    "note": "top and sides from the photo, bottom hidden by a car",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door side panel",
+    "area": [
+     -25.45,
+     -25.2,
+     -5.2,
+     -4.75
+    ],
+    "z": [
+     -0.3,
+     6.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall window 1",
+    "wall": "left",
+    "at": 9.4,
+    "box": [
+     -11,
+     -8.5,
+     9.9,
+     14.1
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "note": "seen at a very low angle, size approximate",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left wall window 2",
+    "wall": "left",
+    "at": 9.4,
+    "box": [
+     -10,
+     -7.5,
+     17.9,
+     22
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "note": "only the lower part shows past leaves; top copied from the front windows",
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "left guess 1",
+    "wall": "left",
+    "at": 9.4,
+    "centers": [
+     3,
+     16
+    ],
+    "width": 2.5,
+    "z": [
+     9.6,
+     14.1
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left guess 2",
+    "wall": "left",
+    "at": 9.4,
+    "centers": [
+     3,
+     16
+    ],
+    "width": 2.5,
+    "z": [
+     17.4,
+     21.8
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "bay guess 1",
+    "wall": "right",
+    "at": -11.4,
+    "centers": [
+     -8.5
+    ],
+    "width": 2.5,
+    "z": [
+     9.6,
+     14.1
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "bay guess 2",
+    "wall": "right",
+    "at": -11.4,
+    "centers": [
+     -8.5
+    ],
+    "width": 2.5,
+    "z": [
+     17.3,
+     21.7
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "rear right guess 1",
+    "wall": "right",
+    "at": -11.5,
+    "centers": [
+     11,
+     19
+    ],
+    "width": 2.5,
+    "z": [
+     9.6,
+     14.1
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "rear right guess 2",
+    "wall": "right",
+    "at": -11.5,
+    "centers": [
+     11,
+     19
+    ],
+    "width": 2.5,
+    "z": [
+     17.4,
+     21.8
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back guess 1",
+    "wall": "back",
+    "at": 23.6,
+    "centers": [
+     0,
+     6
+    ],
+    "width": 2.5,
+    "z": [
+     9.6,
+     14.1
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back guess 2",
+    "wall": "back",
+    "at": 23.6,
+    "centers": [
+     0,
+     6
+    ],
+    "width": 2.5,
+    "z": [
+     17.4,
+     21.8
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back guess 3",
+    "wall": "back",
+    "at": 23.2,
+    "centers": [
+     -9
+    ],
+    "width": 2.5,
+    "z": [
+     9.6,
+     14.1
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d3c8b7",
+   "trim": "#e4e4e4",
+   "frame": "#e4e4e4",
+   "door": "#e2e4ea",
+   "roof": "#8b8c8e",
+   "panel": "#3c211f"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      693,
+      287,
+      785,
+      437
+     ],
+     [
+      960,
+      310,
+      1046,
+      459
+     ],
+     [
+      702,
+      538,
+      796,
+      708
+     ],
+     [
+      972,
+      554,
+      1061,
+      714
+     ]
+    ],
+    "trim": "none",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      693,
+      839,
+      800,
+      926
+     ]
+    ],
+    "panes": 2,
+    "post": 0.2,
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     6.75
+    ],
+    "wall": "front",
+    "color": "#3c211f"
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

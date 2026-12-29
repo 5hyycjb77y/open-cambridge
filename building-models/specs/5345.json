@@ -1,0 +1,1240 @@
+{
+ "address": "10 Hamlin St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5345,
+ "lot": "40-85",
+ "building_id": "499-7",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766279.9693155818,
+   2959874.0216403715
+  ],
+  "x_axis_deg": -22.77496059086247,
+  "z0_navd88_ft": 10.072158333333125
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/2419.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:01:19 GMT",
+    "sha256": "86d3034d534cf954f53a662d85f19ea8408f784b0f0418c6fe8fa8753f4a08ef"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/2419.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:54:28 GMT",
+    "sha256": "21cc1b6bf74093f79d8ce91793a2cb133ffd801cb3591384e8b8c41886cf0bf0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2419",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4068"
+     ],
+     [
+      "Year Built",
+      "1929"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1284,
+   "covered": 1.0,
+   "median_ft": 0.18,
+   "bias_ft": 0.02,
+   "within_1ft": 0.998,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1284,
+   "covered": 1.0,
+   "median_ft": 0.18,
+   "bias_ft": 0.05,
+   "within_1ft": 0.998,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1647,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 128,
+   "guess": 85
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7638129795257904,
+    -1.3364773706011304,
+    1.714360645528084,
+    -75.79588729158564,
+    32.37411349397171,
+    5.112761106019979,
+    1650.0052503789593
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.084588340487685,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "10 Hamlin St",
+  "notes": [
+   "Match: the photo shows a flat-roofed three-family house with three stacked porches on the left of the front and an angled bay on the right. The City outline has the same step between porch and bay, and the laser has the flat roof with a raised edge at 35 ft, 65 ft deep. The four roof corners, from the porch to the far rear corner, fit one camera.",
+   "The base of the porch posts, the porch floor heights and the left front wall corner were read afterwards and agree on both ends of the front within about 0.4 ft.",
+   "Photo-0 was used. The October 2018 copy, photo-1, shows the same building with newer porch doors."
+  ],
+  "unresolved": [
+   "The right and back walls are not visible. Their windows are guesses, and so is the cornice there.",
+   "Something like a rear porch or stair shows as a sliver behind the left rear corner. It is not modeled, and the mapped rear stair is left out.",
+   "The steps at the left end of the porch are read from the sloping rail only. Fence, pole and car hide them.",
+   "The windows on the left wall are seen at a sharp angle, so their widths are approximate. The bottoms of the upper porch doors are hidden by the porch floors.",
+   "The ornamental iron posts and rails are drawn plain."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.4,
+    14.1,
+    34.5
+   ],
+   "A.fr": [
+    -26.4,
+    -13.9,
+    34.5
+   ],
+   "A.bl": [
+    32.1,
+    14.1,
+    34.5
+   ],
+   "A.br": [
+    32.1,
+    -13.9,
+    34.5
+   ],
+   "B.fl": [
+    -33.4,
+    14.1,
+    34.2
+   ],
+   "B.fr": [
+    -33.4,
+    -5.9,
+    34.2
+   ],
+   "B.bl": [
+    -26.4,
+    14.1,
+    34.2
+   ],
+   "B.br": [
+    -26.4,
+    -5.9,
+    34.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      634,
+      52,
+      -33.4,
+      14,
+      35.1
+     ],
+     [
+      1130,
+      194,
+      -33.4,
+      -5.8,
+      35.1
+     ],
+     [
+      225,
+      569,
+      32.1,
+      14,
+      35.1
+     ],
+     [
+      1189,
+      273,
+      -30.1,
+      -10.3,
+      35.1
+     ]
+    ],
+    "edges": [
+     [
+      658,
+      246,
+      661,
+      769,
+      -32.5,
+      12.9
+     ],
+     [
+      1083,
+      271,
+      1102,
+      782,
+      -32.5,
+      -4.6
+     ],
+     [
+      246,
+      578,
+      234,
+      1034,
+      31.3,
+      13.2
+     ],
+     [
+      578,
+      246,
+      570,
+      1095,
+      -26.4,
+      13.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -26.4,
+     31.3,
+     -13.4,
+     13.2
+    ],
+    "top": 34.5,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -25,
+      -1.6
+     ],
+     [
+      -26.4,
+      -1.6
+     ],
+     [
+      -29.3,
+      -5.2
+     ],
+     [
+      -29.3,
+      -9.9
+     ],
+     [
+      -25.4,
+      -13.4
+     ],
+     [
+      -25,
+      -13.4
+     ]
+    ],
+    "top": 34.6,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "angled bay: right side from the City outline, left side under the porch from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bow",
+    "area": [
+     [
+      0.2,
+      -13
+     ],
+     [
+      1.8,
+      -13.9
+     ],
+     [
+      4.6,
+      -14.5
+     ],
+     [
+      7.5,
+      -14.7
+     ],
+     [
+      10.4,
+      -14.5
+     ],
+     [
+      13.2,
+      -14
+     ],
+     [
+      14.6,
+      -13
+     ]
+    ],
+    "top": 34.6,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "shallow curved bay on the right side, from the City outline and laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -33.2,
+     -26.4,
+     -5.2,
+     13.6
+    ],
+    "base": 31.8,
+    "top": 34.6,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof carried over the stacked front porches",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice left",
+    "area": [
+     -33.4,
+     32.1,
+     13.2,
+     14
+    ],
+    "z": [
+     34,
+     35.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice front",
+    "area": [
+     -33.4,
+     -32.9,
+     -5.8,
+     14
+    ],
+    "z": [
+     34,
+     35.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice porch right",
+    "area": [
+     -33.4,
+     -29.6,
+     -5.8,
+     -5.1
+    ],
+    "z": [
+     34,
+     35.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bay",
+    "area": [
+     [
+      -29.6,
+      -5.2
+     ],
+     [
+      -30.1,
+      -5.2
+     ],
+     [
+      -30.1,
+      -10.3
+     ],
+     [
+      -25.8,
+      -14.2
+     ],
+     [
+      -25.2,
+      -13.5
+     ],
+     [
+      -29.2,
+      -9.9
+     ],
+     [
+      -29.2,
+      -5.2
+     ]
+    ],
+    "z": [
+     34,
+     35.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice right",
+    "area": [
+     -25.6,
+     32.1,
+     -14.2,
+     -13.4
+    ],
+    "z": [
+     34,
+     35.1
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice bow",
+    "area": [
+     [
+      -2.09,
+      -12.4
+     ],
+     [
+      16.47,
+      -12.4
+     ],
+     [
+      13.44,
+      -14.57
+     ],
+     [
+      10.47,
+      -15.1
+     ],
+     [
+      7.5,
+      -15.3
+     ],
+     [
+      4.52,
+      -15.1
+     ],
+     [
+      1.59,
+      -14.47
+     ]
+    ],
+    "z": [
+     34,
+     35.1
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice back",
+    "area": [
+     31.3,
+     32.1,
+     -14.2,
+     14
+    ],
+    "z": [
+     34,
+     35.1
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "frieze left",
+    "area": [
+     -26.4,
+     31.3,
+     13.2,
+     13.4
+    ],
+    "z": [
+     32.9,
+     34
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze bay",
+    "area": [
+     [
+      -24.8,
+      -1.4
+     ],
+     [
+      -24.8,
+      -13.6
+     ],
+     [
+      -25.48,
+      -13.6
+     ],
+     [
+      -29.5,
+      -9.99
+     ],
+     [
+      -29.5,
+      -5.13
+     ],
+     [
+      -26.5,
+      -1.4
+     ]
+    ],
+    "z": [
+     32.9,
+     34
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay band",
+    "area": [
+     [
+      -24.6,
+      -1.2
+     ],
+     [
+      -24.6,
+      -13.8
+     ],
+     [
+      -25.55,
+      -13.8
+     ],
+     [
+      -29.7,
+      -10.08
+     ],
+     [
+      -29.7,
+      -5.06
+     ],
+     [
+      -26.59,
+      -1.2
+     ]
+    ],
+    "z": [
+     11.6,
+     13.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "second porch floor",
+    "area": [
+     -32.8,
+     -26.4,
+     -4.7,
+     13.1
+    ],
+    "z": [
+     10.9,
+     13
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "second porch lip",
+    "area": [
+     -33.4,
+     -26.6,
+     -5.2,
+     13.7
+    ],
+    "z": [
+     12.5,
+     12.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "second porch rail front",
+    "line": [
+     [
+      -32.599999999999994,
+      12.8,
+      13
+     ],
+     [
+      -32.599999999999994,
+      -4.3,
+      13
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "second porch rail left",
+    "line": [
+     [
+      -32.599999999999994,
+      12.8,
+      13
+     ],
+     [
+      -26.5,
+      12.8,
+      13
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "second porch rail right",
+    "line": [
+     [
+      -32.599999999999994,
+      -4.3,
+      13
+     ],
+     [
+      -28.7,
+      -4.3,
+      13
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "third porch floor",
+    "area": [
+     -32.8,
+     -26.4,
+     -4.7,
+     13.1
+    ],
+    "z": [
+     21.299999999999997,
+     23.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "third porch lip",
+    "area": [
+     -33.4,
+     -26.6,
+     -5.2,
+     13.7
+    ],
+    "z": [
+     22.9,
+     23.299999999999997
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "third porch rail front",
+    "line": [
+     [
+      -32.599999999999994,
+      12.8,
+      23.4
+     ],
+     [
+      -32.599999999999994,
+      -4.3,
+      23.4
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "third porch rail left",
+    "line": [
+     [
+      -32.599999999999994,
+      12.8,
+      23.4
+     ],
+     [
+      -26.5,
+      12.8,
+      23.4
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "third porch rail right",
+    "line": [
+     [
+      -32.599999999999994,
+      -4.3,
+      23.4
+     ],
+     [
+      -28.7,
+      -4.3,
+      23.4
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "second porch posts",
+    "at": [
+     [
+      -32.5,
+      12.6
+     ],
+     [
+      -32.5,
+      4
+     ],
+     [
+      -32.5,
+      -4.2
+     ]
+    ],
+    "d": 0.75,
+    "z": [
+     13,
+     21.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "third porch posts",
+    "at": [
+     [
+      -32.5,
+      12.6
+     ],
+     [
+      -32.5,
+      4
+     ],
+     [
+      -32.5,
+      -4.2
+     ]
+    ],
+    "d": 0.75,
+    "z": [
+     23.4,
+     31.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "first porch posts",
+    "at": [
+     [
+      -32.5,
+      12.6
+     ],
+     [
+      -32.5,
+      4
+     ],
+     [
+      -32.5,
+      -4.2
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     3.3,
+     10.9
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "first porch base",
+    "area": [
+     -32.8,
+     -26.4,
+     -4.7,
+     8.4
+    ],
+    "z": [
+     "ground",
+     3.1
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "first porch floor",
+    "area": [
+     -32.9,
+     -26.4,
+     -4.8,
+     8.5
+    ],
+    "z": [
+     3.1,
+     3.3
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "left",
+    "at": 8.5,
+    "z": 3.3,
+    "span": [
+     -32.3,
+     -28
+    ],
+    "count": 6,
+    "run": 0.85,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "first porch rail",
+    "line": [
+     [
+      -32.599999999999994,
+      8.5,
+      3.3
+     ],
+     [
+      -32.599999999999994,
+      -4.3,
+      3.3
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail",
+    "line": [
+     [
+      -32.599999999999994,
+      8.5,
+      3.3
+     ],
+     [
+      -32.599999999999994,
+      13,
+      0.5
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "third porch door",
+    "wall": "front",
+    "at": -26.4,
+    "box": [
+     -1.2,
+     1.6,
+     23.4,
+     30.5
+    ],
+    "glass_from": 0.15,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "second porch door",
+    "wall": "front",
+    "at": -26.4,
+    "box": [
+     -1,
+     1.75,
+     13,
+     20.1
+    ],
+    "glass_from": 0.15,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -21.4,
+     -18.8,
+     0.4,
+     6.7
+    ],
+    "glass_from": 0.5,
+    "note": "foot hidden by a fence",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "diamond window",
+    "wall": "front",
+    "at": -26.4,
+    "box": [
+     5.4,
+     7.4,
+     18.5,
+     20.5
+    ],
+    "style": "casement",
+    "note": "set on its corner in the photo, drawn square",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry surround left",
+    "area": [
+     -26.6,
+     -26.3,
+     2.6,
+     4.2
+    ],
+    "z": [
+     3.3,
+     11
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry surround right",
+    "area": [
+     -26.6,
+     -26.3,
+     -1.5,
+     -0.1
+    ],
+    "z": [
+     3.3,
+     11
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -26.4,
+    "box": [
+     -0.1,
+     2.6,
+     3.3,
+     10.2
+    ],
+    "glass_from": 0.3,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#7f8d98",
+   "trim": "#d9d9d6",
+   "frame": "#d0d2d2",
+   "door": "#4a2f22",
+   "roof": "#8f8f8f",
+   "metal": "#2a2b2e",
+   "brick": "#94594a",
+   "concrete": "#9a9892"
+  },
+  "openings": [
+   {
+    "on": "left A",
+    "px": [
+     [
+      464,
+      365,
+      487,
+      488
+     ],
+     [
+      406,
+      429,
+      427,
+      531
+     ],
+     [
+      366,
+      470,
+      388,
+      566
+     ],
+     [
+      340,
+      500,
+      357,
+      574
+     ],
+     [
+      311,
+      532,
+      326,
+      621
+     ],
+     [
+      287,
+      558,
+      302,
+      645
+     ],
+     [
+      453,
+      612,
+      478,
+      748
+     ],
+     [
+      396,
+      653,
+      416,
+      776
+     ],
+     [
+      359,
+      678,
+      378,
+      789
+     ],
+     [
+      332,
+      714,
+      350,
+      742
+     ],
+     [
+      302,
+      721,
+      318,
+      818
+     ],
+     [
+      278,
+      736,
+      293,
+      831
+     ],
+     [
+      444,
+      877,
+      470,
+      1029
+     ],
+     [
+      386,
+      893,
+      409,
+      1027
+     ],
+     [
+      348,
+      903,
+      368,
+      1027
+     ],
+     [
+      324,
+      923,
+      340,
+      960
+     ],
+     [
+      292,
+      916,
+      308,
+      1028
+     ],
+     [
+      268,
+      923,
+      283,
+      1028
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      1090,
+      321,
+      1135,
+      473
+     ],
+     [
+      1106,
+      593,
+      1152,
+      738
+     ],
+     [
+      1108,
+      864,
+      1166,
+      1022
+     ],
+     [
+      958,
+      326,
+      1014,
+      465
+     ],
+     [
+      965,
+      588,
+      1022,
+      741
+     ],
+     [
+      976,
+      864,
+      1036,
+      1024
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

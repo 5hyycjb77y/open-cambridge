@@ -1,0 +1,989 @@
+{
+ "address": "226 Norfolk St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5421,
+ "lot": "86-8",
+ "building_id": "456-28",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764770.5766050731,
+   2959953.086902693
+  ],
+  "x_axis_deg": -25.213101677465957,
+  "z0_navd88_ft": 14.337241666666682
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4137.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:22:42 GMT",
+    "sha256": "919651173becda58722dd8809f9ec3fb042288369ce631f9f75d0dc2fc75b54f"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4137",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2607"
+     ],
+     [
+      "Year Built",
+      "1929"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 659,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": 0.13,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 659,
+   "covered": 1.0,
+   "median_ft": 0.52,
+   "bias_ft": -0.52,
+   "within_1ft": 0.988,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1031,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 23,
+   "photo": 49,
+   "guess": 117
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8439515592233364,
+    -1.343885669111746,
+    1.6035845175897496,
+    -53.18404625646373,
+    18.59446428662819,
+    9.14627139842778,
+    1037.3299343592687
+   ],
+   "size": [
+    1600,
+    1194
+   ],
+   "median_px": 9.811146589849397,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "226 Norfolk St",
+  "notes": [
+   "The three windows on the near angled side were measured in feet by projecting their photo edges onto that wall, since pixel boxes do not work on slanted walls.",
+   "Match: the photo shows house number 226 with a three-story angled front part on the right, a wall set back on the left and a sloping porch roof in the corner between them. The City outline has the same L shape and angled front, and the laser has the same flat roof at 34.3 ft and a porch roof sloping from 14 to 12.4 ft in that corner.",
+   "The camera was solved on roof, porch and wall corners from the laser and City outline, and on laser ground heights at two corners."
+  ],
+  "unresolved": [
+   "The right side and back are not visible. Their windows are guesses. The left side shows only at a sharp angle behind a tree, so its windows are guesses too. Windows on the far angled side of the front part show only as slivers, so their size is copied from the near side.",
+   "The photo has lens distortion. Low points on the set-back wall read about 1 to 1.5 ft too low, so the main door height follows the laser landing (3.7 ft) and not the photo. Positions elsewhere are good to about 0.5 ft.",
+   "The picket screens beside the stairs are drawn as solid boards. The stair count is approximate. Leaves hide the upper left wall, so more windows there are possible.",
+   "The real roof dips about 0.6 ft toward the middle; it is drawn flat."
+  ],
+  "corners": {
+   "A.fl": [
+    -12.6,
+    12.9,
+    34.1
+   ],
+   "A.fr": [
+    -12.6,
+    -11.1,
+    34.1
+   ],
+   "A.bl": [
+    22.4,
+    12.9,
+    34.1
+   ],
+   "A.br": [
+    22.4,
+    -11.1,
+    34.1
+   ],
+   "B.fl": [
+    -24.6,
+    2.4,
+    34.3
+   ],
+   "B.fr": [
+    -24.6,
+    -11.1,
+    34.3
+   ],
+   "B.bl": [
+    -12.6,
+    2.4,
+    34.3
+   ],
+   "B.br": [
+    -12.6,
+    -11.1,
+    34.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      852,
+      75,
+      -24.15,
+      3.3,
+      34.3
+     ],
+     [
+      1012,
+      36,
+      -28.2,
+      -1.25,
+      34.3
+     ],
+     [
+      1166,
+      82,
+      -28.2,
+      -8.15,
+      34.3
+     ],
+     [
+      1189,
+      183,
+      -24.05,
+      -12.7,
+      34.3
+     ],
+     [
+      762,
+      676,
+      -23.8,
+      6.9,
+      12.4
+     ],
+     [
+      886,
+      646,
+      -23.8,
+      2.5,
+      14
+     ],
+     [
+      1079,
+      1130,
+      -27.2,
+      -1.6,
+      -0.1
+     ],
+     [
+      457,
+      1102,
+      -12.6,
+      14.5,
+      -0.1
+     ]
+    ],
+    "edges": [
+     [
+      876,
+      148,
+      905,
+      1108,
+      -23.7,
+      2.4
+     ],
+     [
+      1018,
+      123,
+      1077,
+      1108,
+      -27.2,
+      -1.6
+     ],
+     [
+      1138,
+      154,
+      1243,
+      1083,
+      -27.2,
+      -7.8
+     ],
+     [
+      460,
+      667,
+      428,
+      1017,
+      -12.6,
+      14.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.6,
+     22.3,
+     -11.1,
+     13.1
+    ],
+    "top": 34,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side",
+    "area": [
+     -12.6,
+     -6.6,
+     12,
+     14.6
+    ],
+    "top": 34,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "shallow bay on the left side, from the City outline and the laser roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -12,
+      2.4
+     ],
+     [
+      -23.7,
+      2.4
+     ],
+     [
+      -27.2,
+      -1.6
+     ],
+     [
+      -27.2,
+      -7.8
+     ],
+     [
+      -23.6,
+      -11.8
+     ],
+     [
+      -18.9,
+      -11.8
+     ],
+     [
+      -18.9,
+      -11.1
+     ],
+     [
+      -12,
+      -11.1
+     ]
+    ],
+    "top": 34,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "roof B",
+    "area": [
+     [
+      -12,
+      3.7
+     ],
+     [
+      -24.15,
+      3.3
+     ],
+     [
+      -28.2,
+      -1.25
+     ],
+     [
+      -28.2,
+      -8.15
+     ],
+     [
+      -24.05,
+      -12.7
+     ],
+     [
+      -17.9,
+      -12.7
+     ],
+     [
+      -17.9,
+      -12.1
+     ],
+     [
+      -12,
+      -12.1
+     ]
+    ],
+    "top": 34.3,
+    "thick": 0.8,
+    "material": "trim",
+    "note": "flat roof edge from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "roof A",
+    "area": [
+     [
+      -13.6,
+      3.7
+     ],
+     [
+      -13.6,
+      15.5
+     ],
+     [
+      -5.6,
+      15.5
+     ],
+     [
+      -5.6,
+      14.1
+     ],
+     [
+      23.3,
+      14.1
+     ],
+     [
+      23.3,
+      -12.1
+     ],
+     [
+      -13.6,
+      -12.1
+     ]
+    ],
+    "top": 34.15,
+    "thick": 0.65,
+    "material": "trim",
+    "note": "the real roof dips about 0.6 ft to a drain near the middle",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "roof B cover",
+    "area": [
+     [
+      -12,
+      3.5
+     ],
+     [
+      -24.05,
+      3.2
+     ],
+     [
+      -28.05,
+      -1.3
+     ],
+     [
+      -28.05,
+      -8.1
+     ],
+     [
+      -24,
+      -12.55
+     ],
+     [
+      -18,
+      -12.55
+     ],
+     [
+      -18.1,
+      -11.9
+     ],
+     [
+      -12,
+      -11.9
+     ]
+    ],
+    "top": 34.38,
+    "thick": 0.12,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "roof A cover",
+    "area": [
+     [
+      -13.4,
+      3.5
+     ],
+     [
+      -13.4,
+      15.3
+     ],
+     [
+      -5.8,
+      15.3
+     ],
+     [
+      -5.8,
+      13.9
+     ],
+     [
+      23.1,
+      13.9
+     ],
+     [
+      23.1,
+      -11.9
+     ],
+     [
+      -13.4,
+      -11.9
+     ]
+    ],
+    "top": 34.22,
+    "thick": 0.12,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "porch roof",
+    "area": [
+     -23.8,
+     -12.6,
+     2.4,
+     6.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.391,
+       15.05
+      ]
+     ]
+    },
+    "thick": 0.7,
+    "material": "trim",
+    "note": "slope and edges from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "porch roof cover",
+    "area": [
+     -23.8,
+     -12.6,
+     2.4,
+     6.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.391,
+       15.12
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -23.4,
+      6.2
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     -0.3,
+     12.1
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -15.7,
+     -12.6,
+     2.4,
+     9.6
+    ],
+    "z": [
+     "ground",
+     3.7
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -15.7,
+    "z": 3.7,
+    "span": [
+     6.1,
+     9.6
+    ],
+    "count": 7,
+    "run": 0.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "stair screen left",
+    "area": [
+     -20.6,
+     -15.7,
+     9.6,
+     9.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.6,
+       0,
+       16.4
+      ]
+     ]
+    },
+    "material": "deck",
+    "roof": "deck",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "landing screen left",
+    "area": [
+     -15.7,
+     -12.6,
+     9.6,
+     9.8
+    ],
+    "z": [
+     "ground",
+     7
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stair screen right",
+    "area": [
+     -23.5,
+     -15.7,
+     5.9,
+     6.1
+    ],
+    "z": [
+     "ground",
+     6.9
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front screen",
+    "area": [
+     -23.6,
+     -23.4,
+     2.4,
+     6.1
+    ],
+    "z": [
+     0.6,
+     6.9
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "main door",
+    "wall": "front",
+    "at": -12.6,
+    "box": [
+     3,
+     6.3,
+     3.8,
+     10.9
+    ],
+    "glass_from": 0.6,
+    "note": "width from the photo, sill from the laser height of the landing",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "lower door",
+    "wall": "front",
+    "at": -12.6,
+    "px": [
+     "photo-0",
+     466,
+     898,
+     546,
+     1068
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left angled side window 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.47,
+     1.47,
+     5.9,
+     11.6
+    ],
+    "turn": [
+     -25.55,
+     0.29,
+     -41.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right angled side window 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.4,
+     1.4,
+     5.9,
+     11.6
+    ],
+    "turn": [
+     -25.4,
+     -9.8,
+     -318
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left angled side window 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.47,
+     1.47,
+     16,
+     21.6
+    ],
+    "turn": [
+     -25.55,
+     0.29,
+     -41.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right angled side window 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.4,
+     1.4,
+     16,
+     21.6
+    ],
+    "turn": [
+     -25.4,
+     -9.8,
+     -318
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left angled side window 3",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.47,
+     1.47,
+     25.5,
+     31.2
+    ],
+    "turn": [
+     -25.55,
+     0.29,
+     -41.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right angled side window 3",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.4,
+     1.4,
+     25.5,
+     31.2
+    ],
+    "turn": [
+     -25.4,
+     -9.8,
+     -318
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#40566b",
+   "trim": "#dcd9d2",
+   "frame": "#dcd9d2",
+   "door": "#8a8438",
+   "roof": "#8d9096",
+   "concrete": "#b9b19f",
+   "deck": "#8d8472"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      576,
+      826,
+      652,
+      892
+     ],
+     [
+      588,
+      577,
+      660,
+      641
+     ],
+     [
+      603,
+      295,
+      668,
+      361
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "left B",
+    "px": [
+     [
+      806,
+      494,
+      833,
+      537
+     ],
+     [
+      807,
+      758,
+      839,
+      826
+     ],
+     [
+      802,
+      286,
+      830,
+      322
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      1042,
+      153,
+      1126,
+      309
+     ],
+     [
+      1063,
+      411,
+      1154,
+      581
+     ],
+     [
+      1088,
+      714,
+      1185,
+      902
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      1119,
+      1029,
+      1199,
+      1099
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.2
+    ],
+    "color": "#b9b19f"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.2
+    ],
+    "color": "#b9b19f"
+   },
+   {
+    "on": "side",
+    "z": [
+     -5,
+     2.2
+    ],
+    "color": "#b9b19f"
+   },
+   {
+    "on": "A",
+    "z": [
+     32.4,
+     34.2
+    ],
+    "color": "#dcd9d2"
+   },
+   {
+    "on": "B",
+    "z": [
+     32.4,
+     34.2
+    ],
+    "color": "#dcd9d2"
+   },
+   {
+    "on": "side",
+    "z": [
+     32.4,
+     34.2
+    ],
+    "color": "#dcd9d2"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

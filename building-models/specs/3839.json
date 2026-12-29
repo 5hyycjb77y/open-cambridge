@@ -1,0 +1,660 @@
+{
+ "address": "214 Brookline St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3839,
+ "lot": "96-58",
+ "building_id": "716-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762553.789974296,
+   2955984.552813553
+  ],
+  "x_axis_deg": -37.626135586833726,
+  "z0_navd88_ft": 9.022291666666666
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/5254.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:27:09 GMT",
+    "sha256": "0b9eeb89131c5b147002301d2eb61b5306d54c32319afa0cc18b4bcf8e991b36"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5254",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2587"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "local_edits": false,
+   "fingerprint": "102a508dbe89"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1156,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": 0.16,
+   "within_1ft": 0.951,
+   "over_3ft": 0.047,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1156,
+   "covered": 1.0,
+   "median_ft": 0.23,
+   "bias_ft": 0.2,
+   "within_1ft": 0.944,
+   "over_3ft": 0.052
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1368,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 29,
+   "guess": 60
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8635019070592526,
+    -1.20650326195683,
+    1.5987706219691993,
+    -53.85348161408223,
+    12.825937606062572,
+    4.6578212696977115,
+    1145.1882190138672
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.335214933844952,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "214 Brookline St",
+  "notes": [
+   "Photo match: a two-story flat-roofed house with a one-story brick front on the right, an entry porch on the left and an upper bay above the brick. The brick block's footprint and 14 ft height, the porch roof slope and the 26.6 ft main roof are all in the laser.",
+   "Read from the photo: both doors, the porch, concrete steps, the three-part window in the brick front and the upper front windows. The porch roof, upper bay and brick block come from the laser and footprint.",
+   "The two chimneys are compact groups of laser points near 31 ft, partly labeled as vegetation. The City peak of 31.2 ft agrees with them.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "Branches hide part of the upper right. The right slanted bay window shows only as a sliver, and the bottoms of the bay windows are behind the brick parapet, so their sills are estimated.",
+   "The left, right and back walls are in no photo. Their windows are guesses. The brick block's side walls are left plain, and only the left one is partly seen.",
+   "The back steps on the City's map are not modeled, since no photo shows them.",
+   "Corner marks miss by a median of 8 px of 1600, so front sizes may be off by a few inches."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.4,
+    12.8,
+    26.4
+   ],
+   "A.fr": [
+    -26.4,
+    -12.2,
+    26.4
+   ],
+   "A.bl": [
+    29.1,
+    12.8,
+    26.4
+   ],
+   "A.br": [
+    29.1,
+    -12.2,
+    26.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      832,
+      512,
+      -30.4,
+      3.5,
+      13.9
+     ],
+     [
+      1384,
+      578,
+      -30.4,
+      -12.3,
+      13.9
+     ],
+     [
+      432,
+      122,
+      -23.8,
+      14.0,
+      26.9
+     ],
+     [
+      404,
+      576,
+      -27.4,
+      13.4,
+      12.2
+     ],
+     [
+      876,
+      1162,
+      -30.3,
+      3.4,
+      0.1
+     ],
+     [
+      1444,
+      1118,
+      -30.3,
+      -12.2,
+      0.1
+     ]
+    ],
+    "edges": [
+     [
+      836,
+      532,
+      876,
+      1160,
+      -30.3,
+      3.4
+     ],
+     [
+      1386,
+      588,
+      1444,
+      1116,
+      -30.3,
+      -12.2
+     ],
+     [
+      432,
+      256,
+      416,
+      570,
+      -22.0,
+      12.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.0,
+     28.0,
+     -12.3,
+     12.6
+    ],
+    "top": 26.6,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1.7,
+     1.5,
+     1.3,
+     1.3
+    ],
+    "note": "flat roof, mean miss 0.55 ft",
+    "from": "laser",
+    "thick": 0.35
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     -30.3,
+     -21.8,
+     -12.2,
+     3.4
+    ],
+    "top": 13.8,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.12,
+    "from": "laser",
+    "thick": 0.35
+   },
+   {
+    "type": "door",
+    "name": "door left",
+    "wall": "front",
+    "at": -22.0,
+    "px": [
+     "photo-0",
+     470,
+     694,
+     572,
+     954
+    ],
+    "glass_from": 0.58,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door right",
+    "wall": "front",
+    "at": -22.0,
+    "px": [
+     "photo-0",
+     618,
+     700,
+     718,
+     952
+    ],
+    "glass_from": 0.58,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry trim 0",
+    "area": [
+     -22.15,
+     -21.9,
+     11.65,
+     12.2
+    ],
+    "z": [
+     3.6,
+     11.2
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry trim 1",
+    "area": [
+     -22.15,
+     -21.9,
+     7.7,
+     7.95
+    ],
+    "z": [
+     3.6,
+     10.9
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry trim 2",
+    "area": [
+     -22.15,
+     -21.9,
+     3.55,
+     3.85
+    ],
+    "z": [
+     3.6,
+     11.2
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry trim 3",
+    "area": [
+     -22.15,
+     -21.9,
+     3.55,
+     12.2
+    ],
+    "z": [
+     11.05,
+     11.5
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "area": [
+     [
+      -23.3,
+      13.6
+     ],
+     [
+      29.1,
+      13.6
+     ],
+     [
+      29.1,
+      -13.3
+     ],
+     [
+      -23.3,
+      -13.3
+     ],
+     [
+      -23.3,
+      -11.8
+     ],
+     [
+      -26.4,
+      -8.4
+     ],
+     [
+      -26.4,
+      -0.3
+     ],
+     [
+      -23.3,
+      2.8
+     ]
+    ],
+    "z": [
+     25.5,
+     26.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "bay up",
+    "area": [
+     [
+      -21.5,
+      2.3
+     ],
+     [
+      -22,
+      2.3
+     ],
+     [
+      -25.3,
+      -0.9
+     ],
+     [
+      -25.3,
+      -7.8
+     ],
+     [
+      -22,
+      -11.1
+     ],
+     [
+      -21.5,
+      -11.1
+     ]
+    ],
+    "base": 12.5,
+    "top": 26.6,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 1.4,
+    "thick": 0.35,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -27.0,
+     -22.0,
+     3.9,
+     13.0
+    ],
+    "base": 10.8,
+    "top": {
+     "planes": [
+      [
+       0.58,
+       0,
+       28.1
+      ],
+      [
+       0,
+       -0.72,
+       21.85
+      ],
+      [
+       0,
+       0.72,
+       9.4
+      ]
+     ]
+    },
+    "material": "panel",
+    "roof": "roof",
+    "overhang": 0.4,
+    "thick": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -26.6,
+      12.2
+     ],
+     [
+      -26.6,
+      4.0
+     ]
+    ],
+    "d": 0.55,
+    "z": [
+     3.6,
+     10.9
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -27.0,
+    "z": 3.6,
+    "span": [
+     3.9,
+     12.5
+    ],
+    "count": 6,
+    "run": 1.0,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -10.5,
+     -8.3,
+     -7.1,
+     -3.0
+    ],
+    "z": [
+     24,
+     31.2
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     12.4,
+     16.0,
+     -1.0,
+     1.5
+    ],
+    "z": [
+     24,
+     31.3
+    ],
+    "material": "brick",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "shingle": "#56525b",
+   "brick": "#8c4a3e",
+   "trim": "#8fbfe6",
+   "frame": "#e8e6e4",
+   "door": "#5b3020",
+   "roof": "#4a4240",
+   "concrete": "#a7a28f",
+   "panel": "#e4e2de"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      558,
+      330,
+      680,
+      530
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay up",
+    "px": [
+     [
+      802,
+      344,
+      878,
+      540
+     ],
+     [
+      974,
+      352,
+      1074,
+      560
+     ],
+     [
+      1140,
+      392,
+      1162,
+      552
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "panes": 3,
+    "px": [
+     [
+      886,
+      645,
+      1360,
+      862
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "porch": {
+    "area": [
+     -27.0,
+     -22.0,
+     3.6,
+     12.6
+    ],
+    "top": 12.2,
+    "levels": [
+     3.6
+    ],
+    "rail": false,
+    "roof": false,
+    "floor": "concrete"
+   }
+  },
+  "blank": [
+   "left bay 1",
+   "right bay 1"
+  ],
+  "fill": true
+ }
+}

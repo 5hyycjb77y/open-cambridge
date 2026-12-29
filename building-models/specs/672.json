@@ -1,0 +1,304 @@
+{
+ "address": "350R Cambridge St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 672,
+ "lot": "23-157",
+ "building_id": "442-21",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769145.1741136608,
+   2960478.3030327414
+  ],
+  "x_axis_deg": -98.66521099238948,
+  "z0_navd88_ft": 33.53011666666676
+ },
+ "checked": "2026-12-27",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/191979.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:42:01 GMT",
+    "sha256": "daf29d8b04001539583dc37c09000c919a9015f41e1528357ce19abcad6954e3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/191979",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "local_edits": false,
+   "fingerprint": "102a508dbe89"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 565,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 565,
+   "covered": 1.0,
+   "median_ft": 0.55,
+   "bias_ft": 0.55,
+   "within_1ft": 0.996,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 0,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "photo": 7
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.4839003679873735,
+    -0.6695457627939368,
+    0.6834048264001871,
+    -45.22414896904908,
+    -48.97085874321449,
+    3.429109753645837,
+    1215.1405955313587
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 0.3229703450700442,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "350R Cambridge St",
+  "notes": [
+   "Assessor photo, undated (saved copy, file time May 2019). Match: a flat-roofed garage row in the inner corner of the large brick building at 350 Cambridge St, with a second brick building front left. The footprint is 36 by 20 ft; three garage doors and one block side wall fit it, and the three marked corners fit the laser roof. The lot's record is a parking lot.",
+   "Front wall brick with a parapet a few inches above the flat roof (laser). Right side is concrete block. Three doors measured; the left one is a wider, plain roll-up door drawn as a flat panel.",
+   "The photo check says almost no openings were read because the building has garage doors and no windows.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "Left and back walls are not in any photo: drawn as plain block.",
+   "The lowest part of the left door is behind a parked truck.",
+   "The camera rests on three roof corners and two wall edges, so its small miss is not a strong test."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.2,
+    18.2,
+    10.2
+   ],
+   "A.fr": [
+    -10.2,
+    -18.3,
+    9.7
+   ],
+   "A.bl": [
+    10.3,
+    18.2,
+    10.2
+   ],
+   "A.br": [
+    10.3,
+    -18.3,
+    9.7
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      785,
+      401,
+      -10.3,
+      -18.1,
+      10.35
+     ],
+     [
+      311,
+      449,
+      -10.3,
+      18.1,
+      10.65
+     ],
+     [
+      1049,
+      464,
+      10.2,
+      -18.2,
+      9.65
+     ]
+    ],
+    "edges": [
+     [
+      784,
+      406,
+      775,
+      654,
+      -10.2,
+      -18.1
+     ],
+     [
+      311,
+      455,
+      315,
+      638,
+      -10.2,
+      18.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -9.8,
+     9.9,
+     -17.9,
+     17.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.015,
+       9.93
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "roof",
+    "overhang": 0.35,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "F",
+    "area": [
+     -10.2,
+     -9.7,
+     -18.1,
+     18.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.008,
+       10.5
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "trim",
+    "overhang": 0.1,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "garage door 1",
+    "area": [
+     -10.3,
+     -10.0,
+     2.4,
+     17.0
+    ],
+    "z": [
+     0.2,
+     8.5
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "garage door 2",
+    "wall": "front",
+    "at": -10.2,
+    "px": [
+     "photo-0",
+     500,
+     481,
+     592,
+     651
+    ],
+    "glass_from": 0.76,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "garage door 3",
+    "wall": "front",
+    "at": -10.2,
+    "px": [
+     "photo-0",
+     626,
+     473,
+     748,
+     667
+    ],
+    "glass_from": 0.76,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#7d5a50",
+   "concrete": "#8b897b",
+   "trim": "#a7a08c",
+   "door": "#9c9580",
+   "frame": "#9c9580",
+   "roof": "#77787a"
+  },
+  "blank": [
+   "right A",
+   "left A",
+   "back A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -1,0 +1,4969 @@
+{
+ "address": "295 Harvard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5551,
+ "lot": "108-22",
+ "building_id": "485-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762858.3564504094,
+   2960034.26625196
+  ],
+  "x_axis_deg": 64.55023005139935,
+  "z0_navd88_ft": 26.64036666666668
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6729.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:58:30 GMT",
+    "sha256": "02ba6c90a08bdfee4e2348baaa4c2c11bbb5fe126507324179fe66c062b64441"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6729",
+    "exterior": [
+     [
+      "Style",
+      "APARTMENTS"
+     ],
+     [
+      "Occupancy",
+      ">8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "10"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "RUBBER-MEMBRAN"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "93900"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 15186,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": 0.02,
+   "within_1ft": 0.855,
+   "over_3ft": 0.134,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 15186,
+   "covered": 1.0,
+   "median_ft": 0.56,
+   "bias_ft": 0.5,
+   "within_1ft": 0.838,
+   "over_3ft": 0.146
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 9856,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 86,
+   "photo": 511,
+   "guess": 404
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1682385149360741,
+    -0.567237138652864,
+    0.8256552862895439,
+    -116.33718581599169,
+    -107.86879810648958,
+    7.343349857427831,
+    1333.5906671354635
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.397721699391499,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "295 Harvard St",
+  "notes": [
+   "Match: ten floors, three stacks of front balconies, a recessed entry with a canopy and a white stair tower at the right end are all where the City outline has them. The laser puts the main roof at 88.7 ft and the balcony roofs at 88.",
+   "The camera is solved from balcony roof corners and stair tower corners at laser heights. Main roof corners that were not used in the solve land within about 1 ft.",
+   "The floors repeat every 8.45 ft, read from nine slab edges in the photo. Laser returns between the roof and ground cluster at the same heights on the front and back balconies.",
+   "The window strips repeat on every floor. Sixteen windows are entered as pixel boxes and the rest repeat those sizes in feet."
+  ],
+  "unresolved": [
+   "The back and left end are not visible in the photo. The back balcony slabs come from the City outline and laser. Their railings, wall panels and glass doors are guesses copied from the front. No other windows are drawn there, and that does not mean there are none.",
+   "The left stair tower follows the City outline and laser. Its color and lack of windows are guesses.",
+   "Balcony glass is behind railings, so its divisions are approximate. The left ends of the front balconies face away from the camera and are left open.",
+   "The upright panels within the front railings, the grilles under the windows, small wall vents, the canopy lettering and low rooftop equipment are left out.",
+   "A fence and parked cars hide the ground floor. Its windows repeat the floors above, and the entry doors are approximate. City steps at both ends and any canopy posts are not visible and are left out.",
+   "The photo is dated 2017 and the laser scan 2021. No change shows between them."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.6,
+    73.8,
+    88.8
+   ],
+   "A.fr": [
+    -25.6,
+    -74.7,
+    88.8
+   ],
+   "A.bl": [
+    29.4,
+    73.8,
+    88.8
+   ],
+   "A.br": [
+    29.4,
+    -74.7,
+    88.8
+   ],
+   "c1.fl": [
+    -5.6,
+    -23.4,
+    92.0
+   ],
+   "c1.fr": [
+    -5.6,
+    -25.7,
+    92.0
+   ],
+   "c1.bl": [
+    -2.8,
+    -23.4,
+    92.0
+   ],
+   "c1.br": [
+    -2.8,
+    -25.7,
+    92.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      958,
+      28,
+      -36,
+      -62.9,
+      88
+     ],
+     [
+      821,
+      90,
+      -36,
+      -49.5,
+      88
+     ],
+     [
+      730,
+      133,
+      -36.3,
+      -37.7,
+      88
+     ],
+     [
+      527,
+      226,
+      -36.3,
+      -11.3,
+      88
+     ],
+     [
+      268,
+      345,
+      -36.6,
+      35.8,
+      88
+     ],
+     [
+      153,
+      398,
+      -36.6,
+      62.7,
+      88
+     ],
+     [
+      1257,
+      53,
+      -4.5,
+      -78.7,
+      99.6
+     ],
+     [
+      1286,
+      107,
+      4.1,
+      -78.7,
+      99.6
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -30.5,
+      -75.1
+     ],
+     [
+      -30.5,
+      12
+     ],
+     [
+      -25.6,
+      12
+     ],
+     [
+      -25.6,
+      24
+     ],
+     [
+      -30.5,
+      24
+     ],
+     [
+      -30.5,
+      74
+     ],
+     [
+      29.4,
+      74.6
+     ],
+     [
+      29.4,
+      -74.5
+     ]
+    ],
+    "top": 88.7,
+    "material": "brick",
+    "roof": "roof",
+    "lip": 0.8,
+    "note": "walls from the City outline, roof height is the median of 15,000 laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right front panels",
+    "area": [
+     -30.65,
+     -29,
+     -68,
+     -50
+    ],
+    "top": 87.6,
+    "material": "panel",
+    "roof": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "middle front panels",
+    "area": [
+     -30.65,
+     -29,
+     -43,
+     -11.3
+    ],
+    "top": 87.6,
+    "material": "panel",
+    "roof": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "left front panels",
+    "area": [
+     -30.65,
+     -29,
+     31.6,
+     62.7
+    ],
+    "top": 87.6,
+    "material": "panel",
+    "roof": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front window strip",
+    "area": [
+     -30.65,
+     -29,
+     -0.6,
+     4
+    ],
+    "top": 87.6,
+    "material": "panel",
+    "roof": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry window strip",
+    "area": [
+     -25.75,
+     -25,
+     20.3,
+     24
+    ],
+    "top": 87.6,
+    "material": "panel",
+    "roof": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "back panels 1",
+    "area": [
+     28,
+     29.55,
+     -62.5,
+     -48.8
+    ],
+    "top": 87.6,
+    "material": "panel",
+    "roof": "roof",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "back panels 2",
+    "area": [
+     28,
+     29.55,
+     -37.9,
+     -10.9
+    ],
+    "top": 87.6,
+    "material": "panel",
+    "roof": "roof",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "back panels 3",
+    "area": [
+     28,
+     29.55,
+     10.5,
+     25.3
+    ],
+    "top": 87.6,
+    "material": "panel",
+    "roof": "roof",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "back panels 4",
+    "area": [
+     28,
+     29.55,
+     36,
+     62.7
+    ],
+    "top": 87.6,
+    "material": "panel",
+    "roof": "roof",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "right stair tower",
+    "area": [
+     -4.5,
+     4.1,
+     -78.6,
+     -64
+    ],
+    "top": 99.6,
+    "material": "stucco",
+    "roof": "roof",
+    "lip": 0.5,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left stair tower",
+    "area": [
+     -4.5,
+     4.4,
+     64,
+     79.2
+    ],
+    "top": 99.6,
+    "material": "stucco",
+    "roof": "roof",
+    "lip": 0.5,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof house",
+    "area": [
+     -4.4,
+     15,
+     10.4,
+     27.6
+    ],
+    "base": 88,
+    "top": 104.8,
+    "material": "stucco",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "small roof house",
+    "area": [
+     -6.9,
+     12.1,
+     39,
+     46.4
+    ],
+    "base": 88,
+    "top": 102.9,
+    "material": "stucco",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry canopy",
+    "area": [
+     -39.7,
+     -25.6,
+     12,
+     24
+    ],
+    "z": [
+     11.3,
+     12.1
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "entry doors",
+    "wall": "front",
+    "at": -25.6,
+    "box": [
+     12.8,
+     20,
+     3.2,
+     10.6
+    ],
+    "glass_from": 0.1,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front service door",
+    "wall": "front",
+    "at": -30.65,
+    "box": [
+     0.2,
+     3.4,
+     3.2,
+     10.4
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony roof",
+    "area": [
+     -36,
+     -30.5,
+     -62.9,
+     -49.5
+    ],
+    "z": [
+     87.3,
+     88
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony roof",
+    "area": [
+     -36.3,
+     -30.5,
+     -37.7,
+     -11.3
+    ],
+    "z": [
+     87.3,
+     88
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony divider",
+    "area": [
+     -35.5,
+     -30.5,
+     -24.62,
+     -24.38
+    ],
+    "z": [
+     11.6,
+     87.4
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony roof",
+    "area": [
+     -36.6,
+     -30.5,
+     35.8,
+     62.7
+    ],
+    "z": [
+     87.3,
+     88
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left balcony divider",
+    "area": [
+     -35.8,
+     -30.5,
+     49.13,
+     49.37
+    ],
+    "z": [
+     11.6,
+     87.4
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 1 roof",
+    "area": [
+     29.4,
+     36,
+     -62.5,
+     -48.8
+    ],
+    "z": [
+     87.3,
+     88
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 2 roof",
+    "area": [
+     29.4,
+     35.8,
+     -37.9,
+     -10.9
+    ],
+    "z": [
+     87.3,
+     88
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 3 roof",
+    "area": [
+     29.4,
+     35.5,
+     10.5,
+     25.3
+    ],
+    "z": [
+     87.3,
+     88
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 4 roof",
+    "area": [
+     29.4,
+     35.3,
+     35.9,
+     63.3
+    ],
+    "z": [
+     87.3,
+     88
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right balcony 2",
+    "area": [
+     -36,
+     -30.5,
+     -62.9,
+     -49.5
+    ],
+    "z": [
+     10.9,
+     11.6
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "right balcony rail 2",
+    "line": [
+     [
+      -35.8,
+      -62.8,
+      11.6
+     ],
+     [
+      -35.8,
+      -49.6,
+      11.6
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony side 2",
+    "area": [
+     -35.8,
+     -30.5,
+     -62.85,
+     -62.7
+    ],
+    "z": [
+     11.6,
+     15.1
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony orange 2",
+    "area": [
+     -35.9,
+     -33.4,
+     -62.92,
+     -62.84
+    ],
+    "z": [
+     11.6,
+     15.1
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony 2",
+    "area": [
+     -36.3,
+     -30.5,
+     -37.7,
+     -11.3
+    ],
+    "z": [
+     10.9,
+     11.6
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "middle balcony rail 2",
+    "line": [
+     [
+      -36.1,
+      -37.6,
+      11.6
+     ],
+     [
+      -36.1,
+      -11.4,
+      11.6
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony side 2",
+    "area": [
+     -36.1,
+     -30.5,
+     -37.65,
+     -37.5
+    ],
+    "z": [
+     11.6,
+     15.1
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony orange 2",
+    "area": [
+     -36.199999999999996,
+     -33.4,
+     -37.72,
+     -37.64
+    ],
+    "z": [
+     11.6,
+     15.1
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony 2",
+    "area": [
+     -36.6,
+     -30.5,
+     35.8,
+     62.7
+    ],
+    "z": [
+     10.9,
+     11.6
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "left balcony rail 2",
+    "line": [
+     [
+      -36.4,
+      35.9,
+      11.6
+     ],
+     [
+      -36.4,
+      62.6,
+      11.6
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony side 2",
+    "area": [
+     -36.4,
+     -30.5,
+     35.85,
+     36.0
+    ],
+    "z": [
+     11.6,
+     15.1
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony orange 2",
+    "area": [
+     -36.5,
+     -33.4,
+     35.78,
+     35.86
+    ],
+    "z": [
+     11.6,
+     15.1
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 1 floor 2",
+    "area": [
+     29.4,
+     36,
+     -62.5,
+     -48.8
+    ],
+    "z": [
+     10.9,
+     11.6
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 1 rail 2",
+    "line": [
+     [
+      35.8,
+      -62.4,
+      11.2
+     ],
+     [
+      35.8,
+      -48.9,
+      11.2
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 2 floor 2",
+    "area": [
+     29.4,
+     35.8,
+     -37.9,
+     -10.9
+    ],
+    "z": [
+     10.9,
+     11.6
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 2 rail 2",
+    "line": [
+     [
+      35.6,
+      -37.8,
+      11.2
+     ],
+     [
+      35.6,
+      -11.0,
+      11.2
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 3 floor 2",
+    "area": [
+     29.4,
+     35.5,
+     10.5,
+     25.3
+    ],
+    "z": [
+     10.9,
+     11.6
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 3 rail 2",
+    "line": [
+     [
+      35.3,
+      10.6,
+      11.2
+     ],
+     [
+      35.3,
+      25.2,
+      11.2
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 4 floor 2",
+    "area": [
+     29.4,
+     35.3,
+     35.9,
+     63.3
+    ],
+    "z": [
+     10.9,
+     11.6
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 4 rail 2",
+    "line": [
+     [
+      35.1,
+      36.0,
+      11.2
+     ],
+     [
+      35.1,
+      63.2,
+      11.2
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right balcony 3",
+    "area": [
+     -36,
+     -30.5,
+     -62.9,
+     -49.5
+    ],
+    "z": [
+     19.3,
+     20.0
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "right balcony rail 3",
+    "line": [
+     [
+      -35.8,
+      -62.8,
+      20.0
+     ],
+     [
+      -35.8,
+      -49.6,
+      20.0
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony side 3",
+    "area": [
+     -35.8,
+     -30.5,
+     -62.85,
+     -62.7
+    ],
+    "z": [
+     20.0,
+     23.5
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony orange 3",
+    "area": [
+     -35.9,
+     -33.4,
+     -62.92,
+     -62.84
+    ],
+    "z": [
+     20.0,
+     23.5
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony 3",
+    "area": [
+     -36.3,
+     -30.5,
+     -37.7,
+     -11.3
+    ],
+    "z": [
+     19.3,
+     20.0
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "middle balcony rail 3",
+    "line": [
+     [
+      -36.1,
+      -37.6,
+      20.0
+     ],
+     [
+      -36.1,
+      -11.4,
+      20.0
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony side 3",
+    "area": [
+     -36.1,
+     -30.5,
+     -37.65,
+     -37.5
+    ],
+    "z": [
+     20.0,
+     23.5
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony orange 3",
+    "area": [
+     -36.199999999999996,
+     -33.4,
+     -37.72,
+     -37.64
+    ],
+    "z": [
+     20.0,
+     23.5
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony 3",
+    "area": [
+     -36.6,
+     -30.5,
+     35.8,
+     62.7
+    ],
+    "z": [
+     19.3,
+     20.0
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "left balcony rail 3",
+    "line": [
+     [
+      -36.4,
+      35.9,
+      20.0
+     ],
+     [
+      -36.4,
+      62.6,
+      20.0
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony side 3",
+    "area": [
+     -36.4,
+     -30.5,
+     35.85,
+     36.0
+    ],
+    "z": [
+     20.0,
+     23.5
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony orange 3",
+    "area": [
+     -36.5,
+     -33.4,
+     35.78,
+     35.86
+    ],
+    "z": [
+     20.0,
+     23.5
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 1 floor 3",
+    "area": [
+     29.4,
+     36,
+     -62.5,
+     -48.8
+    ],
+    "z": [
+     19.3,
+     20.0
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 1 rail 3",
+    "line": [
+     [
+      35.8,
+      -62.4,
+      19.6
+     ],
+     [
+      35.8,
+      -48.9,
+      19.6
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 2 floor 3",
+    "area": [
+     29.4,
+     35.8,
+     -37.9,
+     -10.9
+    ],
+    "z": [
+     19.3,
+     20.0
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 2 rail 3",
+    "line": [
+     [
+      35.6,
+      -37.8,
+      19.6
+     ],
+     [
+      35.6,
+      -11.0,
+      19.6
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 3 floor 3",
+    "area": [
+     29.4,
+     35.5,
+     10.5,
+     25.3
+    ],
+    "z": [
+     19.3,
+     20.0
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 3 rail 3",
+    "line": [
+     [
+      35.3,
+      10.6,
+      19.6
+     ],
+     [
+      35.3,
+      25.2,
+      19.6
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 4 floor 3",
+    "area": [
+     29.4,
+     35.3,
+     35.9,
+     63.3
+    ],
+    "z": [
+     19.3,
+     20.0
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 4 rail 3",
+    "line": [
+     [
+      35.1,
+      36.0,
+      19.6
+     ],
+     [
+      35.1,
+      63.2,
+      19.6
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right balcony 4",
+    "area": [
+     -36,
+     -30.5,
+     -62.9,
+     -49.5
+    ],
+    "z": [
+     27.8,
+     28.5
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "right balcony rail 4",
+    "line": [
+     [
+      -35.8,
+      -62.8,
+      28.5
+     ],
+     [
+      -35.8,
+      -49.6,
+      28.5
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony side 4",
+    "area": [
+     -35.8,
+     -30.5,
+     -62.85,
+     -62.7
+    ],
+    "z": [
+     28.5,
+     32.0
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony orange 4",
+    "area": [
+     -35.9,
+     -33.4,
+     -62.92,
+     -62.84
+    ],
+    "z": [
+     28.5,
+     32.0
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony 4",
+    "area": [
+     -36.3,
+     -30.5,
+     -37.7,
+     -11.3
+    ],
+    "z": [
+     27.8,
+     28.5
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "middle balcony rail 4",
+    "line": [
+     [
+      -36.1,
+      -37.6,
+      28.5
+     ],
+     [
+      -36.1,
+      -11.4,
+      28.5
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony side 4",
+    "area": [
+     -36.1,
+     -30.5,
+     -37.65,
+     -37.5
+    ],
+    "z": [
+     28.5,
+     32.0
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony orange 4",
+    "area": [
+     -36.199999999999996,
+     -33.4,
+     -37.72,
+     -37.64
+    ],
+    "z": [
+     28.5,
+     32.0
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony 4",
+    "area": [
+     -36.6,
+     -30.5,
+     35.8,
+     62.7
+    ],
+    "z": [
+     27.8,
+     28.5
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "left balcony rail 4",
+    "line": [
+     [
+      -36.4,
+      35.9,
+      28.5
+     ],
+     [
+      -36.4,
+      62.6,
+      28.5
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony side 4",
+    "area": [
+     -36.4,
+     -30.5,
+     35.85,
+     36.0
+    ],
+    "z": [
+     28.5,
+     32.0
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony orange 4",
+    "area": [
+     -36.5,
+     -33.4,
+     35.78,
+     35.86
+    ],
+    "z": [
+     28.5,
+     32.0
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 1 floor 4",
+    "area": [
+     29.4,
+     36,
+     -62.5,
+     -48.8
+    ],
+    "z": [
+     27.8,
+     28.5
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 1 rail 4",
+    "line": [
+     [
+      35.8,
+      -62.4,
+      28.1
+     ],
+     [
+      35.8,
+      -48.9,
+      28.1
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 2 floor 4",
+    "area": [
+     29.4,
+     35.8,
+     -37.9,
+     -10.9
+    ],
+    "z": [
+     27.8,
+     28.5
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 2 rail 4",
+    "line": [
+     [
+      35.6,
+      -37.8,
+      28.1
+     ],
+     [
+      35.6,
+      -11.0,
+      28.1
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 3 floor 4",
+    "area": [
+     29.4,
+     35.5,
+     10.5,
+     25.3
+    ],
+    "z": [
+     27.8,
+     28.5
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 3 rail 4",
+    "line": [
+     [
+      35.3,
+      10.6,
+      28.1
+     ],
+     [
+      35.3,
+      25.2,
+      28.1
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 4 floor 4",
+    "area": [
+     29.4,
+     35.3,
+     35.9,
+     63.3
+    ],
+    "z": [
+     27.8,
+     28.5
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 4 rail 4",
+    "line": [
+     [
+      35.1,
+      36.0,
+      28.1
+     ],
+     [
+      35.1,
+      63.2,
+      28.1
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right balcony 5",
+    "area": [
+     -36,
+     -30.5,
+     -62.9,
+     -49.5
+    ],
+    "z": [
+     36.2,
+     36.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "right balcony rail 5",
+    "line": [
+     [
+      -35.8,
+      -62.8,
+      36.9
+     ],
+     [
+      -35.8,
+      -49.6,
+      36.9
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony side 5",
+    "area": [
+     -35.8,
+     -30.5,
+     -62.85,
+     -62.7
+    ],
+    "z": [
+     36.9,
+     40.4
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony orange 5",
+    "area": [
+     -33.4,
+     -30.8,
+     -62.92,
+     -62.84
+    ],
+    "z": [
+     36.9,
+     40.4
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony 5",
+    "area": [
+     -36.3,
+     -30.5,
+     -37.7,
+     -11.3
+    ],
+    "z": [
+     36.2,
+     36.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "middle balcony rail 5",
+    "line": [
+     [
+      -36.1,
+      -37.6,
+      36.9
+     ],
+     [
+      -36.1,
+      -11.4,
+      36.9
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony side 5",
+    "area": [
+     -36.1,
+     -30.5,
+     -37.65,
+     -37.5
+    ],
+    "z": [
+     36.9,
+     40.4
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony orange 5",
+    "area": [
+     -33.4,
+     -30.8,
+     -37.72,
+     -37.64
+    ],
+    "z": [
+     36.9,
+     40.4
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony 5",
+    "area": [
+     -36.6,
+     -30.5,
+     35.8,
+     62.7
+    ],
+    "z": [
+     36.2,
+     36.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "left balcony rail 5",
+    "line": [
+     [
+      -36.4,
+      35.9,
+      36.9
+     ],
+     [
+      -36.4,
+      62.6,
+      36.9
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony side 5",
+    "area": [
+     -36.4,
+     -30.5,
+     35.85,
+     36.0
+    ],
+    "z": [
+     36.9,
+     40.4
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony orange 5",
+    "area": [
+     -33.4,
+     -30.8,
+     35.78,
+     35.86
+    ],
+    "z": [
+     36.9,
+     40.4
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 1 floor 5",
+    "area": [
+     29.4,
+     36,
+     -62.5,
+     -48.8
+    ],
+    "z": [
+     36.2,
+     36.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 1 rail 5",
+    "line": [
+     [
+      35.8,
+      -62.4,
+      36.5
+     ],
+     [
+      35.8,
+      -48.9,
+      36.5
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 2 floor 5",
+    "area": [
+     29.4,
+     35.8,
+     -37.9,
+     -10.9
+    ],
+    "z": [
+     36.2,
+     36.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 2 rail 5",
+    "line": [
+     [
+      35.6,
+      -37.8,
+      36.5
+     ],
+     [
+      35.6,
+      -11.0,
+      36.5
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 3 floor 5",
+    "area": [
+     29.4,
+     35.5,
+     10.5,
+     25.3
+    ],
+    "z": [
+     36.2,
+     36.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 3 rail 5",
+    "line": [
+     [
+      35.3,
+      10.6,
+      36.5
+     ],
+     [
+      35.3,
+      25.2,
+      36.5
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 4 floor 5",
+    "area": [
+     29.4,
+     35.3,
+     35.9,
+     63.3
+    ],
+    "z": [
+     36.2,
+     36.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 4 rail 5",
+    "line": [
+     [
+      35.1,
+      36.0,
+      36.5
+     ],
+     [
+      35.1,
+      63.2,
+      36.5
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right balcony 6",
+    "area": [
+     -36,
+     -30.5,
+     -62.9,
+     -49.5
+    ],
+    "z": [
+     44.7,
+     45.4
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "right balcony rail 6",
+    "line": [
+     [
+      -35.8,
+      -62.8,
+      45.4
+     ],
+     [
+      -35.8,
+      -49.6,
+      45.4
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony side 6",
+    "area": [
+     -35.8,
+     -30.5,
+     -62.85,
+     -62.7
+    ],
+    "z": [
+     45.4,
+     48.9
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony orange 6",
+    "area": [
+     -33.4,
+     -30.8,
+     -62.92,
+     -62.84
+    ],
+    "z": [
+     45.4,
+     48.9
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony 6",
+    "area": [
+     -36.3,
+     -30.5,
+     -37.7,
+     -11.3
+    ],
+    "z": [
+     44.7,
+     45.4
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "middle balcony rail 6",
+    "line": [
+     [
+      -36.1,
+      -37.6,
+      45.4
+     ],
+     [
+      -36.1,
+      -11.4,
+      45.4
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony side 6",
+    "area": [
+     -36.1,
+     -30.5,
+     -37.65,
+     -37.5
+    ],
+    "z": [
+     45.4,
+     48.9
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony orange 6",
+    "area": [
+     -33.4,
+     -30.8,
+     -37.72,
+     -37.64
+    ],
+    "z": [
+     45.4,
+     48.9
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony 6",
+    "area": [
+     -36.6,
+     -30.5,
+     35.8,
+     62.7
+    ],
+    "z": [
+     44.7,
+     45.4
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "left balcony rail 6",
+    "line": [
+     [
+      -36.4,
+      35.9,
+      45.4
+     ],
+     [
+      -36.4,
+      62.6,
+      45.4
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony side 6",
+    "area": [
+     -36.4,
+     -30.5,
+     35.85,
+     36.0
+    ],
+    "z": [
+     45.4,
+     48.9
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony orange 6",
+    "area": [
+     -33.4,
+     -30.8,
+     35.78,
+     35.86
+    ],
+    "z": [
+     45.4,
+     48.9
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 1 floor 6",
+    "area": [
+     29.4,
+     36,
+     -62.5,
+     -48.8
+    ],
+    "z": [
+     44.7,
+     45.4
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 1 rail 6",
+    "line": [
+     [
+      35.8,
+      -62.4,
+      45.0
+     ],
+     [
+      35.8,
+      -48.9,
+      45.0
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 2 floor 6",
+    "area": [
+     29.4,
+     35.8,
+     -37.9,
+     -10.9
+    ],
+    "z": [
+     44.7,
+     45.4
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 2 rail 6",
+    "line": [
+     [
+      35.6,
+      -37.8,
+      45.0
+     ],
+     [
+      35.6,
+      -11.0,
+      45.0
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 3 floor 6",
+    "area": [
+     29.4,
+     35.5,
+     10.5,
+     25.3
+    ],
+    "z": [
+     44.7,
+     45.4
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 3 rail 6",
+    "line": [
+     [
+      35.3,
+      10.6,
+      45.0
+     ],
+     [
+      35.3,
+      25.2,
+      45.0
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 4 floor 6",
+    "area": [
+     29.4,
+     35.3,
+     35.9,
+     63.3
+    ],
+    "z": [
+     44.7,
+     45.4
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 4 rail 6",
+    "line": [
+     [
+      35.1,
+      36.0,
+      45.0
+     ],
+     [
+      35.1,
+      63.2,
+      45.0
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right balcony 7",
+    "area": [
+     -36,
+     -30.5,
+     -62.9,
+     -49.5
+    ],
+    "z": [
+     53.2,
+     53.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "right balcony rail 7",
+    "line": [
+     [
+      -35.8,
+      -62.8,
+      53.9
+     ],
+     [
+      -35.8,
+      -49.6,
+      53.9
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony side 7",
+    "area": [
+     -35.8,
+     -30.5,
+     -62.85,
+     -62.7
+    ],
+    "z": [
+     53.9,
+     57.4
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony orange 7",
+    "area": [
+     -33.4,
+     -30.8,
+     -62.92,
+     -62.84
+    ],
+    "z": [
+     53.9,
+     57.4
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony 7",
+    "area": [
+     -36.3,
+     -30.5,
+     -37.7,
+     -11.3
+    ],
+    "z": [
+     53.2,
+     53.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "middle balcony rail 7",
+    "line": [
+     [
+      -36.1,
+      -37.6,
+      53.9
+     ],
+     [
+      -36.1,
+      -11.4,
+      53.9
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony side 7",
+    "area": [
+     -36.1,
+     -30.5,
+     -37.65,
+     -37.5
+    ],
+    "z": [
+     53.9,
+     57.4
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony orange 7",
+    "area": [
+     -33.4,
+     -30.8,
+     -37.72,
+     -37.64
+    ],
+    "z": [
+     53.9,
+     57.4
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony 7",
+    "area": [
+     -36.6,
+     -30.5,
+     35.8,
+     62.7
+    ],
+    "z": [
+     53.2,
+     53.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "left balcony rail 7",
+    "line": [
+     [
+      -36.4,
+      35.9,
+      53.9
+     ],
+     [
+      -36.4,
+      62.6,
+      53.9
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony side 7",
+    "area": [
+     -36.4,
+     -30.5,
+     35.85,
+     36.0
+    ],
+    "z": [
+     53.9,
+     57.4
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony orange 7",
+    "area": [
+     -33.4,
+     -30.8,
+     35.78,
+     35.86
+    ],
+    "z": [
+     53.9,
+     57.4
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 1 floor 7",
+    "area": [
+     29.4,
+     36,
+     -62.5,
+     -48.8
+    ],
+    "z": [
+     53.2,
+     53.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 1 rail 7",
+    "line": [
+     [
+      35.8,
+      -62.4,
+      53.5
+     ],
+     [
+      35.8,
+      -48.9,
+      53.5
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 2 floor 7",
+    "area": [
+     29.4,
+     35.8,
+     -37.9,
+     -10.9
+    ],
+    "z": [
+     53.2,
+     53.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 2 rail 7",
+    "line": [
+     [
+      35.6,
+      -37.8,
+      53.5
+     ],
+     [
+      35.6,
+      -11.0,
+      53.5
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 3 floor 7",
+    "area": [
+     29.4,
+     35.5,
+     10.5,
+     25.3
+    ],
+    "z": [
+     53.2,
+     53.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 3 rail 7",
+    "line": [
+     [
+      35.3,
+      10.6,
+      53.5
+     ],
+     [
+      35.3,
+      25.2,
+      53.5
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 4 floor 7",
+    "area": [
+     29.4,
+     35.3,
+     35.9,
+     63.3
+    ],
+    "z": [
+     53.2,
+     53.9
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 4 rail 7",
+    "line": [
+     [
+      35.1,
+      36.0,
+      53.5
+     ],
+     [
+      35.1,
+      63.2,
+      53.5
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right balcony 8",
+    "area": [
+     -36,
+     -30.5,
+     -62.9,
+     -49.5
+    ],
+    "z": [
+     61.6,
+     62.3
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "right balcony rail 8",
+    "line": [
+     [
+      -35.8,
+      -62.8,
+      62.3
+     ],
+     [
+      -35.8,
+      -49.6,
+      62.3
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony side 8",
+    "area": [
+     -35.8,
+     -30.5,
+     -62.85,
+     -62.7
+    ],
+    "z": [
+     62.3,
+     65.8
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony orange 8",
+    "area": [
+     -35.9,
+     -33.4,
+     -62.92,
+     -62.84
+    ],
+    "z": [
+     62.3,
+     65.8
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony 8",
+    "area": [
+     -36.3,
+     -30.5,
+     -37.7,
+     -11.3
+    ],
+    "z": [
+     61.6,
+     62.3
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "middle balcony rail 8",
+    "line": [
+     [
+      -36.1,
+      -37.6,
+      62.3
+     ],
+     [
+      -36.1,
+      -11.4,
+      62.3
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony side 8",
+    "area": [
+     -36.1,
+     -30.5,
+     -37.65,
+     -37.5
+    ],
+    "z": [
+     62.3,
+     65.8
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony orange 8",
+    "area": [
+     -36.199999999999996,
+     -33.4,
+     -37.72,
+     -37.64
+    ],
+    "z": [
+     62.3,
+     65.8
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony 8",
+    "area": [
+     -36.6,
+     -30.5,
+     35.8,
+     62.7
+    ],
+    "z": [
+     61.6,
+     62.3
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "left balcony rail 8",
+    "line": [
+     [
+      -36.4,
+      35.9,
+      62.3
+     ],
+     [
+      -36.4,
+      62.6,
+      62.3
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony side 8",
+    "area": [
+     -36.4,
+     -30.5,
+     35.85,
+     36.0
+    ],
+    "z": [
+     62.3,
+     65.8
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony orange 8",
+    "area": [
+     -36.5,
+     -33.4,
+     35.78,
+     35.86
+    ],
+    "z": [
+     62.3,
+     65.8
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 1 floor 8",
+    "area": [
+     29.4,
+     36,
+     -62.5,
+     -48.8
+    ],
+    "z": [
+     61.6,
+     62.3
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 1 rail 8",
+    "line": [
+     [
+      35.8,
+      -62.4,
+      61.9
+     ],
+     [
+      35.8,
+      -48.9,
+      61.9
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 2 floor 8",
+    "area": [
+     29.4,
+     35.8,
+     -37.9,
+     -10.9
+    ],
+    "z": [
+     61.6,
+     62.3
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 2 rail 8",
+    "line": [
+     [
+      35.6,
+      -37.8,
+      61.9
+     ],
+     [
+      35.6,
+      -11.0,
+      61.9
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 3 floor 8",
+    "area": [
+     29.4,
+     35.5,
+     10.5,
+     25.3
+    ],
+    "z": [
+     61.6,
+     62.3
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 3 rail 8",
+    "line": [
+     [
+      35.3,
+      10.6,
+      61.9
+     ],
+     [
+      35.3,
+      25.2,
+      61.9
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 4 floor 8",
+    "area": [
+     29.4,
+     35.3,
+     35.9,
+     63.3
+    ],
+    "z": [
+     61.6,
+     62.3
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 4 rail 8",
+    "line": [
+     [
+      35.1,
+      36.0,
+      61.9
+     ],
+     [
+      35.1,
+      63.2,
+      61.9
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right balcony 9",
+    "area": [
+     -36,
+     -30.5,
+     -62.9,
+     -49.5
+    ],
+    "z": [
+     70.0,
+     70.7
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "right balcony rail 9",
+    "line": [
+     [
+      -35.8,
+      -62.8,
+      70.7
+     ],
+     [
+      -35.8,
+      -49.6,
+      70.7
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony side 9",
+    "area": [
+     -35.8,
+     -30.5,
+     -62.85,
+     -62.7
+    ],
+    "z": [
+     70.7,
+     74.2
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony orange 9",
+    "area": [
+     -35.9,
+     -33.4,
+     -62.92,
+     -62.84
+    ],
+    "z": [
+     70.7,
+     74.2
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony 9",
+    "area": [
+     -36.3,
+     -30.5,
+     -37.7,
+     -11.3
+    ],
+    "z": [
+     70.0,
+     70.7
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "middle balcony rail 9",
+    "line": [
+     [
+      -36.1,
+      -37.6,
+      70.7
+     ],
+     [
+      -36.1,
+      -11.4,
+      70.7
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony side 9",
+    "area": [
+     -36.1,
+     -30.5,
+     -37.65,
+     -37.5
+    ],
+    "z": [
+     70.7,
+     74.2
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony orange 9",
+    "area": [
+     -36.199999999999996,
+     -33.4,
+     -37.72,
+     -37.64
+    ],
+    "z": [
+     70.7,
+     74.2
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony 9",
+    "area": [
+     -36.6,
+     -30.5,
+     35.8,
+     62.7
+    ],
+    "z": [
+     70.0,
+     70.7
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "left balcony rail 9",
+    "line": [
+     [
+      -36.4,
+      35.9,
+      70.7
+     ],
+     [
+      -36.4,
+      62.6,
+      70.7
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony side 9",
+    "area": [
+     -36.4,
+     -30.5,
+     35.85,
+     36.0
+    ],
+    "z": [
+     70.7,
+     74.2
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony orange 9",
+    "area": [
+     -36.5,
+     -33.4,
+     35.78,
+     35.86
+    ],
+    "z": [
+     70.7,
+     74.2
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 1 floor 9",
+    "area": [
+     29.4,
+     36,
+     -62.5,
+     -48.8
+    ],
+    "z": [
+     70.0,
+     70.7
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 1 rail 9",
+    "line": [
+     [
+      35.8,
+      -62.4,
+      70.3
+     ],
+     [
+      35.8,
+      -48.9,
+      70.3
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 2 floor 9",
+    "area": [
+     29.4,
+     35.8,
+     -37.9,
+     -10.9
+    ],
+    "z": [
+     70.0,
+     70.7
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 2 rail 9",
+    "line": [
+     [
+      35.6,
+      -37.8,
+      70.3
+     ],
+     [
+      35.6,
+      -11.0,
+      70.3
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 3 floor 9",
+    "area": [
+     29.4,
+     35.5,
+     10.5,
+     25.3
+    ],
+    "z": [
+     70.0,
+     70.7
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 3 rail 9",
+    "line": [
+     [
+      35.3,
+      10.6,
+      70.3
+     ],
+     [
+      35.3,
+      25.2,
+      70.3
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 4 floor 9",
+    "area": [
+     29.4,
+     35.3,
+     35.9,
+     63.3
+    ],
+    "z": [
+     70.0,
+     70.7
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 4 rail 9",
+    "line": [
+     [
+      35.1,
+      36.0,
+      70.3
+     ],
+     [
+      35.1,
+      63.2,
+      70.3
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right balcony 10",
+    "area": [
+     -36,
+     -30.5,
+     -62.9,
+     -49.5
+    ],
+    "z": [
+     78.5,
+     79.2
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "right balcony rail 10",
+    "line": [
+     [
+      -35.8,
+      -62.8,
+      79.2
+     ],
+     [
+      -35.8,
+      -49.6,
+      79.2
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony side 10",
+    "area": [
+     -35.8,
+     -30.5,
+     -62.85,
+     -62.7
+    ],
+    "z": [
+     79.2,
+     82.7
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right balcony orange 10",
+    "area": [
+     -35.9,
+     -33.4,
+     -62.92,
+     -62.84
+    ],
+    "z": [
+     79.2,
+     82.7
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony 10",
+    "area": [
+     -36.3,
+     -30.5,
+     -37.7,
+     -11.3
+    ],
+    "z": [
+     78.5,
+     79.2
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "middle balcony rail 10",
+    "line": [
+     [
+      -36.1,
+      -37.6,
+      79.2
+     ],
+     [
+      -36.1,
+      -11.4,
+      79.2
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony side 10",
+    "area": [
+     -36.1,
+     -30.5,
+     -37.65,
+     -37.5
+    ],
+    "z": [
+     79.2,
+     82.7
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle balcony orange 10",
+    "area": [
+     -36.199999999999996,
+     -33.4,
+     -37.72,
+     -37.64
+    ],
+    "z": [
+     79.2,
+     82.7
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony 10",
+    "area": [
+     -36.6,
+     -30.5,
+     35.8,
+     62.7
+    ],
+    "z": [
+     78.5,
+     79.2
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "left balcony rail 10",
+    "line": [
+     [
+      -36.4,
+      35.9,
+      79.2
+     ],
+     [
+      -36.4,
+      62.6,
+      79.2
+     ]
+    ],
+    "h": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony side 10",
+    "area": [
+     -36.4,
+     -30.5,
+     35.85,
+     36.0
+    ],
+    "z": [
+     79.2,
+     82.7
+    ],
+    "material": "cream",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left balcony orange 10",
+    "area": [
+     -36.5,
+     -33.4,
+     35.78,
+     35.86
+    ],
+    "z": [
+     79.2,
+     82.7
+    ],
+    "material": "orange",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 1 floor 10",
+    "area": [
+     29.4,
+     36,
+     -62.5,
+     -48.8
+    ],
+    "z": [
+     78.5,
+     79.2
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 1 rail 10",
+    "line": [
+     [
+      35.8,
+      -62.4,
+      78.8
+     ],
+     [
+      35.8,
+      -48.9,
+      78.8
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 2 floor 10",
+    "area": [
+     29.4,
+     35.8,
+     -37.9,
+     -10.9
+    ],
+    "z": [
+     78.5,
+     79.2
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 2 rail 10",
+    "line": [
+     [
+      35.6,
+      -37.8,
+      78.8
+     ],
+     [
+      35.6,
+      -11.0,
+      78.8
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 3 floor 10",
+    "area": [
+     29.4,
+     35.5,
+     10.5,
+     25.3
+    ],
+    "z": [
+     78.5,
+     79.2
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 3 rail 10",
+    "line": [
+     [
+      35.3,
+      10.6,
+      78.8
+     ],
+     [
+      35.3,
+      25.2,
+      78.8
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back balcony 4 floor 10",
+    "area": [
+     29.4,
+     35.3,
+     35.9,
+     63.3
+    ],
+    "z": [
+     78.5,
+     79.2
+    ],
+    "material": "slab",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "back balcony 4 rail 10",
+    "line": [
+     [
+      35.1,
+      36.0,
+      78.8
+     ],
+     [
+      35.1,
+      63.2,
+      78.8
+     ]
+    ],
+    "h": 4,
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "front strip windows 1",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -65.9,
+     -40.6,
+     33.9
+    ],
+    "width": 3.4,
+    "z": [
+     5.2,
+     10.6
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front balcony glass 1",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -59,
+     -53.4,
+     -34.6,
+     -28.6,
+     -20.4,
+     -14.6,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     3.5,
+     10.4
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "back balcony glass 1",
+    "wall": "back",
+    "at": 29.55,
+    "centers": [
+     -58.6,
+     -52.7,
+     -34.4,
+     -28.4,
+     -20.4,
+     -14.4,
+     14.7,
+     21.1,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     3.5,
+     10.4
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right strip window 2",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     1023,
+     863,
+     1068,
+     933
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "middle strip window 2",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     750,
+     879,
+     783,
+     940
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front strip window 2",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     409,
+     896,
+     428,
+     946
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front strip windows 2",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     33.9
+    ],
+    "width": 3.4,
+    "z": [
+     13.6,
+     19.0
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front balcony glass 2",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -59,
+     -53.4,
+     -34.6,
+     -28.6,
+     -20.4,
+     -14.6,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     11.9,
+     18.8
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "back balcony glass 2",
+    "wall": "back",
+    "at": 29.55,
+    "centers": [
+     -58.6,
+     -52.7,
+     -34.4,
+     -28.4,
+     -20.4,
+     -14.4,
+     14.7,
+     21.1,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     11.9,
+     18.8
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "entry strip window 2",
+    "wall": "front",
+    "at": -25.75,
+    "centers": [
+     22.2
+    ],
+    "width": 2.6,
+    "z": [
+     13.6,
+     19.0
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "tower window 2",
+    "wall": "right",
+    "at": -78.6,
+    "centers": [
+     -2
+    ],
+    "width": 2.2,
+    "z": [
+     14.0,
+     17.6
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right strip window 3",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     1022,
+     747,
+     1065,
+     815
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "middle strip window 3",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     752,
+     777,
+     785,
+     834
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front strip window 3",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     417,
+     811,
+     437,
+     860
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front strip windows 3",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     33.9
+    ],
+    "width": 3.4,
+    "z": [
+     22.0,
+     27.4
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front balcony glass 3",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -59,
+     -53.4,
+     -34.6,
+     -28.6,
+     -20.4,
+     -14.6,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     20.3,
+     27.2
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "back balcony glass 3",
+    "wall": "back",
+    "at": 29.55,
+    "centers": [
+     -58.6,
+     -52.7,
+     -34.4,
+     -28.4,
+     -20.4,
+     -14.4,
+     14.7,
+     21.1,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     20.3,
+     27.2
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "entry strip window 3",
+    "wall": "front",
+    "at": -25.75,
+    "centers": [
+     22.2
+    ],
+    "width": 2.6,
+    "z": [
+     22.0,
+     27.4
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "tower window 3",
+    "wall": "right",
+    "at": -78.6,
+    "centers": [
+     -2
+    ],
+    "width": 2.2,
+    "z": [
+     22.4,
+     26.0
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right strip window 4",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     1018,
+     633,
+     1061,
+     702
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "middle strip window 4",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     754,
+     678,
+     786,
+     736
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front strip window 4",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     425,
+     727,
+     444,
+     779
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front strip windows 4",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     33.9
+    ],
+    "width": 3.4,
+    "z": [
+     30.5,
+     35.9
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front balcony glass 4",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -59,
+     -53.4,
+     -34.6,
+     -28.6,
+     -20.4,
+     -14.6,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     28.8,
+     35.7
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "back balcony glass 4",
+    "wall": "back",
+    "at": 29.55,
+    "centers": [
+     -58.6,
+     -52.7,
+     -34.4,
+     -28.4,
+     -20.4,
+     -14.4,
+     14.7,
+     21.1,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     28.8,
+     35.7
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "entry strip window 4",
+    "wall": "front",
+    "at": -25.75,
+    "centers": [
+     22.2
+    ],
+    "width": 2.6,
+    "z": [
+     30.5,
+     35.9
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "tower window 4",
+    "wall": "right",
+    "at": -78.6,
+    "centers": [
+     -2
+    ],
+    "width": 2.2,
+    "z": [
+     30.9,
+     34.5
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right strip window 5",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     1014,
+     530,
+     1056,
+     591
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "middle strip window 5",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     758,
+     596,
+     790,
+     638
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front strip windows 5",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     1.6,
+     33.9
+    ],
+    "width": 3.4,
+    "z": [
+     38.9,
+     44.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front balcony glass 5",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -59,
+     -53.4,
+     -34.6,
+     -28.6,
+     -20.4,
+     -14.6,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     37.2,
+     44.1
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "back balcony glass 5",
+    "wall": "back",
+    "at": 29.55,
+    "centers": [
+     -58.6,
+     -52.7,
+     -34.4,
+     -28.4,
+     -20.4,
+     -14.4,
+     14.7,
+     21.1,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     37.2,
+     44.1
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "entry strip window 5",
+    "wall": "front",
+    "at": -25.75,
+    "centers": [
+     22.2
+    ],
+    "width": 2.6,
+    "z": [
+     38.9,
+     44.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "tower window 5",
+    "wall": "right",
+    "at": -78.6,
+    "centers": [
+     -2
+    ],
+    "width": 2.2,
+    "z": [
+     39.3,
+     42.9
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right strip window 6",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     1013,
+     425,
+     1052,
+     486
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front strip windows 6",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -40.6,
+     1.6,
+     33.9
+    ],
+    "width": 3.4,
+    "z": [
+     47.4,
+     52.8
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front balcony glass 6",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -59,
+     -53.4,
+     -34.6,
+     -28.6,
+     -20.4,
+     -14.6,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     45.7,
+     52.6
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "back balcony glass 6",
+    "wall": "back",
+    "at": 29.55,
+    "centers": [
+     -58.6,
+     -52.7,
+     -34.4,
+     -28.4,
+     -20.4,
+     -14.4,
+     14.7,
+     21.1,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     45.7,
+     52.6
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "entry strip window 6",
+    "wall": "front",
+    "at": -25.75,
+    "centers": [
+     22.2
+    ],
+    "width": 2.6,
+    "z": [
+     47.4,
+     52.8
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "tower window 6",
+    "wall": "right",
+    "at": -78.6,
+    "centers": [
+     -2
+    ],
+    "width": 2.2,
+    "z": [
+     47.8,
+     51.4
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right strip window 7",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     1009,
+     327,
+     1049,
+     391
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front strip windows 7",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -40.6,
+     1.6,
+     33.9
+    ],
+    "width": 3.4,
+    "z": [
+     55.9,
+     61.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front balcony glass 7",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -59,
+     -53.4,
+     -34.6,
+     -28.6,
+     -20.4,
+     -14.6,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     54.2,
+     61.1
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "back balcony glass 7",
+    "wall": "back",
+    "at": 29.55,
+    "centers": [
+     -58.6,
+     -52.7,
+     -34.4,
+     -28.4,
+     -20.4,
+     -14.4,
+     14.7,
+     21.1,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     54.2,
+     61.1
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "entry strip window 7",
+    "wall": "front",
+    "at": -25.75,
+    "centers": [
+     22.2
+    ],
+    "width": 2.6,
+    "z": [
+     55.9,
+     61.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "tower window 7",
+    "wall": "right",
+    "at": -78.6,
+    "centers": [
+     -2
+    ],
+    "width": 2.2,
+    "z": [
+     56.3,
+     59.9
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right strip window 8",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     1007,
+     238,
+     1045,
+     303
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front strip windows 8",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -40.6,
+     1.6,
+     33.9
+    ],
+    "width": 3.4,
+    "z": [
+     64.3,
+     69.7
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front balcony glass 8",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -59,
+     -53.4,
+     -34.6,
+     -28.6,
+     -20.4,
+     -14.6,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     62.6,
+     69.5
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "back balcony glass 8",
+    "wall": "back",
+    "at": 29.55,
+    "centers": [
+     -58.6,
+     -52.7,
+     -34.4,
+     -28.4,
+     -20.4,
+     -14.4,
+     14.7,
+     21.1,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     62.6,
+     69.5
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "entry strip window 8",
+    "wall": "front",
+    "at": -25.75,
+    "centers": [
+     22.2
+    ],
+    "width": 2.6,
+    "z": [
+     64.3,
+     69.7
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "tower window 8",
+    "wall": "right",
+    "at": -78.6,
+    "centers": [
+     -2
+    ],
+    "width": 2.2,
+    "z": [
+     64.7,
+     68.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right strip window 9",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     1004,
+     150,
+     1041,
+     214
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front strip windows 9",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -40.6,
+     1.6,
+     33.9
+    ],
+    "width": 3.4,
+    "z": [
+     72.7,
+     78.1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front balcony glass 9",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -59,
+     -53.4,
+     -34.6,
+     -28.6,
+     -20.4,
+     -14.6,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     71.0,
+     77.9
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "back balcony glass 9",
+    "wall": "back",
+    "at": 29.55,
+    "centers": [
+     -58.6,
+     -52.7,
+     -34.4,
+     -28.4,
+     -20.4,
+     -14.4,
+     14.7,
+     21.1,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     71.0,
+     77.9
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "entry strip window 9",
+    "wall": "front",
+    "at": -25.75,
+    "centers": [
+     22.2
+    ],
+    "width": 2.6,
+    "z": [
+     72.7,
+     78.1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "tower window 9",
+    "wall": "right",
+    "at": -78.6,
+    "centers": [
+     -2
+    ],
+    "width": 2.2,
+    "z": [
+     73.1,
+     76.7
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right strip window 10",
+    "wall": "front",
+    "at": -30.65,
+    "px": [
+     "photo-0",
+     1002,
+     66,
+     1038,
+     123
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front strip windows 10",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -40.6,
+     1.6,
+     33.9
+    ],
+    "width": 3.4,
+    "z": [
+     81.2,
+     86.6
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front balcony glass 10",
+    "wall": "front",
+    "at": -30.65,
+    "centers": [
+     -59,
+     -53.4,
+     -34.6,
+     -28.6,
+     -20.4,
+     -14.6,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     79.5,
+     86.4
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "back balcony glass 10",
+    "wall": "back",
+    "at": 29.55,
+    "centers": [
+     -58.6,
+     -52.7,
+     -34.4,
+     -28.4,
+     -20.4,
+     -14.4,
+     14.7,
+     21.1,
+     39.5,
+     45.4,
+     53,
+     58.8
+    ],
+    "width": 4.7,
+    "z": [
+     79.5,
+     86.4
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "entry strip window 10",
+    "wall": "front",
+    "at": -25.75,
+    "centers": [
+     22.2
+    ],
+    "width": 2.6,
+    "z": [
+     81.2,
+     86.6
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "tower window 10",
+    "wall": "right",
+    "at": -78.6,
+    "centers": [
+     -2
+    ],
+    "width": 2.2,
+    "z": [
+     81.6,
+     85.2
+    ],
+    "trim": "none",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#7b5a53",
+   "panel": "#cdc6b4",
+   "stucco": "#cfcabd",
+   "slab": "#aaa49a",
+   "cream": "#d9cd9f",
+   "orange": "#c08250",
+   "trim": "#cfc6b4",
+   "frame": "#d6d0c2",
+   "door": "#3a3634",
+   "roof": "#8b8a88"
+  },
+  "openings": [],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     87.4,
+     90
+    ],
+    "color": "#504c49"
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}
