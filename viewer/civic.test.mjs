@@ -2169,3 +2169,89 @@ test("505 shares the landing between the long ramp and the shorter flight under 
       assert.ok(f.walkLevel(45.025, 6) > f.walkLevel(45.025, 7.73));
     }
 });
+
+test("the 501 porch stays open and both rails meet the measured side landing", () => {
+  const { study, model, display } = rows.get(6551);
+  assert.equal(study.surveyBase, 11.1876);
+  assert.equal(model.vertices.length, 159);
+  assert.equal(display.vertices.length, 189);
+  assert.equal(display.index.length, model.index.length + 14 * 3);
+  assert.deepEqual(Array.from(display.index.slice(0, model.index.length)), Array.from(model.index));
+  // Two ridge ends, two pairs of eaves. The ten added vertices sit
+  // on or above the flat attachment and below the original high hip.
+  for (const [i, y] of [
+    [57, 12.034],
+    [58, 11.815],
+    [59, 11.814],
+    [60, 12.033],
+    [61, 14.038],
+    [62, 14.258],
+  ])
+    assert.ok(Math.abs(display.vertices[i * 3 + 2] - dimensions(model).base - y) < 0.001);
+  assert.ok(Math.abs(dimensions(display).h - study.peak) < 0.001);
+  for (const [i, v] of model.vertices.entries()) if (i % 3 !== 2) assert.equal(display.vertices[i], v);
+  const other = { ...model, vertices: Array.from(model.vertices) };
+  other.vertices[42 * 3 + 1] += 0.09;
+  assert.equal(study.displayShape(other, dimensions(model)), other);
+  const { fences } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const sites = new Map([[6551, study]]);
+  const changed = fences.filter(([id, kind, , line]) => stationWork(sites, id, kind, line));
+  assert.deepEqual(
+    changed.map((a) => a[0]),
+    [11500, 12370, 12371],
+  );
+  for (const [id, kind, , line] of changed) {
+    assert.ok(!stationWork(new Map(), id, kind, line));
+    assert.ok(!stationWork(new Map([[6551, studies[6443]]]), id, kind, line));
+    assert.ok(!stationWork(sites, id, "WALL", line));
+    assert.ok(!stationWork(sites, id, kind, line.with(0, line[0] + 1)));
+    assert.ok(!stationWork(sites, id, kind, line.slice(0, -2)));
+  }
+  const east = [
+      [15.882, 17.1],
+      [15.882, 14.105],
+      [15.882, 11.401],
+      [15.882, 8.933],
+      [15.882, 2.478],
+    ],
+    north = [
+      [35.621, 8.933],
+      [30.084, 8.933],
+      [19.05, 8.933],
+      [15.882, 8.933],
+      [15.882, 2.478],
+    ];
+  checkApproaches(
+    6551,
+    [east, east.toReversed(), north, north.toReversed()],
+    [
+      [12, 6.72],
+      [15.88, 14.36],
+      [19.6, 5.1],
+      [20.84, 12.71],
+      [31.2, 9.11],
+    ],
+    [
+      [15.882, 2.478, 1.932],
+      [16.43, 7.83, 1.932],
+    ],
+  );
+  for (const grade of [true, false])
+    for (const mobile of [true, false]) {
+      const parts = trace(6551, 23, mobile, grade),
+        [{ f, glass }] = parts;
+      assert.equal(typeof f.recess, "function");
+      assert.equal(parts.filter((a) => a.f.omit).length, 2);
+      assert.equal(glass.filter((g) => g[2] < -12 && g[1] > 14).length, 2);
+      assert.equal(glass.filter((g) => g[2] < -5 && g[1] < 3).length, 2);
+      const entry = parts.find((t) => t.f.walkLevel);
+      assert.equal(entry.glass.filter((g) => g[5] === 3).length, 1);
+      assert.ok(
+        entry.form
+          .flatMap((a) => a[0])
+          .flat()
+          .every(Number.isFinite),
+      );
+      assert.ok(entry.box.every((a) => a.every(Number.isFinite)));
+    }
+});

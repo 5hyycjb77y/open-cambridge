@@ -1,4 +1,6 @@
 """Cross sections at Shady Hill School, in feet relative to each City mesh."""
+import sys
+
 import numpy as np
 from roof_sections import ROOT, city_mesh, panels, plane, section, surface
 
@@ -191,3 +193,73 @@ def classroom(s, t, height, roof, write=False):
     new[sill, 2] = np.interp(old[sill, 1], old[[53, 23], 1], new[[53, 23], 2])
     section(6443, FOLDER / "classroom-roof.json", CLASSROOM, old, faces, new,
             x, z, h, held, write)
+
+
+ADMISSIONS = [-6946.8096, -2256.5076, 0.9808, 0.1952]
+
+
+def admissions(s, t, height, roof, cls, write=False):
+    old, faces = city_mesh(6551, ADMISSIONS)
+    assert old.shape == (53, 3) and faces.shape == (98, 3)
+    x, z, h = s[roof], t[roof], height[roof] - 11.1876
+    held = x % 6 < 2
+    # Carry the broad level at the back onto the angled wing under the
+    # canopy. Keep both east and porch eaves. Move the little hip on top
+    # as a unit, and link the lower edge of its south face to the porch ridge.
+    new = tied_levels(old, faces, x, z, h, held, [
+        [4, 36, 39, 40, 42, 44, 46, 48, 51],
+        [3, 13, 14, 20, 28],
+        [37, 52],
+        [0, 12, 10, 50],
+        [1, 2, 7, 8, 5, 6],
+    ])
+    new, added, under, test = rear_gable(new, faces, s, t, height - 11.1876, cls)
+    section(6551, FOLDER / "admissions-roof.json", ADMISSIONS, old, faces, new,
+            x, z, h, held, write, add=added)
+
+    # Check the rounded illustration independently on the second sample.
+    # Do not mix canopy returns into any building-class statistics.
+    check = surface(new, added, s[test], t[test])
+    err = abs(check - (height[test] - 11.1876))
+    if len(err) < 45 or not np.isfinite(err).all() or np.percentile(err, 90) > .21:
+        raise ValueError("Check the small gable under the tree at 501")
+    print(f"6551 rear gable, {test.sum()}/{under.sum()} canopy returns held out, "
+          f"mean absolute vertical difference {err.mean():.3f} ft, "
+          f"90th percentile {np.percentile(err, 90):.3f} ft", file=sys.stderr)
+
+
+def rear_gable(new, faces, x, z, h, cls):
+    """Small north gable visible in the leaf-off City image from 2018."""
+    # All points over the high end of the angled wing are classified as
+    # vegetation. Test whether the two planes suggested by the aerial
+    # continue across the intervening two-foot strips, withheld here.
+    u, v = np.cos(np.deg2rad(24)), np.sin(np.deg2rad(24))
+    a, d = (x - 13.5)*u + (z + 81)*v, -(x - 13.5)*v + (z + 81)*u
+    inside = ((cls == 4) & (d >= .3) & (d < 20.65) & (a >= -5.5)
+              & (a < 4.55) & (h > 8) & (h < 16))
+    train, test = inside & (d % 6 >= 2), inside & (d % 6 < 2)
+    planes = [plane(x, z, h, train & (side*(a + .079*d - .33) > 1.2))
+              for side in (-1, 1)]
+    difference = planes[0] - planes[1]
+    u, v = difference[:2] / np.linalg.norm(difference[:2])
+    ridge = (81*difference[1] - difference[2]) / difference[0]
+    # Seat all four corners of the gable on the flat attachment.
+    across = np.array([-5.49, -5.49, 5.49, 5.49, 0, 0])
+    along = np.array([0, 22.2, 22.2, 0, 22.2, 0])
+    X, Z = ridge + across*u - along*v, -81 + across*v + along*u
+    # A separate check on the branches above this small roof.
+    width = (x - ridge)*u + (z + 81)*v
+    length = -(x - ridge)*v + (z + 81)*u
+    canopy = ((cls >= 3) & (cls <= 5) & (length > 0) & (length < 22.2)
+              & (abs(width) < 5.49) & (h > 14.6))
+    assert canopy.sum() == 141 and round(h[canopy].min() + 11.1876, 1) == 46.8
+    bottom = surface(new, faces, X[:4], Z[:4])
+    top = np.minimum(*(X*i + Z*j + k for i, j, k in planes))
+    if not np.all(top[:4] > bottom):
+        raise ValueError("Check the angled wing at 501")
+    shape = np.vstack([new, np.c_[X[:4], Z[:4], bottom], np.c_[X, Z, top]])
+    tris = [[4, 5, 8], [8, 9, 4], [9, 8, 6], [6, 7, 9],
+            [0, 1, 5], [5, 4, 0], [2, 3, 7], [7, 6, 2],
+            [1, 2, 6], [6, 8, 5], [5, 1, 6],
+            [0, 4, 9], [9, 7, 3], [3, 0, 9]]
+    return shape, (len(new) + np.array(tris)).tolist(), inside, test

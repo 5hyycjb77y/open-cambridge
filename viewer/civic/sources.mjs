@@ -170,4 +170,8 @@ export const sources = {
     "Cambridge Assessing · 178 Coolidge Hill, classroom view",
     "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/03/54/83.jpg",
   ],
+  6551: [
+    "Cambridge Assessing · 178 Coolidge Hill, east ramp and window wall",
+    "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/03/54/84.jpg",
+  ],
 };

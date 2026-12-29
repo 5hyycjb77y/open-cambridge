@@ -100,6 +100,11 @@ function illustratedCrown(t, x, y) {
   if (x === -62594 && y === -25996 &&
       t.row.join() === "224,67,15,26,36,40,33,39,34,37,42,15,13,19,20,15,12")
     return t.row.with(2, 34).with(11, 9);
+  // Low sprays otherwise pass through the north gable of Shady Hill
+  // 501. Preserve the canopy reaches and overall height.
+  if (x === -69666 && y === -21983 &&
+      t.row.join() === "373,82,10,67,62,68,63,65,63,74,65,17,20,17,17,16,12")
+    return t.row.with(2, 17);
   return t.row;
 }
 

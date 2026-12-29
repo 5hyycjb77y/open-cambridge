@@ -229,6 +229,7 @@ export function stationWork(sites, id, kind, path) {
   }
   if (!sites || kind !== "FENCE") return false;
   let fence;
+  if (civic.admissionRails.has(id) && sites.get(6551) === civic.studies[6551]) fence = civic.admissionRails.get(id);
   if (id === 15994 && sites.get(13067) === civic.studies[13067]) fence = civic.poolFence;
   if (id === 18041 && sites.get(14885) === civic.studies[14885]) fence = civic.mosesFence;
   if (id === 2394 && sites.get(14585) === civic.studies[14585]) fence = civic.schoolFence;

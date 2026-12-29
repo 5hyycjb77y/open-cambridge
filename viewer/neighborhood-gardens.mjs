@@ -2,6 +2,18 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Low shrubs along the window wall at 501. Leave the two turns of the side ramp clear.
+  [6551, {
+    trees: [],
+    shrubs: [
+      [-6958.2, -2255.5, 3.63, 2.32], [-6955.0, -2255.2, 3.91, 2.88],
+      [-6951.5, -2254.6, 4.13, 2.997], [-6949.6, -2253.5, 3.34, 2.58],
+      [-6936.4, -2251.6, 4.31, 3.28], [-6933.4, -2251.1, 4.31, 3.024],
+      [-6930.1, -2250.0, 4.34, 3.357], [-6926.9, -2249.2, 4.32, 3.4],
+      [-6925.1, -2247.1, 3.828, 3.285], [-6924.0, -2243.9, 3.79, 3.121],
+      [-6923.2, -2241.0, 5.133, 6.625], [-6924.7, -2237.7, 4.272, 4.171],
+    ],
+  }],
   // The two clipped borders either side of the stair at 505.
   [6443, {
     trees: [],

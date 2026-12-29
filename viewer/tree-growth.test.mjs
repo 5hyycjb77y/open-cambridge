@@ -391,6 +391,20 @@ test("yard trees stay apart from drawn trees and claim no species", () => {
   assert.deepEqual(yardTrees(null), []);
 });
 
+function eachTreeVertex(item, check) {
+  for (const level of [0, 1, 2]) {
+    const batch = () => ({ pos: [], uv: [], col: [], ix: [], off: [], tone: [] });
+    const bark = batch(), leaf = batch();
+    addTree(bark, leaf, item, level);
+    for (const { pos } of [bark, leaf]) {
+      assert.ok(pos.length);
+      for (let j = 0; j < pos.length; j += 3) {
+        check(pos, j);
+      }
+    }
+  }
+}
+
 test("the two illustrated BB&N crowns clear the athletic stair and Upper School", () => {
   // The appended index seeds the limb generator. Use the same full list
   // and order as Walk so this checks the trees a visitor actually sees.
@@ -423,23 +437,15 @@ test("the two illustrated BB&N crowns clear the athletic stair and Upper School"
   assert.equal(original[11], 15);
   assert.deepEqual(find(court).row, original.with(2, 34).with(11, 9));
   const item = toItem(-6259.4, 2599.6, find(court));
-  for (const level of [0, 1, 2]) {
-    const batch = () => ({ pos: [], uv: [], col: [], ix: [], off: [], tone: [] });
-    const bark = batch(), leaf = batch();
-    addTree(bark, leaf, item, level);
-    for (const { pos } of [bark, leaf]) {
-      assert.ok(pos.length);
-      for (let j = 0; j < pos.length; j += 3) {
-        const x = pos[j] + 6248.6753, y = 2603.6643 - pos[j + 2];
-        const a = -0.9097 * x - 0.4153 * y, z = -0.4153 * x + 0.9097 * y;
-        if (a >= 0 && a <= 31.52 && pos[j + 1] + 8.8 < 39.8)
-          assert.ok(z > 0.86, "branch through the Upper School wall");
-      }
-    }
-  }
+  eachTreeVertex(item, (pos, j) => {
+    const x = pos[j] + 6248.6753, y = 2603.6643 - pos[j + 2];
+    const a = -0.9097 * x - 0.4153 * y, z = -0.4153 * x + 0.9097 * y;
+    if (a >= 0 && a <= 31.52 && pos[j + 1] + 8.8 < 39.8)
+      assert.ok(z > 0.86, "branch through the Upper School wall");
+  });
 });
 
-test("the estimated yard trunk by Shady Hill 505 clears the siding and west eave", () => {
+test("yard trees at Shady Hill clear the west eave at 505 and the north gable at 501", () => {
   const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
   const points = inventory.records.map((r) => r.slice(0, 3)), n = points.length;
   const extra = [...extraTrees.trees, ...yardTrees(packed("yard-trees.json.gz"))];
@@ -453,20 +459,27 @@ test("the estimated yard trunk by Shady Hill 505 clears the siding and west eave
   assert.deepEqual(tree.row, source.row);
   assert.match(treeCard(inventory, i, tree.row).lines.join(" "), /Trunk position and size estimated/);
   const item = toItem(points[i][0] / 10, -points[i][1] / 10, tree);
-  for (const level of [0, 1, 2]) {
-    const batch = () => ({ pos: [], uv: [], col: [], ix: [], off: [], tone: [] });
-    const bark = batch(), leaf = batch();
-    addTree(bark, leaf, item, level);
-    for (const { pos } of [bark, leaf]) {
-      assert.ok(pos.length);
-      for (let j = 0; j < pos.length; j += 3) {
-        const x = pos[j] + 6963.031, y = 2305.5754 - pos[j + 2];
-        const a = 0.9768 * x + 0.2141 * y, z = 0.2141 * x - 0.9768 * y;
-        if (z > -29.94 && z < 1.24 && pos[j + 1] + 8.79 < 9.908 + 10.8)
-          assert.ok(a < -1.27, "branch through the west eave at 505");
-      }
-    }
-  }
+  eachTreeVertex(item, (pos, j) => {
+    const x = pos[j] + 6963.031, y = 2305.5754 - pos[j + 2];
+    const a = 0.9768 * x + 0.2141 * y, z = 0.2141 * x - 0.9768 * y;
+    if (z > -29.94 && z < 1.24 && pos[j + 1] + 8.79 < 9.908 + 10.8)
+      assert.ok(a < -1.27, "branch through the west eave at 505");
+  });
+  const j = points.findIndex(([x, y]) => x === -69666 && y === -21983);
+  assert.ok(j >= n);
+  const branch = treeShapes(inventory, shapes)(j), original = extra[j - n].row;
+  assert.equal(original[2], 10);
+  assert.deepEqual(branch.row, original.with(2, 17));
+  eachTreeVertex(toItem(-6966.6, 2198.3, branch), (pos, k) => {
+    const x = pos[k] + 6957.4282, y = 2178.1226 - pos[k + 2];
+    const a = -0.3082 * x - 0.9513 * y, z = -0.9513 * x + 0.3082 * y;
+    const h = pos[k + 1] + 14.805 - 11.1876;
+    if (a <= 0 || a >= 49.58 || h >= 14.66) return;
+    // The trunk sits between the two window groups. Check the face
+    // of its plinth below, then the projected roof edge above.
+    const clear = h < 9.24 && a > 17 && a < 25 ? 0.142 : 0.8;
+    assert.ok(z > clear, "branch through the angled wing of 501");
+  });
   // A later canopy row at this point must keep its own placement.
   const revised = { ...source, row: source.row.with(1, source.row[1] + 1) };
   addExtraTrees(points, inventory, shapes, [revised]);

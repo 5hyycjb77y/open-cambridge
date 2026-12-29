@@ -30,6 +30,11 @@ SECTIONS = {
             "stairs": (42, 5, 48, 6), "path": (42, 8, 48, 12),
             "west cap": (14.5, -14.5, 20.5, -13), "middle cap": (36, -14.5, 51.7, -13),
             "east cap": (67, -14.5, 72, -13)}),
+    6551: (wall("admissions"),
+           {"front lawn": (12, -2, 21, .5), "east door": (23.5, -24, 27.5, -18.3),
+            "turn": (29.6, -24, 33.8, -18.6), "walk": (37.5, -24, 42, -18.5),
+            "return": (29.6, -32.8, 33.8, -26), "roof light": (.4, -19, 7, -13.2),
+            "rear flat": (-5, -47, 6, -36)}),
     6445: (wall("sixth"),
            {"hood": (1, -2, 15, 1), "door": (3, 3, 14, 8), "deck": (17, -53, 28, -49),
             "well": (24, -11, 38, 0), "stairs": (39, -55, 45, -49)}),
@@ -37,8 +42,10 @@ SECTIONS = {
 
 
 def check(i, s, t, z, roof, base, cls):
-    from shady_roofs import sixth, seventh, eighth, flex, classroom
+    from shady_roofs import sixth, seventh, eighth, flex, classroom, admissions
     studies = {6216: seventh, 6361: eighth, 6380: flex, 6443: classroom, 6445: sixth}
+    if i == 6551:
+        return admissions(s, t, z, roof, cls)
     studies[i](s, t, z, roof)
     if i == 6443:
         # Inside the planting strip west of 505. Estimate the location of
@@ -66,6 +73,8 @@ def samples(i, name, z, base, roof):
         sample = roof if name == "light" else (z > 3) & (z < 10.5)
     elif i == 6443:
         sample = roof if name.endswith("cap") else (z > 8) & (z < 13)
+    elif i == 6551:
+        sample = roof if name in ("roof light", "rear flat") else (z > 9) & (z < 14)
     elif i == 6445:
         # Keep the ground returns below the overhangs. The
         # walk behind this wing meets the floor above.
