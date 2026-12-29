@@ -14,6 +14,7 @@ import { scenarioPanel, wireProposal } from "./scenarios.mjs";
 import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
 import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { figureBatch, streetsideLife } from "./streetside-life.mjs";
+import { crewFleet } from "./rowing-crews.mjs";
 import { streetFigure } from "./streetside-figure.mjs";
 import { RANGE, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
 import { walkerPanel } from "./walker-panel.mjs";
@@ -544,6 +545,40 @@ async function showShops(on) {
   }
   dirty = true;
 }
+const meetModule = "../viewer/walk-multiplayer.js?v=20261229";
+const invite = new URLSearchParams(location.search);
+let meetup, meetLoading;
+function loadMeetup() {
+  const { Group, Mesh, BoxGeometry, PlaneGeometry, CanvasTexture, SphereGeometry, TorusGeometry, MeshBasicMaterial, MeshLambertMaterial, Vector3, DoubleSide } = T;
+  meetLoading ??= import(meetModule).then(m => {
+    meetup = m.walkMultiplayer({ Group, Mesh, BoxGeometry, PlaneGeometry, CanvasTexture, SphereGeometry, TorusGeometry,
+      MeshBasicMaterial,
+      MeshLambertMaterial, Vector3, DoubleSide, streetFigure, droneModel, commuteCar, crewFleet, beaver },
+    { city, cam, invite, notice, standingHeight, read: () => ({ ...at(), state, ride, bike, walker, motion, costumed,
+      input: bikeInput(held), lift: chasing() ? footing.lift : 0 }),
+      go({ x, y, z, mode, yaw }) {
+        getOut();
+        toStreet(false);
+        setBike(false, false);
+        setWalkerView("third", false);
+        const ready = goPoint(x, y, { stop: { focus: [x, y], yaw, tilt: .06 } });
+        if (mode === "bike") setBike(true, false);
+        state.yaw = yaw;
+        if (mode === "drone") {
+          flyOff(false);
+          Object.assign(ride.craft, { x, y, z, rise: null, home: [x, y] });
+          ride.pose.at = [x, y];
+        }
+        canvas.focus({ preventScroll: true });
+        dirty = true;
+        return ready;
+      } });
+  }).catch(() => {
+    meetLoading = null;
+    $("meet").open = false;
+    notice("Could not load Meet up. Try again.");
+  });
+}
 // Sidewalk poems and public art. The module, its styles and its records are fetched the first time
 // the option is turned on, so this bundle carries only the switch.
 const artModule = "../viewer/walk-public-art.js?v=20261228-portal";
@@ -885,14 +920,14 @@ function chooseCar(x, y) {
 }
 // Drive: sit in one of the simulated cars. It keeps to its own trip. You look around, and get out
 // where you like, or where it parks or leaves the map.
-function toStreet() {
+function toStreet(illustrate = true) {
   trips?.close();
   closeDetails();
   clearTurn();
   if (localView) releasePlace();
   if (network.mode) setNetwork("");
   if (utilities.mode) setUnderground("");
-  if (state.plain) $("art").click();
+  if (illustrate && state.plain) $("art").click();
   if (state.roof) changeView(false);
   setWalk(false);
 }
@@ -1467,11 +1502,11 @@ function toBridge(a, b, room) {
   return flight.intersectObjects(near, true)[0]?.distance ?? Infinity;
 }
 const touchSticks = () => $("dronePads").offsetWidth > 0;
-function flyOff() {
+function flyOff(illustrate = true) {
   if (ride?.drone) return getOut("Back on foot.");
   getOut();
   offerCars(false);
-  toStreet();
+  toStreet(illustrate);
   if (ride || localView) return;
   if (state.bike) setBike(false, false);
   if (document.pointerLockElement) document.exitPointerLock();
@@ -3973,6 +4008,7 @@ function setBike(on, announce = true) {
 }
 function soundBell() {
   if (!bikeActive()) return;
+  meetup?.bell();
   if (ringBell()) $("music").duck?.();
   const bell = $("bikeBell");
   if (!bell) return;
@@ -4331,7 +4367,7 @@ function frame() {
     }
   }
   if(localView?.animate(dt))dirty=true;
-  if (bikeActive()) {
+  if (bikeActive() && !meetup?.waiting) {
     // Pedal along the selected route until the junction. Steering takes over immediately.
     if (pendingTurn && (bikeMouseYaw || bikeInput(held).steer)) clearTurn();
     const s = at(),
@@ -4368,7 +4404,7 @@ function frame() {
       dirty = true;
     }
     if (dirty || out.active) updateBikeUI();
-  } else if (!ride) {
+  } else if (!ride && !meetup?.waiting) {
     if (held.has("ArrowLeft")) {
       state.yaw -= 1.25 * dt;
       dirty = true;
@@ -4423,7 +4459,7 @@ function frame() {
   steerCar(dt);
   tickCars(dt);
   tickQuad(dt);
-  advanceRide(dt);
+  if (!ride?.drone || !meetup?.waiting) advanceRide(dt);
   if (bikes?.visible && !localView) {
     const s = at();
     if (bikes.update(s.x, s.y)) {
@@ -4448,6 +4484,7 @@ function frame() {
     if (dirty) streetWait = 0;
   }
   moveWalker(dt);
+  if (meetup?.frame(dt)) dirty = true;
   // Show each part of the far city as it is ready.
   if (beyond?.parent && beyond.userData.city?.tiles.length !== farTiles) dirty = true;
   const weatherFrame = liveLook && animateWeather(dt);
@@ -5571,6 +5608,7 @@ function controls(locate) {
     }
   };
   document.addEventListener("pointerdown", (e) => {
+    if (!e.target.closest("#meet")) $("meet").open=false;
     if (!e.target.closest("#views")) $("views").open=false;
     if (!e.target.closest("#placeSettings"))$("placeSettings").open=false;
     if (!e.target.closest("#searchbox")) list.replaceChildren();
@@ -5773,7 +5811,7 @@ function controls(locate) {
     if ($("timeMachine").contains(e.target)) return;
     if (e.key === "Escape") {
       if (skyMenu.isOpen) return skyMenu.close(true);
-      for (const menu of [$("views"), $("placeSettings")]) {
+      for (const menu of [$("views"), $("placeSettings"), $("meet")]) {
         if (menu.open) {
           menu.open=false;
           menu.querySelector("summary").focus();
@@ -5783,6 +5821,7 @@ function controls(locate) {
     }
     if (
       ($("domeBar").contains(e.target) && e.key !== "Escape") ||
+      ($("meet").open && $("meet").contains(e.target)) ||
       ($("views").open && $("views").contains(e.target)) ||
       ($("placeSettings").open && $("placeSettings").contains(e.target)) ||
       ($("walkerPanel").contains(e.target) && !/^([wasdv]|Escape)$/i.test(e.key)) ||
@@ -5878,7 +5917,7 @@ function controls(locate) {
     pointer = null;
   });
   $("close").onclick = closeDetails;
-  for (const menu of [$("views"), $("placeSettings")]) {
+  for (const menu of [$("views"), $("placeSettings"), $("meet")]) {
     menu.addEventListener("toggle", () => {
       if (!menu.open) return;
       setWalk(false);
@@ -5886,7 +5925,8 @@ function controls(locate) {
       closeTurnMenu();
       list.replaceChildren();
       skyMenu.close();
-      (menu.id === "views" ? $("placeSettings") : $("views")).open=false;
+      for (const other of [$("views"), $("placeSettings"), $("meet")]) if (other !== menu) other.open=false;
+      if (menu.id === "meet") loadMeetup();
     });
     menu.addEventListener("focusout", e => {
       if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open=false;
@@ -6603,6 +6643,7 @@ async function start() {
   frame();
   if (new URLSearchParams(location.search).get("embed") === "1") embedMode();
   $("cover").hidden = true;
+  if (!embedded && invite.has("room")) $("meet").open = true;
   await trips.startFromUrl();
 }
 start().catch(error);
