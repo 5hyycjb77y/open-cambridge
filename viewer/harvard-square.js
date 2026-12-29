@@ -4,7 +4,7 @@
 // photographs. Geometry view, the parcel records and every measurement keep the City's own data.
 import * as T from "three";
 import earcut from "earcut";
-import paving from "../walk/harvard-square.json";
+import paving from "../walk/harvard-square.json" with { type: "json" };
 import { nearHarvard, squareBuilding, specHeight, dark } from "./harvard-square-data.mjs";
 import { finish } from "./frontage.js";
 import { storefront } from "./shop.js";

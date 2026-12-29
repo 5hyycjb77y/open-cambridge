@@ -117,7 +117,7 @@ import { modelNote } from "./house-models.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { blockRetirement, dispose, disposeMaterials, publishReused } from "./dispose.js";
-import { addExtraTrees, treeIndex, treeCard, treeHit } from "./tree-records.mjs";
+import { addExtraTrees, treeIndex, treeCard, treeHit, yardTrees } from "./tree-records.mjs";
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
 import { generateTreeSteps, greenery } from "./green.js";
 import { treeShapes } from "./tree-mesh.mjs";
@@ -2093,7 +2093,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     // Keep Harvard Plaza independent of the supplemental campus trees.
     // The measured inventory has its own overlapping cells.
     for (let i = 0; i < campusEnd; i++) campusFade(t.children[i], innerWidth < 700);
-    if (nextCanopy !== canopy) yield* nextCanopy.initial(t, x, y, terrain, force ? null : renderer);
+    if (nextCanopy !== canopy) yield* nextCanopy.initial(t, x, y, terrain, force ? null : renderer, !canopy);
     yield;
     if (along) {
       g.userData.leaves = autumnVerge(g.userData.localCurbs, x, y, pocket.matches);
@@ -3181,6 +3181,8 @@ function draw() {
     canopy.move(cx, cy, terrain, renderer, () => current === canopy, added => {
       streetShadows(added);
       lighting.tintTrees(added);
+      // The shadows drawn at opening are missing the trees still on their way.
+      if (current.filling) renderer.shadowMap.needsUpdate = true;
       dirty = true;
       return trees;
     })?.catch(error);
@@ -6125,18 +6127,19 @@ async function start() {
     console.warn("Street detail unavailable", e);
     return null;
   });
-  let cityData;
-  [cityData, sidewalkData, inventory, paintData, shapeData] = await Promise.all([
+  let cityData, yards;
+  [cityData, sidewalkData, inventory, paintData, shapeData, yards] = await Promise.all([
     readCity(), supplement("walk/sidewalks.json.gz?v=@@SIDEWALKS@@"),
     supplement("walk/tree-inventory.json.gz?v=@@TREE_INVENTORY@@"),
     supplement("walk/neighborhood-paint.json.gz?v=@@PAINT@@"),
     supplement("walk/tree-shapes.json.gz?v=@@TREE_SHAPES@@"),
+    supplement("walk/yard-trees.json.gz?v=@@YARD_TREES@@"),
   ]);
   ({ P, B, water, streets } = cityData);
   onCampus = campusGate(P);
   distanceToWater = riverDistance(water);
   riverShape = water.find(isCharles) ?? null;
-  addExtraTrees(streets.trees, inventory, shapeData, extraTrees.trees);
+  addExtraTrees(streets.trees, inventory, shapeData, [...extraTrees.trees, ...yardTrees(yards)]);
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);
   treeShape = treeShapes(inventory, shapeData);
