@@ -1,0 +1,696 @@
+{
+ "address": "1 Union Ter",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5675,
+ "lot": "79-140",
+ "building_id": "443-32",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765477.4507673414,
+   2960162.5880077523
+  ],
+  "x_axis_deg": 68.12436298397428,
+  "z0_navd88_ft": 11.811000000000075
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3664.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:40:38 GMT",
+    "sha256": "9d13fe7cb6d9eede6efa3247039f769074bacb018d48b39088bba7f4ce6ab84a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3664",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 809,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": 0.04,
+   "within_1ft": 0.932,
+   "over_3ft": 0.035,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 809,
+   "covered": 1.0,
+   "median_ft": 0.55,
+   "bias_ft": -0.55,
+   "within_1ft": 0.834,
+   "over_3ft": 0.072
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1318,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 14,
+   "guess": 63,
+   "photo": 71
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.4250861286912675,
+    -0.41411467398578966,
+    0.525730585771868,
+    -33.956285836811006,
+    -48.21969143531475,
+    4.897920706968429,
+    1414.7768739449957
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.95606661820695,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "1 Union Ter",
+  "notes": [
+   "Match: two-story flat-roofed block, six windows over two paired doors. The camera was solved from three laser roof corners and three wall edges. The laser chimney then lands within about 10 px (1300 px wide picture) of the chimney in the photo, which was not used in the fit.",
+   "The laser shows a level surface with a line of returns 3.6 ft above its edge and a box about 6 ft tall in the middle: read as a roof deck with a railing and a stair house. The solved camera says the roof edge hides them from this spot."
+  ],
+  "unresolved": [
+   "The left and back walls are not visible. Their windows, and the walls and door of the roof stair house, are not known.",
+   "A hedge hides the bottom of the two lower windows on the right wall and the ground line. Their sills are set to match the front.",
+   "The front steps are hidden by a fence and cars and are a guess. The City maps a small stair at the right end of the front, behind the hedge; it is not modeled.",
+   "The doors sit in deep frames that hide part of each leaf. Door color was read from the left door only.",
+   "One object on the left side of the roof, 26.5 ft high, is known only from the laser. It is a plain block."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.6,
+    19.3,
+    21.6
+   ],
+   "A.fr": [
+    -17.6,
+    -19.7,
+    21.6
+   ],
+   "A.bl": [
+    16.9,
+    19.3,
+    21.6
+   ],
+   "A.br": [
+    16.9,
+    -19.7,
+    21.6
+   ],
+   "d1.fl": [
+    -13.3,
+    -5.4,
+    25.5
+   ],
+   "d1.fr": [
+    -13.3,
+    -12.0,
+    25.5
+   ],
+   "d1.bl": [
+    -6.7,
+    -5.4,
+    22.8
+   ],
+   "d1.br": [
+    -6.7,
+    -12.0,
+    22.8
+   ],
+   "d1.r0": [
+    -12.7,
+    -12.0,
+    25.7
+   ],
+   "d1.r1": [
+    -12.7,
+    -5.4,
+    25.7
+   ],
+   "d2.fl": [
+    -5.9,
+    6.6,
+    26.9
+   ],
+   "d2.fr": [
+    -5.9,
+    -4.7,
+    26.9
+   ],
+   "d2.bl": [
+    4.7,
+    6.6,
+    27.5
+   ],
+   "d2.br": [
+    4.7,
+    -4.7,
+    27.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      699,
+      52,
+      -17.9,
+      -20.1,
+      21.5
+     ],
+     [
+      1489,
+      341,
+      17.1,
+      -20.3,
+      21.5
+     ],
+     [
+      273,
+      377,
+      -17.9,
+      19.9,
+      21.5
+     ]
+    ],
+    "edges": [
+     [
+      716,
+      148,
+      684,
+      689,
+      -17.2,
+      -19.5
+     ],
+     [
+      1478,
+      369,
+      1476,
+      726,
+      16.6,
+      -19.5
+     ],
+     [
+      273,
+      412,
+      255,
+      738,
+      -17.2,
+      19.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 16.5,
+    "z": 2.6,
+    "span": [
+     -18.1,
+     -14.4
+    ],
+    "count": 4,
+    "run": 0.97,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -17.2,
+     16.6,
+     -19.5,
+     19.5
+    ],
+    "top": 21.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.5,
+     0
+    ],
+    "note": "flat roof, median of laser returns outside the deck",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     16.6,
+     19.4,
+     -3.1,
+     4.4
+    ],
+    "top": 9.8,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "low rear projection, City outline and laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof deck",
+    "area": [
+     -13,
+     9.4,
+     -11.2,
+     11
+    ],
+    "z": [
+     21.3,
+     21.9
+    ],
+    "material": "deck",
+    "note": "raised level surface inside a railing-height line of returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof stair house",
+    "area": [
+     -6,
+     4.8,
+     -4.4,
+     3.6
+    ],
+    "base": 21.5,
+    "top": {
+     "planes": [
+      [
+       0.05,
+       0,
+       27.45
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "note": "box on the roof, laser",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof deck rail",
+    "line": [
+     [
+      -12.8,
+      10.8,
+      21.55
+     ],
+     [
+      -12.8,
+      -11,
+      21.55
+     ]
+    ],
+    "h": 3.95,
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof deck rail right",
+    "line": [
+     [
+      -12.8,
+      -11,
+      21.55
+     ],
+     [
+      9.2,
+      -11,
+      21.55
+     ]
+    ],
+    "h": 3.95,
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof deck rail back",
+    "line": [
+     [
+      9.2,
+      -11,
+      21.55
+     ],
+     [
+      9.2,
+      10.8,
+      21.55
+     ]
+    ],
+    "h": 3.95,
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof deck rail left",
+    "line": [
+     [
+      9.2,
+      10.8,
+      21.55
+     ],
+     [
+      -12.8,
+      10.8,
+      21.55
+     ]
+    ],
+    "h": 3.95,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -0.6,
+     1,
+     -14.3,
+     -12.8
+    ],
+    "z": [
+     21,
+     29.6
+    ],
+    "material": "concrete",
+    "note": "photo shows this chimney; place and height from laser",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "chimney pot",
+    "at": [
+     [
+      0.2,
+      -13.55
+     ]
+    ],
+    "d": 0.9,
+    "z": [
+     29.6,
+     30.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door left",
+    "wall": "front",
+    "at": -17.2,
+    "px": [
+     "photo-0",
+     362,
+     618,
+     386,
+     806
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door right",
+    "wall": "front",
+    "at": -17.2,
+    "px": [
+     "photo-0",
+     412,
+     612,
+     434,
+     802
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof object",
+    "area": [
+     -0.8,
+     1.6,
+     12.1,
+     13.5
+    ],
+    "z": [
+     21,
+     26.5
+    ],
+    "material": "roof",
+    "note": "measured by the laser only; what it is is not known",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front cornice",
+    "area": [
+     -17.75,
+     -17.2,
+     -20,
+     20
+    ],
+    "z": [
+     20.4,
+     21.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right cornice",
+    "area": [
+     -17.75,
+     17.1,
+     -20.05,
+     -19.5
+    ],
+    "z": [
+     20.4,
+     21.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board front",
+    "area": [
+     -17.35,
+     -17.2,
+     -19.65,
+     -18.6
+    ],
+    "z": [
+     "ground",
+     20.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board side",
+    "area": [
+     -17.35,
+     -16.9,
+     -19.65,
+     -19.5
+    ],
+    "z": [
+     "ground",
+     20.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back corner board",
+    "area": [
+     16.1,
+     16.7,
+     -19.65,
+     -19.5
+    ],
+    "z": [
+     "ground",
+     20.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left corner board",
+    "area": [
+     -17.35,
+     -17.2,
+     18.9,
+     19.6
+    ],
+    "z": [
+     "ground",
+     20.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#a9b3b3",
+   "trim": "#d9dcdc",
+   "frame": "#dfe3e2",
+   "door": "#7f8894",
+   "roof": "#6a6a68"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "shutters": true,
+    "px": [
+     [
+      297,
+      444,
+      308,
+      541
+     ],
+     [
+      330,
+      424,
+      336,
+      527
+     ],
+     [
+      378,
+      392,
+      388,
+      506
+     ],
+     [
+      439,
+      354,
+      457,
+      480
+     ],
+     [
+      512,
+      312,
+      538,
+      448
+     ],
+     [
+      593,
+      262,
+      629,
+      418
+     ],
+     [
+      278,
+      643,
+      288,
+      757
+     ],
+     [
+      312,
+      642,
+      318,
+      758
+     ],
+     [
+      492,
+      610,
+      517,
+      773
+     ],
+     [
+      574,
+      597,
+      610,
+      768
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "shutters": true,
+    "px": [
+     [
+      852,
+      250,
+      926,
+      433
+     ],
+     [
+      1284,
+      369,
+      1337,
+      523
+     ],
+     [
+      842,
+      599,
+      917,
+      775
+     ],
+     [
+      1284,
+      642,
+      1335,
+      769
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "fill": true
+ }
+}

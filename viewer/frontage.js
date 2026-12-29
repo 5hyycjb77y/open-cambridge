@@ -3,6 +3,7 @@
 import { longfellowFront } from "./longfellow.js";
 import * as T from "three";
 import { finishNow } from "./slices.mjs";
+import { summerPreview } from "./summer-preview.mjs";
 import { projectedTrim } from "./window-mask.mjs";
 import { trimCells, trimShapes } from "./trim-cells.mjs";
 import { detailBay, belt } from "./details.js";
@@ -123,6 +124,37 @@ export function frontageStyle(b, key, paint) {
   const style = { wall, trim, accent, kind, seed, year: b[7]?.[3] || 0, style: b[7]?.[1] || "" };
   return paint ? { ...style, ...paint, customPaint:true } : style;
 }
+// A small eased arris on instanced rails and window frames. Use the
+// existing box dimensions to keep it the same width on a door and a sash.
+// Ignore rounded supports, skip the glass and fade before it aliases.
+function easedTrim(material) {
+  const compile = material.onBeforeCompile;
+  const key = material.customProgramCacheKey();
+  material.customProgramCacheKey = () => key+"-arris";
+  material.onBeforeCompile = function(shader, renderer) {
+    compile.call(this,shader,renderer);
+    const varying = "varying vec3 trimPoint,trimHalf;\n";
+    shader.vertexShader = varying+shader.vertexShader.replace("#include <begin_vertex>", `
+      #include <begin_vertex>
+      trimHalf = vec3(1.);
+      trimPoint = vec3(0.);
+      #ifdef USE_INSTANCING
+        if (all(greaterThan(abs(position),vec3(.4999)))) {
+          vec3 sizeFt = vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+          trimPoint = position*sizeFt;
+          trimHalf = .5*sizeFt+abs(normal);
+        }
+      #endif`);
+    shader.fragmentShader = varying+shader.fragmentShader.replace("#include <opaque_fragment>", `
+      vec3 rimFt = trimHalf-abs(trimPoint);
+      float rim = min(rimFt.x,min(rimFt.y,rimFt.z));
+      float pixelFt = length(fwidth(trimPoint));
+      float roll = (1.-smoothstep(.004,.018+.48*pixelFt,rim))*(1.-smoothstep(.026,.10,pixelFt));
+      float bevel = rimFt.y<=rim && trimPoint.y<0. ? -.26 : .19;
+      outgoingLight *= 1.+roll*bevel;
+      #include <opaque_fragment>`);
+  };
+}
 const surfaces = new Map();
 export function finish(mat) {
   if (!surfaces.has(mat)) {
@@ -130,6 +162,7 @@ export function finish(mat) {
     m.vertexColors = false;
     m.side = T.FrontSide;
     m.userData.shared = true;
+    if (summerPreview && m.userData.architecture && !m.userData.reflective && !m.map) easedTrim(m);
     surfaces.set(mat, m);
   }
   return surfaces.get(mat);

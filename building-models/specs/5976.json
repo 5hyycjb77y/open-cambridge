@@ -1,0 +1,785 @@
+{
+ "address": "63-65 Otis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5976,
+ "lot": "24-113",
+ "building_id": "447-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769529.7549973982,
+   2960391.3503080606
+  ],
+  "x_axis_deg": 81.00355921881777,
+  "z0_navd88_ft": 33.431691666666474
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/65/81.jpg",
+    "taken": "",
+    "server_date": "Wed, 30 Mar 2016 18:31:18 GMT",
+    "sha256": "f5e08719fe3a77ebc0640fc7c1aa84fb16fe1857c96c807fd3b13d7fc851f9e9"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0137/IMG_1334_137596.JPG",
+    "taken": "2020-07-05",
+    "server_date": "Sun, 05 Jul 2020 23:29:58 GMT",
+    "sha256": "957f1f4ab51c9f3e860d41b8fb451afe31a722d36513ad2804655eadaaa7c13b"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1241",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 584,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.993,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 584,
+   "covered": 1.0,
+   "median_ft": 0.5,
+   "bias_ft": -0.5,
+   "within_1ft": 0.952,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1014,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "photo": 52,
+   "guess": 2
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "63-65 Otis St",
+  "notes": [
+   "Photo-0, on the City server since March 2016, shows this rear building from its courtyard, looking away from Otis St. Its City address is 65-R Otis St. The earlier reading of one story was wrong: the courtyard is about 4 ft below the zero level, so the front stands about 20 ft tall, one brick floor and one mansard floor.",
+   "Match: the camera was solved from the roof, gutter and wall corners, the roof and gutter lines and the foot of the wall (1210 px focal length at 1600 px wide, median miss about 4 px, largest 16 px). The dormers were left out of that solve. All four hoods then land where the laser has low returns in front of the roof edge, at y about 16, 4, -0.5 and -17 ft. The laser also has the gutter at 8 ft along the whole front.",
+   "Photo-1, July 2020, shows the same mansard and brick front at the end of the drive beside 65 Otis St.",
+   "No camera is saved, because only three roof corners show. Openings were measured from the solved camera and entered in feet."
+  ],
+  "unresolved": [
+   "Only the front is visible. The side and back walls are unseen. They are drawn plain, not known to be blank. A mansard finish on their upper floor is a guess.",
+   "Two fences hide the lower part of the two wide openings. Their doors below the fence top and the far part of the right one are guesses.",
+   "A roof line of the neighboring house missed by 45 px and was left out of the camera solve. With it the focal length was 993 px instead of 1210, so the camera is less certain than the small miss suggests.",
+   "The mansard front leans back slightly in the photo and is drawn upright.",
+   "The two fences, lamps and mailboxes are left out. The photo check says no camera, which is expected here."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.7,
+    23.3,
+    15.7
+   ],
+   "A.fr": [
+    -10.7,
+    -23.2,
+    15.7
+   ],
+   "A.bl": [
+    10.8,
+    23.3,
+    16.9
+   ],
+   "A.br": [
+    10.8,
+    -23.2,
+    16.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "brick floor",
+    "area": [
+     -11.0,
+     10.7,
+     -23.2,
+     23.2
+    ],
+    "top": 7.9,
+    "material": "brick",
+    "roof": "slate",
+    "overhang": 0,
+    "note": "outline from the City footprint, top at the laser gutter height",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard",
+    "area": [
+     -11.15,
+     10.7,
+     -23.2,
+     23.2
+    ],
+    "base": 7.8,
+    "top": 15.2,
+    "material": "slate",
+    "roof": "slate",
+    "overhang": 0,
+    "note": "upper floor; the front slope leans back well under a foot and is drawn upright",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof",
+    "area": [
+     -12.2,
+     10.9,
+     -23.4,
+     23.4
+    ],
+    "base": 15.0,
+    "top": {
+     "planes": [
+      [
+       0.062,
+       0,
+       16.27
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "nearly flat roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gutter",
+    "area": [
+     -12.6,
+     -11,
+     -23.4,
+     23.4
+    ],
+    "z": [
+     7.75,
+     8.15
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "brackets",
+    "name": "brick dentils",
+    "wall": "front",
+    "at": -11.0,
+    "span": [
+     -23,
+     23
+    ],
+    "every": 0.85,
+    "out": 0.35,
+    "width": 0.45,
+    "z": [
+     7.2,
+     7.7
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick band",
+    "area": [
+     -11.12,
+     -11,
+     -23.2,
+     23.2
+    ],
+    "z": [
+     6.3,
+     6.5
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downpipe",
+    "area": [
+     -11.4,
+     -11,
+     -0.45,
+     -0.1
+    ],
+    "z": [
+     "ground",
+     7.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel left opening",
+    "area": [
+     -11.08,
+     -11,
+     11.9,
+     22.2
+    ],
+    "z": [
+     4.25,
+     5.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel old opening",
+    "area": [
+     -11.08,
+     -11,
+     0.2,
+     9.9
+    ],
+    "z": [
+     4.55,
+     5.7
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel right door",
+    "area": [
+     -11.08,
+     -11,
+     -4.1,
+     -0.8
+    ],
+    "z": [
+     4.2,
+     4.75
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel right window",
+    "area": [
+     -11.08,
+     -11,
+     -8.9,
+     -5.1
+    ],
+    "z": [
+     3.75,
+     4.25
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel right opening",
+    "area": [
+     -11.08,
+     -11,
+     -20.6,
+     -10.6
+    ],
+    "z": [
+     3.85,
+     4.55
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -11.95,
+     -9,
+     15.2,
+     18.8
+    ],
+    "material": "trim",
+    "from": "photo",
+    "base": 8.0,
+    "top": 14.1,
+    "overhang": 0,
+    "roof": "trim"
+   },
+   {
+    "type": "block",
+    "name": "dormer 1 hood",
+    "area": [
+     -12.8,
+     -9.5,
+     14.5,
+     19.2
+    ],
+    "z": [
+     14.0,
+     14.65
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "dormer 1 window",
+    "wall": "front",
+    "at": -11.95,
+    "box": [
+     15.8,
+     18.2,
+     8.8,
+     13.4
+    ],
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     -11.95,
+     -9,
+     3.1,
+     6.9
+    ],
+    "material": "trim",
+    "from": "photo",
+    "base": 8.0,
+    "top": 14.1,
+    "overhang": 0,
+    "roof": "trim"
+   },
+   {
+    "type": "block",
+    "name": "dormer 2 hood",
+    "area": [
+     -12.8,
+     -9.5,
+     2.2,
+     7.4
+    ],
+    "z": [
+     14.0,
+     14.65
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "dormer 2 window",
+    "wall": "front",
+    "at": -11.95,
+    "box": [
+     3.6,
+     6.2,
+     8.8,
+     13.4
+    ],
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 3",
+    "area": [
+     -11.95,
+     -9,
+     -4.5,
+     -0.6
+    ],
+    "material": "trim",
+    "from": "photo",
+    "base": 8.0,
+    "top": 14.1,
+    "overhang": 0,
+    "roof": "trim"
+   },
+   {
+    "type": "block",
+    "name": "dormer 3 hood",
+    "area": [
+     -12.8,
+     -9.5,
+     -5.2,
+     -0.1
+    ],
+    "z": [
+     14.0,
+     14.65
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "dormer 3 window",
+    "wall": "front",
+    "at": -11.95,
+    "box": [
+     -3.8,
+     -1.1,
+     8.8,
+     13.4
+    ],
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 4",
+    "area": [
+     -11.95,
+     -9,
+     -19.0,
+     -15.1
+    ],
+    "material": "trim",
+    "from": "photo",
+    "base": 8.0,
+    "top": 14.1,
+    "overhang": 0,
+    "roof": "trim"
+   },
+   {
+    "type": "block",
+    "name": "dormer 4 hood",
+    "area": [
+     -12.8,
+     -9.5,
+     -19.9,
+     -14.6
+    ],
+    "z": [
+     14.0,
+     14.65
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "dormer 4 window",
+    "wall": "front",
+    "at": -11.95,
+    "box": [
+     -18.3,
+     -15.8,
+     8.8,
+     13.4
+    ],
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left opening transom",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     12.9,
+     21.4,
+     3.0,
+     4.0
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "left opening door 1",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     17.3,
+     20.2,
+     -3.9,
+     2.8
+    ],
+    "glass_from": 0.15,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "left opening door 2",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     14.3,
+     17.2,
+     -3.9,
+     2.8
+    ],
+    "glass_from": 0.15,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left opening side light 1",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     20.4,
+     21.4,
+     -3.6,
+     2.8
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left opening side light 2",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     12.9,
+     14.0,
+     -3.6,
+     2.8
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "window left of doors",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     4.9,
+     8.2,
+     -2,
+     3.9
+    ],
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "window right of doors",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     -8.5,
+     -5.3,
+     -2.3,
+     3.6
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "left entry door",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     0.8,
+     3.8,
+     -3.9,
+     2.6
+    ],
+    "glass_from": 0.15,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left entry transom",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     0.8,
+     3.8,
+     2.9,
+     4.1
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right entry door",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     -3.8,
+     -0.8,
+     -4.0,
+     2.5
+    ],
+    "glass_from": 0.15,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right entry transom",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     -3.8,
+     -0.8,
+     2.8,
+     4.1
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right opening transom",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     -20.0,
+     -11.1,
+     2.8,
+     3.7
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right opening glazing",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     -14.2,
+     -11.1,
+     -3.9,
+     2.5
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right opening door",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     -17.3,
+     -14.6,
+     -3.9,
+     2.5
+    ],
+    "glass_from": 0.15,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right opening glazing 2",
+    "wall": "front",
+    "at": -11.0,
+    "box": [
+     -20.0,
+     -17.5,
+     -3.9,
+     2.5
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#94594c",
+   "slate": "#5d5f60",
+   "trim": "#2f3236",
+   "frame": "#33363a",
+   "door": "#a5743f",
+   "stone": "#b1aca3",
+   "roof": "#8e8f90"
+  },
+  "stoop": false,
+  "fill": false
+ }
+}

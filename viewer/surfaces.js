@@ -5,6 +5,7 @@ import { finishNow } from "./slices.mjs";
 import { grassFinish } from "./memorial-lawn.mjs";
 import { sidewalk } from "../journey/central/sidewalk.mjs";
 import { grainMaps } from "./grain.js";
+import { roofFinish } from "./summer-roof.mjs";
 import { shadeArchitecture } from "./architecture.js";
 import route from "../walk/memorial-route.json" with { type: "json" };
 import { asphalt, driveSections } from "./avenue-asphalt.mjs";
@@ -48,6 +49,7 @@ export function streetMaterials(source, pixels, anisotropy = 4) {
     const mat = source[key].mat.clone();
     mat.userData.shared = true;
     mats[key] = { ...source[key], mat: shadeArchitecture(mat) };
+    if (key === "shingle") roofFinish(mat);
   }
 
   // Keep distinct material identities for wet reflections. The waterfront

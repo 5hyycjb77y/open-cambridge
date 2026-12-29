@@ -1,3 +1,5 @@
+import { photoFinish } from "./summer-photos.mjs";
+import { summerPreview } from "./summer-preview.mjs";
 // Additional architecture on selected, previously generic Walk walls.
 // The catalog identifies illustrations. It never patches the city records.
 import { finishNow } from "./slices.mjs";
@@ -310,6 +312,7 @@ export function districtLayer({
   field,
   mobile,
   ground,
+  textured = false,
   walk,
   terrain,
   riseAt,
@@ -332,7 +335,8 @@ export function districtLayer({
   const paving = ground && walk && new Batch(walk);
   if (paving) paving.alignSlabs = true;
   const gravel = ground && gravelLayer();
-  const material = districtWall(field, mobile);
+  const photographs = summerPreview && textured;
+  const material = districtWall(field, mobile, photographs);
   let painted = false;
   return {
     affected,
@@ -355,7 +359,8 @@ export function districtLayer({
       const panels = study.openRoof?.(frames, roof);
       if (study.openRoof && (!panels?.length || !panels.every(t => pendingRoof?.has(t)))) return;
       const paint = (tone, kind) => {
-        const uv = [finishes.indexOf(kind), (row % 197) / 7];
+        const index=finishes.indexOf(kind);
+        const uv = [photographs && kind===study.kind ? photoFinish(b,index) : index, (row % 197) / 7];
         return { material, color: new T.Color(tone), uv: [uv, uv, uv] };
       };
       const art = paint(study.tone, study.kind);
@@ -398,6 +403,7 @@ export function districtLayer({
           this.poolTime = pool.userData.clock;
         }
         pen.form = details.writer(f);
+        if (summerPreview && textured && study.photoDetails && ground && sky) study.photoDetails(f, group);
         pen.object = loose.writer(f);
         pen.apron = (path, tint = 0xf5f1ea, marking = false) => {
           // A long apron can reach much closer than its wall. Use the

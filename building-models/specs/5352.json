@@ -1,0 +1,687 @@
+{
+ "address": "107 Webster Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5352,
+ "lot": "78-80",
+ "building_id": "491-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766188.799736902,
+   2959890.7019780846
+  ],
+  "x_axis_deg": 10.628632529967918,
+  "z0_navd88_ft": 9.809691666666696
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3499.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:42:27 GMT",
+    "sha256": "f8a5bcf800a61dff43bee49453ffa363ab45f8046f9363f16ccc5663085d9b4e"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3499",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-1FAM"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1380"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 426,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.0,
+   "within_1ft": 0.972,
+   "over_3ft": 0.023,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 426,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.03,
+   "within_1ft": 0.937,
+   "over_3ft": 0.028
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 643,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 38,
+   "guess": 20
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3215429629145377,
+    0.6322898906717027,
+    -0.8036245275952482,
+    29.890333523394325,
+    -19.351923529229335,
+    7.403116500857403,
+    1196.487821232869
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.7812206093959766,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "107 Webster Ave",
+  "notes": [
+   "Match: the door in the photo carries the number 9, and the City address file puts 9 Hamlin St on this building (491-9). The record says 107 Webster Ave, which is the lot. The laser shows the same steep gable toward Hamlin St with a taller, low-pitched part behind it, and the same chimney. The brick building behind it is row 5340.",
+   "The street side in this model frame is Webster Ave, but the house faces the other way. The photographed Hamlin St front is called the back here."
+  ],
+  "unresolved": [
+   "Side window sills are hidden by a garage, and the rear part of that wall beyond the second upper window is not visible, so any other window there is missing. The door steps are hidden by a car; the ones shown are guesses. The foundation color behind the front part is assumed.",
+   "The Webster Ave side and the side toward +y are not visible in the photo. Their windows are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.1,
+    11.9,
+    20.3
+   ],
+   "A.fr": [
+    -15.1,
+    -12.1,
+    20.2
+   ],
+   "A.bl": [
+    5.9,
+    11.9,
+    20.3
+   ],
+   "A.br": [
+    5.9,
+    -12.1,
+    20.2
+   ],
+   "A.r0": [
+    -15.1,
+    0.2,
+    23.6
+   ],
+   "A.r1": [
+    5.9,
+    0.2,
+    23.6
+   ],
+   "B.fl": [
+    5.9,
+    11.9,
+    15.6
+   ],
+   "B.fr": [
+    5.9,
+    -12.1,
+    15.2
+   ],
+   "B.bl": [
+    14.9,
+    11.9,
+    15.6
+   ],
+   "B.br": [
+    14.9,
+    -12.1,
+    15.2
+   ],
+   "B.r0": [
+    5.9,
+    0.2,
+    23.6
+   ],
+   "B.r1": [
+    14.9,
+    0.2,
+    23.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1089,
+      1,
+      15.1,
+      -0.1,
+      23.7
+     ],
+     [
+      1423,
+      448,
+      15.1,
+      12.1,
+      15.45
+     ],
+     [
+      601,
+      241,
+      15.1,
+      -11.8,
+      15.35
+     ],
+     [
+      401,
+      181,
+      7.0,
+      -11.9,
+      20.25
+     ]
+    ],
+    "edges": [
+     [
+      606,
+      320,
+      612,
+      1061,
+      14.3,
+      -11.3
+     ],
+     [
+      1386,
+      542,
+      1417,
+      881,
+      14.3,
+      11.3
+     ],
+     [
+      450,
+      209,
+      442,
+      366,
+      6.6,
+      -11.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -14.3,
+     6.6,
+     -11.3,
+     11.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.298,
+       23.8
+      ],
+      [
+       0,
+       -0.294,
+       23.82
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.4,
+     0.8,
+     0.8
+    ],
+    "note": "rear part with raised walls and a low gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     6.6,
+     14.3,
+     -11.3,
+     11.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.699,
+       23.64
+      ],
+      [
+       0,
+       -0.7,
+       23.9
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "steep gable toward Hamlin St, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     6.7,
+     10,
+     1.5,
+     3.5
+    ],
+    "z": [
+     21,
+     29.8
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     -10.2,
+     -8.2,
+     1.4,
+     3.4
+    ],
+    "z": [
+     21,
+     28.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "side window 1",
+    "wall": "right",
+    "at": -11.3,
+    "box": [
+     8.6,
+     11.7,
+     5.9,
+     11.3
+    ],
+    "note": "top half seen; the sill is hidden and set to match the front windows",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window 2",
+    "wall": "right",
+    "at": -11.3,
+    "box": [
+     2.4,
+     5.5,
+     5.9,
+     11.3
+    ],
+    "note": "only one top corner seen; width and sill from its neighbors",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window 3",
+    "wall": "right",
+    "at": -11.3,
+    "box": [
+     0.5,
+     4.1,
+     15.5,
+     18.7
+    ],
+    "note": "seen in shade above the lower eave",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window 4",
+    "wall": "right",
+    "at": -11.3,
+    "box": [
+     -8.5,
+     -5.2,
+     15.5,
+     18.7
+    ],
+    "note": "seen in shade above the lower eave",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower eave",
+    "area": [
+     -9,
+     6.6,
+     -12.5,
+     -11.3
+    ],
+    "z": [
+     14.2,
+     15
+    ],
+    "material": "trim",
+    "note": "the front eave carries on along the raised rear part",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower eave rear",
+    "area": [
+     -14.3,
+     -9,
+     -12.5,
+     -11.3
+    ],
+    "z": [
+     14.2,
+     15
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "pilaster left",
+    "area": [
+     14.3,
+     14.45,
+     -11.4,
+     -9.9
+    ],
+    "z": [
+     3.1,
+     14.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster right",
+    "area": [
+     14.3,
+     14.45,
+     9.9,
+     11.4
+    ],
+    "z": [
+     3.1,
+     14.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "capital left",
+    "area": [
+     14.3,
+     14.65,
+     -11.6,
+     -9.8
+    ],
+    "z": [
+     12.4,
+     12.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "capital right",
+    "area": [
+     14.3,
+     14.65,
+     9.8,
+     11.6
+    ],
+    "z": [
+     12.4,
+     12.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return left",
+    "area": [
+     14.3,
+     15.1,
+     -12.5,
+     -8.9
+    ],
+    "z": [
+     14.3,
+     15.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return right",
+    "area": [
+     14.3,
+     15.1,
+     8.6,
+     12.1
+    ],
+    "z": [
+     14.3,
+     15.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "rake board",
+    "area": [
+     14.3,
+     14.5,
+     -11.3,
+     11.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.699,
+       23.2
+      ],
+      [
+       0,
+       -0.7,
+       23.45
+      ]
+     ]
+    },
+    "thick": 1,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table",
+    "area": [
+     14.3,
+     14.42,
+     -11.4,
+     4.7
+    ],
+    "z": [
+     3.1,
+     3.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#33a087",
+   "trim": "#e4e6ea",
+   "frame": "#e4e6ea",
+   "door": "#e4e6ea",
+   "roof": "#6d6a68"
+  },
+  "openings": [
+   {
+    "on": "back B",
+    "px": [
+     [
+      901,
+      187,
+      1031,
+      446
+     ],
+     [
+      1126,
+      262,
+      1233,
+      490
+     ],
+     [
+      774,
+      532,
+      938,
+      853
+     ],
+     [
+      1042,
+      571,
+      1175,
+      849
+     ]
+    ],
+    "door": [
+     [
+      1280,
+      640,
+      1366,
+      939
+     ]
+    ],
+    "hood": true
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     2,
+     1
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "B",
+    "z": [
+     -5,
+     3.1
+    ],
+    "color": "#8d8478"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.1
+    ],
+    "color": "#8d8478"
+   }
+  ],
+  "blank": [
+   "right A",
+   "right B"
+  ],
+  "fill": true
+ }
+}

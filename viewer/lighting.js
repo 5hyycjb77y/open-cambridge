@@ -1,6 +1,7 @@
 // Art direction for Illustrated mode. Offsets use local feet (east, up, south).
 // The static presets are visual comparisons. Live Cambridge supplies its own offset.
 import { riverDaylight } from "./river-daylight.mjs";
+import { afternoon } from "./summer-light.mjs";
 import { liveSkyGLSL, streetSkyGLSL } from "./street-sky.js";
 import * as T from "three";
 import { setMood } from "./architecture.js";
@@ -196,7 +197,7 @@ function skyMaterial(texture) {
   });
 }
 
-export function createLighting(sun, fill, dome, fog, background) {
+export function createLighting(sun, fill, dome, fog, background, summerDome) {
   const defaultBackground = background?.clone();
   const daylight = dome.material;
   // Draw after opaque scenery, before transparent weather and overlays.
@@ -224,6 +225,7 @@ export function createLighting(sun, fill, dome, fog, background) {
   // Wait until the first illustrated block. Preserve Walk's original sky,
   // weather feed and window lookup when leaving the two corridors.
   function selectDome() {
+    if (summerDome && look === afternoon && dome.visible) { dome.material = summerDome; return; }
     if (corridor && dome.visible && (selected === daylight || selected === tinted)) {
       skyLayer ??= riverDaylight(u.towardSun.value);
       if (skyLayer.set(lightKey, u.lite.value)) {
@@ -251,7 +253,7 @@ export function createLighting(sun, fill, dome, fog, background) {
       const dynamic = name === "live" || name === "time";
       const current = dynamic && !plain ? live : null;
       const preset = current?.name ?? (plain || dynamic ? "day" : lightName(name));
-      look = looks[preset];
+      look = summerDome && name === "day" && !plain ? afternoon : looks[preset];
       // Keep the static colors and offsets immutable across live updates.
       if (current) look = { ...look, ...current.palette, offset: current.offset };
       // Keep the sky on phones while saving the cost of a shadow pass.

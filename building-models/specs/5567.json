@@ -1,0 +1,739 @@
+{
+ "address": "167 Spring St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5567,
+ "lot": "33-22",
+ "building_id": "474-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767959.9330424531,
+   2960078.1434276346
+  ],
+  "x_axis_deg": 80.16236597219513,
+  "z0_navd88_ft": 9.022291666666666
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1645.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:10:21 GMT",
+    "sha256": "72fc990e94ccfdba139874e04c888ecf23f81b41e122dcf1b655cd25aabdeb98"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1645",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1020"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 486,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.99,
+   "over_3ft": 0.008,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 486,
+   "covered": 1.0,
+   "median_ft": 1.02,
+   "bias_ft": -0.99,
+   "within_1ft": 0.498,
+   "over_3ft": 0.008
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 672,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "guess": 26,
+   "photo": 40
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2431864860980508,
+    -0.7465433553539987,
+    0.7914278179253103,
+    -37.81370091626544,
+    -16.91754535713173,
+    6.186569171105168,
+    1149.5322401569729
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.458085944969263,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "167 Spring St",
+  "notes": [
+   "Match: the house number 167 is legible on the front corner of the house, and the City address of this row is 167 Spring St. The narrow two-storey gable, the lower wing behind it and the small canopy over the side door all agree with the laser. The canopy was scanned at 11.6 ft, and the City outline shows it as a bump on the right side.",
+   "The right-side door and window of the rear wing and the two cellar windows were entered in feet, read from the photo through the solved camera, because their boxes fell just past the wall."
+  ],
+  "unresolved": [
+   "Six laser returns stand 3 to 4 ft above the ridge about 15 ft back from the front wall. The photo does not show that spot. It is modeled as a plain block, and what it is is not known.",
+   "The left and back walls are not visible. The left windows are guesses. The back wall is left plain because it is unseen, not known to be blank.",
+   "The right wall is seen at a steep angle, so its openings can be off by a foot or more along the wall, most of all on the rear wing. The steps at the side door are a guess.",
+   "The laser and the City show a low roof at the back, 7 to 8 ft high. Its floor and posts are guesses, and it may be enclosed.",
+   "Branches hide the upper right front window head. Its top was set level with the other upper window.",
+   "The photo seems to have some lens curve that the simple camera does not model. Corner misses run from 4 to 13 pixels. A window air conditioner is left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.1,
+    7.9,
+    16.9
+   ],
+   "A.fr": [
+    -23.1,
+    -8.1,
+    16.7
+   ],
+   "A.bl": [
+    10.5,
+    7.9,
+    16.9
+   ],
+   "A.br": [
+    10.5,
+    -8.1,
+    16.7
+   ],
+   "A.r0": [
+    -23.1,
+    0.1,
+    22.1
+   ],
+   "A.r1": [
+    10.5,
+    0.1,
+    22.1
+   ],
+   "B.fl": [
+    10.5,
+    7.9,
+    11.5
+   ],
+   "B.fr": [
+    10.5,
+    -8.1,
+    9.1
+   ],
+   "B.bl": [
+    18.9,
+    7.9,
+    11.5
+   ],
+   "B.br": [
+    18.9,
+    -8.1,
+    9.1
+   ],
+   "B.r0": [
+    10.5,
+    1.7,
+    15.3
+   ],
+   "B.r1": [
+    18.9,
+    1.7,
+    15.3
+   ],
+   "C.fl": [
+    18.9,
+    7.9,
+    11.3
+   ],
+   "C.fr": [
+    18.9,
+    -5.1,
+    10.9
+   ],
+   "C.bl": [
+    24.4,
+    7.9,
+    11.3
+   ],
+   "C.br": [
+    24.4,
+    -5.1,
+    10.9
+   ],
+   "C.r0": [
+    18.9,
+    1.7,
+    15.4
+   ],
+   "C.r1": [
+    24.4,
+    1.7,
+    15.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      177,
+      379,
+      -23.9,
+      8.2,
+      16.6
+     ],
+     [
+      404,
+      0,
+      -23.9,
+      0.1,
+      22.2
+     ],
+     [
+      763,
+      123,
+      -23.9,
+      -8.3,
+      16.5
+     ],
+     [
+      1236,
+      514,
+      10.5,
+      -8.4,
+      16.4
+     ],
+     [
+      1186,
+      565,
+      -6.8,
+      -10.1,
+      11.6
+     ],
+     [
+      1105,
+      565,
+      -6.8,
+      -7.7,
+      11.8
+     ],
+     [
+      1225,
+      590,
+      -2.1,
+      -10.1,
+      11.6
+     ],
+     [
+      1307,
+      699,
+      19.2,
+      -8.2,
+      9.1
+     ]
+    ],
+    "edges": [
+     [
+      212,
+      406,
+      219,
+      1056,
+      -22.9,
+      7.7
+     ],
+     [
+      791,
+      554,
+      817,
+      1095,
+      -22.9,
+      -7.6
+     ],
+     [
+      1227,
+      527,
+      1246,
+      898,
+      9.9,
+      -7.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.8,
+     9.9,
+     -7.6,
+     7.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.673,
+       22.13
+      ],
+      [
+       0,
+       -0.673,
+       22.24
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     0.6,
+     0.7,
+     0.6
+    ],
+    "note": "planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     9.5,
+     18.9,
+     -7.6,
+     7.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.652,
+       14.35
+      ],
+      [
+       0,
+       -0.652,
+       16.61
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.3,
+     0.6,
+     0.6
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     18.5,
+     24.1,
+     -4.7,
+     7.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.652,
+       14.35
+      ],
+      [
+       0,
+       -0.652,
+       16.61
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0.4,
+     0.6
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 1",
+    "area": [
+     -8.4,
+     -6.2,
+     -0.7,
+     0.7
+    ],
+    "z": [
+     21,
+     25.7
+    ],
+    "material": "concrete",
+    "note": "six laser returns above the ridge; what it is is not known",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "side door canopy",
+    "area": [
+     -6.8,
+     -2.1,
+     -10.1,
+     -7.5
+    ],
+    "top": 11.7,
+    "thick": 0.9,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "back porch roof",
+    "area": [
+     24.1,
+     29.2,
+     -3.5,
+     8.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.32,
+       7.7
+      ],
+      [
+       0,
+       -0.19,
+       8.6
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "back porch floor",
+    "area": [
+     24.1,
+     28.6,
+     -3.2,
+     8.1
+    ],
+    "z": [
+     "ground",
+     1.5
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "back porch posts",
+    "at": [
+     [
+      28.3,
+      -2.9
+     ],
+     [
+      28.3,
+      2.4
+     ],
+     [
+      28.3,
+      7.7
+     ]
+    ],
+    "d": 0.4,
+    "square": true,
+    "z": [
+     1.5,
+     6.5
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "front cellar window 1",
+    "wall": "front",
+    "at": -22.8,
+    "box": [
+     2.5,
+     4.8,
+     0.5,
+     1.4
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front cellar window 2",
+    "wall": "front",
+    "at": -22.8,
+    "box": [
+     -5.4,
+     -3.1,
+     0.7,
+     1.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right B door",
+    "wall": "right",
+    "at": -7.6,
+    "box": [
+     11.9,
+     14.3,
+     1.8,
+     8.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right B window",
+    "wall": "right",
+    "at": -7.6,
+    "box": [
+     15.9,
+     17.7,
+     5.9,
+     8.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "canopy brackets",
+    "wall": "right",
+    "at": -7.6,
+    "span": [
+     -6.7,
+     -2.2
+    ],
+    "every": 4.3,
+    "out": 2,
+    "width": 0.35,
+    "z": [
+     8.8,
+     10.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "front rake",
+    "area": [
+     -23.95,
+     -23.8,
+     -8.2,
+     8.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.673,
+       22.1
+      ],
+      [
+       0,
+       -0.673,
+       22.21
+      ]
+     ]
+    },
+    "thick": 0.7,
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#eae1d3",
+   "trim": "#e8e6e0",
+   "frame": "#dfe3e6",
+   "door": "#cfcfcb",
+   "roof": "#6b6a68",
+   "concrete": "#a39c93",
+   "deck": "#8c7355"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      318,
+      268,
+      389,
+      458
+     ],
+     [
+      490,
+      207,
+      596,
+      373
+     ],
+     [
+      289,
+      662,
+      366,
+      875
+     ],
+     [
+      558,
+      599,
+      668,
+      849
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      873,
+      591,
+      964,
+      836
+     ],
+     [
+      1022,
+      630,
+      1076,
+      827
+     ],
+     [
+      1174,
+      676,
+      1202,
+      810
+     ],
+     [
+      1215,
+      682,
+      1243,
+      810
+     ]
+    ],
+    "door": [
+     [
+      1132,
+      682,
+      1177,
+      892
+     ]
+    ]
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "wall": "front",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#a39c93"
+   },
+   {
+    "on": "A",
+    "wall": "right",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#a39c93"
+   }
+  ],
+  "blank": [
+   "back C"
+  ],
+  "fill": true
+ }
+}

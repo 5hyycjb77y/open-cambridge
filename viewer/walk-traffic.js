@@ -49,6 +49,13 @@ function paintwork() {
     shader.fragmentShader = "uniform float night; uniform float pulse; varying float vPart; varying float vFade; varying float vBrake;\n" +
       shader.fragmentShader.replace("#include <opaque_fragment>", `
         if (vFade < .999 && fract(52.982*fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715)))) > vFade) discard;
+        if (vPart > .5 && vPart < 1.5) {
+          vec3 viewDir = normalize(vViewPosition);
+          vec3 reflected = inverseTransformDirection(reflect(-viewDir, normal), viewMatrix);
+          float fresnel = pow(1. - clamp(dot(viewDir, normal), 0., 1.), 4.);
+          vec3 horizon = mix(vec3(.038,.043,.05),vec3(.49,.62,.75),smoothstep(.03,.28,reflected.y));
+          outgoingLight = outgoingLight*.87 + horizon*(.085 + .54*fresnel)*(1. - .92*night);
+        }
         if (vPart > 4.5) {
           float glow = vBrake < 0. ? 0. : smoothstep(.15,.9, vPart < 5.5 ? pulse : -pulse);
           outgoingLight += diffuseColor.rgb * (.18 + glow*(2.4 + 1.4*night));
@@ -66,8 +73,8 @@ function paintwork() {
   return material;
 }
 
-function shape(kind) {
-  const g = services[kind] ? responderGeometry(kind) : bodyGeometry(kind);
+function shape(kind, close = false) {
+  const g = services[kind] ? responderGeometry(kind) : bodyGeometry(kind, close);
   const stretch = STRETCH[kind] ?? 1, c = g.attributes.color, part = new Float32Array(c.count), color = new T.Color();
   for (let i = 0; i < c.count; i++) {
     const hex = color.fromBufferAttribute(c, i).getHex();
@@ -95,7 +102,7 @@ function shading(count) {
 
 // The visitor's own car on My commute, painted like the simulated ones but not one of them.
 export function commuteCar() {
-  const group = new T.Group(), material = paintwork(), body = new T.InstancedMesh(shape("sedan"), material, 1), shade = shading(1);
+  const group = new T.Group(), material = paintwork(), body = new T.InstancedMesh(shape("sedan", true), material, 1), shade = shading(1);
   const pose = new T.Object3D(), paint = new T.Color(PAINTS.Orange);
   const tint = new T.InstancedBufferAttribute(new Float32Array([paint.r, paint.g, paint.b, 1]), 4), roll = new T.InstancedBufferAttribute(new Float32Array(2), 2);
   body.geometry.setAttribute("tint", tint);
@@ -125,6 +132,30 @@ export function commuteCar() {
   };
 }
 
+// Only two types have close bodies. Keep bounded shortlists instead of sorting
+// the entire fleet every frame. Distances follow the camera, which may be
+// behind the rider. Trip IDs break exact ties independently of arrival order.
+export function closeCars(cars, eye, phone, rider) {
+  const limit = phone ? 5 : 14, radius = phone ? 72 : 168;
+  const sedans = [], suvs = [];
+  for (const o of cars) {
+    if (o.away >= 1 || o.car?.service || (o.kind !== "sedan" && o.kind !== "suv")) continue;
+    const dx = o.pose.x - eye.x, dy = o.pose.y + eye.z;
+    const d = o.id === rider?.id ? -1 : dx * dx + dy * dy;
+    if (d >= radius * radius) continue;
+    const pool = o.kind === "sedan" ? sedans : suvs;
+    let i = pool.length;
+    while (i && (pool[i-1].d > d || (pool[i-1].d === d && pool[i-1].car.id > o.id))) i--;
+    if (i === limit) continue;
+    pool.splice(i, 0, { d, car: o });
+    if (pool.length > limit) pool.pop();
+  }
+  const close = new Set();
+  for (const {car} of sedans) close.add(car);
+  for (const {car} of suvs) close.add(car);
+  return close;
+}
+
 export async function walkTraffic(scene, terrain, phone, outlines, parked = () => []) {
   const response = await fetch("traffic/data.json");
   if (!response.ok) throw Error("Missing traffic data");
@@ -150,8 +181,9 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   const group = new T.Group(), material = paintwork(), batches = {};
   group.name = "Simulated traffic";
   group.visible = false;
-  function makeBatch(kind) {
-    const mesh = (batches[kind] = new T.InstancedMesh(shape(kind), material, MAX));
+  function makeBatch(key) {
+    const kind = key.replace("close-", "");
+    const mesh = (batches[key] = new T.InstancedMesh(shape(kind, key !== kind), material, MAX));
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
     for (const [name, size] of [["tint", 4], ["roll", 2]]) mesh.geometry.setAttribute(name, new T.InstancedBufferAttribute(new Float32Array(MAX * size), size).setUsage(T.DynamicDrawUsage));
     mesh.receiveShadow = true;
@@ -162,7 +194,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     group.add(mesh);
     return mesh;
   }
-  for (const kind of Object.keys(LENGTH)) makeBatch(kind);
+  for (const key of [...Object.keys(LENGTH), "close-sedan", "close-suv"]) makeBatch(key);
   const shade = shading(MAX * 2);
   shade.count = 0;
   group.add(shade);
@@ -206,13 +238,18 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     let n = 0, moving = 0;
     marker.visible = false;
     // Reserve the player's place in the batch even on crowded streets.
-    for (const o of mine ? [mine, ...nearby] : nearby) {
-      // Service bodies are rare. Build each shared batch on first sight.
-      const kind = o.car.service ?? o.kind, i = counts[kind] ?? 0;
+    const cars = mine ? [mine, ...nearby] : nearby;
+    const close = above ? null : closeCars(cars, camera.position, phone, mine ?? aboard);
+    let reserved = close?.size ?? 0;
+    for (const o of cars) {
       const { x: cx, y: cy, heading } = o.pose, dx = cx - camera.position.x, dy = cy + camera.position.z, away = Math.hypot(cx - x, cy - y);
       if (o.away >= 1) continue;
+      const detailed = close?.has(o);
+      if (detailed) reserved--;
+      const key = o.car.service ?? (detailed ? "close-" + o.kind : o.kind);
+      const i = counts[key] ?? 0;
       o.age = Math.min(1, (o.age ?? (dt ? 0 : 1)) + dt * 2);
-      if (i >= MAX || n >= MAX * 2 || away > range) continue;
+      if (i >= MAX || n >= MAX * 2 - reserved || away > range) continue;
       if (o !== mine) {
         shown.push(o);
         if (!o.parked) moving++;
@@ -226,9 +263,10 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       pose.rotation.set(Math.atan(east * Math.sin(heading) + north * Math.cos(heading)), -heading, 0, "YXZ");
       pose.scale.set(1, 1, 1);
       pose.updateMatrix();
-      const mesh = batches[kind] ?? makeBatch(kind);
+      // Service bodies are rare. Build each shared batch on first sight.
+      const mesh = batches[key] ?? makeBatch(key);
       mesh.setMatrixAt(i, pose.matrix);
-      paint.set(PAINTS[services[kind]?.color ?? paintOf(o.car).color] ?? PAINTS.Gray);
+      paint.set(PAINTS[services[o.car.service]?.color ?? paintOf(o.car).color] ?? PAINTS.Gray);
       mesh.geometry.attributes.tint.setXYZW(i, paint.r, paint.g, paint.b, fade);
       mesh.geometry.attributes.roll.setXY(i, o.d, o.parked && o.car.service ? -1 : o === mine ? +mine.wheel.braking : !o.parked && o.speed < 1 ? 1 : 0);
       mesh.userData.cars[i] = o;
@@ -241,7 +279,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       pose.updateMatrix();
       shade.setMatrixAt(n, pose.matrix);
       shade.setColorAt(n, level.setRGB(fade, fade, fade));
-      counts[kind] = i + 1;
+      counts[key] = i + 1;
       n++;
     }
     for (const [kind, mesh] of Object.entries(batches)) {
@@ -287,7 +325,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   }
   function steer(input, dt) {
     const w = mine.wheel;
-    const obstacles = [...parked()];
+    const obstacles = [...parked(), ...crowd.bikes];
     for (const o of shown) {
       if (o.id !== mine.id && Math.hypot(o.pose.x - w.x, o.pose.y - w.y) < 75) obstacles.push({ ...o.pose, size: o.size });
     }
@@ -365,6 +403,9 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       if (o) crowd.inTheWay.push(o);
       traveler = o;
     },
+    // Simulated bikes and cars make room for each other. Bikes are {x, y, size}.
+    makeRoom(bikes) { crowd.bikes.splice(0, Infinity, ...bikes); },
+    get bodies() { return (mine ? [mine, ...shown] : shown).map((o) => ({ ...o.pose, size: o.size, parked: o.parked })); },
     ended: () => !!chosen && !mine && minute >= chosen.car.end,
     // A selected car that has left the area is forgotten.
     settle() { if (chosen && !aboard && !shown.includes(chosen)) chosen = null; },

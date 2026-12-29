@@ -1,0 +1,527 @@
+{
+ "address": "80 1/2 Kinnaird St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5014,
+ "lot": "120-104",
+ "building_id": "562-17",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761380.5891057772,
+   2959090.470007438
+  ],
+  "x_axis_deg": 56.639940115188715,
+  "z0_navd88_ft": 8.038041666666443
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9184.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:48:11 GMT",
+    "sha256": "5c8968ae5c4ce04f4e9c33f729a4f68f3fe25acb3bdcbbdfd21f08e296a7150d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9184",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "756"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 237,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.02,
+   "within_1ft": 0.979,
+   "over_3ft": 0.017,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 237,
+   "covered": 1.0,
+   "median_ft": 0.27,
+   "bias_ft": -0.19,
+   "within_1ft": 0.979,
+   "over_3ft": 0.017
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 438,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 34,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "window boxes do not sit on edges in the photo"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.5547788807118067,
+    -1.4955754469812659,
+    1.882199859251834,
+    -18.747668403446568,
+    18.465218163925694,
+    5.824666839651323,
+    1036.97268101261
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.939169046769214,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "80 1/2 Kinnaird St",
+  "notes": [
+   "Match: the sign 80 1/2 is on the corner. The photo looks from the side yard along the long front wall, with 80 Kinnaird St (row 5005) on the right. The laser and City outline show the same small two-story gabled house 9 ft behind that building.",
+   "The camera was solved from the eave, a ground corner and three wall corners of this house, plus a corner of 80 and a roof corner of 78 Kinnaird St from the City outlines. Its middle miss is about 8 pixels in 1600. The door then measures 7 ft tall and 2.9 ft wide, which was not used in the solution."
+  ],
+  "unresolved": [
+   "The right and back walls are not in the photo. Their windows are guesses. A garden arch hides the upper left end wall in part, so a small window behind it could be missed.",
+   "The gate notes that window boxes miss some photo edges. The shutters meet the window trim with no visible edge, and the arch crosses the lower window. The painted photo lines up with the openings.",
+   "The octagon window is drawn as a square. The lower front window is half hidden by the arch. Garden fence, arch and planters on brackets are left out.",
+   "The rear eaves are from the laser. The depth of the projecting window, about 1.4 ft, comes from the solved camera."
+  ],
+  "corners": {
+   "A.fl": [
+    -8.3,
+    14.9,
+    17.6
+   ],
+   "A.fr": [
+    -8.3,
+    -15.1,
+    17.6
+   ],
+   "A.bl": [
+    8.2,
+    14.9,
+    17.4
+   ],
+   "A.br": [
+    8.2,
+    -15.1,
+    17.4
+   ],
+   "A.r0": [
+    -0.3,
+    -15.1,
+    23.9
+   ],
+   "A.r1": [
+    -0.3,
+    14.9,
+    23.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1327,
+      468,
+      -9.1,
+      -15.1,
+      16.9
+     ],
+     [
+      1333,
+      336,
+      -8.4,
+      -18.9,
+      22.2
+     ],
+     [
+      1388,
+      1061,
+      -7.6,
+      -14.4,
+      -0.2
+     ]
+    ],
+    "edges": [
+     [
+      362,
+      74,
+      310,
+      1157,
+      -7.6,
+      14.4
+     ],
+     [
+      1292,
+      529,
+      1386,
+      1046,
+      -7.6,
+      -14.4
+     ],
+     [
+      92,
+      431,
+      25,
+      1071,
+      7.6,
+      14.4
+     ],
+     [
+      1364,
+      246,
+      1598,
+      1169,
+      -17.1,
+      11.0
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -7.6,
+     7.6,
+     -14.4,
+     14.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.84,
+       0,
+       24.36
+      ],
+      [
+       -0.76,
+       0,
+       23.83
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.3,
+     1.1,
+     0.8,
+     0.8
+    ],
+    "note": "planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "box window",
+    "area": [
+     -9,
+     -7.5,
+     -9.8,
+     -6.1
+    ],
+    "base": 5.6,
+    "top": {
+     "planes": [
+      [
+       0.8,
+       0,
+       16
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "metal",
+    "overhang": 0.15,
+    "note": "small projecting greenhouse window",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "box window front",
+    "wall": "front",
+    "at": -9,
+    "box": [
+     -9.5,
+     -6.4,
+     5.9,
+     8.4
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "box window side",
+    "wall": "left",
+    "at": -6.1,
+    "box": [
+     -8.8,
+     -7.8,
+     5.9,
+     8.4
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window box 1",
+    "area": [
+     -8.5,
+     -7.5,
+     6.4,
+     9.8
+    ],
+    "z": [
+     12.3,
+     13
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window box 2",
+    "area": [
+     -8.5,
+     -7.5,
+     6.7,
+     9.8
+    ],
+    "z": [
+     4.8,
+     5.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window box 3",
+    "area": [
+     -8.4,
+     -7.5,
+     -10.2,
+     -7.6
+    ],
+    "z": [
+     12.7,
+     13.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "octagon window",
+    "wall": "front",
+    "at": -7.6,
+    "box": [
+     -0.9,
+     1.1,
+     14.4,
+     16.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "note": "octagonal in the photo",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "sliding door",
+    "wall": "left",
+    "at": 14.4,
+    "box": [
+     -6.4,
+     -1.5,
+     2.3,
+     9.1
+    ],
+    "panes": 2,
+    "post": 0.2,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 1",
+    "area": [
+     -7.72,
+     -7,
+     13.8,
+     14.52
+    ],
+    "z": [
+     0.5,
+     17
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 2",
+    "area": [
+     -7.72,
+     -7.2,
+     -14.5,
+     -14
+    ],
+    "z": [
+     0.5,
+     17
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 3",
+    "area": [
+     7.2,
+     7.7,
+     14,
+     14.5
+    ],
+    "z": [
+     0.5,
+     17
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#8fa283",
+   "trim": "#dcdad6",
+   "frame": "#e4e4e2",
+   "door": "#8a3b2a",
+   "shutter": "#e0ded8",
+   "roof": "#77736e",
+   "metal": "#8d9190"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      654,
+      158,
+      802,
+      396
+     ],
+     [
+      1167,
+      421,
+      1233,
+      556
+     ],
+     [
+      674,
+      645,
+      842,
+      891
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [],
+    "door": [
+     [
+      1019,
+      667,
+      1154,
+      1052
+     ]
+    ],
+    "glass_from": 0.5
+   }
+  ],
+  "windows": {
+   "front A*": {
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   }
+  },
+  "blank": [
+   "left A"
+  ],
+  "fill": true
+ }
+}

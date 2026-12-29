@@ -1,0 +1,884 @@
+{
+ "address": "24 Willow St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5890,
+ "lot": "78-87",
+ "building_id": "463-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766108.8673957025,
+   2960316.5126155196
+  ],
+  "x_axis_deg": 156.87055251840036,
+  "z0_navd88_ft": 9.645649999999806
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3502.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:30:09 GMT",
+    "sha256": "42023562cb68679952a24dd8bee69ee8bbbdbca38816ba5a0da38bb50b552bf3"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/3502.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 20:04:08 GMT",
+    "sha256": "e49fd1db45c3f97e3068280d3abe9c500fbf2bf645b5b0c729cd68b2d4c7c82b"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3502",
+    "exterior": [
+     [
+      "Style",
+      "STACK"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1986"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 652,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.989,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 652,
+   "covered": 1.0,
+   "median_ft": 0.28,
+   "bias_ft": 0.05,
+   "within_1ft": 0.962,
+   "over_3ft": 0.008
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1091,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 21,
+   "photo": 56,
+   "guess": 39
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.251878480480961,
+    -0.5887810477433721,
+    0.8435040148888256,
+    -40.91592835499916,
+    -17.646890887210727,
+    6.462566871152019,
+    782.2243746879801
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 2.3752012474965376,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "24 Willow St",
+  "notes": [
+   "Match: the doors in photo-1 read 22 and 24. The City outline has the same pair of angled front bays with a notch between them, and the laser has the rooftop room that the photo shows above the back right corner of the roof. The camera was solved from two cornice corners, two corners of that rooftop room and two wall folds. Checks not used in the fit: the porch floor lands level at 3.4 to 3.6 ft at both posts, and the camera stands 6.7 ft above the ground.",
+   "photo-0 was used only to count windows that leaves hide in photo-1."
+  ],
+  "unresolved": [
+   "The left wall faces an alley about 3 ft wide and is not visible. The back wall is not visible, and its windows are guesses.",
+   "The right wall shows two upper windows at a steep angle, so their widths are approximate. A fence and a street sign hide the rest of that wall, so it is left plain, not known to be blank.",
+   "Leaves hide part of the left upper windows. A post hides the right edge of the right door, so its width is approximate.",
+   "The entry recess is 2.9 ft deep. That comes from its visible left panel, whose front and back edges line up at the same distance along the street at that depth, and it gives the doors a normal height. The right side of the recess is hidden by the post.",
+   "The number of front steps is partly hidden and is estimated from the porch height."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.0,
+    -2.3,
+    24.7
+   ],
+   "A.fr": [
+    -22.0,
+    -11.9,
+    25.8
+   ],
+   "A.bl": [
+    14.0,
+    -2.3,
+    24.0
+   ],
+   "A.br": [
+    14.0,
+    -11.9,
+    25.0
+   ],
+   "B.fl": [
+    14.0,
+    -2.3,
+    31.4
+   ],
+   "B.fr": [
+    14.0,
+    -11.9,
+    31.4
+   ],
+   "B.bl": [
+    23.0,
+    -2.3,
+    32.6
+   ],
+   "B.br": [
+    23.0,
+    -11.9,
+    32.5
+   ],
+   "C.fl": [
+    -22.0,
+    12.1,
+    25.2
+   ],
+   "C.fr": [
+    -22.0,
+    -2.3,
+    24.3
+   ],
+   "C.bl": [
+    23.0,
+    12.1,
+    25.2
+   ],
+   "C.br": [
+    23.0,
+    -2.3,
+    24.3
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      502,
+      34,
+      -21.8,
+      -2.2,
+      25.4
+     ],
+     [
+      390,
+      33,
+      -23.8,
+      1.3,
+      25.45
+     ],
+     [
+      940,
+      226,
+      16.8,
+      -11.6,
+      32.0
+     ],
+     [
+      954,
+      252,
+      23.8,
+      -11.8,
+      32.3
+     ]
+    ],
+    "edges": [
+     [
+      669,
+      24,
+      662,
+      339,
+      -23.1,
+      -9.4
+     ],
+     [
+      769,
+      47,
+      788,
+      677,
+      -21.0,
+      -11.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "front",
+    "area": [
+     -18,
+     -14,
+     -11.5,
+     11.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.046,
+       0,
+       24.39
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "thick": 0.4,
+    "note": "front strip, nearly level, height from laser returns; its lower front is the wall at the back of the entry recess",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front upper",
+    "area": [
+     -20.9,
+     -17.9,
+     -11.5,
+     11.3
+    ],
+    "base": 10.6,
+    "top": {
+     "planes": [
+      [
+       -0.046,
+       0,
+       24.39
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "thick": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front lower left",
+    "area": [
+     -20.9,
+     -17.9,
+     -3.4,
+     11.3
+    ],
+    "top": 10.8,
+    "material": "shingle",
+    "roof": "shingle",
+    "overhang": 0,
+    "thick": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front lower right",
+    "area": [
+     -20.9,
+     -17.9,
+     -11.5,
+     -10.9
+    ],
+    "top": 10.8,
+    "material": "shingle",
+    "roof": "shingle",
+    "overhang": 0,
+    "thick": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "left",
+    "area": [
+     -14.1,
+     22.9,
+     3.9,
+     11.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.098,
+       24.311
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "thick": 0.4,
+    "note": "roof falls toward the middle of the house; plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left inner",
+    "area": [
+     -14.1,
+     22.9,
+     -1.9,
+     4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.037,
+       0.052,
+       24.319
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "thick": 0.4,
+    "note": "roof falls toward the middle of the house; plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right inner",
+    "area": [
+     -14.1,
+     22.9,
+     -6,
+     -1.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.036,
+       -0.082,
+       24.053
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "thick": 0.4,
+    "note": "roof falls toward the middle of the house; plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right",
+    "area": [
+     -14.1,
+     22.9,
+     -11.5,
+     -5.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.01,
+       -0.128,
+       23.881
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "thick": 0.4,
+    "note": "roof falls toward the middle of the house; plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "front door left",
+    "wall": "front",
+    "at": -18,
+    "px": [
+     "photo-1",
+     560,
+     475,
+     630,
+     691
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door right",
+    "wall": "front",
+    "at": -18,
+    "px": [
+     "photo-1",
+     671,
+     474,
+     736,
+     703
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "rear tower",
+    "area": [
+     17.1,
+     23.3,
+     -11.4,
+     -1.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0.057,
+       -0.004,
+       30.971
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "shingled rooftop room at the back right corner; laser gives its size and height and the photo shows its front right corner",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay left",
+    "area": [
+     [
+      -20.8,
+      11.3
+     ],
+     [
+      -21.7,
+      10.5
+     ],
+     [
+      -22.9,
+      6.7
+     ],
+     [
+      -22.9,
+      1.4
+     ],
+     [
+      -20.9,
+      -1.7
+     ],
+     [
+      -20.8,
+      -1.7
+     ]
+    ],
+    "top": 25.3,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "thick": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay right",
+    "area": [
+     [
+      -20.8,
+      -2.0
+     ],
+     [
+      -20.9,
+      -2.0
+     ],
+     [
+      -23.1,
+      -4.8
+     ],
+     [
+      -23.1,
+      -9.4
+     ],
+     [
+      -21.1,
+      -11.5
+     ],
+     [
+      -20.8,
+      -11.5
+     ]
+    ],
+    "base": 11.8,
+    "top": 25.3,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "thick": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front cornice",
+    "area": [
+     [
+      -20.8,
+      12.1
+     ],
+     [
+      -22.6,
+      12.1
+     ],
+     [
+      -22.6,
+      11.0
+     ],
+     [
+      -23.8,
+      6.9
+     ],
+     [
+      -23.8,
+      1.3
+     ],
+     [
+      -21.8,
+      -2.2
+     ],
+     [
+      -24.0,
+      -4.8
+     ],
+     [
+      -24.0,
+      -9.8
+     ],
+     [
+      -22.9,
+      -10.8
+     ],
+     [
+      -21.3,
+      -12.4
+     ],
+     [
+      -20.8,
+      -12.4
+     ]
+    ],
+    "z": [
+     24.0,
+     25.4
+    ],
+    "material": "trim",
+    "note": "follows the City roof outline",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right cornice",
+    "area": [
+     -20.9,
+     17,
+     -12.3,
+     -11.4
+    ],
+    "z": [
+     24.2,
+     25.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch beam",
+    "area": [
+     -24.4,
+     -20.9,
+     -12.6,
+     12.4
+    ],
+    "z": [
+     10.5,
+     12.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -24.6,
+     -18,
+     -11.4,
+     -3.4
+    ],
+    "z": [
+     "ground",
+     3.4
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -24.1,
+      -4.1
+     ],
+     [
+      -24.1,
+      -11.8
+     ]
+    ],
+    "d": 0.75,
+    "z": [
+     3.4,
+     10.5
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -24.6,
+    "z": 3.4,
+    "span": [
+     -12.2,
+     -4.9
+    ],
+    "count": 5,
+    "run": 0.9,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "recess left panel",
+    "area": [
+     -20.95,
+     -18,
+     -3.65,
+     -3.35
+    ],
+    "z": [
+     3.4,
+     10.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right side window 1",
+    "wall": "right",
+    "at": -11.5,
+    "box": [
+     -8.4,
+     -5.6,
+     14.9,
+     19.5
+    ],
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right side window 2",
+    "wall": "right",
+    "at": -11.5,
+    "box": [
+     -2.7,
+     0.1,
+     14.9,
+     19.5
+    ],
+    "trim": "casing",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#8a4c50",
+   "trim": "#d9d5ce",
+   "frame": "#3b3733",
+   "door": "#2f3130",
+   "brick": "#7a3f3d",
+   "roof": "#6d6b69"
+  },
+  "openings": [
+   {
+    "on": "front bay right",
+    "px": [
+     [
+      566,
+      132,
+      634,
+      287
+     ],
+     [
+      685,
+      109,
+      757,
+      288
+     ],
+     [
+      517,
+      150,
+      544,
+      319
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay left",
+    "px": [
+     [
+      314,
+      205,
+      368,
+      314
+     ],
+     [
+      408,
+      184,
+      483,
+      325
+     ],
+     [
+      276,
+      457,
+      333,
+      612
+     ],
+     [
+      379,
+      451,
+      451,
+      621
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front front",
+    "px": [
+     [
+      561,
+      436,
+      631,
+      465
+     ],
+     [
+      672,
+      433,
+      736,
+      465
+     ]
+    ],
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "front front *": {
+    "grid": [
+     0,
+     0
+    ],
+    "style": "casement"
+   }
+  },
+  "blank": [
+   "right front",
+   "right front upper",
+   "right front lower right",
+   "front front upper",
+   "front front lower left",
+   "front front lower right",
+   "right front lower left",
+   "right right",
+   "right left",
+   "right rear tower",
+   "front rear tower",
+   "left rear tower"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

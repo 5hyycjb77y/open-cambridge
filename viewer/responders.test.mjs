@@ -7,7 +7,7 @@ import { fitLanes, overlaps } from "../traffic/clearance.mjs";
 import { appearance, bodyShares, crashes, departureRates, read, traffic } from "../traffic/model.mjs";
 import counts from "../walk/response-counts.json" with { type: "json" };
 import { responseRates, samples, services } from "./response-rates.mjs";
-import { walkTraffic } from "./walk-traffic.js";
+import { closeCars, walkTraffic } from "./walk-traffic.js";
 
 const data = () => JSON.parse(readFileSync(new URL("../traffic/data.json", import.meta.url)));
 
@@ -73,6 +73,47 @@ for (const phone of [true, false]) test(`Example rides are ordinary trips and ke
     media.matches = false;
     cars.board(null, false);
   }
+});
+
+for (const phone of [true, false]) test(`A marked police SUV queues behind a cyclist without using a close SUV slot, phone=${phone}`, async t => {
+  t.mock.method(globalThis, "fetch", async () => ({ ok: true, json: data }));
+  const cars = await walkTraffic(new Group(), { enabled: false, elevationAt: () => 0 }, phone, []);
+  const [minute, x, y] = samples.police, camera = new PerspectiveCamera();
+  camera.position.set(x, 5, -y);
+  cars.setTime("weekday", minute);
+  cars.update(x, y, 0, false, camera);
+  const marked = cars.group.getObjectByName("Simulated police");
+  const [police] = marked.userData.cars;
+  const { x: a, y: b, heading } = police.pose;
+  const bike = { x: a + 26 * Math.sin(heading), y: b + 26 * Math.cos(heading), size: 6 };
+  cars.makeRoom([bike]);
+  function advance(frames) {
+    for (let i = 0; i < frames; i++) {
+      cars.advance(.1);
+      cars.update(x, y, .1, false, camera);
+    }
+  }
+  advance(300);
+  assert.equal(police.speed, 0);
+  assert.ok(Math.hypot(police.pose.x - bike.x, police.pose.y - bike.y) > (police.size + bike.size) / 2);
+  const [far, near] = cars.group.children.filter(m => m.name === "Simulated suv")
+    .sort((a, b) => a.geometry.index.count - b.geometry.index.count);
+  const queued = near.userData.cars.find(o => !o.parked && !o.speed && o.path.legs[o.leg].line === police.path.legs[police.leg].line);
+  assert.ok(queued && !queued.car.service);
+  // Fill every ordinary slot, including when the rider is in the cruiser.
+  const ordinary = Array.from({ length: phone ? 5 : 14 }, (_, i) => ({ ...queued, id: "suv" + i }));
+  const fleet = [police, ...ordinary];
+  for (const rider of [null, police]) assert.deepEqual(closeCars(fleet, camera.position, phone, rider), new Set(ordinary));
+  for (const [offset, expected] of [[220, far], [0, near]]) {
+    camera.position.set(x + offset, 5, -y);
+    cars.update(x, y, 0, false, camera);
+    assert.ok(marked.userData.cars.includes(police));
+    assert.ok(expected.userData.cars.includes(queued));
+    assert.ok(![...far.userData.cars, ...near.userData.cars].includes(police));
+  }
+  cars.makeRoom([]);
+  advance(30);
+  assert.ok(police.speed > 0 && queued.speed > 0);
 });
 
 test("A narrow block keeps the oncoming lane and fits the curb without changing survey data", () => {

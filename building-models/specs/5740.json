@@ -1,0 +1,1422 @@
+{
+ "address": "121 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5740,
+ "lot": "25-16",
+ "building_id": "458-33",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768690.5158723256,
+   2960207.143378243
+  ],
+  "x_axis_deg": 80.75573251630475,
+  "z0_navd88_ft": 31.069491666666757
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1273.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:32:59 GMT",
+    "sha256": "d3c3654ffe3154b4d89c979d5ef234437bf4d0cc4f5b4bae3ae80da8c3ab26d0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1273",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "WOOD-SHN-SHK"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4385"
+     ],
+     [
+      "Year Built",
+      "1920"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1169,
+   "covered": 1.0,
+   "median_ft": 0.2,
+   "bias_ft": 0.07,
+   "within_1ft": 0.935,
+   "over_3ft": 0.051,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1169,
+   "covered": 1.0,
+   "median_ft": 0.54,
+   "bias_ft": -0.49,
+   "within_1ft": 0.857,
+   "over_3ft": 0.048
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1647,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 20,
+   "photo": 64,
+   "guess": 58
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2539539824264996,
+    -0.7019525988352247,
+    0.9334915921833032,
+    -46.26805096220957,
+    -21.99862400031464,
+    7.266941095645092,
+    984.7204349159978
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.203660718965239,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "121 Thorndike St",
+  "notes": [
+   "Match: the photo shows a mansard roof with flared eaves and one arched gable in the middle of the street front, on a street corner with a Thorndike sign. The laser has the same flared slopes and an arch 30 ft high at the same place. The lot to the right is a street in the City map too.",
+   "The arch and the eave ends, both from laser returns, fix the camera. The highest point of the arch in the picture is not its middle, because the picture looks up at an angle, so the mark is where the arch runs parallel to the eave."
+  ],
+  "unresolved": [
+   "The left and back walls are not in the photo. Their windows are guesses.",
+   "The right wall is seen almost edge-on. One small first-floor window was placed there by eye. Another narrow opening shows near the back but could not be measured, and there may be more.",
+   "Wall positions under the wide eaves are read from the photo to about a foot. The City outline follows the roof edge.",
+   "The doorway stood open with inside stairs in view. The model shows it as a dark opening.",
+   "Two objects on the roof, one about 5 ft tall, are known only from the laser. What they are is not known.",
+   "The camera misses some roof marks by up to 18 px of 1600, about half a foot."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.2,
+    19.9,
+    22.9
+   ],
+   "A.fr": [
+    -22.2,
+    -20.6,
+    22.9
+   ],
+   "A.bl": [
+    15.8,
+    19.9,
+    22.9
+   ],
+   "A.br": [
+    15.8,
+    -20.6,
+    22.9
+   ],
+   "A.r0": [
+    -3.2,
+    -16.6,
+    33.0
+   ],
+   "A.r1": [
+    -3.2,
+    15.9,
+    33.0
+   ],
+   "B.fl": [
+    15.8,
+    14.9,
+    22.7
+   ],
+   "B.fr": [
+    15.8,
+    -11.6,
+    22.7
+   ],
+   "B.bl": [
+    24.8,
+    14.9,
+    21.6
+   ],
+   "B.br": [
+    24.8,
+    -11.6,
+    21.6
+   ],
+   "d1.fl": [
+    -21.9,
+    5.0,
+    28.0
+   ],
+   "d1.fr": [
+    -21.9,
+    -10.5,
+    28.0
+   ],
+   "d1.bl": [
+    -18.5,
+    5.0,
+    33.1
+   ],
+   "d1.br": [
+    -18.5,
+    -10.5,
+    33.1
+   ],
+   "d1.r0": [
+    -18.5,
+    -10.5,
+    33.0
+   ],
+   "d1.r1": [
+    -18.5,
+    5.0,
+    33.0
+   ],
+   "c2.fl": [
+    -18.7,
+    19.9,
+    32.5
+   ],
+   "c2.fr": [
+    -18.7,
+    16.3,
+    32.5
+   ],
+   "c2.bl": [
+    -14.4,
+    19.9,
+    32.5
+   ],
+   "c2.br": [
+    -14.4,
+    16.3,
+    32.5
+   ],
+   "c3.fl": [
+    -7.5,
+    19.6,
+    32.6
+   ],
+   "c3.fr": [
+    -7.5,
+    16.1,
+    32.6
+   ],
+   "c3.bl": [
+    -3.8,
+    19.6,
+    32.6
+   ],
+   "c3.br": [
+    -3.8,
+    16.1,
+    32.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1249,
+      81,
+      -22.9,
+      -21.3,
+      24.9
+     ],
+     [
+      209,
+      368,
+      -22.9,
+      21.1,
+      24.9
+     ],
+     [
+      1305,
+      518,
+      16.4,
+      -21.3,
+      24.9
+     ],
+     [
+      601,
+      126,
+      -22.7,
+      0,
+      30.2
+     ],
+     [
+      478,
+      289,
+      -22.9,
+      5.4,
+      24.9
+     ],
+     [
+      732,
+      215,
+      -22.9,
+      -5.6,
+      24.9
+     ],
+     [
+      336,
+      229,
+      -19.4,
+      18,
+      32.7
+     ],
+     [
+      1234,
+      1162,
+      -21.3,
+      -19.7,
+      0.2
+     ]
+    ],
+    "edges": [
+     [
+      1190,
+      185,
+      1249,
+      1083,
+      -21.3,
+      -19.7
+     ],
+     [
+      262,
+      406,
+      182,
+      1046,
+      -21.3,
+      19.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A left",
+    "area": [
+     -21.3,
+     15.2,
+     5.2,
+     19.6
+    ],
+    "top": {
+     "planes": [
+      [
+       1.06,
+       0,
+       49.2
+      ],
+      [
+       0,
+       -1.0,
+       46
+      ],
+      [
+       0,
+       1.05,
+       47
+      ],
+      [
+       -1.05,
+       0,
+       42
+      ],
+      [
+       0,
+       0,
+       28.4
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1.5,
+     1.5,
+     1.5,
+     0
+    ],
+    "note": "walls and the flared lower slope of the mansard, slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -20,
+     15.2,
+     -5.2,
+     5.2
+    ],
+    "top": {
+     "planes": [
+      [
+       1.06,
+       0,
+       49.2
+      ],
+      [
+       0,
+       -1.0,
+       46
+      ],
+      [
+       0,
+       1.05,
+       47
+      ],
+      [
+       -1.05,
+       0,
+       42
+      ],
+      [
+       0,
+       0,
+       28.4
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.5,
+     0,
+     0
+    ],
+    "note": "walls and the flared lower slope of the mansard, slopes fitted to laser returns; the arched gable breaks the eave here",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A right",
+    "area": [
+     -21.3,
+     15.2,
+     -19.7,
+     -5.2
+    ],
+    "top": {
+     "planes": [
+      [
+       1.06,
+       0,
+       49.2
+      ],
+      [
+       0,
+       -1.0,
+       46
+      ],
+      [
+       0,
+       1.05,
+       47
+      ],
+      [
+       -1.05,
+       0,
+       42
+      ],
+      [
+       0,
+       0,
+       28.4
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1.5,
+     1.5,
+     0,
+     1.5
+    ],
+    "note": "walls and the flared lower slope of the mansard, slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard",
+    "area": [
+     -19.3,
+     13.1,
+     -17.9,
+     17.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.03,
+       33.4
+      ],
+      [
+       0,
+       -0.029,
+       33.3
+      ],
+      [
+       0.06,
+       0,
+       33.7
+      ],
+      [
+       -0.03,
+       0,
+       33.3
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 26,
+    "note": "steep upper slope and nearly flat top, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back",
+    "area": [
+     15,
+     24.2,
+     -10.9,
+     14.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.132,
+       0,
+       24.9
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "two-story back part, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof edge front",
+    "area": [
+     -19.8,
+     -19.2,
+     -18.2,
+     18.1
+    ],
+    "z": [
+     31.8,
+     32.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge right",
+    "area": [
+     -19.6,
+     13.2,
+     -18.3,
+     -17.8
+    ],
+    "z": [
+     31.8,
+     32.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge left",
+    "area": [
+     -19.6,
+     13.2,
+     17.7,
+     18.2
+    ],
+    "z": [
+     31.8,
+     32.6
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "arched gable",
+    "area": [
+     -21.3,
+     -18.5,
+     -5.2,
+     5.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -5.671,
+       55.134
+      ],
+      [
+       0,
+       -1.732,
+       35.4
+      ],
+      [
+       0,
+       -0.839,
+       31.753
+      ],
+      [
+       0,
+       -0.364,
+       30.487
+      ],
+      [
+       0,
+       -0.0,
+       30.15
+      ],
+      [
+       0,
+       0.364,
+       30.487
+      ],
+      [
+       0,
+       0.839,
+       31.753
+      ],
+      [
+       0,
+       1.732,
+       35.4
+      ],
+      [
+       0,
+       5.671,
+       55.134
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "trim",
+    "overhang": [
+     1.6,
+     0,
+     0,
+     0
+    ],
+    "note": "arched gable breaking the eave: height, width and depth of the arch from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "arch band 1",
+    "area": [
+     -22.6,
+     -21.2,
+     -5.21,
+     -4.695
+    ],
+    "z": [
+     23,
+     26.19
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 2",
+    "area": [
+     -22.6,
+     -21.2,
+     -4.715,
+     -4.2
+    ],
+    "z": [
+     23,
+     27.22
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 3",
+    "area": [
+     -22.6,
+     -21.2,
+     -4.22,
+     -3.704
+    ],
+    "z": [
+     23,
+     27.89
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 4",
+    "area": [
+     -22.6,
+     -21.2,
+     -3.724,
+     -3.209
+    ],
+    "z": [
+     26.46,
+     28.39
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 5",
+    "area": [
+     -22.6,
+     -21.2,
+     -3.229,
+     -2.714
+    ],
+    "z": [
+     27.27,
+     28.78
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 6",
+    "area": [
+     -22.6,
+     -21.2,
+     -2.734,
+     -2.219
+    ],
+    "z": [
+     27.78,
+     29.08
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 7",
+    "area": [
+     -22.6,
+     -21.2,
+     -2.239,
+     -1.723
+    ],
+    "z": [
+     28.14,
+     29.31
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 8",
+    "area": [
+     -22.6,
+     -21.2,
+     -1.743,
+     -1.228
+    ],
+    "z": [
+     28.4,
+     29.49
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 9",
+    "area": [
+     -22.6,
+     -21.2,
+     -1.248,
+     -0.733
+    ],
+    "z": [
+     28.57,
+     29.61
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 10",
+    "area": [
+     -22.6,
+     -21.2,
+     -0.753,
+     -0.238
+    ],
+    "z": [
+     28.67,
+     29.68
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 11",
+    "area": [
+     -22.6,
+     -21.2,
+     -0.258,
+     0.258
+    ],
+    "z": [
+     28.7,
+     29.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 12",
+    "area": [
+     -22.6,
+     -21.2,
+     0.238,
+     0.753
+    ],
+    "z": [
+     28.67,
+     29.68
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 13",
+    "area": [
+     -22.6,
+     -21.2,
+     0.733,
+     1.248
+    ],
+    "z": [
+     28.57,
+     29.61
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 14",
+    "area": [
+     -22.6,
+     -21.2,
+     1.228,
+     1.743
+    ],
+    "z": [
+     28.4,
+     29.49
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 15",
+    "area": [
+     -22.6,
+     -21.2,
+     1.723,
+     2.239
+    ],
+    "z": [
+     28.14,
+     29.31
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 16",
+    "area": [
+     -22.6,
+     -21.2,
+     2.219,
+     2.734
+    ],
+    "z": [
+     27.78,
+     29.08
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 17",
+    "area": [
+     -22.6,
+     -21.2,
+     2.714,
+     3.229
+    ],
+    "z": [
+     27.27,
+     28.78
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 18",
+    "area": [
+     -22.6,
+     -21.2,
+     3.209,
+     3.724
+    ],
+    "z": [
+     26.46,
+     28.39
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 19",
+    "area": [
+     -22.6,
+     -21.2,
+     3.704,
+     4.22
+    ],
+    "z": [
+     23,
+     27.89
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 20",
+    "area": [
+     -22.6,
+     -21.2,
+     4.2,
+     4.715
+    ],
+    "z": [
+     23,
+     27.22
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch band 21",
+    "area": [
+     -22.6,
+     -21.2,
+     4.695,
+     5.21
+    ],
+    "z": [
+     23,
+     26.19
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "roof window left",
+    "wall": "front",
+    "at": -20.95,
+    "center": 10.6,
+    "width": 3.4,
+    "depth": 2.5,
+    "z0": 26,
+    "eave": 30.3,
+    "peak": 30.6,
+    "head": "flat",
+    "material": "trim",
+    "overhang": 0.15,
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "roof window right",
+    "wall": "front",
+    "at": -20.95,
+    "center": -11.3,
+    "width": 3.4,
+    "depth": 2.5,
+    "z0": 26,
+    "eave": 30.4,
+    "peak": 30.7,
+    "head": "flat",
+    "material": "trim",
+    "overhang": 0.15,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "roof window left pane",
+    "wall": "front",
+    "at": -20.95,
+    "px": [
+     "photo-0",
+     422,
+     245,
+     464,
+     286
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "roof window right pane",
+    "wall": "front",
+    "at": -20.95,
+    "px": [
+     "photo-0",
+     889,
+     94,
+     965,
+     159
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "arch window",
+    "wall": "front",
+    "at": -21.3,
+    "px": [
+     "photo-0",
+     599,
+     218,
+     647,
+     297
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "second left",
+    "wall": "front",
+    "at": -21.3,
+    "px": [
+     "photo-0",
+     357,
+     441,
+     414,
+     591
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "second middle",
+    "wall": "front",
+    "at": -21.3,
+    "px": [
+     "photo-0",
+     569,
+     389,
+     654,
+     560
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "second right",
+    "wall": "front",
+    "at": -21.3,
+    "px": [
+     "photo-0",
+     850,
+     327,
+     981,
+     524
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "first left",
+    "wall": "front",
+    "at": -21.3,
+    "px": [
+     "photo-0",
+     295,
+     724,
+     416,
+     852
+    ],
+    "panes": [
+     1,
+     1.9,
+     1
+    ],
+    "style": "casement",
+    "grid": [
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "first right",
+    "wall": "front",
+    "at": -21.3,
+    "px": [
+     "photo-0",
+     806,
+     706,
+     1031,
+     871
+    ],
+    "panes": [
+     1,
+     1.9,
+     1
+    ],
+    "style": "casement",
+    "grid": [
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side first small",
+    "wall": "right",
+    "at": -19.7,
+    "box": [
+     -13,
+     -11,
+     7.6,
+     10
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry",
+    "wall": "front",
+    "at": -21.3,
+    "px": [
+     "photo-0",
+     529,
+     806,
+     646,
+     1031
+    ],
+    "glass_from": 0.02,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post left",
+    "area": [
+     -21.75,
+     -21.2,
+     1.45,
+     2.6
+    ],
+    "z": [
+     -1,
+     7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post right",
+    "area": [
+     -21.75,
+     -21.2,
+     -4.95,
+     -4.05
+    ],
+    "z": [
+     -0.6,
+     7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry lintel",
+    "area": [
+     -21.9,
+     -21.2,
+     -5.1,
+     2.75
+    ],
+    "z": [
+     6.7,
+     7.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "entry arch",
+    "wall": "front",
+    "at": -21.75,
+    "center": -1.2,
+    "width": 6.4,
+    "depth": 0.5,
+    "z0": 7.4,
+    "eave": 7.5,
+    "peak": 9.8,
+    "head": "arc",
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0.2,
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "downspouts",
+    "at": [
+     [
+      -21.45,
+      -18.6
+     ],
+     [
+      -21.45,
+      19.4
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     0.5,
+     23.6
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof object tall",
+    "area": [
+     -2.2,
+     -0.4,
+     -12.8,
+     -9.2
+    ],
+    "z": [
+     33,
+     37.9
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object low",
+    "area": [
+     -2,
+     0.2,
+     -2.6,
+     0.4
+    ],
+    "z": [
+     33,
+     34.6
+    ],
+    "material": "metal",
+    "note": "known only from laser returns, use unknown",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "shingle": "#a3a898",
+   "trim": "#e8e8ec",
+   "frame": "#e8e8ec",
+   "door": "#3a3535",
+   "roof": "#3b3b43",
+   "metal": "#77777a"
+  },
+  "openings": [],
+  "paint": [
+   {
+    "on": "A left",
+    "z": [
+     22.7,
+     26.4
+    ],
+    "color": "#e8e8ec"
+   },
+   {
+    "on": "A left",
+    "z": [
+     -5,
+     0.9
+    ],
+    "color": "#4b4b49"
+   },
+   {
+    "on": "A right",
+    "z": [
+     22.7,
+     26.4
+    ],
+    "color": "#e8e8ec"
+   },
+   {
+    "on": "A right",
+    "z": [
+     -5,
+     0.9
+    ],
+    "color": "#4b4b49"
+   },
+   {
+    "on": "arched gable",
+    "z": [
+     -5,
+     0.9
+    ],
+    "color": "#4b4b49"
+   }
+  ],
+  "blank": [
+   "front A",
+   "front A left",
+   "front A right",
+   "right A right",
+   "front roof window left",
+   "front roof window right",
+   "front entry arch",
+   "front arched gable",
+   "front mansard",
+   "left mansard",
+   "right mansard",
+   "back mansard",
+   "left arched gable",
+   "right arched gable"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

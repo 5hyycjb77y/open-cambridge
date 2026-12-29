@@ -1,0 +1,797 @@
+{
+ "address": "586 Green St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5169,
+ "lot": "121-112",
+ "building_id": "515-44",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761305.694534213,
+   2959458.431976599
+  ],
+  "x_axis_deg": -115.02323291041246,
+  "z0_navd88_ft": 9.547224999999896
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0158/IMG_0003[1]_158163.JPG",
+    "taken": "2025-09-08",
+    "server_date": "Mon, 08 Sep 2025 20:26:40 GMT",
+    "sha256": "d73f408af5ae564bf244aa2a88c4258fe18fdb40f7c264f3de104a94624f980f"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9297",
+    "exterior": [
+     [
+      "Style",
+      "MIX NBHD CTR W/RES"
+     ],
+     [
+      "Occupancy",
+      "MXD SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "FRAME-CLAPBD"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3091"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 772,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.978,
+   "over_3ft": 0.014,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 772,
+   "covered": 1.0,
+   "median_ft": 0.43,
+   "bias_ft": 0.38,
+   "within_1ft": 0.94,
+   "over_3ft": 0.06
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 796,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 20,
+   "photo": 37,
+   "guess": 45
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "window boxes do not sit on edges in the photo"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8011585299728892,
+    -1.5041072709816077,
+    1.6577387106870745,
+    -69.18852058869577,
+    30.261138486356113,
+    6.8654130322197275,
+    1294.7400630509142
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.766079567726358,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "586 Green St",
+  "notes": [
+   "Match: photo-0 (8 September 2025), taken from across Green St under the Bay St and Green St signs, shows the front gable, the one-story addition along Bay St, the right wing with a covered deck and 17 Bay St behind. All agree with the City outline and the laser.",
+   "An earlier attempt skipped this row because no camera fit. That fit took the visible end of the right roof edge as the eave corner, but leaves hide the last foot or so of it, and it set the right wall on the City outline, which follows the eave. The laser puts the eave 2 ft outside the wall seen in the photo.",
+   "The camera uses five independent marks: the gable peak, the cornice corner and wall corner of 17 Bay St, the sidewalk corner of the addition and the outer deck post. Marks not used in the fit land close: both sloping roof edges and the left eave within 0.6 ft, the balcony rail within 0.7 ft, the wing roof corner within 0.8 ft. The focal length comes out 6 percent below the one recorded in the photo.",
+   "The right front wall corner is hidden from the air by the eave, so its position was read from this photo. It is not used as a camera mark.",
+   "The photo is four years after the 2021 scan. Roof, wing and additions agree with it."
+  ],
+  "unresolved": [
+   "The automatic check flags the window boxes (0.53, the limit is 0.60). Seen enlarged, the boxes sit on the trim. The trim is dark on dark siding in haze, the clapboard lines compete with the top and bottom edges, and leaves cross five windows. The third floor and attic windows are the reliable ones.",
+   "Trees and a yard fence hide the first floor of the front. Two dark glazed openings there are placed from their tops and sides only, so their sills are a guess. More may be hidden. The fence is left out.",
+   "Leaves cover parts of the second floor windows and the wing, so those edges may be off by half a foot.",
+   "The side along Bay St is seen at a very sharp angle through leaves. It has several tall windows or doors, which are drawn as guessed windows.",
+   "The right wing is drawn as an open deck under a roof. The laser gives the floor at 19 ft, the rail and the roof, but whether part of it is enclosed is not known. The inner posts and side rail are guesses.",
+   "The back and right walls are not visible. Their windows are guesses. The back deck has no rail or stair."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.5,
+    16.7,
+    23.5
+   ],
+   "A.fr": [
+    -14.5,
+    -13.3,
+    26.4
+   ],
+   "A.bl": [
+    16.5,
+    16.7,
+    23.5
+   ],
+   "A.br": [
+    16.5,
+    -13.3,
+    26.4
+   ],
+   "A.r0": [
+    -14.5,
+    -0.6,
+    34.9
+   ],
+   "A.r1": [
+    16.5,
+    -0.6,
+    34.9
+   ],
+   "B.fl": [
+    -10.5,
+    -13.3,
+    26.8
+   ],
+   "B.fr": [
+    -10.5,
+    -24.8,
+    26.8
+   ],
+   "B.bl": [
+    0.5,
+    -13.3,
+    27.2
+   ],
+   "B.br": [
+    0.5,
+    -24.8,
+    27.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      740,
+      176,
+      -15.7,
+      -0.44,
+      35.07
+     ],
+     [
+      222,
+      369,
+      18.8,
+      18.9,
+      32.5
+     ],
+     [
+      322,
+      947,
+      -14.8,
+      19,
+      -0.1
+     ]
+    ],
+    "edges": [
+     [
+      228,
+      410,
+      222,
+      520,
+      19.8,
+      18.3
+     ],
+     [
+      1046,
+      440,
+      1049,
+      530,
+      -10.5,
+      -24.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -14.6,
+     13.9,
+     -11.2,
+     10.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.012,
+       -0.636,
+       34.59
+      ],
+      [
+       -0.006,
+       0.672,
+       35.28
+      ]
+     ]
+    },
+    "overhang": [
+     1.1,
+     0.7,
+     2,
+     2.2
+    ],
+    "note": "front gable, planes and eaves from laser, right wall from photo",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "street shed front",
+    "area": [
+     -14.8,
+     0.6,
+     10.8,
+     19
+    ],
+    "top": {
+     "planes": [
+      [
+       0.014,
+       -0.335,
+       15.45
+      ]
+     ]
+    },
+    "overhang": [
+     0.2,
+     0,
+     0.5,
+     0
+    ],
+    "note": "one-story addition along Bay St, laser and City outline",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "street shed back",
+    "area": [
+     0.6,
+     16.3,
+     10.8,
+     18.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.017,
+       -0.159,
+       12.81
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.2,
+     0.5,
+     0
+    ],
+    "note": "one-story addition along Bay St, laser",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back right",
+    "area": [
+     13.9,
+     16.3,
+     -12.6,
+     -0.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.18,
+       16.6
+      ]
+     ]
+    },
+    "overhang": 0.3,
+    "note": "low back addition, laser",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back left",
+    "area": [
+     13.9,
+     16.3,
+     -0.2,
+     10.8
+    ],
+    "top": 9.45,
+    "overhang": 0.3,
+    "note": "low back addition, laser",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "wing",
+    "area": [
+     [
+      -10.3,
+      -11.2
+     ],
+     [
+      3.4,
+      -11.2
+     ],
+     [
+      3.4,
+      -18.9
+     ],
+     [
+      0.8,
+      -21
+     ],
+     [
+      0.6,
+      -24.4
+     ],
+     [
+      -10.3,
+      -24.4
+     ]
+    ],
+    "top": 19.1,
+    "overhang": 0.1,
+    "note": "two-story right wing under an open deck, City outline and laser",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "wing roof front",
+    "area": [
+     -10.3,
+     -3,
+     -24.6,
+     -11.2
+    ],
+    "base": 25.4,
+    "top": {
+     "planes": [
+      [
+       0.328,
+       0,
+       30.15
+      ],
+      [
+       -0.328,
+       0,
+       27.25
+      ]
+     ]
+    },
+    "overhang": [
+     0.5,
+     0,
+     0,
+     0.5
+    ],
+    "note": "roof over the deck, laser",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "wing roof back",
+    "area": [
+     -3,
+     0.4,
+     -24.6,
+     -18.4
+    ],
+    "base": 25.4,
+    "top": {
+     "planes": [
+      [
+       0.328,
+       0,
+       30.15
+      ],
+      [
+       -0.328,
+       0,
+       27.25
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.3,
+     0.2,
+     0.5
+    ],
+    "note": "roof over the deck, laser. The rest of the back is open to the sky",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "wing posts",
+    "at": [
+     [
+      -10.2,
+      -24.4
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     19.1,
+     25.5
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "wing posts hidden",
+    "at": [
+     [
+      0.2,
+      -24.4
+     ],
+     [
+      0.2,
+      -18.7
+     ],
+     [
+      -10.2,
+      -17.8
+     ],
+     [
+      -3.2,
+      -12.6
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     19.1,
+     25.5
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front balcony",
+    "area": [
+     -13.2,
+     -10.3,
+     -24.2,
+     -12.6
+    ],
+    "z": [
+     18.6,
+     19.2
+    ],
+    "material": "deck",
+    "note": "floor and railing height from laser",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "front balcony rail",
+    "line": [
+     [
+      -13.1,
+      -12.7,
+      19.2
+     ],
+     [
+      -13.1,
+      -24.1,
+      19.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "wing side rail",
+    "line": [
+     [
+      -13.1,
+      -24.2,
+      19.2
+     ],
+     [
+      0.2,
+      -24.2,
+      19.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back deck",
+    "area": [
+     [
+      3.4,
+      -11.2
+     ],
+     [
+      16.4,
+      -13.1
+     ],
+     [
+      18.6,
+      -13.1
+     ],
+     [
+      18.6,
+      -22.1
+     ],
+     [
+      3.4,
+      -22.1
+     ]
+    ],
+    "z": [
+     5.5,
+     6.2
+    ],
+    "material": "deck",
+    "note": "City deck outline, height from laser",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "back deck posts",
+    "at": [
+     [
+      18.2,
+      -21.8
+     ],
+     [
+      11,
+      -21.8
+     ],
+     [
+      3.8,
+      -21.8
+     ],
+     [
+      18.2,
+      -13.5
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     5.5
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "gable band",
+    "area": [
+     -15,
+     -14.6,
+     -11.6,
+     11.2
+    ],
+    "z": [
+     25.9,
+     26.7
+    ],
+    "material": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "patio opening left",
+    "wall": "front",
+    "at": -14.6,
+    "box": [
+     2.2,
+     6.9,
+     0.9,
+     7.8
+    ],
+    "panes": 2,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "patio opening right",
+    "wall": "front",
+    "at": -14.6,
+    "box": [
+     -2.6,
+     1.7,
+     0.9,
+     7.6
+    ],
+    "panes": 2,
+    "style": "casement",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#7c6a63",
+   "trim": "#6f7680",
+   "frame": "#747c88",
+   "door": "#4d4a4c",
+   "roof": "#66544f",
+   "deck": "#7a6a60"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      704,
+      250,
+      755,
+      336
+     ],
+     [
+      566,
+      360,
+      632,
+      461
+     ],
+     [
+      703,
+      379,
+      756,
+      479
+     ],
+     [
+      817,
+      395,
+      865,
+      489
+     ],
+     [
+      568,
+      550,
+      622,
+      647
+     ],
+     [
+      702,
+      549,
+      754,
+      655
+     ],
+     [
+      820,
+      558,
+      866,
+      660
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      630,
+      546,
+      694,
+      642
+     ]
+    ],
+    "style": "casement",
+    "grid": [
+     5,
+     7
+    ],
+    "door": []
+   },
+   {
+    "on": "front wing",
+    "px": [
+     [
+      921,
+      558,
+      976,
+      628
+     ]
+    ],
+    "style": "casement",
+    "grid": [
+     6,
+     6
+    ],
+    "door": []
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

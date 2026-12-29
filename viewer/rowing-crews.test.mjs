@@ -128,3 +128,15 @@ test("shoulders tilt with the body, so no arm comes away from it", () => {
     assert.ok(Math.abs(square) < 0.03, `${kind} ${u.toFixed(2)}: ${square}`);
   }
 });
+
+test("High reuses the club batches with the detailed portrait and kit", () => {
+  const fleet = crewFleet(new T.Scene(), 20, true);
+  assert.equal(fleet.meshes.length, 10);
+  for (const kind of kinds) {
+    const g = fleet.group.getObjectByName("Rowers, " + kind).geometry;
+    assert.ok(g.index.count > rowerGeometry(kind).index.count);
+    assert.ok(g.index.count / 3 < 3000);
+    for (const a of Object.values(g.attributes)) assert.ok(a.array.every(Number.isFinite));
+    assert.ok(g.attributes.color.array.some((c, i) => g.attributes.part.getX(Math.floor(i / 3)) === 3 && c < .95));
+  }
+});

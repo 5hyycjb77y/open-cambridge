@@ -1,0 +1,888 @@
+{
+ "address": "96 Otis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5825,
+ "lot": "25-126",
+ "building_id": "465-11",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769011.1212194802,
+   2960260.9685381646
+  ],
+  "x_axis_deg": -100.03623450559617,
+  "z0_navd88_ft": 42.25713333333332
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1363.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:53:27 GMT",
+    "sha256": "8666fda49109005f36e4afeef08b11cde72683fb818df2eb638c2ba57107bc41"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1363.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:21:02 GMT",
+    "sha256": "f186e60f456e5a9cc6edf7722066e35379d9b951142809f81b5bf1f7dd8a7114"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1363",
+    "exterior": [
+     [
+      "Style",
+      "STACK"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2434"
+     ],
+     [
+      "Year Built",
+      "1916"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2067,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": 0.03,
+   "within_1ft": 0.998,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2067,
+   "covered": 1.0,
+   "median_ft": 0.23,
+   "bias_ft": -0.16,
+   "within_1ft": 0.993,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1392,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 16,
+   "photo": 39,
+   "guess": 80
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1919407415331897,
+    -1.059444212009297,
+    1.2144284801167557,
+    -88.82498455496942,
+    -4.720527227847773,
+    12.552097907194918,
+    2241.308686148626
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.091489913745417,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "96 Otis St",
+  "notes": [
+   "Match: the photos from 2019 and 2021 show a flat-roofed two-story house with an angled bay at the left of the front and a straight wall at the right. The City outline has the same bay in the same place, and the laser roof is flat at 30.9 ft. The front lawn stands about 5 ft above the zero level in the laser and well above the next lot in both photos.",
+   "The camera was solved from the City roof corners at the laser height of the roof edge. The foundation and cellar window come from the 2021 photo, scaled between the bay corners and the first floor sill."
+  ],
+  "unresolved": [
+   "The left, back and most of the right side are not in the photos. Their windows, and siding and foundation colors there, are guesses.",
+   "The entry porch is modeled 5 ft deep. That depth was chosen so that the doors come out at a normal height. Planting hides the right end of the porch, its post is a guess, and the width of the steps is partly hidden.",
+   "The laser has about ten returns near 38 ft over a spot 2 by 2 ft, 12 ft behind the middle. They are filed as vegetation and neither photo shows an object there, so nothing was modeled. It may be a chimney.",
+   "Part of the narrow rear part at the right shows behind the house: blue siding with a glazed or open upper level. Trees hide most of it. One window stands in for that opening.",
+   "The kit ground surface follows only returns filed as bare ground, so the raised front lawn may sit too low in the model."
+  ],
+  "corners": {
+   "A.fl": [
+    -28.8,
+    14.0,
+    30.9
+   ],
+   "A.fr": [
+    -28.8,
+    -11.5,
+    30.9
+   ],
+   "A.bl": [
+    27.2,
+    14.0,
+    30.9
+   ],
+   "A.br": [
+    27.2,
+    -11.5,
+    30.9
+   ],
+   "B.fl": [
+    11.7,
+    -11.5,
+    28.5
+   ],
+   "B.fr": [
+    11.7,
+    -18.5,
+    27.7
+   ],
+   "B.bl": [
+    27.2,
+    -11.5,
+    28.5
+   ],
+   "B.br": [
+    27.2,
+    -18.5,
+    27.7
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      329,
+      145,
+      -29.2,
+      14,
+      31.2
+     ],
+     [
+      498,
+      105,
+      -32.3,
+      8.6,
+      31.2
+     ],
+     [
+      716,
+      105,
+      -32.3,
+      2.8,
+      31.2
+     ],
+     [
+      886,
+      142,
+      -29.2,
+      -1.7,
+      31.2
+     ],
+     [
+      1274,
+      154,
+      -28.8,
+      -11.9,
+      31.2
+     ]
+    ],
+    "edges": [
+     [
+      362,
+      209,
+      335,
+      788,
+      -28.4,
+      13.1
+     ],
+     [
+      508,
+      175,
+      496,
+      800,
+      -31.5,
+      8.5
+     ],
+     [
+      705,
+      175,
+      686,
+      849,
+      -31.5,
+      2.9
+     ],
+     [
+      874,
+      203,
+      864,
+      985,
+      -28.4,
+      -1.9
+     ],
+     [
+      1233,
+      222,
+      1226,
+      640,
+      -28.1,
+      -11
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      26.8,
+      13.1
+     ],
+     [
+      26.8,
+      -10.5
+     ],
+     [
+      11.3,
+      -10.5
+     ],
+     [
+      8,
+      -12.5
+     ],
+     [
+      2.9,
+      -12.5
+     ],
+     [
+      -0.5,
+      -11
+     ],
+     [
+      -23.3,
+      -11
+     ],
+     [
+      -23.3,
+      -1.9
+     ],
+     [
+      -28.3,
+      -1.9
+     ],
+     [
+      -28.3,
+      13.1
+     ]
+    ],
+    "top": 30.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "thick": 0.2,
+    "note": "flat roof at the median of the laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -27.7,
+      -1.9
+     ],
+     [
+      -28.4,
+      -1.9
+     ],
+     [
+      -31.5,
+      2.9
+     ],
+     [
+      -31.5,
+      8.5
+     ],
+     [
+      -28.4,
+      13.1
+     ],
+     [
+      -27.7,
+      13.1
+     ]
+    ],
+    "top": 30.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "thick": 0.2,
+    "note": "City outline, walls set in under the roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "upper front",
+    "area": [
+     -28.1,
+     -23.0,
+     -11,
+     -1.6
+    ],
+    "top": 30.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "thick": 0.2,
+    "base": 17.5,
+    "note": "second floor over the recessed entry; its underside was read from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     11.7,
+     26.6,
+     -17.7,
+     -10.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.127,
+       30.09
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "low roof falling to the right, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof edge front",
+    "area": [
+     [
+      -23,
+      -11.9
+     ],
+     [
+      -28.9,
+      -11.9
+     ],
+     [
+      -29.2,
+      -1.7
+     ],
+     [
+      -32.3,
+      2.8
+     ],
+     [
+      -32.3,
+      8.6
+     ],
+     [
+      -29.2,
+      14
+     ],
+     [
+      -23,
+      14
+     ]
+    ],
+    "z": [
+     29.9,
+     30.72
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge rest",
+    "area": [
+     [
+      27.6,
+      13.9
+     ],
+     [
+      27.6,
+      -11.3
+     ],
+     [
+      11.6,
+      -11.3
+     ],
+     [
+      8.2,
+      -13.3
+     ],
+     [
+      2.7,
+      -13.3
+     ],
+     [
+      -0.8,
+      -11.8
+     ],
+     [
+      -23,
+      -11.9
+     ],
+     [
+      -23,
+      14
+     ]
+    ],
+    "z": [
+     29.9,
+     30.72
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -28.2,
+     -23.1,
+     -11,
+     -1.8
+    ],
+    "z": [
+     "ground",
+     8.3
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -28.2,
+    "z": 8.3,
+    "span": [
+     -6.2,
+     -2
+    ],
+    "count": 6,
+    "run": 0.95,
+    "material": "deck",
+    "to": 5,
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -27.7,
+      -10.6
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     8.3,
+     17.5
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door left",
+    "wall": "front",
+    "at": -23.3,
+    "px": [
+     "photo-0",
+     958,
+     753,
+     1052,
+     982
+    ],
+    "glass_from": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door right",
+    "wall": "front",
+    "at": -23.3,
+    "px": [
+     "photo-0",
+     1083,
+     753,
+     1175,
+     982
+    ],
+    "glass_from": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch window",
+    "wall": "front",
+    "at": -23.3,
+    "px": [
+     "photo-0",
+     884,
+     748,
+     940,
+     923
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "cellar window",
+    "wall": "front",
+    "at": -31.5,
+    "box": [
+     3.8,
+     7,
+     6.4,
+     7.9
+    ],
+    "style": "casement",
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "left guess 1",
+    "wall": "left",
+    "at": 13.1,
+    "centers": [
+     -22,
+     -13,
+     -4,
+     5,
+     14,
+     22
+    ],
+    "width": 2.4,
+    "z": [
+     11.1,
+     16.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left guess 2",
+    "wall": "left",
+    "at": 13.1,
+    "centers": [
+     -22,
+     -13,
+     -4,
+     5,
+     14,
+     22
+    ],
+    "width": 2.4,
+    "z": [
+     20.9,
+     26.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right guess 1",
+    "wall": "right",
+    "at": -11,
+    "centers": [
+     -9,
+     -4
+    ],
+    "width": 2.4,
+    "z": [
+     11.1,
+     16.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right guess 2",
+    "wall": "right",
+    "at": -11,
+    "centers": [
+     -9,
+     -4
+    ],
+    "width": 2.4,
+    "z": [
+     20.9,
+     26.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back guess 1",
+    "wall": "back",
+    "at": 26.8,
+    "centers": [
+     -5,
+     3,
+     9
+    ],
+    "width": 2.4,
+    "z": [
+     11.1,
+     16.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back guess 2",
+    "wall": "back",
+    "at": 26.8,
+    "centers": [
+     -5,
+     3,
+     9
+    ],
+    "width": 2.4,
+    "z": [
+     20.9,
+     26.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right rear guess 1",
+    "wall": "right",
+    "at": -17.7,
+    "centers": [
+     15.5,
+     22.5
+    ],
+    "width": 2.4,
+    "z": [
+     11.1,
+     16.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right rear guess 2",
+    "wall": "right",
+    "at": -17.7,
+    "centers": [
+     15.5,
+     22.5
+    ],
+    "width": 2.4,
+    "z": [
+     20.9,
+     26.6
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#bcd3cd",
+   "trim": "#dfe0e4",
+   "frame": "#d5d3d6",
+   "door": "#c9c5cb",
+   "roof": "#8d8b88",
+   "deck": "#2d5560"
+  },
+  "openings": [
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      390,
+      297,
+      469,
+      506
+     ],
+     [
+      558,
+      284,
+      651,
+      497
+     ],
+     [
+      746,
+      299,
+      828,
+      514
+     ],
+     [
+      379,
+      665,
+      453,
+      876
+     ],
+     [
+      542,
+      658,
+      639,
+      876
+     ],
+     [
+      738,
+      668,
+      821,
+      886
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front upper front",
+    "px": [
+     [
+      921,
+      373,
+      1188,
+      491
+     ]
+    ],
+    "panes": 3,
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      1237,
+      596,
+      1275,
+      698
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     8
+    ],
+    "color": "#43636f"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     8
+    ],
+    "color": "#43636f"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     8
+    ],
+    "color": "#43636f"
+   },
+   {
+    "on": "A",
+    "z": [
+     29.3,
+     30.6
+    ],
+    "color": "#cfcfbf"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     29.3,
+     30.6
+    ],
+    "color": "#cfcfbf"
+   },
+   {
+    "on": "upper front",
+    "z": [
+     29.3,
+     30.6
+    ],
+    "color": "#cfcfbf"
+   },
+   {
+    "on": "upper front",
+    "z": [
+     17,
+     18.6
+    ],
+    "color": "#cfcfbf"
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

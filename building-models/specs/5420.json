@@ -1,0 +1,1245 @@
+{
+ "address": "122-124 Webster Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5420,
+ "lot": "78-43",
+ "building_id": "503-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766033.8413782874,
+   2959942.5363381244
+  ],
+  "x_axis_deg": -166.57214499987154,
+  "z0_navd88_ft": 9.711266666666786
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/190780.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:34:34 GMT",
+    "sha256": "93cdb7acfc50d5cfd87cc22ce87e67d2832341fe19d36f236f5b7291432abb83"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/190780",
+    "exterior": [
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "887"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1453,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.999,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1453,
+   "covered": 0.957,
+   "median_ft": 0.11,
+   "bias_ft": -0.04,
+   "within_1ft": 0.934,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2086,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 27,
+   "photo": 78,
+   "guess": 103
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.7197756845885386,
+    2.4573003224321246,
+    -2.6239668682942177,
+    -74.50748855286812,
+    23.499508505899627,
+    8.906584217588204,
+    1582.2702161863285
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 10.849700512275291,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "122-124 Webster Ave",
+  "notes": [
+   "Match: the photo shows a wide two-story house with two angled bays through both floors, a low sloping false roof along the front and four doors in the middle. The City outline has the same two bays at the same places, and the laser has the false roof rising to 29 ft over the bays and 28.4 ft between them, with a nearly flat roof behind.",
+   "The doors are numbered 120, 122, 124 and 126. The City row is listed as 122-124 Webster Ave.",
+   "The camera was solved on eave corners and top corners of the false roof, from the laser and City outline, and two wall corners. The doors then come out 6.7 ft tall and the door sills level at about 3 ft."
+  ],
+  "unresolved": [
+   "The left side shows only at a very sharp angle in glare, and the right side and back are not visible. Windows there are guesses, and so is the light siding color on the right and back.",
+   "The doors sit in recesses with small dark transoms. They are drawn flush and without transoms.",
+   "A street tree hides the right part of the left bay. The right edge of its front windows is inferred from the bay corners.",
+   "The far side of the right bay has windows that show only as slivers. They are left out.",
+   "The laser has few returns at the front gutter, so its height (25.9 ft) is extended from the false roof slope and heights on the front may be off by up to 1 ft. The front stairs are 4 even steps in the model. The fence, granite posts and small vents are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.2,
+    23.0,
+    26.6
+   ],
+   "A.fr": [
+    -24.2,
+    -23.0,
+    26.6
+   ],
+   "A.bl": [
+    19.8,
+    23.0,
+    26.6
+   ],
+   "A.br": [
+    19.8,
+    -23.0,
+    26.6
+   ],
+   "B.fl": [
+    19.8,
+    16.0,
+    25.1
+   ],
+   "B.fr": [
+    19.8,
+    -16.5,
+    25.1
+   ],
+   "B.bl": [
+    28.3,
+    16.0,
+    23.1
+   ],
+   "B.br": [
+    28.3,
+    -16.5,
+    23.1
+   ],
+   "B.r0": [
+    20.8,
+    -16.5,
+    25.3
+   ],
+   "B.r1": [
+    20.8,
+    16.0,
+    25.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      436,
+      113,
+      -27.2,
+      17.4,
+      25.9
+     ],
+     [
+      676,
+      183,
+      -24.9,
+      8.9,
+      26
+     ],
+     [
+      1153,
+      246,
+      -24.9,
+      -9.1,
+      26
+     ],
+     [
+      1249,
+      233,
+      -27.2,
+      -12.1,
+      25.9
+     ],
+     [
+      1370,
+      244,
+      -27.2,
+      -17.4,
+      25.9
+     ],
+     [
+      1438,
+      273,
+      -24.4,
+      -23,
+      26.2
+     ],
+     [
+      655,
+      111,
+      -22.6,
+      10,
+      28.5
+     ],
+     [
+      1136,
+      180,
+      -22.6,
+      -10,
+      28.5
+     ],
+     [
+      1243,
+      165,
+      -24.6,
+      -12.8,
+      29.1
+     ],
+     [
+      1332,
+      181,
+      -24.6,
+      -16.8,
+      29.1
+     ]
+    ],
+    "edges": [
+     [
+      258,
+      197,
+      251,
+      911,
+      -23.4,
+      22.2
+     ],
+     [
+      1388,
+      320,
+      1428,
+      806,
+      -23.4,
+      -21.7
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -23.4,
+     19,
+     -21.7,
+     22.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.055,
+       27.82
+      ],
+      [
+       0,
+       0.055,
+       27.82
+      ],
+      [
+       -0.07,
+       0,
+       27.92
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0.7,
+     1
+    ],
+    "note": "nearly flat roof, highest along the middle, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     18.6,
+     27.4,
+     -15.6,
+     15.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.27,
+       0,
+       30.94
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.7,
+    "note": "rear part under a sloping roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay left",
+    "area": [
+     [
+      -23.0,
+      20.1
+     ],
+     [
+      -23.4,
+      20.1
+     ],
+     [
+      -25.6,
+      17.2
+     ],
+     [
+      -25.6,
+      12.9
+     ],
+     [
+      -23.4,
+      9.8
+     ],
+     [
+      -23.0,
+      9.8
+     ]
+    ],
+    "top": 26,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay right",
+    "area": [
+     [
+      -23.0,
+      -10.4
+     ],
+     [
+      -23.4,
+      -10.4
+     ],
+     [
+      -25.6,
+      -13.5
+     ],
+     [
+      -25.6,
+      -17.8
+     ],
+     [
+      -23.4,
+      -20.700000000000003
+     ],
+     [
+      -23.0,
+      -20.700000000000003
+     ]
+    ],
+    "top": 26,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skirt left bay",
+    "area": [
+     [
+      -22.4,
+      21.2
+     ],
+     [
+      -25,
+      21
+     ],
+     [
+      -27.2,
+      17.5
+     ],
+     [
+      -27.2,
+      13
+     ],
+     [
+      -25,
+      9.4
+     ],
+     [
+      -22.4,
+      9.6
+     ]
+    ],
+    "base": 25.6,
+    "top": {
+     "planes": [
+      [
+       1.1,
+       0,
+       56.3
+      ],
+      [
+       0.938,
+       -0.573,
+       61.93
+      ],
+      [
+       0.915,
+       0.61,
+       43.35
+      ],
+      [
+       0,
+       0,
+       29.1
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "sloping false roof over the bay, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skirt right bay",
+    "area": [
+     [
+      -22.4,
+      -21.3
+     ],
+     [
+      -25,
+      -21.1
+     ],
+     [
+      -27.2,
+      -17.6
+     ],
+     [
+      -27.2,
+      -13.1
+     ],
+     [
+      -25,
+      -9.5
+     ],
+     [
+      -22.4,
+      -9.7
+     ]
+    ],
+    "base": 25.6,
+    "top": {
+     "planes": [
+      [
+       1.1,
+       0,
+       56.3
+      ],
+      [
+       0.938,
+       0.573,
+       61.9873
+      ],
+      [
+       0.915,
+       -0.61,
+       43.289
+      ],
+      [
+       0,
+       0,
+       29.1
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "sloping false roof over the bay, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "skirt centre",
+    "area": [
+     -25.2,
+     -22.4,
+     -22.9,
+     23.2
+    ],
+    "base": 25.6,
+    "top": {
+     "planes": [
+      [
+       1.0,
+       0,
+       51.2
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "sloping false roof along the front, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry",
+    "area": [
+     -23.52,
+     -22.4,
+     -9.3,
+     7.2
+    ],
+    "top": 12.4,
+    "material": "sage",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "painted entry front with four doors",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry roof",
+    "area": [
+     -26.5,
+     -23.4,
+     -10.1,
+     9.9
+    ],
+    "base": 10.9,
+    "top": {
+     "planes": [
+      [
+       0.61,
+       0,
+       27.5
+      ],
+      [
+       0,
+       -0.75,
+       18.75
+      ],
+      [
+       0,
+       0.9,
+       20.4
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "shingles",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice left",
+    "area": [
+     -23.4,
+     19,
+     22.2,
+     23.1
+    ],
+    "z": [
+     25.8,
+     26.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice right",
+    "area": [
+     -23.4,
+     19,
+     -22.7,
+     -21.7
+    ],
+    "z": [
+     25.8,
+     26.4
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -23.52,
+     -23.4,
+     21.2,
+     22.3
+    ],
+    "z": [
+     1,
+     24.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -23.52,
+     -23.4,
+     -21.8,
+     -20.7
+    ],
+    "z": [
+     1,
+     24.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "eave brackets",
+    "wall": "front",
+    "at": -23.4,
+    "span": [
+     -8.2,
+     8.2
+    ],
+    "every": 4.1,
+    "out": 1,
+    "width": 0.35,
+    "z": [
+     24.2,
+     25.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry platform",
+    "area": [
+     -24.4,
+     -23.4,
+     -9.5,
+     7.4
+    ],
+    "z": [
+     "ground",
+     2.7
+    ],
+    "material": "sage",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -24.4,
+    "z": 2.7,
+    "span": [
+     -9.5,
+     7.4
+    ],
+    "count": 4,
+    "run": 0.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post 1",
+    "area": [
+     -23.799999999999997,
+     -23.5,
+     6.4,
+     7.2
+    ],
+    "z": [
+     2.8,
+     11
+    ],
+    "material": "sage",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket 1",
+    "area": [
+     -25.0,
+     -23.799999999999997,
+     6.6000000000000005,
+     7.000000000000001
+    ],
+    "z": [
+     10.2,
+     11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket foot 1",
+    "area": [
+     -24.299999999999997,
+     -23.799999999999997,
+     6.6000000000000005,
+     7.000000000000001
+    ],
+    "z": [
+     9.3,
+     10.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post 2",
+    "area": [
+     -23.799999999999997,
+     -23.5,
+     2.4,
+     3.4
+    ],
+    "z": [
+     2.8,
+     11
+    ],
+    "material": "sage",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post 3",
+    "area": [
+     -23.799999999999997,
+     -23.5,
+     -1.5,
+     -0.6
+    ],
+    "z": [
+     2.8,
+     11
+    ],
+    "material": "sage",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket 3",
+    "area": [
+     -25.0,
+     -23.799999999999997,
+     -1.25,
+     -0.8500000000000001
+    ],
+    "z": [
+     10.2,
+     11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket foot 3",
+    "area": [
+     -24.299999999999997,
+     -23.799999999999997,
+     -1.25,
+     -0.8500000000000001
+    ],
+    "z": [
+     9.3,
+     10.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post 4",
+    "area": [
+     -23.799999999999997,
+     -23.5,
+     -5.2,
+     -4.3
+    ],
+    "z": [
+     2.8,
+     11
+    ],
+    "material": "sage",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post 5",
+    "area": [
+     -23.799999999999997,
+     -23.5,
+     -9.3,
+     -8.5
+    ],
+    "z": [
+     2.8,
+     11
+    ],
+    "material": "sage",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket 5",
+    "area": [
+     -25.0,
+     -23.799999999999997,
+     -9.1,
+     -8.700000000000001
+    ],
+    "z": [
+     10.2,
+     11
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket foot 5",
+    "area": [
+     -24.299999999999997,
+     -23.799999999999997,
+     -9.1,
+     -8.700000000000001
+    ],
+    "z": [
+     9.3,
+     10.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door 1",
+    "wall": "front",
+    "at": -23.52,
+    "px": [
+     "photo-0",
+     736,
+     665,
+     794,
+     864
+    ],
+    "glass_from": 0.38,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door 2",
+    "wall": "front",
+    "at": -23.52,
+    "px": [
+     "photo-0",
+     850,
+     665,
+     900,
+     857
+    ],
+    "glass_from": 0.38,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door 3",
+    "wall": "front",
+    "at": -23.52,
+    "px": [
+     "photo-0",
+     948,
+     665,
+     991,
+     854
+    ],
+    "glass_from": 0.38,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door 4",
+    "wall": "front",
+    "at": -23.52,
+    "px": [
+     "photo-0",
+     1041,
+     665,
+     1086,
+     848
+    ],
+    "glass_from": 0.38,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail left",
+    "line": [
+     [
+      -24.4,
+      7.2,
+      2.7
+     ],
+     [
+      -26.8,
+      7.2,
+      0.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "clay",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail middle",
+    "line": [
+     [
+      -24.4,
+      -1.2,
+      2.7
+     ],
+     [
+      -26.8,
+      -1.2,
+      0.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "clay",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail right",
+    "line": [
+     [
+      -24.4,
+      -9.3,
+      2.7
+     ],
+     [
+      -26.8,
+      -9.3,
+      0.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "clay",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#8fb0a6",
+   "trim": "#dfe0dc",
+   "frame": "#4a4744",
+   "door": "#2f2c2a",
+   "roof": "#5b5c62",
+   "clay": "#8a4a3c",
+   "sage": "#8aa69c",
+   "shingles": "#6b5a55"
+  },
+  "openings": [
+   {
+    "on": "front bay left",
+    "px": [
+     [
+      458,
+      273,
+      549,
+      462
+     ],
+     [
+      358,
+      268,
+      431,
+      468
+     ],
+     [
+      594,
+      286,
+      640,
+      481
+     ],
+     [
+      459,
+      606,
+      550,
+      806
+     ],
+     [
+      357,
+      606,
+      431,
+      812
+     ],
+     [
+      594,
+      610,
+      646,
+      806
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      775,
+      327,
+      875,
+      498
+     ],
+     [
+      970,
+      345,
+      1061,
+      508
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay right",
+    "px": [
+     [
+      1271,
+      350,
+      1356,
+      506
+     ],
+     [
+      1183,
+      350,
+      1262,
+      508
+     ],
+     [
+      1292,
+      620,
+      1375,
+      800
+     ],
+     [
+      1204,
+      620,
+      1274,
+      785
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     3,
+     2
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     30
+    ],
+    "color": "#e2dfd6",
+    "wall": "left"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     30
+    ],
+    "color": "#e2dfd6",
+    "wall": "right"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     30
+    ],
+    "color": "#e2dfd6",
+    "wall": "back"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     30
+    ],
+    "color": "#e2dfd6"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     13.1
+    ],
+    "color": "#8a4a3c",
+    "wall": "front"
+   },
+   {
+    "on": "A",
+    "z": [
+     13.1,
+     13.9
+    ],
+    "color": "#dfe0dc",
+    "wall": "front"
+   },
+   {
+    "on": "A",
+    "z": [
+     24.2,
+     26.6
+    ],
+    "color": "#dfe0dc",
+    "wall": "front"
+   },
+   {
+    "on": "bay left",
+    "z": [
+     -5,
+     13.1
+    ],
+    "color": "#8a4a3c"
+   },
+   {
+    "on": "bay left",
+    "z": [
+     13.1,
+     13.9
+    ],
+    "color": "#dfe0dc"
+   },
+   {
+    "on": "bay left",
+    "z": [
+     24.2,
+     26.6
+    ],
+    "color": "#dfe0dc"
+   },
+   {
+    "on": "bay right",
+    "z": [
+     -5,
+     13.1
+    ],
+    "color": "#8a4a3c"
+   },
+   {
+    "on": "bay right",
+    "z": [
+     13.1,
+     13.9
+    ],
+    "color": "#dfe0dc"
+   },
+   {
+    "on": "bay right",
+    "z": [
+     24.2,
+     26.6
+    ],
+    "color": "#dfe0dc"
+   }
+  ],
+  "blank": [
+   "left bay left",
+   "left entry",
+   "right entry"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

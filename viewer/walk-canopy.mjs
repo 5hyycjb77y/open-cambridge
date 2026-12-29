@@ -3,9 +3,10 @@
 // the small cells entering it need new geometry (and new GPU buffers).
 import * as T from "three";
 import { greenery, generateTreeSteps } from "./green.js";
+import { aerialCoverage, summerCanopy } from "./summer-canopy.mjs";
 import { canopyLight } from "./avenue-verge.mjs";
 import { dispose, disposeMaterials } from "./dispose.js";
-import { runSlices } from "./slices.mjs";
+import { runSlices, resumeSoon } from "./slices.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { uploadSteps } from "./walk-upload.mjs";
 
@@ -113,7 +114,7 @@ function leafVertex(i, target) {
 // that part of the crown is always covered. Wood follows the same lines at each level, so
 // complementary screen-door masks are enough there. They also fade whole trees at the far
 // edge. The middle level supplies stable shadows, even while walking through a transition.
-function blend(mesh, level, ranges, eye) {
+function blend(mesh, level, ranges, eye, summer) {
   const material = mesh.material, compile = material.onBeforeCompile, leaves = !!mesh.geometry.attributes.leafFade;
   // Leaves change over a long stretch. Wood keeps its dotted mask to a short one.
   const band = (k) => ranges[k] && [ranges[k][leaves ? 0 : 2] ?? ranges[k][0], ranges[k][1]];
@@ -146,7 +147,8 @@ function blend(mesh, level, ranges, eye) {
       shader.vertexShader.replace("#include <begin_vertex>", `
         #include <begin_vertex>
         float treeDistance = distance(treeRoot, treeEye);
-        ${cover}${change}`)
+        ${cover}${change}
+        ${summer ? `treeCoverage.y = max(treeCoverage.y, ${aerialCoverage});` : ""}`)
       .replace("#include <project_vertex>", `
         #include <project_vertex>
         // Reject entire invisible crowns before paying for leaf fragments.
@@ -160,7 +162,7 @@ function blend(mesh, level, ranges, eye) {
 
 // Each level, in feet: where its leaves start to change, where the level ends, and
 // where its wood starts to fade.
-export function streetCanopy(points, describe, compact) {
+export function streetCanopy(points, describe, compact, summer = false) {
   const ranges = compact ? [[14, 58, 32], [130, 210, 158], [555, 730]] : [[18, 78, 48], [190, 300, 235], [720, 1050]];
   const eye = new T.Vector2(), here = new T.Vector2(), last = new T.Vector2();
   let live = new Map(), center, pending = false, jump = false;
@@ -186,10 +188,11 @@ export function streetCanopy(points, describe, compact) {
       yield;
     }
     canopyLight(group);
+    if (summer) summerCanopy(group);
     for (const [key] of fresh) {
       const { level, meshes } = next.get(key);
       for (const mesh of meshes) {
-        blend(mesh, level, ranges, eye);
+        blend(mesh, level, ranges, eye, summer);
         mesh.geometry.computeBoundingSphere();
       }
       yield;
@@ -241,7 +244,7 @@ export function streetCanopy(points, describe, compact) {
         if (renderer) yield* uploadSteps(renderer, [temp]);
         return patches;
       }
-      const next = await runSlices(refill(), current, undefined, 3);
+      const next = await runSlices(refill(), current, resumeSoon, 3);
       if (!next || !current()) return;
       // A U-turn while the worker was busy can put the current blend
       // outside this refill. Keep the last complete window in that case.
