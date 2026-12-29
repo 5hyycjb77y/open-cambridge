@@ -159,4 +159,8 @@ export const sources = {
     "https://cha.harvard.edu/locations/cambridge/cha-macht-building",
     "16 Camelia Ave",
   ],
+  6445: [
+    "Grade VI · Eck MacNeely Architects",
+    "https://eckmacneelyarchitects.com/portfolio-item/sixth-grade-building-shady-hill-school/",
+  ],
 };

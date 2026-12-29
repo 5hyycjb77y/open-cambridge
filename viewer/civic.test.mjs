@@ -1862,3 +1862,72 @@ test("Macht's bending ramp and front stair meet beneath the portico", () => {
       assert.ok(entry.glass.filter((g) => g[5] === 3).every((g) => Math.abs(g[1] - floor - 0.39) < 0.001));
     }
 });
+
+test("Shady Hill VI fits the three monitors while leaving the original hip available", () => {
+  const { study, display, model } = rows.get(6445);
+  assert.equal(model.vertices.length, 96);
+  assert.equal(model.index.length, 186);
+  assert.equal(display.vertices.length, 144);
+  assert.equal(display.index.length, 246);
+  assert.ok(Math.abs(dimensions(display).h - 27.869) < 0.001);
+  const vertices = Array.from(model.vertices);
+  vertices[2] += 0.1;
+  const other = { ...model, vertices };
+  assert.equal(study.displayShape(other, dimensions(model)), other);
+  assert.equal(study.displayShape(model, dimensions(model)).vertices[2], display.vertices[2]);
+  const { walls } = JSON.parse(gunzipSync(read("walk/ancillaries.json.gz")));
+  const sites = new Map([[6445, study]]);
+  const changed = walls.filter(([id, kind, , line]) => stationWork(sites, id, kind, line));
+  assert.deepEqual(
+    changed.map((a) => a[0]),
+    [5965],
+  );
+  const [[id, kind, , line]] = changed;
+  assert.ok(!stationWork(new Map(), id, kind, line));
+  assert.ok(!stationWork(new Map([[6445, studies[6283]]]), id, kind, line));
+  assert.ok(!stationWork(sites, id, "FENCE", line));
+  assert.ok(!stationWork(sites, id, kind, line.with(0, line[0] + 1)));
+  assert.ok(!stationWork(sites, id, kind, line.slice(0, -2)));
+});
+
+test("Shady Hill VI reaches the door from the return stair and leaves the court at grade", () => {
+  const stairs = [
+    [45, -51.94],
+    [41.1, -51.94],
+    [30.9, -51.94],
+    [20.67, -51.94],
+    [20.67, -56.48],
+    [8.35, -56.48],
+  ];
+  checkApproaches(
+    6445,
+    [stairs, [...stairs].reverse()],
+    [
+      [40, -57],
+      [17, -60],
+      [44, -51],
+      [8.35, 2.86],
+    ],
+    [],
+  );
+  for (const mobile of [false, true])
+    for (const grade of [true, false]) {
+      const all = trace(6445, 20, mobile, grade);
+      const [front] = all;
+      assert.equal(all.length, 18);
+      assert.equal(front.f.walkLevel(8.35, -56.48), grade ? 10.016 : 6.83);
+      assert.deepEqual(
+        front.apron.flatMap(([, , mark, finish]) => (mark && finish ? [finish] : [])),
+        ["bed", "brick"],
+      );
+      assert.equal(front.glass.filter((g) => g[5] === 3).length, 1);
+      assert.equal(all.filter((d) => d.f.base).length, 6);
+      assert.deepEqual(
+        all
+          .filter((d) => d.f.base)
+          .map((d) => d.glass.length)
+          .sort(),
+        [0, 0, 2, 2, 3, 4],
+      );
+    }
+});

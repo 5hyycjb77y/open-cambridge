@@ -34,6 +34,9 @@ SECTIONS = {
             "upper tread": (282, -29.4, 285, -28.2), "lower tread": (282, -13.8, 285, -12.2),
             "above upper stair": (282, -28.4, 285, -22.4),
             "above lower stair": (282, -22.4, 285, -15.4)}),
+    6445: (json.loads((ROOT / "viewer/civic/shady/sixth-roof.json").read_text())["wall"],
+           {"hood": (1, -2, 15, 1), "door": (3, 3, 14, 8), "deck": (17, -53, 28, -49),
+            "well": (24, -11, 38, 0), "stairs": (39, -55, 45, -49)}),
     8160: (json.loads((ROOT / "viewer/civic/macht-roof.json").read_text())["wall"],
            {"portico": (17, 2, 30, 8), "floor": (21, 3, 27, 7), "approach": (21, 11, 27, 15),
             "east ramp": (12, 2, 16, 5), "turn": (1, 2, 5, 5), "end ramp": (1, 18, 5, 22),
@@ -224,6 +227,9 @@ def compare():
                 check(s, t, z - base, roof)
             if i == 7296:
                 check_rink(s, t, z - base, roof)
+            if i == 6445:
+                from shady_roofs import sixth
+                sixth(s, t, z, roof)
             if i == 8160:
                 from macht_roof import check
                 check(s, t, z, roof)
@@ -252,6 +258,13 @@ def compare():
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 6445:
+                    # Keep the ground returns below the overhangs. The
+                    # walk behind this wing meets the floor above.
+                    sample = {"hood": (z > base + 9) & (z < base + 13),
+                              "door": abs(z - base) < 2, "well": z < base + 1,
+                              "deck": (z > base + 4) & (z < base + 9),
+                              "stairs": z < base + 3}[name]
                 if i == 8160:
                     # Separate the covered landing from its roof. The
                     # parapet strip excludes the white deck just below.

@@ -2,6 +2,15 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Shady Hill. Low planting inside the curved railing facing the brick court.
+  [6445, {
+    trees: [],
+    shrubs: [
+      [-7006, -2313.6, 2.1, 1.4], [-7003.1, -2313, 1.6, 1.3], [-7001.1, -2312.9, 2.1, 2.2],
+      [-6998.1, -2312.3, 2.2, 1.8], [-6994.2, -2311.4, 2.3, 2.4], [-6992.3, -2310.7, 2.6, 2.4],
+      [-6989.5, -2309.6, 2.5, 2.1], [-6987.8, -2308, 2.4, 1.8],
+    ],
+  }],
   // At the Upper School, the planting beside the entrance walk and
   // the beds around the existing courtyard trees.
   [6283, {

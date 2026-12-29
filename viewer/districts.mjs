@@ -217,6 +217,8 @@ export function stationWork(sites, id, kind, path) {
     const wall = civic.courtWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
   }
+  if (kind === "WALL" && id === 5965 && sites?.get(6445) === civic.studies[6445])
+    return path.length === civic.sixthWall.length && civic.sixthWall.every((x, i) => path[i] === x);
   if (kind === "WALL" && id === 6052 && sites?.get(14885) === civic.studies[14885])
     return path.length === civic.mosesWall.length && civic.mosesWall.every((x, i) => path[i] === x);
   if (kind === "WALL" && id === 4805 && sites?.get(18016) === civic.studies[18016])
