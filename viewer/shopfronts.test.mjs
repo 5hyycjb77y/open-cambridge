@@ -247,6 +247,8 @@ test("wall studies keep the existing roof surveys and site notes available", () 
     );
     if (!survey[row]) continue;
     assert.ok(useCityRoof(b, s), String(row));
+    const display = s.displayShape?.(shape, dimensions(shape)) ?? shape;
+    assert.equal(useCityRoof(b, s, display), row !== 10541, String(row));
     const counts = kit.building(b, shape, dimensions(shape), 0);
     const fitted = counts.fans + counts.generators + counts.housings + counts.arrays;
     assert.equal(fitted, survey[row][2].length, String(row));
@@ -275,7 +277,7 @@ test("each special street view starts on a mapped road and aims into the selecte
     assert.ok(road,String(row));
     if ([6990, 7140, 7282, 7290, 16715].includes(row)) assert.equal(nav.sample(road).name, "Cambridge St");
     else if (row === 10288 || row === 10444) assert.equal(nav.sample(road).name, "Huron Ave");
-    else if (row === 16803) assert.equal(nav.sample(road).name, "Concord Ave");
+    else if (row === 16803 || row === 10541) assert.equal(nav.sample(road).name, "Concord Ave");
     else if (row === 17038) assert.equal(nav.sample(road).name, "Broadway");
     else assert.match(nav.sample(road).name,/^(Smith Pl|Fawcett St)$/);
     const at = roofAt({...f,roof});
@@ -880,6 +882,64 @@ test("The 148 Huron shop doors sit behind splayed glass on either side of a pane
     assert.equal(columns.filter(([, , d]) => d < -15).length, mode.fine ? 2 : 0);
     assert.ok(boxes.some(([, y, , w, h]) => w > 14 && w < 15 && Math.abs(y + h - 35.715) < 0.01));
   }
+});
+
+test("The Concord courtyard opens only on the measured commercial solid", () => {
+  const { shape, s, b, frames } = cases.get(10541);
+  const old = structuredClone(shape);
+  const display = s.displayShape(shape, dimensions(shape));
+  assert.deepEqual(shape, old);
+  assert.notEqual(display, shape);
+  assert.ok(useCityRoof(b, s, shape));
+  assert.equal(useCityRoof(b, s, display), false);
+  assert.deepEqual(
+    survey[10541][2].map((q) => q[1]),
+    [7206],
+  );
+  for (const k of ["vertices", "index"]) {
+    const other = structuredClone(shape);
+    other[k][2]++;
+    const stale = s.displayShape(other, dimensions(other));
+    assert.equal(stale, other);
+    assert.ok(useCityRoof(b, s, stale));
+  }
+  // Check the steps between roof levels and the underside as well as
+  // the outer walls. Every edge is paired with its reverse exactly once.
+  const edges = new Map();
+  for (let i = 0; i < display.index.length; i += 3) {
+    for (let j = 0; j < 3; j++) {
+      const a = display.index[i + j],
+        b = display.index[i + ((j + 1) % 3)];
+      const id = a + ":" + b;
+      assert.ok(a !== b && b * 3 < display.vertices.length && !edges.has(id));
+      edges.set(id, b + ":" + a);
+    }
+  }
+  for (const reverse of edges.values()) assert.ok(edges.has(reverse));
+  const front = frames[0],
+    at = roofAt(front);
+  assert.equal(at(15, 48), -Infinity);
+  assert.ok(Math.abs(at(33.46, 48) - 28.753) < 0.003);
+  assert.ok(at(27.58, 37.01) > 25);
+  assert.ok(Math.abs(at(40.123, 28) - 15.98) < 0.003);
+  const side = frames.find((q) => Math.abs(q.w - 30.234) < 0.01);
+  for (const mode of [close, { fine: false, mobile: true, dist: 332 }]) {
+    const { panes, boxes, columns } = trace(front, s, mode);
+    const returns = panes.filter((q) => Math.abs(q[7]) > 1.46 && q[2] < 0);
+    assert.equal(returns.length, 2);
+    assert.ok(returns[0][7] * returns[1][7] < 0);
+    assert.ok(panes.some((q) => q[5] === 7 && q[2] < -2.17));
+    const rear = trace(side, s, mode);
+    assert.equal(rear.panes.filter((q) => q[1] > 17).length, 5);
+    assert.ok(rear.panes.some((q) => q[3] === 3.028 && q[1] < 11));
+    const units = boxes.filter((q) => q[6] === 0x70757a && q[2] === -14.779);
+    assert.equal(units.length, mode.fine ? 4 : 0);
+    for (const [x, y, d] of units) assert.ok(Math.abs(y + 0.144 - at(x, -d)) < 0.002);
+    assert.equal(columns.filter((q) => q[2] === -21.137).length, mode.fine ? 2 : 0);
+  }
+  const noRoof = trace(front, s, { ...close, roof: [] });
+  assert.ok(!noRoof.boxes.some((q) => q[2] === -14.779));
+  assert.ok(!noRoof.columns.some((q) => q[2] === -21.137));
 });
 
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {

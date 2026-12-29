@@ -13,8 +13,10 @@ const cells = [0x263d5c, 0x2a4465, 0x23384d, 0x324e69];
 
 // A district can own the walls while the City mesh still supplies the roof.
 // A different height or a suspended structure invalidates the fitted plane.
-export function useCityRoof(b, design) {
-  return !!b.business && !(design?.height || design?.peak || design?.supported || design?.soffit);
+export function useCityRoof(b, design, display) {
+  // A later court and gable can replace the plane that held a fan.
+  // Only the accepted drawing copy marks a roof as replaced.
+  return !!b.business && !(design?.height || design?.peak || design?.supported || design?.soffit || display?.replacementRoof);
 }
 
 // No geometry or materials are cached per building. Each block gets at

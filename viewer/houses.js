@@ -627,7 +627,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // On the Avenue only unclaimed side and rear planes receive relief.
     const walls = closeWork && !view.detailed ?
       workWalls.building(view, faces, levels, style, distance, streets) : null;
-    const equipment = official && !own && !plain && !replaceFront && !aux && useCityRoof(b, design)
+    const equipment = official && !own && !plain && !replaceFront && !aux && useCityRoof(b, design, display)
       ? workRoofs.building(b, shape, size, trimDistance) : null;
     const edge = closeWork && !housing ?
       roofs.building({...b, homeDetail:true}, shape, size, trimDistance, style) : null;

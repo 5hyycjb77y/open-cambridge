@@ -13,6 +13,8 @@ import { secondary } from "./joinery.mjs";
 const views = {
   // Look back along Huron to see both returns and the hanging sign.
   10444: [-5060,1684,-5018,1691],
+  // Look between the street trees toward the deep entrance at 221.
+  10541: [-5306,1701,-5310,1733],
   // The cleaner's entrance sits on the small diagonal between the
   // Huron and Concord shops. The ordinary lot view centers a pole.
   16803: [-5166,1614,-5205,1602],
