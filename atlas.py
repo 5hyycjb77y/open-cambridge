@@ -80,6 +80,7 @@ def main():
     # Linked by addresses.py. Embedded so that search works offline.
     found=base64.b64encode((ROOT/'walk/addresses.json.gz').read_bytes()).decode()
     permits=base64.b64encode((ROOT/'walk/permits.json.gz').read_bytes()).decode()
-    html=(V/'page.html').read_text().replace('@@JS@@',script).replace('@@LICENSE@@',lic).replace('@@ADDRESSES@@',found).replace('@@PERMITS@@',permits).replace('@@B64@@',tmp.read_text())
+    junctions=subprocess.check_output(['node','atlas-junctions.mjs'],cwd=V,text=True)
+    html=(V/'page.html').read_text().replace('@@JS@@',script).replace('@@LICENSE@@',lic).replace('@@ADDRESSES@@',found).replace('@@PERMITS@@',permits).replace('@@B64@@',tmp.read_text()).replace('@@JUNCTIONS@@',junctions)
     (ROOT/'Cambridge.html').write_text(html)
 if __name__=='__main__':main()
