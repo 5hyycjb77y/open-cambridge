@@ -110,7 +110,7 @@ def relative(g, xy, form, angle, rise, distance):
     return np.zeros(len(xy))
 
 
-def returns(g, scan, peak, seat):
+def returns(g, scan, peak, seat, *, inset=1.2):
     ground = scan[scan[:, 3] == 2]
     ground = ground[geo.contains_xy(g.buffer(8), *ground[:, :2].T)]
     if len(ground) < 22:
@@ -118,7 +118,7 @@ def returns(g, scan, peak, seat):
     datum = np.median(ground[:, 2])
     if abs(datum - seat) > 2:
         return
-    inside = geo.contains_xy(g.buffer(-1.2), *scan[:, :2].T)
+    inside = geo.contains_xy(g.buffer(-inset), *scan[:, :2].T)
     # Include low returns in the gap test before dropping any outliers.
     valid = (scan[:, 4] == scan[:, 5]) & (scan[:, 3] >= 1) & (scan[:, 3] <= 6)
     q = scan[inside & valid]

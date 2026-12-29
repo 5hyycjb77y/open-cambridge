@@ -21,6 +21,7 @@ from facets import fit_facets
 from fit import read, rectangle, rotation
 from folded import fit_folds
 from grade import fit_at_grade, move_eaves
+from ridgeline import fit_ridgeline
 from roof_colors import match, measure, patch
 from roof_fit import models, plane, top
 from slopes import fit_slopes
@@ -179,7 +180,9 @@ def reviewed(b, record, frames):
         result.append(material)
     if "readings" in record:
         g = ROOFS["footprint"](b)
-        if material == "folded" or "slopes" in record or "folds" in record:
+        if material == "folded" or any(
+            k in record for k in ("slopes", "folds", "ridgeline")
+        ):
             # The measured panel direction can differ from the long
             # footprint axis, particularly over a recessed bay or a
             # skew outline like the one at 86 Wendell.
@@ -345,7 +348,15 @@ def drawings(cache, flights):
             continue
         scan = np.load(cache / "outbuildings" / f"{n}.npy")
         if n in graded:
-            if "folds" in review[n]:
+            if "ridgeline" in review[n]:
+                fit = fit_ridgeline(
+                    buildings[n],
+                    scan,
+                    original[n],
+                    review[n]["mesh"],
+                    review[n]["ridgeline"],
+                )
+            elif "folds" in review[n]:
                 fit = fit_folds(
                     buildings[n],
                     scan,

@@ -1,12 +1,14 @@
 import { current } from "../homes/identity.mjs";
 import crowns from "./crowns.json" with { type:"json" };
 
-// Only these two supplemental trunks reach into a surveyed wall.
+// These supplemental trunks reach into a surveyed wall.
 // Row, original position and offset in tenths of a foot. Keep the
 // tree lookup and collision grid at the same illustrated location.
 const trunkFits={
   6068:[1506,-81372,1452,-16,-4], // 40 Grozier, in the gap to 89 Larch
   12758:[1699,-50535,5816,-5,-3], // 17 Buckingham, toward the low vegetation
+  20889:[584,7262,-27892,2,6], // 340 Harvard, just clear of the north wall
+  6662:[2043,-78629,18014,-18,-4], // 242 Lakeview, west of the eave
 };
 
 // Match the position and the complete yard estimate before fitting
@@ -36,6 +38,9 @@ export function clearYardDoors(inventory, shapes, yards, points) {
     // Limit the northwest, west and southwest reaches to 4, 3 and
     // 3.5 ft. Raising the base alone still leaves a limb in the trim.
     if (key==="15018" && building===1756) row.splice(6,3,8,6,7);
+    // 42 Parker. The east ray meets the shed after 8 ft. Keep the
+    // eastern reach to 6 ft, including on the distant leaf cards.
+    if (key==="13963" && building===1668) row[3]=12;
     shapes.rows[i]=row;
   }
 }

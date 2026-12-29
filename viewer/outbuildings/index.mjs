@@ -31,6 +31,8 @@ export function outbuilding(b,lots,model) {
     url:"https://github.com/burhanazeem/open-cambridge/tree/main/viewer/outbuildings",
     note:(level?.sections ? "The illustrated "+form+" roof follows the 2021 USGS laser scan. "+
         "The joins are estimated. Its peak is "+level.peak.toFixed(2)+" ft above Walk’s terrain. Geometry keeps the City height. " :
+      level?.feet ? "The illustrated "+level.form+" roof fits the 2021 USGS laser scan over the City walls. "+
+        "Its peak is "+level.peak.toFixed(2)+" ft above Walk’s terrain. Geometry keeps the original City roof. " :
       level?.planes ? "Each slope of this illustrated "+form+" roof follows the 2021 USGS laser scan. "+
         "Its peak is "+level.peak.toFixed(2)+" ft above Walk’s terrain. Geometry keeps the City height. " :
       level?.facets ? "The illustrated roof slopes follow the 2021 USGS laser scan. "+
@@ -65,7 +67,8 @@ export function finishOutbuilding(b,faces,yard,batch,fine,riseAt,next,lines) {
       // related house informs the palette, not a date for this solid.
       // On a lower addition the highest section can be well behind the
       // drive. Use the fitted edge over the opening for this choice.
-      const head=drawings[row][8]?.sections ? yard.rake.at(point(f,door.x)) : b[6]?.[4] ?? b[1];
+      const level=drawings[row][8];
+      const head=level?.sections || level?.feet ? yard.rake.at(point(f,door.x)) : b[6]?.[4] ?? b[1];
       const clearance=head-door.top;
       p.leaves=clearance>3.1 && yard.form!=="flat" &&
         (door.width<10 || /VICTORIAN|TUDOR/.test(p.style));
