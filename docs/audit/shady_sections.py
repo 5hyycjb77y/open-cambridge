@@ -74,6 +74,13 @@ SECTIONS = {
             "toe": (43.5, -49.5, 47, -44.43), "walk": (43.5, -53.5, 47, -50),
             "west step": (-8.88, -15.79, -5.1, -13.7), "west path": (-9, -9.8, -5, -6),
             "east step": (46, -15.3, 50, -13.38), "east path": (46, -10, 50, -6)}),
+    6629: (wall("third"),
+           {"west ridge": (0, -14.65, 23, -13.57), "east ridge": (-47.6, -61, -46.55, -24),
+            "former box": (-26.5, 2.25, -20.5, 8.5), "west porch": (40, -16.5, 43, -12.5),
+            "deck": (2, 3, 14, 20), "head": (-7, 23, -4, 28.7), "mid": (-15, 23, -12, 28.7),
+            "toe": (-23, 23, -20, 28.7), "bow": (23.5, 14, 25, 20),
+            "yardarm": (5, 15, 9, 21), "hood": (-55, 27, -29, 34),
+            "court": (-14, -42, -7, -37.5), "side": (-30, -46, -27, -42)}),
     6489: (wall("fourth"),
            {"east ridge": (-43, -19, -38, -17.75), "central ridge": (-22, -18.7, -8, -17.6),
             "west ridge": (8, -18.6, 14, -17.3), "porch": (-19, 3.5, -11.5, 6.7),
@@ -93,7 +100,7 @@ SECTIONS = {
 
 def check(i, s, t, z, roof, base, cls, footprint):
     from shady_roofs import (sixth, seventh, eighth, flex, classroom, admissions, green,
-                             beehive, beginners, kindergarten, second, fourth, fifth)
+                             beehive, beginners, kindergarten, second, third, fourth, fifth)
     studies = {6185: second, 6195: beehive, 6216: seventh, 6269: beginners, 6361: eighth, 6380: flex,
                6443: classroom, 6445: sixth, 6458: kindergarten, 6592: green}
     if i == 6421:
@@ -110,6 +117,8 @@ def check(i, s, t, z, roof, base, cls, footprint):
         over = plant & strip & (t >= -35.97) & (t < -17.25) & (z > base + 6)
         assert over.sum() == 212 and z[over].min() > base + 21
         return fifth(s, t, z, roof, footprint)
+    if i == 6629:
+        return third(s, t, z, roof, footprint)
     if i == 6489:
         return fourth(s, t, z, roof, footprint)
     if i == 6551:
@@ -181,6 +190,13 @@ def samples(i, name, z, base, roof):
         sample = roof if name.endswith("ridge") or name == "skylight" else (z > 10) & (z < 15)
     elif i == 6421:
         sample = roof if name in ("south ridge", "light", "eave", "north light") else abs(z - base) < 3
+    elif i == 6629:
+        if name.endswith("ridge") or name == "former box":
+            sample = roof
+        else:
+            low, high = {"west porch": (10, 14), "hood": (7, 11), "yardarm": (14, 16),
+                         "bow": (4.4, 7.5)}.get(name, (-2, 3))
+            sample = (z > base + low) & (z < base + high)
     elif i == 6489:
         sample = roof if name.endswith("ridge") else abs(z - base) < 3
     elif i == 6551:

@@ -96,7 +96,9 @@ def section(row, path, wall, old, faces, new, x, z, h, held, write, remove=(), a
     # Score the rounded coordinates actually used by Walk.
     for i, u, v, level in changed:
         new[i] = [u if u is not None else old[i, 0], v if v is not None else old[i, 1], level]
-    revised = np.vstack([np.delete(faces, remove, axis=0), add]) if add else faces
+    revised = np.delete(faces, remove, axis=0) if len(remove) else faces
+    if len(add):
+        revised = np.vstack([revised, add])
     compare(row, x, z, h, held, (old, faces), (new, revised))
     if write:
         path.write_text(json.dumps(record) + "\n")

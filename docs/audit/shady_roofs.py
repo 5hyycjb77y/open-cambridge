@@ -642,3 +642,67 @@ def fifth(s, t, height, roof, footprint, write=False):
              [100, 101, 86], [84, 100, 86]]
     section(6421, FOLDER / "fifth-roof.json", FIFTH, old, faces, new,
             x, z, h, held, write, remove=[93, 94], add=added)
+
+
+THIRD = [-6716.1382, -2162.5155, -.9785, -.2064]
+
+
+def third(s, t, height, roof, footprint, write=False):
+    """Register the hips of 502 independently on opposite sides of the courtyard."""
+    import shapely as geo
+    from shapely.affinity import affine_transform, translate
+
+    old, faces = city_mesh(6629, THIRD)
+    assert old.shape == (83, 3) and faces.shape == (156, 3)
+    x, z, h = s[roof], t[roof], height[roof] - 12.0078
+    held = (x + .721*z) % 6 < 2
+
+    def pitch(l, d, r, b):
+        return plane(x, z, h, ~held & (x > l) & (z > d) & (x < r) & (z < b))
+
+    # Intersect the east pair at the side door and the west pair
+    # in the middle of the straight run between the two hips.
+    a, b, c = pitch(-58, -60, -48, -24) - pitch(-46, -61, -36, -48)
+    dx = (42*b - c)/a - old[79, 0]
+    a, b, c = pitch(1, -11, 22, -3) - pitch(1, -22, 22, -15)
+    dz = -(14*a + c)/b - old[66, 1]
+    assert -1.5 < dx < -1.1 and -1.3 < dz < -.9
+    aligned = old.copy()
+    # The west end and the short return at the north ramp already
+    # match the footprint across the path. Ease the displacement
+    # out over the last classroom and keep that return in place.
+    aligned[:, 0] += dx*np.clip((23.3-old[:, 0])/23.3, 0, 1)
+    aligned[[52, 54, 55, 56], 0] = old[[52, 54, 55, 56], 0]
+    aligned[:, 1] += dz
+
+    x0, y0, u, v = THIRD
+    plan = affine_transform(translate(footprint, -(761000+x0), -(2963000+y0)), [u, v, v, -u, 0, 0])
+
+    def overlap(model):
+        shadow = geo.union_all([geo.Polygon(model[tri, :2]).buffer(0) for tri in faces])
+        return shadow.intersection(plan).area / shadow.union(plan).area
+
+    before, after = map(overlap, (old, aligned))
+    print(f"6629 ridge offsets ({dx:.3f}, {dz:.3f}) ft, overlap {before:.1%} → {after:.1%}", file=sys.stderr)
+    assert after > .96 and after > before
+    # A separate ten-face box over the northern slope in the old
+    # model. First building returns now lie on the roof beneath it.
+    removed = [*range(2, 10), 79, 80]
+    assert set(faces[removed].flatten()) == set(range(6, 14))
+    box = (x > -26.5) & (x < -20.5) & (z > 2.25) & (z < 8.5)
+    roof_only = np.delete(faces, removed, axis=0)
+    assert not np.isin(roof_only, np.arange(6, 14)).any()
+    new = tied_levels(aligned, roof_only, x, z, h, held, [
+        [0, 1, 65, 60, 47, 45], [2, 43, 66], [3, 4, 79], [5, 41, 42],
+        [14, 16, 19, 21, 24, 26, 28, 30, 32, 34, 36, 38],
+        [49, 51], [54, 56, 58], [53, 59, 82], [67, 70, 72, 75, 77, 78],
+        [22, 80], [74, 81],
+    ], limit=2.25)
+    returns = surface(new, roof_only, x[box], z[box])
+    assert box.sum() > 15 and max(abs(returns-h[box])) < .4
+    # The west porch is outside both roof surfaces. Report its
+    # separate section and keep both points out of the comparison.
+    beyond = ~np.isfinite(surface(old, faces, x, z))
+    assert beyond.sum() == 2 and min(x[beyond]) > 40
+    section(6629, FOLDER / "third-roof.json", THIRD, old, faces, new,
+            x, z, h, held, write, remove=removed)

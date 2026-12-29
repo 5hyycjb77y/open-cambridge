@@ -59,6 +59,7 @@ import { kindergarten } from "./shady/kindergarten.mjs";
 import { second } from "./shady/second.mjs";
 import { fourth } from "./shady/fourth.mjs";
 import { fifth } from "./shady/fifth.mjs";
+import { third } from "./shady/third.mjs";
 
 const schedule = {
   3438: plaza,
@@ -85,6 +86,7 @@ const schedule = {
   6492: anthony,
   6551: admissions,
   6592: administration,
+  6629: third,
   6865: swiss,
   7047: nicholas,
   7221: northCampus,

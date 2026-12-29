@@ -199,4 +199,8 @@ export const sources = {
     "Cambridge Assessing · Shady Hill School",
     "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/03/54/77.jpg",
   ],
+  6629: [
+    "Shady Hill School · Grade III boat",
+    "https://bbk12e1-cdn.myschoolcdn.com/22/photo/orig_photo2369579_13271786.JPG",
+  ],
 };

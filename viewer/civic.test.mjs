@@ -142,6 +142,7 @@ test("terrain, mobile detail and distance retain valid shapes and bounded orname
   const tops = {
     3438: 8.5, // plaza railings
     6089: 63.11, // tower parapet
+    6629: 22.83, // mast at the Grade III deck
     8517: 27.57, // chimney
     9581: 30.6, // mechanical equipment
     12741: 119.1, // cross
@@ -2917,4 +2918,101 @@ test("504 follows the north rail and both independent southern stair spurs", () 
       (f) => f.walkLevel && f.bearing < 180 && f.w < 10.2 === east,
     );
   }
+});
+
+test("502 keeps the old box only in Geometry and follows one rim round the Grade III deck", () => {
+  const { study, model, display } = rows.get(6629);
+  const box = (i) => i >= 6 && i < 14;
+  assert.notEqual(model, display);
+  assert.equal(display.index.length, 146 * 3);
+  assert.ok(!display.index.some(box));
+  assert.equal(model.index.filter(box).length, 30);
+  const changed = { ...model, vertices: Array.from(model.vertices) };
+  changed.vertices[34] += 0.161;
+  assert.equal(study.displayShape(changed, dimensions(model)), changed);
+  for (const [dist, mobile] of [
+    [12, false],
+    [24, true],
+    [154, true],
+    [300, false],
+  ]) {
+    const {
+      column,
+      form,
+      box: solids,
+      f: { walkLevel },
+    } = trace(6629, dist, mobile).find(({ f }) => f.front);
+    const mast = column.find(([, , , width, h]) => Math.abs(width - 0.36) < 0.001 && h > 19);
+    assert.ok(mast && Math.abs(mast[1] + mast[4] - 22.57) < 0.01);
+    assert.equal(walkLevel(mast[0], mast[2]), 2.17);
+    assert.equal(solids.filter((a) => a[6] === 0x275786).length, 1);
+    const rim = form.flatMap(([path]) => path).filter(([x, , z]) => x > 25.94 && Math.abs(z - 17.822) < 0.01);
+    assert.ok(rim.some(([, y]) => Math.abs(y - 7.08) < 0.002));
+    assert.ok(!rim.some(([, y]) => y <= 2.17));
+    assert.equal(walkLevel(24.14, 17.816), 2.17);
+    assert.equal(walkLevel(25.141, 17.816), undefined);
+  }
+});
+
+test("The ramps and courtyard at 502 stay open, and the west path stops before the porch", () => {
+  checkApproaches(
+    6629,
+    [
+      [
+        [-27.237, 41],
+        [-27.237, 26.71],
+        [3, 26.71],
+        [10.491, 25],
+        [15.81, 18.33],
+        [8.399, 8.578],
+        [6.59, 3.12],
+        [25.64, 3.12],
+      ],
+    ],
+    [
+      [-35.34, 26.2],
+      [-11.49, 31.8],
+      [21.18, 9.415],
+      [12.52, 31.592],
+      [9.24, 33.1],
+    ],
+    [
+      [-26.11, 26.72, 1.435],
+      [-11.69, 26.72, 1.888],
+      [5, 17, 2.17],
+      [13.121, 13.05, 2.17],
+    ],
+    (f) => f.front,
+  );
+  const court = trace(6629).find(({ f }) => f.walkLevel && f.w < 10);
+  assert.ok(Math.abs(court.f.walkLevel(18.13, 6.14) - 0.323) < 0.01);
+  const { f: porch, box } = trace(6629).find(({ f }) => f.w > 26 && f.w < 28 && f.bearing > 255 && f.bearing < 262);
+  assert.equal(porch.walkLevel, undefined);
+  assert.equal(box.filter(([, , , , , , color]) => color === 0xb7b3ad).length, 3);
+  const walls = createWalls([rows.get(6629).b]);
+  const at = (d) => [porch.X + 13.58 * porch.u + d * porch.v, porch.Y + 13.58 * porch.v - d * porch.u];
+  const [x, z] = walls.move(...at(10), -8 * porch.v, 8 * porch.u);
+  const stop = (x - porch.X) * porch.v - (z - porch.Y) * porch.u;
+  assert.ok(stop > 6.05 && stop < 6.41);
+  checkApproaches(
+    6629,
+    [
+      [
+        [-15.1, 6.12],
+        [4.65, 6.12],
+        [4.65, 2.781],
+      ],
+      [
+        [4.546, 6.324],
+        [21.342, 6.324],
+      ],
+    ],
+    [
+      [2.91, 9.142],
+      [-4.616, 3.116],
+      [20.67, 10.123],
+    ],
+    [[4.53, 0.521, 0.642]],
+    (f) => f.walkLevel && f.w < 10,
+  );
 });
