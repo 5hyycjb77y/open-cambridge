@@ -1,4 +1,5 @@
 import { cambridgeClock } from "../traffic/model.mjs";
+import { finishNow } from "./slices.mjs";
 
 // The shared traffic clock resolves the time zone to whole seconds.
 // Keep the same instant's fraction for a smooth walking pose.
@@ -58,6 +59,13 @@ function track(xy) {
   return { points, length, sample };
 }
 
+// Estimate a tangent from samples on either side, also at a corner or endpoint.
+function heading(line, station, reverse, bus) {
+  const look = (bus ? 10 : 3) * (reverse ? -1 : 1);
+  const [a, b] = line.sample(station - look), [c, e] = line.sample(station + look);
+  return Math.atan2(c - a, e - b);
+}
+
 // Same positions for a background walker and for the camera that follows.
 export function travelPath(leg, start = 0) {
   const { line, reverse, seconds, title, bus } = leg, speed = line.length / seconds;
@@ -69,9 +77,9 @@ export function travelPath(leg, start = 0) {
       return { x: p.x, y: p.y, d, travel: p.travel, effort: p.effort, heading: -p.yaw,
         speed: elapsed < duration ? leg.pace * p.effort : 0, street: title, done: elapsed === duration };
     }
-    const station = reverse ? line.length - d : d, look = (bus ? 10 : 3) * (reverse ? -1 : 1);
-    const [x, y] = line.sample(station), [a, b] = line.sample(station - look), [c, e] = line.sample(station + look);
-    return { x, y, d, heading: Math.atan2(c - a, e - b), speed: elapsed < duration ? speed : 0, street: title, done: elapsed === duration };
+    const station = reverse ? line.length - d : d;
+    const [x, y] = line.sample(station);
+    return { x, y, d, heading: heading(line, station, reverse, bus), speed: elapsed < duration ? speed : 0, street: title, done: elapsed === duration };
   }
   return { at, duration, length: speed * duration };
 }
@@ -79,9 +87,9 @@ export function travelPath(leg, start = 0) {
 const first = ["Jules", "Ashley", "Jordan", "Noor", "Ren", "Alex", "Kit", "Sam", "Lee", "Riley", "Sky", "Taylor", "Robin", "Dee", "Harper", "Mika"];
 const jobs = ["Teacher", "Cook", "Engineer", "Biologist", "Designer", "Nurse", "Librarian", "Lab assistant", "Cashier", "Researcher", "Accountant", "Technician"];
 const errands = ["See a friend", "Pick up groceries", "Meet for coffee", "Take a break", "Run an errand"];
-function profile(route, id, seconds) {
+function profile(route, id, out, back, seconds) {
   const { kind, home, destination, line } = route;
-  const [out, back] = plan(id, kind, seconds), name = first[Math.floor(unit(id) * first.length)];
+  const name = first[Math.floor(unit(id) * first.length)];
   const job = jobs[Math.floor(unit(id + 392) * jobs.length)];
   const purpose = kind === "work" ? "Work" : kind === "bus" ? "Bus to work" : errands[id % errands.length];
   return { name, job, id, kind, legs: [
@@ -97,9 +105,13 @@ export function storyResident(records) {
   }) };
 }
 
+export function createDailyLife(data, streetAt) {
+  return finishNow(dailyLifeSteps(data, streetAt));
+}
+
 // Index routes once in travel order. A route crossing a cell several times
 // still has one entry. A camera query only evaluates cohorts near that block.
-export function createDailyLife({ routes, story }, streetAt = () => "") {
+export function* dailyLifeSteps({ routes, story }, streetAt = () => "") {
   // Preserve the existing hand-fitted sidewalk and jogging loops. Cache only
   // their fixed features. Playback must snapshot both clocks at selection.
   const lines = new WeakMap();
@@ -131,6 +143,9 @@ export function createDailyLife({ routes, story }, streetAt = () => "") {
     change[b % 1440]--;
     if (b >= 1440) midnight++;
   }
+  // Let Walk handle input and paint while the index is being built. Only the
+  // completed index is visible to the street and the Follow a neighbor panel.
+  let built = 0;
   for (const [kind, home, destination, xy] of routes) {
     const line = track(xy), n = tally[kind] ?? 0;
     const size = Math.floor((n + 1) * totals[kind] / count[kind]) - Math.floor(n * totals[kind] / count[kind]);
@@ -140,7 +155,10 @@ export function createDailyLife({ routes, story }, streetAt = () => "") {
       const [x, y] = line.sample(d);
       index.add(key(Math.floor(x / width), Math.floor(y / width)));
     }
-    const route = { line, home, destination, kind, times: new Uint32Array(size * 3), begin: serial, end: serial + size, last: -1 };
+    const route = {
+      line, home, destination, kind, times: new Uint32Array(size * 3),
+      begin: serial, end: serial + size, last: -1, minuteEnd: -1, active: [],
+    };
     for (const cell of index) {
       if (!tiles.has(cell)) tiles.set(cell, []);
       tiles.get(cell).push(route);
@@ -154,27 +172,47 @@ export function createDailyLife({ routes, story }, streetAt = () => "") {
       add(out, duration);
       add(back, duration);
     }
+    if (++built % 16 === 0) yield;
   }
   for (let i = 0; i < 1440; i++) change[i] = midnight += change[i];
+  // Reuse one minute of candidates per route while the clock moves. Test actual
+  // departures and arrivals again at the exact frame time, in either direction.
+  function possible(route, minuteEnd) {
+    if (route.minuteEnd === minuteEnd) return route.active;
+    route.minuteEnd = minuteEnd;
+    const { times, active } = route;
+    active.length = 0;
+    for (let k = 0; k < times.length; k += 3) {
+      // At the end of this minute, a leg that intersects it has started at
+      // most its duration plus a minute ago, including through midnight.
+      const span = times[k + 2] + 60;
+      if (wrap(minuteEnd - times[k]) <= span || wrap(minuteEnd - times[k + 1]) <= span) active.push(k);
+    }
+    return active;
+  }
   let query = 0;
   function nearby(x, y, radius, now, visit, omit) {
     query++;
-    const reach = radius + 100;
+    const reach = radius + 100, minuteEnd = (Math.floor(now / 60) + 1) * 60;
     for (let i = Math.floor((x - reach) / width); i <= (x + reach) / width; i++) {
       for (let j = Math.floor((y - reach) / width); j <= (y + reach) / width; j++) {
         for (const route of tiles.get(key(i, j)) ?? []) {
           if (route.last === query) continue;
           route.last = query;
-          for (let id = route.begin; id < route.end; id++) {
+          for (const offset of possible(route, minuteEnd)) {
+            const id = route.begin + offset / 3;
             if (id === omit) continue;
-            const offset = (id - route.begin) * 3;
             const a = route.times[offset], b = route.times[offset + 1], seconds = route.times[offset + 2];
             const index = wrap(now - a) < seconds ? 0 : wrap(now - b) < seconds ? 1 : -1;
             if (index < 0) continue;
-            const elapsed = wrap(now - (index ? b : a)), resident = profile(route, id, seconds);
-            const p = travelPath(resident.legs[index]).at(elapsed);
-            if ((p.x - x) ** 2 + (p.y - y) ** 2 > radius ** 2) continue;
-            visit({ x: p.x, y: p.y, yaw: -p.heading, role: "walk", travel: p.d, effort: 1,
+            // Only a short portion of a long route is in range. Check the position
+            // before building an itinerary and looking both ways for a heading.
+            const elapsed = wrap(now - (index ? b : a)), { line } = route;
+            const travel = line.length / seconds * elapsed, station = index ? line.length - travel : travel;
+            const [east, north] = line.sample(station);
+            if ((east - x) ** 2 + (north - y) ** 2 > radius ** 2) continue;
+            const resident = profile(route, id, a, b, seconds), yaw = -heading(line, station, index === 1);
+            visit({ x: east, y: north, yaw, role: "walk", travel, effort: 1,
               fade: Math.min(1, elapsed, seconds - elapsed), resident, index, elapsed }, id);
           }
         }

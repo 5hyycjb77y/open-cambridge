@@ -188,7 +188,7 @@ import { bikeGraph, createRouter } from "./commute-route.mjs";
 import { bikePath, buildPath, createSurfaces } from "./commute-path.mjs";
 import { allowance, createCommute, drawnSpeed, nextBlock, rollBike, substeps, tripInstant, tripStatus, turnRate, duck, underBridge } from "./commute.mjs";
 import { createTripMap, drawRoute } from "./commute-map.mjs";
-import { createDailyLife, travelPath, localSeconds } from "./daily-life.mjs";
+import { dailyLifeSteps, travelPath, localSeconds } from "./daily-life.mjs";
 import { createDailyPanel } from "./daily-panel.mjs";
 import { dailyBus } from "./daily-bus.mjs";
 import { createCommutePanel } from "./commute-panel.mjs";
@@ -1291,12 +1291,19 @@ function getOff(message, dropOff) {
 let commute = null, commuteTools = {}, planned = null, ownCar = null,
   tripSky = null; // the moment a commute lights the scene for, in place of the visitor's sky
 const tripPaths = new WeakMap();
-let daily, dailyLoading, dailyPanel, coach;
+let daily, dailyLoading, dailyPanel, coach, dailyRequested = false;
 function loadDaily() {
-  dailyLoading ??= dataFile("walk/daily-life.json.gz?v=@@DAILY@@").then(data => {
-    daily = createDailyLife(data, (x, y) => nav.sample(nav.nearest(x, y)).name);
+  // Street life and the panel share one request. After a failure, opening the
+  // panel can retry without the render loop asking again on every frame.
+  dailyRequested = true;
+  dailyLoading ??= dataFile("walk/daily-life.json.gz?v=@@DAILY@@").then(async data => {
+    const steps = dailyLifeSteps(data, (x, y) => nav.sample(nav.nearest(x, y)).name);
+    daily = await runSlices(steps, () => true, resumeSoon);
     dirty = true;
     return daily;
+  }).catch(err => {
+    dailyLoading = null;
+    throw err;
   });
   return dailyLoading;
 }
@@ -1325,7 +1332,6 @@ function showDaily(hit) {
   if (network.mode) setNetwork("");
   if (utilities.mode) setUnderground("");
   $("views").open = false;
-  if (!daily) dailyLoading = null;
   dailyPanel.open(hit);
 }
 
@@ -4017,7 +4023,7 @@ function draw() {
   if (drops) drops.material.uniforms.street.value.set(y0, ...terrain.slopeAt(eastFt, -southFt));
   const moving = !roof && !state.plain && !utilities.mode && !network.mode &&
     !(trains?.visible && trains.xray) && $("activity").checked;
-  if (moving && !dailyLoading) loadDaily().catch(err => console.warn("Daily walks unavailable", err));
+  if (moving && !dailyRequested) loadDaily().catch(err => console.warn("Daily walks unavailable", err));
   streetMotion = !!(longView || daily) && moving;
   const dog = onFoot() && !kaiju && !fall && !state.plain && !costumed && walker.look.dog !== "none" && walker.look.dog;
   if (dog || streetMotion) {
