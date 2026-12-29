@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=51f2c32f8f" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=0b4eb2293e" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=12099d029356" />
@@ -2045,7 +2045,7 @@
       <p id="riderNote" role="status"></p>
       <ul id="riderList" aria-label="Nearby simulated bikes" hidden></ul>
       <div id="riderDetail" hidden><b id="riderStatus"></b><dl id="riderRows"></dl>
-        <div class="carActions"><button id="riderRide" type="button">Ride along</button><button id="riderTake" type="button">Steer myself</button><button id="riderOut" type="button">Get off</button><button id="riderView" type="button">Outside view</button><button id="riderClear" type="button">Clear selection</button></div></div>
+        <div class="carActions"><button id="riderRide" type="button">Ride along</button><button id="riderTake" type="button">Steer myself</button><button id="riderOut" type="button">Get off</button><button id="riderView" type="button">Rider's view</button><button id="riderClear" type="button">Clear selection</button></div></div>
       <small>Simulated from City counts and Bluebikes trip records. Not live, and not real people. <a href="bikes/" id="riderMap">Bike map →</a></small>
     </section>
     <section id="commute" class="card" aria-label="My commute" data-view="setup" tabindex="-1" hidden>

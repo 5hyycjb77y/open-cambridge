@@ -155,7 +155,7 @@ import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorial
 import { selectPilot, buildPilot, mountPilot, cityShapes, walkPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
-import { frameBoat, frameResponse, frameRide, rideHeading, seatRide } from "./ride-camera.js";
+import { frameBoat, frameResponse, frameRide, rideHeading, seatRide, setRiderView } from "./ride-camera.js";
 import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
 import { AIR_CEILING, CEILING, column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
@@ -1222,22 +1222,20 @@ function getOn(o) {
   offerCars(false);
   if (cars) cars.choose(null);
   if (!riders.board(o)) { riders.board(null); return notice("That bike has gone. Choose another."); }
-  ride = { car: true, rider: { mode: "bike" }, route: { legs: [{ points: riders.route }] }, target: { route: "" }, seat: true, orbit: 0, elevation: 0, zoom: 1, bike: createBikeState() };
+  ride = { car: true, rider: { mode: "bike" }, route: { legs: [{ points: riders.route }] }, target: { route: "" }, zoom: 1, bike: createBikeState() };
   document.body.dataset.riding = "rider";
   motion = createMotion();
   clearBike();
-  riderSeat(true);
+  riderSeat();
   advanceRider(0);
   if (!ride?.rider) return;
   lastUI = 0;
   $("riderOut").focus({ preventScroll: true });
-  notice("This simulated ride runs in real time. Drag to look around. Press Esc or Get off to walk from here.", 5000);
+  notice("Drag to look around. Choose Rider’s view or press V to switch cameras. Press Esc or Get off to walk from here.", 5000);
 }
 function riderSeat(seat) {
-  ride.seat = seat;
-  ride.orbit = ride.elevation = 0;
-  cam.clearViewOffset();
-  $("riderView").textContent = seat ? "Outside view" : "Rider's view";
+  setRiderView(cam, ride, seat);
+  $("riderView").textContent = ride.seat ? "Outside view" : "Rider's view";
   dirty = true;
 }
 function advanceRider(dt) {
