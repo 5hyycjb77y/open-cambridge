@@ -3,6 +3,8 @@
 // glazing/interior.js (ray projection), daylight/curtain.js (height-field trace),
 // and cityFinish.js (glass response). See BOSTON-DRIVE-LICENSE.
 // The room artwork is original to this viewer.
+import { summerPreview } from "./summer-preview.mjs";
+import { summerUniforms, summerStreet } from "./summer-coating.mjs";
 import { streetSkyGLSL } from "./street-sky.js";
 import { glassBlock, glassBlockGLSL } from "./glass-blocks.mjs";
 import { smokedBlinds, screenedGlass, screenedGlassGLSL } from "./screened-glass.mjs";
@@ -273,6 +275,7 @@ const fragmentShader = `
   ${streetSkyGLSL}
   ${projection}
   ${mirror}
+  ${summerPreview ? summerStreet() : ""}
   ${glassBlockGLSL}
   ${screenedGlassGLSL}
   void main() {
@@ -326,6 +329,7 @@ const fragmentShader = `
       inside = mix(rooms,inside,smoothstep(.10,.19,pixel));
     }
     vec3 view = cityMirror(point-vec3(0.,floorY,0.),n,normalize(reflected),pixel);
+    ${summerPreview ? "view=summerAvenue(view,point-vec3(0.,floorY,0.),normalize(reflected),n,1.-dark,pixel);" : ""}
     float glancing = 1.-clamp(ray.z,.0,1.);
     float fresnel = .151+.13*office+.035*variation+.135*shop+.09*lobby;
     float coating = mix(fresnel,.88,pow(glancing,2.65));
@@ -379,6 +383,7 @@ export function avenueGlass(T, sky, field, mobile = false, clear = false, finish
     defines: { ...(mobile && { COMPACT_GLASS: 1 }), ...(clear && { CLEAR_ATRIUM: 1 }), ...finishes },
     uniforms: {
       ...T.UniformsUtils.clone(T.UniformsLib.fog),
+      ...(summerPreview && summerUniforms),
       high: sky.high,
       low: sky.low,
       towardSun: sky.towardSun,

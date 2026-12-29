@@ -1,3 +1,16 @@
+import { summerTurfSteps } from "./summer-turf.mjs";
+import { summerBank } from "./summer-bank.mjs";
+import { riverPortrait, riverZoom } from "./summer-river.mjs";
+import { onPhotoLoad, appendPhotos } from "./summer-photos.mjs";
+import { review } from "./summer-review.mjs";
+import { performanceBudget } from "./summer-performance.mjs";
+import { summerPlantingSteps } from "./summer-planting.mjs";
+import { riverTile, riverSightlines, retainRiverStudies } from "./summer-sightlines.mjs";
+import { summerPreview, graphics } from "./summer-preview.mjs";
+import { summerCanopy, summerTime } from "./summer-canopy.mjs";
+import { summerGround, summerWater, summerPonds } from "./summer-ground.mjs";
+import { publishSummerFacades } from "./summer-facades.mjs";
+import { summerLight, summerSky } from "./summer-light.mjs";
 import { covers } from "./walk-parcel.mjs";
 import { campusGate, beaver } from "./mit-beaver.mjs";
 import { walkWaterfront, waterfrontProfile } from "./walk-waterfront.mjs";
@@ -1421,6 +1434,7 @@ function farCity(s) {
     beyond = new T.Group();
     beyond.name = "The rest of the city";
     runSlices(farCitySteps({
+      summer: summerPreview, describeTree,
       buildings: B, trees: streets.trees, from: [s.x, s.y], terrain, compact: innerWidth < 700, group: beyond,
       heightOf: (b) => (state.districts ? districtHeight(b) : illustrationHeight(b)) || bankPeaks.get(b[4]) || 0,
       colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
@@ -1480,7 +1494,7 @@ function flyOff() {
   held.clear();
   roofs ??= roofMap(renderer);
   drone ??= droneModel();
-  below ??= farGround(streets, water, terrain, innerWidth < 700);
+  below ??= farGround(streets, water, terrain, innerWidth < 700, summerPreview);
   city.add(drone.group, below.group);
   // Start over the street, clear of awnings and front steps.
   const s = nav.sample(pos), craft = launch(s.x, s.y, terrain.elevationAt(s.x, s.y), state.yaw);
@@ -1780,12 +1794,28 @@ function advanceRide(dt) {
   if (needsBlock(pose.at, anchor, pendingCenter)) loadBlock().catch(error);
 }
 
+let fieldLight;
+const summerBudget = summerPreview && performanceBudget(graphics);
+function resolution() {
+  const dpr = summerBudget ? summerBudget.ratio(innerWidth,innerHeight,devicePixelRatio)
+    : Math.min(devicePixelRatio,innerWidth < 700 ? 1.45 : 1.55);
+  if (dpr !== renderer.getPixelRatio()) renderer.setPixelRatio(dpr);
+}
 function setup() {
+  if (summerPreview) {
+    onPhotoLoad(() => { dirty = true; });
+    fieldLight = summerLight(() => { dirty = true; });
+    addEventListener("keydown", e => {
+      if (e.key.toLowerCase() !== "g" || e.repeat || e.altKey || e.metaKey || e.ctrlKey ||
+        e.target.matches?.("input,textarea,select,[contenteditable]")) return;
+      notice(fieldLight.toggle() ? "Bounced light on" : "Bounced light off", 1350);
+    });
+  }
   renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.45 : 1.55));
+  resolution();
   // On dense desktop displays the street view is already supersampled.
   // Avoid an additional multisample resolve above a full HD frame.
-  contact = streetContact(renderer, { highDensityLimit: 2100000 });
+  contact = streetContact(renderer, { highDensityLimit: summerPreview ? 1750000 : 2100000, summer: fieldLight });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -1796,9 +1826,10 @@ function setup() {
   sun = new T.DirectionalLight();
   const fill = new T.HemisphereLight();
   city.add(sun, sun.target, fill);
-  lighting = createLighting(sun, fill, skybox, city.fog, city.background);
+  lighting = createLighting(sun, fill, skybox, city.fog, city.background,
+    summerPreview && summerSky(() => { dirty = true; }));
   sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048);
+  sun.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : summerBudget && summerBudget.tier === 2 ? Math.min(4096, renderer.capabilities.maxTextureSize) : 2048);
   Object.assign(sun.shadow.camera, {
     left: -165,
     right: 165,
@@ -1817,6 +1848,7 @@ function setup() {
   for (const { mat } of Object.values(mats)) if (mat.map) mat.map.anisotropy = sharpness;
   for (const v of Object.values(mats)) v.mat.userData.shared = true;
   function size() {
+    if (summerBudget) resolution();
     renderer.setSize(innerWidth, innerHeight, false);
     cam.aspect = innerWidth / innerHeight;
     cam.fov = innerWidth < 640 ? 73 : 66;
@@ -1992,8 +2024,12 @@ async function buildBlock(seq, x, y, force) {
   const studies = !state.plain && state.memorial && (bank || waterfrontBuildings.some(b => inBlock(b, x, y)));
   const station = !bank && !state.plain && state.districts && state.memorial &&
     byRow.has(17920) && near(byRow.get(17920).box, x, y, 750);
+  // High keeps a handful of authored river landmarks in sight from
+  // either bank and from the drone, without widening the city grid.
+  const sightlines = graphics === "full" && !state.plain && state.districts
+    ? riverSightlines(byRow, x, y, innerWidth < 700, stride) : null;
   const [missing, waterfront] = await Promise.all([
-    ensureTiles(x, y, state.plain), studies ? walkWaterfront(modelFor) : null,
+    ensureTiles(x, y, state.plain, sightlines?.size ? riverTile : null), studies ? walkWaterfront(modelFor) : null,
   ]);
   if (seq !== stamp) return;
   // A cached full study can cover a missing tile. Keep valid compact
@@ -2008,7 +2044,9 @@ async function buildBlock(seq, x, y, force) {
   // estimate shows the estimate alone.
   const standing = (state.plain ? [] : await approvedNear(x, y)).filter((m) => cleared < 0 || m.lot !== cleared);
   if (seq !== stamp) return;
-  const stage = { g: new T.Group(), h: new T.Group(), t: new T.Group() };
+  if (sightlines) for (const row of sightlines)
+    if (!hasModel(row) || !districtStudy(byRow.get(row), terrain.enabled)) sightlines.delete(row);
+  const stage = { g: new T.Group(), h: new T.Group(), t: new T.Group(), sightlines };
   const steps = assembleBlockSteps(seq, x, y, force, bank, records === carleton, missing, records, stage, standing);
   try {
     if (force) finishNow(steps);
@@ -2043,7 +2081,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // Only the skyline reaches beyond the detailed block. Reject distant
   // boxes once, before either pass does model or frontage lookups. Keep
   // the source order for picking, overlap and material batches.
-  const nearby = B.filter(b => near(b.box, x, y, walkDetail.skyline) && keep(b));
+  const { sightlines } = stage;
+  const nearby = B.filter(b => (near(b.box, x, y, walkDetail.skyline) || sightlines?.has(b[4])) && keep(b));
   const west = !state.plain && westNear(x, y);
   const east = !state.plain && eastNear(x, y);
   // Reserve each illustrated footprint once, before pilot and worker selection.
@@ -2058,7 +2097,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   };
   // Retain the silhouette past the survey tile edge only for self-contained
   // towers. A district, Court or named avenue drawing still takes precedence.
-  const localRows = nearby.filter(b => inBlock(b, x, y) ||
+  const localRows = nearby.filter(b => inBlock(b, x, y) || sightlines?.has(b[4]) ||
     (east && inTowerRange(b, x, y) && campusOwns(b)));
   const campusRows = west || east ? localRows.filter(campusOwns) : [];
   const campus = new Set(campusRows);
@@ -2087,6 +2126,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const frontages = !state.plain && state.districts
     ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites, terrain.enabled, walkDetail.district) : null;
   if (frontages) {
+    retainRiverStudies(sightlines, frontages, distantSites);
     frontages.hiker = nearHiker(x, y);
     frontages.common = nearCircle(x, y);
     frontages.park = nearPark(x, y);
@@ -2098,7 +2138,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     if (Math.hypot(e - x, n - y) < 1050) points.push([e, -n, h]);
   });
   const reuseCanopy = !force && canopy?.points === local.trees && !outsideOverlap([x, y], canopy.center);
-  const nextCanopy = state.plain ? null : reuseCanopy ? canopy : streetCanopy(local.trees, describeTree, innerWidth < 700);
+  const nextCanopy = state.plain ? null : reuseCanopy ? canopy : streetCanopy(local.trees, describeTree, innerWidth < 700, summerPreview);
   if (frontages?.has(3751)) boathouseGrove({ tree: (...point) => points.push(point) }, x, y, stride);
   courtPlantings(frontages, {
     tree: (...point) => points.push(point),
@@ -2141,7 +2181,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
   const deck = !state.plain && state.avenue && nearDeck(x, y);
-  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled);
+  const drawnWater = summerPreview && illustratedStreet ? summerPonds(g,water,x,y,bank || deck, !!local.riverWater) : water;
+  const fittings = yield* drawGroundSteps(g, local, drawnWater, x, y, nextMats, riverWork, along, bank || deck, false, harvard ? twinGlobe : undefined, finish, deck, basin ? terrain.basin : null, terrain.enabled);
   if (finish) {
     drawTactile(g, x, y);
     yield;
@@ -2297,7 +2338,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const nextDistrict = stage.district = districtLayer({
     // Reflections need the campus roofs even when a district does not draw
     // their walls. Otherwise leaving the Avenue batch changes nearby glass.
-    sites: frontages, group: h, near: group, roofRows: localRows, streets, x, y, ground: g, walk: nextMats.walk, terrain,
+    textured: detail, sites: frontages, group: h, near: group, roofRows: localRows, streets, x, y, ground: g, walk: nextMats.walk, terrain,
     sky: lighting.windowSky, mobile: innerWidth < 700, fineRange: walkDetail.residential + 60, trimCell: walkDetail.facadeCell, drawRange: walkDetail.district, overlap: stride + 125, field: street?.field,
     riseAt,
   });
@@ -2359,6 +2400,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     yield;
     yield* drapeTreeSteps(t, terrain);
     canopyLight(t);
+    if (summerPreview) summerCanopy(t);
     // Keep Harvard Plaza independent of the supplemental campus trees.
     // The measured inventory has its own overlapping cells.
     for (let i = 0; i < campusEnd; i++) campusFade(t.children[i], innerWidth < 700);
@@ -2380,7 +2422,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     shore.userData.boathouses = state.districts;
     const decks = terrain.enabled && terrain.raised ? terrain.decks : [];
     const park = yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: (e, n, r) => newellGround(e, n, r) || longfellowGround(e, n, r), sails: false });
-    shore.userData.updateGrove = parkFade(park, shore.getObjectByName("Riverbend canopy"));
+    shore.userData.updateGrove = parkFade(park, shore.getObjectByName("Riverbend canopy"), summerPreview);
     yield* drapeDetailsSteps(shore, terrain.land ?? terrain);
     streetShadows(shore);
     if (!force) {
@@ -2395,7 +2437,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   }
   const warmGround = !force && innerWidth < 700 ? renderer : null;
   if (draping) yield* draping.finish();
+  if (summerPreview && detail && illustratedStreet && summerBudget.tier > 0) yield* summerTurfSteps(g, terrain, x, y, pocket.matches);
+  if (summerPreview && detail && illustratedStreet && !pocket.matches && summerBudget.tier > 0) summerBank(g,terrain,x,y,bank ? (stage.river ?? river) : null, water);
+  if (summerPreview && finish) yield* summerPlantingSteps(g, local.trees, x, y, innerWidth < 700);
   const paintGround = detail ? yield* surfaces.prepare(pavement, group, x, y, warmGround, g) : null;
+  if (summerPreview && detail && illustratedStreet) summerGround(pavement, pocket.matches, () => { dirty = true; });
   yield;
   if (!state.plain) {
     streetShadows(g);
@@ -2442,6 +2488,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   for (const [b, appearance] of appearances) Object.assign(b, appearance);
   groundMats = street?.mats ?? nextMats;
   art.on.value = detail ? 1 : 0;
+  publishSummerFacades(detail, street?.field ?? nextDistrict?.field, localRows, x, y, local.trees);
   if (detail) nearestFirst(g, h);
   disposeMaterials(previousMaterials);
   evening?.dispose(previousMaterials);
@@ -3146,7 +3193,7 @@ function syncPlaces(s){
 function restoreCity(){
   renderer.shadowMap.autoUpdate=false;
   renderer.toneMapping=T.NoToneMapping;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.45:1.55));
+  resolution();
   renderer.setSize(innerWidth,innerHeight,false);
   delete document.body.dataset.place;
   $("localBar").hidden=true;
@@ -3421,7 +3468,9 @@ function draw() {
   const framing = orbit ? domeCamera(domePose.range, cam.aspect) : null;
   const cardHeight = orbit ? $("domeBar").offsetHeight : 0;
   const room = Math.max(.42, 1 - (cardHeight + 72) / innerHeight);
-  const zoom = framing ? Math.min(framing.zoom, 2.48 * room) : 1;
+  const portrait = focusB === riverPortrait.focus && !state.roof && !localView && !ride &&
+    foot && foot[0] === riverPortrait.x && foot[1] === riverPortrait.y && !chasing() && !bikeActive();
+  const zoom = portrait ? riverZoom(cam) : framing ? Math.min(framing.zoom, 2.48 * room) : 1;
   if (cam.zoom !== zoom) {
     cam.zoom = zoom;
     cam.updateProjectionMatrix();
@@ -3549,6 +3598,12 @@ function draw() {
       cam.position.set(s.x, eyeY + hop, -s.y);
       const dip = riding ? bike.brakeDip * 0.012 : 0;
       cam.lookAt(s.x + dx, eyeY + hop + Math.tan(state.tilt - dip), -s.y - dy);
+      if (portrait) {
+        const { east, north } = riverPortrait;
+        const eye = terrain.elevationAt(east,north) + 4.5 + .9/.3048;
+        cam.position.set(east,eye,-north);
+        cam.lookAt(east+dx,eye+Math.tan(state.tilt),-north-dy);
+      }
       const roll = riding ? cameraRoll(bike.lean, wet) : 0;
       if (roll) cam.rotateZ(roll);
       if (!riding && publicArt?.visible && !$("detail").hidden && $("parcel").querySelector(".artRecord"))
@@ -3562,6 +3617,7 @@ function draw() {
   if (cars) {
     cars.night = Math.max(timedLook?.nightFactor ?? liveLook?.nightFactor ?? 0, state.light === "blueHourEmber" ? 0.7 : 0);
   }
+  if (summerPreview) summerTime.value = streetTime;
   lighting.setFog(state.plain, roof);
   if (avenue?.life) avenue.life.visible = !roof;
   if (skyline) skyline.visible = !roof;
@@ -3574,7 +3630,7 @@ function draw() {
   }
   const rowing = riverOpen();
   if (rowing) {
-    crews ??= Object.assign(riverCrews(city, pocket.matches), { guest: quad.guest });
+    crews ??= Object.assign(riverCrews(city, pocket.matches, summerPreview && !pocket.matches), { guest: quad.guest });
     // From the bow seat, draw the oars without the rower the eye belongs to.
     quad.guest.first = !!ride?.boat && ride.seat;
     sails ??= techDinghies(city, moored, pocket.matches);
@@ -3626,7 +3682,7 @@ function draw() {
     city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * up;
   }
   // From over the river or Boston, Cambridge shows through the same clear air as the skyline does.
-  const airy = nearRiver && CLEAR_AIR.has(state.light) && !liveLook?.precipitation;
+  const airy = nearRiver && (CLEAR_AIR.has(state.light) || (graphics === "full" && state.light === "time")) && !liveLook?.precipitation;
   if (airy) {
     // On foot, thin it only enough for the bridges to reach the far bank.
     const reach = 400, out = boston?.on(cx, cy) ? 1 : 1 - Math.min(reach, distanceToWater(cx, cy, reach)) / reach;
@@ -3686,11 +3742,23 @@ function draw() {
     if (reflective && publicArt?.visible) publicArt.reflect(reflect);
     else reflect();
   }
+  if (summerPreview) {
+    const illustrated = !roof && !state.plain && !network.mode && !utilities.mode && !(trains?.visible && trains.xray);
+    const enabled = !wet && (state.light === "day" || state.light === "morning" ||
+      state.light === "golden" || state.light === "blueHourEmber" || !!timedLook || !!liveLook || !!embedNight);
+    const ready = fieldLight.update(cam, illustrated && state.grade && enabled,
+      embedNight ? "live" : state.light, timedLook ?? liveLook ?? embedNight);
+    const status = ready ? "ready" : "ambient";
+    if(canvas.dataset.summerLight !== status) canvas.dataset.summerLight = status;
+    summerWater(renderer, city, cam, illustrated && !wet, ground, skybox,
+      pocket.matches ? Math.min(1,summerBudget.tier) : summerBudget.tier, streetTime);
+  }
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life?.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
   else contact.draw(city, cam, !roof && state.grade && !state.plain &&
-    !pocket.matches && !wet && state.light !== "live" && !timedLook);
-  poolMotion = moving && !!pool?.active;
+    !wet && (summerPreview ? (!pocket.matches || fieldLight.uniforms.lightReady.value > 0)
+      : (!pocket.matches && state.light !== "live" && !timedLook)));
+  poolMotion = moving && (!!pool?.active || !!ground.userData.pondMotion);
   disposeMaterials(previousMaterials);
   retiring.afterDraw();
   refreshHUD(s);
@@ -4451,6 +4519,8 @@ function frame() {
   // Show each part of the far city as it is ready.
   if (beyond?.parent && beyond.userData.city?.tiles.length !== farTiles) dirty = true;
   const weatherFrame = liveLook && animateWeather(dt);
+  if (summerBudget && summerBudget.sample(performance.now(), dirty && !document.hidden &&
+      !building && !sceneBusy && !localView && !state.plain)) resolution();
   if (dirty) draw();
   else {
     if (pendingHUD) refreshHUD(pendingHUD);
@@ -4997,6 +5067,7 @@ async function reportEvidence(panel, b, p) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
+  appendPhotos(panel,b);
   for (const photo of photoLinks(b)) {
     const link = append("a", photo.name + " ↗");
     link.href = photo.url;
@@ -5137,6 +5208,9 @@ function describe(b) {
   else if (display?.housing)
     flags.push("Height unknown. The illustration estimates " + fmt(display.peak) +
       " ft from the recorded floor count.");
+  else if (display?.inferred)
+    flags.push("Height unknown. The illustration estimates " + fmt(display.peak) +
+      " ft from the median of nine similar City buildings.");
   else if (display)
     flags.push("Height unknown. The " + display.peak.toFixed(2) + " ft thickness only marks the footprint.");
   const work = solids?.userData.commercialDetails?.get(b[4]);
@@ -6545,7 +6619,11 @@ async function start() {
     if (loc === "dome") return goPoint(domeStop.x, domeStop.y, { stop: domeStop });
     const crossing = loc.startsWith("crossing=") && crossingView(loc.slice(9));
     if (crossing) return goPoint(crossing.x, crossing.y, { stop: crossing });
-    const view = loc.startsWith("district=") && districtStop(loc.slice(9));
+    if (loc==="district=kiosk-plaza") {
+      const stop={x:-1915,y:-1579,row:945,yaw:Math.atan2(42.7,-33.8),tilt:.089,focus:[-1872.3,-1612.8]};
+      return goPoint(stop.x, stop.y, {stop});
+    }
+    const view = loc === "district=riverside-water" ? riverPortrait : loc.startsWith("district=") && districtStop(loc.slice(9));
     if (view && byRow.has(view.row)) return goPoint(view.x, view.y, { stop: view });
     const asked = loc.startsWith("art=") && await askedArt(loc.slice(4));
     if (location.hash !== requestedHash) return;
@@ -6603,6 +6681,7 @@ async function start() {
   frame();
   if (new URLSearchParams(location.search).get("embed") === "1") embedMode();
   $("cover").hidden = true;
+  review(canvas,fieldLight);
   await trips.startFromUrl();
 }
 start().catch(error);

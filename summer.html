@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summer in Cambridge</title>
+<a href="walk.html?review=1&amp;light=day&amp;view=first#street=central">Open the summer street study</a>
+<script>
+const link=new URL(document.querySelector("a").href);
+if(location.hash)link.hash=location.hash;
+location.replace(link.href);
+</script>
+</html>

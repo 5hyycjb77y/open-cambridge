@@ -4,6 +4,8 @@
 // and one of the whole city beneath it.
 import * as T from "three";
 import { runSlices } from "./slices.mjs";
+import { graphics } from "./summer-preview.mjs";
+import { aerialTurf, lawnShader } from "./memorial-lawn.mjs";
 
 const MOVE = 420;
 const LAYERS = [["parking", "#7d7f80"], ["drives", "#85868a"], ["roads", "#717477"], ["footpaths", "#a9a69c"], ["walks", "#a9a69c"], ["islands", "#a9a69c"]];
@@ -19,7 +21,22 @@ export function bounds(ring) {
   return [w, s, e, n];
 }
 
-function sheet(terrain, across, down, size, under, cell) {
+// The canvas is already drawn in known swatches. Restrict meadow detail
+// to the green ground and canopy shadow, preserving roads, paths and water.
+export function aerialFinish(shader) {
+  shader.fragmentShader = lawnShader(shader) + aerialTurf +
+    shader.fragmentShader.replace("#include <color_fragment>", `
+      #include <color_fragment>
+      vec3 cover = diffuseColor.rgb;
+      float lawn = smoothstep(.013,.052,cover.g-max(cover.r,cover.b));
+      float underTree = 1.-smoothstep(.179,.233,cover.g);
+      vec2 survey = (cameraPosition - vViewPosition * mat3(viewMatrix)).xz;
+      vec3 grass = aerialTurf(survey)*(1.-.27*underTree);
+      diffuseColor.rgb = mix(cover,grass,lawn*.93);
+    `);
+}
+
+function sheet(terrain, across, down, size, under, cell, summer) {
   const canvas = document.createElement("canvas"), k = size / Math.max(across, down);
   canvas.width = Math.round(across * k);
   canvas.height = Math.round(down * k);
@@ -28,6 +45,10 @@ function sheet(terrain, across, down, size, under, cell) {
   map.anisotropy = 8;
   const geometry = new T.PlaneGeometry(across, down, Math.round(across / cell), Math.round(down / cell)).rotateX(-Math.PI / 2);
   const mesh = new T.Mesh(geometry, new T.MeshLambertMaterial({ map }));
+  if (graphics === "full") {
+    mesh.material.onBeforeCompile = aerialFinish;
+    mesh.material.customProgramCacheKey = () => "summer-drone-lawn";
+  }
   mesh.frustumCulled = mesh.visible = false;
   function* draw(layers, trees, x, y) {
     const X = x * 10, Y = y * 10, w = across * 5, h = down * 5;
@@ -50,12 +71,17 @@ function sheet(terrain, across, down, size, under, cell) {
         ctx.fill("evenodd");
       }
     }
-    ctx.fillStyle = "#55753c";
+    ctx.fillStyle = summer ? "rgba(24,40,28,.41)" : "#55753c";
     for (const [a, b, r] of trees) {
       if (Math.abs(a - X) > w || Math.abs(b - Y) > h) continue;
       if (++count % 400 === 0) yield;
       ctx.beginPath();
-      ctx.arc(a, b, Math.min(24, r || 11) * 9, 0, 2 * Math.PI);
+      if (summer) {
+        // Contact shade under the three-dimensional crown. Avoid a
+        // second, opaque green circle on the pavement below it.
+        const spread = Math.min(24, Math.max(5, r || 11))*8;
+        ctx.ellipse(a,b,spread,spread*.8,(a+b)*.001,0,2*Math.PI);
+      } else ctx.arc(a, b, Math.min(24, r || 11) * 9, 0, 2 * Math.PI);
       ctx.fill();
     }
     const p = geometry.attributes.position, level = terrain.waterAt ?? terrain.elevationAt, heights = new Float32Array(p.count);
@@ -74,13 +100,13 @@ function sheet(terrain, across, down, size, under, cell) {
   return { mesh, draw };
 }
 
-export function farGround(streets, water, terrain, compact = false) {
+export function farGround(streets, water, terrain, compact = false, summer = false) {
   // Measure every shape once, then skip whatever is outside the picture.
   const layers = [...LAYERS.map(([key, color]) => [streets[key] ?? [], color]), [water, "#5b8599"]]
     .map(([shapes, color]) => [shapes.map((poly) => [bounds(poly[0]), poly]), color]);
   const trees = streets.trees ?? [], group = new T.Group();
   const [west, south, east, north] = [-15500, -11500, 14500, 11500];
-  const near = sheet(terrain, 4800, 4800, 2048, 5.6, 60), all = sheet(terrain, east - west, north - south, compact ? 2048 : 4096, 9, 150);
+  const near = sheet(terrain, 4800, 4800, 2048, 5.6, 60, summer), all = sheet(terrain, east - west, north - south, compact ? 2048 : 4096, 9, 150, summer);
   group.name = "Ground from the air";
   group.add(near.mesh, all.mesh);
   let at = null, busy = false, whole = false;

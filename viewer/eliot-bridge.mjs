@@ -4,6 +4,8 @@
 // Brickwork, arches, lamps and tablets follow photographs taken on
 // December 27, 2026. See walk/ELIOT-BRIDGE.md.
 import * as T from "three";
+import { summerPreview } from "./summer-preview.mjs";
+import { photoTexture } from "./summer-photos.mjs";
 import { crossing, run, vaults, wall } from "./river-spans.mjs";
 
 const RIGHT = -24.5,
@@ -162,6 +164,56 @@ export const pawMarks = [
   { x: 143, y: 111, w: 14, h: 18, turn: 0 },
   { x: 184, y: 130, w: 12, h: 19, turn: 0.25 },
 ];
+// mterwiesch, 2026-12-27, CC BY 4.0. The record and original are at
+// evidence/records/eliot-bridge-paw.json and evidence/photos/eliot-bridge-paw.jpg.
+// Isolate the contributor's paint by chroma and rotate into coping coordinates.
+// The unpainted right side supplies the surrounding granite. The scale and
+// location along the coping remain estimates, as in walk/ELIOT-BRIDGE.md.
+export function pawSurface(g, fallback, photograph) {
+  const finish = new T.MeshLambertMaterial({ map: fallback, transparent: true, depthWrite: false });
+  const width = photograph ? 16 : 0.95, depth = photograph ? 1.88 : 0.95;
+  const plane = new T.PlaneGeometry(width, depth);
+  const mark = new T.Mesh(plane, finish);
+  mark.name = "Eliot Bridge paw print";
+  mark.position.set(236, g(236) + (photograph ? 3.506 : 3.53), -(RIGHT + (photograph ? 0.7 : 0.6)));
+  mark.rotation.set(-Math.PI / 2, 0, Math.PI);
+  if (!photograph) return mark;
+  // Follow the slight rise toward station 250. Keep the whole stone patch
+  // just above the surveyed top, on the existing two triangles.
+  const pos = plane.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setZ(i, g(236 - pos.getX(i)) - g(236));
+  plane.computeVertexNormals();
+  mark.receiveShadow = true;
+  mark.userData.credit = "Eliot Bridge paw · mterwiesch · CC BY 4.0 · cropped, rotated and masked";
+  finish.customProgramCacheKey = () => "eliot-bear-1";
+  finish.onBeforeCompile = shader => {
+    shader.uniforms.bearPhoto = { value: photograph };
+    shader.fragmentShader = "uniform sampler2D bearPhoto;\n" +
+      shader.fragmentShader.replace("#include <map_fragment>", `
+        vec2 coping = (vMapUv - .5) * vec2(16.,1.88);
+        vec2 pawFt = coping - vec2(0.,.1);
+        if (textureSize(bearPhoto,0).x < 2) {
+          // The prior illustration remains available while loading.
+          diffuseColor *= texture2D(map,clamp(pawFt/.95+.5,vec2(0.),vec2(1.)));
+        } else {
+          // Pixel coordinates on an 850 px wide copy of the original.
+          vec2 px = vec2(291.,332.) + mat2(.93,-.368,-.368,-.93) * (pawFt * vec2(349.,382.));
+          vec3 paint = texture2D(bearPhoto,vec2(px.x/850.,1.-px.y/824.5)).rgb;
+          float ink = smoothstep(.016,.067,paint.r-1.68*paint.g);
+          ink *= 1.-smoothstep(.37,.45,length(pawFt));
+          vec2 stone = abs(fract(coping*vec2(.55,.28)+vec2(.21,.28))-.5)*2.;
+          vec3 grain = texture2D(bearPhoto,vec2(.625,.07)+stone*vec2(.35,.83)).rgb;
+          vec2 chips = mat2(.75,-.66,.66,.75)*coping;
+          chips = abs(fract(chips*vec2(.72,.32)+vec2(.31,.34))-.5)*2.;
+          grain = mix(grain,texture2D(bearPhoto,vec2(.61,.14)+chips*vec2(.33,.78)).rgb,.38);
+          diffuseColor.rgb *= mix(grain*vec3(.90,.86,.79),paint,ink);
+          diffuseColor.a *= 1.-smoothstep(5.,8.,abs(coping.x));
+        }
+      `);
+  };
+  return mark;
+}
+
 function paw({ group, g }) {
   if (typeof document === "undefined") return;
   const canvas = document.createElement("canvas");
@@ -185,11 +237,8 @@ function paw({ group, g }) {
   const map = new T.CanvasTexture(canvas);
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 8;
-  const mark = new T.Mesh(new T.PlaneGeometry(0.95, 0.95), new T.MeshLambertMaterial({ map, transparent: true, depthWrite: false }));
-  mark.name = "Eliot Bridge paw print";
-  mark.position.set(236, g(236) + 3.53, -(RIGHT + 0.6));
-  mark.rotation.set(-Math.PI / 2, 0, Math.PI);
-  group.add(mark);
+  const photo = summerPreview ? photoTexture("../../evidence/photos/eliot-bridge-paw.jpg") : null;
+  group.add(pawSurface(g, map, photo));
 }
 
 // Tall green posts in the median with one flat bar carrying two lamps.

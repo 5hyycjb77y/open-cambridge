@@ -69,6 +69,26 @@ function field() {
   return t;
 }
 
+// At drone height, the blades in the small tile average out. The same
+// mipmapped field carries larger variations in water, growth and cut.
+// World positions in feet tie both aerial maps to the local ground.
+export const aerialTurf = `
+  vec3 aerialTurf(vec2 p) {
+    vec2 axis = mat2(.91,.415,-.415,.91)*p;
+    vec4 landscape = texture2D(turfTile,axis/681.);
+    vec4 tufts = texture2D(turfTile,p/153. + .071*landscape.gb);
+    float soil = dot(landscape.gb-.5,vec2(.62,.33)) + (tufts.g-.5)*.46;
+    float growth = smoothstep(-.24,.25,soil);
+    vec3 grass = mix(vec3(.208,.242,.086),vec3(.049,.125,.041),growth);
+    // Long staggered mower runs and a second, crossing pass. Filter
+    // the stripes at grazing angles to avoid flicker over the water.
+    vec2 lane = axis*vec2(.39,.33) + (landscape.bg-.5)*1.8;
+    vec2 nap = sin(lane)*(1.-smoothstep(vec2(.7),vec2(2.9),fwidth(lane)));
+    float textureGain = .91 + .60*(tufts.b-.5) + .37*(tufts.r-.5);
+    return grass*(textureGain + dot(nap,vec2(.059,.036)));
+  }
+`;
+
 export function lawnShader(shader) {
   shader.uniforms.turfTile = { value: (tile ??= field()) };
   return `
