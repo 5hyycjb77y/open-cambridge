@@ -102,7 +102,7 @@ from 0.84 ft to 0.07 ft. This measures agreement with the 2021 laser
 on selected sites. It cannot establish what still stands today.
 
 The [individual readings](evidence.json) include a note and two later
-image references for each of the 102 and for 15 additional sites set
+image references for each of the 102 and for 17 additional sites set
 aside. For example, the more recent images at 88 Garden St appear to
 show lawn over a small roof visible in 2018. Row 2017 keeps its
 original appearance. A new survey could resolve the discrepancy.
@@ -150,7 +150,7 @@ or show all the pruning since 2021.
 
 City aerials inform 190 roof colors. Two image dates help reject strong
 shadows and changes in cover. [Individual observations](evidence.json)
-record exceptions, including 32 sites withheld from the older scan
+record exceptions, including 34 sites withheld from the older scan
 because of apparent changes, occlusion or uncertain identity. An omission
 does not establish demolition. On 21 roofs the drawings include small
 features such as curbs, a raised object, coping and seams. Each full
@@ -201,8 +201,9 @@ node viewer/circuit-build.mjs
 python3 check_project.py --viewer
 ```
 
-For the 779 candidates in the December 29 run, 1,546 USGS tiles gave
-`8c0c475eeb61dac64c26e800759ef34b0c23d1012539efe3667e60547d473dda`.
+For the 776 candidates after the December 29 update to the house models,
+1,533 USGS tiles gave
+`e0a08813d822a621375f4ba9c39895eb28bf1170d37129b95867ab75eb7a48b7`.
 The 92 paired image files used here gave
 `8f5371218fb1c3091d23e5ffc249e2c6e82e5d3e219c3cabf79dbe5e04ccaf27`.
 Check new images before repeating any manual reading.
