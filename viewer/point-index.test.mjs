@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { insidePolygon, insideRing } from "./footprint.mjs";
 import { pointIndex } from "./point-index.mjs";
 import { streetDirection } from "./entry.js";
 
@@ -33,4 +34,15 @@ test("street buckets preserve ties, address preference and the inclusive search 
   }
   const unboxed = ["Other", [-2560, 200, -2560, 400]];
   assert.equal(streetDirection({ paths: [...milesAway, unboxed] }, -256, 0).d, 20);
+});
+
+test("footprint tests exclude courtyards and keep the same edge convention in both directions", () => {
+  const outer = [0, 0, 30, 0, 30, 20, 0, 20], court = [4, 5, 4, 14, 18, 14, 18, 5];
+  for (const ring of [outer, [0, 20, 30, 20, 30, 0, 0, 0]]) {
+    assert.ok(insideRing(ring, 0, 4));
+    assert.ok(!insideRing(ring, 30, 4));
+    assert.ok(insidePolygon([ring, court], 24, 9));
+    assert.ok(!insidePolygon([ring, court], 9, 9));
+    assert.ok(!insidePolygon([ring, court], 31, 15));
+  }
 });

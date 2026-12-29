@@ -145,7 +145,7 @@ import { besideTracks, belowLongfellow, clearing as longfellowGround } from "./l
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, courtBuildings, courtWingHeight, localStreets } from "./memorial-layer.mjs";
-import { selectPilot, buildPilot, mountPilot, cityShapes } from "./pilot.js";
+import { selectPilot, buildPilot, mountPilot, cityShapes, walkPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
 import { frameBoat, frameRide, rideHeading, seatRide } from "./ride-camera.js";
@@ -2338,10 +2338,11 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const retain = new Set();
   for (const b of group)
     if (((!b[6] && b[1] >= 55) || b[6]?.[4] >= 120) && byId.get(b[0]) === b) retain.add(b[0]);
-  const sites = state.plain ? [] : selectPilot(x, y, 485 + stride, omit, retain).filter(({ id }) => {
-    const b = byId.get(id);
-    return !b || (keep(b) && !campus.has(b));
-  });
+  const sites = [];
+  if (!state.plain) for (const site of selectPilot(x, y, 485 + stride, omit, retain)) {
+    const b = byId.get(site.id);
+    if (!b || (keep(b) && !campus.has(b))) sites.push(walkPilot(site, b, nearby));
+  }
   // Nearby and distant views must agree about who draws each shell.
   // Retain the waterfront studies for authored wings, towers and terraces.
   const houseRows = new Set();

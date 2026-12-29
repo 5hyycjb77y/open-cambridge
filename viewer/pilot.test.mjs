@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { Group } from "three";
-import { addPilot, buildPilot, cityShapes, mountPilot, pilotTransfers, selectPilot } from "./pilot.js";
+import { addPilot, buildPilot, cityShapes, mountPilot, pilotTransfers, selectPilot, walkPilot } from "./pilot.js";
 import { dispose } from "./dispose.js";
 
 function transferPilot(selected) {
@@ -142,4 +142,59 @@ test("background sites yield to a registered City mesh, featured studies and amb
   const unmatched = byId.get("226-29").slice();
   unmatched[6] = null;
   assert.equal(cityShapes(new Map([["226-29", unmatched]])).size, 0, "no mesh keeps the outline");
+});
+
+function outline(id, left, bottom, right, top, height) {
+  const ring = [left, bottom, right, bottom, right, top, left, top].map(v => v * 10);
+  return Object.assign([id, height, "BLDG", [[ring]]], { box: [left, bottom, right, top] });
+}
+
+test("Walk dresses only unambiguous building outlines left to the street study", () => {
+  const site = selectPilot(0, 0, Infinity).find(s => s.id === "206-13");
+  const b = outline(site.id, 0, 0, 30, 40, 50);
+  for (const record of [null, undefined, ["other", 50, "BLDG"], [site.id, 50, "OUTBLDG"],
+    [site.id, 50, "OVHD-WALKWAY"], [site.id, 50, "BLDG", [], 0, [], [1]]]) {
+    assert.equal(walkPilot(site, record, []), site);
+  }
+  for (const original of [{ ...site, main: true }, { ...site, faces: [[0, 1, 2]] }, { ...site, h: 9 }]) {
+    assert.equal(walkPilot(original, b, []), original);
+  }
+  const copy = structuredClone(site);
+  const active = walkPilot(site, b, [b]);
+  const street = buildPilot([site]), made = transferPilot([active]);
+  assert.deepEqual(site, copy);
+  assert.deepEqual(made, buildPilot([active]));
+  for (const batch of street) assert.deepEqual(made.find(q => q.key === batch.key), batch);
+  assert.ok(made.some(q => q.key === "glass" && q.ind.length));
+});
+
+test("windows wrap all four walls, respect party walls and clear the roof of a low wing", () => {
+  const site = {
+    id: "test", main: false, i: 77, at: [0, 0, 0], x: 210, d: 36, h: 60, stories: 5,
+    limit: [-24, -18, 24, 18], porch: [], brick: true, faces: [],
+    bld: [[[-24, -18], [24, -18], [24, 18], [-24, 18]]],
+  };
+  const b = outline(site.id, -24, -18, 24, 18, 60);
+  function panes(...other) {
+    const active = walkPilot(site, b, [b, ...other]);
+    const glass = transferPilot([active]).find(q => q.key === "glass");
+    assert.ok(glass.pos.every(Number.isFinite));
+    const result = [];
+    for (let i = 0; i < glass.pos.length; i += 12) {
+      const [x, sill, z] = glass.pos.subarray(i, i + 3);
+      assert.ok(sill > 0 && glass.pos[i + 7] < site.h);
+      result.push({ side: x > 24 ? "east" : x < -24 ? "west" : z < -18 ? "north" : "south", sill });
+    }
+    return result;
+  }
+  const open = panes();
+  assert.deepEqual(new Set(open.map(p => p.side)), new Set(["east", "west", "north", "south"]));
+  const wing = outline("wing", 24, -20, 45, 20, 25);
+  const clear = open.filter(p => p.side !== "east" || p.sill >= 25);
+  assert.ok(clear.length < open.length && clear.some(p => p.side === "east"));
+  assert.deepEqual(panes(wing), clear);
+  wing[6] = [0, 0, 0, 0, 70];
+  assert.deepEqual(panes(wing), open.filter(p => p.side !== "east"));
+  wing[3][0].push(outline("court", 24.1, -19, 44, 19, 0)[3][0][0]);
+  assert.deepEqual(panes(wing), open);
 });
