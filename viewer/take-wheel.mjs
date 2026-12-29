@@ -5,6 +5,7 @@
 import { advance, newRace } from "./circuit-race.mjs";
 
 const CRUISE = 40 * 1.467, FAST = 60 * 1.467; // ft/s, 40 mph, or 60 with boost, so the city can load ahead of the car
+const BUMP = 0.38; // the speed a curb takes when hit head on. A glancing touch takes less
 const REVERSE = 11, CELL = 120, WIDTH = 6.6;
 const { sin, cos, abs, min, max, hypot, sign } = Math;
 
@@ -75,9 +76,13 @@ export function takeWheel({ x, y, heading }, speed, size) {
   return car;
 }
 
+// How fast a curb turns the car to run along it, in radians a second. x, y points across the curb.
+const along = (x, y, heading, v) => (x * cos(heading) - y * sin(heading)) * sign(v) * min(1, abs(v) / 15) * 0.9;
+
 const circles = ({ x, y, heading, size }) => [-0.32, 0, 0.32].map((k) => [x + sin(heading) * size * k, y + cos(heading) * size * k]);
 
-// input is {gas, brake, left, right, boost}. others are {x, y, heading, size}.
+// input is {gas, brake, left, right, boost}. steer, from -1 to 1, turns by degrees, and pace in ft/s
+// replaces the usual top speed and pulls away gently, for a car that drives on by itself. others are {x, y, heading, size}.
 // paved(x, y) finds the real curb. road keeps the car on a street where none is mapped, as on bridges.
 export function drive(car, input, seconds, road, others = [], paved = null) {
   car.bumped = false;
@@ -90,7 +95,8 @@ export function drive(car, input, seconds, road, others = [], paved = null) {
     advance(car.race, { ...input, gas: input.gas && !car.back }, dt);
     // Circuit assists allow a little overspeed. Here the street limits are
     // actual caps. Bleed boost speed off smoothly on release.
-    me.speed = min(me.speed, car.race.boost ? FAST : max(CRUISE, previous - 35 * dt));
+    const { pace } = input, top = pace ?? (car.race.boost ? FAST : CRUISE);
+    me.speed = min(me.speed, max(top, previous - (pace ? 14 : 35) * dt), pace ? previous + 17 * dt : Infinity);
     me.offset = me.side = 0;
     const v = me.speed - car.back;
     // Tight at walking pace, and limited by grip as the car speeds up.
@@ -107,10 +113,11 @@ export function drive(car, input, seconds, road, others = [], paved = null) {
       // The race's own bump: lose speed once, then slide along.
       const into = abs(sin(car.heading) * edge.nx + cos(car.heading) * edge.ny);
       if (car.hit === 0 && me.speed > 24 && into > 0.2) {
-        me.speed *= 0.62;
+        me.speed *= 1 - BUMP * into;
         car.hit = 0.48;
         car.bumped = true;
       } else me.speed = max(0, me.speed - into * 60 * dt);
+      car.heading -= along(edge.nx, edge.ny, car.heading, v) * dt;
     }
     if (paved?.(car.x, car.y)) {
       // Each wheel past the curb pushes the car back the other way.
@@ -125,8 +132,9 @@ export function drive(car, input, seconds, road, others = [], paved = null) {
         const by = min(0.8, abs(v) * dt * 1.1 + 0.02), head = -(px * s + py * c) / push * sign(v);
         car.x += (px / push) * by;
         car.y += (py / push) * by;
-        if (car.hit === 0 && me.speed > 24) {
-          me.speed *= 0.62;
+        car.heading += along(px / push, py / push, car.heading, v) * dt;
+        if (car.hit === 0 && me.speed > 24 && head > 0.2) {
+          me.speed *= 1 - BUMP * head;
           car.hit = 0.48;
           car.bumped = true;
         } else if (head > 0.5) { me.speed *= 1 - 3 * dt; car.back *= 1 - 3 * dt; }
