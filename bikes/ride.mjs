@@ -118,7 +118,7 @@ const turned = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
 // Bikes near one place.
 export function riders(city, laneData) {
-  const paths = lanes(city, laneData), near = new Map();
+  const paths = lanes(city, laneData), near = new Map(), gone = new Set();
   let last = null, month = null, listed = -Infinity, listedAt = [0, 0], lastRange;
 
   function take(ride, minute) {
@@ -173,7 +173,7 @@ export function riders(city, laneData) {
 
   // riding(month, minute) is fleet() from the model. dt is in seconds. Returns the bikes to draw.
   function update(riding, nextMonth, minute, x, y, range, dt, cars = []) {
-    if (nextMonth !== month || last === null || minute < last || minute - last > Math.max(0.12, (dt / 60) * 3)) { near.clear(); listed = -Infinity; }
+    if (nextMonth !== month || last === null || minute < last || minute - last > Math.max(0.12, (dt / 60) * 3)) { near.clear(); gone.clear(); listed = -Infinity; }
     month = nextMonth;
     last = minute;
     if (range !== lastRange || Math.abs(minute - listed) > 0.02 || Math.hypot(x - listedAt[0], y - listedAt[1]) > 60) {
@@ -181,7 +181,7 @@ export function riders(city, laneData) {
       listedAt = [x, y];
       lastRange = range;
       for (const ride of riding(month, minute)) {
-        if (near.has(ride.id)) continue;
+        if (near.has(ride.id) || gone.has(ride.id)) continue;
         const p = locate(city, ride, minute);
         if (Math.hypot(p.x - x, p.y - y) < range) take(ride, minute);
       }
@@ -195,5 +195,7 @@ export function riders(city, laneData) {
     for (const [id, o] of near) if (o.d >= o.path.length - 0.5 && minute >= o.ride.end) near.delete(id);
     return [...near.values()];
   }
-  return { update, near, paths };
+  // Take a bike out of the simulation, once someone else is riding it.
+  const release = (id) => { near.delete(id); gone.add(id); };
+  return { update, release, near, paths };
 }

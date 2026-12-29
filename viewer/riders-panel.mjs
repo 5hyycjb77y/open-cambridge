@@ -2,11 +2,12 @@
 import { toHash } from "../bikes/model.mjs";
 import { cambridgeTime, carDay, DAYS, MONTHS, readRiders, riderTime } from "./walk-riders.js";
 
-const EVERY = 400; // milliseconds between updates of the words
+const EVERY = 400, RELIST = 4000; // milliseconds between updates of the words, and of the list of bikes
 
+// getOn(bike) starts a ride along with one, and leave() ends it.
 // scene() tells what Walk is showing: {x, y, above, still, available, sky, cars, carsShown, trip}.
-export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, changed, opened }) {
-  let bikes = null, loading = null, request = 0, saved = null, moved = false, told = 0, shared = false;
+export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, changed, opened, getOn, leave }) {
+  let bikes = null, loading = null, request = 0, saved = null, moved = false, told = 0, listed = -Infinity, shared = false;
   const shown = () => !!bikes?.group.visible;
   for (const [id, names] of [["riderMonth", MONTHS], ["riderDay", DAYS]]) $(id).append(...names.map((name, i) => Object.assign(document.createElement("option"), { value: i, textContent: name })));
 
@@ -19,8 +20,10 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
     history.replaceState(null, "", url);
   }
   function setTime({ month, day, minute }, keep = true) {
+    leave();
     bikes.setTime(month, day, minute);
     bikes.choose(null);
+    listed = -Infinity;
     if (keep) save(riderTime({ month, day, minute }));
     const { cars, sky, trip } = scene();
     if (cars && !sky && !trip && (cars.day !== carDay(day) || Math.abs(cars.minute - minute) > 0.5)) setCars(carDay(day), minute);
@@ -31,6 +34,7 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
     const mine = ++request;
     changed();
     if (!on) {
+      leave();
       if (bikes) { bikes.choose(null); bikes.group.visible = false; }
       scene().cars?.makeRoom([]);
       $("riderPanel").hidden = true;
@@ -106,7 +110,12 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
     }
   }
 
-  function tell({ x, y, sky, cars, trip }, paused) {
+  function tell({ x, y, sky, cars, carsShown, trip, riding }, paused) {
+    const behindCar = (at, gap) => {
+      const car = carsShown && cars.pick(at, camera, solids());
+      return !!car && Math.hypot(car.pose.x - camera.position.x, car.pose.y + camera.position.z) < gap;
+    };
+    const seen = !paused && !bikes.chosen && bikes.near ? bikes.inView(camera, solids(), behindCar) : [];
     const put = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; }, { month, day, minute } = bikes.time, panel = $("riderPanel");
     // Sit under the car panel when both are open.
     const above = $("carPanel").getBoundingClientRect();
@@ -116,15 +125,19 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
     else panel.style.removeProperty("--under");
     put("riderClock", paused ? "Paused" : bikes.clock());
     for (const [id, value] of [["riderMonth", month], ["riderDay", day], ["riderRail", Math.floor(minute)]]) if (document.activeElement !== $(id) || sky) $(id).value = value;
-    for (const id of ["riderMonth", "riderDay", "riderRail", "riderNow"]) $(id).disabled = !!sky || !!trip;
+    for (const id of ["riderMonth", "riderDay", "riderRail", "riderNow"]) $(id).disabled = !!sky || !!trip || riding;
     $("riderRail").setAttribute("aria-valuetext", bikes.clock());
     $("riderMap").href = "bikes/" + toHash({ days: DAYS }, { month, day, minute, show: "all" });
     put("riderNote", paused ? "Pause the Time Machine to show simulated bikes at the selected time."
       : !bikes.covers(x, y) ? "No simulated bikes here. They cover Cambridge."
       : (sky ? `Following the Time Machine, a ${DAYS[day]} in ${MONTHS[month]}. ` : "") + (bikes.near === 1 ? "1 bike nearby." : bikes.near + " bikes nearby.") +
-        (bikes.chosen ? "" : bikes.near ? " Select one for its details." : " Try a busier street or time."));
+        (bikes.chosen ? "" : !bikes.near ? " Try a busier street or time." : ` ${seen.length || "None"} in view. Pick one to ride along.`));
     const card = bikes.card();
     $("riderDetail").hidden = !card;
+    const list = !card && !paused && bikes.near > 0 && bikes.covers(x, y);
+    if ($("riderList").hidden === list) { $("riderList").hidden = !list; listed = -Infinity; }
+    // Hold the list still while someone is choosing from it.
+    if (list && (listed < 0 || !$("riderList").children.length || (performance.now() - listed > RELIST && !$("riderList").matches(":hover,:focus-within")))) offer(x, y, seen);
     if (!card) return;
     put("riderStatus", card.status);
     const rows = card.rows.flat().join("|");
@@ -133,27 +146,65 @@ export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, c
     $("riderRows").replaceChildren(...card.rows.flatMap(([a, b]) => ["dt", "dd"].map((tag, i) => Object.assign(document.createElement(tag), { textContent: i ? b : a }))));
   }
 
+  function choose(found) {
+    if (!found || !shown()) return false;
+    opened();
+    bikes.choose(found);
+    bikes.settle(); // it may have arrived while it was in the list
+    listed = -Infinity;
+    moved = true;
+    told = 0;
+    return !!bikes.chosen;
+  }
+  function offer(x, y, seen) {
+    listed = performance.now();
+    $("riderList").replaceChildren(...bikes.nearby(x, y, camera, seen, innerWidth <= 790 ? 3 : 4).map(({ o, name, to, feet, minutes, where }) => {
+      const make = (tag, textContent = "") => Object.assign(document.createElement(tag), { textContent }), item = make("li"), button = make("button");
+      button.type = "button";
+      button.append(make("b", `${name} to ${to}`), make("span", `${Math.round(minutes)} min left, ${Math.max(10, Math.round(feet / 10) * 10)} ft away, ${where}`));
+      button.onclick = () => getOn(o);
+      item.append(button);
+      return item;
+    }));
+  }
+
   const chosen = () => ({ month: +$("riderMonth").value, day: +$("riderDay").value, minute: bikes.time.minute });
   $("riderMonth").onchange = $("riderDay").onchange = () => setTime(chosen());
+  // After a mouse or finger sets the time, the arrow keys go back to walking and biking.
+  // Someone using the keyboard stays on the control.
+  let byHand = false;
+  $("riderPanel").addEventListener("pointerdown", () => { byHand = true; });
+  $("riderPanel").addEventListener("keydown", () => { byHand = false; });
+  for (const id of ["riderMonth", "riderDay", "riderRail"]) $(id).addEventListener("change", () => { if (byHand) $("scene").focus({ preventScroll: true }); });
   $("riderRail").oninput = () => setTime({ ...chosen(), minute: +$("riderRail").value });
   $("riderNow").onclick = () => { setTime(cambridgeTime(new Date()), false); save("1"); };
   $("ridersOff").onclick = () => { $("riders").checked = false; show(false); };
+  $("riderRide").onclick = () => getOn(bikes.chosen);
   $("riderClear").onclick = () => { bikes.choose(null); moved = true; told = 0; };
 
   return {
     show, tick,
     get shown() { return shown(); },
     // What cars should start at when they join bikes already on the street.
-    get carTime() { return shown() ? { day: carDay(bikes.time.day), minute: Math.floor(bikes.time.minute) } : undefined; },
-    pick(x, y) {
-      const found = shown() ? bikes.pick({ x: (2 * x) / innerWidth - 1, y: 1 - (2 * y) / innerHeight }, camera, solids()) : null;
-      if (!found) return false;
-      opened();
-      bikes.choose(found);
-      moved = true;
+    get carTime() { return shown() ? { day: carDay(bikes.time.day), minute: bikes.time.minute } : undefined; },
+    sameTime: (day, minute) => shown() && day === carDay(bikes.time.day) && Math.abs(minute - bikes.time.minute) < 0.01,
+    // The bike at a point on the screen. car is the distance to a car there, if any.
+    find: (x, y, { car, touch } = {}) => (shown() ? bikes.pick({ x, y }, camera, solids(), { width: innerWidth, height: innerHeight, reach: touch ? 32 : 22, car }) : null),
+    choose,
+    // The bike you ride along with. board() is false if it has gone.
+    board(o) {
+      if (o && !shown()) return false;
+      if (!bikes) return false;
+      bikes.board(o);
+      if (!o) bikes.choose(null);
+      listed = -Infinity;
       told = 0;
-      return true;
+      moved = true;
+      return !!bikes.ridden();
     },
+    ridden: () => (shown() ? bikes.ridden() : null),
+    release: () => bikes.release(),
+    get route() { return bikes.route; },
     restore(value) {
       const asked = readRiders(value);
       if ($("riders").checked === asked.on && (!asked.on || value === saved)) return;

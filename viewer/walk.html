@@ -92,6 +92,9 @@
         outline: none;
         display: block;
       }
+      #scene.onRider {
+        cursor: pointer;
+      }
       #scene:active {
         cursor: grabbing;
       }
@@ -1066,10 +1069,19 @@
       #riderDates {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
       #riderRail {width:100%;margin:6px 0 2px;accent-color:var(--pine)}
       #riderPanel p {margin:4px 0 6px}
+      #riderList {list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:4px}
+      #riderList[hidden] {display:none}
+      #riderPanel #riderList button {display:block;width:100%;text-align:left;white-space:normal;padding:6px 9px;background:#e6efe6}
+      #riderPanel #riderList button:is(:hover,:focus-visible) {background:#d2e4dc}
+      #riderList span {display:block;font-size:12.5px;line-height:1.35;color:#475566;font-weight:400}
       #riderDetail {border-top:1px solid var(--edge);padding-top:8px;margin-bottom:6px}
       #riderRows {display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0}
       #riderRows dt {color:#5b6675} #riderRows dd {margin:0}
       #riderPanel button#riderClear {padding:4px 0;color:var(--pine);text-decoration:underline;background:none}
+      #riderPanel :is(#riderRide,#riderOut) {background:var(--pine);color:white}
+      #riderPanel #riderView {background:#dfe9db;color:var(--pine)}
+      #riderPanel #riderTake {background:var(--warm);color:#263752}
+      body:not([data-riding=rider]) :is(#riderOut,#riderView,#riderTake), body[data-riding=rider] :is(#riderRide,#riderPanel #riderClear,#riderDates,#riderRail,#riderNote,#riderNow,#riderPanel small,#ridersOff,#squareBar) {display:none}
       #riderPanel small {display:block;color:#5b6675;line-height:1.35}
       #riderPanel small a {padding:0;display:inline;color:var(--pine);text-decoration:underline}
       /* With cars on too, their panel keeps the time for both. */
@@ -1937,7 +1949,9 @@
       <div id="riderDates"><select id="riderMonth" aria-label="Month"></select><select id="riderDay" aria-label="Day of the week"></select></div>
       <input id="riderRail" type="range" min="0" max="1439" step="1" aria-label="Time of day for bikes">
       <p id="riderNote" role="status"></p>
-      <div id="riderDetail" hidden><b id="riderStatus"></b><dl id="riderRows"></dl><button id="riderClear" type="button">Clear selection</button></div>
+      <ul id="riderList" aria-label="Nearby simulated bikes" hidden></ul>
+      <div id="riderDetail" hidden><b id="riderStatus"></b><dl id="riderRows"></dl>
+        <div class="carActions"><button id="riderRide" type="button">Ride along</button><button id="riderTake" type="button">Steer myself</button><button id="riderOut" type="button">Get off</button><button id="riderView" type="button">Outside view</button><button id="riderClear" type="button">Clear selection</button></div></div>
       <small>Simulated from City counts and Bluebikes trip records. Not live, and not real people. <a href="bikes/" id="riderMap">Bike map →</a></small>
     </section>
     <section id="commute" class="card" aria-label="My commute" data-view="setup" tabindex="-1" hidden>

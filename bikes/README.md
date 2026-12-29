@@ -66,7 +66,9 @@ Where Bluebikes alone exceed an estimate, the estimate is raised to match and no
 
 ## In Walk
 
-In [Walk](../walk.html), enable **Display > Simulated bike traffic** to see these bikes on today's illustrated streets. Pick a month, a day and a time. Select a bike to see where it is going. Bluebikes have blue frames. It is off by default, and Walk loads the data only when you turn it on. Geometry, underground, network and alternative street designs hide the bikes.
+In [Walk](../walk.html), enable **Display > Simulated bike traffic** to see these bikes on today's illustrated streets. Pick a month, a day and a time. The panel lists nearby bikes, those in view first, since most are behind buildings. Bluebikes have blue frames. It is off by default, and Walk loads the data only when you turn it on. Geometry, underground, network and alternative street designs hide the bikes.
+
+Pick a bike from the list to ride along with it, or click or tap one on the street to see where it is going and choose **Ride along**. The bike keeps to its own trip in real time. Drag to look around, switch to the outside view, or get off anywhere. **Steer myself** hands the bike to you, with the same keys as **Bike**. Bike also works without picking anyone.
 
 `walk.html?riders=9-tuesday-495` opens a September Tuesday at 8:15 AM. `?riders=1` uses Cambridge's current time. Bikes follow the Time Machine, and disappear during fast sky playback. With simulated cars on too, both share one clock.
 
