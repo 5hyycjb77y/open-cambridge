@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,634 are eligible and 3,508 emit a detail,
+December 23, 2026 snapshot, 3,570 are eligible and 3,450 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -23,7 +23,7 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. The pointers do not assign a door to a unit.
-- 2,493 buildings have roof color estimates from paired flights or
+- 2,455 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52
@@ -125,7 +125,7 @@ Row 4882 rejoins the list after five parcel checks.
 The 157 new clearance checks cover 101 neighbors. The smallest gap is
 1.579 feet. The rear wing at 15 Chalk Street (252) crosses two modeled
 parcels. Its roof clears 4309 by 28.984 feet and 4382 by 28.128 feet.
-Both checks must pass to keep the wing. Wings 4162 and 4917 also clear
+Row 252 has since been modeled itself, so that exception is retired. Wings 4162 and 4917 also clear
 their new neighboring models by more than ten feet.
 
 These are interpretations of assessor photos and laser data. Unseen
@@ -152,11 +152,24 @@ its own measured model, so the two fallback checks for its previous City
 walls have been retired. The other 122 reviewed pairs remain. See the
 street study for the limits of the front, side and rear measurements.
 
+Of the 104 measured models in rows 3 to 3994, 97 appear in Walk and replace
+64 of these drawings. Another 42 entries, for 37 houses and five
+outbuildings, keep their drawings beside the models. The smallest gap is
+1.63 feet, at outbuilding 16554. Model 3880 keeps Walk's own openings,
+because its measured trim comes within a foot of 16554.
+
+The other seven keep City walls. `city-walls.json` holds 256 Pearl (3808)
+for its two 2018 solar banks and 251 Pearl (3843) for a projected roof
+feature. `neighbor-walls.json` holds 684, 985 and 2607, which come within
+1.31 feet of 6068, 0.83 of 7483 and 0.39 of 16556. It also holds 3817 and
+3857, which stand just under eight feet from the doorless wings 3811 and
+3860. All five neighbors keep their details.
+
 ## Overlapping walls
 
 Some solids have almost coincident exterior faces. At 6 Holden St, two
 complete window grids and their trim were drawn in the same place.
-`overlap.json` identifies 47 reviewed rows by the source mesh signature
+`overlap.json` identifies 46 reviewed rows by the source mesh signature
 and all parcel links. A change to either disables the correction. The
 filter only applies to estimated openings on these houses. It leaves
 site-specific elevations and the source solids alone.

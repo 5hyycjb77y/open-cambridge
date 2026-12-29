@@ -1,0 +1,529 @@
+{
+ "address": "321 Columbia St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 668,
+ "lot": "79-136",
+ "building_id": "434-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765329.8585929252,
+   2960461.1575990166
+  ],
+  "x_axis_deg": 158.55471294231683,
+  "z0_navd88_ft": 12.532783333333125
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/186246.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:15:01 GMT",
+    "sha256": "2b9992683099366cd23306f9374cfaecf41a93b5ef917d89b37a9c10cb608905"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/186246",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "685"
+     ],
+     [
+      "Year Built",
+      "1916"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "685d06601beb8acc767e4a06da6483a3534a5e5e",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 534,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": 0.11,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 534,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": 0.07,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 825,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 44,
+   "guess": 2
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "321 Columbia St",
+  "notes": [
+   "The number 321 beside the door in the photo is this building's address, and the lot has one building. The wall width, three stories and flat roof in the photo agree with the City footprint and the laser.",
+   "The front was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/186246.jpg (SHA-256 2b9992683099366cd23306f9374cfaecf41a93b5ef917d89b37a9c10cb608905, date unknown). The photo is a steep close-up, so the camera was solved outside the kit. It uses the laser height and width of the cornice, both side corners of the front wall from the footprint, and the directions of window edges and siding. The solution did not depend on the starting point. Those corner lines miss by a median of about 1 px of 1600, and the end of the cornice by 12 px. Window sills on one floor then come out level within 0.15 ft, though nothing forced them to.",
+   "The second column of windows is about 0.7 ft taller than the others on every floor.",
+   "The laser shows a chimney or similar object about 2 ft square and 7 ft tall on the roof. The photo does not show it.",
+   "The roof dips about half a foot toward the middle in the laser survey. It is drawn flat.",
+   "The assessor record is for one condominium unit, so its one story and 685 sq ft do not describe the whole building.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "No photo shows the left, right and back walls. They are drawn plain, not seen to be blank.",
+   "The photo ends above the foot of the door and most first-floor sills. The door sill height, the landing and the steps are estimates from the City map and scattered laser points.",
+   "The front wall is taken as 1.2 ft behind the City outline, which follows the cornice. The depth of the hood over the door is an estimate.",
+   "The fanlight in the door is drawn as a plain glass strip.",
+   "The material of the chimney is a guess."
+  ],
+  "colors": {
+   "wood": "#a7a7a2",
+   "trim": "#bbc1bf",
+   "frame": "#ccd0ce",
+   "door": "#888c8a",
+   "roof": "#77787a",
+   "brick": "#8a5a4c",
+   "concrete": "#a9a7a2"
+  },
+  "blank": [
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -13.3,
+     14.4,
+     -14.9,
+     14.9
+    ],
+    "top": 31.87,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "lip": 0.2,
+    "note": "nearly flat roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "area": [
+     -14.5,
+     -10.3,
+     -16.1,
+     16.2
+    ],
+    "z": [
+     31.55,
+     32.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice lower",
+    "area": [
+     -14.0,
+     -10.3,
+     -15.6,
+     15.7
+    ],
+    "z": [
+     31.1,
+     31.55
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -0.2,
+     2.0,
+     -3.7,
+     -1.5
+    ],
+    "z": [
+     31,
+     38.9
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right corner board",
+    "area": [
+     -13.4,
+     -13.2,
+     -14.95,
+     -14.35
+    ],
+    "z": [
+     2.5,
+     31.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     -13.1,
+     -10.65,
+     3.4,
+     10.7
+    ],
+    "glass_from": 0.86,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry casing left",
+    "area": [
+     -13.5,
+     -13.2,
+     -10.5,
+     -9.57
+    ],
+    "z": [
+     3.4,
+     11.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry casing right",
+    "area": [
+     -13.5,
+     -13.2,
+     -14.0,
+     -13.25
+    ],
+    "z": [
+     3.4,
+     11.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry casing top",
+    "area": [
+     -13.5,
+     -13.2,
+     -13.25,
+     -10.5
+    ],
+    "z": [
+     10.9,
+     11.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood",
+    "area": [
+     -14.5,
+     -13.2,
+     -14.7,
+     -8.8
+    ],
+    "z": [
+     11.95,
+     12.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood lower",
+    "area": [
+     -14.2,
+     -13.2,
+     -14.5,
+     -9.15
+    ],
+    "z": [
+     11.65,
+     11.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry landing",
+    "area": [
+     -16.4,
+     -13.2,
+     -15.4,
+     -8.9
+    ],
+    "z": [
+     "ground",
+     3.3
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -16.4,
+    "z": 3.3,
+    "span": [
+     -14.9,
+     -9.4
+    ],
+    "count": 5,
+    "run": 0.75,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "third floor window 1",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     6.98,
+     10.28,
+     22.97,
+     27.95
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "second floor window 1",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     6.98,
+     10.28,
+     14.0,
+     19.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "first floor window 1",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     6.98,
+     10.28,
+     5.9,
+     10.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "third floor window 2",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     -1.25,
+     2.0,
+     22.97,
+     28.669999999999998
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "second floor window 2",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     -1.25,
+     2.0,
+     14.0,
+     19.72
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "first floor window 2",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     -1.25,
+     2.0,
+     5.9,
+     11.520000000000001
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "third floor window 3",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     -7.0,
+     -3.73,
+     22.97,
+     27.95
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "second floor window 3",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     -7.0,
+     -3.73,
+     14.0,
+     19.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "first floor window 3",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     -7.0,
+     -3.73,
+     5.9,
+     10.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "third floor window 4",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     -12.95,
+     -9.82,
+     22.97,
+     27.95
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "second floor window 4",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     -12.95,
+     -9.82,
+     14.0,
+     19.0
+    ],
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -14.5,
+    14.9,
+    31.9
+   ],
+   "A.fr": [
+    -14.5,
+    -15.1,
+    31.9
+   ],
+   "A.bl": [
+    14.5,
+    14.9,
+    31.9
+   ],
+   "A.br": [
+    14.5,
+    -15.1,
+    31.9
+   ]
+  }
+ }
+}
