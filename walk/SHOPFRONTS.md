@@ -275,6 +275,11 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 | [123 River St](../walk.html#F_761916_2957931~row-4632) · 4632 | 623-27 | [125-57](https://www.cambridgema.gov/propertydatabase/9717) · `IMG_3719_144297.JPG` · 2018-07-26 | 15.4 / 32.1 | Glass blocks and a raised metal crest turn onto Kinnaird, including a 1.65 ft corner run. The small upper gable belongs to the house. Use the laser grade. The sharp viewing angle leaves the River entrance approximate. The shop at 125 has [changed since 2018](https://www.theinfatuation.com/boston/reviews/enya-robatayaki-and-sake-bar). The new lettering is interpretive. |
 | [198 River St](../walk.html#F_761443_2957579~row-15825) · 15825 | 654-7 | [125-88](https://www.cambridgema.gov/propertydatabase/9742) · `34.jpg` · undated | 10.4 / 49.4 | The view shows turquoise infill under a round brick corner. Carry this over the three existing City faces and use street numbers in place of the old shop name. The [listing](https://www.cityfeet.com/cont/listing/198-river-st-cambridge-ma-02139/cs40567052) identifies the corner with Kelly Road. Use the 2021 laser grade and parapet for registration. The mesh is about two feet lower. Compress the upper band, and treat distant sash spacing and red infill on Kelly as approximate. |
 
+### Sixth St
+
+| Address and row | Building | City map-lot and source | Fit (px) | Visible details and limits |
+| --- | --- | --- | --- | --- |
+
 ### Smith Pl
 
 | Address and row | Building | City map-lot and source | Fit (px) | Visible details and limits |
@@ -286,6 +291,11 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 | [57 Smith Pl](../walk.html#F_750135_2968344~row-12676) · 12676 | 46-27 | [267C-62](https://www.cambridgema.gov/propertydatabase/22500) · `85.jpg` · undated | 6.5 / 18.4 | A green shutter, transom and ramp on the returns. The long projection shelters the dock. The relative roof and pavement levels follow the model as seated in Walk. |
 | [61-67 Smith Pl](../walk.html#F_750091_2968575~row-12897) · 12897 | 46-22 | [267C-95](https://www.cambridgema.gov/propertydatabase/199282) · `IMG_4688_147483.JPG` · 2023-06-07 | 13.6 / 18.9 | Three visible overhead doors and transoms turn the corner to the office. Seven white window frames cross three wall sections. Open the two mapped porches under their original roofs. Framing, shaded doors and partly hidden jambs are estimates. The 2010 roof line differs at the near corner. No extrapolation along the rest of the loading wall. |
 | [100 Smith Pl](../walk.html#F_750730_2968451~row-12779) · 12779 | 69-2 | [267.4-254](https://www.cambridgema.gov/propertydatabase/22819) · `15.jpg` · undated | 9.1 / 18.8 | Two ribbon windows wrap the brick corner. Two loading shutters face Fawcett. The recessed portal on Smith is in shadow, so its inner doors are estimates. The three ridges, rooftop boxes and surveyed equipment remain. |
+
+### Spring St
+
+| Address and row | Building | City map-lot and source | Fit (px) | Visible details and limits |
+| --- | --- | --- | --- | --- |
 
 ## Check a change
 
