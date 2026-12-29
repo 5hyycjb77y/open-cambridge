@@ -1,3 +1,4 @@
+import { serviceFinish } from "./pavement-311.mjs";
 import { covers } from "./walk-parcel.mjs";
 import { campusGate, beaver } from "./mit-beaver.mjs";
 import { walkWaterfront, waterfrontProfile } from "./walk-waterfront.mjs";
@@ -2156,6 +2157,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     squareLamps(g, streets.lights);
   }
   if (plaza) pavePlaza(g, plaza, nextMats);
+  if (detail && new URLSearchParams(location.search).get("wear") !== "0")
+    serviceFinish(g, x, y, innerWidth < 700);
   // Capture only the pavement meshes. The shared AO canvas still belongs
   // to the visible block until this one is ready to take its place.
   const pavement = { children: g.children.slice(), userData: g.userData };
