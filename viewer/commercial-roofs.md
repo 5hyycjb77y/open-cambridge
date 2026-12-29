@@ -10,6 +10,8 @@ Checked 2026-12-26. The City of Cambridge GIS [Rooftop Mechanicals](https://www.
 
 ## Matching and display
 
+At [29 River St](../walk.html#F_762592_2958257~row-4767), the 2021 scan places the top of fan 3033 at 18.17 ft above Walk's base. The drawing keeps the original footprint and 14.77 ft support. The 2.3 ft survey housing remains the default with districts off.
+
 At [290–294 Concord Ave](../walk.html#F_755033_2965036~row-10795), the 2021 laser returns over fan 7235 cluster at 18.86 feet above the mesh base. The [Walden corner](shopfronts/walden-shops.mjs) uses that lid height with the archived position and 16.66-foot support. The default 0.2-foot cover remains available with districts off.
 
 At [221–225 Concord Ave](../walk.html#F_755676_2964812~row-10541), the archive retains fan 7206 on the 2018 flat roof. The 2021 survey puts the new gabled house above that location. Walk omits the fan only when the [Illustrated courtyard](shopfronts/concord-court.mjs) replaces its support. With the district drawing off, the original roof still carries the fan.
