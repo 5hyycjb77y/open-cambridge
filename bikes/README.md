@@ -74,13 +74,13 @@ Pick a bike from the list to ride along with it, or click or tap one on the stre
 
 `lanes.py` measures where bikes ride and writes `lanes.json.gz`:
 
-- **Bike lanes.** Riders follow the City's painted bike symbols and lane lines, the same ones Walk draws. These cover about 80% of the miles of bike lanes. The rest are placed from the road outline.
+- **Bike lanes.** Riders follow the City's painted bike symbols and lane lines, the same ones Walk draws. These cover about 80% of the miles of bike lanes. The rest are placed from the road outline, and go straight on where a side street opens.
 - **Other streets.** Riders keep right, beside the curb or the parked cars.
 - **Paths.** Riders keep to the right of the middle of the path that Walk draws. The City's own bike line can be yards beside it.
 
 To test this, `lanes.py --test` hides each painted symbol. The other evidence comes within 0.4 feet of it in a typical case, and within 6 feet nine times in ten. Where there is no lane line the typical miss is about 2 feet.
 
-`ride.mjs` moves the bikes. They pass slower riders, steer around parked cars and brake for cars. A bike that has waited six seconds for a car goes on, so that no corner locks up. Cars slow down behind a bike in their lane. Bikes still ignore traffic signals. About 3% of turns clip a sidewalk corner.
+`ride.mjs` moves the bikes. They pass slower riders, steer around parked cars and brake for cars. A bike that has waited six seconds for a car goes on, so that no corner locks up. Cars slow down behind a bike in their lane. Bikes still ignore traffic signals. Where a turn would cut across a sidewalk corner, `offCurb` moves it back onto the road. Lanes at sidewalk level and places with no mapped road are left alone, so a few corners beside them are still cut.
 
 ## Rebuilding
 

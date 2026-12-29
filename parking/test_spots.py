@@ -1,0 +1,84 @@
+"""Check where parked cars go beside a bike lane, on a made-up street 48 feet wide."""
+import unittest
+from importlib.util import find_spec
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import spots
+
+
+@unittest.skipUnless(find_spec("shapely"), "needs shapely")
+class Placement(unittest.TestCase):
+    def street(self, symbols=(), bike=(), ends=(), name="Main St", metered=(), raised=()):
+        """The curb is y = 0 and the far curb is y = 48. Lines run along x, and bay ends across it."""
+        from shapely import LineString, Point, Polygon, STRtree
+        c = spots.Curbs.__new__(spots.Curbs)
+        c.pavement = Polygon([(-500, 0), (500, 0), (500, 48), (-500, 48)])
+        c.metered = [Point(p) for p in metered]
+        c.meter_tree = STRtree(c.metered)
+        c.edges = [LineString([(-500, y), (500, y)]) for y in (0, 48)]
+        c.edge_tree = STRtree(c.edges)
+        c.raised = STRtree([LineString([(-400, y), (400, y)]) for y in raised])
+        c.separated = STRtree([])
+        c.streets, c.street_tree = ["Main St", "Side St"], STRtree([LineString([(-500, 24), (500, 24)]), LineString([(200, 24), (200, 0)])])
+        c.symbols = [(p, name) for p in symbols]
+        c.symbol_tree = STRtree([Point(p) for p in symbols])
+        c.lines = [(LineString([(-400, y), (400, y)]), "bike") for y in bike] + [(LineString([(x, a), (x, b)]), "parking") for x, a, b in ends]
+        dashes = LineString([(80, 9), (84, 9)])
+        c.ink = STRtree([dashes] + [Point(p).buffer(1) for p in symbols] + [line for line, kind in c.lines if kind == "bike"])
+        c.line_tree = STRtree([line for line, _ in c.lines])
+        return c
+
+    def place(self, street):
+        found = street.place(0, 4, 0, 1, "Main St")
+        return found and (round(found[0][0], 1), round(found[0][1], 1), found[1])
+
+    def test_no_bike_lane(self):
+        self.assertIsNone(self.place(self.street()))
+
+    def test_lane_outside_the_parked_cars(self):
+        self.assertIsNone(self.place(self.street([(30, 10)], [7.5, 13])))
+        self.assertIsNone(self.place(self.street([(120, 3)], [7.5, 13])))  # a symbol past the corner
+
+    def test_keeps_within_a_lane_line(self):
+        self.assertEqual(self.place(self.street([(30, 10)], [7, 12.5])), (0, 3.4, "curb"))
+
+    def test_meters_show_an_unpainted_lane(self):
+        self.assertEqual(self.place(self.street(metered=[(40, 12)])), (0, 12, "lane"))
+
+    def test_fits(self):
+        c = self.street([(30, 10)], [7.5, 13])
+        self.assertTrue(c.fits(0, 4, 0, 1, "Main St"))
+        self.assertFalse(c.fits(0, 6, 0, 1, "Main St"))  # over the lane line
+        self.assertFalse(c.fits(0, 2, 0, 1, "Main St"))  # over the curb
+        self.assertFalse(c.fits(30, 10, 0, 1, "Main St"))  # on a bike symbol
+        self.assertFalse(c.fits(80, 9, 0, 1, "Main St"))  # on the dashes of a lane
+        self.assertFalse(c.fits(200, 4, 0, 1, "Main St"))  # in the mouth of a side street
+
+    def test_curbside_lane(self):
+        self.assertEqual(self.place(self.street([(30, 3)], [6])), (0, 10, "lane"))
+        self.assertEqual(self.place(self.street([(30, 3)], [6, 9])), (0, 13, "lane"))  # with a buffer
+
+    def test_raised_curb(self):
+        self.assertEqual(self.place(self.street(raised=[9])), (0, 13, "lane"))
+        self.assertFalse(self.street(raised=[9]).fits(0, 8, 0, 1, "Main St"))
+        self.assertEqual(self.street(raised=[9]).fitted(0, 11.5, 0, 1, "Main St"), (0, 12.5))
+
+    def test_painted_bay(self):
+        bays = [(x, 8, 16) for x in (-14, 6, 26)]
+        self.assertEqual(self.place(self.street([(30, 3)], [6, 8], bays)), (-4, 12, "bay"))
+        across = [(x, 32, 40) for x in (-10, 10)]  # bays on the far side do not count
+        self.assertEqual(self.place(self.street([(30, 3)], [6], across)), (0, 10, "lane"))
+        self.assertIsNone(self.place(self.street([(30, 3)], [12], [(x, 0, 8) for x in (-10, 10)])))
+
+    def test_symbol_on_a_cross_street(self):
+        self.assertIsNone(self.place(self.street([(30, 3)], name="Side St")))
+
+    def test_room_for_traffic(self):
+        self.assertEqual(self.street().room(0, 10, 0, 1, "Main St", False), 34)
+        self.assertEqual(self.street().room(0, 10, 0, 1, "Main St", True), 26)
+
+
+if __name__ == "__main__":
+    unittest.main()

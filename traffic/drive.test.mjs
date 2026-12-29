@@ -136,6 +136,19 @@ test("parked cars use the spaces in the parking study", () => {
   for (const s of city.streets) for (const [d, off] of s.spaces) assert.ok(d > 0 && d < s.length && Math.abs(off) < 50 && (off > 0 || s.oneWay));
 });
 
+test("parked cars line up with the street", () => {
+  const tilts = [];
+  watch(1050, frame, places["Porter Square"], (cars) => {
+    for (const o of cars.filter((o) => o.parked && !o.away)) {
+      const spot = o.spots[o.d < 1 ? 0 : 1], s = city.streets[spot.k], i = Math.max(1, s.along.findIndex((d) => d >= spot.d));
+      const [ax, ay] = s.points[i - 1], [bx, by] = s.points[i];
+      tilts.push(Math.abs(Math.sin(o.pose.heading - Math.atan2(bx - ax, by - ay))) * 57.3);
+    }
+  });
+  assert.ok(tilts.length > 40, `${tilts.length} parked`);
+  assert.ok(tilts.filter((t) => t > 4).length < tilts.length / 20, `${Math.max(...tilts)} degrees`);
+});
+
 test("the cars offered for a ride are moving, near and have some way to go", () => {
   watch(1050, 5, central, (cars, i) => {
     if (i !== 60) return;

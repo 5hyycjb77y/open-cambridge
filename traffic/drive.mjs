@@ -8,6 +8,9 @@ export const LENGTH = { sedan: 15.5, suv: 15.5, wagon: 15.5, pickup: 19, van: 20
 const GAP = 6; // feet between a stopped car and the one ahead
 const DRIVEWAY = 11; // feet past the curb where a car without a space leaves the street
 const PULL = 38; // feet to swing between the lane and the curb
+const EARLY = 0.5; // feet before its space that a car is in line with it. With more, fire engines clip vans parked by a corner
+const REST = 2.5; // feet a car's middle is from the end of its route, which has no road past it to aim along
+const FADE = 26; // feet left in that swing when a car without a space reaches the curb
 const TURN = 10; // seconds a car waits at a corner before it takes its turn
 const PATIENCE = 220; // feet behind schedule before a car stops giving way, so no corner locks up
 const AHEAD = 10; // minutes a car is shown parked before it sets off
@@ -53,16 +56,16 @@ export function route(city, car, setback, slots = {}, paths) {
   };
   car.legs.forEach(({ k, a, b }, i) => {
     const s = city.streets[k], L = s.length, room = (n) => Math.min(0.38 * L, (setback.get(n) ?? 12) + 8);
-    const from = i ? room(s.from) : slots.start?.d ?? a * L;
+    const from = i ? room(s.from) : slots.start ? Math.max(0, slots.start.d - REST) : a * L;
     const stop = slots.long && setback.get(s.to) ? Math.min(.42 * L, room(s.to) + 3) : room(s.to);
-    const to = i < last ? L - stop : slots.end?.d ?? b * L;
+    const to = i < last ? L - stop : slots.end ? Math.min(L, slots.end.d + REST) : b * L;
     // Half the cars take the inner lane where there is one. Those using the curb keep to the outer.
     const curbside = (!i && car.trip.startsParked) || (i === last && car.trip.endsParked);
     const inside = s.inner !== null && !curbside && car.shade * 1000 % 2 < 1, lane = inside ? s.inner : s.lane;
     const off = (d) => {
       let by = lane;
-      if (!i && car.trip.startsParked) by += ((slots.start?.off ?? s.parked) - s.lane) * (1 - smooth((d - from) / PULL));
-      if (i === last && car.trip.endsParked) by += ((slots.end?.off ?? s.parked) - s.lane) * smooth(1 - (to - d) / PULL);
+      if (!i && car.trip.startsParked) by += ((slots.start?.off ?? s.parked) - s.lane) * (1 - smooth((d - from - EARLY) / PULL));
+      if (i === last && car.trip.endsParked) by += ((slots.end?.off ?? s.parked) - s.lane) * smooth(1 - (to - d - EARLY) / PULL);
       return by;
     };
     const put = (d) => {
@@ -71,7 +74,7 @@ export function route(city, car, setback, slots = {}, paths) {
       return [x + ((by - ay) / size) * o, y - ((bx - ax) / size) * o];
     };
     const end = Math.max(to, from + 1), start = at[at.length - 1] ?? 0;
-    const steps = Math.max(1, Math.ceil((end - from) / 9));
+    const steps = Math.max(1, Math.ceil((end - from) / (curbside ? 3 : 9))); // close together at the curb, so a parked car is in line with the street
     const sample = (j) => put(from + ((end - from) * j) / steps);
     // Through trips on the same lane have identical street samples.
     // Share only immutable coordinates. Turns, curb spaces, endpoints
@@ -413,8 +416,8 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
       if (!o.car.trip.endsParked && o.d >= o.path.length - 1 && minute >= o.car.end) { drop(o.id); continue; }
       o.pose = pose(o.path, o.d);
       o.parked = o.off;
-      // How far a car without a curb space is off the street: 0 on it, 1 out of sight.
-      const [leaves, ends] = o.spots, gone = (spot, left) => (spot && spot.n === null ? 1 - clamp(left / 16, 0, 1) : 0);
+      // A car without a curb space fades out before it would cross the sidewalk: 0 on the street, 1 out of sight.
+      const [leaves, ends] = o.spots, gone = (spot, left) => (spot && spot.n === null ? 1 - clamp((left - FADE) / 14, 0, 1) : 0);
       o.away = Math.max(gone(leaves, o.d), gone(ends, o.path.length - o.d));
       if (!o.car.trip.startsParked && (minute < o.car.start || (o.d < 1 && o.want > 30))) continue; // waiting to drive onto the map
       out.push(o);

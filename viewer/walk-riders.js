@@ -68,8 +68,8 @@ export function bikeCity() {
   return loading;
 }
 
-export async function walkRiders(scene, terrain, phone) {
-  const { city, lanes } = await bikeCity(), riding = fleet(city), crowd = riders(city, lanes);
+export async function walkRiders(scene, terrain, phone, road) {
+  const { city, lanes } = await bikeCity(), riding = fleet(city), crowd = riders(city, lanes, road);
 
   const group = new T.Group(), most = phone ? 18 : 48, draws = figureBatch(group, phone, "Simulated bikes", phone ? 30 : 85), looks = new Map();
   group.name = "Simulated bike traffic";

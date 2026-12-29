@@ -4,7 +4,7 @@ Measured from the road and island outlines Walk already draws. Positive is to th
 right of travel, in feet. The lane itself is estimated: the City maps road edges,
 not which part of the road a car uses.
 """
-import gzip, json, pathlib
+import collections, gzip, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REACH = 60
@@ -103,23 +103,43 @@ def measure(rows, wide={}):
 def spaces(rows, ids, project):
     """Curb spaces for each street row, as [feet along, feet right of the center line, ...].
 
-    Counts and curbs come from the parking study. Where each car goes along the
-    face is estimated by spacing its count evenly. A two-way street's far side
-    belongs to the row for the other direction. A one-way street has both sides.
+    Counts and curbs come from the parking study. Each count is spaced evenly along its face, then
+    each car takes the nearest free metered space within 20 feet. parking/spots.py moves cars out of
+    curbside bike lanes. A moved car is left out where it would block traffic. A two-way street's far
+    side belongs to the row for the other direction. A one-way street has both sides.
     """
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from parking.spots import Curbs, meters
     from shapely.geometry import LineString, Point
-    faces = {}
+    from shapely.strtree import STRtree
+    faces = collections.defaultdict(list)
     for f in json.loads((ROOT / "parking/block-faces.geojson").read_text())["features"]:
         count = round(f["properties"].get("central") or 0)
         if count:
             shape = f["geometry"]
             parts = [shape["coordinates"]] if shape["type"] == "LineString" else shape["coordinates"]
-            faces.setdefault(f["properties"]["face_id"].rsplit("-", 1)[0], []).append((count, [LineString([project(*p[:2]) for p in part]) for part in parts if len(part) > 1]))
-    out = []
+            faces[f["properties"]["face_id"].rsplit("-", 1)[0]].append((count, [LineString([project(*p[:2]) for p in part]) for part in parts if len(part) > 1]))
+    curbs, metered = Curbs(), meters()
+    tree, taken, tally, out = STRtree([Point(p) for p in metered]), set(), collections.Counter(), []
     for row, name in zip(rows, ids):
         flat, found = row[7], []
         line = LineString([(flat[i] / 10, flat[i + 1] / 10) for i in range(0, len(flat), 2)])
-        for count, parts in faces.get(name, []):
+
+        def beside(p):
+            """Feet along the line and right of it, and the direction right of it."""
+            d = line.project(p)
+            a, b = line.interpolate(max(0, d - 2)), line.interpolate(min(line.length, d + 2))
+            size = a.distance(b) or 1
+            u, v = (b.y - a.y) / size, (a.x - b.x) / size
+            return d, (p.x - a.x) * u + (p.y - a.y) * v, u, v
+
+        def beyond(p, side):
+            """Whether a spot is past the end of the block, or over the center line."""
+            d, off, *_ = beside(p)
+            return not 1 < d < line.length - 1 or off * side < 1
+
+        for count, parts in faces[name]:
             total = sum(p.length for p in parts)
             for n in range(count):
                 left = (n + 0.5) * total / count
@@ -127,13 +147,40 @@ def spaces(rows, ids, project):
                     if left <= part.length:
                         break
                     left -= part.length
-                at = part.interpolate(left)
-                d = line.project(at)
-                a, b = line.interpolate(max(0, d - 2)), line.interpolate(min(line.length, d + 2))
-                size = a.distance(b) or 1
-                side = ((at.x - a.x) * (b.y - a.y) - (at.y - a.y) * (b.x - a.x)) / size
-                off = side - 4 if side > 0 else side + 4  # the middle of a car whose wheels are at the curb
-                if 6 < abs(side) < 50 and (side > 0 or row[6]) and 12 < d < line.length - 12:
-                    found.append((round(d), round(off)))
-        out.append([v for spot in sorted(set(found)) for v in spot])
+                d, side, u, v = beside(part.interpolate(left))
+                if not (6 < abs(side) < 50 and (side > 0 or row[6]) and 12 < d < line.length - 12):
+                    continue
+                way = -1 if side > 0 else 1  # toward the middle of the street
+                u, v = way * u, way * v
+                at = line.interpolate(d)
+                off = abs(side) - 4  # the middle of a car whose wheels are at the curb
+                spot, how = Point(at.x - off * u, at.y - off * v), "curb"
+                near = [i for i in tree.query(spot, predicate="dwithin", distance=20) if i not in taken and not beyond(Point(metered[i]), side)]
+                if near:
+                    best = min(near, key=lambda i: spot.distance(Point(metered[i])))
+                    taken.add(best)
+                    spot, how = Point(metered[best]), "meter"
+                moved = curbs.place(spot.x, spot.y, u, v, row[0])
+                if moved:
+                    spot, why = Point(moved[0]), moved[1]
+                    if beyond(spot, side) or why == "lane" and how == "curb" and curbs.room(spot.x, spot.y, u, v, row[0], len(faces[name]) > 1) < (10 if row[6] else 18):
+                        tally["left out: no room beside the bike lane"] += 1
+                        continue
+                    how += {"bay": ", moved to a painted bay", "lane": ", moved outside a bike lane", "curb": ""}[why]
+                spot = curbs.fitted(spot.x, spot.y, u, v, row[0])
+                spot = spot and Point(spot)
+                if not spot or beyond(spot, side):
+                    tally["left out: over a curb, bike paint or a side street"] += 1
+                    continue
+                d, off, *_ = beside(spot)
+                found.append((how[:5] != "meter", round(d), round(off, 1), how))
+        kept = []
+        for _, d, off, how in sorted(found):
+            if any(abs(d - e) < 15 and abs(off - o) < 6 for e, o in kept):
+                tally["left out: overlaps another car"] += 1
+            else:
+                kept.append((d, off))
+                tally[how] += 1
+        out.append([v for spot in sorted(kept) for v in spot])
+    print("curb spaces by source", dict(tally))
     return out
