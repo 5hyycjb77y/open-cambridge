@@ -1,0 +1,754 @@
+{
+ "address": "162 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5763,
+ "lot": "33-78",
+ "building_id": "474-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768019.3134267614,
+   2960231.295015951
+  ],
+  "x_axis_deg": -99.17991421039736,
+  "z0_navd88_ft": 9.5800333333332
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1669.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:22:38 GMT",
+    "sha256": "2591f0c23849905003a16017f710c1088c25b02acd1212b22589af490722df1f"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1669.jpg",
+    "taken": "2020-06-08",
+    "server_date": "Wed, 24 Feb 2021 19:45:46 GMT",
+    "sha256": "f925965a4864d4d1f2952fa6f4f9f7c7b3b6d3fec53c7f3f0ebf8a3c06d5b8d4"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1669",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Brick Veneer"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2217"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 260,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": -0.04,
+   "within_1ft": 0.977,
+   "over_3ft": 0.012,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 260,
+   "covered": 1.0,
+   "median_ft": 0.94,
+   "bias_ft": -0.94,
+   "within_1ft": 0.535,
+   "over_3ft": 0.073
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1148,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 46,
+   "guess": 31
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -1.1549226185537,
+    2.2535321832338964,
+    -3.0107422154658434,
+    -44.0626456314031,
+    21.876012905083222,
+    3.515745647123006,
+    754.6286179267777
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 4.447645352203736,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "162 Thorndike St",
+  "notes": [
+   "Read from photo-1 (June 2020). photo-0 is a closer view of the same front.",
+   "Match: the photo shows a two-story brick duplex with a nearly flat roof and a small gabled canopy over twin doors. The laser has a nearly flat roof at 20.6 to 22 ft and the same canopy, its ridge 12.8 ft up and just right of center. Both sides stand in tight gaps beside neighbors, as in the City footprint.",
+   "The City porch outline behind the left neighbor touches that neighbor and not this house, so it is left out."
+  ],
+  "unresolved": [
+   "The right and back walls and the rear lean-to are not in the photos. Their windows are guesses and their white siding is copied from the left wall.",
+   "The left wall shows only in part between the houses. No window shows in the part in view; the hidden rear part is not known to be blank.",
+   "A car hides the front steps. Their number and width are guesses, and the landing height comes from the door sills.",
+   "Two small objects stand on the roof near the middle, about 5 and 2 ft high. Only the laser shows them. They are not identified, and their color is a guess.",
+   "The depth of the two upstairs window boxes and of the air conditioner on the left wall is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.2,
+    15.9,
+    20.8
+   ],
+   "A.fr": [
+    -20.2,
+    -16.1,
+    20.8
+   ],
+   "A.bl": [
+    15.8,
+    15.9,
+    20.8
+   ],
+   "A.br": [
+    15.8,
+    -16.1,
+    20.8
+   ],
+   "B.fl": [
+    15.8,
+    8.9,
+    13.5
+   ],
+   "B.fr": [
+    15.8,
+    -7.1,
+    13.5
+   ],
+   "B.bl": [
+    23.8,
+    8.9,
+    10.2
+   ],
+   "B.br": [
+    23.8,
+    -7.1,
+    10.2
+   ],
+   "B.r0": [
+    16.1,
+    -7.1,
+    13.4
+   ],
+   "B.r1": [
+    16.1,
+    8.9,
+    13.4
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      284,
+      119,
+      -20.6,
+      15.6,
+      20.6
+     ],
+     [
+      818,
+      299,
+      -20.6,
+      -16.1,
+      20.7
+     ],
+     [
+      658,
+      384,
+      -23,
+      -0.6,
+      12.9
+     ],
+     [
+      234,
+      745,
+      -19.7,
+      15.4,
+      0.2
+     ]
+    ],
+    "edges": [
+     [
+      275,
+      150,
+      234,
+      740,
+      -19.7,
+      15.4
+     ],
+     [
+      813,
+      315,
+      844,
+      579,
+      -19.7,
+      -15.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -19.3,
+     15.5,
+     -15.4,
+     15.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.26,
+       0,
+       26.0
+      ],
+      [
+       0.067,
+       0,
+       22.1
+      ],
+      [
+       -0.061,
+       0,
+       21.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.4,
+     0.3,
+     0.8
+    ],
+    "note": "low roof, three planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front",
+    "area": [
+     -19.7,
+     -19.2,
+     -15.4,
+     15.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.26,
+       0,
+       26.0
+      ],
+      [
+       0.067,
+       0,
+       22.1
+      ],
+      [
+       -0.061,
+       0,
+       21.75
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0,
+     0.3,
+     0.8
+    ],
+    "note": "brick veneer front, same roof as A",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "window box left",
+    "area": [
+     -20.4,
+     -19.6,
+     4.1,
+     10.9
+    ],
+    "base": 13.8,
+    "top": {
+     "planes": [
+      [
+       0.86,
+       0,
+       36.2
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "window box right",
+    "area": [
+     -20.4,
+     -19.6,
+     -11.1,
+     -3.8
+    ],
+    "base": 14.1,
+    "top": {
+     "planes": [
+      [
+       0.86,
+       0,
+       36.2
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "air conditioner",
+    "area": [
+     -13.4,
+     -11.2,
+     15.3,
+     16.4
+    ],
+    "z": [
+     16.9,
+     19.1
+    ],
+    "material": "concrete",
+    "note": "position read from the photo, depth guessed",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     14.6,
+     23.4,
+     -6.5,
+     8.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.427,
+       0,
+       20.29
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.4,
+     0.4
+    ],
+    "note": "rear lean-to, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front fascia",
+    "area": [
+     -20.3,
+     -19.7,
+     -15.5,
+     15.5
+    ],
+    "z": [
+     19.5,
+     20.55
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "canopy",
+    "area": [
+     -22.7,
+     -19.6,
+     -5.7,
+     4.4
+    ],
+    "base": 10.3,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.47,
+       12.65
+      ],
+      [
+       0,
+       0.41,
+       13.15
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "thick": 0.35,
+    "overhang": [
+     0.3,
+     0,
+     0.3,
+     0.3
+    ],
+    "note": "entry canopy, both slopes from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -22.9,
+     -19.7,
+     -4.6,
+     3.2
+    ],
+    "z": [
+     "ground",
+     2.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -22.9,
+    "z": 2.2,
+    "span": [
+     -4.2,
+     2.8
+    ],
+    "count": 4,
+    "run": 0.9,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "canopy posts",
+    "at": [
+     [
+      -22.5,
+      3.1
+     ],
+     [
+      -22.5,
+      -4.6
+     ]
+    ],
+    "d": 0.2,
+    "z": [
+     2.2,
+     10.4
+    ],
+    "square": true,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door left",
+    "wall": "front",
+    "at": -19.7,
+    "px": [
+     "photo-1",
+     554.5,
+     474.2,
+     616.8,
+     639.6
+    ],
+    "glass_from": 0.22,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door right",
+    "wall": "front",
+    "at": -19.7,
+    "px": [
+     "photo-1",
+     622.3,
+     477.3,
+     686.1,
+     636.5
+    ],
+    "glass_from": 0.22,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail left",
+    "line": [
+     [
+      -19.8,
+      3.1,
+      2.2
+     ],
+     [
+      -22.5,
+      3.1,
+      2.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail right",
+    "line": [
+     [
+      -19.8,
+      -4.5,
+      2.2
+     ],
+     [
+      -22.5,
+      -4.5,
+      2.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rooftop object 1",
+    "area": [
+     -3.9,
+     -2.5,
+     8.4,
+     9.8
+    ],
+    "z": [
+     21,
+     26.9
+    ],
+    "material": "metal",
+    "note": "seen only by the laser, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rooftop object 2",
+    "area": [
+     -4,
+     -2.7,
+     -10.2,
+     -8.9
+    ],
+    "z": [
+     21,
+     23.9
+    ],
+    "material": "metal",
+    "note": "seen only by the laser, not identified",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "brick": "#7d4a3d",
+   "wood": "#d5d8da",
+   "trim": "#e3e5e6",
+   "frame": "#e3e5e6",
+   "door": "#e0e2e4",
+   "roof": "#77787a",
+   "metal": "#3d3d40",
+   "concrete": "#a9a49c"
+  },
+  "openings": [
+   {
+    "on": "front window box left",
+    "px": [
+     [
+      408,
+      220,
+      541,
+      345
+     ]
+    ],
+    "panes": 3,
+    "post": 0.3,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front window box right",
+    "px": [
+     [
+      684,
+      298,
+      770,
+      388
+     ]
+    ],
+    "panes": 3,
+    "post": 0.3,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front front",
+    "px": [
+     [
+      318,
+      441,
+      373,
+      573
+     ],
+     [
+      477,
+      454,
+      523,
+      575
+     ],
+     [
+      703,
+      478,
+      734,
+      568
+     ],
+     [
+      783,
+      484,
+      814,
+      570
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front front",
+    "px": [
+     [
+      374,
+      445,
+      477,
+      574
+     ],
+     [
+      735,
+      480,
+      782,
+      570
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front front",
+    "px": [
+     [
+      380,
+      681,
+      451,
+      725
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "blank": [
+   "left A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

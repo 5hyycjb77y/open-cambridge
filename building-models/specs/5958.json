@@ -1,0 +1,931 @@
+{
+ "address": "31 Marney St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5958,
+ "lot": "37-43",
+ "building_id": "435-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766908.3525658689,
+   2960365.4002656583
+  ],
+  "x_axis_deg": 67.2023403567749,
+  "z0_navd88_ft": 8.923866666666756
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/2237.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:06:17 GMT",
+    "sha256": "111dfec43927c09bc5bca1ed57ed4305bc76de9e1799b00ce691f94e7fe13957"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/2237.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:50:43 GMT",
+    "sha256": "d452e800aab6aff2f902bbb35629e5987e64d9df5de26a975da8eb3f0bc734ad"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2237",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4008"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1686,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": 0.08,
+   "within_1ft": 0.992,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1686,
+   "covered": 1.0,
+   "median_ft": 0.17,
+   "bias_ft": 0.17,
+   "within_1ft": 0.994,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1193,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 13,
+   "photo": 52,
+   "guess": 54
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "window boxes do not sit on edges in the photo"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.8200140253313564,
+    -1.1454681737365078,
+    1.6123867040840711,
+    -67.94049906176588,
+    16.864274632490464,
+    0.3132482278808565,
+    886.6476788324478
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 2.6265378031235853,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "31 Marney St",
+  "notes": [
+   "Match: doors numbered 31 and 29 show in both photos, and the record is 31 Marney St. Bay, flat roof and entry canopy land on the City outline and the laser heights.",
+   "Read from the second photo, stamped October 2018, which shows the bay, entry and part of the left side. The first photo shows the same house.",
+   "Windows on the two slanted sides of the bay were measured on those walls and entered in feet."
+  ],
+  "unresolved": [
+   "The gate scores the window boxes 0.59 against a limit of 0.60. The white window casings are faint against pale siding, and wires and tree shadow cross them. The boxes were checked by eye and sit on the casings.",
+   "The right side faces a close neighbor and no photo shows it. It is left plain, which does not mean it has no windows.",
+   "The back is not visible. Its windows are guesses.",
+   "The left side is seen almost edge-on in shade. It has windows, but their places could not be read, so the ones here are guesses.",
+   "Two compact flat-topped objects on the roof come from the laser only. They may be chimneys, but no photo shows them.",
+   "The lower steps and the right step wall are behind a car. The step count is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -27.3,
+    12.2,
+    36.1
+   ],
+   "A.fr": [
+    -27.3,
+    -12.3,
+    36.1
+   ],
+   "A.bl": [
+    28.2,
+    12.2,
+    36.1
+   ],
+   "A.br": [
+    28.2,
+    -12.3,
+    36.1
+   ],
+   "c1.fl": [
+    14.7,
+    3.1,
+    39.5
+   ],
+   "c1.fr": [
+    14.7,
+    0.5,
+    39.5
+   ],
+   "c1.bl": [
+    17.0,
+    3.1,
+    39.5
+   ],
+   "c1.br": [
+    17.0,
+    0.5,
+    39.5
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      362,
+      16,
+      -27.2,
+      12.1,
+      36.5
+     ],
+     [
+      445,
+      2,
+      -29.8,
+      7.7,
+      36.5
+     ],
+     [
+      539,
+      23,
+      -29.8,
+      2.6,
+      36.5
+     ],
+     [
+      587,
+      68,
+      -27.2,
+      -1.5,
+      36.5
+     ],
+     [
+      737,
+      101,
+      -27.2,
+      -12.3,
+      36.5
+     ],
+     [
+      435,
+      703,
+      -29.0,
+      7.48,
+      0.1
+     ]
+    ],
+    "edges": [
+     [
+      728,
+      121,
+      746,
+      340,
+      -26.4,
+      -11.5
+     ],
+     [
+      444,
+      37,
+      436,
+      641,
+      -29.0,
+      7.48
+     ],
+     [
+      528,
+      54,
+      536,
+      638,
+      -29.0,
+      2.84
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -26.4,
+      11.3
+     ],
+     [
+      -26.4,
+      -1.6
+     ],
+     [
+      -23,
+      -1.6
+     ],
+     [
+      -23,
+      -10.9
+     ],
+     [
+      -26.4,
+      -10.9
+     ],
+     [
+      -26.4,
+      -11.5
+     ],
+     [
+      27.4,
+      -11.5
+     ],
+     [
+      27.4,
+      11.3
+     ]
+    ],
+    "top": 12.4,
+    "material": "wood",
+    "roof": "wood",
+    "note": "first floor with the recessed entry",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A upper",
+    "area": [
+     -26.4,
+     27.4,
+     -11.5,
+     11.3
+    ],
+    "base": 12,
+    "top": 36.13,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "flat roof, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "projecting bay",
+    "area": [
+     [
+      -26,
+      11.3
+     ],
+     [
+      -26.74,
+      11.3
+     ],
+     [
+      -29,
+      7.48
+     ],
+     [
+      -29,
+      2.84
+     ],
+     [
+      -26.4,
+      -1.26
+     ],
+     [
+      -26,
+      -1.26
+     ]
+    ],
+    "top": 36.3,
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice front",
+    "area": [
+     [
+      -26.2,
+      12.1
+     ],
+     [
+      -27.2,
+      12.1
+     ],
+     [
+      -29.8,
+      7.7
+     ],
+     [
+      -29.8,
+      2.6
+     ],
+     [
+      -27.2,
+      -1.5
+     ],
+     [
+      -27.2,
+      -12.3
+     ],
+     [
+      -26.2,
+      -12.3
+     ]
+    ],
+    "z": [
+     35.3,
+     36.4
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 1",
+    "area": [
+     14.8,
+     16.8,
+     0.6,
+     2.9
+    ],
+    "z": [
+     35,
+     39.7
+    ],
+    "material": "metal",
+    "note": "compact and flat-topped in the laser, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 2",
+    "area": [
+     -12.3,
+     -10.1,
+     4.4,
+     6.8
+    ],
+    "z": [
+     35,
+     40.3
+    ],
+    "material": "metal",
+    "note": "compact and flat-topped in the laser, use unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry canopy",
+    "area": [
+     -29,
+     -26.2,
+     -12.4,
+     0.2
+    ],
+    "z": [
+     10.7,
+     12.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket left",
+    "area": [
+     -28,
+     -26.3,
+     -1.3,
+     -0.9
+    ],
+    "z": [
+     9.2,
+     10.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry bracket right",
+    "area": [
+     -28,
+     -26.3,
+     -11.6,
+     -11.1
+    ],
+    "z": [
+     9.2,
+     10.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -27.2,
+     -22.9,
+     -10.95,
+     -1.5
+    ],
+    "z": [
+     "ground",
+     4.7
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -27.2,
+    "z": 4.7,
+    "span": [
+     -10.9,
+     -2
+    ],
+    "count": 6,
+    "run": 0.85,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry steps side wall upper",
+    "area": [
+     -29,
+     -26.3,
+     -2,
+     -0.7
+    ],
+    "z": [
+     "ground",
+     4.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry steps side wall lower",
+    "area": [
+     -31.2,
+     -28.9,
+     -2,
+     -0.7
+    ],
+    "z": [
+     "ground",
+     2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail left",
+    "line": [
+     [
+      -27.4,
+      -2.3,
+      4.2
+     ],
+     [
+      -31,
+      -2.3,
+      0.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail right",
+    "line": [
+     [
+      -27.4,
+      -10.7,
+      4.2
+     ],
+     [
+      -31,
+      -10.7,
+      0.7
+     ]
+    ],
+    "h": 2.9,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door 31",
+    "wall": "front",
+    "at": -23,
+    "box": [
+     -4.9,
+     -2.2,
+     4.8,
+     11.1
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door 29",
+    "wall": "front",
+    "at": -23,
+    "box": [
+     -9.7,
+     -7,
+     4.8,
+     11.1
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay left third floor",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.675,
+     1.675,
+     24.9,
+     30.9
+    ],
+    "turn": [
+     -27.75,
+     9.59,
+     -30.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay left second floor",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.675,
+     1.675,
+     14.7,
+     20.7
+    ],
+    "turn": [
+     -27.8,
+     9.51,
+     -30.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay left first floor",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.65,
+     1.65,
+     5.1,
+     10.7
+    ],
+    "turn": [
+     -27.87,
+     9.39,
+     -30.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay right third floor",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.6,
+     1.6,
+     25.1,
+     30.8
+    ],
+    "turn": [
+     -27.66,
+     0.72,
+     -327.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay right second floor",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.6,
+     1.6,
+     15.2,
+     20.8
+    ],
+    "turn": [
+     -27.63,
+     0.68,
+     -327.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay right first floor",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.6,
+     1.6,
+     5.5,
+     11
+    ],
+    "turn": [
+     -27.68,
+     0.76,
+     -327.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "left side floor 1",
+    "wall": "left",
+    "at": 11.3,
+    "centers": [
+     -9,
+     -1,
+     9,
+     18
+    ],
+    "width": 2.8,
+    "z": [
+     5.1,
+     10.7
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back floor 1",
+    "wall": "back",
+    "at": 27.4,
+    "centers": [
+     -6,
+     5
+    ],
+    "width": 2.8,
+    "z": [
+     5.1,
+     10.7
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left side floor 2",
+    "wall": "left",
+    "at": 11.3,
+    "centers": [
+     -9,
+     -1,
+     9,
+     18
+    ],
+    "width": 2.8,
+    "z": [
+     14.7,
+     20.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back floor 2",
+    "wall": "back",
+    "at": 27.4,
+    "centers": [
+     -6,
+     5
+    ],
+    "width": 2.8,
+    "z": [
+     14.7,
+     20.6
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left side floor 3",
+    "wall": "left",
+    "at": 11.3,
+    "centers": [
+     -9,
+     -1,
+     9,
+     18
+    ],
+    "width": 2.8,
+    "z": [
+     24.9,
+     30.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back floor 3",
+    "wall": "back",
+    "at": 27.4,
+    "centers": [
+     -6,
+     5
+    ],
+    "width": 2.8,
+    "z": [
+     24.9,
+     30.8
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dbe2d9",
+   "trim": "#e6e8ea",
+   "frame": "#dfe2e5",
+   "door": "#dfe2e6",
+   "roof": "#8c8c8a",
+   "concrete": "#7d828a",
+   "iron": "#2a2a2c",
+   "metal": "#8c8c8c"
+  },
+  "openings": [
+   {
+    "on": "front projecting bay",
+    "px": [
+     [
+      456,
+      100,
+      521,
+      204
+     ],
+     [
+      455,
+      269,
+      521,
+      382
+     ],
+     [
+      453,
+      461,
+      522,
+      587
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A upper",
+    "px": [
+     [
+      611,
+      160,
+      702,
+      251
+     ],
+     [
+      617,
+      310,
+      712,
+      406
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front projecting bay",
+    "px": [
+     [
+      462,
+      646,
+      515,
+      679
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.5
+    ],
+    "color": "#6e7680"
+   },
+   {
+    "on": "projecting bay",
+    "z": [
+     -5,
+     2.5
+    ],
+    "color": "#6e7680"
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

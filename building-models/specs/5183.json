@@ -1,0 +1,888 @@
+{
+ "address": "594 Green St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5183,
+ "lot": "121-26",
+ "building_id": "515-40",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761246.0714849266,
+   2959484.8026193404
+  ],
+  "x_axis_deg": -116.65734863902337,
+  "z0_navd88_ft": 10.104966666666801
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9207.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:29:45 GMT",
+    "sha256": "aef410781582ad60378201fcb1fb27934ad48f3b1b2c59bf082864d984c6cdc0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9207",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1794"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 529,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.974,
+   "over_3ft": 0.026,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 529,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": 0.1,
+   "within_1ft": 0.972,
+   "over_3ft": 0.025
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 752,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 13,
+   "photo": 43,
+   "guess": 38
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3445027702055055,
+    -0.8495195247388337,
+    0.9513112372868052,
+    -53.610166513201,
+    -21.296044704795353,
+    7.701705510253958,
+    1507.1254449722755
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.7004259517142195,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "594 Green St",
+  "notes": [
+   "Match: the photo shows number 594 with a front gable at the left, a taller three-story cross gable behind it and a low hip-roofed entry at the front right. The laser has the same three roofs at 24.9, 32 and 11 to 13 ft in the same places, and the City outline has the box bay on the front wall.",
+   "Roof planes of all three parts and the rear deck height are from laser returns."
+  ],
+  "unresolved": [
+   "The left and back walls are not visible. Their windows are guesses. The low rear bump and deck are known only from the laser and the City outline, and the deck posts and rails are guesses.",
+   "The box bay is 2.3 ft deep and 7.1 ft wide as read from the photo, but the City draws it 3.0 ft by 5.5 ft.",
+   "The entry door wall is set back about 4 ft. The depth is read from one hidden-foot corner and could be off by a foot. The steps are partly behind a fence.",
+   "The window at the front of the third floor is partly hidden by the front roof."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.3,
+    -4.4,
+    11.3
+   ],
+   "A.fr": [
+    -18.3,
+    -11.6,
+    11.3
+   ],
+   "A.bl": [
+    -7.7,
+    -4.4,
+    11.9
+   ],
+   "A.br": [
+    -7.7,
+    -11.6,
+    11.9
+   ],
+   "B.fl": [
+    -18.3,
+    12.4,
+    19.3
+   ],
+   "B.fr": [
+    -18.3,
+    -4.4,
+    20.1
+   ],
+   "B.bl": [
+    -7.7,
+    12.4,
+    19.3
+   ],
+   "B.br": [
+    -7.7,
+    -4.4,
+    20.1
+   ],
+   "B.r0": [
+    -18.3,
+    3.4,
+    24.7
+   ],
+   "B.r1": [
+    -7.7,
+    3.4,
+    24.7
+   ],
+   "C.fl": [
+    -7.7,
+    12.4,
+    27.3
+   ],
+   "C.fr": [
+    -7.7,
+    -11.6,
+    27.3
+   ],
+   "C.bl": [
+    17.2,
+    12.4,
+    27.9
+   ],
+   "C.br": [
+    17.2,
+    -11.6,
+    27.9
+   ],
+   "C.r0": [
+    5.4,
+    -11.6,
+    32.0
+   ],
+   "C.r1": [
+    5.4,
+    12.4,
+    32.0
+   ],
+   "d1.fl": [
+    -17.6,
+    -4.1,
+    20.0
+   ],
+   "d1.fr": [
+    -17.6,
+    -7.4,
+    18.5
+   ],
+   "d1.bl": [
+    -7.6,
+    -4.1,
+    20.0
+   ],
+   "d1.br": [
+    -7.6,
+    -7.4,
+    18.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      238,
+      307,
+      -18.3,
+      12.9,
+      18.8
+     ],
+     [
+      520,
+      70,
+      -18.3,
+      3.4,
+      25.1
+     ],
+     [
+      833,
+      263,
+      -18.3,
+      -6.8,
+      18.6
+     ],
+     [
+      1127,
+      73,
+      -7.7,
+      -11.85,
+      27.3
+     ],
+     [
+      1197,
+      67,
+      5.5,
+      -11.85,
+      32.1
+     ],
+     [
+      1235,
+      270,
+      17.2,
+      -11.85,
+      27.9
+     ]
+    ],
+    "edges": [
+     [
+      1105,
+      90,
+      1099,
+      553,
+      -6.9,
+      -11.1
+     ],
+     [
+      1205,
+      270,
+      1200,
+      780,
+      16.4,
+      -11.1
+     ],
+     [
+      802,
+      270,
+      809,
+      500,
+      -17.5,
+      -5.6
+     ],
+     [
+      295,
+      327,
+      260,
+      840,
+      -17.5,
+      11.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      16.1,
+      2.2
+     ],
+     [
+      16.8,
+      2.2
+     ],
+     [
+      16.8,
+      0.1
+     ],
+     [
+      20.3,
+      0.1
+     ],
+     [
+      20.3,
+      -9.7
+     ],
+     [
+      16.7,
+      -9.7
+     ],
+     [
+      16.7,
+      -11.3
+     ],
+     [
+      16.1,
+      -11.3
+     ]
+    ],
+    "top": 10.2,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -17.5,
+     -6.5,
+     -5.6,
+     11.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.609,
+       22.73
+      ],
+      [
+       0,
+       -0.609,
+       26.84
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.6,
+     1.2
+    ],
+    "note": "front gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     -6.9,
+     16.4,
+     -11.1,
+     11.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.37,
+       0,
+       30.13
+      ],
+      [
+       -0.37,
+       0,
+       34.27
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.75,
+    "note": "cross gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry",
+    "area": [
+     -13.3,
+     -1,
+     -11.4,
+     -5.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       19
+      ],
+      [
+       0,
+       0.45,
+       16.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     4.9,
+     0,
+     0,
+     1.2
+    ],
+    "note": "enclosed entry, roof from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "box bay",
+    "area": [
+     -19.8,
+     -17.4,
+     -0.3,
+     6.8
+    ],
+    "base": 4.6,
+    "top": {
+     "planes": [
+      [
+       0.93,
+       0,
+       29.8
+      ],
+      [
+       0,
+       1.2,
+       11.9
+      ],
+      [
+       0,
+       -1.2,
+       19.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "metal",
+    "overhang": [
+     0.4,
+     0,
+     0.4,
+     0.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "box bay front window",
+    "wall": "front",
+    "at": -19.8,
+    "box": [
+     0.5,
+     5.9,
+     5.7,
+     10.4
+    ],
+    "style": "casement",
+    "grid": [
+     6,
+     4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "box bay side window",
+    "wall": "right",
+    "at": -0.3,
+    "box": [
+     -19.5,
+     -18.0,
+     5.6,
+     10.4
+    ],
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable vent",
+    "area": [
+     -17.62,
+     -17.4,
+     2.4,
+     3.5
+    ],
+    "z": [
+     20.7,
+     22.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     -10.75,
+     -7.75,
+     3.3,
+     10.0
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "entry sidelight",
+    "wall": "front",
+    "at": -13.3,
+    "box": [
+     -7.3,
+     -6.1,
+     4.2,
+     10.1
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch side window",
+    "wall": "right",
+    "at": -5.6,
+    "box": [
+     -16.3,
+     -13.8,
+     5.1,
+     10.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -17.4,
+     -13.2,
+     -11.7,
+     -5.5
+    ],
+    "z": [
+     "ground",
+     3.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -17.4,
+    "z": 3.2,
+    "span": [
+     -11.4,
+     -7
+    ],
+    "count": 5,
+    "run": 0.85,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail",
+    "line": [
+     [
+      -20.3,
+      -11.2,
+      0.8
+     ],
+     [
+      -17.4,
+      -11.2,
+      3.2
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     17.2,
+     24.9,
+     0.5,
+     12.3
+    ],
+    "z": [
+     6.9,
+     7.4
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear deck posts",
+    "at": [
+     [
+      24.6,
+      0.8
+     ],
+     [
+      24.6,
+      6.4
+     ],
+     [
+      24.6,
+      12
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     7
+    ],
+    "square": true,
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail",
+    "line": [
+     [
+      24.8,
+      0.6,
+      7.4
+     ],
+     [
+      24.8,
+      12.2,
+      7.4
+     ]
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail 2",
+    "line": [
+     [
+      24.8,
+      12.2,
+      7.4
+     ],
+     [
+      17.3,
+      12.2,
+      7.4
+     ]
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "concrete": "#c8c5c8",
+   "deck": "#8a8078",
+   "wood": "#8a8891",
+   "trim": "#85838d",
+   "frame": "#8a8890",
+   "door": "#7a2a38",
+   "roof": "#6a6866",
+   "metal": "#8fae9f"
+  },
+  "openings": [
+   {
+    "on": "front B",
+    "px": [
+     [
+      487,
+      295,
+      578,
+      455
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front C",
+    "px": [
+     [
+      775,
+      132,
+      828,
+      228
+     ],
+     [
+      987,
+      315,
+      1080,
+      460
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right B",
+    "px": [
+     [
+      871,
+      343,
+      905,
+      485
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right C",
+    "px": [
+     [
+      1175,
+      230,
+      1189,
+      357
+     ],
+     [
+      1171,
+      447,
+      1185,
+      567
+     ],
+     [
+      1169,
+      653,
+      1182,
+      780
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right entry",
+    "px": [
+     [
+      1099,
+      630,
+      1119,
+      781
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   "front C window 1": {
+    "grid": [
+     1,
+     3
+    ]
+   },
+   "right*": {
+    "grid": [
+     2,
+     4
+    ],
+    "both": true
+   },
+   "entry sidelight": {
+    "grid": [
+     1,
+     4
+    ],
+    "both": true
+   },
+   "porch side window": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.5
+    ],
+    "color": "#c8c5c8"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     2.5
+    ],
+    "color": "#c8c5c8"
+   },
+   {
+    "on": "entry",
+    "z": [
+     -5,
+     2.5
+    ],
+    "color": "#c8c5c8"
+   }
+  ],
+  "blank": [
+   "front entry"
+  ],
+  "fill": true
+ }
+}

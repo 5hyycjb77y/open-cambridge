@@ -1,0 +1,645 @@
+{
+ "address": "76-78 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5480,
+ "lot": "24-42",
+ "building_id": "497-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769267.7419033468,
+   2960020.327963826
+  ],
+  "x_axis_deg": -99.53695232456568,
+  "z0_navd88_ft": 31.036683333333453
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1177.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:42:30 GMT",
+    "sha256": "99d9d7bc782c607e9a1802a54e0cecab6cc225ce2a84aa572ba3d31e1eb45eba"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1177",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-1FAM"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1755"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1268,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.0,
+   "within_1ft": 0.977,
+   "over_3ft": 0.023,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1268,
+   "covered": 1.0,
+   "median_ft": 0.93,
+   "bias_ft": -0.56,
+   "within_1ft": 0.558,
+   "over_3ft": 0.07
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 744,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 69,
+   "guess": 48
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7118830299854554,
+    -1.5710384563289017,
+    1.8413612171893436,
+    -47.922121674943384,
+    30.0866366317504,
+    5.225681385725421,
+    1465.185999776536
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 10.834592611780414,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "76-78 Thorndike St",
+  "notes": [
+   "Match: the photo shows a gable end on the street with an open porch along the left side. The City outline has the same narrow porch strip on the left, and the laser has the same gable and a 12 to 14 ft porch roof. Row 5428, on the same lot, is a larger building with canted bays about 24 ft farther back; only a strip of it shows at the left edge of the photo.",
+   "data/addresses.csv lists this building as 78 Thorndike St and row 5428 as 76 Thorndike St."
+  ],
+  "unresolved": [
+   "The right and back walls are not in the photo. Their windows are guesses.",
+   "The two chimneys are measured by the laser but do not show in the photo, so their brick is a guess.",
+   "Low laser returns behind the porch, 3 to 6 ft high, may be back steps. They are left out.",
+   "The foot of the door is hidden by the porch side wall. It is set at the porch floor, and the door is given in feet for that reason. The dark foundation shows only on the front and is assumed on the other sides.",
+   "The porch has turned posts, modeled as plain square posts."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.3,
+    9.2,
+    23.1
+   ],
+   "A.fr": [
+    -19.3,
+    -11.8,
+    23.7
+   ],
+   "A.bl": [
+    20.7,
+    9.2,
+    23.1
+   ],
+   "A.br": [
+    20.7,
+    -11.8,
+    23.7
+   ],
+   "A.r0": [
+    -19.3,
+    -1.6,
+    32.1
+   ],
+   "A.r1": [
+    20.7,
+    -1.6,
+    32.1
+   ],
+   "B.fl": [
+    -17.8,
+    13.7,
+    12.8
+   ],
+   "B.fr": [
+    -17.8,
+    9.2,
+    13.5
+   ],
+   "B.bl": [
+    4.7,
+    13.7,
+    12.8
+   ],
+   "B.br": [
+    4.7,
+    9.2,
+    13.5
+   ],
+   "c1.fl": [
+    -12.6,
+    -7.7,
+    33.1
+   ],
+   "c1.fr": [
+    -12.6,
+    -11.1,
+    33.1
+   ],
+   "c1.bl": [
+    -8.5,
+    -7.7,
+    33.1
+   ],
+   "c1.br": [
+    -8.5,
+    -11.1,
+    33.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1138,
+      305,
+      -19.3,
+      -11.8,
+      23.7
+     ],
+     [
+      143,
+      416,
+      20.9,
+      9.1,
+      23.1
+     ],
+     [
+      436,
+      505,
+      -17.6,
+      13.6,
+      12.6
+     ],
+     [
+      108,
+      603,
+      4.5,
+      13.6,
+      12.6
+     ],
+     [
+      652,
+      1024,
+      -18.5,
+      8.3,
+      0.2
+     ]
+    ],
+    "edges": [
+     [
+      674,
+      172,
+      656,
+      938,
+      -18.5,
+      8.3
+     ],
+     [
+      1121,
+      332,
+      1127,
+      905,
+      -18.5,
+      -11
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -18.5,
+     20.1,
+     -11,
+     8.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.86,
+       30.97
+      ],
+      [
+       0,
+       0.838,
+       33.61
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -12.5,
+     -8.7,
+     -10.9,
+     -7.9
+    ],
+    "z": [
+     21.4,
+     33.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     10.2,
+     14.9,
+     -10.9,
+     -8.2
+    ],
+    "z": [
+     21.4,
+     33.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -17.6,
+     4.5,
+     8.1,
+     13.6
+    ],
+    "base": 11.9,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.205,
+       15.43
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "low sloped porch roof, plane fitted to laser returns, extent from the City outline",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -13.8,
+     4.1,
+     8.2,
+     13.1
+    ],
+    "z": [
+     2.1,
+     2.7
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "porch lattice",
+    "line": [
+     [
+      -16.6,
+      13
+     ],
+     [
+      4.1,
+      13
+     ]
+    ],
+    "z": [
+     0.07,
+     2.1900000000000004
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "front",
+    "at": -13.8,
+    "z": 2.7,
+    "span": [
+     8.4,
+     12.3
+    ],
+    "count": 5,
+    "run": 0.95,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch side wall",
+    "area": [
+     -16.9,
+     4.1,
+     12.8,
+     13.15
+    ],
+    "z": [
+     2.2,
+     5.6
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch side wall cap",
+    "area": [
+     -17.1,
+     4.2,
+     12.65,
+     13.3
+    ],
+    "z": [
+     5.6,
+     5.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step pier",
+    "area": [
+     -17.7,
+     -16.7,
+     12.3,
+     13.4
+    ],
+    "z": [
+     "ground",
+     2.3000000000000003
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -16.8,
+      12.95
+     ],
+     [
+      -9.9,
+      12.95
+     ],
+     [
+      -3,
+      12.95
+     ],
+     [
+      3.9,
+      12.95
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     5.6,
+     12.3
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door 78",
+    "wall": "left",
+    "at": 8.3,
+    "box": [
+     -0.8,
+     2.3,
+     2.75,
+     10.8
+    ],
+    "glass_from": 0.84,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#ebe3c4",
+   "trim": "#e3e4e0",
+   "frame": "#dfe1e0",
+   "door": "#e4e6e6",
+   "roof": "#6d6c6b",
+   "shutter": "#7a2f35",
+   "deck": "#7a6c60",
+   "stone": "#8d908f"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      809,
+      316,
+      878,
+      482
+     ],
+     [
+      982,
+      367,
+      1034,
+      517
+     ],
+     [
+      810,
+      628,
+      878,
+      794
+     ],
+     [
+      983,
+      650,
+      1034,
+      794
+     ],
+     [
+      898,
+      68,
+      960,
+      231
+     ]
+    ],
+    "shutters": true,
+    "trim": "sill",
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      550,
+      325,
+      594,
+      458
+     ],
+     [
+      442,
+      367,
+      478,
+      497
+     ],
+     [
+      326,
+      425,
+      354,
+      535
+     ],
+     [
+      234,
+      463,
+      260,
+      560
+     ],
+     [
+      180,
+      486,
+      204,
+      577
+     ],
+     [
+      530,
+      628,
+      588,
+      790
+     ],
+     [
+      430,
+      640,
+      468,
+      795
+     ],
+     [
+      216,
+      672,
+      240,
+      795
+     ],
+     [
+      162,
+      681,
+      184,
+      796
+     ]
+    ],
+    "shutters": true,
+    "trim": "sill",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.3
+    ],
+    "color": "#3b3f42"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -1,0 +1,1531 @@
+{
+ "address": "129 Elm St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5642,
+ "lot": "86-21",
+ "building_id": "456-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764968.8510573473,
+   2960138.58969765
+  ],
+  "x_axis_deg": 159.44267299599343,
+  "z0_navd88_ft": 12.532783333333125
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/190075.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:19:46 GMT",
+    "sha256": "82722a1f1c9dad2d6edb6baebc7202cdffbda313db10668e39f70271ee17baf2"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/190075",
+    "exterior": [
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1292"
+     ],
+     [
+      "Year Built",
+      "1839"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1264,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.04,
+   "within_1ft": 0.986,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1264,
+   "covered": 1.0,
+   "median_ft": 0.69,
+   "bias_ft": -0.69,
+   "within_1ft": 0.692,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1596,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 72,
+   "guess": 48
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7920192558154652,
+    -1.500970636066379,
+    1.6852249132184998,
+    -67.7655629490383,
+    39.54603019668363,
+    4.7944892379171336,
+    1385.175603415506
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.2923094887326148,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "129 Elm St",
+  "notes": [
+   "Match: the photo, dated 09/19/2017 on its face, shows three attached units stepping back along a side drive, each under its own cross gable. The laser has the same three gables and the City outline the same two steps, so eight roof points fix the camera. The misses are 1 to 7 px (one ground point 11 px) in a 1600 px photo. City addresses put 125, 127 and 129 Elm St at this one building.",
+   "The draft hip roof and five dormers were replaced by one long ridge and three cross gables fitted to laser returns."
+  ],
+  "unresolved": [
+   "The right and back walls are not in the photo. The windows shown there are guesses, and none are drawn on the right side ground floor because nothing is known about it. The front and back cross gables reach the right wall in the laser, the middle one does not.",
+   "Laser returns 4 to 16 ft high just outside the right wall are not modeled. No photo shows what they are.",
+   "The front unit hides the near edge of the middle unit garage door and tall windows, and the middle unit hides half of the back unit garage door. Those widths are assumed to match the front unit.",
+   "Wall lamps, mailboxes, a dish antenna and vents are left out. Window grids on the small side windows are hard to read."
+  ],
+  "corners": {
+   "A.fl": [
+    -32.4,
+    10.0,
+    28.7
+   ],
+   "A.fr": [
+    -32.4,
+    -13.0,
+    28.7
+   ],
+   "A.bl": [
+    35.6,
+    10.0,
+    28.7
+   ],
+   "A.br": [
+    35.6,
+    -13.0,
+    28.7
+   ],
+   "A.r0": [
+    -18.8,
+    -0.6,
+    35.0
+   ],
+   "A.r1": [
+    22.0,
+    -0.6,
+    35.0
+   ],
+   "B.fl": [
+    -32.4,
+    13.0,
+    28.4
+   ],
+   "B.fr": [
+    -32.4,
+    10.0,
+    28.4
+   ],
+   "B.bl": [
+    -9.6,
+    13.0,
+    28.6
+   ],
+   "B.br": [
+    -9.6,
+    10.0,
+    28.6
+   ],
+   "B.r0": [
+    -20.7,
+    10.0,
+    34.9
+   ],
+   "B.r1": [
+    -20.7,
+    13.0,
+    34.9
+   ],
+   "C.fl": [
+    -9.6,
+    13.0,
+    28.8
+   ],
+   "C.fr": [
+    -9.6,
+    10.0,
+    28.8
+   ],
+   "C.bl": [
+    13.1,
+    13.0,
+    28.2
+   ],
+   "C.br": [
+    13.1,
+    10.0,
+    28.2
+   ],
+   "C.r0": [
+    1.2,
+    10.0,
+    35.0
+   ],
+   "C.r1": [
+    1.2,
+    13.0,
+    35.0
+   ],
+   "d1.fl": [
+    -26.6,
+    -4.5,
+    31.7
+   ],
+   "d1.fr": [
+    -26.6,
+    -12.6,
+    31.7
+   ],
+   "d1.bl": [
+    -14.5,
+    -4.5,
+    31.4
+   ],
+   "d1.br": [
+    -14.5,
+    -12.6,
+    31.4
+   ],
+   "d1.r0": [
+    -20.9,
+    -12.6,
+    35.0
+   ],
+   "d1.r1": [
+    -20.9,
+    -4.5,
+    35.0
+   ],
+   "d2.fl": [
+    -25.4,
+    10.3,
+    32.5
+   ],
+   "d2.fr": [
+    -25.4,
+    3.0,
+    32.5
+   ],
+   "d2.bl": [
+    -15.6,
+    10.3,
+    32.1
+   ],
+   "d2.br": [
+    -15.6,
+    3.0,
+    32.1
+   ],
+   "d2.r0": [
+    -20.9,
+    3.0,
+    34.9
+   ],
+   "d2.r1": [
+    -20.9,
+    10.3,
+    34.9
+   ],
+   "d3.fl": [
+    17.1,
+    -4.7,
+    31.5
+   ],
+   "d3.fr": [
+    17.1,
+    -12.5,
+    31.5
+   ],
+   "d3.bl": [
+    29.8,
+    -4.7,
+    31.4
+   ],
+   "d3.br": [
+    29.8,
+    -12.5,
+    31.4
+   ],
+   "d3.r0": [
+    23.5,
+    -12.5,
+    35.0
+   ],
+   "d3.r1": [
+    23.5,
+    -4.7,
+    35.0
+   ],
+   "d4.fl": [
+    -4.1,
+    10.2,
+    32.1
+   ],
+   "d4.fr": [
+    -4.1,
+    3.5,
+    32.1
+   ],
+   "d4.bl": [
+    6.7,
+    10.2,
+    32.0
+   ],
+   "d4.br": [
+    6.7,
+    3.5,
+    32.0
+   ],
+   "d4.r0": [
+    1.2,
+    3.5,
+    35.0
+   ],
+   "d4.r1": [
+    1.2,
+    10.2,
+    35.0
+   ],
+   "d5.fl": [
+    18.7,
+    9.7,
+    32.4
+   ],
+   "d5.fr": [
+    18.7,
+    2.3,
+    32.4
+   ],
+   "d5.bl": [
+    28.7,
+    9.7,
+    32.0
+   ],
+   "d5.br": [
+    28.7,
+    2.3,
+    32.0
+   ],
+   "d5.r0": [
+    23.3,
+    2.3,
+    34.9
+   ],
+   "d5.r1": [
+    23.3,
+    9.7,
+    34.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      654,
+      23,
+      -20.9,
+      15.4,
+      35.1
+     ],
+     [
+      814,
+      57,
+      -32.5,
+      15.4,
+      28.35
+     ],
+     [
+      1358,
+      225,
+      -32.5,
+      -13,
+      28.35
+     ],
+     [
+      543,
+      283,
+      -9.2,
+      15.4,
+      28.4
+     ],
+     [
+      510,
+      224,
+      1.2,
+      13,
+      35.1
+     ],
+     [
+      439,
+      400,
+      12.9,
+      13,
+      28.4
+     ],
+     [
+      434,
+      345,
+      23.4,
+      10,
+      35.2
+     ],
+     [
+      386,
+      478,
+      35.5,
+      10,
+      28.1
+     ],
+     [
+      849,
+      921,
+      -31.6,
+      14.6,
+      0.3
+     ],
+     [
+      562,
+      889,
+      -10.1,
+      14.6,
+      0.2
+     ],
+     [
+      453,
+      854,
+      12.1,
+      12.2,
+      0.3
+     ]
+    ],
+    "edges": [
+     [
+      828,
+      98,
+      848,
+      917,
+      -31.6,
+      14.6
+     ],
+     [
+      1337,
+      252,
+      1375,
+      825,
+      -31.6,
+      -12.2
+     ],
+     [
+      453,
+      412,
+      452,
+      855,
+      12.1,
+      12.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -20.6,
+     23,
+     -12.0,
+     8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.462,
+       35.34
+      ],
+      [
+       0,
+       -0.462,
+       34.91
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": "long main ridge, planes from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A right eave",
+    "area": [
+     -10.6,
+     13.2,
+     -12.2,
+     -2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.462,
+       35.34
+      ],
+      [
+       0,
+       -0.462,
+       34.91
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0,
+     0.8
+    ],
+    "note": "main roof edge between the two cross gables, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front unit",
+    "area": [
+     -31.6,
+     -10.1,
+     -12.2,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.579,
+       0,
+       47.17
+      ],
+      [
+       -0.579,
+       0,
+       23.02
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "cross gable, planes from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "middle unit",
+    "area": [
+     -11,
+     12.1,
+     0,
+     12.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.575,
+       0,
+       34.38
+      ],
+      [
+       -0.575,
+       0,
+       35.77
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.8,
+     0
+    ],
+    "note": "cross gable, planes from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back unit",
+    "area": [
+     11,
+     34.7,
+     -12.2,
+     9.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.583,
+       0,
+       21.53
+      ],
+      [
+       -0.583,
+       0,
+       48.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "cross gable, planes from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "front unit gable boards",
+    "area": [
+     -32.5,
+     -9.3,
+     15.25,
+     15.45
+    ],
+    "top": {
+     "planes": [
+      [
+       0.579,
+       0,
+       47.15
+      ],
+      [
+       -0.579,
+       0,
+       23.0
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "front unit ledge roof",
+    "area": [
+     -32.3,
+     -9.600000000000001,
+     14.549999999999999,
+     15.65
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.65,
+       18.939999999999998
+      ]
+     ]
+    },
+    "thick": 0.15,
+    "material": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front unit ledge board",
+    "area": [
+     -32.3,
+     -9.600000000000001,
+     15.549999999999999,
+     15.7
+    ],
+    "z": [
+     8.2,
+     8.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "middle unit gable boards",
+    "area": [
+     -9.3,
+     12.9,
+     12.85,
+     13.049999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0.575,
+       0,
+       34.36
+      ],
+      [
+       -0.575,
+       0,
+       35.75
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "middle unit ledge roof",
+    "area": [
+     -9.100000000000001,
+     12.6,
+     12.149999999999999,
+     13.25
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.65,
+       17.38
+      ]
+     ]
+    },
+    "thick": 0.15,
+    "material": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle unit ledge board",
+    "area": [
+     -9.100000000000001,
+     12.6,
+     13.149999999999999,
+     13.299999999999999
+    ],
+    "z": [
+     8.2,
+     8.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "back unit gable boards",
+    "area": [
+     12.1,
+     35.5,
+     9.85,
+     10.049999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0.583,
+       0,
+       21.51
+      ],
+      [
+       -0.583,
+       0,
+       48.73
+      ]
+     ]
+    },
+    "thick": 0.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "back unit ledge roof",
+    "area": [
+     12.299999999999999,
+     35.2,
+     9.149999999999999,
+     10.25
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.65,
+       15.43
+      ]
+     ]
+    },
+    "thick": 0.15,
+    "material": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back unit ledge board",
+    "area": [
+     12.299999999999999,
+     35.2,
+     10.149999999999999,
+     10.299999999999999
+    ],
+    "z": [
+     8.2,
+     8.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front ledge end",
+    "area": [
+     -32.3,
+     -31.6,
+     13.3,
+     15.6
+    ],
+    "z": [
+     8.2,
+     8.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front ledge end cap",
+    "area": [
+     -32.3,
+     -31.6,
+     13.3,
+     15.1
+    ],
+    "z": [
+     8.75,
+     9.0
+    ],
+    "material": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front eave board",
+    "area": [
+     -32.6,
+     -32.45,
+     -13,
+     15.4
+    ],
+    "z": [
+     27.75,
+     28.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front band",
+    "area": [
+     -31.720000000000002,
+     -31.5,
+     -12.2,
+     13.3
+    ],
+    "z": [
+     8.0,
+     9.45
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front left corner board lower",
+    "area": [
+     -31.700000000000003,
+     -31.3,
+     14.299999999999999,
+     14.7
+    ],
+    "z": [
+     0.2,
+     8.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front right corner board lower",
+    "area": [
+     -31.700000000000003,
+     -31.5,
+     -12.25,
+     -11.85
+    ],
+    "z": [
+     0.2,
+     8.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front unit back corner board lower",
+    "area": [
+     -10.5,
+     -10.05,
+     14.5,
+     14.7
+    ],
+    "z": [
+     0.2,
+     8.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle unit back corner board lower",
+    "area": [
+     11.7,
+     12.15,
+     12.1,
+     12.299999999999999
+    ],
+    "z": [
+     0.2,
+     8.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back unit corner board lower",
+    "area": [
+     34.3,
+     34.75,
+     9.1,
+     9.299999999999999
+    ],
+    "z": [
+     0.2,
+     8.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front left corner board upper",
+    "area": [
+     -31.700000000000003,
+     -31.3,
+     14.299999999999999,
+     14.7
+    ],
+    "z": [
+     9.3,
+     28.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front right corner board upper",
+    "area": [
+     -31.700000000000003,
+     -31.5,
+     -12.25,
+     -11.85
+    ],
+    "z": [
+     9.3,
+     28.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front unit back corner board upper",
+    "area": [
+     -10.5,
+     -10.05,
+     14.5,
+     14.7
+    ],
+    "z": [
+     9.3,
+     28.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle unit back corner board upper",
+    "area": [
+     11.7,
+     12.15,
+     12.1,
+     12.299999999999999
+    ],
+    "z": [
+     9.3,
+     28.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back unit corner board upper",
+    "area": [
+     34.3,
+     34.75,
+     9.1,
+     9.299999999999999
+    ],
+    "z": [
+     9.3,
+     28.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front unit garage door",
+    "area": [
+     -26.8,
+     -19.4,
+     14.549999999999999,
+     14.66
+    ],
+    "z": [
+     0.4,
+     7.35
+    ],
+    "material": "door",
+    "note": "size read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front unit garage trim near",
+    "area": [
+     -27.5,
+     -26.8,
+     14.549999999999999,
+     14.719999999999999
+    ],
+    "z": [
+     0.2,
+     8.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front unit garage trim far",
+    "area": [
+     -19.4,
+     -18.7,
+     14.549999999999999,
+     14.719999999999999
+    ],
+    "z": [
+     0.2,
+     8.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front unit garage trim top",
+    "area": [
+     -26.8,
+     -19.4,
+     14.549999999999999,
+     14.719999999999999
+    ],
+    "z": [
+     7.35,
+     8.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle unit garage door",
+    "area": [
+     -5.2,
+     2.15,
+     12.149999999999999,
+     12.26
+    ],
+    "z": [
+     0.4,
+     7.35
+    ],
+    "material": "door",
+    "note": "the front unit hides the near 2 ft, width assumed like the front unit",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle unit garage trim near",
+    "area": [
+     -5.9,
+     -5.2,
+     12.149999999999999,
+     12.319999999999999
+    ],
+    "z": [
+     0.2,
+     8.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle unit garage trim far",
+    "area": [
+     2.15,
+     2.8499999999999996,
+     12.149999999999999,
+     12.319999999999999
+    ],
+    "z": [
+     0.2,
+     8.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle unit garage trim top",
+    "area": [
+     -5.2,
+     2.15,
+     12.149999999999999,
+     12.319999999999999
+    ],
+    "z": [
+     7.35,
+     8.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back unit garage door",
+    "area": [
+     18,
+     25.4,
+     9.149999999999999,
+     9.26
+    ],
+    "z": [
+     0.4,
+     7.35
+    ],
+    "material": "door",
+    "note": "the middle unit hides the near half, width assumed like the front unit",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back unit garage trim near",
+    "area": [
+     17.3,
+     18,
+     9.149999999999999,
+     9.319999999999999
+    ],
+    "z": [
+     0.2,
+     8.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back unit garage trim far",
+    "area": [
+     25.4,
+     26.099999999999998,
+     9.149999999999999,
+     9.319999999999999
+    ],
+    "z": [
+     0.2,
+     8.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back unit garage trim top",
+    "area": [
+     18,
+     25.4,
+     9.149999999999999,
+     9.319999999999999
+    ],
+    "z": [
+     7.35,
+     8.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "electric meters",
+    "area": [
+     -32.0,
+     -31.6,
+     -0.2,
+     1.4
+    ],
+    "z": [
+     2.2,
+     5.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "electric pipe",
+    "at": [
+     [
+      -31.8,
+      -0.3
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     5.4,
+     20.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "right wall windows 2",
+    "wall": "right",
+    "at": -12.2,
+    "centers": [
+     -25,
+     -14,
+     -4,
+     6,
+     17,
+     28
+    ],
+    "width": 2.8,
+    "z": [
+     11,
+     16.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right wall windows 3",
+    "wall": "right",
+    "at": -12.2,
+    "centers": [
+     -25,
+     -14,
+     -4,
+     6,
+     17,
+     28
+    ],
+    "width": 2.8,
+    "z": [
+     21.2,
+     26.6
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#959d94",
+   "trim": "#e9ebea",
+   "frame": "#e9ebea",
+   "door": "#e6e7e5",
+   "roof": "#8b8f8c",
+   "metal": "#b4b9b8"
+  },
+  "openings": [
+   {
+    "on": "left front unit",
+    "px": [
+     [
+      716,
+      183,
+      758,
+      331
+     ],
+     [
+      593,
+      283,
+      618,
+      352
+     ],
+     [
+      593,
+      506,
+      619,
+      576
+     ]
+    ],
+    "door": [
+     [
+      577,
+      721,
+      603,
+      878
+     ]
+    ],
+    "trim": "none"
+   },
+   {
+    "on": "left front unit",
+    "px": [
+     [
+      700,
+      444,
+      785,
+      612
+     ]
+    ],
+    "panes": 2,
+    "trim": "none",
+    "door": []
+   },
+   {
+    "on": "left middle unit",
+    "px": [
+     [
+      548,
+      362,
+      556,
+      468
+     ],
+     [
+      475,
+      407,
+      491,
+      465
+     ],
+     [
+      537,
+      549,
+      556,
+      665
+     ],
+     [
+      474,
+      574,
+      490,
+      631
+     ]
+    ],
+    "door": [
+     [
+      463,
+      735,
+      480,
+      854
+     ]
+    ],
+    "trim": "none"
+   },
+   {
+    "on": "left back unit",
+    "px": [
+     [
+      411,
+      485,
+      422,
+      529
+     ],
+     [
+      409,
+      618,
+      420,
+      661
+     ]
+    ],
+    "door": [
+     [
+      402,
+      745,
+      411,
+      834
+     ]
+    ],
+    "trim": "none"
+   },
+   {
+    "on": "front front unit",
+    "px": [
+     [
+      928,
+      151,
+      998,
+      315
+     ],
+     [
+      1231,
+      239,
+      1284,
+      377
+     ],
+     [
+      939,
+      427,
+      1010,
+      602
+     ],
+     [
+      1246,
+      473,
+      1300,
+      618
+     ]
+    ],
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   "left*": {
+    "grid": [
+     2,
+     4
+    ],
+    "both": true
+   },
+   "left front unit window 4": {
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   "left front unit window 1": {
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   }
+  },
+  "blank": [
+   "right A",
+   "right A right eave",
+   "right front unit",
+   "right middle unit",
+   "right back unit"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

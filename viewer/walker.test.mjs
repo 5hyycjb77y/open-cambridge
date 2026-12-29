@@ -75,6 +75,60 @@ test("A chosen rider fits on the bicycle, coasts with still feet and leans into 
   }
 });
 
+// Skin that faces a viewer beside, above, ahead of or behind the hips must meet
+// cloth first. Knees and shins beyond the hem are meant to show.
+test("A skirt covers both thighs through the whole pedal stroke", () => {
+  const hue = (hex) => { const c = new T.Color(hex), m = Math.max(c.r, c.g, c.b); return [c.r / m, c.g / m, c.b / m]; };
+  const ray = new T.Raycaster(), face = new T.Vector3(), from = new T.Vector3(), way = new T.Vector3();
+  for (const [body, top] of [["woman", "tee"], ["man", "polo"], ["nonbinary", "hoodie"], ["woman", "jacket"]]) {
+    const look = { ...defaultLook, body, top, belt: true, bottom: "skirt", backpack: false, skin: 0x996849, topColor: 0x263752, bottomColor: 0xe0a63a };
+    const { geometry: g, pose } = streetFigure("bike", 0, true, false, look);
+    const { position, normal, color, index } = { ...g.attributes, index: g.index };
+    const dyed = (i, [r, y, b]) => {
+      const c = [color.getX(i), color.getY(i), color.getZ(i)], m = Math.max(...c);
+      return Math.abs(c[0] / m - r) + Math.abs(c[1] / m - y) + Math.abs(c[2] / m - b) < 0.02;
+    };
+    const skin = hue(look.skin), clothes = [hue(look.topColor), hue(look.bottomColor)], kept = [];
+    for (let i = 0; i < index.count; i += 3)
+      if (clothes.some((c) => dyed(index.getX(i), c))) kept.push(index.getX(i), index.getX(i + 1), index.getX(i + 2));
+    const cloth = new T.Mesh(new T.BufferGeometry().setAttribute("position", position).setIndex(kept), new T.MeshBasicMaterial({ side: T.DoubleSide }));
+    const legs = Array.from({ length: position.count }, (_, i) => i).filter((i) => dyed(i, skin));
+    let checked = 0;
+    for (let k = 0; k < 8; k++) {
+      pose(k / 8, 1, k);
+      cloth.geometry.computeBoundingSphere();
+      for (const i of legs) {
+        from.fromBufferAttribute(position, i);
+        face.fromBufferAttribute(normal, i);
+        const side = Math.sign(from.x), reach = Math.hypot(from.x - side * 0.346, from.y - 3.36, from.z - 0.57);
+        if (reach > 1 || from.y > 3.7) continue;
+        for (const [x, y, z] of [[0, 1, 0], [side, 0, 0], [0, 0.7, -0.7], [side * 0.6, 0.5, -0.6], [side * 0.7, 0.3, 0.65], [0, 0.2, 1]]) {
+          if (face.dot(way.set(x, y, z).normalize()) < 0.05 || (z === 1 && reach > 0.6)) continue;
+          ray.set(from, way);
+          assert(ray.intersectObject(cloth).length, `${body} ${top}: thigh shows at ${k}/8 of a turn, ${reach.toFixed(2)} ft from the hip`);
+          checked++;
+        }
+      }
+    }
+    assert(checked > 300);
+    g.dispose();
+  }
+});
+
+test("The saddle stays under a chosen rider's hips", () => {
+  const { geometry: g } = streetFigure("bike", 0, true, false, { ...defaultLook, backpack: false, topColor: 0xa02c38, bottomColor: 0xa02c38, shoes: 0xe6e3d9 });
+  const p = g.attributes.position, c = g.attributes.color, saddle = [], hips = [];
+  for (let i = 0; i < p.count; i++) {
+    const [x, y, back] = [Math.abs(p.getX(i)), p.getY(i), p.getZ(i)];
+    if (x > 0.3 || back < 0 || y < 2.98 || y > 3.8) continue;
+    if (c.getX(i) > 3 * c.getZ(i)) hips.push(back);
+    else if (y < 3.2) saddle.push(back);
+  }
+  assert(saddle.length > 6 && hips.length > 20);
+  assert(Math.max(...saddle) <= Math.max(...hips) + 0.02, "no tail behind the rider");
+  g.dispose();
+});
+
 test("Blocked storage and damaged settings still give a complete character", () => {
   const blocked = () => { throw new Error("denied"); };
   assert.equal(loadWalker(blocked).view, "third");

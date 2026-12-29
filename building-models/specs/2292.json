@@ -1,0 +1,2493 @@
+{
+ "address": "36 Lancaster St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 2292,
+ "lot": "211-21",
+ "building_id": "156-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   758166.2445735112,
+   2965601.586000086
+  ],
+  "x_axis_deg": -65.76968624533687,
+  "z0_navd88_ft": 57.11930833333324
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/17766.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:14:23 GMT",
+    "sha256": "abc97a68bc498de3a7656d69160e6c5f7e69436bc46dbc67ddb4aa62a7c96835"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/17766",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "b28d53f56fcffdd0124d2765060b59b5cd26413a",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 487,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 487,
+   "covered": 1.0,
+   "median_ft": 0.67,
+   "bias_ft": 0.67,
+   "within_1ft": 0.698,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 708,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 98,
+   "guess": 3
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "36 Lancaster St, carriage house",
+  "notes": [
+   "Carriage house behind the house at 36 Lancaster St (row 11268). It stands at the left edge of the photo, behind a fence.",
+   "The front was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/17766.jpg (SHA-256 abc97a68bc498de3a7656d69160e6c5f7e69436bc46dbc67ddb4aa62a7c96835, date unknown). The camera was solved outside the kit, first from the front house alone, using roof heights from the 2021 laser. That camera put this building's ridge within about 34 px, and its right eave within about 23 px, of where the 4000 px photo shows them, or under 1 ft. The camera used for the measurements also fits those two points.",
+   "As a check, the left roof edge was kept out of both fits. The final camera places it within 8 px of the photo.",
+   "Laser returns 50 to 60 ft up over this building are trees."
+  ],
+  "unresolved": [
+   "No photo shows the left, right and back walls. They are drawn plain, not seen to be blank.",
+   "A fence hides the front below about 8.4 ft, and shrubs hide its left part. Only the top right of the wide opening shows, with a row of small panes. It is drawn as a garage door 9 ft wide. Its left edge, its lower part and what is in it are guesses. There may be another door to its left.",
+   "The arched panel around the window is set back about half a foot in the photo. It is drawn flush, with the arch trim standing out.",
+   "Colors were judged from a shaded, hazy photo. The colors of the hidden walls repeat the front.",
+   "The walls are taken as 0.8 ft inside the City outline, which follows the roof."
+  ],
+  "colors": {
+   "wood": "#63708f",
+   "shingle": "#c4b088",
+   "trim": "#c9cec6",
+   "frame": "#b9c4c2",
+   "door": "#7b8a90",
+   "roof": "#c0a489",
+   "panel": "#7290ba"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     11.45,
+     15.35
+    ],
+    "color": "#7290ba"
+   },
+   {
+    "on": "A gable",
+    "z": [
+     24.0,
+     30
+    ],
+    "color": "#cbc89c",
+    "wall": "front"
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -14.5,
+     14.5,
+     -12.2,
+     12.2
+    ],
+    "top": 15.35,
+    "material": "wood",
+    "note": "lower walls, clapboard below and boards above",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A gable",
+    "area": [
+     -14.5,
+     14.5,
+     -12.2,
+     12.2
+    ],
+    "base": 15.35,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.976,
+       28.39
+      ],
+      [
+       0,
+       -0.976,
+       28.23
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof end to the street",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake board",
+    "area": [
+     -15.28,
+     -15.0,
+     -12.95,
+     12.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.976,
+       27.91
+      ],
+      [
+       0,
+       -0.976,
+       27.75
+      ]
+     ]
+    },
+    "thick": 0.8,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice board 1",
+    "area": [
+     -14.75,
+     -14.5,
+     -12.3,
+     -5.95
+    ],
+    "z": [
+     14.1,
+     14.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice 1",
+    "area": [
+     -15.2,
+     -14.5,
+     -12.3,
+     -5.95
+    ],
+    "z": [
+     14.85,
+     15.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice board 2",
+    "area": [
+     -14.75,
+     -14.5,
+     5.05,
+     12.3
+    ],
+    "z": [
+     14.1,
+     14.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice 2",
+    "area": [
+     -15.2,
+     -14.5,
+     5.05,
+     12.3
+    ],
+    "z": [
+     14.85,
+     15.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "arch trim 1",
+    "area": [
+     -15.0,
+     -14.5,
+     -5.95,
+     -5.7
+    ],
+    "z": [
+     14.1,
+     16.589
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       6.5574,
+       53.9668
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 2",
+    "area": [
+     -15.0,
+     -14.5,
+     -5.7,
+     -5.45
+    ],
+    "z": [
+     14.1,
+     17.241
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       2.6077,
+       31.4533
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 3",
+    "area": [
+     -15.0,
+     -14.5,
+     -5.45,
+     -5.2
+    ],
+    "z": [
+     14.1,
+     17.723
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       1.9254,
+       27.7346
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 4",
+    "area": [
+     -15.0,
+     -14.5,
+     -5.2,
+     -4.95
+    ],
+    "z": [
+     16.033,
+     18.112
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       1.5586,
+       25.8272
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 5",
+    "area": [
+     -15.0,
+     -14.5,
+     -4.95,
+     -4.7
+    ],
+    "z": [
+     16.8,
+     18.441
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       1.3151,
+       24.6222
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 6",
+    "area": [
+     -15.0,
+     -14.5,
+     -4.7,
+     -4.45
+    ],
+    "z": [
+     17.305,
+     18.725
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       1.1354,
+       23.7776
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 7",
+    "area": [
+     -15.0,
+     -14.5,
+     -4.45,
+     -4.2
+    ],
+    "z": [
+     17.697,
+     18.973
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.9938,
+       23.1474
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 8",
+    "area": [
+     -15.0,
+     -14.5,
+     -4.2,
+     -3.95
+    ],
+    "z": [
+     18.02,
+     19.193
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.8771,
+       22.6571
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 9",
+    "area": [
+     -15.0,
+     -14.5,
+     -3.95,
+     -3.7
+    ],
+    "z": [
+     18.292,
+     19.387
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.7777,
+       22.2645
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 10",
+    "area": [
+     -15.0,
+     -14.5,
+     -3.7,
+     -3.45
+    ],
+    "z": [
+     18.527,
+     19.56
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.6908,
+       21.9432
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 11",
+    "area": [
+     -15.0,
+     -14.5,
+     -3.45,
+     -3.2
+    ],
+    "z": [
+     18.731,
+     19.713
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.6135,
+       21.6762
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 12",
+    "area": [
+     -15.0,
+     -14.5,
+     -3.2,
+     -2.95
+    ],
+    "z": [
+     18.909,
+     19.849
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.5434,
+       21.4519
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 13",
+    "area": [
+     -15.0,
+     -14.5,
+     -2.95,
+     -2.7
+    ],
+    "z": [
+     19.064,
+     19.969
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.4789,
+       21.2619
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 14",
+    "area": [
+     -15.0,
+     -14.5,
+     -2.7,
+     -2.45
+    ],
+    "z": [
+     19.198,
+     20.073
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.419,
+       21.1001
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 15",
+    "area": [
+     -15.0,
+     -14.5,
+     -2.45,
+     -2.2
+    ],
+    "z": [
+     19.314,
+     20.164
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3628,
+       20.9622
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 16",
+    "area": [
+     -15.0,
+     -14.5,
+     -2.2,
+     -1.95
+    ],
+    "z": [
+     19.413,
+     20.242
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3094,
+       20.8447
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 17",
+    "area": [
+     -15.0,
+     -14.5,
+     -1.95,
+     -1.7
+    ],
+    "z": [
+     19.497,
+     20.306
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2583,
+       20.7451
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 18",
+    "area": [
+     -15.0,
+     -14.5,
+     -1.7,
+     -1.45
+    ],
+    "z": [
+     19.565,
+     20.358
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.209,
+       20.6614
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 19",
+    "area": [
+     -15.0,
+     -14.5,
+     -1.45,
+     -1.2
+    ],
+    "z": [
+     19.619,
+     20.399
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1612,
+       20.592
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 20",
+    "area": [
+     -15.0,
+     -14.5,
+     -1.2,
+     -0.95
+    ],
+    "z": [
+     19.659,
+     20.427
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1144,
+       20.5359
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 21",
+    "area": [
+     -15.0,
+     -14.5,
+     -0.95,
+     -0.7
+    ],
+    "z": [
+     19.685,
+     20.444
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0684,
+       20.4922
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 22",
+    "area": [
+     -15.0,
+     -14.5,
+     -0.7,
+     -0.45
+    ],
+    "z": [
+     19.698,
+     20.45
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0227,
+       20.4602
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 23",
+    "area": [
+     -15.0,
+     -14.5,
+     -0.45,
+     -0.2
+    ],
+    "z": [
+     19.698,
+     20.45
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.0227,
+       20.4398
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 24",
+    "area": [
+     -15.0,
+     -14.5,
+     -0.2,
+     0.05
+    ],
+    "z": [
+     19.685,
+     20.444
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.0684,
+       20.4306
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 25",
+    "area": [
+     -15.0,
+     -14.5,
+     0.05,
+     0.3
+    ],
+    "z": [
+     19.659,
+     20.427
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1144,
+       20.4329
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 26",
+    "area": [
+     -15.0,
+     -14.5,
+     0.3,
+     0.55
+    ],
+    "z": [
+     19.619,
+     20.399
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1612,
+       20.447
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 27",
+    "area": [
+     -15.0,
+     -14.5,
+     0.55,
+     0.8
+    ],
+    "z": [
+     19.565,
+     20.358
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.209,
+       20.4733
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 28",
+    "area": [
+     -15.0,
+     -14.5,
+     0.8,
+     1.05
+    ],
+    "z": [
+     19.497,
+     20.306
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.2583,
+       20.5127
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 29",
+    "area": [
+     -15.0,
+     -14.5,
+     1.05,
+     1.3
+    ],
+    "z": [
+     19.413,
+     20.242
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.3094,
+       20.5663
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 30",
+    "area": [
+     -15.0,
+     -14.5,
+     1.3,
+     1.55
+    ],
+    "z": [
+     19.314,
+     20.164
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.3628,
+       20.6357
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 31",
+    "area": [
+     -15.0,
+     -14.5,
+     1.55,
+     1.8
+    ],
+    "z": [
+     19.198,
+     20.073
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.419,
+       20.723
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 32",
+    "area": [
+     -15.0,
+     -14.5,
+     1.8,
+     2.05
+    ],
+    "z": [
+     19.064,
+     19.969
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.4789,
+       20.8308
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 33",
+    "area": [
+     -15.0,
+     -14.5,
+     2.05,
+     2.3
+    ],
+    "z": [
+     18.909,
+     19.849
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.5434,
+       20.9629
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 34",
+    "area": [
+     -15.0,
+     -14.5,
+     2.3,
+     2.55
+    ],
+    "z": [
+     18.731,
+     19.713
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.6135,
+       21.1241
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 35",
+    "area": [
+     -15.0,
+     -14.5,
+     2.55,
+     2.8
+    ],
+    "z": [
+     18.527,
+     19.56
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.6908,
+       21.3214
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 36",
+    "area": [
+     -15.0,
+     -14.5,
+     2.8,
+     3.05
+    ],
+    "z": [
+     18.292,
+     19.387
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.7777,
+       21.5646
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 37",
+    "area": [
+     -15.0,
+     -14.5,
+     3.05,
+     3.3
+    ],
+    "z": [
+     18.02,
+     19.193
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.8771,
+       21.8678
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 38",
+    "area": [
+     -15.0,
+     -14.5,
+     3.3,
+     3.55
+    ],
+    "z": [
+     17.697,
+     18.973
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.9938,
+       22.2529
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 39",
+    "area": [
+     -15.0,
+     -14.5,
+     3.55,
+     3.8
+    ],
+    "z": [
+     17.305,
+     18.725
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.1354,
+       22.7557
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 40",
+    "area": [
+     -15.0,
+     -14.5,
+     3.8,
+     4.05
+    ],
+    "z": [
+     16.8,
+     18.441
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.3151,
+       23.4386
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 41",
+    "area": [
+     -15.0,
+     -14.5,
+     4.05,
+     4.3
+    ],
+    "z": [
+     16.033,
+     18.112
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.5586,
+       24.4245
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 42",
+    "area": [
+     -15.0,
+     -14.5,
+     4.3,
+     4.55
+    ],
+    "z": [
+     14.1,
+     17.723
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.9254,
+       26.0018
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 43",
+    "area": [
+     -15.0,
+     -14.5,
+     4.55,
+     4.8
+    ],
+    "z": [
+     14.1,
+     17.241
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -2.6077,
+       29.1064
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch trim 44",
+    "area": [
+     -15.0,
+     -14.5,
+     4.8,
+     5.05
+    ],
+    "z": [
+     14.1,
+     16.589
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -6.5574,
+       48.0651
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 1",
+    "area": [
+     -14.56,
+     -14.4,
+     -5.2,
+     -5.008
+    ],
+    "z": [
+     14.1,
+     16.286
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       6.9689,
+       51.1881
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 2",
+    "area": [
+     -14.56,
+     -14.4,
+     -5.008,
+     -4.817
+    ],
+    "z": [
+     14.1,
+     16.819
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       2.7846,
+       30.2319
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 3",
+    "area": [
+     -14.56,
+     -14.4,
+     -4.817,
+     -4.625
+    ],
+    "z": [
+     14.1,
+     17.215
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       2.0658,
+       26.7697
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 4",
+    "area": [
+     -14.56,
+     -14.4,
+     -4.625,
+     -4.433
+    ],
+    "z": [
+     14.1,
+     17.538
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       1.6811,
+       24.9905
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 5",
+    "area": [
+     -14.56,
+     -14.4,
+     -4.433,
+     -4.242
+    ],
+    "z": [
+     14.1,
+     17.811
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       1.427,
+       23.8638
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 6",
+    "area": [
+     -14.56,
+     -14.4,
+     -4.242,
+     -4.05
+    ],
+    "z": [
+     14.1,
+     18.049
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       1.2402,
+       23.0718
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 7",
+    "area": [
+     -14.56,
+     -14.4,
+     -4.05,
+     -3.858
+    ],
+    "z": [
+     14.1,
+     18.258
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       1.0938,
+       22.4787
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 8",
+    "area": [
+     -14.56,
+     -14.4,
+     -3.858,
+     -3.667
+    ],
+    "z": [
+     14.1,
+     18.445
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.9738,
+       22.0155
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 9",
+    "area": [
+     -14.56,
+     -14.4,
+     -3.667,
+     -3.475
+    ],
+    "z": [
+     14.1,
+     18.612
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.8721,
+       21.6427
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 10",
+    "area": [
+     -14.56,
+     -14.4,
+     -3.475,
+     -3.283
+    ],
+    "z": [
+     14.1,
+     18.762
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.7838,
+       21.3358
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 11",
+    "area": [
+     -14.56,
+     -14.4,
+     -3.283,
+     -3.092
+    ],
+    "z": [
+     14.1,
+     18.898
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.7055,
+       21.0789
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel right 12",
+    "area": [
+     -14.56,
+     -14.4,
+     -3.092,
+     -2.9
+    ],
+    "z": [
+     14.1,
+     19.019
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.6351,
+       20.8612
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 1",
+    "area": [
+     -14.56,
+     -14.4,
+     2.0,
+     2.192
+    ],
+    "z": [
+     14.1,
+     19.019
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.6351,
+       20.2896
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 2",
+    "area": [
+     -14.56,
+     -14.4,
+     2.192,
+     2.383
+    ],
+    "z": [
+     14.1,
+     18.898
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.7055,
+       20.444
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 3",
+    "area": [
+     -14.56,
+     -14.4,
+     2.383,
+     2.575
+    ],
+    "z": [
+     14.1,
+     18.762
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.7838,
+       20.6304
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 4",
+    "area": [
+     -14.56,
+     -14.4,
+     2.575,
+     2.767
+    ],
+    "z": [
+     14.1,
+     18.612
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.8721,
+       20.8578
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 5",
+    "area": [
+     -14.56,
+     -14.4,
+     2.767,
+     2.958
+    ],
+    "z": [
+     14.1,
+     18.445
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.9738,
+       21.1391
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 6",
+    "area": [
+     -14.56,
+     -14.4,
+     2.958,
+     3.15
+    ],
+    "z": [
+     14.1,
+     18.258
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.0938,
+       21.4943
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 7",
+    "area": [
+     -14.56,
+     -14.4,
+     3.15,
+     3.342
+    ],
+    "z": [
+     14.1,
+     18.049
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.2402,
+       21.9555
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 8",
+    "area": [
+     -14.56,
+     -14.4,
+     3.342,
+     3.533
+    ],
+    "z": [
+     14.1,
+     17.811
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.427,
+       22.5795
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 9",
+    "area": [
+     -14.56,
+     -14.4,
+     3.533,
+     3.725
+    ],
+    "z": [
+     14.1,
+     17.538
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.6811,
+       23.4775
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 10",
+    "area": [
+     -14.56,
+     -14.4,
+     3.725,
+     3.917
+    ],
+    "z": [
+     14.1,
+     17.215
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -2.0658,
+       24.9105
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 11",
+    "area": [
+     -14.56,
+     -14.4,
+     3.917,
+     4.108
+    ],
+    "z": [
+     14.1,
+     16.819
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -2.7846,
+       27.7258
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch panel left 12",
+    "area": [
+     -14.56,
+     -14.4,
+     4.108,
+     4.3
+    ],
+    "z": [
+     14.1,
+     16.286
+    ],
+    "material": "panel",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -6.9689,
+       44.9162
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 1",
+    "area": [
+     -14.6,
+     -14.4,
+     -2.9,
+     -2.492
+    ],
+    "z": [
+     18.6,
+     19.239
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.5374,
+       20.5778
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 2",
+    "area": [
+     -14.6,
+     -14.4,
+     -2.492,
+     -2.083
+    ],
+    "z": [
+     18.6,
+     19.41
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.42,
+       20.2854
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 3",
+    "area": [
+     -14.6,
+     -14.4,
+     -2.083,
+     -1.675
+    ],
+    "z": [
+     18.6,
+     19.539
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3158,
+       20.0684
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 4",
+    "area": [
+     -14.6,
+     -14.4,
+     -1.675,
+     -1.267
+    ],
+    "z": [
+     18.6,
+     19.629
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2203,
+       19.9083
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 5",
+    "area": [
+     -14.6,
+     -14.4,
+     -1.267,
+     -0.858
+    ],
+    "z": [
+     18.6,
+     19.682
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1302,
+       19.7941
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 6",
+    "area": [
+     -14.6,
+     -14.4,
+     -0.858,
+     -0.45
+    ],
+    "z": [
+     18.6,
+     19.7
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0431,
+       19.7194
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 7",
+    "area": [
+     -14.6,
+     -14.4,
+     -0.45,
+     -0.042
+    ],
+    "z": [
+     18.6,
+     19.7
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.0431,
+       19.6806
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 8",
+    "area": [
+     -14.6,
+     -14.4,
+     -0.042,
+     0.367
+    ],
+    "z": [
+     18.6,
+     19.682
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1302,
+       19.677
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 9",
+    "area": [
+     -14.6,
+     -14.4,
+     0.367,
+     0.775
+    ],
+    "z": [
+     18.6,
+     19.629
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.2203,
+       19.71
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 10",
+    "area": [
+     -14.6,
+     -14.4,
+     0.775,
+     1.183
+    ],
+    "z": [
+     18.6,
+     19.539
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.3158,
+       19.7841
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 11",
+    "area": [
+     -14.6,
+     -14.4,
+     1.183,
+     1.592
+    ],
+    "z": [
+     18.6,
+     19.41
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.42,
+       19.9074
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "arch head 12",
+    "area": [
+     -14.6,
+     -14.4,
+     1.592,
+     2.0
+    ],
+    "z": [
+     18.6,
+     19.239
+    ],
+    "material": "trim",
+    "from": "photo",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.5374,
+       20.0942
+      ]
+     ]
+    }
+   },
+   {
+    "type": "window",
+    "name": "arch window upper sash",
+    "wall": "front",
+    "at": -14.56,
+    "box": [
+     -2.5,
+     1.6,
+     14.5,
+     18.2
+    ],
+    "style": "casement",
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "arch window lower sash",
+    "wall": "front",
+    "at": -14.56,
+    "box": [
+     -2.5,
+     1.6,
+     12.8,
+     14.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window trim right",
+    "area": [
+     -14.72,
+     -14.4,
+     -2.9,
+     -2.5
+    ],
+    "z": [
+     12.5,
+     18.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window trim left",
+    "area": [
+     -14.72,
+     -14.4,
+     1.6,
+     2.0
+    ],
+    "z": [
+     12.5,
+     18.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window trim head",
+    "area": [
+     -14.72,
+     -14.4,
+     -2.5,
+     1.6
+    ],
+    "z": [
+     18.2,
+     18.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window trim sill",
+    "area": [
+     -14.72,
+     -14.4,
+     -2.5,
+     1.6
+    ],
+    "z": [
+     12.5,
+     12.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window board right",
+    "area": [
+     -14.7,
+     -14.5,
+     -2.9,
+     -2.5
+    ],
+    "z": [
+     11.5,
+     12.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window board left",
+    "area": [
+     -14.7,
+     -14.5,
+     1.6,
+     2.0
+    ],
+    "z": [
+     11.5,
+     12.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "belt",
+    "area": [
+     -14.72,
+     -14.5,
+     -12.3,
+     12.3
+    ],
+    "z": [
+     11.35,
+     11.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "garage door",
+    "wall": "front",
+    "at": -14.5,
+    "box": [
+     -6.1,
+     2.9,
+     1.1,
+     9.5
+    ],
+    "glass_from": 0.9,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door panes",
+    "wall": "front",
+    "at": -14.55,
+    "box": [
+     -6.0,
+     2.8,
+     8.5,
+     9.2
+    ],
+    "style": "casement",
+    "trim": "none",
+    "grid": [
+     13,
+     1
+    ],
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -15.3,
+    13.0,
+    15.5
+   ],
+   "A.fr": [
+    -15.3,
+    -13.0,
+    15.7
+   ],
+   "A.bl": [
+    15.2,
+    13.0,
+    15.5
+   ],
+   "A.br": [
+    15.2,
+    -13.0,
+    15.7
+   ],
+   "A.r0": [
+    -15.3,
+    0.0,
+    28.2
+   ],
+   "A.r1": [
+    15.2,
+    0.0,
+    28.2
+   ]
+  }
+ }
+}

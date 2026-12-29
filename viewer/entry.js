@@ -4,6 +4,7 @@ import * as T from "three";
 import { insidePolygon, insideRing } from "./footprint.mjs";
 import { finishNow } from "./slices.mjs";
 import { pointIndex } from "./point-index.mjs";
+import { summerPreview } from "./summer-preview.mjs";
 import { shadeArchitecture } from "./architecture.js";
 
 const finish = shadeArchitecture(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
@@ -965,9 +966,21 @@ function canopy(g, site, b, row, p) {
       if (Math.abs(x - offset) < half + 0.18) continue;
       box(x, 0.64, base, base + 0.97, z - 0.32, z + 0.32, trim);
       box(x, 0.73, base + 0.92, base + 1.04, z - 0.35, z + 0.35, trim);
-      if (row % 3 === 0 || /CONTEMPORARY|STACK/.test(b[7]?.[1]))
-        box(x, 0.47, base + 1, beam, z - 0.235, z + 0.235, trim);
+      const square = row % 3 === 0 || /CONTEMPORARY|STACK/.test(b[7]?.[1]);
+      if (square) box(x, 0.47, base + 1, beam, z - 0.235, z + 0.235, trim);
       else column(x, z, base + 1, beam, 0.285, 0.221, trim);
+      // The shaft already has a plinth and a capital. Set thin return
+      // mouldings within those footprints, clear of the stair opening.
+      if (summerPreview && beam-base>2) {
+        const shade = g.color(trim).clone().multiplyScalar(.74);
+        if (square) {
+          box(x, .566, base+1.035, base+1.13, z-.283, z+.283, shade);
+          box(x, .535, beam-.54, beam-.44, z-.2675, z+.2675, shade);
+        } else {
+          column(x,z,base+1.035,base+1.16,.335,.275,shade);
+          column(x,z,beam-.57,beam-.443,.22,.282,shade);
+        }
+      }
       box(x, 0.57, beam - 0.45, beam - 0.19, z - 0.285, z + 0.285, trim);
       box(x, 0.83, beam - 0.21, beam + 0.1, z - 0.415, z + 0.415, trim);
     }

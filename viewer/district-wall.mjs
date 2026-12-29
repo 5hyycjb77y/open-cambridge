@@ -1,3 +1,4 @@
+import { districtPhotos } from "./summer-photos.mjs";
 // One wall material per block. The finish index and a row-specific offset
 // travel in the unused UV pair on solid faces, leaving picking and the
 // positions of the original triangles intact.
@@ -95,7 +96,7 @@ const finish = `
   diffuseColor.rgb=color;
 `;
 
-export function districtWall(field, mobile) {
+export function districtWall(field, mobile, photographs=false) {
   const wall = shaded(
     new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }),
     field,
@@ -105,6 +106,7 @@ export function districtWall(field, mobile) {
   wall.defines = { USE_UV: "", DISTRICT_WALL: 1 };
   wall.userData.architecture = true;
   wall.defaultAttributeValues = { wallBase: [0] };
+  if (photographs) wall.defines.SITE_PHOTOS = 1;
   const light = wall.onBeforeCompile;
   wall.onBeforeCompile = (shader) => {
     light(shader);
@@ -119,6 +121,7 @@ export function districtWall(field, mobile) {
       "#include <color_fragment>",
       "#include <color_fragment>\n{" + finish + "}",
     );
+    if (photographs) districtPhotos(shader);
   };
   return wall;
 }

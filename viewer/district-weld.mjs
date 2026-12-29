@@ -4,9 +4,12 @@
 // December 27, 2026. Sources and estimates are in walk/weld-boathouse.md.
 import { arc, disk, stroke } from "./district-stonework.mjs";
 
+import { photoDetails, photoPen } from "./district-weld-photos.mjs";
+
 export const studies = {
   5365: {
     id: "437-11",
+    photoDetails,
     sourceDate: "2010-04-14",
     sourcePeak: 63.014,
     sourceHeight: 57.6,
@@ -50,6 +53,7 @@ function quoins(p, x, side, from, to, wide = 4.2) {
     const w = i % 2 ? wide * 0.66 : wide,
       h = Math.min(1.66, to - y);
     p.box(x + (side * w) / 2, y, 0.13, w, h, 0.34, i % 2 ? brick : brickLight);
+    if (h > .9) p.weld?.face("masonry", x + side*w/2, y, .312, w, h);
   }
 }
 
@@ -115,6 +119,14 @@ export function archDoor(f, p, x, y, w, spring, { solid = 0.32, sill = true, z =
     p.box(x, y, z + 0.4, 0.22, spring - 0.3, 0.14, deep);
   }
   p.form([[x - 0.5, s + r - 0.3], [x + 0.5, s + r - 0.3], [x + 0.95, s + r + 2.3], [x - 0.95, s + r + 2.3]], z + 0.5, stone, "wall");
+  if (p.weld) {
+    p.weld.face("key", x, s+r-.3, z+.515, 1, 2.6, 1.9);
+    if (solid > .2) {
+      // Keep the animated panes, rails and centre stile in front of the wood.
+      p.weld.face("panels", x, y, z+.29, w-.15, spring*solid-.02);
+      for (const e of [-1,1]) p.weld.face("frame", x+e*(r-.15), y, z+.325, .28, spring-.36);
+    }
+  }
   if (sill) p.box(x, y - 0.6, z + 0.5, w + 1.6, 0.6, 1.3, stone);
 }
 
@@ -231,11 +243,15 @@ function doorcase(f, p, x) {
   p.box(x, y, 0.5, 4.3, 9.5, 0.3, red);
   p.glass(x, y + 7.9, 0.68, 3.7, 1.3, 0);
   p.glass(x, y + 4, 0.68, 2.6, 2.9, 0);
+  p.weld?.face("entry", x, y, .665, 4.28, 3.99);
+  p.weld?.face("fanlight", x, y+7.9, .695, 3.7, 1.3);
+  p.weld?.face("pediment", x, y+9.96, 2.08, 10.76, 5.32);
   for (const k of [-1, 1]) {
     p.box(x + k * 3.6, y, 1.1, 1.8, 0.8, 1.7, stone);
     p.column(x + k * 3.6, y + 0.8, 1.1, 1.25, 8.1, pale);
     if (f.fine) for (let i = 1; i < 6; i++) p.column(x + k * 3.6, y + 0.8 + i * 1.35, 1.1, 1.29, 0.08, shade);
     p.box(x + k * 3.6, y + 8.9, 1.1, 1.6, 1.1, 1.6, stone);
+    p.weld?.face("capital", x+k*3.6, y+8.54, 1.92, 1.32, 1.43, 1.78);
     // Globe lamps on black brackets.
     p.box(x + k * 5.6, y + 5.8, 0.9, 0.24, 2.6, 0.24, iron);
     p.box(x + k * 5.6, y + 7, 0.5, 0.2, 0.2, 1, iron);
@@ -301,6 +317,7 @@ function centre(f, p) {
   p.box(x, h - 0.9, 1.3, 19, 0.6, 3.4, pale);
   for (const k of [-1, 1]) p.box(x + k * 13.2, h - 0.8, 0.8, 7.2, 0.8, 1.7, 0x5a3531);
   crest(p, x, h - 0.3);
+  p.weld?.face("relief", x, h-.15, 1.81, 17.6, 14.8);
   p.box(x - 8.6, 7.1, 0.2, 1.75, 3, 0.4, iron);
   p.sign(x - 8.6, 8.1, 0.5, 1.6, 0.7, "WELD", iron, 0xf2efe6);
   p.sign(x - 8.6, 7.5, 0.5, 1.6, 0.45, "BOATHOUSE", iron, 0xf2efe6);
@@ -404,6 +421,8 @@ function dormer(f, p) {
 const faces = (f, bearing) => Math.abs(f.bearing - bearing) < 4;
 export function draw(f, p) {
   if (f.row !== 5365) return false;
+  const weld = photoPen(f);
+  if (weld) p = { ...p, weld };
   const { w, h, base } = f,
     street = faces(f, 351),
     river = faces(f, 171);
@@ -419,5 +438,6 @@ export function draw(f, p) {
   else if (base > 34) dormer(f, p);
   else if (base > 20 && base < 23 && river) overlook(f, p);
   else if (w > 6) eaves(p, w / 2, w, h);
+  weld?.finish();
   return true;
 }

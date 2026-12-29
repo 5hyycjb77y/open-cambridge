@@ -1,7 +1,7 @@
 // Build both studies together so Pages can serve them without node_modules.
 // Keep the bundle beside the light fields resolved against import.meta.url.
 import { build } from "esbuild";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 
@@ -14,6 +14,10 @@ const credits = [
   read(join(light, "README.md")).split("## Surface credits")[1],
   read(join(light, "../harvard/README.md")).split("## Included textures")[1]
 ];
+
+// The optional portrait update also supplies heads for the kiosk crowd.
+const portraits = join(viewer, "../walk/PORTRAITS.md");
+if (existsSync(portraits)) credits.push(read(portraits).split("\n\n")[1]);
 
 await build({
   stdin: {

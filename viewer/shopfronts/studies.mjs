@@ -11,6 +11,11 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // The default camera centers neighboring shops on these narrow lots.
+  6990: [5559,-1962,5556,-1927],
+  16715: [6309,-2090,6313,-2054],
+  // Across the intersection the rounded grocery corner clears both trees.
+  17038: [3977,-3663,3930,-3679],
   12471: [-9239,4912,-9284,4889],
   12682: [-9350,5394,-9404,5378],
   12779: [-10396,5596,-10367,5565],
