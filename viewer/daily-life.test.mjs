@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { createDailyLife, localSeconds, population, totals, travelPath } from "./daily-life.mjs";
+import { runSlices } from "./slices.mjs";
+import { createDailyLife, dailyLifeSteps, localSeconds, population, totals, travelPath } from "./daily-life.mjs";
 import * as T from "three";
 import { streetsideLife, streetPose } from "./streetside-life.mjs";
 import tracks from "../walk/streetside-life.json" with { type: "json" };
@@ -50,6 +51,59 @@ test("nearby identities remain stable across blocks and following does not draw 
   assert.ok(near.length > 2 && near.some(id => moved.includes(id)));
   assert.deepEqual(get(2400, near[0]), near.slice(1));
   assert.deepEqual(get(2400), near);
+});
+
+test("slicing the city schedule preserves counts and nearby walks", async () => {
+  let pauses = 0;
+  const sliced = await runSlices(dailyLifeSteps(data), () => true, () => pauses++, 0);
+  assert.ok(pauses > 1);
+  const local = (model, time) => {
+    const people = [];
+    model.nearby(2400, -4600, 418, time, ({ x, y, yaw, travel, resident, elapsed, index }, id) =>
+      people.push([id, x, y, yaw, travel, resident.legs[index].title, elapsed]));
+    return people;
+  };
+  for (const t of [28800, 28859.5, 61200, 0, 86400, -1, 28800]) {
+    assert.equal(sliced.outside(t), life.outside(t));
+    assert.deepEqual(local(sliced, t), local(life, t));
+  }
+});
+
+test("nearby checks both legs at exact seconds when the clock jumps or reverses", () => {
+  let morning, overnight;
+  const read = (t, choose) => life.nearby(0, 0, 20000, t, choose);
+  read(28859, p => {
+    const start = p.resident.legs[p.index].start;
+    if (start > 28800 && start < 28859) morning = p;
+  });
+  read(0, p => {
+    const leg = p.resident.legs[p.index];
+    if (leg.start > 0 && leg.start + leg.seconds > 86400) overnight = p;
+  });
+  assert.ok(morning && overnight);
+  for (const { resident } of [morning, overnight]) {
+    const at = (clock, omit) => {
+      let seen;
+      life.nearby(0, 0, 20000, clock, (p, id) => {
+        if (id === resident.id) seen = p;
+      }, omit);
+      return seen;
+    };
+    for (const [i, leg] of resident.legs.entries()) {
+      const t = leg.start, end = t + leg.seconds;
+      assert.equal(at(t - 0.125), undefined);
+      assert.equal(at(t).index, i);
+      assert.equal(at(t + 0.25, resident.id), undefined);
+      assert.equal(at(t + 0.25).elapsed, 0.25);
+      assert.equal(at(end), undefined);
+      const p = at(end - 0.25 - 86400);
+      assert.equal(p.index, i);
+      assert.equal(p.elapsed, leg.seconds - 0.25);
+      const expected = travelPath(leg).at(p.elapsed);
+      assert.deepEqual([p.x, p.y, p.yaw, p.travel], [expected.x, expected.y, -expected.heading, expected.d]);
+      assert.equal(at(t).elapsed, 0);
+    }
+  }
 });
 
 test("the seven-leg day starts and ends at Huron, makes the 7:40, and reaches Kendall and Central", () => {
