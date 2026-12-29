@@ -69,6 +69,7 @@ import { concordCourt } from "./concord-court.mjs";
 import { waldenShops } from "./walden-shops.mjs";
 import { riverRental } from "./river-rental.mjs";
 import { convenience } from "./international.mjs";
+import { mainCherry } from "./main-cherry.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -142,4 +143,5 @@ export const studies = studiesFor(
   waldenShops,
   riverRental,
   convenience,
+  mainCherry,
 );

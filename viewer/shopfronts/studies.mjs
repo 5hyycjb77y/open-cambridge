@@ -11,6 +11,8 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // Face the three rounded panes across the Main and Cherry intersection.
+  14152: [3931,-5338,3969,-5305],
   // From Franklin, both canopied entrances face the camera across the lot.
   4767: [1652,-4718,1592,-4748],
   // The lot centre is behind the tree in the phone view.
