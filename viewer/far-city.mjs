@@ -1,12 +1,13 @@
-// The rest of Cambridge, for the view from a drone. The detailed block reaches about 1,000 ft, and
-// past it Walk keeps only tall or broad walls. Here every mapped building is one light shell: painted
-// walls with a window pattern and a plain roof. Buildings that the block already draws are switched
-// off in a small table, so nothing is drawn twice.
+// The distant city seen from the street or above it. Each building gets
+// painted walls, windows and a roof. The row mask skips buildings the
+// detailed block already draws, so a building never appears twice.
 import * as T from "three";
 import earcut from "earcut";
 import { shadeArchitecture } from "./architecture.js";
+import { farTiles } from "./far-tiles.mjs";
 
-const TILE = 2600, WIDE = 256;
+const WIDE = 256;
+
 const FLAT = [0x8d8c88, 0x9b9891, 0x7f8083, 0xa5a29a], PITCHED = [0x5f5e61, 0x6d655f, 0x55585d, 0x74695f];
 
 // Drop points that move the outline less than a foot or so. Survey rings carry about twenty corners.
@@ -48,54 +49,61 @@ const area = (r) => {
 
 // One building's triangles, in feet. emit(x, up, z, normal, "wall" | "roof", u, v)
 export function shell(polygons, height, emit) {
-  for (const [outer] of polygons) {
-    let ring = simplify(outer);
-    const size = area(ring);
-    if (!size) continue;
-    if (size < 0) {
-      const back = [];
-      for (let i = ring.length - 2; i >= 0; i -= 2) back.push(ring[i], ring[i + 1]);
-      ring = back;
-    }
-    const n = ring.length / 2, p = (i) => [ring[2 * (i % n)] / 10, ring[2 * (i % n) + 1] / 10], sq = Math.abs(size) / 100;
-    let cx = 0, cy = 0;
-    for (let i = 0; i < n; i++) {
-      const [x, y] = p(i);
-      cx += x / n;
-      cy += y / n;
-    }
-    // A small house gets a hipped roof when its middle can see every corner.
-    let hip = height < 48 && height > 14 && sq < 3200 && n <= 14;
-    for (let i = 0; hip && i < n; i++) {
-      const [ax, ay] = p(i), [bx, by] = p(i + 1);
-      hip = (ax - cx) * (by - cy) - (bx - cx) * (ay - cy) > 0;
-    }
-    const rise = hip ? Math.min(11, Math.sqrt(sq) * 0.24) : 0, eave = height - rise;
-    for (let i = 0; i < n; i++) {
-      const [ax, ay] = p(i), [bx, by] = p(i + 1), span = Math.hypot(bx - ax, by - ay);
-      if (span < 0.1) continue;
-      const out = [(by - ay) / span, 0, (bx - ax) / span], w = Math.max(1, Math.round(span / 8.5)), h = Math.max(1, Math.round(eave / 11.6));
-      // Reach below the ground, so a wall never floats on a slope.
-      const low = -8, foot = (low / eave) * h;
+  for (const [outer] of polygons) drawRing(simplify(outer), height, emit);
+}
+
+function drawRing(ring, height, emit, repeat) {
+  const size = area(ring);
+  if (!size) return;
+  if (size < 0) {
+    const back = [];
+    for (let i = ring.length - 2; i >= 0; i -= 2) back.push(ring[i], ring[i + 1]);
+    ring = back;
+  }
+  const n = ring.length / 2, p = (i) => [ring[2 * (i % n)] / 10, ring[2 * (i % n) + 1] / 10], sq = Math.abs(size) / 100;
+  let cx = 0, cy = 0;
+  for (let i = 0; i < n; i++) {
+    const [x, y] = p(i);
+    cx += x / n;
+    cy += y / n;
+  }
+  // A small house gets a hipped roof when its middle can see every corner.
+  let hip = height < 48 && height > 14 && sq < 3200 && n <= 14;
+  for (let i = 0; hip && i < n; i++) {
+    const [ax, ay] = p(i), [bx, by] = p(i + 1);
+    hip = (ax - cx) * (by - cy) - (bx - cx) * (ay - cy) > 0;
+  }
+  const rise = hip ? Math.min(11, Math.sqrt(sq) * 0.24) : 0, eave = height - rise;
+  for (let i = 0; i < n; i++) {
+    const [ax, ay] = p(i), [bx, by] = p(i + 1), span = Math.hypot(bx - ax, by - ay);
+    if (span < 0.1) continue;
+    const out = [(by - ay) / span, 0, (bx - ax) / span], w = Math.max(1, Math.round(span / 8.5)), h = Math.max(1, Math.round(eave / 11.6));
+    // Reach below the ground, so a wall never floats on a slope.
+    const low = -8, foot = (low / eave) * h;
+    emit(ax, low, -ay, out, "wall", 0, foot);
+    emit(bx, low, -by, out, "wall", w, foot);
+    emit(bx, eave, -by, out, "wall", w, h);
+    if (repeat) {
+      // The two triangles share the first and third wall corners.
+      repeat(3);
+      repeat(1);
+    } else {
       emit(ax, low, -ay, out, "wall", 0, foot);
-      emit(bx, low, -by, out, "wall", w, foot);
       emit(bx, eave, -by, out, "wall", w, h);
-      emit(ax, low, -ay, out, "wall", 0, foot);
-      emit(bx, eave, -by, out, "wall", w, h);
-      emit(ax, eave, -ay, out, "wall", 0, h);
-      if (!hip) continue;
-      const e = new T.Vector3(bx - ax, 0, ay - by), f = new T.Vector3(cx - ax, rise, ay - cy), up = e.cross(f).normalize().toArray();
-      emit(ax, eave, -ay, up, "hip", 0, 0);
-      emit(bx, eave, -by, up, "hip", 0, 0);
-      emit(cx, height, -cy, up, "hip", 0, 0);
     }
-    if (hip) continue;
-    const ix = earcut(ring);
-    for (let i = 0; i < ix.length; i += 3) {
-      const [a, b, c] = [p(ix[i]), p(ix[i + 1]), p(ix[i + 2])];
-      const left = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]) > 0;
-      for (const [x, y] of left ? [a, b, c] : [a, c, b]) emit(x, height, -y, [0, 1, 0], "roof", 0, 0);
-    }
+    emit(ax, eave, -ay, out, "wall", 0, h);
+    if (!hip) continue;
+    const e = new T.Vector3(bx - ax, 0, ay - by), f = new T.Vector3(cx - ax, rise, ay - cy), up = e.cross(f).normalize().toArray();
+    emit(ax, eave, -ay, up, "hip", 0, 0);
+    emit(bx, eave, -by, up, "hip", 0, 0);
+    emit(cx, height, -cy, up, "hip", 0, 0);
+  }
+  if (hip) return;
+  const ix = earcut(ring);
+  for (let i = 0; i < ix.length; i += 3) {
+    const [a, b, c] = [p(ix[i]), p(ix[i + 1]), p(ix[i + 2])];
+    const left = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]) > 0;
+    for (const [x, y] of left ? [a, b, c] : [a, c, b]) emit(x, height, -y, [0, 1, 0], "roof", 0, 0);
   }
 }
 
@@ -121,19 +129,14 @@ function finish(drawn) {
   return material;
 }
 
-// Build in short slices, nearest tiles first, while the drone is already flying.
-export function* farCitySteps({ buildings, trees = [], from, heightOf, colorOf, terrain, compact = false, group }) {
-  const tiles = new Map(), at = (x, y) => {
-    const key = Math.floor(x / TILE) + "," + Math.floor(y / TILE);
-    if (!tiles.has(key)) tiles.set(key, { x: (Math.floor(x / TILE) + 0.5) * TILE, y: (Math.floor(y / TILE) + 0.5) * TILE, buildings: [], trees: [], meshes: [] });
-    return tiles.get(key);
-  };
+// One shared set of materials per city, with an independent mesh for each tile.
+export function* farCitySteps({
+  buildings, trees = [], from, heightOf, colorOf, terrain, compact = false, group,
+  range = Infinity, settings = () => 0, onChange = () => {},
+}) {
+  // Leave at least one row for a view with only trees.
   let last = 0;
-  for (const b of buildings) {
-    last = Math.max(last, b[4]);
-    if (b[2] === "BLDG") at((b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2).buildings.push(b);
-  }
-  for (const t of trees) at(t[0] / 10, t[1] / 10).trees.push(t);
+  for (const b of buildings) last = Math.max(last, b[4]);
   const table = new Uint8Array(WIDE * Math.ceil((last + 1) / WIDE)), drawn = new T.DataTexture(table, WIDE, table.length / WIDE, T.RedFormat);
   drawn.needsUpdate = true;
   const material = finish(drawn), grow = { eye: { value: new T.Vector2() }, reach: { value: new T.Vector2(...(compact ? [540, 720] : [720, 1000])) } };
@@ -146,53 +149,64 @@ export function* farCitySteps({ buildings, trees = [], from, heightOf, colorOf, 
       #include <begin_vertex>
       transformed *= smoothstep(reach.x, reach.y, distance(instanceMatrix[3].xz, eye));`);
   };
-  const city = {
-    tiles: [],
-    hide(rows) {
-      table.fill(0);
-      for (const row of rows) if (row >= 0 && row < table.length) table[row] = 255;
-      drawn.needsUpdate = true;
-    },
-    see(x, y, range) {
-      grow.eye.value.set(x, -y);
-      for (const tile of city.tiles) {
-        const close = Math.hypot(Math.max(0, Math.abs(x - tile.x) - TILE / 2), Math.max(0, Math.abs(y - tile.y) - TILE / 2)) < range;
-        for (const mesh of tile.meshes) mesh.visible = close;
-      }
-    },
-    tint(hex) { leaf.color.setHex(hex); },
-  };
-  group.userData.city = city;
-  const order = [...tiles.values()].sort((a, b) => Math.hypot(a.x - from[0], a.y - from[1]) - Math.hypot(b.x - from[0], b.y - from[1]));
-  const matrix = new T.Matrix4(), color = new T.Color(), spin = new T.Quaternion(), up = new T.Vector3(0, 1, 0), spot = new T.Vector3(), size = new T.Vector3();
   let count = 0;
-  for (const tile of order) {
-    const points = [], normals = [], tints = [], panes = [], rows = [];
+  const matrix = new T.Matrix4(), color = new T.Color(), spin = new T.Quaternion(), up = new T.Vector3(0, 1, 0), spot = new T.Vector3(), size = new T.Vector3();
+  const flats = FLAT.map(hex => new T.Color(hex)), pitches = PITCHED.map(hex => new T.Color(hex));
+  function* draw(tile, meshes) {
+    // Simplify each outline once to size the buffers for this tile.
+    const parts = [];
+    let edges = 0;
     for (const b of tile.buildings) {
-      if (++count % 24 === 0) yield;
-      const height = heightOf(b) || 12, wall = color.set(colorOf(b, height)).toArray(), row = b[4];
-      const flat = new T.Color(FLAT[row % 4]).toArray(), pitched = new T.Color(PITCHED[row % 4]).toArray();
-      const ground = terrain.elevationAt((b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2);
-      shell(b[3], height, (x, y, z, normal, part, u, v) => {
-        points.push(x, ground + y, z);
-        for (const q of normal) normals.push(Math.round(q * 127));
-        normals.push(0);
-        // A little darker near the ground, like the walls of the distant avenue.
-        const c = part === "wall" ? wall : part === "hip" ? pitched : flat, light = part === "wall" && y <= 0 ? 0.72 : 1;
-        for (const q of c) tints.push(Math.round(Math.min(1, q * light) * 255));
-        tints.push(255);
-        panes.push(u, v);
-        rows.push(row);
-      });
+      for (const [outer] of b[3]) {
+        const ring = simplify(outer);
+        edges += ring.length / 2;
+        parts.push({ b, ring });
+      }
+      if (++count % 96 === 0) yield;
     }
-    if (points.length) {
+    // Four wall corners and up to three roof vertices per edge.
+    // Wall vertices are shared only within a face. Keep hard corners,
+    // UV seams and every original triangle in the same order.
+    const capacity = 7 * edges;
+    const indices = capacity > 65535 ? new Uint32Array(9 * edges) : new Uint16Array(9 * edges);
+    const points = new Float32Array(3 * capacity), normals = new Int8Array(4 * capacity);
+    const tints = new Uint8Array(4 * capacity), panes = new Float32Array(2 * capacity), rows = new Float32Array(capacity);
+    let used = 0, countIndex = 0;
+    const repeat = (offset) => { indices[countIndex++] = used - offset; };
+    for (const { b, ring } of parts) {
+      if (++count % 24 === 0) yield;
+      const height = heightOf(b) || 12, wall = color.set(colorOf(b, height)), row = b[4];
+      const flat = flats[row % 4], pitched = pitches[row % 4];
+      const ground = terrain.elevationAt((b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2);
+      drawRing(ring, height, (x, y, z, normal, part, u, v) => {
+        const i = used++, j = 4 * i;
+        indices[countIndex++] = i;
+        points[3 * i] = x;
+        points[3 * i + 1] = ground + y;
+        points[3 * i + 2] = z;
+        for (let k = 0; k < 3; k++) normals[j + k] = Math.round(normal[k] * 127);
+        // Ground shade matches the distant avenue.
+        const c = part === "wall" ? wall : part === "hip" ? pitched : flat;
+        const light = part === "wall" && y <= 0 ? .72 : 1;
+        tints[j] = Math.round(Math.min(1, c.r * light) * 255);
+        tints[j + 1] = Math.round(Math.min(1, c.g * light) * 255);
+        tints[j + 2] = Math.round(Math.min(1, c.b * light) * 255);
+        tints[j + 3] = 255;
+        panes[2 * i] = u;
+        panes[2 * i + 1] = v;
+        rows[i] = row;
+      }, repeat);
+    }
+    if (used) {
       const g = new T.BufferGeometry();
-      g.setAttribute("position", new T.BufferAttribute(new Float32Array(points), 3));
-      g.setAttribute("normal", new T.BufferAttribute(new Int8Array(normals), 4, true));
-      g.setAttribute("color", new T.BufferAttribute(new Uint8Array(tints), 4, true));
-      g.setAttribute("uv", new T.BufferAttribute(new Float32Array(panes), 2));
-      g.setAttribute("row", new T.BufferAttribute(new Float32Array(rows), 1));
-      tile.meshes.push(new T.Mesh(g, material));
+      g.setIndex(new T.BufferAttribute(indices.subarray(0, countIndex), 1));
+      g.setAttribute("position", new T.BufferAttribute(points.subarray(0, 3 * used), 3));
+      g.setAttribute("normal", new T.BufferAttribute(normals.subarray(0, 4 * used), 4, true));
+      g.setAttribute("color", new T.BufferAttribute(tints.subarray(0, 4 * used), 4, true));
+      g.setAttribute("uv", new T.BufferAttribute(panes.subarray(0, 2 * used), 2));
+      g.setAttribute("row", new T.BufferAttribute(rows.subarray(0, used), 1));
+      g.computeBoundingSphere();
+      meshes.push(new T.Mesh(g, material));
     }
     yield;
     if (tile.trees.length) {
@@ -206,17 +220,22 @@ export function* farCitySteps({ buildings, trees = [], from, heightOf, colorOf, 
         mesh.setColorAt(i, color.setRGB(0.09 * shade, 0.17 * shade, 0.045 * shade));
       }
       mesh.computeBoundingSphere();
-      tile.meshes.push(mesh);
+      meshes.push(mesh);
     }
-    for (const mesh of tile.meshes) {
+    for (const mesh of meshes) {
       mesh.updateMatrixWorld();
       mesh.matrixAutoUpdate = false;
     }
-    if (tile.meshes.length) {
-      group.add(...tile.meshes);
-      city.tiles.push(tile);
-    }
-    yield;
   }
-  return city;
+
+  return yield* farTiles({
+    group, buildings, trees, from, range, settings, draw, onChange,
+    eye: grow.eye.value,
+    tint: hex => leaf.color.setHex(hex),
+    hide(rows) {
+      table.fill(0);
+      for (const row of rows) if (row >= 0 && row < table.length) table[row] = 255;
+      drawn.needsUpdate = true;
+    },
+  });
 }
