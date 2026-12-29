@@ -14,10 +14,11 @@ import { station, river } from "../river/crews.mjs";
 import { deckLevel, station as harvard } from "./harvard-deck.mjs";
 import { station as bu } from "./bu-bridge.mjs";
 import { courses, crossed, gridStart, standings, ordinal } from "./race-courses.mjs";
-import { allow, decode, encode, interpolate, join, LIMIT, loadBest, newId, nickname, Peers, phase,
+import { allow, allowedRelay, decode, encode, interpolate, join, LIMIT, loadBest, newId, nickname, Peers, phase,
   playback, record, relayURL, roomName, saveBest, STALE } from "./multiplayer-net.mjs";
 import { member, message } from "../multiplayer/worker.mjs";
 import { devRelay } from "../multiplayer/dev-relay.mjs";
+import { pose as sharedPose } from "./walk-multiplayer.js";
 import { bikePose } from "./multiplayer-scene.mjs";
 import { streetFigure } from "./streetside-figure.mjs";
 import { CRUISE_SPEED, WHEEL_RADIUS } from "./bike.mjs";
@@ -29,6 +30,34 @@ const pose = { name: "Rider 2", x: 23, y: -993, z: 12, speed: 9, yaw: .1, pitch:
 const sample = { ...pose, id: newId() };
 const tick = Date.now();
 const race = { id: newId(), created: tick - 5000, start: tick - 3000, course: courses[0].id, splits: [2000] };
+
+test("the public site keeps invites local, with a loopback relay only for local testing", () => {
+  const page = new URL("https://burhanazeem.github.io/open-cambridge/walk.html");
+  const local = new URL("http://127.0.0.1:8000/walk.html");
+  const relay = "ws://127.0.0.1:8787/";
+  for (const endpoint of [relay, "wss://localhost/", "wss://example.org/room", "wss://[::1]/"])
+    assert.equal(allowedRelay(endpoint, page), null);
+  assert.equal(allowedRelay(relay, local)?.href, relay);
+  assert.equal(allowedRelay("wss://example.org/room", local), null);
+  assert.equal(allowedRelay(relay, new URL("https://localhost/")), null);
+  assert.equal(allowedRelay("wss://example.org/room"), null);
+});
+
+test("other players see the actual ride or commute mode and speed despite the shared car camera", () => {
+  const camera = { car: true, pose: { lift: 10, heading: 1, speed: 12 } };
+  const share = ride => sharedPose({ x: 1, y: 2, state: {}, ride, motion: { feet: null },
+    walker: { look: defaultLook }, input: { pedal: false }, lift: 0 }, () => 10);
+  const bike = share({ ...camera, rider: { mode: "bike" } });
+  assert.deepEqual([bike.mode, bike.speed, bike.pedal], ["bike", 12, true]);
+  for (const mode of ["walk", "bike", "drive"]) {
+    const trip = { mode, pose: { speed: 5 } };
+    const moving = share({ ...camera, trip, seconds: 0.1 });
+    assert.deepEqual([moving.mode, moving.speed], [mode, 5]);
+    assert.equal(share({ ...camera, trip, seconds: 0 }).speed, 0);
+  }
+  assert.equal(share({ ...camera, boat: true }).mode, "row");
+  assert.equal(share(camera).mode, "drive");
+});
 
 test("invites contain slugs, short names and only explicit WebSocket endpoints", () => {
   assert.equal(roomName(" *East   CAMBRIDGE/.."), "east-cambridge");

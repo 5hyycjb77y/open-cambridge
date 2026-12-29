@@ -18,6 +18,20 @@ export function relayURL(value) {
   } catch { return null; }
 }
 
+// Invite links cannot choose a third party to receive player positions. A
+// self-hosted build can name a single secure endpoint, including its path.
+const localHost = host => ["localhost", "127.0.0.1", "[::1]"].includes(host);
+export function allowedRelay(value, page = globalThis.location) {
+  const url = relayURL(value);
+  if (!url) return null;
+  if (url.protocol === "wss:" && url.href === relayURL(RELAY_URL)?.href) return url;
+  // Node has no page URL and uses only the loopback test relay.
+  if (!localHost(url.hostname)) return null;
+  if (!page) return typeof window === "undefined" ? url : null;
+  if (!localHost(page.hostname)) return null;
+  return page.protocol === "http:" || (page.protocol === "https:" && url.protocol === "wss:") ? url : null;
+}
+
 export function allow(times, now) {
   while (times.length && times[0] <= now - 1000) times.shift();
   if (times.length >= 30) return false;
@@ -209,7 +223,7 @@ export function join({ room, relay, read, status, id = newId() }) {
     }
     return id;
   }
-  const url = relay && relayURL(relay);
+  const url = relay && allowedRelay(relay);
   if (relay && !url) throw Error("Check relay address");
   const link = url ? socketRoom(url, room, identity, receive, status, n => { offset = n; })
     : localRoom(room, receive, status);

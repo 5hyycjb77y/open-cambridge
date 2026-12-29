@@ -5,7 +5,9 @@ Walk runs without a room or a relay. Serve the repository from its root with
 [Walk](http://127.0.0.1:8000/walk.html). Open Meet up, join, copy the invite
 and open it in a second tab of the same browser profile. Confirm Join room in
 that tab. BroadcastChannel uses the same origin and storage partition. A link
-without a relay cannot connect different devices.
+without a relay cannot connect different devices. The public build only offers
+same-browser rooms and solo races. It ignores external relay addresses in links.
+Local testing accepts a loopback relay only on a loopback page.
 
 Open Races to start a room race or select Solo ghost without joining. All joined
 players on standby travel to the start when a room race begins. A solo run
@@ -38,10 +40,10 @@ npx wrangler deploy
 The [WebSocket room](https://developers.cloudflare.com/durable-objects/best-practices/websockets/)
 uses a single hibernating Durable Object per slug with a
 [SQLite class migration](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/).
-Use the printed host with the wss scheme in the relay parameter, for example
-`walk.html?room=river&relay=wss%3A%2F%2FYOUR-HOST`. HTTPS pages require wss.
-An operator can set RELAY_URL in viewer/multiplayer-net.mjs to offer a default.
-Only use a host you trust. Check the displayed endpoint before joining.
+For a self-hosted copy, set `RELAY_URL` in `viewer/multiplayer-net.mjs` to
+the complete trusted endpoint, such as `wss://YOUR-HOST/rooms`. This is the
+only external endpoint that copy will use. An invite cannot substitute a
+different host or path. Check the displayed endpoint before joining.
 If the relay disconnects, local tabs can still meet while Walk retries.
 
 ## Protocol and limits

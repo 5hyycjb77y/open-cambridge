@@ -1,7 +1,7 @@
 // Loaded by Walk only when the visitor opens Meet up or follows an invite.
 import { writeCharacter } from "./walker.mjs";
 import { courses, courseById, crossed, distance, gridStart, ordinal, standings } from "./race-courses.mjs";
-import { join, newId, nickname, roomName, relayURL, RELAY_URL, phase, loadBest, saveBest, record, playback } from "./multiplayer-net.mjs";
+import { join, newId, nickname, roomName, allowedRelay, RELAY_URL, phase, loadBest, saveBest, record, playback } from "./multiplayer-net.mjs";
 import { sceneLayer } from "./multiplayer-scene.mjs";
 
 const $ = id => document.getElementById(id);
@@ -17,13 +17,17 @@ function action(title, click) {
   return Object.assign(make("button", title), { type: "button", onclick: click });
 }
 
-function pose({ x, y, state, ride, bike, walker, motion, costumed, input, lift }, ground) {
+export function pose({ x, y, state, ride, bike, walker, motion, costumed, input, lift }, ground) {
   const d = ride?.craft, r = ride?.pose;
-  const mode = d ? "drone" : ride?.boat ? "row" : ride?.car ? "drive" : state.bike ? "bike" : "walk";
+  // Ride along and My commute reuse the car camera even on foot or a bike.
+  const automatic = ride?.rider ?? ride?.trip;
+  const mode = automatic?.mode ?? (d ? "drone" : ride?.boat ? "row" : ride?.car ? "drive" : state.bike ? "bike" : "walk");
   const airborne = mode === "walk" && motion.feet !== null;
-  const speed = d ? Math.hypot(d.vx, d.vy, d.vz) : r ? (r.mph || 0) * 22 / 15 : state.bike ? bike.speed : motion.speed;
+  const speed = d ? Math.hypot(d.vx, d.vy, d.vz) : ride?.rider ? r?.speed ?? 0 :
+    ride?.trip ? (ride.seconds ? ride.trip.pose.speed : 0) :
+    r ? (r.mph || 0) * 22 / 15 : state.bike ? bike.speed : motion.speed;
   return { mode, x, y, z: d?.z ?? r?.lift ?? (airborne ? motion.feet : ground(x, y)),
-    ...(mode === "bike" ? { pedal: input.pedal && !input.brake, lift } : {}),
+    ...(mode === "bike" ? { pedal: automatic ? speed > .35 : input.pedal && !input.brake, lift: automatic ? 0 : lift } : {}),
     yaw: d?.yaw ?? r?.heading ?? (mode === "walk" && speed > .1 ? motion.heading : state.yaw),
     pitch: d?.pitch ?? r?.climb ?? 0, roll: d?.roll ?? (state.bike ? bike.lean * 3.4 : 0), speed, airborne,
     look: costumed && mode === "walk" ? "tim" : writeCharacter(walker.look) };
@@ -79,12 +83,13 @@ function buildPanel(meet) {
 export function walkMultiplayer(T, api) {
   const { invite, notice, standingHeight } = api, meet = $("meet");
   buildPanel(meet);
-  const relay = invite.get("relay") || RELAY_URL, endpoint = relay && relayURL(relay);
+  const requested = invite.get("relay") || RELAY_URL, endpoint = requested && allowedRelay(requested);
+  const relay = endpoint?.href || "";
   const room = $("meetRoom"), name = $("meetName");
   room.value = roomName(invite.get("room")) || "oc-" + newId().slice(0, 8);
   put("meetPrivacy", "Joining shares your name, look, location and races. Anyone here can start a race.");
-  put("meetHost", relay ? (endpoint ? "Relay " + endpoint.href : "Invalid relay address") : "Only tabs in this browser can meet.");
-  $("joinRoom").disabled = !!relay && !endpoint;
+  put("meetHost", endpoint ? "Relay " + endpoint.href :
+    (requested ? "This invite’s relay is unavailable. " : "") + "Only tabs in this browser can meet. No external relay.");
   let link, audio, run, waveAt = 0, bellAt = 0, roster = "", nextList = 0, dirty = false;
   const now = () => link?.now() ?? Date.now();
   const here = () => pose(api.read(), standingHeight);

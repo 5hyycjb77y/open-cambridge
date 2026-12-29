@@ -94,7 +94,7 @@ body[data-racing] #droneBar :is(dt, .droneActions, dl div:nth-child(even)) {disp
 }
 /* A phone shows the city, one slim race line and the controls. */
 @media(max-width:790px), (max-height:520px) {
-  body[data-racing] :is(header, #junction, #map, #carPanel),
+  body[data-racing] :is(header, #junction, #map, #carPanel, #riderPanel),
   body[data-racing] #nav :is(#bike, #drive, #flyDrone), body[data-racing=bike] #nav #walk {display:none}
   #meetHud {
     top:max(10px, env(safe-area-inset-top));max-width:calc(100vw - 16px);height:36px;
