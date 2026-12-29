@@ -2,6 +2,19 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Trimmed clusters between the Assembly Hall walks, with the bell and bay unobstructed.
+  [6592, {
+    trees: [],
+    shrubs: [
+      [-6861.3, -2225.1, 4.1, 2.66], [-6859.4, -2225.3, 4.38, 4.32],
+      [-6856.9, -2224.4, 3.7, 2.764], [-6855.1, -2224.4, 2.53, 1.599],
+      [-6834.8, -2219.1, 4.04, 2.91], [-6831.9, -2219.1, 5.49, 4.474],
+      [-6829.2, -2218.7, 4.64, 3.321], [-6825.9, -2217.4, 4.141, 3.097],
+      [-6823.9, -2217.3, 3.249, 2.149], [-6809.3, -2213.3, 2.64, 1.812],
+      [-6794.3, -2220.4, 2.671, 1.924], [-6791.8, -2220.2, 3.718, 2.412],
+      [-6900.4, -2234.2, 4.206, 3.067], [-6896.8, -2233.7, 4.759, 3.129],
+    ],
+  }],
   // Low shrubs along the window wall at 501. Leave the two turns of the side ramp clear.
   [6551, {
     trees: [],

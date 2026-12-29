@@ -959,11 +959,11 @@ test("Moses keeps the western wall returns and the Harvard fence jog specific to
   assert.ok(Math.abs(east.reduce((sum, d) => sum + d.f.w, 0) - 39.24) < 0.1);
 });
 
-function checkApproaches(row, paths, outside, landings) {
+function checkApproaches(row, paths, outside, landings, select = (f) => f.walkLevel) {
   const walls = createWalls([...rows.values()].map(({ b }) => b).concat(row === 8160 ? hospitalNeighbors : []));
   for (const grade of [false, true])
     for (const mobile of [true, false]) {
-      const { f } = trace(row, 35, mobile, grade).find((d) => d.f.walkLevel);
+      const { f } = trace(row, 35, mobile, grade).find((d) => select(d.f));
       const { X, Y, u, v, walkLevel: level } = f;
       const base = grade ? 17.4 : 0,
         terraces = [{ X, Y, u, v, level, base }];
@@ -2254,4 +2254,98 @@ test("the 501 porch stays open and both rails meet the measured side landing", (
       );
       assert.ok(entry.box.every((a) => a.every(Number.isFinite)));
     }
+});
+
+test("Assembly Hall keeps its three thresholds, curved bay, open portico and fitted roof", () => {
+  const { study, model, display } = rows.get(6592);
+  assert.equal(display.vertices.length, 450);
+  assert.equal(display.index.length, model.index.length + 6);
+  const { base } = dimensions(model);
+  for (let i = 0; i < model.vertices.length; i += 3) {
+    if (model.vertices[i + 2] - base < 1)
+      assert.deepEqual(display.vertices.slice(i, i + 3), Array.from(model.vertices.slice(i, i + 3)));
+  }
+  const other = { ...model, vertices: Array.from(model.vertices) };
+  other.vertices[106 * 3] += 0.07;
+  assert.equal(study.displayShape(other, dimensions(model)), other);
+  const steps = [
+    [
+      [7.27, 11.372],
+      [7.27, 5.409],
+      [7.27, 3.67],
+    ],
+    [
+      [35.426, 17.42],
+      [35.426, 6.622],
+      [35.426, 3.574],
+    ],
+    [
+      [67.496, 17.42],
+      [67.496, 5.806],
+      [67.496, 3.64],
+    ],
+  ];
+  checkApproaches(
+    6592,
+    steps.flatMap((path) => [path, path.toReversed()]),
+    [
+      [4.374, 4.5],
+      [9.963, 2.032],
+      [35.426, 6.674],
+      [70.606, 3.241],
+    ],
+    [
+      [7.27, 2.11, 0.803],
+      [35.426, 3.574, 1.071],
+      [67.496, 2.375, 1.363],
+    ],
+  );
+  const side = [
+    [3.152, 11.47],
+    [3.152, 3.647],
+    [3.152, 3.27],
+    [3.152, 7.862],
+    [33.133, 7.862],
+    [33.133, -2.23],
+    [32.527, -2.23],
+    [21.324, -2.23],
+  ];
+  checkApproaches(
+    6592,
+    [side, side.toReversed()],
+    [
+      [28.241, 0.012],
+      [33.104, -2.13],
+      [25.79, -4.465],
+      [3.152, 3.854],
+    ],
+    [],
+    (f) => f.walkLevel && !f.front,
+  );
+  for (const mobile of [false, true]) {
+    const parts = trace(6592, 32, mobile);
+    const main = parts.find((a) => a.f.front);
+    assert.equal(main.glass.filter((g) => g[5] === 3).length, 6);
+    assert.deepEqual(
+      main.sign.map((s) => s[5]),
+      ["Assembly Hall"],
+    );
+    assert.ok(main.form.filter((a) => a[2] === 0x585654).length > 650);
+    const bay = parts.filter(({ f }) => !f.base && f.w < 2);
+    assert.equal(bay.length, 6);
+    for (const part of bay) assert.equal(part.glass.length, 2);
+    const ends = parts.filter(({ f }) => Math.abs(f.w - 6.61) < 0.08);
+    assert.equal(ends.length, 2);
+    assert.ok(ends.every((t) => t.f.omit && !t.glass.length));
+    const porch = parts.find((a) => a.f.walkLevel && !a.f.front);
+    assert.equal(porch.glass.filter((g) => g[5] === 3).length, 2);
+    assert.equal(typeof porch.f.recess, "function");
+    for (const t of parts)
+      assert.ok(
+        t.form
+          .flatMap((a) => a[0])
+          .flat()
+          .every(Number.isFinite),
+      );
+  }
 });

@@ -263,3 +263,70 @@ def rear_gable(new, faces, x, z, h, cls):
             [1, 2, 6], [6, 8, 5], [5, 1, 6],
             [0, 4, 9], [9, 7, 3], [3, 0, 9]]
     return shape, (len(new) + np.array(tris)).tolist(), inside, test
+
+
+GREEN = [-6880.1567, -2226.9216, .9755, .2199]
+
+
+def green(s, t, height, roof, write=False):
+    """Fit the long hall, its east overhang and the high north wing."""
+    old, faces = city_mesh(6592, GREEN)
+    assert old.shape == (148, 3) and faces.shape == (264, 3)
+    x, z, h = s[roof], t[roof], height[roof] - 12.664
+    # Oblique check strips cross both long and short eaves.
+    held = (x + .721*z) % 6 < 2
+    train = ~held
+
+    # At the west step there are overlapping high and low returns.
+    # Use the break which puts the fewest points on the wrong side.
+    west = train & (z > -56) & (z < -39) & (x > -16) & (x < -8)
+    order = np.argsort(x[west])
+    values = x[west][order]
+    high = h[west][order] > 18
+    cost = high.cumsum()[:-1] + (~high)[::-1].cumsum()[::-1][1:]
+    left = np.median(((values[:-1] + values[1:])/2)[cost == cost.min()])
+
+    # On the other two sides use the last high return in the strip.
+    right = x[train & (z > -56) & (z < -39) & (x > 16) & (x < 26) & (h > 18)].max()
+    back = z[train & (z > -62) & (z < -54) & (x > -10) & (x < 19) & (h > 18)].min()
+    lip = x[train & (z > -27) & (z < -12) & (x > 104) & (x < 115) & (h > 17)].max()
+    assert -14 < left < -12 and 22 < right < 24
+    assert -60 < back < -57 and 111 < lip < 113
+
+    # These shifts apply only above the first roof. Retain the end
+    # wall underneath the overhang across the east entry.
+    base = np.vstack([old, old[[43, 44]]])
+    base[[108, 111, 113, 114], 0] = left
+    base[[101, 102, 105, 106, 107], 0] = right
+    base[[106, 107, 108, 109, 110, 111, 112], 1] = back
+    base[[148, 149], 0] = lip
+    added = [[43, 148, 149], [149, 44, 43]]
+    # Tie the short porch hips to the low wing. Each upper cap moves
+    # with its neighbors on the same ridge.
+    new = tied_levels(base, np.vstack([faces, added]), x, z, h, held, [
+        [58, 80, 84, 88, 90, 92],
+        [56, 57, 59, 93, 94, 98, 99, 104, 138, 147, 24, 26, 27, 28, 25, 18, 20, 48, 50, 51, 52, 19, 29],
+        [37, 38],
+        [95, 97, 120, 122, 123],
+        [82, 83, 85, 86, 101, 103, 107, 108, 113, 115, 116, 131, 132],
+        [96, 100, 102],
+        [36, 140],
+        [1, 5, 7, 11, 13, 17, 144],
+        [39, 40],
+        [45, 47],
+        [33, 34, 124, 129],
+        [43, 44, 148, 149],
+        [30, 32],
+        [0, 2, 3, 4, 6, 8, 9, 10],
+        [105, 106, 109, 110, 111, 114, 142, 143],
+        [12, 14, 15, 16],
+        [41, 146],
+        [46, 139],
+        [21, 22, 135, 136],
+        [23, 137],
+        [35, 145],
+        [112, 141],
+        [31, 42],
+    ], limit=2.1)
+    section(6592, FOLDER / "green-roof.json", GREEN, old, faces, new,
+            x, z, h, held, write, add=added)

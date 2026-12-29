@@ -174,4 +174,8 @@ export const sources = {
     "Cambridge Assessing · 178 Coolidge Hill, east ramp and window wall",
     "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/03/54/84.jpg",
   ],
+  6592: [
+    "Shady Hill School · The Green",
+    "https://bbk12e1-cdn.myschoolcdn.com/22/photo/orig_photo2369579_13271844.JPG",
+  ],
 };

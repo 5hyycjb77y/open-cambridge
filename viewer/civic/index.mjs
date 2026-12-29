@@ -52,6 +52,7 @@ import { seventh } from "./shady/seventh.mjs";
 import { flex } from "./shady/flex.mjs";
 import { classroom } from "./shady/classroom.mjs";
 import { admissions } from "./shady/admissions.mjs";
+import { administration } from "./shady/green.mjs";
 
 const schedule = {
   3438: plaza,
@@ -71,6 +72,7 @@ const schedule = {
   6445: sixth,
   6492: anthony,
   6551: admissions,
+  6592: administration,
   6865: swiss,
   7047: nicholas,
   7221: northCampus,
