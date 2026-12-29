@@ -17,7 +17,7 @@ export const jefferson = {
   surveyBase: 9.3414,
   // The mapped lot runs through to the intersecting street. Face the
   // small enclosure from Marion, looking along the drive.
-  streetView: [6275.13, -1837.6, 6292.5, -1854.42],
+  streetView: [6275.13, -1837.6, 6292.5, -1854.42, 3.7],
   minW: 2,
   minH: 3.3,
   shapeNote:

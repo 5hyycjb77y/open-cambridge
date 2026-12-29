@@ -71,10 +71,16 @@ import { auburn } from "./auburn.mjs";
 import { norfolkTrailer } from "./norfolk-trailer.mjs";
 import { jefferson } from "./jefferson.mjs";
 import { edmunds } from "./edmunds.mjs";
+import { concordYard } from "./concord-yard.mjs";
+import { waldenYard } from "./walden-yard.mjs";
+import { carhouse } from "./carhouse.mjs";
 
 const schedule = {
   755: norfolkTrailer,
   875: jefferson,
+  2448: concordYard,
+  2568: waldenYard,
+  3175: carhouse,
   3232: edmunds,
   3438: plaza,
   4557: korean,

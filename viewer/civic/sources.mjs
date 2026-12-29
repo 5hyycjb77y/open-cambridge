@@ -234,4 +234,10 @@ export const sources = {
   755: property(4064),
   875: property(184093),
   3232: property(15518),
+  2448: [...property(21868), "503 Concord Ave"],
+  2568: [...property(16974), "52 Walden St"],
+  3175: [
+    "Yard office · 4300streetcar · Wikimedia Commons",
+    "https://commons.wikimedia.org/wiki/File:North_Cambridge_bus_garage_construction_progress_November_2025_2.jpg",
+  ],
 };

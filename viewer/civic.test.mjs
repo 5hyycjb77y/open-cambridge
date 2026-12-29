@@ -15,6 +15,8 @@ import { dimensions, wallPlanes, fallback } from "./building-geometry.mjs";
 import { ensureTiles, shellInputs } from "./houses.js";
 import { districtSeats, districtSites, districtStudy, stationWork, terraceLift } from "./districts.mjs";
 import { createWalls, rejoin } from "./roam.mjs";
+import { climbers } from "./civic/service-yard.mjs";
+import { gates, gateOpenings } from "./neighborhood-gates.mjs";
 import { createNavigator } from "./navigation.mjs";
 import { insidePolygon } from "./footprint.mjs";
 import { districtFrames, insideRing } from "./district-frames.mjs";
@@ -36,12 +38,13 @@ const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
 const fetch = globalThis.fetch;
 const hospitalNeighbors = [];
 const courtNeighbor = [];
-let civicNav, fieldShed, shopShell, lowellNeighbor;
+let civicNav, carhouseShed, fieldShed, shopShell, lowellNeighbor;
 async function fixture() {
   globalThis.fetch = async (path) => new Response(read(path.split("?")[0]));
   try {
     const { B, P, streets, water } = await readCity();
     civicNav = createNavigator(streets.paths);
+    carhouseShed = B.find((b) => b[4] === 3177);
     fieldShed = B.find((b) => b[4] === 657);
     courtNeighbor.push(...B.filter((b) => b[4] === 6393));
     hospitalNeighbors.push(...B.filter((b) => b[4] === 1095 || b[4] === 7916));
@@ -159,6 +162,7 @@ function upperExtent({ f, box, column, form, glass, clearGlass, sign }) {
 test("terrain, mobile detail and distance retain valid shapes and bounded ornament", () => {
   // Features above the surveyed roof or deck in the illustration.
   const tops = {
+    3175: 26.3, // light beside the carhouse office
     3438: 8.5, // plaza railings
     6069: 37.95, // flagpole at Marsh Post
     6089: 63.11, // tower parapet
@@ -3979,7 +3983,8 @@ test("Norfolk Street keeps a separate DPW trailer with six sashes, two condenser
 });
 test("Jefferson Street keeps its window on the drive side, round screen posts and the split parcel outline", () => {
   const { b, study } = rows.get(875);
-  const [x, y, e, north] = study.streetView;
+  const [x, y, e, north, height] = study.streetView;
+  assert.equal(height, 3.7);
   const stop = civicNav.nearest(x, y, { dx: e - x, dy: north - y, maxDist: 4 });
   assert.equal(civicNav.sample(stop).name, "Marion St");
   assert.ok(createWalls([b]).inside(e, north));
@@ -4032,4 +4037,119 @@ test("civic court views open on mapped parking with a clear path back to the str
   const yard = trace(755).find((a) => a.f.front);
   assert.equal(yard.apron.filter((a) => a[3] === "asphalt").length, 2);
   assert.equal(yard.apron.filter((a) => a[3] === "stripe").length, 7);
+});
+
+test("the carhouse, yard roofs, trailer and booth are closed and reject a different City solid", () => {
+  for (const [n, count, triangles, top, corner] of [
+    [755, 10, 16, 13.089, 2],
+    [875, 8, 12, 7.21, 0],
+    [2448, 16, 28, 15.483, 5],
+    [2568, 24, 44, 18.91, 7],
+    [3175, 24, 44, 16.636, 8],
+  ]) {
+    const { model, study, display } = rows.get(n);
+    const size = dimensions(model),
+      edges = new Set();
+    const { vertices: v, index: f } = display;
+    assert.notEqual(display, model);
+    assert.equal(v.length, 3 * count, String(n));
+    assert.equal(f.length, 3 * triangles, String(n));
+    assert.ok(Math.abs(dimensions(display).h - top) < 0.01, String(n));
+    for (let j = 0; j < f.length; j += 3)
+      for (let k = 0; k < 3; k++) {
+        const a = f[j + k],
+          b = f[j + ((k + 1) % 3)];
+        assert.ok(a !== b && Number.isFinite(v[3 * a + 2]), String(n));
+        edges.add(a + "/" + b);
+      }
+    assert.equal(edges.size, f.length, String(n));
+    for (const pair of edges) assert.ok(edges.has(pair.split("/").reverse().join("/")), n + " open edge " + pair);
+    const changed = { ...model, vertices: model.vertices.slice() };
+    changed.vertices[corner * 3 + 2] += 0.31;
+    assert.equal(study.displayShape(changed, size), changed);
+    if (n === 875 || n === 3175) continue;
+    for (let k = 0; k < model.vertices.length; k++) {
+      if (k % 3 !== 2 || model.vertices[k] < size.base + 1) assert.equal(v[k], model.vertices[k]);
+    }
+  }
+});
+test("Concord and Walden distinguish the two caps, the square lid, the split gate and the measured climbing plants", () => {
+  const c = trace(2448),
+    w = trace(2568);
+  assert.equal(c.flatMap((v) => v.glass).length + w.flatMap((v) => v.glass).length, 0);
+  assert.equal(c.flatMap((v) => v.column).length, 10);
+  assert.equal(w.flatMap((v) => v.column).length, 0);
+  const { f, column } = c.find((d) => d.f.front);
+  const { path } = gates.find((gate) => gate.id === 6795);
+  const split = gateOpenings(new Map([[2448, rows.get(2448).study]]), gates);
+  assert.equal(split(6795, "FENCE", path.with(0, path[0] + 1)), undefined);
+  assert.equal(split(21122, "HEDGE", path), undefined);
+  const [west, east] = split(6795, "FENCE", path);
+  for (const [[x, , z], [a, b]] of [
+    [column[0], east],
+    [column[4], west.slice(-2)],
+  ]) {
+    assert.ok(Math.hypot(f.X + f.u * x + f.v * z - a / 10, f.Y + f.v * x - f.u * z - b / 10) < 0.02);
+  }
+  assert.equal(c.filter((v) => v.form.length).length, 2);
+  assert.equal(w.filter((v) => v.form.length).length, 1);
+  const low = [];
+  climbers(
+    w.find((d) => d.f.front).f,
+    {
+      object(path) {
+        if (path.every(([, y]) => y < 0.6)) low.push(path);
+      },
+      form() {
+        assert.fail("The terrain pass would put a footing under the leaves");
+      },
+      box() {},
+    },
+    [[9.85, 2.096, 11.119]],
+  );
+  assert.ok(low.length > 5);
+  const finish = (faces, color) => faces.flatMap((v) => v.box).filter((v) => v[6] === color);
+  assert.equal(finish(c, 0xd7d4c5).length, 8);
+  assert.equal(finish(c, 0xdddcd1).length, 0);
+  assert.equal(finish(w, 0xdddcd1).length, 1);
+  assert.equal(finish(w, 0x629381).length, 4);
+  for (const n of [2448, 2568]) {
+    assert.equal(trace(n, 390).flatMap((d) => d.form).length, 0);
+    assert.ok(trace(n, 96, true).flatMap((d) => d.form).length < trace(n, 30, true).flatMap((d) => d.form).length);
+  }
+});
+
+test("the carhouse waiting area is open to the street with a screened side, corner seat and separate rear shed", () => {
+  const { model, display } = rows.get(3175),
+    front = trace(3175).find((t) => t.f.front);
+  const { f, box, glass, form } = front;
+  const { study, b } = rows.get(3175);
+  const [x, y, e, north, height] = study.streetView;
+  const nav = civicNav.nearest(x, y, { dx: e - x, dy: north - y, maxDist: 4 });
+  assert.equal(civicNav.sample(nav).name, "Massachusetts Ave");
+  assert.ok(createWalls([b]).inside(e, north));
+  assert.ok(height > 4 && height < 7);
+  assert.equal(glass.length, 4);
+  assert.equal(box.filter(([, y, , , , , c]) => y === 1.435 && c === 0xb3a37f).length, 18);
+  assert.equal(box.filter(([, y, , , h]) => Math.abs(y - 1.696) < 0.01 && h === 0.433).length, 2);
+  assert.ok(box.some(([x, , , , , d]) => x === 18.852 && d === 0.846));
+  assert.equal(form.filter(([path]) => path.length === 18).length, 2);
+  // No low vertical face crosses the front opening. The recovered edge
+  // stays over ten feet above the office base, even at the yard end.
+  const { vertices: v } = display,
+    base = dimensions(model).base;
+  const end = (a, k) => (a[k] + 4644.877) * -0.7737 - (a[k + 1] - 6766.0537) * 0.6336;
+  const inShed = (a, k) => insideRing(carhouseShed[3][0][0], a[k] * 10, a[k + 1] * 10);
+  let touched = false;
+  for (let i = 0; i < model.vertices.length; i += 3) if (inShed(model.vertices, i)) touched = true;
+  assert.ok(touched);
+  for (let i = 0; i < v.length; i += 3) {
+    assert.ok(!inShed(v, i) && end(v, i) > -57.3);
+    if (end(v, i) > -1) assert.ok(v[i + 2] - base >= 10);
+  }
+  assert.equal(
+    box.filter(([x, y, z, , h]) => x > f.w + 9.4 && z < -4.6 && z > -17.96 && y < 8 && y + h > 2.8).length,
+    0,
+  );
+  assert.ok(box.length > trace(3175, 195).find((t) => t.f.front).box.length + 180);
 });

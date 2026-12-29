@@ -19,6 +19,15 @@ SECTIONS = {
            "asphalt": (-4, -20, -1, -3), "rail line": (17.5, 4.6, 21, 39)}),
     875: ([6286.8013, -1859.6809, .9851, -.172],
           {"street edge": (2.13, -8.12, 2.8, -.4), "far edge": (12.15, -8.2, 13.59, -.5)}),
+    2448: ([-7924.8203, 3309.9485, .8629, -.5053],
+           {"drive": (-15, -16, -7, 9), "street vines": (0, -.55, 20.56, 1.97),
+            "side vines": (-1.97, -11.53, .55, -8.53)}),
+    2568: ([-3369.262, 4201.916, -.4723, -.8814],
+           {"street grade": (1, 0, 20, 6), "rear grade": (1, -23, 20, -20),
+            "upper square": (9.17, -12.741, 13.74, -8.472), "front growth": (0, -.55, 20.93, 1.97)}),
+    3175: ([-4644.877, 6766.0537, .6336, -.7737],
+           {"street walk": (1, 0, 17, 8), "office walk": (-6.401, -54.84, -2.009, -11.016),
+            "shelter roof": (1, -10.56, 17, -1)}),
     3232: ([-5604.3325, 7549.9287, .7072, .707],
            {"walk": (3.46, .65, 5.1, 4.09), "roof screen": (3.2, -18, 9.62, -1.26)}),
     7688: (json.loads((ROOT / "viewer/civic/auburn-roof.json").read_text())["wall"],
@@ -324,6 +333,15 @@ def compare():
             if i == 755:
                 from norfolk_trailer import check
                 check(s, t, z, roof)
+            if i in (2448, 2568):
+                from utility_roofs import check
+                check(i, s, t, z, roof, cls, echo, footprint)
+            if i == 3175:
+                from carhouse import check, BASE
+                check(s, t, z, roof)
+                canopy = ((cls >= 3) & (cls <= 5) & (s > 5) & (s < 17.35) & (t > -33) & (t < 1))
+                print(f"3175 vegetation over office and shelter: {canopy.sum()} returns, "
+                      f"lowest {z[canopy].min() - BASE:.2f} ft above base", file=sys.stderr)
             if i == 875:
                 from jefferson import check
                 check(s, t, z, cls, echo, footprint)
@@ -384,6 +402,15 @@ def compare():
                 sample = roof if i == 16945 else echo == 1
                 if i == 755:
                     sample = (z - base > 4.5) if name == "rail line" else (z - base < 3.65) & (z - base > -1.5)
+                if i in (2448, 2568):
+                    from utility_roofs import SITES
+                    if name.endswith(("vines", "growth")):
+                        high = z - SITES[i][1]
+                        sample = (cls >= 3) & (cls <= 5) & (high > 1) & (high < 15)
+                    elif name != "upper square":
+                        sample = cls == 2
+                if i == 3175:
+                    sample = roof if name.endswith("roof") else cls == 2
                 if i == 3232:
                     sample = (z - base < 2) if name == "walk" else (echo == 1)
                 if i == 13067 and (name.endswith("chair") or name == "west ledge"):

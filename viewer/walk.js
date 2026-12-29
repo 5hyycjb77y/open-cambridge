@@ -5405,6 +5405,8 @@ async function jump(i, initial = false, targetRow, address) {
   const base = target ? buildingSite(target, terrain, streets).base : terrain.elevationAt(x, y),
     rise = base - terrain.elevationAt(s.x, s.y);
   state.tilt = clamp(Math.atan2((target?.[1] || 30) * 0.42 - 5 + rise, dist), 0.04, 0.42);
+  // A low booth can sit below the usual skyline framing. Aim in feet above the site base.
+  if (street && Number.isFinite(view[4])) state.tilt = clamp(Math.atan2(view[4] + rise - WALK_EYE_HEIGHT, dist), -0.42, 0.42);
   if (isFoundry(target) && !state.roof) state.tilt = Math.atan2(14, dist);
   if (i === home && state.light === "rain" && !state.plain && !state.roof) {
     // Frame the pavement as well as the roofs in the evening opening view.

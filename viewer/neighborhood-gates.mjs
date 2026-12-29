@@ -15,6 +15,16 @@ export const gates = [
     [17915, [-110948, 50240, -110942, 50268, -110837, 50244]],
     [17916, [-110748, 50224, -110743, 50223, -110757, 50151]],
   ].flatMap(([id, path]) => [0, 1].map((segment) => ({ row: 12470, id, path, segment, from: 0, to: 1 }))),
+  // The two wire gates at 503 Concord follow the same line as the
+  // pickets on the rest of the survey, between the sidewalk and hedge.
+  {
+    row: 2448, id: 6795, segment: 4, from: .72635, to: .90504,
+    path: [
+      -78710,33339,-78631,33329,-78691,32983,-78804,32996,-78858,32711,-79520,33105,
+      -79291,33475,-79164,33691,-79136,33753,-79004,34368,-78571,34278,-78510,34575,
+      -78428,34916,-78227,35583,-78203,35640,-78273,35615,-78346,35618,-78884,35421,
+    ],
+  },
   // Only the end of this long run is visible as dark wire in the
   // photograph of the little green building on Edmunds.
   {
