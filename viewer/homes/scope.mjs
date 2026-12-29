@@ -17,7 +17,7 @@ export function residentialShell(b) {
 // on their own parcel. select.mjs checks the exact neighbouring specs.
 const wings = new Map([
   [368,4895], [1295,8576], [4226,4210], [5062,5055], [5442,15879],
-  [8527,8525], [9490,9499], [11193,11256], [14495,14520],
+  [8527,8525], [9490,9499], [11193,11256], [14495,14520], [14571,14555],
 ]);
 export function separateWing(b,main) {
   return !!main && wings.get(b[4])===main[4];
