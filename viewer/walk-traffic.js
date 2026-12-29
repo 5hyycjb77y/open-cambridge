@@ -5,6 +5,8 @@ import * as T from "three";
 import { appearance, clockText, crashes, details, read, story, traffic } from "../traffic/model.mjs";
 import { drivers, LENGTH, rides } from "../traffic/drive.mjs";
 import { bodyGeometry, PAINT_MARK } from "./vehicles.js";
+import { services, responseRates } from "./response-rates.mjs";
+import { responderGeometry, signalPart } from "./response-vehicles.mjs";
 import { drive, pavement, roadway, takeWheel } from "./take-wheel.mjs";
 
 const RANGE = { street: 950, phone: 620, above: 1500 }, MAX = 220, HOLD = 20;
@@ -31,8 +33,10 @@ function beside(s, d) {
 function paintwork() {
   const material = new T.MeshPhongMaterial({ vertexColors: true, side: T.DoubleSide, shininess: 56, specular: 0x43444a });
   const night = (material.userData.night = { value: 0 });
+  const pulse = (material.userData.pulse = { value: 0 });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.night = night;
+    shader.uniforms.pulse = pulse;
     shader.vertexShader = `
       attribute float part; attribute vec2 hub; attribute vec4 tint; attribute vec2 roll;
       varying float vPart; varying float vFade; varying float vBrake;
@@ -42,10 +46,14 @@ function paintwork() {
         mat2 spin = mat2(1.);
         if (hub.x > 0.) { float a = -roll.x / hub.x; spin = mat2(cos(a), sin(a), -sin(a), cos(a)); objectNormal.yz = spin * objectNormal.yz; }`)
       .replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed.yz = hub + spin * (transformed.yz - hub);");
-    shader.fragmentShader = "uniform float night; varying float vPart; varying float vFade; varying float vBrake;\n" +
+    shader.fragmentShader = "uniform float night; uniform float pulse; varying float vPart; varying float vFade; varying float vBrake;\n" +
       shader.fragmentShader.replace("#include <opaque_fragment>", `
         if (vFade < .999 && fract(52.982*fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715)))) > vFade) discard;
-        if (vPart > 3.5) outgoingLight += diffuseColor.rgb * (.3 + 1.1*vBrake + .7*night);
+        if (vPart > 4.5) {
+          float glow = vBrake < 0. ? 0. : smoothstep(.15,.9, vPart < 5.5 ? pulse : -pulse);
+          outgoingLight += diffuseColor.rgb * (.18 + glow*(2.4 + 1.4*night));
+        }
+        else if (vPart > 3.5) outgoingLight += diffuseColor.rgb * (.3 + 1.1*max(0.,vBrake) + .7*night);
         else if (vPart > 2.5) outgoingLight += diffuseColor.rgb * (.45 + 1.6*night);
         else if (vPart > 1.5) {
           vec3 eye = normalize(vViewPosition);
@@ -59,15 +67,16 @@ function paintwork() {
 }
 
 function shape(kind) {
-  const g = bodyGeometry(kind), c = g.attributes.color, part = new Float32Array(c.count), color = new T.Color();
+  const g = services[kind] ? responderGeometry(kind) : bodyGeometry(kind);
+  const stretch = STRETCH[kind] ?? 1, c = g.attributes.color, part = new Float32Array(c.count), color = new T.Color();
   for (let i = 0; i < c.count; i++) {
     const hex = color.fromBufferAttribute(c, i).getHex();
-    part[i] = hex === PAINT_MARK ? 1 : [0x243e4a, 0x324854, 0x344f60, 0x517382].includes(hex) ? 2 : hex === 0xffefca ? 3 : hex === 0xb53428 ? 4 : 0;
+    part[i] = signalPart.get(hex) ?? (hex === PAINT_MARK ? 1 : [0x243e4a, 0x324854, 0x344f60, 0x517382].includes(hex) ? 2 : hex === 0xffefca ? 3 : hex === 0xb53428 ? 4 : 0);
   }
   g.setAttribute("part", new T.BufferAttribute(part, 1));
-  g.scale(1, 1, STRETCH[kind]);
+  g.scale(1, 1, stretch);
   const hub = g.attributes.hub;
-  for (let i = 0; i < hub.count; i++) hub.setY(i, hub.getY(i) * STRETCH[kind]);
+  for (let i = 0; i < hub.count; i++) hub.setY(i, hub.getY(i) * stretch);
   return g;
 }
 
@@ -120,7 +129,12 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   const response = await fetch("traffic/data.json");
   if (!response.ok) throw Error("Missing traffic data");
   const city = read(await response.json());
-  const paintOf = c => c.appearance ??= appearance(city, c);
+  const rates = responseRates(city), reduced = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+  function paintOf(c) {
+    const paint = c.appearance ??= appearance(city, c);
+    if (c.service === undefined) c.service = rates.choose(c, paint.body);
+    return paint;
+  }
   const detail = c => c.details ??= details(city, c);
   // Reserve only visible parked props. At most ten are drawn, and the
   // selection changes with the active block and Mass Ave detail switch.
@@ -135,7 +149,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   const group = new T.Group(), material = paintwork(), batches = {};
   group.name = "Simulated traffic";
   group.visible = false;
-  for (const kind of Object.keys(LENGTH)) {
+  function makeBatch(kind) {
     const mesh = (batches[kind] = new T.InstancedMesh(shape(kind), material, MAX));
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
     for (const [name, size] of [["tint", 4], ["roll", 2]]) mesh.geometry.setAttribute(name, new T.InstancedBufferAttribute(new Float32Array(MAX * size), size).setUsage(T.DynamicDrawUsage));
@@ -145,7 +159,9 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     mesh.name = "Simulated " + kind;
     mesh.userData.cars = [];
     group.add(mesh);
+    return mesh;
   }
+  for (const kind of Object.keys(LENGTH)) makeBatch(kind);
   const shade = shading(MAX * 2);
   shade.count = 0;
   group.add(shade);
@@ -183,13 +199,15 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     const range = above ? RANGE.above : phone ? RANGE.phone : RANGE.street;
     for (let i = steps - 1; i > 0; i--) crowd.update(carsAt, minute - (i * dt) / steps / 60, x, y, range, dt / steps);
     const nearby = crowd.update(carsAt, minute, x, y, range, dt / steps);
+    material.userData.pulse.value = dt && !reduced?.matches ? Math.sin(minute * 60 * 1.25 * Math.PI * 2) : 0;
     shown = [];
     const counts = Object.fromEntries(Object.keys(batches).map((k) => [k, 0]));
     let n = 0, moving = 0;
     marker.visible = false;
     // Reserve the player's place in the batch even on crowded streets.
     for (const o of mine ? [mine, ...nearby] : nearby) {
-      const mesh = batches[o.kind], i = counts[o.kind];
+      // Service bodies are rare. Build each shared batch on first sight.
+      const kind = o.car.service ?? o.kind, i = counts[kind] ?? 0;
       const { x: cx, y: cy, heading } = o.pose, dx = cx - camera.position.x, dy = cy + camera.position.z, away = Math.hypot(cx - x, cy - y);
       if (o.away >= 1) continue;
       o.age = Math.min(1, (o.age ?? (dt ? 0 : 1)) + dt * 2);
@@ -207,10 +225,11 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       pose.rotation.set(Math.atan(east * Math.sin(heading) + north * Math.cos(heading)), -heading, 0, "YXZ");
       pose.scale.set(1, 1, 1);
       pose.updateMatrix();
+      const mesh = batches[kind] ?? makeBatch(kind);
       mesh.setMatrixAt(i, pose.matrix);
-      paint.set(PAINTS[paintOf(o.car).color] ?? PAINTS.Gray);
+      paint.set(PAINTS[services[kind]?.color ?? paintOf(o.car).color] ?? PAINTS.Gray);
       mesh.geometry.attributes.tint.setXYZW(i, paint.r, paint.g, paint.b, fade);
-      mesh.geometry.attributes.roll.setXY(i, o.d, o === mine ? +mine.wheel.braking : !o.parked && o.speed < 1 ? 1 : 0);
+      mesh.geometry.attributes.roll.setXY(i, o.d, o.parked && o.car.service ? -1 : o === mine ? +mine.wheel.braking : !o.parked && o.speed < 1 ? 1 : 0);
       mesh.userData.cars[i] = o;
       if (o.id === chosen?.id && !own) {
         marker.visible = true;
@@ -221,7 +240,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       pose.updateMatrix();
       shade.setMatrixAt(n, pose.matrix);
       shade.setColorAt(n, level.setRGB(fade, fade, fade));
-      counts[o.kind]++;
+      counts[kind] = i + 1;
       n++;
     }
     for (const [kind, mesh] of Object.entries(batches)) {
@@ -247,6 +266,8 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
 
   // Nearby cars to get into, described for a list.
   const offers = (x, y) => rides(shown, minute, x, y).map(({ o, feet, minutes }) => {
+    const service = services[o.car.service];
+    if (service) return { o, name: service.name, color: service.color, to: "a simulated call", feet, minutes };
     const d = detail(o.car);
     return { o, name: `${d.year} ${d.make} ${d.model}`, color: d.color, to: d.destination, feet, minutes };
   });
@@ -291,7 +312,15 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   // Rows for the panel about the selected car.
   function card() {
     if (!chosen) return null;
-    const c = chosen.car, d = detail(c), s = story(city, c), over = minute >= c.end, left = Math.round(c.end - minute);
+    const c = chosen.car, service = services[c.service];
+    if (service) return {
+      status: mine ? "You're driving" : chosen.parked ? "Parked" : "Simulated response",
+      rows: [
+        ["Vehicle", service.name], ["Route", mine ? "Up to you" : "Fictional trip"],
+        ["Activity", "Based on hourly totals from Cambridge’s public 2025 calls. No actual incident."],
+      ],
+    };
+    const d = detail(c), s = story(city, c), over = minute >= c.end, left = Math.round(c.end - minute);
     const waiting = c.trip.startsParked && minute < c.start;
     if (chosen.spots[1] && chosen.spots[1].n === null) { s.to = "Parks in a lot, garage or driveway"; s.done = "Parked in a lot, garage or driveway"; }
     return {

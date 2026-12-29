@@ -154,6 +154,7 @@ import { dockApproach, landingHeight, landingStep } from "./riverside-landing.mj
 import { techDinghies } from "./tech-dinghies.mjs";
 import { moored } from "./memorial-river.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
+import { samples as responseSamples } from "./response-rates.mjs";
 import { commuteCar, DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
 import { createRouter } from "./commute-route.mjs";
 import { buildPath, createSurfaces } from "./commute-path.mjs";
@@ -860,6 +861,7 @@ function carPanel(machine, paused = false) {
     : (machine ? "Following the Time Machine, " + DAY_NAMES[cars.day].toLowerCase() + ". " : "") +
       (cars.moving === 1 ? "1 car driving nearby." : cars.moving + " cars driving nearby.") + (cars.chosen ? "" : " Select one for its details."));
   if (!$("carOffers").hidden && performance.now() - offered > 4000 && !$("carOffers").matches(":hover,:focus-within")) listOffers();
+  $("responseRides").hidden = !!ride || machine || !carsShown() || !$("carOffers").hidden;
   const card = cars.card();
   $("carDetail").hidden = !card;
   if (!card) return;
@@ -6171,6 +6173,21 @@ function controls(locate) {
   }
   $("carOffersOff").onclick = () => offerCars(false);
   $("carRide").onclick = () => getIn(cars.chosen);
+  for (const button of $("responseRides").querySelectorAll("button")) {
+    button.onclick = () => {
+      if (!carsShown() || ride || state.light === "time") return;
+      const role = button.dataset.service, [minute, x, y] = responseSamples[role];
+      setCarTime("weekday", minute, true);
+      cars.update(x, y, 0, false, cam);
+      const offer = cars.offers(x, y).find(({ o }) => o.car.service === role);
+      if (!offer) return notice("That example trip is no longer available.");
+      getIn(offer.o);
+      if (ride?.car) {
+        seatView(false);
+        ride.orbit = 0.78;
+      }
+    };
+  }
   $("carOut").onclick = () => getOut("Back on foot.");
   $("quadBoard").onclick = boardQuad;
   $("quadOut").onclick = () => getOut("Back on Riverside's dock.");
