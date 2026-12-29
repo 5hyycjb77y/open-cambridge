@@ -207,6 +207,12 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 | [163 Hampshire St](../walk.html#F_764753_2960760~row-6505) · 6505 | 403-15 | [84-48](https://www.cambridgema.gov/propertydatabase/4010) · `IMG_0016_143984.JPG` · 2022-07-18 | 6.9 / 10.2 | Three short walls turn from the long Hampshire elevation around the black awning. The lettering refers to the salon pictured in July 2022. The far left and the return behind the tree are illustrative. |
 | [179 Hampshire St](../walk.html#F_764504_2961058~row-6897) · 6897 | 370-16 | [84-85](https://www.cambridgema.gov/propertydatabase/4043) · `IMG_3071_140157.JPG` · 2017-07-17 | 3.9 / 11.2 | Existing open canopy, fascia stripe, short guard rails, counter and overhead lights. Use the [2026 City aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=764401,2960941,764601,2961141&bboxSR=2249&imageSR=2249&size=610,610&format=jpg&f=image) for the concrete below the canopy, roof ribs and shallow grid. Check the fascia corners rather than ground-floor glass. Trucks hide the pump area. No dispenser locations inferred. |
 
+### Harvard St
+
+| Address and row | Building | City map-lot, image and date | Fit (px) | Visible details and limits |
+| --- | --- | --- | --- | --- |
+| [254 Harvard St](../walk.html#F_763810_2959398~row-14799) · 14799 | 542-4 | 90-20 · [Historical Commission views](https://cdash.cambridgema.gov/s/cdash/item/124176) · 2019 | 7.2 / 13.8 | City point [1857](../data/addresses.csv) is 126 Prospect St. The [inventory](https://cdash.cambridgema.gov/s/cdash/item/124174) describes this brick office. The Prospect photograph guides the window groups, recessed door, checks, stepped bands and stair. A second view from Harvard (4.7 / 7.6 px) shows the side brickwork, rear lights and guard over a garage ramp. The hidden end, deck stairs and planting are estimates. Only the head of the ramp is drawn on the existing terrain. The [lower roof deck](../viewer/commercial-roofs.md#matching-and-display) follows the 2021 scan. |
+
 ### Huron Ave
 
 | Address and row | Building | Map-lot, image and date | Fit (px) | Visible details and limits |
