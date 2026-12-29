@@ -48,12 +48,41 @@ test("both aerial sheets and local grass use one world-aligned mip field", () =>
     const local = {...T.ShaderLib.lambert, uniforms:{}};
     grass.onBeforeCompile(local);
     assert.equal(local.uniforms.turfTile.value,aerial.uniforms.turfTile.value);
+    const shader = local.fragmentShader;
+    assert.equal(shader.match(/vec3 turfLean;/g).length,1);
+    assert.ok(shader.indexOf("vec3 turfLean;") < shader.indexOf("turfLean ="));
+    const relief = shader.indexOf("mat3(viewMatrix)*turfLean");
+    assert.ok(relief > shader.indexOf("#include <normal_fragment_maps>"));
+    assert.ok(relief < shader.indexOf("#include <lights_fragment_begin>"));
     for (const {fragmentShader: source} of [local,aerial]) {
       assert.equal(source.match(/uniform sampler2D turfTile;/g).length,1);
       assert.ok(source.indexOf("uniform sampler2D turfTile;") < source.indexOf("vec3 aerialTurf"));
       assert.match(source,/fwidth\(lane\)/);
       assert.match(source,/#include <lights_fragment_begin>/);
     }
+  }
+});
+
+test("lawn fibres retain close contrast without a brightness jump at distant mips", () => {
+  const shader = {...T.ShaderLib.lambert,uniforms:{}};
+  grassFinish(shader);
+  assert.doesNotMatch(shader.fragmentShader,/turfLean/);
+  const {data,width,height} = shader.uniforms.turfTile.value.image;
+  assert.equal(width*height,512*512);
+  // The pre-existing field averaged 124 on the blade channel. Compare
+  // the full tile with a box-filtered mip after one step of minification.
+  for (const step of [1,2]) {
+    let sum = 0, squares = 0;
+    for (let y=0; y<height; y+=step) for (let x=0; x<width; x+=step) {
+      const a = 4*(y*width+x), b = a+4*width;
+      const value = step===1 ? data[a] : (data[a]+data[a+4]+data[b]+data[b+4])/4;
+      sum += value;
+      squares += value*value;
+    }
+    const count = width*height/(step*step);
+    const mean = sum/count, contrast = Math.sqrt(squares/count-mean*mean);
+    assert.ok(Math.abs(mean-124)<2);
+    assert.ok(contrast > (step===1 ? 50 : 30));
   }
 });
 

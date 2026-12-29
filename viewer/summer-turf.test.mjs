@@ -108,6 +108,11 @@ test("bluegrass, ryegrass and creeping red fescue share a draw and respect the 0
     const g = new T.Group().add(square(lawn,.31));
     grow(g,0,0,compact);
     const mesh = g.children[1], {position,redFescue,ryegrass} = mesh.geometry.attributes;
+    // Count distinct rooted leaves and compare cut height in survey feet
+    // before wind and patch variation. Geometry is shared across species.
+    const {normal} = mesh.geometry.attributes;
+    assert.notEqual(normal.getZ(0),normal.getZ(1));
+    assert.equal(mesh.geometry.index.count / 3, compact ? 15 : 23);
     const bladeWidth = type => Math.hypot(type.getX(0)-type.getX(1),type.getZ(0)-type.getZ(1));
     assert.ok(bladeWidth(redFescue)<bladeWidth(position));
     assert.ok(bladeWidth(ryegrass)>bladeWidth(position));
@@ -115,11 +120,16 @@ test("bluegrass, ryegrass and creeping red fescue share a draw and respect the 0
     assert.ok(ryegrass.getY(2)<ryegrass.getY(4),"upright rye");
     for (const type of [position,redFescue,ryegrass]) {
       assert.equal(type.count,position.count);
+      let bases = 0, tallest = 0;
       for (let i=0; i<type.count; i++) {
+        if (type.getY(i)<0) bases++;
+        tallest = Math.max(tallest,type.getY(i));
         const reach = Math.hypot(type.getX(i),type.getZ(i));
         const wind = .14*Math.max(0,type.getY(i));
         assert.ok(reach+wind<.35);
       }
+      assert.equal(bases/2, compact ? 9 : 13);
+      assert.ok(tallest>.24 && tallest<.36);
     }
   }
 });

@@ -42,21 +42,24 @@ function field() {
       amplitude *= 0.79;
     }
   }
-  // Each blade has a dark foot, a kink and a highlight on its upper half.
+  // Lay the same number of longer curved strokes across the turf. A thin
+  // shadow along one edge gives the cut some depth even in Standard.
   for (let i = 0; i < 39000; i++) {
     const x = rnd() * size,
       y = rnd() * size;
     const k = key(x, y),
-      len = 2 + Math.floor(rnd() * 9);
+      len = 3 + Math.floor(rnd() * 12);
     const angle = (pixels[k + 2] - 128) * 0.04 + (rnd() - 0.5) * 3.9;
     const u = Math.cos(angle),
       v = Math.sin(angle);
-    const tone = 46 + rnd() * 145;
+    const tone = 68 + rnd() * 144;
     const straw = rnd() < 0.032;
     for (let j = 0; j < len; j++) {
-      const f = j / len;
-      const t = key(x + u * j + v * f * f, y + v * j - u * f * f);
-      pixels[t] = tone * (0.58 + f * 1.12);
+      const f = j / (len - 1), bend = 1.65 * f * f;
+      const px = x + u * j + v * bend, py = y + v * j - u * bend;
+      const t = key(Math.floor(px), Math.floor(py));
+      pixels[key(Math.floor(px - v), Math.floor(py + u))] *= .76 + .17 * f;
+      pixels[t] = tone * (.47 + f * 1.13);
       if (straw) pixels[t + 3] = 195 * f + 60;
     }
   }

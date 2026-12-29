@@ -104,11 +104,13 @@ function* project(geometry, field, land, soil) {
 // blade. All three fit one topology and stay inside the pavement margin.
 function blades(compact, field) {
   const pos = [], fescue = [], rye = [], normals = [], colors = [], ix = [];
-  for (let j = 0; j < (compact ? 7 : 11); j++) {
+  // Trade one folded leaf for two straight ones. Spread the bases so the
+  // taller sward fills in between tufts at the same triangle count.
+  for (let j = 0; j < (compact ? 9 : 13); j++) {
     const a = j*2.39996, u = Math.cos(a), v = Math.sin(a);
-    const length = .144 + .079*Math.cos(j*1.51);
-    const root = .015 + .086*(j%4)/3;
-    const end = root + .088 + .060*Math.sin(j*1.89);
+    const length = .202 + .074*Math.cos(j*1.51);
+    const root = .024 + .121*(j%4)/3;
+    const end = root + .085 + .037*Math.sin(j*1.89);
     const width = .013 + .005*Math.cos(j*2.09);
     const tint = .85 + .14*Math.sin(j*2.71);
     const base = pos.length/3;
@@ -125,12 +127,14 @@ function blades(compact, field) {
       } else {
         place(pos,.82,.90,0); place(fescue,1.18,1.11,0); place(rye,.46,1.28,0);
       }
-      normals.push(.6*u,.8,.6*v);
+      // Opposing edges pick up different light along the blade's fold.
+      const fold = side*.34;
+      normals.push(.52*u-v*fold,.8,.52*v+u*fold);
       colors.push(value*tint, value, value*.87);
     }
     point(0,-1,.31);
     point(0,1,.31);
-    if (j%2 === 0) {
+    if (j%3 === 0) {
       point(1,-1,.91);
       point(1,1,1.02);
       ix.push(base,base+1,base+2, base+2,base+1,base+3);
@@ -195,7 +199,7 @@ function finish(geometry, field) {
           float lush = smoothstep(.30,.69,growth.g*.73+growth.b*.27);
           float phase = dot(foot.xz,vec2(.57,.31));
           float breeze = sin(phase+turfClock*1.36)*.074;
-          float height = (.76+.48*lush+.17*sin(phase*4.1));
+          float height = .80+.44*lush+.14*sin(phase*4.1)+.08*turfRoot.z;
           // The same mipmapped patches that colour the ground determine
           // where each species thrives. The stable root breaks up borders.
           float patchTone = growth.b + .082*turfRoot.w;
@@ -204,7 +208,8 @@ function finish(geometry, field) {
           vec3 hue = fine ? vec3(1.16,1.07,.92) :
             (flatBlade ? vec3(.87,.97,.91) : vec3(.84,.99,1.28));
           transformed.xz = spin * blade.xz + vec2(.059+breeze,.027)*max(blade.y,0.);
-          transformed.y = blade.y * height;
+          // Keep the bases buried even on short, recently cut patches.
+          transformed.y = blade.y < 0. ? blade.y : blade.y * height;
           vColor.rgb *= hue;
           transformed = foot - modelMatrix[3].xyz + transformed*scale;
           vColor.rgb *= mix(vec3(.195,.255,.059),vec3(.062,.169,.032),lush)

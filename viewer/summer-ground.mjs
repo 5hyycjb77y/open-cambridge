@@ -111,8 +111,24 @@ const lawn = `
   float lush = smoothstep(.30,.69,growth.g*.73+growth.b*.27);
   vec3 clover = vec3(.065,.164,.038);
   vec3 tips = vec3(.243,.303,.077);
-  float blades = texture2D(turfTile, summerFt/4.15).r;
-  vec3 green = mix(tips,clover,lush) * (.41+.69*blades+.44*growth.r+.068*nap);
+  vec4 blades = texture2D(turfTile, summerFt/6.25);
+  vec3 green = mix(tips,clover,lush) * (.41+.69*blades.r+.44*growth.r+.068*nap);
+  green += vec3(.15,.107,.035)*blades.a*(1.-lush);
+
+  // Recover the slope of a height field in survey feet from the same
+  // mip-filtered samples. The dominant texture moves from strands to
+  // tufts as each pixel covers more ground. No new texture lookups.
+  float pixelFt = length(fwidth(summerFt));
+  float strand = 1.-smoothstep(.012,.06,pixelFt);
+  float clump = 1.-smoothstep(.07,.38,pixelFt);
+  float rise = .008*blades.r + .032*blades.b + .052*growth.r;
+  vec3 relief = vec3(summerFt,rise);
+  vec3 slope = cross(dFdx(relief),dFdy(relief));
+  vec2 lean = slope.xy*sign(slope.z)/max(abs(slope.z),1.e-8);
+  // Bound the perturbation at steep viewing angles and fade to the
+  // draped terrain normal before the distant sheet takes over.
+  lean *= (.42*strand+.58*clump)*inversesqrt(1.+5.*dot(lean,lean));
+  turfLean = vec3(lean.x,0.,lean.y);
   vec3 localGrass = mix(diffuseColor.rgb, green, summerNear*.66);
   float aerial = smoothstep(68.,340.,length(vViewPosition));
   diffuseColor.rgb = mix(localGrass, aerialTurf(summerFt), .83*aerial);
@@ -134,7 +150,9 @@ function patch(material, kind, compact, redraw) {
       const turf = shader.uniforms.turfTile ? "" : lawnShader(shader);
       shader.fragmentShader = (turf + shader.fragmentShader)
         .replace("uniform sampler2D turfTile;", "uniform sampler2D turfTile;\n" + aerialTurf)
-        .replace("#include <alphamap_fragment>", "{" + lawn + "}\n#include <alphamap_fragment>");
+        .replace("#include <alphamap_fragment>", "vec3 turfLean;\n{" + lawn + "}\n#include <alphamap_fragment>")
+        .replace("#include <normal_fragment_maps>",
+          "#include <normal_fragment_maps>\nnormal = normalize(normal + mat3(viewMatrix)*turfLean);");
     }
   };
   material.needsUpdate = true;
