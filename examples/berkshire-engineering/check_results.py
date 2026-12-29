@@ -9,7 +9,7 @@ import math
 import argparse
 P=Path(__file__).resolve().parent
 T=P.parent/'berkshire'/'7_3.json'
-I=P.parent/'berkshire'/'index.json'
+I=P/'fixtures'/'block-index.json'
 DATA='630d77842d9e75dca25c65fe2d1e9f880e762d90eff224508e8d2fdb6f8b7540'
 INDEX='3a2d7903c3d1d3d9c0a55bb41f0553544f93eaf5ccdf1b9bd65cd9e2cce0fd1b'
 CAMBRIDGE='7ff3d5c29a4c5c631052b34a9d89adfedd5b3f28'

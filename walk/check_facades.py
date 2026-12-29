@@ -23,7 +23,7 @@ def verify(folder, features, models):
     hints = checked('facades.json', FACADES)
     evidence = checked('facade-evidence.json', EVIDENCE)
     assert set(hints) == set(evidence)
-    assert len(hints) == 9576 and sum(int(k) in models for k in hints) == 9260
+    assert len(hints) == 9576 and sum(int(k) in models for k in hints) == 9339
     assert [sum(v[j] is not None for v in hints.values()) for j in range(4)] == [7659,7636,7711,9492]
     assert [sum(v[j] is not None for v in evidence.values()) for j in range(3)] == [6075,7624,666]
     methods = Counter(v[3] for v in evidence.values())

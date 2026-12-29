@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { drawnOnFootprint } from "./shared-peak.mjs";
 import { readCity } from "./context.js";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { ensureTiles, shellInputs, raiseLink } from "./houses.js";
@@ -25,7 +26,7 @@ async function groundTruth() {
         const row = b[4],
           s = studies[row],
           roof = [];
-        const model = b[6] ? models.get(row) : fallback(b, s.height);
+        const model = b[6] && !drawnOnFootprint(b, s) ? models.get(row) : fallback(b, s.height);
         const size = dimensions(model, s.supported);
         if (s.soffit) raiseLink(model, s);
         const { faces } = wallPlanes(model, size, b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
@@ -271,7 +272,7 @@ test("Illustrated garage roofs stay below the parent towers and require the meas
     [4325, 16.2, 16.2],
   ]) {
     const { b, s } = sites.get(row);
-    assert.ok(!b[6] && s.sourceHeight > peak);
+    assert.ok(drawnOnFootprint(b, s) && s.sourceHeight > peak);
     assert.equal(districtStudy(b), s);
     assert.equal(districtStudy(b.with(1, roof)), undefined);
     assert.equal(s.height, roof);

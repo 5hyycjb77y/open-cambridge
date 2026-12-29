@@ -6,7 +6,7 @@ These studies extend Walk Cambridge to additional street walls. They are illustr
 
 All external sources below were checked on **2026-12-26** in Cambridge time. Project and publication dates refer to the linked work. Where a photograph has no stated date, its capture date is unknown. The images and drawings informed proportions, materials and placement. The program draws its own geometry without loading those assets. Bay counts, paint colors, details around openings, partially hidden faces and small roof volumes are interpretations in US survey feet.
 
-Use the [study registry](../viewer/neighborhood-tech.mjs) with the **2026-12-23 snapshot**. The SHA-256 of `walk/sites.dat` is `0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9`. The [2026-10-28 footprints](../data/building-dates.csv), [municipal mesh matches](tiles/models.csv) and [parcel overlaps](../data/building-parcel-overlaps.csv) retain their own dates and identities. Parcel addresses can represent a whole complex. The table preserves the smaller overlaps even where they fall beyond the wall being shown.
+Use the [study registry](../viewer/neighborhood-tech.mjs) with the **2026-12-23 snapshot**. The SHA-256 of `walk/sites.dat` is `12099d029356052c91af0eef8224fe8fa08248dc96ab2bf01aa84012201e0c5b`. The [2026-10-28 footprints](../data/building-dates.csv), [municipal mesh matches](tiles/models.csv) and [parcel overlaps](../data/building-parcel-overlaps.csv) retain their own dates and identities. Parcel addresses can represent a whole complex. The table preserves the smaller overlaps even where they fall beyond the wall being shown.
 
 <!-- coverage -->
 

@@ -1310,8 +1310,8 @@ function select(i, b) {
     $("parcel").textContent = "12,920 parcel polygons";
     showLotAddresses(null);
     row("Footprint features", format(B.length));
-    row("Matched 3D records", "13,567");
-    row("From 2010", "11,706");
+    row("Matched 3D records", "13,793");
+    row("From 2010", "11,767");
     $("explain").textContent =
       "The current lots were published for FY2027. Older 3D models can disagree with the 2026 footprint layer. Turn on model dates to see where.";
     return;

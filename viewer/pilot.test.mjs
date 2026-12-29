@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { Group } from "three";
-import { addPilot, buildPilot, mountPilot, pilotTransfers, selectPilot } from "./pilot.js";
+import { addPilot, buildPilot, cityShapes, mountPilot, pilotTransfers, selectPilot } from "./pilot.js";
 import { dispose } from "./dispose.js";
 
 function transferPilot(selected) {
@@ -119,4 +121,25 @@ test("a retained stepped pilot keeps its wings on the approach, respecting expli
   assert.equal(selectPilot(-371.65, -434.26, 640).some(s => s.id === id), false);
   assert.equal(matching(null).length, 1);
   assert.deepEqual(matching(keep), []);
+});
+
+test("background sites yield to a registered City mesh, featured studies and ambiguous IDs do not", () => {
+  const { B } = JSON.parse(gunzipSync(readFileSync(new URL("../walk/sites.dat", import.meta.url))));
+  const byId = new Map();
+  for (const b of B) byId.set(b[0], byId.has(b[0]) ? null : b);
+  const all = selectPilot(0, 0, Infinity), meshed = cityShapes(byId);
+  assert.equal(meshed.size, 77);
+  for (const site of all) {
+    const expected = !site.main && !!byId.get(site.id)?.[6];
+    assert.equal(meshed.has(site.id), expected, site.id);
+    if (expected) assert.equal(site.faces.length, 0, "an authored roof is never replaced");
+  }
+  // 31 Mellen St has a pitched roof in the City model and none in the study.
+  assert.ok(meshed.has("226-29"));
+  const { at: [x, z] } = all.find(site => site.id === "226-29");
+  assert.ok(!selectPilot(x, -z, 485, meshed, meshed).some(site => meshed.has(site.id)));
+  assert.equal(cityShapes(new Map([["226-29", null]])).size, 0, "a repeated ID keeps its drawing");
+  const unmatched = byId.get("226-29").slice();
+  unmatched[6] = null;
+  assert.equal(cityShapes(new Map([["226-29", unmatched]])).size, 0, "no mesh keeps the outline");
 });

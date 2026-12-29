@@ -8,7 +8,7 @@ The [generator](memorial-buildings.py) selects municipal footprints within 1,200
 
 | Representation | BLDG | Other features | What it preserves |
 | --- | ---: | ---: | --- |
-| [Registered model](tiles/models.csv) | 1,460 | 107 | Walk tile vertices and triangle layout, including distant roofs, outbuildings and a gas station |
+| [Registered model](tiles/models.csv) | 1,461 | 107 | Walk tile vertices and triangle layout, including distant roofs, outbuildings and a gas station |
 | [Historical City model study](memorial-buildings-studies.csv) | 76 | 0 | Original unscaled model despite conflicting peak data |
 | Footprint extrusion | 78 | 0 | Walk footprint, courtyard rings and recorded peak |
 | Estimated extrusion | 5 | 0 | Walk footprint with an illustrated height for a part sharing a suspect peak |

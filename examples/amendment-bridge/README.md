@@ -25,4 +25,4 @@ The script stops on input changes. Review dates, schemas, route behavior and cha
 | Input | SHA-256 |
 | --- | --- |
 | [Walk Cambridge](https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/buildings.csv) | `992d680dbeb1f30e983c114fd18520203f1d28530d2d1390c43ea43e9a62ed52` |
-| [Open Cambridge](../../data/building-dates.csv) | `9ee66efac2ee7651f20ae783822547b0902df6a95f9d795190e2a4178ed5de92` |
+| [Open Cambridge](../../data/building-dates.csv) | `297301a840891bb4d1e5494e49fd0c3df2f9b007e5d5a72272e7dddc64d40fab` |

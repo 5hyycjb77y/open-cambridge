@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import { drawnOnFootprint } from "./shared-peak.mjs";
 import { readCity } from "./context.js";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { districtFrames } from "./district-frames.mjs";
@@ -24,7 +25,7 @@ async function snapshot() {
       const row = b[4],
         study = studies[row],
         roof = [];
-      const shape = models.get(row) ?? fallback(b, study.height ?? b[1]);
+      const shape = (drawnOnFootprint(b, study) ? undefined : models.get(row)) ?? fallback(b, study.height ?? b[1]);
       const size = dimensions(shape, study.supported);
       const { faces } = wallPlanes(shape, size, b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
       const frames = districtFrames(b, faces, study, streets).map(({ f }) => f);
@@ -197,7 +198,7 @@ test("Illustrated roof corrections require both the old common height and an unm
     [7029, 62, 28.68, 32.6],
   ]) {
     const { b, study } = sites.get(row);
-    assert.equal(b[6], null);
+    assert.ok(!b[6] || drawnOnFootprint(b, study));
     assert.equal(b[1], source);
     assert.equal(districtStudy(b), study);
     assert.equal(study.height, base);

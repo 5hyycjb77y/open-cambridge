@@ -99,6 +99,13 @@ export function selectPilot(x,y,radius=450,omit,retain){
  });
 }
 
+// Background sites carry an outline and a peak height but no roof. Extruding
+// them raises every eave to the ridge. Where one footprint matches the ID and
+// has a registered City mesh, leave the building to the ordinary renderer.
+export function cityShapes(byId){
+ return new Set(sites.filter(b=>!b.main&&!b.faces.length&&byId.get(b.id)?.[6]).map(b=>b.id))
+}
+
 export function pilotTransfers(batches){
  const transfer=[];
  for(const b of batches){
