@@ -1,12 +1,19 @@
 # Detached buildings in Walk
 
 On the December 23, 2026 Cambridge snapshot, Illustrated adds detail
-to 432 existing outbuildings on 423 residential parcels. Switch to
+to 442 existing outbuildings on 433 residential parcels. Switch to
 Geometry to see the City's model or its flat footprint extrusion.
 The two views use the same building rows, addresses and collision data.
 
 ## What to look for
 
+- Zoom in along the street edge of
+  [295 Harvard St](https://burhanazeem.github.io/open-cambridge/walk.html#F_762866_2960024~roof~row-501).
+  Twenty seams bend over the eight faces of the blue-green roof.
+  The concrete strip along its west side turns toward the tower.
+  At [1 Reservoir St](https://burhanazeem.github.io/open-cambridge/walk.html#F_754134_2963380~roof~row-1631)
+  the raised middle of the roof has its own set of seams, flanked by
+  two narrower groups on the slopes.
 - The roof behind [9 Sycamore St](https://burhanazeem.github.io/open-cambridge/walk.html#F_757927_2967543~roof~row-2640)
   drops 6.85 ft from a ridge 0.30 ft off center. At
   [94 Clifton St](https://burhanazeem.github.io/open-cambridge/walk.html#F_754321_2969643~roof~row-3149)
@@ -108,10 +115,41 @@ aside. For example, the more recent images at 88 Garden St appear to
 show lawn over a small roof visible in 2018. Row 2017 keeps its
 original appearance. A new survey could resolve the discrepancy.
 
+### Checking the heights of ten more City roofs
+
+At these sites the City already models the roof shape in detail.
+For example, the 2021 returns follow the curved section at 295 Harvard
+but sit about 1.4 ft below it after placing the building on Walk's
+terrain. The illustration moves the roof down 1.4 ft. At 1 Reservoir
+the roof moves up 0.65 ft. The wall feet, horizontal positions, slopes,
+folds and triangle indices stay fixed. A different model or floor
+disables the adjustment.
+
+The offset comes from the median vertical difference on alternating
+three-foot squares, rounded to the nearest 0.05 ft. Each half needs at
+least 18 returns. In both halves the median error must fall by at least
+0.25 ft and the 90th percentile by at least 0.15 ft. Returns within half
+a foot of the new surface must cover 14 of 16 areas and at least three
+in each quarter. A discrepancy over a quarter foot in the median of
+any quarter rules out a uniform change.
+
+Across 2,440 returns left out of the offset calculation, the median
+of the ten roof medians fell from 1.51 ft to 0.13 ft. These checks
+help select roofs and only measure vertical agreement with the same
+scan. They do not verify the doors, materials or current condition.
+At 10 Craigie St trees obscure too much of the cover for a color reading.
+
+Three City flights show the paved strip at 295 Harvard in 2021, 2023
+and 2026. The drawing follows the retaining wall, turns short of
+the equipment enclosure and meets the mapped sidewalk. The fence
+crossing the street end stays in place. The surface changes neither
+access nor routing.
+
 ### Approaches and covers
 
-Paving supports 112 illustrative panel openings, including 28 in the
-second survey. The driveway must have a continuous clear run and
+Paving supports 115 illustrative panel openings, including 28 in the
+second survey and three on the ten additional City roofs.
+The driveway must have a continuous clear run and
 terminate at a single suitable wall. The wall, slope at the sill,
 headroom, adjacent roofs and mapped fences are checked again in Walk.
 For seven individual approaches, check the drive against the wall and
@@ -149,11 +187,11 @@ or show all the pruning since 2021.
 
 ### Roof finishes
 
-City aerials inform 190 roof colors. Two image dates help reject strong
+City aerials inform 199 roof colors. Two image dates help reject strong
 shadows and changes in cover. [Individual observations](evidence.json)
 record exceptions, including 34 sites withheld from the older scan
 because of apparent changes, occlusion or uncertain identity. An omission
-does not establish demolition. On 21 roofs the drawings include small
+does not establish demolition. On 27 roofs the drawings include small
 features such as curbs, a raised object, coping and seams. Each full
 span must fit a surface of the displayed mesh after rounding. Relief,
 material and the function of any raised feature remain uncertain.
@@ -224,6 +262,11 @@ distance along the face to the center, width, sill reach in feet and
 whether the run ends on a sidewalk. The optional ninth field in a
 drawing stores the source peak, illustrated peak and ridge offset in
 twentieths of a foot. Positive offsets run left of the roof axis.
+On an adjusted City mesh the ninth field holds the vertex and index
+signature, original base in feet and signed vertical offset in
+twentieths of a foot. A tenth field can give a traced paving outline in
+local feet east and north. It must fit inside its parcel, beside the
+outline and clear of existing drives.
 
 A cover stores hexadecimal color, a low-slope flag and optional material,
 details and tones. Each tone gives the east and north gradients of one

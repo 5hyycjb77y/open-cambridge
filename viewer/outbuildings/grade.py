@@ -1,7 +1,8 @@
 """Fit a detached roof relative to the base at which Walk displays it.
 
 Use alternating three-foot squares to fit and check each surface. Work in
-local survey feet. A City mesh is only checked for support, never reshaped.
+local survey feet. The ordinary fit checks a City mesh without changing it.
+An individual reading can also test one vertical offset of its roof.
 """
 
 from dataclasses import dataclass
@@ -18,7 +19,7 @@ class Survey:
     form: str
     angle: int
     rise: int
-    level: list | None
+    level: list | dict | None
     samples: np.ndarray
     points: np.ndarray
     prediction: np.ndarray
@@ -32,13 +33,22 @@ class Survey:
         rendered = top(v, f, self.points[:, :2]) + seat - base
         if not np.allclose(rendered, self.prediction, rtol=0, atol=0.001):
             raise ValueError("Roof facets disagree with the survey")
-        if self.form == "mesh" or not (self.rise or self.level):
+        if not (self.rise or self.level):
             return
         measured = self.points[self.test, 2]
+        if self.form == "mesh":
+            original = city_surface(original, self.points[self.test, :2])
         return [
             np.median(abs(measured - seat - original)),
             np.median(abs(measured - rendered[self.test])),
         ]
+
+
+def city_surface(frame, xy):
+    _, (_, _, vertices, indices), base = frame
+    v = np.asarray(vertices).reshape(-1, 3)
+    f = np.asarray(indices).reshape(-1, 3)
+    return top(v, f, xy) - base
 
 
 def across(g, angle, xy):
@@ -120,13 +130,86 @@ def returns(g, scan, peak, seat):
         return q, datum
 
 
+def move_eaves(b, scan, frame, reading):
+    """Test a single offset of an existing roof, including nonrectangular ones."""
+    _, (seat, high, vertices, _), base = frame
+    if not b[6] or base != reading["base"] or not np.isfinite([base, seat, high]).all():
+        return
+    g = ROOFS["footprint"](b)
+    if not g.is_valid or g.area <= 0:
+        return
+    sample = returns(g, scan, b[1], seat)
+    if not sample:
+        return
+    q, datum = sample
+    surface = city_surface(frame, q[:, :2])
+    hit = np.isfinite(surface)
+    if hit.mean() < 0.94 or hit.sum() < 46:
+        return
+    q, surface = q[hit], surface[hit]
+    xy = q[:, :2]
+    train = np.sum(np.floor(xy / 3), axis=1) % 2 == 0
+    if min(train.sum(), (~train).sum()) < 18:
+        return
+    diff = q[:, 2] - seat - surface
+    offset = round(20 * np.median(diff[train]))
+    if not 9 <= abs(offset) <= 55:
+        return
+    shift = offset / 20
+    z = np.asarray(vertices)[2::3] - base
+    if not np.isfinite(z).all() or not np.any(z > 0.5):
+        return
+    eave = z[z > 0.5].min()
+    if (
+        eave < 5
+        or eave + shift + seat - max(high, datum, seat) < 4.8
+        or z.max() + shift > 21
+    ):
+        return
+    error = abs(diff - shift)
+    good = error < 0.5
+    for subset in (train, ~train):
+        old = abs(diff[subset])
+        new = error[subset]
+        if (
+            np.median(new) > 0.25
+            or good[subset].mean() < 0.83
+            or np.median(old) - np.median(new) < 0.25
+            or np.quantile(old, 0.9) - np.quantile(new, 0.9) < 0.15
+        ):
+            return
+    if np.mean(q[good, 3] == 6) < 0.3 and (
+        np.median(error) > 0.137 or good.mean() < 0.88
+    ):
+        return
+
+    # A different offset at one end could mean the pitch is wrong.
+    # Check all four quarters including returns outside the inlier set.
+    bounds = g.envelope if g.equals(g.envelope) else g.minimum_rotated_rectangle
+    p = geo.get_coordinates(bounds.exterior)
+    axes = np.diff(p[:3], axis=0)
+    uv = (xy - p[0]) @ (axes / np.sum(axes**2, axis=1)[:, None]).T
+    i, j = np.clip(np.floor(uv * 4).astype(int), 0, 3).T
+    bins = np.bincount(i[good] + j[good] * 4, minlength=16)
+    if np.count_nonzero(bins) < 14:
+        return
+    for k in range(4):
+        quarter = i // 2 + 2 * (j // 2) == k
+        if len(np.unique((i + 4 * j)[quarter & good])) < 3:
+            return
+        if abs(np.median(diff[quarter]) - shift) > 0.25:
+            return
+    level = dict(reading, offset=offset)
+    return Survey("mesh", 0, 0, level, xy[good], q, surface + seat + shift, ~train)
+
+
 def fit_at_grade(b, scan, frame):
     g = ROOFS["footprint"](b)
     bounds = rectangle(g)
     if not bounds:
         return
     axis, center, half = bounds
-    _, (seat, high, vertices, indices), base = frame
+    _, (seat, high, _, _), _ = frame
     peak = b[1]
     sample = returns(g, scan, peak, seat)
     if not sample:
@@ -134,9 +217,7 @@ def fit_at_grade(b, scan, frame):
     q, datum = sample
     fixed = bool(b[6])
     if fixed:
-        v = np.asarray(vertices).reshape(-1, 3)
-        f = np.asarray(indices).reshape(-1, 3)
-        surface = top(v, f, q[:, :2]) - base
+        surface = city_surface(frame, q[:, :2])
         hit = np.isfinite(surface)
         if hit.mean() < 0.94 or hit.sum() < 46:
             return

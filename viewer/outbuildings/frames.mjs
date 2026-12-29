@@ -49,7 +49,8 @@ export async function scene() {
     assert.ok(eligible.has(row),"Protected row "+row);
     const b=buildings.get(row), model=solids.get(row);
     assert.equal(form==="mesh",!!model,"Solid changed at "+row);
-    const shape=model ?? (form==="flat" && !level ? fallback(b) : surveyedShape(b,form,angle,drop,level));
+    const shape=!level && (model || form==="flat") ? model ?? fallback(b) :
+      surveyedShape(b,form,angle,drop,level,model);
     assert.ok(shape,"Roof clipping failed for row "+row);
     const size=dimensions(shape);
     const {faces}=wallPlanes(shape,size,b[7]?.[2],b[8]?.[2],null,()=>{});

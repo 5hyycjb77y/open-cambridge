@@ -332,6 +332,7 @@ export function residentialFronts(group, mats, streets, detail, lots, ground, x,
     outbuilding: (b,model)=>outbuilding(b,lots,model),
     roofColor,
     finishOutbuilding(b,faces,yard,distance,next) {
+      if (yard.apron) paving.add(b,faces,null,yard,next);
       return finishOutbuilding(b,faces,yard,batch,distance<detail.trim,riseAt,next,paving.nearby());
     },
     roofFinishes,

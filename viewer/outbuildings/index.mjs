@@ -16,11 +16,11 @@ export function outbuilding(b,lots,model) {
   if (!current || !item || b[2]!=="OUTBLDG" || b[0]!==item[0] || b.business ||
       b.use!=="Residential" || b.sharedSite || b[9] || b[5].length!==1 ||
       b[5][0][0]!==item[1] || b[5][0][1]<94) return;
-  const [,lot,parent,form,angle,drop,sample,ends,level]=item;
+  const [,lot,parent,form,angle,drop,sample,ends,level,apron]=item;
   const house=lots[lot]?.main;
   if (!house?.residential || house[4]!==parent || house.business ||
       !!model!==(form==="mesh") || !!b[6]!==!!model) return;
-  const {shape,rake}=surveyedRoof(b,form,angle,drop,level) ?? {};
+  const {shape,rake}=surveyedRoof(b,form,angle,drop,level,model) ?? {};
   if ((drop || level) && !shape) return;
   // Coordinate the accessory structure with the site's ordinary palette,
   // without copying a building record, a dwelling or an entry address.
@@ -29,15 +29,19 @@ export function outbuilding(b,lots,model) {
   const source={
     label:"Outbuilding survey and method",
     url:"https://github.com/burhanazeem/open-cambridge/tree/main/viewer/outbuildings",
-    note:(level ? "The illustrated "+form+" roof follows the 2021 USGS laser scan. " +
+    note:(level && model ? "The illustration keeps the City roof slopes and moves the eaves "+
+        (Math.abs(level.offset)/20).toFixed(2)+" ft "+(level.offset<0 ? "down" : "up")+
+        " to match the 2021 USGS laser scan. Geometry keeps the City height. " :
+      level ? "The illustrated "+form+" roof follows the 2021 USGS laser scan. " +
         "Its peak is "+(level[1]/20).toFixed(2)+" ft above Walk’s terrain. Geometry keeps the City height. " :
       drop ? "The illustrated "+form+" roof is estimated from the 2021 USGS laser scan. " :
       "The survey uses the 2021 USGS laser scan and the City outline. ") +
       (sample?.[3] ? "Raised details follow City aerials. Their heights are approximate. " : "") +
+      (apron ? "The paved strip follows City aerials. Access through the fence is uncertain. " : "") +
       (ends ? "The driveway suggests an opening. The panel design and use are uncertain. " : "") +
       "Wall colors and trim are illustrative.",
   };
-  return {shape,rake,style,source,ends,sample,form};
+  return {shape,rake,style,source,ends,sample,form,apron};
 }
 
 export function finishOutbuilding(b,faces,yard,batch,fine,riseAt,next,lines) {
