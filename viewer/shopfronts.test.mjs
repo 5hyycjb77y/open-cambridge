@@ -385,6 +385,37 @@ test("The salon awning turns across eight narrow faces and leaves both porch doo
   }
 });
 
+test("Hampshire and Windsor meet at the oak door, separate from the inset at 94", () => {
+  const { frames, s } = cases.get(15066);
+  assert.equal(survey[15066][2].length, 11);
+  for (const mode of [close, { fine: false, mobile: true, dist: 336 }]) {
+    const walls = frames.map((f) => trace(f, s, mode));
+    const a = walls.find((w) => w.drawn.front);
+    const w = walls.find((w) => w.drawn.recess && w.panes.some((q) => q[5] === 2));
+    const b = walls.find((w) => w.drawn.recess && w.panes.some((q) => q[5] === 3));
+    assert.equal(walls.filter((w) => w.drawn.recess).length, 3);
+    assert.deepEqual(
+      [a, w].map((w) => w.panes.filter((q) => q[5] === 4).length),
+      [7, 2],
+    );
+    assert.deepEqual(
+      [a, w].map((w) => w.panes.filter((q) => q[5] === 6).length),
+      [4, 1],
+    );
+    assert.equal(a.boxes.filter((q) => q[7] === Math.PI / 4 && q[8] < -0.5 && q[3] > 0.7).length, 2);
+    const [, [x, , z], [end]] = a.forms.find((q) => q[3] === "plan" && q[0].length === 3)[0];
+    const { X, Y, u, v } = a.drawn,
+      t = w.drawn;
+    assert.ok(
+      Math.hypot(X + x * u + z * v - t.X - (t.w - end) * t.u, Y + x * v - z * u - t.Y - (t.w - end) * t.v) < 0.004,
+    );
+    const [u94, , d94] = b.panes.find((q) => q[5] === 3);
+    assert.ok(u94 > 6 && u94 < 7 && d94 < -3);
+    const rail = walls.find((w) => w.drawn.base > 13).boxes.find((q) => q[3] === 9.31);
+    assert.ok(rail[2] > 2.5 && Math.abs(rail[1] + 13.94 + rail[4] - 26.06) < 0.02);
+  }
+});
+
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {
   const { frames, b, shape, s } = cases.get(7320);
   const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
