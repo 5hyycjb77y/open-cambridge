@@ -39,6 +39,7 @@ test("summer detail preserves surveyed sidewalk tags and turf fields across bloc
 test("both aerial sheets and local grass use one world-aligned mip field", () => {
   const aerial = {...T.ShaderLib.lambert, uniforms:{}};
   aerialFinish(aerial);
+  assert.match(aerial.fragmentShader, /overheadPaving\(survey/);
   assert.match(aerial.fragmentShader, /cover.g-max\(cover.r,cover.b\)/);
   assert.match(aerial.fragmentShader, /vViewPosition \* mat3\(viewMatrix\)/);
   for (const paved of [false,true]) {
@@ -111,6 +112,11 @@ test("the asphalt scan adds local contrast without replacing AO or terrain norma
   assert.match(shader.fragmentShader,/texture2D\(aoMap,vAoMapUv\)/);
   assert.match(shader.fragmentShader,/#include <normal_fragment_maps>/);
   assert.match(shader.fragmentShader,/texture2D\(asphaltSlope/);
+  assert.equal(shader.fragmentShader.match(/vec3 overheadPaving/g).length,1);
+  assert.match(shader.fragmentShader,/if \(overhead>0.\).*overheadPaving\(summerFt/);
+  const aerial = {...T.ShaderLib.lambert,uniforms:{}};
+  aerialFinish(aerial);
+  assert.equal(shader.uniforms.pvBed.value,aerial.uniforms.pvBed.value);
   await Promise.resolve();
   assert.equal(shader.uniforms.asphaltStrength.value,1);
   assert.equal(frames,1);

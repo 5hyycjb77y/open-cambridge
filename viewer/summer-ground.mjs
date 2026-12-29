@@ -1,6 +1,7 @@
 // Optional illustrated Walk pass. World coordinates and wave elevations use
 // survey feet. Keep municipal material classes and all collision meshes intact.
 import * as T from "three";
+import { aerialAsphalt } from "./aerial-surface.mjs";
 import { Batch } from "./ground.js";
 import { aerialTurf, lawnShader } from "./memorial-lawn.mjs";
 import { isCharles, riverWater } from "./memorial-water.mjs";
@@ -56,6 +57,11 @@ function asphalt(shader, maps) {
     float crack = 1.-smoothstep(.13,.28,bitumen);
     float chip = clamp((bitumen-.352)*3.1, -.55, .79);
     diffuseColor.rgb *= 1. + amount * (chip - .2*crack - .14);
+    // The avenue and residential finishes fade out by 550 and 510 ft.
+    // Hand off to the same broad grain as the distant aerial sheets.
+    float overhead = smoothstep(215.,510.,length(vViewPosition));
+    vec2 dx = dFdx(summerFt), dy = dFdy(summerFt);
+    if (overhead>0.) diffuseColor.rgb = mix(diffuseColor.rgb,overheadPaving(summerFt,dx,dy),.92*overhead);
     roughnessFactor = clamp(roughnessFactor + amount * (.11*chip-.19*crack-.037), .26, 1.);
     ${relief ? `
       vec2 s0 = texture2D(asphaltSlope, summerUV).rg-.5;
@@ -66,7 +72,8 @@ function asphalt(shader, maps) {
   `;
   shader.fragmentShader = "uniform float asphaltStrength; uniform sampler2D asphaltScan;\n" +
     (relief ? "uniform sampler2D asphaltSlope;\n" : "") +
-    shader.fragmentShader.replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n{" + finish + "}\n");
+    shader.fragmentShader.replace("uniform sampler2D pvBed;", "uniform sampler2D pvBed;\n" + aerialAsphalt)
+      .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n{" + finish + "}\n");
 }
 
 // Use the previously computed survey-oriented mortar courses. Slightly

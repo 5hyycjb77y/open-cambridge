@@ -2,7 +2,7 @@
 // of the streets. neighbors/build.py makes the data. Like Boston, they have no streets to walk,
 // records to open or search results, and the drone stops at the usual edge.
 import * as T from "three";
-import { BRICK, STONE, batch, chance, fill, hazy, material, pick, raise } from "./boston.mjs";
+import { BRICK, STONE, batch, chance, fill, hazy, material, pick, raise, townGround } from "./boston.mjs";
 import { kit } from "./boston-landmarks.mjs";
 import { graphics } from "./summer-preview.mjs";
 import { bunkerHill } from "./summer-river-landmarks.mjs";
@@ -78,15 +78,15 @@ export function* neighborSteps({ data, map = null, terrain = null, compact = fal
     g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
     g.setIndex(ix);
     g.computeVertexNormals();
-    const ground = new T.Mesh(g, hazy(new T.MeshLambertMaterial(map ? { map } : { color: 0x8c9078 }), "ground", undefined, air));
+    const ground = yield* townGround(g, map, data, detailed, compact, air);
     ground.name = data.name + " ground";
     group.add(ground);
   }
   yield;
 
-  const { tile, tiles, roofAt } = yield* raise({ buildings: data.buildings, paintOf: paintFor(data.wood) });
+  const { tile, tiles, roofAt } = yield* raise({ buildings: data.buildings, paintOf: paintFor(data.wood), detailed });
   for (let i = 0; i < data.trees.length; i += 3) tile(data.trees[i], data.trees[i + 1]).trees.push(i);
-  const { leaf } = yield* fill(group, { tiles, trees: data.trees, groundAt, compact, air });
+  const { leaf } = yield* fill(group, { tiles, trees: data.trees, groundAt, compact, air, detailed });
 
   // Tapering monuments, such as an obelisk: x, y, base, top, width at the bottom and at the top.
   for (const [x, y, base, top, wide, slim] of data.monuments ?? []) {

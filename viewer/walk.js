@@ -1494,7 +1494,7 @@ function flyOff() {
   held.clear();
   roofs ??= roofMap(renderer);
   drone ??= droneModel();
-  below ??= farGround(streets, water, terrain, innerWidth < 700, summerPreview);
+  below ??= farGround(streets, water, terrain, innerWidth < 700, summerPreview, B);
   city.add(drone.group, below.group);
   // Start over the street, clear of awnings and front steps.
   const s = nav.sample(pos), craft = launch(s.x, s.y, terrain.elevationAt(s.x, s.y), state.yaw);

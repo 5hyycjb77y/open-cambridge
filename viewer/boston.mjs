@@ -7,7 +7,9 @@ import earcut from "earcut";
 import { finishBoston, front, huntingtonCap, roofScreen } from "./boston-fronts.mjs";
 import { streetSkyGLSL } from "./street-sky.js";
 import { art } from "./architecture.js";
+import { aerialFinish, contactSteps } from "./aerial-surface.mjs";
 import { graphics } from "./summer-preview.mjs";
+import { distantTrees, applyCrownViews, crownSize } from "./distant-trees.mjs";
 import { shell } from "./far-city.mjs";
 import { clear, haze } from "./river-haze.mjs";
 import { riverWater } from "./memorial-water.mjs";
@@ -55,6 +57,16 @@ export function hazy(mat, key, more = (shader) => shader, air = haze) {
     more(shader);
   };
   return mat;
+}
+
+// Retain the flat fallback if the map failed to load. The High shader
+// reads the painted map's UVs and keeps each town's own haze uniform.
+export function* townGround(g, map, data, detailed, compact, air = haze) {
+  const material = new T.MeshLambertMaterial(map ? { map } : { color: 0x8c9078 });
+  if (!detailed || !map) return new T.Mesh(g, hazy(material, "ground", undefined, air));
+  const contacts = yield* contactSteps(data,compact);
+  material.addEventListener("dispose", () => contacts.dispose());
+  return new T.Mesh(g,hazy(material,"aerial-ground",shader => aerialFinish(shader,contacts),air));
 }
 
 // A lumpy crown, darker underneath, with leaves suggested by speckle.
@@ -393,17 +405,34 @@ export function* raise({ buildings, paintOf, detailed = false, skip = () => fals
 
 // Meshes for those tiles, with trees given as x, y, height.
 export function* fill(group, { tiles, trees: planted, groundAt, compact, air = haze, detailed = false }) {
-  const walls = facades(air, detailed), leaf = foliage(air);
-  const crown = crownShape(compact), matrix = new T.Matrix4(), spin = new T.Quaternion(), up = new T.Vector3(0, 1, 0), color = new T.Color();
+  const walls = facades(air, detailed);
+  // Use the same aerial branching views as Cambridge. No nearby street
+  // trees take over here, so keep the whole crown even at low altitudes.
+  const { crown, leaf } = detailed ? distantTrees() : { crown:crownShape(compact), leaf:foliage(air) };
+  if (detailed) hazy(leaf, "distant-trees", shader => {
+    shader.uniforms.eye = {value:new T.Vector2()};
+    shader.uniforms.reach = {value:new T.Vector2(-2,-1)};
+    applyCrownViews(shader,leaf.map);
+  }, air);
+  const matrix = new T.Matrix4(), spin = new T.Quaternion(), up = new T.Vector3(0, 1, 0), color = new T.Color();
   for (const { walls: made, trees: all } of tiles.values()) {
     const trees = all.filter((i) => !handDrawn(planted[i], planted[i + 1], 16));
     if (made.size) group.add(made.mesh(walls));
     if (trees.length) {
-      const mesh = new T.InstancedMesh(crown, leaf, trees.length);
+      const shape = detailed ? crown.clone() : crown;
+      const roots = detailed && new T.InstancedBufferAttribute(new Float32Array(trees.length),1);
+      const kinds = detailed && new T.InstancedBufferAttribute(new Uint8Array(trees.length),1);
+      if (detailed) shape.setAttribute("crownRoot",roots).setAttribute("crownType",kinds);
+      const mesh = new T.InstancedMesh(shape, leaf, trees.length);
       for (const [k, i] of trees.entries()) {
         const x = planted[i], y = planted[i + 1], h = planted[i + 2], w = Math.min(27, 6 + h * 0.27), shade = 0.8 + 0.5 * chance(i), warm = chance(i + 0.4);
         mesh.setMatrixAt(k, matrix.compose(new T.Vector3(x, groundAt(x, y) + h * 0.58, -y), spin.setFromAxisAngle(up, i), new T.Vector3(w, h * 0.43, w * (0.85 + 0.3 * chance(i + 0.2)))));
-        mesh.setColorAt(k, color.setRGB((0.13 + 0.07 * warm) * shade, 0.215 * shade, 0.062 * shade));
+        if (detailed) {
+          const tree = crownSize([x,y],null,w);
+          roots.setX(k,-.58/.43);
+          kinds.setX(k,tree.kind);
+          mesh.setColorAt(k,color.setRGB(...tree.tint).multiplyScalar(shade));
+        } else mesh.setColorAt(k, color.setRGB((0.13 + 0.07 * warm) * shade, 0.215 * shade, 0.062 * shade));
       }
       mesh.computeBoundingSphere();
       group.add(mesh);
@@ -437,7 +466,7 @@ export function* bostonSteps({ data, map = null, river = null, compact = false, 
         cells.has(key) ? cells.get(key).push(i) : cells.set(key, [i]);
       }
   }
-  const ground = new T.Mesh(g, hazy(new T.MeshLambertMaterial(map ? { map } : { color: 0x8c9078 }), "ground"));
+  const ground = yield* townGround(g, map, data, detailed, compact);
   ground.name = "Boston ground";
   group.add(ground);
   yield;
