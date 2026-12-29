@@ -105,12 +105,15 @@ function leaves(p,cx,face,y,height) {
 // A shallow reveal, with real jambs, shadow behind the panels and a
 // projecting drip. No transparent glass or lit room on a guessed opening.
 export function panels(faces, door, p) {
-  const {f,x,l,r,width:w,low,high,top,seat,slope,pitch}=door;
+  const {f,x,l,r,width:w,low,high,top,seat,slope,pitch,apron}=door;
   const {box,trim,accent,fine}=p;
   const sill=Math.min(.05,low-.15), base=high+.12;
   const shell=recess(faces,f,l,r,top,.42);
   const dark=0x2d2e2b, iron=0x413f3a;
-  box(x,seat-.182,.22,w-.022,.182,1.22,0xb1a998,slope,pitch);
+  // Extend only the outer edge to a checked drive. Keep the threshold
+  // under the panel and the fitted level at .22 ft from the wall.
+  const offset=(apron-.83)/2;
+  box(x,seat-.182+pitch*offset,.22+offset,w-.022,.182,1.22+2*offset,0xb1a998,slope,pitch);
   for (const side of [-1,1]) {
     box(x+side*(w/2+.139),sill,.079,.287,top-sill+.296,.208,trim);
     box(x+side*(w/2+.064),sill,-.205,.159,top-sill,.444,trim);

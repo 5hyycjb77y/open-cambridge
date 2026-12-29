@@ -40,6 +40,7 @@ import { campusCanopy } from "./avenue-campus.mjs";
 import { boathouseGrove } from "./district-riverside.mjs";
 import { addDecks } from "./neighborhoods/decks.mjs";
 import { houseOpenings, residentialFronts } from "./homes/index.mjs";
+import { clearYardDoors } from "./outbuildings/crowns.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { exteriorSource } from "./district-sources.mjs";
@@ -6763,6 +6764,7 @@ async function start() {
   distanceToWater = riverDistance(water);
   riverShape = water.find(isCharles) ?? null;
   addExtraTrees(streets.trees, inventory, shapeData, [...extraTrees.trees, ...yardTrees(yards)]);
+  if (new URLSearchParams(location.search).get("homes") !== "0") clearYardDoors(inventory, shapeData, yards);
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);
   treeShape = treeShapes(inventory, shapeData);

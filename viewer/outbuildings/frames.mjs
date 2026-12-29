@@ -9,7 +9,7 @@ import { local, planes, point, wallFrame } from "../homes/frame.mjs";
 import { neighbors } from "../homes/neighbors.mjs";
 import { localCity } from "../homes/select.mjs";
 import { models } from "../homes/check.mjs";
-import { pitchedOutbuilding } from "./shape.mjs";
+import { surveyedShape } from "./shape.mjs";
 import { candidates } from "./select.mjs";
 import { visibleRuns } from "../perimeters.js";
 import { opening } from "./opening.mjs";
@@ -45,11 +45,11 @@ export async function scene() {
     return terrain.elevationAt(x,y)-seats.get(b);
   };
   const nearby=neighbors(B,solids,riseAt);
-  function analyze(row, form, angle, drop) {
+  function analyze(row, form, angle, drop, level) {
     assert.ok(eligible.has(row),"Protected row "+row);
     const b=buildings.get(row), model=solids.get(row);
     assert.equal(form==="mesh",!!model,"Solid changed at "+row);
-    const shape=model ?? (form==="flat" ? fallback(b) : pitchedOutbuilding(b,form,angle,drop));
+    const shape=model ?? (form==="flat" && !level ? fallback(b) : surveyedShape(b,form,angle,drop,level));
     assert.ok(shape,"Roof clipping failed for row "+row);
     const size=dimensions(shape);
     const {faces}=wallPlanes(shape,size,b[7]?.[2],b[8]?.[2],null,()=>{});
@@ -63,8 +63,8 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const {analyze,streets,riseAt,terrain}=await scene();
   const records=JSON.parse(readFileSync(0,"utf8"));
   const result={};
-  for (const [row,[form,angle,drop,ends]] of Object.entries(records)) {
-    const {b,walls,next,shape,size}=analyze(Number(row),form,angle,drop);
+  for (const [row,[form,angle,drop,ends,level]] of Object.entries(records)) {
+    const {b,walls,next,shape,size}=analyze(Number(row),form,angle,drop,level);
     if (!singleShell(walls)) continue;
     if (process.argv.includes("--check")) {
       const lines=[...visibleRuns(streets.perimeters,b.box[0],b.box[1],87)];
