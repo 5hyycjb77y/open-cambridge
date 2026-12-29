@@ -77,6 +77,7 @@ import { prospectOffice } from "./prospect-office.mjs";
 import { hancock } from "./hancock.mjs";
 import { charlesLab } from "./charles-lab.mjs";
 import { hurleyLab } from "./hurley-lab.mjs";
+import { spinelli } from "./spinelli.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -158,4 +159,5 @@ export const studies = studiesFor(
   hancock,
   charlesLab,
   hurleyLab,
+  spinelli,
 );

@@ -282,6 +282,7 @@ test("each special street view starts on a mapped road and aims into the selecte
     else if (row === 5155) assert.equal(nav.sample(road).name, "Hancock St");
     else if (row === 14907) assert.equal(nav.sample(road).name, "Charles St");
     else if (row === 15020) assert.equal(nav.sample(road).name, "Hurley St");
+    else if (row === 12401) assert.equal(nav.sample(road).name, "Spinelli Pl");
     else if (row === 4767) assert.equal(nav.sample(road).name, "Franklin St");
     else if (row === 14374) assert.equal(nav.sample(road).name, "Columbia St");
     else if (row === 14152 || row === 14155) assert.equal(nav.sample(road).name, "Main St");

@@ -293,6 +293,12 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 | [61-67 Smith Pl](../walk.html#F_750091_2968575~row-12897) · 12897 | 46-22 | [267C-95](https://www.cambridgema.gov/propertydatabase/199282) · `IMG_4688_147483.JPG` · 2023-06-07 | 13.6 / 18.9 | Three visible overhead doors and transoms turn the corner to the office. Seven white window frames cross three wall sections. Open the two mapped porches under their original roofs. Framing, shaded doors and partly hidden jambs are estimates. The 2010 roof line differs at the near corner. No extrapolation along the rest of the loading wall. |
 | [100 Smith Pl](../walk.html#F_750730_2968451~row-12779) · 12779 | 69-2 | [267.4-254](https://www.cambridgema.gov/propertydatabase/22819) · `15.jpg` · undated | 9.1 / 18.8 | Two ribbon windows wrap the brick corner. Two loading shutters face Fawcett. The recessed portal on Smith is in shadow, so its inner doors are estimates. The three ridges, rooftop boxes and surveyed equipment remain. |
 
+### Spinelli Pl
+
+| Address and row | Building | City map-lot and source | Fit (px) | Visible details and limits |
+| --- | --- | --- | --- | --- |
+| [24 Spinelli Pl](../walk.html#F_749900_2967818~row-12401) · 12401 | 46-36 | 267D-305 · [733 Concord exterior](https://kingstreetproperties.com/properties/733-concord-avenue/) · undated | 2.2 / 9.5 | The City records [733 Concord at point 5351](../data/addresses.csv). [The assessor view](https://www.cambridgema.gov/propertydatabase/22545) shows the low wing and its six taller lights (5.3 / 7.7 px). The [renovation views](https://www.bwkennedyco.com/core-shell.html#concord) show the doors on the west side of the glass corner, eleven pairs of deep orange frames and the projecting number at the east entrance (6.5 / 20.7 px on the east view). The upper frames use fitted image centres. [Roof notes](../viewer/commercial-roofs.md) map two remaining sawtooth ridges. Rear openings, planting and equipment details are estimates. |
+
 ### Spring St
 
 | Address and row | Building | City map-lot and source | Fit (px) | Visible details and limits |
