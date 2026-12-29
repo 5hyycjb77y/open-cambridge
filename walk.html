@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=a67e58c468" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=68e0851648" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=12099d029356" />
@@ -1057,6 +1057,32 @@
       @media(max-width:790px) and (max-height:530px) {
         body:has(#timeMachine:not([hidden]) #skyFields:not([hidden])) #carPanel:not(.offering):has(#carDetail[hidden]) {display:none}
       }
+      #riderPanel {position:fixed;left:20px;top:var(--under,92px);z-index:4;display:block;width:286px;max-height:calc(100dvh - var(--under,92px) - 118px);overflow:auto;padding:10px 14px 12px;font-size:13px}
+      #riderPanel[hidden],body:has(#detail:not([hidden]),#tripPanel:not([hidden]),#walkerPanel:not([hidden]),#commute:not([hidden]),#domeBar:not([hidden]),#carPanel.offering) #riderPanel,body:is([data-riding=drone],[data-riding=boat]) #riderPanel {display:none}
+      #riderPanel :is(.carHead,.carTime) {display:flex;align-items:center;justify-content:space-between;gap:8px}
+      #riderPanel button {padding:5px 9px;min-height:30px;font-size:13px}
+      #riderPanel select {font:inherit;padding:5px;min-width:0;border:1px solid var(--edge);border-radius:8px;background:white;color:inherit}
+      #riderClock {font-size:20px;flex:1;font-variant-numeric:tabular-nums}
+      #riderDates {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+      #riderRail {width:100%;margin:6px 0 2px;accent-color:var(--pine)}
+      #riderPanel p {margin:4px 0 6px}
+      #riderDetail {border-top:1px solid var(--edge);padding-top:8px;margin-bottom:6px}
+      #riderRows {display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:6px 0}
+      #riderRows dt {color:#5b6675} #riderRows dd {margin:0}
+      #riderPanel button#riderClear {padding:4px 0;color:var(--pine);text-decoration:underline;background:none}
+      #riderPanel small {display:block;color:#5b6675;line-height:1.35}
+      #riderPanel small a {padding:0;display:inline;color:var(--pine);text-decoration:underline}
+      /* With cars on too, their panel keeps the time for both. */
+      #riderPanel.shared :is(.carTime,#riderRail) {display:none}
+      @media(max-width:790px) {
+        #riderPanel {left:10px;right:10px;top:var(--under,112px);width:auto;max-height:42dvh;padding:8px 12px 10px}
+        #riderPanel.shared small,#riderPanel:has(#riderDetail:not([hidden])) small {display:none}
+        body:has(#turns:not([hidden])) #riderPanel {display:none}
+        body:has(#placeBar:not([hidden])) #riderPanel:not(.shared) {top:166px}
+        body:has(#liveWeather:not([hidden])) #riderPanel:not(.shared) {top:162px}
+        body:has(#riderPanel:not([hidden]) #riderDetail:not([hidden])) #timeMachine {display:none}
+        body:has(#timeMachine:not([hidden])) #riderPanel :is(.carTime,#riderRail,small) {display:none}
+      }
       #walkerPanel {position:fixed;left:20px;top:92px;z-index:5;display:block;width:300px;max-height:calc(100dvh - 290px);overflow:auto;overscroll-behavior:contain;padding:10px 14px 12px;font-size:13px}
       #walkerPanel[hidden],body:has(#walkerPanel:not([hidden])) :is(#carPanel,#squareBar,#localBar,#placeBar,#notice) {display:none}
       .walkerHead {display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -1700,6 +1726,7 @@
               </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
               <label title="Simulated cars from City traffic counts, on streets across Cambridge. Not live."><input id="cars" type="checkbox"> Simulated traffic</label>
+              <label title="Simulated bikes from City counts and Bluebikes trip records, in bike lanes where there are any. Not live."><input id="riders" type="checkbox"> Simulated bike traffic</label>
               <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
@@ -1903,6 +1930,15 @@
       <div id="carDetail" hidden><span id="carLabel">Simulated car · </span><b id="carStatus"></b><dl id="carRows"></dl>
         <div class="carActions"><button id="carRide" type="button">Ride along</button><button id="carTake" type="button">Take the wheel</button><button id="carOut" type="button">Get out</button><button id="carView" type="button">Outside view</button><button id="carDrone" type="button" title="Leave the car and fly a camera drone from here">Drone</button><button id="carClear" type="button">Clear selection</button></div></div>
       <small>Simulated from City counts, crash and tow records and Census commuting totals. Not live, and not real cars or people. <a href="traffic/" id="carMap">Traffic map →</a></small>
+    </section>
+    <section id="riderPanel" class="card" aria-label="Simulated bike traffic" hidden>
+      <div class="carHead"><strong>Simulated bike traffic</strong><button id="ridersOff" type="button" aria-label="Turn off simulated bike traffic">✕</button></div>
+      <div class="carTime"><b id="riderClock"></b><button id="riderNow" type="button">Now</button></div>
+      <div id="riderDates"><select id="riderMonth" aria-label="Month"></select><select id="riderDay" aria-label="Day of the week"></select></div>
+      <input id="riderRail" type="range" min="0" max="1439" step="1" aria-label="Time of day for bikes">
+      <p id="riderNote" role="status"></p>
+      <div id="riderDetail" hidden><b id="riderStatus"></b><dl id="riderRows"></dl><button id="riderClear" type="button">Clear selection</button></div>
+      <small>Simulated from City counts and Bluebikes trip records. Not live, and not real people. <a href="bikes/" id="riderMap">Bike map →</a></small>
     </section>
     <section id="commute" class="card" aria-label="My commute" data-view="setup" tabindex="-1" hidden>
       <div id="commuteSetup">

@@ -64,6 +64,22 @@ Where Bluebikes alone exceed an estimate, the estimate is raised to match and no
 - Many sets of trips could explain the same counts. These are plausible, not observed.
 - Bikes ride at about 11 miles an hour and never stop. Traffic signals are left out.
 
+## In Walk
+
+In [Walk](../walk.html), enable **Display > Simulated bike traffic** to see these bikes on today's illustrated streets. Pick a month, a day and a time. Select a bike to see where it is going. Bluebikes have blue frames. It is off by default, and Walk loads the data only when you turn it on. Geometry, underground, network and alternative street designs hide the bikes.
+
+`walk.html?riders=9-tuesday-495` opens a September Tuesday at 8:15 AM. `?riders=1` uses Cambridge's current time. Bikes follow the Time Machine, and disappear during fast sky playback. With simulated cars on too, both share one clock.
+
+`lanes.py` measures where bikes ride and writes `lanes.json.gz`:
+
+- **Bike lanes.** Riders follow the City's painted bike symbols and lane lines, the same ones Walk draws. These cover about 80% of the miles of bike lanes. The rest are placed from the road outline.
+- **Other streets.** Riders keep right, beside the curb or the parked cars.
+- **Paths.** Riders keep to the right of the middle of the path that Walk draws. The City's own bike line can be yards beside it.
+
+To test this, `lanes.py --test` hides each painted symbol. The other evidence comes within 0.4 feet of it in a typical case, and within 6 feet nine times in ten. Where there is no lane line the typical miss is about 2 feet.
+
+`ride.mjs` moves the bikes. They pass slower riders, steer around parked cars and brake for cars. A bike that has waited six seconds for a car goes on, so that no corner locks up. Cars slow down behind a bike in their lane. Bikes still ignore traffic signals. About 3% of turns clip a sidewalk corner.
+
 ## Rebuilding
 
 ```
@@ -71,6 +87,7 @@ python3 bikes/fetch.py        # downloads. Bluebikes trips stay outside the repo
 python3 bikes/sanitize.py     # inputs/counts.json.gz
 python3 bikes/build.py --test # accuracy.json
 python3 bikes/build.py        # data.json.gz
+python3 bikes/lanes.py        # lanes.json.gz, always after build.py
 ```
 
-This needs `requirements.txt`, SciPy and pyproj. `sanitize.py --fetch` also downloads the count totals again. Tests: `python3 bikes/test_fetch.py`, `python3 bikes/test_sanitize.py` and `node --test bikes/bikes.test.mjs`.
+This needs `requirements.txt`, SciPy and pyproj. `sanitize.py --fetch` also downloads the count totals again. Tests: `python3 bikes/test_fetch.py`, `python3 bikes/test_sanitize.py` and `node --test bikes/bikes.test.mjs viewer/walk-riders.test.mjs`.

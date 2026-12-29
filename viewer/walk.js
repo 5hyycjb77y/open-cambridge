@@ -155,6 +155,8 @@ import { techDinghies } from "./tech-dinghies.mjs";
 import { moored } from "./memorial-river.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
 import { commuteCar, DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
+import { ridersPanel } from "./riders-panel.mjs";
+import { walkRiders } from "./walk-riders.js";
 import { createRouter } from "./commute-route.mjs";
 import { buildPath, createSurfaces } from "./commute-path.mjs";
 import { allowance, createCommute, drawnSpeed, nextBlock, rollBike, substeps, tripInstant, tripStatus, turnRate, duck, underBridge } from "./commute.mjs";
@@ -368,6 +370,18 @@ const carScenario = () => riverDesign || visiblePlaza(square, false, ...anchor);
 const carsShown = () => !!cars?.group.visible;
 const rideInCar = () => !!ride?.car && !ride.boat && !ride.trip; // one of the simulated cars
 const parkedCars = () => avenue?.life?.visible ? avenue.life.userData.parkedCars ?? [] : [];
+// Simulated bikes (viewer/walk-riders.js). The panel keeps their clock, which cars share when both are on.
+const riders = ridersPanel({
+  $, camera: cam, solids: () => solids, load: () => walkRiders(city, terrain, pocket.matches), notice: (...words) => notice(...words), changed: () => { dirty = true; },
+  scene: () => ({
+    ...at(), above: state.roof, still: reducedMotion.matches && !ride?.car && !ride?.trip, 
+    trip: ride?.trip ? { day: ride.trip.day, minute: ride.trip.minute, seconds: ride.seconds, guest: ride.self } : null,
+    available: !localView && !state.plain && !utilities.mode && !network.mode && !carScenario(),
+    sky: state.light === "time" && !ride?.car ? timeMachine : null, cars: $("cars").checked || ride?.trip ? cars : null, carsShown: carsShown(),
+  }),
+  setCars: (day, minute) => setCarTime(day, minute, true, cars.seed),
+  opened: () => { showTrainCard(null); closeDetails(); cars?.choose(null); },
+});
 // The card for the train car under the pointer, as on the parcel map (viewer/rail.js trainCard).
 function trainAt(x, y) {
   if (!trains?.visible || localView) return null;
@@ -1208,7 +1222,7 @@ function advanceTrip(dt) {
   // Wait for the city rather than leave the picture behind.
   const share = canopy?.jumping ? 0 : allowance(trip, anchor, dt, pendingCenter), going = !trip.paused && !trip.arrived;
   ride.wait = share < 1 && going ? ride.wait + dt : 0;
-  const seconds = trip.advance(dt * share), { x, y, heading, speed, street } = trip.pose, rate = trip.rate * share;
+  const seconds = ride.seconds = trip.advance(dt * share), { x, y, heading, speed, street } = trip.pose, rate = trip.rate * share;
   const lift = trip.mode === "drive" ? tripGround(x, y) : standingHeight(x, y);
   const [east, north] = !terrain.enabled ? [0, 0] : !underBridge(trip.pose, x, y) ? terrain.slopeAt(x, y)
     : [(tripGround(x + 1, y) - tripGround(x - 1, y)) / 2, (tripGround(x, y + 1) - tripGround(x, y - 1)) / 2];
@@ -3654,7 +3668,7 @@ function draw() {
     !(trains?.visible && trains.xray) && $("activity").checked;
   streetMotion = !!longView && moving;
   if (streetMotion) {
-    const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible, walker: chasing() || ride?.trip ? [s.x, s.y] : null };
+    const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible, simulatedBikes: riders.shown, walker: chasing() || ride?.trip ? [s.x, s.y] : null };
     life ??= streetsideLife(city, pocket.matches);
     life.update(cam, streetTime, areas);
     if (!$("buses").checked && !carsShown() && !ride?.trip) {
@@ -4422,6 +4436,7 @@ function frame() {
   }
   steerCar(dt);
   tickCars(dt);
+  riders.tick(dt);
   tickQuad(dt);
   advanceRide(dt);
   if (bikes?.visible && !localView) {
@@ -5652,7 +5667,7 @@ function controls(locate) {
         pauseRide();
         if (!utilities.mode && !network.mode &&
             selectVehicle(vehicleAt(innerWidth / 2, innerHeight / 2), innerWidth / 2, innerHeight / 2)) return;
-        if (chooseCar(innerWidth / 2, innerHeight / 2)) return;
+        if (chooseCar(innerWidth / 2, innerHeight / 2) || riders.pick(innerWidth / 2, innerHeight / 2)) return;
         const sign = !utilities.mode && !network.mode && shopAt(innerWidth / 2, innerHeight / 2);
         const work = !sign && !utilities.mode && !network.mode && artAt(innerWidth / 2, innerHeight / 2);
         if (sign) showShopCard(sign);
@@ -5723,7 +5738,7 @@ function controls(locate) {
       const sign = !utilities.mode && !network.mode && !car && shopAt(e.clientX, e.clientY);
       const work = !utilities.mode && !network.mode && !car && !sign && !ride && artAt(e.clientX, e.clientY);
       if (car) selectVehicle(car, e.clientX, e.clientY);
-      else if (!ride && chooseCar(e.clientX, e.clientY)) { /* shown in its panel */ }
+      else if (!ride && (chooseCar(e.clientX, e.clientY) || riders.pick(e.clientX, e.clientY))) { /* shown in its panel */ }
       else if (ride) trips.stopFollowing();
       else if (sign) showShopCard(sign);
       else if (work) showArtCard(work);
@@ -6119,12 +6134,13 @@ function controls(locate) {
       notice("The Grand Junction proposal could not load.");
     });
   $("cars").onchange = (e) =>
-    showCars(e.target.checked, e.asked).catch((err) => {
+    showCars(e.target.checked, e.asked ?? riders.carTime).catch((err) => {
       console.error(err);
       e.target.checked = false;
       showCars(false);
       notice("Simulated traffic could not load.");
     });
+  $("riders").onchange = (e) => riders.show(e.target.checked, e.asked);
   $("carsOff").onclick = () => {
     $("cars").checked = false;
     showCars(false);
@@ -6224,6 +6240,7 @@ function controls(locate) {
       $("cars").checked = asked.on;
       $("cars").onchange({ target: $("cars"), asked });
     }
+    riders.restore(params.get("riders"));
     if (trains?.visible && trains.xray !== xray) {
       trains.xray = xray;
       xrayGround(xray);

@@ -1,0 +1,164 @@
+// The switch, clock and panel for simulated bikes in Walk. Drawing is in walk-riders.js.
+import { toHash } from "../bikes/model.mjs";
+import { cambridgeTime, carDay, DAYS, MONTHS, readRiders, riderTime } from "./walk-riders.js";
+
+const EVERY = 400; // milliseconds between updates of the words
+
+// scene() tells what Walk is showing: {x, y, above, still, available, sky, cars, carsShown, trip}.
+export function ridersPanel({ $, load, camera, solids, scene, setCars, notice, changed, opened }) {
+  let bikes = null, loading = null, request = 0, saved = null, moved = false, told = 0, shared = false;
+  const shown = () => !!bikes?.group.visible;
+  for (const [id, names] of [["riderMonth", MONTHS], ["riderDay", DAYS]]) $(id).append(...names.map((name, i) => Object.assign(document.createElement("option"), { value: i, textContent: name })));
+
+  // The last request belongs in the address, so a shared link opens the same bikes.
+  function save(value) {
+    saved = value;
+    const url = new URL(location.href);
+    if (value) url.searchParams.set("riders", value);
+    else url.searchParams.delete("riders");
+    history.replaceState(null, "", url);
+  }
+  function setTime({ month, day, minute }, keep = true) {
+    bikes.setTime(month, day, minute);
+    bikes.choose(null);
+    if (keep) save(riderTime({ month, day, minute }));
+    const { cars, sky, trip } = scene();
+    if (cars && !sky && !trip && (cars.day !== carDay(day) || Math.abs(cars.minute - minute) > 0.5)) setCars(carDay(day), minute);
+    moved = true;
+    told = 0;
+  }
+  async function show(on, asked) {
+    const mine = ++request;
+    changed();
+    if (!on) {
+      if (bikes) { bikes.choose(null); bikes.group.visible = false; }
+      scene().cars?.makeRoom([]);
+      $("riderPanel").hidden = true;
+      return save(null);
+    }
+    if (!bikes) notice("Loading bikes…");
+    try {
+      const loaded = await (loading ??= load());
+      if (mine !== request) return;
+      bikes = loaded;
+    } catch (err) {
+      loading = null;
+      if (mine !== request) return;
+      console.error(err);
+      $("riders").checked = false;
+      show(false);
+      return notice("Simulated bikes could not load.");
+    }
+    if (asked?.month >= 0) setTime(asked);
+    else {
+      const now = cambridgeTime(new Date()), { cars } = scene();
+      // Cars already on the street keep their time, and the bikes join them.
+      setTime(cars ? { ...now, ...together(cars, now.day) } : now, false);
+      save("1");
+    }
+    if (!scene().available) notice("Simulated bikes are available on today’s illustrated streets.");
+  }
+  // The car simulation's time, on the nearest day that suits it.
+  function together({ day, minute }, mine) {
+    return { day: carDay(mine) === day ? mine : day === "saturday" ? 5 : day === "sunday" ? 6 : 1, minute: minute % 1440 };
+  }
+
+  function tick(dt) {
+    if (!bikes) return;
+    const at = scene(), { cars, sky, trip } = at, on = $("riders").checked, panel = $("riderPanel");
+    const available = on && at.available, paused = !trip && !!sky?.fastForwarding;
+    if (panel.hidden === available) { panel.hidden = !available; told = 0; }
+    const show = available && !paused && bikes.covers(at.x, at.y);
+    if (show !== shown()) {
+      bikes.group.visible = show;
+      bikes.choose(null);
+      if (!show) cars?.makeRoom([]);
+      moved = true;
+      told = 0;
+      changed();
+    }
+    if (!available) return;
+    if (show) {
+      const time = bikes.time;
+      let seconds = at.still ? 0 : dt;
+      if (sky && !trip) {
+        const clock = cambridgeTime(sky.instant);
+        if (clock.month !== time.month || clock.day !== time.day || Math.abs(clock.minute - time.minute) > 0.0005) { bikes.setTime(clock.month, clock.day, clock.minute); moved = true; }
+      } else if (trip || cars) {
+        // A commute, or cars already on the street, keep the time for both.
+        const clock = together(trip ?? cars, time.day);
+        if (clock.day !== time.day || Math.abs(clock.minute - time.minute) > 0.0005) { bikes.setTime(time.month, clock.day, clock.minute); moved = true; }
+        if (trip) seconds = trip.seconds ?? 0;
+      } else if (!at.still && !document.hidden) { bikes.advance(dt); moved = true; }
+      // Walking into view of new bikes has to place them even when the clock is still.
+      if (moved || seconds) {
+        const before = bikes.near;
+        bikes.update(at.x, at.y, seconds, at.above, camera, { cars: at.carsShown ? cars.bodies : [], guest: trip?.guest });
+        bikes.settle();
+        if (at.carsShown) cars.makeRoom(bikes.bodies);
+        if (moved || before || bikes.near) changed();
+      }
+      moved = false;
+    }
+    if (performance.now() - told > EVERY) {
+      told = performance.now();
+      tell(at, paused);
+    }
+  }
+
+  function tell({ x, y, sky, cars, trip }, paused) {
+    const put = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; }, { month, day, minute } = bikes.time, panel = $("riderPanel");
+    // Sit under the car panel when both are open.
+    const above = $("carPanel").getBoundingClientRect();
+    shared = !!cars && !trip && above.height > 0;
+    panel.classList.toggle("shared", shared);
+    if (shared) panel.style.setProperty("--under", Math.round(above.bottom + 8) + "px");
+    else panel.style.removeProperty("--under");
+    put("riderClock", paused ? "Paused" : bikes.clock());
+    for (const [id, value] of [["riderMonth", month], ["riderDay", day], ["riderRail", Math.floor(minute)]]) if (document.activeElement !== $(id) || sky) $(id).value = value;
+    for (const id of ["riderMonth", "riderDay", "riderRail", "riderNow"]) $(id).disabled = !!sky || !!trip;
+    $("riderRail").setAttribute("aria-valuetext", bikes.clock());
+    $("riderMap").href = "bikes/" + toHash({ days: DAYS }, { month, day, minute, show: "all" });
+    put("riderNote", paused ? "Pause the Time Machine to show simulated bikes at the selected time."
+      : !bikes.covers(x, y) ? "No simulated bikes here. They cover Cambridge."
+      : (sky ? `Following the Time Machine, a ${DAYS[day]} in ${MONTHS[month]}. ` : "") + (bikes.near === 1 ? "1 bike nearby." : bikes.near + " bikes nearby.") +
+        (bikes.chosen ? "" : bikes.near ? " Select one for its details." : " Try a busier street or time."));
+    const card = bikes.card();
+    $("riderDetail").hidden = !card;
+    if (!card) return;
+    put("riderStatus", card.status);
+    const rows = card.rows.flat().join("|");
+    if ($("riderRows").dataset.rows === rows) return;
+    $("riderRows").dataset.rows = rows;
+    $("riderRows").replaceChildren(...card.rows.flatMap(([a, b]) => ["dt", "dd"].map((tag, i) => Object.assign(document.createElement(tag), { textContent: i ? b : a }))));
+  }
+
+  const chosen = () => ({ month: +$("riderMonth").value, day: +$("riderDay").value, minute: bikes.time.minute });
+  $("riderMonth").onchange = $("riderDay").onchange = () => setTime(chosen());
+  $("riderRail").oninput = () => setTime({ ...chosen(), minute: +$("riderRail").value });
+  $("riderNow").onclick = () => { setTime(cambridgeTime(new Date()), false); save("1"); };
+  $("ridersOff").onclick = () => { $("riders").checked = false; show(false); };
+  $("riderClear").onclick = () => { bikes.choose(null); moved = true; told = 0; };
+
+  return {
+    show, tick,
+    get shown() { return shown(); },
+    // What cars should start at when they join bikes already on the street.
+    get carTime() { return shown() ? { day: carDay(bikes.time.day), minute: Math.floor(bikes.time.minute) } : undefined; },
+    pick(x, y) {
+      const found = shown() ? bikes.pick({ x: (2 * x) / innerWidth - 1, y: 1 - (2 * y) / innerHeight }, camera, solids()) : null;
+      if (!found) return false;
+      opened();
+      bikes.choose(found);
+      moved = true;
+      told = 0;
+      return true;
+    },
+    restore(value) {
+      const asked = readRiders(value);
+      if ($("riders").checked === asked.on && (!asked.on || value === saved)) return;
+      $("riders").checked = asked.on;
+      show(asked.on, asked);
+    },
+  };
+}

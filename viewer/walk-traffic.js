@@ -265,7 +265,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
   }
   function steer(input, dt) {
     const w = mine.wheel;
-    const obstacles = [...parked()];
+    const obstacles = [...parked(), ...crowd.bikes];
     for (const o of shown) {
       if (o.id !== mine.id && Math.hypot(o.pose.x - w.x, o.pose.y - w.y) < 75) obstacles.push({ ...o.pose, size: o.size });
     }
@@ -334,6 +334,9 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
       if (o) crowd.inTheWay.push(o);
       traveler = o;
     },
+    // Simulated bikes and cars make room for each other. Bikes are {x, y, size}.
+    makeRoom(bikes) { crowd.bikes.splice(0, Infinity, ...bikes); },
+    get bodies() { return (mine ? [mine, ...shown] : shown).map((o) => ({ ...o.pose, size: o.size, parked: o.parked })); },
     ended: () => !!chosen && !mine && minute >= chosen.car.end,
     // A selected car that has left the area is forgotten.
     settle() { if (chosen && !aboard && !shown.includes(chosen)) chosen = null; },
