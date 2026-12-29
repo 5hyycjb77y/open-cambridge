@@ -709,6 +709,63 @@ test("The Faialense panel courses meet below the step between the two entrances"
   }
 });
 
+test("Huron has seven open shades, four separate recesses and a diagonal entrance at 135", () => {
+  const { shape, frames, s } = cases.get(10549);
+  const before = structuredClone(shape);
+  const copy = s.displayShape(shape, dimensions(shape));
+  assert.deepEqual(shape, before);
+  assert.equal(copy.vertices.length, 30);
+  // Closed, consistently wound roof and walls. All ten retained corners
+  // belong to the survey even after the filled awnings have been removed.
+  const edges = new Map();
+  for (let i = 0; i < copy.index.length; i += 3) {
+    for (let j = 0; j < 3; j++) {
+      const a = copy.index[i + j],
+        b = copy.index[i + ((1 + j) % 3)];
+      const mark = a + ":" + b;
+      assert.ok(a !== b && b < 10 && !edges.has(mark));
+      edges.set(mark, b + ":" + a);
+    }
+  }
+  for (const reverse of edges.values()) assert.ok(edges.has(reverse));
+  for (let i = 0; i < 30; i += 3) {
+    const point = copy.vertices.slice(i, i + 3);
+    assert.ok(
+      shape.vertices.some(
+        (v, k) =>
+          !(k % 3) && v === point[0] && shape.vertices[k + 1] === point[1] && shape.vertices[k + 2] === point[2],
+      ),
+    );
+  }
+  for (const k of ["vertices", "index"]) {
+    const stale = structuredClone(shape);
+    stale[k][0]++;
+    assert.equal(s.displayShape(stale, dimensions(stale)), stale);
+  }
+  const [front] = frames,
+    turn = frames.find((q) => Math.abs(q.bearing - 82.34) < 0.1);
+  const rear = frames.find((q) => Math.abs(q.bearing - 310.8) < 0.1);
+  assert.ok(Math.abs(front.w - 94.784) < 0.01 && turn && rear);
+  for (const mode of [close, { fine: false, mobile: true, dist: 178 }, { fine: false, mobile: false, dist: 333 }]) {
+    const street = trace(front, s, mode);
+    const shades = street.boxes.filter(([, , , , h, d]) => h === 0.18 && d === 0.225);
+    assert.equal(shades.length, 7);
+    const doors = street.panes.filter((q) => q[5] === 3);
+    assert.equal(doors.length, 5);
+    assert.ok(doors[0][1] - doors[4][1] > 1.35);
+    assert.equal(new Set(doors.map((q) => q[2])).size, 4);
+    assert.equal(street.panes.filter((q) => Math.abs(q[7]) > 1.4).length, 12);
+    assert.ok(street.forms.some(([q]) => q.some(([, y, d]) => d === 3.55 && y > 9.9 && y < 10.3)));
+    const c = trace(turn, s, mode);
+    assert.ok(c.panes.some(([x, y, d]) => x > 4.5 && x < 5 && d < -1 && y > 1));
+    assert.ok(c.forms.some(([q]) => q.some(([, y, d]) => d === 3.95 && y > 9.7)));
+    const yard = trace(rear, s, mode);
+    assert.equal(yard.panes.filter((q) => q[5] === 3).length, 4);
+    assert.ok(yard.forms.some(([q]) => q.some(([x, , d]) => x > 75 && d > 4 && d < 6)));
+    assert.equal(yard.boxes.filter((q) => q[1] > 17 && q[5] === 2.191).length, 4);
+  }
+});
+
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {
   const { frames, b, shape, s } = cases.get(7320);
   const { faces } = wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, () => {});
