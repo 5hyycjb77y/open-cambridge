@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,141 are eligible and 3,035 emit a detail,
+December 23, 2026 snapshot, 3,136 are eligible and 3,035 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -27,7 +27,7 @@ The groups below overlap.
   records on [Brattle Circle](#brattle-circle). Two more points locate
   [52 Holworthy and 25 Homer](#holworthy-street-and-homer-avenue).
   The pointers do not assign a door to a unit.
-- 2,116 buildings have roof color estimates from paired flights or
+- 2,113 buildings have roof color estimates from paired flights or
   reviewed exceptions. The panel index covers 186 roofs. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. The

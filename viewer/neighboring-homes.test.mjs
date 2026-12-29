@@ -36,7 +36,14 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
       assert.ok(!selected.has(+key) && b[5].some(([i]) => i === 2550));
       assert.deepEqual([...other], [6079, 6125]);
     }
-    assert.ok((selected.has(+key) || b[2] === "OUTBLDG" || spring || otis) && separateBuildings(b, other, digest, parts));
+    // 50 Porter Rd (18099) touches shed lot 1129 (row 2562). Its gap to the
+    // modeled NE end unit (18103) keeps that detached drawing eligible.
+    const porter = +key === 18099 && b[0] === "100-12";
+    if (porter) {
+      assert.ok(!selected.has(+key) && b[5].some(([i]) => i === 1129));
+      assert.deepEqual([...other], [18103]);
+    }
+    assert.ok((selected.has(+key) || b[2] === "OUTBLDG" || spring || otis || porter) && separateBuildings(b, other, digest, parts));
     assert.ok(!separateBuildings(b, other, () => "changed", parts));
     assert.ok(!separateBuildings(b, new Set([...other, -1]), digest, parts));
     assert.ok(!separateBuildings(b, new Set([b[4]]), digest, parts));
