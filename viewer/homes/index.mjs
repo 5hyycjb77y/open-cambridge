@@ -11,7 +11,7 @@ import { paths } from "./paths.mjs";
 import rows from "./rows.json" with { type:"json" };
 import { studies } from "./studies.mjs";
 import { houseBatch } from "./batch.mjs";
-import { planes, wallFrame, supported } from "./frame.mjs";
+import { planes, point, wallFrame, supported } from "./frame.mjs";
 import { elevations, gambrel } from "./elevations.mjs";
 import { porch } from "./porch.mjs";
 import { reservoir } from "./reservoir.mjs";
@@ -32,6 +32,8 @@ import { sherman } from "./sherman.mjs";
 import { brattle } from "./brattle.mjs";
 import { circle } from "./circle.mjs";
 import { cottage } from "./cottage.mjs";
+import { holworthy } from "./holworthy.mjs";
+import { homer } from "./homer.mjs";
 import { dana } from "./dana.mjs";
 import { glassLobby, slider } from "./apartment.mjs";
 import { unionHouse, fixedLight, unionGate } from "./union-house.mjs";
@@ -97,6 +99,8 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt, panels) {
   const ctx = { walls, use, taken, faces, floors, bearing, brush, streets, seen, caps:[], finishes:new Map() };
   if (spec.circle) return circle(b,ctx,main);
   if (spec.cottage) return cottage(b,ctx,main);
+  if (spec.holworthy) return holworthy(b,ctx,main);
+  if (spec.homer) return homer(b,ctx,main);
   if (spec.balconies) return mainStreet(ctx,main,spec.balconies,panels);
   if (spec.huron) return huron(b,ctx,main,spec.porch,panels);
   if (deck?.meacham) return meacham(b,ctx,main,spec,panels);
@@ -324,8 +328,10 @@ export function drawStudy(b, faces, style, spec, batch, streets, fine = true, ri
 export function residentialFronts(group, mats, streets, detail, lots, ground, x, y, riseAt, buildings) {
   const paving = paths(streets,lots,ground,mats.walk,x,y,Math.max(detail.windows,detail.entry));
   const batch = houseBatch(detail.facadeCell);
+  const shrubs=[];
   let nearby;
   return {
+    shrubs,
     match: (b,adjusted,model) => match(b,lots,adjusted,model ?? null),
     upperRoof: (b,model) => eligible.has(b[4]) && seatedRoof(b,lots,model,riseAt),
     windowMask: (b,model,faces) => windowMask(b,lots,model,faces),
@@ -345,7 +351,12 @@ export function residentialFronts(group, mats, streets, detail, lots, ground, x,
     plan: (params,next) => homeEntrance(params,paving.nearby(),riseAt,next),
     planSteps: (params,next) => homeEntranceSteps(params,paving.nearby(),riseAt,next),
     draw(b, faces, style, spec, distance, panels) {
-      return drawStudy(b,faces,style,spec,batch,streets,distance<detail.trim,riseAt,panels);
+      const study=drawStudy(b,faces,style,spec,batch,streets,distance<detail.trim,riseAt,panels);
+      if (study?.shrubs) for (const [x,d,w,h] of study.shrubs) {
+        const [e,n]=point(study.frame,x,d);
+        shrubs.push([e,-n,w,h]);
+      }
+      return study;
     },
     paving,
     dormers: (b, faces, style, slopes, distance, next) =>

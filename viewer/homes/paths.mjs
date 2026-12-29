@@ -210,6 +210,8 @@ export function paths(streets, lots, ground, walk, x, y, range) {
   return {
     nearby,
     add(b, faces, site, study, next) {
+      if (study?.landing)
+        paving.plane([study.landing.flat().map(v=>v*10)],pathHeight,concrete);
       if (study?.apron) {
         paving.plane([study.apron.flat().map(v=>v*10)],.314,concrete);
         return;
