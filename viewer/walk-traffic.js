@@ -304,6 +304,7 @@ export async function walkTraffic(scene, terrain, phone, outlines, parked = () =
     const { x, y, heading } = o.pose, [east, north] = terrain.enabled ? terrain.slopeAt(x, y) : [0, 0];
     return {
       at: [x, y], heading, lift: terrain.elevationAt(x, y), climb: Math.atan(east * Math.sin(heading) + north * Math.cos(heading)),
+      service: o.car.service,
       eye: o.kind === "truck" ? 7.4 : ["suv", "pickup", "van"].includes(o.kind) ? 5 : 4.1, mph: o.speed / 1.467,
       street: mine ? "" : city.streets[o.path.legs[o.leg].k].street, arrived: !mine && o.parked && minute >= o.car.end, hidden: !mine && o.away >= 1 && minute >= o.car.end,
     };

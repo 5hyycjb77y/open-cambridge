@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { Group, PerspectiveCamera } from "three";
-import { LENGTH } from "../traffic/drive.mjs";
-import { bodyShares, departureRates, read } from "../traffic/model.mjs";
+import { drivers, LENGTH } from "../traffic/drive.mjs";
+import { fitLanes, overlaps } from "../traffic/clearance.mjs";
+import { appearance, bodyShares, crashes, departureRates, read, traffic } from "../traffic/model.mjs";
 import counts from "../walk/response-counts.json" with { type: "json" };
 import { responseRates, samples, services } from "./response-rates.mjs";
 import { walkTraffic } from "./walk-traffic.js";
@@ -71,5 +72,43 @@ for (const phone of [true, false]) test(`Example rides are ordinary trips and ke
     assert.equal(mesh.material.userData.pulse.value, 0, "reduced motion disables flashing even during rides");
     media.matches = false;
     cars.board(null, false);
+  }
+});
+
+test("A narrow block keeps the oncoming lane and fits the curb without changing survey data", () => {
+  const roads = [
+    { from: 1, to: 2, lane: 7, parked: 10, spaces: [[50,9],[80,9]] },
+    { from: 2, to: 1, lane: 7, parked: 10, spaces: [] },
+  ];
+  const [a, b] = fitLanes(roads);
+  assert.equal(roads[0].lane, 7);
+  assert.ok(a.lane + b.lane >= 9);
+  assert.deepEqual(a.usable, [true,true]);
+  assert.ok(a.spaces.every(([,off]) => off - a.lane >= 9));
+});
+
+test("Responder previews pass parked cars on Chestnut and queue for crossing traffic on Mass Ave", () => {
+  const city = read(data()), rates = responseRates(city);
+  const at = traffic(city, "weekday", 1, crashes(city, "weekday", 1));
+  for (const [role, [minute, x, y]] of Object.entries(samples)) {
+    const crowd = drivers(city, c => {
+      const body = appearance(city, c).body;
+      c.service = rates.choose(c, body);
+      return body;
+    });
+    const trip = crowd.update(at, minute, x, y, 950, 0).find(o => o.car.service === role && !o.parked);
+    const start = trip.d;
+    let passing = 0;
+    for (let frame = 1; frame <= 1800; frame++) {
+      const nearby = crowd.update(at, minute + frame / 600, trip.pose.x, trip.pose.y, 950, .1);
+      assert.ok(nearby.includes(trip));
+      for (const o of nearby) {
+        if (o === trip || o.away >= 1) continue;
+        if (o.parked && Math.hypot(o.pose.x - trip.pose.x, o.pose.y - trip.pose.y) < 35) passing++;
+        assert.ok(!overlaps(trip, trip.pose, o, o.pose), role + " hit " + o.id + " at frame " + frame);
+      }
+    }
+    if (role === "fire") assert.ok(passing > 50);
+    assert.ok(trip.d - start > 600, role + " made progress");
   }
 });

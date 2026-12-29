@@ -31,6 +31,22 @@ export function frameRide(cam, { pose, yaw, orbit, elevation, zoom, rail }, pane
   cam.lookAt(x, lift + 6, -y);
 }
 
+// Lower chase angle for the responder previews. Keep the vehicle in
+// front of walls and trunks, then ease back to the requested zoom.
+export function frameResponse(cam, ride, reach, width, height) {
+  const [x, y] = ride.pose.at;
+  const frame = (amount) => frameRide(cam, {
+    ...ride, zoom: ride.zoom * .76 * amount, elevation: ride.elevation - .34,
+  }, null, width, height);
+  frame(1);
+  const dx = cam.position.x - x, dy = -cam.position.z - y;
+  const free = reach(x, y, dx, dy), last = ride.near ?? 1;
+  ride.near = Math.min(free, last + (1 - last) * .05);
+  // Avoid pushing the camera into the rear of the vehicle.
+  const safety = ride.pose.service === "fire" ? 16 : 13;
+  if (ride.near < .995) frame(Math.min(1, Math.max(safety / Math.hypot(dx, dy), ride.near)));
+}
+
 // Follow the visitor's boat from astern, or look out from the bow seat. `duck`
 // rises to 1 near a bridge and brings the camera down to pass under the arch.
 export function frameBoat(cam, { pose, yaw, orbit, elevation, zoom, seat, duck }) {

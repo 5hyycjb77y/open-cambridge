@@ -133,7 +133,7 @@ import { riverParkSteps, riverDistance, nearMemorial, memorialDistance, memorial
 import { selectPilot, buildPilot, mountPilot, cityShapes } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
-import { frameBoat, frameRide, rideHeading, seatRide } from "./ride-camera.js";
+import { frameBoat, frameResponse, frameRide, rideHeading, seatRide } from "./ride-camera.js";
 import { column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
@@ -3497,6 +3497,7 @@ function draw() {
     if (ride.boat) frameBoat(cam, ride);
     else if (ride.trip) ride.trip.mode === "drive" ? seeOwnCar() : seeTraveler(s, wet);
     else if (ride.seat) seatRide(cam, ride);
+    else if (ride.pose.service) frameResponse(cam, ride, cameraReach, innerWidth, innerHeight);
     else frameRide(cam, ride, null, innerWidth, innerHeight);
   } else if (ride?.pose) {
     cam.near = STREET_NEAR;
@@ -6184,7 +6185,7 @@ function controls(locate) {
       getIn(offer.o);
       if (ride?.car) {
         seatView(false);
-        ride.orbit = 0.78;
+        ride.orbit = 0.27;
       }
     };
   }

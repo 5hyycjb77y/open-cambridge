@@ -23,3 +23,9 @@ Every route, origin and destination comes from the existing simulation. These ve
 Run `python3.13 walk/response-counts.py` from the repository root to refresh `walk/response-counts.json`. The script requests only grouped totals and prints both Socrata queries. Source totals may change after corrections. With saved aggregate results, use `--medical medical.json --cad cadtime.json` for offline regeneration. No network lookup runs in Walk.
 
 Run `python3.13 street_build.py` and `node --test viewer/responders.test.mjs viewer/walk-traffic.test.mjs`. If the traffic model changes, check the three sample trips in `viewer/response-rates.mjs` on phone and desktop and update the weekday minutes and coordinates in feet as needed.
+
+## Street clearance
+
+On narrow blocks the project's estimated lane centers can be only a foot or two from its estimated parking centers. Walk fits the moving lanes together, keeping room for opposing traffic and seeking nine feet between vehicle centers. When a surveyed space cannot accommodate a rendered vehicle, the simulated trip uses the existing driveway or garage alternative. This does not edit the parking study, map or contributors' parked models.
+
+Cars queue relative to the street end, including when a trip ends midway along a block. A turn now goes through the intersection check even on a long frame. For nearby response vehicles there is an additional check of oriented vehicle footprints along the turn. This is local steering and queuing on estimated paths. It cannot guarantee perfect clearance on every sharp bend, driveway or unusually short approach. Outside view follows lower and closer, using the walking camera's trunk and wall checks.
