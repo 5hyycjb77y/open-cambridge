@@ -1,3 +1,4 @@
+import { AIR_CEILING } from "./drone.mjs";
 import { courseById, distance } from "./race-courses.mjs";
 
 export const RELAY_URL = "";
@@ -66,9 +67,12 @@ export function decode(raw, now = Date.now()) {
   if (!validId(p?.id)) return null;
   if (p.leave === true) return { id: p.id, leave: true };
   const { id, name, mode, look, x, y, z, yaw, pitch, roll, speed, airborne, waveAt, bellAt, race } = p;
+  // Room z is absolute. The simulated drone ceiling is relative to local
+  // terrain, which retains the normal room elevation allowance.
+  const extra = mode === "drone" ? AIR_CEILING : 0;
   if (name !== nickname(name) || !modes.includes(mode) || typeof look !== "string" ||
       !/^(?:tim|\d{1,2}(?:\.\d{1,2}){1,17})$/.test(look) || !bounded(x, 30000) || !bounded(y, 30000) ||
-      !bounded(z, 2000) || !bounded(yaw, 3.142) || !bounded(pitch, 4) || !bounded(roll, 4) ||
+      !bounded(z, 2000 + extra) || z < -2000 || !bounded(yaw, 3.142) || !bounded(pitch, 4) || !bounded(roll, 4) ||
       !bounded(speed, 300) || typeof airborne !== "boolean" || !time(waveAt) || !time(bellAt) ||
       Math.max(waveAt, bellAt) > now + 2000 || !validRace(race, now)) return null;
   const bike = mode === "bike" && p.pedal !== undefined;

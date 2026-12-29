@@ -1,6 +1,14 @@
 import { current } from "../homes/identity.mjs";
 import crowns from "./crowns.json" with { type:"json" };
 
+// Only these two supplemental trunks reach into a surveyed wall.
+// Row, original position and offset in tenths of a foot. Keep the
+// tree lookup and collision grid at the same illustrated location.
+const trunkFits={
+  6068:[1506,-81372,1452,-16,-4], // 40 Grozier, in the gap to 89 Larch
+  12758:[1699,-50535,5816,-5,-3], // 17 Buckingham, toward the low vegetation
+};
+
 // Match the position and the complete yard estimate before fitting
 // the lower sprays over a roof or driveway. Leave the source, its card
 // and any previously fitted shape alone.
@@ -13,15 +21,13 @@ export function clearYardDoors(inventory, shapes, yards, points) {
     const i=first+Number(key), record=inventory.records[i], tree=record?.[6];
     if (!tree?.yard || record[0]!==x || record[1]!==y ||
         shapes.rows[i]!==tree.row || tree.row.join()!==expected.join()) continue;
-    if (building===1506 && key==="6068") {
-      // At 40 Grozier the canopy center puts a 2.62 ft diameter trunk
-      // only .84 ft from the wall. Fit the drawing into the gap to
-      // 89 Larch. Both the tree lookup and the collision grid use it.
+    if (trunkFits[key]) {
+      const [row,east,north,dx,dy]=trunkFits[key];
       const point=points?.[i];
-      if (x!==-81372 || y!==1452 || point?.[0]!==x || point[1]!==y ||
+      if (building!==row || x!==east || y!==north || point?.[0]!==x || point[1]!==y ||
           point[2]!==record[2] || points.length!==inventory.records.length) continue;
-      points[i]=[x-16,y-4,...point.slice(2)];
-      inventory.records[i]=[x-16,y-4,...record.slice(2)];
+      points[i]=[x+dx,y+dy,...point.slice(2)];
+      inventory.records[i]=[x+dx,y+dy,...record.slice(2)];
     }
     const row=tree.row.slice();
     row[2]=base;

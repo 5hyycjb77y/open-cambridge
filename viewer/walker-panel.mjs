@@ -37,7 +37,7 @@ export function walkerPanel(panel, { look, change, close }) {
     current = { ...current, [target.name]: value };
     change(current);
   };
-  panel.querySelector("[data-random]").onclick = () => set(randomLook());
+  panel.querySelector("[data-random]").onclick = () => set({ ...randomLook(), dog: current.dog });
   panel.querySelector("[data-reset]").onclick = () => set({ ...before });
   panel.querySelector("[data-done]").onclick = close;
   // Undo returns to the character as it was when the wardrobe opened.

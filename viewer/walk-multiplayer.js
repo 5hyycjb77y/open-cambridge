@@ -1,7 +1,7 @@
 // Loaded by Walk only when the visitor opens Meet up or follows an invite.
-import { writeCharacter } from "./walker.mjs";
+import { writeCharacter } from "./walker.mjs?v=20261229-3";
 import { courses, courseById, crossed, distance, gridStart, ordinal, standings } from "./race-courses.mjs";
-import { join, newId, nickname, roomName, allowedRelay, RELAY_URL, phase, loadBest, saveBest, record, playback } from "./multiplayer-net.mjs";
+import { join, newId, nickname, roomName, allowedRelay, RELAY_URL, phase, loadBest, saveBest, record, playback } from "./multiplayer-net.mjs?v=20261229-3";
 import { sceneLayer } from "./multiplayer-scene.mjs";
 
 const $ = id => document.getElementById(id);
@@ -30,7 +30,7 @@ export function pose({ x, y, state, ride, bike, walker, motion, costumed, input,
     ...(mode === "bike" ? { pedal: automatic ? speed > .35 : input.pedal && !input.brake, lift: automatic ? 0 : lift } : {}),
     yaw: d?.yaw ?? r?.heading ?? (mode === "walk" && speed > .1 ? motion.heading : state.yaw),
     pitch: d?.pitch ?? r?.climb ?? 0, roll: d?.roll ?? (state.bike ? bike.lean * 3.4 : 0), speed, airborne,
-    look: costumed && mode === "walk" ? "tim" : writeCharacter(walker.look) };
+    look: costumed && mode === "walk" ? "tim" : writeCharacter(walker.look, { includeDog: false }) };
 }
 
 function buildPanel(meet) {

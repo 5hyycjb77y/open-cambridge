@@ -275,6 +275,12 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 | [123 River St](../walk.html#F_761916_2957931~row-4632) · 4632 | 623-27 | [125-57](https://www.cambridgema.gov/propertydatabase/9717) · `IMG_3719_144297.JPG` · 2018-07-26 | 15.4 / 32.1 | Glass blocks and a raised metal crest turn onto Kinnaird, including a 1.65 ft corner run. The small upper gable belongs to the house. Use the laser grade. The sharp viewing angle leaves the River entrance approximate. The shop at 125 has [changed since 2018](https://www.theinfatuation.com/boston/reviews/enya-robatayaki-and-sake-bar). The new lettering is interpretive. |
 | [198 River St](../walk.html#F_761443_2957579~row-15825) · 15825 | 654-7 | [125-88](https://www.cambridgema.gov/propertydatabase/9742) · `34.jpg` · undated | 10.4 / 49.4 | The view shows turquoise infill under a round brick corner. Carry this over the three existing City faces and use street numbers in place of the old shop name. The [listing](https://www.cityfeet.com/cont/listing/198-river-st-cambridge-ma-02139/cs40567052) identifies the corner with Kelly Road. Use the 2021 laser grade and parapet for registration. The mesh is about two feet lower. Compress the upper band, and treat distant sash spacing and red infill on Kelly as approximate. |
 
+### Sixth St
+
+| Address and row | Building | City map-lot and source | Fit (px) | Visible details and limits |
+| --- | --- | --- | --- | --- |
+| [117 Sixth St](../walk.html#F_767847_2959413~row-14907) · 14907 | 534-1 | 32-53 · [320 Charles, property sheet p. 1](https://assets.ctfassets.net/sofao7zhkdkg/40EghJymo4hryUOLcgJpN0/548381ca9ca2131813f18e7bde45c3fa/320_Charles_Street.pdf) · 2016 PDF | 5.2 / 18.6 | City point [1513](../data/addresses.csv) is 320 Charles St, close to the eastern service opening. The red canopy is at the other end. [The developer’s views](https://ocelot-minnow-ms38.squarespace.com/overview) show its six panels, paired inset doors, ramp and three lights. The aerial (1.5 / 5.1 px) also locates the Charles and Fulkerson windows and rooftop enclosures. The [Sixth entrance](https://www.biomedrealty.com/properties/320-charles-street) (3.6 / 9.3 px) has a continuous band above a recessed lobby and a broad mapped stair. Both street fits allow for vertical framing. The views are undated. The 2021 scan guides the [roof levels and 22 mounts](../viewer/commercial-roofs.md#matching-and-display) and the rear canopy. Grades, hidden panes, service bays, screen details and finishes are estimates. The later white case on the west roof appears in both 2023 and 2026. Its height is estimated. |
+
 ### Smith Pl
 
 | Address and row | Building | City map-lot and source | Fit (px) | Visible details and limits |
@@ -286,6 +292,12 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 | [57 Smith Pl](../walk.html#F_750135_2968344~row-12676) · 12676 | 46-27 | [267C-62](https://www.cambridgema.gov/propertydatabase/22500) · `85.jpg` · undated | 6.5 / 18.4 | A green shutter, transom and ramp on the returns. The long projection shelters the dock. The relative roof and pavement levels follow the model as seated in Walk. |
 | [61-67 Smith Pl](../walk.html#F_750091_2968575~row-12897) · 12897 | 46-22 | [267C-95](https://www.cambridgema.gov/propertydatabase/199282) · `IMG_4688_147483.JPG` · 2023-06-07 | 13.6 / 18.9 | Three visible overhead doors and transoms turn the corner to the office. Seven white window frames cross three wall sections. Open the two mapped porches under their original roofs. Framing, shaded doors and partly hidden jambs are estimates. The 2010 roof line differs at the near corner. No extrapolation along the rest of the loading wall. |
 | [100 Smith Pl](../walk.html#F_750730_2968451~row-12779) · 12779 | 69-2 | [267.4-254](https://www.cambridgema.gov/propertydatabase/22819) · `15.jpg` · undated | 9.1 / 18.8 | Two ribbon windows wrap the brick corner. Two loading shutters face Fawcett. The recessed portal on Smith is in shadow, so its inner doors are estimates. The three ridges, rooftop boxes and surveyed equipment remain. |
+
+### Spring St
+
+| Address and row | Building | City map-lot and source | Fit (px) | Visible details and limits |
+| --- | --- | --- | --- | --- |
+| [14-24 Spring St](../walk.html#F_770055_2959550~row-15020) · 15020 | 526-3 | 18-77 · [11 Hurley exterior views](https://www.biomedrealty.com/properties/11-hurley-st) · 2025-02-25 in street filename | 3.8 / 15.5 | City [address point 13818](../data/addresses.csv) puts 11 Hurley on the opposite wall from Spring. The oblique and close views guide the glazed return, revolving door, name and two offset shades. The high photograph (vertical centre fitted, 3.9 / 10.2 px) shows the end lights, second-storey strip, screened plant and stairs. [Roof comparison](../viewer/commercial-roofs.md) against the 2021 scan. The courtyard follows Walk’s grade. Its planting, the hidden Spring and Second bays and service doors are estimates. |
 
 ## Check a change
 

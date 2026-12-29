@@ -523,6 +523,9 @@
       #droneBar kbd {display:inline-block;min-width:18px;margin-left:3px;padding:1px 4px;border:1px solid var(--edge);border-radius:5px;background:white;color:var(--ink);font:600 11px system-ui;text-align:center}
       #droneBar .droneActions {display:flex;gap:6px}
       #droneBar button {padding:8px 12px;min-height:36px;font-size:13px;background:#dfe9db;color:var(--pine);border-radius:9px;white-space:nowrap}
+      #droneBar #spotFlight[hidden] {display:none}
+      #droneBar #spotFlight[aria-pressed=true] {background:var(--pine);color:white}
+      @media (max-width:380px){#droneBar button{font-size:12px;padding:7px 8px}}
       #droneBar #droneLand {background:var(--pine);color:white}
       #dronePads {display:none}
       @media (any-pointer:coarse), (max-width:790px) {
@@ -1001,6 +1004,9 @@
       #carRows dt {color:#5b6675} #carRows dd {margin:0}
       #carPanel button#carClear {padding:4px 0;color:var(--pine);text-decoration:underline;background:none}
       #carList {list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+      #carPanel #responseRides {margin:6px 0}
+      #responseRides summary {height:auto;min-height:36px;padding:6px 8px;font-size:13px}
+      #carPanel #responseRides button {padding:5px 6px;margin-top:5px}
       #carPanel #carList button {display:block;width:100%;text-align:left;white-space:normal;padding:7px 10px;background:#e9f1ea;border-radius:9px}
       #carPanel #carList button:is(:hover,:focus-visible) {background:#d2e4dc}
       #carList span {display:block;font-size:12.5px;line-height:1.35;color:#475566;font-weight:400}
@@ -1564,6 +1570,19 @@
       #layerLinks a{color:inherit;font-size:14px}
       body:has(#networkPanel:not([hidden])) #underStreet{display:none}
       @media(max-height:960px),(max-width:740px){body:has(#networkPanel:not([hidden]) #networkFold[aria-expanded=true]) #map{display:none}}
+      #dailyPanel {display:block;position:fixed;left:20px;top:92px;z-index:6;width:min(324px,calc(100vw - 40px));max-height:calc(100dvh - 208px);overflow:auto;overscroll-behavior:contain;padding:12px 14px;font-size:13px;line-height:1.42}
+      #dailyPanel p {margin:5px 0}
+      #dailyPanel button {background:#dfe9db;color:var(--pine);padding:7px 10px;font-size:13px;min-height:34px;white-space:normal;text-align:left}
+      #dailyPanel button:hover,#dailyPanel button[aria-current],#dailyPanel #dailyPlay {background:var(--pine);color:white}
+      #dailyPanel button:disabled {opacity:.55;cursor:default}
+      #dailyPanel button:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+      #dailyTrip button {display:inline-flex;vertical-align:middle}
+      #dailyChoices button {display:block;width:100%;margin-bottom:5px}
+      #dailyPanel small {display:block;margin-top:6px;color:var(--pine)}
+      body:has(#dailyPanel:not([hidden])) :is(#map,#carPanel,#riderPanel) {display:none}
+      @media(max-width:740px),(max-height:590px){
+        #dailyPanel {left:10px;top:auto;bottom:88px;width:calc(100vw - 20px);max-height:42dvh;padding:8px 12px}
+      }
       /* My commute: a form on the left, then a small bar of controls during the trip. */
       #commute {position:fixed;left:20px;top:92px;z-index:5;display:block;width:300px;max-height:calc(100dvh - 285px);overflow:auto;overscroll-behavior:contain;padding:10px 14px 12px;font-size:13px;outline:none}
       #commute button {padding:6px 11px;min-height:32px;font-size:13px;background:#dfe9db;color:var(--pine)}
@@ -1716,6 +1735,9 @@
           <select id="districtStops" aria-label="Tour squares and campuses">
             <option value="" disabled selected>Architecture tour</option>
           </select>
+          <select id="wildlifeStops" aria-label="Explore simulated wildlife">
+            <option value="" disabled selected>Wildlife along the way</option>
+          </select>
           <a href="circuit.html" id="circuit">Race the Charles Circuit <span>→</span></a>
           <a href="#dome~roof~hack=cruiser">MIT Great Dome hacks <span>→</span></a>
           <a href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">MIT dome hack · 1994 <span>→</span></a>
@@ -1723,6 +1745,7 @@
           <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
           <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
           <a href="#" id="commuteOpen">My commute <span>→</span></a>
+          <a href="#" id="dailyOpen">Follow a neighbor <span>→</span></a>
           <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
         </nav>
@@ -1779,13 +1802,16 @@
               <label title="Illustrated buildings, waterfront and paths. Geometry retains the city records."><input id="memorial" type="checkbox" checked> Memorial Drive details</label>
               <label title="Interpreted storefronts, people and street fixtures. Switch to Geometry for the municipal shapes."><input id="avenue" type="checkbox" checked> Mass Ave street details</label>
               <label title="Illustrated building details near squares and campuses. Choose Geometry to see the original shapes."><input id="districts" type="checkbox" checked> Square and campus façades</label>
-              <label title="Simulated people and passing vehicles on Mass Ave and Memorial Drive. Live buses or simulated traffic hide the staged vehicles."><input id="activity" type="checkbox" checked> Simulated street life</label>
+              <label title="Seasonal illustrations based on regional iNaturalist reports. Positions and flock sizes are estimates."><input id="wildlife" type="checkbox" checked> Simulated wildlife</label>
+              <label title="Simulated pedestrians across Cambridge and passing vehicles on Mass Ave and Memorial Drive. Live buses or simulated traffic hide the staged vehicles."><input id="activity" type="checkbox" checked> Simulated street life</label>
+              <label title="Illustrative departures from the Charles River Yacht Club during simulated street life"><input id="launches" type="checkbox" checked> Pleasure boats</label>
               <label title="City paving and paint records with estimated finishes and ramps. Choose Geometry for the original street surfaces."><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
               <div>
                 <label><input id="stopSigns" type="checkbox" aria-describedby="stopSignNote" autocomplete="off"> STOP signs (approximate)</label>
                 <small id="stopSignNote">Estimated from 2014 City records and mapped stop lines. Current signs may differ.</small>
               </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
+              <label title="Illustrative air traffic based on Boston Logan activity by hour. Use Drone to watch a sample flight."><input id="airTraffic" type="checkbox" checked> Simulated flights</label>
               <label title="Simulated cars from City traffic counts, on streets across Cambridge. Not live."><input id="cars" type="checkbox"> Simulated traffic</label>
               <label title="Simulated bikes from City counts and Bluebikes trip records, in bike lanes where there are any. Not live."><input id="riders" type="checkbox"> Simulated bike traffic</label>
               <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
@@ -1990,7 +2016,26 @@
       </div>
       <div id="carDetail" hidden><span id="carLabel">Simulated car · </span><b id="carStatus"></b><dl id="carRows"></dl>
         <div class="carActions"><button id="carRide" type="button">Ride along</button><button id="carTake" type="button">Take the wheel</button><button id="carOut" type="button">Get out</button><button id="carView" type="button">Outside view</button><button id="carDrone" type="button" title="Leave the car and fly a camera drone from here">Drone</button><button id="carClear" type="button">Clear selection</button></div></div>
-      <small>Simulated from City counts, crash and tow records and Census commuting totals. Not live, and not real cars or people. <a href="traffic/" id="carMap">Traffic map →</a></small>
+      <details id="responseRides">
+        <summary>Ride along on a simulated call</summary>
+        <button type="button" data-service="ambulance">Ambulance</button>
+        <button type="button" data-service="fire">Fire engine</button>
+        <button type="button" data-service="police">Police</button>
+      </details>
+      <small>Simulated from City counts, call totals, crash and tow records and Census commuting totals. Not live, and not real cars or people. <a href="traffic/" id="carMap">Traffic map →</a></small>
+    </section>
+    <section id="dailyPanel" class="card" aria-label="Follow a neighbor" hidden>
+      <div class="walkerHead"><strong id="dailyPerson"></strong><button type="button" id="dailyOff" aria-label="Stop following">✕</button></div>
+      <p id="dailyInfo" role="status"></p>
+      <div id="dailyChoices"></div>
+      <div id="dailyTrip" hidden>
+        <p id="dailyLeg"></p>
+        <button type="button" id="dailyPlay">Pause</button>
+        <button type="button" id="dailyRate" title="Change speed">1×</button>
+        <button type="button" id="dailyNext">Next leg</button>
+        <button type="button" id="dailyPlan">Day</button>
+      </div>
+      <small>Invented people and trips. Weekday estimates from the 2024 Census ACS. Bus times are fictional.</small>
     </section>
     <section id="riderPanel" class="card" aria-label="Simulated bike traffic" hidden>
       <div class="carHead"><strong>Simulated bike traffic</strong><button id="ridersOff" type="button" aria-label="Turn off simulated bike traffic">✕</button></div>
@@ -2092,7 +2137,7 @@
     </div>
     <section id="droneBar" class="card" aria-label="Drone" hidden>
       <dl><div><dt>Height</dt><dd><b id="droneHeight">0</b> ft</dd></div><div><dt>Away</dt><dd><b id="droneFar">0</b> ft</dd></div><div><dt>Speed</dt><dd><b id="droneSpeed">0</b> mph</dd></div><div><dt>Facing</dt><dd><b id="droneFacing">N</b></dd></div></dl>
-      <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="droneLand" type="button">Land</button></div>
+      <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="spotFlight" title="Watch a sample flight for 14 seconds. Use again for a different aircraft." type="button">Spot flight</button><button id="droneLand" type="button">Land</button></div>
       <p><kbd>W</kbd><kbd>S</kbd> up, down <kbd>A</kbd><kbd>D</kbd> turn <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> fly <kbd>Shift</kbd> fast</p>
     </section>
     <div id="dronePads" role="group" aria-label="Fly the drone">
