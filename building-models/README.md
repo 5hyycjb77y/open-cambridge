@@ -67,6 +67,8 @@ To reduce wall hits, `check.py` samples roof returns at least 2.5 ft inside the 
 
 The gate also checks door height and sill height. For a sill at least 7 ft above local ground, look at `upper_doors` in `gate.json`. An upper porch floor or a roof explicitly drawn as a deck can support the door. The platform must cover the threshold from 0.1 to 1.5 ft outward, allowing up to 0.14 ft for the jamb on each side. The drawn sill may sit from 0.2 ft below to 0.6 ft above the platform. These illustration tolerances allow for trim and reading error. Inspect the actual landing and the photo, especially where railings hide a sill. Ordinary roofs, ground slabs and guessed stoops cannot clear the warning.
 
+For a house read from several photos, inspect `photos` in `gate.json`. Each view scores the openings marked on that image. The summary gives the largest corner error and the lowest available outline and opening scores. At least three openings must be read across the building. A weak view still triggers review, even when another view fits well. `drape.png` pads narrower pictures so all of the side views line up.
+
 Known weak spots: recessed entries, angled footprints, facades behind trees, and roofs changed since the 2021 laser scan.
 
 ## Share the result
