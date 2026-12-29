@@ -520,6 +520,9 @@
       #droneBar kbd {display:inline-block;min-width:18px;margin-left:3px;padding:1px 4px;border:1px solid var(--edge);border-radius:5px;background:white;color:var(--ink);font:600 11px system-ui;text-align:center}
       #droneBar .droneActions {display:flex;gap:6px}
       #droneBar button {padding:8px 12px;min-height:36px;font-size:13px;background:#dfe9db;color:var(--pine);border-radius:9px;white-space:nowrap}
+      #droneBar #spotFlight[hidden] {display:none}
+      #droneBar #spotFlight[aria-pressed=true] {background:var(--pine);color:white}
+      @media (max-width:380px){#droneBar button{font-size:12px;padding:7px 8px}}
       #droneBar #droneLand {background:var(--pine);color:white}
       #dronePads {display:none}
       @media (any-pointer:coarse), (max-width:790px) {
@@ -1699,6 +1702,7 @@
                 <small id="stopSignNote">Estimated from 2014 City records and mapped stop lines. Current signs may differ.</small>
               </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
+              <label title="Illustrative air traffic based on Boston Logan activity by hour. Use Drone to watch a sample flight."><input id="airTraffic" type="checkbox" checked> Simulated flights</label>
               <label title="Simulated cars from City traffic counts, on streets across Cambridge. Not live."><input id="cars" type="checkbox"> Simulated traffic</label>
               <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
@@ -1992,7 +1996,7 @@
     </div>
     <section id="droneBar" class="card" aria-label="Drone" hidden>
       <dl><div><dt>Height</dt><dd><b id="droneHeight">0</b> ft</dd></div><div><dt>Away</dt><dd><b id="droneFar">0</b> ft</dd></div><div><dt>Speed</dt><dd><b id="droneSpeed">0</b> mph</dd></div><div><dt>Facing</dt><dd><b id="droneFacing">N</b></dd></div></dl>
-      <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="droneLand" type="button">Land</button></div>
+      <div class="droneActions"><button id="droneView" type="button">Drone's camera</button><button id="spotFlight" title="Watch a sample flight for 14 seconds. Use again for a different aircraft." type="button">Spot flight</button><button id="droneLand" type="button">Land</button></div>
       <p><kbd>W</kbd><kbd>S</kbd> up, down <kbd>A</kbd><kbd>D</kbd> turn <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> fly <kbd>Shift</kbd> fast</p>
     </section>
     <div id="dronePads" role="group" aria-label="Fly the drone">

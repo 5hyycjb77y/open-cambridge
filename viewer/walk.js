@@ -134,7 +134,9 @@ import { selectPilot, buildPilot, mountPilot, cityShapes } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
 import { frameBoat, frameRide, rideHeading, seatRide } from "./ride-camera.js";
-import { column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
+import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
+import { fleet } from "./flight-paths.mjs";
+import { AIR_CEILING, CEILING, column, droneCamera, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { farGround } from "./drone-ground.mjs";
 import { farCitySteps } from "./far-city.mjs";
@@ -1408,6 +1410,26 @@ const neighbors = neighborhood(OC_NEIGHBORS, (town, air) => Promise.all([
   }, () => null),
 ]).then(([data, map]) => runSlices(neighborSteps({ data, map, terrain, air, compact: innerWidth < 700 }), () => true)).finally(() => { dirty = true; }));
 // Drone: the visitor becomes a small camera drone over the same streets (viewer/drone.mjs).
+let flights, airTime = 0, airWait = 0, flightIndex = 0;
+function endFlyby() {
+  if (ride?.preview) {
+    delete ride.preview;
+    drone.group.visible = true;
+    $("spotFlight").textContent = "Spot flight";
+    $("spotFlight").setAttribute("aria-pressed", "false");
+    dirty = true;
+  }
+}
+function spotFlight() {
+  if (!ride?.drone || state.plain || !$("airTraffic").checked) return;
+  if (ride.preview) return endFlyby();
+  ride.preview = flyby(flightIndex++);
+  $("spotFlight").setAttribute("aria-pressed", "true");
+  $("spotFlight").textContent = "End flyby";
+  notice("Simulated flyby · " + fleet[ride.preview.event.type].name, 3000);
+  canvas.focus({ preventScroll: true });
+  dirty = true;
+}
 let drone = null, roofs = null, below = null, beyond = null, shownBlock = null;
 const droneRange = () => innerWidth < 700 ? 4500 : 9000;
 // On foot, on the bike or in a car the view runs down streets and over the river, so the rest of
@@ -1498,6 +1520,7 @@ function flyOff() {
 }
 function droneView() {
   if (!ride?.drone) return;
+  endFlyby();
   ride.seat = !ride.seat;
   ride.orbit = ride.elevation = 0;
   $("droneView").textContent = ride.seat ? "Outside view" : "Drone's camera";
@@ -1510,7 +1533,11 @@ function advanceDrone(dt) {
   const typing = document.activeElement?.matches?.("input, select, textarea");
   roofs.update(solids, before.x, before.y);
   below.update(before.x, before.y).catch(console.error);
-  const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey);
+  if (ride.preview) {
+    ride.preview.age += dt;
+    if (ride.preview.age >= 7 || stick.climb || stick.turn || stick.ahead || stick.side || ride.dragging) endFlyby();
+  }
+  const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true);
   if (toBridge(before, next, 1.4) < Infinity) Object.assign(next, { x: before.x, y: before.y, z: before.z, vx: 0, vy: 0, vz: 0 });
   // Streets are only mapped around Cambridge. Hold the drone at that edge. Boston is scenery
   // beyond the map, so the same limit applies there as over Somerville.
@@ -1523,7 +1550,11 @@ function advanceDrone(dt) {
     ride.edge = false;
     ride.road = road.dist;
   }
-  if (next.capped && !before.capped) notice("400 ft up, the usual legal limit for a drone.");
+  if (!ride.highNotice && next.z > CEILING + survey(next.x, next.y).land) {
+    ride.highNotice = true;
+    notice("High flight is simulated. Hold Shift to climb faster.");
+  }
+  if (next.capped && !before.capped) notice(AIR_CEILING + " ft · top of the simulated airspace.");
   ride.craft = next;
   ride.pose = { at: [next.x, next.y] };
   // The view turns with the drone. After a look around, it swings back behind once you fly on.
@@ -1547,6 +1578,11 @@ function advanceDrone(dt) {
 }
 const poseNormal = new T.Vector3();
 function poseDrone() {
+  const enabled = !state.plain && $("airTraffic").checked && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
+  $("spotFlight").hidden = !enabled;
+  if (!enabled) endFlyby();
+  drone.group.visible = !ride.preview;
+  if (ride.preview) return frameFlight(cam, ride.preview);
   const d = ride.craft, spot = survey(d.x, d.y), { floor } = column(spot, d.z);
   if (floor === spot.land && terrain.enabled) terrain.normalAt(d.x, d.y, poseNormal);
   else poseNormal.set(0, 1, 0);
@@ -1565,6 +1601,7 @@ function poseDrone() {
   cam.lookAt(target[0], target[2], -target[1]);
 }
 function landDrone(message, dropOff) {
+  endFlyby();
   const { pose, yaw, orbit } = ride;
   ride = null;
   drone.group.removeFromParent();
@@ -3606,8 +3643,9 @@ function draw() {
   const nearRiver = acrossTheRiver(cx, cy, roof);
   const overRiver = nearRiver && !!boston;
   const farther = farCity(s);
-  const far = nearRiver ? bostonFar() : ride?.drone ? droneRange() + 500 :
+  const groundFar = nearRiver ? bostonFar() : ride?.drone ? droneRange() + 500 :
     state.plain || roof ? 1450 : farther ? streetRange() + 500 : 2200;
+  const far = ride?.drone ? Math.hypot(groundFar, Math.max(0, Math.ceil(cam.position.y / 100) * 100 - 400)) : groundFar;
   if (cam.far !== far) {
     cam.far = far;
     cam.updateProjectionMatrix();
@@ -3633,6 +3671,8 @@ function draw() {
     const thin = !ride?.drone ? 0.0004 : innerWidth < 700 ? 0.00024 : 0.00013;
     city.fog.density += (Math.min(city.fog.density, thin) - city.fog.density) * out;
   }
+  if (ride?.drone && cam.position.y > 400)
+    city.fog.density = Math.min(city.fog.density, .88 / cam.position.y);
   if (overRiver) boston.update(city.fog.density, airy);
   neighbors.update({
     x: cx, y: cy, scene: city, show: !roof && !state.plain && !localView && !utilities.mode && !network.mode,
@@ -3643,6 +3683,13 @@ function draw() {
   skybox.position.copy(cam.position);
   // Recalculate for a new viewpoint, even if the clock is paused.
   if (timedLook && Math.hypot(cx - timedLook.x, cy - timedLook.y) > (ride?.trip ? 1000 : 30)) applyLighting();
+  const airOn = !state.plain && !utilities.mode && !network.mode && !(trains?.visible && trains.xray) && $("airTraffic").checked;
+  if (airOn) {
+    flights ??= airTraffic(city, pocket.matches);
+    flights.group.visible = true;
+    const night = timedLook?.nightFactor ?? liveLook?.nightFactor ?? (state.light === "blueHourEmber" ? .65 : 0);
+    flights.update(cam, airTime, city.fog.color, night, wet ? 1 : 0, ride?.preview);
+  } else if (flights) flights.group.visible = false;
   const tile = shadowTile(cx, cy);
   if (tile[0] !== shadowCenter[0] || tile[1] !== shadowCenter[1]) {
     shadowCenter = tile;
@@ -4447,6 +4494,15 @@ function frame() {
     if (streetWait >= interval) dirty = true;
     if (dirty) streetWait = 0;
   }
+  // Check the sky infrequently when no aircraft is in view. A passing
+  // flight must not make a stationary street view render continuously.
+  if (!document.hidden && !localView && !reducedMotion.matches) {
+    airTime += dt;
+    if (flights?.group.visible && (airWait += dt) >= (flights.active ? 1 / 18 : .4)) {
+      airWait = 0;
+      if (flights.active || flights.inFrame(cam, airTime)) dirty = true;
+    }
+  }
   moveWalker(dt);
   // Show each part of the far city as it is ready.
   if (beyond?.parent && beyond.userData.city?.tiles.length !== farTiles) dirty = true;
@@ -4569,6 +4625,8 @@ function syncRiver() {
     riverHour = riverNow.hour;
     riverSeconds = riverHour * 3600;
     riverSince = streetTime;
+    airTime = timedLook || isLive ? riverSeconds + new Date(timedLook ? tripSky ?? timeMachine.instant : Date.now()).getUTCSeconds()
+      : presetStart(riverHour);
   }
   riverLight = state.light;
   const key = [riverNow.wind.toFixed(1), Math.round(riverNow.from), riverNow.flow].join();
@@ -4675,6 +4733,7 @@ function showMode() {
   $("surfaces").checked = state.textured;
   $("surfaces").disabled = state.plain;
   $("activity").disabled = state.plain;
+  $("airTraffic").disabled = state.plain;
   $("raw").classList.toggle("on", state.plain);
   $("art").classList.toggle("on", !state.plain);
 }
@@ -6145,6 +6204,8 @@ function controls(locate) {
   $("flyDrone").onclick = $("carDrone").onclick = flyOff;
   $("droneLand").onclick = () => getOut("Back on foot.");
   $("droneView").onclick = droneView;
+  $("spotFlight").onclick = spotFlight;
+  $("airTraffic").onchange = () => { dirty = true; };
   for (const pad of $("dronePads").children) {
     const knob = pad.firstElementChild, side = pad.dataset.stick;
     const move = (e) => {
