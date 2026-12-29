@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import subprocess
 from collections import Counter
 from hashlib import sha256
@@ -16,6 +17,7 @@ from scan_yards import HERE, ROOFS, targets
 from aerial import WIDTH, address, group_by_cell
 from drive import Drives
 from fit import read, rectangle, rotation
+from grade import fit_at_grade
 from roof_colors import match, measure, patch
 from roof_fit import models, plane, top
 
@@ -27,17 +29,73 @@ def readings(selected):
     review = json.loads((HERE / "evidence.json").read_text())
     for key, entry in review.items():
         row = selected.get(int(key))
+        # An unresolved roof on a lot now excluded by another drawing
+        # stays excluded. Never disregard an active reading.
+        if not row and entry.get("omit"):
+            continue
         if not row or (entry["id"], entry["lot"]) != (row[1], row[3]):
             raise ValueError(f"Check the outbuilding and lot for {key}")
     return {int(k): v for k, v in review.items()}
 
 
+def band_color(finish):
+    if len(finish) != 1 or not re.fullmatch("[0-9a-f]{6}", finish[0]):
+        raise ValueError("A cover band needs its own color")
+    return finish[0]
+
+
+def ridge_bands(record, faces, base, center, angle):
+    """Fold a narrow cap over a single level ridge on a City gable."""
+    _, x, y, length, width, height, *finish = record
+    rgb = band_color(finish)
+    vertices = faces.reshape(-1, 3)
+    near_top = vertices[:, 2] >= vertices[:, 2].max() - 0.01
+    ends = np.unique(vertices[near_top, :2], axis=0)
+    if len(ends) != 2:
+        raise ValueError("Check the two ends of the ridge")
+    middle = ends.mean(axis=0)
+    direction = ends[1] - ends[0]
+    sighted = (center + [x, y]) @ rotation(angle)
+    if (
+        np.linalg.norm(sighted - middle) > 0.15
+        or np.linalg.norm(direction) < length + 0.1
+    ):
+        raise ValueError("Recheck the ridge span against the observation")
+    # Keep two extra decimals in tenths and milliradians. A cap aligned
+    # to the footprint alone can leave a strip of bare roof at the fold.
+    az = round(float(np.arctan2(direction[1], direction[0])) * 1000, 2)
+    across = np.array([np.sin(az / 1000), -np.cos(az / 1000)])
+    bands = []
+    for side in (-1, 1):
+        e, n = (middle + across * (side * width / 4)) * 10
+        box = [
+            round(float(e), 2),
+            round(float(n), 2),
+            az,
+            round(length * 10),
+            round(width * 5, 2),
+        ]
+        # The inner edges must actually meet. Check the full rectangles
+        # including that edge without expanding them beyond the ridge.
+        fit = plane(faces, box, base)
+        if not fit or fit[1] * side >= 0:
+            raise ValueError("Missing the two opposing roof planes")
+        bands.append(["band", *box, *fit, 1, round(height * 100), rgb])
+    return bands
+
+
 def place(record, faces, base, center, angle):
     """Fit the full span of a reading in the rotated roof frame."""
-    kind, x, y, count, depth, rise = record
+    kind, x, y, count, depth, rise, *finish = record
+    if kind == "band":
+        band_color(finish)
+    elif finish:
+        raise ValueError("Only bands can override the roof color")
+    if kind == "spot" and count != depth:
+        raise ValueError("A round mark needs equal spans")
     # Fit all ribs together including the two outer half seams. Test the
     # same rounded centers, widths and directions that Walk will draw.
-    if kind == "ribs":
+    if kind in ("ribs", "seams"):
         length = (count - 1) * rise + 0.18
     else:
         length = count
@@ -53,7 +111,9 @@ def place(record, faces, base, center, angle):
     matched = plane(faces, box, base, margin=0.025)
     if not matched:
         raise ValueError(f"Reading crosses a roof boundary at {box}")
-    return [kind, *box, *matched, count, round(rise * 100)]
+    if kind == "spot" and any(matched[:2]):
+        raise ValueError("A round mark needs a level roof")
+    return [kind, *box, *matched, count, round(rise * 100), *finish]
 
 
 def reviewed(b, record, frames):
@@ -79,9 +139,14 @@ def reviewed(b, record, frames):
         angle, center, _ = rectangle(ROOFS["footprint"](b))
         if angle != record["axis"]:
             raise ValueError("Footprint axis changed")
-        result.append(
-            [place(d, q[keep], base, center, angle) for d in record["readings"]]
-        )
+        details = []
+        for reading in record["readings"]:
+            args = (reading, q[keep], base, center, angle)
+            if reading[0] == "ridge":
+                details.extend(ridge_bands(*args))
+            else:
+                details.append(place(*args))
+        result.append(details)
     if "tones" in record:
         # The two weathered covers have different colors on either side
         # of the ridge. Require one unambiguous tone per drawn triangle.
@@ -193,29 +258,77 @@ def check_height(peak, points, drawn):
         return [np.median(old), np.median(new)]
 
 
+def panel_span(ends, width):
+    """Fit an estimated narrower panel inside the same paved approach."""
+    if width is None:
+        return ends
+    points = np.array(ends).reshape(2, 2)
+    center = points.mean(axis=0)
+    length = np.linalg.norm(points[1] - points[0]) / 100
+    if not 7.6 <= width < length:
+        raise ValueError("Check the clear width of the approach")
+    return (
+        np.rint(center + (points - center) * width / length)
+        .astype(int)
+        .ravel()
+        .tolist()
+    )
+
+
 def drawings(cache, flights):
     buildings, lots, selected = targets()
     review = readings(selected)
     meshes = {n: (v, f, base) for n, v, f, base in models(selected)}
-    fits = {}
+    # First read the terrain, including the highest corner, on the
+    # untouched envelope. Then render the proposed roof for an independent
+    # comparison at the same seat. A new mesh must not replace a grade fit.
+    graded = {
+        n: [entry["surface"], 0, 0]
+        for n, entry in review.items()
+        if entry.get("surface") and not entry.get("omit")
+    }
+    original = walls(graded) if graded else {}
+    fits, levels = {}, {}
     for n in selected:
         if review.get(n, {}).get("omit"):
             continue
         scan = np.load(cache / "outbuildings" / f"{n}.npy")
-        fit = read(buildings[n], scan, meshes.get(n))
+        if n in graded:
+            fit = fit_at_grade(buildings[n], scan, original[n])
+            if not fit or fit.form != review[n]["form"]:
+                raise ValueError(f"Review the terrain fit for {n}")
+            if fit.level:
+                levels[n] = fit.level
+        else:
+            fit = read(buildings[n], scan, meshes.get(n))
         if fit:
             fits[n] = fit
     roof = {n: [f.form, f.angle, f.rise] for n, f in fits.items()}
-    records = walls(roof)
+    records = walls({n: [*params, None, levels.get(n)] for n, params in roof.items()})
     fits = {n: fits[n] for n in records}
-    accuracy = []
+    accuracy, checked, count = [], [], 0
     for n, (_, drawn, _) in records.items():
-        if fits[n].rise:
+        if n in graded:
+            pair = fits[n].check(buildings[n][1], records[n])
+            if pair is not None:
+                checked.append(pair)
+                count += int(fits[n].test.sum())
+        elif fits[n].rise:
             error = check_height(buildings[n][1], fits[n].returns, drawn)
             if not error:
                 del fits[n]
             else:
                 accuracy.append(error)
+    if graded.keys() - fits.keys():
+        raise ValueError(f"Missing checked roofs: {graded.keys() - fits.keys()}")
+    if checked:
+        print(
+            len(checked),
+            "changed roofs,",
+            count,
+            "held-out returns, median error in feet",
+            np.median(checked, axis=0),
+        )
     if accuracy:
         print(
             len(accuracy),
@@ -234,14 +347,23 @@ def drawings(cache, flights):
     approaches = {}
     for n in fits:
         frames = records[n][0]
-        opening = drive.opening(buildings[n], lots[selected[n][2]], frames)
+        opening = drive.opening(
+            buildings[n],
+            lots[selected[n][2]],
+            frames,
+            review.get(n, {}).get("approach"),
+        )
         if opening:
-            approaches[n] = [*roof[n], opening]
+            width = review.get(n, {}).get("width")
+            approaches[n] = [*roof[n], panel_span(opening, width), levels.get(n)]
     doors = walls(approaches, check=True)
+    for n, record in review.items():
+        if ("width" in record or "approach" in record) and n not in doors:
+            raise ValueError(f"Recheck the driveway panel for {n}")
     print(len(approaches), "drive approaches", len(doors), "clear panels")
     paint = colors(buildings, fits, meshes, flights)
     for n, record in review.items():
-        if not record.get("omit"):
+        if not record.get("omit") and record.get("cover"):
             try:
                 paint[n] = reviewed(buildings[n], record, records[n])
             except (ValueError, KeyError) as error:
@@ -251,8 +373,10 @@ def drawings(cache, flights):
     for n in sorted(fits):
         _, city, i, _, _, _, parent, _ = selected[n]
         rows[n] = [city, i, parent, *roof[n], paint.get(n)]
-        if n in doors:
-            rows[n].append(doors[n])
+        if n in doors or n in levels:
+            rows[n].append(doors.get(n))
+        if n in levels:
+            rows[n].append(levels[n])
     return rows
 
 
