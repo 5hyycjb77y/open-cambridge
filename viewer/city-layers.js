@@ -4,6 +4,7 @@ import { outfallEvidence } from "../grid/outfalls.mjs";
 import { dispose } from "./dispose.js";
 import { transparentStreet } from "./river-cutaway.js";
 import { nearWire, overheadGeometry } from "./overhead.js";
+import { trolleyWires } from "./trolley-wires.mjs";
 import { cityFixtures } from "./city-fixtures.js";
 import waterfront from "../walk/memorial-park.json" with { type: "json" };
 import existing from "../walk/furniture.json" with { type: "json" };
@@ -208,7 +209,7 @@ export function networkViewer(scene,redraw,switchMode,lights){
   const filters=new Map();
   const inferred=$("networkInferred");
   inferred.onchange=()=>switchMode(mode);
-  let subset="",aerial,wires,wireKey,wireTerrain;
+  let subset="",aerial,wires,trolley,wireKey,wireTerrain;
   const wireBox=$("networkWire"), display=$("showWires");
   const choices=Array.from(document.querySelectorAll("[data-plan]"));
   for(const btn of choices)btn.onclick=()=>{subset=btn.dataset.plan;switchMode(mode);};
@@ -234,18 +235,23 @@ export function networkViewer(scene,redraw,switchMode,lights){
   function syncOverhead(s,enabled,street,terrain,previousMaterials){
     const show=enabled && wireBox.checked && (!mode || mode==="fixtures" || !off.has("street"));
     if(wires)wires.visible=!!show;
+    // Illustrative. Leave it out of the survey views.
+    if(trolley)trolley.visible=!mode;
     if(!aerial)return;
     const [i,j]=cellAt(s.x,s.y,aerial.width), key=i+","+j;
     if(wireKey!==key){
       wireKey=key;
       wireStatus();
-      dispose(wires,previousMaterials);wires=null;
+      dispose(wires,previousMaterials);wires=trolley=null;
     }
     // Utility sections use level ground. The terrain object itself survives toggles.
     const surface=!mode && terrain?.enabled ? terrain : null;
     if(!show || (wires && wires.userData.street===street && wireTerrain===surface))return;
     dispose(wires,previousMaterials);
-    wires=overheadGeometry(vicinity(aerial,i,j),street,surface);
+    const rows=vicinity(aerial,i,j);
+    wires=overheadGeometry(rows,street,surface);
+    trolley=trolleyWires(rows,surface);
+    if(trolley){trolley.visible=!mode;wires.add(trolley);}
     wireTerrain=surface;
     scene.add(wires);
   }
@@ -367,7 +373,7 @@ export function networkViewer(scene,redraw,switchMode,lights){
   function pick(ray){
     if(!mode || !block)return false;
     const meshes=block.children.filter(m=>m.visible);
-    if(wires?.visible)meshes.push(...wires.children);
+    if(wires?.visible)meshes.push(...wires.children.filter(m=>m!==trolley));
     let hit=ray.intersectObjects(meshes,false)[0];
     if(wires?.visible && (!hit || hit.distance>420))
       hit=nearWire(wires,ray,innerWidth<740?10:6,innerHeight);
