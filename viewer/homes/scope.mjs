@@ -3,11 +3,21 @@
 const finishes = new Set(["brick", "stone", "concrete", "shingle", "siding", "clapboard", "stucco"]);
 export const maxSpan=175;
 
+// A 2014 solid shifted off its footprint normally rules out a drawing.
+// Only this exact secondary cottage has an independently fitted shell.
+// The selector still checks the lot, its primary building and all claims.
+export function circleCottage(b) {
+  return b[4]===8007 && b[0]==="316-26" && b[1]===20.2 && !b.residential &&
+    b[5]?.length===1 && b[5][0].join()==="549,100" &&
+    b[6]?.join()==="2014-04-12,65.4,id+overlap,D-3,22.655" &&
+    b.box?.join()==="-7893.5,-902.7,-7857.4,-870.3";
+}
+
 export function residentialShell(b) {
   const model=b[6], record=b[7], material=record?.[0];
   if (b[2] !== "BLDG" || !b[1] || !b.housing || b.use !== "Residential" ||
       b.business || b.sharedSite || b[9] || !/^\d/.test(b.address) ||
-      !model || model[1]<70 || model[4]<10 || model[4]>=93 ||
+      !model || (model[1]<70 && !circleCottage(b)) || model[4]<10 || model[4]>=93 ||
       record?.[3]>Number(model[0].slice(0,4))) return false;
   const [w,s,e,n]=b.box;
   return Math.max(e-w,n-s)<=maxSpan && (material ? finishes.has(material) : model[4]<=61);

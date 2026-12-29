@@ -59,6 +59,23 @@ test("ignore continuous floor, missing lawns and asphalt-only blocks", () => {
   assert.equal(grow(new T.Group().add(square(lawn,.31),square("Sidewalks and footpaths",.39))),undefined);
 });
 
+test("illustrated paths cut only their occupied strips from a measured lawn", () => {
+  for (const compact of [false,true]) {
+    const g=new T.Group().add(square(lawn,.31),
+      square("Illustrated house walks",.356,-8,-6),
+      square("Illustrated entrance paving",.34,-2,2),
+      square("Illustrated gravel",.325,6,8));
+    const {roots}=grow(g,0,0,compact);
+    const sides=new Set();
+    for (const [x] of roots()) {
+      assert.ok(Math.abs(x)>2.349 && Math.abs(Math.abs(x)-7)>1.349);
+      sides.add(Math.sign(x)*(Math.abs(x)>7 ? 2 : 1));
+    }
+    assert.equal(sides.size,4);
+    dispose(g);
+  }
+});
+
 test("a measured turf cell stays put through a block change, leaving room around paths", () => {
   for (const compact of [false,true]) {
     const make = () => new T.Group().add(square(lawn,.31),square("Paths below bridges",.31,-10,0),

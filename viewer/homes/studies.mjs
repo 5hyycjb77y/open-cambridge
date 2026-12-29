@@ -11,6 +11,19 @@ function aberdeen(id, main, width, face, bearing, paint, floors, opt) {
 }
 
 export const studies = {
+  // Behind 1–2 on the same lot. The entry faces the first house.
+  8007:{
+    id:"316-26",addresses:[6180],main:0,bearing:268.456,
+    mesh:164955855,adjusted:true,cottage:true,lap:true,
+    paint:"d5cec0 f5edde 634938 424038",floors:[1.14],pattern:"plain",windows:[],
+  },
+  // 1–2 Brattle Circle. One of several buildings on the same lot.
+  // The two Master Address records attach to this particular wing.
+  8015:{
+    id:"316-13",addresses:[31866,31867],main:0,bearing:268.456,
+    mesh:786080047,adjusted:true,circle:true,lap:true,
+    paint:"a19784 f3e9d6 343034 252529",floors:[.98,11.65],pattern:"six",windows:[],
+  },
   // 22–24 Meacham Road. The 2023 and 2026 flights show the same
   // central path. A hedge hides the stair treads in both surveys.
   13297:{

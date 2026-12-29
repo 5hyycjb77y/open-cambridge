@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { tileAt, unpack } from "./summer-light.mjs";
+import { streetContact } from "./street-contact.mjs";
 import { graphicsMode } from "./summer-preview.mjs";
 import { performanceBudget } from "./summer-performance.mjs";
 const file = name => readFileSync(new URL("../walk/summer/" + name, import.meta.url));
@@ -228,4 +229,29 @@ test("A cancelled daylight response cannot overwrite a newer twilight request", 
   assert.equal(field.uniforms.lightReady.value,1);
   assert.equal(paints,1);
   current.dispose();
+});
+
+test("Only a view with a light field installs the field shader and its uniforms", () => {
+  const scene={}, camera=new PerspectiveCamera();
+  let material;
+  const renderer={
+    getDrawingBufferSize: v=>v.set(780,1688),
+    getPixelRatio: ()=>2,
+    getRenderTarget: ()=>null,
+    setRenderTarget() {},
+    render(obj) { if (obj!==scene) material=obj.material; },
+  };
+  for (const summer of [null, summerLight(()=>{})]) {
+    const pass=streetContact(renderer,{summer});
+    pass.draw(scene,camera);
+    if (summer) {
+      assert.match(material.fragmentShader,/col=afternoonLight\(col,P\);/);
+      assert.match(material.fragmentShader,/vec3 afternoonLight\(/);
+      assert.equal(material.uniforms.lightReady,summer.uniforms.lightReady);
+    } else {
+      assert.doesNotMatch(material.fragmentShader,/afternoonLight/);
+      assert.equal(material.uniforms.lightReady,undefined);
+    }
+    pass.dispose();
+  }
 });

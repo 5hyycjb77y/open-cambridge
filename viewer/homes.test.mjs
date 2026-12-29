@@ -45,7 +45,8 @@ test("No selected rows in the reserve. Each elevation cites its public evidence"
     const record=exteriorSource(row);
     assert.equal(new URL(record.url).protocol,"https:");
     assert.ok(record.note.includes("estimates"));
-    if (kind!=="hri") assert.ok(record.url.endsWith("/"+id));
+    if (kind==="plan") assert.equal(record.url,"https://www.cambridgema.gov/specialpermits/pb"+id);
+    else if (kind!=="hri") assert.ok(record.url.endsWith("/"+id));
   }
 });
 

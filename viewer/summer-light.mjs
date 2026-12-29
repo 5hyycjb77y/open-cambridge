@@ -177,7 +177,8 @@ export function summerLight(refresh) {
     failed="";
   }
   return {
-    uniforms,
+    // The shared contact pass only needs this shader in Walk.
+    fieldShader, uniforms,
     get settling() { return settling; },
     prepare(x,y,key="day",sky=null) {
       request(select(x,y,lightPhase(key,sky) ? "twilight" : "summer"));
