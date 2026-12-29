@@ -12,7 +12,11 @@ export const hospitalYard = {
   floors: 1,
   bearing: 272.313,
   frontWidth: 19.816,
-  height: 13.7,
+  // The mapped 13.7 ft is already the high edge. Keep the pitched
+  // silhouette at distance without claiming a different building height.
+  sourcePeak: null,
+  sourceDate: null,
+  keepSilhouette: true,
   minW: 2.25,
   minH: 5,
   surveyBase: 16.73225,

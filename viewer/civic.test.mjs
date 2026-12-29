@@ -3758,6 +3758,12 @@ test("the West Garage yard shelter keeps the mapped ring and pitches away from t
   const { model, display, study, b } = rows.get(15609);
   assert.equal(b[6], null);
   assert.equal(study.canopy, true);
+  assert.equal(study.height, undefined);
+  assert.equal(study.keepSilhouette, true);
+  assert.equal(districtStudy(b.with(1, 13.9)), undefined);
+  assert.equal(districtStudy(b.with(6, ["2018-04-12", 90, "id+overlap", "E-1", 13.7])), undefined);
+  const [x, y] = b.box;
+  assert.equal(districtSites([b], x - 760, y, true, () => false).get(15609), study);
   assert.notEqual(display.vertices, model.vertices);
   assert.deepEqual(display.index, model.index);
   assert.equal(display.vertices.length, 45 * 3);
