@@ -1,4 +1,5 @@
 import { portrait, pupil } from "./portrait.mjs";
+import { coachwork, vehicleFinish } from "./coachwork.mjs";
 // Illustrative street actors for Open Cambridge. Geometry uses feet.
 // Local coordinates are [right, up, forward]. North is Three.js -Z.
 // Reuse actors by ID across frames. Phase is a stride or crank rotation in cycles.
@@ -30,7 +31,7 @@ const paint = [
   0x2c333a, 0xc6cdc9, 0xb6a486,
 ];
 const actors = new WeakMap();
-let material,
+let material, carMaterial,
   users = 0;
 function rng(seed) {
   let n = 1977;
@@ -71,6 +72,17 @@ function model(axles) {
       point(e);
       ix.push(i, i + 2, i + 3);
     }
+  }
+  function shell(points, indices, width, height, length, col) {
+    const base = p.length / 3, t = rgb(col);
+    for (let i = 0; i < points.length; i += 3) {
+      const y = points[i + 1] * height / 1000;
+      p.push(points[i] * width / 1000, y, points[i + 2] * length / 1000);
+      const shade = col === PAINT_MARK || col === 0x324854 || col === red || col === lens
+        ? 1 : .62 + .38 * Math.min(1, Math.max(0, y / 2.6));
+      c.push(t.r * shade, t.g * shade, t.b * shade);
+    }
+    for (const i of indices) ix.push(base + i);
   }
   function link(a, b, col) {
     for (let i = 0; i < a.length; i++) {
@@ -205,12 +217,12 @@ function model(axles) {
       c.push(t.r * light, t.g * light * (1 - .52 * lip), t.b * light * (1 - .37 * lip));
     }, (a, b, d) => ix.push(start + a, start + b, start + d), true, detailed);
   }
-  return { features, face, link, cap, box, end, side, tube, profile, moving, finish, axles, count: () => p.length / 3 };
+  return { shell, features, face, link, cap, box, end, side, tube, profile, moving, finish, axles, count: () => p.length / 3 };
 }
 
 function wheel(g, x, y, z, r, w, s, fleet = false) {
   const start = g.count();
-  const n = fleet ? 14 : 12;
+  const n = fleet ? 14 : r > 1.18 ? 24 : 12;
   function rim(offset, radius) {
     const pts = [];
     for (let i = 0; i < n; i++) {
@@ -274,18 +286,22 @@ function withHubs(build) {
 // A plain body for a known kind of car. Its paint is PAINT_MARK, so one shape can be tinted
 // for every car that shares it.
 export const PAINT_MARK = 0xff00ff;
-export function bodyGeometry(shape) {
+export function bodyGeometry(shape, close = false) {
+  if (close && ["sedan", "suv", "fastback"].includes(shape))
+    return withHubs(g => coachwork(g, shape, PAINT_MARK, wheel));
   return withHubs((g) => (shape === "truck" ? freight(g, rng("truck"), false, true) : car(g, rng("car"), shape)));
 }
 
 // Wrapped body cross sections, roof pillars and glazing keep the silhouette
 // legible at a low camera angle and from the intersection overview.
-function car(g, random, shape) {
+function car(g, random, shape, detailed = true) {
   const { face, box, end, side, tube } = g;
   const chosen = choose(random, paint),
     rolled = Math.floor(random() * 4),
     body = shape ? PAINT_MARK : chosen,
     variant = shape ? { sedan: 0, wagon: 3 }[shape] ?? 1 : rolled;
+  if (!shape && detailed)
+    return coachwork(g, ["sedan", "suv", "fastback", "sedan"][rolled], chosen, wheel);
   const pickup = shape === "pickup", van = shape === "van";
   const high = variant === 1 || variant === 2,
     wagon = variant !== 0,
@@ -366,6 +382,17 @@ function car(g, random, shape) {
     end(7.717, s * 2.44, h - 1.13, 0.22, 0.21, amber);
     end(-7.7, s * 2.02, h - 0.86, 1.24, 0.47, red);
     end(-7.714, s * 1.82, h - 0.89, 0.54, 0.13, bright);
+  }
+  if (van || pickup || shape === "wagon") {
+    // Keep the measured class length and the cargo silhouette.
+    for (const s of sides) {
+      box(s * 2.87, h + .25, 3.21, .52, .21, .14, dark);
+      box(s * 3.16, h + .32, 3.1, .34, .39, .39, body);
+      end(2.896, s * 3.16, h + .32, .28, .32, sky);
+      side(s * 3.065, 1.08, 0, .094, 6.85, steel);
+      for (let j = 0; j < 3; j++) end(-7.721, s * 2.02, h - 1.02 + j * .118, 1.14, .034, red);
+      if (van) side(s * 3.069, h - .39, -3.29, .073, 5.28, dark);
+    }
   }
   end(7.711, 0, h - 1.22, 2.62, 0.68, dark);
   for (let j = 0; j < 3; j++) end(7.722, 0, h - 1.04 - j * 0.17, 2.53, 0.039, steel);
@@ -776,14 +803,18 @@ export function createActor(kind, id = 0, detailed = true) {
     body = person(g, random, kind === "bike", detailed);
     if (kind === "ped") actor.scale.setScalar(0.915 + 0.166 * random());
   } else if (kind === "bus") bus(g, random);
-  else if (kind === "car") car(g, random);
+  else if (kind === "car") car(g, random, null, detailed);
   else freight(g, random, kind === "articulated");
   if (!material) {
     material = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
     material.userData.shared = true;
   }
   users++;
-  const mesh = new T.Mesh(g.finish(), material);
+  if (kind === "car" && !carMaterial) {
+    carMaterial = vehicleFinish(material.clone());
+    carMaterial.userData.shared = true;
+  }
+  const mesh = new T.Mesh(g.finish(), kind === "car" ? carMaterial : material);
   mesh.name = kind;
   mesh.castShadow = mesh.receiveShadow = true;
   actor.add(mesh);
@@ -834,6 +865,8 @@ export function disposeActor(actor) {
   actors.delete(actor);
   if (--users === 0) {
     material.dispose();
+    carMaterial?.dispose();
+    carMaterial = null;
     material = null;
   }
 }
