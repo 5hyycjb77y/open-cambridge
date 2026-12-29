@@ -1,3 +1,5 @@
+import { houseMesh } from "./survey-shell.mjs";
+
 // 1 and 2 Brattle Circle, one secondary solid on 246A-59. The photographed
 // porch faces west. In local feet x runs south across it, y runs east and
 // z starts at the same Walk seat as the City tile. Do not move that tile.
@@ -22,27 +24,7 @@ export const bayLip=[[40.25,27.13],[43.04,31.15],[43.04,36.64],[40.55,39.41],[40
 // Both surveyed buildings share the turnaround's local axes. Emit
 // independent indexed solids so that their bases and picks stay separate.
 export function circleMesh(floor) {
-  const vertices=[], index=[];
-  function face(...pts) {
-    const first=vertices.length/3;
-    for (const [x,y,z] of pts) vertices.push(...circlePoint(x,y),floor+z);
-    for (let i=2;i<pts.length;i++) index.push(first,first+i-1,first+i);
-  }
-  function wall(a,b,low=0,end=low) {
-    const left=[a[0],a[1],low], right=[b[0],b[1],end];
-    if (a[2]-low>.0001) face(left,b,a);
-    if (b[2]-end>.0001) face(left,right,b);
-  }
-  function run(points,low=0) {
-    for (let i=1;i<points.length;i++) wall(points[i-1],points[i],low);
-  }
-  function roof(a,b,f,h,z) {
-    face([a,f,z(a,f)],[b,f,z(b,f)],[b,h,z(b,h)],[a,h,z(a,h)]);
-  }
-  function finish() {
-    return {vertices:new Float64Array(vertices),index:new Uint32Array(index),floor};
-  }
-  return {face,wall,run,roof,finish};
+  return houseMesh(floor,circlePoint);
 }
 
 // Build the visible pitches separately. Each dormer runs back to its

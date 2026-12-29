@@ -9,11 +9,11 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,141 are eligible and 3,034 emit a detail,
+December 23, 2026 snapshot, 3,141 are eligible and 3,035 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
-- Of 122 elevations in `studies.mjs`, 121 refer to exterior photographs
+- Of 124 elevations in `studies.mjs`, 123 refer to exterior photographs
   and one uses a proposed elevation. 61 use the porch study renderer.
   The balconies and lower landing at 85 Sherman have
   their own drawing. `openings.mjs` gives façade coordinates in
@@ -24,14 +24,17 @@ The groups below overlap.
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
   265 Norfolk lot. Two more secondary buildings have separate address
-  records on [Brattle Circle](#brattle-circle). The pointers do not
-  assign a door to a unit.
-- 2,114 buildings have roof color estimates from paired flights or
-  reviewed exceptions. 186 roofs have panels. The 2018 survey provides
+  records on [Brattle Circle](#brattle-circle). Two more points locate
+  [52 Holworthy and 25 Homer](#holworthy-street-and-homer-avenue).
+  The pointers do not assign a door to a unit.
+- 2,116 buildings have roof color estimates from paired flights or
+  reviewed exceptions. The panel index covers 186 roofs. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
-  estimated from major joints or rail spacing in newer images. 52
-  openings are drawn as roof lights, plus three in the Brattle Circle
-  drawing. Lidar projections are capped shapes
+  estimated from major joints or rail spacing in newer images. The
+  separate Holworthy drawing adds 18 estimated positions and an
+  undivided dark bank. 52 openings are drawn as roof lights, plus
+  three on Brattle Circle and two probable lights on Holworthy.
+  Lidar projections are capped shapes
   of uncertain purpose. Neither installations nor capacities are certified.
 - 19 upper roofs have a measured height correction in Illustrated.
   `roof-levels.json` identifies the exact mesh, parcel links, original
@@ -361,6 +364,69 @@ around the glass. The seven camera values follow `building-models/solve.py`
 in the local axes above. Project to the cropped width and height, then add
 the crop origin and the vertical offset of the principal point.
 
+### Holworthy Street and Homer Avenue
+
+[52 Holworthy Street](../../walk.html#F_750580_2962231~roof~row-8177)
+is the street house, row 8177. Point 8616 links it to City ID 279-57.
+The parcel label, 50 Holworthy, matches the separate house behind it
+(point 8615, row 8131). From [the east sidewalk](../../walk.html?light=day#point=-10325,-763)
+look west toward the bay. A tree hides the entry from straight ahead.
+The [Historical Commission inventory](https://cdash.cambridgema.gov/s/cdash/item/59664)
+shows the door, sidelight and lower rail. A [later view along the drive](https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/88holworthystbza214584documents.pdf#page=18)
+shows the two angled bays and the upper side window. The rear sash,
+landing details and colors are estimates. Both stairs require their
+own mapped outlines. The narrower side flight clears fence 8592.
+
+The two ridges stand 31.715 and 17.654 ft above the Walk base. Using
+the same alternating 3 ft squares as at Brattle Circle, take single
+class 6 returns over 6 ft above the base, at least 1.5 ft inside the
+footprint. Of 862 check returns the City mesh covers 838 and the
+drawing covers all 862. On the common 838 the median absolute height
+difference falls from 1.695 to 0.066 ft and the 90th percentile from
+2.382 to 0.238 ft. A point on a bay can sit under a higher overhang.
+For the two caps alone, 30 front and 18 side returns between 12 and
+15 ft land on the drawn slopes with respective median differences
+of 0.13 and 0.10 ft. These smaller checks include fitting points.
+The panel seams appear in the 2023 and 2026 City flights. The rear bank
+is less clear. The old chimney could not be located in the newer flights.
+
+[25 Homer Avenue](../../walk.html#F_751335_2962190~roof~row-8137)
+is row 8137, City ID 274-38, point 5856 on the 25–31 lot. The
+[front view](https://www.redfin.com/MA/Cambridge/25-Homer-Ave-02138/unit-32/home/146075163)
+and [corner view](https://www.compass.com/homedetails/25-Homer-Ave-Unit-26-Cambridge-MA-02138/1Y7NY8_pid/)
+show the shuttered pair, narrow stair lights and lobby. The
+[Commission inventory](https://cdash.cambridgema.gov/s/cdash/item/59716)
+shows the door on the drive and the larger side windows. The far stack
+is indistinct. The opposite wall, rear glass and door under the rear
+canopy follow the visible pattern and the notch in the parking outline.
+The drawing leaves the adjacent block and the fence in place.
+
+The 2021 scan has no class 6 roof sample here. Narrow bands of other
+returns follow the walls, though many are classified as vegetation.
+Together with the aerials they suggest moving the 2010 shell 0.68 ft
+across the front and 1.24 ft back, increasing the latter shift by
+0.0112 ft per foot of depth. The seated deck and nearby ground both
+differ from the scan by about 2.3 ft. All original heights above the
+base remain intact. The canopies use 12 front and 32 rear returns
+relative to local grade. Four small roof projections recur across the
+flights. Their heights, finishes and the low border plantings are
+estimates. The projections have no assigned use.
+
+Run `node --test viewer/holworthy-homer.test.mjs` to project the glazing
+into the [four reference views](evidence/holworthy-homer.json). Each
+crop gives left, top, width and height before scaling to the listed size.
+The two inventories and the drive use the camera convention above in
+local feet from the old front corners, x along the front, y toward the
+back, z up. The later Homer front uses a 3 × 3 transform of (x, z, 1)
+only. Divide the first two coordinates by the third for image pixels.
+The 52 center comparisons cover 88 panes in 45 groups. Median offsets
+are 2.39 px in the Holworthy inventory, 2.65 along the drive, 1.98 in
+the Homer inventory and 1.97 on the later front. The Holworthy upper
+side window in the 1973 view is shorter and misses by 14.91 px. The
+drawing follows the later view. All other offsets are under 6 px.
+These checks informed the drawings. Neither has an independent
+whole-building accuracy result.
+
 ### Roof heights
 
 On sloping lots the lowest wall and the seated ground can differ by
@@ -392,7 +458,7 @@ ridge. Eight elevated laser returns support its position and height.
 
 ## Sources and limits
 
-Checked December 27, 2026, with Brattle Circle added December 29.
+Checked December 27, 2026, with Brattle Circle, Holworthy and Homer added December 29.
 No photographs or lidar tiles ship with the
 viewer. Source hashes refer to the inputs used for reading, not to the
 HTML around them.

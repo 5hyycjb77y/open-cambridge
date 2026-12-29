@@ -11,6 +11,19 @@ function aberdeen(id, main, width, face, bearing, paint, floors, opt) {
 }
 
 export const studies = {
+  // The street house is 52. Point 8615 belongs to 50 behind it.
+  8177:{
+    id:"279-57",addresses:[8616],main:0,bearing:77.366,
+    mesh:4101396734,adjusted:true,holworthy:true,lap:true,
+    paint:"bdc3a9 f5f3e8 43473e f6f6f0",floors:[2.54,12.8],pattern:"plain",windows:[],
+  },
+  // 25 Homer Avenue on the parcel labelled 25–31. The smaller block
+  // across the side drive has its own model and entrance.
+  8137:{
+    id:"274-38",addresses:[5856],main:2,bearing:263.656,
+    mesh:3919165989,adjusted:true,homer:true,masonry:"#b6c2c4",
+    paint:"955042 4a4443 372f2e f2eee5",floors:[.2,8.75,17.22,25.68],pattern:"plain",windows:[],
+  },
   // Behind 1–2 on the same lot. The entry faces the first house.
   8007:{
     id:"316-26",addresses:[6180],main:0,bearing:268.456,
