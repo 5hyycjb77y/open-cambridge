@@ -125,7 +125,7 @@ function workCard(w, data) {
     facts: facts.filter(([, v]) => v),
     photo: photo && { page: photo, picture: photo + "?mw=640", alt: "City photo of " + w.title + " by " + w.artist, label: "View City photo" },
     note: indoors ? "This work is inside. Check with the building before visiting."
-      : w.plate ? "The bronze circle shows the recorded diameter. Its finish and placement are illustrative."
+      : w.plate ? "The City gives the recorded diameter. The photo shows the relief."
       : "The marker shows the City's mapped spot, not the work itself." + (photo ? " The photo shows the work." : ""),
     more: { title: "Arts Council record", rows: rows.filter(([, v]) => v), notes, links: links.filter(([, v]) => v),
       footer: "Cambridge GIS, PDDL. Layer updated " + longDate(data.sources.works.updated) + ", read " + longDate(data.checked) + "." },
@@ -133,7 +133,11 @@ function workCard(w, data) {
 }
 
 // Plain data for the card. The top holds what a passerby wants. more waits in a closed drawer.
-export const cardFor = (item, data) => (item.poem ? poemCard : workCard)(item.record, data);
+export function cardFor(item, data) {
+  const card = (item.poem ? poemCard : workCard)(item.record, data);
+  if (item.illustration) card.note = item.illustration;
+  return card;
+}
 
 // The other view of the same thing. Indoor works have no place on the street.
 export function artLinks(item, toWalk) {

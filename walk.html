@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script defer src="walk/app.js?v=f917bc7061" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=bcd3e17d73" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -1490,6 +1490,98 @@
       #layerLinks a{color:inherit;font-size:14px}
       body:has(#networkPanel:not([hidden])) #underStreet{display:none}
       @media(max-height:960px),(max-width:740px){body:has(#networkPanel:not([hidden]) #networkFold[aria-expanded=true]) #map{display:none}}
+      /* My commute: a form on the left, then a small bar of controls during the trip. */
+      #commute {position:fixed;left:20px;top:92px;z-index:5;display:block;width:300px;max-height:calc(100dvh - 285px);overflow:auto;overscroll-behavior:contain;padding:10px 14px 12px;font-size:13px;outline:none}
+      #commute button {padding:6px 11px;min-height:32px;font-size:13px;background:#dfe9db;color:var(--pine)}
+      #commute button:hover {background:#d2e4dc}
+      #commute button:disabled {cursor:default;opacity:.6}
+      #commute :is(#commuteStart,#commutePause,#commuteAgain,[aria-pressed=true]) {background:var(--pine);color:white}
+      #commute :is(#commuteStart,#commutePause,#commuteAgain):not(:disabled):hover {background:var(--ink)}
+      #commute p {margin:0;line-height:1.35}
+      #commute #commuteOff {background:none;color:inherit;margin-right:-6px}
+      #commute #commuteOff:hover {background:#dceae3}
+      #commute .commuteEnds {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 8px;margin-top:6px}
+      .commuteEnds label,.commuteWhen label,#commute legend {font-weight:600;color:#475566}
+      .commuteEnds div {grid-column:2;position:relative}
+      #commute #commuteSwap {grid-area:1/3/3/4;align-self:center;padding:6px 9px;font-size:16px}
+      #commute :is(input:not([type=radio]),select) {width:100%;min-width:0;min-height:36px;padding:7px 9px;font:inherit;font-weight:600;
+        color:var(--ink);border:1px solid #26375232;border-radius:8px;background:#fffaf1;text-overflow:ellipsis}
+      #commute :is(input,select):focus-visible {outline:3px solid #176e7b}
+      #commute input[aria-invalid=true] {border-color:#9b362c}
+      #commute input::placeholder {color:#526678;opacity:1;font-weight:500}
+      #commute ul {position:absolute;left:0;right:-44px;top:calc(100% + 4px);z-index:2;margin:0;padding:4px;list-style:none;max-height:196px;overflow:auto;
+        overscroll-behavior:contain;background:var(--paper);border-radius:10px;box-shadow:var(--shade)}
+      #commute li {padding:8px 9px;border-radius:7px;cursor:pointer;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+      #commute li:is(:hover,[aria-selected=true]) {background:#d2e4dc}
+      #commute li[data-here] {color:var(--pine)}
+      #commute fieldset {display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border:0;margin:10px 0 0;padding:0;min-width:0}
+      #commute legend {padding:0;margin-bottom:4px}
+      #commute fieldset label {position:relative;cursor:pointer}
+      #commute fieldset input {position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+      #commute fieldset span {display:grid;place-items:center;min-height:34px;border-radius:9px;background:#e9f1ea;font-weight:600}
+      #commute fieldset label:hover span {background:#d2e4dc}
+      #commute fieldset input:checked + span {background:var(--pine);color:white}
+      #commute fieldset input:focus-visible + span {outline:2px solid #1b62c4;outline-offset:3px}
+      .commuteWhen {display:flex;align-items:center;gap:8px;margin-top:10px}
+      .commuteWhen label {white-space:nowrap}
+      #commute #commuteTime {flex:1.15 1 0}
+      #commuteTime::-webkit-calendar-picker-indicator {margin-left:0}
+      #commute #commuteDay {flex:1 1 0;padding-inline:7px 2px}
+      #commuteInfo {display:grid;align-content:center;min-height:42px;margin:8px 0;color:#475566}
+      #commuteTotal {display:block;font-size:17px;line-height:1.25;color:var(--ink)}
+      #commuteInfo[data-problem] {color:#9b362c}
+      #commute #commuteRetry {width:100%;margin-bottom:6px}
+      #commute #commuteStart {width:100%;min-height:40px;font-size:14px}
+      #commute small {display:block;margin-top:7px;color:#5b6675;line-height:1.35}
+      #commuteStreet {font-size:16px;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      :is(#commuteClock,#commuteLeft,#commuteSpeed) {font-variant-numeric:tabular-nums;white-space:nowrap}
+      #commuteClock {font-weight:600}
+      #commuteBar {height:8px;margin:8px 0;border-radius:8px;background:#d2e4dc;overflow:hidden}
+      #commuteBar i {display:block;height:100%;background:var(--pine);transform-origin:left;transform:scaleX(0)}
+      .commuteLine {display:flex;justify-content:space-between;gap:8px;color:#475566}
+      :is(#commuteSlow,#commuteTraffic):not(:empty) {padding-top:6px;color:#5b6675}
+      #commuteRates {display:flex;gap:5px;margin-top:10px}
+      #commuteRates button {flex:1;padding-inline:4px}
+      .commuteActions {display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+      #commuteDone .commuteActions {grid-template-columns:repeat(3,1fr);margin-top:10px}
+      #commuteDone p {color:#475566}
+      #commuteArrived {display:block;font-size:17px;line-height:1.3;color:var(--ink)}
+      body:has(#commute:not([hidden])) :is(#carPanel,#walkerPanel,#walkerCard,#squareBar,#localBar,#placeBar),
+      body:has(#detail:not([hidden])) #commute[data-view=setup],
+      body:has(#commute:not([hidden]):not([data-view=setup])) :is(#nav,#junction,#timeMachine,#liveWeather) {display:none}
+      /* A building picked during the trip opens on the other side. */
+      body:has(#commute:not([hidden]):not([data-view=setup])) #detail {left:auto;right:20px}
+      @media(max-width:790px),(pointer:coarse) {
+        #commute :is(button,input:not([type=radio]),select,fieldset span,#commuteStart) {min-height:44px}
+        #commute :is(input:not([type=radio]),select) {font-size:16px}
+        #commute :is(#commuteOff,#commuteSwap) {min-width:44px}
+        #commute li {display:flex;align-items:center;min-height:44px;font-size:15px}
+      }
+      @media(max-width:790px) {
+        #commute {left:10px;right:10px;top:112px;width:auto;max-height:calc(100dvh - 240px);padding:6px 12px 10px}
+        #commute legend {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+        #commute .commuteEnds {margin-top:0}
+        #commute fieldset,.commuteWhen {margin-top:8px}
+        #commuteInfo {margin:6px 0}
+        #commute small {margin-top:5px}
+        body:has(#commute:not([hidden])) :is(#nav,#junction,#timeMachine) {display:none}
+        body:has(#commute:not([hidden])) #map {bottom:14px}
+        /* The trip sits under the street, with the route map in the top corner. */
+        #commute:not([data-view=setup]) {top:auto;bottom:max(10px,env(safe-area-inset-bottom));max-height:44dvh;padding:9px 12px 10px}
+        body:has(#commute:not([hidden]):not([data-view=setup])) #map {top:112px;bottom:auto}
+        body:has(#commute:not([hidden]):not([data-view=setup])) #detail {left:10px;right:auto;max-height:calc(100dvh - 340px)}
+        body:has(#commute:not([hidden])) #notice {bottom:225px}
+        #commuteBar {margin:6px 0}
+        #commuteRates {margin-top:7px}
+        #commuteTrip .commuteActions {grid-template-columns:repeat(4,auto)}
+        #commuteTrip .commuteActions button {padding-inline:6px}
+      }
+      @media(max-height:530px) and (min-width:600px) {
+        #commute {width:340px;right:auto;max-height:calc(100dvh - 104px)}
+        body:has(#commute:not([hidden])) :is(#nav,#junction) {display:none}
+        #commute:not([data-view=setup]) {top:auto;bottom:12px;max-height:calc(100dvh - 80px)}
+        body:has(#commute:not([hidden])) #map {left:372px;top:auto;bottom:14px}
+      }
       </style>
     <link rel="stylesheet" href="viewer/trips.css?v=20261226-transit" />
   </head>
@@ -1550,6 +1642,7 @@
           <div id="places"></div>
           <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
           <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
+          <a href="#" id="commuteOpen">My commute <span>→</span></a>
           <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
         </nav>
@@ -1593,7 +1686,7 @@
             <label><input id="mouseLook" type="checkbox"> Capture mouse on click (Esc to exit)</label>
             <div id="citySettings">
               <div id="layerLinks"><button id="networkShow" type="button">Street layers</button><a href="grid/">City grid ↗</a></div>
-              <label><input id="showWires" type="checkbox" checked> Utility poles and surveyed wires</label>
+              <label><input id="showWires" type="checkbox" checked> Utility poles and wires</label>
               <label><input id="grade" type="checkbox" checked> Film contrast</label>
               <label><input id="textures" type="checkbox" checked> Brick and clapboard detail</label>
               <label title="Illustrated buildings, waterfront and paths. Geometry retains the city records."><input id="memorial" type="checkbox" checked> Memorial Drive details</label>
@@ -1810,6 +1903,50 @@
       <div id="carDetail" hidden><span id="carLabel">Simulated car · </span><b id="carStatus"></b><dl id="carRows"></dl>
         <div class="carActions"><button id="carRide" type="button">Ride along</button><button id="carTake" type="button">Take the wheel</button><button id="carOut" type="button">Get out</button><button id="carView" type="button">Outside view</button><button id="carDrone" type="button" title="Leave the car and fly a camera drone from here">Drone</button><button id="carClear" type="button">Clear selection</button></div></div>
       <small>Simulated from City counts, crash and tow records and Census commuting totals. Not live, and not real cars or people. <a href="traffic/" id="carMap">Traffic map →</a></small>
+    </section>
+    <section id="commute" class="card" aria-label="My commute" data-view="setup" tabindex="-1" hidden>
+      <div id="commuteSetup">
+        <div class="walkerHead"><strong>My commute</strong><button type="button" id="commuteOff" aria-label="Close My commute">✕</button></div>
+        <div class="commuteEnds">
+          <label for="commuteFrom">From</label>
+          <div><input id="commuteFrom" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="commuteFromList" aria-describedby="commuteMessage" placeholder="Search an address" autocomplete="off" spellcheck="false">
+            <ul id="commuteFromList" role="listbox" aria-label="Places to start" hidden></ul></div>
+          <label for="commuteTo">To</label>
+          <div><input id="commuteTo" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="commuteToList" aria-describedby="commuteMessage" placeholder="Search an address" autocomplete="off" spellcheck="false">
+            <ul id="commuteToList" role="listbox" aria-label="Places to end" hidden></ul></div>
+          <button type="button" id="commuteSwap" aria-label="Swap start and end" title="Swap start and end">⇅</button>
+        </div>
+        <fieldset id="commuteModes">
+          <legend>Travel by</legend>
+          <label><input type="radio" name="commuteMode" value="walk" checked><span>Walk</span></label>
+          <label><input type="radio" name="commuteMode" value="bike"><span>Bike</span></label>
+          <label><input type="radio" name="commuteMode" value="drive"><span>Drive</span></label>
+        </fieldset>
+        <div class="commuteWhen">
+          <label for="commuteTime">Leave at</label><input id="commuteTime" type="time" value="08:00" required aria-describedby="commuteMessage">
+          <select id="commuteDay" aria-label="Day"><option value="weekday" selected>Weekday</option><option value="saturday">Saturday</option><option value="sunday">Sunday</option></select>
+        </div>
+        <div id="commuteInfo" role="status">
+          <p id="commuteSummary" hidden><b id="commuteTotal"></b> <span id="commuteArrive"></span></p>
+          <p id="commuteMessage">Choose a start and an end.</p>
+        </div>
+        <button type="button" id="commuteRetry" hidden>Try again</button>
+        <button type="button" id="commuteStart" disabled>Start</button>
+        <small>Simulation only, not directions.</small>
+      </div>
+      <div id="commuteTrip" hidden>
+        <div class="walkerHead"><strong id="commuteStreet"></strong><span id="commuteClock"></span></div>
+        <div id="commuteBar" role="progressbar" aria-label="Trip progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <div class="commuteLine"><span id="commuteLeft"></span><span id="commuteSpeed"></span></div>
+        <p id="commuteSlow" hidden>Slowing down while the streets ahead load.</p>
+        <p id="commuteTraffic" role="status"></p>
+        <div id="commuteRates" role="group" aria-label="Trip speed"></div>
+        <div class="commuteActions"><button type="button" id="commutePause">Pause</button><button type="button" id="commuteRestart">Restart</button><button type="button" id="commuteCamera">First person</button><button type="button" id="commuteEnd">End trip</button></div>
+      </div>
+      <div id="commuteDone" hidden>
+        <p role="status"><strong id="commuteArrived"></strong> <span id="commuteArrivedAt"></span></p>
+        <div class="commuteActions"><button type="button" id="commuteAgain">Restart</button><button type="button" id="commuteNew">New trip</button><button type="button" id="commuteClose">Close</button></div>
+      </div>
     </section>
     <div id="squareBar" class="card" role="group" aria-label="Harvard Square version" hidden>
       <button data-square="today" aria-pressed="true">Today</button><button data-square="brattle" aria-pressed="false">Brattle block</button><button data-square="car-free" aria-pressed="false">Car-free</button>

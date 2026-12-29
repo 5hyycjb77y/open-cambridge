@@ -38,6 +38,10 @@ def gather(target, assessor_dir, saved=None, property_id=None):
         local = ("--assessor-dir", assessor_dir) if assessor_dir else ()
         if property_id:
             local += ("--property-id", property_id)
+        if saved is not None:
+            record = Path(staging) / "record.json"
+            record.write_text(json.dumps(saved))
+            local += ("--record", record)
         step("gather", target, "--repo", REPO, "--out", staging, *local)
         (facts_file,) = Path(staging).glob("*/facts.json")
         facts = json.loads(facts_file.read_text())

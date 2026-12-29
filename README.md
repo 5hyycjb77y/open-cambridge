@@ -20,6 +20,8 @@ Try the [79-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yar
 
 [**Change the time in Walk**](walk/SKY.md) to compare sunlight on the same street in summer and winter. Select Time Machine from the sunlight menu.
 
+[**Play your commute in Walk**](walk/COMMUTE.md). Choose two addresses, a time of day, and walking, biking or driving, then watch the trip at up to 10x speed. It is a simulation, not directions. [Method, checks and limits](walk/COMMUTE.md#what-is-measured-and-what-is-estimated).
+
 [**Study a building’s shadow**](shadow/) on nearby lots and open spaces. Try a hypothetical change beside Market Street Park, compare heights and print a seasonal study. [Methods and limits](shadow/README.md).
 
 [**Explore curb parking estimates**](parking/) by street and block, with three scenarios and comparisons to City counts. [Method, checks and limits](parking/README.md).
@@ -97,7 +99,7 @@ Run `python3 atlas.py --ui-only` after changing the viewer if the intermediate a
 
 The viewer checks also cover [postcards](postcards/) and [street trees](trees/). With Chrome, Playwright Core and a local server, run `node home/check-detours.cjs http://127.0.0.1:8000/` for desktop and touch checks. Set `BROWSER=webkit` to use Playwright WebKit. To refresh the two homepage illustrations, run `node home/detours.cjs http://127.0.0.1:8000/` with cwebp installed.
 
-To run the street viewer locally, serve the project root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [walk.html](http://127.0.0.1:8000/walk.html). It requires HTTP, WebGL 2 and support for gzip via DecompressionStream. The atlas HTML remains self-contained. Its Street view and Rooftops links use the public site when opened from a local file.
+To run the street viewer locally, serve the project root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [walk.html](http://127.0.0.1:8000/walk.html). It requires HTTP, WebGL 2 and support for gzip via DecompressionStream. The atlas HTML remains self-contained, including its traffic picker. When opened from a local file, Street view, Rooftops and the picker's playback and map links use the public site.
 
 After the first full build, edit the street viewer and run `python3 street_build.py`. [PERMITS.md](PERMITS.md) covers building permits and planned buildings. The command combines the generated atlas with the included model registry and exterior hints, then bundles the browser code. [Zoning envelopes](ZONING.md) have their own source refresh. Separate [street](STREETS.md) and [3D](walk/MESHES.md) instructions cover source refreshes. The demo study in [pilot.js](viewer/pilot.js) is a curated input. Its 123 detailed models and remaining simplified forms can differ from the city mesh layer. Four pilot outlines omit interior rings. Only the source layers enter parcel calculations.
 
