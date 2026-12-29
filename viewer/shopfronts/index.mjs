@@ -63,6 +63,7 @@ import { cityPaint } from "./city-paint.mjs";
 import { faialense } from "./faialense.mjs";
 import { huronShops } from "./huron-shops.mjs";
 import { marketCorner } from "./market-corner.mjs";
+import { observatoryShops } from "./observatory-shops.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -130,4 +131,5 @@ export const studies = studiesFor(
   faialense,
   huronShops,
   marketCorner,
+  observatoryShops,
 );

@@ -120,6 +120,7 @@ const companions = new Map([
   [6842, [17123, "999-5022"]],
   [6911, [6856, "382-34"]],
   [16718, [6963, "382-24"]],
+  [16803, [10392, "209-7"]],
 ]);
 
 // These existing canopies have their own solids on each service lot.
@@ -274,6 +275,7 @@ test("each special street view starts on a mapped road and aims into the selecte
     assert.ok(road,String(row));
     if ([6990, 7140, 7282, 7290, 16715].includes(row)) assert.equal(nav.sample(road).name, "Cambridge St");
     else if (row === 10288) assert.equal(nav.sample(road).name, "Huron Ave");
+    else if (row === 16803) assert.equal(nav.sample(road).name, "Concord Ave");
     else if (row === 17038) assert.equal(nav.sample(road).name, "Broadway");
     else assert.match(nav.sample(road).name,/^(Smith Pl|Fawcett St)$/);
     const at = roofAt({...f,roof});
@@ -806,6 +808,44 @@ test("Sarah’s Market has one aligned door across the bend and separate upper a
   assert.ok(boxes.some(([, y, d, w, h]) => y > 15 && d < -37 && w < 2 && h > 3));
   const empty = trace({ ...front, roof: [] }, s, close);
   assert.ok(empty.boxes.every(([, , d]) => d > -5));
+});
+
+test("Three Observatory Hill entrances follow separate walls of 209-23 on the shared lot", () => {
+  const { b, lot, s, frames } = cases.get(16803);
+  assert.equal(lot.main[4], 10392);
+  assert.equal(b[0], "209-23");
+  const addresses = readFileSync(new URL("../data/addresses.csv", import.meta.url), "utf8");
+  const shops = [
+    [133.59, "163 Huron Ave", 2.94, "Armando’s"],
+    [83.64, "161 Huron Ave", 10.95, "IMPERIAL CLEANERS"],
+    [31.7, "208 Concord Ave", 38.05, "Hi-Rise"],
+  ];
+  for (const [bearing, address, centre, name] of shops) {
+    assert.ok(addresses.includes("," + address + ",230-71,209-23,BUILDING,"));
+    const wall = frames.find((f) => !f.base && Math.abs(f.bearing - bearing) < 0.03);
+    for (const view of [close, { fine: false, mobile: true, dist: 152 }, { fine: false, mobile: false, dist: 317 }]) {
+      const { panes, signs, drawn } = trace(wall, s, view);
+      const doors = panes.filter((p) => p[5] === 3);
+      assert.equal(doors.length, 1, address);
+      const [x, , d] = doors[0];
+      assert.ok(Math.abs(x - centre) < 0.05 && d < -1.4, address);
+      assert.equal(typeof drawn.recess, "function");
+      if (view.fine) assert.ok(signs.some((q) => q[5] === name));
+      if (bearing !== 83.64) assert.ok(panes.some((p) => p[5] === 6 && p[6] >= 0.5 && p[6] < 0.75));
+    }
+  }
+  const front = frames.find((f) => f.front);
+  const row = trace(front, s, close);
+  assert.ok(row.panes.every(([x, , , w]) => x + w / 2 < 17 || x - w / 2 > 39));
+  const corner = trace(
+    frames.find((f) => Math.abs(f.bearing - 83.64) < 0.03),
+    s,
+    close,
+  );
+  assert.ok(corner.forms.some(([path]) => path.some(([, y, d]) => d > 4.39 && y > 9.65)));
+  const extras = (q) => q.boxes.filter(([, y, d]) => Math.abs(y - front.h) < 0.1 && d < -10);
+  assert.equal(extras(row).length, 6);
+  assert.equal(extras(trace({ ...front, roof: [] }, s, close)).length, 0);
 });
 
 test("1175 joins only the two measured triangles and keeps 1167 off the adjoining shop", () => {

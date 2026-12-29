@@ -11,6 +11,9 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // The cleaner's entrance sits on the small diagonal between the
+  // Huron and Concord shops. The ordinary lot view centers a pole.
+  16803: [-5166,1614,-5205,1602],
   // From Huron both leaves of the market entrance clear the utility pole.
   10288: [-5158,1582,-5136,1556],
   // Stay on Cambridge, clear of the club's street tree and the
