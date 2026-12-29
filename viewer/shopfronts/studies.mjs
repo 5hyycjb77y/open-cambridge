@@ -11,6 +11,11 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // The intervening building hides 733 Concord from the avenue.
+  12401: [-11324,4723,-11228,4768],
+  12470: [-11251,5046,-11171,5028],
+  12522: [-11238,5104,-11166,5088],
+  12548: [-11235,5117,-11276,5126],
   // The two-tier canopy faces the courtyard on Hurley.
   15020: [9120,-3588,9121,-3525],
   // The City address point falls near the east shutter. Face the

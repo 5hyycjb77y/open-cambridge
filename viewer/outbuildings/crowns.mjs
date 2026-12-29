@@ -32,6 +32,10 @@ export function clearYardDoors(inventory, shapes, yards, points) {
     const row=tree.row.slice();
     row[2]=base;
     if (lower.length) row.splice(11,2,...lower);
+    // 54 Garden. The wall turns 5.5 ft from this small yard tree.
+    // Limit the northwest, west and southwest reaches to 4, 3 and
+    // 3.5 ft. Raising the base alone still leaves a limb in the trim.
+    if (key==="15018" && building===1756) row.splice(6,3,8,6,7);
     shapes.rows[i]=row;
   }
 }

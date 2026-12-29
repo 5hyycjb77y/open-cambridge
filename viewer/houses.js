@@ -632,7 +632,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const walls = closeWork && !view.detailed ?
       workWalls.building(view, faces, levels, style, distance, streets) : null;
     const equipment = official && !own && !plain && !replaceFront && !aux && useCityRoof(b, design, display)
-      ? workRoofs.building(b, shape, size, trimDistance, false, design?.fanTops, display?.commercialMounts) : null;
+      ? workRoofs.building(b, shape, size, trimDistance, false, design?.fanTops, display) : null;
     const edge = closeWork && !housing ?
       roofs.building({...b, homeDetail:true}, shape, size, trimDistance, style) : null;
     if (housing && !aux && distance < (detail.residential ?? 230)) {

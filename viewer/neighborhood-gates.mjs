@@ -2,6 +2,12 @@ import { gates as harvard } from "./neighborhood-harvard-gates.mjs";
 
 export const gates = [
   ...harvard,
+  // At 30 Spinelli the two short returns sit on the side deck.
+  // Draw the rail at deck height with gaps for both lateral flights.
+  ...[
+    [17915, [-110948, 50240, -110942, 50268, -110837, 50244]],
+    [17916, [-110748, 50224, -110743, 50223, -110757, 50151]],
+  ].flatMap(([id, path]) => [0, 1].map((segment) => ({ row: 12470, id, path, segment, from: 0, to: 1 }))),
   // The white front pickets at 49 Hancock follow one existing length.
   // Keep the three side lengths, the gate and the driveway fence.
   {

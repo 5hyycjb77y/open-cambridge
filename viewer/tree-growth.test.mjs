@@ -8,7 +8,7 @@ import { generateTrees } from "./green.js";
 import { addExtraTrees, treeCard, treeIndex, yardTrees } from "./tree-records.mjs";
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
 import { sceneTrees } from "./scene-trees.mjs";
-import { coreFaces, coreSpots } from "./tree-core.mjs";
+import { coreFaces, coreSpots, crownCore } from "./tree-core.mjs";
 import { joint, shapeSize, treeBuffers, treeShapes } from "./tree-mesh.mjs";
 import { cellBox, cells, columns, groupCells, groups, kinds, leafKind, rows, sheetUV, stemHeight } from "./leaf-shapes.mjs";
 
@@ -419,4 +419,43 @@ test("the tree card uses the same filtered crown height as the mesh", () => {
   assert.equal(row[1], 28, "the original lidar return is still in the data");
   addExtraTrees(inventory.records.map(r => r.slice(0, 3)), inventory, shapes, extraTrees.trees);
   assert.equal(new Set(inventory.records.map(r => r[5])).size, inventory.records.length);
+});
+
+test("the crown follows the same leaf distances as a full sort in all 42 directions", () => {
+  // Recover the icosphere directions from a core and check both sides of each
+  // axis independently. Repeated measurements must count toward the quantile.
+  const seeds = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]];
+  const axes = crownCore(seeds, 1).corners.map(p => p.map(v => v / Math.hypot(...p)));
+  const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+  const leaves = axes.flatMap((dir, i) => [8, 5, 8, 7, 12, 10, 14].map(r => dir.map(v => v * (r + i % 4))));
+  for (const points of [leaves, leaves.slice(0, 9), leaves.slice().reverse(), seeds, [[1, 2, 3]]]) {
+    const { center, radii } = crownCore(points, 0.7);
+    const rays = points.map(p => p.map((v, k) => v - center[k]));
+    const distance = v => Math.hypot(...v) || 0.01;
+    const sorted = rays.map(distance).sort((a, b) => a - b);
+    const reach = axes.map(dir => {
+      const values = rays.filter(ray => dot(ray, dir) > 0.84 * distance(ray)).map(distance).sort((a, b) => a - b);
+      const d = values.length < 0.015 * rays.length ? 0.3 * sorted[Math.floor(rays.length / 2)] : values[Math.floor(values.length * 0.8)];
+      return (dir[1] < -0.3 ? 0.72 : 1) * d * 0.7;
+    });
+    assert.equal(radii.length, 42);
+    axes.forEach((dir, i) => {
+      const near = reach.filter((_, j) => i !== j && dot(dir, axes[j]) > 0.8);
+      const cap = 1.15 * near.reduce((a, b) => a + b, 0) / near.length;
+      assert.ok(Math.abs(radii[i] - Math.min(cap, reach[i])) < 1e-8);
+    });
+  }
+});
+
+test("each level samples its own leaf cells after switching species", () => {
+  const values = [[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0.5]];
+  for (const level of [2, 0, 1, 2]) for (const name of ["Acer rubrum", "Ginkgo biloba", "Pinus strobus"]) {
+    const { uv } = canopyLeaves(name, level), stride = 2 * corners(level);
+    const kind = leafKind(name, name === "Pinus strobus");
+    const allowed = (level === 2 ? groupCells(kind) : cells[kind]).map(cell =>
+      values.slice(0, corners(level)).flatMap(([u, v]) => sheetUV(cell, u, v)));
+    assert.ok(uv.length > 0);
+    for (let i = 0; i < uv.length; i += stride)
+      assert.ok(allowed.some(coords => coords.every((v, j) => Math.abs(v - uv[i + j]) < 0.0005)), name);
+  }
 });
