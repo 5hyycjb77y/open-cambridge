@@ -2,7 +2,10 @@
 // of the streets. neighbors/build.py makes the data. Like Boston, they have no streets to walk,
 // records to open or search results, and the drone stops at the usual edge.
 import * as T from "three";
-import { BRICK, STONE, chance, fill, hazy, material, pick, raise } from "./boston.mjs";
+import { BRICK, STONE, batch, chance, fill, hazy, material, pick, raise } from "./boston.mjs";
+import { kit } from "./boston-landmarks.mjs";
+import { graphics } from "./summer-preview.mjs";
+import { bunkerHill } from "./summer-river-landmarks.mjs";
 
 const CELL = 50; // feet between ground points, as in neighbors/build.py
 const REST = 0.5; // feet the ground sits above Walk's own lawns, which carry on past the city line
@@ -29,7 +32,7 @@ export function away(ring, x, y) {
   return hit ? 0 : best;
 }
 
-export function* neighborSteps({ data, map = null, terrain = null, compact = false, air }) {
+export function* neighborSteps({ data, map = null, terrain = null, compact = false, air, detailed = graphics === "full" }) {
   const [west, south, east, north] = data.box, group = new T.Group(), { step, cols, values } = data.grid;
   group.name = data.name;
   const scanned = (x, y) => {
@@ -87,6 +90,14 @@ export function* neighborSteps({ data, map = null, terrain = null, compact = fal
 
   // Tapering monuments, such as an obelisk: x, y, base, top, width at the bottom and at the top.
   for (const [x, y, base, top, wide, slim] of data.monuments ?? []) {
+    if (detailed && data.name === "Charlestown") {
+      const stone = batch();
+      bunkerHill(kit(stone), x, y, base, top, wide, slim);
+      const mesh = stone.mesh(hazy(new T.MeshLambertMaterial({ vertexColors: true }), "granite", undefined, air));
+      mesh.name = "Bunker Hill Monument";
+      group.add(mesh);
+      continue;
+    }
     const shaft = new T.CylinderGeometry(slim / Math.SQRT2, wide / Math.SQRT2, top - base - slim, 4).rotateY(Math.PI / 4).translate(0, (top + base - slim) / 2, 0);
     const point = new T.ConeGeometry(slim / Math.SQRT2, slim, 4).rotateY(Math.PI / 4).translate(0, top - slim / 2, 0);
     for (const g of [shaft, point]) {
@@ -117,7 +128,8 @@ export function neighborhood(list, load) {
       let waiting = false;
       for (const t of towns) {
         // A town across the river shares its clear air. The rest fade like the streets in front of them.
-        t.air.value = t.across ? river : density;
+        const charlestownBank = graphics === "full" && t.name === "Charlestown";
+        t.air.value = (t.across || charlestownBank) ? river : density;
         const near = show && away(t.near, x, y) < reach;
         if (near && !t.loading) t.loading = load(t, t.air).then((made) => { t.made = made; }, (e) => console.warn(t.name + " is unavailable", e));
         waiting ||= near && !t.made;

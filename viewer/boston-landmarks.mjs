@@ -3,6 +3,9 @@
 import * as T from "three";
 import earcut from "earcut";
 import { batch, hazy } from "./boston.mjs";
+import { front } from "./boston-fronts.mjs";
+import { graphics } from "./summer-preview.mjs";
+import { kenmoreFrame, stadiumBay, stadiumField } from "./summer-river-landmarks.mjs";
 
 const BLUE = 0x6f93a8, STEEL = 0xa7abac, WHITE = 0xe9e6de, LIME = 0xc7bda9, RUST = 0x8a4a38, GOLD = 0xe0aa32;
 
@@ -29,7 +32,8 @@ export function kit(b) {
     quad(p.length === 3 ? [...p, p[2]] : p, n, hex, false);
   };
   // An upright block over any outline: [x, y, x, y ...] counterclockwise, from height a to height c.
-  const prism = (ring, a, c, hex, { glass = false, windows = true, roof = 0x8d8c88, bay = 8.5, floor = 12.5 } = {}) => {
+  const prism = (ring, a, c, hex, { glass = false, windows = true, roof = 0x8d8c88, bay = 8.5, floor = 12.5, style = 0 } = {}) => {
+    b.profile?.(style, Math.abs(Math.sin(ring[0] + ring[1])));
     const n = ring.length / 2;
     let area = 0;
     for (let i = 0; i < n; i++) area += ring[2 * i] * ring[2 * ((i + 1) % n) + 1] - ring[2 * ((i + 1) % n)] * ring[2 * i + 1];
@@ -137,8 +141,56 @@ const letters = (text, color, size, width, weight = 700) => (ctx) => {
   ctx.fillText(text, width / 2, size * 0.62, width);
 };
 
-export function* landmarks({ walls, groundAt }) {
-  const group = new T.Group(), b = batch(), k = kit(b), tops = [];
+// Coarse details that remain legible from the basin. Each uses the
+// existing survey position and roof height. Trim sizes are illustrative.
+function prudential(k, x, y, turn, ground) {
+  const c=Math.cos(turn), s=Math.sin(turn);
+  const at=(a,d,h)=>[x+c*a-s*d,ground+h,-y-s*a-c*d];
+  const band=(w,d,h,t,color)=>k.prism(k.rect(x,y,w,d,turn),ground+h,ground+h+t,color,
+    { windows:false, roof:color });
+  // Keep a dark reveal behind the existing lettering, and a pale line
+  // above the observation deck to separate it from the service floors.
+  band(180,176,667,25,0x353e45);
+  band(184,180,697,4,0xd9d8d0);
+  for (const a of [-87,87]) for (const d of [-85,85])
+    k.bar(at(a,d,0),at(a,d,640),5,0xb8b9b4);
+  for (const a of [-63,-32,0,32,63]) for (const side of [-1,1]) {
+    k.bar(at(a,86*side,0),at(a,86*side,640),2,0x808686);
+    k.bar(at(88*side,a,0),at(88*side,a,640),2,0x808686);
+  }
+  // Dark service bands interrupt the silver office-floor stripes.
+  for (const h of [187, 359, 531]) {
+    band(178,174,h,11,0x2b3236);
+    band(179,175,h+11,2,0xb2b1a8);
+  }
+  // The main mast remains the highest point.
+  for (const a of [-19,19]) {
+    k.bar(at(a,0,749),at(0,0,821),3,STEEL);
+    k.bar(at(a*2,19,749),at(a*2,19,783),2.5,STEEL);
+  }
+  for (const h of [766,794,820]) band(15,15,h,4,0x707676);
+}
+
+function clockHouse(k,x,y) {
+  // A cornice, four dials and the ribs of the existing pyramidal cap.
+  k.prism(k.rect(x,y,94,94),406,444,0xbab39f,{windows:false,roof:0x9c978a});
+  k.prism(k.rect(x,y,96,96),444,453,0xc9c2ac,{windows:false,roof:0x9c978a});
+  for (let i=0;i<4;i++) {
+    const a=i*Math.PI/2, dx=Math.cos(a), dy=Math.sin(a);
+    k.bar([x+46*dx,449,-y-46*dy],[x,512,-y],2,0xc8bd9e);
+    const point=(u,v,d)=>[x+dx*d-dy*u,426+v,-y-dy*d-dx*u];
+    const dial=(j,r)=>point(r*Math.cos(j*tau/16),r*Math.sin(j*tau/16),49);
+    for (let j=0;j<16;j++) {
+      k.face([dial(j,15),dial(j+1,15),dial(j+1,12),dial(j,12)],0x666565);
+      k.face([point(0,0,49),dial(j,12),dial(j+1,12)],0xe8dfc7);
+    }
+    k.bar(point(-6,4,50),point(0,0,50),1.6,0x403d36);
+    k.bar(point(0,0,50),point(5,8,50),1.6,0x403d36);
+  }
+}
+
+export function* landmarks({ walls, groundAt, detailed = graphics === "full" }) {
+  const group = new T.Group(), b = batch(detailed), k = kit(b), tops = [];
   group.name = "Boston landmarks";
   const block = (ring, a, c, hex, more) => {
     k.prism(ring, a, c, hex, more);
@@ -160,19 +212,21 @@ export function* landmarks({ walls, groundAt }) {
     block(next, g - 6, g + 90, 0xa88d76, { bay: 10, roof: 0x77787a });
     // The Citgo sign: 60 ft square on both faces. In 2026 it moved 120 ft east and 30 ft up.
     const x = 4390, y = -10402, base = 150, nx = 0.951, ny = 0.309;
-    for (const s of [1, -1]) hang(group, sign("Citgo sign", 60, 60, citgo, { ppf: 10 }), x + 2.2 * s * nx, y + 2.2 * s * ny, base + 32, s * nx, s * ny);
+    const board = sign("Citgo sign", 60, 60, citgo, { ppf: 10 });
+    for (const s of [1, -1]) hang(group, s===1 ? board : board.clone(), x + 2.2 * s * nx, y + 2.2 * s * ny, base + 32, s * nx, s * ny);
     for (let i = -3; i <= 3; i++) {
       const px = x - ny * i * 9.5, py = y + nx * i * 9.5;
       k.bar([px, g + 88, -py], [px, base + 62, -py], 1.3, STEEL);
       if (i < 3) k.bar([px, g + 90, -py], [px - ny * 9.5, base, -(py + nx * 9.5)], 0.8, STEEL);
     }
+    if (detailed) kenmoreFrame(k, x, y, nx, ny, base, g + 90);
     tops.push([k.rect(x, y, 10, 62, 0.314), base + 64]);
   }
   yield;
 
   // BU's Center for Computing & Data Sciences: 305 ft of stacked, shifted boxes in rust red.
   {
-    const g = groundAt(2440, -10170), box = (x, y, w, d, a, c) => block(k.rect(x, y, w, d, -0.12), g + a, g + c, RUST, { bay: 6, roof: 0x9a958c });
+    const g = groundAt(2440, -10170), box = (x, y, w, d, a, c) => block(k.rect(x, y, w, d, -0.12), g + a, g + c, RUST, { bay: 6, roof: 0x9a958c, style: front.bronze });
     block(k.rect(2436, -10172, 176, 104, -0.12), g - 6, g + 18, 0x4b5559, { glass: true, bay: 14, floor: 18 });
     box(2424, -10168, 184, 112, 18, 76);
     box(2452, -10178, 128, 92, 76, 118);
@@ -186,7 +240,9 @@ export function* landmarks({ walls, groundAt }) {
   // Back Bay's tall three. The new Hancock keeps its measured outline and only takes a clearer glass.
   {
     const g = 15, turn = 0.245, x = 8023, y = -11187;
-    block(k.rect(x, y, 176, 172, turn), g, g + 712, 0x9aa6a8, { bay: 5.5, floor: 13.5 });
+    block(k.rect(x, y, 176, 172, turn), g, g + 712, detailed ? 0x677b83 : 0x9aa6a8,
+      { bay: 5.5, floor: 13.5, glass: detailed, style: front.pru });
+    if (detailed) prudential(k, x, y, turn, g);
     block(k.rect(x, y, 182, 178, turn), g + 640, g + 652, 0xc9c9c2, { windows: false });
     block(k.rect(x, y, 182, 178, turn), g + 700, g + 716, 0xc9c9c2, { windows: false });
     block(k.rect(x, y, 128, 124, turn), g + 716, g + 749, 0x7f898b, { bay: 9 });
@@ -220,7 +276,8 @@ export function* landmarks({ walls, groundAt }) {
     tops.push([k.round(...to(0, 0), 31, 12), g + 141]);
   }
   // The Custom House's pointed crown stands on its measured tower.
-  k.turned(15828, -6815, [[46, 448], [0.02, 512]], 0x8d938e, 4);
+  k.turned(15828, -6815, [[46, 448], [0.02, 512]], detailed ? 0x536964 : 0x8d938e, 4);
+  if (detailed) clockHouse(k,15828,-6815);
 
   // Harvard Stadium: a concrete horseshoe, open toward the river.
   {
@@ -231,6 +288,10 @@ export function* landmarks({ walls, groundAt }) {
     const put = ([a, d, u, v], out, h) => { const p = a + u * out, q = d + v * out; return [x + p * c - q * s, g + h, -(y + p * s + q * c)]; };
     for (let i = 0; i + 1 < spine.length; i++) {
       const p = spine[i], q = spine[i + 1];
+      if (detailed) {
+        stadiumBay(k, put, p, q, i === 0, i + 2 === spine.length);
+        continue;
+      }
       for (let r = 0; r < 6; r++) k.face([put(p, r * 14, 6 + r * 7), put(p, r * 14 + 14, 13 + r * 7), put(q, r * 14 + 14, 13 + r * 7), put(q, r * 14, 6 + r * 7)], r % 2 ? 0xb3ada0 : 0xc2bcae);
       k.face([put(p, 84, 0), put(q, 84, 0), put(q, 84, 48), put(p, 84, 48)].reverse(), 0xa9a294);
       k.face([put(p, 0, 0), put(q, 0, 0), put(q, 0, 6), put(p, 0, 6)], 0xa9a294);
@@ -238,8 +299,11 @@ export function* landmarks({ walls, groundAt }) {
       k.face([put(p, 86, 54), put(q, 86, 54), put(q, 70, 48), put(p, 70, 48)], 0x8d8a80);
     }
     const f = (a, d) => [x + a * c - d * s, g + 1.2, -(y + a * s + d * c)];
-    k.face([f(-180, -84), f(180, -84), f(180, 84), f(-180, 84)], 0x5f8a45);
-    for (let i = -5; i <= 5; i++) k.face([f(i * 30 - 0.8, -80), f(i * 30 + 0.8, -80), f(i * 30 + 0.8, 80), f(i * 30 - 0.8, 80)].map((p) => [p[0], p[1] + 0.4, p[2]]), WHITE);
+    if (detailed) stadiumField(k, f);
+    else {
+      k.face([f(-180, -84), f(180, -84), f(180, 84), f(-180, 84)], 0x5f8a45);
+      for (let i = -5; i <= 5; i++) k.face([f(i * 30 - 0.8, -80), f(i * 30 + 0.8, -80), f(i * 30 + 0.8, 80), f(i * 30 - 0.8, 80)].map((p) => [p[0], p[1] + 0.4, p[2]]), WHITE);
+    }
   }
   // Baker Library's white cupola, the middle of the Business School's river front.
   k.prism(k.rect(-2745, -4705, 30, 30, 0.2), 60, 92, WHITE, { windows: false });
@@ -271,7 +335,7 @@ export function* landmarks({ walls, groundAt }) {
     }
   }
   // Newer than the scan: Winthrop Center, South Station Tower and Raffles, as plain glass.
-  const tower = (x, y, w, d, turn, base, height, hex) => block(k.rect(x, y, w, d, turn), base - 6, base + height, hex, { glass: true, bay: 10 });
+  const tower = (x, y, w, d, turn, base, height, hex) => block(k.rect(x, y, w, d, turn), base - 6, base + height, hex, { glass: true, bay: 10, style: front.fins });
   tower(15188, -8290, 118, 210, -0.38, 15, 691, 0x7694a4);
   tower(15425, -9560, 118, 190, -0.35, 14, 677, 0x86a0ab);
   tower(10010, -10735, 76, 112, 0.3, 14, 430, 0x7f97a0);

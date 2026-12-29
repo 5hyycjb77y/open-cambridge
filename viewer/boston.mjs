@@ -4,12 +4,15 @@
 // streets to walk, records to open or search results, and the drone stops at the usual edge.
 import * as T from "three";
 import earcut from "earcut";
+import { finishBoston, front, huntingtonCap, roofScreen } from "./boston-fronts.mjs";
+import { streetSkyGLSL } from "./street-sky.js";
 import { art } from "./architecture.js";
+import { graphics } from "./summer-preview.mjs";
 import { shell } from "./far-city.mjs";
 import { clear, haze } from "./river-haze.mjs";
 import { riverWater } from "./memorial-water.mjs";
 import shores from "../walk/memorial-waterfront.json" with { type: "json" };
-import { landmarks, REPLACED } from "./boston-landmarks.mjs";
+import { kit, landmarks, REPLACED } from "./boston-landmarks.mjs";
 import { clearing as newell } from "./newell-boathouse.mjs";
 import { riverCrossings } from "./walk-surface.mjs";
 
@@ -81,10 +84,144 @@ function foliage(air) {
   }, air);
 }
 
+// At basin distances one bay can cover less than a pixel. Filter the two
+// axes independently, then preserve the larger patterns of vertical piers,
+// office suites and floor bands as the windows disappear. All three scales
+// use the original survey geometry and UVs, also in the reflection pass.
+function skyline(mat, air) {
+  return hazy(mat, "skyline", (shader) => {
+    Object.assign(shader.uniforms, {
+      skyHigh: art.high, skyLow: art.low, skySun: art.sun, lamps: art.glow, daylight: art.day,
+    });
+    shader.vertexShader = "attribute vec4 frontage; varying vec4 faceInfo; varying float skylineHeight;\n" + shader.vertexShader
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nskylineHeight = position.y; faceInfo = frontage;");
+    shader.fragmentShader = `
+      ${streetSkyGLSL}
+      varying float skylineHeight;
+      varying vec4 faceInfo;
+      uniform float daylight;
+      uniform vec3 skyHigh, skyLow, skySun;
+      uniform float lamps;
+      // Integral of a unit-period strip, for exact pixel coverage.
+      vec2 facadeBox(vec2 p, vec2 width) {
+        p -= .5*(1.-width);
+        return width*floor(p) + min(fract(p), width);
+      }
+      vec2 facadeBands(vec2 p, vec2 du, vec2 width) {
+        vec2 area=(facadeBox(p+.5*du,width)-facadeBox(p-.5*du,width))/du;
+        return mix(clamp(area,0.,1.),width,smoothstep(vec2(.45),vec2(1.),du));
+      }
+      float suiteShade(vec2 space) {
+        vec3 p=fract(vec3(space.xyx)*vec3(.1031,.1030,.0973));
+        p+=dot(p,p.yzx+33.33);
+        return fract((p.x+p.y)*p.z);
+      }
+    ` + shader.fragmentShader
+      .replace("#include <color_fragment>", `
+        #include <color_fragment>
+        float style=floor(faceInfo.x+.5), seed=faceInfo.y;
+        float glazed=step(.5,style);
+        bool brick=style==${front.brick}.;
+        bool ribbon=style==${front.ribbon}. || style==${front.pru}.;
+        bool fins=style==${front.fins}. || style==${front.crown}.;
+        bool mirror=style==${front.blue}. || style==${front.dalton}.;
+        bool bronze=style==${front.bronze}.;
+        float glassy=(mirror||fins||bronze||ribbon)?1.:0.;
+        vec2 footprint=max(fwidth(vUv),vec2(.001));
+        float blur=smoothstep(.36,1.2,max(footprint.x,footprint.y));
+        vec2 width=brick ? vec2(.42,.62) : vec2(.57,.68);
+        if (glassy==0.) width+=vec2(.05,.04)*(mod(seed,4.)-1.5);
+        if (mirror) width=vec2(.964,.932);
+        if (fins) width=vec2(.81,.87);
+        if (ribbon) width=vec2(.963,style==${front.pru}. ? .70 : .62);
+        if (bronze) width=vec2(.80,.76);
+        vec2 opening=facadeBands(vUv,footprint,width);
+        vec2 inner=facadeBands(vUv,footprint,width-vec2(.065,.08));
+        vec2 trim=facadeBands(vUv,footprint,min(width+vec2(.095,.085),vec2(1.)));
+        vec2 groupSize=vec2(2.+mod(seed,4.),3.+mod(seed,5.));
+        vec2 group=facadeBands(vUv/groupSize,footprint/groupSize,vec2(.90,.93));
+        float pane=opening.x*opening.y;
+        float inset=inner.x*inner.y;
+        float surround=trim.x*trim.y-pane;
+        float office=mix(suiteShade(floor(vUv/vec2(4.,1.))+seed),.5,smoothstep(.50,1.3,footprint.y));
+        float floorTone=suiteShade(vec2(seed,floor(vUv.y)));
+        float tone=mix(suiteShade(floor(vUv)+seed),.5,blur);
+        float endBay=min(vUv.x,faceInfo.z-vUv.x);
+        float edge=1.-smoothstep(.12,.33+footprint.x,endBay);
+        float fromTop=faceInfo.w-vUv.y;
+        float cap=1.-smoothstep(.08,.28+footprint.y,fromTop);
+        float reveal=1.-smoothstep(.04,.16+footprint.y,abs(fromTop-.34));
+        float exposure=.45+.55*smoothstep(3.,130.+mod(seed,119.),skylineHeight);
+        float basement=smoothstep(-5.,40.,skylineHeight);
+        vec3 frame=diffuseColor.rgb;
+        if (style==${front.pru}.) frame=vec3(.50,.50,.47);
+        if (fins) frame=mix(frame,vec3(.7,.69,.64),.44);
+        if (mirror) frame*=.33;
+        if (bronze) frame=mix(frame,vec3(.42,.17,.064),.41);
+        float piers=fins ? .42*(1.-group.x) : 0.;
+        if (brick||style==${front.stone}.) {
+          frame*=.86+.18*group.x+.07*group.y;
+          frame+=vec3(.18,.154,.12)*surround;
+        }
+        float jamb=facadeBands(vUv+vec2(.075,-.11),footprint,width).x;
+        float shadow=1.-.55*max(0.,opening.x-jamb)*(1.-glassy);
+        float faceLight=shadow*(1.-.36*edge)*(1.-.58*reveal);
+        float glassArea=pane*(1.-piers)*(1.-edge*.68)*(1.-cap);
+        vec3 interior=mix(vec3(.016,.024,.032),diffuseColor.rgb*.19,glassy);
+        interior*=.35+tone*.90+office*.39;
+        vec3 facade=mix(frame,interior,glassArea);
+        facade*=1.-.67*(pane-inset)*(1.-glassy);
+        facade+=vec3(.21,.195,.16)*cap;
+        facade*=faceLight*exposure*(.62+.38*basement);
+        diffuseColor.rgb=mix(diffuseColor.rgb,facade,glazed);
+      `)
+      .replace("#include <emissivemap_fragment>", `
+        #include <emissivemap_fragment>
+        vec3 ray=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
+        float graze=1.-abs(dot(normalize(vViewPosition),normal));
+        // Use Walk's sky, with slight panel tilt and a broken horizon
+        // for the silhouettes of nearer blocks reflected in the glass.
+        ray.y+=(tone-.5)*.014;
+        vec3 sky=streetSkyLite(ray,skySun,skyHigh,skyLow);
+        float skyline=oc_noise(vec2(ray.x*24.+ray.z*17.,seed));
+        float skyFraction=smoothstep(-.05,.12,ray.y+.00012*skylineHeight-.15*skyline);
+        float cloud=oc_noise(ray.xz*11.+vec2(1.,3.)*ray.y*34.);
+        sky*=.70+.57*smoothstep(.30,.73,cloud);
+        float glint=pow(max(0.,dot(normalize(ray),normalize(skySun))),36.);
+        float warm=pow(max(0.,dot(normalize(ray.xz+vec2(.0001)),normalize(skySun.xz+vec2(.0001)))),8.);
+        vec3 reflection=sky*mix(vec3(.27,.62,.92),vec3(.70,.76,.79),(ribbon||bronze) ? .8 : .0);
+        reflection*=.15+.85*skyFraction;
+        if (mirror) reflection*=vec3(.80,.95,1.11);
+        reflection+=vec3(1.,.59,.22)*(glint*.78+warm*1.24*lamps*daylight);
+        float gloss=mirror ? .86 : (ribbon ? .21 : (fins ? .39 : (bronze ? .16 : .102)));
+        if (style==${front.dalton}.) gloss=.24;
+        if (style==${front.pru}.) gloss=.17;
+        float sheen=gloss*(.70+.65*graze*graze)*(.22+.78*daylight);
+        float blinds=mix(.48+tone*.63+office*.41,.76+.24*tone,mirror ? .84 : .0);
+        float window=glazed*glassArea;
+        // Leave the spandrel and mullions unlit on reflective office walls.
+        vec2 room=facadeBands(vUv,footprint,vec2(.76,.65));
+        float lampArea=window*mix(1.,room.x*room.y,glassy);
+        totalEmissiveRadiance+=reflection*window*sheen*blinds*exposure;
+        // Vary occupancy at building, tenant and individual room scales.
+        float tenant=mix(office,.5,smoothstep(.4,1.1,footprint.y));
+        float floorLight=mix(floorTone,.5,smoothstep(.4,1.,footprint.y));
+        float occupied=mix(tone,.43*tenant+.16*floorLight+.41*tone,glassy);
+        float threshold=.54+.12*fract(seed*.137);
+        float lit=mix(smoothstep(threshold-.04,threshold+.06,occupied),.16,blur);
+        vec3 lamp=mix(vec3(1.,.45,.15),vec3(.78,.90,1.),smoothstep(.38,.95,tenant));
+        float evening=smoothstep(.56,.99,lamps);
+        totalEmissiveRadiance+=lamp*lampArea*evening*(.012+.62*lit)*(.25+.48*tone+.27*floorLight);
+        totalEmissiveRadiance+=vec3(.32,.20,.085)*glazed*cap*evening*glassy*.34;
+      `);
+  }, air);
+}
+
 // Painted walls with a grid of windows, glass that takes the color of the sky, and lights at night.
-function facades(air) {
+function facades(air, detailed) {
   const mat = new T.MeshLambertMaterial({ vertexColors: true });
   mat.defines = { USE_UV: "" };
+  if (detailed) return skyline(mat, air);
   return hazy(mat, "walls", (shader) => {
     Object.assign(shader.uniforms, { skyHigh: art.high, lamps: art.glow });
     shader.fragmentShader = "uniform vec3 skyHigh;\nuniform float lamps;\n" + shader.fragmentShader
@@ -117,9 +254,14 @@ function facades(air) {
 }
 
 // Collects triangles in the layout that shell() emits.
-export function batch() {
+export function batch(detailed = false) {
+  // In both shell and the landmark kit each windowed face is two
+  // triangles ending at (0, floors). Store one descriptor per face.
+  const panels = [];
+  let type = 0, seed = 0;
   const points = [], normals = [], tints = [], panes = [], c = new T.Color();
   return {
+    profile(style, variation) { type = style; seed = variation; },
     get size() { return points.length; },
     add(x, y, z, normal, hex, glass, u, v, light = 1) {
       points.push(x, y, z);
@@ -127,6 +269,11 @@ export function batch() {
       c.setHex(hex);
       tints.push(Math.round(255 * Math.min(1, c.r * light)), Math.round(255 * Math.min(1, c.g * light)), Math.round(255 * Math.min(1, c.b * light)), glass ? 0 : 255);
       panes.push(u, v);
+      if (detailed && u === 0 && v > 0) {
+        const bays = panes[panes.length - 4];
+        panels.push(points.length / 3 - 6, type || (glass ? front.fins : front.stone),
+          Math.round(seed * 255), Math.min(255, bays), Math.min(255, v));
+      }
     },
     mesh(mat) {
       const g = new T.BufferGeometry();
@@ -134,6 +281,18 @@ export function batch() {
       g.setAttribute("normal", new T.BufferAttribute(new Int8Array(normals), 4, true));
       g.setAttribute("color", new T.BufferAttribute(new Uint8Array(tints), 4, true));
       g.setAttribute("uv", new T.BufferAttribute(new Float32Array(panes), 2));
+      if (detailed) {
+        const face = new Uint8Array(4 * points.length / 3);
+        for (let i = 0; i < panels.length; i += 5) {
+          const id = panels[i] * 4;
+          for (let j = id; j < id + 24; j += 4) {
+            face[j] = panels[i+1]; face[j+1] = panels[i+2];
+            face[j+2] = panels[i+3]; face[j+3] = panels[i+4];
+          }
+        }
+        g.setAttribute("frontage", new T.BufferAttribute(face, 4));
+        panels.length = 0;
+      }
       return new T.Mesh(g, mat);
     },
   };
@@ -171,10 +330,10 @@ function wholeRiver(poly) {
 }
 
 // Every building as a light shell in tiles, plus an index of roofs that keeps the drone out of them.
-export function* raise({ buildings, paintOf, skip = () => false }) {
+export function* raise({ buildings, paintOf, detailed = false, skip = () => false }) {
   const tiles = new Map(), roofs = new Map(), tile = (x, y) => {
     const key = Math.floor(x / TILE) + "," + Math.floor(y / TILE);
-    if (!tiles.has(key)) tiles.set(key, { walls: batch(), trees: [] });
+    if (!tiles.has(key)) tiles.set(key, { walls: batch(detailed), trees: [] });
     return tiles.get(key);
   };
   let count = 0;
@@ -191,9 +350,27 @@ export function* raise({ buildings, paintOf, skip = () => false }) {
     if (skip(ring) || handDrawn(x, y)) continue;
     const top = steps.at(-1)[0], [paint, glass] = paintOf(i, x, y, top, Math.abs(area)), into = tile(x, y).walls;
     const flat = pick(ROOF, i), pitched = pick(PITCHED, i);
+    const seed = detailed ? chance(i + .82) : 0;
+    const [color, style] = detailed ? finishBoston(x, y, top, seed, paint, glass) : [paint, 0];
+    into.profile(style, seed);
     for (const [height, rings] of steps) {
-      shell(rings.map((r) => [r.map((v) => v * 5)]), height, (a, up, z, normal, part, u, v) =>
-        into.add(a, base + up, z, normal, part === "wall" ? paint : part === "hip" ? pitched : flat, part === "wall" && glass, u, v, part === "wall" && up <= 0 ? 0.75 : 1));
+      if (style === front.crown && height === top && steps.length > 1) {
+        huntingtonCap(into, base + steps.at(-2)[0], base + height);
+        continue;
+      }
+      const screen = detailed && height === top && rings.length === 1 &&
+        style !== front.dalton && !(style === front.blue && height > 750) &&
+        roofScreen(rings[0], seed, height, steps.at(-2)?.[0] ?? 0);
+      if (screen) {
+        const { x, y, angle, rise, width, depth } = screen;
+        const k = kit(into), roof = base + height, metal = seed < .64 ? 0x605f5d : 0x878985;
+        k.prism(k.rect(x,y,width,depth,angle), roof-rise-.25, roof-1.2, metal, { windows:false });
+        k.prism(k.rect(x,y,width+1,depth+1,angle), roof-1.2, roof, 0xb1aea5, { windows:false });
+        into.profile(style, seed);
+      }
+      const eave = screen ? height - screen.rise : height;
+      shell(rings.map((r) => [r.map((v) => v * 5)]), eave, (a, up, z, normal, part, u, v) =>
+        into.add(a, base + up, z, normal, part === "wall" ? color : part === "hip" ? pitched : flat, part === "wall" && glass, u, v, part === "wall" && up <= 0 ? 0.75 : 1));
     }
     // A coarse index of roofs keeps the drone out of the buildings.
     for (let a = Math.floor(box[0] / 200); a <= box[2] / 200; a++)
@@ -215,8 +392,8 @@ export function* raise({ buildings, paintOf, skip = () => false }) {
 }
 
 // Meshes for those tiles, with trees given as x, y, height.
-export function* fill(group, { tiles, trees: planted, groundAt, compact, air = haze }) {
-  const walls = facades(air), leaf = foliage(air);
+export function* fill(group, { tiles, trees: planted, groundAt, compact, air = haze, detailed = false }) {
+  const walls = facades(air, detailed), leaf = foliage(air);
   const crown = crownShape(compact), matrix = new T.Matrix4(), spin = new T.Quaternion(), up = new T.Vector3(0, 1, 0), color = new T.Color();
   for (const { walls: made, trees: all } of tiles.values()) {
     const trees = all.filter((i) => !handDrawn(planted[i], planted[i + 1], 16));
@@ -236,7 +413,7 @@ export function* fill(group, { tiles, trees: planted, groundAt, compact, air = h
   return { walls, leaf };
 }
 
-export function* bostonSteps({ data, map = null, river = null, compact = false }) {
+export function* bostonSteps({ data, map = null, river = null, compact = false, detailed = graphics === "full" }) {
   const [west, south, east, north] = data.box, group = new T.Group(), wide = east - west, deep = north - south;
   group.name = "Boston";
   if (river) group.add(wholeRiver(river));
@@ -286,7 +463,7 @@ export function* bostonSteps({ data, map = null, river = null, compact = false }
     const i = Math.floor(u), j = Math.floor(v), s = u - i, t = v - j, k = j * cols + i;
     return ((values[k] * (1 - s) + values[k + 1] * s) * (1 - t) + (values[k + cols] * (1 - s) + values[k + cols + 1] * s) * t) / 10;
   };
-  const { tile, tiles, roofAt } = yield* raise({ buildings: data.buildings, paintOf: material, skip: (ring) => REPLACED.some(([a, b]) => inside(ring, 2 * a, 2 * b)) });
+  const { tile, tiles, roofAt } = yield* raise({ buildings: data.buildings, paintOf: material, detailed, skip: (ring) => REPLACED.some(([a, b]) => inside(ring, 2 * a, 2 * b)) });
   // The riverbank already has its own detailed trees where the river parks were drawn.
   const planted = new Set(), spot = (x, y) => Math.round(x / 60) + "," + Math.round(y / 60);
   for (const line of [shores.east, shores.bank])
@@ -296,8 +473,8 @@ export function* bostonSteps({ data, map = null, river = null, compact = false }
         for (const u of [-90, -30, 30, 90]) for (const v of [-90, -30, 30, 90]) planted.add(spot(x + (a - x) * k / n + u, y + (b - y) * k / n + v));
     }
   for (let i = 0; i < data.trees.length; i += 3) if (!planted.has(spot(data.trees[i], data.trees[i + 1]))) tile(data.trees[i], data.trees[i + 1]).trees.push(i);
-  const { walls, leaf } = yield* fill(group, { tiles, trees: data.trees, groundAt, compact });
-  const special = yield* landmarks({ walls, groundAt, compact });
+  const { walls, leaf } = yield* fill(group, { tiles, trees: data.trees, groundAt, compact, detailed });
+  const special = yield* landmarks({ walls, groundAt, compact, detailed });
   group.add(special);
   group.updateMatrixWorld(true);
   group.traverse((mesh) => {
@@ -322,7 +499,7 @@ export function* bostonSteps({ data, map = null, river = null, compact = false }
     topAt(x, y) { return Math.max(groundAt(x, y), this.roofAt(x, y)); },
     // Clear air shows the skyline from the far side of the basin. Rain and mist still close in.
     update(density, bright) {
-      haze.value = bright ? 0.000085 : Math.min(density, 0.0004);
+      haze.value = bright ? (detailed ? 0.000044 : 0.000085) : Math.min(density, 0.0004);
       clear.value = bright ? 1 : 0;
     },
     tint(hex) { leaf.color.setHex(hex); },
