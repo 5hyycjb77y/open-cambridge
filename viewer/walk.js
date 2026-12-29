@@ -374,7 +374,7 @@ const parkedCars = () => avenue?.life?.visible ? avenue.life.userData.parkedCars
 const riders = ridersPanel({
   $, camera: cam, solids: () => solids, load: () => walkRiders(city, terrain, pocket.matches), notice: (...words) => notice(...words), changed: () => { dirty = true; },
   scene: () => ({
-    ...at(), above: state.roof, still: reducedMotion.matches && !ride?.car && !ride?.trip, 
+    ...at(), above: state.roof, still: reducedMotion.matches && !ride?.car && !ride?.trip,
     trip: ride?.trip ? { day: ride.trip.day, minute: ride.trip.minute, seconds: ride.seconds, guest: ride.self } : null,
     available: !localView && !state.plain && !utilities.mode && !network.mode && !carScenario(),
     sky: state.light === "time" && !ride?.car ? timeMachine : null, cars: $("cars").checked || ride?.trip ? cars : null, carsShown: carsShown(), riding: !!ride?.rider,

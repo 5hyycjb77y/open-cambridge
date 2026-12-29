@@ -2,10 +2,11 @@
 
 This is a standalone visual experiment for two locations. It leaves the city model, Walk and the published tour unchanged. It builds on the [earlier kiosk study](../harvard/README.md). The renderer follows the static light and moving reflections approach described in [Building Afterlight with Astra](https://developers.openai.com/blog/building-afterlight-with-astra), read December 28, 2026.
 
-From the repository root, install viewer dependencies with Node 24 and start a local server.
+The published pages use a shared bundle and can be served directly from a checkout. After changing the study code, surface credits or dependencies, rebuild it with Node 24 from the repository root.
 
 ```sh
 npm ci --prefix viewer --ignore-scripts
+node viewer/afterlight-build.mjs
 python3.13 -m http.server 8050 --bind 127.0.0.1
 ```
 

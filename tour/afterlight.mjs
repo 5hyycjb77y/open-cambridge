@@ -80,7 +80,7 @@ async function start(){
   document.body.prepend(renderer.domElement)
   const hdr=name=>new HDRLoader().loadAsync('./harvard/'+name+'.hdr')
   const [{scene,camera,crowd},field,sky,street]=await Promise.all([
-    import(river?'./light/river.mjs':'./harvard.mjs').then(m=>m.create(T,renderer)),
+    (river?import('./light/river.mjs'):import('./harvard.mjs')).then(m=>m.create(T,renderer)),
     readField(river?'river':'harvard'),
     hdr('kloofendal_48d_partly_cloudy_puresky'),river?null:hdr('urban_street_01')
   ])

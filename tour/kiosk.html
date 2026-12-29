@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-study="kiosk">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Harvard Square · Material study</title>
@@ -15,9 +15,8 @@ button:hover,a:hover{background:#ffffff28}button[aria-pressed=true]{background:#
 #status{position:fixed;inset:43% 10% auto;text-align:center}
 @media(max-width:580px){header{left:50%;transform:translateX(-50%)}button,a,strong{padding:9px;font-size:12px}strong{white-space:nowrap}}
 </style>
-<script type="importmap">{"imports":{"three":"../viewer/node_modules/three/build/three.module.js","three/addons/":"../viewer/node_modules/three/examples/jsm/"}}</script>
 <div id="status" role="status">Loading Harvard Square…</div>
 <header><strong>Harvard Square</strong><button id="before">Original</button><button id="after">Study</button><a href="../walk.html#place=harvard">Walk ↗</a></header>
 <nav aria-label="Camera"><button>Plaza</button><button>Entrance</button><button>Yard</button><button>Corner</button><button id="save">Save PNG</button></nav>
-<script type="module" src="kiosk.mjs"></script>
+<script type="module" src="./light/studies.js"></script>
 </html>
