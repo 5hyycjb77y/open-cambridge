@@ -2,7 +2,8 @@ import { gunzipSync } from "node:zlib";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { SPEED, createRouter } from "./commute-route.mjs";
+import { read } from "../bikes/model.mjs";
+import { SPEED, bikeGraph, createRouter } from "./commute-route.mjs";
 
 const near = (a, b, within = 0.5) => assert.ok(Math.abs(a - b) <= within, `${a} is not ${b}`);
 const at = (x, y, street) => ({ x, y, street });
@@ -96,15 +97,39 @@ test("only walkers use footbridges, and only cars use Route 2", () => {
   assert.notEqual(over.locate(at(200, 200), "bike").edge, 4);
   const pike = town(...block, ["Concord Tpk", [[0, 0], [400, 400]], { kind: 1 }]);
   assert.deepEqual(streets(pike.route(at(0, 0), at(400, 400), "drive")), ["Concord Tpk"]);
-  for (const mode of ["walk", "bike"]) near(pike.route(at(0, 0), at(400, 400), mode).feet, 800);
+  near(pike.route(at(0, 0), at(400, 400), "walk").feet, 800);
 });
 
-test("bikes keep off a parkway unless the detour is long", () => {
-  const { route } = town(["Memorial Dr", [[0, 0], [1000, 0]], { kind: 1 }], ["River Rd", [[0, 0], [0, 400], [1000, 400], [1000, 0]]],
-    ["Memorial Dr", [[1000, 0], [2000, 0]], { kind: 1 }], ["Far Rd", [[1000, 0], [1000, -2000], [2000, -2000], [2000, 0]]]);
+test("bikes keep off a parkway unless the detour is long, and go a little out of the way for a bike lane", () => {
+  const { route } = town(["Memorial Dr", [[0, 0], [1000, 0]], { kind: "highway" }], ["River Rd", [[0, 0], [0, 400], [1000, 400], [1000, 0]], { kind: "quiet" }],
+    ["Memorial Dr", [[1000, 0], [2000, 0]], { kind: "highway" }], ["Far Rd", [[1000, 0], [1000, -2000], [2000, -2000], [2000, 0]], { kind: "quiet" }]);
   assert.deepEqual(streets(route(at(0, 0), at(2000, 0), "bike")), ["River Rd", "Memorial Dr"]);
   near(route(at(0, 0), at(2000, 0), "bike").feet, 2800);
-  for (const mode of ["walk", "drive"]) assert.deepEqual(streets(route(at(0, 0), at(2000, 0), mode)), ["Memorial Dr"]);
+  assert.deepEqual(streets(route(at(0, 0), at(2000, 0), "walk")), ["Memorial Dr"]);
+  const lane = town(["Main St", [[0, 0], [2000, 0]], { kind: "main" }], ["Lane St", [[0, 0], [0, 100], [2000, 100], [2000, 0]], { kind: "separated" }]);
+  assert.deepEqual(streets(lane.route(at(0, 0), at(2000, 0), "bike")), ["Lane St"]);
+});
+
+test("bikes can use paths and every street of the bike map, and only in the directions it has", () => {
+  const bikes = read(JSON.parse(gunzipSync(readFileSync(new URL("../bikes/data.json.gz", import.meta.url))))), map = bikeGraph(bikes);
+  assert.equal(map.edges.length, bikes.lines.length);
+  assert.equal(map.edges.reduce((n, e) => n + (e[3] ? 1 : 2), 0), new Set(bikes.links.map((l) => l.line + "," + l.way)).size);
+  for (const { line, way, from, to } of bikes.links) {
+    const [, a, b, open] = map.edges[line];
+    assert.ok(!open || open === way);
+    assert.deepEqual(way > 0 ? [a, b] : [b, a], [from, to]);
+  }
+  assert.ok(!map.names.includes("Concord Tpk"));
+  const { route } = createRouter(map), river = route(at(-6040, -2280), at(-1500, -3700), "bike");
+  assert.ok(streets(river).includes("Dr. Paul Dudley White Path"), "along the river: " + streets(river));
+  // Between the Harvard and BU Bridges, riders get on and off at the corners of Memorial Dr.
+  const middle = route(at(2397, -8586, "Memorial Dr"), at(5147, -7185, "Massachusetts Ave"), "bike");
+  assert.ok(middle.steps.find((s) => s.street === "Dr. Paul Dudley White Path")?.feet > 3000, "from Audrey St: " + streets(middle));
+  // The path runs under the Longfellow Bridge, so nobody can turn from one onto the other.
+  for (const [a, b] of [[at(9098, -4965), at(8922, -6757)], [at(8962, -6760), at(9137, -4969)]]) {
+    const names = streets(route(a, b, "bike"));
+    assert.ok(!names.some((n, i) => [n, names[i + 1]].sort().join() === "Dr. Paul Dudley White Path,Longfellow Bridge"), names.join());
+  }
 });
 
 test("a cut-off street hands its trips to the main network", () => {

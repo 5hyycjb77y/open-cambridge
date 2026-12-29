@@ -1,5 +1,6 @@
 // Finds a route through walk/commute-graph.json.gz, which commute_graph.py writes from the
-// City's street centerlines. Everything runs here, so no address leaves the browser.
+// City's street centerlines. Bikes use the simulated bikes' streets, lanes and paths instead, from
+// bikeGraph below. Everything runs here, so no address leaves the browser.
 // Units are local feet and seconds. Headings are radians clockwise from north.
 const MPH = 5280 / 3600;
 // Feet per second. Driving depends on the City's street class: 0 local, 1 highway, 2 main street.
@@ -8,16 +9,11 @@ const BLOCK = 6; // seconds a car loses at each corner it passes, as in traffic/
 
 // Limited-access roads. The City maps no sidewalk along Route 2, and the other is a bridge for cars.
 const CARS_ONLY = ["Concord Tpk", "Memorial Dr overpass"];
-// Used only when the other way around is this many times as long.
-// Walkers: roads where City sidewalks and footpaths are missing for long stretches.
-// Bikes: highway-class roads where the City maps bike markings on less than half the length.
-// Greenough Blvd is that class too, but it is marked for bikes most of the way.
-const AVOID = {
-  walk: [2, ["Alewife Brook Pkwy", "Alewife T Station Access Rd", "Gerrys Landing Rd"]],
-  bike: [3, ["Alewife Brook Pkwy", "Alewife T Station Access Rd", "Fresh Pond Pkwy", "Gerrys Landing Rd",
-    "Land Blvd", "Memorial Dr", "Monsignor OBrien Hwy"]],
-  drive: [1, []],
-};
+// Roads where City sidewalks and footpaths are missing for long stretches. Walkers use them only
+// when the other way around is twice as long.
+const AVOID = ["Alewife Brook Pkwy", "Alewife T Station Access Rd", "Gerrys Landing Rd"];
+// How far a rider will go to use one kind of street instead of another, as FEEL in bikes/network.py.
+const FEEL = { path: 0.85, separated: 0.85, lane: 0.95, quiet: 1, main: 1.2, highway: 2.5 };
 // What a right turn, a left turn and turning back at a dead end add when comparing routes:
 // feet for walk and bike, seconds for drive. Reported distances and times leave this out.
 const TURN = { walk: [20, 20, 40], bike: [60, 90, 150], drive: [8, 14, 30] };
@@ -81,6 +77,17 @@ function createQueue() {
   };
 }
 
+// The simulated bikes' network, from read() in bikes/model.mjs, as a graph for createRouter.
+export function bikeGraph({ lines, links }) {
+  const names = [...new Set(lines.map((l) => l.street))], edges = [];
+  for (const { line, way, from, to } of links) {
+    const { street, kind, points } = lines[line];
+    if (edges[line]) edges[line][3] = 0; // a second link means both directions are open
+    else edges[line] = [names.indexOf(street), ...(way > 0 ? [from, to] : [to, from]), way, kind, 0, points.flat().map((v) => v * 10)];
+  }
+  return { names, edges };
+}
+
 export function createRouter(graph) {
   const edges = graph.edges.map(([name, from, to, oneWay, kind, footOnly, flat]) => {
     const points = [];
@@ -116,7 +123,7 @@ export function createRouter(graph) {
   const allowed = (w, mode) => {
     const e = edges[w >> 1];
     if (mode === "walk") return !CARS_ONLY.includes(e.street);
-    if (e.footOnly || (mode === "bike" && CARS_ONLY.includes(e.street))) return false;
+    if (e.footOnly) return false;
     return !e.oneWay || (e.oneWay === 1) === !(w & 1);
   };
 
@@ -151,8 +158,7 @@ export function createRouter(graph) {
     // Near the city line some one-way streets only leave for Somerville, and others only come
     // from there. A trip can end on the first kind and start on the second.
     const usable = first < 0 ? { start: main, end: main } : { start: spread(back, first), end: spread(next, first) };
-    const [factor, avoided] = AVOID[mode];
-    const weight = edges.map((e) => (avoided.includes(e.street) ? factor : 1) / (mode === "drive" ? SPEED.drive[e.class] : 1));
+    const weight = edges.map((e) => mode === "drive" ? 1 / SPEED.drive[e.class] : mode === "bike" ? FEEL[e.class] ?? 1 : AVOID.includes(e.street) ? 2 : 1);
     const [right, left, around] = TURN[mode];
     const turning = (a, b) => {
       if (b === (a ^ 1)) return around;
@@ -265,7 +271,7 @@ export function createRouter(graph) {
       const e = edges[w >> 1], reversed = Boolean(w & 1);
       const points = trim(e.points, e.along, ...(reversed ? [e.feet - b, e.feet - a] : [a, b]));
       if (reversed) points.reverse();
-      return { street: e.street, class: e.class, footOnly: e.footOnly, edge: w >> 1, reversed, oneWay: e.oneWay, points, feet: b - a };
+      return { street: e.street, class: e.class, footOnly: e.footOnly, edge: w >> 1, reversed, oneWay: e.oneWay, points, from: a, feet: b - a };
     });
     const feet = legs.reduce((sum, l) => sum + l.feet, 0);
     const seconds = mode === "drive"

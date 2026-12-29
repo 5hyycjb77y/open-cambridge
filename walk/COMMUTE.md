@@ -17,7 +17,8 @@ Routes are found in the browser. Addresses are not sent anywhere, stored or put 
 | Part | Basis |
 | --- | --- |
 | Streets, one-way directions, footbridge | [City centerlines](https://www.cambridgema.gov/gis/gisdatadictionary/trans/trans_centerlines), revised October 29, 2026, with the repairs below |
-| Position on the street | Estimated from the City's road, sidewalk and path outlines |
+| Bike lanes, paths and directions for bikes | The network of the [bike map](../bikes/README.md): the same centerlines with the City's bike facilities |
+| Position on the street | Cars and walkers: estimated from the City's road, sidewalk and path outlines. Bikes: the line that [simulated bikes](../bikes/README.md#in-walk) ride, measured from the City's bike lane paint |
 | Speeds | Assumed: walk 3 mph, bike 12 mph, drive 16, 22 or 25 mph by street type, slower at corners |
 | Trip time | Follows from those speeds. No stops or delays, so driving times are short |
 | Other cars | The [traffic simulation](../traffic/README.md) for that hour, on every City street in Cambridge |
@@ -25,11 +26,11 @@ Routes are found in the browser. Addresses are not sent anywhere, stored or put 
 
 ## How a route is chosen
 
-`viewer/commute-route.mjs` runs Dijkstra's algorithm over streets and directions of travel. Walking and biking look for the shortest way and driving for the quickest. A small cost for each turn avoids zigzags. It affects the choice only, never the distance or time shown.
+`viewer/commute-route.mjs` runs Dijkstra's algorithm over streets and directions of travel. Walking looks for the shortest way and driving for the quickest. Biking looks for a short way that favors bike lanes, paths and quiet streets, with the same weights as the simulated bikes (`FEEL` in `bikes/network.py`). A small cost for each turn avoids zigzags. It affects the choice only, never the distance or time shown.
 
 - Cars and bikes obey one-way streets. Walkers do not need to.
 - Walkers and bikes never use Concord Turnpike (Route 2) or the Memorial Drive overpass. They avoid a few other highway-type roads when there is a reasonable alternative.
-- `viewer/commute-path.mjs` then moves the line to a lane, the right edge of the road or a sidewalk, and rounds the corners.
+- `viewer/commute-path.mjs` then moves the line to a car lane or a sidewalk, and rounds the corners. A bike instead follows the line from `bikes/ride.mjs`, the same code and lane data that simulated bikes use, so it keeps to the bike lane where there is one.
 
 ## Where the code is
 
@@ -42,7 +43,7 @@ Routes are found in the browser. Addresses are not sent anywhere, stored or put 
 | `viewer/commute-panel.mjs` | The panel for the addresses, mode, time and playback |
 | `viewer/walk.js`, `viewer/walk-traffic.js` | Draw the trip in Walk, and move simulated traffic with its clock |
 
-Where Memorial Drive passes under the Longfellow Bridge, a trip follows the road below the deck and the camera ducks under it.
+Where Memorial Drive and the riverside path pass under the Longfellow Bridge, a trip goes below the deck and the camera ducks under it.
 
 ## Repairs to the street lines
 
@@ -55,7 +56,8 @@ Where Memorial Drive passes under the Longfellow Bridge, a trip follows the road
 ## Limits
 
 - No turn bans, closures, traffic lights, rush-hour delays or live traffic.
-- Bikes use streets only, without off-street paths or contraflow lanes. The 51 one-way fields left blank by the City count as two-way.
+- A bike changes lanes and turns where simulated bikes do, so it can clip a corner, a narrow alley's wall or a building over a path. A few places at the edge of the city, by Acorn Park and Alewife station, are not on the bike map.
+- The 51 one-way fields left blank by the City count as two-way.
 - Trips stay on streets in the City file. An address starts from the nearest point on its street, not its door.
 - The trip never waits for traffic. Cars behind you brake, and a car you would run into fades out.
 - Walkers can cross a large junction diagonally. A car can turn almost on the spot where ramps double back.

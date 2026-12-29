@@ -2,12 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { buildPath, createSurfaces } from "./commute-path.mjs";
-import { createRouter, SPEED } from "./commute-route.mjs";
+import { read } from "../bikes/model.mjs";
+import { lanes } from "../bikes/ride.mjs";
+import { bikePath, buildPath, createSurfaces } from "./commute-path.mjs";
+import { bikeGraph, createRouter, SPEED } from "./commute-route.mjs";
 import { createWalls } from "./roam.mjs";
 
 const SPIN = { walk: 1.3, bike: 1.1, drive: 0.9 }; // radians a second
-const modes = ["walk", "bike", "drive"];
+const modes = ["walk", "drive"]; // bikes have a line of their own, tested at the end
 const leg = (points, more = {}) => ({
   street: "A St", class: 0, footOnly: 0, edge: 0, reversed: false, oneWay: 0, points,
   feet: points.reduce((sum, p, i) => sum + (i ? Math.hypot(p[0] - points[i - 1][0], p[1] - points[i - 1][1]) : 0), 0), ...more,
@@ -33,16 +35,15 @@ function sound(path, mode, name = "") {
   return path;
 }
 
-test("cars and bikes keep right in both directions, and one-way streets use the middle", () => {
+test("cars keep right in both directions, and one-way streets use the middle", () => {
   const surfaces = createSurfaces({ roads: [box(-15, -100, 15, 900), box(300, -100, 320, 900)] });
-  for (const [from, to, right] of [[0, 800, 1], [800, 0, -1]]) for (const mode of ["bike", "drive"]) {
-    const { x, heading } = buildPath({ mode, legs: [leg([[0, from], [0, to]])] }, { surfaces }).at(15);
-    assert.ok(x * right > 2.5 && x * right < 12, `${mode} at ${x}`);
+  for (const [from, to, right] of [[0, 800, 1], [800, 0, -1]]) {
+    const { x, heading } = buildPath({ mode: "drive", legs: [leg([[0, from], [0, to]])] }, { surfaces }).at(15);
+    assert.ok(x * right > 2.5 && x * right < 12, "car at " + x);
     assert.ok(turn(heading, right > 0 ? 0 : Math.PI) < 1e-6);
     // This center line runs four feet off the middle of a one-way street.
-    const one = buildPath({ mode, legs: [leg([[306, from], [306, to]], { oneWay: right })] }, { surfaces }).at(15).x;
-    if (mode === "drive") assert.ok(Math.abs(one - 310) < 1, "middle " + one);
-    else assert.ok(one > 300 && one < 320 && (one - 306) * right > -4, "bike " + one);
+    const one = buildPath({ mode: "drive", legs: [leg([[306, from], [306, to]], { oneWay: right })] }, { surfaces }).at(15).x;
+    assert.ok(Math.abs(one - 310) < 1, "middle " + one);
   }
 });
 
@@ -50,16 +51,14 @@ test("everyone keeps to their side of a median, whichever side of it the center 
   // Two roads with a median from 5 to 12. The mapped line is at 0, inside the left one.
   const surfaces = createSurfaces({ roads: [box(-20, -100, 5, 900), box(12, -100, 40, 900)], walks: [box(40, -100, 48, 900), box(-28, -100, -20, 900)] });
   const at = (mode, from, to) => sound(buildPath({ mode, legs: [leg([[0, from], [0, to]])] }, { surfaces }), mode).at(15).x;
-  for (const mode of ["bike", "drive"]) {
-    assert.ok(at(mode, 0, 800) > 15 && at(mode, 0, 800) < 37, mode + " north");
-    assert.ok(at(mode, 800, 0) > -17 && at(mode, 800, 0) < 2, mode + " south");
-  }
+  assert.ok(at("drive", 0, 800) > 15 && at("drive", 0, 800) < 37, "north");
+  assert.ok(at("drive", 800, 0) > -17 && at("drive", 800, 0) < 2, "south");
   assert.ok(at("walk", 0, 800) > 40 || at("walk", 0, 800) < -20);
 });
 
 test("without outlines each mode uses a sensible offset", () => {
   const x = (mode, more) => buildPath({ mode, legs: [leg([[0, 0], [0, 800]], more)] }).at(20).x;
-  assert.deepEqual([x("drive"), x("drive", { oneWay: 1 }), x("bike")].map(Math.round), [6, 0, 9]);
+  assert.deepEqual([x("drive"), x("drive", { oneWay: 1 })].map(Math.round), [6, 0]);
   assert.ok(x("walk") > 12);
   assert.ok(Math.abs(x("walk", { footOnly: 1 })) < 0.01);
 });
@@ -79,10 +78,8 @@ test("walkers take the side with a sidewalk and stay on it through a turn", () =
 
 test("offsets change gradually where the road widens", () => {
   const surfaces = createSurfaces({ roads: [box(-10, -100, 10, 400), box(-32, 400, 32, 900)] });
-  for (const mode of ["bike", "drive"]) {
-    const { points } = sound(buildPath({ mode, legs: [leg([[0, 0], [0, 400]]), leg([[0, 400], [0, 800]])] }, { surfaces }), mode);
-    for (let i = 1; i < points.length; i++) assert.ok(Math.abs(points[i][0] - points[i - 1][0]) < 0.35 * Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
-  }
+  const { points } = sound(buildPath({ mode: "drive", legs: [leg([[0, 0], [0, 400]]), leg([[0, 400], [0, 800]])] }, { surfaces }), "drive");
+  for (let i = 1; i < points.length; i++) assert.ok(Math.abs(points[i][0] - points[i - 1][0]) < 0.35 * Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
 });
 
 test("a building on the line pushes it back toward the street", () => {
@@ -184,4 +181,43 @@ test("real routes stay on the pavement and sidewalks, and out of buildings", { s
     assert.ok(ratio > (mode === "drive" ? 0.5 : 0.95) && ratio < 1.08, `${mode} time ${ratio.toFixed(3)}`);
     assert.ok(longest < 400, `${mode} five miles in ${longest.toFixed(0)} ms`);
   }
+});
+
+test("bikes ride the simulated bikes' line, in the bike lanes", () => {
+  const model = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../bikes/" + name, import.meta.url))));
+  const bikes = read(model("data.json.gz")), paths = lanes(bikes, model("lanes.json.gz")), router = createRouter(bikeGraph(bikes));
+  const { roads, islands, walks, footpaths } = data("streets.json.gz"), paved = createSurfaces({ roads: [...roads, ...walks, ...footpaths], islands });
+  // The lanes near a spot that go the same way, from the line that simulated bikes follow.
+  const lanesBy = new Map(), cell = (x, y) => Math.floor(x / 40) + "," + Math.floor(y / 40);
+  bikes.links.forEach(({ line }, k) => {
+    if (!["lane", "separated"].includes(bikes.lines[line].kind)) return;
+    const points = paths.line(k);
+    for (let i = 1; i < points.length; i++) {
+      const [[ax, ay], [bx, by]] = [points[i - 1], points[i]];
+      for (const c of new Set([cell(ax, ay), cell(bx, by)])) lanesBy.set(c, [...(lanesBy.get(c) ?? []), [ax, ay, bx, by, k]]);
+    }
+  });
+  let on = 0, all = 0, kept = 0, laned = 0, seconds = 0, expected = 0, routes = 0;
+  for (let i = 0; i < bikes.lines.length - 700; i += 41) {
+    const spot = (l) => ({ x: l.points[0][0], y: l.points[0][1] }), route = router.route(spot(bikes.lines[i]), spot(bikes.lines[i + 700]), "bike");
+    if (!route.ok) continue;
+    const path = sound(bikePath(route, bikes, paths), "bike", "bike route " + i), last = path.at(path.duration);
+    assert.ok(Math.hypot(last.x - route.end[0], last.y - route.end[1]) < 80, "arrives");
+    routes++; seconds += path.duration; expected += route.seconds;
+    const taken = new Set(route.legs.map((l) => bikes.links.findIndex((k) => k.line === l.edge && k.way === (l.reversed ? -1 : 1))));
+    for (const [x, y] of path.points) {
+      all++;
+      if (paved.road(x, y)) on++;
+      const misses = (lanesBy.get(cell(x, y)) ?? []).filter((s) => taken.has(s[4])).map(([ax, ay, bx, by]) => {
+        const dx = bx - ax, dy = by - ay, t = ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy);
+        return t < 0 || t > 1 ? Infinity : Math.abs((x - ax) * dy - (y - ay) * dx) / Math.hypot(dx, dy);
+      });
+      const miss = Math.min(...misses);
+      if (miss < 20) { laned++; if (miss < 1.5) kept++; }
+    }
+  }
+  assert.ok(routes > 40, "routes " + routes);
+  assert.ok(on / all > 0.95, "on the pavement " + (on / all).toFixed(3));
+  assert.ok(laned > 0.2 * all && kept / laned > 0.9, "in the lane " + (kept / laned).toFixed(3));
+  assert.ok(seconds / expected > 0.95 && seconds / expected < 1.1, "time " + (seconds / expected).toFixed(3));
 });

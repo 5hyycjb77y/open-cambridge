@@ -172,9 +172,10 @@ import { moored } from "./memorial-river.mjs";
 import { cambridgeClock, carTime } from "../traffic/model.mjs";
 import { commuteCar, DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js";
 import { ridersPanel } from "./riders-panel.mjs";
-import { walkRiders } from "./walk-riders.js";
-import { createRouter } from "./commute-route.mjs";
-import { buildPath, createSurfaces } from "./commute-path.mjs";
+import { bikeCity, walkRiders } from "./walk-riders.js";
+import { lanes } from "../bikes/ride.mjs";
+import { bikeGraph, createRouter } from "./commute-route.mjs";
+import { bikePath, buildPath, createSurfaces } from "./commute-path.mjs";
 import { allowance, createCommute, drawnSpeed, nextBlock, rollBike, substeps, tripInstant, tripStatus, turnRate, duck, underBridge } from "./commute.mjs";
 import { createCommutePanel } from "./commute-panel.mjs";
 import { busCard } from "./bus.js";
@@ -1269,19 +1270,29 @@ function getOff(message, dropOff) {
 }
 // My commute: a trip along a route found in the browser. Like the quad it counts as a car for the
 // view and the exits, and `ride.trip` marks what differs. viewer/commute.mjs keeps its time.
-let commute = null, commuteTools = null, planned = null, ownCar = null, cityRoads = null,
+let commute = null, commuteTools = {}, planned = null, ownCar = null, cityRoads = null,
   tripSky = null; // the moment a commute lights the scene for, in place of the visitor's sky
 const tripPaths = new WeakMap();
+// Bikes take the simulated bikes' streets and lanes. Everyone else takes the City's street lines.
+const TRIP_TOOLS = {
+  bike: async () => {
+    const { city: bikes, lanes: spots } = await bikeCity(), paths = lanes(bikes, spots);
+    return { router: createRouter(bikeGraph(bikes)), follow: (route) => bikePath(route, bikes, paths) };
+  },
+  street: async () => {
+    const router = createRouter(await dataFile("walk/commute-graph.json.gz?v=@@COMMUTE@@")), surfaces = createSurfaces(streets);
+    return { router, follow: (route) => buildPath(route, { surfaces, inside: walls.inside }) };
+  },
+};
 async function planTrip({ from, to, mode }) {
-  commuteTools ??= dataFile("walk/commute-graph.json.gz?v=@@COMMUTE@@")
-    .then((graph) => ({ router: createRouter(graph), surfaces: createSurfaces(streets) }));
-  const { router, surfaces } = await commuteTools.catch((err) => {
-    commuteTools = null; // a later try can load it
+  const kind = mode === "bike" ? "bike" : "street";
+  const { router, follow } = await (commuteTools[kind] ??= TRIP_TOOLS[kind]()).catch((err) => {
+    commuteTools[kind] = null; // a later try can load it
     throw err;
   });
   const route = router.route(from, to, mode);
   if (!route.ok) return route;
-  const path = buildPath(route, { surfaces, inside: walls.inside }), result = { ...route, seconds: path.duration };
+  const path = follow(route), result = { ...route, seconds: path.duration };
   tripPaths.set(result, path);
   return result;
 }

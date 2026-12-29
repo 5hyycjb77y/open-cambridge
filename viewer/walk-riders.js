@@ -44,14 +44,21 @@ function rider(look, kind, detail) {
   return model;
 }
 
-export async function walkRiders(scene, terrain, phone) {
+// The bike model's city and where bikes ride on each street. My commute uses them too.
+let loading = null;
+export function bikeCity() {
   const load = async (name) => {
     const response = await fetch(name);
     if (!response.ok) throw Error("Missing " + name);
     return unpack(new Uint8Array(await response.arrayBuffer()));
   };
-  const [data, lanes] = await Promise.all([load("bikes/data.json.gz"), load("bikes/lanes.json.gz")]);
-  const city = read(data), riding = fleet(city), crowd = riders(city, lanes);
+  loading ??= Promise.all([load("bikes/data.json.gz"), load("bikes/lanes.json.gz")]).then(([data, lanes]) => ({ city: read(data), lanes }));
+  loading.catch(() => { loading = null; }); // a later try can load it
+  return loading;
+}
+
+export async function walkRiders(scene, terrain, phone) {
+  const { city, lanes } = await bikeCity(), riding = fleet(city), crowd = riders(city, lanes);
 
   const group = new T.Group(), most = phone ? 18 : 48, draws = figureBatch(group, phone, "Simulated bikes", phone ? 30 : 85), looks = new Map();
   group.name = "Simulated bike traffic";
