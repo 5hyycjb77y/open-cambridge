@@ -29,7 +29,9 @@ export function outbuilding(b,lots,model) {
   const source={
     label:"Outbuilding survey and method",
     url:"https://github.com/burhanazeem/open-cambridge/tree/main/viewer/outbuildings",
-    note:(level && model ? "The illustration keeps the City roof slopes and moves the eaves "+
+    note:(level?.facets ? "The illustrated roof slopes follow the 2021 USGS laser scan. "+
+        "The base of each wall stays in place. Geometry keeps the City roof. " :
+      level && model ? "The illustration keeps the City roof slopes and moves the eaves "+
         (Math.abs(level.offset)/20).toFixed(2)+" ft "+(level.offset<0 ? "down" : "up")+
         " to match the 2021 USGS laser scan. Geometry keeps the City height. " :
       level ? "The illustrated "+form+" roof follows the 2021 USGS laser scan. " +

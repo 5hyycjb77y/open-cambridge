@@ -6840,7 +6840,7 @@ async function start() {
   distanceToWater = riverDistance(water);
   riverShape = water.find(isCharles) ?? null;
   addExtraTrees(streets.trees, inventory, shapeData, [...extraTrees.trees, ...yardTrees(yards)]);
-  if (new URLSearchParams(location.search).get("homes") !== "0") clearYardDoors(inventory, shapeData, yards);
+  if (new URLSearchParams(location.search).get("homes") !== "0") clearYardDoors(inventory, shapeData, yards, streets.trees);
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);
   treeShape = treeShapes(inventory, shapeData);
