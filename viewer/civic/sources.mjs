@@ -147,4 +147,9 @@ export const sources = {
     "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/mcmeetingfiles/mcdecennialreview/mc_preliminary_decennial_report_09302026.pdf#page=32",
   ],
   7047: property(22167),
+  6231: [
+    "Wood Studio · existing elevations",
+    city +
+      "/-/media/files/inspectionalservicesdepartment/bzadocuments/80gerryslandingroadbza1205111documents.pdf#page=11",
+  ],
 };

@@ -12,6 +12,10 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    6231: ((-6375.0552, -2467.9211, .9997, -.0247),
+           {"deck": (2.5, 3, 20, 22), "field step": (-6.6, 4, -5.4, 16),
+            "first ramp": (26, 2, 30.2, 5), "end ramp": (26, 24.6, 30.2, 28.5),
+            "upper ridge": (15.47, -31, 16.8, -20), "lower ridge": (15.3, -60, 17, -52)}),
     7047: ((-6624.4297, -2106.3796, .98, .1988),
            {"field edge": (22, 3, 202, 12), "rink eave": (22, -4, 202, -1.2),
             "rink crest": (40, -92, 190, -89), "clock": (249, -30, 259, -20),

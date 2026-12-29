@@ -42,6 +42,7 @@ import { columbia } from "./columbia.mjs";
 import { elmChurch } from "./elm-church.mjs";
 import { swiss } from "./swissnex.mjs";
 import { nicholas } from "./nicholas.mjs";
+import { woodStudio } from "./wood-studio.mjs";
 
 const schedule = {
   3438: plaza,
@@ -52,6 +53,7 @@ const schedule = {
   5636: annex,
   5885: oconnell,
   6089: baptist,
+  6231: woodStudio,
   6492: anthony,
   6865: swiss,
   7047: nicholas,

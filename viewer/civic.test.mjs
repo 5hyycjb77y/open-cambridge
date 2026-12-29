@@ -1592,3 +1592,55 @@ test("the athletic center stair meets path 230 and turns left around the handrai
     ],
   );
 });
+
+test("Wood Studio separates the south platform from the six east lights and offset service room", () => {
+  const stairs = [
+      [8, 35],
+      [8, 18],
+      [17, 4.67],
+    ],
+    ramp = [
+      [28.51, 38],
+      [28.51, 3.77],
+      [17, 3.77],
+    ];
+  const side = [
+    [-11, 14],
+    [3, 14],
+    [12, 9],
+    [17, 5],
+  ];
+  checkApproaches(
+    6231,
+    [stairs, ramp, side, ...[stairs, ramp, side].map((p) => [...p].reverse())],
+    [
+      [28, 34],
+      [-7.54, 7],
+      [11, 32],
+      [34, 9],
+    ],
+    [
+      [28, 3.76, 2.21],
+      [17, 4.67, 2.21],
+      [9, 24.21, 2.21],
+    ],
+  );
+  for (const mode of [false, true]) {
+    const all = trace(6231, 16, mode);
+    const [front] = all;
+    assert.equal(front.sign.map((s) => s[5]).join(""), "WOODSTUDIO");
+    assert.equal(front.glass.filter(([x]) => x < 10 || x > 22).length, 2);
+    const walls = all.filter((r) => r.f.w > 50).sort((a, b) => a.f.bearing - b.f.bearing);
+    assert.deepEqual(
+      walls.map((r) => r.glass.length),
+      [6, 5],
+    );
+    const room = all.filter((r) => r.f.w > 19 && r.f.w < 20).sort((a, b) => a.f.bearing - b.f.bearing);
+    assert.deepEqual(
+      room.map((r) => r.glass.length),
+      [2, 1],
+    );
+    assert.ok(front.f.walkLevel(8, 25) > front.f.walkLevel(8, 29));
+    assert.ok(front.f.walkLevel(28.34, 12) > front.f.walkLevel(28.34, 21));
+  }
+});
