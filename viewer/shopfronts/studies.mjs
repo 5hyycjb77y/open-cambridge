@@ -13,7 +13,7 @@ import { secondary } from "./joinery.mjs";
 const views = {
   // 373-14 has its own two address points around the corner from
   // the shop in 373-16. Preserve the shop's Cambridge Street view.
-  6850: [6447,-1977,6470,-1972],
+  6850: [6444,-1996,6469,-1973],
   // Face the small gable on Webster. The first assessor image and
   // the centre of the parcel are both on the other building.
   663: [4965,-2535,4996,-2537],
