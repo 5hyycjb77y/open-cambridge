@@ -8,7 +8,12 @@ export function roofColor({sample},tint) {
   const [rgb,flat,material]=sample;
   const colors={ [flat ? "flat" : "pitched"]:channel(rgb,tint,flat) };
   if (sample[4]) colors.slope=bySlope(sample[4],tint);
-  else if (material==="sheet" || material==="pyramid" || material==="rim") {
+  else if (material==="folded") {
+    // One continuous cover, even where the crown of the barrel passes
+    // through the slope threshold for a low roof.
+    const surface={smooth:true,tint:colors.flat};
+    colors.slope=()=>surface;
+  } else if (material==="sheet" || material==="pyramid" || material==="rim") {
     const cover=material==="pyramid" ? "8f9391" : material==="rim" ? "797a73" : null;
     const surface={smooth:true,tint:cover ? channel(cover,tint,false) : colors.pitched};
     colors.slope=()=>surface;
@@ -44,6 +49,25 @@ export function coverDetails(row,sample,batch,fine) {
       // Read the two sides of a ridge independently. A single flat
       // strip through their intersection would sink into the roof.
       box(0,z-.04,0,w,h+.04,d,parseInt(rgb,16),a,c,true);
+    } else if (kind==="hood" || kind==="boxcap") {
+      // At Verdun and Norris each slope carries its own flashing.
+      // Center one upright on the join. The silhouettes are estimates.
+      box(0,z-.06,0,w,.15,d,parseInt(rgb,16),a,c,true);
+      if (c<0) {
+        const middle=-d/2, peak=z+c*middle;
+        if (kind==="hood") {
+          shaft(0,peak-.42,middle,w*.6,h+.25,0x4c5155);
+          if (fine) shaft(0,peak+h-.39,middle,w*.69,.1,0x292e34);
+          shaft(0,peak+h-.18,middle,w*.84,.18,0xb5b7ae);
+        } else {
+          box(0,peak-.53,middle,w*.72,h+.06,w*.72,0x7d807f);
+          if (fine) box(0,peak+h-.67,middle,w*.8,.13,w*.8,0x515453);
+          for (const side of [-1,1]) {
+            const pitch=-side*.34;
+            box(0,peak+h-.53-.085*w,middle+side*w/4,w,.53,w/2,0xd7d7ce,0,pitch,true);
+          }
+        }
+      }
     } else if (kind==="spot") {
       // A round mark on a level roof. No inferred opening or light.
       shaft(0,z-.045,0,w,h+.045,0x343432);

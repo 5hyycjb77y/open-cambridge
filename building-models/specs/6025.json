@@ -1,0 +1,902 @@
+{
+ "address": "113 Otis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6025,
+ "lot": "23-114",
+ "building_id": "442-26",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768820.7534776723,
+   2960433.970522803
+  ],
+  "x_axis_deg": 80.70264581549267,
+  "z0_navd88_ft": 30.314900000000026
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1104.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:57:58 GMT",
+    "sha256": "fd159177bfe3ade9936091f09c11e1121c9a95310f314ecf5c68eeac5be78a1a"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1104.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:03:46 GMT",
+    "sha256": "0906b0de3b01d4dcb028f4b21f3d01c31b6f879e6f4c54a7c4753bc0643ac817"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1104",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1965"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1479,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.01,
+   "within_1ft": 0.973,
+   "over_3ft": 0.022,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1479,
+   "covered": 0.967,
+   "median_ft": 0.34,
+   "bias_ft": 0.01,
+   "within_1ft": 0.862,
+   "over_3ft": 0.011
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 996,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 18,
+   "photo": 93,
+   "guess": 21
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.2187539113662471,
+    -1.1414815948153425,
+    1.2133411305325295,
+    -49.580427009187495,
+    -2.6909861100494683,
+    6.890976268597354,
+    767.9217082884971
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 5.944180277082106,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "113 Otis St",
+  "notes": [
+   "Match: corner of Otis and Fifth St, as the street signs in both photos say. Both photos show a gabled main house, a full-width enclosed porch and a lower wing whose last few feet step down again. The laser has all of these, with the step at the same place.",
+   "photo-1 (server date Feb 2021) sets the front and the paint. The gable end shows only in the older photo-0. Its camera was solved on its own from five laser corners and one wall edge (median miss 6 px), and its window heights agree with the front within half a foot. Those windows are given in feet because the kit cannot draw two photos of different sizes together."
+  ],
+  "unresolved": [
+   "The back and the right end are in neither photo. Their windows are guesses.",
+   "A tree hides the joint between house and wing and the left edges of two wing windows.",
+   "Four metal domes on the back slope and a low capped chimney behind the ridge are left out. The older photo shows that chimney taller, and the laser does not find it.",
+   "The basement door in the gable end is left out.",
+   "The side door of the small entry is left out. Its foot is hidden."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.1,
+    21.8,
+    20.3
+   ],
+   "A.fr": [
+    -14.1,
+    -8.7,
+    20.3
+   ],
+   "A.bl": [
+    11.4,
+    21.8,
+    22.2
+   ],
+   "A.br": [
+    11.4,
+    -8.7,
+    22.2
+   ],
+   "A.r0": [
+    -0.1,
+    -8.7,
+    30.3
+   ],
+   "A.r1": [
+    -0.1,
+    21.8,
+    30.3
+   ],
+   "B.fl": [
+    -3.1,
+    -8.7,
+    19.2
+   ],
+   "B.fr": [
+    -3.1,
+    -28.2,
+    19.2
+   ],
+   "B.bl": [
+    11.4,
+    -8.7,
+    18.9
+   ],
+   "B.br": [
+    11.4,
+    -28.2,
+    18.9
+   ],
+   "B.r0": [
+    4.0,
+    -28.2,
+    24.0
+   ],
+   "B.r1": [
+    4.0,
+    -8.7,
+    24.0
+   ],
+   "c1.fl": [
+    9.2,
+    -15.5,
+    22.1
+   ],
+   "c1.fr": [
+    9.2,
+    -18.0,
+    22.1
+   ],
+   "c1.bl": [
+    11.0,
+    -15.5,
+    22.1
+   ],
+   "c1.br": [
+    11.0,
+    -18.0,
+    22.1
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      44,
+      100,
+      -11.3,
+      23.1,
+      22.5
+     ],
+     [
+      167,
+      56,
+      0,
+      23.1,
+      30.25
+     ],
+     [
+      893,
+      219,
+      -3.8,
+      -22.8,
+      18.75
+     ],
+     [
+      846,
+      167,
+      3.85,
+      -22.8,
+      24.25
+     ],
+     [
+      971,
+      243,
+      -3.6,
+      -28.1,
+      17.55
+     ],
+     [
+      916,
+      187,
+      3.87,
+      -28.1,
+      23.1
+     ],
+     [
+      40,
+      293,
+      -14.1,
+      21.6,
+      11.8
+     ]
+    ],
+    "edges": [
+     [
+      76,
+      128,
+      75,
+      270,
+      -10.5,
+      22
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -10.5,
+     10.6,
+     -9.9,
+     22
+    ],
+    "top": {
+     "planes": [
+      [
+       0.683,
+       0,
+       30.25
+      ],
+      [
+       -0.693,
+       0,
+       30.29
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     1.1,
+     0.8
+    ],
+    "note": "gable fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -3,
+     10.6,
+     -22.5,
+     -9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.723,
+       0,
+       21.49
+      ],
+      [
+       -0.685,
+       0,
+       26.89
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     0,
+     0.3
+    ],
+    "note": "gable fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     -3,
+     10.6,
+     -27.5,
+     -22
+    ],
+    "top": {
+     "planes": [
+      [
+       0.745,
+       0,
+       20.23
+      ],
+      [
+       -0.734,
+       0,
+       25.95
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0.8,
+     0,
+     0.6
+    ],
+    "note": "end of the wing, one foot lower in the laser and in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch",
+    "area": [
+     -13.4,
+     -10,
+     -7.8,
+     20.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.323,
+       0,
+       16.36
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0,
+     0.7,
+     0.7
+    ],
+    "note": "enclosed porch, roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     -5.9,
+     -2.5,
+     -22.9,
+     -19.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.2,
+       0,
+       11.35
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "enclosed entry, roof height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "ridge chimney",
+    "area": [
+     -2.4,
+     -0.2,
+     19,
+     21.3
+    ],
+    "z": [
+     27,
+     34.6
+    ],
+    "material": "brick",
+    "note": "place from two laser returns, top is cut off in the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     9.2,
+     10.4,
+     -17.8,
+     -15.6
+    ],
+    "z": [
+     16,
+     22.1
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "gable attic",
+    "wall": "left",
+    "at": 22,
+    "box": [
+     -1.6,
+     1.6,
+     22.6,
+     27.8
+    ],
+    "note": "read from the older photo-0 with its own solved camera, median miss 6 px",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "gable upper back",
+    "wall": "left",
+    "at": 22,
+    "box": [
+     3.6,
+     7.1,
+     14.6,
+     19.8
+    ],
+    "note": "read from the older photo-0 with its own solved camera, median miss 6 px",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "gable upper front",
+    "wall": "left",
+    "at": 22,
+    "box": [
+     -7.4,
+     -3.9,
+     14.6,
+     19.8
+    ],
+    "note": "read from the older photo-0 with its own solved camera, median miss 6 px",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "gable lower back",
+    "wall": "left",
+    "at": 22,
+    "box": [
+     3.6,
+     7.1,
+     5.5,
+     10.9
+    ],
+    "note": "read from the older photo-0 with its own solved camera, median miss 6 px",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "gable lower front",
+    "wall": "left",
+    "at": 22,
+    "box": [
+     -7.4,
+     -3.9,
+     5.5,
+     10.9
+    ],
+    "note": "read from the older photo-0 with its own solved camera, median miss 6 px",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "gable basement",
+    "wall": "left",
+    "at": 22,
+    "box": [
+     -7.6,
+     -4.5,
+     0.6,
+     2.2
+    ],
+    "note": "read from the older photo-0 with its own solved camera, median miss 6 px",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch end",
+    "wall": "left",
+    "at": 20.9,
+    "box": [
+     -13.1,
+     -10.7,
+     5.6,
+     11
+    ],
+    "note": "read from the older photo-0 with its own solved camera, median miss 6 px",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -16.9,
+     -13.3,
+     3.4,
+     8.6
+    ],
+    "z": [
+     "ground",
+     2.4
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail",
+    "line": [
+     [
+      -16.8,
+      3.5,
+      2.4
+     ],
+     [
+      -16.8,
+      8.5,
+      2.4
+     ]
+    ],
+    "h": 2.6,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "landing steps left",
+    "wall": "left",
+    "at": 8.6,
+    "z": 2.4,
+    "span": [
+     -16.8,
+     -13.6
+    ],
+    "count": 4,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "landing steps right",
+    "wall": "right",
+    "at": 3.4,
+    "z": 2.4,
+    "span": [
+     -16.8,
+     -13.6
+    ],
+    "count": 3,
+    "material": "deck",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#e9dfc6",
+   "trim": "#6d5148",
+   "deck": "#6b5046",
+   "frame": "#eceef0",
+   "door": "#5b4038",
+   "roof": "#5d6064",
+   "brick": "#8a5546"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      124,
+      164,
+      187,
+      260
+     ],
+     [
+      238,
+      165,
+      304,
+      261
+     ],
+     [
+      344,
+      166,
+      410,
+      264
+     ],
+     [
+      451,
+      168,
+      516,
+      267
+     ],
+     [
+      564,
+      169,
+      629,
+      270
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front porch",
+    "px": [
+     [
+      57,
+      314,
+      109,
+      428
+     ],
+     [
+      109,
+      316,
+      162,
+      430
+     ],
+     [
+      162,
+      318,
+      216,
+      431
+     ],
+     [
+      216,
+      319,
+      269,
+      432
+     ],
+     [
+      269,
+      321,
+      322,
+      434
+     ],
+     [
+      398,
+      324,
+      456,
+      438
+     ],
+     [
+      458,
+      326,
+      515,
+      440
+     ],
+     [
+      517,
+      328,
+      576,
+      441
+     ],
+     [
+      577,
+      330,
+      631,
+      443
+     ]
+    ],
+    "door": [
+     [
+      331,
+      362,
+      392,
+      500
+     ]
+    ]
+   },
+   {
+    "on": "front porch",
+    "px": [
+     [
+      328,
+      321,
+      393,
+      360
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      663,
+      232,
+      715,
+      312
+     ],
+     [
+      752,
+      232,
+      804,
+      312
+     ],
+     [
+      660,
+      359,
+      713,
+      446
+     ],
+     [
+      750,
+      360,
+      803,
+      449
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front C",
+    "px": [
+     [
+      896,
+      246,
+      948,
+      319
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      834,
+      377,
+      895,
+      462
+     ]
+    ],
+    "panes": 2,
+    "grid": [
+     1,
+     2
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     19.7,
+     22.4
+    ],
+    "color": "#e9ebf0",
+    "wall": "front"
+   },
+   {
+    "on": "porch",
+    "z": [
+     5.6,
+     12.9
+    ],
+    "color": "#6d5148"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#a9a7a2"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#a9a7a2"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#a9a7a2"
+   },
+   {
+    "on": "porch",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#a9a7a2"
+   }
+  ],
+  "blank": [
+   "left A",
+   "left porch"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

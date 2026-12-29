@@ -296,6 +296,10 @@ export function terraceLift(terraces, x, y, ground) {
   return lift;
 }
 
+// Match the material selectors in sidewalkStone. Stripes use pigment
+// with a little surface grain, just like a painted school yard.
+const pavingFinishes = new Map([["stripe", -1], ["brick", 2], ["asphalt", 3], ["bed", 4], ["play", 5], ["inlay", 5]]);
+
 export function districtLayer({
   fineRange,
   drawRange = 0,
@@ -405,7 +409,7 @@ export function districtLayer({
         pen.form = details.writer(f);
         if (summerPreview && textured && study.photoDetails && ground && sky) study.photoDetails(f, group);
         pen.object = loose.writer(f);
-        pen.apron = (path, tint = 0xf5f1ea, marking = false) => {
+        pen.apron = (path, tint = 0xf5f1ea, marking = false, finish) => {
           // A long apron can reach much closer than its wall. Use the
           // same camera allowance as the doors and columns above it.
           if (!paving || f.base > 3 || f.dist > 315) return;
@@ -413,11 +417,14 @@ export function districtLayer({
             10 * (f.X + a * f.u + b * f.v),
             10 * (f.Y + a * f.v - b * f.u),
           ]);
-          // Tag painted school courts separately from the mapped sidewalk.
-          // A batch can include both painted and ordinary entrance slabs.
-          if (study.paintedYard) paving.types ??= Array(paving.pos.length / 3).fill(0);
-          paving.kind = study.paintedYard ? -1 : 0;
-          paving.plane([ring], marking ? 0.38 : 0.357, new T.Color(tint));
+          // Use the same brick joints and planting beds as the mapped walks.
+          // These may share a batch with painted and plain entrance slabs.
+          paving.kind = pavingFinishes.get(finish) ?? (study.paintedYard ? -1 : 0);
+          if (paving.kind) paving.types ??= Array(paving.pos.length / 3).fill(0);
+          const axis = finish === "brick" ? study.brickAxis : undefined;
+          // A line on a surfaced court sits above both the mapped path
+          // and its illustrated finish.
+          paving.plane([ring], finish === "stripe" || finish === "inlay" ? 0.403 : marking ? 0.38 : 0.357, new T.Color(tint), axis);
         };
         pen.gravel = (...strip) => {
           if (gravel && f.base <= 3 && f.dist <= 400) gravel.writer(f)(...strip);

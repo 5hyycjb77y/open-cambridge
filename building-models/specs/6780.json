@@ -1,0 +1,874 @@
+{
+ "address": "22 Lambert St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6780,
+ "lot": "35-38",
+ "building_id": "388-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767837.6833343352,
+   2960972.481207653
+  ],
+  "x_axis_deg": -21.352240211706754,
+  "z0_navd88_ft": 9.645649999999806
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1902.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:48:16 GMT",
+    "sha256": "d3d71d49ced54a9899f293c082998a4b6938d16d904276bb01cd96932447b0fa"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1902.jpg",
+    "taken": "2018-12-03",
+    "server_date": "Wed, 24 Feb 2021 19:47:44 GMT",
+    "sha256": "cf1fb9fab88f02d083bd5b5a9462c9efe59cbf5c831b0073828807166e945369"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1902",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "858"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 674,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.01,
+   "within_1ft": 0.988,
+   "over_3ft": 0.012,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 674,
+   "covered": 1.0,
+   "median_ft": 0.28,
+   "bias_ft": 0.28,
+   "within_1ft": 0.988,
+   "over_3ft": 0.012
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 487,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 42,
+   "guess": 18
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.2784733026590898,
+    -0.7952372322742771,
+    0.9410963801127153,
+    -46.97964920027132,
+    -19.871326646655454,
+    5.420082003856594,
+    950.827072052007
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 1.3908884733137103,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "22 Lambert St",
+  "notes": [
+   "Match: the mailbox in the photo carries the number 22 and the post beside it repeats it; the record says 22 Lambert St. The photo shows a small gabled house with its gable to the street and a low lean-to wing with a recessed entry on the right. The City outline has the same wing, 4 ft deep and set back 6 ft from the front, and the laser gives the same two roofs. This is the house, row 6780, and not the 125 sq ft shed of row 6760 that shares the photo.",
+   "Modeled from the photo stamped 12/03/2018. A camera solved without it put the foot of the foundation at 0.1 ft; the laser ground there is 0.1 to 0.3 ft. The second photo is undated and shows the same house and color; it was used only to see the lattice at the entry and the third side of the bay.",
+   "The walls are asbestos shingle in the City record."
+  ],
+  "unresolved": [
+   "The left and back walls are not visible. Their windows are guesses. The back wall is listed as blank only to stop the automatic windows, which ran into the roof slope; three guessed windows were placed there instead.",
+   "The City map has a rear deck. The laser has returns at about 5.8 ft there but files them as plants, and no photo shows it, so it is left out.",
+   "A flag hides the top of the ground floor side window by the entry. The bottom of the rear upper side window is hidden by the wing roof and was set level with the other one, in feet.",
+   "The entry parapet hides the lower right corner of the door, so the door is set in feet from its top corners and sill.",
+   "A dark opening in the foundation under the bay, partly hidden by the fence, is left out.",
+   "The windows on the slanted sides of the bay were set in feet on those walls. The left one is seen only in the undated photo and copies the right one."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.5,
+    9.9,
+    19.9
+   ],
+   "A.fr": [
+    -15.5,
+    -8.1,
+    19.9
+   ],
+   "A.bl": [
+    16.0,
+    9.9,
+    19.9
+   ],
+   "A.br": [
+    16.0,
+    -8.1,
+    19.9
+   ],
+   "A.r0": [
+    -15.5,
+    0.9,
+    26.0
+   ],
+   "A.r1": [
+    16.0,
+    0.9,
+    26.0
+   ],
+   "B.fl": [
+    -9.5,
+    -8.1,
+    17.1
+   ],
+   "B.fr": [
+    -9.5,
+    -12.1,
+    8.9
+   ],
+   "B.bl": [
+    4.0,
+    -8.1,
+    17.1
+   ],
+   "B.br": [
+    4.0,
+    -12.1,
+    8.9
+   ],
+   "B.r0": [
+    -9.5,
+    -8.9,
+    19.9
+   ],
+   "B.r1": [
+    4.0,
+    -8.9,
+    19.9
+   ],
+   "c1.fl": [
+    -8.9,
+    -7.8,
+    19.9
+   ],
+   "c1.fr": [
+    -8.9,
+    -8.8,
+    19.9
+   ],
+   "c1.bl": [
+    -3.2,
+    -7.8,
+    19.9
+   ],
+   "c1.br": [
+    -3.2,
+    -8.8,
+    19.9
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      391,
+      10,
+      -15.5,
+      0.82,
+      26.1
+     ],
+     [
+      206,
+      185,
+      -15.5,
+      10.2,
+      19.8
+     ],
+     [
+      599,
+      125,
+      -15.5,
+      -8.5,
+      19.8
+     ],
+     [
+      760,
+      301,
+      16,
+      -8.5,
+      19.8
+     ],
+     [
+      734,
+      298,
+      -9.5,
+      -12.1,
+      13.95
+     ],
+     [
+      790,
+      356,
+      3.8,
+      -12.2,
+      13.93
+     ],
+     [
+      212,
+      632,
+      -14.7,
+      9.1,
+      0.15
+     ]
+    ],
+    "edges": [
+     [
+      580,
+      152,
+      569,
+      545,
+      -14.7,
+      -7.3
+     ],
+     [
+      236,
+      212,
+      215,
+      527,
+      -14.7,
+      9.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -14.7,
+     15.2,
+     -7.3,
+     9.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.671,
+       26.634
+      ],
+      [
+       0,
+       0.688,
+       25.52
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     1,
+     1
+    ],
+    "note": "gable, each slope fitted to its own laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake boards",
+    "area": [
+     -15.48,
+     -15.2,
+     -8.2,
+     10.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.671,
+       26.5
+      ],
+      [
+       0,
+       0.688,
+       25.39
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "rake",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -4.9,
+     3.4,
+     -11.9,
+     -7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.163,
+       15.92
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.4,
+     0
+    ],
+    "note": "low side wing, roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry roof",
+    "area": [
+     -9.4,
+     -4.9,
+     -12.3,
+     -7.2
+    ],
+    "base": 13.25,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.163,
+       15.92
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "same roof carried forward over the open entry",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry base",
+    "area": [
+     -8.9,
+     -4.8,
+     -11.9,
+     -7.2
+    ],
+    "z": [
+     "ground",
+     4.45
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -8.9,
+     -4.8,
+     -11.9,
+     -7.2
+    ],
+    "z": [
+     4.45,
+     4.7
+    ],
+    "material": "step",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry front parapet",
+    "area": [
+     -8.9,
+     -8.6,
+     -11.9,
+     -10.4
+    ],
+    "z": [
+     4.5,
+     7.7
+    ],
+    "material": "shingle",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry side parapet",
+    "area": [
+     -8.9,
+     -4.8,
+     -11.9,
+     -11.6
+    ],
+    "z": [
+     4.5,
+     7.7
+    ],
+    "material": "shingle",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "entry post",
+    "at": [
+     [
+      -8.7,
+      -11.7
+     ]
+    ],
+    "d": 0.42,
+    "z": [
+     7.6,
+     13.4
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "entry lattice",
+    "line": [
+     [
+      -8.5,
+      -11.75
+     ],
+     [
+      -4.9,
+      -11.75
+     ]
+    ],
+    "z": [
+     7.7,
+     13.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -8.95,
+    "z": 4.7,
+    "span": [
+     -10.4,
+     -7.4
+    ],
+    "count": 8,
+    "run": 0.97,
+    "back": 0.3,
+    "material": "step",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "angled bay 1",
+    "area": [
+     [
+      -14.2,
+      -3.53
+     ],
+     [
+      -14.7,
+      -3.53
+     ],
+     [
+      -17.55,
+      -1.52
+     ],
+     [
+      -17.55,
+      3.82
+     ],
+     [
+      -14.7,
+      5.83
+     ],
+     [
+      -14.2,
+      5.83
+     ]
+    ],
+    "base": 4.4,
+    "top": 13.6,
+    "material": "shingle",
+    "roof": "bayroof",
+    "overhang": 0,
+    "note": "one story bay on two posts. Its size is from the photo; laser returns on its roof and sides agree",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "bay roof",
+    "area": [
+     [
+      -14.2,
+      -4.5
+     ],
+     [
+      -14.7,
+      -4.5
+     ],
+     [
+      -18.3,
+      -1.97
+     ],
+     [
+      -18.3,
+      4.27
+     ],
+     [
+      -14.7,
+      6.8
+     ],
+     [
+      -14.2,
+      6.8
+     ]
+    ],
+    "base": 13.0,
+    "top": {
+     "planes": [
+      [
+       0.39,
+       0,
+       20.84
+      ],
+      [
+       0.22,
+       0.322,
+       18.366
+      ],
+      [
+       0.22,
+       -0.322,
+       19.107
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "bayroof",
+    "overhang": 0,
+    "note": "hipped roof; eave and slope from the photo, front edge and height match laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "bay posts",
+    "at": [
+     [
+      -17.3,
+      -1.35
+     ],
+     [
+      -17.3,
+      3.65
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     0,
+     4.5
+    ],
+    "square": true,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right A window 2F back",
+    "wall": "right",
+    "at": -7.3,
+    "box": [
+     5.7,
+     8.5,
+     16.75,
+     19.35
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front B door",
+    "wall": "front",
+    "at": -4.9,
+    "box": [
+     -10.65,
+     -8.05,
+     4.85,
+     11.55
+    ],
+    "glass_from": 0.45,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "back A window 1",
+    "wall": "back",
+    "at": 15.2,
+    "box": [
+     -0.7,
+     2.3,
+     16.5,
+     21.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back A window 2",
+    "wall": "back",
+    "at": 15.2,
+    "box": [
+     -4.5,
+     -1.6,
+     7.5,
+     12.5
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back A window 3",
+    "wall": "back",
+    "at": 15.2,
+    "box": [
+     3.4,
+     6.3,
+     7.5,
+     12.5
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "bay 1 right 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.22,
+     1.02,
+     6.66,
+     12.4
+    ],
+    "turn": [
+     -16.12,
+     -2.52,
+     -305.19
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay 1 left 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.02,
+     1.22,
+     6.66,
+     12.4
+    ],
+    "turn": [
+     -16.12,
+     4.82,
+     -54.81
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#b3ae8a",
+   "trim": "#dcdcd8",
+   "frame": "#ecebe6",
+   "door": "#c9c9cc",
+   "roof": "#6f706c",
+   "bayroof": "#686a64",
+   "concrete": "#8b867a",
+   "rake": "#a9a79d",
+   "step": "#8f8f8a",
+   "iron": "#6d6a63"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      364,
+      129,
+      426,
+      236
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front angled bay 1",
+    "px": [
+     [
+      302,
+      325,
+      372,
+      475
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      640,
+      207,
+      658,
+      278
+     ],
+     [
+      625,
+      360,
+      644,
+      467
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right B",
+    "px": [
+     [
+      755,
+      358,
+      768,
+      474
+     ],
+     [
+      769,
+      366,
+      780,
+      477
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     4.4
+    ],
+    "color": "#8b867a"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     4.4
+    ],
+    "color": "#8b867a"
+   }
+  ],
+  "blank": [
+   "back A",
+   "left angled bay 1",
+   "right angled bay 1",
+   "back angled bay 1"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -2,7 +2,6 @@
 // actual depth at the current camera, so feet, tires and tree roots still
 // meet the ground between shadow-map refreshes. Distances are survey feet.
 import * as T from "three";
-import { fieldShader } from "./summer-light.mjs";
 
 const fragmentShader = `
 uniform sampler2D frame, depth;
@@ -111,7 +110,7 @@ export function streetContact(renderer, { stencil = false, film = false, highDen
         uniforms,
         vertexShader: `varying vec2 uv0;
         void main(){uv0=position.xy*.5+.5;gl_Position=vec4(position,1.);}`,
-        fragmentShader: summer ? fieldShader + fragmentShader.replace(
+        fragmentShader: summer ? summer.fieldShader + fragmentShader.replace(
           "col*=1.-ao", "col=afternoonLight(col,P);\n  col*=1.-ao",
         ) : fragmentShader,
       }),

@@ -1,0 +1,997 @@
+{
+ "address": "49 Lincoln St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6277,
+ "lot": "80-35",
+ "building_id": "411-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765710.3858626005,
+   2960612.127431286
+  ],
+  "x_axis_deg": 66.82984026990731,
+  "z0_navd88_ft": 12.073466666666503
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3688.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:43:53 GMT",
+    "sha256": "18243352c4c479bf8402d0a6019a9511bc8610d1bfdb46189e1e51a47f7f3f28"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/3688.jpg",
+    "taken": "2016-06-20",
+    "server_date": "Wed, 24 Feb 2021 20:06:24 GMT",
+    "sha256": "2236a00930317f2d6ab507d13ed23716c1e9a3241367e914eee434f3922bc916"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3688",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 817,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.995,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 817,
+   "covered": 1.0,
+   "median_ft": 0.69,
+   "bias_ft": -0.68,
+   "within_1ft": 0.671,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1044,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 18,
+   "photo": 45,
+   "guess": 51
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8581953526231102,
+    -1.3301644135921689,
+    1.7594794515472014,
+    -47.760573566156395,
+    25.74759911292067,
+    3.102940198144327,
+    1380.7862184012497
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.492904165178169,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "49 Lincoln St",
+  "notes": [
+   "Match: photo 0 shows 55 on the corner board and 53 on the mailbox, and the City address points put 53 and 55 Lincoln St on this building. The laser has the same long roof along the street side, off-center front gable, three awnings and outside stair with its small roof on the left. Photo 1 shows the front building, 49 and 51, which is row 6239.",
+   "The awnings, the small side roof and the foot of the front wall were not used to solve the camera and land within about a foot. The photo is undated; the server date is May 2019."
+  ],
+  "unresolved": [
+   "The right and back walls are not visible. Their windows are guesses. The left wall is seen only at a steep angle: the size of its upper window is approximate, its upper door is a guess, and any lower windows behind the stair are left out.",
+   "Trees hide most of the right third of the front. The lower window there is partly hidden, and an upper window may be there that is not modeled. The awning over the lower right window comes from the laser.",
+   "More small basement windows show in part behind plants and bins and are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.5,
+    20.8,
+    23.1
+   ],
+   "A.fr": [
+    -13.5,
+    -19.2,
+    23.1
+   ],
+   "A.bl": [
+    12.5,
+    20.8,
+    23.3
+   ],
+   "A.br": [
+    12.5,
+    -19.2,
+    23.3
+   ],
+   "A.r0": [
+    -0.5,
+    -19.2,
+    32.1
+   ],
+   "A.r1": [
+    -0.5,
+    20.8,
+    32.1
+   ],
+   "B.fl": [
+    12.5,
+    -1.2,
+    24.3
+   ],
+   "B.fr": [
+    12.5,
+    -19.2,
+    25.1
+   ],
+   "B.bl": [
+    16.0,
+    -1.2,
+    24.3
+   ],
+   "B.br": [
+    16.0,
+    -19.2,
+    25.1
+   ],
+   "B.r0": [
+    12.5,
+    -10.6,
+    32.3
+   ],
+   "B.r1": [
+    16.0,
+    -10.6,
+    32.3
+   ],
+   "d1.fl": [
+    2.9,
+    -3.2,
+    25.9
+   ],
+   "d1.fr": [
+    2.9,
+    -16.8,
+    27.1
+   ],
+   "d1.bl": [
+    12.7,
+    -3.2,
+    25.9
+   ],
+   "d1.br": [
+    12.7,
+    -16.8,
+    27.1
+   ],
+   "d1.r0": [
+    2.9,
+    -10.7,
+    32.3
+   ],
+   "d1.r1": [
+    12.7,
+    -10.7,
+    32.3
+   ],
+   "d2.fl": [
+    -13.7,
+    5.1,
+    25.3
+   ],
+   "d2.fr": [
+    -13.7,
+    -3.7,
+    25.8
+   ],
+   "d2.bl": [
+    -7.0,
+    5.1,
+    25.3
+   ],
+   "d2.br": [
+    -7.0,
+    -3.7,
+    25.8
+   ],
+   "d2.r0": [
+    -13.7,
+    0.4,
+    28.9
+   ],
+   "d2.r1": [
+    -7.0,
+    0.4,
+    28.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      328,
+      53,
+      -0.48,
+      21,
+      32.33
+     ],
+     [
+      359,
+      130,
+      -14.1,
+      21,
+      22.27
+     ],
+     [
+      1015,
+      160,
+      -14,
+      0.3,
+      29.15
+     ]
+    ],
+    "edges": [
+     [
+      398,
+      230,
+      325,
+      900,
+      -13.3,
+      20.1
+     ],
+     [
+      1400,
+      760,
+      1410,
+      1000,
+      -13.3,
+      -18.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -13.3,
+     12.1,
+     -18.8,
+     20.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.738,
+       0,
+       32.68
+      ],
+      [
+       -0.729,
+       0,
+       31.98
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.9,
+     1.1
+    ],
+    "note": "long roof along the street side, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front gable",
+    "area": [
+     -13.36,
+     -0.5,
+     -6.9,
+     7.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.772,
+       29.38
+      ],
+      [
+       0,
+       0.861,
+       28.89
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0,
+     0.7,
+     0.7
+    ],
+    "note": "planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear gable",
+    "area": [
+     -0.4,
+     15.5,
+     -18.7,
+     -2.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.847,
+       23.27
+      ],
+      [
+       0,
+       0.848,
+       41.37
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.9,
+     0
+    ],
+    "note": "planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "awning left",
+    "area": [
+     -15.2,
+     -13.2,
+     10.5,
+     17.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       18.4
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "shutter",
+    "note": "shingled awning, height from laser returns",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "awning right",
+    "area": [
+     -15.2,
+     -13.2,
+     -16.1,
+     -9.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       18.4
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "shutter",
+    "note": "shingled awning, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "entry awning",
+    "area": [
+     -17.7,
+     -13.2,
+     -3.3,
+     5.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.391,
+       0,
+       17.54
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "shutter",
+    "note": "shingled awning, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "side entry roof",
+    "area": [
+     -3.2,
+     2.1,
+     20,
+     24.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.37,
+       29.8
+      ]
+     ]
+    },
+    "thick": 0.35,
+    "material": "shutter",
+    "note": "slope from laser returns, also seen in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "side landing",
+    "area": [
+     -3.2,
+     2,
+     20,
+     23.6
+    ],
+    "z": [
+     11.5,
+     12.2
+    ],
+    "material": "deck",
+    "note": "height carried up the stair slope in the laser",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "side stair",
+    "wall": "front",
+    "at": -3.1,
+    "z": 12.2,
+    "to": 3,
+    "span": [
+     20.2,
+     23.4
+    ],
+    "count": 14,
+    "run": 0.9,
+    "material": "deck",
+    "note": "slope from laser returns, also seen in the photo; step count guessed",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "side stair foot",
+    "area": [
+     -16.9,
+     -14.7,
+     20.2,
+     23.4
+    ],
+    "z": [
+     "ground",
+     3
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "side stair lower steps",
+    "wall": "left",
+    "at": 23.4,
+    "z": 3,
+    "span": [
+     -16.8,
+     -14.8
+    ],
+    "count": 3,
+    "run": 1.0,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "side rail outer",
+    "line": [
+     [
+      -14.9,
+      23.3,
+      3
+     ],
+     [
+      -3.1,
+      23.3,
+      12.2
+     ]
+    ],
+    "h": 2.9,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "side rail foot",
+    "line": [
+     [
+      -16.8,
+      20.4,
+      3
+     ],
+     [
+      -16.8,
+      23.3,
+      3
+     ]
+    ],
+    "h": 2.9,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "side landing rail",
+    "line": [
+     [
+      -3.1,
+      23.5,
+      12.2
+     ],
+     [
+      2,
+      23.5,
+      12.2
+     ]
+    ],
+    "h": 2.9,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door upper",
+    "wall": "left",
+    "at": 20.1,
+    "box": [
+     -1,
+     2,
+     12.2,
+     18.9
+    ],
+    "glass_from": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -15.5,
+     -13.2,
+     -3.7,
+     4.5
+    ],
+    "z": [
+     "ground",
+     2.9
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -15.5,
+    "z": 2.9,
+    "span": [
+     -3.6,
+     4.4
+    ],
+    "count": 3,
+    "run": 0.75,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail right",
+    "line": [
+     [
+      -13.4,
+      -3.4,
+      2.9
+     ],
+     [
+      -16.9,
+      -3.4,
+      1.4
+     ]
+    ],
+    "h": 2.9,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail left",
+    "line": [
+     [
+      -13.4,
+      4.3,
+      2.9
+     ],
+     [
+      -16.9,
+      4.3,
+      1.4
+     ]
+    ],
+    "h": 2.9,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -13.3,
+    "px": [
+     "photo-0",
+     940,
+     722,
+     1014,
+     950
+    ],
+    "glass_from": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "A eave left",
+    "area": [
+     -13.3,
+     -1,
+     7.3,
+     20.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.738,
+       0,
+       32.68
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.9,
+     0
+    ],
+    "note": "same roof as A",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A eave right",
+    "area": [
+     -13.3,
+     -1,
+     -18.8,
+     -6.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.738,
+       0,
+       32.68
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0,
+     1.1
+    ],
+    "note": "same roof as A",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear gable end",
+    "area": [
+     9.4,
+     15.5,
+     -18.8,
+     -10
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.848,
+       41.37
+      ],
+      [
+       0,
+       -0.847,
+       23.27
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0,
+     1.1
+    ],
+    "note": "same roof as the rear gable",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "skylight",
+    "area": [
+     -7,
+     -3.5,
+     10.6,
+     14.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.738,
+       0,
+       32.95
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "glass",
+    "note": "seen at a low angle, size approximate",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side window upper",
+    "wall": "left",
+    "at": 20.1,
+    "box": [
+     -8,
+     -5,
+     16.2,
+     21
+    ],
+    "note": "seen at a steep angle, size approximate",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#bdb7b6",
+   "trim": "#9b9690",
+   "frame": "#3f3c3b",
+   "door": "#2f2a2a",
+   "roof": "#5d6066",
+   "shutter": "#6b5648",
+   "deck": "#7d8583",
+   "panel": "#a6a19c"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      480,
+      238,
+      697,
+      468
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      925,
+      335,
+      1070,
+      548
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      435,
+      590,
+      675,
+      858
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1235,
+      745,
+      1352,
+      898
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      950,
+      262,
+      1048,
+      348
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "grid": [
+     2,
+     2
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      880,
+      712,
+      937,
+      895
+     ],
+     [
+      1028,
+      730,
+      1082,
+      905
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      448,
+      990,
+      518,
+      1055
+     ]
+    ],
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "windows": {
+   "front A window 1": {
+    "grid": [
+     4,
+     3
+    ]
+   },
+   "front A window 2": {
+    "grid": [
+     3,
+     3
+    ]
+   },
+   "front A window 3": {
+    "grid": [
+     4,
+     3
+    ]
+   },
+   "front A window 4": {
+    "grid": [
+     4,
+     3
+    ]
+   }
+  },
+  "blank": [
+   "left A",
+   "front front gable",
+   "left front gable",
+   "right front gable",
+   "back front gable",
+   "front A eave left",
+   "left A eave left",
+   "right A eave left",
+   "back A eave left",
+   "front A eave right",
+   "left A eave right",
+   "right A eave right",
+   "back A eave right",
+   "front rear gable end",
+   "left rear gable end",
+   "right rear gable end",
+   "back rear gable end"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

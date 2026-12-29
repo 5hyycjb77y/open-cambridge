@@ -1,0 +1,2516 @@
+{
+ "address": "185 Hancock St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6199,
+ "lot": "115-38",
+ "building_id": "436-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762535.0897514082,
+   2960553.994954562
+  ],
+  "x_axis_deg": 155.84362193106435,
+  "z0_navd88_ft": 35.367383333333244
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/188230.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:43:48 GMT",
+    "sha256": "368cb4d5219b1f3b458907883ce75e5372db628d4bdbdc4e77daf5f7c54d0a8d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/188230",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1608"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2873,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.06,
+   "within_1ft": 0.905,
+   "over_3ft": 0.07,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2873,
+   "covered": 1.0,
+   "median_ft": 0.22,
+   "bias_ft": -0.08,
+   "within_1ft": 0.888,
+   "over_3ft": 0.045
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1831,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 119,
+   "photo": 53,
+   "guess": 102
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8008065406322863,
+    -1.019524545781911,
+    1.4824772914249527,
+    -53.2320008878959,
+    6.1652100477254965,
+    5.684018020125832,
+    1064.5340716989874
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.062796290331935,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "185 Hancock St",
+  "notes": [
+   "Match: the number 185 is on the door. The flared mansard, the centre gable with its deep hood, the two-story bay on the left and the entry porch with a balcony all agree with the laser and the City outline.",
+   "Camera from nine roof corners measured by the laser and one wall corner, median miss 7 px. The windows, door and railing were not used and come out at plausible sizes.",
+   "Photo file dated May 2019, before the laser scan. No change is visible between them."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not in the photo. Their windows are guesses.",
+   "The dormers on the left, right and back come from a few laser returns each. Their positions are good to about 2 ft, their shape is copied from the front and there may be others.",
+   "The window of the left front dormer is hidden behind the eave of the bay and is a guess.",
+   "The lower windows of the bay and the right side are partly hidden by shrubs: their bottom edges are guesses. The lower window on the left slant of the bay is hidden and left out.",
+   "The top window in the centre gable has a round head, drawn square here. The curved sides of the gable are drawn in small steps.",
+   "The stair railing and the number of steps are read only in part because of a parked car."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.4,
+    15.8,
+    24.8
+   ],
+   "A.fr": [
+    -25.4,
+    -21.2,
+    24.8
+   ],
+   "A.bl": [
+    28.1,
+    15.8,
+    24.8
+   ],
+   "A.br": [
+    28.1,
+    -21.2,
+    24.8
+   ],
+   "A.r0": [
+    -25.4,
+    -2.7,
+    37.8
+   ],
+   "A.r1": [
+    28.1,
+    -2.7,
+    37.8
+   ],
+   "B.fl": [
+    -24.9,
+    22.3,
+    25.3
+   ],
+   "B.fr": [
+    -24.9,
+    15.8,
+    25.3
+   ],
+   "B.bl": [
+    7.6,
+    22.3,
+    25.3
+   ],
+   "B.br": [
+    7.6,
+    15.8,
+    25.3
+   ],
+   "B.r0": [
+    -20.0,
+    17.5,
+    37.4
+   ],
+   "B.r1": [
+    2.7,
+    17.5,
+    37.4
+   ],
+   "d1.fl": [
+    -21.5,
+    20.2,
+    36.4
+   ],
+   "d1.fr": [
+    -21.5,
+    -9.6,
+    38.9
+   ],
+   "d1.bl": [
+    17.2,
+    20.2,
+    36.4
+   ],
+   "d1.br": [
+    17.2,
+    -9.6,
+    38.9
+   ],
+   "d1.r0": [
+    -21.5,
+    -2.5,
+    39.8
+   ],
+   "d1.r1": [
+    17.2,
+    -2.5,
+    39.8
+   ],
+   "d2.fl": [
+    -19.2,
+    -17.6,
+    34.9
+   ],
+   "d2.fr": [
+    -19.2,
+    -21.0,
+    27.1
+   ],
+   "d2.bl": [
+    -7.8,
+    -17.6,
+    34.9
+   ],
+   "d2.br": [
+    -7.8,
+    -21.0,
+    27.1
+   ],
+   "d2.r0": [
+    -19.2,
+    -18.2,
+    36.6
+   ],
+   "d2.r1": [
+    -7.8,
+    -18.2,
+    36.6
+   ],
+   "c3.fl": [
+    6.7,
+    21.6,
+    28.3
+   ],
+   "c3.fr": [
+    6.7,
+    18.0,
+    28.3
+   ],
+   "c3.bl": [
+    8.0,
+    21.6,
+    28.3
+   ],
+   "c3.br": [
+    8.0,
+    18.0,
+    28.3
+   ],
+   "c4.fl": [
+    8.4,
+    -18.0,
+    35.2
+   ],
+   "c4.fr": [
+    8.4,
+    -21.0,
+    35.2
+   ],
+   "c4.bl": [
+    10.8,
+    -18.0,
+    35.2
+   ],
+   "c4.br": [
+    10.8,
+    -21.0,
+    35.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      784,
+      66,
+      -26.9,
+      0.8,
+      37.5
+     ],
+     [
+      654,
+      89,
+      -26.9,
+      5.6,
+      36.1
+     ],
+     [
+      917,
+      114,
+      -26.9,
+      -4.0,
+      36.1
+     ],
+     [
+      1422,
+      357,
+      -25.9,
+      -22.1,
+      27.6
+     ],
+     [
+      1233,
+      234,
+      -22.7,
+      -19.0,
+      36.3
+     ],
+     [
+      544,
+      210,
+      -30.1,
+      8.5,
+      27.7
+     ],
+     [
+      230,
+      177,
+      -30.1,
+      16.4,
+      27.7
+     ],
+     [
+      1099,
+      638,
+      -31,
+      -5.3,
+      14.8
+     ],
+     [
+      619,
+      624,
+      -31,
+      6.2,
+      14.8
+     ]
+    ],
+    "edges": [
+     [
+      1329,
+      406,
+      1440,
+      773,
+      -23.3,
+      -19.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "left",
+    "at": 16.0,
+    "z": 2.6,
+    "span": [
+     21.7,
+     25.5
+    ],
+    "count": 5,
+    "run": 1.05,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -23.3,
+     26.1,
+     -19.5,
+     14.6
+    ],
+    "top": 27.2,
+    "material": "wood",
+    "note": "walls from laser returns on the siding",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "L",
+    "area": [
+     -23.3,
+     7.3,
+     0,
+     19.7
+    ],
+    "top": 27.2,
+    "material": "wood",
+    "note": "walls from laser returns on the siding",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "M",
+    "area": [
+     7,
+     9.8,
+     14,
+     17
+    ],
+    "top": 27.2,
+    "material": "wood",
+    "note": "walls from laser returns on the siding",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "centre",
+    "area": [
+     -24.0,
+     -22,
+     -4.4,
+     6.4
+    ],
+    "top": 27.4,
+    "material": "wood",
+    "note": "slight projection in the City outline and laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -23.3,
+      6.0
+     ],
+     [
+      -27.0,
+      9.6
+     ],
+     [
+      -27.0,
+      15.6
+     ],
+     [
+      -23.3,
+      19.0
+     ]
+    ],
+    "top": 27.2,
+    "material": "wood",
+    "note": "outline from the City footprint less the eave",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay",
+    "area": [
+     [
+      -5.4,
+      19.5
+     ],
+     [
+      -2.8,
+      23.2
+     ],
+     [
+      3.4,
+      23.2
+     ],
+     [
+      7.3,
+      20.6
+     ],
+     [
+      7.3,
+      19.5
+     ]
+    ],
+    "top": 27.2,
+    "material": "wood",
+    "note": "outline from laser returns on the wall",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice main",
+    "area": [
+     -25.9,
+     28.9,
+     -22.1,
+     16.9
+    ],
+    "z": [
+     26.4,
+     27.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice left",
+    "area": [
+     -25.9,
+     9.9,
+     0,
+     22
+    ],
+    "z": [
+     26.4,
+     27.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front bay roof",
+    "area": [
+     [
+      -25.5,
+      4.4
+     ],
+     [
+      -30.1,
+      8.7
+     ],
+     [
+      -30.1,
+      16.4
+     ],
+     [
+      -25.5,
+      20.3
+     ]
+    ],
+    "base": 26.5,
+    "top": {
+     "planes": [
+      [
+       0.17,
+       0,
+       32.85
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "note": "eave outline and slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay roof",
+    "area": [
+     [
+      -7.5,
+      21.5
+     ],
+     [
+      -3.3,
+      25.3
+     ],
+     [
+      3.5,
+      25.3
+     ],
+     [
+      9.9,
+      21.5
+     ]
+    ],
+    "base": 26.5,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.22,
+       33.3
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "note": "eave outline and slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "low roof",
+    "area": [
+     1,
+     9.9,
+     13,
+     22
+    ],
+    "base": 27,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1,
+       30.2
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "slate",
+    "note": "nearly flat strip at eave level",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 1",
+    "area": [
+     -25.9,
+     28.9,
+     -22.1,
+     16.9
+    ],
+    "base": 27.1,
+    "top": {
+     "planes": [
+      [
+       0.6,
+       0,
+       43.14
+      ],
+      [
+       -0.6,
+       0,
+       44.94
+      ],
+      [
+       0,
+       0.6,
+       40.86
+      ],
+      [
+       0,
+       -0.6,
+       37.74
+      ],
+      [
+       0,
+       0,
+       29.3
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "slate",
+    "note": "flared mansard, curve fitted to laser returns on three sides",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 2",
+    "area": [
+     -23.9,
+     26.9,
+     -20.1,
+     14.899999999999999
+    ],
+    "base": 27.5,
+    "top": {
+     "planes": [
+      [
+       1.9,
+       0,
+       73.91
+      ],
+      [
+       -1.9,
+       0,
+       79.61
+      ],
+      [
+       0,
+       1.9,
+       66.69
+      ],
+      [
+       0,
+       -1.9,
+       56.81
+      ],
+      [
+       0,
+       0,
+       31.3
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "slate",
+    "note": "flared mansard, curve fitted to laser returns on three sides",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard 3",
+    "area": [
+     -22.799999999999997,
+     25.799999999999997,
+     -19.0,
+     13.799999999999999
+    ],
+    "base": 27.5,
+    "top": {
+     "planes": [
+      [
+       5.2,
+       0,
+       149.36
+      ],
+      [
+       -5.2,
+       0,
+       164.96
+      ],
+      [
+       0,
+       5.2,
+       129.6
+      ],
+      [
+       0,
+       -5.2,
+       102.56
+      ],
+      [
+       0,
+       0,
+       36.2
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "slate",
+    "note": "flared mansard, curve fitted to laser returns on three sides",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard left 1",
+    "area": [
+     -25.9,
+     4.7,
+     0,
+     22
+    ],
+    "base": 27.1,
+    "top": {
+     "planes": [
+      [
+       0.6,
+       0,
+       43.14
+      ],
+      [
+       -0.6,
+       0,
+       30.42
+      ],
+      [
+       0,
+       0.6,
+       27.6
+      ],
+      [
+       0,
+       -0.6,
+       40.8
+      ],
+      [
+       0,
+       0,
+       29.3
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "slate",
+    "note": "flared mansard, curve fitted to laser returns on three sides",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard left 2",
+    "area": [
+     -23.9,
+     2.7,
+     2.0,
+     20.0
+    ],
+    "base": 27.5,
+    "top": {
+     "planes": [
+      [
+       1.9,
+       0,
+       73.91
+      ],
+      [
+       -1.9,
+       0,
+       33.63
+      ],
+      [
+       0,
+       1.9,
+       24.7
+      ],
+      [
+       0,
+       -1.9,
+       66.5
+      ],
+      [
+       0,
+       0,
+       31.3
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "slate",
+    "note": "flared mansard, curve fitted to laser returns on three sides",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard left 3",
+    "area": [
+     -22.799999999999997,
+     1.6,
+     3.1,
+     18.9
+    ],
+    "base": 27.5,
+    "top": {
+     "planes": [
+      [
+       5.2,
+       0,
+       149.36
+      ],
+      [
+       -5.2,
+       0,
+       39.12
+      ],
+      [
+       0,
+       5.2,
+       14.68
+      ],
+      [
+       0,
+       -5.2,
+       129.08
+      ],
+      [
+       0,
+       0,
+       36.2
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "slate",
+    "note": "flared mansard, curve fitted to laser returns on three sides",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "flat roof",
+    "area": [
+     -21.6,
+     24.9,
+     -17.9,
+     12.8
+    ],
+    "base": 35.6,
+    "top": 36.5,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 1.1,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "flat roof left",
+    "area": [
+     -21.6,
+     0.6,
+     0,
+     17.9
+    ],
+    "base": 35.6,
+    "top": 36.4,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 1.1,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front hip",
+    "area": [
+     -21.6,
+     0,
+     -17.7,
+     17.8
+    ],
+    "base": 36,
+    "top": {
+     "planes": [
+      [
+       0.34,
+       0,
+       43.64
+      ],
+      [
+       0,
+       0.35,
+       42.4
+      ],
+      [
+       0,
+       -0.35,
+       42.5
+      ],
+      [
+       -0.35,
+       0,
+       36.35
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "note": "low hip fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear gable",
+    "area": [
+     -12,
+     24.9,
+     -7,
+     12.6
+    ],
+    "base": 36,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.33,
+       38.7
+      ],
+      [
+       0,
+       -0.33,
+       40.2
+      ],
+      [
+       -0.32,
+       0,
+       44.2
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "note": "low roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "centre ledge",
+    "area": [
+     -26.9,
+     -23.6,
+     -5.9,
+     6.2
+    ],
+    "base": 26.1,
+    "top": {
+     "planes": [
+      [
+       0.35,
+       0,
+       36.6
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "note": "ledge under the centre gable, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "centre gable 1",
+    "area": [
+     -24.1,
+     -19,
+     -6.4,
+     8.0
+    ],
+    "base": 27.2,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.7,
+       32.08
+      ],
+      [
+       0,
+       -0.7,
+       33.2
+      ],
+      [
+       0,
+       0,
+       29.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "slate",
+    "note": "flared sides from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "centre gable 2",
+    "area": [
+     -24.1,
+     -19,
+     -4.7,
+     6.3
+    ],
+    "base": 27.2,
+    "top": {
+     "planes": [
+      [
+       0,
+       2,
+       38.0
+      ],
+      [
+       0,
+       -2,
+       41.2
+      ],
+      [
+       0,
+       0,
+       31.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "slate",
+    "note": "flared sides from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "centre gable 3",
+    "area": [
+     -24.1,
+     -19,
+     -3.7,
+     5.3
+    ],
+    "base": 27.2,
+    "top": {
+     "planes": [
+      [
+       0,
+       5,
+       49.4
+      ],
+      [
+       0,
+       -5,
+       57.4
+      ],
+      [
+       0,
+       0,
+       36.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "slate",
+    "note": "flared sides from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 27.7",
+    "area": [
+     -26.4,
+     -24.0,
+     6.8,
+     7.55
+    ],
+    "z": [
+     27.7,
+     28.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 27.7",
+    "area": [
+     -26.4,
+     -24.0,
+     -5.95,
+     -5.2
+    ],
+    "z": [
+     27.7,
+     28.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 28.1",
+    "area": [
+     -26.4,
+     -24.0,
+     6.2,
+     6.95
+    ],
+    "z": [
+     28.1,
+     28.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 28.1",
+    "area": [
+     -26.4,
+     -24.0,
+     -5.35,
+     -4.6
+    ],
+    "z": [
+     28.1,
+     28.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 28.5",
+    "area": [
+     -26.4,
+     -24.0,
+     5.68,
+     6.43
+    ],
+    "z": [
+     28.5,
+     28.9
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 28.5",
+    "area": [
+     -26.4,
+     -24.0,
+     -4.83,
+     -4.08
+    ],
+    "z": [
+     28.5,
+     28.9
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 28.9",
+    "area": [
+     -26.4,
+     -24.0,
+     5.4,
+     6.15
+    ],
+    "z": [
+     28.9,
+     29.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 28.9",
+    "area": [
+     -26.4,
+     -24.0,
+     -4.55,
+     -3.8
+    ],
+    "z": [
+     28.9,
+     29.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 29.3",
+    "area": [
+     -26.4,
+     -24.0,
+     5.12,
+     5.87
+    ],
+    "z": [
+     29.3,
+     29.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 29.3",
+    "area": [
+     -26.4,
+     -24.0,
+     -4.27,
+     -3.52
+    ],
+    "z": [
+     29.3,
+     29.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 29.7",
+    "area": [
+     -26.4,
+     -24.0,
+     4.93,
+     5.68
+    ],
+    "z": [
+     29.7,
+     30.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 29.7",
+    "area": [
+     -26.4,
+     -24.0,
+     -4.08,
+     -3.33
+    ],
+    "z": [
+     29.7,
+     30.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 30.1",
+    "area": [
+     -26.4,
+     -24.0,
+     4.77,
+     5.52
+    ],
+    "z": [
+     30.1,
+     30.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 30.1",
+    "area": [
+     -26.4,
+     -24.0,
+     -3.92,
+     -3.17
+    ],
+    "z": [
+     30.1,
+     30.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 30.5",
+    "area": [
+     -26.4,
+     -24.0,
+     4.6,
+     5.35
+    ],
+    "z": [
+     30.5,
+     30.9
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 30.5",
+    "area": [
+     -26.4,
+     -24.0,
+     -3.75,
+     -3.0
+    ],
+    "z": [
+     30.5,
+     30.9
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 30.9",
+    "area": [
+     -26.4,
+     -24.0,
+     4.44,
+     5.19
+    ],
+    "z": [
+     30.9,
+     31.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 30.9",
+    "area": [
+     -26.4,
+     -24.0,
+     -3.59,
+     -2.84
+    ],
+    "z": [
+     30.9,
+     31.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 31.3",
+    "area": [
+     -26.4,
+     -24.0,
+     4.34,
+     5.09
+    ],
+    "z": [
+     31.3,
+     31.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 31.3",
+    "area": [
+     -26.4,
+     -24.0,
+     -3.49,
+     -2.74
+    ],
+    "z": [
+     31.3,
+     31.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 31.7",
+    "area": [
+     -26.4,
+     -24.0,
+     4.26,
+     5.01
+    ],
+    "z": [
+     31.7,
+     32.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 31.7",
+    "area": [
+     -26.4,
+     -24.0,
+     -3.41,
+     -2.66
+    ],
+    "z": [
+     31.7,
+     32.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 32.1",
+    "area": [
+     -26.4,
+     -24.0,
+     4.18,
+     4.93
+    ],
+    "z": [
+     32.1,
+     32.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 32.1",
+    "area": [
+     -26.4,
+     -24.0,
+     -3.33,
+     -2.58
+    ],
+    "z": [
+     32.1,
+     32.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 32.5",
+    "area": [
+     -26.4,
+     -24.0,
+     4.11,
+     4.86
+    ],
+    "z": [
+     32.5,
+     32.9
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 32.5",
+    "area": [
+     -26.4,
+     -24.0,
+     -3.26,
+     -2.51
+    ],
+    "z": [
+     32.5,
+     32.9
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 32.9",
+    "area": [
+     -26.4,
+     -24.0,
+     4.03,
+     4.78
+    ],
+    "z": [
+     32.9,
+     33.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 32.9",
+    "area": [
+     -26.4,
+     -24.0,
+     -3.18,
+     -2.43
+    ],
+    "z": [
+     32.9,
+     33.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 33.3",
+    "area": [
+     -26.4,
+     -24.0,
+     3.95,
+     4.7
+    ],
+    "z": [
+     33.3,
+     33.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 33.3",
+    "area": [
+     -26.4,
+     -24.0,
+     -3.1,
+     -2.35
+    ],
+    "z": [
+     33.3,
+     33.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 33.7",
+    "area": [
+     -26.4,
+     -24.0,
+     3.88,
+     4.63
+    ],
+    "z": [
+     33.7,
+     34.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 33.7",
+    "area": [
+     -26.4,
+     -24.0,
+     -3.03,
+     -2.28
+    ],
+    "z": [
+     33.7,
+     34.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 34.1",
+    "area": [
+     -26.4,
+     -24.0,
+     3.81,
+     4.56
+    ],
+    "z": [
+     34.1,
+     34.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 34.1",
+    "area": [
+     -26.4,
+     -24.0,
+     -2.96,
+     -2.21
+    ],
+    "z": [
+     34.1,
+     34.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 34.5",
+    "area": [
+     -26.4,
+     -24.0,
+     3.73,
+     4.48
+    ],
+    "z": [
+     34.5,
+     34.9
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 34.5",
+    "area": [
+     -26.4,
+     -24.0,
+     -2.88,
+     -2.13
+    ],
+    "z": [
+     34.5,
+     34.9
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 34.9",
+    "area": [
+     -26.4,
+     -24.0,
+     3.66,
+     4.41
+    ],
+    "z": [
+     34.9,
+     35.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 34.9",
+    "area": [
+     -26.4,
+     -24.0,
+     -2.81,
+     -2.06
+    ],
+    "z": [
+     34.9,
+     35.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 35.3",
+    "area": [
+     -26.4,
+     -24.0,
+     3.59,
+     4.34
+    ],
+    "z": [
+     35.3,
+     35.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 35.3",
+    "area": [
+     -26.4,
+     -24.0,
+     -2.74,
+     -1.99
+    ],
+    "z": [
+     35.3,
+     35.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin left 35.7",
+    "area": [
+     -26.4,
+     -24.0,
+     3.53,
+     4.28
+    ],
+    "z": [
+     35.7,
+     36.0
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gable fin right 35.7",
+    "area": [
+     -26.4,
+     -24.0,
+     -2.68,
+     -1.93
+    ],
+    "z": [
+     35.7,
+     36.0
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "centre gable roof",
+    "area": [
+     -26.9,
+     -15,
+     -4.0,
+     5.6
+    ],
+    "base": 35.6,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.28,
+       37.23
+      ],
+      [
+       0,
+       -0.28,
+       37.67
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "note": "front gable roof from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer R",
+    "wall": "front",
+    "at": -23.4,
+    "center": -12.2,
+    "width": 4.4,
+    "depth": 3.5,
+    "z0": 28.7,
+    "eave": 35.0,
+    "peak": 36.5,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer L",
+    "wall": "front",
+    "at": -23.4,
+    "center": 12.9,
+    "width": 4.4,
+    "depth": 3.5,
+    "z0": 28.7,
+    "eave": 35.0,
+    "peak": 36.5,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer R window",
+    "wall": "front",
+    "at": -23.4,
+    "px": [
+     "photo-0",
+     1068.3076923076924,
+     241.23076923076925,
+     1156.923076923077,
+     337.2307692307692
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer L window",
+    "wall": "front",
+    "at": -23.4,
+    "box": [
+     11.5,
+     14.3,
+     29.6,
+     34.6
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -24.0,
+    "px": [
+     "photo-0",
+     758.1538461538462,
+     796.3076923076924,
+     899.6923076923077,
+     1068.3076923076924
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side light left",
+    "wall": "front",
+    "at": -24.0,
+    "px": [
+     "photo-0",
+     702.7692307692308,
+     800.0,
+     750.7692307692308,
+     950.1538461538462
+    ],
+    "trim": "none",
+    "style": "casement",
+    "grid": [
+     1,
+     3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side light right",
+    "wall": "front",
+    "at": -24.0,
+    "px": [
+     "photo-0",
+     903.3846153846155,
+     795.0769230769231,
+     951.3846153846155,
+     947.6923076923077
+    ],
+    "trim": "none",
+    "style": "casement",
+    "grid": [
+     1,
+     3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "right upper",
+    "wall": "right",
+    "at": -19.5,
+    "centers": [
+     -18,
+     -8,
+     2,
+     12,
+     21.5
+    ],
+    "width": 2.9,
+    "z": [
+     18.9,
+     24.6
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left upper",
+    "wall": "left",
+    "at": 19.7,
+    "centers": [
+     -17,
+     -10
+    ],
+    "width": 2.9,
+    "z": [
+     18.9,
+     24.6
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left rear upper",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     14,
+     21.5
+    ],
+    "width": 2.9,
+    "z": [
+     18.9,
+     24.6
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "side bay upper",
+    "wall": "left",
+    "at": 23.2,
+    "centers": [
+     0.3
+    ],
+    "width": 2.9,
+    "z": [
+     18.9,
+     24.6
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back upper",
+    "wall": "back",
+    "at": 26.1,
+    "centers": [
+     -15,
+     -5.5,
+     3.5,
+     10.5
+    ],
+    "width": 2.9,
+    "z": [
+     18.9,
+     24.6
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right lower",
+    "wall": "right",
+    "at": -19.5,
+    "centers": [
+     -18,
+     -8,
+     2,
+     12,
+     21.5
+    ],
+    "width": 2.9,
+    "z": [
+     8.0,
+     13.8
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left lower",
+    "wall": "left",
+    "at": 19.7,
+    "centers": [
+     -17,
+     -10
+    ],
+    "width": 2.9,
+    "z": [
+     8.0,
+     13.8
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left rear lower",
+    "wall": "left",
+    "at": 14.6,
+    "centers": [
+     14,
+     21.5
+    ],
+    "width": 2.9,
+    "z": [
+     8.0,
+     13.8
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "side bay lower",
+    "wall": "left",
+    "at": 23.2,
+    "centers": [
+     0.3
+    ],
+    "width": 2.9,
+    "z": [
+     8.0,
+     13.8
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back lower",
+    "wall": "back",
+    "at": 26.1,
+    "centers": [
+     -15,
+     -5.5,
+     3.5,
+     10.5
+    ],
+    "width": 2.9,
+    "z": [
+     8.0,
+     13.8
+    ],
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer right 1",
+    "wall": "right",
+    "at": -19.6,
+    "center": -10.5,
+    "width": 4.4,
+    "depth": 3.5,
+    "z0": 28.7,
+    "eave": 35.0,
+    "peak": 36.5,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer right 2",
+    "wall": "right",
+    "at": -19.6,
+    "center": 10,
+    "width": 4.4,
+    "depth": 3.5,
+    "z0": 28.7,
+    "eave": 35.0,
+    "peak": 36.5,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer right 3",
+    "wall": "right",
+    "at": -19.6,
+    "center": 19.4,
+    "width": 4.4,
+    "depth": 3.5,
+    "z0": 28.7,
+    "eave": 35.0,
+    "peak": 36.5,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "dormer right windows",
+    "wall": "right",
+    "at": -19.6,
+    "centers": [
+     -10.5,
+     10,
+     19.4
+    ],
+    "width": 2.6,
+    "z": [
+     29.6,
+     34.5
+    ],
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer left 1",
+    "wall": "left",
+    "at": 19.5,
+    "center": -9.8,
+    "width": 4.4,
+    "depth": 3.5,
+    "z0": 28.7,
+    "eave": 35.0,
+    "peak": 36.5,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer left 2",
+    "wall": "left",
+    "at": 19.5,
+    "center": -3.2,
+    "width": 4.4,
+    "depth": 3.5,
+    "z0": 28.7,
+    "eave": 35.0,
+    "peak": 36.5,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "dormer left windows",
+    "wall": "left",
+    "at": 19.5,
+    "centers": [
+     -9.8,
+     -3.2
+    ],
+    "width": 2.6,
+    "z": [
+     29.6,
+     34.5
+    ],
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer left rear 1",
+    "wall": "left",
+    "at": 14.4,
+    "center": 16,
+    "width": 4.4,
+    "depth": 3.5,
+    "z0": 28.7,
+    "eave": 35.0,
+    "peak": 36.5,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "dormer left rear windows",
+    "wall": "left",
+    "at": 14.4,
+    "centers": [
+     16
+    ],
+    "width": 2.6,
+    "z": [
+     29.6,
+     34.5
+    ],
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer back 1",
+    "wall": "back",
+    "at": 26.4,
+    "center": 2,
+    "width": 4.4,
+    "depth": 3.5,
+    "z0": 28.7,
+    "eave": 35.0,
+    "peak": 36.5,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer back 2",
+    "wall": "back",
+    "at": 26.4,
+    "center": -14,
+    "width": 4.4,
+    "depth": 3.5,
+    "z0": 28.7,
+    "eave": 35.0,
+    "peak": 36.5,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "dormer back windows",
+    "wall": "back",
+    "at": 26.4,
+    "centers": [
+     2,
+     -14
+    ],
+    "width": 2.6,
+    "z": [
+     29.6,
+     34.5
+    ],
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#bcc2c3",
+   "trim": "#e6e2d6",
+   "frame": "#2c2e33",
+   "door": "#3f2f2d",
+   "slate": "#6d6e74",
+   "roof": "#55565b",
+   "brick": "#8d5a48",
+   "deck": "#8d8a84",
+   "concrete": "#cfcabd"
+  },
+  "openings": [
+   {
+    "on": "front centre",
+    "px": [
+     [
+      742,
+      420,
+      857,
+      606
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1099,
+      450,
+      1233,
+      619
+     ],
+     [
+      1141,
+      729,
+      1280,
+      876
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front centre gable 1",
+    "px": [
+     [
+      738,
+      204,
+      844,
+      324
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      322,
+      330,
+      475,
+      537
+     ],
+     [
+      308,
+      672,
+      453,
+      849
+     ],
+     [
+      530,
+      359,
+      615,
+      593
+     ],
+     [
+      522,
+      687,
+      615,
+      849
+     ],
+     [
+      182,
+      389,
+      241,
+      556
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "entry": {
+    "area": [
+     -30.4,
+     -24,
+     -4.7,
+     5.6
+    ],
+    "top": 15.2,
+    "levels": [
+     4.6
+    ],
+    "rail": false,
+    "deck": true,
+    "steps": "front"
+   }
+  },
+  "windows": {
+   "*": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   }
+  },
+  "fill": true
+ }
+}

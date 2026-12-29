@@ -42,9 +42,16 @@ test("Walk resolves finder links to the exact solid only when the lot is unambig
 test("independent roof and detached drawings do not shift study ledger or source links", () => {
   assert.deepEqual(selected("detached"), keys("../viewer/outbuildings/drawings.json"));
   assert.deepEqual(selected("height"), keys("../viewer/homes/roof-levels.json"));
-  assert.equal(selected("detached").size, 432);
+  assert.equal(selected("detached").size, 517);
+  assert.equal(walk(byRow.get(1756)), "walk.html?light=day#F_757272_2963873~roof~row-1756");
+  assert.equal(walk(byRow.get(2322)), "walk.html?light=day#F_756166_2965708~roof~row-2322");
+  assert.equal(walk(byRow.get(2158)), "walk.html?light=day#F_756573_2965173~roof~row-2158");
+  assert.equal(walk(byRow.get(2830)), "walk.html?light=day#F_755513_2968385~roof~row-2830");
+  assert.equal(walk(byRow.get(2242)), "walk.html?light=day#F_755171_2965424~roof~row-2242");
+  assert.equal(walk(byRow.get(3026)), "walk.html?light=day#F_756030_2969092~roof~row-3026");
+  assert.equal(walk(byRow.get(501)), "walk.html?light=day#F_762866_2960024~roof~row-501");
   assert.equal(walk(byRow.get(2640)), "walk.html?light=day#F_757927_2967543~roof~row-2640");
-  assert.equal(selected("height").size, 21);
+  assert.equal(selected("height").size, 19);
   const ledger = read("../docs/audit/landmarks.csv").toString().trimEnd().split("\n");
   assert.equal(selected("studied").size, ledger.length - 1);
   for (const r of rows) if (r.studied) assert.equal(+ledger[r.ledger - 1].split(",")[1], r.n);

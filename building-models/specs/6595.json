@@ -1,0 +1,561 @@
+{
+ "address": "20 Third St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6595,
+ "lot": "20-16",
+ "building_id": "406-7",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769829.9414604951,
+   2960832.7114580157
+  ],
+  "x_axis_deg": -10.499840590169432,
+  "z0_navd88_ft": 25.59049999999985
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/837.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:27:33 GMT",
+    "sha256": "7f582efd2ee5aaeb370a4a0502317e707c54d7231935ea06c0513a412d1898b7"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/835.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:49:18 GMT",
+    "sha256": "16999ad2d417956ada54b2365904dd71fbaaea592e0e4e5c6c5d54c6c8ff6578"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/837",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-1FAM"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1265"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 564,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.998,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 564,
+   "covered": 1.0,
+   "median_ft": 0.37,
+   "bias_ft": 0.26,
+   "within_1ft": 0.738,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 892,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 23,
+   "guess": 56
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2517751811728142,
+    -0.9643268798152836,
+    1.0929013150790048,
+    -89.43343361683718,
+    -1.400867413299825,
+    5.464131631632237,
+    1326.1869479643622
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.582951365515118,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "20 Third St",
+  "notes": [
+   "Match: photo 837 shows two houses. The door in front is numbered 20 and is row 6608. The gray house set back on the right is this one, building 406-7, 22 Third St in data/addresses.csv. A camera solved from row 6608's corners alone puts this house's ridge end, eave end and wall corner at the right height within 3 px and about 70 px (of 1600) to one side; that camera is weak sideways because its marks lie nearly in one plane. With the marks of both houses, one camera fits all seven corners within 10 px.",
+   "The other photo listed for this row, 835, shows 37 Gore St (row 6566), a three story building with two bays.",
+   "The photo's server date is 25 May 2019 and it shows summer leaves."
+  ],
+  "unresolved": [
+   "The house in front hides the left half of the front. The windows there are mirrored from the right half and are guesses. The left edges of the door and of the window over it are guesses too.",
+   "The sides and back are not in the photo. Their windows are guesses.",
+   "A car hides the sill of the middle ground floor window. It is given the height of the one on its right.",
+   "The mapped stair on the left side could not be seen and is left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.1,
+    17.5,
+    20.8
+   ],
+   "A.fr": [
+    -13.1,
+    -17.5,
+    20.8
+   ],
+   "A.bl": [
+    12.9,
+    17.5,
+    20.3
+   ],
+   "A.br": [
+    12.9,
+    -17.5,
+    20.3
+   ],
+   "A.r0": [
+    -0.4,
+    -17.5,
+    29.3
+   ],
+   "A.r1": [
+    -0.4,
+    17.5,
+    29.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      440,
+      366,
+      -49.16,
+      21.3,
+      17.21
+     ],
+     [
+      596,
+      254,
+      -34.57,
+      21.74,
+      26.16
+     ],
+     [
+      1068,
+      345,
+      -48.51,
+      -0.29,
+      17.31
+     ],
+     [
+      421,
+      925,
+      -48.15,
+      21.13,
+      -1.59
+     ],
+     [
+      1067,
+      921,
+      -47.51,
+      -0.06,
+      -0.39
+     ],
+     [
+      1373,
+      362,
+      -0.4,
+      -17.7,
+      29.2
+     ],
+     [
+      1424,
+      465,
+      -13.9,
+      -17.9,
+      20.2
+     ]
+    ],
+    "edges": [
+     [
+      441,
+      376,
+      423,
+      889,
+      -48.15,
+      21.13
+     ],
+     [
+      1068,
+      371,
+      1067,
+      918,
+      -47.51,
+      -0.06
+     ],
+     [
+      1419,
+      486,
+      1419,
+      829,
+      -12.9,
+      -17.35
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.9,
+     12.8,
+     -17.35,
+     17.35
+    ],
+    "top": {
+     "planes": [
+      [
+       0.684,
+       0.0158,
+       29.8
+      ],
+      [
+       -0.695,
+       0.0168,
+       29.23
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.5,
+     0.3,
+     0.2
+    ],
+    "note": "gable, each slope fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -12.9,
+    "box": [
+     -1.4,
+     1.5,
+     1.75,
+     8.45
+    ],
+    "glass_from": 0.85,
+    "trim": "none",
+    "note": "right edge, head and sill from the photo; the left edge is behind the house in front",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door casing right",
+    "area": [
+     -13.040000000000001,
+     -12.700000000000001,
+     -1.98,
+     -1.4
+    ],
+    "z": [
+     1.2,
+     9.1
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door casing head",
+    "area": [
+     -13.06,
+     -12.700000000000001,
+     -1.98,
+     2.05
+    ],
+    "z": [
+     8.45,
+     9.1
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door casing left",
+    "area": [
+     -13.040000000000001,
+     -12.700000000000001,
+     1.5,
+     2.05
+    ],
+    "z": [
+     1.2,
+     9.1
+    ],
+    "material": "white",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "door step",
+    "area": [
+     -15.5,
+     -12.8,
+     -1.7,
+     1.9
+    ],
+    "z": [
+     "ground",
+     1.4
+    ],
+    "material": "white",
+    "note": "only its edge shows behind the cars",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "upper window over the door",
+    "wall": "front",
+    "at": -12.9,
+    "box": [
+     -1.85,
+     1.7,
+     13.45,
+     18.8
+    ],
+    "trim": "casing",
+    "note": "right edge, head and sill from the photo; the left edge is behind the house in front",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave board",
+    "area": [
+     -13.02,
+     -12.700000000000001,
+     -17.3,
+     17.3
+    ],
+    "z": [
+     19.2,
+     19.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "downspouts",
+    "at": [
+     [
+      -13.06,
+      -4.36
+     ],
+     [
+      -13.06,
+      -16.9
+     ]
+    ],
+    "d": 0.28,
+    "z": [
+     0.8,
+     19.2
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lamp",
+    "area": [
+     -13.35,
+     -12.85,
+     -2.75,
+     -2.35
+    ],
+    "z": [
+     7.0,
+     8.0
+    ],
+    "material": "lamp",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "hidden front window 1",
+    "wall": "front",
+    "at": -12.9,
+    "box": [
+     5.6,
+     9.1,
+     3.6,
+     9.2
+    ],
+    "trim": "casing",
+    "note": "mirrored from the right half; the house in front hides this part",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "hidden front window 2",
+    "wall": "front",
+    "at": -12.9,
+    "box": [
+     5.6,
+     9.1,
+     13.5,
+     18.9
+    ],
+    "trim": "casing",
+    "note": "mirrored from the right half; the house in front hides this part",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "hidden front window 3",
+    "wall": "front",
+    "at": -12.9,
+    "box": [
+     11.4,
+     14.9,
+     3.6,
+     9.2
+    ],
+    "trim": "casing",
+    "note": "mirrored from the right half; the house in front hides this part",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "hidden front window 4",
+    "wall": "front",
+    "at": -12.9,
+    "box": [
+     11.4,
+     14.9,
+     13.5,
+     18.9
+    ],
+    "trim": "casing",
+    "note": "mirrored from the right half; the house in front hides this part",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#c6c9d0",
+   "trim": "#1f4746",
+   "frame": "#eceef0",
+   "door": "#d9dce2",
+   "roof": "#94928f",
+   "white": "#e4e6ea",
+   "lamp": "#26282a",
+   "brick": "#7a4a40"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      1187,
+      495,
+      1250,
+      592
+     ],
+     [
+      1297,
+      497,
+      1361,
+      594
+     ],
+     [
+      1297,
+      669,
+      1362,
+      770
+     ],
+     [
+      1187,
+      665,
+      1250,
+      768
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

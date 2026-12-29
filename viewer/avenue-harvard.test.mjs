@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { splitHarvard } from "./avenue-harvard.mjs";
+import { splitFronts } from "./avenue-harvard.mjs";
 import { wallSupports } from "./entry.js";
 import { design } from "./avenue-design.mjs";
 import { catalog } from "./avenue-catalog.mjs";
@@ -16,7 +16,7 @@ function split(rectangles) {
     faces.push([[a, c, d], [l, x, x], r], [[a, d, e], [l, x, l], r]);
   }
   const planes = new Map([[r, faces]]);
-  splitHarvard(planes);
+  splitFronts(planes);
   return [...planes].map(([s, triangles]) => {
     assert.ok(triangles.every((t) => t[2] === r));
     assert.ok(wallSupports(triangles, (s.max + s.min) / 2, s.max - s.min - 0.16, s.hi - 0.2));

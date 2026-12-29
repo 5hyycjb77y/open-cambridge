@@ -1,0 +1,888 @@
+{
+ "address": "25 Sciarappa St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6769,
+ "lot": "22-123",
+ "building_id": "393-26",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769263.4402253099,
+   2960957.6211143574
+  ],
+  "x_axis_deg": 170.78345663865866,
+  "z0_navd88_ft": 14.66532500000009
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/980.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:55:39 GMT",
+    "sha256": "6a2fc546a32d1c0751ae6262a2c424207cf18303f1fffeee2c06e53284a239aa"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/980",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2633"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2517,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.985,
+   "over_3ft": 0.015,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2517,
+   "covered": 0.987,
+   "median_ft": 0.3,
+   "bias_ft": -0.16,
+   "within_1ft": 0.936,
+   "over_3ft": 0.064
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1620,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 14,
+   "guess": 49,
+   "photo": 29
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.9349822544285151,
+    -1.3829894388340316,
+    1.4732656518540648,
+    -51.94219048975368,
+    8.80814765476471,
+    6.81526029471374,
+    944.0920168622292
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.3428114505514968,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "25 Sciarappa St",
+  "notes": [
+   "Match: the house carries the numbers 25 and 25 1/2. The photo shows a gable toward the street with a low, nearly flat wing on its left; the laser has the same gable (ridge 24.2 ft, off center to the right) and wing (10.9 to 11.9 ft), in the City outline's width.",
+   "The camera was solved from the ridge end, the upper left eave, the wing's front corner, the foot of that corner and both front wall corners. The siding lines, not used, come out level to about 0.5 ft.",
+   "The photo's server date is 25 May 2019; its own date is not known. The upper right eave of the photo falls about 0.7 ft higher than the 2021 laser puts the front half of that slope. The rear half of the slope is 0.6 ft higher in the laser, so the front half may have settled, been rebuilt or been measured to a different layer. The model follows the laser."
+  ],
+  "unresolved": [
+   "The right side, the back and most of the left side are not in the photo. Their windows are guesses. The back wall is left plain: the next building stands against its lower part, and whether it has windows is not known.",
+   "The large opening onto the roof deck on the upper left wall is seen at a steep angle; its width is uncertain and it may be a door.",
+   "The deck rail along the front edge of the wing is from the photo. More rails stand behind it, but where they run could not be read, so they are left out. The laser did not catch the rail.",
+   "The projection on the left side is mapped by the City and measured by the laser, but no photo shows it. It may be an open porch.",
+   "The small roof on the right side is from the laser. The posts, landing and door under it are guesses.",
+   "A parked car hides the lower right part of the front."
+  ],
+  "corners": {
+   "A.fl": [
+    -31.2,
+    4.9,
+    18.1
+   ],
+   "A.fr": [
+    -31.2,
+    -14.0,
+    18.0
+   ],
+   "A.bl": [
+    31.3,
+    4.9,
+    18.1
+   ],
+   "A.br": [
+    31.3,
+    -14.0,
+    18.0
+   ],
+   "A.r0": [
+    -31.2,
+    -4.3,
+    24.1
+   ],
+   "A.r1": [
+    31.3,
+    -4.3,
+    24.1
+   ],
+   "B.fl": [
+    -31.2,
+    13.0,
+    10.8
+   ],
+   "B.fr": [
+    -31.2,
+    4.9,
+    11.9
+   ],
+   "B.bl": [
+    31.3,
+    13.0,
+    10.8
+   ],
+   "B.br": [
+    31.3,
+    4.9,
+    11.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      982,
+      28,
+      -31.3,
+      -4.3,
+      24.35
+     ],
+     [
+      642,
+      214,
+      -31.3,
+      5.0,
+      17.9
+     ],
+     [
+      244,
+      506,
+      -31.2,
+      13.0,
+      10.85
+     ],
+     [
+      252,
+      1031,
+      -31,
+      12.9,
+      0.9
+     ]
+    ],
+    "edges": [
+     [
+      242,
+      537,
+      239,
+      999,
+      -31.0,
+      13.0
+     ],
+     [
+      1278,
+      308,
+      1327,
+      837,
+      -31.0,
+      -14.0
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -31.0,
+     -1,
+     -13.9,
+     4.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.6743,
+       21.32
+      ],
+      [
+       0,
+       0.6777,
+       27.11
+      ]
+     ]
+    },
+    "overhang": [
+     0.35,
+     0,
+     0.9,
+     0.4
+    ],
+    "note": "front half of the gable, each slope fitted to laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A rear",
+    "area": [
+     -1,
+     31.1,
+     -13.9,
+     4.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0036,
+       -0.6572,
+       21.18
+      ],
+      [
+       0.0069,
+       0.6544,
+       27.44
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.4,
+     0.3,
+     0.4
+    ],
+    "note": "rear half: its right slope is about 0.6 ft higher in the laser",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -31.0,
+      4.95
+     ],
+     [
+      -31.0,
+      13.0
+     ],
+     [
+      -3.4,
+      13.0
+     ],
+     [
+      -3.4,
+      13.5
+     ],
+     [
+      31.1,
+      13.5
+     ],
+     [
+      31.1,
+      4.0
+     ],
+     [
+      -1,
+      4.0
+     ],
+     [
+      -1,
+      4.95
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0021,
+       -0.1138,
+       12.387
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.5,
+     0.5,
+     0
+    ],
+    "note": "low wing, plane fitted to laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side entry",
+    "area": [
+     -15.9,
+     -3.4,
+     12.9,
+     16.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.325,
+       14.76
+      ]
+     ]
+    },
+    "overhang": [
+     0.3,
+     0.3,
+     0.9,
+     0
+    ],
+    "note": "one-story projection: City outline, roof plane from laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "side canopy",
+    "area": [
+     -18.6,
+     -12.8,
+     -17.1,
+     -13.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.25,
+       13.7
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "roof",
+    "note": "small roof over the right side, from laser returns; not in view in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "canopy beam",
+    "area": [
+     -18.4,
+     -13,
+     -16.9,
+     -16.6
+    ],
+    "z": [
+     8.6,
+     9.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "canopy posts",
+    "at": [
+     [
+      -18.2,
+      -16.75
+     ],
+     [
+      -13.2,
+      -16.75
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     -1,
+     8.7
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "right",
+    "at": -13.9,
+    "box": [
+     -17,
+     -14,
+     0.4,
+     7.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "side landing",
+    "area": [
+     -18.4,
+     -13,
+     -17,
+     -13.9
+    ],
+    "z": [
+     "ground",
+     0.4
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "wing curb",
+    "area": [
+     -31.15,
+     -30.4,
+     5.0,
+     13.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1138,
+       12.45
+      ]
+     ]
+    },
+    "thick": 0.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "deck rail 1",
+    "area": [
+     -30.8,
+     -30.64,
+     5.0,
+     13.05
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1138,
+       14.649999999999999
+      ]
+     ]
+    },
+    "thick": 0.14,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "deck rail 2",
+    "area": [
+     -30.8,
+     -30.64,
+     5.0,
+     13.05
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.1138,
+       13.299999999999999
+      ]
+     ]
+    },
+    "thick": 0.14,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "deck posts",
+    "at": [
+     [
+      -30.72,
+      12.95
+     ],
+     [
+      -30.72,
+      11.6
+     ]
+    ],
+    "d": 0.22,
+    "z": [
+     10.6,
+     13.15
+    ],
+    "square": true,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent",
+    "area": [
+     -31.12,
+     -30.9,
+     -5.45,
+     -3.2
+    ],
+    "z": [
+     19.8,
+     22.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent louver 1",
+    "area": [
+     -31.17,
+     -31.0,
+     -5.1,
+     -3.55
+    ],
+    "z": [
+     20.15,
+     20.27
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent louver 2",
+    "area": [
+     -31.17,
+     -31.0,
+     -5.1,
+     -3.55
+    ],
+    "z": [
+     20.439999999999998,
+     20.56
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent louver 3",
+    "area": [
+     -31.17,
+     -31.0,
+     -5.1,
+     -3.55
+    ],
+    "z": [
+     20.729999999999997,
+     20.849999999999998
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent louver 4",
+    "area": [
+     -31.17,
+     -31.0,
+     -5.1,
+     -3.55
+    ],
+    "z": [
+     21.02,
+     21.14
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent louver 5",
+    "area": [
+     -31.17,
+     -31.0,
+     -5.1,
+     -3.55
+    ],
+    "z": [
+     21.31,
+     21.43
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent louver 6",
+    "area": [
+     -31.17,
+     -31.0,
+     -5.1,
+     -3.55
+    ],
+    "z": [
+     21.599999999999998,
+     21.72
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent louver 7",
+    "area": [
+     -31.17,
+     -31.0,
+     -5.1,
+     -3.55
+    ],
+    "z": [
+     21.889999999999997,
+     22.009999999999998
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -31.06,
+     -30.6,
+     12.6,
+     13.06
+    ],
+    "z": [
+     1.4,
+     10.5
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -31.06,
+     -30.6,
+     -13.96,
+     -13.5
+    ],
+    "z": [
+     1.4,
+     17.4
+    ],
+    "material": "board",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base board",
+    "area": [
+     -31.08,
+     -30.9,
+     -13.9,
+     13.0
+    ],
+    "z": [
+     1.35,
+     1.75
+    ],
+    "material": "brown",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#b1bbbc",
+   "trim": "#eceeed",
+   "frame": "#eceeed",
+   "door": "#d8dcdc",
+   "roof": "#55565a",
+   "metal": "#33353a",
+   "concrete": "#a3a19b",
+   "board": "#a9b4b8",
+   "brown": "#6b5a50"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      769,
+      255,
+      907,
+      468
+     ],
+     [
+      1083,
+      286,
+      1204,
+      479
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      863,
+      592,
+      1164,
+      756
+     ]
+    ],
+    "panes": [
+     1,
+     2.2,
+     1
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      607,
+      331,
+      640,
+      465
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "front A window 3": {
+    "grid": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.4
+    ],
+    "color": "#d9d7cd"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1.4
+    ],
+    "color": "#d9d7cd"
+   },
+   {
+    "on": "A rear",
+    "z": [
+     -5,
+     1.4
+    ],
+    "color": "#d9d7cd"
+   },
+   {
+    "on": "side entry",
+    "z": [
+     -5,
+     1.4
+    ],
+    "color": "#d9d7cd"
+   }
+  ],
+  "blank": [
+   "front B",
+   "back A rear",
+   "back B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

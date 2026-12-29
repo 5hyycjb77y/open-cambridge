@@ -11,6 +11,44 @@ function aberdeen(id, main, width, face, bearing, paint, floors, opt) {
 }
 
 export const studies = {
+  // Two smaller buildings north of Elmwood. Only 33-A has its own
+  // address point. The garage has two vehicle bays and no assigned entry.
+  8045:{
+    id:"999-3557",main:0,bearing:106.94,
+    mesh:1756184652,adjusted:true,elmwood:true,lap:true,
+    paint:"f1dda6 faf8ed 504d40 fbfaef",floors:[.48,11.45],pattern:"plain",windows:[],
+  },
+  8086:{
+    id:"306-14",addresses:[32112],main:5,bearing:106.09,
+    mesh:472529466,adjusted:true,elmwood:true,lap:true,
+    paint:"f1dda6 faf8ed 504d40 fbfaef",floors:[.26,6.14],pattern:"plain",windows:[],
+  },
+  // The street house is 52. Point 8615 belongs to 50 behind it.
+  8177:{
+    id:"279-57",addresses:[8616],main:0,bearing:77.366,
+    mesh:4101396734,adjusted:true,holworthy:true,lap:true,
+    paint:"bdc3a9 f5f3e8 43473e f6f6f0",floors:[2.54,12.8],pattern:"plain",windows:[],
+  },
+  // 25 Homer Avenue on the parcel labelled 25–31. The smaller block
+  // across the side drive has its own model and entrance.
+  8137:{
+    id:"274-38",addresses:[5856],main:2,bearing:263.656,
+    mesh:3919165989,adjusted:true,homer:true,masonry:"#b6c2c4",
+    paint:"955042 4a4443 372f2e f2eee5",floors:[.2,8.75,17.22,25.68],pattern:"plain",windows:[],
+  },
+  // Behind 1–2 on the same lot. The entry faces the first house.
+  8007:{
+    id:"316-26",addresses:[6180],main:0,bearing:268.456,
+    mesh:164955855,adjusted:true,cottage:true,lap:true,
+    paint:"d5cec0 f5edde 634938 424038",floors:[1.14],pattern:"plain",windows:[],
+  },
+  // 1–2 Brattle Circle. One of several buildings on the same lot.
+  // The two Master Address records attach to this particular wing.
+  8015:{
+    id:"316-13",addresses:[31866,31867],main:0,bearing:268.456,
+    mesh:786080047,adjusted:true,circle:true,lap:true,
+    paint:"a19784 f3e9d6 343034 252529",floors:[.98,11.65],pattern:"six",windows:[],
+  },
   // 22–24 Meacham Road. The 2023 and 2026 flights show the same
   // central path. A hedge hides the stair treads in both surveys.
   13297:{

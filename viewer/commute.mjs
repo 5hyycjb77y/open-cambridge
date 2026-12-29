@@ -10,15 +10,17 @@ const DAY = 1440, MPH = 22 / 15;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
-// Memorial Drive passes under the Longfellow Bridge, where Walk's surface is the deck above.
+// Memorial Drive and the riverside path pass under the Longfellow Bridge, where Walk's surface is
+// the deck above.
+const BELOW = ["Memorial Dr", "Dr. Paul Dudley White Path"];
 export function underBridge({ street }, x, y) {
-  if (street !== "Memorial Dr") return false;
+  if (!BELOW.includes(street)) return false;
   const [s, o] = longfellow.station(x, y);
   return s > -52 && s < 260 && Math.abs(o) < HALF + 12;
 }
 // How far a camera at x, y has to duck for that deck: 0 well clear of it, 1 beneath it.
 export function duck({ street }, x, y) {
-  if (street !== "Memorial Dr") return 0;
+  if (!BELOW.includes(street)) return 0;
   const [s, o] = longfellow.station(x, y), t = s > -52 && s < 260 ? clamp((HALF + 90 - Math.abs(o)) / 70, 0, 1) : 0;
   return t * t * (3 - 2 * t);
 }

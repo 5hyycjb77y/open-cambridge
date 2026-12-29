@@ -1,0 +1,1029 @@
+{
+ "address": "374 Harvard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6136,
+ "lot": "134-51",
+ "building_id": "433-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   760849.2707306759,
+   2960521.5065995124
+  ],
+  "x_axis_deg": -110.8115179872861,
+  "z0_navd88_ft": 28.083933333333153
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/10550.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:12:13 GMT",
+    "sha256": "7b8f84307ba5c2f58a95fc3a24d770d83c88bb261a2516b1699fbc80659af759"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/10550.jpg",
+    "taken": "2019-04-25",
+    "server_date": "Wed, 24 Feb 2021 17:50:56 GMT",
+    "sha256": "ff2785a60f88039d93a400fec830f6e74d60eac15a11c7b8a5b8dc28d299375d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/10550",
+    "exterior": [
+     [
+      "Style",
+      "STACK"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2320"
+     ],
+     [
+      "Year Built",
+      "1930"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 875,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 875,
+   "covered": 1.0,
+   "median_ft": 0.18,
+   "bias_ft": -0.06,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1019,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 24,
+   "photo": 72,
+   "guess": 64
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "a door sill 12.0 ft above the ground"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.00836424939545,
+    -1.3414443721207256,
+    1.4555677451133653,
+    -79.81568179059107,
+    21.232197174727574,
+    6.455901098117607,
+    1101.1567251635681
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 4.239196836711213,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "374 Harvard St",
+  "notes": [
+   "Match: the second photo, stamped 25 April 2019, shows a two-story flat-roofed double house with two three-sided bays, a balcony between them and a flat stretch at right. The City outline has the same bays and flat stretch and the laser has the same roof at 25 ft. Nine roof corners fit one camera. Doors 372 and 374 are both on this building.",
+   "Balcony floor and rail, porch floor and steps heights are from laser returns."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not in the photo. Their windows are guesses.",
+   "A fence hides the lower part of the two front doors, the porch floor and the steps. The door bottoms are set to the porch floor the laser measured.",
+   "A tree hides part of the windows at the far right.",
+   "The lower corner windows on the slanted sides next to the porch show only in part.",
+   "The gate flags a door sill 12 ft up. It is the balcony door, which the photo shows, so it is right.",
+   "The small steps in the outline at the back are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.3,
+    24.2,
+    24.6
+   ],
+   "A.fr": [
+    -10.3,
+    -26.3,
+    24.6
+   ],
+   "A.bl": [
+    9.7,
+    24.2,
+    23.1
+   ],
+   "A.br": [
+    9.7,
+    -26.3,
+    23.1
+   ],
+   "B.fl": [
+    9.7,
+    24.2,
+    23.0
+   ],
+   "B.fr": [
+    9.7,
+    -12.3,
+    23.0
+   ],
+   "B.bl": [
+    12.7,
+    24.2,
+    22.7
+   ],
+   "B.br": [
+    12.7,
+    -12.3,
+    22.7
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      149,
+      174,
+      -11.1,
+      24.1,
+      24.8
+     ],
+     [
+      223,
+      163,
+      -13.9,
+      20.4,
+      24.85
+     ],
+     [
+      357,
+      175,
+      -13.9,
+      12.1,
+      24.85
+     ],
+     [
+      398,
+      195,
+      -10.6,
+      9.6,
+      24.65
+     ],
+     [
+      502,
+      201,
+      -10.6,
+      1.5,
+      24.65
+     ],
+     [
+      566,
+      187,
+      -14.3,
+      -1.1,
+      24.9
+     ],
+     [
+      677,
+      195,
+      -14.3,
+      -9.3,
+      24.9
+     ],
+     [
+      702,
+      213,
+      -10.5,
+      -12.5,
+      24.65
+     ],
+     [
+      877,
+      225,
+      -10.5,
+      -26.3,
+      24.95
+     ]
+    ],
+    "edges": [
+     [
+      164,
+      192,
+      156,
+      536,
+      -10.4,
+      23.3
+     ],
+     [
+      227,
+      184,
+      220,
+      540,
+      -13.1,
+      20.0
+     ],
+     [
+      860,
+      234,
+      863,
+      405,
+      -9.8,
+      -25.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -9.8,
+      -25.5
+     ],
+     [
+      -9.8,
+      23.3
+     ],
+     [
+      12.2,
+      23.3
+     ],
+     [
+      12.2,
+      -11.3
+     ],
+     [
+      8.9,
+      -11.3
+     ],
+     [
+      8.9,
+      -25.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.075,
+       0,
+       23.82
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "low roof falling to the back, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left bay",
+    "area": [
+     [
+      -9,
+      9.3
+     ],
+     [
+      -9.8,
+      9.9
+     ],
+     [
+      -13.1,
+      12.5
+     ],
+     [
+      -13.1,
+      20.0
+     ],
+     [
+      -10.4,
+      23.3
+     ],
+     [
+      -9,
+      23.3
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.075,
+       0,
+       23.82
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "City outline less the eave",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right bay",
+    "area": [
+     [
+      -9,
+      0.4
+     ],
+     [
+      -9.8,
+      0.9
+     ],
+     [
+      -13.5,
+      -1.5
+     ],
+     [
+      -13.5,
+      -8.9
+     ],
+     [
+      -9.8,
+      -12.1
+     ],
+     [
+      -9,
+      -12.8
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.075,
+       0,
+       23.82
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "City outline less the eave",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left roof rim 1",
+    "area": [
+     -9.8,
+     -4,
+     23.2,
+     24.1
+    ],
+    "z": [
+     23.9,
+     24.45
+    ],
+    "material": "trim",
+    "note": "raised edge, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left roof rim 2",
+    "area": [
+     -4,
+     3,
+     23.2,
+     24.1
+    ],
+    "z": [
+     23.4,
+     24.45
+    ],
+    "material": "trim",
+    "note": "raised edge, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left roof rim 3",
+    "area": [
+     3,
+     13,
+     23.2,
+     24.1
+    ],
+    "z": [
+     22.7,
+     24.45
+    ],
+    "material": "trim",
+    "note": "raised edge, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right roof rim 1",
+    "area": [
+     -9.8,
+     -4,
+     -26.2,
+     -24.7
+    ],
+    "z": [
+     23.9,
+     24.8
+    ],
+    "material": "trim",
+    "note": "raised edge, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right roof rim 2",
+    "area": [
+     -4,
+     3,
+     -26.2,
+     -24.7
+    ],
+    "z": [
+     23.4,
+     24.8
+    ],
+    "material": "trim",
+    "note": "raised edge, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right roof rim 3",
+    "area": [
+     3,
+     9.7,
+     -26.2,
+     -24.7
+    ],
+    "z": [
+     22.7,
+     24.8
+    ],
+    "material": "trim",
+    "note": "raised edge, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "balcony floor",
+    "area": [
+     [
+      -9.8,
+      9.9
+     ],
+     [
+      -13.2,
+      12.2
+     ],
+     [
+      -14.3,
+      11.9
+     ],
+     [
+      -14.9,
+      8.5
+     ],
+     [
+      -14.9,
+      2
+     ],
+     [
+      -14.3,
+      -0.9
+     ],
+     [
+      -13.3,
+      -1.2
+     ],
+     [
+      -9.8,
+      0.9
+     ]
+    ],
+    "z": [
+     11.4,
+     12.3
+    ],
+    "material": "trim",
+    "note": "height and front edge from laser returns, ends from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "balcony rail left",
+    "line": [
+     [
+      -13.2,
+      11.9,
+      12.3
+     ],
+     [
+      -13.4,
+      5.4,
+      12.3
+     ]
+    ],
+    "h": 2.7,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "balcony rail right",
+    "line": [
+     [
+      -13.4,
+      5.4,
+      12.3
+     ],
+     [
+      -13.3,
+      -1.1,
+      12.3
+     ]
+    ],
+    "h": 2.7,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -14.2,
+      5.6
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     2.9,
+     11.4
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     [
+      -9.8,
+      9.7
+     ],
+     [
+      -12.6,
+      11.6
+     ],
+     [
+      -12.6,
+      8.2
+     ],
+     [
+      -15.9,
+      8.2
+     ],
+     [
+      -15.9,
+      2.6
+     ],
+     [
+      -12.6,
+      2.6
+     ],
+     [
+      -12.6,
+      -0.8
+     ],
+     [
+      -9.8,
+      1.1
+     ]
+    ],
+    "z": [
+     "ground",
+     2.9
+    ],
+    "material": "deck",
+    "note": "height from laser returns, outline from the City porch and deck layers",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "front",
+    "at": -15.9,
+    "z": 2.9,
+    "span": [
+     3.5,
+     7.4
+    ],
+    "count": 4,
+    "material": "deck",
+    "note": "place from the City stairs layer, hidden by a fence in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "left bay left slant floor 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     5.8,
+     11.7
+    ],
+    "turn": [
+     -11.75,
+     21.65,
+     -39.3
+    ],
+    "shutters": true,
+    "note": "on the slanted side of the bay; width and height match the photo, height read from the front of the bay",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left bay left slant floor 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     15.6,
+     21.4
+    ],
+    "turn": [
+     -11.75,
+     21.65,
+     -39.3
+    ],
+    "shutters": true,
+    "note": "on the slanted side of the bay; width and height match the photo, height read from the front of the bay",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left bay right slant floor 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     5.8,
+     11.7
+    ],
+    "turn": [
+     -11.45,
+     11.2,
+     -308.2
+    ],
+    "shutters": true,
+    "note": "on the slanted side of the bay; width and height match the photo, height read from the front of the bay",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left bay right slant floor 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     15.6,
+     21.4
+    ],
+    "turn": [
+     -11.45,
+     11.2,
+     -308.2
+    ],
+    "shutters": true,
+    "note": "on the slanted side of the bay; width and height match the photo, height read from the front of the bay",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right bay left slant floor 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     5.8,
+     11.7
+    ],
+    "turn": [
+     -11.65,
+     -0.3,
+     -57
+    ],
+    "shutters": true,
+    "note": "on the slanted side of the bay; width and height match the photo, height read from the front of the bay",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right bay left slant floor 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     15.6,
+     21.4
+    ],
+    "turn": [
+     -11.65,
+     -0.3,
+     -57
+    ],
+    "shutters": true,
+    "note": "on the slanted side of the bay; width and height match the photo, height read from the front of the bay",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right bay right slant floor 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     5.8,
+     11.7
+    ],
+    "turn": [
+     -11.65,
+     -10.5,
+     -310.9
+    ],
+    "shutters": true,
+    "note": "on the slanted side of the bay; width and height match the photo, height read from the front of the bay",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right bay right slant floor 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     1.1,
+     15.6,
+     21.4
+    ],
+    "turn": [
+     -11.65,
+     -10.5,
+     -310.9
+    ],
+    "shutters": true,
+    "note": "on the slanted side of the bay; width and height match the photo, height read from the front of the bay",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#dfe2e6",
+   "trim": "#e6e7e6",
+   "frame": "#e6e7e6",
+   "door": "#3a3134",
+   "roof": "#b5b5b2",
+   "shutter": "#23222a"
+  },
+  "openings": [
+   {
+    "on": "front left bay",
+    "px": [
+     [
+      257,
+      227,
+      319,
+      325
+     ],
+     [
+      253,
+      388,
+      317,
+      487
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front right bay",
+    "px": [
+     [
+      592,
+      247,
+      644,
+      337
+     ],
+     [
+      594,
+      397,
+      646,
+      489
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      734,
+      268,
+      780,
+      351
+     ],
+     [
+      739,
+      403,
+      782,
+      494
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      457,
+      271,
+      488,
+      309
+     ]
+    ],
+    "style": "casement",
+    "grid": [
+     4,
+     3
+    ],
+    "door": []
+   },
+   {
+    "on": "front left bay",
+    "px": [
+     [
+      256,
+      543,
+      306,
+      574
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "door": [
+     [
+      399,
+      263,
+      445,
+      382
+     ],
+     [
+      397,
+      415,
+      440,
+      530
+     ],
+     [
+      453,
+      415,
+      494,
+      530
+     ]
+    ],
+    "px": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#8d8d8c"
+   },
+   {
+    "on": "left bay",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#8d8d8c"
+   },
+   {
+    "on": "right bay",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#8d8d8c"
+   },
+   {
+    "on": "A",
+    "z": [
+     23.0,
+     26
+    ],
+    "color": "#ece9e0"
+   },
+   {
+    "on": "left bay",
+    "z": [
+     23.0,
+     26
+    ],
+    "color": "#ece9e0"
+   },
+   {
+    "on": "right bay",
+    "z": [
+     23.0,
+     26
+    ],
+    "color": "#ece9e0"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

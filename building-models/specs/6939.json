@@ -1,0 +1,662 @@
+{
+ "address": "17 Carlisle St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6939,
+ "lot": "84-95",
+ "building_id": "377-22",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764743.5494384512,
+   2961086.146652137
+  ],
+  "x_axis_deg": 65.30368884402733,
+  "z0_navd88_ft": 11.909424999999985
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4055.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:46:57 GMT",
+    "sha256": "78735390dca0011fa7ee9cfd10689eeb9bdcafb2ce4617fb9411d598c217957d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4055",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Compostion"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1382"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 449,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.04,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 449,
+   "covered": 1.0,
+   "median_ft": 0.42,
+   "bias_ft": -0.42,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 673,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 31,
+   "guess": 69
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.055517478076777,
+    -1.0200294496441236,
+    1.255808716557524,
+    -68.68613334273999,
+    -10.560151763083725,
+    3.094796933034418,
+    1166.3866635873478
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.687964389906644,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "17 Carlisle St",
+  "notes": [
+   "Match: 17 Carlisle St is the only building on lot 84-95 and stands at the back, down a drive between two houses. The photo shows a two story flat roofed house with a three sided front bay on the right and a lower set back porch on the left. The City outline and laser have the same bay, setback, roof at 25.5 ft and porch roof at 13 to 14 ft.",
+   "Camera: solved from four roof corners of the bay and four eave ends and one wall foot of the two houses in front. Solved without this house's own corners, the bay lands within 0.8 to 1.4 ft of its laser place, 70 ft from the camera.",
+   "Porch check: the porch roof edge was not used. It reads 12.5 to 13.9 ft in the photo and 13.1 ft in the laser.",
+   "The photo is undated and shows snow. The copy on the server is from May 2019."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not in the photo. Their windows are guesses.",
+   "The house in front hides the left part of the porch and the wall behind it. The entry door, the porch posts, the far rail and the left upper window are guesses.",
+   "Three windows beside the bay show only in part. They are given in feet, with the hidden edge set for a 3 ft width.",
+   "A parked truck hides the foot of the bay and the sills of the right first floor windows, so those sills are matched to the left one.",
+   "The deep cornice is drawn as a painted band with an overhang. The flower boxes are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -1.9,
+    18.2,
+    25.2
+   ],
+   "A.fr": [
+    -1.9,
+    -13.3,
+    25.2
+   ],
+   "A.bl": [
+    14.1,
+    18.2,
+    25.2
+   ],
+   "A.br": [
+    14.1,
+    -13.3,
+    25.2
+   ],
+   "B.fl": [
+    -18.4,
+    0.2,
+    25.3
+   ],
+   "B.fr": [
+    -18.4,
+    -13.3,
+    25.3
+   ],
+   "B.bl": [
+    -1.9,
+    0.2,
+    25.3
+   ],
+   "B.br": [
+    -1.9,
+    -13.3,
+    25.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      626,
+      373,
+      -18.4,
+      0.2,
+      25.6
+     ],
+     [
+      708,
+      336,
+      -21.6,
+      -4,
+      25.7
+     ],
+     [
+      835,
+      335,
+      -21.6,
+      -10,
+      25.6
+     ],
+     [
+      913,
+      360,
+      -18.9,
+      -13.5,
+      25.5
+     ],
+     [
+      603,
+      57,
+      -26.3,
+      -0.9,
+      34.8
+     ],
+     [
+      580,
+      308,
+      -6.7,
+      4.9,
+      34.8
+     ],
+     [
+      978,
+      378,
+      -16.9,
+      -15.9,
+      25.5
+     ],
+     [
+      1001,
+      529,
+      1,
+      -19.8,
+      22.8
+     ],
+     [
+      560,
+      935,
+      -27.3,
+      0,
+      0.5
+     ]
+    ],
+    "edges": [
+     [
+      566,
+      86,
+      560,
+      929,
+      -27.3,
+      0
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -1.8,
+     13.7,
+     -12.8,
+     17.9
+    ],
+    "top": 25.17,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.9,
+     1,
+     0.9
+    ],
+    "note": "flat roof, median of the laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -18.1,
+     -1,
+     -12.8,
+     -0.7
+    ],
+    "top": 25.3,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     1.2,
+     0.9
+    ],
+    "note": "flat roof, median of the laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 2",
+    "area": [
+     [
+      -17.5,
+      -12.8
+     ],
+     [
+      -18.3,
+      -12.8
+     ],
+     [
+      -20.6,
+      -9.8
+     ],
+     [
+      -20.6,
+      -4.3
+     ],
+     [
+      -18.3,
+      -0.7
+     ],
+     [
+      -17.5,
+      -0.7
+     ]
+    ],
+    "top": 25.42,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 1,
+    "note": "front bay; plan from the City outline, taken in under the cornice",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry porch roof",
+    "area": [
+     -5.0,
+     -1.6,
+     -0.8,
+     17.9
+    ],
+    "base": 11.5,
+    "top": {
+     "planes": [
+      [
+       0.34,
+       0,
+       15
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0,
+     0,
+     0.5
+    ],
+    "note": "sloping porch roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry porch floor",
+    "area": [
+     -4.7,
+     -1.7,
+     2.8,
+     17.7
+    ],
+    "z": [
+     "ground",
+     2.7
+    ],
+    "material": "shingle",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry landing",
+    "area": [
+     -2.7,
+     -1.7,
+     -0.8,
+     2.9
+    ],
+    "z": [
+     "ground",
+     2.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -2.7,
+    "z": 2.7,
+    "span": [
+     0.2,
+     2.7
+    ],
+    "count": 5,
+    "run": 0.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry porch rail",
+    "line": [
+     [
+      -4.55,
+      3,
+      2.7
+     ],
+     [
+      -4.55,
+      7,
+      2.7
+     ]
+    ],
+    "h": 2.3,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "entry porch rail far",
+    "line": [
+     [
+      -4.55,
+      7,
+      2.7
+     ],
+     [
+      -4.55,
+      17.4,
+      2.7
+     ]
+    ],
+    "h": 2.3,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "entry porch posts",
+    "at": [
+     [
+      -4.55,
+      9
+     ],
+     [
+      -4.55,
+      17.4
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     2.7,
+     11.6
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "upper window by the bay wing",
+    "wall": "front",
+    "at": -1.8,
+    "box": [
+     1.3,
+     4.4,
+     14.6,
+     20.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch window right",
+    "wall": "front",
+    "at": -1.8,
+    "box": [
+     0.3,
+     3.3,
+     6.3,
+     10.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch window left",
+    "wall": "front",
+    "at": -1.8,
+    "box": [
+     5.0,
+     8.0,
+     6.3,
+     10.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -1.8,
+    "box": [
+     10,
+     13,
+     2.75,
+     9.4
+    ],
+    "glass_from": 0.6,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "upper window left",
+    "wall": "front",
+    "at": -1.8,
+    "box": [
+     10,
+     13.1,
+     14.6,
+     20.8
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#66907b",
+   "trim": "#e3d3bb",
+   "frame": "#eef0f2",
+   "door": "#5a4a40",
+   "roof": "#5d5f63",
+   "brick": "#7a3f36"
+  },
+  "openings": [
+   {
+    "on": "front bay 2",
+    "px": [
+     [
+      736,
+      437,
+      822,
+      579
+     ],
+     [
+      739,
+      677,
+      827,
+      841
+     ],
+     [
+      648,
+      449,
+      709,
+      587
+     ],
+     [
+      649,
+      685,
+      713,
+      833
+     ],
+     [
+      842,
+      439,
+      911,
+      581
+     ],
+     [
+      853,
+      677,
+      920,
+      837
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     22.2,
+     26
+    ],
+    "color": "#e3d3bb"
+   },
+   {
+    "on": "B",
+    "z": [
+     22.2,
+     26
+    ],
+    "color": "#e3d3bb"
+   },
+   {
+    "on": "bay 2",
+    "z": [
+     22.2,
+     26
+    ],
+    "color": "#e3d3bb"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.75
+    ],
+    "color": "#7a3f36"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1.75
+    ],
+    "color": "#7a3f36"
+   },
+   {
+    "on": "bay 2",
+    "z": [
+     -5,
+     1.75
+    ],
+    "color": "#7a3f36"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -1,0 +1,595 @@
+{
+ "address": "122 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6702,
+ "lot": "23-6",
+ "building_id": "410-11",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768683.324417985,
+   2960873.1849079616
+  ],
+  "x_axis_deg": -99.06435908523576,
+  "z0_navd88_ft": 13.385800000000135
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1012.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:56:14 GMT",
+    "sha256": "b304bb06afde4f67974512f0eef499e0df183db91c5d4b3a42f7881d510c911b"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1012",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "ALUMNM-VINYL"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3630"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1818,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.0,
+   "within_1ft": 0.991,
+   "over_3ft": 0.007,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1818,
+   "covered": 0.999,
+   "median_ft": 0.82,
+   "bias_ft": -0.82,
+   "within_1ft": 0.624,
+   "over_3ft": 0.012
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2040,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "guess": 82,
+   "photo": 17
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1708457095358837,
+    -0.9212181639220837,
+    1.14585605701332,
+    -85.13109678334459,
+    -12.72017861056436,
+    4.146308226669404,
+    1719.5184898404584
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.839462191799263,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "122 Gore St",
+  "notes": [
+   "Match: the only house on lot 23-6 with this shape. The photo shows a 26 ft wide two-story gable end with one broad chimney just behind it, right of the ridge. The laser has the same gable, slopes and chimney. The City lists numbers 122 and 120-1/2 for this building. The brick house on the right carries number 126.",
+   "The chimney edges are entered three times so that they weigh as much as the gable corners in the camera solve.",
+   "The photo is older than May 2019 (server date)."
+  ],
+  "unresolved": [
+   "Only the front gable end is in the photo. All windows on both long sides, the back and the rear wing are guesses, and so is the lack of side doors.",
+   "The two rear chimneys, the low rear wing and the lean-to side entry come from the laser and City outline only. The landing along the left side is mapped by the City and is left out except for its steps.",
+   "The right part of the basement window is hidden by a bin, so its width is a guess. A car hides the rest of the foundation.",
+   "The window air conditioners are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -44.1,
+    9.4,
+    21.8
+   ],
+   "A.fr": [
+    -44.1,
+    -12.5,
+    19.4
+   ],
+   "A.bl": [
+    19.7,
+    9.4,
+    21.8
+   ],
+   "A.br": [
+    19.7,
+    -12.5,
+    19.4
+   ],
+   "A.r0": [
+    -44.1,
+    0.4,
+    27.0
+   ],
+   "A.r1": [
+    19.7,
+    0.4,
+    27.0
+   ],
+   "B.fl": [
+    19.7,
+    9.4,
+    10.3
+   ],
+   "B.fr": [
+    19.7,
+    -12.5,
+    10.5
+   ],
+   "B.bl": [
+    47.1,
+    9.4,
+    10.3
+   ],
+   "B.br": [
+    47.1,
+    -12.5,
+    10.5
+   ],
+   "B.r0": [
+    19.7,
+    -1.8,
+    17.3
+   ],
+   "B.r1": [
+    47.1,
+    -1.8,
+    17.3
+   ],
+   "C.fl": [
+    -44.1,
+    13.6,
+    19.1
+   ],
+   "C.fr": [
+    -44.1,
+    9.4,
+    21.1
+   ],
+   "C.bl": [
+    16.1,
+    13.6,
+    19.1
+   ],
+   "C.br": [
+    16.1,
+    9.4,
+    21.1
+   ],
+   "C.r0": [
+    -44.1,
+    10.0,
+    21.3
+   ],
+   "C.r1": [
+    16.1,
+    10.0,
+    21.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      661,
+      37,
+      -44.2,
+      0.5,
+      27.2
+     ],
+     [
+      188,
+      350,
+      -44.2,
+      13.5,
+      19.1
+     ],
+     [
+      1157,
+      305,
+      -44.2,
+      -12.9,
+      19.1
+     ]
+    ],
+    "edges": [
+     [
+      217,
+      363,
+      171,
+      966,
+      -43.5,
+      12.7
+     ],
+     [
+      1131,
+      326,
+      1134,
+      972,
+      -43.5,
+      -12.1
+     ],
+     [
+      729,
+      1,
+      726,
+      68,
+      -35.4,
+      0.9
+     ],
+     [
+      836,
+      1,
+      834,
+      123,
+      -35.4,
+      -3
+     ],
+     [
+      729,
+      1,
+      726,
+      68,
+      -35.4,
+      0.9
+     ],
+     [
+      836,
+      1,
+      834,
+      123,
+      -35.4,
+      -3
+     ],
+     [
+      729,
+      1,
+      726,
+      68,
+      -35.4,
+      0.9
+     ],
+     [
+      836,
+      1,
+      834,
+      123,
+      -35.4,
+      -3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "left",
+    "at": 13.5,
+    "z": 2.6,
+    "span": [
+     5.0,
+     16.0
+    ],
+    "count": 4,
+    "run": 0.87,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -43.5,
+     16.6,
+     -12.1,
+     12.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.605,
+       27.48
+      ],
+      [
+       0,
+       0.595,
+       26.86
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.7,
+     0.75,
+     0.75
+    ],
+    "note": "gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     16.6,
+     46.5,
+     -11.7,
+     8.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.014,
+       -0.644,
+       16.8
+      ],
+      [
+       0,
+       0.659,
+       18.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.7,
+     0.7
+    ],
+    "note": "lower rear gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side entry",
+    "area": [
+     26,
+     30.6,
+     8.8,
+     12.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.46,
+       14.45
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "small lean-to, roof from laser returns and outline from the City footprint",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "gable vent",
+    "wall": "front",
+    "at": -43.5,
+    "px": [
+     "photo-0",
+     633,
+     118,
+     679,
+     140
+    ],
+    "trim": "none",
+    "style": "casement",
+    "grid": [
+     4,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney front",
+    "area": [
+     -35.4,
+     -31.8,
+     -3,
+     0.9
+    ],
+    "z": [
+     24.5,
+     32.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney middle",
+    "area": [
+     -18,
+     -15.7,
+     -0.9,
+     1.1
+    ],
+    "z": [
+     25.5,
+     31.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney rear",
+    "area": [
+     4.8,
+     6.6,
+     -1,
+     1.6
+    ],
+    "z": [
+     25.5,
+     31.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#c6d6cb",
+   "trim": "#e2e2e4",
+   "frame": "#dcdee0",
+   "door": "#7a6a5a",
+   "roof": "#6f6d6c",
+   "brick": "#7d4c42",
+   "concrete": "#85807a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      396,
+      350,
+      505,
+      534
+     ],
+     [
+      788,
+      335,
+      911,
+      526
+     ],
+     [
+      375,
+      682,
+      490,
+      875
+     ],
+     [
+      775,
+      676,
+      905,
+      880
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      352,
+      1006,
+      462,
+      1068
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -6,
+     1.7
+    ],
+    "color": "#85807a"
+   },
+   {
+    "on": "B",
+    "z": [
+     -6,
+     1.7
+    ],
+    "color": "#85807a"
+   }
+  ],
+  "fill": true
+ }
+}

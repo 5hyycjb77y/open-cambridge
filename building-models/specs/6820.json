@@ -1,0 +1,779 @@
+{
+ "address": "117 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6820,
+ "lot": "22-35",
+ "building_id": "369-26",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768789.7828225037,
+   2960983.230110231
+  ],
+  "x_axis_deg": 80.86071504651522,
+  "z0_navd88_ft": 12.532783333333125
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/950.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:57:50 GMT",
+    "sha256": "a065ded45c1a5d0bc7bebc4525be6b8e6a676ae1a0ea2a67c707fdd09495a1a3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/950",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2142"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1289,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": 0.01,
+   "within_1ft": 0.991,
+   "over_3ft": 0.009,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1289,
+   "covered": 0.983,
+   "median_ft": 0.45,
+   "bias_ft": -0.34,
+   "within_1ft": 0.776,
+   "over_3ft": 0.007
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1007,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 65,
+   "guess": 54
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2609068806384731,
+    -0.7935366786939416,
+    0.8859346303310166,
+    -55.662527447413304,
+    -20.786452905893114,
+    5.650285832061829,
+    1369.4022764272415
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.04983510580178,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "117 Gore St",
+  "notes": [
+   "Match: the photo shows a narrow gable-fronted house with a long lower flat-roofed part behind it and a wing at the back right. The laser has the same gable (26 ft ridge, 17 ft eaves), the flat roof at 18 ft, the wing, the hood over the side door at 9 ft and the sloped roof over the back side door at 8 ft. City address 117 Gore St.",
+   "The camera uses seven laser and City corners, two ground corners and two wall edges. Eye height came out 5.8 ft above the sidewalk, which was not set.",
+   "The City outline has a 2.5 by 5.5 ft projection on the left side. The 2021 laser shows bare ground there, so the draft bay was removed."
+  ],
+  "unresolved": [
+   "The left and back walls are not in the photo. Their windows are guesses.",
+   "The right wall is seen at a steep angle: windows there may be off by half a foot, more toward the back.",
+   "What the small projection on the left side was, and whether something low is still there, is not known.",
+   "The chimney is a guess in shape: only a few returns near 25 ft show it.",
+   "The carved brackets under the hood are simplified. The side porch post stands for a white panel seen edge-on."
+  ],
+  "corners": {
+   "A.fl": [
+    -32.5,
+    8.4,
+    17.9
+   ],
+   "A.fr": [
+    -32.5,
+    -7.1,
+    18.8
+   ],
+   "A.bl": [
+    -0.2,
+    8.4,
+    17.9
+   ],
+   "A.br": [
+    -0.2,
+    -7.1,
+    18.8
+   ],
+   "A.r0": [
+    -32.5,
+    0.3,
+    26.3
+   ],
+   "A.r1": [
+    -0.2,
+    0.3,
+    26.3
+   ],
+   "B.fl": [
+    -0.2,
+    8.4,
+    18.4
+   ],
+   "B.fr": [
+    -0.2,
+    -7.1,
+    17.7
+   ],
+   "B.bl": [
+    32.0,
+    8.4,
+    18.4
+   ],
+   "B.br": [
+    32.0,
+    -7.1,
+    17.7
+   ],
+   "c1.fl": [
+    -14.9,
+    7.2,
+    25.2
+   ],
+   "c1.fr": [
+    -14.9,
+    2.4,
+    25.2
+   ],
+   "c1.bl": [
+    -11.0,
+    7.2,
+    25.2
+   ],
+   "c1.br": [
+    -11.0,
+    2.4,
+    25.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      773,
+      187,
+      -32.9,
+      -9.1,
+      17.5
+     ],
+     [
+      167,
+      357,
+      -32.9,
+      9.4,
+      16.9
+     ],
+     [
+      1151,
+      507,
+      1.2,
+      -9.1,
+      17.3
+     ],
+     [
+      1281,
+      558,
+      18,
+      -11.3,
+      17.4
+     ],
+     [
+      1305,
+      585,
+      29.2,
+      -11.3,
+      17.2
+     ],
+     [
+      1076,
+      672,
+      -20,
+      -10.9,
+      9
+     ],
+     [
+      1121,
+      682,
+      -13.7,
+      -10.9,
+      9
+     ],
+     [
+      164,
+      1052,
+      -32.2,
+      8.5,
+      -0.1
+     ],
+     [
+      778,
+      1108,
+      -32.2,
+      -8.2,
+      -0.1
+     ]
+    ],
+    "edges": [
+     [
+      187,
+      369,
+      164,
+      1052,
+      -32.2,
+      8.5
+     ],
+     [
+      758,
+      234,
+      778,
+      1102,
+      -32.2,
+      -8.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -32.2,
+     0.9,
+     -8.2,
+     8.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.083,
+       26.78
+      ],
+      [
+       -0.031,
+       1.043,
+       25.69
+      ]
+     ]
+    },
+    "overhang": [
+     0.7,
+     0.3,
+     0.9,
+     0.9
+    ],
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     0.8,
+     31.4,
+     -6.7,
+     8.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.055,
+       18.03
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.6,
+     0.6,
+     0.6
+    ],
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear wing",
+    "area": [
+     18.8,
+     28.8,
+     -10.5,
+     -6.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.023,
+       0.209,
+       19.95
+      ],
+      [
+       0,
+       0.055,
+       18.03
+      ]
+     ]
+    },
+    "overhang": [
+     0.7,
+     0.6,
+     0,
+     0.8
+    ],
+    "material": "shingle",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -14.7,
+     -12.5,
+     2.4,
+     6.9
+    ],
+    "z": [
+     18,
+     24.9
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry hood",
+    "area": [
+     -20,
+     -13.7,
+     -10.9,
+     -8.149999999999999
+    ],
+    "z": [
+     8.35,
+     9
+    ],
+    "material": "trim",
+    "note": "outline and height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "brackets",
+    "name": "hood brackets",
+    "wall": "right",
+    "at": -8.2,
+    "span": [
+     -18.8,
+     -14.4
+    ],
+    "every": 4.4,
+    "out": 1.1,
+    "width": 0.45,
+    "z": [
+     6.3,
+     8.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry slab",
+    "area": [
+     -19,
+     -13.6,
+     -10.7,
+     -8.149999999999999
+    ],
+    "z": [
+     "ground",
+     0.45
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "side porch roof",
+    "area": [
+     11.7,
+     18.9,
+     -10.6,
+     -6.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.016,
+       0.273,
+       10.165
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "roof",
+    "note": "plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "side porch fascia",
+    "area": [
+     11.7,
+     12,
+     -10.6,
+     -6.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.273,
+       9.95
+      ]
+     ]
+    },
+    "thick": 0.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "side porch post",
+    "at": [
+     [
+      12.2,
+      -10.2
+     ]
+    ],
+    "d": 0.6,
+    "z": [
+     -0.8,
+     7.2
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice return left",
+    "area": [
+     -32.900000000000006,
+     -32.150000000000006,
+     6.4,
+     9.3
+    ],
+    "z": [
+     15.8,
+     16.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice return right",
+    "area": [
+     -32.900000000000006,
+     -32.150000000000006,
+     -9.1,
+     -5.8
+    ],
+    "z": [
+     16.45,
+     17.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze",
+    "area": [
+     -32.2,
+     0.9,
+     -8.35,
+     -8.149999999999999
+    ],
+    "z": [
+     16.55,
+     16.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze rear",
+    "area": [
+     0.9,
+     18.8,
+     -6.85,
+     -6.6
+    ],
+    "z": [
+     16.6,
+     17.15
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#abb7a0",
+   "trim": "#f0f0ee",
+   "frame": "#f0f0ee",
+   "door": "#e8e8e4",
+   "roof": "#8d8d8c",
+   "brick": "#8f5a48"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      395,
+      42,
+      501,
+      204
+     ],
+     [
+      300,
+      362,
+      400,
+      548
+     ],
+     [
+      496,
+      317,
+      618,
+      516
+     ],
+     [
+      293,
+      683,
+      393,
+      898
+     ],
+     [
+      492,
+      662,
+      618,
+      898
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      864,
+      330,
+      924,
+      558
+     ],
+     [
+      988,
+      425,
+      1031,
+      604
+     ],
+     [
+      1060,
+      475,
+      1095,
+      628
+     ],
+     [
+      1099,
+      503,
+      1131,
+      640
+     ],
+     [
+      873,
+      662,
+      934,
+      888
+     ],
+     [
+      1076,
+      716,
+      1111,
+      853
+     ],
+     [
+      1116,
+      711,
+      1147,
+      846
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "door": [
+     [
+      1015,
+      740,
+      1056,
+      950
+     ]
+    ],
+    "glass_from": 0.35,
+    "px": []
+   },
+   {
+    "on": "right B",
+    "px": [
+     [
+      1136,
+      555,
+      1161,
+      640
+     ],
+     [
+      1174,
+      578,
+      1193,
+      677
+     ],
+     [
+      1157,
+      738,
+      1177,
+      846
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right rear wing",
+    "px": [
+     [
+      1279,
+      587,
+      1293,
+      679
+     ],
+     [
+      1287,
+      774,
+      1298,
+      822
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front rear wing",
+    "door": [
+     [
+      1199,
+      756,
+      1241,
+      889
+     ]
+    ],
+    "glass_from": 0.35,
+    "px": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     3,
+     2
+    ]
+   }
+  },
+  "blank": [],
+  "stoop": false,
+  "fill": true
+ }
+}

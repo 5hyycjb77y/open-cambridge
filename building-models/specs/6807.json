@@ -1,0 +1,948 @@
+{
+ "address": "4 Ellsworth Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6807,
+ "lot": "112-97",
+ "building_id": "372-36",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762240.0956802273,
+   2960971.021621989
+  ],
+  "x_axis_deg": -28.180426868120712,
+  "z0_navd88_ft": 36.99139583333326
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/7433.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:39:49 GMT",
+    "sha256": "c29b85fe9ac5709da375befcc6cc057753ada3db22c04481f516c54e6235b535"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/7433",
+    "exterior": [
+     [
+      "Style",
+      "APARTMENTS"
+     ],
+     [
+      "Occupancy",
+      ">8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "4"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "RUBBER-MEMBRAN"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "13550"
+     ],
+     [
+      "Year Built",
+      "1930"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2052,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.02,
+   "within_1ft": 0.998,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2052,
+   "covered": 1.0,
+   "median_ft": 0.63,
+   "bias_ft": 0.63,
+   "within_1ft": 0.998,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2596,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 109,
+   "guess": 1
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.49037088135848195,
+    -1.5632147165134647,
+    2.0221910698571324,
+    -77.29119112829913,
+    58.65074539495019,
+    -2.4800827272152723,
+    1759.2822191898651
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.929613672835027,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "4 Ellsworth Ave",
+  "notes": [
+   "Match: four-story brick building with a white portico. The laser has the portico roof at 7.7 ft with rail tops at 10.3 ft and the white wall panel behind it at 12.6 ft, a 12 ft gap to a building of the same height on the left, and a lower building that steps forward 5 ft on the right. All of these show in the photo. The other large building on the lot, row 6864, is the one on the left.",
+   "Heights are measured from the middle of the lot. The street in front is about 8 ft lower than the ground at the back, so the front shows a basement and four floors.",
+   "The camera uses portico, roof and neighbor corners from the laser and City outlines, plus the middle of the roof edge, placed by the symmetry of the front. Window heads and sills that were not used agree within about half a foot across the front. Eye height came out 5 ft above the street.",
+   "The laser roof and the front in the photo both continue about 6.5 ft to the right of this outline, to y -24.7. The City gives that strip to row 16713 (building 372-40). The model stops at the outline, so the last window on each floor at the right is left out."
+  ],
+  "unresolved": [
+   "The strip of this building mapped as part of row 16713 needs a decision: a corrected outline would let the model show the whole front.",
+   "The right and back walls are not in the photo, nor is the back half of the left wall. They are left plain: their windows are unseen, not known to be blank. The worn white paint of the left wall is carried to its back, which is a guess.",
+   "A hedge hides the lower half of the entrance and all but one basement window. The door size and the portico floor are guesses.",
+   "The side windows have arched heads, drawn square."
+  ],
+  "corners": {
+   "A.fl": [
+    -36.1,
+    18.1,
+    41.2
+   ],
+   "A.fr": [
+    -36.1,
+    -18.4,
+    41.2
+   ],
+   "A.bl": [
+    35.9,
+    18.1,
+    41.2
+   ],
+   "A.br": [
+    35.9,
+    -18.4,
+    41.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      964,
+      802,
+      -42.6,
+      3.3,
+      7.3
+     ],
+     [
+      1135,
+      827,
+      -42.6,
+      -10.4,
+      7.3
+     ],
+     [
+      831,
+      821,
+      -36.1,
+      3.3,
+      7.3
+     ],
+     [
+      1094,
+      268,
+      -36.1,
+      -24.7,
+      40.6
+     ],
+     [
+      1189,
+      276,
+      -41.5,
+      -24.9,
+      39.2
+     ],
+     [
+      1097,
+      311,
+      -36.1,
+      -24.9,
+      39.2
+     ],
+     [
+      533,
+      1191,
+      -36.1,
+      18.3,
+      -5.4
+     ],
+     [
+      873,
+      137,
+      -36.1,
+      -3.15,
+      40.4
+     ]
+    ],
+    "edges": [
+     [
+      517,
+      25,
+      532,
+      1182,
+      -36.1,
+      18.3
+     ],
+     [
+      1097,
+      320,
+      1127,
+      738,
+      -36.1,
+      -24.7
+     ],
+     [
+      252,
+      62,
+      241,
+      689,
+      -36.3,
+      30.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -36.0,
+     35.9,
+     0,
+     18.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.025,
+       40.93
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "nearly flat roof that drains to the middle, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A right",
+    "area": [
+     -36.0,
+     35.9,
+     -18.2,
+     0.05
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.031,
+       40.98
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "the other half of the same roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof edge",
+    "area": [
+     -36.3,
+     -35.5,
+     -18.2,
+     18.200000000000003
+    ],
+    "z": [
+     40.3,
+     41.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge left",
+    "area": [
+     -36.0,
+     35.9,
+     17.700000000000003,
+     18.25
+    ],
+    "z": [
+     40.9,
+     41.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sill band",
+    "area": [
+     -36.12,
+     -35.95,
+     -18.2,
+     18.200000000000003
+    ],
+    "z": [
+     31.75,
+     32.3
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base band",
+    "area": [
+     -36.12,
+     -35.95,
+     -18.2,
+     18.200000000000003
+    ],
+    "z": [
+     -0.4,
+     0.45
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel left",
+    "area": [
+     -36.12,
+     -35.95,
+     2.2,
+     16.2
+    ],
+    "z": [
+     8.6,
+     9.7
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel cornice left",
+    "area": [
+     -36.5,
+     -35.95,
+     2,
+     16.4
+    ],
+    "z": [
+     9.7,
+     10.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel key left",
+    "area": [
+     -36.55,
+     -35.95,
+     8.7,
+     9.7
+    ],
+    "z": [
+     8.6,
+     10.9
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel right",
+    "area": [
+     -36.12,
+     -35.95,
+     -18.2,
+     -9.4
+    ],
+    "z": [
+     8.6,
+     9.7
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lintel cornice right",
+    "area": [
+     -36.5,
+     -35.95,
+     -18.2,
+     -9.3
+    ],
+    "z": [
+     9.7,
+     10.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "portico cornice",
+    "area": [
+     -42.6,
+     -35.95,
+     -10.4,
+     3.3
+    ],
+    "z": [
+     7.0,
+     7.7
+    ],
+    "material": "trim",
+    "note": "extent and height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "portico beam",
+    "area": [
+     -42,
+     -35.95,
+     -9.8,
+     2.7
+    ],
+    "z": [
+     5.9,
+     7.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "portico floor",
+    "area": [
+     -42.3,
+     -35.95,
+     -10,
+     2.9
+    ],
+    "z": [
+     "ground",
+     -4.3
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "portico columns",
+    "at": [
+     [
+      -41.5,
+      2.1
+     ],
+     [
+      -41.5,
+      0.9
+     ],
+     [
+      -40.3,
+      2.1
+     ],
+     [
+      -41.5,
+      -9.2
+     ],
+     [
+      -41.5,
+      -8
+     ],
+     [
+      -40.3,
+      -9.2
+     ],
+     [
+      -36.6,
+      2.1
+     ],
+     [
+      -36.6,
+      -9.2
+     ]
+    ],
+    "d": 0.85,
+    "z": [
+     -4.4,
+     6
+    ],
+    "order": "tuscan",
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "portico rail front",
+    "line": [
+     [
+      -41.8,
+      2.2,
+      7.7
+     ],
+     [
+      -41.8,
+      -9.3,
+      7.7
+     ]
+    ],
+    "h": 2.6,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "portico rail left",
+    "line": [
+     [
+      -41.8,
+      2.2,
+      7.7
+     ],
+     [
+      -36.2,
+      2.2,
+      7.7
+     ]
+    ],
+    "h": 2.6,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "portico rail right",
+    "line": [
+     [
+      -41.8,
+      -9.3,
+      7.7
+     ],
+     [
+      -36.2,
+      -9.3,
+      7.7
+     ]
+    ],
+    "h": 2.6,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "portico rail posts",
+    "at": [
+     [
+      -41.8,
+      2.2
+     ],
+     [
+      -41.8,
+      -9.3
+     ]
+    ],
+    "d": 1,
+    "z": [
+     7.6,
+     10.6
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "post finials",
+    "at": [
+     [
+      -41.8,
+      2.2
+     ],
+     [
+      -41.8,
+      -9.3
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     10.5,
+     11.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "white wall panel",
+    "area": [
+     -36.5,
+     -35.95,
+     -8.3,
+     1.2
+    ],
+    "z": [
+     7.6,
+     12.6
+    ],
+    "material": "trim",
+    "note": "top from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "door side left",
+    "area": [
+     -36.35,
+     -35.95,
+     -1.6,
+     1.4
+    ],
+    "z": [
+     -4.4,
+     5.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door side right",
+    "area": [
+     -36.35,
+     -35.95,
+     -8.6,
+     -5.6
+    ],
+    "z": [
+     -4.4,
+     5.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower right window 1",
+    "wall": "front",
+    "at": -36.0,
+    "box": [
+     -13.1,
+     -10.3,
+     3.1,
+     8.6
+    ],
+    "note": "placed in feet: portico columns and roof cover its edges",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower right window 2",
+    "wall": "front",
+    "at": -36.0,
+    "box": [
+     -17.8,
+     -15.1,
+     3.1,
+     8.6
+    ],
+    "note": "placed in feet: portico columns and roof cover its edges",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entrance",
+    "wall": "front",
+    "at": -36.0,
+    "box": [
+     -5.4,
+     -1.8,
+     -4,
+     5.7
+    ],
+    "glass_from": 0.3,
+    "note": "placed in feet: a hedge hides the lower half",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#9a5c52",
+   "trim": "#e8e8e6",
+   "frame": "#e8e8e6",
+   "door": "#4a3a34",
+   "roof": "#77777a",
+   "stone": "#cfc6b4"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      588,
+      16,
+      638,
+      142
+     ],
+     [
+      668,
+      58,
+      715,
+      176
+     ],
+     [
+      745,
+      103,
+      785,
+      222
+     ],
+     [
+      591,
+      233,
+      646,
+      380
+     ],
+     [
+      681,
+      277,
+      726,
+      410
+     ],
+     [
+      758,
+      306,
+      798,
+      434
+     ],
+     [
+      598,
+      486,
+      657,
+      641
+     ],
+     [
+      688,
+      514,
+      741,
+      660
+     ],
+     [
+      773,
+      539,
+      821,
+      678
+     ]
+    ],
+    "trim": "keystone",
+    "door": []
+   },
+   {
+    "on": "front A right",
+    "px": [
+     [
+      856,
+      181,
+      894,
+      282
+     ],
+     [
+      948,
+      225,
+      983,
+      329
+     ],
+     [
+      996,
+      245,
+      1030,
+      346
+     ],
+     [
+      870,
+      368,
+      910,
+      480
+     ],
+     [
+      965,
+      399,
+      1006,
+      516
+     ],
+     [
+      1019,
+      427,
+      1056,
+      536
+     ],
+     [
+      885,
+      571,
+      930,
+      703
+     ],
+     [
+      984,
+      603,
+      1024,
+      721
+     ],
+     [
+      1038,
+      615,
+      1073,
+      732
+     ]
+    ],
+    "trim": "keystone",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      604,
+      750,
+      667,
+      921
+     ],
+     [
+      699,
+      766,
+      751,
+      926
+     ],
+     [
+      783,
+      778,
+      836,
+      926
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      615,
+      1031,
+      676,
+      1135
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      274,
+      142,
+      305,
+      229
+     ],
+     [
+      263,
+      350,
+      299,
+      444
+     ],
+     [
+      258,
+      573,
+      292,
+      684
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -8,
+     45
+    ],
+    "color": "#a7978f",
+    "wall": "left"
+   }
+  ],
+  "blank": [],
+  "stoop": false,
+  "fill": false
+ }
+}

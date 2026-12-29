@@ -1,0 +1,1172 @@
+{
+ "address": "462 Cambridge St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6326,
+ "lot": "23-60",
+ "building_id": "432-20",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768590.6648909951,
+   2960632.622783365
+  ],
+  "x_axis_deg": -99.0572418889877,
+  "z0_navd88_ft": 20.078700000000016
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1059.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:08:18 GMT",
+    "sha256": "571c4843693432439d85af75da741d761ac4fc97e726d3eaed7cb60c091e3503"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1059.jpg",
+    "taken": "1980-01-01",
+    "server_date": "Wed, 24 Feb 2021 19:04:41 GMT",
+    "sha256": "bc5093f5f9bd1c4a473ac52c8b185bcd02df5ae755f1df8f4a0130d376125551"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1059",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2917"
+     ],
+     [
+      "Year Built",
+      "1855"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1236,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.0,
+   "within_1ft": 0.964,
+   "over_3ft": 0.007,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1236,
+   "covered": 1.0,
+   "median_ft": 0.56,
+   "bias_ft": -0.36,
+   "within_1ft": 0.871,
+   "over_3ft": 0.007
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1412,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 25,
+   "photo": 59,
+   "guess": 88
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.3055794457468306,
+    -0.5329883398944396,
+    0.6458711598331475,
+    -53.133836059214424,
+    -29.872709525726425,
+    6.163420724520614,
+    752.4829410854034
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 8.978485388660282,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "462 Cambridge St",
+  "notes": [
+   "Match: the only building on lot 23-60. Both photos show a two-story front under a mansard with two arched dormers toward the street and one on the right side. The laser has the same mansard, the same three dormers and a fourth on the left.",
+   "The newer photo, file dated February 2021, was used for the camera and the colors. The older one, file dated 2019, shows the same house, a little greener, and more of the right side.",
+   "The camera was solved from the two front eave corners, the corner of the upper roof, two dormer peaks, one foundation corner and two wall corners. The right eave, the rear eave and the metal canopy were not used. The canopy lands within about 0.4 ft of its laser height and the eaves within about 0.5 ft.",
+   "The mansard slope is curved and was fitted with three slopes."
+  ],
+  "unresolved": [
+   "Trees hide most of the right side. The upper wall of the front part shows no windows in the older photo, so none are modeled there; the ground floor behind the trees is not known.",
+   "Two upper windows on the right side of the rear part are partly behind a tree and are good to about 2 ft. The ground floor windows there, and all windows on the left and at the back, are guesses.",
+   "The diagonal braces under the canopy are left out.",
+   "The dark foundation is seen at the front only and carried around."
+  ],
+  "corners": {
+   "A.fl": [
+    -30.0,
+    13.4,
+    23.9
+   ],
+   "A.fr": [
+    -30.0,
+    -12.6,
+    23.9
+   ],
+   "A.bl": [
+    -1.2,
+    13.4,
+    23.9
+   ],
+   "A.br": [
+    -1.2,
+    -12.6,
+    23.9
+   ],
+   "A.r0": [
+    -30.0,
+    0.4,
+    33.7
+   ],
+   "A.r1": [
+    -1.2,
+    0.4,
+    33.7
+   ],
+   "B.fl": [
+    -1.2,
+    13.4,
+    24.8
+   ],
+   "B.fr": [
+    -1.2,
+    -12.6,
+    24.8
+   ],
+   "B.bl": [
+    6.5,
+    13.4,
+    23.4
+   ],
+   "B.br": [
+    6.5,
+    -12.6,
+    23.4
+   ],
+   "B.r0": [
+    -0.7,
+    -7.4,
+    28.8
+   ],
+   "B.r1": [
+    -0.7,
+    8.2,
+    28.8
+   ],
+   "C.fl": [
+    6.5,
+    13.4,
+    21.7
+   ],
+   "C.fr": [
+    6.5,
+    -12.6,
+    23.6
+   ],
+   "C.bl": [
+    18.0,
+    13.4,
+    21.7
+   ],
+   "C.br": [
+    18.0,
+    -12.6,
+    23.6
+   ],
+   "C.r0": [
+    6.5,
+    -2.2,
+    26.9
+   ],
+   "C.r1": [
+    18.0,
+    -2.2,
+    26.9
+   ],
+   "D.fl": [
+    18.0,
+    6.4,
+    24.2
+   ],
+   "D.fr": [
+    18.0,
+    -11.1,
+    24.2
+   ],
+   "D.bl": [
+    33.0,
+    6.4,
+    21.9
+   ],
+   "D.br": [
+    33.0,
+    -11.1,
+    21.9
+   ],
+   "D.r0": [
+    18.8,
+    -5.4,
+    25.9
+   ],
+   "D.r1": [
+    18.8,
+    0.7,
+    25.9
+   ],
+   "d1.fl": [
+    -13.8,
+    -7.0,
+    31.3
+   ],
+   "d1.fr": [
+    -13.8,
+    -11.8,
+    31.3
+   ],
+   "d1.bl": [
+    -6.0,
+    -7.0,
+    31.4
+   ],
+   "d1.br": [
+    -6.0,
+    -11.8,
+    31.4
+   ],
+   "d2.fl": [
+    3.5,
+    3.2,
+    25.2
+   ],
+   "d2.fr": [
+    3.5,
+    -7.8,
+    25.2
+   ],
+   "d2.bl": [
+    6.8,
+    3.2,
+    25.2
+   ],
+   "d2.br": [
+    6.8,
+    -7.8,
+    25.2
+   ],
+   "c3.fl": [
+    -8.2,
+    12.4,
+    31.5
+   ],
+   "c3.fr": [
+    -8.2,
+    8.7,
+    31.5
+   ],
+   "c3.bl": [
+    -2.4,
+    12.4,
+    31.5
+   ],
+   "c3.br": [
+    -2.4,
+    8.7,
+    31.5
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      624,
+      65,
+      -30.4,
+      -13.2,
+      24.9
+     ],
+     [
+      290,
+      250,
+      -30.4,
+      14.0,
+      24.75
+     ],
+     [
+      596,
+      35,
+      -24.7,
+      -8.0,
+      31.9
+     ],
+     [
+      415,
+      93,
+      -28.8,
+      4.2,
+      31.7
+     ],
+     [
+      504,
+      39,
+      -28.8,
+      -3.1,
+      31.8
+     ],
+     [
+      636,
+      717,
+      -28.9,
+      -11.7,
+      -0.7
+     ]
+    ],
+    "edges": [
+     [
+      615,
+      130,
+      634,
+      654,
+      -28.9,
+      -11.7
+     ],
+     [
+      325,
+      268,
+      311,
+      607,
+      -28.9,
+      12.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -28.9,
+      12.4
+     ],
+     [
+      1.8,
+      12.4
+     ],
+     [
+      1.8,
+      -11.7
+     ],
+     [
+      -28.9,
+      -11.7
+     ],
+     [
+      -28.9,
+      -10.3
+     ],
+     [
+      -26.9,
+      -10.3
+     ],
+     [
+      -26.9,
+      -4.9
+     ],
+     [
+      -28.9,
+      -4.9
+     ]
+    ],
+    "top": 24.3,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "two full stories under the mansard, with the recessed entry seen in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A over entry",
+    "area": [
+     -28.9,
+     -26.8,
+     -10.4,
+     -4.8
+    ],
+    "top": 24.3,
+    "base": 10.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "mansard",
+    "area": [
+     -24.1,
+     -1.2,
+     -7.3,
+     7.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.316,
+       34.6
+      ],
+      [
+       0,
+       0.306,
+       34.37
+      ],
+      [
+       0.324,
+       0,
+       40.03
+      ],
+      [
+       -0.335,
+       0,
+       31.56
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.25,
+     0.25,
+     0.6
+    ],
+    "base": 24,
+    "note": "upper roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard slope 1",
+    "area": [
+     -25.700000000000003,
+     0.40000000000000013,
+     -8.9,
+     9.3
+    ],
+    "top": {
+     "planes": [
+      [
+       1.5,
+       0,
+       67.15
+      ],
+      [
+       -1.5,
+       0,
+       29.2
+      ],
+      [
+       0,
+       1.5,
+       41.95
+      ],
+      [
+       0,
+       -1.5,
+       42.55
+      ]
+     ],
+     "cap": 31
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 24,
+    "note": "curved slope, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard slope 2",
+    "area": [
+     -27.3,
+     2.0,
+     -10.5,
+     10.9
+    ],
+    "top": {
+     "planes": [
+      [
+       1.1,
+       0,
+       56.88000000000001
+      ],
+      [
+       -1.1,
+       0,
+       29.05
+      ],
+      [
+       0,
+       1.1,
+       38.400000000000006
+      ],
+      [
+       0,
+       -1.1,
+       38.84
+      ]
+     ],
+     "cap": 28.6
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 24,
+    "note": "curved slope, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard slope 3",
+    "area": [
+     -28.9,
+     1.8,
+     -11.7,
+     12.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.72,
+       0,
+       46.566
+      ],
+      [
+       -0.72,
+       0,
+       28.349999999999998
+      ],
+      [
+       0,
+       0.72,
+       34.47
+      ],
+      [
+       0,
+       -0.72,
+       34.757999999999996
+      ]
+     ],
+     "cap": 26.85
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": [
+     1.4,
+     0,
+     1.5,
+     1.4
+    ],
+    "base": 24,
+    "note": "flared foot of the slope, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     1.5,
+     26,
+     -11.9,
+     7.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.357,
+       28.03
+      ],
+      [
+       0,
+       -0.373,
+       26.31
+      ],
+      [
+       -0.281,
+       0,
+       31.24
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.4,
+     1.3
+    ],
+    "note": "rear part, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C left",
+    "area": [
+     1.5,
+     17.4,
+     7.4,
+     13.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.232,
+       25.21
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     1.0,
+     0
+    ],
+    "note": "shallower left slope, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     25,
+     33.1,
+     -10.7,
+     5.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.281,
+       0,
+       31.24
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.2,
+     0.6,
+     0.6
+    ],
+    "note": "narrower rear end under the same sloping roof",
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer front 1",
+    "wall": "front",
+    "at": -28.2,
+    "center": 4.2,
+    "width": 3.9,
+    "depth": 5,
+    "z0": 25.2,
+    "eave": 30.2,
+    "peak": 31.7,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "roof",
+    "roof": "roof",
+    "overhang": 0.5,
+    "note": "place and height from laser returns",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer front 2",
+    "wall": "front",
+    "at": -28.2,
+    "center": -3.1,
+    "width": 3.9,
+    "depth": 5,
+    "z0": 25.2,
+    "eave": 30.3,
+    "peak": 31.8,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "roof",
+    "roof": "roof",
+    "overhang": 0.5,
+    "note": "place and height from laser returns",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer right",
+    "wall": "right",
+    "at": -11.2,
+    "center": -9.1,
+    "width": 3.9,
+    "depth": 5,
+    "z0": 25.2,
+    "eave": 30.2,
+    "peak": 31.7,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "roof",
+    "roof": "roof",
+    "overhang": 0.5,
+    "note": "place and height from laser returns",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer left",
+    "wall": "left",
+    "at": 11.7,
+    "center": -5.3,
+    "width": 3.9,
+    "depth": 5,
+    "z0": 25.2,
+    "eave": 30.0,
+    "peak": 31.5,
+    "head": "arc",
+    "material": "trim",
+    "cheeks": "roof",
+    "roof": "roof",
+    "overhang": 0.5,
+    "note": "place and height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "dormer glass 1",
+    "wall": "front",
+    "at": -28.2,
+    "px": [
+     "photo-1",
+     393,
+     120,
+     421,
+     187
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer glass 2",
+    "wall": "front",
+    "at": -28.2,
+    "px": [
+     "photo-1",
+     471,
+     74,
+     502,
+     140
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer glass right",
+    "wall": "right",
+    "at": -11.2,
+    "box": [
+     -10.3,
+     -7.9,
+     26.4,
+     30.4
+    ],
+    "trim": "none",
+    "note": "seen at a steep angle; size copied from the front",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer glass left",
+    "wall": "left",
+    "at": 11.7,
+    "box": [
+     -6.5,
+     -4.1,
+     26.4,
+     30.4
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -26.9,
+    "px": [
+     "photo-1",
+     548,
+     469,
+     599,
+     627
+    ],
+    "glass_from": 0.8,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -29,
+     -26.8,
+     -10.35,
+     -4.85
+    ],
+    "z": [
+     "ground",
+     1.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door step",
+    "area": [
+     -27.8,
+     -26.9,
+     -10.3,
+     -4.9
+    ],
+    "z": [
+     0.5,
+     2.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door panel",
+    "area": [
+     -27.0,
+     -26.85,
+     -8.5,
+     -5.2
+    ],
+    "z": [
+     9.2,
+     10.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frame",
+    "area": [
+     -26.98,
+     -26.85,
+     -5.55,
+     -4.9
+    ],
+    "z": [
+     2.05,
+     10.4
+    ],
+    "material": "green",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "canopy",
+    "area": [
+     -31.7,
+     -28.8,
+     -11.0,
+     -3.4
+    ],
+    "z": [
+     10.75,
+     11.1
+    ],
+    "material": "canopy",
+    "note": "metal canopy; height and depth from laser returns, seen in the photo",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -28.9,
+    "z": 1.2,
+    "span": [
+     -10.8,
+     -4.7
+    ],
+    "count": 3,
+    "run": 1.3,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail",
+    "line": [
+     [
+      -29.0,
+      -5.0,
+      1.0
+     ],
+     [
+      -31.2,
+      -5.0,
+      -0.2
+     ]
+    ],
+    "h": 2.8,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear side window 1",
+    "wall": "right",
+    "at": -11.9,
+    "box": [
+     5.2,
+     8.0,
+     14.2,
+     18.7
+    ],
+    "trim": "casing",
+    "note": "seen in both photos behind a tree; place good to about 2 ft",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear side window 2",
+    "wall": "right",
+    "at": -11.9,
+    "box": [
+     11.1,
+     13.3,
+     16.4,
+     18.8
+    ],
+    "trim": "casing",
+    "style": "casement",
+    "note": "seen in both photos behind a tree; place good to about 2 ft",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear side window 3",
+    "wall": "right",
+    "at": -11.9,
+    "box": [
+     5.2,
+     8,
+     3.4,
+     8
+    ],
+    "trim": "casing",
+    "note": "the older photo shows ground floor windows here behind the trees; place and size are guesses",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "rear side window 4",
+    "wall": "right",
+    "at": -11.9,
+    "box": [
+     13,
+     15.6,
+     3.4,
+     8
+    ],
+    "trim": "casing",
+    "note": "as rear side window 3",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dfe2d8",
+   "trim": "#ecedea",
+   "frame": "#e6e8e6",
+   "door": "#e3e0d6",
+   "roof": "#6d6c6c",
+   "shutter": "#e9ebe8",
+   "concrete": "#a29d95",
+   "green": "#40534b",
+   "canopy": "#b5b0a8",
+   "iron": "#26272a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      356,
+      288,
+      385,
+      386
+     ],
+     [
+      422,
+      259,
+      457,
+      360
+     ],
+     [
+      520,
+      210,
+      562,
+      335
+     ],
+     [
+      346,
+      469,
+      377,
+      582
+     ],
+     [
+      416,
+      457,
+      453,
+      586
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      370,
+      634,
+      413,
+      679
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.25
+    ],
+    "color": "#5c5a57"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     1.25
+    ],
+    "color": "#5c5a57"
+   },
+   {
+    "on": "C left",
+    "z": [
+     -5,
+     1.25
+    ],
+    "color": "#5c5a57"
+   },
+   {
+    "on": "D",
+    "z": [
+     -5,
+     1.25
+    ],
+    "color": "#5c5a57"
+   }
+  ],
+  "blank": [
+   "right A",
+   "right C",
+   "right D",
+   "front A over entry"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

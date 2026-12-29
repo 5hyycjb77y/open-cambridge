@@ -9,6 +9,7 @@ import { readCity } from "./context.js";
 import { northCatalog } from "./avenue-north.mjs";
 import { southCatalog } from "./avenue-south.mjs";
 import { catalog, centralCatalog, studyFor, axisSegments, closest, illustrationHeight } from "./avenue-catalog.mjs";
+import { dispose } from "./dispose.js";
 import { finishNow } from "./slices.mjs";
 import { avenueLayer, frontFrame, onAvenue, openWallRuns, skylineSteps } from "./avenue.mjs";
 import { dimensions, wallPlanes } from "./building-geometry.mjs";
@@ -383,7 +384,18 @@ test("low wide buildings keep an outline across the river without another tile",
 test("street, courtyard and stepped wings keep the same painted survey planes across block changes", async t => {
   const { fetch, document } = globalThis;
   globalThis.fetch = async url => new Response(readFileSync(new URL("../" + url.split("?")[0], import.meta.url)));
-  globalThis.document = { createElement: () => ({ getContext: () => ({ setTransform() {}, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, fill() {} }) }) };
+  const lettering = [];
+  const { windowSky } = createLighting(new T.DirectionalLight(), new T.HemisphereLight(), new T.Mesh(), new T.FogExp2());
+  const ctx = {
+    setTransform() {}, beginPath() {}, moveTo() {}, lineTo() {}, closePath() {}, fill() {},
+    save() {}, translate() {}, scale() {}, restore() {}, fillRect() {}, strokeRect() {},
+    rect() {}, clip() {}, rotate() {}, ellipse() {}, stroke() {},
+    createLinearGradient: () => ({ addColorStop() {} }),
+    createRadialGradient: () => ({ addColorStop() {} }),
+    measureText: () => ({ width: 120 }),
+    fillText(text) { lettering.push(text); },
+  };
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
   t.after(() => {
     globalThis.fetch = fetch;
     if (document) globalThis.document = document;
@@ -396,14 +408,19 @@ test("street, courtyard and stepped wings keep the same painted survey planes ac
     [3922, 4690, -6876, [149.3, 149.3, 265.9, 265.9]], // Stratton Student Center
     [4069, 4346, -6596, [13.3, 17.2, 18.5, 26.7, 69.5, 89.1, 90, 211.6, 217.7]],
     [4955, 1633, -4225, [17.4, 17.4, 24.9, 44.8, 45.9, 73.5, 97.2, 97.6, 157.1, 160.1]],
-    [11891, -1845, 3678, [13.9, 50, 50, 94.1, 105.2]], // Porter
+    [11891, -1845, 3678, [13.9, 50, 50, 94.1, 105.2, 105.3]], // Porter platform and elevator
+    [9640, -2163, 794, [19.9, 28.5, 40.5, 69.1, 83.4, 89.9]], // 1607 Mass Ave
+    [13270, -4350, 6374, [27.3, 27.4, 94.7, 100]], // Frank’s
+    [16573, 4736, -6587, [17.1, 17.7, 28.3, 29.4, 39.8, 52.9, 95, 194]], // 106 Vassar St
+    [5293, 349, -3211, [29.4, 39.8, 57.9, 79.8, 153.9, 179.7, 198]], // 1000 Mass Ave
     [14508, 2232, -4336, [12.9, 13.1, 13.4, 69.2, 89.7, 90, 90, 119.2, 131.5]], // both tower sides
   ]) {
     assert.equal(await ensureTiles(x, y, true), 0);
     const b = B.find(item => item[4] === row), shape = modelFor(row);
     const near = B.filter(({ box: [l, s, r, n] }) => x + 500 > l && x - 500 < r && y + 500 > s && y - 500 < n);
     for (const mobile of [false, true]) {
-      const layer = avenueLayer({ all: [], near, streets, x: 1e5, y: -1e5, group: new T.Group(), mobile, drawRange: 810 });
+      const group = new T.Group();
+      const layer = avenueLayer({ all: [], near, streets, x: 1e5, y: -1e5, group, sky: windowSky, mobile, drawRange: 810 });
       for (const distance of [30, 750]) {
         const { faces } = wallPlanes(shape, dimensions(shape), 4, null, null, () => {});
         assert.ok(layer.draw(b, faces, distance));
@@ -412,6 +429,14 @@ test("street, courtyard and stepped wings keep the same painted survey planes ac
         assert.equal(drawn.length, widths.length, row + " widths " + drawn);
         assert.ok(drawn.every((w, i) => Math.abs(w - widths[i]) < .11), row + " widths " + drawn);
         for (const r of planes) assert.equal(r.avenue.color.getHex(), studyFor(b)[2]);
+      }
+      if (row === 13270) {
+        // A canopy and the wall behind it both count as painted planes.
+        // Only the long frontage can carry the fitted entrance.
+        lettering.length = 0;
+        layer.finish();
+        assert.ok(lettering.includes("STEAKHOUSE") && lettering.includes("2310"));
+        dispose(group);
       }
       layer.field.texture.dispose();
     }
@@ -455,7 +480,7 @@ test("a courtyard return stops at each party wall and rejects a reversed plane",
 
 test("shop, campus and office returns fit their own walls without repeating a street entrance", () => {
   for (const [row, w, h] of [
-    [4069, 217, 61], [11126, 111, 18], [6459, 86, 71], [9529, 150, 55],
+    [9640, 82, 52.6], [4069, 217, 61], [11126, 111, 18], [6459, 86, 71], [9529, 150, 55],
     [4286, 64, 91], [14052, 302, 56], [17062, 21, 74], [17060, 243, 65],
     [3922, 265, 59], [3741, 17, 21], [11802, 29, 59], [7110, 40, 109],
     [16838, 37, 28], [13202, 47, 14], [12992, 36, 23], [5325, 59, 25],
@@ -468,7 +493,7 @@ test("shop, campus and office returns fit their own walls without repeating a st
     for (const fine of [true, false]) {
       for (const [u, v] of [[0, 1], [-1, 0]]) {
         const frame = { row, X: 0, Y: 0, u, v, w, h, front: false, fine, returnWall: u < 0 ? "rear" : "side" };
-        let windows = 0, ornament = 0;
+        let windows = 0, ornament = 0, highestSill = 0;
         const pen = {
           box(x, y, z, width, high, depth) {
             assert.ok([x, y, z, width, high, depth].every(Number.isFinite), String(row));
@@ -480,6 +505,7 @@ test("shop, campus and office returns fit their own walls without repeating a st
             assert.ok(width > 0 && high > 0, String(row));
             assert.ok(x - width / 2 >= -.01 && x + width / 2 <= w + .01, String(row));
             assert.ok(y >= 0 && y + high <= h + .01, String(row));
+            highestSill = Math.max(highestSill, y);
             windows++;
           },
           sign() { assert.fail("repeated lettering on " + row); },
@@ -487,6 +513,8 @@ test("shop, campus and office returns fit their own walls without repeating a st
         };
         design(frame, pen, entry, false);
         assert.ok(ornament && windows, "missing detail on " + row);
+        if (row === 9640) assert.ok(highestSill > 38, "tall setback lost its upper floors");
+        if (row === 11126) assert.ok(highestSill < 10, "low shop gained an upper floor");
       }
     }
   }

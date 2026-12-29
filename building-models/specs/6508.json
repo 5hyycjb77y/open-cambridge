@@ -1,0 +1,709 @@
+{
+ "address": "103 Amory St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6508,
+ "lot": "110-30",
+ "building_id": "374-51",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764071.9111109618,
+   2960775.5499219433
+  ],
+  "x_axis_deg": 152.0936366779164,
+  "z0_navd88_ft": 10.498666666666443
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/7050.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:26:28 GMT",
+    "sha256": "bf4bf2e27474839c1d9f6961579ddd8dc6a802996b03e7d631e5c3436fb9c87e"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/7050",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-1FAM"
+     ],
+     [
+      "Number of Stories",
+      "1.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1229"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 500,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.05,
+   "within_1ft": 0.99,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 500,
+   "covered": 1.0,
+   "median_ft": 0.76,
+   "bias_ft": -0.75,
+   "within_1ft": 0.626,
+   "over_3ft": 0.016
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 840,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 21,
+   "guess": 16
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8428319110484096,
+    -1.251380998160784,
+    1.5947053386470396,
+    -42.86840889332606,
+    12.823362816728862,
+    4.789643720654621,
+    1189.7527066619953
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 13.084878590682507,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "103 Amory St",
+  "notes": [
+   "Match: the photo is filed for lot 110-30, which holds two houses, row 6508 (103 Amory St in the City address file) and row 6537 behind it (105). The number 103 is on the wall by the door. The laser here has the same single front gable with a 23 ft ridge and 16 ft eaves, the front steps on the left, a deck that runs right of them with a rail at 6.6 ft, and a small roof over the door. Row 6537 has a taller, flatter gable, 26 ft at the ridge, with a low flat wing on its left and no deck on its front.",
+   "The camera fits the ridge, both eaves and the far end of the left eave. With only those and the wall corners in the fit, the three deck rail corners land about 1 ft from their laser and City places, and the front edge of the deck floor about 1.7 ft. The saved camera uses the rails and the door roof as well."
+  ],
+  "unresolved": [
+   "The right and back walls are not visible. Their windows are guesses. The left wall shows only edge on, and its windows and side door are guesses.",
+   "Corner marks miss by up to about 0.8 ft. Lens shift or haze did not explain it. The foot of the house and porch may be that far out.",
+   "The two dormers are measured by laser but hidden in the photo. Their faces are left without known windows."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.2,
+    10.9,
+    16.2
+   ],
+   "A.fr": [
+    -19.2,
+    -11.1,
+    16.5
+   ],
+   "A.bl": [
+    19.3,
+    10.9,
+    16.2
+   ],
+   "A.br": [
+    19.3,
+    -11.1,
+    16.5
+   ],
+   "A.r0": [
+    -19.2,
+    -0.4,
+    22.6
+   ],
+   "A.r1": [
+    19.3,
+    -0.4,
+    22.6
+   ],
+   "c1.fl": [
+    -6.4,
+    10.5,
+    21.8
+   ],
+   "c1.fr": [
+    -6.4,
+    4.3,
+    21.8
+   ],
+   "c1.bl": [
+    -2.4,
+    10.5,
+    21.8
+   ],
+   "c1.br": [
+    -2.4,
+    4.3,
+    21.8
+   ],
+   "d2.fl": [
+    -8.0,
+    -5.3,
+    21.1
+   ],
+   "d2.fr": [
+    -8.0,
+    -10.8,
+    19.9
+   ],
+   "d2.bl": [
+    3.7,
+    -5.3,
+    21.1
+   ],
+   "d2.br": [
+    3.7,
+    -10.8,
+    19.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      948,
+      127,
+      -20.05,
+      -0.12,
+      22.9
+     ],
+     [
+      455,
+      330,
+      -20.05,
+      11.5,
+      15.9
+     ],
+     [
+      1338,
+      474,
+      -20.05,
+      -11.8,
+      15.8
+     ],
+     [
+      383,
+      698,
+      19.8,
+      11.5,
+      15.7
+     ],
+     [
+      1074,
+      806,
+      -23.2,
+      0.5,
+      6.6
+     ],
+     [
+      847,
+      806,
+      -23.2,
+      4.3,
+      6.6
+     ],
+     [
+      656,
+      802,
+      -23.2,
+      7.8,
+      6.6
+     ],
+     [
+      814,
+      558,
+      -20.9,
+      3.9,
+      11.9
+     ]
+    ],
+    "edges": [
+     [
+      490,
+      348,
+      462,
+      1078,
+      -19.6,
+      10.9
+     ],
+     [
+      1319,
+      482,
+      1369,
+      985,
+      -19.6,
+      -10.7
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -19.6,
+     19.3,
+     -10.7,
+     10.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.622,
+       22.8
+      ],
+      [
+       0,
+       0.603,
+       22.97
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.45,
+     0.5,
+     0.9,
+     1.3
+    ],
+    "note": "gable roof, each slope fitted to its own laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left dormer",
+    "area": [
+     -6.2,
+     -2.8,
+     4,
+     10.4
+    ],
+    "base": 15.5,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.08,
+       20.95
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "note": "small raised box on the left slope, laser returns at 21.3 to 22 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right dormer",
+    "area": [
+     -6.4,
+     3.6,
+     -10.6,
+     -3.4
+    ],
+    "base": 15.5,
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       20.55
+      ],
+      [
+       0,
+       0.38,
+       23.72
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "wide shed dormer, top fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch deck",
+    "area": [
+     -23.3,
+     -19.6,
+     0.4,
+     7.9
+    ],
+    "z": [
+     3.0,
+     3.65
+    ],
+    "material": "deck",
+    "note": "deck height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch skirt",
+    "area": [
+     -23.1,
+     -19.6,
+     0.6,
+     7.7
+    ],
+    "z": [
+     "ground",
+     3.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -23.3,
+    "z": 3.65,
+    "span": [
+     4.4,
+     7.8
+    ],
+    "count": 5,
+    "run": 0.9,
+    "material": "deck",
+    "note": "slope and place from laser returns and the City outline",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail front",
+    "line": [
+     [
+      -23.2,
+      0.5,
+      3.65
+     ],
+     [
+      -23.2,
+      4.3,
+      3.65
+     ]
+    ],
+    "h": 3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail right",
+    "line": [
+     [
+      -23.2,
+      0.5,
+      3.65
+     ],
+     [
+      -19.6,
+      0.5,
+      3.65
+     ]
+    ],
+    "h": 3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail left",
+    "line": [
+     [
+      -23.2,
+      7.8,
+      3.65
+     ],
+     [
+      -19.6,
+      7.8,
+      3.65
+     ]
+    ],
+    "h": 3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "line": [
+     [
+      -23.2,
+      4.3,
+      3.65
+     ],
+     [
+      -26.7,
+      4.3,
+      0.9
+     ]
+    ],
+    "h": 3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "line": [
+     [
+      -23.2,
+      7.8,
+      3.65
+     ],
+     [
+      -26.7,
+      7.8,
+      0.9
+     ]
+    ],
+    "h": 3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "front door hood",
+    "area": [
+     -20.95,
+     -19.55,
+     3.6,
+     8.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       21.3
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "trim",
+    "note": "height from laser returns, width from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left",
+    "area": [
+     -20.6,
+     -19.55,
+     7.75,
+     8.05
+    ],
+    "z": [
+     10.4,
+     11.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right",
+    "area": [
+     -20.6,
+     -19.55,
+     3.95,
+     4.25
+    ],
+    "z": [
+     10.4,
+     11.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "side door hood",
+    "area": [
+     4.2,
+     8.8,
+     10.85,
+     12.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.3,
+       16
+      ]
+     ]
+    },
+    "thick": 0.35,
+    "material": "trim",
+    "note": "a small roof on the left side, in the photo and in two laser returns at 12.4 and 12.7 ft",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "left",
+    "at": 10.9,
+    "box": [
+     5,
+     8,
+     3.2,
+     9.9
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "side steps",
+    "wall": "left",
+    "at": 10.9,
+    "z": 3.2,
+    "span": [
+     4.2,
+     8.8
+    ],
+    "count": 4,
+    "run": 1.2,
+    "material": "deck",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcebf5",
+   "trim": "#eef0f2",
+   "frame": "#e4e8ec",
+   "door": "#c9cdd0",
+   "roof": "#77797b",
+   "deck": "#aeb9bf"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      862,
+      249,
+      1073,
+      474
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      958,
+      629,
+      1079,
+      859
+     ],
+     [
+      1167,
+      646,
+      1276,
+      857
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [],
+    "door": [
+     [
+      624,
+      618,
+      759,
+      975
+     ]
+    ]
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "blank": [
+   "left A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

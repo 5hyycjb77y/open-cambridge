@@ -1,0 +1,318 @@
+{
+ "address": "94 Amory St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6337,
+ "lot": "110-96",
+ "building_id": "999-3481",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764199.1970668588,
+   2960626.0431078603
+  ],
+  "x_axis_deg": -27.26835623832991,
+  "z0_navd88_ft": 12.303125
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/185447.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:53:17 GMT",
+    "sha256": "6b3faf392ba0b54237bc2dca4907857039872bc4adcb72cb4c5435f97dae456d"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/185458.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:26:20 GMT",
+    "sha256": "2113b51808fd5c0fcead31905405857a47bf069fc6816675c840a7edfccf79eb"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/prop-images/7103.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:40:22 GMT",
+    "sha256": "c5740b4e815b76cd26091b23873043d321129196500459e7e2cda99c42abce9b"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/185447",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1068"
+     ],
+     [
+      "Year Built",
+      "1930"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1119,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1119,
+   "covered": 1.0,
+   "median_ft": 0.72,
+   "bias_ft": -0.72,
+   "within_1ft": 0.719,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 0,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 4,
+   "photo": 15
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "Garage row behind 90 to 98 Amory St",
+  "notes": [
+   "This is the low garage row behind 90, 94 and 98 Amory St (rows 6323, 6370 and 6412). It has no photo of its own. The photos of those three houses show pieces of its front at the ends of their driveways.",
+   "Match: the camera of each house was solved from that house alone. Carried over to this row, all three put a stone front with garage doors at the front of this footprint. The parapet top reads 10.4, 11.6 and 12.4 ft in the photos of 90, 98 and 94 Amory St, and 10.7 ft in the laser. The worst is about 14 px off in a 1300 px wide photo, at 140 ft away.",
+   "The photos of 94 and 90 Amory St show the same white door. One gives its left edge at 9.5 ft right of center, the other its right edge at 17.8 ft, which makes a door 8.3 ft wide.",
+   "The roof plane and the parapet are from the 2021 laser. Door heights come from the photos after taking out the height miss of each camera."
+  ],
+  "unresolved": [
+   "Only about 35 of the 94 ft of the front can be seen. The rest is drawn plain because it is unseen, not because it is known to be blank. It very likely has more garage doors.",
+   "The left side, right side and back are not seen. The taller building with tan siding directly behind the row in the photos is not part of this model.",
+   "The far edges of the door by 90 Amory and of the open door in the middle are hidden. Their widths are taken from the white door.",
+   "The door by 90 Amory is dark green in the older photo and gray in the one of 2 Aug 2020. It is drawn in the color of the white door.",
+   "The wall around the opening by 98 Amory is painted light gray in the photo. It is drawn as bare stone.",
+   "The laser shows a lower patch, about 6.5 to 8 ft, at the back left corner. It is not modeled."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.2,
+    47.5,
+    9.4
+   ],
+   "A.fr": [
+    -10.2,
+    -47.5,
+    9.7
+   ],
+   "A.bl": [
+    10.3,
+    47.5,
+    8.6
+   ],
+   "A.br": [
+    10.3,
+    -47.5,
+    8.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -10.6,
+     10.1,
+     -47,
+     47
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0352,
+       -0.0031,
+       9.16
+      ]
+     ]
+    },
+    "material": "stone",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "nearly flat roof falling to the back, plane fitted to the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front parapet",
+    "area": [
+     -10.65,
+     -9.8,
+     -47,
+     47
+    ],
+    "z": [
+     8.9,
+     10.7
+    ],
+    "material": "stone",
+    "note": "height and length from 121 laser returns along the front edge",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "beam over doors, right part",
+    "area": [
+     -10.719999999999999,
+     -10.5,
+     -23,
+     0.2
+    ],
+    "z": [
+     6.8,
+     8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "white door",
+    "wall": "front",
+    "at": -10.6,
+    "box": [
+     -17.8,
+     -9.5,
+     -0.5,
+     6.7
+    ],
+    "glass_from": 0.93,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "open door",
+    "wall": "front",
+    "at": -10.6,
+    "box": [
+     -8.1,
+     0.2,
+     -0.5,
+     6.7
+    ],
+    "glass_from": 0.93,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door by 90 Amory",
+    "wall": "front",
+    "at": -10.6,
+    "box": [
+     -27.4,
+     -19.1,
+     -0.5,
+     6.7
+    ],
+    "glass_from": 0.93,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "open door by 98 Amory",
+    "wall": "front",
+    "at": -10.6,
+    "box": [
+     19.1,
+     26.7,
+     -0.5,
+     6.7
+    ],
+    "glass_from": 0.93,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dark opening 1",
+    "area": [
+     -10.57,
+     -10.36,
+     -8.1,
+     0.2
+    ],
+    "z": [
+     -0.5,
+     6.7
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "dark opening 2",
+    "area": [
+     -10.57,
+     -10.36,
+     19.1,
+     26.7
+    ],
+    "z": [
+     -0.5,
+     6.7
+    ],
+    "material": "dark",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "stone": "#857d72",
+   "trim": "#a39c90",
+   "door": "#d9d4c4",
+   "dark": "#1d1b1c",
+   "roof": "#6f6e6d",
+   "frame": "#a39c90"
+  },
+  "fill": false,
+  "stoop": false,
+  "blank": [
+   "front A",
+   "left A",
+   "right A",
+   "back A"
+  ]
+ }
+}

@@ -1,0 +1,868 @@
+{
+ "address": "319 Columbia St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6040,
+ "lot": "79-133",
+ "building_id": "434-20",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765377.4774177093,
+   2960435.5635373825
+  ],
+  "x_axis_deg": 156.50320989515436,
+  "z0_navd88_ft": 11.745383333333468
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3656.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:26:38 GMT",
+    "sha256": "8dd94b34c67fd06d2d94ee9e3ec18a304456f281c866e64ba717af35824fea0a"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/3555.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:32:48 GMT",
+    "sha256": "342522e4d87c15d49551a69caf7aeec8cb10e49ae20bca7afaec14ff0fa3542b"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/3555.jpg",
+    "taken": "2020-05-18",
+    "server_date": "Wed, 24 Feb 2021 20:04:45 GMT",
+    "sha256": "c89c55caa16110476930c364fd0f78c861cfbf8fd2f9962eb600d9f8c855d7dd"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3656",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4339"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1084,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.01,
+   "within_1ft": 0.995,
+   "over_3ft": 0.005,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1084,
+   "covered": 1.0,
+   "median_ft": 0.26,
+   "bias_ft": -0.26,
+   "within_1ft": 0.957,
+   "over_3ft": 0.022
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1304,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 23,
+   "guess": 82,
+   "photo": 61
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2298877086191211,
+    -0.8038534176907007,
+    0.987660279879239,
+    -64.22093919096403,
+    -20.21797011607614,
+    8.417008946179717,
+    1188.6302850514307
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.918907638513984,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "319 Columbia St",
+  "notes": [
+   "Match: the number 319 is over the door in photo 3656. The front bay right of the entry, the side bay on the right, the flat roof at 35 ft and the entry canopy at 14 ft are all in the laser returns and the City outline. The other photo listed for this row, 3555, shows 315 next door (row 6005).",
+   "The photo is stamped 01/30/2017."
+  ],
+  "unresolved": [
+   "The left side and back are not in the photo. Their windows are guesses, as are those on the outer and rear faces of the side bay.",
+   "The right side is seen almost edge-on. Its window widths are estimates.",
+   "The windows on the slanted face of the side bay show in the photo; their width and place are set by hand on the middle of that face.",
+   "The small roof structure at the back and the chimney are in the laser returns only.",
+   "The back stairs are in the City layer. Their form is a guess, and a landing seen in the laser at 9 to 10 ft is left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.9,
+    15.1,
+    34.8
+   ],
+   "A.fr": [
+    -23.9,
+    -14.4,
+    34.8
+   ],
+   "A.bl": [
+    25.1,
+    15.1,
+    34.8
+   ],
+   "A.br": [
+    25.1,
+    -14.4,
+    34.8
+   ],
+   "d1.fl": [
+    18.1,
+    2.0,
+    42.8
+   ],
+   "d1.fr": [
+    18.1,
+    -7.4,
+    42.8
+   ],
+   "d1.bl": [
+    24.3,
+    2.0,
+    42.8
+   ],
+   "d1.br": [
+    24.3,
+    -7.4,
+    42.8
+   ],
+   "c2.fl": [
+    8.6,
+    5.5,
+    43.6
+   ],
+   "c2.fr": [
+    8.6,
+    1.0,
+    43.6
+   ],
+   "c2.bl": [
+    11.4,
+    5.5,
+    43.6
+   ],
+   "c2.br": [
+    11.4,
+    1.0,
+    43.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      428,
+      219,
+      -23.7,
+      15.1,
+      34.9
+     ],
+     [
+      674,
+      169,
+      -23.7,
+      2.5,
+      34.9
+     ],
+     [
+      713,
+      107,
+      -26.9,
+      -0.7,
+      34.95
+     ],
+     [
+      913,
+      64,
+      -26.9,
+      -8.7,
+      34.95
+     ],
+     [
+      1019,
+      98,
+      -23.7,
+      -12.3,
+      34.9
+     ],
+     [
+      1088,
+      89,
+      -23.7,
+      -14.2,
+      34.9
+     ],
+     [
+      1135,
+      252,
+      -10,
+      -14.4,
+      34.8
+     ],
+     [
+      1196,
+      271,
+      -6.6,
+      -16.9,
+      34.9
+     ]
+    ],
+    "edges": [
+     [
+      468,
+      261,
+      431,
+      726,
+      -22.9,
+      14.2
+     ],
+     [
+      1062,
+      197,
+      1081,
+      911,
+      -22.9,
+      -13.4
+     ],
+     [
+      908,
+      160,
+      914,
+      948,
+      -26,
+      -8.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     8.6,
+     11.4,
+     1.0,
+     5.5
+    ],
+    "z": [
+     31.8,
+     43.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "back",
+    "at": 25.0,
+    "z": 2.6,
+    "span": [
+     -2.9,
+     3.3
+    ],
+    "count": 6,
+    "run": 1.04,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.9,
+     24.6,
+     -13.4,
+     14.2
+    ],
+    "top": 34.72,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "flat roof, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -21.5,
+      2.2
+     ],
+     [
+      -22.9,
+      2.2
+     ],
+     [
+      -26,
+      -1.1
+     ],
+     [
+      -26,
+      -8.3
+     ],
+     [
+      -22.9,
+      -11.8
+     ],
+     [
+      -21.5,
+      -11.8
+     ]
+    ],
+    "top": 34.8,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 2",
+    "area": [
+     [
+      -9.7,
+      -12
+     ],
+     [
+      -9.7,
+      -13.4
+     ],
+     [
+      -6.3,
+      -16
+     ],
+     [
+      -0.1,
+      -16
+     ],
+     [
+      3.1,
+      -13.4
+     ],
+     [
+      3.1,
+      -12
+     ]
+    ],
+    "top": 34.65,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "stair house",
+    "area": [
+     18.1,
+     24.3,
+     -7.4,
+     2
+    ],
+    "base": 33.8,
+    "top": 42.83,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "roof structure in the laser returns, not visible in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry canopy",
+    "area": [
+     -25.3,
+     -22.8,
+     3.3,
+     11.6
+    ],
+    "z": [
+     12.1,
+     14
+    ],
+    "material": "trim",
+    "note": "height from laser returns, extent from the City outline",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "belt cornice",
+    "area": [
+     [
+      -22,
+      14.8
+     ],
+     [
+      -23.5,
+      14.8
+     ],
+     [
+      -23.5,
+      2.5
+     ],
+     [
+      -26.6,
+      -0.8
+     ],
+     [
+      -26.6,
+      -8.6
+     ],
+     [
+      -23.5,
+      -12.1
+     ],
+     [
+      -23.5,
+      -14
+     ],
+     [
+      -22,
+      -14
+     ]
+    ],
+    "z": [
+     13.4,
+     13.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -25.3,
+     -22.8,
+     3.8,
+     10.3
+    ],
+    "z": [
+     "ground",
+     4.4
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -25.3,
+    "z": 4.4,
+    "span": [
+     3.8,
+     10.3
+    ],
+    "count": 7,
+    "run": 0.7,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stair wall right",
+    "area": [
+     -26.6,
+     -25.3,
+     3.3,
+     4
+    ],
+    "z": [
+     "ground",
+     6
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stair wall left",
+    "area": [
+     -26.6,
+     -25.3,
+     10.1,
+     10.8
+    ],
+    "z": [
+     "ground",
+     6
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "entry columns",
+    "at": [
+     [
+      -24.9,
+      4.0
+     ],
+     [
+      -24.9,
+      10.4
+     ]
+    ],
+    "d": 0.65,
+    "z": [
+     4.4,
+     12.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay slant 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     5.6,
+     12.0
+    ],
+    "turn": [
+     -8,
+     -14.7,
+     -307.40535663140855
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay slant 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     15.6,
+     21.6
+    ],
+    "turn": [
+     -8,
+     -14.7,
+     -307.40535663140855
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay slant 3",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     25,
+     30.9
+    ],
+    "turn": [
+     -8,
+     -14.7,
+     -307.40535663140855
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#bcbbad",
+   "trim": "#e2e0d8",
+   "frame": "#dcdbd6",
+   "door": "#5b6480",
+   "roof": "#a5a5a5",
+   "concrete": "#8f8b80",
+   "brick": "#8a5a4a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      550,
+      278,
+      624,
+      417
+     ],
+     [
+      532,
+      492,
+      615,
+      635
+     ]
+    ],
+    "door": [
+     [
+      534,
+      753,
+      593,
+      922
+     ]
+    ]
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      773,
+      191,
+      866,
+      352
+     ],
+     [
+      770,
+      431,
+      864,
+      601
+     ],
+     [
+      769,
+      699,
+      868,
+      875
+     ],
+     [
+      698,
+      228,
+      726,
+      388
+     ],
+     [
+      692,
+      458,
+      721,
+      620
+     ],
+     [
+      687,
+      704,
+      718,
+      875
+     ],
+     [
+      935,
+      187,
+      998,
+      347
+     ],
+     [
+      937,
+      431,
+      999,
+      602
+     ],
+     [
+      940,
+      698,
+      1009,
+      876
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1084,
+      271,
+      1103,
+      416
+     ],
+     [
+      1093,
+      505,
+      1106,
+      642
+     ],
+     [
+      1106,
+      740,
+      1121,
+      882
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.9
+    ],
+    "color": "#7b3a38"
+   },
+   {
+    "on": "A",
+    "z": [
+     2.9,
+     3.7
+    ],
+    "color": "#e2e0d8"
+   },
+   {
+    "on": "A",
+    "z": [
+     33,
+     34.8
+    ],
+    "color": "#e2e0d8"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     2.9
+    ],
+    "color": "#7b3a38"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     2.9,
+     3.7
+    ],
+    "color": "#e2e0d8"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     33,
+     34.8
+    ],
+    "color": "#e2e0d8"
+   },
+   {
+    "on": "bay 2",
+    "z": [
+     -5,
+     2.9
+    ],
+    "color": "#7b3a38"
+   },
+   {
+    "on": "bay 2",
+    "z": [
+     2.9,
+     3.7
+    ],
+    "color": "#e2e0d8"
+   },
+   {
+    "on": "bay 2",
+    "z": [
+     33,
+     34.8
+    ],
+    "color": "#e2e0d8"
+   },
+   {
+    "on": "A",
+    "z": [
+     12.1,
+     13.9
+    ],
+    "color": "#e2e0d8",
+    "wall": "front"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     12.1,
+     13.9
+    ],
+    "color": "#e2e0d8"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

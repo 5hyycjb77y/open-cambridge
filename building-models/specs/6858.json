@@ -1,0 +1,842 @@
+{
+ "address": "78R Winter St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6858,
+ "lot": "22-118",
+ "building_id": "393-16",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769062.8201626445,
+   2961026.6396242646
+  ],
+  "x_axis_deg": -101.6059161756625,
+  "z0_navd88_ft": 10.892366666666458
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/978.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:06:10 GMT",
+    "sha256": "7ffbffabcdc47985bbcf46fff890fd9eab0193431bad7a0a42ad4be87e3a50d7"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/978",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1012"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 327,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.01,
+   "within_1ft": 0.948,
+   "over_3ft": 0.04,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 327,
+   "covered": 1.0,
+   "median_ft": 0.2,
+   "bias_ft": 0.12,
+   "within_1ft": 0.829,
+   "over_3ft": 0.08
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 402,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 21,
+   "photo": 24,
+   "guess": 28
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.3042197481497744,
+    2.2305351741179766,
+    -2.9636660844887404,
+    -36.69957006561461,
+    13.982652737862436,
+    3.9097930326092563,
+    1381.126608108009
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.868872491781199,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "78R Winter St",
+  "notes": [
+   "Match: the photo shows a gray house at the end of a yard with a blank front wall, a low lean-to roof on the left, a second-floor part set back behind it and a small part with a lower eave on the right. The laser has the same four roofs at the same heights: 23.4 ft along the front edge, 11.6 ft and 20.7 ft at the two left eaves and 20.2 ft at the right one. The stair newel is marked 78.",
+   "The camera was fitted to seven laser roof corners, one of them the low rear entry roof at 7.3 ft. The side deck was held out: the laser puts its floor at 3.45 ft and the photo lands within about 4 pixels, 0.1 ft.",
+   "The photo is undated. Its server date is 25 May 2019."
+  ],
+  "unresolved": [
+   "The right and back walls and the rear part of the left wall are not in the photo. Their windows are guesses.",
+   "The camera looks almost along the left wall, so the triple window, the door and the upper left window are set in feet. Their heights are good to about half a foot and their places along the wall to about a foot.",
+   "The posts under the deck and the far post of the rear entry roof are guesses. A second stair at the back left, in the City outline, is left out because nothing shows its shape.",
+   "A basement hatch and the lattice low on the front are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.1,
+    5.5,
+    23.1
+   ],
+   "A.fr": [
+    -16.1,
+    -7.5,
+    22.6
+   ],
+   "A.bl": [
+    18.9,
+    5.5,
+    23.1
+   ],
+   "A.br": [
+    18.9,
+    -7.5,
+    22.6
+   ],
+   "B.fl": [
+    -15.6,
+    10.0,
+    11.5
+   ],
+   "B.fr": [
+    -15.6,
+    5.5,
+    13.2
+   ],
+   "B.bl": [
+    -3.9,
+    10.0,
+    11.5
+   ],
+   "B.br": [
+    -3.9,
+    5.5,
+    13.2
+   ],
+   "B.r0": [
+    -15.6,
+    6.2,
+    13.5
+   ],
+   "B.r1": [
+    -3.9,
+    6.2,
+    13.5
+   ],
+   "C.fl": [
+    -3.9,
+    10.0,
+    20.7
+   ],
+   "C.fr": [
+    -3.9,
+    5.5,
+    21.7
+   ],
+   "C.bl": [
+    3.9,
+    10.0,
+    20.7
+   ],
+   "C.br": [
+    3.9,
+    5.5,
+    21.7
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1153,
+      138,
+      -16.0,
+      -7.9,
+      23.35
+     ],
+     [
+      340,
+      447,
+      -16,
+      9.9,
+      11.55
+     ],
+     [
+      638,
+      373,
+      -16,
+      5.0,
+      14.35
+     ],
+     [
+      261,
+      246,
+      -4.6,
+      10.1,
+      20.7
+     ],
+     [
+      1206,
+      308,
+      -15.2,
+      -10.6,
+      20.25
+     ],
+     [
+      212,
+      358,
+      3.7,
+      10.1,
+      20.65
+     ],
+     [
+      127,
+      825,
+      3.2,
+      10,
+      7.3
+     ]
+    ],
+    "edges": [
+     [
+      379,
+      542,
+      325,
+      1089,
+      -15.2,
+      9.1
+     ],
+     [
+      1122,
+      222,
+      1151,
+      1046,
+      -15.2,
+      -7.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -14.45,
+     18.2,
+     -7.2,
+     5.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.009,
+       0.071,
+       23.08
+      ],
+      [
+       0.008,
+       0.303,
+       24.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     1.1,
+     0.8
+    ],
+    "note": "nearly flat roof, steeper along the right edge, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front edge",
+    "area": [
+     -15.2,
+     -14.4,
+     -7.2,
+     5.1
+    ],
+    "top": 23.42,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     1.1,
+     0.8
+    ],
+    "note": "raised roof edge along the front, laser returns at 23.2 to 23.6 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -15.2,
+     -4.4,
+     5,
+     9.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.008,
+       -0.575,
+       17.35
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0,
+     0.9
+    ],
+    "note": "one-story front part under a lean-to roof, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     -4.0,
+     3.1,
+     5,
+     9.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.006,
+       -0.322,
+       23.93
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0.6,
+     0,
+     0.9
+    ],
+    "note": "two-story part behind it, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     -14.7,
+     -9.4,
+     -9.7,
+     -7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.072,
+       0.626,
+       25.77
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.3,
+     0.9,
+     0
+    ],
+    "note": "plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear entry roof",
+    "area": [
+     3.4,
+     8.9,
+     5,
+     9.6
+    ],
+    "base": 7.0,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.397,
+       11.4
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     0.2,
+     0.2,
+     0,
+     0.3
+    ],
+    "note": "small lean-to roof over a rear entry, laser returns at 7.3 to 8.5 ft, its front end shows in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear entry posts",
+    "at": [
+     [
+      3.7,
+      9.4
+     ],
+     [
+      4.5,
+      9.4
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     -1,
+     7.2
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "rear entry far post",
+    "at": [
+     [
+      8.6,
+      9.4
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     -1,
+     7.2
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "side deck",
+    "area": [
+     -4.8,
+     3.0,
+     9.1,
+     12.6
+    ],
+    "z": [
+     2.85,
+     3.45
+    ],
+    "material": "deck",
+    "note": "floor at 3.4 to 3.5 ft in the laser returns, railing at 6.7 ft",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "side deck posts",
+    "at": [
+     [
+      -4.5,
+      12.3
+     ],
+     [
+      -0.9,
+      12.3
+     ],
+     [
+      2.7,
+      12.3
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     -1,
+     3
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "side deck rail",
+    "line": [
+     [
+      -4.8,
+      12.45,
+      3.4
+     ],
+     [
+      3,
+      12.45,
+      3.4
+     ]
+    ],
+    "h": 3.2,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "side steps",
+    "wall": "front",
+    "at": -4.8,
+    "z": 3.45,
+    "span": [
+     9.3,
+     12.5
+    ],
+    "count": 7,
+    "run": 0.84,
+    "material": "deck",
+    "note": "outline from the City, steps from the photo and laser",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "side steps rail",
+    "line": [
+     [
+      -4.8,
+      12.45,
+      3.4
+     ],
+     [
+      -9.6,
+      12.45,
+      -0.3
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "left",
+    "at": 9.2,
+    "box": [
+     -3.5,
+     -0.6,
+     3.6,
+     10.1
+    ],
+    "glass_from": 0.35,
+    "note": "sill and top from the photo at the wall found by laser",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left B windows",
+    "wall": "left",
+    "at": 9.1,
+    "box": [
+     -14.1,
+     -5.2,
+     5.35,
+     10.4
+    ],
+    "panes": 3,
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left C window",
+    "wall": "left",
+    "at": 9.2,
+    "box": [
+     -1.9,
+     1.4,
+     16,
+     20.2
+    ],
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 1",
+    "area": [
+     -15.28,
+     -14.8,
+     8.85,
+     9.18
+    ],
+    "z": [
+     2.4,
+     11.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 2",
+    "area": [
+     -15.28,
+     -14.8,
+     4.75,
+     5.18
+    ],
+    "z": [
+     14.5,
+     22.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 3",
+    "area": [
+     -15.28,
+     -14.9,
+     -7.28,
+     -6.8
+    ],
+    "z": [
+     1.8,
+     22.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 4",
+    "area": [
+     -4.08,
+     -3.6,
+     8.85,
+     9.28
+    ],
+    "z": [
+     13,
+     20.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 5",
+    "area": [
+     -14.78,
+     -14.4,
+     -9.78,
+     -9.4
+    ],
+    "z": [
+     1.8,
+     19.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front fascia",
+    "area": [
+     -16.06,
+     -15.9,
+     -7.9,
+     5.9
+    ],
+    "z": [
+     22.55,
+     23.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left fascia",
+    "area": [
+     -15.9,
+     18.9,
+     5.8,
+     5.96
+    ],
+    "z": [
+     22.55,
+     23.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#868c93",
+   "deck": "#6e4234",
+   "trim": "#eceef0",
+   "frame": "#e4e6e8",
+   "door": "#4b5157",
+   "roof": "#8f9194"
+  },
+  "openings": [
+   {
+    "on": "left A",
+    "px": [
+     [
+      470,
+      311,
+      556,
+      391
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#6d685f"
+   },
+   {
+    "on": "front edge",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#6d685f"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#6d685f"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#6d685f"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#6d685f"
+   }
+  ],
+  "blank": [
+   "front A",
+   "front front edge",
+   "front B",
+   "left B",
+   "left C",
+   "front C",
+   "front bay 1"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

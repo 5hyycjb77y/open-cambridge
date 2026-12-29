@@ -1,0 +1,859 @@
+{
+ "address": "76-80 Tremont St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6924,
+ "lot": "85-3",
+ "building_id": "381-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765021.5355444,
+   2961069.11540077
+  ],
+  "x_axis_deg": -23.991045590528636,
+  "z0_navd88_ft": 12.0406583333332
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4066.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:48:15 GMT",
+    "sha256": "da34957920394d6ad22001691a8914b798e932015d4b09f1ee840a5711a58dd6"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4066",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1319,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.04,
+   "within_1ft": 0.993,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1319,
+   "covered": 1.0,
+   "median_ft": 0.63,
+   "bias_ft": -0.5,
+   "within_1ft": 0.837,
+   "over_3ft": 0.019
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1825,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 14,
+   "photo": 48,
+   "guess": 68
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7641805054926835,
+    -1.5377096857233947,
+    1.7696006955504393,
+    -59.867298636848965,
+    34.00531748632293,
+    5.7026169427102955,
+    1276.9289586470675
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.767288437806805,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "76-80 Tremont St",
+  "notes": [
+   "Match: the corner board and the entry carry the number 78. The front gable has its peak cut off by a short sloped roof, and the laser has the same clipped gable: about 14 ft wide at 30.7 ft high, with the ridge starting 6 ft behind the front.",
+   "This is the only building on lot 85-3 in the City overlay. The photo was on the assessor's site by May 2019, before the laser scan. No change was seen between them.",
+   "The camera uses four roof corners and two corners of the side porch roof from the laser, and one wall corner. Not used for the fit: the three upper windows on the left side come out the same size, 3.8 ft wide, along the full depth of the house."
+  ],
+  "unresolved": [
+   "The right side and the back are not in the photo. Their windows and the right porch details are guesses. The laser and the City show the right porch roof.",
+   "The two window groups at the right end of the front are partly behind leaves. Their left edges and pane count were read, and their other edges are copied from the matching groups, so they are set in feet.",
+   "A shrub hides most of the left porch. Its door, steps and long rail are guesses. The recessed entry seen there is not modeled, and the curved brackets are drawn square.",
+   "A fourth upper window at the far end of the left side shows only as a sliver behind leaves and is left out. The dormer face is unseen and left plain.",
+   "Two small raised boxes near the back of the ridge come from a few laser returns. They could be vents, chimneys or skylights."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.6,
+    17.8,
+    22.4
+   ],
+   "A.fr": [
+    -26.6,
+    -17.2,
+    22.9
+   ],
+   "A.bl": [
+    26.4,
+    17.8,
+    22.4
+   ],
+   "A.br": [
+    26.4,
+    -17.2,
+    22.9
+   ],
+   "A.r0": [
+    -26.6,
+    -0.1,
+    35.9
+   ],
+   "A.r1": [
+    26.4,
+    -0.1,
+    35.9
+   ],
+   "d1.fl": [
+    -8.4,
+    -3.1,
+    34.9
+   ],
+   "d1.fr": [
+    -8.4,
+    -17.1,
+    29.9
+   ],
+   "d1.bl": [
+    15.0,
+    -3.1,
+    34.9
+   ],
+   "d1.br": [
+    15.0,
+    -17.1,
+    29.9
+   ],
+   "d1.r0": [
+    -8.4,
+    -3.4,
+    34.8
+   ],
+   "d1.r1": [
+    15.0,
+    -3.4,
+    34.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      837,
+      70,
+      -26.8,
+      7.1,
+      30.7
+     ],
+     [
+      1089,
+      181,
+      -26.8,
+      -6.7,
+      30.7
+     ],
+     [
+      514,
+      226,
+      -26.8,
+      18.7,
+      21.6
+     ],
+     [
+      880,
+      66,
+      -20.95,
+      0.18,
+      36.1
+     ],
+     [
+      336,
+      580,
+      -19.7,
+      21.6,
+      11.65
+     ],
+     [
+      447,
+      510,
+      -19.7,
+      17.6,
+      14.5
+     ]
+    ],
+    "edges": [
+     [
+      561,
+      246,
+      542,
+      917,
+      -26.4,
+      17.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -26.4,
+     25.9,
+     -17.3,
+     17.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.7812,
+       36.21
+      ],
+      [
+       0,
+       0.7921,
+       35.93
+      ],
+      [
+       0.923,
+       0,
+       55.44
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     1.2,
+     1.2,
+     1.0
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -7.9,
+     14.8,
+     -17.4,
+     -0.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0017,
+       0.3577,
+       36.02
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.5,
+     0,
+     1.2
+    ],
+    "base": 20.5,
+    "note": "wide shed dormer, slope fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof vent 1",
+    "area": [
+     17.7,
+     19.0,
+     2.4,
+     3.9
+    ],
+    "z": [
+     33,
+     37.1
+    ],
+    "material": "concrete",
+    "note": "small raised box, laser returns at 37 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof vent 2",
+    "area": [
+     17.9,
+     19.2,
+     -2.8,
+     -1.6
+    ],
+    "z": [
+     33,
+     37.2
+    ],
+    "material": "concrete",
+    "note": "small raised box, laser returns at 37 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left porch roof",
+    "area": [
+     -19.7,
+     -1.1,
+     17.400000000000002,
+     21.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0078,
+       -0.6685,
+       26.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 11.2,
+    "thick": 0.5,
+    "note": "lean-to roof, slope and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left porch floor",
+    "area": [
+     -20.1,
+     -1.4,
+     17.5,
+     20.4
+    ],
+    "z": [
+     "ground",
+     2.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "left porch rail end",
+    "line": [
+     [
+      -19.8,
+      17.55,
+      2.8
+     ],
+     [
+      -19.8,
+      20.2,
+      2.8
+     ]
+    ],
+    "h": 2.6,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "left porch rail",
+    "line": [
+     [
+      -19.8,
+      20.2,
+      2.8
+     ],
+     [
+      -12.5,
+      20.2,
+      2.8
+     ]
+    ],
+    "h": 2.6,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "left porch steps",
+    "wall": "left",
+    "at": 20.4,
+    "z": 2.8,
+    "span": [
+     -12,
+     -7
+    ],
+    "count": 5,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "left door",
+    "wall": "left",
+    "at": 17.6,
+    "box": [
+     -8.6,
+     -5.6,
+     2.8,
+     9.6
+    ],
+    "glass_from": 0.6,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "right porch roof",
+    "area": [
+     -9.6,
+     -1.4,
+     -21.4,
+     -17.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.62,
+       24.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 11.0,
+    "thick": 0.5,
+    "note": "lean-to roof from laser returns filed as vegetation, outline from the City",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "right porch floor",
+    "area": [
+     -9.6,
+     -1.7,
+     -20.8,
+     -17.2
+    ],
+    "z": [
+     "ground",
+     2.8
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "right door",
+    "wall": "right",
+    "at": -17.3,
+    "box": [
+     -7.2,
+     -4.2,
+     2.8,
+     9.6
+    ],
+    "glass_from": 0.6,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "right porch steps",
+    "wall": "right",
+    "at": -20.8,
+    "z": 2.8,
+    "span": [
+     -8.2,
+     -3.2
+    ],
+    "count": 5,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "front right upper window",
+    "wall": "front",
+    "at": -26.4,
+    "box": [
+     -15.4,
+     -9.2,
+     15.8,
+     19.6
+    ],
+    "panes": 3,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front right lower window",
+    "wall": "front",
+    "at": -26.4,
+    "box": [
+     -15.1,
+     -9.0,
+     4.8,
+     10.4
+    ],
+    "panes": 3,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bracket 1 arm",
+    "area": [
+     -19.099999999999998,
+     -18.7,
+     17.6,
+     21.3
+    ],
+    "z": [
+     11.1,
+     11.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bracket 1 foot",
+    "area": [
+     -19.099999999999998,
+     -18.7,
+     17.6,
+     18.0
+    ],
+    "z": [
+     8.3,
+     11.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bracket 2 arm",
+    "area": [
+     -10.399999999999999,
+     -10.0,
+     17.6,
+     21.3
+    ],
+    "z": [
+     11.1,
+     11.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bracket 2 foot",
+    "area": [
+     -10.399999999999999,
+     -10.0,
+     17.6,
+     18.0
+    ],
+    "z": [
+     8.3,
+     11.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bracket 3 arm",
+    "area": [
+     -2.0,
+     -1.6,
+     17.6,
+     21.3
+    ],
+    "z": [
+     11.1,
+     11.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bracket 3 foot",
+    "area": [
+     -2.0,
+     -1.6,
+     17.6,
+     18.0
+    ],
+    "z": [
+     8.3,
+     11.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bracket 1 arm",
+    "area": [
+     -9.399999999999999,
+     -9.0,
+     -21.0,
+     -17.3
+    ],
+    "z": [
+     11.1,
+     11.6
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right bracket 1 foot",
+    "area": [
+     -9.399999999999999,
+     -9.0,
+     -17.7,
+     -17.3
+    ],
+    "z": [
+     8.3,
+     11.2
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right bracket 2 arm",
+    "area": [
+     -2.1,
+     -1.7,
+     -21.0,
+     -17.3
+    ],
+    "z": [
+     11.1,
+     11.6
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right bracket 2 foot",
+    "area": [
+     -2.1,
+     -1.7,
+     -17.7,
+     -17.3
+    ],
+    "z": [
+     8.3,
+     11.2
+    ],
+    "material": "metal",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#ecd98c",
+   "trim": "#e4e6e8",
+   "frame": "#e4e6e8",
+   "door": "#8a8f95",
+   "roof": "#6f6e70",
+   "deck": "#8d8f90",
+   "concrete": "#8f8d8a",
+   "metal": "#7f8f62"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      842,
+      114,
+      1081,
+      327
+     ]
+    ],
+    "panes": 6,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      615,
+      314,
+      775,
+      471
+     ],
+     [
+      603,
+      612,
+      773,
+      737
+     ]
+    ],
+    "panes": 3,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      943,
+      400,
+      1020,
+      498
+     ],
+     [
+      943,
+      647,
+      1024,
+      796
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      391,
+      406,
+      423,
+      508
+     ],
+     [
+      311,
+      463,
+      334,
+      550
+     ],
+     [
+      218,
+      524,
+      231,
+      578
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     12.2,
+     12.6
+    ],
+    "color": "#e4e6e8"
+   },
+   {
+    "on": "A",
+    "z": [
+     12.6,
+     14.3
+    ],
+    "color": "#8a9a6a"
+   },
+   {
+    "on": "A",
+    "z": [
+     14.3,
+     14.85
+    ],
+    "color": "#e4e6e8"
+   },
+   {
+    "on": "left porch roof",
+    "z": [
+     5,
+     15.2
+    ],
+    "color": "#8a9a6a"
+   },
+   {
+    "on": "right porch roof",
+    "z": [
+     5,
+     15.2
+    ],
+    "color": "#8a9a6a"
+   }
+  ],
+  "blank": [
+   "front left porch roof",
+   "back left porch roof",
+   "left left porch roof",
+   "right left porch roof",
+   "front right porch roof",
+   "back right porch roof",
+   "left right porch roof",
+   "right right porch roof",
+   "front dormer 1",
+   "back dormer 1"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

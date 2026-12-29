@@ -5,7 +5,7 @@ import { districtPhotos } from "./summer-photos.mjs";
 import * as T from "three";
 import { shaded } from "./avenue-light.mjs";
 
-export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum", "shingle", "banded block"];
+export const finishes = ["brick", "stone", "concrete", "metal", "wood", "glass", "stucco", "drum", "shingle", "banded block", "vertical siding", "painted block"];
 
 const finish = `
   vec3 grid = cameraPosition - vViewPosition * mat3(viewMatrix);
@@ -56,6 +56,28 @@ const finish = `
     float lap=fract(q);
     float rib=1.-smoothstep(.04,.14+px*.83,min(lap,1.-lap));
     color*=1.+course*(.105*(lap-.5)-rib*.39)+fine*(pore*.076+streak*.086);
+  } else if(kind>10.5) {
+    // Painted 8 x 16 concrete units on the classroom returns. Keep the
+    // shallow joints under the same coat of paint. Fade the two
+    // directions independently on a wall seen at a grazing angle.
+    vec2 size=vec2(4./3.,2./3.);
+    vec2 q=ft/size;
+    q.x+=.5*mod(floor(q.y),2.);
+    vec2 edge=(.5-abs(fract(q)-.5))*size;
+    vec2 span=fwidth(ft);
+    vec2 groove=(1.-smoothstep(vec2(.003),.017+.37*span,edge))
+        *(1.-smoothstep(vec2(.066),vec2(.233),span));
+    color*=1.-.19*max(groove.x,groove.y)+.045*course*(aveGrain(floor(q))-.5)+.11*fine*pore;
+  } else if(kind>9.5) {
+    // The Beehive has narrow vertical siding with a small recessed
+    // joint. Fade its grooves as they approach the width of a pixel.
+    float board=ft.x/.442;
+    float edge=(.5-abs(fract(board)-.5))*.442;
+    float across=fwidth(ft.x);
+    float joint=(1.-smoothstep(.004,.013+.41*across,edge))
+      *(1.-smoothstep(.025,.131,across));
+    float value=aveGrain(vec2(floor(board),7.))-.5;
+    color*=1.+course*.078*value-joint*.43+fine*(pore*.104+streak*.051);
   } else if(kind>8.5) {
     // The fieldhouse has three courses of split-face concrete masonry
     // between the narrower, light bands. Offset each second bed joint.

@@ -1,0 +1,1062 @@
+{
+ "address": "153 Amory St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6946,
+ "lot": "110-23",
+ "building_id": "374-21",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764221.3925629351,
+   2961084.320551116
+  ],
+  "x_axis_deg": 152.19955265979706,
+  "z0_navd88_ft": 11.122024999999955
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/7040.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:34:46 GMT",
+    "sha256": "8f9f7407a1bfc6fcb82c03d3f29b1d17e23aa3f1ec7b9d027206e4156fc31abb"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/7040.jpg",
+    "taken": "2020-08-02",
+    "server_date": "Wed, 24 Feb 2021 17:28:36 GMT",
+    "sha256": "b69b8e8150dd55dd97b723355c59ccf2bd657e2f21e72720d6b3b422bfdf26fe"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/7040",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1588"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 558,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.978,
+   "over_3ft": 0.009,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 558,
+   "covered": 1.0,
+   "median_ft": 0.46,
+   "bias_ft": -0.06,
+   "within_1ft": 0.959,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1234,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 23,
+   "photo": 50,
+   "guess": 10
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -1.0795409534166087,
+    2.246803380948927,
+    -2.9487016123370653,
+    -51.85855207605074,
+    21.247850972305475,
+    3.9501218204453785,
+    731.8758006704384
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 2.5243010773126637,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "153 Amory St",
+  "notes": [
+   "Match: the photo shows house number 153 by the corner, a two-story gable house with an entry porch on the left and a lower one-story gable wing set back on the left. Footprint, ridges at 28.6 and 18.9 ft and eaves in the laser agree with all of these.",
+   "The main photo is dated 2020-08-02, eight months before the laser. An older photo stamped 08/09/2018 shows the same house and was used to check the box bay on the wing and the rear upper window.",
+   "The entry porch floor and foot (about 5.4 and 4.2 ft) were read from the solved photo. The rear deck and stairs come from laser returns at 4.4 ft and the City outline."
+  ],
+  "unresolved": [
+   "The right side and the back are not in either photo. Their windows are guesses or left out, not known to be blank.",
+   "The rear upper window on the left has its height copied from the window beside it, because the porch roof hides its sill. Its place comes from the photo.",
+   "The oval glass in the front door is drawn as a plain light.",
+   "Shutters beside the triple window, the box bay and the porch windows are set in feet, read from the solved photo.",
+   "The right end of the box bay and its shutter are hidden behind the porch in the main photo and follow the older photo.",
+   "The dark opening under the porch and the store walls there are approximate.",
+   "The depth of the box bay, the rear deck posts and the roof color are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -30.4,
+    6.0,
+    22.0
+   ],
+   "A.fr": [
+    -30.4,
+    -12.5,
+    22.2
+   ],
+   "A.bl": [
+    0.5,
+    6.0,
+    22.0
+   ],
+   "A.br": [
+    0.5,
+    -12.5,
+    22.2
+   ],
+   "A.r0": [
+    -30.4,
+    -3.5,
+    28.4
+   ],
+   "A.r1": [
+    0.5,
+    -3.5,
+    28.4
+   ],
+   "B.fl": [
+    0.5,
+    6.0,
+    13.8
+   ],
+   "B.fr": [
+    0.5,
+    -12.5,
+    13.8
+   ],
+   "B.bl": [
+    21.1,
+    6.0,
+    13.8
+   ],
+   "B.br": [
+    21.1,
+    -12.5,
+    13.8
+   ],
+   "C.fl": [
+    0.1,
+    18.0,
+    14.0
+   ],
+   "C.fr": [
+    0.1,
+    6.0,
+    15.6
+   ],
+   "C.bl": [
+    21.6,
+    18.0,
+    14.0
+   ],
+   "C.br": [
+    21.6,
+    6.0,
+    15.6
+   ],
+   "C.r0": [
+    0.1,
+    10.8,
+    18.6
+   ],
+   "C.r1": [
+    21.6,
+    10.8,
+    18.6
+   ],
+   "D.fl": [
+    21.1,
+    -2.5,
+    12.7
+   ],
+   "D.fr": [
+    21.1,
+    -10.5,
+    12.7
+   ],
+   "D.bl": [
+    32.6,
+    -2.5,
+    12.7
+   ],
+   "D.br": [
+    32.6,
+    -10.5,
+    12.7
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      483,
+      128,
+      -30.4,
+      6.0,
+      21.9
+     ],
+     [
+      630,
+      88,
+      -30.4,
+      -3.42,
+      28.6
+     ],
+     [
+      230,
+      340,
+      1.5,
+      6.0,
+      22.15
+     ],
+     [
+      160,
+      362,
+      0.3,
+      10.85,
+      18.9
+     ],
+     [
+      22,
+      421,
+      0.3,
+      18.0,
+      14.0
+     ],
+     [
+      180,
+      431,
+      -7.8,
+      10.8,
+      12.95
+     ],
+     [
+      271,
+      386,
+      -21.6,
+      10.8,
+      12.75
+     ]
+    ],
+    "edges": [
+     [
+      484,
+      197,
+      478,
+      688,
+      -29.6,
+      5.2
+     ],
+     [
+      735,
+      307,
+      762,
+      673,
+      -29.6,
+      -12.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -29.6,
+     1.2,
+     -12.1,
+     5.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.006,
+       0.711,
+       30.984
+      ],
+      [
+       0.008,
+       -0.681,
+       26.226
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.3,
+     0.8,
+     0.8
+    ],
+    "note": "gable, each slope fitted to its laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     0.8,
+     20.9,
+     -11.9,
+     6.5
+    ],
+    "top": 13.75,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0,
+     0.5
+    ],
+    "note": "flat roof, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     1.1,
+     20.9,
+     5.2,
+     17.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       0.666,
+       11.673
+      ],
+      [
+       -0.01,
+       -0.691,
+       26.453
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.7,
+     0.8,
+     0
+    ],
+    "note": "gable, each slope fitted to its laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     20.5,
+     31.8,
+     -9.9,
+     -3.4
+    ],
+    "top": 12.8,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "flat roof, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     -21.0,
+     -8.4,
+     5.0,
+     10.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.014,
+       -0.312,
+       16.394
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.6,
+     0.6,
+     0.6,
+     0
+    ],
+    "base": 4.2,
+    "note": "enclosed entry porch, roof slope from laser returns, foot from the solved photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch store",
+    "area": [
+     -19.8,
+     -9.0,
+     5.1,
+     8.6
+    ],
+    "z": [
+     "ground",
+     4.300000000000001
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     20.9,
+     31.8,
+     -3.4,
+     3.3
+    ],
+    "z": [
+     3.7,
+     4.45
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear deck end",
+    "area": [
+     31.8,
+     35.6,
+     -1.5,
+     3.3
+    ],
+    "z": [
+     3.7,
+     4.45
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear deck landing",
+    "area": [
+     20.9,
+     25.4,
+     3.3,
+     6.1
+    ],
+    "z": [
+     3.7,
+     4.45
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear deck posts",
+    "at": [
+     [
+      35.4,
+      -1.3
+     ],
+     [
+      35.4,
+      3.1
+     ],
+     [
+      28,
+      3.1
+     ],
+     [
+      25.2,
+      5.9
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     -0.2,
+     3.8
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail 1",
+    "line": [
+     [
+      25.4,
+      3.2,
+      4.45
+     ],
+     [
+      35.5,
+      3.2,
+      4.45
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail 2",
+    "line": [
+     [
+      35.5,
+      3.2,
+      4.45
+     ],
+     [
+      35.5,
+      -1.4,
+      4.45
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail 3",
+    "line": [
+     [
+      35.5,
+      -1.4,
+      4.45
+     ],
+     [
+      31.9,
+      -1.4,
+      4.45
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail 4",
+    "line": [
+     [
+      20.9,
+      6.0,
+      4.45
+     ],
+     [
+      25.4,
+      6.0,
+      4.45
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "rear steps",
+    "wall": "back",
+    "at": 25.4,
+    "z": 4.45,
+    "span": [
+     3.3,
+     6.1
+    ],
+    "count": 7,
+    "run": 0.85,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -21.0,
+    "z": 5.4,
+    "span": [
+     5.3,
+     8.6
+    ],
+    "count": 9,
+    "run": 0.95,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "front steps rail",
+    "line": [
+     [
+      -21.0,
+      8.5,
+      5.4
+     ],
+     [
+      -28.4,
+      8.5,
+      0.6
+     ]
+    ],
+    "h": 2.9,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "C bay",
+    "area": [
+     0,
+     1.2,
+     7.4,
+     14.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.95,
+       0,
+       13.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.25,
+     0,
+     0.2,
+     0.2
+    ],
+    "base": 8.0,
+    "note": "box bay with its own small roof, size read from the solved photo; its depth of about 1 ft is an estimate",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left A rear window",
+    "wall": "left",
+    "at": 5.2,
+    "box": [
+     -9.4,
+     -6.3,
+     15.7,
+     20.5
+    ],
+    "shutters": true,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "store opening",
+    "area": [
+     -15.6,
+     -12.3,
+     8.55,
+     8.68
+    ],
+    "z": [
+     -0.2,
+     3.9
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter A1",
+    "area": [
+     -29.76,
+     -29.55,
+     0.7,
+     1.8
+    ],
+    "z": [
+     7.9,
+     12.3
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter A2",
+    "area": [
+     -29.76,
+     -29.55,
+     -8.5,
+     -7.3
+    ],
+    "z": [
+     7.9,
+     12.3
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter C1",
+    "area": [
+     0.94,
+     1.15,
+     14.32,
+     15.3
+    ],
+    "z": [
+     8.3,
+     12.6
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter C2",
+    "area": [
+     0.94,
+     1.15,
+     6.2,
+     7.3
+    ],
+    "z": [
+     8.3,
+     12.6
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch shutter 1",
+    "area": [
+     -10.4,
+     -9.7,
+     10.05,
+     10.26
+    ],
+    "z": [
+     8.4,
+     11.5
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch shutter 2",
+    "area": [
+     -14.6,
+     -14.0,
+     10.05,
+     10.26
+    ],
+    "z": [
+     8.4,
+     11.5
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch shutter 3",
+    "area": [
+     -17.1,
+     -16.5,
+     10.05,
+     10.26
+    ],
+    "z": [
+     8.4,
+     11.5
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch shutter 4",
+    "area": [
+     -21.0,
+     -20.5,
+     10.05,
+     10.26
+    ],
+    "z": [
+     8.4,
+     11.5
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter A3",
+    "area": [
+     -25.6,
+     -24.35,
+     5.15,
+     5.36
+    ],
+    "z": [
+     8.0,
+     12.2
+    ],
+    "material": "shutter",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#dcdcd6",
+   "trim": "#8492a3",
+   "frame": "#e4e6e6",
+   "door": "#cfd3d4",
+   "shutter": "#3a4350",
+   "dark": "#1d2124",
+   "roof": "#77787a",
+   "deck": "#5f6c74"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      599,
+      222,
+      648,
+      326
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      571,
+      390,
+      687,
+      504
+     ]
+    ],
+    "panes": [
+     1,
+     1.9,
+     1
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      391,
+      250,
+      422,
+      321
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      386,
+      408,
+      411,
+      490
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left bay 1",
+    "px": [
+     [
+      206,
+      449,
+      228,
+      496
+     ],
+     [
+      250,
+      426,
+      275,
+      481
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [],
+    "door": [
+     [
+      315,
+      416,
+      369,
+      562
+     ]
+    ]
+   },
+   {
+    "on": "front C",
+    "px": [
+     [
+      101,
+      581,
+      155,
+      637
+     ]
+    ],
+    "shutters": true,
+    "door": []
+   },
+   {
+    "on": "front C bay",
+    "px": [
+     [
+      88,
+      451,
+      188,
+      517
+     ]
+    ],
+    "panes": [
+     1,
+     1.9,
+     1
+    ],
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.4
+    ],
+    "color": "#8f9294"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     0.4
+    ],
+    "color": "#8f9294"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     0.4
+    ],
+    "color": "#8f9294"
+   },
+   {
+    "on": "D",
+    "z": [
+     -5,
+     0.4
+    ],
+    "color": "#8f9294"
+   }
+  ],
+  "blank": [
+   "left C"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -1,0 +1,1812 @@
+{
+ "address": "359 Cambridge St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6428,
+ "lot": "23-40",
+ "building_id": "416-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769120.5340047232,
+   2960681.0157363852
+  ],
+  "x_axis_deg": 81.12633543844646,
+  "z0_navd88_ft": 27.42776666666671
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1047.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:36:30 GMT",
+    "sha256": "4418227db83a2f0f2c2374052c68edad8cbb657512447b034e786147fe3d8fb2"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1047",
+    "exterior": [
+     [
+      "Style",
+      "MIX NBHD CTR W/RES"
+     ],
+     [
+      "Occupancy",
+      "MULTIUSE-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK-VENEER"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "7290"
+     ],
+     [
+      "Year Built",
+      "1910"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 5507,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": -0.03,
+   "within_1ft": 0.972,
+   "over_3ft": 0.023,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 5507,
+   "covered": 1.0,
+   "median_ft": 0.21,
+   "bias_ft": 0.11,
+   "within_1ft": 0.957,
+   "over_3ft": 0.028
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 3233,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 23,
+   "guess": 177,
+   "photo": 114
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1598565729804948,
+    -1.0271878845674152,
+    1.2242825678229543,
+    -76.9630409487225,
+    -4.88590567322124,
+    10.265096585362734,
+    1014.205302390639
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.865706470558074,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "359 Cambridge St",
+  "notes": [
+   "Match: the number over the street door is 359. The photo shows a three-story brick front with stores below. Its cornice, 45 ft wide at 33.8 ft, the ledge over the stores at 13.8 ft and a dormer on the house to the right all agree with the laser.",
+   "The camera was solved from those five laser points and the sidewalk at the right corner, with a median miss of 8 of 1300 pixels. The picture seems to bend slightly at its edges, so the store fronts are placed in feet, with heights averaged between the two sides, instead of by pixel boxes.",
+   "The roof is one plane that falls 2.5 ft from front to back, with slightly raised side edges. The draft had read it as gables."
+  ],
+  "unresolved": [
+   "The side and back walls are not in the photo. Their windows and steps are guesses, as is brick on them.",
+   "The store doors are set back from the street wall in the photo. They are shown flush here. The right store door is mostly hidden by a tree and a car and is a guess.",
+   "The photo has no date. The stores may have changed since.",
+   "The roof color and the shape of the housing over the rear stair are read from laser only."
+  ],
+  "corners": {
+   "A.fl": [
+    -41.0,
+    13.4,
+    33.6
+   ],
+   "A.fr": [
+    -41.0,
+    -13.1,
+    33.6
+   ],
+   "A.bl": [
+    14.6,
+    13.4,
+    31.4
+   ],
+   "A.br": [
+    14.6,
+    -13.1,
+    31.4
+   ],
+   "A.r0": [
+    -36.1,
+    -13.1,
+    33.8
+   ],
+   "A.r1": [
+    -36.1,
+    13.4,
+    33.8
+   ],
+   "B.fl": [
+    14.6,
+    13.4,
+    23.3
+   ],
+   "B.fr": [
+    14.6,
+    -13.1,
+    23.3
+   ],
+   "B.bl": [
+    51.6,
+    13.4,
+    22.2
+   ],
+   "B.br": [
+    51.6,
+    -13.1,
+    22.2
+   ],
+   "B.r0": [
+    14.6,
+    0.1,
+    24.3
+   ],
+   "B.r1": [
+    26.6,
+    0.1,
+    24.2
+   ],
+   "C.fl": [
+    -41.0,
+    -13.1,
+    33.7
+   ],
+   "C.fr": [
+    -41.0,
+    -22.4,
+    33.7
+   ],
+   "C.bl": [
+    3.4,
+    -13.1,
+    32.3
+   ],
+   "C.br": [
+    3.4,
+    -22.4,
+    32.3
+   ],
+   "D.fl": [
+    -41.0,
+    22.0,
+    33.7
+   ],
+   "D.fr": [
+    -41.0,
+    13.4,
+    33.7
+   ],
+   "D.bl": [
+    4.1,
+    22.0,
+    32.2
+   ],
+   "D.br": [
+    4.1,
+    13.4,
+    32.2
+   ],
+   "d1.fl": [
+    -7.0,
+    22.0,
+    38.9
+   ],
+   "d1.fr": [
+    -7.0,
+    17.5,
+    38.9
+   ],
+   "d1.bl": [
+    -0.4,
+    22.0,
+    38.9
+   ],
+   "d1.br": [
+    -0.4,
+    17.5,
+    38.9
+   ],
+   "c2.fl": [
+    -6.2,
+    -17.7,
+    37.7
+   ],
+   "c2.fr": [
+    -6.2,
+    -21.8,
+    37.7
+   ],
+   "c2.bl": [
+    -2.5,
+    -17.7,
+    37.7
+   ],
+   "c2.br": [
+    -2.5,
+    -21.8,
+    37.7
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      197,
+      118,
+      -42,
+      22.9,
+      33.7
+     ],
+     [
+      1393,
+      94,
+      -42,
+      -22.5,
+      33.8
+     ],
+     [
+      1428,
+      1058,
+      -41.0,
+      -22.3,
+      1.05
+     ],
+     [
+      1530,
+      338,
+      -25.2,
+      -36.7,
+      32.4
+     ],
+     [
+      161,
+      655,
+      -41.4,
+      22.7,
+      13.8
+     ],
+     [
+      1424,
+      651,
+      -41.4,
+      -22.6,
+      13.8
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -14.8,
+    "z": 2.6,
+    "span": [
+     22.4,
+     30.1
+    ],
+    "count": 4,
+    "run": 0.8,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -40.3,
+     -14,
+     -21.5,
+     21.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0372,
+       0,
+       32.41
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat roof falling to the back, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A back",
+    "area": [
+     -14,
+     3.6,
+     -21.5,
+     21.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0433,
+       0,
+       32.13
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "same roof, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A rear",
+    "area": [
+     3.6,
+     14,
+     -14.4,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0433,
+       0,
+       32.13
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "same roof, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side edge left",
+    "area": [
+     -22,
+     3.6,
+     20.4,
+     22.2
+    ],
+    "top": 33.35,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "raised roof edge from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side edge right",
+    "area": [
+     -22,
+     3.6,
+     -22.3,
+     -20.2
+    ],
+    "top": 33.42,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "raised roof edge from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     14,
+     37,
+     -14.4,
+     14.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0113,
+       0,
+       24.05
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "two-story rear part, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B end",
+    "area": [
+     37,
+     51.4,
+     -13,
+     13.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0448,
+       0,
+       24.62
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "two-story rear part, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof hatch",
+    "area": [
+     33.6,
+     45,
+     -2.2,
+     3.4
+    ],
+    "base": 21,
+    "top": {
+     "planes": [
+      [
+       0.25,
+       0,
+       21.2
+      ],
+      [
+       -0.5,
+       0,
+       48.4
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "sloped housing over the rear stair, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof hatch step",
+    "area": [
+     30,
+     33.6,
+     -2.4,
+     2.6
+    ],
+    "z": [
+     23,
+     27.4
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "store",
+    "area": [
+     -41.0,
+     -40.0,
+     -22.3,
+     22.3
+    ],
+    "top": 13.5,
+    "material": "stone",
+    "roof": "stone",
+    "overhang": 0,
+    "note": "storefront wall, front face at the City outline",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney left",
+    "area": [
+     -6.8,
+     -2,
+     17.5,
+     21.6
+    ],
+    "z": [
+     31,
+     38.9
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney right",
+    "area": [
+     -6,
+     -2.6,
+     -21.7,
+     -17.9
+    ],
+    "z": [
+     31,
+     37.65
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "front cornice",
+    "area": [
+     -42,
+     -40,
+     -22.5,
+     22.9
+    ],
+    "top": 33.85,
+    "thick": 0.9,
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "cornice slope",
+    "area": [
+     -41.5,
+     -40.2,
+     -22.1,
+     22.4
+    ],
+    "base": 32.5,
+    "top": 33.2,
+    "material": "trim",
+    "roof": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze",
+    "area": [
+     -40.55,
+     -40.2,
+     -21.6,
+     21.9
+    ],
+    "z": [
+     31.6,
+     32.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "store cornice",
+    "area": [
+     -41.45,
+     -40.2,
+     -22.6,
+     22.7
+    ],
+    "z": [
+     13.1,
+     13.8
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "store cornice bed",
+    "area": [
+     -41.2,
+     -40.2,
+     -22.4,
+     22.5
+    ],
+    "z": [
+     12.7,
+     13.1
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 1",
+    "area": [
+     -40.36,
+     -40.0,
+     20.99,
+     21.84
+    ],
+    "z": [
+     14.0,
+     15.0
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 1",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.689999999999998
+    ],
+    "z": [
+     14.0,
+     15.0
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 2",
+    "area": [
+     -40.36,
+     -40.0,
+     20.39,
+     21.84
+    ],
+    "z": [
+     15.03,
+     16.03
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 2",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.09
+    ],
+    "z": [
+     15.03,
+     16.03
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 3",
+    "area": [
+     -40.36,
+     -40.0,
+     20.99,
+     21.84
+    ],
+    "z": [
+     16.06,
+     17.06
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 3",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.689999999999998
+    ],
+    "z": [
+     16.06,
+     17.06
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 4",
+    "area": [
+     -40.36,
+     -40.0,
+     20.39,
+     21.84
+    ],
+    "z": [
+     17.09,
+     18.09
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 4",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.09
+    ],
+    "z": [
+     17.09,
+     18.09
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 5",
+    "area": [
+     -40.36,
+     -40.0,
+     20.99,
+     21.84
+    ],
+    "z": [
+     18.12,
+     19.12
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 5",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.689999999999998
+    ],
+    "z": [
+     18.12,
+     19.12
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 6",
+    "area": [
+     -40.36,
+     -40.0,
+     20.39,
+     21.84
+    ],
+    "z": [
+     19.15,
+     20.15
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 6",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.09
+    ],
+    "z": [
+     19.15,
+     20.15
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 7",
+    "area": [
+     -40.36,
+     -40.0,
+     20.99,
+     21.84
+    ],
+    "z": [
+     20.18,
+     21.18
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 7",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.689999999999998
+    ],
+    "z": [
+     20.18,
+     21.18
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 8",
+    "area": [
+     -40.36,
+     -40.0,
+     20.39,
+     21.84
+    ],
+    "z": [
+     21.21,
+     22.21
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 8",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.09
+    ],
+    "z": [
+     21.21,
+     22.21
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 9",
+    "area": [
+     -40.36,
+     -40.0,
+     20.99,
+     21.84
+    ],
+    "z": [
+     22.24,
+     23.24
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 9",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.689999999999998
+    ],
+    "z": [
+     22.24,
+     23.24
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 10",
+    "area": [
+     -40.36,
+     -40.0,
+     20.39,
+     21.84
+    ],
+    "z": [
+     23.27,
+     24.27
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 10",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.09
+    ],
+    "z": [
+     23.27,
+     24.27
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 11",
+    "area": [
+     -40.36,
+     -40.0,
+     20.99,
+     21.84
+    ],
+    "z": [
+     24.3,
+     25.3
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 11",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.689999999999998
+    ],
+    "z": [
+     24.3,
+     25.3
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 12",
+    "area": [
+     -40.36,
+     -40.0,
+     20.39,
+     21.84
+    ],
+    "z": [
+     25.33,
+     26.33
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 12",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.09
+    ],
+    "z": [
+     25.33,
+     26.33
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 13",
+    "area": [
+     -40.36,
+     -40.0,
+     20.99,
+     21.84
+    ],
+    "z": [
+     26.36,
+     27.36
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 13",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.689999999999998
+    ],
+    "z": [
+     26.36,
+     27.36
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 14",
+    "area": [
+     -40.36,
+     -40.0,
+     20.39,
+     21.84
+    ],
+    "z": [
+     27.39,
+     28.39
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 14",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.09
+    ],
+    "z": [
+     27.39,
+     28.39
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 15",
+    "area": [
+     -40.36,
+     -40.0,
+     20.99,
+     21.84
+    ],
+    "z": [
+     28.42,
+     29.42
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 15",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.689999999999998
+    ],
+    "z": [
+     28.42,
+     29.42
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 16",
+    "area": [
+     -40.36,
+     -40.0,
+     20.39,
+     21.84
+    ],
+    "z": [
+     29.45,
+     30.45
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 16",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.09
+    ],
+    "z": [
+     29.45,
+     30.45
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin left 17",
+    "area": [
+     -40.36,
+     -40.0,
+     20.99,
+     21.84
+    ],
+    "z": [
+     30.48,
+     31.48
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "quoin right 17",
+    "area": [
+     -40.36,
+     -40.0,
+     -21.54,
+     -20.689999999999998
+    ],
+    "z": [
+     30.48,
+     31.48
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "keystone 5",
+    "area": [
+     -40.4,
+     -40.0,
+     15.1,
+     15.9
+    ],
+    "z": [
+     21.45,
+     22.9
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "keystone 6",
+    "area": [
+     -40.4,
+     -40.0,
+     3.5,
+     4.3
+    ],
+    "z": [
+     21.45,
+     22.9
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "keystone 7",
+    "area": [
+     -40.4,
+     -40.0,
+     -5.5,
+     -4.7
+    ],
+    "z": [
+     21.45,
+     22.9
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "keystone 8",
+    "area": [
+     -40.4,
+     -40.0,
+     -15.5,
+     -14.7
+    ],
+    "z": [
+     21.45,
+     22.9
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left store transom",
+    "wall": "front",
+    "at": -41.0,
+    "box": [
+     2.6,
+     20.0,
+     9.35,
+     10.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "panes": 14,
+    "post": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left store window 1",
+    "wall": "front",
+    "at": -41.0,
+    "box": [
+     13.8,
+     19.8,
+     2.6,
+     8.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left store window 2",
+    "wall": "front",
+    "at": -41.0,
+    "box": [
+     2.7,
+     8.2,
+     2.6,
+     8.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left store frame top",
+    "area": [
+     -41.08,
+     -40.9,
+     2.35,
+     20.25
+    ],
+    "z": [
+     10.9,
+     11.15
+    ],
+    "material": "wall",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left store frame middle",
+    "area": [
+     -41.12,
+     -40.9,
+     2.35,
+     20.25
+    ],
+    "z": [
+     8.95,
+     9.3
+    ],
+    "material": "wall",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left store frame sill 1",
+    "area": [
+     -41.1,
+     -40.9,
+     13.600000000000001,
+     20.0
+    ],
+    "z": [
+     2.35,
+     2.6
+    ],
+    "material": "wall",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left store base 1",
+    "area": [
+     -41.07,
+     -40.9,
+     13.600000000000001,
+     20.0
+    ],
+    "z": [
+     "ground",
+     2.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left store frame sill 2",
+    "area": [
+     -41.1,
+     -40.9,
+     2.5,
+     8.399999999999999
+    ],
+    "z": [
+     2.35,
+     2.6
+    ],
+    "material": "wall",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left store base 2",
+    "area": [
+     -41.07,
+     -40.9,
+     2.5,
+     8.399999999999999
+    ],
+    "z": [
+     "ground",
+     2.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right store transom",
+    "wall": "front",
+    "at": -41.0,
+    "box": [
+     -20.5,
+     -4.6,
+     9.35,
+     10.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "panes": 16,
+    "post": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right store window 1",
+    "wall": "front",
+    "at": -41.0,
+    "box": [
+     -20.3,
+     -15.0,
+     2.6,
+     8.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right store window 2",
+    "wall": "front",
+    "at": -41.0,
+    "box": [
+     -10.3,
+     -4.8,
+     2.6,
+     8.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right store frame top",
+    "area": [
+     -41.08,
+     -40.9,
+     -20.75,
+     -4.35
+    ],
+    "z": [
+     10.9,
+     11.15
+    ],
+    "material": "wall",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right store frame middle",
+    "area": [
+     -41.12,
+     -40.9,
+     -20.75,
+     -4.35
+    ],
+    "z": [
+     8.95,
+     9.3
+    ],
+    "material": "wall",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right store frame sill 1",
+    "area": [
+     -41.1,
+     -40.9,
+     -20.5,
+     -14.8
+    ],
+    "z": [
+     2.35,
+     2.6
+    ],
+    "material": "wall",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right store base 1",
+    "area": [
+     -41.07,
+     -40.9,
+     -20.5,
+     -14.8
+    ],
+    "z": [
+     "ground",
+     2.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right store frame sill 2",
+    "area": [
+     -41.1,
+     -40.9,
+     -10.5,
+     -4.6
+    ],
+    "z": [
+     2.35,
+     2.6
+    ],
+    "material": "wall",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right store base 2",
+    "area": [
+     -41.07,
+     -40.9,
+     -10.5,
+     -4.6
+    ],
+    "z": [
+     "ground",
+     2.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "left store door",
+    "wall": "front",
+    "at": -41.0,
+    "box": [
+     8.9,
+     12.2,
+     0.9,
+     8.0
+    ],
+    "glass_from": 0.35,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right store door",
+    "wall": "front",
+    "at": -41.0,
+    "box": [
+     -14.2,
+     -11.0,
+     1.2,
+     8.3
+    ],
+    "glass_from": 0.35,
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "street door",
+    "wall": "front",
+    "at": -41.0,
+    "box": [
+     -2.6,
+     0.45,
+     1.0,
+     7.5
+    ],
+    "glass_from": 0.45,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street door transom",
+    "wall": "front",
+    "at": -41.0,
+    "box": [
+     -2.6,
+     0.45,
+     7.7,
+     9.2
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "door pediment",
+    "area": [
+     -41.55,
+     -40.8,
+     -4.5,
+     2.5
+    ],
+    "base": 10.6,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.45,
+       12.95
+      ],
+      [
+       0,
+       -0.45,
+       12.1
+      ]
+     ]
+    },
+    "material": "stone",
+    "roof": "stone",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door cornice",
+    "area": [
+     -41.55,
+     -40.9,
+     -4.5,
+     2.5
+    ],
+    "z": [
+     10.15,
+     10.7
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door bracket left",
+    "area": [
+     -41.3,
+     -40.9,
+     1.1,
+     1.9
+    ],
+    "z": [
+     7.9,
+     10.2
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door bracket right",
+    "area": [
+     -41.3,
+     -40.9,
+     -4.0,
+     -3.2
+    ],
+    "z": [
+     7.9,
+     10.2
+    ],
+    "material": "stone",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#7f6157",
+   "stone": "#cdb8a6",
+   "trim": "#eceef0",
+   "frame": "#eceef0",
+   "door": "#7c2f2a",
+   "roof": "#8c8d8e",
+   "wall": "#7c2f2a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      303,
+      203,
+      505,
+      335
+     ],
+     [
+      1066,
+      188,
+      1271,
+      324
+     ],
+     [
+      283,
+      454,
+      484,
+      603
+     ],
+     [
+      1078,
+      446,
+      1298,
+      596
+     ]
+    ],
+    "panes": [
+     1,
+     1.7,
+     1
+    ],
+    "post": 0.7,
+    "trim": "sill",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      593,
+      194,
+      750,
+      330
+     ],
+     [
+      814,
+      193,
+      976,
+      325
+     ],
+     [
+      580,
+      452,
+      746,
+      601
+     ],
+     [
+      812,
+      448,
+      982,
+      597
+     ]
+    ],
+    "panes": 2,
+    "post": 0.6,
+    "trim": "sill",
+    "door": []
+   }
+  ],
+  "blank": [
+   "left side edge left"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

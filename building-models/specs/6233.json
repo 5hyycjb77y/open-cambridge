@@ -1,0 +1,701 @@
+{
+ "address": "8 Second St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6233,
+ "lot": "20-101",
+ "building_id": "430-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   770110.7935327735,
+   2960590.22215076
+  ],
+  "x_axis_deg": -9.18932320442493,
+  "z0_navd88_ft": 21.325416666666666
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/858.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:40:20 GMT",
+    "sha256": "0a4399ce338ea5b74a4241a83617f61e1104c54b102eb56d4c5f76a02b065f27"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/858.jpg",
+    "taken": "2015-11-30",
+    "server_date": "Wed, 24 Feb 2021 18:41:59 GMT",
+    "sha256": "d8f927251dbd2e14eddb1de38e0e05b789c544d7d0db5b32825e6a1d43ac50d7"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/prop-images/845.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:56:55 GMT",
+    "sha256": "5f9bc0431fa13790f9d414e861117f31b2d00217a639017e339c20578df4236f"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/858",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1176"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 342,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.04,
+   "within_1ft": 0.977,
+   "over_3ft": 0.018,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 342,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": 0.15,
+   "within_1ft": 0.962,
+   "over_3ft": 0.018
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 632,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 35,
+   "guess": 28
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -1.8301878734359827,
+    2.46757638114079,
+    -2.621651441909479,
+    -48.29336894162219,
+    10.89784284533797,
+    9.348559455773994,
+    797.6230875001469
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 9.025199324405332,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "8 Second St",
+  "notes": [
+   "Match: the City address list gives 8 Second St to this building, and the number 8 is on the gate in the photo. The photo shows a small two-story flat-roofed house set back behind a one-story front room, between a red house and the tall cream side wall of row 6191, as the City map has it. Predicted heights of the wall foot, the porch foot and the roof edges agree with the laser within about half a foot.",
+   "Photo 1 from the 2021 assessor set is used. An older photo of the same house shows pink siding and an open porch with a sloped roof. By photo 1 the porch had been enclosed under a flat roof, new windows cut and gray shingles added. The spring 2021 laser has the flat porch roof at 11.2 ft, so it agrees with photo 1. The third photo, from the lot next door, shows row 6191 at 12 and 14 Second St.",
+   "Upstairs the old shingles are painted beige and the new ones are bare gray, in an uneven line. The model divides them at 13 ft. The front door is plain white and the double and single glazed doors are drawn as tall windows with small panes. The upper one opens onto the porch roof."
+  ],
+  "unresolved": [
+   "Photo 1 was taken during renovation. Tape and bare patches are visible, so the finished colors and trim may differ today.",
+   "The day of the photo is not known. The server dates the file February 24, 2021.",
+   "The sides and back are not in the photo. Their windows are guesses. A fence hides part of the small window at the right of the porch.",
+   "The laser returns along the porch edge are about 0.7 ft lower and up to 1 ft farther out than the edge in the photo. A gutter or later trim would explain it.",
+   "Only a small raised block remains in the laser where the older photo has a tall chimney. Drawn as a brick stub, which is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -8.8,
+    13.7,
+    21.8
+   ],
+   "A.fr": [
+    -8.8,
+    -13.8,
+    20.5
+   ],
+   "A.bl": [
+    10.2,
+    13.7,
+    21.8
+   ],
+   "A.br": [
+    10.2,
+    -13.8,
+    20.5
+   ],
+   "B.fl": [
+    -14.3,
+    4.7,
+    11.2
+   ],
+   "B.fr": [
+    -14.3,
+    -8.3,
+    11.2
+   ],
+   "B.bl": [
+    -8.8,
+    4.7,
+    11.2
+   ],
+   "B.br": [
+    -8.8,
+    -8.3,
+    11.2
+   ],
+   "c1.fl": [
+    5.3,
+    -0.8,
+    23.5
+   ],
+   "c1.fr": [
+    5.3,
+    -4.0,
+    23.5
+   ],
+   "c1.bl": [
+    7.8,
+    -0.8,
+    23.5
+   ],
+   "c1.br": [
+    7.8,
+    -4.0,
+    23.5
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      213,
+      174,
+      -8.6,
+      13.7,
+      21.7
+     ],
+     [
+      732,
+      230,
+      -8.6,
+      -13.8,
+      20.7
+     ],
+     [
+      425,
+      386,
+      -14.6,
+      4.9,
+      11.2
+     ],
+     [
+      755,
+      397,
+      -14.6,
+      -11,
+      11.2
+     ]
+    ],
+    "edges": [
+     [
+      218,
+      206,
+      211,
+      449,
+      -8.2,
+      13.35
+     ],
+     [
+      419,
+      410,
+      416,
+      627,
+      -14.3,
+      4.7
+     ],
+     [
+      937,
+      0,
+      977,
+      347,
+      -22.9,
+      -17.05
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -8.2,
+      13.35
+     ],
+     [
+      12,
+      13.35
+     ],
+     [
+      12,
+      -4.5
+     ],
+     [
+      10.1,
+      -4.5
+     ],
+     [
+      10.1,
+      -13.65
+     ],
+     [
+      -8.2,
+      -13.65
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.013,
+       0.048,
+       21.15
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.25,
+    "note": "flat roof with a slight fall to the right, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -14.3,
+     -8,
+     -11.15,
+     4.8
+    ],
+    "top": 11.2,
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.25,
+     0,
+     0.15,
+     0.3
+    ],
+    "note": "enclosed front porch, flat roof at the median of the laser returns; its right end follows the laser, 3 ft beyond the City outline",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch fascia front",
+    "area": [
+     -14.65,
+     -14.25,
+     -11.45,
+     5.0
+    ],
+    "z": [
+     10.25,
+     11.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch fascia left",
+    "area": [
+     -14.65,
+     -7.9,
+     4.75,
+     5.0
+    ],
+    "z": [
+     10.25,
+     11.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch fascia right",
+    "area": [
+     -14.65,
+     -7.9,
+     -11.45,
+     -11.1
+    ],
+    "z": [
+     10.25,
+     11.1
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch corner board left",
+    "area": [
+     -14.38,
+     -13.9,
+     4.35,
+     4.88
+    ],
+    "z": [
+     1.2,
+     10.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch corner board right",
+    "area": [
+     -14.38,
+     -13.9,
+     -11.23,
+     -10.8
+    ],
+    "z": [
+     1.2,
+     10.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch sill band",
+    "area": [
+     -14.42,
+     -14.2,
+     -11,
+     4.85
+    ],
+    "z": [
+     0.95,
+     1.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "roof edge front",
+    "area": [
+     -8.55,
+     -8.25,
+     -13.8,
+     13.6
+    ],
+    "material": "trim",
+    "top": {
+     "planes": [
+      [
+       0.013,
+       0.048,
+       21.45
+      ]
+     ]
+    },
+    "from": "photo",
+    "thick": 0.35
+   },
+   {
+    "type": "block",
+    "name": "roof stub",
+    "area": [
+     5.7,
+     7.5,
+     -3.6,
+     -1.2
+    ],
+    "z": [
+     20.5,
+     23.5
+    ],
+    "material": "brick",
+    "note": "small raised block in the laser, probably a chimney stub",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "shelf by the door",
+    "area": [
+     -14.6,
+     -14.25,
+     -7.8,
+     -5.7
+    ],
+    "z": [
+     7.0,
+     7.25
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch left side window",
+    "wall": "left",
+    "at": 4.8,
+    "box": [
+     -12.4,
+     -9.8,
+     4.1,
+     9.0
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -14.3,
+    "px": [
+     "photo-1",
+     579,
+     443,
+     636,
+     605
+    ],
+    "glass_from": 0.91,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#b3aaa0",
+   "trim": "#e9e9eb",
+   "frame": "#26282c",
+   "door": "#e6e6e8",
+   "roof": "#77787a",
+   "brick": "#7a4e44"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      304,
+      254,
+      381,
+      354
+     ]
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      597,
+      277,
+      652,
+      331
+     ]
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      659,
+      281,
+      723,
+      367
+     ]
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      448,
+      270,
+      508,
+      386
+     ]
+    ],
+    "grid": [
+     2,
+     5
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      213,
+      451,
+      339,
+      611
+     ]
+    ],
+    "grid": [
+     2,
+     5
+    ],
+    "style": "casement",
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      451,
+      433,
+      538,
+      551
+     ]
+    ],
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      682,
+      435,
+      744,
+      502
+     ]
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     13,
+     30
+    ],
+    "color": "#c9c3b7"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.0
+    ],
+    "color": "#4a4744"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1.0
+    ],
+    "color": "#4a4744"
+   }
+  ],
+  "blank": [
+   "left B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

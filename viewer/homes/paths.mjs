@@ -8,23 +8,30 @@ import { local, point } from "./frame.mjs";
 import { perimeterRadius } from "./streets.mjs";
 import { pathHeight } from "./grade.mjs";
 import { maxSpan } from "./scope.mjs";
+import { circlePoint } from "./circle-shell.mjs";
 
 const walks = new WeakMap();
 const concrete = new Color(0xeee8df);
 
-function sidewalk(streets, f, half, limit, drive, edge) {
+function hasEdge(streets, layer, X, Y, edge) {
+  if (edge.length!==4) return false;
+  for (const poly of entryObstacles(streets,X,Y)) {
+    if (!layer?.includes(poly)) continue;
+    const ring=poly[0];
+    for (let i=0;i<ring.length;i+=2)
+      if (edge.every((v,j)=>v===ring[(i+j)%ring.length])) return true;
+  }
+  return false;
+}
+
+function sidewalk(streets, f, half, limit, drive, edge, road) {
   if (edge) {
-    // A long garden walk must still end on the same surveyed edge
-    // of the sidewalk. Never extend to a different ground polygon.
+    // One front on Brattle Circle meets the paved turnaround directly.
+    // For that landing and the long garden walks require the exact edge
+    // in its original layer. Never switch to another ground polygon.
+    const layer=road ? streets.roads : streets.walks;
     const [X,Y]=point(f,0,limit/2);
-    for (const poly of entryObstacles(streets,X,Y)) {
-      if (!streets.walks.includes(poly)) continue;
-      const ring=poly[0];
-      for (let i=0;i<ring.length;i+=2) {
-        if (edge.length===4 && edge.every((v,j)=>v===ring[(i+j)%ring.length]))
-          return meeting(f,half,limit,[[edge]]);
-      }
-    }
+    if (hasEdge(streets,layer,X,Y,edge)) return meeting(f,half,limit,[[edge]]);
     return;
   }
   // A photographed court entrance may face a private drive. Look for
@@ -90,7 +97,7 @@ export function approach(streets, parcel, lines, faces, frame, x, start, width, 
   // a canopy. Keep all parcel, wall, fence and clearance tests.
   const half = Math.min(width/2-.08,lobby ? 4 : 2.37);
   const garden=lobby?.garden, limit=garden ? 55 : lobby ? 18.9 : 17;
-  const edge = sidewalk(streets,f,half,limit,lobby?.drive,garden?.edge);
+  const edge = sidewalk(streets,f,half,limit,lobby?.drive,lobby?.road ?? garden?.edge,lobby?.road);
   if (!edge) return;
   const near = Math.min(edge.left,edge.right), far = Math.max(edge.left,edge.right);
   if (near-start < .39 || far-start > (lobby ? limit : 12.8)) return;
@@ -149,10 +156,51 @@ function gardenPath(paving,frame,pts,bands) {
   paving.kind=0;
 }
 
+// The 2021, 2023 and 2026 flights show a straight path past the bay,
+// unlike the earlier site plan. Estimate the last turn in tree shadow
+// between the two houses and stop at the open side of the cottage stair.
+// Break the long run into short strips so each follows Walk's grade.
+export function circleWalk(streets, parcel, lines, {frame,stair}, next) {
+  const road=[-79444,-9137,-79550,-9271];
+  const [x,y]=circlePoint(47.84,-7.1);
+  if (!hasEdge(streets,streets.roads,x,y,road)) return;
+  const joints=[
+    [46.08,-5.72,49.6,-8.66], [46.08,5,49.6,5], [46.08,17,49.6,17],
+    [46.08,29,49.6,29], [46.08,40.38,49.6,42.82], [39.01,43.01,41.49,45.85],
+    [36.03,48.64,38.13,52.16], [34.4,48.64,34.4,52.16],
+  ].map(([a,b,c,d])=>[circlePoint(a,b),circlePoint(c,d)]);
+  for (const [i,[X,Y]] of joints.at(-1).entries()) {
+    const [a,b]=point(frame,stair.x+(i-.5)*stair.width,stair.run);
+    if (Math.hypot(X-a,Y-b)>.02) return;
+  }
+  const strips=[];
+  for (let i=1;i<joints.length;i++) {
+    const strip=[...joints[i-1],joints[i][1],joints[i][0]];
+    // Align each clearance rectangle with the outside of its turn.
+    // A single box aligned with the stair also includes the neighboring eave.
+    const [ox,oy]=strip[1], [dx,dy]=strip[2], span=Math.hypot(dx-ox,dy-oy);
+    const axis={X:ox,Y:oy,u:(dx-ox)/span,v:(dy-oy)/span};
+    const uv=strip.map(p=>local(axis,...p)), u=uv.map(p=>p[0]), v=uv.map(p=>p[1]);
+    const l=Math.min(...u), r=Math.max(...u), a=Math.min(...v), b=Math.max(...v);
+    const [X,Y]=point(axis,(l+r)/2), f={...axis,X,Y}, half=(r-l)/2;
+    const [cx,cy]=point(f,0,a).map(t=>t*10);
+    if (!parcel[8].some(poly=>insideRing(poly[0],cx,cy) &&
+        !poly.slice(1).some(h=>insideRing(h,cx,cy)) &&
+        !poly.some(ring=>crosses(f,ring,half,a,b,0,true)))) return;
+    if (next?.hit(f,-half,half,.05,a,b)) return;
+    for (const [,,,,id,kind,width,path] of lines) {
+      const pad=perimeterRadius(id,kind,width);
+      if (crosses(f,path,half+pad,a-pad,b+pad)) return;
+    }
+    strips.push(strip);
+  }
+  return strips;
+}
+
 export function paths(streets, lots, ground, walk, x, y, range) {
   const paving = new Batch(walk);
   paving.alignSlabs = true;
-  let court;
+  let court, turnaround, cottage;
   let lines;
   function nearby() {
     // Distance is to the nearest point of the building box. Include
@@ -162,16 +210,40 @@ export function paths(streets, lots, ground, walk, x, y, range) {
   return {
     nearby,
     add(b, faces, site, study, next) {
+      if (study?.threshold) {
+        const axis=[study.frame.u,study.frame.v];
+        const ring=points=>points.flat().map(v=>v*10);
+        paving.types ??= new Array(paving.pos.length/3).fill(0);
+        paving.kind=1;
+        paving.plane([ring(study.threshold)],.314,concrete,axis);
+        if (study.gardenWalk) {
+          const [path,border,bed]=study.gardenWalk.map(ring);
+          paving.plane([border,bed],pathHeight,new Color(0xe5dac4),axis);
+          paving.kind=2;
+          paving.plane([path,border],pathHeight,new Color(0xc58e74),axis);
+          paving.kind=4;
+          paving.plane([bed],pathHeight,new Color(0x795d44),axis);
+        }
+        paving.kind=0;
+        return;
+      }
+      if (study?.landing)
+        paving.plane([study.landing.flat().map(v=>v*10)],pathHeight,concrete);
       if (study?.apron) {
         paving.plane([study.apron.flat().map(v=>v*10)],.314,concrete);
         return;
       }
       if (!study?.stair && !study?.walk && !site) return;
       const p = lots[b[5][0][0]];
+      if (study?.stair && b[4]===8007 && p[1]==="246A-59") {
+        cottage={study,p,next};
+        return;
+      }
       if (study?.walk) {
         const {x,run,width,garden}=study.walk;
         const runs=garden ? visibleRuns(streets.perimeters,study.frame.X,study.frame.Y,90) : nearby();
         const pts=approach(streets,p,runs,faces,study.frame,x,run,width,next,study.walk);
+        if (pts && b[4]===8015 && p[1]==="246A-59") turnaround=p;
         if (pts && garden?.bands) return gardenPath(paving,study.frame,pts,garden.bands);
         if (pts) paving.plane([pts.flat().map(v=>v*10)],pathHeight,
           study.walk.concrete ? concrete : new Color(0xc88c70));
@@ -190,6 +262,12 @@ export function paths(streets, lots, ground, walk, x, y, range) {
       }
     },
     finish() {
+      if (turnaround && cottage?.p===turnaround) {
+        const {study,p,next}=cottage;
+        const lines=[...visibleRuns(streets.perimeters,study.frame.X,study.frame.Y,75)];
+        const lane=circleWalk(streets,p,lines,study,next);
+        for (const strip of lane ?? []) paving.plane([strip.flat().map(v=>v*10)],pathHeight,concrete);
+      }
       // The red pavers end at the open apron. The court narrows
       // toward the west fence. Only lay it when both elevations are
       // present, continuing across the named access lane on this lot.

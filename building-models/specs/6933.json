@@ -1,0 +1,1425 @@
+{
+ "address": "11 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6933,
+ "lot": "22-31",
+ "building_id": "369-23",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768842.2223903574,
+   2961089.809355713
+  ],
+  "x_axis_deg": 170.31568604248724,
+  "z0_navd88_ft": 9.022291666666666
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/946.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:36:21 GMT",
+    "sha256": "917d4cdbd9628d26ec0826af4c66ce1c4ce80e3fa0f1add8dd12d3087ab5eed5"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/946",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-3FAM"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2160"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 938,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.01,
+   "within_1ft": 0.994,
+   "over_3ft": 0.005,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 938,
+   "covered": 1.0,
+   "median_ft": 0.62,
+   "bias_ft": 0.62,
+   "within_1ft": 0.98,
+   "over_3ft": 0.02
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 724,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 85,
+   "guess": 63
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1724516147816122,
+    -0.6375433106405709,
+    0.7333075841457083,
+    -35.2195470363806,
+    -24.015930637884953,
+    4.607163331543523,
+    1393.8675758451661
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.384502992398125,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "11 Fifth St",
+  "notes": [
+   "Match: lot 22-31 has two buildings and one photo. The photo shows the front one, row 6933 (369-23), number 11: three stories, nearly flat roof at 31 ft, a front wall that stops at a cornice at 23.5 ft and an entry hood at 12.7 ft, all measured by the laser. The rear cottage, row 6948 (369-22), 11-1/2, shows behind it at the right with its dormer.",
+   "Camera check: solved without the rear cottage, its dormer lands within 0.4 to 0.6 ft of its laser place. Solved without the entry hood, the hood lands within 0.5 to 0.8 ft.",
+   "The photo is undated. The copy on the server is from May 2019 and the trees are in leaf. Nothing seen contradicts the 2021 laser.",
+   "The two paired windows on the upper right side are partly behind the fire escapes. Their lower right corners were read through the bars."
+  ],
+  "unresolved": [
+   "The left and back walls are not in the photo. Their windows are guesses.",
+   "Leaves hide most of the set back third floor front. Parts of white window frames show, so three windows were placed above those below. Their size and any dormer around them are guesses, as is the wall finish there.",
+   "The entry is an open recess. The photo shows its paneled side but not the door leaf, so a plain panel fills the opening at the front wall.",
+   "Fire escape depth and ladder positions were read from the photo on the right wall and may be off by half a foot. The ladders are drawn straight and simplified.",
+   "The chimney is from the laser only. Its brick is a guess. The heads of two second floor front windows are behind leaves."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.8,
+    11.5,
+    31.2
+   ],
+   "A.fr": [
+    -17.8,
+    -11.5,
+    31.2
+   ],
+   "A.bl": [
+    17.7,
+    11.5,
+    31.2
+   ],
+   "A.br": [
+    17.7,
+    -11.5,
+    31.2
+   ],
+   "c1.fl": [
+    -4.5,
+    10.0,
+    38.8
+   ],
+   "c1.fr": [
+    -4.5,
+    6.4,
+    38.8
+   ],
+   "c1.bl": [
+    1.9,
+    10.0,
+    38.8
+   ],
+   "c1.br": [
+    1.9,
+    6.4,
+    38.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1326,
+      266,
+      17.7,
+      -11.7,
+      30.6
+     ],
+     [
+      1460,
+      1095,
+      17,
+      -11.1,
+      0.05
+     ],
+     [
+      73,
+      692,
+      -19.6,
+      9.8,
+      12.6
+     ],
+     [
+      219,
+      634,
+      -19.6,
+      3.2,
+      12.7
+     ],
+     [
+      334,
+      652,
+      -17,
+      3.2,
+      12.95
+     ],
+     [
+      1421,
+      567,
+      32.03,
+      -9.44,
+      21.7
+     ],
+     [
+      1467,
+      584,
+      32.0,
+      -11.84,
+      20.0
+     ]
+    ],
+    "edges": [
+     [
+      794,
+      62,
+      876,
+      1151,
+      -17,
+      -11.1
+     ],
+     [
+      1319,
+      281,
+      1454,
+      1028,
+      17,
+      -11.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -4.5,
+     1.9,
+     6.4,
+     10.0
+    ],
+    "z": [
+     28.2,
+     38.8
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -15.6,
+     17,
+     -11.1,
+     11.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.28,
+       0,
+       35.15
+      ],
+      [
+       0.004,
+       -0.018,
+       31.25
+      ],
+      [
+       -0.03,
+       -0.018,
+       31.45
+      ],
+      [
+       -0.12,
+       -0.01,
+       32.75
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1.6,
+     0.5,
+     0.4,
+     0.4
+    ],
+    "note": "nearly flat roof, planes fitted to laser returns; the front overhang is the upper cornice of the mansard",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front",
+    "area": [
+     -17,
+     -15.6,
+     -11.1,
+     11.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.3,
+       0,
+       28.8
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0,
+     0.3,
+     0.3
+    ],
+    "note": "front wall ends at a cornice at 23.5 ft, the third floor is set back behind it: laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "corner board front right",
+    "area": [
+     -17.1,
+     -16.5,
+     -11.2,
+     -10.6
+    ],
+    "z": [
+     2.2,
+     23.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board back right",
+    "area": [
+     16.5,
+     17.1,
+     -11.2,
+     -10.9
+    ],
+    "z": [
+     1.6,
+     30
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board front left",
+    "area": [
+     -17.1,
+     -16.6,
+     10.7,
+     11.2
+    ],
+    "z": [
+     2.2,
+     23.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table front",
+    "area": [
+     -17.15,
+     -16.9,
+     -11.2,
+     3.4
+    ],
+    "z": [
+     1.9,
+     2.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table right",
+    "area": [
+     -17.1,
+     17.1,
+     -11.2,
+     -11
+    ],
+    "z": [
+     1.6,
+     2.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave board right",
+    "area": [
+     -15.5,
+     17.1,
+     -11.25,
+     -11
+    ],
+    "z": [
+     29.8,
+     30.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze front",
+    "area": [
+     -17.15,
+     -16.9,
+     -11.1,
+     11.1
+    ],
+    "z": [
+     22.2,
+     23.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood",
+    "area": [
+     -19.6,
+     -16.9,
+     3.1,
+     9.8
+    ],
+    "z": [
+     12.1,
+     12.75
+    ],
+    "material": "trim",
+    "note": "height and depth from laser returns, form from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry pilaster left",
+    "area": [
+     -17.3,
+     -16.9,
+     8.6,
+     9.3
+    ],
+    "z": [
+     1.8,
+     12.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry pilaster right",
+    "area": [
+     -17.3,
+     -16.9,
+     3.4,
+     4.1
+    ],
+    "z": [
+     1.8,
+     12.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry frieze",
+    "area": [
+     -17.25,
+     -16.9,
+     4.1,
+     8.6
+    ],
+    "z": [
+     10.4,
+     12.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left 1",
+    "area": [
+     -19.2,
+     -17.2,
+     8.75,
+     9.1
+    ],
+    "z": [
+     11.4,
+     12.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left 2",
+    "area": [
+     -18.4,
+     -17.2,
+     8.75,
+     9.1
+    ],
+    "z": [
+     10.6,
+     11.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left 3",
+    "area": [
+     -17.8,
+     -17.2,
+     8.75,
+     9.1
+    ],
+    "z": [
+     9.4,
+     10.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right 1",
+    "area": [
+     -19.2,
+     -17.2,
+     3.6,
+     3.95
+    ],
+    "z": [
+     11.4,
+     12.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right 2",
+    "area": [
+     -18.4,
+     -17.2,
+     3.6,
+     3.95
+    ],
+    "z": [
+     10.6,
+     11.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket right 3",
+    "area": [
+     -17.8,
+     -17.2,
+     3.6,
+     3.95
+    ],
+    "z": [
+     9.4,
+     10.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -17.3,
+    "z": 2.5,
+    "span": [
+     3.4,
+     9.2
+    ],
+    "count": 3,
+    "run": 0.95,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fire escape upper platform",
+    "area": [
+     -2.2,
+     1.8,
+     -13.7,
+     -11
+    ],
+    "z": [
+     22.3,
+     22.5
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape upper rail 1",
+    "line": [
+     [
+      -2.1,
+      -11.1,
+      22.5
+     ],
+     [
+      -2.1,
+      -13.6,
+      22.5
+     ]
+    ],
+    "h": 3.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape upper rail 2",
+    "line": [
+     [
+      -2.1,
+      -13.6,
+      22.5
+     ],
+     [
+      1.7,
+      -13.6,
+      22.5
+     ]
+    ],
+    "h": 3.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape upper rail 3",
+    "line": [
+     [
+      1.7,
+      -13.6,
+      22.5
+     ],
+     [
+      1.7,
+      -11.1,
+      22.5
+     ]
+    ],
+    "h": 3.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fire escape upper strut 1",
+    "area": [
+     -2.1,
+     -1.9,
+     -11.3,
+     -11
+    ],
+    "z": [
+     20.5,
+     22.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fire escape upper strut 2",
+    "area": [
+     1.5,
+     1.7000000000000002,
+     -11.3,
+     -11
+    ],
+    "z": [
+     20.5,
+     22.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fire escape lower platform",
+    "area": [
+     -3.5,
+     2.0,
+     -13.7,
+     -11
+    ],
+    "z": [
+     13.0,
+     13.2
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape lower rail 1",
+    "line": [
+     [
+      -3.4,
+      -11.1,
+      13.2
+     ],
+     [
+      -3.4,
+      -13.6,
+      13.2
+     ]
+    ],
+    "h": 3.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape lower rail 2",
+    "line": [
+     [
+      -3.4,
+      -13.6,
+      13.2
+     ],
+     [
+      1.9,
+      -13.6,
+      13.2
+     ]
+    ],
+    "h": 3.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape lower rail 3",
+    "line": [
+     [
+      1.9,
+      -13.6,
+      13.2
+     ],
+     [
+      1.9,
+      -11.1,
+      13.2
+     ]
+    ],
+    "h": 3.2,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fire escape lower strut 1",
+    "area": [
+     -3.4,
+     -3.1999999999999997,
+     -11.3,
+     -11
+    ],
+    "z": [
+     11.2,
+     13.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fire escape lower strut 2",
+    "area": [
+     1.7,
+     1.9000000000000001,
+     -11.3,
+     -11
+    ],
+    "z": [
+     11.2,
+     13.1
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder lower side 1",
+    "area": [
+     -4.57,
+     -4.43,
+     -11.5,
+     -11.05
+    ],
+    "z": [
+     5.7,
+     16
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder lower side 2",
+    "area": [
+     -3.32,
+     -3.18,
+     -11.5,
+     -11.05
+    ],
+    "z": [
+     5.7,
+     16
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder lower rung 1",
+    "area": [
+     -4.5,
+     -3.25,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     6.2,
+     6.28
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder lower rung 2",
+    "area": [
+     -4.5,
+     -3.25,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     7.300000000000001,
+     7.380000000000001
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder lower rung 3",
+    "area": [
+     -4.5,
+     -3.25,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     8.4,
+     8.48
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder lower rung 4",
+    "area": [
+     -4.5,
+     -3.25,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     9.5,
+     9.58
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder lower rung 5",
+    "area": [
+     -4.5,
+     -3.25,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     10.600000000000001,
+     10.68
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder lower rung 6",
+    "area": [
+     -4.5,
+     -3.25,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     11.7,
+     11.780000000000001
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder lower rung 7",
+    "area": [
+     -4.5,
+     -3.25,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     12.8,
+     12.88
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder lower rung 8",
+    "area": [
+     -4.5,
+     -3.25,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     13.900000000000002,
+     13.98
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder lower rung 9",
+    "area": [
+     -4.5,
+     -3.25,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     15.0,
+     15.080000000000002
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper side 1",
+    "area": [
+     -3.77,
+     -3.6300000000000003,
+     -11.5,
+     -11.05
+    ],
+    "z": [
+     13,
+     27.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper side 2",
+    "area": [
+     -2.52,
+     -2.3800000000000003,
+     -11.5,
+     -11.05
+    ],
+    "z": [
+     13,
+     27.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 1",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     13.5,
+     13.58
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 2",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     14.6,
+     14.68
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 3",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     15.7,
+     15.780000000000001
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 4",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     16.8,
+     16.88
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 5",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     17.9,
+     17.98
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 6",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     19.0,
+     19.08
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 7",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     20.1,
+     20.18
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 8",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     21.200000000000003,
+     21.28
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 9",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     22.3,
+     22.380000000000003
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 10",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     23.4,
+     23.48
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 11",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     24.5,
+     24.58
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 12",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     25.6,
+     25.68
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "ladder upper rung 13",
+    "area": [
+     -3.7,
+     -2.45,
+     -11.45,
+     -11.38
+    ],
+    "z": [
+     26.700000000000003,
+     26.78
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry",
+    "wall": "front",
+    "at": -17,
+    "px": [
+     "photo-0",
+     198,
+     789,
+     289,
+     1151
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "third floor window 1",
+    "wall": "front",
+    "at": -15.6,
+    "box": [
+     4.6,
+     7.8,
+     25,
+     29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "third floor window 2",
+    "wall": "front",
+    "at": -15.6,
+    "box": [
+     -1.6,
+     1.6,
+     25,
+     29
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "third floor window 3",
+    "wall": "front",
+    "at": -15.6,
+    "box": [
+     -8.6,
+     -5.4,
+     25,
+     29
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#ac9f8f",
+   "trim": "#e9ecee",
+   "frame": "#e9ecee",
+   "door": "#c3cdca",
+   "roof": "#77787a",
+   "metal": "#2c3238",
+   "concrete": "#a5a096",
+   "brick": "#7a5148"
+  },
+  "openings": [
+   {
+    "on": "front front",
+    "px": [
+     [
+      370,
+      718,
+      464,
+      1007
+     ],
+     [
+      591,
+      667,
+      742,
+      994
+     ],
+     [
+      230,
+      418,
+      297,
+      603
+     ],
+     [
+      373,
+      353,
+      465,
+      539
+     ],
+     [
+      586,
+      234,
+      714,
+      443
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1103,
+      74,
+      1214,
+      294
+     ],
+     [
+      1141,
+      373,
+      1263,
+      612
+     ],
+     [
+      1200,
+      745,
+      1324,
+      953
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.8
+    ],
+    "color": "#a5a096"
+   },
+   {
+    "on": "front",
+    "z": [
+     -5,
+     1.8
+    ],
+    "color": "#a5a096"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

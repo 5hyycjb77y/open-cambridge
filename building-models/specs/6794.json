@@ -1,0 +1,891 @@
+{
+ "address": "109 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6794,
+ "lot": "22-66",
+ "building_id": "393-24",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768931.816103092,
+   2960963.9408305334
+  ],
+  "x_axis_deg": 80.38165380779387,
+  "z0_navd88_ft": 13.320183333333153
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/963.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:11:21 GMT",
+    "sha256": "ee8e7d67a6a92b12bac860556659064fed751f0a8cbd3791afd0557e59542111"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/1000.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:22:54 GMT",
+    "sha256": "7ae3d03cd2ce88bb16d6b7dd6082c903b635cb39c670e2bf81cee644c93c54ac"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/963",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2100"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1867,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.978,
+   "over_3ft": 0.017,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1867,
+   "covered": 0.966,
+   "median_ft": 0.39,
+   "bias_ft": 0.25,
+   "within_1ft": 0.925,
+   "over_3ft": 0.012
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1215,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 23,
+   "photo": 43,
+   "guess": 9
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2608424882831974,
+    -0.7019608376534028,
+    0.9420808254630602,
+    -57.2158781409713,
+    -16.946700894938964,
+    6.415679825239859,
+    1456.8104074665512
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.328242139597749,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "109 Gore St",
+  "notes": [
+   "Match: the photo shows a narrow gable front, a shed dormer on the right slope, a chimney right behind it, a higher flat-roofed rear part and two more chimneys along the right side. The 2021 laser has every one of these at the same place. The photo of assessor account 1000 shows the brick building next door (105 Gore St, row 6828), not this house.",
+   "The City footprint has a strip at the back right (x 8 to 30) where the laser found only ground, so it is left out.",
+   "The 2021 photo of 16 Fifth St (assessor account 965, row 6804) shows this house from behind. Its camera, solved with the row 6804 model, puts the rear corner about 12 px from where the laser has it. That photo shows a back wall without windows, and near the back corner of the left side one window on each floor under a white cornice."
+  ],
+  "unresolved": [
+   "The dormer window is set in feet. Its sight lines land about 2 ft behind the dormer the laser measured, because that small face is seen almost edge on. Its width is therefore approximate.",
+   "The cellar window is cut off by the bottom of the photo, so its lower edge is approximate.",
+   "The concrete foundation is seen on the front and the first part of the right side. It is carried around the rest as a guess.",
+   "Most of the left side is in no photo. Its windows are guesses, except the two at the back corner. The rest of the rear part's left wall is drawn plain because it is unseen, not because it is known to be blank. The two at the corner are cut off by the house in front, so their width and the lower window's sill are guesses.",
+   "The low lean-to on the left at the back is in the laser returns only. A fence hides it in the photo.",
+   "The roof covering is not visible, so its color is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -34.5,
+    9.6,
+    16.2
+   ],
+   "A.fr": [
+    -34.5,
+    -9.4,
+    16.0
+   ],
+   "A.bl": [
+    -2.2,
+    9.6,
+    16.2
+   ],
+   "A.br": [
+    -2.2,
+    -9.4,
+    16.0
+   ],
+   "A.r0": [
+    -34.5,
+    0.3,
+    23.0
+   ],
+   "A.r1": [
+    -2.2,
+    0.3,
+    23.0
+   ],
+   "B.fl": [
+    -2.2,
+    9.6,
+    22.8
+   ],
+   "B.fr": [
+    -2.2,
+    -9.4,
+    21.9
+   ],
+   "B.bl": [
+    30.0,
+    9.6,
+    22.8
+   ],
+   "B.br": [
+    30.0,
+    -9.4,
+    21.9
+   ],
+   "d1.fl": [
+    -19.1,
+    -1.8,
+    22.5
+   ],
+   "d1.fr": [
+    -19.1,
+    -8.9,
+    22.1
+   ],
+   "d1.bl": [
+    -14.8,
+    -1.8,
+    22.5
+   ],
+   "d1.br": [
+    -14.8,
+    -8.9,
+    22.1
+   ],
+   "c2.fl": [
+    -9.4,
+    9.4,
+    21.1
+   ],
+   "c2.fr": [
+    -9.4,
+    4.4,
+    21.1
+   ],
+   "c2.bl": [
+    -4.4,
+    9.4,
+    21.1
+   ],
+   "c2.br": [
+    -4.4,
+    4.4,
+    21.1
+   ],
+   "c3.fl": [
+    -8.2,
+    -5.8,
+    23.8
+   ],
+   "c3.fr": [
+    -8.2,
+    -8.7,
+    23.8
+   ],
+   "c3.bl": [
+    -4.5,
+    -5.8,
+    23.8
+   ],
+   "c3.br": [
+    -4.5,
+    -8.7,
+    23.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      615,
+      49,
+      -35.2,
+      0.3,
+      23.2
+     ],
+     [
+      1220,
+      330,
+      -19,
+      -8.6,
+      22.05
+     ],
+     [
+      1287,
+      391,
+      -7.9,
+      -8.6,
+      23.8
+     ],
+     [
+      1300,
+      420,
+      -4.7,
+      -8.6,
+      23.8
+     ],
+     [
+      1338,
+      514,
+      -1.4,
+      -9.5,
+      21.9
+     ],
+     [
+      1418,
+      647,
+      32,
+      -9.5,
+      21.9
+     ],
+     [
+      1332,
+      412,
+      5.4,
+      -8.2,
+      27.6
+     ]
+    ],
+    "edges": [
+     [
+      1015,
+      441,
+      1015,
+      1161,
+      -34.3,
+      -8.7
+     ],
+     [
+      262,
+      599,
+      233,
+      959,
+      -34.3,
+      9.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -34.3,
+     -0.9,
+     -8.7,
+     9.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.005,
+       -0.756,
+       23.33
+      ],
+      [
+       -0.003,
+       0.752,
+       22.87
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0,
+     0.8,
+     0.8
+    ],
+    "note": "gable, both slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -1,
+     31.2,
+     -8.7,
+     10.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.001,
+       0.048,
+       22.37
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.4,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "nearly flat roof falling to the right, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -18.7,
+     -15.2,
+     -8.3,
+     -1.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.007,
+       0.084,
+       22.66
+      ]
+     ]
+    },
+    "material": "dorm",
+    "roof": "roof",
+    "overhang": 0.3,
+    "base": 15.6,
+    "note": "shed dormer, roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     -9.1,
+     -4.8,
+     2.5,
+     9.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.65,
+       0,
+       25.6
+      ],
+      [
+       -0.8,
+       0,
+       15.72
+      ]
+     ]
+    },
+    "material": "dorm",
+    "roof": "roof",
+    "overhang": 0.3,
+    "base": 15.8,
+    "note": "small gabled dormer, slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 3",
+    "area": [
+     -20.4,
+     -12.6,
+     9,
+     12.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.008,
+       -0.569,
+       18.68
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "lean-to, roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left shed",
+    "area": [
+     9.8,
+     21.1,
+     10,
+     14
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.02,
+       -0.36,
+       15.75
+      ],
+      [
+       0.3,
+       0,
+       6.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "low lean-to measured by the laser; the City footprint does not have it",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -7.9,
+     -4.7,
+     -8.6,
+     -6.1
+    ],
+    "z": [
+     15,
+     23.8
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.8,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     5.4,
+     7.6,
+     -8.2,
+     -6.3
+    ],
+    "z": [
+     21,
+     27.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 3",
+    "area": [
+     24.8,
+     26.4,
+     -8.2,
+     -6.7
+    ],
+    "z": [
+     21,
+     27.7
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "flue",
+    "at": [
+     [
+      25.8,
+      -7.3
+     ]
+    ],
+    "d": 0.6,
+    "z": [
+     27.7,
+     30.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "rake boards",
+    "area": [
+     -35.27,
+     -34.3,
+     -9.55,
+     10.25
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.005,
+       -0.756,
+       23.28
+      ],
+      [
+       -0.003,
+       0.752,
+       22.82
+      ]
+     ]
+    },
+    "thick": 1.35,
+    "material": "cornice",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "right cornice",
+    "area": [
+     -35.2,
+     -0.9,
+     -9.55,
+     -8.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       0.752,
+       22.8
+      ]
+     ]
+    },
+    "thick": 1.0,
+    "material": "cornice",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "right cornice B",
+    "area": [
+     -1.3,
+     31.9,
+     -9.55,
+     -8.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.001,
+       0.048,
+       22.3
+      ]
+     ]
+    },
+    "thick": 1.0,
+    "material": "cornice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice return right",
+    "area": [
+     -35.2,
+     -34.3,
+     -9.5,
+     -6.7
+    ],
+    "z": [
+     14.8,
+     16
+    ],
+    "material": "cornice",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice return left",
+    "area": [
+     -35.2,
+     -34.3,
+     7.6,
+     10.2
+    ],
+    "z": [
+     14.8,
+     16
+    ],
+    "material": "cornice",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer window",
+    "wall": "right",
+    "at": -8.3,
+    "box": [
+     -18.2,
+     -15.7,
+     17.5,
+     21.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left rear window up",
+    "wall": "left",
+    "at": 10.3,
+    "box": [
+     27.6,
+     30.5,
+     14,
+     19.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left rear window down",
+    "wall": "left",
+    "at": 10.3,
+    "box": [
+     27.4,
+     30.3,
+     4.2,
+     9.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "left cornice B",
+    "area": [
+     -1.3,
+     31.9,
+     10.3,
+     11.05
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.001,
+       0.048,
+       22.3
+      ]
+     ]
+    },
+    "thick": 1.0,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "cellar window",
+    "wall": "front",
+    "at": -34.3,
+    "box": [
+     -5,
+     -2.5,
+     1.1,
+     2.2
+    ],
+    "style": "casement",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#55382f",
+   "dorm": "#8d8580",
+   "trim": "#e6e6e6",
+   "frame": "#dfe0e2",
+   "brick": "#8a4a3c",
+   "roof": "#6d6a68",
+   "cornice": "#b0a69c"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      412,
+      343,
+      535,
+      566
+     ],
+     [
+      665,
+      287,
+      811,
+      541
+     ],
+     [
+      380,
+      676,
+      507,
+      923
+     ],
+     [
+      636,
+      669,
+      790,
+      947
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1228,
+      757,
+      1255,
+      955
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right B",
+    "px": [
+     [
+      1377,
+      624,
+      1388,
+      738
+     ],
+     [
+      1383,
+      833,
+      1391,
+      927
+     ],
+     [
+      1397,
+      842,
+      1407,
+      923
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.3
+    ],
+    "color": "#a39e90"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.3
+    ],
+    "color": "#a39e90"
+   },
+   {
+    "on": "bay 3",
+    "z": [
+     -5,
+     2.3
+    ],
+    "color": "#a39e90"
+   },
+   {
+    "on": "left shed",
+    "z": [
+     -5,
+     2.3
+    ],
+    "color": "#a39e90"
+   }
+  ],
+  "blank": [
+   "back B",
+   "left B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

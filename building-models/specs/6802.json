@@ -1,0 +1,599 @@
+{
+ "address": "95 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6802,
+ "lot": "22-115",
+ "building_id": "393-23",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769095.7065031441,
+   2960981.746482758
+  ],
+  "x_axis_deg": 80.35703299906854,
+  "z0_navd88_ft": 11.811000000000075
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/976.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:04:57 GMT",
+    "sha256": "fcb9beb97146b3fd9c6d9468dba72ed3ae82890036b6b2eccb03720a286edd53"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/976",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-3FAM"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3402"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1933,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.05,
+   "within_1ft": 0.988,
+   "over_3ft": 0.008,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1933,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": 0.16,
+   "within_1ft": 0.995,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1335,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 14,
+   "guess": 2,
+   "photo": 20
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "95 Gore St, rear building",
+  "notes": [
+   "Match: photo 976 is attached to rows 6749 and 6802. The gray gable-front house that fills it is row 6749. At the left edge, behind that house, the photo shows two white wings with a narrow court between them. That is this building: the City outline is a U with a 6 ft court open toward the camera. City address points put 2, 3 and 4 Cresto Ter here.",
+   "The part that shows was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/976.jpg (SHA-256 fcb9beb97146b3fd9c6d9468dba72ed3ae82890036b6b2eccb03720a286edd53, date unknown). The camera was solved outside the kit from row 6749 plus one eave corner of this building.",
+   "Proof: with that camera, two points not used in the fit land close. The eave corner of the left wing misses by 4 px and the back corner of the court roof by 9 px (1300 px wide, about 12 px to a foot here). The front edge of the balcony comes out at 15.1 ft, where the laser has returns at 15.2 to 15.8 ft.",
+   "With the camera of row 6749 alone the same corners miss by 16 to 28 px.",
+   "The roof, the small raised roofs, the chimney and the flat entry roof come from laser returns."
+  ],
+  "unresolved": [
+   "Only the court and a strip of each wing front are in the photo. The rest of the front, both outer sides and the back are unseen. They are drawn plain, not known to be blank.",
+   "The entry below the flat roof is in shade behind a pole and plants. Its depth and steps are not settled, and the steps are left out.",
+   "The court side of the left wing faces away from the camera and is unseen.",
+   "Two windows on the court side of the right wing are seen almost edge-on: places within about 2 ft, widths assumed.",
+   "The walls are taken as 0.8 ft inside the City outline, which follows the roof."
+  ],
+  "colors": {
+   "wood": "#e2e4e5",
+   "trim": "#eceded",
+   "frame": "#eceded",
+   "door": "#c9c3ba",
+   "roof": "#8b8c8c",
+   "deck": "#3b2c2b",
+   "brick": "#8a5245"
+  },
+  "blank": [
+   "right A",
+   "back C",
+   "right C",
+   "left C",
+   "left B",
+   "right B",
+   "front C",
+   "right entry",
+   "left entry"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -17.2,
+     4.6,
+     -22.6,
+     -3.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.049,
+       0,
+       24.62
+      ]
+     ]
+    },
+    "overhang": [
+     0.8,
+     0,
+     0.8,
+     0.8
+    ],
+    "note": "right wing, nearly flat roof fitted to laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -17.2,
+     4.6,
+     4,
+     22.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.049,
+       0,
+       24.62
+      ]
+     ]
+    },
+    "overhang": [
+     0.8,
+     0,
+     0.8,
+     0.8
+    ],
+    "note": "left wing, nearly flat roof fitted to laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     4.5,
+     16,
+     -22.6,
+     22.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.042,
+       0,
+       24.62
+      ]
+     ]
+    },
+    "overhang": [
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "rear part joining the wings",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof room right",
+    "area": [
+     -1.9,
+     5.2,
+     -23,
+     -18.6
+    ],
+    "base": 24,
+    "top": {
+     "planes": [
+      [
+       1.4,
+       0,
+       28.9
+      ],
+      [
+       -0.42,
+       0,
+       32.6
+      ]
+     ]
+    },
+    "overhang": 0.2,
+    "note": "small raised roof, laser returns; steep toward the front",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof room left",
+    "area": [
+     -1.9,
+     5.2,
+     18.9,
+     23.1
+    ],
+    "base": 24,
+    "top": {
+     "planes": [
+      [
+       1.4,
+       0,
+       28.9
+      ],
+      [
+       -0.42,
+       0,
+       32.6
+      ]
+     ]
+    },
+    "overhang": 0.2,
+    "note": "small raised roof, laser returns; steep toward the front",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney right",
+    "area": [
+     2.8,
+     4.7,
+     -15.8,
+     -14
+    ],
+    "z": [
+     24,
+     29.6
+    ],
+    "material": "brick",
+    "note": "compact laser returns; material assumed",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry roof",
+    "area": [
+     -7.8,
+     4.6,
+     -3.9,
+     4.1
+    ],
+    "z": [
+     12.1,
+     12.65
+    ],
+    "material": "roof",
+    "note": "flat roof in the court, laser returns; its front edge agrees with the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry",
+    "area": [
+     -1,
+     4.6,
+     -3.9,
+     4.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       12.2
+      ]
+     ]
+    },
+    "overhang": 0,
+    "note": "wall below the flat roof; how far back it stands is an estimate",
+    "material": "wood",
+    "roof": "roof",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "balcony",
+    "area": [
+     -14.4,
+     -7.8,
+     -3.9,
+     4.1
+    ],
+    "z": [
+     15,
+     15.55
+    ],
+    "material": "deck",
+    "note": "height from four laser returns, front edge from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "balcony rail",
+    "line": [
+     [
+      -14.2,
+      -3.8,
+      15.55
+     ],
+     [
+      -14.2,
+      4,
+      15.55
+     ]
+    ],
+    "h": 3.2,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "balcony post",
+    "at": [
+     [
+      -14.1,
+      -3.5
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     1,
+     15.1
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "court window 1",
+    "wall": "left",
+    "at": -3.8,
+    "box": [
+     -13.6,
+     -10.8,
+     15.9,
+     21.6
+    ],
+    "note": "seen almost edge-on: height measured, place along the wall within about 2 ft, width assumed",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "court window 2",
+    "wall": "left",
+    "at": -3.8,
+    "box": [
+     -3.3,
+     -0.5,
+     16.7,
+     20.9
+    ],
+    "note": "seen almost edge-on: height measured, place along the wall within about 2 ft, width assumed",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "upper court door",
+    "wall": "front",
+    "at": 4.5,
+    "box": [
+     -2.9,
+     -0.2,
+     13.7,
+     20.8
+    ],
+    "glass_from": 0.5,
+    "note": "a pole hides its left edge and the balcony its foot; width and foot assumed",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper court window",
+    "wall": "front",
+    "at": 4.5,
+    "box": [
+     0.8,
+     3.2,
+     15.6,
+     20.8
+    ],
+    "note": "partly hidden by the left wing; width assumed",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -1,
+    "box": [
+     -1.6,
+     1.1,
+     2.6,
+     9.5
+    ],
+    "glass_from": 0.62,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "entry window",
+    "wall": "front",
+    "at": -1,
+    "box": [
+     -3.6,
+     -1.95,
+     5.9,
+     9.7
+    ],
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -18.0,
+    -2.9,
+    25.4
+   ],
+   "A.fr": [
+    -18.0,
+    -23.4,
+    25.4
+   ],
+   "A.bl": [
+    17.0,
+    -2.9,
+    23.9
+   ],
+   "A.br": [
+    17.0,
+    -23.4,
+    23.9
+   ],
+   "B.fl": [
+    -18.0,
+    23.6,
+    25.4
+   ],
+   "B.fr": [
+    -18.0,
+    3.1,
+    25.4
+   ],
+   "B.bl": [
+    17.0,
+    23.6,
+    23.8
+   ],
+   "B.br": [
+    17.0,
+    3.1,
+    23.8
+   ],
+   "C.fl": [
+    3.5,
+    3.1,
+    24.3
+   ],
+   "C.fr": [
+    3.5,
+    -2.9,
+    24.3
+   ],
+   "C.bl": [
+    17.0,
+    3.1,
+    23.8
+   ],
+   "C.br": [
+    17.0,
+    -2.9,
+    23.8
+   ],
+   "d1.fl": [
+    -2.4,
+    -18.0,
+    25.9
+   ],
+   "d1.fr": [
+    -2.4,
+    -23.2,
+    25.9
+   ],
+   "d1.bl": [
+    5.3,
+    -18.0,
+    29.6
+   ],
+   "d1.br": [
+    5.3,
+    -23.2,
+    29.6
+   ],
+   "d1.r0": [
+    3.0,
+    -23.2,
+    32.4
+   ],
+   "d1.r1": [
+    3.0,
+    -18.0,
+    32.4
+   ]
+  }
+ }
+}

@@ -1,0 +1,900 @@
+{
+ "address": "10 Eighth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6284,
+ "lot": "34-37",
+ "building_id": "425-16",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768022.4757828857,
+   2960623.482490409
+  ],
+  "x_axis_deg": -10.31013136651649,
+  "z0_navd88_ft": 8.727016666666563
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1758.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:27:05 GMT",
+    "sha256": "29a6c13927175a06934ab3a7c3ad7a835be3b55808354dd816111c637be7e366"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1758.jpg",
+    "taken": "2020-05-13",
+    "server_date": "Wed, 24 Feb 2021 19:46:51 GMT",
+    "sha256": "93871cd3169310ee04c793d38057f3decb8929027b65758dbeb53db61e3ced43"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1758",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1281"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 308,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.02,
+   "within_1ft": 0.958,
+   "over_3ft": 0.026,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 308,
+   "covered": 1.0,
+   "median_ft": 1.45,
+   "bias_ft": 1.02,
+   "within_1ft": 0.419,
+   "over_3ft": 0.055
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 691,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 34,
+   "guess": 15
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.7827219302966926,
+    -1.3248173412370425,
+    1.6315236400952946,
+    -43.52826951051443,
+    11.34918226472818,
+    4.069673028150574,
+    748.663247963905
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.50695923271947,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "10 Eighth St",
+  "notes": [
+   "Match: 10 Eighth St is the only building on lot 34-37, and the photo shows the number 10 at the door. Gable, eaves near 17 ft, ridge near 25 ft and the taller house 1 ft to the right (its eave at 28 ft) all agree with the laser.",
+   "Photo dated 2020-05-13. An older one (server date May 2019) shows the same front from the other side and was used only to read what a tree hides here: the middle upper window, the right end of the triple window and the entry.",
+   "The laser roof is about 4 ft wider on the right than the City outline (it reaches y = -14.9, the outline stops at -10.7). The photo agrees: with the laser width the camera fits, with the City width the right eave misses by about 40 px.",
+   "One of the four roof marks is the front corner of the neighbor's eave at 28 ft, from laser returns."
+  ],
+  "unresolved": [
+   "The City outline shows the rear wing running to x = 30, but the laser roof stops near x = 17, with a platform about 2.6 ft high behind it. The end may have been taken down between May 2020 and spring 2021. The model follows the laser.",
+   "The back walls and the right side of the rear wing are not in the photos. Their windows are guesses.",
+   "The left side is seen at a steep angle: an air conditioner and a gray boarded panel show, and no other opening. Their positions along the wall are good to a few feet. The right side is seen only for its front part, in deep shade, with no window visible.",
+   "The gate says almost no openings were read: only two front windows are whole in this photo. The other openings are placed in feet from the solved camera.",
+   "A contractor sign was on the front in 2020, so the siding or windows may have changed since."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.7,
+    7.8,
+    17.1
+   ],
+   "A.fr": [
+    -24.7,
+    -3.7,
+    24.4
+   ],
+   "A.bl": [
+    2.8,
+    7.8,
+    17.1
+   ],
+   "A.br": [
+    2.8,
+    -3.7,
+    24.4
+   ],
+   "A.r0": [
+    -24.7,
+    -2.8,
+    24.9
+   ],
+   "A.r1": [
+    2.8,
+    -2.8,
+    24.9
+   ],
+   "B.fl": [
+    2.8,
+    7.8,
+    15.4
+   ],
+   "B.fr": [
+    2.8,
+    -3.7,
+    10.8
+   ],
+   "B.bl": [
+    30.3,
+    7.8,
+    15.4
+   ],
+   "B.br": [
+    30.3,
+    -3.7,
+    10.8
+   ],
+   "B.r0": [
+    2.8,
+    6.5,
+    15.9
+   ],
+   "B.r1": [
+    30.3,
+    6.5,
+    15.9
+   ],
+   "C.fl": [
+    -24.7,
+    -3.7,
+    25.4
+   ],
+   "C.fr": [
+    -24.7,
+    -10.7,
+    19.7
+   ],
+   "C.bl": [
+    2.8,
+    -3.7,
+    24.8
+   ],
+   "C.br": [
+    2.8,
+    -10.7,
+    19.1
+   ],
+   "C.r0": [
+    -24.7,
+    -3.8,
+    25.3
+   ],
+   "C.r1": [
+    -13.7,
+    -3.7,
+    25.1
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      317,
+      99,
+      -24.7,
+      7.9,
+      17.1
+     ],
+     [
+      221,
+      358,
+      2.6,
+      8.1,
+      17.0
+     ],
+     [
+      875,
+      222,
+      -24.7,
+      -14.6,
+      16.75
+     ],
+     [
+      822,
+      12,
+      -23.3,
+      -15,
+      28.3
+     ]
+    ],
+    "edges": [
+     [
+      329,
+      173,
+      325,
+      709,
+      -24,
+      7.3
+     ],
+     [
+      869,
+      347,
+      901,
+      500,
+      -24,
+      -13.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -24,
+      7.3
+     ],
+     [
+      -24,
+      -8.1
+     ],
+     [
+      -22,
+      -8.1
+     ],
+     [
+      -22,
+      -12.2
+     ],
+     [
+      -24,
+      -12.2
+     ],
+     [
+      -24,
+      -13.9
+     ],
+     [
+      2,
+      -13.9
+     ],
+     [
+      2,
+      7.3
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.003,
+       -0.738,
+       22.93
+      ],
+      [
+       -0.022,
+       0.783,
+       27.62
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.05,
+    "note": "gable, each slope fitted to laser returns; the entry recess is from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A over entry",
+    "area": [
+     -24,
+     -21.9,
+     -12.3,
+     -8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.003,
+       -0.738,
+       22.93
+      ],
+      [
+       -0.022,
+       0.783,
+       27.62
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 9.2,
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "roof edge",
+    "area": [
+     -24.7,
+     2.6,
+     -14.7,
+     8.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.003,
+       -0.738,
+       22.93
+      ],
+      [
+       -0.022,
+       0.783,
+       27.62
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake boards",
+    "area": [
+     -24.6,
+     -24,
+     -14.5,
+     7.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.003,
+       -0.738,
+       22.63
+      ],
+      [
+       -0.022,
+       0.783,
+       27.32
+      ]
+     ]
+    },
+    "thick": 0.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "rake frieze",
+    "area": [
+     -24.12,
+     -24,
+     -13.9,
+     7.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.003,
+       -0.738,
+       21.73
+      ],
+      [
+       -0.022,
+       0.783,
+       26.42
+      ]
+     ]
+    },
+    "thick": 0.7,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "left frieze",
+    "area": [
+     -24,
+     2,
+     7.3,
+     7.42
+    ],
+    "top": {
+     "planes": [
+      [
+       0.003,
+       -0.738,
+       22.63
+      ],
+      [
+       -0.022,
+       0.783,
+       27.32
+      ]
+     ]
+    },
+    "thick": 1,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return left",
+    "area": [
+     -24.9,
+     -24,
+     5.7,
+     7.9
+    ],
+    "z": [
+     15.3,
+     16
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave return right",
+    "area": [
+     -24.9,
+     -24,
+     -14.5,
+     -12.5
+    ],
+    "z": [
+     15.2,
+     15.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     2,
+     16.5,
+     -3.2,
+     7.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.505,
+       12.74
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.6,
+     0.8
+    ],
+    "note": "lean-to rear wing, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     16.5,
+     24,
+     -4,
+     5.5
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "note": "low platform in the laser where the City outline still shows the end of the rear wing",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front upper middle window",
+    "wall": "front",
+    "at": -24,
+    "box": [
+     -4.45,
+     -1.5,
+     12.8,
+     17.6
+    ],
+    "note": "left edge from this photo, the rest hidden by a tree; width as the window beside it, seen whole in the 2019 photo",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front triple window",
+    "wall": "front",
+    "at": -24,
+    "box": [
+     -4.4,
+     4.4,
+     5.4,
+     9
+    ],
+    "panes": [
+     1,
+     2.35,
+     1
+    ],
+    "note": "right end hidden by a tree here, seen whole in the 2019 photo",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -22,
+    "box": [
+     -11.4,
+     -8.4,
+     1.7,
+     8.4
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry landing",
+    "area": [
+     -23.1,
+     -22,
+     -12.2,
+     -8.1
+    ],
+    "z": [
+     "ground",
+     1.7
+    ],
+    "material": "step",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry step",
+    "area": [
+     -24.1,
+     -23.1,
+     -12.2,
+     -8.1
+    ],
+    "z": [
+     "ground",
+     0.9
+    ],
+    "material": "step",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "recess side left",
+    "area": [
+     -24,
+     -22,
+     -8.2,
+     -8.1
+    ],
+    "z": [
+     0,
+     9.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "recess side right",
+    "area": [
+     -24,
+     -22,
+     -12.2,
+     -12.1
+    ],
+    "z": [
+     0,
+     9.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "recess back right",
+    "area": [
+     -22.1,
+     -22,
+     -12.2,
+     -11.45
+    ],
+    "z": [
+     1.7,
+     9.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "recess back head",
+    "area": [
+     -22.1,
+     -22,
+     -12.2,
+     -8.1
+    ],
+    "z": [
+     8.45,
+     9.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster left",
+    "area": [
+     -24.35,
+     -24,
+     -8.1,
+     -7.2
+    ],
+    "z": [
+     "ground",
+     9.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster right",
+    "area": [
+     -24.35,
+     -24,
+     -13.2,
+     -12.2
+    ],
+    "z": [
+     "ground",
+     9.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry frieze",
+    "area": [
+     -24.4,
+     -24,
+     -13.2,
+     -7.2
+    ],
+    "z": [
+     9.2,
+     10.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry canopy",
+    "area": [
+     -25.4,
+     -24,
+     -13.9,
+     -6.6
+    ],
+    "z": [
+     10.1,
+     10.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry canopy bracket left",
+    "area": [
+     -25.1,
+     -24.4,
+     -7.7,
+     -7.3
+    ],
+    "z": [
+     9.3,
+     10.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry canopy bracket right",
+    "area": [
+     -25.1,
+     -24.4,
+     -13.1,
+     -12.7
+    ],
+    "z": [
+     9.3,
+     10.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "air conditioner",
+    "area": [
+     -17.8,
+     -15.8,
+     7.3,
+     8.6
+    ],
+    "z": [
+     6.1,
+     7.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "boarded opening",
+    "area": [
+     -2.5,
+     7.5,
+     7.2,
+     7.8
+    ],
+    "z": [
+     3.6,
+     8.5
+    ],
+    "material": "panel",
+    "note": "gray panel; its length is rough because the wall is seen at a steep angle",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#955249",
+   "trim": "#ddd3a4",
+   "frame": "#ddd3a4",
+   "door": "#1f5a45",
+   "roof": "#5a5552",
+   "step": "#2c5446",
+   "panel": "#8b8c90",
+   "deck": "#8a7d6c"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      432,
+      124,
+      525,
+      277
+     ],
+     [
+      721,
+      184,
+      790,
+      309
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.8
+    ],
+    "color": "#8f8b84"
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "left B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -1,0 +1,1882 @@
+{
+ "address": "463 Cambridge St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6515,
+ "lot": "23-16",
+ "building_id": "410-24",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768625.9256089857,
+   2960755.885105499
+  ],
+  "x_axis_deg": 80.53090992862252,
+  "z0_navd88_ft": 18.76636666666676
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1020.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:22:15 GMT",
+    "sha256": "e6053c179c5506a96b80340fda9a3c774988ac4672523e787b01484b2a70948e"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1020",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "AFFORDABLE APT"
+     ],
+     [
+      "Number of Stories",
+      "4"
+     ],
+     [
+      "Exterior Wall Type",
+      "FRAME-CLAPBD"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "9068"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2129,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.0,
+   "within_1ft": 0.969,
+   "over_3ft": 0.017,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2129,
+   "covered": 1.0,
+   "median_ft": 0.31,
+   "bias_ft": -0.28,
+   "within_1ft": 0.873,
+   "over_3ft": 0.052
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2432,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 67,
+   "photo": 70,
+   "guess": 172
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -2.0450064898581375,
+    2.4341169583379716,
+    -2.703173834483788,
+    -94.64726517756475,
+    5.240274168150923,
+    8.965076298423998,
+    1226.5797381799816
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.598242958459984,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "463 Cambridge St",
+  "notes": [
+   "Match: the photo shows a four story mansard building with a flat 40 ft front, four dormers and a wide recessed entry. The laser has the same front: a cornice at 31.3 ft, a steep slope to 38.8 ft and four dormer roofs whose spacing agrees with the photo. The left neighbor and the open yard on the right also agree with the City outlines.",
+   "Photo served May 2019 by the assessor, exact date not known. The roof was fitted by regression on laser returns."
+  ],
+  "unresolved": [
+   "The sides and back are not in the photo. Their windows are guesses. The rear roofs, outside stairs and rails come from laser returns only.",
+   "Street trees hide the left third floor windows and the right end third floor window. The left ones show only in small gaps, and the right one is placed above the window below it. The top of the left dormer window is also hidden and drawn like the others.",
+   "The depth of the entry recess (4 ft) and the door bottoms, hidden by a parked car, are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -33.4,
+    1.1,
+    38.8
+   ],
+   "A.fr": [
+    -33.4,
+    -13.1,
+    38.8
+   ],
+   "A.bl": [
+    12.0,
+    1.1,
+    38.9
+   ],
+   "A.br": [
+    12.0,
+    -13.1,
+    38.9
+   ],
+   "B.fl": [
+    -33.4,
+    10.5,
+    38.9
+   ],
+   "B.fr": [
+    -33.4,
+    1.1,
+    38.9
+   ],
+   "B.bl": [
+    12.0,
+    10.5,
+    39.0
+   ],
+   "B.br": [
+    12.0,
+    1.1,
+    39.0
+   ],
+   "C.fl": [
+    12.0,
+    10.5,
+    31.3
+   ],
+   "C.fr": [
+    12.0,
+    -13.1,
+    31.3
+   ],
+   "C.bl": [
+    24.1,
+    10.5,
+    30.5
+   ],
+   "C.br": [
+    24.1,
+    -13.1,
+    30.5
+   ],
+   "D.fl": [
+    24.1,
+    10.5,
+    22.4
+   ],
+   "D.fr": [
+    24.1,
+    -13.1,
+    22.4
+   ],
+   "D.bl": [
+    42.2,
+    10.5,
+    22.4
+   ],
+   "D.br": [
+    42.2,
+    -13.1,
+    22.4
+   ],
+   "E.fl": [
+    -33.4,
+    20.6,
+    39.0
+   ],
+   "E.fr": [
+    -33.4,
+    10.5,
+    39.0
+   ],
+   "E.bl": [
+    -9.5,
+    20.6,
+    40.4
+   ],
+   "E.br": [
+    -9.5,
+    10.5,
+    40.4
+   ],
+   "F.fl": [
+    -9.5,
+    20.6,
+    40.7
+   ],
+   "F.fr": [
+    -9.5,
+    10.5,
+    40.7
+   ],
+   "F.bl": [
+    6.4,
+    20.6,
+    30.2
+   ],
+   "F.br": [
+    6.4,
+    10.5,
+    30.2
+   ],
+   "F.r0": [
+    -9.5,
+    10.5,
+    40.7
+   ],
+   "F.r1": [
+    -9.5,
+    20.6,
+    40.7
+   ],
+   "G.fl": [
+    -33.4,
+    -13.1,
+    38.5
+   ],
+   "G.fr": [
+    -33.4,
+    -20.2,
+    38.5
+   ],
+   "G.bl": [
+    -9.8,
+    -13.1,
+    40.1
+   ],
+   "G.br": [
+    -9.8,
+    -20.2,
+    40.1
+   ],
+   "H.fl": [
+    -9.8,
+    -13.1,
+    39.6
+   ],
+   "H.fr": [
+    -9.8,
+    -20.2,
+    39.6
+   ],
+   "H.bl": [
+    5.9,
+    -13.1,
+    30.1
+   ],
+   "H.br": [
+    5.9,
+    -20.2,
+    30.1
+   ],
+   "H.r0": [
+    -9.2,
+    -20.2,
+    39.9
+   ],
+   "H.r1": [
+    -9.2,
+    -13.1,
+    39.9
+   ],
+   "d1.fl": [
+    30.0,
+    -6.7,
+    24.0
+   ],
+   "d1.fr": [
+    30.0,
+    -12.7,
+    25.4
+   ],
+   "d1.bl": [
+    40.1,
+    -6.7,
+    24.0
+   ],
+   "d1.br": [
+    40.1,
+    -12.7,
+    25.4
+   ],
+   "c2.fl": [
+    11.9,
+    8.8,
+    34.9
+   ],
+   "c2.fr": [
+    11.9,
+    6.8,
+    34.9
+   ],
+   "c2.bl": [
+    17.6,
+    8.8,
+    34.9
+   ],
+   "c2.br": [
+    17.6,
+    6.8,
+    34.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      262,
+      295,
+      -34.2,
+      22,
+      31.35
+     ],
+     [
+      1068,
+      212,
+      -31.2,
+      -20.5,
+      39.0
+     ],
+     [
+      794,
+      188,
+      -33.8,
+      -4.2,
+      38.4
+     ],
+     [
+      976,
+      197,
+      -33.8,
+      -14.3,
+      38.4
+     ],
+     [
+      742,
+      201,
+      -33.8,
+      -1.7,
+      37.75
+     ],
+     [
+      843,
+      201,
+      -33.8,
+      -6.7,
+      37.75
+     ]
+    ],
+    "edges": [
+     [
+      1088,
+      542,
+      1104,
+      911,
+      -32.8,
+      -20
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "lower",
+    "area": [
+     [
+      -32.8,
+      -20
+     ],
+     [
+      -32.8,
+      -7.6
+     ],
+     [
+      -28.8,
+      -7.6
+     ],
+     [
+      -28.8,
+      8.3
+     ],
+     [
+      -32.8,
+      8.3
+     ],
+     [
+      -32.8,
+      20.5
+     ],
+     [
+      -20,
+      20.5
+     ],
+     [
+      -20,
+      -20
+     ]
+    ],
+    "top": 10.6,
+    "material": "wood",
+    "roof": "roof",
+    "note": "ground floor front with the open recess; outline from the City footprint, recess from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front",
+    "area": [
+     -32.8,
+     -20,
+     -20,
+     20.5
+    ],
+    "base": 10.4,
+    "top": 31.2,
+    "material": "wood",
+    "roof": "roof",
+    "note": "second and third floors, cornice height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard",
+    "area": [
+     -32.8,
+     -30.6,
+     -20.2,
+     20.7
+    ],
+    "base": 31.2,
+    "top": {
+     "planes": [
+      [
+       3.7,
+       0,
+       152.7
+      ],
+      [
+       0.065,
+       0.008,
+       41.29
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "slate",
+    "note": "steep front slope and nearly flat roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof front",
+    "area": [
+     -30.65,
+     -28.7,
+     -20,
+     20.5
+    ],
+    "base": 31.2,
+    "top": {
+     "planes": [
+      [
+       0.065,
+       0.008,
+       41.29
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "note": "front strip of the nearly flat roof, same plane",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -28.8,
+     8,
+     -12.5,
+     11.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.065,
+       0.008,
+       41.29
+      ],
+      [
+       -0.053,
+       0.004,
+       40.1
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.5,
+     0,
+     0
+    ],
+    "material": "wood",
+    "roof": "roof",
+    "note": "planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "E",
+    "area": [
+     -28.8,
+     5.6,
+     11.4,
+     20.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.065,
+       0.008,
+       41.29
+      ],
+      [
+       -0.658,
+       0.031,
+       33.86
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.8,
+     0.3,
+     0
+    ],
+    "material": "wood",
+    "roof": "roof",
+    "note": "left wing, rear slope fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "G",
+    "area": [
+     -28.8,
+     5.6,
+     -20,
+     -12.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.065,
+       0.008,
+       41.29
+      ],
+      [
+       -0.655,
+       0.007,
+       34.12
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.8,
+     0,
+     0.3
+    ],
+    "material": "wood",
+    "roof": "roof",
+    "note": "right wing, rear slope fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     7,
+     23.6,
+     -12.5,
+     11.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.073,
+       -0.002,
+       32.29
+      ]
+     ]
+    },
+    "overhang": 0.3,
+    "material": "wood",
+    "roof": "roof",
+    "note": "rear three story part, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     [
+      22.5,
+      -12.5
+     ],
+     [
+      41.7,
+      -12.5
+     ],
+     [
+      41.7,
+      11.4
+     ],
+     [
+      33.7,
+      11.4
+     ],
+     [
+      33.7,
+      15.6
+     ],
+     [
+      29,
+      15.6
+     ],
+     [
+      29,
+      10.6
+     ],
+     [
+      22.5,
+      10.6
+     ]
+    ],
+    "top": 22.25,
+    "overhang": 0.3,
+    "material": "wood",
+    "roof": "roof",
+    "note": "rear two story part, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "area": [
+     -34.2,
+     -32.75,
+     -20.4,
+     21.4
+    ],
+    "z": [
+     30.3,
+     31.3
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "frieze",
+    "area": [
+     -33.1,
+     -32.75,
+     -20.1,
+     20.6
+    ],
+    "z": [
+     28.4,
+     30.35
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "belt",
+    "area": [
+     -33.3,
+     -32.75,
+     -20.3,
+     20.8
+    ],
+    "z": [
+     9.8,
+     10.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear ledge",
+    "area": [
+     7.8,
+     10,
+     -10.8,
+     8.3
+    ],
+    "z": [
+     34.6,
+     34.95
+    ],
+    "material": "trim",
+    "note": "narrow flat ledge on the rear wall, seen only by the laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney-like box",
+    "area": [
+     32.6,
+     36.8,
+     -11,
+     -6.8
+    ],
+    "z": [
+     22,
+     24.35
+    ],
+    "material": "metal",
+    "note": "low box on the rear roof, laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "roof stair",
+    "wall": "right",
+    "at": 6.3,
+    "z": 30.5,
+    "span": [
+     23.7,
+     26.4
+    ],
+    "count": 12,
+    "run": 0.8,
+    "to": 22.3,
+    "back": 4.6,
+    "note": "outside stair from the lower to the upper rear roof, laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair landing",
+    "area": [
+     7,
+     17.4,
+     11.3,
+     15.8
+    ],
+    "z": [
+     12.1,
+     12.6
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair landing 2",
+    "area": [
+     5.6,
+     8.2,
+     11.3,
+     18.3
+    ],
+    "z": [
+     11.5,
+     12.1
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof rail right",
+    "line": [
+     [
+      29.8,
+      -12.3,
+      22.2
+     ],
+     [
+      41.4,
+      -12.3,
+      22.2
+     ]
+    ],
+    "h": 3.3,
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof rail back",
+    "line": [
+     [
+      41.4,
+      -12.3,
+      22.2
+     ],
+     [
+      41.4,
+      11,
+      22.2
+     ]
+    ],
+    "h": 3.3,
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "upper rail left",
+    "line": [
+     [
+      8.6,
+      11.1,
+      31.5
+     ],
+     [
+      23.4,
+      11.1,
+      30.5
+     ]
+    ],
+    "h": 3.5,
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "upper rail inner",
+    "line": [
+     [
+      10,
+      7.9,
+      31.4
+     ],
+     [
+      23.4,
+      7.9,
+      30.5
+     ]
+    ],
+    "h": 3.5,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 1",
+    "area": [
+     17.2,
+     18.3,
+     11.3,
+     15.6
+    ],
+    "z": [
+     12.3,
+     13.3
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 2",
+    "area": [
+     18.12,
+     19.220000000000002,
+     11.3,
+     15.6
+    ],
+    "z": [
+     13.0,
+     14.0
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 3",
+    "area": [
+     19.04,
+     20.14,
+     11.3,
+     15.6
+    ],
+    "z": [
+     13.700000000000001,
+     14.700000000000001
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 4",
+    "area": [
+     19.96,
+     21.060000000000002,
+     11.3,
+     15.6
+    ],
+    "z": [
+     14.4,
+     15.4
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 5",
+    "area": [
+     20.88,
+     21.98,
+     11.3,
+     15.6
+    ],
+    "z": [
+     15.100000000000001,
+     16.1
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 6",
+    "area": [
+     21.8,
+     22.900000000000002,
+     11.3,
+     15.6
+    ],
+    "z": [
+     15.8,
+     16.8
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 7",
+    "area": [
+     22.72,
+     23.82,
+     11.3,
+     15.6
+    ],
+    "z": [
+     16.5,
+     17.5
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 8",
+    "area": [
+     23.64,
+     24.740000000000002,
+     11.3,
+     15.6
+    ],
+    "z": [
+     17.2,
+     18.2
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 9",
+    "area": [
+     24.56,
+     25.66,
+     11.3,
+     15.6
+    ],
+    "z": [
+     17.9,
+     18.9
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 10",
+    "area": [
+     25.48,
+     26.580000000000002,
+     11.3,
+     15.6
+    ],
+    "z": [
+     18.6,
+     19.6
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 11",
+    "area": [
+     26.4,
+     27.5,
+     11.3,
+     15.6
+    ],
+    "z": [
+     19.3,
+     20.3
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 12",
+    "area": [
+     27.32,
+     28.42,
+     11.3,
+     15.6
+    ],
+    "z": [
+     20.0,
+     21.0
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair upper 13",
+    "area": [
+     28.240000000000002,
+     29.340000000000003,
+     11.3,
+     15.6
+    ],
+    "z": [
+     20.7,
+     21.7
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 1",
+    "area": [
+     8.0,
+     9.0,
+     15.7,
+     18.3
+    ],
+    "z": [
+     10.4,
+     11.4
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 2",
+    "area": [
+     8.8,
+     9.8,
+     15.7,
+     18.3
+    ],
+    "z": [
+     9.71,
+     10.71
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 3",
+    "area": [
+     9.6,
+     10.6,
+     15.7,
+     18.3
+    ],
+    "z": [
+     9.02,
+     10.02
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 4",
+    "area": [
+     10.4,
+     11.4,
+     15.7,
+     18.3
+    ],
+    "z": [
+     8.33,
+     9.33
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 5",
+    "area": [
+     11.2,
+     12.2,
+     15.7,
+     18.3
+    ],
+    "z": [
+     7.640000000000001,
+     8.64
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 6",
+    "area": [
+     12.0,
+     13.0,
+     15.7,
+     18.3
+    ],
+    "z": [
+     6.950000000000001,
+     7.950000000000001
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 7",
+    "area": [
+     12.8,
+     13.8,
+     15.7,
+     18.3
+    ],
+    "z": [
+     6.260000000000001,
+     7.260000000000001
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 8",
+    "area": [
+     13.600000000000001,
+     14.600000000000001,
+     15.7,
+     18.3
+    ],
+    "z": [
+     5.57,
+     6.57
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 9",
+    "area": [
+     14.4,
+     15.4,
+     15.7,
+     18.3
+    ],
+    "z": [
+     4.880000000000001,
+     5.880000000000001
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 10",
+    "area": [
+     15.2,
+     16.2,
+     15.7,
+     18.3
+    ],
+    "z": [
+     4.190000000000001,
+     5.190000000000001
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 11",
+    "area": [
+     16.0,
+     17.0,
+     15.7,
+     18.3
+    ],
+    "z": [
+     3.500000000000001,
+     4.500000000000001
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 12",
+    "area": [
+     16.8,
+     17.8,
+     15.7,
+     18.3
+    ],
+    "z": [
+     2.8100000000000005,
+     3.8100000000000005
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 13",
+    "area": [
+     17.6,
+     18.6,
+     15.7,
+     18.3
+    ],
+    "z": [
+     2.120000000000001,
+     3.120000000000001
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 14",
+    "area": [
+     18.4,
+     19.4,
+     15.7,
+     18.3
+    ],
+    "z": [
+     1.4300000000000015,
+     2.4300000000000015
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 15",
+    "area": [
+     19.200000000000003,
+     20.200000000000003,
+     15.7,
+     18.3
+    ],
+    "z": [
+     0.7400000000000002,
+     1.7400000000000002
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear stair lower 16",
+    "area": [
+     20.0,
+     21.0,
+     15.7,
+     18.3
+    ],
+    "z": [
+     0.05000000000000071,
+     1.0500000000000007
+    ],
+    "material": "deck",
+    "note": "outside stair, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer a",
+    "area": [
+     -33.2,
+     -29,
+     13.65,
+     17.35
+    ],
+    "base": 31.25,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.42,
+       32.24
+      ],
+      [
+       0,
+       -0.42,
+       45.26
+      ],
+      [
+       1.0,
+       0,
+       71.8
+      ]
+     ],
+     "cap": 38.45
+    },
+    "overhang": [
+     0.6,
+     0,
+     0.65,
+     0.65
+    ],
+    "material": "wood",
+    "roof": "roof",
+    "note": "roof height and position from laser returns, face from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer b",
+    "area": [
+     -33.2,
+     -29,
+     3.85,
+     7.550000000000001
+    ],
+    "base": 31.25,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.42,
+       36.356
+      ],
+      [
+       0,
+       -0.42,
+       41.144
+      ],
+      [
+       1.0,
+       0,
+       71.8
+      ]
+     ],
+     "cap": 38.45
+    },
+    "overhang": [
+     0.6,
+     0,
+     0.65,
+     0.65
+    ],
+    "material": "wood",
+    "roof": "roof",
+    "note": "roof height and position from laser returns, face from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer c",
+    "area": [
+     -33.2,
+     -29,
+     -6.050000000000001,
+     -2.35
+    ],
+    "base": 31.25,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.42,
+       40.514
+      ],
+      [
+       0,
+       -0.42,
+       36.986
+      ],
+      [
+       1.0,
+       0,
+       71.8
+      ]
+     ],
+     "cap": 38.45
+    },
+    "overhang": [
+     0.6,
+     0,
+     0.65,
+     0.65
+    ],
+    "material": "wood",
+    "roof": "roof",
+    "note": "roof height and position from laser returns, face from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer d",
+    "area": [
+     -33.2,
+     -29,
+     -16.150000000000002,
+     -12.450000000000001
+    ],
+    "base": 31.25,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.42,
+       44.756
+      ],
+      [
+       0,
+       -0.42,
+       32.744
+      ],
+      [
+       1.0,
+       0,
+       71.8
+      ]
+     ],
+     "cap": 38.45
+    },
+    "overhang": [
+     0.6,
+     0,
+     0.65,
+     0.65
+    ],
+    "material": "wood",
+    "roof": "roof",
+    "note": "roof height and position from laser returns, face from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "pilaster 1",
+    "area": [
+     -33.05,
+     -32.75,
+     20.0,
+     20.7
+    ],
+    "z": [
+     1.6,
+     9.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster 2",
+    "area": [
+     -33.05,
+     -32.75,
+     8.2,
+     9.2
+    ],
+    "z": [
+     1.6,
+     9.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster 3",
+    "area": [
+     -33.05,
+     -32.75,
+     -8.6,
+     -7.5
+    ],
+    "z": [
+     1.6,
+     9.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "pilaster 4",
+    "area": [
+     -33.05,
+     -32.75,
+     -20.2,
+     -19.4
+    ],
+    "z": [
+     1.6,
+     9.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door 1",
+    "wall": "front",
+    "at": -28.8,
+    "px": [
+     "photo-0",
+     567,
+     789,
+     619,
+     908
+    ],
+    "glass_from": 0.78,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door 2",
+    "wall": "front",
+    "at": -28.8,
+    "px": [
+     "photo-0",
+     639,
+     784,
+     699,
+     907
+    ],
+    "glass_from": 0.78,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door 3",
+    "wall": "front",
+    "at": -28.8,
+    "px": [
+     "photo-0",
+     715,
+     784,
+     779,
+     906
+    ],
+    "glass_from": 0.78,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door 4",
+    "wall": "front",
+    "at": -28.8,
+    "px": [
+     "photo-0",
+     793,
+     780,
+     854,
+     905
+    ],
+    "glass_from": 0.78,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "third floor right",
+    "wall": "front",
+    "at": -32.8,
+    "box": [
+     -17.9,
+     -15.2,
+     23.7,
+     28.2
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "trim": "casing",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dad9d4",
+   "trim": "#e4e3de",
+   "frame": "#eceded",
+   "door": "#c9c8c4",
+   "roof": "#8d8f90",
+   "slate": "#6a6f72",
+   "deck": "#8a8378"
+  },
+  "openings": [
+   {
+    "on": "front dormer a",
+    "px": [
+     [
+      383,
+      212,
+      431,
+      294
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front dormer b",
+    "px": [
+     [
+      583,
+      207,
+      633,
+      295
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front dormer c",
+    "px": [
+     [
+      769,
+      215,
+      817,
+      302
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front dormer d",
+    "px": [
+     [
+      949,
+      222,
+      992,
+      306
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front front",
+    "px": [
+     [
+      617,
+      370,
+      672,
+      462
+     ],
+     [
+      732,
+      372,
+      790,
+      465
+     ],
+     [
+      858,
+      372,
+      921,
+      463
+     ],
+     [
+      346,
+      369,
+      400,
+      459
+     ],
+     [
+      480,
+      370,
+      537,
+      460
+     ],
+     [
+      340,
+      534,
+      396,
+      629
+     ],
+     [
+      473,
+      537,
+      537,
+      631
+     ],
+     [
+      618,
+      534,
+      674,
+      634
+     ],
+     [
+      737,
+      534,
+      794,
+      634
+     ],
+     [
+      865,
+      534,
+      933,
+      634
+     ],
+     [
+      988,
+      534,
+      1051,
+      629
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front lower",
+    "px": [
+     [
+      346,
+      751,
+      463,
+      848
+     ],
+     [
+      939,
+      736,
+      1041,
+      826
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     3,
+     2
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "lower",
+    "z": [
+     -5,
+     2
+    ],
+    "color": "#a3a5a3"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

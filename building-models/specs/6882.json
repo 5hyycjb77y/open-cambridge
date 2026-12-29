@@ -1,0 +1,766 @@
+{
+ "address": "344 Norfolk St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6882,
+ "lot": "85-85",
+ "building_id": "385-19",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765272.9727418375,
+   2961050.075471628
+  ],
+  "x_axis_deg": -23.80676253076309,
+  "z0_navd88_ft": 12.073466666666503
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4120.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:23:37 GMT",
+    "sha256": "e95d70bcadc5a3e77d85dcf045ac84f7bb784d4cd63ea2203ea6e7da08876a4d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4120",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1020"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 367,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 367,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": 0.08,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 545,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "photo": 26,
+   "guess": 14
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "344 Norfolk St",
+  "notes": [
+   "Match: the City address list gives 344 Norfolk St to this building (385-19), which stands behind the front row. The photo looks past the left side of the gray house in front of it. The yellow house has a flat roof, a short street wall and a long left wall that runs behind the white building touching it at the left, exactly where the City outline has that building (from x = 4.1 ft).",
+   "The camera was solved outside the kit, from this house's front left roof corner and wall corner, the near corners of the two neighbors in the City outline, their laser heights, level siding lines and a normal eye height. The neighbor and roof marks miss by 6 to 17 px of 1300, about 0.1 to 0.4 ft. Wall edges miss by up to 12 px. Checks: the top of the front eave near the middle was not marked and lands at 19.95 ft, against 19.7 to 20.0 ft in the laser, though the direction of the trim just below it was used. Windows on both walls come out at the same heights and at normal sizes. The zoom is only loosely fixed: without the eye height the solve drifts to a longer lens and gives windows that are too short.",
+   "Windows, trim and brackets were measured with that camera and entered in feet, good to about half a foot.",
+   "Photo: https://housing.crschmidt.net/prop-images/4120.jpg (SHA-256 e95d70bcadc5a3e77d85dcf045ac84f7bb784d4cd63ea2203ea6e7da08876a4d), undated, on the City server by May 2019. A second assessor photo published in 2021 shows the same view and colors."
+  ],
+  "unresolved": [
+   "The right half of the front is hidden behind the gray house. It is left plain and probably has more windows. The brackets and trim there are guesses.",
+   "The right and back walls, the entrance and the two porches are not in the photo. The walls are left plain, not known to be blank. The porch roofs are from the laser and their floors and posts are guesses.",
+   "The foot of both first floor windows is hidden by a shed and plants. Their height copies the windows above. The ground line and foundation are also hidden.",
+   "The left wall behind x = 4.1 ft touches the white building and cannot be seen.",
+   "The kit cannot find a camera because no photo is attached to the spec. This is expected."
+  ],
+  "colors": {
+   "wood": "#d9c58c",
+   "trim": "#8f8b8a",
+   "frame": "#2c2e35",
+   "rust": "#9a4a3c",
+   "roof": "#6f6a66",
+   "concrete": "#8b8780",
+   "door": "#5a4038"
+  },
+  "blank": [
+   "right A",
+   "back A",
+   "front A",
+   "left A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -17.3,
+     17.2,
+     -7.9,
+     7.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.006,
+       -0.0555,
+       20.16
+      ],
+      [
+       -0.006,
+       0.0645,
+       20.16
+      ],
+      [
+       0,
+       -0.45,
+       23.13
+      ],
+      [
+       0,
+       0.45,
+       23.2
+      ],
+      [
+       0.35,
+       0,
+       26.1
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "note": "nearly flat roof with a low ridge front to back and lower edges, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "frieze left",
+    "area": [
+     -17.400000000000002,
+     4.1,
+     7.9,
+     8.02
+    ],
+    "z": [
+     17.7,
+     18.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze front, seen part",
+    "area": [
+     -17.42,
+     -17.3,
+     1.6,
+     8.02
+    ],
+    "z": [
+     17.75,
+     18.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze front, hidden part",
+    "area": [
+     -17.42,
+     -17.3,
+     -8.02,
+     1.6
+    ],
+    "z": [
+     17.75,
+     18.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "frieze right",
+    "area": [
+     -17.400000000000002,
+     17.2,
+     -8.02,
+     -7.9
+    ],
+    "z": [
+     17.7,
+     18.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "fascia left",
+    "area": [
+     -18.400000000000002,
+     4.1,
+     8.88,
+     9.0
+    ],
+    "z": [
+     18.45,
+     19.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fascia front, seen part",
+    "area": [
+     -18.400000000000002,
+     -18.28,
+     1.6,
+     9.0
+    ],
+    "z": [
+     18.75,
+     19.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fascia front, hidden part",
+    "area": [
+     -18.400000000000002,
+     -18.28,
+     -9.0,
+     1.6
+    ],
+    "z": [
+     18.75,
+     19.4
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -17.400000000000002,
+     -17.3,
+     7.3,
+     7.92
+    ],
+    "z": [
+     "ground",
+     17.75
+    ],
+    "material": "rust",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -17.400000000000002,
+     -17.3,
+     -7.92,
+     -7.3
+    ],
+    "z": [
+     "ground",
+     17.75
+    ],
+    "material": "rust",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "front second floor window",
+    "wall": "front",
+    "at": -17.3,
+    "box": [
+     2.1,
+     5.1,
+     13.25,
+     17.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front first floor window",
+    "wall": "front",
+    "at": -17.3,
+    "box": [
+     2.1,
+     5.1,
+     5.4,
+     9.7
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left second floor window",
+    "wall": "left",
+    "at": 7.9,
+    "box": [
+     -4.4,
+     -1.65,
+     13.2,
+     17.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left first floor window",
+    "wall": "left",
+    "at": 7.9,
+    "box": [
+     -4.1,
+     -1.55,
+     5.4,
+     9.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "side porch roof",
+    "area": [
+     -4.5,
+     5.3,
+     -12.5,
+     -7.9
+    ],
+    "base": 10.35,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.5,
+       17.05
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.15,
+    "note": "roof heights from laser returns at 10.8 to 12.2 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "side porch floor",
+    "area": [
+     -4.3,
+     5.1,
+     -12.3,
+     -7.9
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "side porch posts",
+    "at": [
+     [
+      -4,
+      -12
+     ],
+     [
+      4.8,
+      -12
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     2.6,
+     10.6
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "back porch roof",
+    "area": [
+     17.2,
+     21.8,
+     0.6,
+     7.7
+    ],
+    "base": 9.6,
+    "top": {
+     "planes": [
+      [
+       -0.5,
+       0,
+       21.15
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.15,
+    "note": "roof heights from laser returns at 10 to 11.4 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "back porch floor",
+    "area": [
+     17.2,
+     21.8,
+     0.6,
+     7.7
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "back porch posts",
+    "at": [
+     [
+      21.5,
+      0.9
+     ],
+     [
+      21.5,
+      7.4
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     2.6,
+     10.2
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front bracket 1",
+    "area": [
+     -18.05,
+     -17.400000000000002,
+     7.18,
+     7.52
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front bracket 2",
+    "area": [
+     -18.05,
+     -17.400000000000002,
+     6.58,
+     6.92
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front bracket 3",
+    "area": [
+     -18.05,
+     -17.400000000000002,
+     2.48,
+     2.82
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front bracket 4",
+    "area": [
+     -18.05,
+     -17.400000000000002,
+     1.88,
+     2.2199999999999998
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hidden front bracket 1",
+    "area": [
+     -18.05,
+     -17.400000000000002,
+     -2.2199999999999998,
+     -1.88
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "hidden front bracket 2",
+    "area": [
+     -18.05,
+     -17.400000000000002,
+     -2.82,
+     -2.48
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "hidden front bracket 3",
+    "area": [
+     -18.05,
+     -17.400000000000002,
+     -6.92,
+     -6.58
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "hidden front bracket 4",
+    "area": [
+     -18.05,
+     -17.400000000000002,
+     -7.52,
+     -7.18
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left bracket 1",
+    "area": [
+     -17.07,
+     -16.729999999999997,
+     8.0,
+     8.65
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bracket 2",
+    "area": [
+     -11.37,
+     -11.03,
+     8.0,
+     8.65
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bracket 3",
+    "area": [
+     -5.87,
+     -5.53,
+     8.0,
+     8.65
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bracket 4",
+    "area": [
+     -0.37,
+     -0.03,
+     8.0,
+     8.65
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bracket 5",
+    "area": [
+     3.73,
+     4.07,
+     8.0,
+     8.65
+    ],
+    "z": [
+     18.0,
+     18.85
+    ],
+    "material": "rust",
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -18.2,
+    8.6,
+    19.6
+   ],
+   "A.fr": [
+    -18.2,
+    -8.9,
+    19.6
+   ],
+   "A.bl": [
+    17.8,
+    8.6,
+    19.6
+   ],
+   "A.br": [
+    17.8,
+    -8.9,
+    19.6
+   ]
+  }
+ }
+}

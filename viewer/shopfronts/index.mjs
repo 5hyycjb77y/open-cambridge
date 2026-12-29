@@ -61,6 +61,25 @@ import { broadwayColumbia } from "./broadway-columbia.mjs";
 import { martin } from "./martin.mjs";
 import { cityPaint } from "./city-paint.mjs";
 import { faialense } from "./faialense.mjs";
+import { huronShops } from "./huron-shops.mjs";
+import { marketCorner } from "./market-corner.mjs";
+import { observatoryShops } from "./observatory-shops.mjs";
+import { huronAntiques } from "./huron-antiques.mjs";
+import { concordCourt } from "./concord-court.mjs";
+import { waldenShops } from "./walden-shops.mjs";
+import { riverRental } from "./river-rental.mjs";
+import { convenience } from "./international.mjs";
+import { mainCherry } from "./main-cherry.mjs";
+import { mainBishop } from "./main-bishop.mjs";
+import { greenStreet } from "./green-street.mjs";
+import { pleasantRiver } from "./pleasant-river.mjs";
+import { prospectOffice } from "./prospect-office.mjs";
+import { hancock } from "./hancock.mjs";
+import { charlesLab } from "./charles-lab.mjs";
+import { hurleyLab } from "./hurley-lab.mjs";
+import { spinelli } from "./spinelli.mjs";
+import { brickShops } from "./spinelli-brick.mjs";
+import { moulton } from "./moulton.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -126,4 +145,23 @@ export const studies = studiesFor(
   martin,
   cityPaint,
   faialense,
+  huronShops,
+  marketCorner,
+  observatoryShops,
+  huronAntiques,
+  concordCourt,
+  waldenShops,
+  riverRental,
+  convenience,
+  mainCherry,
+  mainBishop,
+  greenStreet,
+  pleasantRiver,
+  prospectOffice,
+  hancock,
+  charlesLab,
+  hurleyLab,
+  spinelli,
+  brickShops,
+  moulton,
 );

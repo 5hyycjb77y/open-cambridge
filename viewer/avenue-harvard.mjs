@@ -1,11 +1,11 @@
 // See walk/AVENUE-HARVARD.md for the existing-condition photographs.
-// Both Fairfax Hall and 1972 Mass Ave have several coplanar rectangles in
-// one wall bin. Keep complete triangle pairs together. The low return at
-// Fairfax duplicates part of a taller rectangle on precisely the same plane.
-// Test that coverage only once. Never bridge the gap between glass wings.
-export function splitHarvard(planes) {
+// Fairfax Hall, 1972 Mass Ave and Frank’s each have coplanar rectangles
+// in one wall bin. Frank’s 27 ft canopy backs onto the 95 ft frontage.
+// Count the overlap once so the whole wall can support the restaurant.
+// Keep complete pairs together without bridging gaps between glass wings.
+export function splitFronts(planes, minWidth = 100, minTriangles = 6) {
   for (const [r, tris] of planes) {
-    if (r.lo > 0.46 || r.max - r.min < 100 || tris.length < 6) continue;
+    if (r.lo > 0.46 || r.max - r.min < minWidth || tris.length < minTriangles) continue;
     const spans = [];
     for (const t of tris) {
       const min = Math.min(...t[1]),

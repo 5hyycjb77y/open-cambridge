@@ -193,6 +193,8 @@ test("Windows that a hill would cut through give way to plain wall", () => {
   g.setAttribute("color", new T.Float32BufferAttribute(corners.flatMap(() => [0.7, 0.7, 0.7]), 3));
   const wall = new T.Mesh(g, new T.MeshBasicMaterial({ map: new T.Texture(), side: T.DoubleSide }));
   wall.userData.rows = new Uint32Array([7, 7]);
+  wall.material.defaultAttributeValues = { framePaint: [1, 1, 1] };
+  g.setAttribute("framePaint", new T.Float32BufferAttribute(corners.flatMap(() => [.3, .4, .5, 0]), 4));
   // Two panes in front of it, at the low and at the high end.
   const panes = new T.InstancedMesh(new T.PlaneGeometry(), new T.MeshBasicMaterial(), 2);
   panes.name = "Glazing";
@@ -205,6 +207,12 @@ test("Windows that a hill would cut through give way to plain wall", () => {
   assert.equal(panes.instanceMatrix.array[0], 3, "The pane in the open stays");
   assert.equal(panes.instanceMatrix.array[16], 0, "The pane in the hill goes");
   const plain = group.children.find((m) => m.name === "Walls cut into a hill");
+  const paint = plain.geometry.attributes.framePaint;
+  assert.equal(paint.count, plain.geometry.attributes.position.count);
+  assert.equal(paint.itemSize, 3);
+  for (let i = 0; i < paint.count; i++)
+    assert.deepEqual([paint.getX(i), paint.getY(i), paint.getZ(i)], [1, 1, 1]);
+  assert.equal(g.attributes.framePaint.getW(0), 0);
   // The shader shades by height above the building base, including the new faces.
   for (const mesh of [wall, plain, group.getObjectByName("Foundations")]) {
     const { position, wallBase } = mesh.geometry.attributes;
@@ -812,4 +820,30 @@ test("a measured house stays live while staging, keeps its skirt and can change 
   assert.deepEqual(source, original);
   dispose(next);
   assert.equal(disposed, 1);
+});
+
+test("street uprights share world samples and still respect transformed parents", () => {
+  const group = new T.Group();
+  const make = () => {
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.Float32BufferAttribute([1, 0, -2, 1, 4, -2, 3, 4, -5], 3));
+    return new T.Mesh(g);
+  };
+  const street = make(), offset = make(), parent = new T.Group();
+  parent.position.set(18, 3, -10);
+  parent.scale.set(2, 2, 1);
+  parent.add(offset);
+  group.add(street, parent);
+  const samples = [];
+  drapeDetails(group, {
+    enabled: true,
+    elevationAt(x, y) {
+      samples.push([x, y]);
+      return x + y;
+    },
+  });
+  assert.deepEqual(samples.slice(0, 2), [[1, 2], [3, 5]]);
+  assert.deepEqual([...street.geometry.attributes.position.array], [1, 3, -2, 1, 7, -2, 3, 12, -5]);
+  assert.deepEqual([...offset.geometry.attributes.position.array], [1, 16, -2, 1, 20, -2, 3, 23.5, -5]);
+  dispose(group);
 });

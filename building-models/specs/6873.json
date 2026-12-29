@@ -1,0 +1,603 @@
+{
+ "address": "10 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6873,
+ "lot": "22-70",
+ "building_id": "393-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768923.5961648824,
+   2961045.2959148106
+  ],
+  "x_axis_deg": -10.07595342933141,
+  "z0_navd88_ft": 9.67845833333311
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/967.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:54:39 GMT",
+    "sha256": "f4c1d51aec1e36d07eecd7497ae08cb407c3b5a984a1edcbe4f3850ad1a4182b"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/967.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 18:55:57 GMT",
+    "sha256": "20b461bb761eace392a6baf0490bc958e6633089190510b5e05f3c60833b0f12"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/967",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1330"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 550,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.0,
+   "within_1ft": 0.984,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 550,
+   "covered": 1.0,
+   "median_ft": 0.42,
+   "bias_ft": 0.06,
+   "within_1ft": 0.751,
+   "over_3ft": 0.007
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 693,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "guess": 47,
+   "photo": 26
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.0159374055578592,
+    -1.3653574629374896,
+    1.4874168826963974,
+    -54.30402539296409,
+    12.131733462431304,
+    6.0623963455170795,
+    1350.0752121554026
+   ],
+   "size": [
+    1600,
+    1069
+   ],
+   "median_px": 4.300365500006112,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "10 Fifth St",
+  "notes": [
+   "Match: a narrow two-story house with a nearly flat roof, 10 Fifth St, beside the door numbered 8. City roof corners of this house and of the houses on both sides fit one camera; two corners of the left neighbor held out of a trial solve missed by 0.3 and 0.8 ft.",
+   "Two photos show different siding. photo-0 (served 2019) has green siding and is used for the camera and the windows. photo-1 (served 2021) shows gray siding, a gray foundation and white corner boards, and its colors are used here.",
+   "The laser shows a tilted strip about 2 ft above the roof. photo-1 shows it as a dark panel frame; photo-0 is older and does not have it.",
+   "Laser returns reach about 1 ft past the City outline on the right. The photo fits the City outline, so that is used."
+  ],
+  "unresolved": [
+   "The right side and back are not in the photos. Their windows are guesses, as are those of the rear wing.",
+   "The left wall is seen almost edge-on. One window per floor shows there; its width and place are set in feet and may be off by a foot. No others were seen on that wall.",
+   "The panel supports are guesses. The box at the back left of the roof is in the laser only; brick and its use as a chimney are guesses.",
+   "No street door shows on the front. The entrance is not located.",
+   "The right end of the front eave is hidden by a tree."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.3,
+    -2.0,
+    22.6
+   ],
+   "A.fr": [
+    -20.3,
+    -9.8,
+    22.6
+   ],
+   "A.bl": [
+    16.2,
+    -2.0,
+    22.6
+   ],
+   "A.br": [
+    16.2,
+    -9.8,
+    22.6
+   ],
+   "B.fl": [
+    -20.3,
+    9.7,
+    21.2
+   ],
+   "B.fr": [
+    -20.3,
+    -2.0,
+    22.4
+   ],
+   "B.bl": [
+    16.2,
+    9.7,
+    21.2
+   ],
+   "B.br": [
+    16.2,
+    -2.0,
+    22.4
+   ],
+   "B.r0": [
+    -20.3,
+    2.5,
+    24.4
+   ],
+   "B.r1": [
+    16.2,
+    2.5,
+    24.4
+   ],
+   "C.fl": [
+    16.2,
+    6.7,
+    22.4
+   ],
+   "C.fr": [
+    16.2,
+    -4.3,
+    22.4
+   ],
+   "C.bl": [
+    22.7,
+    6.7,
+    21.8
+   ],
+   "C.br": [
+    22.7,
+    -4.3,
+    21.8
+   ],
+   "d1.fl": [
+    3.0,
+    8.5,
+    26.0
+   ],
+   "d1.fr": [
+    3.0,
+    3.7,
+    24.8
+   ],
+   "d1.bl": [
+    14.2,
+    8.5,
+    26.0
+   ],
+   "d1.br": [
+    14.2,
+    3.7,
+    24.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1330,
+      14,
+      -19.7,
+      -16.2,
+      26.1
+     ],
+     [
+      411,
+      242,
+      -1.1,
+      10.9,
+      20.9
+     ],
+     [
+      497,
+      25,
+      -20.4,
+      9.5,
+      21.2
+     ],
+     [
+      434,
+      325,
+      16.2,
+      9.5,
+      21.3
+     ],
+     [
+      507,
+      908,
+      -19.6,
+      8.6,
+      -0.95
+     ]
+    ],
+    "edges": [
+     [
+      528,
+      86,
+      507,
+      908,
+      -19.6,
+      8.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -19.6,
+     15.4,
+     -8.95,
+     8.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.007,
+       0.062,
+       22.99
+      ],
+      [
+       0.0116,
+       -0.1957,
+       23.48
+      ],
+      [
+       0,
+       0.2,
+       24.3
+      ],
+      [
+       0.25,
+       0,
+       27.0
+      ],
+      [
+       -0.33,
+       0,
+       27.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     0.9,
+     0.9
+    ],
+    "note": "nearly flat roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     15,
+     22.7,
+     -4.6,
+     6.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.19,
+       0.0045,
+       25.94
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.9,
+     0.6,
+     0.6
+    ],
+    "note": "rear wing, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "solar panels",
+    "area": [
+     -17.8,
+     14.6,
+     -1.6,
+     4.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0153,
+       0.3517,
+       23.43
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "panel",
+    "note": "tilted panels: plane from laser returns, dark panel edge visible in photo-1",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "panel supports",
+    "at": [
+     [
+      -17,
+      4.2
+     ],
+     [
+      -9,
+      4.2
+     ],
+     [
+      -1,
+      4.2
+     ],
+     [
+      7,
+      4.2
+     ],
+     [
+      14,
+      4.2
+     ]
+    ],
+    "d": 0.15,
+    "z": [
+     22,
+     24.7
+    ],
+    "square": true,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear chimney",
+    "area": [
+     8.5,
+     10.3,
+     6.4,
+     8.7
+    ],
+    "z": [
+     20.5,
+     26.15
+    ],
+    "material": "brick",
+    "note": "size and height from laser returns; its use and material are guesses",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "left window upper",
+    "wall": "left",
+    "at": 8.6,
+    "box": [
+     -1.6,
+     1.3,
+     14.5,
+     19.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window lower",
+    "wall": "left",
+    "at": 8.6,
+    "box": [
+     -1.2,
+     1.7,
+     5.7,
+     11.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -19.72,
+     -19.5,
+     8.15,
+     8.7
+    ],
+    "z": [
+     2.6,
+     20.3
+    ],
+    "material": "trim",
+    "note": "white corner board in photo-1",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -19.72,
+     -19.5,
+     -9.05,
+     -8.5
+    ],
+    "z": [
+     2.6,
+     20.6
+    ],
+    "material": "trim",
+    "note": "white corner board in photo-1",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#b4b9be",
+   "trim": "#eceeef",
+   "frame": "#eceeef",
+   "door": "#8a8a88",
+   "roof": "#a3a5a6",
+   "panel": "#23272e",
+   "brick": "#8a5a4a",
+   "metal": "#8d9092"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      695,
+      119,
+      785,
+      308
+     ],
+     [
+      905,
+      145,
+      988,
+      326
+     ],
+     [
+      687,
+      434,
+      785,
+      629
+     ],
+     [
+      903,
+      447,
+      991,
+      631
+     ],
+     [
+      678,
+      763,
+      788,
+      817
+     ],
+     [
+      896,
+      759,
+      996,
+      811
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "front A window 5": {
+    "style": "casement"
+   },
+   "front A window 6": {
+    "style": "casement"
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#74777a"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#74777a"
+   }
+  ],
+  "blank": [
+   "left A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

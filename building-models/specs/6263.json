@@ -1,0 +1,1392 @@
+{
+ "address": "284 Norfolk St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6263,
+ "lot": "85-76",
+ "building_id": "385-56",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765036.5147394632,
+   2960577.937926428
+  ],
+  "x_axis_deg": -24.016008955286,
+  "z0_navd88_ft": 12.237508333333393
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/19/84.jpg",
+    "taken": "",
+    "server_date": "Mon, 26 Jun 2017 19:49:32 GMT",
+    "sha256": "c433202ca77631be27bc96e73bcd333e91715b96ddfda0cf687a831b2b366172"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4112",
+    "exterior": [
+     [
+      "Style",
+      "OFFICE"
+     ],
+     [
+      "Occupancy",
+      "GEN-OFFICE"
+     ],
+     [
+      "Number of Stories",
+      "5"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "30,930"
+     ],
+     [
+      "Year Built",
+      "1920"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 5343,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.04,
+   "within_1ft": 0.989,
+   "over_3ft": 0.007,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 5343,
+   "covered": 1.0,
+   "median_ft": 0.26,
+   "bias_ft": -0.01,
+   "within_1ft": 0.971,
+   "over_3ft": 0.017
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 6203,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 46,
+   "guess": 4,
+   "photo": 118
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2610478515556394,
+    -0.1300107039188326,
+    0.16135226387230855,
+    -25.237232728337016,
+    -114.15387080925024,
+    8.044095389843367,
+    1226.1714418510483
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.88905725294457,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "284 Norfolk St",
+  "notes": [
+   "Match: the photo shows two brick walls that meet at a set-back, the near one five windows wide and the far one four. The City outline has exactly this step on its right side: a near wall 50 ft long and a wall 31 ft further back, 49 ft long. The far part looks lower in the photo only because it is further away: laser puts both roof edges at 60 ft, and the solved camera puts both on their edges in the photo.",
+   "The low brown wall in front is the parapet of the next building (row 6160). Laser puts its top at 20.3 to 20.6 ft, and both of its ends were used as low marks. Five corners and three wall edges solve the camera with a median miss of 3.9 px of 1600. The eye height comes out about 8 ft above ground.",
+   "The photo is taken from the parking lot beside the building, so it shows the right side of the model frame, which faces Norfolk Street.",
+   "The photo has no stamped date. It was on the City server by 26 June 2017. Laser in 2021 shows the same roof edge.",
+   "The City address list gives 288 Norfolk Street for this building. The assessor record used here says 284.",
+   "The stair or elevator tower on the left wall, both chimneys and the two small roof boxes come from laser returns.",
+   "The arched window heads are drawn square. Antennas, a flue pipe, window air conditioners, a banner and signs are left out."
+  ],
+  "unresolved": [
+   "The street wall, the left wall, the back wall and the short wall inside the set-back are not in the photo. They are drawn plain because their windows are unseen, not because they are known to be blank. A photo from Norfolk Street would settle it.",
+   "On the set-back wall the lower parts of two windows are hidden by the next building. Their sills are set level with the two beside them. Nothing below about 29 ft on that wall can be seen.",
+   "Two basement windows show only partly behind parked cars. Their width and sills are approximate and there are probably more. A bricked-up arched opening near the right end of the near wall is left out.",
+   "Whether the dark red paint, the white band and the brick corbels continue around the unseen walls is not known. The white roof edge is drawn all round as a guess where the photo does not show it.",
+   "The finishes of the tower, chimneys and roof boxes are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -43.1,
+    33.3,
+    59.5
+   ],
+   "A.fr": [
+    -43.1,
+    -15.1,
+    59.5
+   ],
+   "A.bl": [
+    55.1,
+    33.3,
+    59.5
+   ],
+   "A.br": [
+    55.1,
+    -15.1,
+    59.5
+   ],
+   "B.fl": [
+    -43.1,
+    -15.1,
+    59.2
+   ],
+   "B.fr": [
+    -43.1,
+    -45.9,
+    59.8
+   ],
+   "B.bl": [
+    6.7,
+    -15.1,
+    59.5
+   ],
+   "B.br": [
+    6.7,
+    -45.9,
+    60.1
+   ],
+   "d1.fl": [
+    -21.3,
+    33.3,
+    72.3
+   ],
+   "d1.fr": [
+    -21.3,
+    27.0,
+    71.1
+   ],
+   "d1.bl": [
+    -9.3,
+    33.3,
+    72.3
+   ],
+   "d1.br": [
+    -9.3,
+    27.0,
+    71.1
+   ],
+   "c2.fl": [
+    -27.4,
+    9.2,
+    69.1
+   ],
+   "c2.fr": [
+    -27.4,
+    3.6,
+    69.1
+   ],
+   "c2.bl": [
+    -22.4,
+    9.2,
+    69.1
+   ],
+   "c2.br": [
+    -22.4,
+    3.6,
+    69.1
+   ],
+   "c3.fl": [
+    -8.1,
+    -29.6,
+    68.8
+   ],
+   "c3.fr": [
+    -8.1,
+    -34.6,
+    68.8
+   ],
+   "c3.bl": [
+    -2.8,
+    -29.6,
+    68.8
+   ],
+   "c3.br": [
+    -2.8,
+    -34.6,
+    68.8
+   ],
+   "d4.fl": [
+    -9.3,
+    -3.4,
+    64.5
+   ],
+   "d4.fr": [
+    -9.3,
+    -8.0,
+    64.5
+   ],
+   "d4.bl": [
+    -1.7,
+    -3.4,
+    61.9
+   ],
+   "d4.br": [
+    -1.7,
+    -8.0,
+    61.9
+   ],
+   "d4.r0": [
+    -8.7,
+    -8.0,
+    64.6
+   ],
+   "d4.r1": [
+    -8.7,
+    -3.4,
+    64.6
+   ],
+   "c5.fl": [
+    -9.8,
+    -24.7,
+    62.6
+   ],
+   "c5.fr": [
+    -9.8,
+    -26.4,
+    62.6
+   ],
+   "c5.bl": [
+    -4.1,
+    -24.7,
+    62.6
+   ],
+   "c5.br": [
+    -4.1,
+    -26.4,
+    62.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      298,
+      108,
+      -43.3,
+      -46,
+      60.05
+     ],
+     [
+      1046,
+      198,
+      6.5,
+      -46,
+      60.1
+     ],
+     [
+      1392,
+      436,
+      55.3,
+      -15,
+      60.3
+     ],
+     [
+      1108,
+      773,
+      7.2,
+      -45.45,
+      20.3
+     ],
+     [
+      1333,
+      677,
+      7.2,
+      -68,
+      20.55
+     ]
+    ],
+    "edges": [
+     [
+      293,
+      199,
+      210,
+      874,
+      -42.75,
+      -45.45
+     ],
+     [
+      1040,
+      246,
+      1079,
+      769,
+      5.95,
+      -45.45
+     ],
+     [
+      1390,
+      458,
+      1423,
+      671,
+      54.75,
+      -14.45
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -42.75,
+     54.75,
+     -14.45,
+     33.05
+    ],
+    "top": 58.0,
+    "material": "brick",
+    "roof": "brick",
+    "overhang": 0,
+    "note": "walls set 0.55 ft inside the City roof outline, the cornice depth seen in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -42.75,
+     5.95,
+     -45.45,
+     -14.149999999999999
+    ],
+    "top": 58.0,
+    "material": "brick",
+    "roof": "brick",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 1",
+    "area": [
+     -42.75,
+     -19.94,
+     -14.45,
+     3.06
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       -0.0292,
+       0.008,
+       58.6327
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 2",
+    "area": [
+     -42.75,
+     -19.94,
+     3,
+     20.06
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       -0.0312,
+       -0.008,
+       58.5421
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 3",
+    "area": [
+     -42.75,
+     -19.94,
+     20,
+     33.05
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       -0.012,
+       0.0409,
+       58.2325
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 4",
+    "area": [
+     -20,
+     6.06,
+     -14.45,
+     3.06
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       -0.0031,
+       -0.0102,
+       59.2691
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 5",
+    "area": [
+     -20,
+     6.06,
+     3,
+     20.06
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       -0.011,
+       -0.0192,
+       59.1195
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 6",
+    "area": [
+     -20,
+     6.06,
+     20,
+     33.05
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       0.0064,
+       0.073,
+       57.7677
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 7",
+    "area": [
+     6,
+     30.06,
+     -14.45,
+     3.06
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       0.0047,
+       -0.066,
+       59.0476
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 8",
+    "area": [
+     6,
+     30.06,
+     3,
+     20.06
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       0.0083,
+       -0.0065,
+       58.8816
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 9",
+    "area": [
+     6,
+     30.06,
+     20,
+     33.05
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       0.0012,
+       0.0713,
+       57.8663
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 10",
+    "area": [
+     30,
+     54.75,
+     -14.45,
+     3.06
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       0.0309,
+       -0.0441,
+       58.3246
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 11",
+    "area": [
+     30,
+     54.75,
+     3,
+     20.06
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       0.0533,
+       0.0028,
+       57.2339
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 12",
+    "area": [
+     30,
+     54.75,
+     20,
+     33.05
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       0.0185,
+       0.0397,
+       58.0483
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 13",
+    "area": [
+     -42.75,
+     -19.94,
+     -45.45,
+     -36.94
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       -0.0053,
+       -0.0434,
+       57.8667
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 14",
+    "area": [
+     -42.75,
+     -19.94,
+     -37,
+     -14.34
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       -0.0232,
+       -0.0142,
+       58.4148
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 15",
+    "area": [
+     -20,
+     5.95,
+     -45.45,
+     -36.94
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       0.0123,
+       -0.0525,
+       57.8025
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 16",
+    "area": [
+     -20,
+     5.95,
+     -37,
+     -14.34
+    ],
+    "base": 57.6,
+    "top": {
+     "planes": [
+      [
+       0.0274,
+       -0.0128,
+       59.3988
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the roof falls inward from its edges",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof edge street",
+    "area": [
+     -43.3,
+     -42.25,
+     -46.0,
+     33.599999999999994
+    ],
+    "z": [
+     59.45,
+     60.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof edge right",
+    "area": [
+     -42.25,
+     6.5,
+     -46.0,
+     -44.95
+    ],
+    "z": [
+     59.45,
+     60.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge inner",
+    "area": [
+     5.45,
+     6.5,
+     -44.95,
+     -15.0
+    ],
+    "z": [
+     59.45,
+     60.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof edge set-back",
+    "area": [
+     5.45,
+     55.3,
+     -15.0,
+     -13.95
+    ],
+    "z": [
+     59.45,
+     60.25
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge back",
+    "area": [
+     54.25,
+     55.3,
+     -13.95,
+     33.599999999999994
+    ],
+    "z": [
+     59.45,
+     60.35
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof edge left",
+    "area": [
+     -42.25,
+     54.25,
+     32.55,
+     33.599999999999994
+    ],
+    "z": [
+     59.45,
+     60.05
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice right",
+    "area": [
+     -42.75,
+     5.95,
+     -45.75,
+     -45.35
+    ],
+    "z": [
+     58.75,
+     59.5
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "corbels right",
+    "wall": "right",
+    "at": -45.45,
+    "span": [
+     -42.75,
+     5.95
+    ],
+    "every": 1.7,
+    "out": 0.3,
+    "width": 0.8,
+    "z": [
+     57.7,
+     58.8
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice set-back",
+    "area": [
+     6.25,
+     54.75,
+     -14.75,
+     -14.35
+    ],
+    "z": [
+     58.75,
+     59.5
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "corbels set-back",
+    "wall": "right",
+    "at": -14.45,
+    "span": [
+     6.25,
+     54.75
+    ],
+    "every": 1.7,
+    "out": 0.3,
+    "width": 0.8,
+    "z": [
+     57.7,
+     58.8
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "stair tower",
+    "area": [
+     -20.6,
+     -11.5,
+     27,
+     41.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2,
+       65.75
+      ],
+      [
+       0,
+       -0.08,
+       74.95
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.2,
+    "note": "tower on the left wall, 72 ft; heights and ends from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -27,
+     -22.8,
+     4.2,
+     8.6
+    ],
+    "z": [
+     58,
+     69
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     -7.8,
+     -3.4,
+     -34.2,
+     -29.9
+    ],
+    "z": [
+     58,
+     68.7
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof hatch",
+    "area": [
+     -9.3,
+     -1.9,
+     -7.6,
+     -3.6
+    ],
+    "base": 58,
+    "top": {
+     "planes": [
+      [
+       -0.36,
+       0,
+       61.7
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "small sloped box on the roof; use and finish unknown",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof box",
+    "area": [
+     -9.6,
+     -4.3,
+     -26.3,
+     -24.8
+    ],
+    "z": [
+     58,
+     62.6
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "set-back low window 2",
+    "wall": "right",
+    "at": -14.45,
+    "box": [
+     31.8,
+     34.6,
+     29.45,
+     35.35
+    ],
+    "trim": "sill",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "set-back low window 3",
+    "wall": "right",
+    "at": -14.45,
+    "box": [
+     39.5,
+     42.4,
+     29.45,
+     35.35
+    ],
+    "trim": "sill",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement window 1",
+    "wall": "right",
+    "at": -45.45,
+    "box": [
+     -36.1,
+     -32.300000000000004,
+     2.3,
+     4.3
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement window 2",
+    "wall": "right",
+    "at": -45.45,
+    "box": [
+     -28.2,
+     -24.400000000000002,
+     2.3,
+     4.3
+    ],
+    "trim": "none",
+    "style": "casement",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#96675a",
+   "trim": "#dfe1e0",
+   "frame": "#6b5f55",
+   "roof": "#a09d98",
+   "metal": "#8d8f8f",
+   "stone": "#a3988a"
+  },
+  "openings": [
+   {
+    "on": "right B",
+    "px": [
+     [
+      398,
+      179,
+      449,
+      256
+     ],
+     [
+      534,
+      196,
+      584,
+      269
+     ],
+     [
+      668,
+      202,
+      714,
+      283
+     ],
+     [
+      792,
+      216,
+      838,
+      295
+     ],
+     [
+      924,
+      232,
+      966,
+      309
+     ],
+     [
+      383,
+      319,
+      436,
+      410
+     ],
+     [
+      527,
+      333,
+      577,
+      421
+     ],
+     [
+      663,
+      344,
+      711,
+      432
+     ],
+     [
+      794,
+      357,
+      840,
+      443
+     ],
+     [
+      930,
+      370,
+      973,
+      452
+     ],
+     [
+      364,
+      473,
+      424,
+      583
+     ],
+     [
+      516,
+      484,
+      571,
+      591
+     ],
+     [
+      657,
+      493,
+      712,
+      596
+     ],
+     [
+      793,
+      503,
+      844,
+      605
+     ],
+     [
+      934,
+      512,
+      984,
+      613
+     ],
+     [
+      347,
+      663,
+      407,
+      782
+     ],
+     [
+      504,
+      670,
+      563,
+      786
+     ],
+     [
+      655,
+      676,
+      709,
+      789
+     ],
+     [
+      795,
+      681,
+      848,
+      792
+     ],
+     [
+      943,
+      687,
+      992,
+      795
+     ],
+     [
+      329,
+      862,
+      394,
+      985
+     ],
+     [
+      498,
+      863,
+      554,
+      985
+     ],
+     [
+      651,
+      864,
+      708,
+      985
+     ],
+     [
+      799,
+      865,
+      853,
+      985
+     ]
+    ],
+    "trim": "sill",
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1083,
+      445,
+      1112,
+      503
+     ],
+     [
+      1178,
+      452,
+      1208,
+      510
+     ],
+     [
+      1251,
+      459,
+      1280,
+      516
+     ],
+     [
+      1317,
+      464,
+      1348,
+      520
+     ],
+     [
+      1093,
+      548,
+      1123,
+      610
+     ],
+     [
+      1189,
+      556,
+      1219,
+      617
+     ],
+     [
+      1266,
+      561,
+      1296,
+      621
+     ],
+     [
+      1335,
+      566,
+      1365,
+      625
+     ],
+     [
+      1102,
+      666,
+      1131,
+      730
+     ],
+     [
+      1352,
+      676,
+      1380,
+      738
+     ]
+    ],
+    "trim": "sill",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "B",
+    "wall": "right",
+    "z": [
+     -5,
+     19.85
+    ],
+    "color": "#67433f"
+   },
+   {
+    "on": "B",
+    "wall": "right",
+    "z": [
+     19.85,
+     20.35
+    ],
+    "color": "#e6e5e2"
+   }
+  ],
+  "blank": [
+   "front A",
+   "front B",
+   "back A",
+   "back B",
+   "left A",
+   "left stair tower",
+   "front stair tower",
+   "back stair tower",
+   "right stair tower"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

@@ -2,6 +2,13 @@ import levels from "./roof-levels.json" with { type:"json" };
 import { current, sameHouse } from "./identity.mjs";
 import { dimensions } from "../building-geometry.mjs";
 import { pathHeight } from "./grade.mjs";
+import links from "./links.json" with { type:"json" };
+import { circleShell } from "./circle-shell.mjs";
+import { cottageShell } from "./cottage-shell.mjs";
+import { holworthyShell } from "./holworthy-shell.mjs";
+import { homerShell } from "./homer-shell.mjs";
+import { coachShell } from "./elmwood-shell.mjs";
+import { circleCottage, residentialShell, residentialWing } from "./scope.mjs";
 
 // Detect a different triangle set even when the source ID is unchanged.
 // Hash the float32 bit patterns and the original indices in source order.
@@ -18,6 +25,43 @@ export function signature(shape) {
 // only the approved upper vertices together, keeping the measured pitch,
 // overhang, lower doors and survey floor. Never edit a cached City tile.
 export function seatedRoof(b,lots,model,riseAt) {
+  // The Elmwood garage only. Keep the existing stable correction below.
+  if (b[4]===8045) {
+    const saved=links[b[4]];
+    if (!current || !model || !saved || !sameHouse(b,lots,saved) ||
+        !residentialShell(b) || !residentialWing(b,lots) || lots[719]?.main?.[4]!==7965) return;
+    if (b[1]===31.7 && b[6].join()==="2010-04-14,96.9,overlap,D-3,34.285" &&
+        signature(model)===1756184652 && model.floor===26.77865219116211)
+      return coachShell(model.floor);
+    return;
+  }
+  if (b[4]===8177 || b[4]===8137) {
+    const saved=links[b[4]];
+    if (!current || !model || !saved || !sameHouse(b,lots,saved) || !residentialShell(b)) return;
+    if (b[4]===8177 && b[1]===35 && residentialWing(b,lots) && lots[5056]?.main?.[4]===8131 &&
+        b[6].join()==="2010-04-14,87.9,id+overlap,C-3,29.64" &&
+        signature(model)===4101396734 && model.floor===28.908061981201172)
+      return holworthyShell(model.floor);
+    if (b[4]===8137 && b[1]===45.1 && b.residential && lots[3006]?.main?.[4]===8137 &&
+        b[6].join()==="2010-04-14,94.4,id+overlap,D-3,44.217" &&
+        signature(model)===3919165989 && model.floor===16.43466567993164)
+      return homerShell(model);
+    return;
+  }
+  // Both Brattle Circle solids also miss in plan. A vertical correction
+  // alone would put the glazed porch below the main slope and displace
+  // the cottage from its corner stair. Retire each independently.
+  if (b[4]===8015 || b[4]===8007) {
+    const saved=links[b[4]];
+    if (!current || !model || !saved || !sameHouse(b,lots,saved) ||
+        !residentialShell(b) || !residentialWing(b,lots) || lots[549]?.main?.[4]!==7899) return;
+    if (circleCottage(b) && signature(model)===164955855 && model.floor===28.210508346557617)
+      return cottageShell(model.floor);
+    if (b[4]===8015 && b[1]===30.5 && b[6].join()==="2014-04-12,73,id+overlap,D-3,31.321" &&
+        signature(model)===786080047 && model.floor===28.14287567138672)
+      return circleShell(model.floor);
+    return;
+  }
   const record=levels[b[4]];
   if (!current || !record || !model || !sameHouse(b,lots,record.link) ||
       signature(model)!==record.signature || dimensions(model).base!==record.base) return;

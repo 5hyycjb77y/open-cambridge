@@ -1,0 +1,1370 @@
+{
+ "address": "364 Harvard St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6140,
+ "lot": "134-44",
+ "building_id": "444-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761108.8168388474,
+   2960509.4668924576
+  ],
+  "x_axis_deg": -109.08867861721406,
+  "z0_navd88_ft": 32.15216666666652
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/10535.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:47:21 GMT",
+    "sha256": "f194621ed7b76c24efa6eb3a5d88b2de3159b037a2e51754f08dcdeacc36d718"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/10535",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      ">8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "2.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "FRAME-CLAPBD"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "9256"
+     ],
+     [
+      "Year Built",
+      "1905"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2691,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": 0.01,
+   "within_1ft": 0.972,
+   "over_3ft": 0.023,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2691,
+   "covered": 1.0,
+   "median_ft": 0.76,
+   "bias_ft": 0.73,
+   "within_1ft": 0.704,
+   "over_3ft": 0.032
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2815,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 31,
+   "photo": 56,
+   "guess": 122
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.3667218084447774,
+    2.409210908732778,
+    -2.831470742873021,
+    -72.61663552586455,
+    32.12956885658035,
+    6.8883173726051945,
+    1399.1078497993774
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.115364103857898,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "364 Harvard St",
+  "notes": [
+   "Match: number 364 is on the porch wall. The photo shows a large front gable with a hipped dormer and a gabled dormer on its left slope, a shed dormer at right and a porch closed in at both ends. The laser has every one of these roofs. Eight roof corners and two wall corners fit one camera.",
+   "The porch floor, deck, stairs and column were not used to solve the camera, yet land on the City deck and stairs outlines and laser heights within about 1.5 ft.",
+   "The laser shows a sloping canopy over the wheelchair lift enclosure at the front. The photo, from May 2019 or before, does not. It was added between the two and is modeled from the laser only."
+  ],
+  "unresolved": [
+   "The right side, back and rear wing are not in the photo. Their windows are guesses. The left wall is almost edge-on behind a tree, so its windows are guesses too.",
+   "The windows in the two left dormers show only edge-on. Their number and size are guesses.",
+   "The shed dormer at the right rear is from the laser only.",
+   "The purple fan ornament in the front gable is left out.",
+   "The dark opening at the right end of the porch may be a second door. It is left out.",
+   "Shrubs hide the lower part of the enclosed porch at left.",
+   "The sides and support of the canopy over the lift are not known."
+  ],
+  "corners": {
+   "A.fl": [
+    -28.6,
+    25.4,
+    32.7
+   ],
+   "A.fr": [
+    -28.6,
+    -25.6,
+    32.7
+   ],
+   "A.bl": [
+    17.4,
+    25.4,
+    32.7
+   ],
+   "A.br": [
+    17.4,
+    -25.6,
+    32.7
+   ],
+   "A.r0": [
+    -3.3,
+    -0.1,
+    41.5
+   ],
+   "A.r1": [
+    12.8,
+    -0.1,
+    41.4
+   ],
+   "B.fl": [
+    17.4,
+    16.9,
+    24.4
+   ],
+   "B.fr": [
+    17.4,
+    -17.1,
+    24.4
+   ],
+   "B.bl": [
+    36.4,
+    16.9,
+    24.4
+   ],
+   "B.br": [
+    36.4,
+    -17.1,
+    24.4
+   ],
+   "B.r0": [
+    22.1,
+    -4.4,
+    26.3
+   ],
+   "B.r1": [
+    22.1,
+    4.1,
+    26.3
+   ],
+   "d1.fl": [
+    -19.5,
+    -12.1,
+    34.8
+   ],
+   "d1.fr": [
+    -19.5,
+    -25.3,
+    34.8
+   ],
+   "d1.bl": [
+    -6.8,
+    -12.1,
+    35.5
+   ],
+   "d1.br": [
+    -6.8,
+    -25.3,
+    35.5
+   ],
+   "d1.r0": [
+    -12.5,
+    -25.3,
+    39.2
+   ],
+   "d1.r1": [
+    -12.5,
+    -12.1,
+    39.2
+   ],
+   "d2.fl": [
+    -28.5,
+    23.7,
+    35.4
+   ],
+   "d2.fr": [
+    -28.5,
+    3.1,
+    37.4
+   ],
+   "d2.bl": [
+    -15.6,
+    23.7,
+    35.4
+   ],
+   "d2.br": [
+    -15.6,
+    3.1,
+    37.4
+   ],
+   "d2.r0": [
+    -28.5,
+    8.8,
+    38.5
+   ],
+   "d2.r1": [
+    -15.6,
+    8.8,
+    38.5
+   ],
+   "d3.fl": [
+    -10.4,
+    25.1,
+    35.2
+   ],
+   "d3.fr": [
+    -10.4,
+    12.8,
+    35.2
+   ],
+   "d3.bl": [
+    -0.6,
+    25.1,
+    35.0
+   ],
+   "d3.br": [
+    -0.6,
+    12.8,
+    35.0
+   ],
+   "d3.r0": [
+    -5.6,
+    12.8,
+    38.7
+   ],
+   "d3.r1": [
+    -5.6,
+    25.1,
+    38.7
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      309,
+      247,
+      -30.1,
+      25.3,
+      25.7
+     ],
+     [
+      1160,
+      397,
+      -30.1,
+      -8.7,
+      26.0
+     ],
+     [
+      208,
+      187,
+      -5.85,
+      26.2,
+      38.6
+     ],
+     [
+      430,
+      74,
+      -19.7,
+      19.2,
+      38.3
+     ],
+     [
+      314,
+      94,
+      -25.3,
+      24.6,
+      33.3
+     ],
+     [
+      1136,
+      250,
+      -28.9,
+      -9.8,
+      32.7
+     ],
+     [
+      1296,
+      289,
+      -28.9,
+      -20.0,
+      32.7
+     ],
+     [
+      779,
+      -6,
+      -30.1,
+      8.2,
+      39.6
+     ]
+    ],
+    "edges": [
+     [
+      332,
+      312,
+      327,
+      625,
+      -28.9,
+      24.5
+     ],
+     [
+      1111,
+      431,
+      1125,
+      603,
+      -28.9,
+      -7.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     -27.6,
+     16.6,
+     -24.7,
+     24.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.007,
+       -0.809,
+       45.68
+      ],
+      [
+       0.01,
+       0.843,
+       46.1
+      ],
+      [
+       0.85,
+       0,
+       49.5
+      ],
+      [
+       0,
+       -0.106,
+       40.65
+      ],
+      [
+       0,
+       0.075,
+       40.55
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.6,
+     0.8,
+     0.8
+    ],
+    "note": "steep hip under a nearly flat top, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "gable",
+    "area": [
+     -28.9,
+     -6,
+     -7.9,
+     24.5
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.013,
+       -0.823,
+       46.1
+      ],
+      [
+       0.008,
+       0.8,
+       33.15
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.2,
+     0,
+     0.8,
+     0.8
+    ],
+    "note": "front gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right gable",
+    "area": [
+     -27.6,
+     1.6,
+     -24.7,
+     -2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.86,
+       0,
+       49.55
+      ],
+      [
+       -0.842,
+       0,
+       29.66
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     0,
+     0.8
+    ],
+    "note": "cross gable to the right, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer LF",
+    "area": [
+     -24.5,
+     -15.2,
+     10,
+     23.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.947,
+       0,
+       57.0
+      ],
+      [
+       -1.011,
+       0,
+       18.5
+      ],
+      [
+       0,
+       -0.76,
+       52.9
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     0.8,
+     0
+    ],
+    "base": 27,
+    "note": "hipped dormer, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer LR",
+    "area": [
+     -12.1,
+     0.4,
+     8,
+     25.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.809,
+       0,
+       43.38
+      ],
+      [
+       -0.808,
+       0,
+       33.95
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0.7,
+     0.8,
+     0
+    ],
+    "base": 25,
+    "note": "gabled dormer, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer FR",
+    "area": [
+     -28.1,
+     -14,
+     -19.4,
+     -10.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.373,
+       0,
+       43.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.6,
+     0.6
+    ],
+    "base": 26,
+    "note": "shed dormer, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer RR",
+    "area": [
+     4.3,
+     15.6,
+     -22.7,
+     -5.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.358,
+       41.97
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.4,
+     0.4,
+     0,
+     0.8
+    ],
+    "base": 27,
+    "note": "shed dormer, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear",
+    "area": [
+     16,
+     35.6,
+     -16.3,
+     16
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.122,
+       0,
+       29.1
+      ],
+      [
+       -0.01,
+       -0.153,
+       27.06
+      ],
+      [
+       -0.03,
+       0.105,
+       27.12
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "low rear wing, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left bay",
+    "area": [
+     -31.4,
+     -28,
+     10.7,
+     20.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.313,
+       0,
+       24.82
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.7,
+     0
+    ],
+    "note": "enclosed end of the porch; roof planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right bay",
+    "area": [
+     -30.7,
+     -27,
+     -20.2,
+     -11.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.313,
+       0,
+       24.82
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.4,
+     0.7
+    ],
+    "note": "enclosed bay; roof planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -31.4,
+     -28,
+     -8.2,
+     11
+    ],
+    "top": {
+     "planes": [
+      [
+       0.313,
+       0,
+       24.82
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0,
+     0.7
+    ],
+    "base": 13.1,
+    "note": "pent roof over the open porch, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof right",
+    "area": [
+     -30.7,
+     -28,
+     -11.6,
+     -8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.313,
+       0,
+       24.82
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0,
+     0
+    ],
+    "base": 13.1,
+    "note": "same pent roof, stepped back as in the City outline",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -31.4,
+     -28.5,
+     -11.6,
+     10.9
+    ],
+    "z": [
+     "ground",
+     5.0
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch landing",
+    "area": [
+     -32.9,
+     -31.3,
+     -7.1,
+     -0.2
+    ],
+    "z": [
+     "ground",
+     5.0
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side deck",
+    "area": [
+     -37.3,
+     -31.3,
+     3.6,
+     11.1
+    ],
+    "z": [
+     4.2,
+     5.0
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "deck lattice front",
+    "line": [
+     [
+      -37.2,
+      3.7
+     ],
+     [
+      -37.2,
+      11.0
+     ]
+    ],
+    "z": [
+     0.7,
+     4.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "deck lattice left",
+    "line": [
+     [
+      -37.2,
+      11.0
+     ],
+     [
+      -31.4,
+      11.0
+     ]
+    ],
+    "z": [
+     0.7,
+     4.2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail front",
+    "line": [
+     [
+      -37.1,
+      10.9,
+      5
+     ],
+     [
+      -37.1,
+      3.8,
+      5
+     ]
+    ],
+    "h": 3.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail left",
+    "line": [
+     [
+      -37.1,
+      10.9,
+      5
+     ],
+     [
+      -31.5,
+      10.9,
+      5
+     ]
+    ],
+    "h": 3.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "deck posts",
+    "at": [
+     [
+      -37.1,
+      10.9
+     ],
+     [
+      -37.1,
+      3.8
+     ]
+    ],
+    "d": 0.7,
+    "z": [
+     0.3,
+     9.3
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch column",
+    "at": [
+     [
+      -31.1,
+      -7.6
+     ]
+    ],
+    "d": 0.9,
+    "z": [
+     5,
+     13.1
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -32.9,
+    "z": 5.0,
+    "span": [
+     -7.1,
+     -0.2
+    ],
+    "count": 8,
+    "run": 0.82,
+    "material": "deck",
+    "note": "place from the City stairs layer, rise checked against laser returns",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail right",
+    "line": [
+     [
+      -33,
+      -7.0,
+      5.0
+     ],
+     [
+      -39.0,
+      -7.0,
+      0.6
+     ]
+    ],
+    "h": 3.2,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail left",
+    "line": [
+     [
+      -36,
+      -0.3,
+      2.8
+     ],
+     [
+      -39.0,
+      -0.3,
+      0.6
+     ]
+    ],
+    "h": 3.2,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "stair posts",
+    "at": [
+     [
+      -39.2,
+      -7.0
+     ],
+     [
+      -39.2,
+      -0.3
+     ]
+    ],
+    "d": 0.7,
+    "z": [
+     0,
+     3.9
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "stair top post",
+    "at": [
+     [
+      -32.7,
+      -7.0
+     ]
+    ],
+    "d": 0.7,
+    "z": [
+     5,
+     8.9
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lift enclosure",
+    "area": [
+     -39.4,
+     -35.5,
+     0.6,
+     3.9
+    ],
+    "z": [
+     "ground",
+     8.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lift screen door",
+    "area": [
+     -39.5,
+     -39.3,
+     0.9,
+     3.6
+    ],
+    "z": [
+     2.6,
+     7.0
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "canopy over lift",
+    "area": [
+     -39.6,
+     -32.0,
+     -0.1,
+     4.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.66,
+       0,
+       35.8
+      ]
+     ]
+    },
+    "thick": 0.25,
+    "material": "roof",
+    "note": "sloping roof the 2021 laser measured; not there in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -28.9,
+    "px": [
+     "photo-0",
+     1036,
+     728,
+     1098,
+     897
+    ],
+    "glass_from": 0.45,
+    "note": "the lift enclosure and rail hide its lower part; the bottom is set to the porch floor",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front door sidelight",
+    "wall": "front",
+    "at": -28.9,
+    "box": [
+     -2.5,
+     -1.4,
+     6.0,
+     11.5
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer LF windows",
+    "wall": "left",
+    "at": 23.8,
+    "box": [
+     -22.4,
+     -17,
+     28.9,
+     32.6
+    ],
+    "panes": 2,
+    "note": "windows show edge-on in the photo; number and size are guesses",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "dormer LR windows",
+    "wall": "left",
+    "at": 25.4,
+    "box": [
+     -8,
+     -3.8,
+     28.6,
+     32.6
+    ],
+    "panes": 2,
+    "note": "window shows edge-on in the photo; number and size are guesses",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left wall floor 1",
+    "wall": "left",
+    "at": 24.5,
+    "centers": [
+     -22,
+     -12.5,
+     -3,
+     6,
+     13
+    ],
+    "width": 3.2,
+    "z": [
+     7,
+     12.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left wall floor 2",
+    "wall": "left",
+    "at": 24.5,
+    "centers": [
+     -22,
+     -12.5,
+     -3,
+     6,
+     13
+    ],
+    "width": 3.2,
+    "z": [
+     17.8,
+     23.4
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#b5b598",
+   "shingle": "#b3b596",
+   "trim": "#e2dccb",
+   "frame": "#e2dccb",
+   "door": "#5a2438",
+   "roof": "#8b8983"
+  },
+  "openings": [
+   {
+    "on": "front gable",
+    "px": [
+     [
+      691,
+      156,
+      854,
+      311
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front gable",
+    "px": [
+     [
+      525,
+      357,
+      636,
+      541
+     ],
+     [
+      821,
+      401,
+      916,
+      564
+     ],
+     [
+      998,
+      427,
+      1085,
+      580
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front main",
+    "px": [
+     [
+      1198,
+      466,
+      1270,
+      601
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front dormer FR",
+    "px": [
+     [
+      1158,
+      281,
+      1267,
+      394
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front left bay",
+    "px": [
+     [
+      501,
+      660,
+      612,
+      850
+     ],
+     [
+      629,
+      664,
+      731,
+      849
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front right bay",
+    "px": [
+     [
+      1258,
+      697,
+      1325,
+      835
+     ],
+     [
+      1326,
+      699,
+      1381,
+      833
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left main",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "left gable",
+    "px": [],
+    "door": []
+   },
+   {
+    "on": "right right gable",
+    "px": [],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "gable",
+    "wall": "front",
+    "z": [
+     23.9,
+     25.4
+    ],
+    "color": "#e2dccb"
+   },
+   {
+    "on": "gable",
+    "wall": "front",
+    "z": [
+     25.4,
+     32.6
+    ],
+    "color": "#adb091"
+   },
+   {
+    "on": "gable",
+    "wall": "front",
+    "z": [
+     32.6,
+     33.3
+    ],
+    "color": "#e2dccb"
+   },
+   {
+    "on": "left bay",
+    "z": [
+     13.0,
+     14.2
+    ],
+    "color": "#e2dccb"
+   },
+   {
+    "on": "right bay",
+    "z": [
+     13.0,
+     14.2
+    ],
+    "color": "#e2dccb"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

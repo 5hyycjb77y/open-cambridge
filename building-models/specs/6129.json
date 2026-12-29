@@ -1,0 +1,935 @@
+{
+ "address": "131 Otis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6129,
+ "lot": "23-70",
+ "building_id": "432-33",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768531.4373891379,
+   2960501.9491977924
+  ],
+  "x_axis_deg": 79.72882081230438,
+  "z0_navd88_ft": 20.472400000000032
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1069.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:06:41 GMT",
+    "sha256": "4efcddb630e598ee5139eb293d5e6a5a5fa57db659102229749dd7758414394d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1069",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4068"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1637,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": -0.08,
+   "within_1ft": 0.984,
+   "over_3ft": 0.015,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1637,
+   "covered": 1.0,
+   "median_ft": 0.43,
+   "bias_ft": -0.41,
+   "within_1ft": 0.605,
+   "over_3ft": 0.016
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1785,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 24,
+   "photo": 44,
+   "guess": 72
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3211919178424454,
+    -0.6239464909437348,
+    0.7884276637455349,
+    -60.108958424149044,
+    -43.193394404102634,
+    4.440583495621488,
+    1456.3409059397413
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.9850223464521584,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "131 Otis St",
+  "notes": [
+   "The photo carries no date. The assessor server gives its file date as 25 May 2019, so it was taken by then.",
+   "Match: a front gable with a side entry under a bracketed gable hood, a porch on the left side and a driveway on the right. The laser has the same gable, hood and porch, and a tall metal flue on the brick chimney near the right eave, which lands within 2 px of the flue in the photo.",
+   "The photo was taken while the siding was being replaced. The front and the lower right side were already green clapboard, and the gable and upper right side were still in white house wrap. The model is green all over.",
+   "The City outline calls the entry hood a bay. The photo shows it is an open hood on brackets."
+  ],
+  "unresolved": [
+   "The finished color of the gable and upper side walls is assumed to match the new green siding.",
+   "The left gable window has a round top in the photo and is drawn square.",
+   "The left and back walls, the cross gable and the rear wing are not visible. Their windows are guesses.",
+   "The porch on the left shows only its front post and roof edge. Its other posts and floor are guesses.",
+   "The side steps are hidden by the fence, so their shape is a guess. The lower part of the side door is hidden too.",
+   "The white rake boards and eave returns on the front gable, and a small basement window at the front of the right side, are not modeled.",
+   "A stair under the back deck shows partly in the photo and in the laser, and is not modeled."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.2,
+    19.2,
+    20.4
+   ],
+   "A.fr": [
+    -26.2,
+    -19.3,
+    23.7
+   ],
+   "A.bl": [
+    13.3,
+    19.2,
+    20.4
+   ],
+   "A.br": [
+    13.3,
+    -19.3,
+    23.7
+   ],
+   "A.r0": [
+    -26.2,
+    -2.5,
+    34.6
+   ],
+   "A.r1": [
+    13.3,
+    -2.5,
+    34.6
+   ],
+   "B.fl": [
+    13.3,
+    12.7,
+    22.7
+   ],
+   "B.fr": [
+    13.3,
+    -12.3,
+    22.8
+   ],
+   "B.bl": [
+    32.3,
+    12.7,
+    22.7
+   ],
+   "B.br": [
+    32.3,
+    -12.3,
+    22.8
+   ],
+   "d1.fl": [
+    -5.1,
+    19.4,
+    24.2
+   ],
+   "d1.fr": [
+    -5.1,
+    8.0,
+    24.2
+   ],
+   "d1.bl": [
+    12.1,
+    19.4,
+    24.5
+   ],
+   "d1.br": [
+    12.1,
+    8.0,
+    24.5
+   ],
+   "d1.r0": [
+    3.7,
+    8.0,
+    30.1
+   ],
+   "d1.r1": [
+    3.7,
+    19.4,
+    30.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      865,
+      185,
+      -27.3,
+      -19.4,
+      23.3
+     ],
+     [
+      1305,
+      484,
+      13.8,
+      -19.4,
+      23.3
+     ],
+     [
+      207,
+      369,
+      -27.3,
+      14.1,
+      23.2
+     ],
+     [
+      1130,
+      286,
+      11.6,
+      -10.6,
+      34.8
+     ],
+     [
+      490,
+      0,
+      -27.3,
+      -2.7,
+      34.8
+     ],
+     [
+      812,
+      954,
+      -26.2,
+      -18.3,
+      1
+     ]
+    ],
+    "edges": [
+     [
+      832,
+      265,
+      817,
+      948,
+      -26.2,
+      -18.3
+     ],
+     [
+      250,
+      412,
+      212,
+      886,
+      -26.2,
+      13
+     ],
+     [
+      1276,
+      542,
+      1280,
+      788,
+      12.7,
+      -18.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -26.2,
+     12.7,
+     -18.2,
+     13
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.666,
+       36.55
+      ],
+      [
+       0,
+       -0.666,
+       32.95
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     1.1,
+     1.1,
+     1.1
+    ],
+    "note": "main gable, ridge at 34.7 ft in the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     -4,
+     11.8,
+     5,
+     20.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.68,
+       0,
+       27.45
+      ],
+      [
+       -0.68,
+       0,
+       32.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "note": "cross gable at the left rear, ridge at 30.1 ft in the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     12,
+     31.6,
+     -12.3,
+     11.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.034,
+       23.17
+      ],
+      [
+       0,
+       -0.034,
+       23.17
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "flat-roofed rear wing at 23 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left porch roof",
+    "area": [
+     -26.9,
+     -4,
+     12.9,
+     19.4
+    ],
+    "base": 11.2,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.2,
+       16.3
+      ],
+      [
+       0.25,
+       0,
+       18.8
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "laser returns at 12 to 13.3 ft; its front edge and post show in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "left porch front post",
+    "at": [
+     [
+      -26.2,
+      18.8
+     ]
+    ],
+    "d": 0.6,
+    "z": [
+     0,
+     11.3
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "left porch other posts",
+    "at": [
+     [
+      -15.5,
+      18.8
+     ],
+     [
+      -5,
+      18.8
+     ]
+    ],
+    "d": 0.6,
+    "z": [
+     0,
+     11.3
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "left porch floor",
+    "area": [
+     -26.6,
+     -4.1,
+     12.9,
+     19.2
+    ],
+    "z": [
+     "ground",
+     1.3
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "hood",
+    "area": [
+     -10.8,
+     -3.3,
+     -21.5,
+     -18.1
+    ],
+    "base": 11.2,
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       17.4
+      ],
+      [
+       -0.45,
+       0,
+       11.0
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.3,
+     0,
+     0.2
+    ],
+    "note": "bracketed gable hood over the side door; the City outline maps it as a bay",
+    "from": "laser"
+   },
+   {
+    "type": "brackets",
+    "name": "hood brackets",
+    "wall": "right",
+    "at": -18.2,
+    "span": [
+     -9.9,
+     -4.2
+    ],
+    "every": 5.7,
+    "width": 0.45,
+    "out": 2.7,
+    "z": [
+     10.4,
+     11.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "hood bracket legs",
+    "wall": "right",
+    "at": -18.2,
+    "span": [
+     -9.9,
+     -4.2
+    ],
+    "every": 5.7,
+    "width": 0.45,
+    "out": 1,
+    "z": [
+     7.8,
+     10.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "right",
+    "at": -18.2,
+    "box": [
+     -8.6,
+     -5.4,
+     2.6,
+     9.8
+    ],
+    "glass_from": 0.6,
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "side steps",
+    "wall": "right",
+    "at": -18.2,
+    "z": 2.6,
+    "span": [
+     -9.4,
+     -4.6
+    ],
+    "count": 4,
+    "run": 0.9,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "corner board right front",
+    "area": [
+     -26.3,
+     -26.1,
+     -18.3,
+     -17.5
+    ],
+    "z": [
+     1.2,
+     21.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right side",
+    "area": [
+     -26.3,
+     -25.5,
+     -18.3,
+     -18.1
+    ],
+    "z": [
+     1.2,
+     21.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -26.3,
+     -26.1,
+     12.5,
+     13.1
+    ],
+    "z": [
+     1.2,
+     21.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board rear",
+    "area": [
+     12.2,
+     12.8,
+     -18.3,
+     -18.1
+    ],
+    "z": [
+     1.2,
+     21.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back deck",
+    "area": [
+     31.4,
+     35.5,
+     -5,
+     3.5
+    ],
+    "z": [
+     11.4,
+     12.1
+    ],
+    "material": "deck",
+    "note": "laser returns at 12.1 ft behind the rear wing, with stairs below it",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "back deck posts",
+    "at": [
+     [
+      35.2,
+      -4.7
+     ],
+     [
+      35.2,
+      3.2
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     11.5
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     10.3,
+     12.5,
+     -11.7,
+     -9.5
+    ],
+    "z": [
+     26,
+     34.8
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "flue",
+    "at": [
+     [
+      11.6,
+      -10.4
+     ]
+    ],
+    "d": 1,
+    "z": [
+     34.5,
+     39
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     9.4,
+     11.9,
+     7.1,
+     9.9
+    ],
+    "z": [
+     24,
+     32.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 3",
+    "area": [
+     18.6,
+     20.7,
+     -2,
+     -0.1
+    ],
+    "z": [
+     21,
+     33.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#66725a",
+   "trim": "#e9e9e6",
+   "frame": "#e9e9e6",
+   "door": "#5a2329",
+   "roof": "#4a4a4c",
+   "brick": "#87513f",
+   "deck": "#8d877c",
+   "metal": "#b4b8ba"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      322,
+      409,
+      377,
+      566
+     ],
+     [
+      596,
+      340,
+      684,
+      525
+     ],
+     [
+      302,
+      673,
+      359,
+      857
+     ],
+     [
+      581,
+      656,
+      669,
+      879
+     ],
+     [
+      403,
+      193,
+      460,
+      314
+     ],
+     [
+      534,
+      138,
+      598,
+      268
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      952,
+      376,
+      1008,
+      548
+     ],
+     [
+      1098,
+      440,
+      1140,
+      588
+     ],
+     [
+      1205,
+      496,
+      1238,
+      612
+     ],
+     [
+      945,
+      690,
+      1010,
+      880
+     ],
+     [
+      1204,
+      735,
+      1236,
+      865
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     1,
+     1
+    ],
+    "both": true
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1
+    ],
+    "color": "#4c4e4f"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1
+    ],
+    "color": "#4c4e4f"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     1
+    ],
+    "color": "#4c4e4f"
+   },
+   {
+    "on": "A",
+    "z": [
+     1,
+     1.5
+    ],
+    "color": "#e9e9e6"
+   },
+   {
+    "on": "B",
+    "z": [
+     1,
+     1.5
+    ],
+    "color": "#e9e9e6"
+   },
+   {
+    "on": "C",
+    "z": [
+     1,
+     1.5
+    ],
+    "color": "#e9e9e6"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

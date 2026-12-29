@@ -1,0 +1,4169 @@
+{
+ "address": "178 Coolidge Hill",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6094,
+ "lot": "242-38",
+ "building_id": "387-32",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753775.0153811442,
+   2960353.5025868556
+  ],
+  "x_axis_deg": -73.43003968820618,
+  "z0_navd88_ft": 7.480299999999911
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/03/54/88.jpg",
+    "taken": "",
+    "server_date": "Thu, 01 Sep 2011 18:52:16 GMT",
+    "sha256": "9ccf94d97b94c5f5832c2a22c3de40e03c2dc61895afb00e55c513d9e5991c2a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20312",
+    "exterior": [
+     [
+      "Style",
+      "GYMNASIUM"
+     ],
+     [
+      "Occupancy",
+      "Private Elementary Education"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "WOOD-SHN-SHK"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "15,000"
+     ],
+     [
+      "Year Built",
+      "1960"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 32459,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.03,
+   "within_1ft": 0.955,
+   "over_3ft": 0.012,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 32459,
+   "covered": 0.999,
+   "median_ft": 0.6,
+   "bias_ft": 0.29,
+   "within_1ft": 0.767,
+   "over_3ft": 0.014
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 34779,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 32,
+   "photo": 97
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.5437924051068153,
+    1.8100664107731177,
+    -2.0077668403686615,
+    13.627185285230343,
+    255.74892212050986,
+    4.349528798828107,
+    1688.6660228132064
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.0659498281023687,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "178 Coolidge Hill",
+  "notes": [
+   "Match: the photo shows a wide gym with a low gable roof, a low flat block across its end and a two-story glass building behind on the left. Laser and the City outline have the same: a roof 75 ft wide rising to 32 ft, a flat 14 to 15 ft block across its end that steps forward twice, and a 23 ft high link behind.",
+   "Nine laser and outline corners solve the camera with a median miss of about 3 px of 1600. The largest is about 13 px, at the roof peak.",
+   "A second City photo of the same lot (account 20312, photo 16, file 00/03/54/89.jpg) shows the long glass front that faces the same field, with the large gym roof above it. Its camera was solved on its own from seven laser corners, with a median miss of 2.4 px. It puts the end of the glass front at 79.5 ft, where the City outline has a step at 79.6 ft. The glass front, its doors and mullions were placed in feet from that camera.",
+   "Neither photo has a stamped date. Both were on the City server by 1 September 2011. The laser is from 2021 and has the same roofs. It also shows a flat layer about 0.9 ft above one slope of each gym roof, which is not in the 2011 photos. It is drawn as added panels, probably solar.",
+   "The walls stand at a slant of 2 to 4 degrees to the model frame, so windows and doors are drawn as thin blocks on the walls. The kit cannot test those against the photo, so its count of openings is zero."
+  ],
+  "unresolved": [
+   "The south and west walls, the whole south wing, the far end of the large gym and its back wall are not in either photo. They are drawn plain because they are unseen, not because they are known to be blank.",
+   "The raised roof layers are measured, but that they are solar panels is a guess.",
+   "The two low roofs on the west side are in the laser only. They may be open porches.",
+   "The four tall side windows are read at a steep angle, so their widths could be a foot or two off. The last one is partly hidden by poles.",
+   "The scoreboard, netting poles, downspouts and wall lamps are left out.",
+   "The mullions on the side of the link and in the ground-floor glass are approximate. A recess behind the small gym corner may hold another door."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.1,
+    -13.5,
+    22.2
+   ],
+   "A.fr": [
+    -19.1,
+    -120.8,
+    22.2
+   ],
+   "A.bl": [
+    -0.0,
+    -13.5,
+    22.2
+   ],
+   "A.br": [
+    -0.0,
+    -120.8,
+    22.2
+   ],
+   "B.fl": [
+    -0.0,
+    -13.5,
+    25.9
+   ],
+   "B.fr": [
+    -0.0,
+    -120.8,
+    27.8
+   ],
+   "B.bl": [
+    76.4,
+    -13.5,
+    25.9
+   ],
+   "B.br": [
+    76.4,
+    -120.8,
+    27.8
+   ],
+   "B.r0": [
+    -0.0,
+    -72.5,
+    35.7
+   ],
+   "B.r1": [
+    76.4,
+    -72.5,
+    35.7
+   ],
+   "C.fl": [
+    76.4,
+    -13.5,
+    26.2
+   ],
+   "C.fr": [
+    76.4,
+    -120.8,
+    26.7
+   ],
+   "C.bl": [
+    140.0,
+    -13.5,
+    26.2
+   ],
+   "C.br": [
+    140.0,
+    -120.8,
+    26.7
+   ],
+   "C.r0": [
+    76.4,
+    -68.5,
+    35.5
+   ],
+   "C.r1": [
+    140.0,
+    -68.5,
+    35.5
+   ],
+   "D.fl": [
+    -95.2,
+    55.0,
+    20.5
+   ],
+   "D.fr": [
+    -95.2,
+    -20.5,
+    25.2
+   ],
+   "D.bl": [
+    -44.0,
+    55.0,
+    20.5
+   ],
+   "D.br": [
+    -44.0,
+    -20.5,
+    25.2
+   ],
+   "D.r0": [
+    -95.2,
+    3.1,
+    29.2
+   ],
+   "D.r1": [
+    -44.0,
+    3.1,
+    29.2
+   ],
+   "E.fl": [
+    -44.0,
+    55.0,
+    21.9
+   ],
+   "E.fr": [
+    -44.0,
+    -20.5,
+    21.9
+   ],
+   "E.bl": [
+    -31.2,
+    55.0,
+    21.9
+   ],
+   "E.br": [
+    -31.2,
+    -20.5,
+    21.9
+   ],
+   "F.fl": [
+    -95.2,
+    88.9,
+    26.4
+   ],
+   "F.fr": [
+    -95.2,
+    55.0,
+    26.4
+   ],
+   "F.bl": [
+    -31.2,
+    88.9,
+    29.0
+   ],
+   "F.br": [
+    -31.2,
+    55.0,
+    29.0
+   ],
+   "F.r0": [
+    -56.0,
+    55.0,
+    32.7
+   ],
+   "F.r1": [
+    -56.0,
+    88.9,
+    32.7
+   ],
+   "G.fl": [
+    -95.2,
+    168.1,
+    25.7
+   ],
+   "G.fr": [
+    -95.2,
+    88.9,
+    25.7
+   ],
+   "G.bl": [
+    -31.2,
+    168.1,
+    29.4
+   ],
+   "G.br": [
+    -31.2,
+    88.9,
+    29.4
+   ],
+   "G.r0": [
+    -52.0,
+    88.9,
+    32.8
+   ],
+   "G.r1": [
+    -52.0,
+    168.1,
+    32.8
+   ],
+   "d1.fl": [
+    -44.3,
+    21.7,
+    25.6
+   ],
+   "d1.fr": [
+    -44.3,
+    -19.8,
+    26.3
+   ],
+   "d1.bl": [
+    -32.7,
+    21.7,
+    25.6
+   ],
+   "d1.br": [
+    -32.7,
+    -19.8,
+    26.3
+   ],
+   "d1.r0": [
+    -44.3,
+    -1.1,
+    29.2
+   ],
+   "d1.r1": [
+    -32.7,
+    -1.1,
+    29.2
+   ],
+   "d2.fl": [
+    -77.9,
+    133.9,
+    30.3
+   ],
+   "d2.fr": [
+    -77.9,
+    115.8,
+    30.3
+   ],
+   "d2.bl": [
+    -66.0,
+    133.9,
+    31.7
+   ],
+   "d2.br": [
+    -66.0,
+    115.8,
+    31.7
+   ],
+   "d3.fl": [
+    -19.2,
+    -21.3,
+    27.4
+   ],
+   "d3.fr": [
+    -19.2,
+    -32.2,
+    27.4
+   ],
+   "d3.bl": [
+    -12.0,
+    -21.3,
+    27.4
+   ],
+   "d3.br": [
+    -12.0,
+    -32.2,
+    27.4
+   ],
+   "d4.fl": [
+    -18.2,
+    -75.1,
+    23.7
+   ],
+   "d4.fr": [
+    -18.2,
+    -83.2,
+    23.7
+   ],
+   "d4.bl": [
+    -6.0,
+    -75.1,
+    24.2
+   ],
+   "d4.br": [
+    -6.0,
+    -83.2,
+    24.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      484,
+      583,
+      -21.138,
+      166.48,
+      14.95
+     ],
+     [
+      885,
+      585,
+      -45.539,
+      170.191,
+      14.95
+     ],
+     [
+      1276,
+      592,
+      -75.412,
+      174.486,
+      14.95
+     ],
+     [
+      1579,
+      599,
+      -105.831,
+      176.713,
+      14.95
+     ],
+     [
+      880,
+      346,
+      -51.972,
+      159.915,
+      32.4
+     ],
+     [
+      1286,
+      471,
+      -89.879,
+      162.566,
+      26.2
+     ],
+     [
+      342,
+      400,
+      -15.062,
+      157.334,
+      26.4
+     ],
+     [
+      132,
+      591,
+      -22.505,
+      50.894,
+      26.4
+     ],
+     [
+      496,
+      844,
+      -21.138,
+      166.48,
+      0.43
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "link",
+    "area": [
+     [
+      -26.459,
+      55.982
+     ],
+     [
+      -30.526,
+      -2.176
+     ],
+     [
+      79.106,
+      -9.842
+     ],
+     [
+      80.139,
+      -16.797
+     ],
+     [
+      -1.196,
+      -20.064
+     ],
+     [
+      1.967,
+      -123.721
+     ],
+     [
+      -19.316,
+      -124.576
+     ],
+     [
+      -23.369,
+      -23.657
+     ],
+     [
+      -38.457,
+      -24.263
+     ],
+     [
+      -38.2,
+      -30.658
+     ],
+     [
+      -110.423,
+      -16.538
+     ],
+     [
+      -116.002,
+      41.292
+     ],
+     [
+      -110.964,
+      68.908
+     ],
+     [
+      -94.504,
+      67.757
+     ],
+     [
+      -94.992,
+      60.774
+     ]
+    ],
+    "top": 21.9,
+    "material": "siding",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat roof, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "small gym walls",
+    "area": [
+     [
+      -96.234,
+      57.353
+     ],
+     [
+      -25.107,
+      52.379
+     ],
+     [
+      -17.957,
+      154.629
+     ],
+     [
+      -89.084,
+      159.603
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.1633,
+       -0.01142,
+       42.2
+      ],
+      [
+       -0.1631,
+       0.01141,
+       21.55
+      ]
+     ]
+    },
+    "material": "siding",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "end wall and field wall from the photo, 3 ft inside the roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "small gym roof",
+    "area": [
+     [
+      -97.222,
+      56.119
+     ],
+     [
+      -22.505,
+      50.894
+     ],
+     [
+      -15.069,
+      157.234
+     ],
+     [
+      -89.786,
+      162.459
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.1633,
+       -0.01142,
+       42.7577
+      ],
+      [
+       -0.1631,
+       0.01141,
+       22.15
+      ]
+     ]
+    },
+    "thick": 1.0,
+    "material": "metal roof",
+    "note": "planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "large gym walls",
+    "area": [
+     [
+      2.019,
+      -125.02
+     ],
+     [
+      142.406,
+      -119.381
+     ],
+     [
+      138.12,
+      -12.667
+     ],
+     [
+      -2.267,
+      -18.306
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.00662,
+       -0.16487,
+       22.9
+      ],
+      [
+       -0.00664,
+       0.16537,
+       46.6
+      ]
+     ]
+    },
+    "material": "siding",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "field wall from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "large gym roof",
+    "area": [
+     [
+      1.168,
+      -126.255
+     ],
+     [
+      143.453,
+      -120.54
+     ],
+     [
+      139.079,
+      -11.628
+     ],
+     [
+      -3.207,
+      -17.343
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.00662,
+       -0.16487,
+       23.4752
+      ],
+      [
+       -0.00664,
+       0.16537,
+       47.13
+      ]
+     ]
+    },
+    "thick": 1.0,
+    "material": "metal roof",
+    "note": "planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "south wing",
+    "area": [
+     [
+      -110.28,
+      -15.797
+     ],
+     [
+      -41.197,
+      -31.746
+     ],
+     [
+      -42.271,
+      23.614
+     ],
+     [
+      -115.447,
+      40.508
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0324,
+       -0.16566,
+       27.7223
+      ],
+      [
+       0.03126,
+       0.16253,
+       30.8891
+      ]
+     ]
+    },
+    "material": "siding",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "low block",
+    "area": [
+     [
+      -105.852,
+      176.414
+     ],
+     [
+      -80.094,
+      174.913
+     ],
+     [
+      -75.419,
+      174.386
+     ],
+     [
+      -75.566,
+      172.291
+     ],
+     [
+      -45.539,
+      170.191
+     ],
+     [
+      -45.679,
+      168.196
+     ],
+     [
+      -21.138,
+      166.48
+     ],
+     [
+      -21.208,
+      165.483
+     ],
+     [
+      -23.104,
+      165.615
+     ],
+     [
+      -23.913,
+      154.043
+     ],
+     [
+      -87.158,
+      158.466
+     ],
+     [
+      -92.53,
+      81.653
+     ],
+     [
+      -99.213,
+      82.121
+     ],
+     [
+      -97.372,
+      108.456
+     ],
+     [
+      -103.856,
+      108.91
+     ],
+     [
+      -102.621,
+      126.567
+     ],
+     [
+      -101.386,
+      144.224
+     ],
+     [
+      -108.07,
+      144.691
+     ]
+    ],
+    "top": 14.3,
+    "material": "siding",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "flat roof at one end of the small gym",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "side canopy",
+    "area": [
+     [
+      -29.489,
+      14.091
+     ],
+     [
+      -25.299,
+      13.798
+     ],
+     [
+      -22.683,
+      51.207
+     ],
+     [
+      -26.873,
+      51.5
+     ]
+    ],
+    "z": [
+     9.7,
+     10.7
+    ],
+    "material": "white",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "west porch 1",
+    "area": [
+     [
+      -116.348,
+      39.212
+     ],
+     [
+      -110.064,
+      38.772
+     ],
+     [
+      -108.041,
+      67.701
+     ],
+     [
+      -114.325,
+      68.141
+     ]
+    ],
+    "top": 10.5,
+    "material": "siding",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "low roof in the laser; what stands under it is not known",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "west porch 2",
+    "area": [
+     [
+      -110.794,
+      127.239
+     ],
+     [
+      -102.514,
+      126.66
+     ],
+     [
+      -101.901,
+      135.438
+     ],
+     [
+      -110.18,
+      136.017
+     ]
+    ],
+    "top": 10.6,
+    "material": "siding",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "low roof in the laser; what stands under it is not known",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit",
+    "area": [
+     [
+      -20.5,
+      -32.3
+     ],
+     [
+      -12.1,
+      -32.3
+     ],
+     [
+      -12.1,
+      -21.6
+     ],
+     [
+      -20.5,
+      -21.6
+     ]
+    ],
+    "z": [
+     21.5,
+     27.4
+    ],
+    "material": "edge",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof equipment",
+    "area": [
+     [
+      -13.312,
+      -104.619
+     ],
+     [
+      -5.319,
+      -104.297
+     ],
+     [
+      -6.362,
+      -78.318
+     ],
+     [
+      -14.356,
+      -78.639
+     ]
+    ],
+    "z": [
+     21.5,
+     24.3
+    ],
+    "material": "edge",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "raised layer 1",
+    "area": [
+     [
+      -55.808,
+      62.044
+     ],
+     [
+      -28.874,
+      60.161
+     ],
+     [
+      -22.561,
+      150.44
+     ],
+     [
+      -49.495,
+      152.324
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.1631,
+       0.01141,
+       23.03
+      ]
+     ]
+    },
+    "thick": 1.35,
+    "material": "panel",
+    "note": "flat layer about 0.9 ft above the roof in the laser, probably solar panels",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "raised layer 2",
+    "area": [
+     [
+      -51.239,
+      55.71
+     ],
+     [
+      -32.285,
+      54.385
+     ],
+     [
+      -31.866,
+      60.37
+     ],
+     [
+      -50.82,
+      61.695
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.1631,
+       0.01141,
+       23.03
+      ]
+     ]
+    },
+    "thick": 1.35,
+    "material": "panel",
+    "note": "flat layer about 0.9 ft above the roof in the laser, probably solar panels",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "raised layer 3",
+    "area": [
+     [
+      14.643,
+      -90.485
+     ],
+     [
+      128.551,
+      -85.91
+     ],
+     [
+      127.949,
+      -70.922
+     ],
+     [
+      14.041,
+      -75.497
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.00664,
+       0.16537,
+       48.12
+      ]
+     ]
+    },
+    "thick": 1.35,
+    "material": "panel",
+    "note": "flat layer about 0.9 ft above the roof in the laser, probably solar panels",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "raised layer 4",
+    "area": [
+     [
+      3.853,
+      -95.422
+     ],
+     [
+      128.732,
+      -90.407
+     ],
+     [
+      128.359,
+      -81.114
+     ],
+     [
+      3.479,
+      -86.13
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.00664,
+       0.16537,
+       48.12
+      ]
+     ]
+    },
+    "thick": 1.35,
+    "material": "panel",
+    "note": "flat layer about 0.9 ft above the roof in the laser, probably solar panels",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "raised layer 5",
+    "area": [
+     [
+      4.073,
+      -100.417
+     ],
+     [
+      99.956,
+      -96.566
+     ],
+     [
+      99.743,
+      -91.271
+     ],
+     [
+      3.861,
+      -95.122
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.00664,
+       0.16537,
+       48.12
+      ]
+     ]
+    },
+    "thick": 1.35,
+    "material": "panel",
+    "note": "flat layer about 0.9 ft above the roof in the laser, probably solar panels",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "raised layer 6",
+    "area": [
+     [
+      4.354,
+      -106.911
+     ],
+     [
+      75.237,
+      -104.064
+     ],
+     [
+      74.964,
+      -97.27
+     ],
+     [
+      4.081,
+      -100.117
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.00664,
+       0.16537,
+       48.12
+      ]
+     ]
+    },
+    "thick": 1.35,
+    "material": "panel",
+    "note": "flat layer about 0.9 ft above the roof in the laser, probably solar panels",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "raised layer 7",
+    "area": [
+     [
+      4.635,
+      -113.405
+     ],
+     [
+      61.509,
+      -111.121
+     ],
+     [
+      61.236,
+      -104.327
+     ],
+     [
+      4.362,
+      -106.611
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.00664,
+       0.16537,
+       48.12
+      ]
+     ]
+    },
+    "thick": 1.35,
+    "material": "panel",
+    "note": "flat layer about 0.9 ft above the roof in the laser, probably solar panels",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "raised layer 8",
+    "area": [
+     [
+      14.868,
+      -118.499
+     ],
+     [
+      44.743,
+      -117.299
+     ],
+     [
+      44.511,
+      -111.504
+     ],
+     [
+      14.635,
+      -112.703
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.00664,
+       0.16537,
+       48.12
+      ]
+     ]
+    },
+    "thick": 1.35,
+    "material": "panel",
+    "note": "flat layer about 0.9 ft above the roof in the laser, probably solar panels",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "roof box",
+    "area": [
+     [
+      -76.76,
+      113.631
+     ],
+     [
+      -67.084,
+      112.955
+     ],
+     [
+      -65.724,
+      132.407
+     ],
+     [
+      -75.4,
+      133.084
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.1633,
+       -0.01142,
+       44.45
+      ]
+     ]
+    },
+    "thick": 2.0,
+    "material": "edge",
+    "note": "raised box on the roof slope, 1.7 ft high in the laser; its use is not known",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "parapet field",
+    "area": [
+     [
+      -31.046,
+      -2.44
+     ],
+     [
+      79.085,
+      -10.141
+     ],
+     [
+      79.169,
+      -8.944
+     ],
+     [
+      -30.962,
+      -1.243
+     ]
+    ],
+    "z": [
+     21.5,
+     23.0
+    ],
+    "material": "edge",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "parapet inner",
+    "area": [
+     [
+      -31.403,
+      -1.814
+     ],
+     [
+      -30.405,
+      -1.884
+     ],
+     [
+      -26.708,
+      50.987
+     ],
+     [
+      -27.706,
+      51.057
+     ]
+    ],
+    "z": [
+     21.5,
+     23.0
+    ],
+    "material": "edge",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "parapet back",
+    "area": [
+     [
+      -19.412,
+      -124.679
+     ],
+     [
+      1.971,
+      -123.821
+     ],
+     [
+      1.931,
+      -122.821
+     ],
+     [
+      -19.452,
+      -123.68
+     ]
+    ],
+    "z": [
+     21.5,
+     23.0
+    ],
+    "material": "edge",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front box glass top",
+    "area": [
+     [
+      -29.735,
+      -2.331
+     ],
+     [
+      78.9,
+      -9.928
+     ],
+     [
+      78.976,
+      -8.831
+     ],
+     [
+      -29.658,
+      -1.234
+     ]
+    ],
+    "z": [
+     20.6,
+     22.95
+    ],
+    "material": "spandrel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front box glass",
+    "area": [
+     [
+      -29.735,
+      -2.331
+     ],
+     [
+      78.9,
+      -9.928
+     ],
+     [
+      78.976,
+      -8.831
+     ],
+     [
+      -29.658,
+      -1.234
+     ]
+    ],
+    "z": [
+     12.05,
+     20.6
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front box base",
+    "area": [
+     [
+      -30.533,
+      -2.276
+     ],
+     [
+      79.199,
+      -9.949
+     ],
+     [
+      79.279,
+      -8.802
+     ],
+     [
+      -30.453,
+      -1.128
+     ]
+    ],
+    "z": [
+     9.7,
+     12.05
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front rail middle",
+    "area": [
+     [
+      -29.665,
+      -1.334
+     ],
+     [
+      79.069,
+      -8.937
+     ],
+     [
+      79.085,
+      -8.718
+     ],
+     [
+      -29.65,
+      -1.114
+     ]
+    ],
+    "z": [
+     15.15,
+     15.4
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front rail top",
+    "area": [
+     [
+      -29.665,
+      -1.334
+     ],
+     [
+      79.069,
+      -8.937
+     ],
+     [
+      79.085,
+      -8.718
+     ],
+     [
+      -29.65,
+      -1.114
+     ]
+    ],
+    "z": [
+     20.5,
+     20.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low glass",
+    "area": [
+     [
+      -29.742,
+      -2.431
+     ],
+     [
+      77.496,
+      -9.93
+     ],
+     [
+      77.516,
+      -9.651
+     ],
+     [
+      -29.723,
+      -2.152
+     ]
+    ],
+    "z": [
+     3.8,
+     9.7
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front sill",
+    "area": [
+     [
+      -29.742,
+      -2.431
+     ],
+     [
+      50.562,
+      -8.047
+     ],
+     [
+      50.59,
+      -7.648
+     ],
+     [
+      -29.714,
+      -2.032
+     ]
+    ],
+    "z": [
+     3.6,
+     3.85
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 1",
+    "area": [
+     [
+      78.969,
+      -8.93
+     ],
+     [
+      79.169,
+      -8.944
+     ],
+     [
+      79.186,
+      -8.705
+     ],
+     [
+      78.986,
+      -8.691
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 2",
+    "area": [
+     [
+      69.433,
+      -8.264
+     ],
+     [
+      69.632,
+      -8.277
+     ],
+     [
+      69.649,
+      -8.038
+     ],
+     [
+      69.449,
+      -8.024
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 3",
+    "area": [
+     [
+      60.395,
+      -7.632
+     ],
+     [
+      60.594,
+      -7.645
+     ],
+     [
+      60.611,
+      -7.406
+     ],
+     [
+      60.412,
+      -7.392
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 4",
+    "area": [
+     [
+      51.317,
+      -6.997
+     ],
+     [
+      51.516,
+      -7.011
+     ],
+     [
+      51.533,
+      -6.771
+     ],
+     [
+      51.334,
+      -6.757
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 5",
+    "area": [
+     [
+      42.309,
+      -6.367
+     ],
+     [
+      42.508,
+      -6.381
+     ],
+     [
+      42.525,
+      -6.141
+     ],
+     [
+      42.326,
+      -6.127
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 6",
+    "area": [
+     [
+      33.161,
+      -5.727
+     ],
+     [
+      33.361,
+      -5.741
+     ],
+     [
+      33.378,
+      -5.502
+     ],
+     [
+      33.178,
+      -5.488
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 7",
+    "area": [
+     [
+      24.083,
+      -5.092
+     ],
+     [
+      24.283,
+      -5.106
+     ],
+     [
+      24.3,
+      -4.867
+     ],
+     [
+      24.1,
+      -4.853
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 8",
+    "area": [
+     [
+      14.876,
+      -4.449
+     ],
+     [
+      15.075,
+      -4.462
+     ],
+     [
+      15.092,
+      -4.223
+     ],
+     [
+      14.893,
+      -4.209
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 9",
+    "area": [
+     [
+      5.788,
+      -3.813
+     ],
+     [
+      5.988,
+      -3.827
+     ],
+     [
+      6.004,
+      -3.588
+     ],
+     [
+      5.805,
+      -3.574
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 10",
+    "area": [
+     [
+      -3.429,
+      -3.168
+     ],
+     [
+      -3.23,
+      -3.182
+     ],
+     [
+      -3.213,
+      -2.943
+     ],
+     [
+      -3.413,
+      -2.929
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 11",
+    "area": [
+     [
+      -12.627,
+      -2.525
+     ],
+     [
+      -12.427,
+      -2.539
+     ],
+     [
+      -12.411,
+      -2.3
+     ],
+     [
+      -12.61,
+      -2.286
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 12",
+    "area": [
+     [
+      -21.705,
+      -1.891
+     ],
+     [
+      -21.505,
+      -1.905
+     ],
+     [
+      -21.488,
+      -1.665
+     ],
+     [
+      -21.688,
+      -1.651
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front mullion 13",
+    "area": [
+     [
+      -30.463,
+      -1.278
+     ],
+     [
+      -30.264,
+      -1.292
+     ],
+     [
+      -30.247,
+      -1.053
+     ],
+     [
+      -30.447,
+      -1.039
+     ]
+    ],
+    "z": [
+     12,
+     23
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front small mullion 1",
+    "area": [
+     [
+      71.667,
+      -8.42
+     ],
+     [
+      71.827,
+      -8.431
+     ],
+     [
+      71.841,
+      -8.231
+     ],
+     [
+      71.681,
+      -8.22
+     ]
+    ],
+    "z": [
+     15.3,
+     20.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front small mullion 2",
+    "area": [
+     [
+      62.659,
+      -7.79
+     ],
+     [
+      62.819,
+      -7.801
+     ],
+     [
+      62.833,
+      -7.602
+     ],
+     [
+      62.673,
+      -7.59
+     ]
+    ],
+    "z": [
+     15.3,
+     20.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front small mullion 3",
+    "area": [
+     [
+      53.561,
+      -7.154
+     ],
+     [
+      53.721,
+      -7.165
+     ],
+     [
+      53.735,
+      -6.965
+     ],
+     [
+      53.575,
+      -6.954
+     ]
+    ],
+    "z": [
+     15.3,
+     20.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front small mullion 4",
+    "area": [
+     [
+      44.434,
+      -6.515
+     ],
+     [
+      44.593,
+      -6.527
+     ],
+     [
+      44.607,
+      -6.327
+     ],
+     [
+      44.448,
+      -6.316
+     ]
+    ],
+    "z": [
+     15.3,
+     20.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front small mullion 5",
+    "area": [
+     [
+      35.376,
+      -5.882
+     ],
+     [
+      35.535,
+      -5.893
+     ],
+     [
+      35.549,
+      -5.694
+     ],
+     [
+      35.39,
+      -5.683
+     ]
+    ],
+    "z": [
+     15.3,
+     20.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front small mullion 6",
+    "area": [
+     [
+      26.228,
+      -5.242
+     ],
+     [
+      26.388,
+      -5.254
+     ],
+     [
+      26.402,
+      -5.054
+     ],
+     [
+      26.242,
+      -5.043
+     ]
+    ],
+    "z": [
+     15.3,
+     20.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front small mullion 7",
+    "area": [
+     [
+      17.011,
+      -4.598
+     ],
+     [
+      17.17,
+      -4.609
+     ],
+     [
+      17.184,
+      -4.409
+     ],
+     [
+      17.025,
+      -4.398
+     ]
+    ],
+    "z": [
+     15.3,
+     20.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front small mullion 8",
+    "area": [
+     [
+      8.003,
+      -3.968
+     ],
+     [
+      8.162,
+      -3.979
+     ],
+     [
+      8.176,
+      -3.78
+     ],
+     [
+      8.017,
+      -3.768
+     ]
+    ],
+    "z": [
+     15.3,
+     20.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front small mullion 9",
+    "area": [
+     [
+      -1.185,
+      -3.325
+     ],
+     [
+      -1.025,
+      -3.337
+     ],
+     [
+      -1.011,
+      -3.137
+     ],
+     [
+      -1.171,
+      -3.126
+     ]
+    ],
+    "z": [
+     15.3,
+     20.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front small mullion 10",
+    "area": [
+     [
+      -10.342,
+      -2.685
+     ],
+     [
+      -10.183,
+      -2.696
+     ],
+     [
+      -10.169,
+      -2.497
+     ],
+     [
+      -10.329,
+      -2.486
+     ]
+    ],
+    "z": [
+     15.3,
+     20.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front small mullion 11",
+    "area": [
+     [
+      -19.44,
+      -2.049
+     ],
+     [
+      -19.281,
+      -2.06
+     ],
+     [
+      -19.267,
+      -1.861
+     ],
+     [
+      -19.426,
+      -1.849
+     ]
+    ],
+    "z": [
+     15.3,
+     20.6
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 1",
+    "area": [
+     [
+      46.991,
+      -7.797
+     ],
+     [
+      47.15,
+      -7.808
+     ],
+     [
+      47.177,
+      -7.429
+     ],
+     [
+      47.017,
+      -7.418
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 2",
+    "area": [
+     [
+      41.005,
+      -7.378
+     ],
+     [
+      41.165,
+      -7.39
+     ],
+     [
+      41.191,
+      -7.01
+     ],
+     [
+      41.032,
+      -6.999
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 3",
+    "area": [
+     [
+      39.01,
+      -7.239
+     ],
+     [
+      39.17,
+      -7.25
+     ],
+     [
+      39.196,
+      -6.871
+     ],
+     [
+      39.037,
+      -6.86
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 4",
+    "area": [
+     [
+      32.825,
+      -6.806
+     ],
+     [
+      32.985,
+      -6.818
+     ],
+     [
+      33.011,
+      -6.438
+     ],
+     [
+      32.852,
+      -6.427
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 5",
+    "area": [
+     [
+      31.03,
+      -6.681
+     ],
+     [
+      31.189,
+      -6.692
+     ],
+     [
+      31.216,
+      -6.313
+     ],
+     [
+      31.056,
+      -6.302
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 6",
+    "area": [
+     [
+      24.146,
+      -6.199
+     ],
+     [
+      24.306,
+      -6.211
+     ],
+     [
+      24.332,
+      -5.832
+     ],
+     [
+      24.173,
+      -5.82
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 7",
+    "area": [
+     [
+      22.151,
+      -6.06
+     ],
+     [
+      22.311,
+      -6.071
+     ],
+     [
+      22.337,
+      -5.692
+     ],
+     [
+      22.178,
+      -5.681
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 8",
+    "area": [
+     [
+      15.966,
+      -5.627
+     ],
+     [
+      16.126,
+      -5.639
+     ],
+     [
+      16.152,
+      -5.26
+     ],
+     [
+      15.993,
+      -5.248
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 9",
+    "area": [
+     [
+      13.871,
+      -5.481
+     ],
+     [
+      14.031,
+      -5.492
+     ],
+     [
+      14.058,
+      -5.113
+     ],
+     [
+      13.898,
+      -5.102
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 10",
+    "area": [
+     [
+      6.489,
+      -4.965
+     ],
+     [
+      6.649,
+      -4.976
+     ],
+     [
+      6.676,
+      -4.597
+     ],
+     [
+      6.516,
+      -4.586
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 11",
+    "area": [
+     [
+      -5.282,
+      -4.142
+     ],
+     [
+      -5.122,
+      -4.153
+     ],
+     [
+      -5.096,
+      -3.774
+     ],
+     [
+      -5.255,
+      -3.763
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 12",
+    "area": [
+     [
+      -11.965,
+      -3.674
+     ],
+     [
+      -11.806,
+      -3.685
+     ],
+     [
+      -11.779,
+      -3.306
+     ],
+     [
+      -11.939,
+      -3.295
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 13",
+    "area": [
+     [
+      -14.16,
+      -3.521
+     ],
+     [
+      -14.0,
+      -3.532
+     ],
+     [
+      -13.974,
+      -3.153
+     ],
+     [
+      -14.134,
+      -3.142
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 14",
+    "area": [
+     [
+      -20.944,
+      -3.046
+     ],
+     [
+      -20.784,
+      -3.058
+     ],
+     [
+      -20.757,
+      -2.679
+     ],
+     [
+      -20.917,
+      -2.667
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front low mullion 15",
+    "area": [
+     [
+      -23.138,
+      -2.893
+     ],
+     [
+      -22.979,
+      -2.904
+     ],
+     [
+      -22.952,
+      -2.525
+     ],
+     [
+      -23.112,
+      -2.514
+     ]
+    ],
+    "z": [
+     3.7,
+     9.7
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 1 frame",
+    "area": [
+     [
+      70.912,
+      -9.47
+     ],
+     [
+      76.898,
+      -9.888
+     ],
+     [
+      76.92,
+      -9.569
+     ],
+     [
+      70.934,
+      -9.15
+     ]
+    ],
+    "z": [
+     0.8,
+     8.1
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 1 glass 1",
+    "area": [
+     [
+      71.361,
+      -9.501
+     ],
+     [
+      73.606,
+      -9.658
+     ],
+     [
+      73.631,
+      -9.289
+     ],
+     [
+      71.387,
+      -9.132
+     ]
+    ],
+    "z": [
+     1.65,
+     7.55
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 1 glass 2",
+    "area": [
+     [
+      74.204,
+      -9.7
+     ],
+     [
+      76.449,
+      -9.857
+     ],
+     [
+      76.474,
+      -9.488
+     ],
+     [
+      74.23,
+      -9.331
+     ]
+    ],
+    "z": [
+     1.65,
+     7.55
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 2 frame",
+    "area": [
+     [
+      60.238,
+      -8.723
+     ],
+     [
+      66.822,
+      -9.184
+     ],
+     [
+      66.844,
+      -8.864
+     ],
+     [
+      60.261,
+      -8.404
+     ]
+    ],
+    "z": [
+     0.8,
+     8.1
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 2 glass 1",
+    "area": [
+     [
+      60.687,
+      -8.755
+     ],
+     [
+      63.231,
+      -8.933
+     ],
+     [
+      63.257,
+      -8.563
+     ],
+     [
+      60.713,
+      -8.386
+     ]
+    ],
+    "z": [
+     1.65,
+     7.55
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 2 glass 2",
+    "area": [
+     [
+      63.829,
+      -8.974
+     ],
+     [
+      66.373,
+      -9.152
+     ],
+     [
+      66.399,
+      -8.783
+     ],
+     [
+      63.855,
+      -8.605
+     ]
+    ],
+    "z": [
+     1.65,
+     7.55
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 3 frame",
+    "area": [
+     [
+      51.16,
+      -8.088
+     ],
+     [
+      57.944,
+      -8.563
+     ],
+     [
+      57.966,
+      -8.244
+     ],
+     [
+      51.183,
+      -7.769
+     ]
+    ],
+    "z": [
+     0.8,
+     8.1
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 3 glass 1",
+    "area": [
+     [
+      51.609,
+      -8.12
+     ],
+     [
+      54.253,
+      -8.305
+     ],
+     [
+      54.279,
+      -7.936
+     ],
+     [
+      51.635,
+      -7.751
+     ]
+    ],
+    "z": [
+     1.65,
+     7.55
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 3 glass 2",
+    "area": [
+     [
+      54.851,
+      -8.347
+     ],
+     [
+      57.495,
+      -8.531
+     ],
+     [
+      57.521,
+      -8.162
+     ],
+     [
+      54.877,
+      -7.977
+     ]
+    ],
+    "z": [
+     1.65,
+     7.55
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 4 frame",
+    "area": [
+     [
+      -3.307,
+      -4.28
+     ],
+     [
+      3.477,
+      -4.754
+     ],
+     [
+      3.499,
+      -4.435
+     ],
+     [
+      -3.284,
+      -3.961
+     ]
+    ],
+    "z": [
+     0.8,
+     8.1
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 4 glass 1",
+    "area": [
+     [
+      -2.858,
+      -4.311
+     ],
+     [
+      -0.214,
+      -4.496
+     ],
+     [
+      -0.188,
+      -4.127
+     ],
+     [
+      -2.832,
+      -3.942
+     ]
+    ],
+    "z": [
+     1.65,
+     7.55
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front doors 4 glass 2",
+    "area": [
+     [
+      0.384,
+      -4.538
+     ],
+     [
+      3.028,
+      -4.723
+     ],
+     [
+      3.054,
+      -4.354
+     ],
+     [
+      0.41,
+      -4.169
+     ]
+    ],
+    "z": [
+     1.65,
+     7.55
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side glass top",
+    "area": [
+     [
+      -30.535,
+      -0.872
+     ],
+     [
+      -30.316,
+      -0.887
+     ],
+     [
+      -26.688,
+      50.986
+     ],
+     [
+      -26.908,
+      51.001
+     ]
+    ],
+    "z": [
+     20.6,
+     22.95
+    ],
+    "material": "spandrel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side glass",
+    "area": [
+     [
+      -30.535,
+      -0.872
+     ],
+     [
+      -30.316,
+      -0.887
+     ],
+     [
+      -26.688,
+      50.986
+     ],
+     [
+      -26.908,
+      51.001
+     ]
+    ],
+    "z": [
+     12.05,
+     20.6
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side base",
+    "area": [
+     [
+      -30.549,
+      -1.072
+     ],
+     [
+      -30.25,
+      -1.093
+     ],
+     [
+      -26.595,
+      51.18
+     ],
+     [
+      -26.894,
+      51.201
+     ]
+    ],
+    "z": [
+     9.7,
+     12.05
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side low glass",
+    "area": [
+     [
+      -30.535,
+      -0.872
+     ],
+     [
+      -30.316,
+      -0.887
+     ],
+     [
+      -26.688,
+      50.986
+     ],
+     [
+      -26.908,
+      51.001
+     ]
+    ],
+    "z": [
+     3.8,
+     9.7
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side rail",
+    "area": [
+     [
+      -30.535,
+      -0.872
+     ],
+     [
+      -30.236,
+      -0.893
+     ],
+     [
+      -26.609,
+      50.98
+     ],
+     [
+      -26.908,
+      51.001
+     ]
+    ],
+    "z": [
+     15.15,
+     15.4
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side mullion 1",
+    "area": [
+     [
+      -29.935,
+      7.707
+     ],
+     [
+      -29.636,
+      7.686
+     ],
+     [
+      -29.622,
+      7.886
+     ],
+     [
+      -29.921,
+      7.906
+     ]
+    ],
+    "z": [
+     3.8,
+     22.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side mullion 2",
+    "area": [
+     [
+      -29.308,
+      16.685
+     ],
+     [
+      -29.008,
+      16.664
+     ],
+     [
+      -28.994,
+      16.864
+     ],
+     [
+      -29.294,
+      16.885
+     ]
+    ],
+    "z": [
+     3.8,
+     22.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side mullion 3",
+    "area": [
+     [
+      -28.68,
+      25.663
+     ],
+     [
+      -28.38,
+      25.642
+     ],
+     [
+      -28.366,
+      25.842
+     ],
+     [
+      -28.666,
+      25.863
+     ]
+    ],
+    "z": [
+     3.8,
+     22.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side mullion 4",
+    "area": [
+     [
+      -28.052,
+      34.641
+     ],
+     [
+      -27.753,
+      34.62
+     ],
+     [
+      -27.739,
+      34.82
+     ],
+     [
+      -28.038,
+      34.841
+     ]
+    ],
+    "z": [
+     3.8,
+     22.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side mullion 5",
+    "area": [
+     [
+      -27.424,
+      43.619
+     ],
+     [
+      -27.125,
+      43.598
+     ],
+     [
+      -27.111,
+      43.798
+     ],
+     [
+      -27.41,
+      43.819
+     ]
+    ],
+    "z": [
+     3.8,
+     22.95
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "band end",
+    "area": [
+     [
+      -89.091,
+      159.503
+     ],
+     [
+      -17.865,
+      154.523
+     ],
+     [
+      -17.849,
+      154.742
+     ],
+     [
+      -89.075,
+      159.723
+     ]
+    ],
+    "z": [
+     23.35,
+     25.8
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "band side",
+    "area": [
+     [
+      -25.207,
+      52.386
+     ],
+     [
+      -24.988,
+      52.371
+     ],
+     [
+      -17.838,
+      154.621
+     ],
+     [
+      -18.057,
+      154.636
+     ]
+    ],
+    "z": [
+     23.35,
+     25.8
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "band large gym",
+    "area": [
+     [
+      -2.263,
+      -18.406
+     ],
+     [
+      138.124,
+      -12.767
+     ],
+     [
+      138.114,
+      -12.517
+     ],
+     [
+      -2.273,
+      -18.156
+     ]
+    ],
+    "z": [
+     23.1,
+     25.6
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "seam side",
+    "area": [
+     [
+      -25.207,
+      52.386
+     ],
+     [
+      -24.948,
+      52.368
+     ],
+     [
+      -17.798,
+      154.618
+     ],
+     [
+      -18.057,
+      154.636
+     ]
+    ],
+    "z": [
+     14.95,
+     15.15
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "seam side top",
+    "area": [
+     [
+      -25.207,
+      52.386
+     ],
+     [
+      -24.948,
+      52.368
+     ],
+     [
+      -17.798,
+      154.618
+     ],
+     [
+      -18.057,
+      154.636
+     ]
+    ],
+    "z": [
+     23.2,
+     23.35
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "seam end",
+    "area": [
+     [
+      -89.091,
+      159.503
+     ],
+     [
+      -17.865,
+      154.523
+     ],
+     [
+      -17.846,
+      154.782
+     ],
+     [
+      -89.073,
+      159.763
+     ]
+    ],
+    "z": [
+     23.2,
+     23.35
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "base side",
+    "area": [
+     [
+      -25.207,
+      52.386
+     ],
+     [
+      -25.008,
+      52.372
+     ],
+     [
+      -17.858,
+      154.622
+     ],
+     [
+      -18.057,
+      154.636
+     ]
+    ],
+    "z": [
+     "ground",
+     2.2
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 1 frame",
+    "area": [
+     [
+      -19.394,
+      135.523
+     ],
+     [
+      -19.174,
+      135.508
+     ],
+     [
+      -18.773,
+      141.244
+     ],
+     [
+      -18.993,
+      141.259
+     ]
+    ],
+    "z": [
+     2.2,
+     15
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 1 glass",
+    "area": [
+     [
+      -19.376,
+      135.772
+     ],
+     [
+      -19.107,
+      135.754
+     ],
+     [
+      -18.741,
+      140.991
+     ],
+     [
+      -19.01,
+      141.01
+     ]
+    ],
+    "z": [
+     2.45,
+     14.8
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 2 frame",
+    "area": [
+     [
+      -21.316,
+      108.03
+     ],
+     [
+      -21.097,
+      108.015
+     ],
+     [
+      -20.699,
+      113.701
+     ],
+     [
+      -20.919,
+      113.716
+     ]
+    ],
+    "z": [
+     2.2,
+     15
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 2 glass",
+    "area": [
+     [
+      -21.299,
+      108.279
+     ],
+     [
+      -21.029,
+      108.261
+     ],
+     [
+      -20.667,
+      113.448
+     ],
+     [
+      -20.936,
+      113.467
+     ]
+    ],
+    "z": [
+     2.45,
+     14.8
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 3 frame",
+    "area": [
+     [
+      -22.883,
+      85.625
+     ],
+     [
+      -22.663,
+      85.609
+     ],
+     [
+      -22.16,
+      92.812
+     ],
+     [
+      -22.379,
+      92.827
+     ]
+    ],
+    "z": [
+     2.2,
+     15
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 3 glass",
+    "area": [
+     [
+      -22.865,
+      85.874
+     ],
+     [
+      -22.596,
+      85.855
+     ],
+     [
+      -22.127,
+      92.559
+     ],
+     [
+      -22.397,
+      92.578
+     ]
+    ],
+    "z": [
+     2.45,
+     14.8
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 4 frame",
+    "area": [
+     [
+      -24.858,
+      57.374
+     ],
+     [
+      -24.639,
+      57.358
+     ],
+     [
+      -24.151,
+      64.341
+     ],
+     [
+      -24.37,
+      64.357
+     ]
+    ],
+    "z": [
+     2.2,
+     15
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side window 4 glass",
+    "area": [
+     [
+      -24.841,
+      57.623
+     ],
+     [
+      -24.572,
+      57.604
+     ],
+     [
+      -24.118,
+      64.089
+     ],
+     [
+      -24.388,
+      64.107
+     ]
+    ],
+    "z": [
+     2.45,
+     14.8
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner glass",
+    "area": [
+     [
+      -90.55,
+      158.703
+     ],
+     [
+      -77.681,
+      157.803
+     ],
+     [
+      -77.521,
+      160.098
+     ],
+     [
+      -90.39,
+      160.997
+     ]
+    ],
+    "z": [
+     14.3,
+     23.35
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner glass post 1",
+    "area": [
+     [
+      -77.761,
+      158.811
+     ],
+     [
+      -77.562,
+      158.797
+     ],
+     [
+      -77.464,
+      160.194
+     ],
+     [
+      -77.664,
+      160.208
+     ]
+    ],
+    "z": [
+     14.3,
+     23.4
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner glass post 2",
+    "area": [
+     [
+      -83.896,
+      159.24
+     ],
+     [
+      -83.697,
+      159.226
+     ],
+     [
+      -83.599,
+      160.623
+     ],
+     [
+      -83.799,
+      160.637
+     ]
+    ],
+    "z": [
+     14.3,
+     23.4
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner glass post 3",
+    "area": [
+     [
+      -90.58,
+      159.708
+     ],
+     [
+      -90.38,
+      159.694
+     ],
+     [
+      -90.283,
+      161.09
+     ],
+     [
+      -90.482,
+      161.104
+     ]
+    ],
+    "z": [
+     14.3,
+     23.4
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner glass sill",
+    "area": [
+     [
+      -90.58,
+      159.708
+     ],
+     [
+      -77.512,
+      158.794
+     ],
+     [
+      -77.414,
+      160.19
+     ],
+     [
+      -90.482,
+      161.104
+     ]
+    ],
+    "z": [
+     14.2,
+     14.5
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "low cap 1",
+    "area": [
+     [
+      -45.727,
+      167.498
+     ],
+     [
+      -21.187,
+      165.782
+     ],
+     [
+      -21.128,
+      166.63
+     ],
+     [
+      -45.668,
+      168.346
+     ]
+    ],
+    "z": [
+     14.0,
+     15.0
+    ],
+    "material": "edge",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "low cap 2",
+    "area": [
+     [
+      -75.614,
+      171.593
+     ],
+     [
+      -45.488,
+      169.486
+     ],
+     [
+      -45.429,
+      170.334
+     ],
+     [
+      -75.555,
+      172.441
+     ]
+    ],
+    "z": [
+     14.0,
+     15.0
+    ],
+    "material": "edge",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "low cap 3",
+    "area": [
+     [
+      -105.894,
+      175.815
+     ],
+     [
+      -75.368,
+      173.681
+     ],
+     [
+      -75.302,
+      174.628
+     ],
+     [
+      -105.827,
+      176.763
+     ]
+    ],
+    "z": [
+     14.0,
+     15.0
+    ],
+    "material": "edge",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end doors frame",
+    "area": [
+     [
+      -71.782,
+      171.926
+     ],
+     [
+      -65.797,
+      171.508
+     ],
+     [
+      -65.774,
+      171.827
+     ],
+     [
+      -71.76,
+      172.245
+     ]
+    ],
+    "z": [
+     0.4,
+     7.6
+    ],
+    "material": "white",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end doors glass 1",
+    "area": [
+     [
+      -71.333,
+      171.895
+     ],
+     [
+      -69.088,
+      171.738
+     ],
+     [
+      -69.063,
+      172.107
+     ],
+     [
+      -71.307,
+      172.264
+     ]
+    ],
+    "z": [
+     1.25,
+     7.05
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end doors glass 2",
+    "area": [
+     [
+      -68.49,
+      171.696
+     ],
+     [
+      -66.245,
+      171.539
+     ],
+     [
+      -66.22,
+      171.908
+     ],
+     [
+      -68.464,
+      172.065
+     ]
+    ],
+    "z": [
+     1.25,
+     7.05
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end doors light",
+    "area": [
+     [
+      -71.782,
+      171.926
+     ],
+     [
+      -65.797,
+      171.508
+     ],
+     [
+      -65.776,
+      171.807
+     ],
+     [
+      -71.761,
+      172.225
+     ]
+    ],
+    "z": [
+     7.6,
+     9.0
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end side light",
+    "area": [
+     [
+      -74.974,
+      172.149
+     ],
+     [
+      -71.782,
+      171.926
+     ],
+     [
+      -71.761,
+      172.225
+     ],
+     [
+      -74.953,
+      172.449
+     ]
+    ],
+    "z": [
+     0.6,
+     9.0
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "end plain door",
+    "area": [
+     [
+      -57.716,
+      170.942
+     ],
+     [
+      -54.025,
+      170.684
+     ],
+     [
+      -54.011,
+      170.884
+     ],
+     [
+      -57.702,
+      171.142
+     ]
+    ],
+    "z": [
+     0.45,
+     8.7
+    ],
+    "material": "door",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "siding": "#8b9399",
+   "edge": "#a7afb4",
+   "trim": "#a7afb4",
+   "frame": "#c3cace",
+   "roof": "#7d8084",
+   "glass": "#526b78",
+   "spandrel": "#8fa9b4",
+   "band": "#9db2bf",
+   "white": "#c4cbcd",
+   "panel": "#3b444e",
+   "metal roof": "#80868b",
+   "concrete": "#b3b1aa",
+   "door": "#5e666b"
+  },
+  "openings": [],
+  "blank": [
+   "front link",
+   "left link",
+   "right link",
+   "back link",
+   "front small gym walls",
+   "left small gym walls",
+   "right small gym walls",
+   "back small gym walls",
+   "front large gym walls",
+   "left large gym walls",
+   "right large gym walls",
+   "back large gym walls",
+   "front south wing",
+   "left south wing",
+   "right south wing",
+   "back south wing",
+   "front low block",
+   "left low block",
+   "right low block",
+   "back low block",
+   "front west porch 1",
+   "left west porch 1",
+   "right west porch 1",
+   "back west porch 1",
+   "front west porch 2",
+   "left west porch 2",
+   "right west porch 2",
+   "back west porch 2"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

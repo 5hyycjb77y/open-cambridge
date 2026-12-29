@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import re
 import subprocess
 from collections import Counter
@@ -16,10 +17,13 @@ from scan_yards import HERE, ROOFS, targets
 # isort: split
 from aerial import WIDTH, address, group_by_cell
 from drive import Drives
+from facets import fit_facets
 from fit import read, rectangle, rotation
-from grade import fit_at_grade
+from folded import fit_folds
+from grade import fit_at_grade, move_eaves
 from roof_colors import match, measure, patch
 from roof_fit import models, plane, top
+from slopes import fit_slopes
 
 TARGET = HERE / "drawings.json"
 
@@ -45,21 +49,49 @@ def band_color(finish):
 
 
 def ridge_bands(record, faces, base, center, angle):
-    """Fold a narrow cap over a single level ridge on a City gable."""
-    _, x, y, length, width, height, *finish = record
+    """Fold a cap over the shared edge of two opposing planes."""
+    kind, x, y, length, width, height, *finish = record
     rgb = band_color(finish)
-    vertices = faces.reshape(-1, 3)
-    near_top = vertices[:, 2] >= vertices[:, 2].max() - 0.01
-    ends = np.unique(vertices[near_top, :2], axis=0)
-    if len(ends) != 2:
+    vertices = np.unique(faces.reshape(-1, 3), axis=0)
+    # A measured gable can lean along its length. Triangulation across
+    # the plan sometimes adds vertices on the fold. Require one straight
+    # crest in three dimensions, well separated from the eave vertices.
+    near_top = vertices[:, 2] >= vertices[:, 2].max() - 0.45
+    crest = vertices[near_top]
+    if len(crest) > 2:
+        # A short segment of the outline can rise almost to the ridge.
+        # Keep only the vertices shared by both slopes. Allow for the
+        # last bit of rounding when cutting the edge from opposite ends.
+        normals = np.cross(faces[:, 1] - faces[:, 0], faces[:, 2] - faces[:, 0])
+        slope = np.round(normals[:, :2] / normals[:, 2:3], 5)
+        sides, index = np.unique(slope, axis=0, return_inverse=True)
+        if len(sides) != 2:
+            raise ValueError("Check the two ridge planes")
+        keep = np.ones(len(crest), bool)
+        for group in (0, 1):
+            side = faces[index == group].reshape(-1, 3)
+            keep &= (abs(crest[:, None, :] - side).max(axis=2) < 1e-6).any(axis=1)
+        crest = crest[keep]
+    if (
+        len(crest) < 2
+        or not (~near_top).any()
+        or (vertices[near_top, 2].min() - vertices[~near_top, 2].max() < 0.5)
+    ):
         raise ValueError("Check the two ends of the ridge")
+    axis = np.ptp(crest[:, :2], axis=0).argmax()
+    ends = crest[[crest[:, axis].argmin(), crest[:, axis].argmax()], :2]
+    if tuple(ends[0]) > tuple(ends[1]):
+        ends = ends[::-1]
+    projection = kind in ("hood", "boxcap")
+    if projection and (abs(length - width) > 0.01 or min(width, height) < 0.8):
+        raise ValueError("Check the base and rise of the small ridge projection")
     middle = ends.mean(axis=0)
     direction = ends[1] - ends[0]
     sighted = (center + [x, y]) @ rotation(angle)
-    if (
-        np.linalg.norm(sighted - middle) > 0.15
-        or np.linalg.norm(direction) < length + 0.1
-    ):
+    run = np.linalg.norm(direction)
+    along = (sighted - middle) @ direction / run if projection else 0
+    middle += along * direction / run
+    if np.linalg.norm(sighted - middle) > 0.15 or run < length + 0.1 + 2 * abs(along):
         raise ValueError("Recheck the ridge span against the observation")
     # Keep two extra decimals in tenths and milliradians. A cap aligned
     # to the footprint alone can leave a strip of bare roof at the fold.
@@ -80,7 +112,8 @@ def ridge_bands(record, faces, base, center, angle):
         fit = plane(faces, box, base)
         if not fit or fit[1] * side >= 0:
             raise ValueError("Missing the two opposing roof planes")
-        bands.append(["band", *box, *fit, 1, round(height * 100), rgb])
+        part = kind if projection else "band"
+        bands.append([part, *box, *fit, 1, round(height * 100), rgb])
     return bands
 
 
@@ -95,7 +128,11 @@ def place(record, faces, base, center, angle):
         raise ValueError("A round mark needs equal spans")
     # Fit all ribs together including the two outer half seams. Test the
     # same rounded centers, widths and directions that Walk will draw.
-    if kind in ("ribs", "seams"):
+    if kind == "seams":
+        # End seams occupy 0.166 ft together beyond their centerlines.
+        # Test the rounded spacing and round the outer span outwards.
+        length = math.ceil(((count - 1) * round(rise * 100) + 16.6) / 10) / 10
+    elif kind == "ribs":
         length = (count - 1) * rise + 0.18
     else:
         length = count
@@ -126,29 +163,43 @@ def reviewed(b, record, frames):
     keep = (area > 0.0001) & (q[:, :, 2].max(axis=1) > base + 3) & (slope > 0.23)
     low = area[keep & (slope > 0.988)].sum() / area[keep].sum()
     material = record["cover"]
-    flat = material in ("flat", "pyramid", "rim")
+    flat = material in ("flat", "pyramid", "rim", "folded")
     mixed = material in ("rim", "pyramid")
-    if mixed and not 0.8 < low < 0.98:
+    if material == "folded":
+        # The barrel crown, raised shed and stepped addition each combine
+        # shallow and steeper panels under the same finish.
+        if not (record.get("mesh") or record.get("folds")) or not 0.08 < low < 0.92:
+            raise ValueError("Check the observed folds against the displayed roof")
+    elif mixed and not 0.8 < low < 0.98:
         raise ValueError("Missing the known change in roof pitch")
-    if not mixed and abs(low - int(flat)) > 0.08:
+    elif not mixed and abs(low - int(flat)) > 0.08:
         raise ValueError("Cover disagrees with the rendered roof material")
     result = [record["color"], int(flat)]
-    if mixed or material == "sheet" or "readings" in record:
+    if mixed or material in ("sheet", "folded") or "readings" in record:
         result.append(material)
     if "readings" in record:
-        angle, center, _ = rectangle(ROOFS["footprint"](b))
-        if angle != record["axis"]:
-            raise ValueError("Footprint axis changed")
+        g = ROOFS["footprint"](b)
+        if material == "folded" or "slopes" in record or "folds" in record:
+            # The measured panel direction can differ from the long
+            # footprint axis, particularly over a recessed bay or a
+            # skew outline like the one at 86 Wendell.
+            angle = record["axis"]
+            uv = geo.get_coordinates(g.exterior) @ rotation(angle).T
+            center = (uv.min(axis=0) + uv.max(axis=0)) / 2
+        else:
+            angle, center, _ = rectangle(g)
+            if angle != record["axis"]:
+                raise ValueError("Footprint axis changed")
         details = []
         for reading in record["readings"]:
             args = (reading, q[keep], base, center, angle)
-            if reading[0] == "ridge":
+            if reading[0] in ("ridge", "hood", "boxcap"):
                 details.extend(ridge_bands(*args))
             else:
                 details.append(place(*args))
         result.append(details)
     if "tones" in record:
-        # The two weathered covers have different colors on either side
+        # A weathered cover can have different colors on either side
         # of the ridge. Require one unambiguous tone per drawn triangle.
         normals = vector[keep]
         gradient = -normals[:, :2] / normals[:, 2, None]
@@ -294,7 +345,34 @@ def drawings(cache, flights):
             continue
         scan = np.load(cache / "outbuildings" / f"{n}.npy")
         if n in graded:
-            fit = fit_at_grade(buildings[n], scan, original[n])
+            if "folds" in review[n]:
+                fit = fit_folds(
+                    buildings[n],
+                    scan,
+                    original[n],
+                    review[n]["form"],
+                    review[n]["folds"],
+                )
+            elif "slopes" in review[n]:
+                fit = fit_slopes(
+                    buildings[n],
+                    scan,
+                    original[n],
+                    review[n]["form"],
+                    review[n]["slopes"],
+                )
+            elif "profile" in review[n]:
+                fit = fit_facets(
+                    buildings[n],
+                    scan,
+                    original[n],
+                    review[n]["mesh"],
+                    review[n]["profile"],
+                )
+            elif "mesh" in review[n]:
+                fit = move_eaves(buildings[n], scan, original[n], review[n]["mesh"])
+            else:
+                fit = fit_at_grade(buildings[n], scan, original[n])
             if not fit or fit.form != review[n]["form"]:
                 raise ValueError(f"Review the terrain fit for {n}")
             if fit.level:
@@ -309,7 +387,8 @@ def drawings(cache, flights):
     accuracy, checked, count = [], [], 0
     for n, (_, drawn, _) in records.items():
         if n in graded:
-            pair = fits[n].check(buildings[n][1], records[n])
+            old = original[n] if buildings[n][6] else buildings[n][1]
+            pair = fits[n].check(old, records[n])
             if pair is not None:
                 checked.append(pair)
                 count += int(fits[n].test.sum())
@@ -346,6 +425,10 @@ def drawings(cache, flights):
     drive = Drives()
     approaches = {}
     for n in fits:
+        # A narrow passage can meet the apron dimensions even when
+        # the only approach runs parallel to this wall (6 Verdun St).
+        if review.get(n, {}).get("panel") is False:
+            continue
         frames = records[n][0]
         opening = drive.opening(
             buildings[n],
@@ -377,6 +460,10 @@ def drawings(cache, flights):
             rows[n].append(doors.get(n))
         if n in levels:
             rows[n].append(levels[n])
+        if apron := review.get(n, {}).get("apron"):
+            if n not in levels or n in doors:
+                raise ValueError(f"Check the surveyed apron and access for {n}")
+            rows[n].append(drive.apron(buildings[n], lots[i], apron))
     return rows
 
 

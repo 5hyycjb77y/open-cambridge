@@ -72,7 +72,7 @@ vec3 twilightLight(vec3 col, vec3 world, vec3 n, float depthFt) {
   float indirect=1.-smoothstep(.15,.71,dot(col,vec3(.2126,.7152,.0722)));
   vec3 scattered=col*(1.-.44*(1.-li.a)*indirect);
   scattered+=useBounce*bounce*sqrt(max(col,vec3(.0001)))*indirect;
-  return mix(col,scattered,fade);
+  return mix(col,scattered,fade*lightReady);
 }
 vec4 summerLobe(vec2 uv, float plane) {
   vec4 v=texture(neighborhood,vec3(uv,(plane+.5)/18.));
@@ -91,7 +91,7 @@ vec4 afterlight(vec2 uv,float level,vec3 n) {
 }
 vec3 afternoonLight(vec3 col, vec3 P) {
   vec3 perp=cross(dFdx(P),dFdy(P));
-  if(lightReady<.5 || P.z < -520. || dot(perp,perp)<1.e-14) return col;
+  if(lightReady<=0. || P.z < -520. || dot(perp,perp)<1.e-14) return col;
   vec3 world=(eyeToWorld*vec4(P,1.)).xyz;
   vec3 normal=mat3(eyeToWorld)*normalize(perp);
   vec3 n=vec3(normal.x,-normal.z,normal.y);
@@ -111,7 +111,7 @@ vec3 afternoonLight(vec3 col, vec3 P) {
   float indirect=1.-smoothstep(.16,.68,l);
   vec3 scattered=col*mix(1.,.34+.66*access,indirect);
   scattered+=useBounce*li.rgb*vec3(1.,.776,.565)*sqrt(max(col,vec3(0.)))*indirect;
-  return mix(col,scattered,fade);
+  return mix(col,scattered,fade*lightReady);
 }
 `;
 
@@ -121,72 +121,98 @@ export function summerLight(refresh) {
     neighborhood:{value:null}, lightReady:{value:0}, fieldBase:{value:new T.Vector2()},
     eyeToWorld:{value:new T.Matrix4()}, useBounce:{value:1}
   };
-  let family="",current="",pending="",cancel=null,failed="",retryAt=0;
-  // A single active GPU texture and one previous CPU tile. Hold the current
-  // tile inside its overlap to avoid churn near a seam.
-  let previous=null;
+  // Keep one current GPU volume and a previous tile in memory for turns.
+  // A request can finish while a new block is being built. Only the actual
+  // camera can install its result, so a cancelled jump never tints the street.
+  let current=null, previous=null, pending=null, failed="", retryAt=0;
+  let waiting=false, settling=false, last=0;
+  function covers(x,y,family,radius) {
+    return current?.family===family && Math.abs(x-current.x-1920)<radius && Math.abs(y-current.y-1920)<radius;
+  }
+  function select(x,y,family) {
+    if (covers(x,y,family,1584)) return current;
+    const tile=tileAt(x,y);
+    if (tile) {
+      tile.family=family;
+      tile.key=family+"/"+tile.key;
+    }
+    return tile;
+  }
   async function enter(tile) {
-    cancel?.abort();
-    const own=cancel=new AbortController();
-    pending=tile.key;
+    const job=pending={tile,controller:new AbortController()};
     try {
       const dense=tile.family==="twilight", dim=dense?640:320, planes=dense?5:18;
-      const data=previous?.key===tile.key ? previous.data :
-        await unpack(await fetch("walk/"+tile.key+".bin?v=dec28b",{signal:own.signal}), dim*dim*planes*4);
-      if (cancel!==own) return;
-      const tex=new T.Data3DTexture(data,dim,dim,planes);
-      tex.minFilter=tex.magFilter=T.LinearFilter;
-      tex.needsUpdate=true;
-      const old=uniforms.neighborhood.value;
-      previous=old ? {key: current, data: old.image.data} : null;
-      old?.dispose();
-      uniforms.neighborhood.value=tex;
-      uniforms.fieldBase.value.set(tile.x,tile.y);
-      family=tile.family;
-      uniforms.twilight.value=+dense;
-      current=tile.key;
-      failed="";
-      refresh();
+      job.data=previous?.key===tile.key ? previous.data :
+        await unpack(await fetch("walk/"+tile.key+".bin?v=dec28b",{signal:job.controller.signal}),dim*dim*planes*4);
+      if (pending===job) refresh();
     } catch (err) {
-      if (cancel!==own) return;
+      if (pending!==job) return;
+      pending=null;
       failed=tile.key;
       retryAt=performance.now()+30000;
       console.warn("Using daylight without the light field",err);
-    } finally {
-      if(cancel===own)pending="";
     }
   }
+  function request(tile) {
+    if (pending && pending.tile.key!==tile?.key) {
+      pending.controller.abort();
+      pending=null;
+    }
+    if (tile && current?.key!==tile.key && !pending &&
+        (failed!==tile.key || performance.now()>=retryAt)) void enter(tile);
+  }
+  function install({tile,data}) {
+    const dense=tile.family==="twilight", dim=dense?640:320;
+    const tex=new T.Data3DTexture(data,dim,dim,dense?5:18);
+    tex.minFilter=tex.magFilter=T.LinearFilter;
+    tex.needsUpdate=true;
+    const old=uniforms.neighborhood.value;
+    previous=old ? {key:current.key,data:old.image.data} : null;
+    old?.dispose();
+    uniforms.neighborhood.value=tex;
+    uniforms.fieldBase.value.set(tile.x,tile.y);
+    uniforms.twilight.value=+dense;
+    current=tile;
+    pending=null;
+    failed="";
+  }
   return {
-    uniforms,
+    // The shared contact pass only needs this shader in Walk.
+    fieldShader, uniforms,
+    get settling() { return settling; },
+    prepare(x,y,key="day",sky=null) {
+      request(select(x,y,lightPhase(key,sky) ? "twilight" : "summer"));
+    },
     toggle() {
       uniforms.useBounce.value=1-uniforms.useBounce.value;
       refresh();
       return !!uniforms.useBounce.value;
     },
     update(cam,on,key="day",sky=null) {
-      const mode=lightPhase(key,sky,uniforms.solarPhase.value) ? "twilight" : "summer";
+      const family=lightPhase(key,sky,uniforms.solarPhase.value) ? "twilight" : "summer";
       const x=cam.position.x, y=-cam.position.z;
-      const origin=uniforms.fieldBase.value;
-      const holding=family===mode && current && Math.abs(x-origin.x-1920)<1584 && Math.abs(y-origin.y-1920)<1584;
-      const tile=on && (holding ? {key:current} : tileAt(x,y));
-      if (tile && !holding) {
-        tile.family=mode;
-        tile.key=mode+"/"+tile.key;
+      const tile=on && select(x,y,family);
+      request(tile);
+      if (pending?.data) install(pending);
+      // Adjacent tiles have identical overlapping samples. Only blend when
+      // the eye actually saw unlit pixels while a missing tile was in flight.
+      const now=performance.now(), weight=uniforms.lightReady;
+      if (!tile || !covers(x,y,family,1920)) {
+        weight.value=0;
+        waiting=!!tile;
+        settling=false;
+      } else {
+        weight.value=waiting ? Math.min(1,weight.value+Math.min(32,now-last)/220) : 1;
+        waiting=settling=weight.value<1;
       }
-      if (pending && pending!==tile?.key) {
-        cancel?.abort();
-        cancel=null;
-        pending="";
-      }
-      if (tile && current!==tile.key && pending!==tile.key &&
-        (failed!==tile.key || performance.now()>=retryAt)) void enter(tile);
-      uniforms.lightReady.value=tile && current && mode===family ? 1 : 0;
+      last=now;
       cam.updateMatrixWorld();
       uniforms.eyeToWorld.value.copy(cam.matrixWorld);
-      return tile && current===tile.key;
+      return tile && current?.key===tile.key;
     },
   };
 }
+
 
 export function summerSky(refresh) {
   const hdr=new HDRLoader().load("tour/harvard/kloofendal_48d_partly_cloudy_puresky.hdr",refresh,undefined,

@@ -1,0 +1,1037 @@
+{
+ "address": "71 Tremont St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6854,
+ "lot": "84-29",
+ "building_id": "377-27",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764886.847256878,
+   2961020.974905796
+  ],
+  "x_axis_deg": 156.09150551775497,
+  "z0_navd88_ft": 11.41730000000006
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3998.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:47:08 GMT",
+    "sha256": "1df802b5d835c6e402881dcba777dd9a057950fd9a7371d3e1d522f4fd2972a9"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3998",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2015"
+     ],
+     [
+      "Year Built",
+      "1874"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 563,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.05,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 563,
+   "covered": 1.0,
+   "median_ft": 0.51,
+   "bias_ft": -0.2,
+   "within_1ft": 0.838,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 827,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "photo": 55,
+   "guess": 51
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.0924910467959343,
+    -1.1189594003508674,
+    1.2752721269803802,
+    -55.00024852299815,
+    0.12372855241752981,
+    9.103460214764436,
+    1238.527639885743
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 13.27444970737511,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "71 Tremont St",
+  "notes": [
+   "Match: house number 71 is on the wall beside the door. The photo shows a wide gable toward the street and an entry with a small hood at the right end. The laser has the same gable, a hood at 13 to 14 ft in the same place and steps down to the street.",
+   "Photo stamped 01/04/2017.",
+   "The camera uses the ridge end, the right eave corner, the left end of the hood, the top of the steps (laser height) and the front corners of the houses on both sides (City outline, moved about 0.5 ft in from the roof edge). Not used in the solve: the door sill lands at 3.0 ft, one riser above the 2.6 ft landing, and the low wall by the steps lands at 4.2 ft, its laser height."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not in the photo. Their windows are guesses.",
+   "A tree hides the left eave and left front corner.",
+   "The right eave corner misses by about 20 px. The laser, City outline and photo place it 16.1 to 17.2 ft from the center.",
+   "The right end of the hood is about 15.7 ft from the center in the photo and 15.2 ft in the laser.",
+   "The canopy behind the house rests on seven laser returns. The mapped rear deck and the street fence are left out.",
+   "Parked cars hide the bottom of the front wall. No foundation is drawn because none can be seen."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.7,
+    16.6,
+    21.3
+   ],
+   "A.fr": [
+    -13.7,
+    -16.4,
+    21.8
+   ],
+   "A.bl": [
+    13.8,
+    16.6,
+    21.3
+   ],
+   "A.br": [
+    13.8,
+    -16.4,
+    21.8
+   ],
+   "A.r0": [
+    -13.7,
+    -0.3,
+    34.2
+   ],
+   "A.r1": [
+    13.8,
+    -0.3,
+    34.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      793,
+      44,
+      -14.2,
+      -0.3,
+      34.6
+     ],
+     [
+      1254,
+      416,
+      -14.2,
+      -16.7,
+      21.5
+     ],
+     [
+      1046,
+      649,
+      -15.9,
+      -8.7,
+      13.2
+     ],
+     [
+      1295,
+      981,
+      -15.4,
+      -15.6,
+      2.3
+     ]
+    ],
+    "edges": [
+     [
+      1414,
+      446,
+      1467,
+      946,
+      -15.0,
+      -21.0
+     ],
+     [
+      98,
+      484,
+      70,
+      809,
+      -11.2,
+      24.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -13.6,
+     13.4,
+     -15.15,
+     15.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.796,
+       34.83
+      ],
+      [
+       0,
+       -0.781,
+       34.36
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0.7,
+     1.4,
+     1.7
+    ],
+    "note": "gable toward the street, planes fitted to laser returns; walls from the photo and laser hits on the front",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake board",
+    "area": [
+     -14.45,
+     -14.2,
+     -16.9,
+     17.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.796,
+       34.78
+      ],
+      [
+       0,
+       -0.781,
+       34.31
+      ]
+     ]
+    },
+    "thick": 1.0,
+    "material": "trim",
+    "note": "follows the front roof edge",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry surround",
+    "area": [
+     -13.85,
+     -13.4,
+     -15.05,
+     -8.95
+    ],
+    "base": 2.3,
+    "top": 12.7,
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry hood",
+    "area": [
+     -15.95,
+     -13.6,
+     -15.7,
+     -8.4
+    ],
+    "base": 12.75,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       19.95
+      ],
+      [
+       0,
+       0.4,
+       19.55
+      ],
+      [
+       0,
+       -0.4,
+       9.95
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.08,
+    "note": "hipped hood: height from laser returns, ends between the City outline and the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket 1",
+    "area": [
+     -15.3,
+     -13.8,
+     -9.5,
+     -9.100000000000001
+    ],
+    "z": [
+     11.9,
+     12.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket 2",
+    "area": [
+     -15.3,
+     -13.8,
+     -14.899999999999999,
+     -14.5
+    ],
+    "z": [
+     11.9,
+     12.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket 1 lower",
+    "area": [
+     -14.5,
+     -13.8,
+     -9.5,
+     -9.100000000000001
+    ],
+    "z": [
+     10.4,
+     11.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket 2 lower",
+    "area": [
+     -14.5,
+     -13.8,
+     -14.899999999999999,
+     -14.5
+    ],
+    "z": [
+     10.4,
+     11.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -13.85,
+    "box": [
+     -13.15,
+     -10.8,
+     3.05,
+     9.65
+    ],
+    "glass_from": 0.9,
+    "trim": "none",
+    "note": "read from the photo with the solved camera",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "transom",
+    "wall": "front",
+    "at": -13.85,
+    "box": [
+     -13.9,
+     -9.95,
+     10.1,
+     11.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "sidelight left",
+    "wall": "front",
+    "at": -13.85,
+    "box": [
+     -10.3,
+     -9.7,
+     6.35,
+     9.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "sidelight right",
+    "wall": "front",
+    "at": -13.85,
+    "box": [
+     -13.98,
+     -13.38,
+     6.35,
+     9.3
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step 1",
+    "area": [
+     -17.2,
+     -13.6,
+     -15.6,
+     -8.9
+    ],
+    "z": [
+     "ground",
+     0.6
+    ],
+    "material": "trim",
+    "note": "step heights follow laser returns on the stairs",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "step 2",
+    "area": [
+     -16.6,
+     -13.6,
+     -15.6,
+     -8.9
+    ],
+    "z": [
+     "ground",
+     1.05
+    ],
+    "material": "trim",
+    "note": "step heights follow laser returns on the stairs",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "step 3",
+    "area": [
+     -16.0,
+     -13.6,
+     -15.6,
+     -8.9
+    ],
+    "z": [
+     "ground",
+     1.55
+    ],
+    "material": "trim",
+    "note": "step heights follow laser returns on the stairs",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "step 4",
+    "area": [
+     -15.4,
+     -13.6,
+     -15.6,
+     -8.9
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "trim",
+    "note": "step heights follow laser returns on the stairs",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "step 5",
+    "area": [
+     -14.9,
+     -13.6,
+     -15.6,
+     -8.9
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "trim",
+    "note": "step heights follow laser returns on the stairs",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "wall beside steps",
+    "area": [
+     -17.3,
+     -13.6,
+     -18.2,
+     -15.65
+    ],
+    "z": [
+     "ground",
+     4.2
+    ],
+    "material": "trim",
+    "note": "white box or low wall, top from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "window box 1",
+    "area": [
+     -14.3,
+     -13.6,
+     7.75,
+     10.9
+    ],
+    "z": [
+     4.3,
+     5.0
+    ],
+    "material": "green",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "window box 2",
+    "area": [
+     -14.3,
+     -13.6,
+     0.05,
+     3.9
+    ],
+    "z": [
+     4.3,
+     5.0
+    ],
+    "material": "green",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 1 left",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     10.59,
+     11.84
+    ],
+    "z": [
+     15.79,
+     21.19
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 1 right",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     5.45,
+     6.7
+    ],
+    "z": [
+     15.79,
+     21.19
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 2 left",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     3.7199999999999998,
+     4.97
+    ],
+    "z": [
+     15.49,
+     20.86
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 2 right",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     -1.2,
+     0.05
+    ],
+    "z": [
+     15.49,
+     20.86
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 3 left",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     -3.58,
+     -2.33
+    ],
+    "z": [
+     15.27,
+     20.32
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 3 right",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     -8.27,
+     -7.0200000000000005
+    ],
+    "z": [
+     15.27,
+     20.32
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 4 left",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     1.34,
+     2.59
+    ],
+    "z": [
+     24.540000000000003,
+     29.62
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 4 right",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     -3.19,
+     -1.94
+    ],
+    "z": [
+     24.540000000000003,
+     29.62
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 5 left",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     10.979999999999999,
+     12.229999999999999
+    ],
+    "z": [
+     5.33,
+     10.9
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 5 right",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     5.66,
+     6.91
+    ],
+    "z": [
+     5.33,
+     10.9
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 6 left",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     3.9099999999999997,
+     5.16
+    ],
+    "z": [
+     5.26,
+     10.700000000000001
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 6 right",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     -1.24,
+     0.010000000000000002
+    ],
+    "z": [
+     5.26,
+     10.700000000000001
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 7 left",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     -3.45,
+     -2.2
+    ],
+    "z": [
+     5.21,
+     10.5
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 7 right",
+    "area": [
+     -13.77,
+     -13.549999999999999,
+     -8.31,
+     -7.0600000000000005
+    ],
+    "z": [
+     5.21,
+     10.5
+    ],
+    "material": "shutter",
+    "note": "width read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "back window 1",
+    "wall": "back",
+    "at": 13.4,
+    "box": [
+     -12,
+     -9,
+     15.5,
+     20.5
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back window 2",
+    "wall": "back",
+    "at": 13.4,
+    "box": [
+     -1.5,
+     1.5,
+     15.5,
+     20.5
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back window 3",
+    "wall": "back",
+    "at": 13.4,
+    "box": [
+     9,
+     12,
+     15.5,
+     20.5
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back window 4",
+    "wall": "back",
+    "at": 13.4,
+    "box": [
+     -1.5,
+     1.5,
+     5.5,
+     10.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back window 5",
+    "wall": "back",
+    "at": 13.4,
+    "box": [
+     9,
+     12,
+     5.5,
+     10.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear canopy",
+    "area": [
+     13.3,
+     15.6,
+     -15.8,
+     -11.3
+    ],
+    "z": [
+     11.1,
+     11.45
+    ],
+    "material": "trim",
+    "note": "flat laser returns at 11.4 ft behind the back right corner, probably a porch or door roof",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "shingle": "#836061",
+   "trim": "#e4e6e6",
+   "frame": "#dfe2e2",
+   "door": "#4f6a66",
+   "shutter": "#7f9896",
+   "roof": "#6c6e72",
+   "green": "#5d7a76",
+   "stone": "#a5a19a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      478,
+      410,
+      587,
+      580
+     ],
+     [
+      678,
+      418,
+      784,
+      587
+     ],
+     [
+      890,
+      432,
+      993,
+      592
+     ],
+     [
+      746,
+      178,
+      839,
+      330
+     ],
+     [
+      458,
+      710,
+      576,
+      897
+     ],
+     [
+      671,
+      714,
+      788,
+      897
+     ],
+     [
+      892,
+      718,
+      1004,
+      896
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1076,
+      436,
+      1157,
+      487
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "front A window 8": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "transom": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "sidelight*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "blank": [
+   "back A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

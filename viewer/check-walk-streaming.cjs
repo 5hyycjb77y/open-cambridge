@@ -99,7 +99,7 @@ async function timeCentral(browser) {
   try {
     // Exercise actual movement in the default third-person view as well.
     assert.equal(await page.locator("#walkerView").textContent(), "First person");
-    const { gaps, crossed } = await page.evaluate(() => new Promise(done => {
+    const { gaps, crossed, walking } = await page.evaluate(() => new Promise(done => {
       const button = document.querySelector("#nav #walk");
       const times = [];
       let crossed = false;
@@ -109,14 +109,16 @@ async function timeCentral(browser) {
         const t = performance.now();
         times.push(t);
         if (t - times[0] < 18000) return requestAnimationFrame(sample);
-        button.click();
+        const walking = button.classList.contains("on");
+        if (walking) button.click();
         observer.disconnect();
-        done({ crossed, gaps: times.slice(1).map((v, i) => v - times[i]) });
+        done({ crossed, walking, gaps: times.slice(1).map((v, i) => v - times[i]) });
       }
       button.click();
       requestAnimationFrame(sample);
     }));
     assert.deepEqual(errors, []);
+    assert.ok(walking, "the walker must still be moving at the end of the timing sample");
     assert.ok(crossed, "the third-person Central walk must cross a loading boundary");
     // Frame timing depends on the device and current load.
     gaps.sort((a, b) => a - b);

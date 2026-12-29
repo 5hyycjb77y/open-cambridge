@@ -1,0 +1,1628 @@
+{
+ "address": "109 Inman St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6848,
+ "lot": "114A-74",
+ "building_id": "368-37",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763848.1353305986,
+   2961011.406388058
+  ],
+  "x_axis_deg": 152.09146194016665,
+  "z0_navd88_ft": 12.171891666666784
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/190928.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:52:34 GMT",
+    "sha256": "613cb1e3742bdbb266a4a19021ebff9ffb121f4bb2927998b19b239bf9229805"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/190928",
+    "exterior": [
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "990"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1087,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.01,
+   "within_1ft": 0.902,
+   "over_3ft": 0.06,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1087,
+   "covered": 0.988,
+   "median_ft": 1.15,
+   "bias_ft": -1.09,
+   "within_1ft": 0.418,
+   "over_3ft": 0.086
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1043,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 34,
+   "photo": 46,
+   "guess": 56
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1745020838066396,
+    -1.0034412514055824,
+    1.2038513697397089,
+    -56.86579567950043,
+    23.10105789312917,
+    5.153402839124238,
+    1177.2860960150188
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.466264813543241,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "109 Inman St",
+  "notes": [
+   "Match: the photo was filed for both row 6840 and row 6848. It is centered on row 6840, the three story building in the middle. This row is the dark green mansard house at the right. The camera was first solved from corners of row 6840 alone. That camera puts the front left eave corner of this row (City outline, laser eave height) within 5 px of the end of the gutter in a 1300 px photo, and the rear end of the same eave within 4 px sideways. The left side has two arched dormers in the photo and two in the laser.",
+   "The final camera uses seven corners of row 6840 and the two eave ends of this row.",
+   "The City outline follows the eaves. Walls are set in about 1.8 ft, which agrees with where the corner board stands in the photo."
+  ],
+  "unresolved": [
+   "The photo shows the left wall at a steep angle, the left part of the front and the left half of the bay. The right half of the bay mirrors the left and is a guess. The window in the middle of the bay is cut off by the edge of the photo.",
+   "The entry porch is measured from laser returns. Its posts, floor, steps and door are guesses.",
+   "The right and back walls and the rear wing are not in the photo. Their windows are guesses, and the front part of the right wall is plain because it is unseen, not known to be blank.",
+   "Shrubs hide the bottoms of the lower windows on the left wall. Their sills are guesses.",
+   "Window widths on the left wall and the left dormers are approximate because the wall is seen almost edge-on.",
+   "The right dormers rest on three laser returns and copy the left ones.",
+   "The roof deck railing and the chimney rest on a few laser returns, many filed as vegetation. The brackets under the eaves are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.8,
+    7.8,
+    30.7
+   ],
+   "A.fr": [
+    -23.8,
+    -9.7,
+    30.6
+   ],
+   "A.bl": [
+    6.2,
+    7.8,
+    30.7
+   ],
+   "A.br": [
+    6.2,
+    -9.7,
+    30.6
+   ],
+   "A.r0": [
+    -11.1,
+    3.6,
+    37.0
+   ],
+   "A.r1": [
+    -6.6,
+    3.6,
+    36.9
+   ],
+   "B.fl": [
+    6.2,
+    7.8,
+    23.5
+   ],
+   "B.fr": [
+    6.2,
+    -9.7,
+    23.0
+   ],
+   "B.bl": [
+    26.2,
+    7.8,
+    23.5
+   ],
+   "B.br": [
+    26.2,
+    -9.7,
+    23.0
+   ],
+   "B.r0": [
+    6.2,
+    -0.3,
+    25.6
+   ],
+   "B.r1": [
+    26.2,
+    -0.3,
+    25.6
+   ],
+   "C.fl": [
+    -23.8,
+    15.3,
+    17.8
+   ],
+   "C.fr": [
+    -23.8,
+    7.8,
+    17.8
+   ],
+   "C.bl": [
+    9.2,
+    15.3,
+    17.9
+   ],
+   "C.br": [
+    9.2,
+    7.8,
+    17.9
+   ],
+   "C.r0": [
+    -19.7,
+    11.6,
+    32.6
+   ],
+   "C.r1": [
+    5.1,
+    11.6,
+    32.6
+   ],
+   "D.fl": [
+    -7.3,
+    -9.7,
+    24.5
+   ],
+   "D.fr": [
+    -7.3,
+    -14.7,
+    23.1
+   ],
+   "D.bl": [
+    26.2,
+    -9.7,
+    22.2
+   ],
+   "D.br": [
+    26.2,
+    -14.7,
+    20.8
+   ],
+   "D.r0": [
+    -7.3,
+    -10.1,
+    24.4
+   ],
+   "D.r1": [
+    -4.0,
+    -9.7,
+    24.3
+   ],
+   "d1.fl": [
+    -14.4,
+    11.0,
+    32.2
+   ],
+   "d1.fr": [
+    -14.4,
+    -7.2,
+    32.2
+   ],
+   "d1.bl": [
+    8.6,
+    11.0,
+    31.7
+   ],
+   "d1.br": [
+    8.6,
+    -7.2,
+    31.7
+   ],
+   "d1.r0": [
+    -3.5,
+    -7.2,
+    35.9
+   ],
+   "d1.r1": [
+    -3.5,
+    11.0,
+    35.9
+   ],
+   "c2.fl": [
+    18.6,
+    4.4,
+    28.8
+   ],
+   "c2.fr": [
+    18.6,
+    1.9,
+    28.8
+   ],
+   "c2.bl": [
+    23.7,
+    4.4,
+    28.8
+   ],
+   "c2.br": [
+    23.7,
+    1.9,
+    28.8
+   ],
+   "d3.fl": [
+    -23.8,
+    15.1,
+    20.6
+   ],
+   "d3.fr": [
+    -23.8,
+    7.7,
+    20.6
+   ],
+   "d3.bl": [
+    -20.1,
+    15.1,
+    30.5
+   ],
+   "d3.br": [
+    -20.1,
+    7.7,
+    30.5
+   ],
+   "d3.r0": [
+    -20.8,
+    7.7,
+    33.1
+   ],
+   "d3.r1": [
+    -20.8,
+    15.1,
+    33.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      688,
+      170,
+      -2.69,
+      35.92,
+      34.8
+     ],
+     [
+      826,
+      162,
+      -2.68,
+      29.32,
+      34.8
+     ],
+     [
+      1031,
+      187,
+      0.45,
+      19.13,
+      34.8
+     ],
+     [
+      1099,
+      316,
+      17.37,
+      13.47,
+      34.8
+     ],
+     [
+      1050,
+      239,
+      -0.65,
+      18.13,
+      31.95
+     ],
+     [
+      1113,
+      356,
+      16.27,
+      12.37,
+      31.95
+     ],
+     [
+      1050,
+      613,
+      -3.65,
+      18.12,
+      12.5
+     ],
+     [
+      1218,
+      154,
+      -24.2,
+      15.5,
+      23.0
+     ],
+     [
+      1084,
+      447,
+      9.3,
+      15.5,
+      23.0
+     ]
+    ],
+    "edges": [
+     [
+      1031,
+      271,
+      1029,
+      609,
+      0.45,
+      19.23
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.3,
+     7.9,
+     -7.9,
+     13.6
+    ],
+    "top": {
+     "planes": [
+      [
+       1.2,
+       0,
+       51.9
+      ],
+      [
+       0,
+       -1.4,
+       45.25
+      ],
+      [
+       0,
+       1.3,
+       36.15
+      ],
+      [
+       -1.2,
+       0,
+       34.45
+      ],
+      [
+       0,
+       0,
+       26.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.9,
+     1.4,
+     1.9,
+     1.8
+    ],
+    "note": "flared foot of the mansard, slopes fitted to laser returns; walls set in from the City outline, which follows the eave; stops inside the mansard, which carries on above it",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A mansard",
+    "area": [
+     -22.3,
+     8.1,
+     -8.4,
+     13.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.469,
+       37.97
+      ],
+      [
+       0,
+       0.462,
+       35.37
+      ],
+      [
+       0.46,
+       0,
+       41.9
+      ],
+      [
+       -0.425,
+       0,
+       35.06
+      ],
+      [
+       8,
+       0,
+       200.5
+      ],
+      [
+       0,
+       -5,
+       94.95
+      ],
+      [
+       0,
+       8,
+       92.4
+      ],
+      [
+       -8,
+       0,
+       89.2
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 23.8,
+    "note": "steep mansard sides and low hipped top, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     7.9,
+     24.8,
+     -13.2,
+     6.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.22,
+       24.65
+      ],
+      [
+       0.01,
+       0.235,
+       25.3
+      ],
+      [
+       -1,
+       0,
+       48.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.4,
+     1.4,
+     1.4
+    ],
+    "note": "rear wing eaves, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B top",
+    "area": [
+     7.9,
+     24.3,
+     -4.6,
+     4.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.026,
+       0.01,
+       24.7
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 22.5,
+    "note": "raised flat roof of the rear wing, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     -5.8,
+     7.9,
+     -13.2,
+     -7.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.008,
+       0.216,
+       26.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.2,
+     0,
+     0,
+     1.4
+    ],
+    "note": "lean-to on the right side, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -17.0,
+     -12.399999999999999,
+     11,
+     13.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       31.35
+      ],
+      [
+       0.75,
+       0,
+       43.341
+      ],
+      [
+       -0.75,
+       0,
+       21.291000000000004
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0.3,
+    "base": 24.9,
+    "note": "place and height from laser returns; arched hood drawn with flat facets",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     -2.0,
+     2.4000000000000004,
+     11,
+     13.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       31.35
+      ],
+      [
+       0.75,
+       0,
+       32.124
+      ],
+      [
+       -0.75,
+       0,
+       32.424
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0.3,
+    "base": 24.9,
+    "note": "place and height from laser returns; arched hood drawn with flat facets",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 3",
+    "area": [
+     -17.0,
+     -12.399999999999999,
+     -8.7,
+     -6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       31.35
+      ],
+      [
+       0.75,
+       0,
+       43.341
+      ],
+      [
+       -0.75,
+       0,
+       21.291000000000004
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0.3,
+    "base": 24.9,
+    "note": "two laser returns near the front edge; size copied from the left side",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 4",
+    "area": [
+     -2.0,
+     2.4000000000000004,
+     -8.7,
+     -6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       31.35
+      ],
+      [
+       0.75,
+       0,
+       32.124
+      ],
+      [
+       -0.75,
+       0,
+       32.424
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0.3,
+    "base": 24.9,
+    "note": "one laser return; size copied from the left side",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer",
+    "area": [
+     -22.3,
+     -19,
+     0.5999999999999996,
+     5.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       31.35
+      ],
+      [
+       0,
+       0.75,
+       30.174
+      ],
+      [
+       0,
+       -0.75,
+       34.374
+      ]
+     ]
+    },
+    "material": "roof",
+    "roof": "roof",
+    "overhang": 0.3,
+    "base": 24.9,
+    "note": "left edge from the photo, height and right edge from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back dormer",
+    "area": [
+     5,
+     8.9,
+     -3.8,
+     1.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       33.1
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "base": 24.5,
+    "note": "from laser returns; it may be the way out to a roof deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     9,
+     10.7,
+     2.3,
+     4.2
+    ],
+    "z": [
+     24,
+     30.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "note": "from a few laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -22.3,
+      1.75
+     ],
+     [
+      -23.9,
+      4.2
+     ],
+     [
+      -23.9,
+      8.5
+     ],
+     [
+      -22.3,
+      10.6
+     ],
+     [
+      -21.5,
+      10.6
+     ],
+     [
+      -21.5,
+      1.75
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       22.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "two story angled bay under the eave, measured in the photo on its left half; the right half mirrors it",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay cornice",
+    "area": [
+     [
+      -22.63,
+      1.53
+     ],
+     [
+      -24.3,
+      4.08
+     ],
+     [
+      -24.3,
+      8.64
+     ],
+     [
+      -22.62,
+      10.84
+     ],
+     [
+      -22.22,
+      10.54
+     ],
+     [
+      -23.8,
+      8.47
+     ],
+     [
+      -23.8,
+      4.23
+     ],
+     [
+      -22.22,
+      1.8
+     ]
+    ],
+    "z": [
+     21.9,
+     22.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave box left",
+    "area": [
+     [
+      -22.3,
+      15.3
+     ],
+     [
+      7.9,
+      15.3
+     ],
+     [
+      7.9,
+      13.5
+     ],
+     [
+      -22.3,
+      13.5
+     ]
+    ],
+    "z": [
+     22.3,
+     23.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave box front",
+    "area": [
+     [
+      -24.0,
+      -7.9
+     ],
+     [
+      -24.0,
+      15.3
+     ],
+     [
+      -22.2,
+      15.3
+     ],
+     [
+      -22.2,
+      -7.9
+     ]
+    ],
+    "z": [
+     22.2,
+     22.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze front",
+    "area": [
+     [
+      -22.42,
+      11.0
+     ],
+     [
+      -22.42,
+      13.6
+     ],
+     [
+      -22.2,
+      13.6
+     ],
+     [
+      -22.2,
+      11.0
+     ]
+    ],
+    "z": [
+     21.3,
+     22.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze left",
+    "area": [
+     [
+      -22.3,
+      13.72
+     ],
+     [
+      7.9,
+      13.72
+     ],
+     [
+      7.9,
+      13.5
+     ],
+     [
+      -22.3,
+      13.5
+     ]
+    ],
+    "z": [
+     21.3,
+     22.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board front",
+    "area": [
+     [
+      -22.4,
+      12.85
+     ],
+     [
+      -22.4,
+      13.7
+     ],
+     [
+      -21.9,
+      13.7
+     ],
+     [
+      -21.9,
+      13.5
+     ],
+     [
+      -22.2,
+      13.5
+     ],
+     [
+      -22.2,
+      12.85
+     ]
+    ],
+    "z": [
+     3.3,
+     21.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay corner 1",
+    "area": [
+     [
+      -23.66,
+      3.66
+     ],
+     [
+      -24.0,
+      4.17
+     ],
+     [
+      -24.0,
+      4.8
+     ],
+     [
+      -23.8,
+      4.8
+     ],
+     [
+      -23.8,
+      4.23
+     ],
+     [
+      -23.5,
+      3.76
+     ]
+    ],
+    "z": [
+     4,
+     22
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay corner 2",
+    "area": [
+     [
+      -24.0,
+      7.9
+     ],
+     [
+      -24.0,
+      8.53
+     ],
+     [
+      -23.63,
+      9.09
+     ],
+     [
+      -23.47,
+      8.97
+     ],
+     [
+      -23.8,
+      8.47
+     ],
+     [
+      -23.8,
+      7.9
+     ]
+    ],
+    "z": [
+     4,
+     22
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay corner 3",
+    "area": [
+     [
+      -22.83,
+      10.07
+     ],
+     [
+      -22.58,
+      10.39
+     ],
+     [
+      -22.38,
+      10.66
+     ],
+     [
+      -22.22,
+      10.54
+     ],
+     [
+      -22.42,
+      10.27
+     ],
+     [
+      -22.67,
+      9.95
+     ]
+    ],
+    "z": [
+     4,
+     22
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay belt",
+    "area": [
+     [
+      -22.4,
+      1.68
+     ],
+     [
+      -24.02,
+      4.16
+     ],
+     [
+      -24.02,
+      8.54
+     ],
+     [
+      -22.4,
+      10.67
+     ],
+     [
+      -22.22,
+      10.54
+     ],
+     [
+      -23.8,
+      8.47
+     ],
+     [
+      -23.8,
+      4.23
+     ],
+     [
+      -22.22,
+      1.8
+     ]
+    ],
+    "z": [
+     12.5,
+     13.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay foot",
+    "area": [
+     [
+      -22.43,
+      1.67
+     ],
+     [
+      -24.05,
+      4.16
+     ],
+     [
+      -24.05,
+      8.55
+     ],
+     [
+      -22.42,
+      10.69
+     ],
+     [
+      -22.22,
+      10.54
+     ],
+     [
+      -23.8,
+      8.47
+     ],
+     [
+      -23.8,
+      4.23
+     ],
+     [
+      -22.22,
+      1.8
+     ]
+    ],
+    "z": [
+     3.3,
+     4.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay front upper window",
+    "wall": "front",
+    "at": -23.9,
+    "box": [
+     4.7,
+     8.0,
+     15.5,
+     21.1
+    ],
+    "note": "left edge, top and sill measured in the photo; the right side is cut off by the edge of the photo",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay front lower window",
+    "wall": "front",
+    "at": -23.9,
+    "box": [
+     4.7,
+     8.2,
+     5.8,
+     12.4
+    ],
+    "note": "see the upper window",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer 1 window",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     -16.1,
+     -13.3,
+     26.5,
+     30.4
+    ],
+    "note": "height from the photo; width approximate because the view is almost edge-on",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer 2 window",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     -1.2,
+     1.6,
+     26.5,
+     30.4
+    ],
+    "note": "see dormer 1",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front dormer window",
+    "wall": "front",
+    "at": -22.3,
+    "box": [
+     1.4,
+     4.2,
+     26.3,
+     30.4
+    ],
+    "note": "only its left edge is in the photo",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -27.4,
+     -22.2,
+     -7.7,
+     -0.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.243,
+       0,
+       19.15
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 11.4,
+    "note": "sloped entry porch roof, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -27.3,
+     -22.2,
+     -7.6,
+     -0.2
+    ],
+    "z": [
+     3.2,
+     4
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -27,
+      -7.3
+     ],
+     [
+      -27,
+      -0.5
+     ]
+    ],
+    "d": 0.6,
+    "z": [
+     0,
+     11.6
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail",
+    "line": [
+     [
+      -27,
+      -7.3,
+      4
+     ],
+     [
+      -22.4,
+      -7.3,
+      4
+     ]
+    ],
+    "h": 3.2,
+    "material": "trim",
+    "note": "two laser returns at rail height",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -27.3,
+    "z": 4,
+    "span": [
+     -6.5,
+     -0.3
+    ],
+    "count": 6,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -22.3,
+    "box": [
+     -5.4,
+     -2.3,
+     4,
+     11
+    ],
+    "glass_from": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "roof deck rail 1",
+    "line": [
+     [
+      11,
+      3.7,
+      24.9
+     ],
+     [
+      23.4,
+      3.7,
+      25.2
+     ]
+    ],
+    "h": 3.4,
+    "material": "dark",
+    "note": "a ring of laser returns 3.5 ft above the flat rear roof, probably a roof deck railing",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof deck rail 2",
+    "line": [
+     [
+      23.4,
+      3.7,
+      25.2
+     ],
+     [
+      23.4,
+      -4.3,
+      25.1
+     ]
+    ],
+    "h": 3.4,
+    "material": "dark",
+    "note": "a ring of laser returns 3.5 ft above the flat rear roof, probably a roof deck railing",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof deck rail 3",
+    "line": [
+     [
+      9.2,
+      -4.3,
+      24.8
+     ],
+     [
+      23.4,
+      -4.3,
+      25.1
+     ]
+    ],
+    "h": 3.4,
+    "material": "dark",
+    "note": "a ring of laser returns 3.5 ft above the flat rear roof, probably a roof deck railing",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#7d8577",
+   "trim": "#dfe1dd",
+   "frame": "#30353a",
+   "door": "#3a3230",
+   "roof": "#74757b",
+   "brick": "#6b3f38",
+   "dark": "#5a5a5c",
+   "deck": "#8a8378"
+  },
+  "openings": [
+   {
+    "on": "left A",
+    "px": [
+     [
+      1210,
+      330,
+      1236,
+      491
+     ],
+     [
+      1215,
+      588,
+      1244,
+      738
+     ],
+     [
+      1135,
+      462,
+      1146,
+      535
+     ],
+     [
+      1136,
+      652,
+      1148,
+      745
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      1388,
+      219,
+      1467,
+      414
+     ],
+     [
+      1398,
+      527,
+      1484,
+      759
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.3
+    ],
+    "color": "#6b3f38"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     3.3
+    ],
+    "color": "#6b3f38"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     3.3
+    ],
+    "color": "#6b3f38"
+   },
+   {
+    "on": "D",
+    "z": [
+     -5,
+     3.3
+    ],
+    "color": "#6b3f38"
+   }
+  ],
+  "blank": [
+   "front A"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

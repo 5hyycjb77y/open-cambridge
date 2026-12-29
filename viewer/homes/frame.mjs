@@ -130,21 +130,39 @@ export function upperFinish(faces, walls, height, finish, finishes) {
   return out;
 }
 
-// A recessed threshold seen at a tight street edge. Slice only the
-// nominated display plane, retaining both piers and its lintel.
-export function recess(faces, frame, left, right, height, depth, floor=0) {
+// Slice only the nominated display plane, retaining both piers and its
+// lintel. A window also keeps the original siding and UVs below its sill.
+export function recess(faces, frame, left, right, height, depth, floor=0, keepSill=false) {
   const shell = [];
+  // Neighboring sash can reuse a sill or jamb to sub-micron precision.
+  // Keep a shared edge intact instead of cutting a second sliver from it.
+  const snap=d=>keepSill && Math.abs(d)<1e-8 ? 0 : d;
   for (const face of faces) {
     if (face[2] !== frame.reg) {
       shell.push(face);
       continue;
     }
-    const low = [];
-    clip(face,p=>p[2]-height,shell);
-    clip(face,p=>height-p[2],low);
+    if (keepSill && (face[0].every(p=>snap(p[2]-height)>=0) ||
+        face[0].every(p=>snap(p[2]-floor)<=0) ||
+        face[0].every(p=>snap(local(frame,p[0],p[1])[0]-left)<=0) ||
+        face[0].every(p=>snap(local(frame,p[0],p[1])[0]-right)>=0))) {
+      shell.push(face);
+      continue;
+    }
+    let low = [];
+    clip(face,p=>snap(p[2]-height),shell);
+    clip(face,p=>snap(height-p[2]),low);
+    if (keepSill) {
+      const band=[];
+      for (const tri of low) {
+        clip(tri,p=>snap(floor-p[2]),shell);
+        clip(tri,p=>snap(p[2]-floor),band);
+      }
+      low=band;
+    }
     for (const tri of low) {
-      clip(tri,p=>left-local(frame,p[0],p[1])[0],shell);
-      clip(tri,p=>local(frame,p[0],p[1])[0]-right,shell);
+      clip(tri,p=>snap(left-local(frame,p[0],p[1])[0]),shell);
+      clip(tri,p=>snap(local(frame,p[0],p[1])[0]-right),shell);
     }
   }
   backing(shell,frame,left,right,-depth,floor,height);
@@ -154,9 +172,9 @@ export function recess(faces, frame, left, right, height, depth, floor=0) {
 // Cut through the display wall all the way to the crown. Restore the
 // two spandrels with the original wall UVs. The stone voussoirs hide
 // the chord edges (largest error under 0.02 feet for a 3-foot radius).
-export function roundRecess(faces, f, x, radius, spring, depth, rise=radius, floor=0) {
+export function roundRecess(faces, f, x, radius, spring, depth, rise=radius, floor=0, keepSill=false) {
   const top=spring+rise;
-  const shell=recess(faces,f,x-radius,x+radius,top,depth,floor);
+  const shell=recess(faces,f,x-radius,x+radius,top,depth,floor,keepSill);
   const at = (u,h) => [...point(f,u),h];
   for (let j=0; j<16; j++) {
     const a=j*Math.PI/16, b=(j+1)*Math.PI/16;

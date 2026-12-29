@@ -1,0 +1,1061 @@
+{
+ "address": "13 Marcella St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6386,
+ "lot": "37-60",
+ "building_id": "412-7",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767111.3813588712,
+   2960675.563137612
+  ],
+  "x_axis_deg": 67.69528254704566,
+  "z0_navd88_ft": 9.415991666666683
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/2246.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:43:23 GMT",
+    "sha256": "fe7ad0b43bba8b511303064b78ef2a03476a4ac8afadd5ac94d77f80837d7023"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/2246.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:50:50 GMT",
+    "sha256": "f460c4ebc0e21a47b399da8a9efebbc227a619c8c7e621f856c6a38ba060c780"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2246",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2907"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 288,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": 0.03,
+   "within_1ft": 0.816,
+   "over_3ft": 0.132,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 288,
+   "covered": 1.0,
+   "median_ft": 1.14,
+   "bias_ft": 0.89,
+   "within_1ft": 0.434,
+   "over_3ft": 0.181
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1085,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 25,
+   "photo": 81,
+   "guess": 45
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "window boxes do not sit on edges in the photo"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.9153735226445618,
+    -0.986146526464867,
+    1.4477934066164275,
+    -57.81425380012282,
+    5.594439497014707,
+    1.0413954576708757,
+    822.0564176219805
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.451433679752615,
+   "renamed": {}
+  },
+  "photo-0": {
+   "cam": [
+    1.2450697980138714,
+    -0.6316974655829457,
+    0.8319413311333943,
+    -61.098236550625856,
+    -34.401595074636276,
+    4.027593372277534,
+    1670.528017870703
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.732548575959333,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "13 Marcella St",
+  "notes": [
+   "Match: the photo shows a detached flat-roofed three-decker with a full-height bay on the right and two doors on the left. The City outline has the same bay, the same stepped cornice corners and roof edge at 32.6 ft. It is the only building on lot 37-60. Six cornice corners from the City outline and laser and one ground point solve the camera to a median of about 3 px.",
+   "Two photos are used. The newer one, dated October 25, 2018, gives the front and all colors: its base is brown. The older one, before May 2019 by its server date, shows the same house with a green base and gives the right side windows. Its camera was solved from front window corners measured by the first camera. The right wall windows then come out at the same floor heights as the front ones, and the end of the right wall falls at the step in the City outline, although neither was fitted.",
+   "The brick chimney and the box on the roof come from laser returns and are not visible in the photos."
+  ],
+  "unresolved": [
+   "The left and back walls are not in the photos. The windows drawn on the left are guesses. The back is left plain, but it is not known to be blank.",
+   "The third floor windows on the right side are partly behind branches. They are placed above the second floor ones and their heads are guesses.",
+   "The rear 5 ft may be enclosed porches. Its walls and colors are guesses.",
+   "The gate says some window boxes do not sit on edges in the photo. Sun spots, branches and white sky behind the trim blur the edges, and the right wall is seen at a shallow angle. The boxes were checked by eye.",
+   "The bay side facing right is only partly in view from either photo.",
+   "The first camera solves to a low position, under 2 ft above the street, so heights near the ground may be off by up to about half a foot.",
+   "The laser found few returns on the dark flat roof, so parts of it are not covered. The materials of the chimney and roof box are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.8,
+    11.2,
+    32.7
+   ],
+   "A.fr": [
+    -25.8,
+    -10.3,
+    32.7
+   ],
+   "A.bl": [
+    27.2,
+    11.2,
+    32.7
+   ],
+   "A.br": [
+    27.2,
+    -10.3,
+    32.7
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      318,
+      3,
+      -25.8,
+      12.6,
+      32.6
+     ],
+     [
+      549,
+      14,
+      -25.8,
+      0.9,
+      32.6
+     ],
+     [
+      618,
+      -1,
+      -28.3,
+      -1.6,
+      32.6
+     ],
+     [
+      733,
+      0,
+      -28.3,
+      -7.7,
+      32.6
+     ],
+     [
+      785,
+      54,
+      -25.2,
+      -11.3,
+      32.6
+     ],
+     [
+      328,
+      65,
+      -21.9,
+      12.6,
+      32.6
+     ],
+     [
+      789,
+      746,
+      -27.2,
+      -7.2,
+      -0.5
+     ]
+    ],
+    "edges": [
+     [
+      342,
+      87,
+      314,
+      378,
+      -24.7,
+      11.05
+     ]
+    ]
+   },
+   "photo-0": {
+    "marks": [
+     [
+      391,
+      523,
+      -24.7,
+      7.56,
+      18.35
+     ],
+     [
+      453,
+      687,
+      -24.7,
+      3.88,
+      12.86
+     ],
+     [
+      654,
+      446,
+      -27.2,
+      -6.01,
+      18.44
+     ],
+     [
+      644,
+      646,
+      -27.2,
+      -6.01,
+      12.76
+     ],
+     [
+      634,
+      794,
+      -27.2,
+      -5.89,
+      8.64
+     ],
+     [
+      625,
+      1004,
+      -27.2,
+      -5.89,
+      3.19
+     ]
+    ],
+    "edges": [
+     [
+      896,
+      412,
+      890,
+      960,
+      -24.7,
+      -10.35
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -24.7,
+     21,
+     -10.35,
+     11.05
+    ],
+    "top": 31.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "walls inside the roof edge, from laser returns on both sides",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear",
+    "area": [
+     20.8,
+     26.3,
+     -9.8,
+     10.4
+    ],
+    "top": 31.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "rear end under the same roof, outline from the City footprint",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -24.4,
+      0.3
+     ],
+     [
+      -24.7,
+      0.3
+     ],
+     [
+      -27.2,
+      -2.1
+     ],
+     [
+      -27.2,
+      -7.2
+     ],
+     [
+      -24.7,
+      -10.35
+     ],
+     [
+      -24.4,
+      -10.35
+     ]
+    ],
+    "top": 31.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "outline from the City footprint less the cornice",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "area": [
+     [
+      21.2,
+      -10.6
+     ],
+     [
+      21.2,
+      -11.3
+     ],
+     [
+      -25.2,
+      -11.3
+     ],
+     [
+      -28.3,
+      -7.7
+     ],
+     [
+      -28.3,
+      -1.6
+     ],
+     [
+      -25.8,
+      0.9
+     ],
+     [
+      -25.8,
+      12.6
+     ],
+     [
+      -21.9,
+      12.6
+     ],
+     [
+      -21.9,
+      11.4
+     ],
+     [
+      26.8,
+      11.4
+     ],
+     [
+      26.8,
+      -10.6
+     ]
+    ],
+    "z": [
+     31.4,
+     31.7
+    ],
+    "material": "trim",
+    "note": "roof edge, outline from the City footprint, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof slope 1",
+    "area": [
+     [
+      -25.2,
+      -11.3
+     ],
+     [
+      -28.3,
+      -7.7
+     ],
+     [
+      -28.3,
+      -1.6
+     ],
+     [
+      -25.8,
+      0.9
+     ],
+     [
+      -25.8,
+      12.6
+     ],
+     [
+      -21.9,
+      12.6
+     ],
+     [
+      -21.9,
+      11.4
+     ],
+     [
+      -2.86,
+      11.4
+     ],
+     [
+      -2.55,
+      -11.3
+     ]
+    ],
+    "base": 31.6,
+    "thick": 0.2,
+    "top": {
+     "planes": [
+      [
+       -0.0436,
+       -0.0006,
+       31.6322
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "the roof is slightly dished: four planes fitted together to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof slope 2",
+    "area": [
+     [
+      21.2,
+      -11.3
+     ],
+     [
+      -9.48,
+      -11.3
+     ],
+     [
+      -5.21,
+      11.4
+     ],
+     [
+      26.8,
+      11.4
+     ],
+     [
+      26.8,
+      -10.6
+     ],
+     [
+      21.2,
+      -10.6
+     ]
+    ],
+    "base": 31.6,
+    "thick": 0.2,
+    "top": {
+     "planes": [
+      [
+       0.0398,
+       -0.0075,
+       32.0427
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "the roof is slightly dished: four planes fitted together to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof slope 3",
+    "area": [
+     [
+      -28.3,
+      -1.6
+     ],
+     [
+      -25.8,
+      0.9
+     ],
+     [
+      -25.8,
+      12.6
+     ],
+     [
+      -21.9,
+      12.6
+     ],
+     [
+      -21.9,
+      11.4
+     ],
+     [
+      26.8,
+      11.4
+     ],
+     [
+      26.8,
+      -1.01
+     ],
+     [
+      -28.3,
+      -3.34
+     ]
+    ],
+    "base": 31.6,
+    "thick": 0.2,
+    "top": {
+     "planes": [
+      [
+       -0.0026,
+       0.0615,
+       31.882
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "the roof is slightly dished: four planes fitted together to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof slope 4",
+    "area": [
+     [
+      21.2,
+      -11.3
+     ],
+     [
+      -25.2,
+      -11.3
+     ],
+     [
+      -28.3,
+      -7.7
+     ],
+     [
+      -28.3,
+      -1.6
+     ],
+     [
+      -25.8,
+      0.9
+     ],
+     [
+      -25.8,
+      1.61
+     ],
+     [
+      26.8,
+      0.98
+     ],
+     [
+      26.8,
+      -10.6
+     ],
+     [
+      21.2,
+      -10.6
+     ]
+    ],
+    "base": 31.6,
+    "thick": 0.2,
+    "top": {
+     "planes": [
+      [
+       -0.0011,
+       -0.092,
+       31.8697
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "the roof is slightly dished: four planes fitted together to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof room",
+    "area": [
+     12.8,
+     21,
+     0.4,
+     7.1
+    ],
+    "base": 32.4,
+    "top": 39.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "note": "box on the roof, sides and top from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     8.3,
+     10.5,
+     -1.2,
+     0.7
+    ],
+    "z": [
+     32.4,
+     38.6
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "door hood",
+    "area": [
+     -27.2,
+     -24.599999999999998,
+     1.7,
+     10.6
+    ],
+    "z": [
+     9.2,
+     9.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frame left",
+    "area": [
+     -24.849999999999998,
+     -24.65,
+     8.95,
+     9.5
+    ],
+    "z": [
+     1.4,
+     9.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frame middle",
+    "area": [
+     -24.849999999999998,
+     -24.65,
+     5.2,
+     5.65
+    ],
+    "z": [
+     1.4,
+     9.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door frame right",
+    "area": [
+     -24.849999999999998,
+     -24.65,
+     1.5,
+     2.1
+    ],
+    "z": [
+     1.4,
+     9.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "stoop",
+    "area": [
+     -27.2,
+     -24.599999999999998,
+     1.6,
+     9.6
+    ],
+    "z": [
+     "ground",
+     1.4
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "stoop steps",
+    "wall": "front",
+    "at": -27.2,
+    "z": 1.4,
+    "span": [
+     1.6,
+     9.6
+    ],
+    "count": 3,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right upper window 1",
+    "wall": "right",
+    "at": -10.35,
+    "box": [
+     -19.8,
+     -16.5,
+     22.2,
+     27.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right upper window 2",
+    "wall": "right",
+    "at": -10.35,
+    "box": [
+     -7.999999999999999,
+     -4.8999999999999995,
+     22.2,
+     27.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right upper window 3",
+    "wall": "right",
+    "at": -10.35,
+    "box": [
+     1.3,
+     4.2,
+     22.2,
+     27.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right upper window 4",
+    "wall": "right",
+    "at": -10.35,
+    "box": [
+     8.6,
+     11.6,
+     22.2,
+     27.9
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#d0a24a",
+   "trim": "#e8e6e0",
+   "frame": "#e8e6e0",
+   "door": "#2e2522",
+   "roof": "#8c8c8c",
+   "brick": "#8a5548"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      416,
+      95,
+      487,
+      199
+     ],
+     [
+      406,
+      280,
+      482,
+      399
+     ]
+    ],
+    "door": [
+     [
+      354,
+      507,
+      426,
+      680
+     ],
+     [
+      447,
+      507,
+      520,
+      680
+     ]
+    ]
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      642,
+      78,
+      710,
+      184
+     ],
+     [
+      648,
+      265,
+      727,
+      392
+     ],
+     [
+      659,
+      488,
+      744,
+      636
+     ],
+     [
+      560,
+      83,
+      614,
+      200
+     ],
+     [
+      561,
+      269,
+      622,
+      402
+     ],
+     [
+      562,
+      490,
+      630,
+      633
+     ],
+     [
+      729,
+      93,
+      765,
+      211
+     ],
+     [
+      744,
+      277,
+      785,
+      407
+     ],
+     [
+      761,
+      492,
+      805,
+      635
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "photo": "photo-0",
+    "px": [
+     [
+      923,
+      492,
+      980,
+      695
+     ],
+     [
+      1095,
+      569,
+      1136,
+      736
+     ],
+     [
+      1194,
+      612,
+      1227,
+      761
+     ],
+     [
+      1258,
+      641,
+      1286,
+      777
+     ],
+     [
+      919,
+      816,
+      976,
+      1012
+     ],
+     [
+      1095,
+      843,
+      1136,
+      1006
+     ],
+     [
+      1198,
+      858,
+      1228,
+      1003
+     ],
+     [
+      1263,
+      868,
+      1290,
+      991
+     ]
+    ]
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     1.0,
+     4.9
+    ],
+    "color": "#643f30"
+   },
+   {
+    "on": "rear",
+    "z": [
+     1.0,
+     4.9
+    ],
+    "color": "#643f30"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     1.0,
+     4.9
+    ],
+    "color": "#643f30"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.0
+    ],
+    "color": "#8a2f2a"
+   },
+   {
+    "on": "rear",
+    "z": [
+     -5,
+     1.0
+    ],
+    "color": "#8a2f2a"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     1.0
+    ],
+    "color": "#8a2f2a"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

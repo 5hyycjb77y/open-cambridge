@@ -1,0 +1,708 @@
+{
+ "address": "200 Otis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6170,
+ "lot": "34-108",
+ "building_id": "446-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767660.5059559271,
+   2960541.18260379
+  ],
+  "x_axis_deg": -100.38099239671887,
+  "z0_navd88_ft": 8.759824999999866
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1797.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:58:25 GMT",
+    "sha256": "8e5e267cc0530ae81001020418ff0476573e45425bf69b2e07342e5e5790e931"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1797.jpg",
+    "taken": "2018-12-03",
+    "server_date": "Wed, 24 Feb 2021 19:46:02 GMT",
+    "sha256": "02ac19f93a893e64d44bc4eac1ff5b2b95322497feaf8a7a4cea2fc91b1700e9"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/prop-images/1793.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:06:48 GMT",
+    "sha256": "08578f56347dbfd089835f0d1727cf0ec4c20d3d6563b1592e2b38e8178158d0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1797",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2934"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 125,
+   "covered": 1.0,
+   "median_ft": 0.13,
+   "bias_ft": 0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 125,
+   "covered": 1.0,
+   "median_ft": 0.22,
+   "bias_ft": 0.19,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 918,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 61,
+   "guess": 46
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -1.3608331897089037,
+    2.419720337740456,
+    -2.7271797398901665,
+    -59.926251454950396,
+    27.02891289969987,
+    7.352057266352799,
+    747.4033670864462
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 4.446516242841238,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "200 Otis St",
+  "notes": [
+   "Match: the dated photo of December 3, 2018 shows a flat three-story house with a slanted bay at the left and two doors at the right, next to a mirrored twin. The City outline and the laser have the same bay, wide eave and twin roof. Door numbers in the address table are 198 and 200.",
+   "The front bay fills the left corner: its left slanted side has the first column of windows. The first image in the record shows the same house from below and agrees.",
+   "The black roof returned few laser points on its left half. The height is the median of all returns."
+  ],
+  "unresolved": [
+   "The right and back walls are not visible. Their windows are guesses.",
+   "The lower left wall is hidden by the neighboring white house. Only the tops of two second-floor windows show there, so their bottoms are guesses, and any first-floor windows are unseen, not known to be absent.",
+   "Parked cars hide the front steps, the foot of the doors and the foundation. The steps are a guess.",
+   "Small roof vents near the middle of the roof and the rear deck and stairs in the City outline are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.9,
+    10.4,
+    33.6
+   ],
+   "A.fr": [
+    -23.9,
+    -10.1,
+    33.6
+   ],
+   "A.bl": [
+    25.1,
+    10.4,
+    33.6
+   ],
+   "A.br": [
+    25.1,
+    -10.1,
+    33.6
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      247,
+      234,
+      25,
+      10.2,
+      33.9
+     ],
+     [
+      403,
+      25,
+      -21.3,
+      11.1,
+      33.9
+     ],
+     [
+      416,
+      2,
+      -23,
+      11.1,
+      33.9
+     ],
+     [
+      508,
+      2,
+      -25.9,
+      7,
+      33.9
+     ],
+     [
+      587,
+      34,
+      -25.9,
+      0.6,
+      33.9
+     ],
+     [
+      608,
+      69,
+      -23.9,
+      -2.8,
+      33.9
+     ],
+     [
+      707,
+      100,
+      -23.9,
+      -11.6,
+      33.9
+     ]
+    ],
+    "edges": [
+     [
+      428,
+      32,
+      417,
+      547,
+      -22.7,
+      9.7
+     ],
+     [
+      688,
+      118,
+      691,
+      504,
+      -22.7,
+      -9.8
+     ],
+     [
+      503,
+      32,
+      498,
+      504,
+      -24.8,
+      6.65
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      24.4,
+      9.7
+     ],
+     [
+      -22.7,
+      9.7
+     ],
+     [
+      -22.7,
+      -9.8
+     ],
+     [
+      24.4,
+      -9.8
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       33.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "flat roof, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -22.3,
+      9.7
+     ],
+     [
+      -22.7,
+      9.7
+     ],
+     [
+      -24.8,
+      6.65
+     ],
+     [
+      -24.8,
+      0.9
+     ],
+     [
+      -22.8,
+      -2.5
+     ],
+     [
+      -22.3,
+      -2.5
+     ]
+    ],
+    "top": 33.5,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "three-story bay, City outline less the roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof edge",
+    "area": [
+     [
+      -21.3,
+      11.1
+     ],
+     [
+      -23,
+      11.1
+     ],
+     [
+      -25.9,
+      7
+     ],
+     [
+      -25.9,
+      0.6
+     ],
+     [
+      -23.9,
+      -2.8
+     ],
+     [
+      -23.9,
+      -11.6
+     ],
+     [
+      -21.1,
+      -11.6
+     ],
+     [
+      -21.1,
+      -9.5
+     ],
+     [
+      -22.4,
+      -9.5
+     ],
+     [
+      -22.4,
+      -2.4
+     ],
+     [
+      -24.5,
+      0.9
+     ],
+     [
+      -24.5,
+      6.6
+     ],
+     [
+      -22.4,
+      9.5
+     ],
+     [
+      -21.3,
+      9.5
+     ]
+    ],
+    "z": [
+     32.7,
+     33.9
+    ],
+    "material": "metal",
+    "note": "wide eave across the front from the City outline and laser",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "door hood",
+    "area": [
+     -25.2,
+     -22.7,
+     -10,
+     -1.3
+    ],
+    "z": [
+     11.0,
+     11.76
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "door hood roof",
+    "area": [
+     -25.4,
+     -22.7,
+     -10.2,
+     -1.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.55,
+       0,
+       25.63
+      ],
+      [
+       0,
+       0.9,
+       20.9
+      ],
+      [
+       0,
+       -0.9,
+       10.67
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "asphalt",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "door hood brace 1",
+    "area": [
+     -25,
+     -22.6,
+     -2.5,
+     -2.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -1.1,
+       0,
+       -16.35
+      ]
+     ]
+    },
+    "thick": 0.45,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "door hood brace 2",
+    "area": [
+     -25,
+     -22.6,
+     -9.8,
+     -9.5
+    ],
+    "top": {
+     "planes": [
+      [
+       -1.1,
+       0,
+       -16.35
+      ]
+     ]
+    },
+    "thick": 0.45,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -23.7,
+    "z": 2.6,
+    "span": [
+     -9.8,
+     -3.2
+    ],
+    "count": 4,
+    "run": 0.9,
+    "back": 1.0,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left second floor 1",
+    "wall": "left",
+    "at": 9.7,
+    "box": [
+     -4.63,
+     -2.41,
+     16.2,
+     21.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left second floor 2",
+    "wall": "left",
+    "at": 9.7,
+    "box": [
+     -7.57,
+     -5.43,
+     16.2,
+     21.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -22.7,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-1",
+     605,
+     426,
+     635,
+     520
+    ],
+    "from": "photo",
+    "glass_from": 0.45
+   },
+   {
+    "type": "door",
+    "name": "front A door 2",
+    "wall": "front",
+    "at": -22.7,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-1",
+     650,
+     425,
+     681,
+     520
+    ],
+    "from": "photo",
+    "glass_from": 0.45
+   }
+  ],
+  "colors": {
+   "wood": "#dad6c8",
+   "trim": "#e2e0da",
+   "frame": "#dcdce0",
+   "door": "#e4e2dc",
+   "roof": "#77777a",
+   "metal": "#c9ccd0",
+   "asphalt": "#6a5046"
+  },
+  "openings": [
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      440,
+      79,
+      487,
+      163
+     ],
+     [
+      440,
+      239,
+      485,
+      328
+     ],
+     [
+      436,
+      406,
+      482,
+      499
+     ],
+     [
+      516,
+      88,
+      553,
+      176
+     ],
+     [
+      516,
+      246,
+      553,
+      334
+     ],
+     [
+      516,
+      410,
+      551,
+      498
+     ],
+     [
+      576,
+      112,
+      591,
+      193
+     ],
+     [
+      578,
+      265,
+      591,
+      342
+     ],
+     [
+      578,
+      416,
+      591,
+      500
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      623,
+      140,
+      654,
+      214
+     ],
+     [
+      626,
+      279,
+      655,
+      353
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      324,
+      183,
+      333,
+      246
+     ],
+     [
+      336,
+      167,
+      346,
+      228
+     ],
+     [
+      283,
+      228,
+      290,
+      272
+     ],
+     [
+      297,
+      213,
+      304,
+      272
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

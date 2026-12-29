@@ -1,0 +1,1034 @@
+{
+ "address": "70 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6057,
+ "lot": "23-115",
+ "building_id": "442-22",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768825.4965732427,
+   2960460.354467166
+  ],
+  "x_axis_deg": -9.666757006713713,
+  "z0_navd88_ft": 28.707291666666666
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1105.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:21:57 GMT",
+    "sha256": "db488858e14bea91ef50828693d964859ddfab7ae25cf83c42fb576001108a5d"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1105.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:03:46 GMT",
+    "sha256": "9c669ccbcd9de9a409fee5cbda44a67cad438d77e9b31097db5d720379c51c60"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1105",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1866"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1034,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.0,
+   "within_1ft": 0.985,
+   "over_3ft": 0.008,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1034,
+   "covered": 1.0,
+   "median_ft": 0.6,
+   "bias_ft": 0.38,
+   "within_1ft": 0.961,
+   "over_3ft": 0.021
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 811,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 41,
+   "guess": 18
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2986093428439942,
+    -0.7485860301960098,
+    0.8952684280094975,
+    -41.02325818966011,
+    -16.59099215678631,
+    9.34189348055848,
+    1203.2946149367988
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.265644735769706,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "70 Fifth St",
+  "notes": [
+   "Match: the photo shows a gable house with a hanging bay left of center, a long shed dormer set back from the street on the right slope, and a square bay over an enclosed side entry. The laser and the City outline have all of these in the same places. It is the only building on lot 23-115, and data/addresses.csv ties 70 Fifth St to it.",
+   "The camera was fitted to six laser corners on the gable, dormer, bays and side entry.",
+   "The left wall is in the second photo: long and flat, with two windows."
+  ],
+  "unresolved": [
+   "The second photo shows a tall brick chimney on the roof. The laser has no returns from it, so it may have been taken down before the scan. It is left out.",
+   "The back and the rear part of the right wall are not in the photos. Their windows are guesses.",
+   "The top of the front dormer window is outside the photo. Its height is copied.",
+   "A fence hides the foot of the side entry door and any steps. The door is drawn 6.7 ft tall.",
+   "A dim opening on the outer side of the square bay is left out.",
+   "The gable peak is outside the main photo. Its height is from the laser.",
+   "Bushes hide the lower rear part of the left wall. It is drawn without windows there because none can be seen."
+  ],
+  "corners": {
+   "A.fl": [
+    -21.9,
+    9.0,
+    19.0
+   ],
+   "A.fr": [
+    -21.9,
+    -4.0,
+    25.3
+   ],
+   "A.bl": [
+    7.5,
+    9.0,
+    19.0
+   ],
+   "A.br": [
+    7.5,
+    -4.0,
+    25.3
+   ],
+   "A.r0": [
+    -21.9,
+    -1.2,
+    27.6
+   ],
+   "A.r1": [
+    7.5,
+    -1.2,
+    27.6
+   ],
+   "B.fl": [
+    7.5,
+    9.0,
+    18.8
+   ],
+   "B.fr": [
+    7.5,
+    -4.0,
+    19.1
+   ],
+   "B.bl": [
+    27.1,
+    9.0,
+    18.8
+   ],
+   "B.br": [
+    27.1,
+    -4.0,
+    19.1
+   ],
+   "B.r0": [
+    7.5,
+    2.3,
+    24.6
+   ],
+   "B.r1": [
+    27.1,
+    2.3,
+    24.6
+   ],
+   "C.fl": [
+    -21.9,
+    -4.0,
+    27.2
+   ],
+   "C.fr": [
+    -21.9,
+    -9.5,
+    27.0
+   ],
+   "C.bl": [
+    -5.9,
+    -4.0,
+    27.2
+   ],
+   "C.br": [
+    -5.9,
+    -9.5,
+    27.0
+   ],
+   "D.fl": [
+    -5.9,
+    -4.0,
+    24.7
+   ],
+   "D.fr": [
+    -5.9,
+    -9.5,
+    19.8
+   ],
+   "D.bl": [
+    10.1,
+    -4.0,
+    24.7
+   ],
+   "D.br": [
+    10.1,
+    -9.5,
+    19.8
+   ],
+   "D.r0": [
+    -5.9,
+    -4.1,
+    24.5
+   ],
+   "D.r1": [
+    10.1,
+    -4.1,
+    24.5
+   ],
+   "c1.fl": [
+    7.3,
+    1.3,
+    27.0
+   ],
+   "c1.fr": [
+    7.3,
+    -4.0,
+    27.0
+   ],
+   "c1.bl": [
+    10.4,
+    1.3,
+    27.0
+   ],
+   "c1.br": [
+    10.4,
+    -4.0,
+    27.0
+   ],
+   "d2.fl": [
+    -20.0,
+    -2.5,
+    27.3
+   ],
+   "d2.fr": [
+    -20.0,
+    -8.8,
+    27.3
+   ],
+   "d2.bl": [
+    -4.9,
+    -2.5,
+    27.3
+   ],
+   "d2.br": [
+    -4.9,
+    -8.8,
+    27.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      252,
+      341,
+      -22.5,
+      9.4,
+      19.1
+     ],
+     [
+      1003,
+      181,
+      -22.5,
+      -10.35,
+      19.1
+     ],
+     [
+      1188,
+      194,
+      -5.2,
+      -10.45,
+      26.65
+     ],
+     [
+      1268,
+      396,
+      -9.7,
+      -12.6,
+      18.9
+     ],
+     [
+      1354,
+      704,
+      -12.2,
+      -14.7,
+      11.1
+     ],
+     [
+      622,
+      176,
+      -24.35,
+      -3.5,
+      20.1
+     ]
+    ],
+    "edges": [
+     [
+      265,
+      369,
+      225,
+      1077,
+      -22,
+      8.8
+     ],
+     [
+      987,
+      222,
+      1003,
+      1102,
+      -22,
+      -9.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22,
+     10.1,
+     -9.8,
+     8.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.868,
+       26.74
+      ],
+      [
+       -0.004,
+       0.893,
+       28.25
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.2,
+     0.8,
+     0.6
+    ],
+    "note": "gable, both slopes fitted to laser returns; right wall and eave checked in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     10,
+     27.1,
+     -3.8,
+     8.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.868,
+       26.74
+      ],
+      [
+       0,
+       0.953,
+       22.58
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.3,
+     0.4,
+     0.6
+    ],
+    "note": "narrower rear part, slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer",
+    "area": [
+     -20.8,
+     -5.3,
+     -9.95,
+     -0.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.007,
+       0.066,
+       27.48
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "base": 19.6,
+    "overhang": [
+     0.2,
+     0.1,
+     0.7,
+     0
+    ],
+    "note": "long shed dormer, nearly flat roof from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "oriel",
+    "area": [
+     [
+      -22.2,
+      3.3
+     ],
+     [
+      -23.9,
+      1.35
+     ],
+     [
+      -23.9,
+      -3.35
+     ],
+     [
+      -22.2,
+      -5
+     ],
+     [
+      -21.5,
+      -5
+     ],
+     [
+      -21.5,
+      3.3
+     ]
+    ],
+    "top": 19.7,
+    "material": "wood",
+    "roof": "roof",
+    "base": 11.8,
+    "note": "hanging bay, corners from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "oriel roof",
+    "area": [
+     [
+      -22,
+      3.9
+     ],
+     [
+      -24.35,
+      1.6
+     ],
+     [
+      -24.35,
+      -3.6
+     ],
+     [
+      -22,
+      -5.6
+     ]
+    ],
+    "base": 19.2,
+    "top": {
+     "planes": [
+      [
+       0.36,
+       0,
+       28.85
+      ]
+     ]
+    },
+    "roof": "roof",
+    "overhang": 0,
+    "material": "trim",
+    "note": "laser returns from 20.1 to 20.9 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay",
+    "area": [
+     -9.4,
+     -2.1,
+     -12.2,
+     -9.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1,
+       20.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "base": 11,
+    "overhang": [
+     0.3,
+     0.3,
+     0.4,
+     0
+    ],
+    "note": "roof and outline from laser returns; sits over the side entry",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side entry",
+    "area": [
+     -11.7,
+     -2.9,
+     -14.2,
+     -9.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.17,
+       13.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.2,
+     0.5,
+     0
+    ],
+    "note": "enclosed entry, roof at 11.0 to 11.6 ft from laser returns, walls from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "shutter left",
+    "area": [
+     -22.15,
+     -21.95,
+     2.95,
+     3.95
+    ],
+    "z": [
+     5.9,
+     10.9
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter right",
+    "area": [
+     -22.15,
+     -21.95,
+     -7.0,
+     -5.75
+    ],
+    "z": [
+     5.9,
+     11.1
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "covered bay window",
+    "area": [
+     -9.5,
+     -9.3,
+     -11.5,
+     -9.95
+    ],
+    "z": [
+     12.8,
+     17.6
+    ],
+    "material": "panel",
+    "note": "opening on the street side of the bay, covered with a flat panel",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side entry door",
+    "wall": "front",
+    "at": -11.7,
+    "box": [
+     -13.7,
+     -11.2,
+     2.8,
+     9.5
+    ],
+    "glass_from": 0.55,
+    "note": "top and sides from the photo, bottom hidden by the fence",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window upper",
+    "wall": "left",
+    "at": 8.8,
+    "box": [
+     -7.6,
+     -5.3,
+     14.2,
+     18.3
+    ],
+    "note": "from the second photo",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window small",
+    "wall": "left",
+    "at": 8.8,
+    "box": [
+     5.5,
+     8,
+     16.9,
+     18.6
+    ],
+    "panes": 1,
+    "note": "from the second photo",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer window front",
+    "wall": "right",
+    "at": -9.95,
+    "box": [
+     -20.3,
+     -17.6,
+     21.4,
+     25.9
+    ],
+    "note": "top is outside the photo, height copied from the other dormer window",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "oriel right window casing",
+    "area": [
+     [
+      -23.55,
+      -3.27
+     ],
+     [
+      -22.04,
+      -4.74
+     ],
+     [
+      -22.31,
+      -5.01
+     ],
+     [
+      -23.81,
+      -3.55
+     ]
+    ],
+    "z": [
+     13.399999999999999,
+     18.55
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "oriel right window frame",
+    "area": [
+     [
+      -23.3,
+      -3.52
+     ],
+     [
+      -22.29,
+      -4.49
+     ],
+     [
+      -22.58,
+      -4.79
+     ],
+     [
+      -23.59,
+      -3.82
+     ]
+    ],
+    "z": [
+     13.7,
+     18.2
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "oriel right window lower glass",
+    "area": [
+     [
+      -23.15,
+      -3.66
+     ],
+     [
+      -22.44,
+      -4.35
+     ],
+     [
+      -22.76,
+      -4.68
+     ],
+     [
+      -23.47,
+      -3.99
+     ]
+    ],
+    "z": [
+     13.899999999999999,
+     15.86
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "oriel right window upper glass",
+    "area": [
+     [
+      -23.15,
+      -3.66
+     ],
+     [
+      -22.44,
+      -4.35
+     ],
+     [
+      -22.76,
+      -4.68
+     ],
+     [
+      -23.47,
+      -3.99
+     ]
+    ],
+    "z": [
+     16.04,
+     18.0
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "oriel left window casing",
+    "area": [
+     [
+      -23.44,
+      1.42
+     ],
+     [
+      -22.06,
+      3.0
+     ],
+     [
+      -22.35,
+      3.25
+     ],
+     [
+      -23.73,
+      1.67
+     ]
+    ],
+    "z": [
+     13.399999999999999,
+     18.55
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "oriel left window frame",
+    "area": [
+     [
+      -23.21,
+      1.68
+     ],
+     [
+      -22.29,
+      2.74
+     ],
+     [
+      -22.61,
+      3.01
+     ],
+     [
+      -23.53,
+      1.96
+     ]
+    ],
+    "z": [
+     13.7,
+     18.2
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "oriel left window lower glass",
+    "area": [
+     [
+      -23.08,
+      1.83
+     ],
+     [
+      -22.43,
+      2.59
+     ],
+     [
+      -22.77,
+      2.89
+     ],
+     [
+      -23.43,
+      2.13
+     ]
+    ],
+    "z": [
+     13.899999999999999,
+     15.86
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "oriel left window upper glass",
+    "area": [
+     [
+      -23.08,
+      1.83
+     ],
+     [
+      -22.43,
+      2.59
+     ],
+     [
+      -22.77,
+      2.89
+     ],
+     [
+      -23.43,
+      2.13
+     ]
+    ],
+    "z": [
+     16.04,
+     18.0
+    ],
+    "material": "glass",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#cdc2b6",
+   "trim": "#e6e4e1",
+   "frame": "#efeeec",
+   "door": "#4a4745",
+   "roof": "#4d4b4b",
+   "shutter": "#5a2630",
+   "panel": "#b9bcc0",
+   "concrete": "#a08a84"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      437,
+      695,
+      778,
+      938
+     ]
+    ],
+    "panes": 3,
+    "door": []
+   },
+   {
+    "on": "front oriel",
+    "px": [
+     [
+      474,
+      289,
+      576,
+      511
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1044,
+      308,
+      1087,
+      535
+     ],
+     [
+      1049,
+      687,
+      1099,
+      945
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right dormer",
+    "px": [
+     [
+      1102,
+      123,
+      1142,
+      295
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.7
+    ],
+    "color": "#a08a84"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.7
+    ],
+    "color": "#a08a84"
+   }
+  ],
+  "blank": [
+   "left A",
+   "left B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

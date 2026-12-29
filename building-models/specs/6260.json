@@ -1,0 +1,925 @@
+{
+ "address": "400 Cambridge St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6260,
+ "lot": "23-133",
+ "building_id": "442-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768903.955227976,
+   2960566.8027277263
+  ],
+  "x_axis_deg": -99.37356623867439,
+  "z0_navd88_ft": 25.623308333333156
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1120.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:37:28 GMT",
+    "sha256": "4d9c03a8ab4d0e696d793ea77c09bef544d8fc1a34d60778b9d30aba2fb58f60"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1120.jpg",
+    "taken": "1980-01-01",
+    "server_date": "Wed, 24 Feb 2021 19:03:55 GMT",
+    "sha256": "53c18374a76d459ba772815159d0d748050ab3d00897c97aee46d2752c9a04a4"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1120",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3424"
+     ],
+     [
+      "Year Built",
+      "1860"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1631,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.0,
+   "within_1ft": 0.955,
+   "over_3ft": 0.033,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1631,
+   "covered": 1.0,
+   "median_ft": 0.28,
+   "bias_ft": -0.09,
+   "within_1ft": 0.928,
+   "over_3ft": 0.043
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1287,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 49,
+   "guess": 63
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.9419249911648,
+    -1.001784770292681,
+    1.368008105874773,
+    -63.24533791795088,
+    2.8520087543102552,
+    6.41521573816847,
+    742.1839425151868
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 5.866109110623028,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "400 Cambridge St",
+  "notes": [
+   "Match: the door reads 400, the number in the City address list for this building. The laser has the same tall flat-roofed front with a projecting cornice and raised side edges, and the same bay roof at 23 ft over the entrance.",
+   "Two photos show different paint: dark red in photo-0 and dark blue in photo-1. The blue one is in the 2021 City set only, shows a restored door and a different shop sign next door, and was taken to be the newer. Its colors were used. Its camera clock says 1980, which is wrong.",
+   "The entrance is double doors about 2.5 ft behind the front wall. A lamp post hides the left leaf, so the door width comes from the right leaf doubled."
+  ],
+  "unresolved": [
+   "Both sides and the back are not in the photos. Their windows are guesses.",
+   "The left slanted side of the bay is mostly behind a lamp post. The older photo shows a window there; its size is a guess.",
+   "The lower two-story and one-story rear parts are from the laser and City outline only.",
+   "The hedge hides the foot of the wall and part of the steps. The foundation color is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -34.1,
+    4.0,
+    34.2
+   ],
+   "A.fr": [
+    -34.1,
+    -9.5,
+    34.8
+   ],
+   "A.bl": [
+    4.2,
+    4.0,
+    30.3
+   ],
+   "A.br": [
+    4.2,
+    -9.5,
+    30.9
+   ],
+   "A.r0": [
+    -33.1,
+    -9.5,
+    34.7
+   ],
+   "A.r1": [
+    -34.1,
+    -4.4,
+    34.6
+   ],
+   "B.fl": [
+    4.2,
+    4.0,
+    22.6
+   ],
+   "B.fr": [
+    4.2,
+    -9.5,
+    23.5
+   ],
+   "B.bl": [
+    31.0,
+    4.0,
+    22.6
+   ],
+   "B.br": [
+    31.0,
+    -9.5,
+    23.5
+   ],
+   "C.fl": [
+    31.0,
+    4.0,
+    12.0
+   ],
+   "C.fr": [
+    31.0,
+    -9.5,
+    13.3
+   ],
+   "C.bl": [
+    42.5,
+    4.0,
+    11.7
+   ],
+   "C.br": [
+    42.5,
+    -9.5,
+    13.1
+   ],
+   "D.fl": [
+    -34.1,
+    14.3,
+    34.2
+   ],
+   "D.fr": [
+    -34.1,
+    4.0,
+    34.2
+   ],
+   "D.bl": [
+    -1.0,
+    14.3,
+    31.2
+   ],
+   "D.br": [
+    -1.0,
+    4.0,
+    31.2
+   ],
+   "D.r0": [
+    -32.9,
+    4.0,
+    34.1
+   ],
+   "D.r1": [
+    -32.9,
+    14.3,
+    34.1
+   ],
+   "c1.fl": [
+    12.3,
+    -0.1,
+    31.2
+   ],
+   "c1.fr": [
+    12.3,
+    -3.2,
+    31.2
+   ],
+   "c1.bl": [
+    15.7,
+    -0.1,
+    31.2
+   ],
+   "c1.br": [
+    15.7,
+    -3.2,
+    31.2
+   ],
+   "c2.fl": [
+    -5.0,
+    14.1,
+    34.5
+   ],
+   "c2.fr": [
+    -5.0,
+    12.6,
+    34.5
+   ],
+   "c2.bl": [
+    -1.3,
+    14.1,
+    34.5
+   ],
+   "c2.br": [
+    -1.3,
+    12.6,
+    34.5
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      208,
+      28,
+      -34,
+      15.8,
+      34.5
+     ],
+     [
+      743,
+      38,
+      -34,
+      -10,
+      34.4
+     ],
+     [
+      722,
+      200,
+      -36.7,
+      -7,
+      23.2
+     ]
+    ],
+    "edges": [
+     [
+      252,
+      114,
+      175,
+      693,
+      -32.5,
+      14.2
+     ],
+     [
+      701,
+      114,
+      768,
+      670,
+      -32.5,
+      -8.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -32.5,
+      14.2
+     ],
+     [
+      -32.5,
+      -1
+     ],
+     [
+      -30,
+      -1
+     ],
+     [
+      -30,
+      -6.9
+     ],
+     [
+      -32.5,
+      -6.9
+     ],
+     [
+      -32.5,
+      -8.7
+     ],
+     [
+      -0.9,
+      -8.7
+     ],
+     [
+      -0.9,
+      14.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.089,
+       -0.01,
+       31.204
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "roof plane fitted to laser returns; the entrance is set back",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A over entry",
+    "area": [
+     -32.5,
+     -29.5,
+     -6.9,
+     -1
+    ],
+    "base": 11,
+    "top": {
+     "planes": [
+      [
+       -0.089,
+       -0.01,
+       31.204
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "parapet left",
+    "area": [
+     -32,
+     -1.2,
+     13.1,
+     14.3
+    ],
+    "base": 30,
+    "top": 34.1,
+    "material": "wood",
+    "roof": "trim",
+    "thick": 0.3,
+    "overhang": 0,
+    "note": "raised edge, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "parapet right",
+    "area": [
+     -32,
+     -1.2,
+     -8.8,
+     -7.6
+    ],
+    "base": 30,
+    "top": 34.25,
+    "material": "wood",
+    "roof": "trim",
+    "thick": 0.3,
+    "overhang": 0,
+    "note": "raised edge, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "area": [
+     -33.95,
+     -29.5,
+     -10,
+     15.7
+    ],
+    "z": [
+     33.5,
+     34.4
+    ],
+    "material": "trim",
+    "note": "height and front edge from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "frieze",
+    "area": [
+     -32.85,
+     -29.6,
+     -9,
+     14.5
+    ],
+    "z": [
+     31.2,
+     33.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "cornice brackets",
+    "wall": "front",
+    "at": -32.85,
+    "span": [
+     -8.5,
+     14
+    ],
+    "every": 2.05,
+    "out": 0.8,
+    "width": 0.35,
+    "z": [
+     32,
+     33.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -1.2,
+     28.8,
+     -8.6,
+     4.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.091,
+       22.93
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.3,
+     1.2,
+     0
+    ],
+    "note": "plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     28.5,
+     43.2,
+     -8.6,
+     3.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.043,
+       -0.091,
+       13.81
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0.4,
+     0
+    ],
+    "note": "plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     12.4,
+     15.6,
+     -3.1,
+     -0.3
+    ],
+    "z": [
+     20,
+     31.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -32.4,
+      -0.2
+     ],
+     [
+      -36,
+      -2.1
+     ],
+     [
+      -36,
+      -6.8
+     ],
+     [
+      -32.4,
+      -8.5
+     ]
+    ],
+    "base": 13.2,
+    "top": {
+     "planes": [
+      [
+       0.075,
+       -0.011,
+       25.87
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.2,
+    "thick": 0.3,
+    "note": "roof slope from laser returns",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay cornice",
+    "area": [
+     [
+      -32.4,
+      0.5
+     ],
+     [
+      -36.6,
+      -1.6
+     ],
+     [
+      -36.6,
+      -7.2
+     ],
+     [
+      -32.4,
+      -9
+     ]
+    ],
+    "z": [
+     22.5,
+     23.05
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay frieze",
+    "area": [
+     [
+      -32.4,
+      0
+     ],
+     [
+      -36.15,
+      -1.95
+     ],
+     [
+      -36.15,
+      -6.95
+     ],
+     [
+      -32.4,
+      -8.65
+     ]
+    ],
+    "z": [
+     21.3,
+     22.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay sill",
+    "area": [
+     [
+      -32.4,
+      0.1
+     ],
+     [
+      -36.2,
+      -1.95
+     ],
+     [
+      -36.2,
+      -6.95
+     ],
+     [
+      -32.4,
+      -8.75
+     ]
+    ],
+    "z": [
+     15.35,
+     15.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood",
+    "area": [
+     -37,
+     -32.4,
+     -8.3,
+     0.1
+    ],
+    "z": [
+     12.2,
+     13.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood brackets",
+    "area": [
+     -35.6,
+     -32.4,
+     -7.6,
+     -7
+    ],
+    "z": [
+     10.6,
+     12.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "hood bracket left",
+    "area": [
+     -35.6,
+     -32.4,
+     -1,
+     -0.4
+    ],
+    "z": [
+     10.6,
+     12.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry pilaster right",
+    "area": [
+     -32.9,
+     -32.4,
+     -7.7,
+     -6.9
+    ],
+    "z": [
+     "ground",
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry pilaster left",
+    "area": [
+     -32.9,
+     -32.4,
+     -1,
+     -0.2
+    ],
+    "z": [
+     "ground",
+     12.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -32.6,
+     -29.9,
+     -6.9,
+     -1
+    ],
+    "z": [
+     "ground",
+     2.7
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -32.6,
+    "z": 2.7,
+    "span": [
+     -6.9,
+     -1
+    ],
+    "count": 5,
+    "run": 0.95,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry doors",
+    "wall": "front",
+    "at": -30,
+    "box": [
+     -6.6,
+     -1.4,
+     2.7,
+     10.6
+    ],
+    "glass_from": 0.45,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#33505e",
+   "trim": "#e2dcd1",
+   "frame": "#27343e",
+   "door": "#7d3532",
+   "roof": "#8e8e8c",
+   "concrete": "#85807c",
+   "brick": "#8a5a4a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      295,
+      122,
+      364,
+      218
+     ],
+     [
+      447,
+      122,
+      517,
+      219
+     ],
+     [
+      593,
+      126,
+      663,
+      199
+     ],
+     [
+      277,
+      298,
+      352,
+      420
+     ],
+     [
+      434,
+      299,
+      520,
+      420
+     ],
+     [
+      250,
+      518,
+      335,
+      683
+     ],
+     [
+      437,
+      518,
+      518,
+      681
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      612,
+      250,
+      707,
+      381
+     ],
+     [
+      718,
+      268,
+      739,
+      394
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.5
+    ],
+    "color": "#7d5348"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

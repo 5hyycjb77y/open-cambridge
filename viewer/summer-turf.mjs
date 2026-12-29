@@ -13,6 +13,9 @@ const exclude = new Set([
   "Roads below bridges", "Paths below bridges", "Curbs and paint below bridges",
   "Illustrative cast iron warning panels", "Charles River", "Open water below bridges",
   "Harvard Square ground", "Charles River paths",
+  // These final draped surfaces can cross a mapped lawn. Keep blades
+  // off the paving, including the bends at Brattle Circle.
+  "Illustrated house walks", "Illustrated entrance paving", "Illustrated gravel",
 ]);
 const empty = -10000, margin = .35;
 const modulo = (i, n) => ((i % n) + n) % n;

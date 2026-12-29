@@ -1,6 +1,7 @@
 // An illustrative entry occupies one repeated window bay. Input faces and the
 // City's geometry stay untouched. East and north are local US survey feet.
 import * as T from "three";
+import { insidePolygon, insideRing } from "./footprint.mjs";
 import { finishNow } from "./slices.mjs";
 import { pointIndex } from "./point-index.mjs";
 import { summerPreview } from "./summer-preview.mjs";
@@ -11,17 +12,6 @@ finish.userData.shared = true;
 const colors = new Map(),
   surfaces = new WeakMap();
 const doors = [0x28515b, 0x7e382f, 0x23493e, 0x404852, 0x7a543e, 0x3e6170];
-
-function inside(r, x, y) {
-  let hit = false;
-  for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2)
-    if (
-      r[i + 1] > y !== r[j + 1] > y &&
-      x < r[i] + ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1])
-    )
-      hit = !hit;
-  return hit;
-}
 
 const norm = (s) => s?.toLowerCase().replace(/[^a-z0-9]/g, "");
 // The snapshot's street paths are immutable. Expand once by the search
@@ -183,8 +173,7 @@ function clearance(opt, faces, streets) {
     edges.push([a[0], a[1], b[0], b[1], wall]);
   }
   for (const poly of obstacles(streets, X, Y)) {
-    if (inside(poly[0], 10 * X, 10 * Y) && !poly.some((r, i) => i && inside(r, 10 * X, 10 * Y)))
-      return () => 0;
+    if (insidePolygon(poly, 10 * X, 10 * Y)) return () => 0;
     for (const ring of poly) {
       let p = project(opt, ring.at(-2) * 0.1, ring.at(-1) * 0.1);
       for (let i = 0; i < ring.length; i += 2) {
@@ -578,7 +567,7 @@ export function* planEntrySteps({
   let tried = 0;
   for (const opt of opts) {
     const { X, Y, u, v } = opt;
-    const inHouse = (d) => inside(ring, 10 * (X + u * d), 10 * (Y + v * d));
+    const inHouse = (d) => insideRing(ring, 10 * (X + u * d), 10 * (Y + v * d));
     if (!inHouse(-2.5) || inHouse(2.5) || inHouse(6)) continue;
     if (tried++ % 4 === 0) yield;
     const site = layout(opt, faces, b, streets, hint, guard, fit);
@@ -1135,4 +1124,4 @@ export function shopClearance(streets, faces, site, half) {
   if (!roadOnly.has(streets)) roadOnly.set(streets, { roads: streets.roads, islands: streets.islands });
   return clearance(site, faces, roadOnly.get(streets))(-half, half);
 }
-export { frontage as streetDirection, backed as wallSupports, clearance as entryClearance, obstacles as entryObstacles, inside as insideRing };
+export { frontage as streetDirection, backed as wallSupports, clearance as entryClearance, obstacles as entryObstacles, insideRing };

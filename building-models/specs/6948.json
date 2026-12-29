@@ -1,0 +1,786 @@
+{
+ "address": "11 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6948,
+ "lot": "22-31",
+ "building_id": "369-22",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768801.4637972764,
+   2961097.457040958
+  ],
+  "x_axis_deg": 169.44952484344586,
+  "z0_navd88_ft": 10.334624999999924
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/946.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:36:21 GMT",
+    "sha256": "917d4cdbd9628d26ec0826af4c66ce1c4ce80e3fa0f1add8dd12d3087ab5eed5"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/946",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-3FAM"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2160"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 757,
+   "covered": 1.0,
+   "median_ft": 0.13,
+   "bias_ft": 0.04,
+   "within_1ft": 0.988,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 757,
+   "covered": 0.979,
+   "median_ft": 0.63,
+   "bias_ft": -0.5,
+   "within_1ft": 0.811,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 563,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "guess": 13,
+   "photo": 12
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1762210982449366,
+    -0.6281565071467542,
+    0.7206130744858954,
+    -76.34990139694118,
+    -24.508305300885784,
+    3.2937980779541824,
+    1394.7379291455754
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.5103259522420895,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "11 Fifth St",
+  "notes": [
+   "Match: this is the rear building on lot 22-31, number 11-1/2 in the City address list (building 369-22). The photo is of the front house, row 6933. This cottage shows behind it at the right.",
+   "Camera: solved from the front house (roof corner, foot of the wall, entry hood, two wall corners) and one front dormer of this cottage. Solved without that dormer, it lands within 0.4 to 0.6 ft of its laser place. The eave and ridge of this cottage were never used. They read 14.9 and 22.2 ft in the photo and 14.4 to 14.7 and 22.3 ft in the laser. The ground at the wall reads -1.3 ft against -1.2 ft.",
+   "The draft took the three dormers for chimneys. They were redrawn from the laser returns.",
+   "The assessor record on this lot describes the front house, not this one.",
+   "Two front windows are given in feet because the photo shows only part of each. The left one shows its right edge, top and bottom. The other shows its left edge and top, with leaves over the rest.",
+   "The photo is undated. The copy on the server is from May 2019."
+  ],
+  "unresolved": [
+   "The gate says almost no openings were read. That is true: one dormer window shows whole, and two front windows show in part.",
+   "Only the right half of the front shows, from the right corner to about 7 ft right of the middle. The left half of the front, both ends and the back are not in the photo. They are drawn plain and are unseen, not known to be blank.",
+   "The width of the window nearest the entry copies the other one. The sill of the right window copies its neighbor.",
+   "The entry is hidden behind the front house. Its roof and floor are from the laser. Posts, rails, steps and door are guesses.",
+   "The window in the left dormer copies the right one. The back dormer probably has a window, which no photo shows.",
+   "A chimney top shows just above the ridge near the right end. The laser has no return from it, so it may stand on a building behind and is left out.",
+   "The laser has returns at about 6 ft along the back wall, outside the City outline. They may be a deck and are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -8.4,
+    16.8,
+    15.3
+   ],
+   "A.fr": [
+    -8.4,
+    -16.7,
+    15.3
+   ],
+   "A.bl": [
+    9.6,
+    16.8,
+    15.4
+   ],
+   "A.br": [
+    9.6,
+    -16.7,
+    15.4
+   ],
+   "A.r0": [
+    0.8,
+    -16.7,
+    22.1
+   ],
+   "A.r1": [
+    0.8,
+    16.8,
+    22.1
+   ],
+   "c1.fl": [
+    -8.3,
+    -7.0,
+    20.2
+   ],
+   "c1.fr": [
+    -8.3,
+    -11.0,
+    20.2
+   ],
+   "c1.bl": [
+    -3.3,
+    -7.0,
+    20.2
+   ],
+   "c1.br": [
+    -3.3,
+    -11.0,
+    20.2
+   ],
+   "c2.fl": [
+    -8.3,
+    12.9,
+    20.6
+   ],
+   "c2.fr": [
+    -8.3,
+    9.0,
+    20.6
+   ],
+   "c2.bl": [
+    -3.0,
+    12.9,
+    20.6
+   ],
+   "c2.br": [
+    -3.0,
+    9.0,
+    20.6
+   ],
+   "c3.fl": [
+    3.9,
+    2.9,
+    20.9
+   ],
+   "c3.fr": [
+    3.9,
+    -1.0,
+    20.9
+   ],
+   "c3.bl": [
+    9.3,
+    2.9,
+    20.9
+   ],
+   "c3.br": [
+    9.3,
+    -1.0,
+    20.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1326,
+      266,
+      -23.59,
+      -11.38,
+      29.29
+     ],
+     [
+      1460,
+      1095,
+      -24.3,
+      -10.79,
+      -1.26
+     ],
+     [
+      73,
+      692,
+      -61.22,
+      9.56,
+      11.29
+     ],
+     [
+      219,
+      634,
+      -61.12,
+      2.96,
+      11.39
+     ],
+     [
+      334,
+      652,
+      -58.52,
+      3.0,
+      11.64
+     ],
+     [
+      1421,
+      567,
+      -9.3,
+      -8.9,
+      20.39
+     ],
+     [
+      1467,
+      584,
+      -9.29,
+      -11.3,
+      18.69
+     ]
+    ],
+    "edges": [
+     [
+      794,
+      62,
+      876,
+      1151,
+      -58.3,
+      -11.3
+     ],
+     [
+      1319,
+      281,
+      1454,
+      1028,
+      -24.3,
+      -10.79
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -8.3,
+     9.4,
+     -15.8,
+     16
+    ],
+    "top": {
+     "planes": [
+      [
+       0.793,
+       0,
+       21.74
+      ],
+      [
+       -0.787,
+       0,
+       22.84
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1,
+     1.1,
+     0.9,
+     0.9
+    ],
+    "note": "gable along the street, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer right",
+    "area": [
+     -8.3,
+     1,
+     -10.75,
+     -7.35
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.7,
+       26.75
+      ],
+      [
+       0,
+       -0.7,
+       14.05
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.35,
+     0,
+     0.2,
+     0.2
+    ],
+    "note": "place, eave and ridge from the laser, face from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer left",
+    "area": [
+     -8.3,
+     1,
+     9.35,
+     12.75
+    ],
+    "base": 15,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.7,
+       12.85
+      ],
+      [
+       0,
+       -0.7,
+       28.3
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.35,
+     0,
+     0.2,
+     0.2
+    ],
+    "note": "place and ridge from the laser, form copied from the right one",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer back",
+    "area": [
+     2.5,
+     9.4,
+     -1,
+     2.6
+    ],
+    "base": 14.8,
+    "top": {
+     "planes": [
+      [
+       0.03,
+       0,
+       20.6
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.3,
+     0.2,
+     0.2
+    ],
+    "note": "nearly flat roof at 20.8 ft from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry roof",
+    "area": [
+     -12.7,
+     -8.3,
+     -3.2,
+     3.8
+    ],
+    "base": 9.9,
+    "top": {
+     "planes": [
+      [
+       0.47,
+       0,
+       16.75
+      ],
+      [
+       0,
+       0.75,
+       13.4
+      ],
+      [
+       0,
+       -0.75,
+       13.9
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     0.4,
+     0,
+     0.4,
+     0.4
+    ],
+    "note": "hipped roof over the entry from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -12.7,
+     -8.3,
+     -3.2,
+     3.8
+    ],
+    "z": [
+     1.8,
+     2.2
+    ],
+    "material": "trim",
+    "note": "laser returns at 1.8 to 2.4 ft under the entry roof",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "entry posts",
+    "at": [
+     [
+      -12.4,
+      -2.9
+     ],
+     [
+      -12.4,
+      3.5
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     2.2,
+     10
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail right",
+    "line": [
+     [
+      -12.4,
+      -2.9,
+      2.2
+     ],
+     [
+      -8.3,
+      -2.9,
+      2.2
+     ]
+    ],
+    "h": 3,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "entry rail left",
+    "line": [
+     [
+      -12.4,
+      3.5,
+      2.2
+     ],
+     [
+      -8.3,
+      3.5,
+      2.2
+     ]
+    ],
+    "h": 3,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -12.7,
+    "z": 2.2,
+    "span": [
+     -2.6,
+     3.2
+    ],
+    "count": 5,
+    "run": 0.9,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -8.3,
+    "box": [
+     -1.2,
+     1.8,
+     2.3,
+     9.0
+    ],
+    "glass_from": 0.6,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -8.4,
+     -7.800000000000001,
+     -15.9,
+     -15.1
+    ],
+    "z": [
+     1.9,
+     14.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze right",
+    "area": [
+     -8.42,
+     -8.100000000000001,
+     -15.8,
+     -4
+    ],
+    "z": [
+     13.9,
+     14.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze left",
+    "area": [
+     -8.42,
+     -8.100000000000001,
+     -4,
+     16
+    ],
+    "z": [
+     13.9,
+     14.7
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "water table right",
+    "area": [
+     -8.42,
+     -8.200000000000001,
+     -15.8,
+     -4
+    ],
+    "z": [
+     1.85,
+     2.35
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table left",
+    "area": [
+     -8.42,
+     -8.200000000000001,
+     4,
+     16
+    ],
+    "z": [
+     1.85,
+     2.35
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "front window right",
+    "wall": "front",
+    "at": -8.3,
+    "box": [
+     -12.9,
+     -9.8,
+     4.7,
+     9.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front window middle",
+    "wall": "front",
+    "at": -8.3,
+    "box": [
+     -7.6,
+     -4.5,
+     4.7,
+     9.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer left window",
+    "wall": "front",
+    "at": -8.3,
+    "box": [
+     9.8,
+     12.3,
+     15.2,
+     19.3
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "shingle": "#b3a48f",
+   "trim": "#e9ecee",
+   "frame": "#e9ecee",
+   "door": "#8d9290",
+   "roof": "#a3a4a6",
+   "concrete": "#a5a096"
+  },
+  "openings": [
+   {
+    "on": "front dormer right",
+    "px": [
+     [
+      1399,
+      597,
+      1467,
+      674
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.85
+    ],
+    "color": "#a5a096"
+   },
+   {
+    "on": "dormer right",
+    "z": [
+     15,
+     21
+    ],
+    "color": "#e9ecee",
+    "wall": "front"
+   },
+   {
+    "on": "dormer left",
+    "z": [
+     15,
+     21
+    ],
+    "color": "#e9ecee",
+    "wall": "front"
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "back A",
+   "front A",
+   "back dormer back",
+   "left dormer back",
+   "right dormer back"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

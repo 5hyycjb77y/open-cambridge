@@ -1,0 +1,1987 @@
+{
+ "address": "378 Broadway",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6036,
+ "lot": "115-103",
+ "building_id": "448-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762754.9075622085,
+   2960431.05505687
+  ],
+  "x_axis_deg": -117.04211467538873,
+  "z0_navd88_ft": 27.49338333333332
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/190200.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:28:45 GMT",
+    "sha256": "c82c3a900c9e4d8a16b9c4023c1a49377491cc486636787f61a12c6ace172c64"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/190200",
+    "exterior": [
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2671"
+     ],
+     [
+      "Year Built",
+      "1871"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1680,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": -0.01,
+   "within_1ft": 0.985,
+   "over_3ft": 0.008,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1680,
+   "covered": 1.0,
+   "median_ft": 0.13,
+   "bias_ft": 0.09,
+   "within_1ft": 0.984,
+   "over_3ft": 0.014
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1350,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 25,
+   "photo": 75,
+   "guess": 8
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.768342429986989,
+    -1.4778353858008568,
+    1.83498830083139,
+    -45.94474881007646,
+    25.513238766756565,
+    5.136974846323302,
+    1177.039152873995
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.380940901805731,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "378 Broadway",
+  "notes": [
+   "Match: the photo shows a mansard house with a canted bay left of a central entry pavilion and a second bay on the left side. The City outline of this row has the same bay, pavilion and side bay in the same places, and it is the only building on lot 115-103. The laser finds the lower eave at 15.6 ft, the mansard rim at 25.2 ft and the pediment ridge at 27.8 ft. Nine such points fit one camera with a median miss of about half a foot or less.",
+   "The assessor photo reached the server on 25 May 2019. The laser scan is from spring 2021 and shows the same roof.",
+   "The gutter hides the lowest part of the windows over the porch and in the right dormer, so they may be taller than modeled.",
+   "The drafted roof was wrong. The mansard, low hip, pediment and dormers were fitted again to laser returns."
+  ],
+  "unresolved": [
+   "The right side and back are not in the photo. Their windows are guesses.",
+   "The right faces of the front bay are seen almost edge-on. Their windows are copied from the left faces.",
+   "The side entrance on the left, under a small hood, is hidden by the hood and stairs. Its door and stairs are left out.",
+   "The arches, brackets, carved panels and window heads are left out.",
+   "The laser saw few returns on the right mansard slope, so its slope and any dormers there are copied or unknown."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.8,
+    19.6,
+    25.2
+   ],
+   "A.fr": [
+    -15.8,
+    -20.4,
+    25.2
+   ],
+   "A.bl": [
+    19.2,
+    19.6,
+    25.0
+   ],
+   "A.br": [
+    19.2,
+    -20.4,
+    25.0
+   ],
+   "A.r0": [
+    1.3,
+    -3.4,
+    33.5
+   ],
+   "A.r1": [
+    1.3,
+    2.6,
+    33.5
+   ],
+   "B.fl": [
+    -23.3,
+    5.6,
+    24.6
+   ],
+   "B.fr": [
+    -23.3,
+    -5.4,
+    25.1
+   ],
+   "B.bl": [
+    -15.8,
+    5.6,
+    24.6
+   ],
+   "B.br": [
+    -15.8,
+    -5.4,
+    25.1
+   ],
+   "B.r0": [
+    -23.3,
+    -0.3,
+    27.6
+   ],
+   "B.r1": [
+    -15.8,
+    -0.3,
+    27.6
+   ],
+   "c1.fl": [
+    2.7,
+    -10.8,
+    33.2
+   ],
+   "c1.fr": [
+    2.7,
+    -12.7,
+    33.2
+   ],
+   "c1.bl": [
+    4.8,
+    -10.8,
+    33.2
+   ],
+   "c1.br": [
+    4.8,
+    -12.7,
+    33.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      348,
+      32,
+      -16.6,
+      18.9,
+      25.2
+     ],
+     [
+      1202,
+      400,
+      -16.6,
+      -20.3,
+      25.2
+     ],
+     [
+      981,
+      142,
+      -21,
+      -0.3,
+      27.75
+     ],
+     [
+      862,
+      162,
+      -21,
+      5,
+      25.4
+     ],
+     [
+      1083,
+      263,
+      -21,
+      -5.7,
+      25.3
+     ],
+     [
+      892,
+      406,
+      -24.7,
+      6.4,
+      15.6
+     ],
+     [
+      1200,
+      521,
+      -24.7,
+      -6.9,
+      15.6
+     ],
+     [
+      245,
+      341,
+      -17.9,
+      20.3,
+      15.6
+     ],
+     [
+      82,
+      527,
+      6.3,
+      20.5,
+      15.5
+     ]
+    ],
+    "edges": [
+     [
+      281,
+      443,
+      222,
+      849,
+      -16.3,
+      18.7
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -16.3,
+     18.2,
+     -20.5,
+     18.7
+    ],
+    "top": 15.7,
+    "material": "wood",
+    "note": "lower walls set about 1.6 ft inside the laser eave, front left corner checked in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front bay",
+    "area": [
+     [
+      -15.9,
+      15.9
+     ],
+     [
+      -18.5,
+      13.3
+     ],
+     [
+      -18.5,
+      8.7
+     ],
+     [
+      -15.9,
+      6.1
+     ],
+     [
+      -15,
+      6.1
+     ],
+     [
+      -15,
+      15.9
+     ]
+    ],
+    "top": 15.7,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "left bay",
+    "area": [
+     [
+      6.6,
+      18.6
+     ],
+     [
+      9,
+      21
+     ],
+     [
+      13.8,
+      21
+     ],
+     [
+      16.2,
+      18.6
+     ],
+     [
+      16.2,
+      17
+     ],
+     [
+      6.6,
+      17
+     ]
+    ],
+    "top": 15.7,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave",
+    "area": [
+     -17.9,
+     19.8,
+     -22.1,
+     20.4
+    ],
+    "z": [
+     15,
+     15.7
+    ],
+    "material": "trim",
+    "note": "eave outline and height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave front bay",
+    "area": [
+     [
+      -17,
+      16.9
+     ],
+     [
+      -17.8,
+      16.9
+     ],
+     [
+      -20.4,
+      14.3
+     ],
+     [
+      -20.4,
+      8.2
+     ],
+     [
+      -18.2,
+      6
+     ],
+     [
+      -17,
+      6
+     ]
+    ],
+    "z": [
+     15,
+     15.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave left bay",
+    "area": [
+     [
+      6.2,
+      18
+     ],
+     [
+      6.2,
+      20.4
+     ],
+     [
+      8.4,
+      22.6
+     ],
+     [
+      14.4,
+      22.6
+     ],
+     [
+      16.4,
+      20.5
+     ],
+     [
+      16.4,
+      18
+     ]
+    ],
+    "z": [
+     15,
+     15.7
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard",
+    "area": [
+     -16.9,
+     18.8,
+     -21.1,
+     19.3
+    ],
+    "top": {
+     "planes": [
+      [
+       9,
+       0,
+       166.5
+      ],
+      [
+       -9,
+       0,
+       182.7
+      ],
+      [
+       0,
+       9,
+       204
+      ],
+      [
+       0,
+       -9,
+       188
+      ],
+      [
+       0,
+       0,
+       25.2
+      ]
+     ]
+    },
+    "material": "slate",
+    "base": 15.7,
+    "note": "steep slope fitted to laser returns on the left side, repeated on the others",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard flare",
+    "area": [
+     -17.6,
+     19.4,
+     -21.8,
+     20
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       19.2
+      ],
+      [
+       2.2,
+       0,
+       54.6
+      ],
+      [
+       -2.2,
+       0,
+       58.6
+      ],
+      [
+       0,
+       2.2,
+       63.8
+      ],
+      [
+       0,
+       -2.2,
+       59.8
+      ]
+     ]
+    },
+    "material": "slate",
+    "base": 15.7,
+    "note": "flared foot of the slope, laser returns on the left side",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "upper roof",
+    "area": [
+     -15.9,
+     17.7,
+     -19.6,
+     18.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.493,
+       0,
+       33.15
+      ],
+      [
+       -0.493,
+       0,
+       34.3
+      ],
+      [
+       0,
+       0.493,
+       35.4
+      ],
+      [
+       0,
+       -0.493,
+       35.0
+      ]
+     ]
+    },
+    "material": "trim",
+    "base": 24.6,
+    "roof": "roof",
+    "overhang": 0.7,
+    "note": "low hip fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "pavilion",
+    "area": [
+     -19.6,
+     -14,
+     -3.6,
+     3.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.44,
+       27.85
+      ],
+      [
+       0,
+       -0.44,
+       27.55
+      ]
+     ]
+    },
+    "material": "trim",
+    "base": 15.7,
+    "roof": "roof",
+    "overhang": [
+     1.4,
+     0,
+     1.6,
+     2.1
+    ],
+    "note": "pediment roof fitted to laser returns, walls read from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front bay dormer",
+    "area": [
+     [
+      -15.3,
+      15.7
+     ],
+     [
+      -18.0,
+      13.0
+     ],
+     [
+      -18.0,
+      8.6
+     ],
+     [
+      -15.3,
+      5.9
+     ],
+     [
+      -14.5,
+      5.9
+     ],
+     [
+      -14.5,
+      15.7
+     ]
+    ],
+    "top": 24.7,
+    "material": "trim",
+    "base": 15.7,
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "roof height from laser returns, faces from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left bay dormer",
+    "area": [
+     [
+      7,
+      18.5
+     ],
+     [
+      9.2,
+      20.7
+     ],
+     [
+      13.6,
+      20.7
+     ],
+     [
+      15.8,
+      18.5
+     ],
+     [
+      15.8,
+      17
+     ],
+     [
+      7,
+      17
+     ]
+    ],
+    "top": 24.7,
+    "material": "trim",
+    "base": 15.7,
+    "roof": "roof",
+    "overhang": 1.2,
+    "note": "roof height and front face from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer",
+    "area": [
+     -17.4,
+     -14,
+     -14.2,
+     -9.7
+    ],
+    "top": 24.7,
+    "material": "trim",
+    "base": 15.7,
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "left dormer 1",
+    "area": [
+     -11.9,
+     -8.7,
+     16,
+     19.4
+    ],
+    "top": 24.6,
+    "material": "trim",
+    "base": 15.7,
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left dormer 2",
+    "area": [
+     2.2,
+     5.2,
+     16,
+     19.4
+    ],
+    "top": 24.6,
+    "material": "trim",
+    "base": 15.7,
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     2.7,
+     4.8,
+     -12.7,
+     -10.8
+    ],
+    "z": [
+     26.1,
+     33.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch eave",
+    "area": [
+     -24.7,
+     -17,
+     -6.9,
+     6.4
+    ],
+    "z": [
+     15,
+     15.7
+    ],
+    "material": "trim",
+    "note": "laser returns at 15.5 to 15.8 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch deck roof",
+    "area": [
+     -24.1,
+     -17,
+     -6.3,
+     5.8
+    ],
+    "z": [
+     15.7,
+     15.95
+    ],
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch beam front",
+    "area": [
+     -22.9,
+     -21.9,
+     -5.6,
+     5.2
+    ],
+    "z": [
+     13.2,
+     15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch beam left",
+    "area": [
+     -22,
+     -16.4,
+     4.2,
+     5.2
+    ],
+    "z": [
+     13.2,
+     15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch beam right",
+    "area": [
+     -22,
+     -16.4,
+     -5.6,
+     -4.6
+    ],
+    "z": [
+     13.2,
+     15
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -23.3,
+     -16,
+     -6,
+     5.9
+    ],
+    "z": [
+     2.5,
+     3.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch post left",
+    "area": [
+     -23,
+     -21.8,
+     3.2,
+     5.2
+    ],
+    "z": [
+     3.4,
+     13.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch post right",
+    "area": [
+     -23,
+     -21.8,
+     -5.7,
+     -3.7
+    ],
+    "z": [
+     3.4,
+     13.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch wall posts",
+    "at": [
+     [
+      -16.8,
+      4.7
+     ],
+     [
+      -16.8,
+      -5.1
+     ]
+    ],
+    "d": 0.8,
+    "z": [
+     3.4,
+     13.2
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch piers",
+    "area": [
+     -22.9,
+     -21.7,
+     3.4,
+     5.4
+    ],
+    "z": [
+     "ground",
+     2.5
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "porch lattice",
+    "line": [
+     [
+      -21.7,
+      5.2
+     ],
+     [
+      -16.4,
+      5.2
+     ]
+    ],
+    "z": [
+     0.9,
+     2.5
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail left",
+    "line": [
+     [
+      -21.8,
+      4.8,
+      3.4
+     ],
+     [
+      -17,
+      4.8,
+      3.4
+     ]
+    ],
+    "h": 2.9,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail right",
+    "line": [
+     [
+      -21.8,
+      -5.1,
+      3.4
+     ],
+     [
+      -17,
+      -5.1,
+      3.4
+     ]
+    ],
+    "h": 2.9,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -23.3,
+    "z": 3.4,
+    "span": [
+     -4.4,
+     2.8
+    ],
+    "count": 6,
+    "run": 1.0,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "step wall left",
+    "area": [
+     -28,
+     -23.3,
+     2.8,
+     4.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5,
+       0,
+       14.8
+      ],
+      [
+       0,
+       0,
+       3.1
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "step wall right",
+    "area": [
+     -28,
+     -23.3,
+     -5.7,
+     -4.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5,
+       0,
+       14.8
+      ],
+      [
+       0,
+       0,
+       3.1
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side door hood",
+    "area": [
+     2.4,
+     6.4,
+     18.6,
+     21.2
+    ],
+    "z": [
+     12.4,
+     13.3
+    ],
+    "material": "trim",
+    "note": "seen at a steep angle, position good to about 1 ft",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window",
+    "wall": "left",
+    "at": 18.7,
+    "box": [
+     -10.1,
+     -7.0,
+     5.8,
+     12.3
+    ],
+    "trim": "casing",
+    "note": "seen almost edge-on",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left dormer 1 window",
+    "wall": "left",
+    "at": 19.4,
+    "box": [
+     -11.3,
+     -9.2,
+     17.8,
+     23.1
+    ],
+    "note": "seen almost edge-on",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left dormer 2 window",
+    "wall": "left",
+    "at": 19.4,
+    "box": [
+     2.6,
+     4.8,
+     18.1,
+     23.3
+    ],
+    "note": "seen almost edge-on",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front right window 1",
+    "wall": "front",
+    "at": -16.3,
+    "box": [
+     -12.4,
+     -9.6,
+     4.8,
+     11.5
+    ],
+    "trim": "casing",
+    "note": "far edge is behind a porch post",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front right window 2",
+    "wall": "front",
+    "at": -16.3,
+    "box": [
+     -16.2,
+     -13.4,
+     4.7,
+     11.4
+    ],
+    "trim": "casing",
+    "note": "near edge is behind a porch post",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay window left casing",
+    "area": [
+     [
+      -17.72,
+      13.65
+     ],
+     [
+      -16.13,
+      15.24
+     ],
+     [
+      -16.4,
+      15.51
+     ],
+     [
+      -17.99,
+      13.92
+     ]
+    ],
+    "z": [
+     5.65,
+     12.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay window left frame",
+    "area": [
+     [
+      -17.47,
+      13.9
+     ],
+     [
+      -16.38,
+      15.0
+     ],
+     [
+      -16.68,
+      15.29
+     ],
+     [
+      -17.77,
+      14.2
+     ]
+    ],
+    "z": [
+     5.95,
+     12.35
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay window left lower glass",
+    "area": [
+     [
+      -17.33,
+      14.04
+     ],
+     [
+      -16.52,
+      14.86
+     ],
+     [
+      -16.85,
+      15.18
+     ],
+     [
+      -17.66,
+      14.37
+     ]
+    ],
+    "z": [
+     6.15,
+     9.06
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay window left upper glass",
+    "area": [
+     [
+      -17.33,
+      14.04
+     ],
+     [
+      -16.52,
+      14.86
+     ],
+     [
+      -16.85,
+      15.18
+     ],
+     [
+      -17.66,
+      14.37
+     ]
+    ],
+    "z": [
+     9.24,
+     12.15
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay window right casing",
+    "area": [
+     [
+      -17.72,
+      8.35
+     ],
+     [
+      -16.13,
+      6.76
+     ],
+     [
+      -16.4,
+      6.49
+     ],
+     [
+      -17.99,
+      8.08
+     ]
+    ],
+    "z": [
+     5.65,
+     12.7
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay window right frame",
+    "area": [
+     [
+      -17.47,
+      8.1
+     ],
+     [
+      -16.38,
+      7.0
+     ],
+     [
+      -16.68,
+      6.71
+     ],
+     [
+      -17.77,
+      7.8
+     ]
+    ],
+    "z": [
+     5.95,
+     12.35
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay window right lower glass",
+    "area": [
+     [
+      -17.33,
+      7.96
+     ],
+     [
+      -16.52,
+      7.14
+     ],
+     [
+      -16.85,
+      6.82
+     ],
+     [
+      -17.66,
+      7.63
+     ]
+    ],
+    "z": [
+     6.15,
+     9.06
+    ],
+    "material": "glass",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay window right upper glass",
+    "area": [
+     [
+      -17.33,
+      7.96
+     ],
+     [
+      -16.52,
+      7.14
+     ],
+     [
+      -16.85,
+      6.82
+     ],
+     [
+      -17.66,
+      7.63
+     ]
+    ],
+    "z": [
+     9.24,
+     12.15
+    ],
+    "material": "glass",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay dormer window left casing",
+    "area": [
+     [
+      -17.22,
+      13.36
+     ],
+     [
+      -15.67,
+      14.91
+     ],
+     [
+      -15.94,
+      15.18
+     ],
+     [
+      -17.48,
+      13.63
+     ]
+    ],
+    "z": [
+     17.75,
+     23.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay dormer window left frame",
+    "area": [
+     [
+      -16.97,
+      13.61
+     ],
+     [
+      -15.91,
+      14.66
+     ],
+     [
+      -16.21,
+      14.96
+     ],
+     [
+      -17.26,
+      13.91
+     ]
+    ],
+    "z": [
+     18.05,
+     23.4
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay dormer window left lower glass",
+    "area": [
+     [
+      -16.83,
+      13.75
+     ],
+     [
+      -16.06,
+      14.52
+     ],
+     [
+      -16.38,
+      14.85
+     ],
+     [
+      -17.15,
+      14.07
+     ]
+    ],
+    "z": [
+     18.25,
+     20.635
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay dormer window left upper glass",
+    "area": [
+     [
+      -16.83,
+      13.75
+     ],
+     [
+      -16.06,
+      14.52
+     ],
+     [
+      -16.38,
+      14.85
+     ],
+     [
+      -17.15,
+      14.07
+     ]
+    ],
+    "z": [
+     20.815,
+     23.2
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay dormer window right casing",
+    "area": [
+     [
+      -17.22,
+      8.24
+     ],
+     [
+      -15.67,
+      6.69
+     ],
+     [
+      -15.94,
+      6.42
+     ],
+     [
+      -17.48,
+      7.97
+     ]
+    ],
+    "z": [
+     17.75,
+     23.75
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay dormer window right frame",
+    "area": [
+     [
+      -16.97,
+      7.99
+     ],
+     [
+      -15.91,
+      6.94
+     ],
+     [
+      -16.21,
+      6.64
+     ],
+     [
+      -17.26,
+      7.69
+     ]
+    ],
+    "z": [
+     18.05,
+     23.4
+    ],
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay dormer window right lower glass",
+    "area": [
+     [
+      -16.83,
+      7.85
+     ],
+     [
+      -16.06,
+      7.08
+     ],
+     [
+      -16.38,
+      6.75
+     ],
+     [
+      -17.15,
+      7.53
+     ]
+    ],
+    "z": [
+     18.25,
+     20.635
+    ],
+    "material": "glass",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "bay dormer window right upper glass",
+    "area": [
+     [
+      -16.83,
+      7.85
+     ],
+     [
+      -16.06,
+      7.08
+     ],
+     [
+      -16.38,
+      6.75
+     ],
+     [
+      -17.15,
+      7.53
+     ]
+    ],
+    "z": [
+     20.815,
+     23.2
+    ],
+    "material": "glass",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "side bay window front casing",
+    "area": [
+     [
+      9.04,
+      20.61
+     ],
+     [
+      7.48,
+      19.06
+     ],
+     [
+      7.21,
+      19.32
+     ],
+     [
+      8.77,
+      20.88
+     ]
+    ],
+    "z": [
+     6.6000000000000005,
+     12.25
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side bay window front frame",
+    "area": [
+     [
+      8.79,
+      20.36
+     ],
+     [
+      7.73,
+      19.3
+     ],
+     [
+      7.43,
+      19.6
+     ],
+     [
+      8.49,
+      20.66
+     ]
+    ],
+    "z": [
+     6.9,
+     11.9
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side bay window front lower glass",
+    "area": [
+     [
+      8.65,
+      20.22
+     ],
+     [
+      7.87,
+      19.44
+     ],
+     [
+      7.54,
+      19.77
+     ],
+     [
+      8.32,
+      20.55
+     ]
+    ],
+    "z": [
+     7.1000000000000005,
+     9.31
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side bay window front upper glass",
+    "area": [
+     [
+      8.65,
+      20.22
+     ],
+     [
+      7.87,
+      19.44
+     ],
+     [
+      7.54,
+      19.77
+     ],
+     [
+      8.32,
+      20.55
+     ]
+    ],
+    "z": [
+     9.49,
+     11.700000000000001
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side bay dormer window front casing",
+    "area": [
+     [
+      9.24,
+      20.31
+     ],
+     [
+      7.61,
+      18.68
+     ],
+     [
+      7.34,
+      18.95
+     ],
+     [
+      8.97,
+      20.58
+     ]
+    ],
+    "z": [
+     17.4,
+     23.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side bay dormer window front frame",
+    "area": [
+     [
+      8.99,
+      20.06
+     ],
+     [
+      7.86,
+      18.93
+     ],
+     [
+      7.56,
+      19.23
+     ],
+     [
+      8.69,
+      20.36
+     ]
+    ],
+    "z": [
+     17.7,
+     23.25
+    ],
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side bay dormer window front lower glass",
+    "area": [
+     [
+      8.85,
+      19.92
+     ],
+     [
+      8.0,
+      19.07
+     ],
+     [
+      7.67,
+      19.4
+     ],
+     [
+      8.52,
+      20.25
+     ]
+    ],
+    "z": [
+     17.9,
+     20.385
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side bay dormer window front upper glass",
+    "area": [
+     [
+      8.85,
+      19.92
+     ],
+     [
+      8.0,
+      19.07
+     ],
+     [
+      7.67,
+      19.4
+     ],
+     [
+      8.52,
+      20.25
+     ]
+    ],
+    "z": [
+     20.565,
+     23.05
+    ],
+    "material": "glass",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#8b8f82",
+   "trim": "#cfc6b8",
+   "frame": "#3a3838",
+   "door": "#2f2c2c",
+   "slate": "#79858a",
+   "roof": "#6f6c6a",
+   "concrete": "#8d8781",
+   "metal": "#2b2b2d"
+  },
+  "openings": [
+   {
+    "on": "front front bay",
+    "px": [
+     [
+      538,
+      527,
+      635,
+      809
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front front bay",
+    "px": [
+     [
+      513,
+      908,
+      603,
+      975
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front front bay dormer",
+    "px": [
+     [
+      574,
+      151,
+      666,
+      377
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front pavilion",
+    "px": [
+     [
+      892,
+      287,
+      974,
+      443
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left pavilion",
+    "px": [
+     [
+      796,
+      274,
+      839,
+      444
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front front dormer",
+    "px": [
+     [
+      1072,
+      391,
+      1142,
+      498
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [],
+    "door": [
+     [
+      812,
+      630,
+      844,
+      884
+     ]
+    ]
+   }
+  ],
+  "windows": {
+   "front front bay window 1": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "front front bay dormer*": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "front pavilion*": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "front front dormer*": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#8d8781"
+   },
+   {
+    "on": "front bay",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#8d8781"
+   },
+   {
+    "on": "left bay",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#8d8781"
+   },
+   {
+    "on": "A",
+    "z": [
+     3.6,
+     4.2
+    ],
+    "color": "#cfc6b8"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}
