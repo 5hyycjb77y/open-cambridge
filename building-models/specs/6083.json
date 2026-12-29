@@ -1,0 +1,757 @@
+{
+ "address": "13 Gardner Rd",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6083,
+ "lot": "87-48",
+ "building_id": "999-3478",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764424.8501045714,
+   2960480.4170387443
+  ],
+  "x_axis_deg": 62.348545072953016,
+  "z0_navd88_ft": 13.385800000000135
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0196_143018.JPG",
+    "taken": "2022-04-26",
+    "server_date": "Wed, 27 Apr 2022 03:47:24 GMT",
+    "sha256": "40fa7360e6c91a797cdedc2970b3f446ec8e30c29bf74d76454d7477e06d0703"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4283",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 206,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 206,
+   "covered": 1.0,
+   "median_ft": 0.66,
+   "bias_ft": -0.66,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 705,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 24,
+   "guess": 38
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "13-15 Gardner Rd, rear garage",
+  "notes": [
+   "One-story white brick garage at the end of the driveway behind 13-15 Gardner Rd (row 17794). The photo shows its left end past the front house.",
+   "Photo taken 2022-04-26, a year after the laser: https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0143/IMG_0196_143018.JPG (SHA-256 40fa7360e6c91a797cdedc2970b3f446ec8e30c29bf74d76454d7477e06d0703). The camera was solved outside the kit from the front house (roof peak, eave ends, dormer eave, foot of the wall; City outline and laser) and the red house behind (roof corner and wall corner), with the lens length from the photo file. Nothing on this garage was used. The garage roof corner then falls 19 px right and 13 px up of where the photo shows it, about 0.5 and 0.3 ft, and the ground at its front about 0.4 ft low. The readings were moved by that much to meet the City outline and the laser.",
+   "The left end, one whole door, two brick piers and the start of a second door are in view, 11.5 ft of a 35.3 ft front. One door and pier measure 8.7 ft from edge to edge, so four doors fit the front (34 to 36 ft). Three would need 11.4 ft each.",
+   "The laser roof is flat at 11.0 to 11.45 ft, slightly lower along the middle. It is drawn level at 11.19 ft."
+  ],
+  "unresolved": [
+   "Door 2 shows only its left edge. Its width and panes repeat door 1.",
+   "Doors 3 and 4, their piers and the right end are hidden by the front house. They are guesses from the spacing of the first two.",
+   "No photo shows the left, right and back walls clearly. They are drawn plain, not known to be blank.",
+   "How far the doors sit behind the piers (0.3 ft) is a guess. The board along the roof edge is taken to stand 0.3 ft in front of the piers."
+  ],
+  "colors": {
+   "brick": "#d3d4d6",
+   "trim": "#dedee0",
+   "door": "#1c1e23",
+   "frame": "#24262b",
+   "roof": "#8a8b8c",
+   "metal": "#2a2c30"
+  },
+  "blank": [
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -9.4,
+     9.7,
+     -17.7,
+     17.6
+    ],
+    "top": 11.19,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": [
+     0.45,
+     0.3,
+     0.1,
+     0.1
+    ],
+    "note": "flat roof, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "brick pier 1",
+    "area": [
+     -9.7,
+     -9.35,
+     16.6,
+     17.6
+    ],
+    "z": [
+     "ground",
+     10
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick pier 2",
+    "area": [
+     -9.7,
+     -9.35,
+     7.75,
+     8.85
+    ],
+    "z": [
+     "ground",
+     10
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "brick pier 3",
+    "area": [
+     -9.7,
+     -9.35,
+     -0.7,
+     0.3
+    ],
+    "z": [
+     "ground",
+     10
+    ],
+    "material": "brick",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "brick pier 4",
+    "area": [
+     -9.7,
+     -9.35,
+     -9.15,
+     -8.15
+    ],
+    "z": [
+     "ground",
+     10
+    ],
+    "material": "brick",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "brick pier 5",
+    "area": [
+     -9.7,
+     -9.35,
+     -17.7,
+     -16.65
+    ],
+    "z": [
+     "ground",
+     10
+    ],
+    "material": "brick",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof edge board left",
+    "area": [
+     -10,
+     -9.35,
+     6.1,
+     17.78
+    ],
+    "z": [
+     9.95,
+     11.25
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof edge board right",
+    "area": [
+     -10,
+     -9.35,
+     -17.8,
+     6.1
+    ],
+    "z": [
+     9.95,
+     11.25
+    ],
+    "material": "trim",
+    "note": "hidden by the front house, carried on from the part in view",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel over door 1",
+    "area": [
+     -9.48,
+     -9.35,
+     8.85,
+     16.6
+    ],
+    "z": [
+     7.95,
+     9.97
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "garage door 1",
+    "wall": "front",
+    "at": -9.4,
+    "box": [
+     9.1,
+     16.35,
+     0.2,
+     7.85
+    ],
+    "glass_from": 0.92,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 1 top rail",
+    "area": [
+     -9.24,
+     -9.1,
+     9.4,
+     16.05
+    ],
+    "z": [
+     7.1,
+     7.5
+    ],
+    "material": "door",
+    "note": "covers the glass strip the kit puts in every door",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "garage door 1 pane 1",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     9.49,
+     12.51,
+     6.76,
+     7.45
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "garage door 1 pane 2",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     9.51,
+     12.55,
+     4.75,
+     5.49
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "garage door 1 pane 3",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     9.51,
+     12.53,
+     2.74,
+     3.55
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "garage door 1 pane 4",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     9.5,
+     12.55,
+     0.72,
+     1.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "panel over door 2",
+    "area": [
+     -9.48,
+     -9.35,
+     0.3,
+     7.75
+    ],
+    "z": [
+     7.95,
+     9.97
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "garage door 2",
+    "wall": "front",
+    "at": -9.4,
+    "box": [
+     0.4,
+     7.65,
+     0.2,
+     7.85
+    ],
+    "glass_from": 0.92,
+    "note": "only its left 1.5 ft is in view; the width repeats door 1",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 2 top rail",
+    "area": [
+     -9.24,
+     -9.1,
+     0.7,
+     7.3500000000000005
+    ],
+    "z": [
+     7.1,
+     7.5
+    ],
+    "material": "door",
+    "note": "covers the glass strip the kit puts in every door",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "garage door 2 pane 1",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     0.79,
+     3.81,
+     6.76,
+     7.45
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door 2 pane 2",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     0.81,
+     3.85,
+     4.75,
+     5.49
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door 2 pane 3",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     0.81,
+     3.83,
+     2.74,
+     3.55
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door 2 pane 4",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     0.8,
+     3.85,
+     0.72,
+     1.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel over door 3",
+    "area": [
+     -9.48,
+     -9.35,
+     -8.15,
+     -0.7
+    ],
+    "z": [
+     7.95,
+     9.97
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "garage door 3",
+    "wall": "front",
+    "at": -9.4,
+    "box": [
+     -8.05,
+     -0.8,
+     0.2,
+     7.85
+    ],
+    "glass_from": 0.92,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "garage door 3 top rail",
+    "area": [
+     -9.24,
+     -9.1,
+     -7.750000000000001,
+     -1.1
+    ],
+    "z": [
+     7.1,
+     7.5
+    ],
+    "material": "door",
+    "note": "covers the glass strip the kit puts in every door",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door 3 pane 1",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     -7.66,
+     -4.64,
+     6.76,
+     7.45
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door 3 pane 2",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     -7.64,
+     -4.6,
+     4.75,
+     5.49
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door 3 pane 3",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     -7.64,
+     -4.62,
+     2.74,
+     3.55
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door 3 pane 4",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     -7.65,
+     -4.6,
+     0.72,
+     1.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "panel over door 4",
+    "area": [
+     -9.48,
+     -9.35,
+     -16.65,
+     -9.15
+    ],
+    "z": [
+     7.95,
+     9.97
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "garage door 4",
+    "wall": "front",
+    "at": -9.4,
+    "box": [
+     -16.5,
+     -9.25,
+     0.2,
+     7.85
+    ],
+    "glass_from": 0.92,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "garage door 4 top rail",
+    "area": [
+     -9.24,
+     -9.1,
+     -16.2,
+     -9.55
+    ],
+    "z": [
+     7.1,
+     7.5
+    ],
+    "material": "door",
+    "note": "covers the glass strip the kit puts in every door",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door 4 pane 1",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     -16.11,
+     -13.09,
+     6.76,
+     7.45
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door 4 pane 2",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     -16.09,
+     -13.05,
+     4.75,
+     5.49
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door 4 pane 3",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     -16.09,
+     -13.07,
+     2.74,
+     3.55
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "garage door 4 pane 4",
+    "wall": "front",
+    "at": -9.41,
+    "box": [
+     -16.1,
+     -13.05,
+     0.72,
+     1.6
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "lamp arm",
+    "area": [
+     -10.0,
+     -9.4,
+     12.62,
+     12.74
+    ],
+    "z": [
+     9.2,
+     9.32
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "lamp neck",
+    "at": [
+     [
+      -9.950000000000001,
+      12.68
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     8.6,
+     9.35
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "lamp shade",
+    "at": [
+     [
+      -9.950000000000001,
+      12.68
+     ]
+    ],
+    "d": 0.9,
+    "z": [
+     8.42,
+     8.64
+    ],
+    "material": "metal",
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -9.7,
+    17.8,
+    11.2
+   ],
+   "A.fr": [
+    -9.7,
+    -17.7,
+    11.2
+   ],
+   "A.bl": [
+    9.8,
+    17.8,
+    11.2
+   ],
+   "A.br": [
+    9.8,
+    -17.7,
+    11.2
+   ]
+  }
+ }
+}

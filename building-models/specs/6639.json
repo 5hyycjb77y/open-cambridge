@@ -1,0 +1,601 @@
+{
+ "address": "58.5 Tremont St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6639,
+ "lot": "84-93",
+ "building_id": "403-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764753.3378181905,
+   2960858.9526752024
+  ],
+  "x_axis_deg": 155.57165236105786,
+  "z0_navd88_ft": 12.106274999999806
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4053.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:30:38 GMT",
+    "sha256": "8dc5865f8b45145462acca8df47ccffbba4f88d913196c062265660d5ba48b2a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4053",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2964"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 857,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.0,
+   "within_1ft": 0.993,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 857,
+   "covered": 1.0,
+   "median_ft": 0.25,
+   "bias_ft": -0.25,
+   "within_1ft": 0.984,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1093,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 13,
+   "guess": 99
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.9184373173336935,
+    2.301531381212407,
+    -2.9852668221025684,
+    -54.73460097829293,
+    18.175962474697762,
+    7.568279457995941,
+    1062.089579704284
+   ],
+   "size": [
+    1600,
+    1194
+   ],
+   "median_px": 5.005349021885576,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "58.5 Tremont St",
+  "notes": [
+   "Match: this is a rear building reached past the house at 59-61 Tremont St (row 6616). The number 57 is beside the door. The City address list gives 57-1/2 Tremont St for this building, while the assessor record says 58.5. The photo shows three stories, a porch at the left front with a brown hipped roof and a part to its right that stands farther forward. The laser has all of these at the same heights.",
+   "The City outline puts the left end of the forward part about 2 ft too far right and its front about 1 ft too far back. The laser and the photo agree with each other, so the model follows the laser there.",
+   "The camera was solved from laser roof corners of this house and one of row 6616. Two corners of the porch roof from the laser were used as well. Without them the solve misses those two by 25 to 31 photo pixels, about 1 ft. Windows on the side of row 6616 were not used, and land within about 1 ft of the heights found from that house's own photo.",
+   "Window boxes hold one top corner and the opposite bottom corner of each window.",
+   "The 2021 assessor photo is the same picture as the 2019 one. The photo date is not recorded."
+  ],
+  "unresolved": [
+   "Most of the forward part of the front is hidden by the house in front, which stands about 2 ft away. It is left plain. That means unseen, not known to be blank.",
+   "The left, right and back walls are not in the photo. Their windows are guesses.",
+   "A car hides the foot of the steps. The step count is a guess from the porch height."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.5,
+    18.7,
+    34.1
+   ],
+   "A.fr": [
+    -13.5,
+    -18.3,
+    34.1
+   ],
+   "A.bl": [
+    16.5,
+    18.7,
+    34.1
+   ],
+   "A.br": [
+    16.5,
+    -18.3,
+    34.1
+   ],
+   "B.fl": [
+    -18.5,
+    8.2,
+    34.2
+   ],
+   "B.fr": [
+    -18.5,
+    -8.8,
+    34.2
+   ],
+   "B.bl": [
+    -13.5,
+    8.2,
+    34.2
+   ],
+   "B.br": [
+    -13.5,
+    -8.8,
+    34.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      636,
+      247,
+      -14.2,
+      18.45,
+      34.3
+     ],
+     [
+      810,
+      261,
+      -14.2,
+      10.45,
+      34.3
+     ],
+     [
+      831,
+      183,
+      -19.45,
+      10.45,
+      34.3
+     ],
+     [
+      624,
+      498,
+      16.6,
+      18.6,
+      34.3
+     ],
+     [
+      848,
+      135,
+      -21.0,
+      10.65,
+      35.2
+     ],
+     [
+      758,
+      737,
+      -13.1,
+      12.7,
+      13.7
+     ],
+     [
+      647,
+      777,
+      -19.2,
+      17.5,
+      11.15
+     ]
+    ],
+    "edges": [
+     [
+      661,
+      295,
+      641,
+      862,
+      -13.1,
+      17.35
+     ],
+     [
+      860,
+      245,
+      879,
+      976,
+      -18.35,
+      9.35
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A left",
+    "area": [
+     -13.1,
+     2,
+     0,
+     17.35
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0277,
+       0.0285,
+       33.59
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     0,
+     1.1,
+     0
+    ],
+    "note": "roof dips to a drain near the middle: plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -13.1,
+     2,
+     -17.4,
+     0
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0203,
+       -0.037,
+       33.42
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0,
+     1.1
+    ],
+    "note": "roof dips to a drain near the middle: plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back left",
+    "area": [
+     2,
+     15.6,
+     0,
+     17.35
+    ],
+    "top": {
+     "planes": [
+      [
+       0.027,
+       0.0071,
+       33.85
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1,
+     1.1,
+     0
+    ],
+    "note": "roof dips to a drain near the middle: plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back right",
+    "area": [
+     2,
+     15.6,
+     -17.4,
+     0
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0445,
+       -0.008,
+       33.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1,
+     0,
+     1.1
+    ],
+    "note": "roof dips to a drain near the middle: plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -18.35,
+     -12.6,
+     -8.9,
+     9.35
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0362,
+       0.0012,
+       33.61
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.1,
+    "note": "projecting front, plane and outline from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front right",
+    "area": [
+     -15.1,
+     -12.6,
+     -17.4,
+     -8.5
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0203,
+       -0.037,
+       33.42
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     0,
+     0,
+     1.1
+    ],
+    "note": "outline from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -19.2,
+     -12.9,
+     9.2,
+     17.6
+    ],
+    "base": 10.5,
+    "top": {
+     "planes": [
+      [
+       0.42,
+       0,
+       19.08
+      ],
+      [
+       0,
+       -0.5,
+       20.05
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "asphalt",
+    "overhang": 0.05,
+    "note": "sloped porch roof fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -14.25,
+     -12.9,
+     9.8,
+     15.5
+    ],
+    "z": [
+     "ground",
+     2.15
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "front",
+    "at": -14.3,
+    "z": 2.15,
+    "span": [
+     11,
+     15.4
+    ],
+    "count": 4,
+    "run": 1.3,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -18.6,
+      17
+     ]
+    ],
+    "d": 0.35,
+    "square": true,
+    "z": [
+     -0.3,
+     10.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "wall lattice",
+    "line": [
+     [
+      -13.25,
+      13.2
+     ],
+     [
+      -13.25,
+      17.2
+     ]
+    ],
+    "z": [
+     2.45,
+     10.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A left door 1",
+    "wall": "front",
+    "at": -13.1,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-0",
+     759,
+     850,
+     837,
+     1039
+    ],
+    "from": "photo",
+    "glass_from": 0.5
+   }
+  ],
+  "colors": {
+   "wood": "#e8d5c7",
+   "trim": "#eeecea",
+   "frame": "#eeecea",
+   "door": "#4d1a17",
+   "roof": "#8f8f90",
+   "asphalt": "#a87a58",
+   "deck": "#b9b2a8",
+   "metal": "#2b2a2c",
+   "brick": "#8f4a3a"
+  },
+  "openings": [
+   {
+    "on": "front A left",
+    "px": [
+     [
+      763,
+      370,
+      831,
+      494
+     ],
+     [
+      763,
+      587,
+      836,
+      729
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "blank": [
+   "left B",
+   "front B",
+   "front right"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

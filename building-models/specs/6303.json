@@ -1,0 +1,657 @@
+{
+ "address": "5-7 Merrill St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6303,
+ "lot": "115-53",
+ "building_id": "420-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762126.2140848605,
+   2960623.058612967
+  ],
+  "x_axis_deg": 152.0527152238757,
+  "z0_navd88_ft": 49.278116666666605
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/7837.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:10:45 GMT",
+    "sha256": "502f8c6fa9e9c9a7a0b8b779ba7c159cc56f2225647eff26cc7448ccf558340d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/7837",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Hip"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2088"
+     ],
+     [
+      "Year Built",
+      "1925"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 831,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.01,
+   "within_1ft": 0.998,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 831,
+   "covered": 1.0,
+   "median_ft": 0.32,
+   "bias_ft": -0.11,
+   "within_1ft": 0.987,
+   "over_3ft": 0.01
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1235,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 34,
+   "guess": 72
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8010000108749137,
+    -1.383138023712195,
+    1.6375682288176827,
+    -55.10979053940191,
+    17.04060660191989,
+    5.434039856085421,
+    1305.6628011610162
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.843893095063386,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "5-7 Merrill St",
+  "notes": [
+   "Match: the doors read 5 and 7. The photo and laser share a hip roof with one small hipped dormer, a porch at the front left and a two story projection set back at the front right.",
+   "The photo was on file in May 2019 and shows trees in leaf. The laser is from spring 2021 and shows the same roof."
+  ],
+  "unresolved": [
+   "The back and right side are not in the photo, and the left side shows only as a sliver. Their windows are guesses.",
+   "A car hides the porch steps and the foot of the walls. The steps are a guess.",
+   "The porch posts are round in the photo and square in the model.",
+   "A shrub hides part of the lower window of the front right projection."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.6,
+    13.4,
+    21.2
+   ],
+   "A.fr": [
+    -22.6,
+    -11.6,
+    20.8
+   ],
+   "A.bl": [
+    22.4,
+    13.4,
+    21.2
+   ],
+   "A.br": [
+    22.4,
+    -11.6,
+    20.8
+   ],
+   "A.r0": [
+    -10.2,
+    1.2,
+    30.1
+   ],
+   "A.r1": [
+    10.0,
+    1.2,
+    30.1
+   ],
+   "B.fl": [
+    22.4,
+    6.9,
+    20.1
+   ],
+   "B.fr": [
+    22.4,
+    -9.1,
+    20.1
+   ],
+   "B.bl": [
+    27.9,
+    6.9,
+    19.2
+   ],
+   "B.br": [
+    27.9,
+    -9.1,
+    19.2
+   ],
+   "C.fl": [
+    -21.6,
+    -11.6,
+    21.2
+   ],
+   "C.fr": [
+    -21.6,
+    -17.6,
+    21.2
+   ],
+   "C.bl": [
+    -9.6,
+    -11.6,
+    21.2
+   ],
+   "C.br": [
+    -9.6,
+    -17.6,
+    21.2
+   ],
+   "d1.fl": [
+    -22.0,
+    4.6,
+    25.6
+   ],
+   "d1.fr": [
+    -22.0,
+    -1.6,
+    25.9
+   ],
+   "d1.bl": [
+    -15.6,
+    4.6,
+    25.6
+   ],
+   "d1.br": [
+    -15.6,
+    -1.6,
+    25.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      283,
+      226,
+      -23.6,
+      14.4,
+      20.7
+     ],
+     [
+      1129,
+      372,
+      -23.6,
+      -12.4,
+      20.5
+     ],
+     [
+      1238,
+      406,
+      -22.5,
+      -18.6,
+      20.9
+     ],
+     [
+      292,
+      567,
+      -26.5,
+      14.3,
+      12
+     ],
+     [
+      820,
+      588,
+      -26.5,
+      1.4,
+      12
+     ],
+     [
+      665,
+      158,
+      -22,
+      4.5,
+      25.8
+     ],
+     [
+      827,
+      198,
+      -22,
+      -1.6,
+      25.8
+     ]
+    ],
+    "edges": [
+     [
+      310,
+      283,
+      302,
+      554,
+      -22.3,
+      13.1
+     ],
+     [
+      1206,
+      431,
+      1249,
+      671,
+      -21.4,
+      -17.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.3,
+     21.7,
+     -11.3,
+     13.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.743,
+       31.3
+      ],
+      [
+       0,
+       0.76,
+       29.51
+      ],
+      [
+       0.72,
+       0,
+       37.5
+      ],
+      [
+       -0.7494,
+       0,
+       37.76
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1.2,
+     1.1,
+     1.2,
+     1.1
+    ],
+    "note": "hip roof, four planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "wing",
+    "area": [
+     -21.4,
+     -9.6,
+     -17.4,
+     -11
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0829,
+       22.45
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1,
+     0.4,
+     0,
+     1.1
+    ],
+    "note": "two story projection at the front right, nearly flat roof from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right projection",
+    "area": [
+     -9.7,
+     2.6,
+     -12.8,
+     -11
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0829,
+       21.95
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.3,
+     0,
+     0.8
+    ],
+    "note": "shallow projection on the right side, from the City outline and laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     21,
+     27.4,
+     -9,
+     6.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.2255,
+       0,
+       25.61
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1,
+     0.8,
+     1.2
+    ],
+    "note": "rear wing under a low slope, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer",
+    "area": [
+     -21.3,
+     -13,
+     -1,
+     3.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.66,
+       28.37
+      ],
+      [
+       0,
+       0.708,
+       26.84
+      ],
+      [
+       0.45,
+       0,
+       35.95
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.6,
+    "base": 20.5,
+    "note": "hipped front dormer, height and place from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "door 5",
+    "wall": "front",
+    "at": -22.3,
+    "px": [
+     "photo-0",
+     354,
+     666,
+     487,
+     982
+    ],
+    "glass_from": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door 7",
+    "wall": "front",
+    "at": -22.3,
+    "px": [
+     "photo-0",
+     603,
+     670,
+     729,
+     958
+    ],
+    "glass_from": 0.12,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#a7a8aa",
+   "wood": "#a7a8aa",
+   "trim": "#e2e2de",
+   "frame": "#e6e6e3",
+   "door": "#26403c",
+   "roof": "#66635f",
+   "deck": "#77797a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      404,
+      306,
+      672,
+      517
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      822,
+      369,
+      1083,
+      549
+     ],
+     [
+      844,
+      677,
+      1103,
+      859
+     ]
+    ],
+    "panes": [
+     1,
+     1.7,
+     1
+    ],
+    "door": []
+   },
+   {
+    "on": "front wing",
+    "px": [
+     [
+      1108,
+      425,
+      1238,
+      572
+     ],
+     [
+      1145,
+      690,
+      1258,
+      827
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front dormer",
+    "px": [
+     [
+      699,
+      199,
+      798,
+      302
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "entry": {
+    "area": [
+     -25.9,
+     -22.3,
+     2,
+     13.3
+    ],
+    "top": 12.1,
+    "levels": [
+     3.0
+    ],
+    "rail": false,
+    "steps": "front",
+    "post": 0.8
+   }
+  },
+  "windows": {
+   "*": {
+    "grid": [
+     3,
+     1
+    ]
+   },
+   "front A window 2": {
+    "grid": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "front A window 3": {
+    "grid": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "front dormer window 1": {
+    "grid": [
+     3,
+     2
+    ],
+    "style": "casement"
+   }
+  },
+  "fill": true
+ }
+}

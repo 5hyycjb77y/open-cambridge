@@ -1,0 +1,717 @@
+{
+ "address": "169 Otis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6252,
+ "lot": "34-17",
+ "building_id": "423-17",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767877.9670029624,
+   2960591.9594756113
+  ],
+  "x_axis_deg": 80.0779628959887,
+  "z0_navd88_ft": 8.562975000000046
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1741.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:37:22 GMT",
+    "sha256": "286cf9cc0895389b726ad898126ac926a8174a4df268cdcec2d089e3b5d97a9f"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1741.jpg",
+    "taken": "2018-12-04",
+    "server_date": "Wed, 24 Feb 2021 19:46:34 GMT",
+    "sha256": "15399e9b5079b7cb6d2094dfc1456583988bec35bb0bc27ba7f04e86bf496bfd"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1741",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1160"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 445,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.05,
+   "within_1ft": 0.987,
+   "over_3ft": 0.013,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 445,
+   "covered": 0.984,
+   "median_ft": 0.52,
+   "bias_ft": -0.24,
+   "within_1ft": 0.945,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 592,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 50,
+   "guess": 18
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.3296182295393064,
+    -0.7818170673765775,
+    0.9225992685962441,
+    -52.56863049723245,
+    -20.778866163923205,
+    5.54593369641036,
+    988.9286879044926
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 2.182829400662896,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "169 Otis St",
+  "notes": [
+   "Match: the number 169 is on the front in the photo of December 4, 2018. The front gable, the ridge at 25 ft, the long right side with its metal canopy at 11 ft and the sloped walk beside it all agree with the laser and the City footprint.",
+   "Photo-0 shows the left side. Its camera was solved separately from laser corners only (median miss about 4 px of 1300). The step in the left eave where the rear part starts was held out and landed within 2 px. The two upper and lower left windows, the upper left front window, the triple window and the gable vent were measured from it and are given in feet, because the two photos have different sizes and the kit compares one size only."
+  ],
+  "unresolved": [
+   "The back walls and the right side of the rear part are not in any photo. Their windows are guesses.",
+   "A tree hides the left end of the triple window and of the left cellar window in one photo and the right end in the other. The left cellar window's width is copied from the right one.",
+   "The diamond lattice in the outer upper sashes of the triple window and the louvers of the lower left window are not modeled.",
+   "The foot of the side door is hidden behind the ramp rail. It is set at the landing height the laser measured.",
+   "The ramp's rails are solid white boards in the photo and are drawn as open rails. The landing's back rail position is approximate."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.0,
+    8.5,
+    18.9
+   ],
+   "A.fr": [
+    -20.0,
+    -9.0,
+    18.7
+   ],
+   "A.bl": [
+    11.0,
+    8.5,
+    18.9
+   ],
+   "A.br": [
+    11.0,
+    -9.0,
+    18.7
+   ],
+   "A.r0": [
+    -20.0,
+    -0.0,
+    25.0
+   ],
+   "A.r1": [
+    11.0,
+    -0.0,
+    25.0
+   ],
+   "B.fl": [
+    11.0,
+    8.0,
+    19.4
+   ],
+   "B.fr": [
+    11.0,
+    -2.5,
+    19.5
+   ],
+   "B.bl": [
+    23.0,
+    8.0,
+    19.4
+   ],
+   "B.br": [
+    23.0,
+    -2.5,
+    19.5
+   ],
+   "B.r0": [
+    11.0,
+    2.6,
+    22.5
+   ],
+   "B.r1": [
+    23.0,
+    2.6,
+    22.5
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      258,
+      156,
+      -20,
+      8.6,
+      19.2
+     ],
+     [
+      640,
+      103,
+      -20,
+      -9,
+      19.3
+     ],
+     [
+      801,
+      279,
+      11,
+      -9,
+      19.2
+     ],
+     [
+      618,
+      635,
+      -19.2,
+      -8.3,
+      0.35
+     ]
+    ],
+    "edges": [
+     [
+      611,
+      126,
+      618,
+      575,
+      -19.2,
+      -8.3
+     ],
+     [
+      786,
+      288,
+      782,
+      504,
+      10.3,
+      -8.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -19.2,
+     10.3,
+     -8.3,
+     7.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.63,
+       25.03
+      ],
+      [
+       0,
+       -0.691,
+       25.13
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.7,
+     0.7,
+     0.7
+    ],
+    "note": "gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     10.3,
+     22.4,
+     -2.1,
+     7.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.624,
+       21.02
+      ],
+      [
+       0,
+       -0.649,
+       24.51
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.7,
+     0.7
+    ],
+    "note": "rear gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "door canopy",
+    "area": [
+     -1.4,
+     5.6,
+     -11.4,
+     -8.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.144,
+       12.53
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "note": "sloped metal canopy, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -1.4,
+     5.6,
+     -13.4,
+     -8.3
+    ],
+    "z": [
+     "ground",
+     3.05
+    ],
+    "material": "deck",
+    "note": "height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "ramp",
+    "area": [
+     -14,
+     -1.4,
+     -13.4,
+     -10.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.17,
+       0,
+       3.05
+      ]
+     ]
+    },
+    "material": "deck",
+    "roof": "deck",
+    "overhang": 0,
+    "note": "sloped walk seen in the photo, height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "ramp rail right",
+    "line": [
+     [
+      -13.6,
+      -13.3,
+      0.7
+     ],
+     [
+      -1.2,
+      -13.3,
+      3
+     ]
+    ],
+    "h": 3.1,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "ramp rail left",
+    "line": [
+     [
+      -13.6,
+      -10.3,
+      0.7
+     ],
+     [
+      -1.2,
+      -10.3,
+      3
+     ]
+    ],
+    "h": 3.1,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail",
+    "line": [
+     [
+      -1.4,
+      -13.3,
+      3.05
+     ],
+     [
+      5.5,
+      -13.3,
+      3.05
+     ]
+    ],
+    "h": 3.1,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail back",
+    "line": [
+     [
+      5.5,
+      -13.3,
+      3.05
+     ],
+     [
+      5.5,
+      -8.5,
+      3.05
+     ]
+    ],
+    "h": 3.1,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "canopy posts",
+    "at": [
+     [
+      -1.1,
+      -11.1
+     ],
+     [
+      5.3,
+      -11.1
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     3.05,
+     10.8
+    ],
+    "square": true,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front upper left",
+    "wall": "front",
+    "at": -19.2,
+    "box": [
+     1.7,
+     4.6,
+     14.1,
+     19.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front triple",
+    "wall": "front",
+    "at": -19.2,
+    "box": [
+     -5.2,
+     5,
+     5.9,
+     10.2
+    ],
+    "panes": [
+     1,
+     1.9,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left upper",
+    "wall": "left",
+    "at": 7.8,
+    "box": [
+     -6.6,
+     -2.6,
+     16.5,
+     18.8
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left lower",
+    "wall": "left",
+    "at": 7.8,
+    "box": [
+     3.7,
+     7.4,
+     7.1,
+     10.9
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "right",
+    "at": -8.3,
+    "box": [
+     -0.3,
+     2.8,
+     3.1,
+     9.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "gable vent",
+    "area": [
+     -19.32,
+     -19.2,
+     -0.95,
+     0.85
+    ],
+    "z": [
+     21.9,
+     24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front cellar left",
+    "wall": "front",
+    "at": -19.2,
+    "box": [
+     1.4,
+     4.4,
+     1.1,
+     2.2
+    ],
+    "style": "casement",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#a9a0a3",
+   "trim": "#e6e7ea",
+   "frame": "#dfe0e4",
+   "door": "#4a4346",
+   "roof": "#6f6c6b",
+   "metal": "#4c4d52",
+   "deck": "#8a8474"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      477,
+      134,
+      551,
+      260
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      466,
+      563,
+      544,
+      605
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      667,
+      192,
+      688,
+      305
+     ],
+     [
+      751,
+      264,
+      765,
+      354
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      713,
+      231,
+      732,
+      288
+     ],
+     [
+      663,
+      370,
+      688,
+      443
+     ],
+     [
+      712,
+      395,
+      729,
+      451
+     ],
+     [
+      770,
+      417,
+      784,
+      493
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#8f8c8a"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#8f8c8a"
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "left B"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

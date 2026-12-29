@@ -1,0 +1,486 @@
+{
+ "address": "494 Cambridge St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6248,
+ "lot": "23-136",
+ "building_id": "432-30",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768444.9452663434,
+   2960599.645833439
+  ],
+  "x_axis_deg": -99.93582691355627,
+  "z0_navd88_ft": 18.110199999999942
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1123.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:44:43 GMT",
+    "sha256": "173a34d07904b610d988c4aa332916507f9fcb7fbeb5344d600621c565d5a707"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1123",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-1FAM"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1500"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 551,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 551,
+   "covered": 1.0,
+   "median_ft": 0.94,
+   "bias_ft": -0.94,
+   "within_1ft": 0.644,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 734,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 16,
+   "guess": 3
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "490 Cambridge St, rear building",
+  "notes": [
+   "Match: the door in the photo reads 490 and the City address points put 490 Cambridge St on this building. The photo looks down the alley between the two buildings nearer the street. The building at its end has the low flat roof of this one, and the laser has the same awning in the middle of its front.",
+   "The front was measured in a saved copy of an assessor photo on a contributor's site, then entered in feet: https://housing.crschmidt.net/prop-images/1123.jpg (SHA-256 173a34d07904b610d988c4aa332916507f9fcb7fbeb5344d600621c565d5a707, date unknown, server date May 2019). The camera was solved outside the kit from the eave corners, eave lines and wall foot of the two buildings beside the alley, plus this building's roof edge and awning height. Those points miss by a median of about 5 px of 1600. Solved without the awning, its front edge lands about 18 px, or half a foot, too high. Solved without the roof edge, that edge lands about 30 px, or 1 ft, too high. Feature positions could be off by about a foot.",
+   "The assessor record is for the whole lot and may describe another building on it."
+  ],
+  "unresolved": [
+   "No photo shows the left, right and back walls. They are drawn plain, not seen to be blank. The laser shows an outside stair to a landing at the second floor on the left, so there is probably a door there.",
+   "The buildings beside the alley hide both ends of the front. Other windows there are likely. The upper left window is a guess from the edge of its trim.",
+   "The awning is about 1 ft narrower in the photo than in the laser. The photo width is used.",
+   "The small upper window is an octagon in the photo and is drawn square. The posts under the side landing are not known and are left out.",
+   "The front is in shade in the photo, so the white of the siding is an estimate. The roof color is a guess."
+  ],
+  "colors": {
+   "wood": "#e2e2e3",
+   "trim": "#eff0f2",
+   "frame": "#f2f3f5",
+   "door": "#dcdde2",
+   "roof": "#9a9c9e",
+   "concrete": "#77736d",
+   "deck": "#85786a",
+   "brick": "#5a433b"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.2
+    ],
+    "color": "#5a433b",
+    "wall": "front"
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.3,
+     12.5,
+     -14.8,
+     14.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.069,
+       -0.002,
+       21.28
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.4,
+     0.4,
+     0.4
+    ],
+    "note": "low-sloped roof falling to the back, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof edge",
+    "area": [
+     -13.35,
+     -13.15,
+     -15.2,
+     15.2
+    ],
+    "z": [
+     21.5,
+     22.2
+    ],
+    "material": "trim",
+    "note": "deep white fascia",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "door awning",
+    "area": [
+     -16.1,
+     -12.3,
+     -2.2,
+     2.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.33,
+       0,
+       15.1
+      ]
+     ]
+    },
+    "thick": 0.3,
+    "material": "trim",
+    "note": "height and slope from laser returns, also seen in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -12.3,
+    "box": [
+     -0.9,
+     1.9,
+     3.1,
+     9.7
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window",
+    "wall": "front",
+    "at": -12.3,
+    "box": [
+     4.4,
+     7.1,
+     14.5,
+     19.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "octagonal window",
+    "wall": "front",
+    "at": -12.3,
+    "box": [
+     -0.65,
+     1.0,
+     16.3,
+     18.05
+    ],
+    "style": "casement",
+    "trim": "none",
+    "grid": [
+     3,
+     3
+    ],
+    "note": "octagonal in the photo, drawn square",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower window",
+    "wall": "front",
+    "at": -12.3,
+    "box": [
+     4.7,
+     7.4,
+     5.3,
+     10.4
+    ],
+    "note": "left part hidden by the next building, width copied from the window above",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "upper window left",
+    "wall": "front",
+    "at": -12.3,
+    "box": [
+     9.5,
+     12.2,
+     14.6,
+     19.8
+    ],
+    "note": "only the edge of its trim shows",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "door landing",
+    "area": [
+     -13.7,
+     -12.3,
+     -1.9,
+     2.9
+    ],
+    "z": [
+     "ground",
+     2.9
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -13.7,
+    "z": 2.9,
+    "span": [
+     -1.9,
+     2.9
+    ],
+    "count": 5,
+    "run": 0.85,
+    "material": "concrete",
+    "note": "run guessed",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "line": [
+     [
+      -13.7,
+      2.8,
+      2.9
+     ],
+     [
+      -16.9,
+      2.8,
+      0.6
+     ]
+    ],
+    "h": 2.6,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "line": [
+     [
+      -13.7,
+      -1.8,
+      2.9
+     ],
+     [
+      -16.9,
+      -1.8,
+      0.6
+     ]
+    ],
+    "h": 2.6,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "side stair",
+    "wall": "front",
+    "at": 5,
+    "z": 11.4,
+    "to": 0.9,
+    "span": [
+     14.9,
+     17.9
+    ],
+    "count": 16,
+    "run": 0.96,
+    "material": "deck",
+    "note": "slope and width from laser returns, step count guessed",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "side landing",
+    "area": [
+     5,
+     10.8,
+     14.7,
+     18.2
+    ],
+    "z": [
+     11,
+     11.6
+    ],
+    "material": "deck",
+    "note": "height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "side landing rail",
+    "line": [
+     [
+      5,
+      18.1,
+      11.6
+     ],
+     [
+      10.7,
+      18.1,
+      11.6
+     ]
+    ],
+    "h": 3,
+    "material": "deck",
+    "note": "height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "side stair rail",
+    "line": [
+     [
+      -9.4,
+      17.8,
+      0.9
+     ],
+     [
+      5,
+      17.8,
+      11.4
+     ]
+    ],
+    "h": 3,
+    "material": "deck",
+    "note": "from laser returns",
+    "from": "laser"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -13.0,
+    15.3,
+    22.1
+   ],
+   "A.fr": [
+    -13.0,
+    -15.2,
+    22.1
+   ],
+   "A.bl": [
+    13.0,
+    15.3,
+    20.4
+   ],
+   "A.br": [
+    13.0,
+    -15.2,
+    20.4
+   ]
+  }
+ }
+}

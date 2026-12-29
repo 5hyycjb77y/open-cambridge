@@ -1,0 +1,449 @@
+{
+ "address": "72 Willow St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6420,
+ "lot": "80-73",
+ "building_id": "999-3487",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766231.3917831366,
+   2960708.117177247
+  ],
+  "x_axis_deg": 157.8584981617373,
+  "z0_navd88_ft": 9.645649999999806
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3716.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:24:26 GMT",
+    "sha256": "c3e4404538f2bb704e72e1343c5f3fd61ff15a670aeb7ef40f38c1025e000657"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/186423.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:44:38 GMT",
+    "sha256": "484b8cf9dfac984aeac1cb53817e938d0a152b942eb743792615b9d50d88055d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3716",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3606"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 362,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 362,
+   "covered": 0.983,
+   "median_ft": 0.64,
+   "bias_ft": -0.64,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 0,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "photo": 5,
+   "guess": 2
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "72 Willow St, carport",
+  "notes": [
+   "This row is the low carport beside the three-story house at 72 Willow St (row 6449). The City gives it a peak of 8.3 ft and the laser finds roofs at 7.3 to 9.1 ft. The assessor record describes the house, not this building.",
+   "The carport stands at the left edge of an assessor photo of the house: https://housing.crschmidt.net/prop-images/3716.jpg (SHA-256 c3e4404538f2bb704e72e1343c5f3fd61ff15a670aeb7ef40f38c1025e000657, no date shown, posted by May 2019). The camera was solved outside the kit from eight roof corners and three wall edges of the two houses around it. With no carport points in the solve, the right end of the gutter lands 10 px from its place in a 1300 px copy, the right wall corner of the back section 12 px and the left end of the green roof edge 17 px. At this distance 14 px is about 1 ft.",
+   "The photo shows an open front with a white gutter, a pale green right side wall, a dark roof rising toward the back, and a taller brown section behind with a green roof edge. Heights and roof extents are from the laser."
+  ],
+  "unresolved": [
+   "A hedge, a fence and a car hide the lower half of the front. Whether there are more posts across the opening is unknown.",
+   "The left side wall is a guess. The left end is outside the photo.",
+   "No photo shows the back, the left side or the rear wing. They are drawn plain, not seen to be blank.",
+   "The brown wall of the back section is seen only right of the carport. Its color on the other sides is a guess. Whether the two sections connect inside is unknown."
+  ],
+  "colors": {
+   "wood": "#7b7063",
+   "trim": "#d5d8d6",
+   "frame": "#9db08c",
+   "stone": "#a3a585",
+   "roof": "#5d6167"
+  },
+  "blank": [
+   "left back section",
+   "right back section",
+   "back back section",
+   "front back section",
+   "left rear wing",
+   "right rear wing",
+   "back rear wing",
+   "front rear wing"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "back section",
+    "area": [
+     -2.7,
+     18,
+     -11.4,
+     8.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.026,
+       8.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "walls at the City footprint, front wall right of the carport seen in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "back roof edge",
+    "area": [
+     -3.4,
+     18.6,
+     -12.2,
+     9.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.026,
+       8.78
+      ]
+     ]
+    },
+    "thick": 0.42,
+    "material": "frame",
+    "note": "green edge seen in the photo, height and extent from laser",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "back roof surface",
+    "area": [
+     -3.2,
+     18.4,
+     -12,
+     8.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.026,
+       8.8
+      ]
+     ]
+    },
+    "thick": 0.1,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear wing",
+    "area": [
+     11.1,
+     17.8,
+     8.3,
+     17.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.1,
+       0,
+       6.1
+      ],
+      [
+       -0.2,
+       0,
+       10.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.4,
+     0.3
+    ],
+    "note": "low gable behind the back section",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "carport roof",
+    "area": [
+     -23.3,
+     -2.6,
+     -9.8,
+     7.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.037,
+       0.012,
+       8.212
+      ]
+     ]
+    },
+    "thick": 0.4,
+    "material": "roof",
+    "note": "roof falls about 0.7 ft toward the street",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "carport gutter",
+    "area": [
+     -23.5,
+     -23.2,
+     -9.1,
+     7.8
+    ],
+    "z": [
+     6.98,
+     7.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "carport front beam",
+    "area": [
+     -22.9,
+     -22.5,
+     -8.9,
+     7.6
+    ],
+    "z": [
+     6.7,
+     7.25
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "carport right wall",
+    "area": [
+     -22.6,
+     -2.6,
+     -8.9,
+     -8.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.037,
+       0,
+       7.95
+      ]
+     ]
+    },
+    "material": "stone",
+    "roof": "stone",
+    "overhang": 0,
+    "note": "upper part seen, hedge hides the rest",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "carport right post",
+    "area": [
+     -22.75,
+     -22.5,
+     -8.95,
+     -8.45
+    ],
+    "z": [
+     "ground",
+     7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "carport left wall",
+    "area": [
+     -22.6,
+     -2.6,
+     7.2,
+     7.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.037,
+       0,
+       7.95
+      ]
+     ]
+    },
+    "material": "stone",
+    "roof": "stone",
+    "overhang": 0,
+    "note": "outside the photo",
+    "from": "guess"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -22.6,
+    7.6,
+    7.4
+   ],
+   "A.fr": [
+    -22.6,
+    -8.9,
+    7.5
+   ],
+   "A.bl": [
+    17.9,
+    7.6,
+    9.1
+   ],
+   "A.br": [
+    17.9,
+    -8.9,
+    9.2
+   ],
+   "B.fl": [
+    10.9,
+    17.1,
+    7.0
+   ],
+   "B.fr": [
+    10.9,
+    7.6,
+    7.0
+   ],
+   "B.bl": [
+    17.9,
+    17.1,
+    6.9
+   ],
+   "B.br": [
+    17.9,
+    7.6,
+    6.9
+   ],
+   "C.fl": [
+    -2.6,
+    -8.9,
+    9.1
+   ],
+   "C.fr": [
+    -2.6,
+    -11.4,
+    9.1
+   ],
+   "C.bl": [
+    18.4,
+    -8.9,
+    9.1
+   ],
+   "C.br": [
+    18.4,
+    -11.4,
+    9.1
+   ]
+  }
+ }
+}

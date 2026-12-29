@@ -1,0 +1,902 @@
+{
+ "address": "59-61 Tremont St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6616,
+ "lot": "84-94",
+ "building_id": "403-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764795.3210264174,
+   2960842.84561803
+  ],
+  "x_axis_deg": 155.88594878468837,
+  "z0_navd88_ft": 11.679766666666488
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4054.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:23:05 GMT",
+    "sha256": "475a4f594b8c6ae898824568049247fef1efa36cc6f71201e7bb506f0b6350a1"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4054",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3216"
+     ],
+     [
+      "Year Built",
+      "1905"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 825,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.04,
+   "within_1ft": 0.995,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 825,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": 0.09,
+   "within_1ft": 0.993,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1109,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 13,
+   "photo": 94,
+   "guess": 10
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1102648000016284,
+    -0.630490424362181,
+    0.8951004284896039,
+    -46.73329013852917,
+    -22.60861689991731,
+    6.680079179413379,
+    1063.9685761686092
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.4263022824691152,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "59-61 Tremont St",
+  "notes": [
+   "The camera was solved from seven roof corners, the two front corners of the porch roof and five wall corner lines. Each corner was held to the laser and the City outline but allowed to move, and the largest move was 0.6 ft. Without the porch corners the same solve puts the porch roof about 1.6 ft too low, so roof corners alone do not fix the lower part of this picture.",
+   "The laser roof edge on the right side is about half a foot outside the City outline. The right walls were moved out to match it.",
+   "As a check that was not used in the solve, the porch floor at the front wall reads 2.2 to 2.6 ft in the photo. The laser has it at about 2.0 ft.",
+   "The left wall was read from the 2019 assessor photo of the rear building at 57-1/2 Tremont St (row 6639), which shows it close up and has its own camera. The window heights from the two photos now agree within about half a foot, so they are used as read.",
+   "Match: the City outline and laser have a flat roof at 35.6 ft with a three-sided bay at the left front, a small porch right of it and a wing standing out on the right side 16 ft behind the front. The photo shows the same three-story house. Roof corners on the front, the bay and the rear wing all fit one camera.",
+   "Window boxes on walls seen at an angle hold the top corner nearest the camera side and the opposite bottom corner, not the box around the whole window.",
+   "The 2021 assessor photo is the same picture as the 2019 one. The photo date is not recorded."
+  ],
+  "unresolved": [
+   "The left side of the bay is hidden and repeats the windows on its front as a guess. The back wall is not in any photo and its windows are guesses.",
+   "The front 20 ft of the left wall is in no photo. It is left plain, which means unseen, not known to be blank.",
+   "The left wall windows and door are given in feet because the kit does not hold the photo they were read from. Expect errors of about half a foot. The top of the upper pair is outside that photo and is a guess. No steps were read below the side door, so any drawn there are guesses.",
+   "A utility pole hides part of the right wall near the front and shrubs hide its foot, so other small windows there could be missing.",
+   "The small windows on the right walls are seen at a steep angle, so their widths are rough.",
+   "The three windows on the right side of the bay are in the photo. The kit cannot measure a slanted wall, so they take the heights of the windows on the bay front, which line up with them in the photo.",
+   "Shrubs hide the sill of the lowest window on the right wing. Its sill follows the other first floor windows.",
+   "The porch steps are below the picture. Their place and slope come from laser returns, and their count is a guess. The posts are open ironwork, drawn as plain bars. The slope of the step rails is read from the photo and their lower ends are a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.8,
+    13.0,
+    35.5
+   ],
+   "A.fr": [
+    -22.8,
+    -11.0,
+    35.5
+   ],
+   "A.bl": [
+    23.2,
+    13.0,
+    35.5
+   ],
+   "A.br": [
+    23.2,
+    -11.0,
+    35.5
+   ],
+   "B.fl": [
+    -6.8,
+    -11.0,
+    35.6
+   ],
+   "B.fr": [
+    -6.8,
+    -15.0,
+    35.6
+   ],
+   "B.bl": [
+    23.2,
+    -11.0,
+    35.6
+   ],
+   "B.br": [
+    23.2,
+    -15.0,
+    35.6
+   ],
+   "c1.fl": [
+    14.9,
+    3.6,
+    38.1
+   ],
+   "c1.fr": [
+    14.9,
+    0.8,
+    38.1
+   ],
+   "c1.bl": [
+    17.2,
+    3.6,
+    38.1
+   ],
+   "c1.br": [
+    17.2,
+    0.8,
+    38.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      864,
+      14,
+      -23.75,
+      -11.3,
+      35.55
+     ],
+     [
+      500,
+      91,
+      -27.4,
+      1.1,
+      35.6
+     ],
+     [
+      361,
+      181,
+      -27.05,
+      8.8,
+      35.6
+     ],
+     [
+      646,
+      127,
+      -23.55,
+      -2.35,
+      35.55
+     ],
+     [
+      1127,
+      260,
+      -7,
+      -15.25,
+      35.6
+     ],
+     [
+      1038,
+      292,
+      -6.95,
+      -11.2,
+      35.55
+     ],
+     [
+      1252,
+      524,
+      23.85,
+      -15.2,
+      35.5
+     ],
+     [
+      812,
+      759,
+      -26.65,
+      -10.95,
+      11.3
+     ],
+     [
+      521,
+      802,
+      -25.95,
+      -1.4,
+      11.25
+     ]
+    ],
+    "edges": [
+     [
+      852,
+      74,
+      876,
+      1182,
+      -22.5,
+      -10.15
+     ],
+     [
+      1111,
+      308,
+      1186,
+      935,
+      -5.75,
+      -14.1
+     ],
+     [
+      512,
+      142,
+      401,
+      1190,
+      -26.35,
+      1.2
+     ],
+     [
+      391,
+      203,
+      238,
+      1170,
+      -25.9,
+      8.4
+     ],
+     [
+      655,
+      175,
+      619,
+      862,
+      -22.8,
+      -2.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     14.9,
+     17.2,
+     0.8,
+     3.6
+    ],
+    "z": [
+     32.5,
+     38.1
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.4,
+     22.4,
+     -10.2,
+     12.05
+    ],
+    "top": 35.48,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.0,
+     0.9,
+     1.0,
+     1.0
+    ],
+    "note": "flat roof, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -5.7,
+     22.4,
+     -14.2,
+     -10.2
+    ],
+    "top": 35.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.0,
+     0.9,
+     0,
+     1.1
+    ],
+    "note": "flat roof, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -22.1,
+      -2.5
+     ],
+     [
+      -22.4,
+      -2.5
+     ],
+     [
+      -26.3,
+      1.2
+     ],
+     [
+      -26.3,
+      8.6
+     ],
+     [
+      -22.4,
+      11.9
+     ],
+     [
+      -22.1,
+      12
+     ]
+    ],
+    "top": 35.5,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch 2 roof",
+    "area": [
+     [
+      -26.65,
+      -10.95
+     ],
+     [
+      -25.95,
+      -1.4
+     ],
+     [
+      -22.2,
+      -1.4
+     ],
+     [
+      -22.2,
+      -10.95
+     ]
+    ],
+    "base": 10.35,
+    "top": {
+     "planes": [
+      [
+       0.282,
+       0,
+       18.8
+      ],
+      [
+       0,
+       0.45,
+       16.3
+      ],
+      [
+       0,
+       -0.45,
+       10.75
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "front slope and two hips fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch 2 floor",
+    "area": [
+     [
+      -25.95,
+      -10.6
+     ],
+     [
+      -25.95,
+      -2.3
+     ],
+     [
+      -22.2,
+      -2.3
+     ],
+     [
+      -22.2,
+      -10.6
+     ]
+    ],
+    "z": [
+     "ground",
+     2
+    ],
+    "material": "concrete",
+    "note": "height from laser returns on the floor",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 2 post",
+    "at": [
+     [
+      -25.7,
+      -10.65
+     ],
+     [
+      -25.7,
+      -9.6
+     ],
+     [
+      -25.7,
+      -3.3
+     ],
+     [
+      -25.7,
+      -2.6
+     ]
+    ],
+    "d": 0.16,
+    "square": true,
+    "z": [
+     1.95,
+     10.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail left",
+    "line": [
+     [
+      -25.7,
+      -2.5,
+      2
+     ],
+     [
+      -22.3,
+      -2.5,
+      2
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail right",
+    "line": [
+     [
+      -25.7,
+      -10.45,
+      2
+     ],
+     [
+      -22.3,
+      -10.45,
+      2
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "line": [
+     [
+      -25.6,
+      -2.6,
+      2
+     ],
+     [
+      -27.9,
+      -2.6,
+      0.4
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "line": [
+     [
+      -25.6,
+      -10.45,
+      2
+     ],
+     [
+      -27.9,
+      -10.45,
+      0.4
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right A small 1",
+    "wall": "right",
+    "at": -10.2,
+    "px": [
+     "photo-0",
+     1014,
+     466,
+     1029,
+     510
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right A small 2",
+    "wall": "right",
+    "at": -10.2,
+    "px": [
+     "photo-0",
+     1034,
+     695,
+     1052,
+     761
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right B low window",
+    "wall": "right",
+    "at": -14.2,
+    "box": [
+     -0.23,
+     2.17,
+     4.6,
+     9.92
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "front",
+    "at": -25.9,
+    "z": 2,
+    "span": [
+     -10.6,
+     -2.4
+    ],
+    "count": 3,
+    "run": 1,
+    "material": "concrete",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "left 1F rear",
+    "wall": "left",
+    "at": 12.05,
+    "box": [
+     18.4,
+     20.8,
+     4.8,
+     10.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2F rear",
+    "wall": "left",
+    "at": 12.05,
+    "box": [
+     18.1,
+     20.7,
+     14.8,
+     20.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 3F rear",
+    "wall": "left",
+    "at": 12.05,
+    "box": [
+     18.1,
+     20.5,
+     24.95,
+     30.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2F middle",
+    "wall": "left",
+    "at": 12.05,
+    "box": [
+     11.4,
+     14.1,
+     15.05,
+     20.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 3F middle",
+    "wall": "left",
+    "at": 12.05,
+    "box": [
+     11.3,
+     13.9,
+     25.1,
+     30.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 1F pair",
+    "wall": "left",
+    "at": 12.05,
+    "box": [
+     2.1,
+     5.2,
+     7.9,
+     10.9
+    ],
+    "panes": 2,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2F pair",
+    "wall": "left",
+    "at": 12.05,
+    "box": [
+     2.1,
+     5.9,
+     17.5,
+     20.7
+    ],
+    "panes": 2,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "left",
+    "at": 12.05,
+    "box": [
+     11.85,
+     13.9,
+     3.1,
+     9.95
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "side door steps",
+    "wall": "left",
+    "at": 12.05,
+    "z": 3.1,
+    "span": [
+     11.4,
+     14.4
+    ],
+    "count": 5,
+    "run": 0.8,
+    "material": "concrete",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d3c8b8",
+   "trim": "#d5d8de",
+   "frame": "#d5d8de",
+   "door": "#7a1f22",
+   "roof": "#8f8f90",
+   "metal": "#2b2a2c",
+   "concrete": "#a79c90"
+  },
+  "openings": [
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      407,
+      283,
+      443,
+      399
+     ],
+     [
+      369,
+      538,
+      406,
+      697
+     ],
+     [
+      329,
+      855,
+      361,
+      1066
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      705,
+      244,
+      774,
+      361
+     ],
+     [
+      698,
+      510,
+      774,
+      678
+     ]
+    ],
+    "door": [
+     [
+      636,
+      884,
+      709,
+      1150
+     ],
+     [
+      757,
+      865,
+      849,
+      1158
+     ]
+    ]
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      1039,
+      409,
+      1105,
+      511
+     ],
+     [
+      1060,
+      630,
+      1136,
+      762
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right B",
+    "px": [
+     [
+      1151,
+      448,
+      1177,
+      556
+     ],
+     [
+      1184,
+      658,
+      1207,
+      783
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "blank": [
+   "right A",
+   "left A"
+  ],
+  "stoop": true,
+  "fill": true
+ }
+}

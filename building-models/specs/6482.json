@@ -1,0 +1,2085 @@
+{
+ "address": "101 Lincoln St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6482,
+ "lot": "80-161",
+ "building_id": "391-26",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765353.0429789289,
+   2960741.820296315
+  ],
+  "x_axis_deg": 67.18914163359405,
+  "z0_navd88_ft": 10.728324999999941
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3752.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:50:17 GMT",
+    "sha256": "701e3ba258227db3d41929a67286de8448900d0b9315f8dc35c1c419576f590b"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3752",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "ALUMNM-VINYL"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "5865"
+     ],
+     [
+      "Year Built",
+      "1820"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1064,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.01,
+   "within_1ft": 0.991,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1064,
+   "covered": 1.0,
+   "median_ft": 0.34,
+   "bias_ft": -0.34,
+   "within_1ft": 0.991,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1800,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 68,
+   "photo": 96,
+   "guess": 90
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2359336575037723,
+    -0.7407557575899595,
+    0.9833175545654348,
+    -52.42838997763102,
+    -21.38573222211026,
+    7.920745248903851,
+    1227.772786465034
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.37419346128658,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "101 Lincoln St",
+  "notes": [
+   "Match: the only building on lot 80-161. The City outline has two slanted front bays at the same places as the photo, and the laser flat roof stands at 35 ft over three floors. The camera was solved from the left bay and corner; the right bay, 40 ft away, and every row of windows then land within about half a foot.",
+   "Photo date unknown; it was on the server by May 2019.",
+   "The roof falls about 0.9 ft from its edges to a drain near the middle.",
+   "Four chimneys or vents on the roof were filed as vegetation in the laser data. They stand well inside the roof."
+  ],
+  "unresolved": [
+   "The left side, right side and back are not in the photo. Their windows are guesses, and so is the brown eave there.",
+   "The far left slant of the left front bay is almost edge-on. A window shows there on the upper floors; its size is repeated from the front of the bay.",
+   "A tree trunk hides most of the first floor window on the right slant of the right front bay. Its right and lower edges follow the window above.",
+   "A few laser returns fall to 18 to 23 ft in a spot about 3 by 4 ft near the middle of the roof, probably a light shaft or skylight. It is not modeled.",
+   "The material of the small rooftop chimneys is a guess.",
+   "The framed picture in the entry gable and the step count are not modeled exactly."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.8,
+    25.7,
+    34.7
+   ],
+   "A.fr": [
+    -18.8,
+    -26.8,
+    34.7
+   ],
+   "A.bl": [
+    16.7,
+    25.7,
+    34.7
+   ],
+   "A.br": [
+    16.7,
+    -26.8,
+    34.7
+   ],
+   "B.fl": [
+    16.7,
+    25.7,
+    35.0
+   ],
+   "B.fr": [
+    16.7,
+    -9.3,
+    35.0
+   ],
+   "B.bl": [
+    20.2,
+    25.7,
+    35.0
+   ],
+   "B.br": [
+    20.2,
+    -9.3,
+    35.0
+   ],
+   "c1.fl": [
+    16.6,
+    9.7,
+    41.6
+   ],
+   "c1.fr": [
+    16.6,
+    6.3,
+    41.6
+   ],
+   "c1.bl": [
+    19.7,
+    9.7,
+    41.6
+   ],
+   "c1.br": [
+    19.7,
+    6.3,
+    41.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      183,
+      194,
+      -18.9,
+      25.6,
+      35.1
+     ],
+     [
+      236,
+      155,
+      -20.7,
+      21.1,
+      35.1
+     ],
+     [
+      348,
+      126,
+      -20.6,
+      14.5,
+      35.1
+     ],
+     [
+      434,
+      138,
+      -18.8,
+      11.6,
+      35.1
+     ],
+     [
+      96,
+      1026,
+      -17.9,
+      24.6,
+      -0.1
+     ]
+    ],
+    "edges": [
+     [
+      214,
+      265,
+      98,
+      948,
+      -17.8,
+      24.6
+     ],
+     [
+      252,
+      185,
+      133,
+      948,
+      -19.7,
+      20.7
+     ],
+     [
+      348,
+      172,
+      241,
+      935,
+      -19.7,
+      14.9
+     ],
+     [
+      1153,
+      25,
+      1163,
+      948,
+      -19.7,
+      -16.4
+     ],
+     [
+      1068,
+      148,
+      1068,
+      985,
+      -17.8,
+      -13.7
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     16.6,
+     19.7,
+     6.3,
+     9.7
+    ],
+    "z": [
+     32.0,
+     41.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -17.8,
+      -25.9
+     ],
+     [
+      -17.8,
+      -3.2
+     ],
+     [
+      -13.8,
+      -3.2
+     ],
+     [
+      -13.8,
+      0.9
+     ],
+     [
+      -17.8,
+      0.9
+     ],
+     [
+      -17.8,
+      24.6
+     ],
+     [
+      -12,
+      24.6
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      -12,
+      -25.9
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.03607,
+       0,
+       34.31
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "note": "four flat facets falling to a middle drain, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      -12,
+      24.6
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      15,
+      24.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0349,
+       34.095
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "note": "four flat facets falling to a middle drain, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "E",
+    "area": [
+     [
+      -12,
+      -25.9
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      15,
+      -25.9
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.03101,
+       34.161
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "note": "four flat facets falling to a middle drain, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      15,
+      24.6
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      15,
+      -25.9
+     ],
+     [
+      16.1,
+      -25.9
+     ],
+     [
+      16.1,
+      -8.4
+     ],
+     [
+      19.5,
+      -8.4
+     ],
+     [
+      19.5,
+      24.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.06385,
+       0,
+       33.811
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "note": "four flat facets falling to a middle drain, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 3",
+    "area": [
+     [
+      -17.3,
+      22.9
+     ],
+     [
+      -17.8,
+      22.9
+     ],
+     [
+      -19.7,
+      20.7
+     ],
+     [
+      -19.7,
+      14.9
+     ],
+     [
+      -17.8,
+      12.1
+     ],
+     [
+      -17.3,
+      12.1
+     ]
+    ],
+    "top": 35.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 4",
+    "area": [
+     [
+      -17.3,
+      -13.7
+     ],
+     [
+      -17.8,
+      -13.7
+     ],
+     [
+      -19.7,
+      -16.4
+     ],
+     [
+      -19.7,
+      -21.3
+     ],
+     [
+      -17.8,
+      -24.4
+     ],
+     [
+      -17.3,
+      -24.4
+     ]
+    ],
+    "top": 35.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -5.4,
+      24.2
+     ],
+     [
+      -5.4,
+      24.6
+     ],
+     [
+      -1.3,
+      26.9
+     ],
+     [
+      4.2,
+      26.9
+     ],
+     [
+      7.9,
+      24.6
+     ],
+     [
+      7.9,
+      24.2
+     ]
+    ],
+    "top": 35.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 2",
+    "area": [
+     [
+      -5.5,
+      -25.5
+     ],
+     [
+      -5.5,
+      -25.9
+     ],
+     [
+      -1.4,
+      -28.3
+     ],
+     [
+      2.9,
+      -28.3
+     ],
+     [
+      6.3,
+      -25.9
+     ],
+     [
+      6.3,
+      -25.5
+     ]
+    ],
+    "top": 35.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "over entry",
+    "area": [
+     -17.8,
+     -13.5,
+     -3.2,
+     0.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.03607,
+       0,
+       34.31
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "base": 11.6,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "hood",
+    "area": [
+     -19.6,
+     -17.8,
+     -5.3,
+     2.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.47,
+       15.611
+      ],
+      [
+       0,
+       -0.47,
+       14.389
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "asphalt",
+    "overhang": 0.25,
+    "base": 12.4,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -13.8,
+    "box": [
+     -3.0,
+     -0.05,
+     3.6,
+     10.8
+    ],
+    "glass_from": 0.45,
+    "note": "left edge and head read from the photo; the right edge is hidden by the recess",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -16.6,
+     -13.8,
+     -3.2,
+     0.9
+    ],
+    "z": [
+     "ground",
+     3.5
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -16.6,
+    "z": 3.5,
+    "span": [
+     -3.1500000000000004,
+     0.85
+    ],
+    "count": 6,
+    "run": 0.85,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry frame left",
+    "area": [
+     -17.95,
+     -17.7,
+     0.9,
+     1.35
+    ],
+    "z": [
+     3.3,
+     11.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry frame right",
+    "area": [
+     -17.95,
+     -17.7,
+     -3.6500000000000004,
+     -3.2
+    ],
+    "z": [
+     3.3,
+     11.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry frame head",
+    "area": [
+     -17.95,
+     -17.7,
+     -3.6500000000000004,
+     1.35
+    ],
+    "z": [
+     11.6,
+     12.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     5.1,
+     7.1,
+     -20.7,
+     -18
+    ],
+    "z": [
+     34.2,
+     40.5
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "note": "laser returns filed as vegetation, well inside the roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 3",
+    "area": [
+     -13.8,
+     -11.5,
+     -12.7,
+     -11.2
+    ],
+    "z": [
+     34.2,
+     40.2
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "note": "laser returns filed as vegetation, well inside the roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 4",
+    "area": [
+     7.6,
+     9.2,
+     17.2,
+     19.7
+    ],
+    "z": [
+     34.2,
+     39
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "note": "laser returns filed as vegetation, well inside the roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 5",
+    "area": [
+     -13.4,
+     -11.8,
+     10.5,
+     11.8
+    ],
+    "z": [
+     34.2,
+     38.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "note": "laser returns filed as vegetation, well inside the roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 1",
+    "area": [
+     [
+      -18.86,
+      -13.36
+     ],
+     [
+      -18.86,
+      11.77
+     ],
+     [
+      -18.41,
+      11.91
+     ],
+     [
+      -18.41,
+      -13.5
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 2",
+    "area": [
+     [
+      -18.86,
+      11.77
+     ],
+     [
+      -20.74,
+      14.69
+     ],
+     [
+      -20.29,
+      14.82
+     ],
+     [
+      -18.41,
+      11.91
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 3",
+    "area": [
+     [
+      -20.74,
+      14.69
+     ],
+     [
+      -20.76,
+      20.73
+     ],
+     [
+      -20.31,
+      20.66
+     ],
+     [
+      -20.29,
+      14.82
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 4",
+    "area": [
+     [
+      -20.76,
+      20.73
+     ],
+     [
+      -20.57,
+      21.31
+     ],
+     [
+      -20.17,
+      21.08
+     ],
+     [
+      -20.31,
+      20.66
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 5",
+    "area": [
+     [
+      -20.57,
+      21.31
+     ],
+     [
+      -18.86,
+      23.29
+     ],
+     [
+      -18.41,
+      23.12
+     ],
+     [
+      -20.17,
+      21.08
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 6",
+    "area": [
+     [
+      -18.86,
+      23.29
+     ],
+     [
+      -18.84,
+      24.81
+     ],
+     [
+      -18.39,
+      24.67
+     ],
+     [
+      -18.41,
+      23.12
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 7",
+    "area": [
+     [
+      -18.84,
+      24.81
+     ],
+     [
+      -18.39,
+      25.48
+     ],
+     [
+      -18.1,
+      25.1
+     ],
+     [
+      -18.39,
+      24.67
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 8",
+    "area": [
+     [
+      -18.39,
+      25.48
+     ],
+     [
+      -17.83,
+      25.66
+     ],
+     [
+      -17.76,
+      25.21
+     ],
+     [
+      -18.1,
+      25.1
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 9",
+    "area": [
+     [
+      -17.83,
+      25.66
+     ],
+     [
+      -5.68,
+      25.66
+     ],
+     [
+      -5.56,
+      25.21
+     ],
+     [
+      -17.76,
+      25.21
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 10",
+    "area": [
+     [
+      -5.68,
+      25.66
+     ],
+     [
+      -1.52,
+      27.94
+     ],
+     [
+      -1.4,
+      27.49
+     ],
+     [
+      -5.56,
+      25.21
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 11",
+    "area": [
+     [
+      -1.52,
+      27.94
+     ],
+     [
+      4.22,
+      27.96
+     ],
+     [
+      4.1,
+      27.51
+     ],
+     [
+      -1.4,
+      27.49
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 12",
+    "area": [
+     [
+      4.22,
+      27.96
+     ],
+     [
+      8.2,
+      25.66
+     ],
+     [
+      8.08,
+      25.21
+     ],
+     [
+      4.1,
+      27.51
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 13",
+    "area": [
+     [
+      8.2,
+      25.66
+     ],
+     [
+      19.53,
+      25.66
+     ],
+     [
+      19.41,
+      25.21
+     ],
+     [
+      8.08,
+      25.21
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 14",
+    "area": [
+     [
+      19.53,
+      25.66
+     ],
+     [
+      20.38,
+      25.19
+     ],
+     [
+      20.01,
+      24.88
+     ],
+     [
+      19.41,
+      25.21
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 15",
+    "area": [
+     [
+      20.38,
+      25.19
+     ],
+     [
+      20.56,
+      24.63
+     ],
+     [
+      20.11,
+      24.56
+     ],
+     [
+      20.01,
+      24.88
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 16",
+    "area": [
+     [
+      20.56,
+      24.63
+     ],
+     [
+      20.56,
+      -8.5
+     ],
+     [
+      20.11,
+      -8.41
+     ],
+     [
+      20.11,
+      24.56
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 17",
+    "area": [
+     [
+      20.56,
+      -8.5
+     ],
+     [
+      20.32,
+      -9.07
+     ],
+     [
+      19.96,
+      -8.77
+     ],
+     [
+      20.11,
+      -8.41
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 18",
+    "area": [
+     [
+      20.32,
+      -9.07
+     ],
+     [
+      19.81,
+      -9.42
+     ],
+     [
+      19.67,
+      -8.97
+     ],
+     [
+      19.96,
+      -8.77
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 19",
+    "area": [
+     [
+      19.81,
+      -9.42
+     ],
+     [
+      17.16,
+      -9.46
+     ],
+     [
+      16.71,
+      -9.02
+     ],
+     [
+      19.67,
+      -8.97
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 20",
+    "area": [
+     [
+      17.16,
+      -9.46
+     ],
+     [
+      17.16,
+      -25.93
+     ],
+     [
+      16.71,
+      -25.81
+     ],
+     [
+      16.71,
+      -9.02
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 21",
+    "area": [
+     [
+      17.16,
+      -25.93
+     ],
+     [
+      16.69,
+      -26.78
+     ],
+     [
+      16.38,
+      -26.41
+     ],
+     [
+      16.71,
+      -25.81
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 22",
+    "area": [
+     [
+      16.69,
+      -26.78
+     ],
+     [
+      16.13,
+      -26.96
+     ],
+     [
+      16.06,
+      -26.51
+     ],
+     [
+      16.38,
+      -26.41
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 23",
+    "area": [
+     [
+      16.13,
+      -26.96
+     ],
+     [
+      6.64,
+      -26.96
+     ],
+     [
+      6.5,
+      -26.51
+     ],
+     [
+      16.06,
+      -26.51
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 24",
+    "area": [
+     [
+      6.64,
+      -26.96
+     ],
+     [
+      3.22,
+      -29.31
+     ],
+     [
+      3.08,
+      -28.86
+     ],
+     [
+      6.5,
+      -26.51
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 25",
+    "area": [
+     [
+      3.22,
+      -29.31
+     ],
+     [
+      -1.43,
+      -29.36
+     ],
+     [
+      -1.31,
+      -28.91
+     ],
+     [
+      3.08,
+      -28.86
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 26",
+    "area": [
+     [
+      -1.43,
+      -29.36
+     ],
+     [
+      -5.79,
+      -26.96
+     ],
+     [
+      -5.67,
+      -26.51
+     ],
+     [
+      -1.31,
+      -28.91
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 27",
+    "area": [
+     [
+      -5.79,
+      -26.96
+     ],
+     [
+      -17.83,
+      -26.96
+     ],
+     [
+      -17.75,
+      -26.51
+     ],
+     [
+      -5.67,
+      -26.51
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 28",
+    "area": [
+     [
+      -17.83,
+      -26.96
+     ],
+     [
+      -18.47,
+      -26.72
+     ],
+     [
+      -18.17,
+      -26.35
+     ],
+     [
+      -17.75,
+      -26.51
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 29",
+    "area": [
+     [
+      -18.47,
+      -26.72
+     ],
+     [
+      -18.84,
+      -26.11
+     ],
+     [
+      -18.39,
+      -25.98
+     ],
+     [
+      -18.17,
+      -26.35
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 30",
+    "area": [
+     [
+      -18.84,
+      -26.11
+     ],
+     [
+      -18.86,
+      -24.7
+     ],
+     [
+      -18.41,
+      -24.58
+     ],
+     [
+      -18.39,
+      -25.98
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 31",
+    "area": [
+     [
+      -18.86,
+      -24.7
+     ],
+     [
+      -20.76,
+      -21.32
+     ],
+     [
+      -20.31,
+      -21.21
+     ],
+     [
+      -18.41,
+      -24.58
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 32",
+    "area": [
+     [
+      -20.76,
+      -21.32
+     ],
+     [
+      -20.74,
+      -16.18
+     ],
+     [
+      -20.29,
+      -16.32
+     ],
+     [
+      -20.31,
+      -21.21
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "eave 33",
+    "area": [
+     [
+      -20.74,
+      -16.18
+     ],
+     [
+      -18.86,
+      -13.36
+     ],
+     [
+      -18.41,
+      -13.5
+     ],
+     [
+      -20.29,
+      -16.32
+     ]
+    ],
+    "z": [
+     34.2,
+     35.15
+    ],
+    "material": "asphalt",
+    "note": "brown metal eave, seen on the front",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#e6e4bd",
+   "trim": "#eeedd6",
+   "frame": "#dfe1e2",
+   "door": "#6a6a66",
+   "brick": "#8c4526",
+   "asphalt": "#4b3831",
+   "roof": "#8a8a88"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      513,
+      240,
+      543,
+      372
+     ],
+     [
+      652,
+      212,
+      693,
+      345
+     ],
+     [
+      736,
+      197,
+      773,
+      332
+     ],
+     [
+      895,
+      164,
+      951,
+      316
+     ],
+     [
+      489,
+      474,
+      518,
+      625
+     ],
+     [
+      633,
+      462,
+      672,
+      613
+     ],
+     [
+      714,
+      446,
+      756,
+      613
+     ],
+     [
+      889,
+      441,
+      942,
+      609
+     ],
+     [
+      454,
+      738,
+      487,
+      898
+     ],
+     [
+      870,
+      738,
+      929,
+      929
+     ]
+    ],
+    "trim": "sill",
+    "sill": "asphalt",
+    "door": []
+   },
+   {
+    "on": "front bay 3",
+    "px": [
+     [
+      266,
+      265,
+      305,
+      394
+     ],
+     [
+      234,
+      495,
+      273,
+      625
+     ],
+     [
+      191,
+      732,
+      230,
+      878
+     ],
+     [
+      369,
+      254,
+      396,
+      384
+     ],
+     [
+      335,
+      489,
+      362,
+      628
+     ],
+     [
+      302,
+      735,
+      329,
+      889
+     ]
+    ],
+    "trim": "sill",
+    "sill": "asphalt",
+    "door": []
+   },
+   {
+    "on": "front bay 4",
+    "px": [
+     [
+      1193,
+      84,
+      1314,
+      236
+     ],
+     [
+      1201,
+      384,
+      1332,
+      576
+     ],
+     [
+      1202,
+      726,
+      1338,
+      942
+     ],
+     [
+      1088,
+      123,
+      1134,
+      271
+     ],
+     [
+      1095,
+      396,
+      1137,
+      585
+     ],
+     [
+      1093,
+      738,
+      1136,
+      935
+     ],
+     [
+      1380,
+      55,
+      1450,
+      231
+     ],
+     [
+      1403,
+      375,
+      1473,
+      576
+     ],
+     [
+      1434,
+      738,
+      1499,
+      938
+     ]
+    ],
+    "trim": "sill",
+    "sill": "asphalt",
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "trim": "sill",
+    "sill": "asphalt"
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -6,
+     3.0
+    ],
+    "color": "#8c4526"
+   },
+   {
+    "on": "bay 3",
+    "z": [
+     -6,
+     3.0
+    ],
+    "color": "#8c4526"
+   },
+   {
+    "on": "bay 4",
+    "z": [
+     -6,
+     3.0
+    ],
+    "color": "#8c4526"
+   },
+   {
+    "on": "B",
+    "z": [
+     -6,
+     3.0
+    ],
+    "color": "#8c4526"
+   },
+   {
+    "on": "C",
+    "z": [
+     -6,
+     3.0
+    ],
+    "color": "#8c4526"
+   },
+   {
+    "on": "E",
+    "z": [
+     -6,
+     3.0
+    ],
+    "color": "#8c4526"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -6,
+     3.0
+    ],
+    "color": "#8c4526"
+   },
+   {
+    "on": "bay 2",
+    "z": [
+     -6,
+     3.0
+    ],
+    "color": "#8c4526"
+   }
+  ],
+  "blank": [
+   "left bay 2",
+   "right bay 1",
+   "left E",
+   "right C",
+   "left A",
+   "right A",
+   "left bay 3",
+   "right bay 3",
+   "left bay 4",
+   "right bay 4"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

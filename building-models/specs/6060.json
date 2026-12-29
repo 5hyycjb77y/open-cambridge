@@ -1,0 +1,521 @@
+{
+ "address": "284 Norfolk St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6060,
+ "lot": "85-76",
+ "building_id": "385-61",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765048.188309409,
+   2960441.394944368
+  ],
+  "x_axis_deg": -24.91898618300117,
+  "z0_navd88_ft": 12.532783333333125
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4112.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:40:53 GMT",
+    "sha256": "e827befd5e5e3c05928932c14021fadaeed2093f6ef270ddcaeec37249334e3a"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/4100.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:39:07 GMT",
+    "sha256": "5ef6d5d1bad5f8e809453ef25711633e0363bf3eda2f77dfa476dea3da455e02"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4112",
+    "exterior": [
+     [
+      "Style",
+      "OFFICE"
+     ],
+     [
+      "Occupancy",
+      "RETAIL-STORE"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1260"
+     ],
+     [
+      "Year Built",
+      "1982"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 660,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": 0.04,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 660,
+   "covered": 1.0,
+   "median_ft": 0.91,
+   "bias_ft": -0.91,
+   "within_1ft": 0.676,
+   "over_3ft": 0.02
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1314,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 11,
+   "guess": 2
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2436968713094712,
+    -0.9762212961500634,
+    1.0663143164561422,
+    -99.65485587585017,
+    19.585467698804134,
+    7.095477236491055,
+    1286.1993163849538
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.003614072023346,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "284 Norfolk St",
+  "notes": [
+   "Match: photo-0 is taken from Norfolk St over a parking lot. The one-story brick building across the back of the lot, with a blue door and a wall sign, is this row. The glass storefront at the left with the overhanging roof is a different building (row 6160, 141-143 Hampshire St), and the tall brick corner at the far left is row 6263.",
+   "The camera was solved only from nine roof corners of four other buildings (rows 6263, 6068, 6034 and 6024), with a median miss of 3 px. This building was not used. Its roof edge then reads 14.1 to 14.4 ft on the City wall line, against 13.5 to 14.4 ft in the laser, and its north corner reads within 1 ft of the City corner.",
+   "The City address list gives 139 Hampshire St for this building. The property record says 284 Norfolk St for the whole lot."
+  ],
+  "unresolved": [
+   "Only about 40 ft of the west wall is visible. Its south end, the slanted Hampshire St end, the east side and the north side are unseen. They are drawn plain because nothing is known, not because they are known to be blank.",
+   "The feet of the two narrow windows are partly behind parked cars and shrubs.",
+   "Edge heights on the east and north are guesses.",
+   "What the two roof boxes are is unknown. Only their size comes from the laser."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.8,
+    31.8,
+    13.1
+   ],
+   "A.fr": [
+    -10.8,
+    -26.7,
+    13.1
+   ],
+   "A.bl": [
+    9.7,
+    31.8,
+    13.5
+   ],
+   "A.br": [
+    9.7,
+    -26.7,
+    13.5
+   ],
+   "c1.fl": [
+    -7.1,
+    30.2,
+    16.1
+   ],
+   "c1.fr": [
+    -7.1,
+    27.5,
+    16.1
+   ],
+   "c1.bl": [
+    -2.4,
+    30.2,
+    16.1
+   ],
+   "c1.br": [
+    -2.4,
+    27.5,
+    16.1
+   ],
+   "c2.fl": [
+    5.5,
+    8.8,
+    16.7
+   ],
+   "c2.fr": [
+    5.5,
+    5.7,
+    16.7
+   ],
+   "c2.bl": [
+    9.4,
+    8.8,
+    16.7
+   ],
+   "c2.br": [
+    9.4,
+    5.7,
+    16.7
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      946,
+      441,
+      31.8,
+      36.3,
+      35.2
+     ],
+     [
+      795,
+      447,
+      31.6,
+      51.6,
+      35.2
+     ],
+     [
+      780,
+      461,
+      37.5,
+      55.3,
+      35.2
+     ],
+     [
+      985,
+      488,
+      41.7,
+      33.1,
+      31.5
+     ],
+     [
+      1246,
+      476,
+      41.8,
+      5.5,
+      31.5
+     ],
+     [
+      1426,
+      516,
+      21.2,
+      -7.7,
+      24.2
+     ],
+     [
+      1461,
+      509,
+      18.5,
+      -9.4,
+      24.2
+     ],
+     [
+      1569,
+      507,
+      18.9,
+      -17.6,
+      24.2
+     ],
+     [
+      63,
+      81,
+      -12.8,
+      104.8,
+      59.9
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      9.5,
+      31.7
+     ],
+     [
+      11,
+      -35.8
+     ],
+     [
+      -10.4,
+      -26.7
+     ],
+     [
+      -11,
+      31.7
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0282,
+       0,
+       13.3
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "slightly tilted flat roof, plane fitted to laser returns; outline from the City footprint",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "coping west",
+    "area": [
+     [
+      -11.2,
+      31.9
+     ],
+     [
+      -10.2,
+      31.9
+     ],
+     [
+      -9.6,
+      -27
+     ],
+     [
+      -10.6,
+      -27
+     ]
+    ],
+    "z": [
+     12.75,
+     13.75
+    ],
+    "material": "trim",
+    "note": "dark metal edge in the photo; height between the laser edge returns (13.5) and the photo (14.2)",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "coping south end",
+    "area": [
+     [
+      -10.6,
+      -27
+     ],
+     [
+      11.2,
+      -36.2
+     ],
+     [
+      11.2,
+      -35
+     ],
+     [
+      -10.2,
+      -25.8
+     ]
+    ],
+    "z": [
+     12.75,
+     14.4
+    ],
+    "material": "trim",
+    "note": "raised edge, laser returns at 14.4 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "coping east",
+    "area": [
+     [
+      9.7,
+      31.9
+     ],
+     [
+      8.9,
+      31.9
+     ],
+     [
+      10.3,
+      -35.6
+     ],
+     [
+      11.2,
+      -35.8
+     ]
+    ],
+    "z": [
+     13.2,
+     13.9
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "coping north",
+    "area": [
+     -11.2,
+     9.7,
+     31.1,
+     31.9
+    ],
+    "z": [
+     12.75,
+     13.8
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 1",
+    "area": [
+     -6.9,
+     -2.6,
+     27.7,
+     30.2
+    ],
+    "z": [
+     12.5,
+     16
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof unit 2",
+    "area": [
+     5.4,
+     9.4,
+     5.8,
+     8.9
+    ],
+    "z": [
+     12.8,
+     16.6
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "wall sign",
+    "area": [
+     -11.25,
+     -10.8,
+     -2.7,
+     4.9
+    ],
+    "z": [
+     10.9,
+     13
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "blue door",
+    "wall": "front",
+    "at": -10.75,
+    "px": [
+     "photo-0",
+     1110,
+     690,
+     1161,
+     801
+    ],
+    "glass_from": 0.9,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#7a4a42",
+   "trim": "#3c3a3c",
+   "frame": "#3c3a3c",
+   "door": "#2c3a63",
+   "roof": "#8b8a8a",
+   "panel": "#e4e6ea"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      1314,
+      672,
+      1348,
+      762
+     ],
+     [
+      1480,
+      672,
+      1515,
+      757
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

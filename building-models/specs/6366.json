@@ -1,0 +1,826 @@
+{
+ "address": "494 Cambridge St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6366,
+ "lot": "23-136",
+ "building_id": "432-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768441.0591182808,
+   2960655.4749997277
+  ],
+  "x_axis_deg": -99.62159741695172,
+  "z0_navd88_ft": 16.01046666666665
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0154/100_0033_154540.JPG",
+    "taken": "2024-12-23",
+    "server_date": "Mon, 23 Dec 2024 18:43:06 GMT",
+    "sha256": "5f40466b90ca61ece365e38586c2c62bc576307968e5ccbcc0d927980cc1f067"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1123",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-4-8-APT"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "ASBSTOS-SHNG"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,119"
+     ],
+     [
+      "Year Built",
+      "1890"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1214,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.01,
+   "within_1ft": 0.986,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1214,
+   "covered": 1.0,
+   "median_ft": 0.4,
+   "bias_ft": -0.3,
+   "within_1ft": 0.791,
+   "over_3ft": 0.03
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1378,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 46,
+   "guess": 3
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.803191331276101,
+    2.376234930095579,
+    -2.767262719562542,
+    -93.48838422295613,
+    18.302129714455948,
+    5.17046292997591,
+    2380.6975389945082
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.9416022052991995,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "494 Cambridge St",
+  "notes": [
+   "Match: the doors read 494A and 494B, and the City address table gives both numbers to building 432-3. The photo, stamped 2024/12/23, shows a front gable with a lower gabled wing behind it, a deeper left eave and a shed dormer on the left slope, as in the laser. One camera puts the front eave ends and the far eave ends of both parts, 36 and 66 ft back, within about 6 read pixels of their laser places.",
+   "Check of the camera low down: with only roof corners used, the door sill comes out at 0.5 ft and the foot of the front at the laser ground, and the eye height is 5 ft."
+  ],
+  "unresolved": [
+   "Tree branches cross the whole front and hide the head of the attic window and part of the left upper window. A trunk hides the right edge of door 494B and a car hides its foot.",
+   "The left wall is seen at a steep angle. Its five windows are placed within about 2 ft along the wall, and their widths are guesses. The ground floor there has more dark openings that cannot be told apart.",
+   "The right side, the back and the faces of the dormers are not visible. Any windows there are unseen, not known to be blank. The siding of the right side, back and rear dormers is carried over from the left side.",
+   "The rear porch roof was measured by the laser but is missing from the City outline. Its posts are guesses.",
+   "Snow and glare hide the roof color, which is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -32.1,
+    11.1,
+    23.8
+   ],
+   "A.fr": [
+    -32.1,
+    -11.9,
+    23.1
+   ],
+   "A.bl": [
+    6.9,
+    11.1,
+    23.8
+   ],
+   "A.br": [
+    6.9,
+    -11.9,
+    23.1
+   ],
+   "A.r0": [
+    -32.1,
+    -0.1,
+    31.5
+   ],
+   "A.r1": [
+    6.9,
+    -0.1,
+    31.5
+   ],
+   "B.fl": [
+    6.9,
+    11.1,
+    19.3
+   ],
+   "B.fr": [
+    6.9,
+    -11.9,
+    19.0
+   ],
+   "B.bl": [
+    32.9,
+    11.1,
+    19.3
+   ],
+   "B.br": [
+    32.9,
+    -11.9,
+    19.0
+   ],
+   "B.r0": [
+    6.9,
+    -0.1,
+    26.3
+   ],
+   "B.r1": [
+    32.9,
+    -0.1,
+    26.3
+   ],
+   "d1.fl": [
+    21.8,
+    10.6,
+    23.6
+   ],
+   "d1.fr": [
+    21.8,
+    3.7,
+    23.6
+   ],
+   "d1.bl": [
+    28.6,
+    10.6,
+    23.7
+   ],
+   "d1.br": [
+    28.6,
+    3.7,
+    23.7
+   ],
+   "d1.r0": [
+    25.2,
+    3.7,
+    25.7
+   ],
+   "d1.r1": [
+    25.2,
+    10.6,
+    25.7
+   ],
+   "d2.fl": [
+    6.8,
+    10.8,
+    24.8
+   ],
+   "d2.fr": [
+    6.8,
+    2.9,
+    24.8
+   ],
+   "d2.bl": [
+    12.1,
+    10.8,
+    23.8
+   ],
+   "d2.br": [
+    12.1,
+    2.9,
+    23.8
+   ],
+   "d2.r0": [
+    8.5,
+    2.9,
+    25.7
+   ],
+   "d2.r1": [
+    8.5,
+    10.8,
+    25.7
+   ],
+   "d3.fl": [
+    -6.5,
+    11.4,
+    27.3
+   ],
+   "d3.fr": [
+    -6.5,
+    4.5,
+    29.4
+   ],
+   "d3.bl": [
+    -2.0,
+    11.4,
+    27.3
+   ],
+   "d3.br": [
+    -2.0,
+    4.5,
+    29.4
+   ],
+   "d3.r0": [
+    -6.5,
+    4.8,
+    29.3
+   ],
+   "d3.r1": [
+    -2.0,
+    4.8,
+    29.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      373,
+      240,
+      -32.6,
+      12.4,
+      23.0
+     ],
+     [
+      1218,
+      308,
+      -32.6,
+      -12.1,
+      23.3
+     ],
+     [
+      271,
+      498,
+      3.4,
+      12.4,
+      22.4
+     ],
+     [
+      219,
+      671,
+      33.2,
+      12.0,
+      18.4
+     ]
+    ],
+    "edges": [
+     [
+      404,
+      542,
+      398,
+      935,
+      -31.6,
+      10.65
+     ],
+     [
+      1167,
+      418,
+      1170,
+      658,
+      -31.6,
+      -11.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -31.6,
+     3.1,
+     -11.1,
+     10.65
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.017,
+       -0.729,
+       31.519
+      ],
+      [
+       -0.015,
+       0.723,
+       31.565
+      ]
+     ]
+    },
+    "overhang": [
+     1,
+     0.3,
+     1.7,
+     1
+    ],
+    "material": "shingle",
+    "roof": "roof",
+    "note": "front gable, each slope fitted to its own laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     2.8,
+     32.4,
+     -11.1,
+     10.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.005,
+       -0.662,
+       26.38
+      ],
+      [
+       0,
+       0.663,
+       26.7
+      ]
+     ]
+    },
+    "overhang": [
+     0,
+     0.7,
+     1.5,
+     1
+    ],
+    "material": "wood",
+    "roof": "roof",
+    "note": "lower rear gable, each slope fitted to its own laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "shed dormer",
+    "area": [
+     -7,
+     -2,
+     1.3,
+     10.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.319,
+       30.92
+      ]
+     ]
+    },
+    "overhang": [
+     0.2,
+     0.2,
+     0.8,
+     0
+    ],
+    "material": "shingle",
+    "roof": "roof",
+    "base": 23.5,
+    "note": "shed dormer, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "gable dormer 1",
+    "area": [
+     5.1,
+     12.8,
+     0.8,
+     9.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.743,
+       0,
+       19.76
+      ],
+      [
+       -0.808,
+       0,
+       33.2
+      ]
+     ]
+    },
+    "overhang": [
+     0.2,
+     0.2,
+     0.3,
+     0
+    ],
+    "material": "wood",
+    "roof": "roof",
+    "base": 19,
+    "note": "slopes from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "gable dormer 2",
+    "area": [
+     21.6,
+     29.3,
+     0.8,
+     9.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.807,
+       0,
+       5.85
+      ],
+      [
+       -0.652,
+       0,
+       42.35
+      ]
+     ]
+    },
+    "overhang": [
+     0.2,
+     0.2,
+     0.3,
+     0
+    ],
+    "material": "wood",
+    "roof": "roof",
+    "base": 19,
+    "note": "slopes from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front base",
+    "area": [
+     -32.05,
+     -30.5,
+     -11.5,
+     10.8
+    ],
+    "top": 11.6,
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "note": "stucco front of the ground floor, slightly proud of the wall above",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front ledge",
+    "area": [
+     -32.5,
+     -31.5,
+     -11.8,
+     10.95
+    ],
+    "z": [
+     11.3,
+     11.8
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door head B",
+    "area": [
+     -32.2,
+     -31.9,
+     6.8,
+     9.4
+    ],
+    "z": [
+     7.1,
+     7.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door head A",
+    "area": [
+     -32.2,
+     -31.9,
+     -1.6,
+     1.1
+    ],
+    "z": [
+     7.1,
+     7.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     27.3,
+     29.1,
+     -1.6,
+     -0.2
+    ],
+    "z": [
+     25,
+     29.4
+    ],
+    "material": "brick",
+    "note": "three laser returns only",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear porch roof",
+    "area": [
+     32.3,
+     35.9,
+     -7.6,
+     8.7
+    ],
+    "z": [
+     9,
+     9.5
+    ],
+    "material": "roof",
+    "note": "low roof along the back at 9.1 to 9.7 ft; not in the City outline",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear porch posts",
+    "at": [
+     [
+      35.5,
+      -7.2
+     ],
+     [
+      35.5,
+      0.5
+     ],
+     [
+      35.5,
+      8.3
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     2,
+     9.1
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left window 1",
+    "wall": "left",
+    "at": 10.65,
+    "box": [
+     -16.2,
+     -13.2,
+     14.5,
+     18.7
+    ],
+    "note": "seen at a steep angle, set in feet",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window 2",
+    "wall": "left",
+    "at": 10.65,
+    "box": [
+     -0.3,
+     2.5,
+     15.5,
+     19.2
+    ],
+    "note": "seen at a steep angle, set in feet",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window 3",
+    "wall": "left",
+    "at": 10.4,
+    "box": [
+     9.7,
+     12.7,
+     12.8,
+     17.3
+    ],
+    "note": "seen at a steep angle, set in feet",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window 4",
+    "wall": "left",
+    "at": 10.4,
+    "box": [
+     21.8,
+     24.8,
+     12.9,
+     17.6
+    ],
+    "note": "seen at a steep angle, set in feet",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window 5",
+    "wall": "left",
+    "at": 10.65,
+    "box": [
+     -7,
+     -4.4,
+     4.4,
+     7.8
+    ],
+    "note": "seen at a steep angle, set in feet; the sill is hidden by a car",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#5d6474",
+   "wood": "#cfc9b4",
+   "trim": "#e9ebee",
+   "frame": "#e6e8ea",
+   "door": "#e4e6ea",
+   "roof": "#77767a",
+   "concrete": "#8f877c",
+   "brick": "#8a5a4a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      761,
+      135,
+      881,
+      331
+     ],
+     [
+      524,
+      421,
+      654,
+      619
+     ],
+     [
+      761,
+      423,
+      884,
+      630
+     ],
+     [
+      1009,
+      443,
+      1122,
+      638
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front front base",
+    "px": [
+     [
+      598,
+      834,
+      742,
+      946
+     ],
+     [
+      900,
+      839,
+      1033,
+      946
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front front base",
+    "door": [
+     [
+      470,
+      854,
+      558,
+      1093
+     ],
+     [
+      778,
+      858,
+      865,
+      1104
+     ]
+    ],
+    "px": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     11.6
+    ],
+    "color": "#8a7664",
+    "wall": "left"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     9.3
+    ],
+    "color": "#8a7664",
+    "wall": "left"
+   }
+  ],
+  "blank": [
+   "right A",
+   "right B",
+   "back B",
+   "left shed dormer",
+   "left gable dormer 1",
+   "left gable dormer 2"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

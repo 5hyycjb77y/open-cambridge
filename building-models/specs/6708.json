@@ -1,0 +1,887 @@
+{
+ "address": "91 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6708,
+ "lot": "22-60",
+ "building_id": "393-32",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769159.7168266288,
+   2960906.4989340995
+  ],
+  "x_axis_deg": 80.63258935879996,
+  "z0_navd88_ft": 17.74930833333323
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/188530.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:26:08 GMT",
+    "sha256": "ab7708bb8816d28064b70e9a5f508d31a9b14de5948d012c64f66853eec9c786"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/188530",
+    "exterior": [
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1116"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1276,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.02,
+   "within_1ft": 0.993,
+   "over_3ft": 0.005,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1276,
+   "covered": 1.0,
+   "median_ft": 0.42,
+   "bias_ft": -0.38,
+   "within_1ft": 0.94,
+   "over_3ft": 0.013
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 977,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "photo": 70
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8179377963757613,
+    -1.5639505244248253,
+    1.7046013241704714,
+    -42.27980392749529,
+    24.28473387720212,
+    4.196619624509451,
+    1221.3108268219303
+   ],
+   "size": [
+    1600,
+    1194
+   ],
+   "median_px": 8.033842976512311,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "91 Gore St",
+  "notes": [
+   "Match: rows 6708, 6757 and 6763 share this photo. It shows row 6708 (building 393-32, 89 and 91 Gore St). The house is 32 ft wide with its long side to the street, a driveway on its left and a white gabled house close on its right, as in the City outline. Row 6757 (93 Gore St) is a narrow house, 22 ft wide and 60 ft deep, across the driveway and out of the picture. Row 6763 (91R Gore St) is the yellow house at the far left edge, about 23 ft behind.",
+   "The camera was solved from two eave corners and three wall corners of this house plus the left ridge end and two eave corners of the house behind (row 6763), all from laser heights and City outlines. The median miss is 8 px in a 1600 px photo. The windows were not used and come out level: sills at 4.8 and 14.4 ft, heads at 11.2 and 20 to 21 ft.",
+   "The laser shows a wide low-roofed dormer on the back slope. The street photo hides it. The February 2021 copy of the photo is the same picture as the May 2019 one."
+  ],
+  "unresolved": [
+   "The right side and the back, with the back dormer, are not in the photo. They are left plain, which does not mean they have no windows.",
+   "The left side is seen at a sharp angle in deep shade. The window heights there are good to about half a foot and their widths to about a foot. The top of the attic window is cut off by the photo, so it is placed in feet with a guessed height.",
+   "The two entry doors stand behind the porch posts, so they are placed in feet from the parts that show. The left stair is hidden by shrubs and copied from the right one.",
+   "The small basement windows, the iron fence, granite posts and the wall lamp are left out. The foundation is in deep shade and its color is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.7,
+    16.3,
+    22.6
+   ],
+   "A.fr": [
+    -15.7,
+    -16.2,
+    22.6
+   ],
+   "A.bl": [
+    6.3,
+    16.3,
+    29.1
+   ],
+   "A.br": [
+    6.3,
+    -16.2,
+    29.1
+   ],
+   "A.r0": [
+    0.0,
+    -16.2,
+    33.1
+   ],
+   "A.r1": [
+    0.0,
+    16.3,
+    33.1
+   ],
+   "B.fl": [
+    6.3,
+    9.8,
+    31.9
+   ],
+   "B.fr": [
+    6.3,
+    -16.2,
+    31.9
+   ],
+   "B.bl": [
+    15.8,
+    9.8,
+    30.2
+   ],
+   "B.br": [
+    15.8,
+    -16.2,
+    30.2
+   ],
+   "C.fl": [
+    6.3,
+    16.3,
+    27.6
+   ],
+   "C.fr": [
+    6.3,
+    9.8,
+    27.6
+   ],
+   "C.bl": [
+    15.8,
+    16.3,
+    21.8
+   ],
+   "C.br": [
+    15.8,
+    9.8,
+    21.8
+   ],
+   "C.r0": [
+    6.9,
+    9.8,
+    27.9
+   ],
+   "C.r1": [
+    6.9,
+    16.3,
+    27.9
+   ],
+   "d1.fl": [
+    2.6,
+    8.2,
+    32.5
+   ],
+   "d1.fr": [
+    2.6,
+    -7.8,
+    32.5
+   ],
+   "d1.bl": [
+    6.7,
+    8.2,
+    32.0
+   ],
+   "d1.br": [
+    6.7,
+    -7.8,
+    32.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1302,
+      230,
+      -16.7,
+      -17.1,
+      22.0
+     ],
+     [
+      164,
+      282,
+      16.2,
+      17.0,
+      21.8
+     ],
+     [
+      95,
+      337,
+      50,
+      17.2,
+      28.1
+     ],
+     [
+      98,
+      401,
+      37.7,
+      17.2,
+      21.4
+     ],
+     [
+      69,
+      460,
+      62.3,
+      17.0,
+      21.2
+     ]
+    ],
+    "edges": [
+     [
+      415,
+      2,
+      394,
+      800,
+      -15.2,
+      16.1
+     ],
+     [
+      1262,
+      265,
+      1276,
+      683,
+      -15.2,
+      -16.1
+     ],
+     [
+      201,
+      295,
+      181,
+      738,
+      15.2,
+      16.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -15.2,
+     15.2,
+     -16.1,
+     16.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.683,
+       0,
+       33.25
+      ],
+      [
+       -0.7,
+       0,
+       32.87
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.2,
+     1.0,
+     0.9,
+     0.9
+    ],
+    "note": "main gable roof, planes from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer back",
+    "area": [
+     -0.5,
+     15.25,
+     -7.95,
+     8.25
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.16,
+       0,
+       33.03
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.3,
+     0.3
+    ],
+    "base": 21,
+    "note": "wide back dormer with a low roof, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -18.7,
+     -15,
+     -6.8,
+     5.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.32,
+       0,
+       18.2
+      ],
+      [
+       0,
+       -0.5,
+       15.3
+      ],
+      [
+       0,
+       0.5,
+       15.75
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 11.7,
+    "note": "height and size from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch beam",
+    "area": [
+     -18.0,
+     -15,
+     -5.5,
+     4.6
+    ],
+    "z": [
+     10.6,
+     11.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -17.4,
+      4.1
+     ],
+     [
+      -17.4,
+      -0.35
+     ],
+     [
+      -17.4,
+      -5.0
+     ]
+    ],
+    "d": 0.95,
+    "z": [
+     2.8,
+     10.7
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch pilasters",
+    "at": [
+     [
+      -15.25,
+      4.1
+     ],
+     [
+      -15.25,
+      -0.35
+     ],
+     [
+      -15.25,
+      -5.0
+     ]
+    ],
+    "d": 0.8,
+    "z": [
+     2.8,
+     10.7
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -17.9,
+     -15,
+     -5.4,
+     4.5
+    ],
+    "z": [
+     "ground",
+     2.8
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -17.9,
+    "z": 2.8,
+    "span": [
+     -5.0,
+     4.1
+    ],
+    "count": 5,
+    "run": 0.95,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "stair wall 1",
+    "area": [
+     -22.0,
+     -17.9,
+     3.7499999999999996,
+     4.449999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0.62,
+       0,
+       13.998
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail 1",
+    "line": [
+     [
+      -18.0,
+      4.1,
+      2.9
+     ],
+     [
+      -21.8,
+      4.1,
+      0.5
+     ]
+    ],
+    "h": 2.6,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "stair wall 2",
+    "area": [
+     -22.0,
+     -17.9,
+     -0.7,
+     0.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0.62,
+       0,
+       13.998
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail 2",
+    "line": [
+     [
+      -18.0,
+      -0.35,
+      2.9
+     ],
+     [
+      -21.8,
+      -0.35,
+      0.5
+     ]
+    ],
+    "h": 2.6,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "stair wall 3",
+    "area": [
+     -22.0,
+     -17.9,
+     -5.35,
+     -4.65
+    ],
+    "top": {
+     "planes": [
+      [
+       0.62,
+       0,
+       13.998
+      ]
+     ]
+    },
+    "material": "concrete",
+    "roof": "concrete",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail 3",
+    "line": [
+     [
+      -18.0,
+      -5.0,
+      2.9
+     ],
+     [
+      -21.8,
+      -5.0,
+      0.5
+     ]
+    ],
+    "h": 2.6,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door 1",
+    "wall": "front",
+    "at": -15.2,
+    "box": [
+     0.0,
+     2.9,
+     2.9,
+     9.9
+    ],
+    "glass_from": 0.42,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door 2",
+    "wall": "front",
+    "at": -15.2,
+    "box": [
+     -4.5,
+     -1.6,
+     2.9,
+     9.9
+    ],
+    "glass_from": 0.42,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -15.3,
+     -14.9,
+     15.100000000000001,
+     16.18
+    ],
+    "z": [
+     1.6,
+     20.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -15.3,
+     -14.9,
+     -16.18,
+     -15.100000000000001
+    ],
+    "z": [
+     1.6,
+     20.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left back",
+    "area": [
+     14.5,
+     15.3,
+     15.900000000000002,
+     16.18
+    ],
+    "z": [
+     1.6,
+     20.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left side",
+    "area": [
+     -15.3,
+     -14.4,
+     15.900000000000002,
+     16.18
+    ],
+    "z": [
+     1.6,
+     20.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze front",
+    "area": [
+     -15.32,
+     -14.9,
+     -16.1,
+     16.1
+    ],
+    "z": [
+     20.7,
+     22.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table front",
+    "area": [
+     -15.4,
+     -14.9,
+     -16.200000000000003,
+     16.25
+    ],
+    "z": [
+     0.9,
+     1.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "water table left",
+    "area": [
+     -15.4,
+     15.3,
+     15.900000000000002,
+     16.25
+    ],
+    "z": [
+     0.9,
+     1.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "attic window left",
+    "wall": "left",
+    "at": 16.1,
+    "box": [
+     -1.8,
+     1.8,
+     24.8,
+     29.8
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#ead29a",
+   "trim": "#a24a38",
+   "frame": "#5a4a44",
+   "door": "#7c3420",
+   "roof": "#6b6862",
+   "brick": "#8a4b3c",
+   "concrete": "#b5aea2",
+   "metal": "#26282a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      496,
+      25,
+      635,
+      286
+     ],
+     [
+      704,
+      58,
+      820,
+      335
+     ],
+     [
+      1065,
+      192,
+      1142,
+      404
+     ],
+     [
+      1175,
+      239,
+      1242,
+      426
+     ],
+     [
+      484,
+      388,
+      639,
+      677
+     ],
+     [
+      698,
+      425,
+      806,
+      677
+     ],
+     [
+      1073,
+      489,
+      1150,
+      683
+     ],
+     [
+      1180,
+      498,
+      1249,
+      684
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      302,
+      444,
+      330,
+      667
+     ],
+     [
+      198,
+      514,
+      220,
+      649
+     ],
+     [
+      311,
+      113,
+      340,
+      336
+     ],
+     [
+      225,
+      257,
+      250,
+      421
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -9,
+     1.0
+    ],
+    "color": "#6a3a30"
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

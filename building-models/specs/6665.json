@@ -1,0 +1,662 @@
+{
+ "address": "20 Maple Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6665,
+ "lot": "113-5",
+ "building_id": "362-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763054.0148111121,
+   2960877.379051198
+  ],
+  "x_axis_deg": -30.87084577684542,
+  "z0_navd88_ft": 29.035375000000077
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/7528.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:31:24 GMT",
+    "sha256": "399fcf0d932438f06e4b6a2178e86cf421d37150d2d50da0ec105ca1be5abcf1"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/7528",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1526,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.986,
+   "over_3ft": 0.006,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1526,
+   "covered": 0.995,
+   "median_ft": 1.24,
+   "bias_ft": -1.24,
+   "within_1ft": 0.16,
+   "over_3ft": 0.019
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1327,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 20,
+   "photo": 12,
+   "guess": 81
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.0320345299701923,
+    -1.2140486320107033,
+    1.334249828657058,
+    -57.7539835350379,
+    4.358669856611511,
+    5.741607740207968,
+    1434.9952164201495
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.0552639250373925,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "20 Maple Ave",
+  "notes": [
+   "Match: this photo is filed for the whole lot, which holds this building and 20 Maple Ave (row 6761). The number 18 is on the wall in the photo, and the City address list gives 18 Maple Ave to this building. The laser has the same gable along the street, the same two slope dormer near its middle and the same lower flat roof set back on the left. The other building is three stories tall with a very different roof.",
+   "The camera uses four roof corners and three wall corners. The dormer and the front left eave corner were not used, yet the eave corner lands 0.4 ft from its laser height, and the dormer peak and the bend on its right side land within 0.5 ft of the laser.",
+   "The photo date is unknown; the copy was on the server on May 25, 2019. The building was in shade under trees, so its colors are lightened by eye."
+  ],
+  "unresolved": [
+   "The right, back and left walls are not visible. Their windows are guesses.",
+   "No entrance is visible. It may be behind the tree trunk, the shrubs or on a side, so none is drawn.",
+   "Shrubs hide the lower part of the two ground floor windows, and the trunk hides the left edge of the left one. Their sills are guesses. They are entered in feet for that reason. More windows may be behind the trunk and shrubs.",
+   "Leaves hide both upper corners of the front roof. They were placed by extending the visible roof edges. The camera still misses its marks by only 3 to 8 px.",
+   "The low roof on the left side is in the City outline and in the laser returns, but in no photo. Its walls are guesses.",
+   "The boxes on the flat roof are from the laser. What they are is unknown."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.1,
+    9.7,
+    14.7
+   ],
+   "A.fr": [
+    -22.1,
+    -16.8,
+    14.7
+   ],
+   "A.bl": [
+    -4.3,
+    9.7,
+    20.6
+   ],
+   "A.br": [
+    -4.3,
+    -16.8,
+    20.6
+   ],
+   "A.r0": [
+    -9.9,
+    -16.8,
+    25.1
+   ],
+   "A.r1": [
+    -9.9,
+    9.7,
+    25.1
+   ],
+   "B.fl": [
+    -4.3,
+    9.7,
+    18.6
+   ],
+   "B.fr": [
+    -4.3,
+    -16.8,
+    18.6
+   ],
+   "B.bl": [
+    22.4,
+    9.7,
+    18.6
+   ],
+   "B.br": [
+    22.4,
+    -16.8,
+    18.6
+   ],
+   "C.fl": [
+    -15.1,
+    18.2,
+    18.6
+   ],
+   "C.fr": [
+    -15.1,
+    9.7,
+    18.6
+   ],
+   "C.bl": [
+    16.4,
+    18.2,
+    18.6
+   ],
+   "C.br": [
+    16.4,
+    9.7,
+    18.6
+   ],
+   "d1.fl": [
+    -22.0,
+    -0.0,
+    19.9
+   ],
+   "d1.fr": [
+    -22.0,
+    -7.9,
+    19.6
+   ],
+   "d1.bl": [
+    -16.3,
+    -0.0,
+    19.9
+   ],
+   "d1.br": [
+    -16.3,
+    -7.9,
+    19.6
+   ],
+   "d2.fl": [
+    13.0,
+    1.1,
+    20.0
+   ],
+   "d2.fr": [
+    13.0,
+    -2.8,
+    19.4
+   ],
+   "d2.bl": [
+    17.4,
+    1.1,
+    20.7
+   ],
+   "d2.br": [
+    17.4,
+    -2.8,
+    20.1
+   ],
+   "c3.fl": [
+    -1.4,
+    0.9,
+    21.1
+   ],
+   "c3.fr": [
+    -1.4,
+    -2.6,
+    21.1
+   ],
+   "c3.bl": [
+    1.7,
+    0.9,
+    21.1
+   ],
+   "c3.br": [
+    1.7,
+    -2.6,
+    21.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1434,
+      444,
+      -22.1,
+      -17.6,
+      14.15
+     ],
+     [
+      449,
+      217,
+      -9.7,
+      9.9,
+      25.2
+     ],
+     [
+      1218,
+      233,
+      -9.7,
+      -17.6,
+      25.2
+     ],
+     [
+      154,
+      372,
+      -14.5,
+      18.1,
+      18.7
+     ]
+    ],
+    "edges": [
+     [
+      436,
+      511,
+      438,
+      843,
+      -20.2,
+      9.1
+     ],
+     [
+      1369,
+      495,
+      1378,
+      677,
+      -20.2,
+      -16.6
+     ],
+     [
+      162,
+      394,
+      150,
+      726,
+      -14.2,
+      17.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A left",
+    "area": [
+     -20.2,
+     -2.6,
+     1.6,
+     9.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.9,
+       0,
+       34.03
+      ],
+      [
+       -0.931,
+       0,
+       16.36
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.8,
+     0,
+     1.2,
+     0
+    ],
+    "note": "gable along the street, each slope fitted to its own laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A mid",
+    "area": [
+     -19.6,
+     -2.6,
+     -9.0,
+     1.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.9,
+       0,
+       34.03
+      ],
+      [
+       -0.931,
+       0,
+       16.36
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "gable along the street, each slope fitted to its own laser returns; no eave where the dormer cuts it",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A right",
+    "area": [
+     -20.2,
+     -2.6,
+     -16.6,
+     -8.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.9,
+       0,
+       34.03
+      ],
+      [
+       -0.931,
+       0,
+       16.36
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.8,
+     0,
+     0,
+     0.9
+    ],
+    "note": "gable along the street, each slope fitted to its own laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side roof",
+    "area": [
+     -7.8,
+     4.4,
+     17.6,
+     20.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.554,
+       20.67
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "note": "low lean-to in the City outline, slope from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -3,
+     21.6,
+     -16.2,
+     9.5
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.008,
+       -0.002,
+       18.62
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.5,
+    "note": "flat roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     -14.2,
+     15.7,
+     8.6,
+     17.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.008,
+       -0.002,
+       18.62
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.5,
+     0.3,
+     0.5
+    ],
+    "note": "flat roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer",
+    "area": [
+     -20.2,
+     -12,
+     -9.1,
+     1.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.387,
+       19.88
+      ],
+      [
+       0,
+       0.338,
+       22.55
+      ],
+      [
+       0,
+       3.3,
+       44.2
+      ],
+      [
+       0,
+       -3.3,
+       19.9
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.7,
+     0,
+     0,
+     0
+    ],
+    "note": "upper slopes from laser returns, steep lower sides from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -1.1,
+     1.5,
+     -1.9,
+     0.8
+    ],
+    "z": [
+     17,
+     21.05
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "ground floor window left",
+    "wall": "front",
+    "at": -20.2,
+    "box": [
+     -3.45,
+     -0.4,
+     3.6,
+     7.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "ground floor window right",
+    "wall": "front",
+    "at": -20.2,
+    "box": [
+     -7,
+     -4,
+     3.6,
+     7.6
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "roof hatch",
+    "area": [
+     13.7,
+     17.7,
+     -2.4,
+     0.9
+    ],
+    "z": [
+     17.5,
+     19.95
+    ],
+    "material": "trim",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#9c9d90",
+   "trim": "#868779",
+   "frame": "#8e918a",
+   "door": "#6b6558",
+   "roof": "#6d7480"
+  },
+  "openings": [
+   {
+    "on": "front dormer",
+    "px": [
+     [
+      826,
+      327,
+      1008,
+      534
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front C",
+    "px": [
+     [
+      237,
+      446,
+      348,
+      594
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A left",
+    "z": [
+     7.8,
+     8.7
+    ],
+    "color": "#868779",
+    "wall": "front"
+   },
+   {
+    "on": "A right",
+    "z": [
+     7.8,
+     8.7
+    ],
+    "color": "#868779",
+    "wall": "front"
+   },
+   {
+    "on": "dormer",
+    "z": [
+     7.8,
+     8.7
+    ],
+    "color": "#868779",
+    "wall": "front"
+   }
+  ],
+  "blank": [
+   "front A left",
+   "front A mid",
+   "front A right"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

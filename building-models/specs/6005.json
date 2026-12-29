@@ -1,0 +1,595 @@
+{
+ "address": "315 Columbia St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6005,
+ "lot": "79-14",
+ "building_id": "434-17",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765361.6115573363,
+   2960408.0556471753
+  ],
+  "x_axis_deg": 155.74381370193677,
+  "z0_navd88_ft": 11.942233333333288
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0141/IMG_0043_141488.JPG",
+    "taken": "2022-02-17",
+    "server_date": "Thu, 17 Feb 2022 21:45:38 GMT",
+    "sha256": "8c1a0f199123fe575e1d48e7f51250683351d028e35750ec332a8bd660c372d0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3555",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,054"
+     ],
+     [
+      "Year Built",
+      "1800"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 760,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.01,
+   "within_1ft": 0.999,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 760,
+   "covered": 0.997,
+   "median_ft": 4.32,
+   "bias_ft": -4.32,
+   "within_1ft": 0.0,
+   "over_3ft": 0.674
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 937,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "photo": 17,
+   "guess": 23
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.629044738854759,
+    2.3798868018857746,
+    -2.783511495355688,
+    -75.89744487331704,
+    22.471257784744246,
+    4.378483654282662,
+    1940.6551647855526
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.682385395164313,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "315 Columbia St",
+  "notes": [
+   "Match: the photo of February 17, 2022 shows the rebuilt house. The laser of spring 2021 has one even gable across the whole width, ridge 28.8 ft, eaves 21.7 ft, 24 ft wide, and that is what the photo shows. The gable looks off center only because the photo was taken from the left. The older photos (2020 and before) show a flat strip on the left and another entry, so the roof was rebuilt between May 2020 and spring 2021.",
+   "The foot of the front wall was not used to solve the camera. Read at two places it comes out at 0.2 to 0.3 ft, against 0.2 to 0.4 ft in the laser.",
+   "The City outline still has the old front entry and a rear corner that the laser roof does not have. The walls here follow the laser roof."
+  ],
+  "unresolved": [
+   "The right side and the back are not in the photo. The windows on the right are guesses. The back is drawn plain because its windows are unseen, not because it is known to have none.",
+   "The ground floor is cut back along the left front for parking. Its width and height are read from the photo, and its length, about 22 ft, from the edge seen at a low angle. The laser cannot see it.",
+   "The two upper windows on the left side are seen at a low angle. Their widths are guesses. A parked car hides part of the ground floor there.",
+   "The depth of the door canopy and the number of front steps are guesses. The mailbox, lamp, meter, planters and bicycles are left out.",
+   "Laser returns at 3 ft by the back wall suggest a rear landing, and a few at 11.6 ft something small on that wall, perhaps a canopy. Neither is modeled.",
+   "The photo is out of focus, so window frames may be off by some inches."
+  ],
+  "corners": {
+   "A.fl": [
+    -21.7,
+    11.5,
+    21.8
+   ],
+   "A.fr": [
+    -21.7,
+    -12.0,
+    22.0
+   ],
+   "A.bl": [
+    21.3,
+    11.5,
+    21.8
+   ],
+   "A.br": [
+    21.3,
+    -12.0,
+    22.0
+   ],
+   "A.r0": [
+    -21.7,
+    -0.5,
+    28.6
+   ],
+   "A.r1": [
+    21.3,
+    -0.5,
+    28.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      452,
+      273,
+      -22.1,
+      11.7,
+      21.67
+     ],
+     [
+      841,
+      111,
+      -22.1,
+      -0.47,
+      28.8
+     ],
+     [
+      1163,
+      368,
+      -22.1,
+      -12.35,
+      21.82
+     ],
+     [
+      267,
+      527,
+      21.5,
+      11.7,
+      21.67
+     ]
+    ],
+    "edges": [
+     [
+      458,
+      289,
+      458,
+      615,
+      -21.8,
+      11.4
+     ],
+     [
+      1163,
+      382,
+      1163,
+      689,
+      -21.8,
+      -12.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -21.8,
+     21.0,
+     -12.1,
+     9.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.586,
+       28.52
+      ],
+      [
+       0,
+       0.587,
+       29.07
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.5,
+     0,
+     0.25
+    ],
+    "note": "even gable, both slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left strip",
+    "area": [
+     0.6,
+     21.0,
+     9.5,
+     11.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.586,
+       28.52
+      ],
+      [
+       0,
+       0.587,
+       29.07
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.25,
+     0
+    ],
+    "note": "same roof as A",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "over drive",
+    "area": [
+     -21.8,
+     0.8999999999999999,
+     9.5,
+     11.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.586,
+       28.52
+      ],
+      [
+       0,
+       0.587,
+       29.07
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0,
+     0.25,
+     0
+    ],
+    "base": 11.9,
+    "note": "same roof as A; the ground floor is cut back below it",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "left window 1",
+    "wall": "left",
+    "at": 11.4,
+    "box": [
+     -4.6,
+     -1.5,
+     14.9,
+     20.7
+    ],
+    "style": "casement",
+    "trim": "none",
+    "note": "seen at a low angle: height and near edge from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left window 2",
+    "wall": "left",
+    "at": 11.4,
+    "box": [
+     12.2,
+     15.2,
+     14.9,
+     20.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "note": "seen at a low angle: height and near edge from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -21.8,
+    "px": [
+     "photo-0",
+     999,
+     704,
+     1073,
+     916
+    ],
+    "glass_from": 0.15,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door canopy",
+    "area": [
+     -23,
+     -21.7,
+     -9.1,
+     -3.1
+    ],
+    "z": [
+     10.95,
+     11.3
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -24.8,
+     -21.7,
+     -9.4,
+     -3.6
+    ],
+    "z": [
+     "ground",
+     2.95
+    ],
+    "material": "step",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -24.8,
+    "z": 2.95,
+    "span": [
+     -9.4,
+     -3.6
+    ],
+    "count": 5,
+    "run": 0.9,
+    "material": "step",
+    "note": "hidden by plants and a bin; the handrails show that steps go down toward the street",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail left",
+    "line": [
+     [
+      -21.8,
+      -3.7,
+      2.95
+     ],
+     [
+      -24.7,
+      -3.7,
+      2.95
+     ]
+    ],
+    "h": 2.75,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail right",
+    "line": [
+     [
+      -21.8,
+      -9.3,
+      2.95
+     ],
+     [
+      -24.7,
+      -9.3,
+      2.95
+     ]
+    ],
+    "h": 2.75,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "line": [
+     [
+      -24.7,
+      -3.7,
+      2.95
+     ],
+     [
+      -28.2,
+      -3.7,
+      0.7
+     ]
+    ],
+    "h": 2.75,
+    "material": "iron",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "line": [
+     [
+      -24.7,
+      -9.3,
+      2.95
+     ],
+     [
+      -28.2,
+      -9.3,
+      0.7
+     ]
+    ],
+    "h": 2.75,
+    "material": "iron",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d3d5d8",
+   "trim": "#d3d5d8",
+   "frame": "#2b2e30",
+   "door": "#2a2c2e",
+   "roof": "#6f7175",
+   "concrete": "#a9a89f",
+   "step": "#8a7862",
+   "iron": "#2b2e30",
+   "deck": "#9a8f80"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      566,
+      330,
+      655,
+      534
+     ],
+     [
+      1003,
+      389,
+      1078,
+      574
+     ],
+     [
+      591,
+      677,
+      679,
+      884
+     ]
+    ],
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "style": "casement"
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#a9a89f"
+   },
+   {
+    "on": "left strip",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#a9a89f"
+   }
+  ],
+  "blank": [
+   "left A",
+   "left left strip",
+   "left over drive",
+   "front left strip",
+   "front over drive",
+   "back A",
+   "back left strip"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

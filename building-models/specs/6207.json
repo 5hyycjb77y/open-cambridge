@@ -1,0 +1,785 @@
+{
+ "address": "14 Eighth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6207,
+ "lot": "34-35",
+ "building_id": "425-6",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768003.6475114558,
+   2960577.996604261
+  ],
+  "x_axis_deg": -10.596833396078013,
+  "z0_navd88_ft": 8.727016666666563
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1756.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:27:18 GMT",
+    "sha256": "bb4e6197f8eeb4cd7b2ef165748badf8e1180c69741ab15c56a1c70c72d28ba6"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1756.jpg",
+    "taken": "2018-12-04",
+    "server_date": "Wed, 24 Feb 2021 19:46:49 GMT",
+    "sha256": "bc81f79fba962a91eef3ed2fe4b6630feca27c9a476b4293ed12e207be8ec61c"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1756",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1008"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 325,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.0,
+   "within_1ft": 0.948,
+   "over_3ft": 0.049,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 325,
+   "covered": 1.0,
+   "median_ft": 0.23,
+   "bias_ft": -0.22,
+   "within_1ft": 0.929,
+   "over_3ft": 0.068
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 437,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 13,
+   "photo": 33,
+   "guess": 6
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7732593927172919,
+    -1.4368578299630983,
+    1.6842398992781709,
+    -35.86329981754858,
+    13.737317806021949,
+    4.031099404444164,
+    1265.2026305467666
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.5141229987177978,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "14 Eighth St",
+  "notes": [
+   "Match: 14 Eighth St is the only building on lot 34-35 and the number 14 is by the door in a second photo dated December 4, 2018. The photos show a two-story house 19 ft wide with a nearly flat roof between two three-story neighbors. The laser has the same roof at about 21 ft, between neighbors at 28 ft.",
+   "The laser shows a taller room with a sloping front over the right side of the roof. The photo shows its side wall and sloping edge above the cornice."
+  ],
+  "unresolved": [
+   "The back, the right side and the rear wing are not in the photo. Their windows are guesses.",
+   "The room on the roof was measured by laser, but its windows and wall material are not known.",
+   "The back edge of the left wall is seen at a steep angle, so the widths of its windows are rough."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.0,
+    -1.6,
+    19.7
+   ],
+   "A.fr": [
+    -14.0,
+    -9.2,
+    19.7
+   ],
+   "A.bl": [
+    11.5,
+    -1.6,
+    24.2
+   ],
+   "A.br": [
+    11.5,
+    -9.2,
+    24.2
+   ],
+   "A.r0": [
+    2.9,
+    -5.8,
+    28.4
+   ],
+   "A.r1": [
+    2.9,
+    -5.0,
+    28.4
+   ],
+   "B.fl": [
+    -14.0,
+    9.8,
+    21.3
+   ],
+   "B.fr": [
+    -14.0,
+    -1.6,
+    21.3
+   ],
+   "B.bl": [
+    11.5,
+    9.8,
+    19.7
+   ],
+   "B.br": [
+    11.5,
+    -1.6,
+    19.7
+   ],
+   "C.fl": [
+    11.5,
+    -0.7,
+    19.8
+   ],
+   "C.fr": [
+    11.5,
+    -9.2,
+    20.2
+   ],
+   "C.bl": [
+    17.0,
+    -0.7,
+    19.3
+   ],
+   "C.br": [
+    17.0,
+    -9.2,
+    19.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      182,
+      394,
+      11.4,
+      10.05,
+      19.8
+     ],
+     [
+      1099,
+      144,
+      -14.0,
+      -9.2,
+      21.4
+     ]
+    ],
+    "edges": [
+     [
+      322,
+      86,
+      286,
+      985,
+      -13.1,
+      9.9
+     ],
+     [
+      182,
+      400,
+      171,
+      849,
+      11.3,
+      9.9
+     ],
+     [
+      1070,
+      234,
+      1092,
+      529,
+      -13.1,
+      -8.9
+     ],
+     [
+      1479,
+      492,
+      1538,
+      896,
+      -13.3,
+      -25.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -13.1,
+      9.9
+     ],
+     [
+      -13.1,
+      -3.1
+     ],
+     [
+      -9.3,
+      -3.1
+     ],
+     [
+      -9.3,
+      -8.9
+     ],
+     [
+      11.3,
+      -8.9
+     ],
+     [
+      11.3,
+      9.9
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.061,
+       -0.003,
+       20.53
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "nearly flat roof, plane fitted to laser returns, falling to the back",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "over entry",
+    "area": [
+     -13.1,
+     -8.5,
+     -8.9,
+     -2
+    ],
+    "base": 9,
+    "top": {
+     "planes": [
+      [
+       -0.061,
+       -0.003,
+       20.53
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "upper wall over the recessed entry, same roof plane as A",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     11.2,
+     16.6,
+     -8.9,
+     -0.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.119,
+       -0.044,
+       21.21
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "rear wing, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof room",
+    "area": [
+     [
+      -9,
+      -8.7
+     ],
+     [
+      -9,
+      -7.2
+     ],
+     [
+      -7,
+      -5.9
+     ],
+     [
+      -5,
+      -4.9
+     ],
+     [
+      -3,
+      -3.9
+     ],
+     [
+      -1,
+      -2
+     ],
+     [
+      0,
+      -1.1
+     ],
+     [
+      9,
+      -1.1
+     ],
+     [
+      9,
+      -8.7
+     ]
+    ],
+    "base": 19.5,
+    "top": {
+     "planes": [
+      [
+       0.53,
+       -0.05,
+       27.3
+      ],
+      [
+       -0.086,
+       -0.053,
+       27.41
+      ]
+     ]
+    },
+    "material": "panel",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "room or stair head on the roof with a sloping front, planes and outline from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "area": [
+     -14.05,
+     -13.0,
+     -9.2,
+     10.1
+    ],
+    "z": [
+     20.75,
+     21.4
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "brackets",
+    "name": "cornice brackets",
+    "wall": "front",
+    "at": -13.1,
+    "span": [
+     -8.6,
+     9.6
+    ],
+    "every": 3.6,
+    "out": 0.8,
+    "width": 0.35,
+    "z": [
+     19.2,
+     20.8
+    ],
+    "material": "bracket",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "hood",
+    "area": [
+     -15.6,
+     -13.0,
+     -9.9,
+     -2
+    ],
+    "base": 8.4,
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       24.15
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "hood roof",
+    "overhang": 0.05,
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "hood brackets",
+    "wall": "front",
+    "at": -13.1,
+    "span": [
+     -8.75,
+     -2.6
+    ],
+    "every": 6.1,
+    "out": 1.9,
+    "width": 0.3,
+    "z": [
+     5.4,
+     8.45
+    ],
+    "material": "bracket",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post",
+    "area": [
+     -13.219999999999999,
+     -12.7,
+     -3.1,
+     -2.4
+    ],
+    "z": [
+     0.2,
+     8.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -9.3,
+    "px": [
+     "photo-0",
+     926,
+     665,
+     1009,
+     916
+    ],
+    "glass_from": 0.35,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry steps",
+    "area": [
+     -12.3,
+     -9.200000000000001,
+     -8.9,
+     -3
+    ],
+    "z": [
+     "ground",
+     2.4
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry step 2",
+    "area": [
+     -13,
+     -12.3,
+     -8.9,
+     -3.1
+    ],
+    "z": [
+     "ground",
+     1.3
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 1",
+    "area": [
+     -13.26,
+     -13.08,
+     6.65,
+     7.85
+    ],
+    "z": [
+     13.3,
+     17.2
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 2",
+    "area": [
+     -13.26,
+     -13.08,
+     -0.85,
+     0.4
+    ],
+    "z": [
+     13.3,
+     17.2
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 3",
+    "area": [
+     -13.26,
+     -13.08,
+     7.65,
+     8.8
+    ],
+    "z": [
+     4.5,
+     9
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 4",
+    "area": [
+     -13.26,
+     -13.08,
+     -1.7,
+     -0.55
+    ],
+    "z": [
+     4.5,
+     9
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 5",
+    "area": [
+     -9,
+     -7.8,
+     9.88,
+     10.06
+    ],
+    "z": [
+     4.9,
+     9.4
+    ],
+    "material": "shutter",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter 6",
+    "area": [
+     -3.8,
+     -2.5,
+     9.88,
+     10.06
+    ],
+    "z": [
+     4.9,
+     9.4
+    ],
+    "material": "shutter",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#8f7d78",
+   "trim": "#e6e6ea",
+   "frame": "#e6e6ea",
+   "door": "#e2e2e6",
+   "roof": "#8b8a8a",
+   "panel": "#a09a92",
+   "brick": "#7a4a42",
+   "bracket": "#75645f",
+   "shutter": "#e6e6ea",
+   "hood roof": "#8b7355"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      496,
+      164,
+      766,
+      396
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      439,
+      566,
+      817,
+      810
+     ]
+    ],
+    "panes": 3,
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      234,
+      615,
+      257,
+      806
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      177,
+      665,
+      191,
+      790
+     ],
+     [
+      191,
+      411,
+      206,
+      517
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "front*": {
+    "grid": [
+     3,
+     2
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     18.9,
+     22
+    ],
+    "color": "#e6e6ea",
+    "wall": "front"
+   },
+   {
+    "on": "over entry",
+    "z": [
+     18.9,
+     22
+    ],
+    "color": "#e6e6ea",
+    "wall": "front"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.9
+    ],
+    "color": "#3c3f40"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

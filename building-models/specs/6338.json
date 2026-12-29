@@ -1,0 +1,2108 @@
+{
+ "address": "118R Industrial Park Way",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6338,
+ "lot": "1A-67",
+ "building_id": "999-3482",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   772944.260399283,
+   2960632.5962643903
+  ],
+  "x_axis_deg": 46.92857694536329,
+  "z0_navd88_ft": 11.41730000000006
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/91/24.jpg",
+    "taken": "",
+    "server_date": "Thu, 06 Oct 2016 18:59:53 GMT",
+    "sha256": "dd77cd7bb0ef64a7136ebe9ffdf573ecd5dcdf309670ee7b5b2dfe907fbaf96d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/794",
+    "exterior": [
+     [
+      "Style",
+      "INDUST-MFCTR"
+     ],
+     [
+      "Occupancy",
+      "MANUFACTURNG"
+     ],
+     [
+      "Number of Stories",
+      "16"
+     ],
+     [
+      "Exterior Wall Type",
+      "METAL"
+     ],
+     [
+      "Roof Material",
+      "METAL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,000"
+     ],
+     [
+      "Year Built",
+      "1950"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 9205,
+   "covered": 0.971,
+   "median_ft": 0.43,
+   "bias_ft": 0.0,
+   "within_1ft": 0.552,
+   "over_3ft": 0.348,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 9205,
+   "covered": 1.0,
+   "median_ft": 10.66,
+   "bias_ft": 10.66,
+   "within_1ft": 0.037,
+   "over_3ft": 0.861
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 1603,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 33,
+   "photo": 78,
+   "guess": 7
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -2.137187785615318,
+    2.398142238713681,
+    -2.71928561326979,
+    -256.65146160531987,
+    13.3244375895149,
+    10.811605224953082,
+    2410.4782200282534
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.8352671599902406,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "118R Industrial Park Way",
+  "notes": [
+   "Match: the photo shows two linked steel towers with bins at the top, seen from the railroad side. Laser shows the same pieces in the same places: a left bin with its deck at 68.5 ft and a box on it at 77 ft, a right bin set back 18 ft with its deck at 73 ft and four vents at 82 ft, a front room with a sloping roof from 31 to 37 ft, and a small sloping roof at the left end.",
+   "The two-story office with a red roof edge to the right is the next building on the lot. Laser has it in the same place, 33 ft long with a flat roof at 30.1 ft.",
+   "One camera was solved from ten laser corners of this plant and two of the office, at four different depths. Solved from the plant alone, it put the office roof corners within about 11 and 22 px of 1600 (about 1 to 2 ft), so the match does not depend on the office. The photo was taken with a long zoom from about 230 ft away.",
+   "The photo has no stamped date. It was on the City server by 6 October 2016. The laser is from 2021 and shows the same decks, box and vents.",
+   "The conveyor that runs off to the right, a round silo, pipes, cables, a flagpole and the taller plant behind (row 6415) are outside this outline and left out."
+  ],
+  "unresolved": [
+   "A third of the laser returns are more than 3 ft off the model. Conveyors, chutes and pipes cross over the roofs there and are left out. The decks, vents and main roofs fit closely.",
+   "Only the side toward the railroad is in the photo. The rear bin, the side tower, the platforms and the middle roofs come from laser returns only. Their walls are drawn plain down to the ground, but some may be open underneath. Apart from a strip of the side lean-to, no photo shows them.",
+   "The front of the plant stands about 16 ft above ground on legs. A fence hides the lower part of the legs. The three front legs are read from the photo; the others are guesses.",
+   "The depth of the housing below the bins and the exact shape of the tapered undersides are approximate. The tapers are drawn as steps. The rear parts of the taper are guesses.",
+   "Whether the sheet metal finish and yellow railings are the same on the unseen sides is not known."
+  ],
+  "corners": {
+   "A.fl": [
+    -37.2,
+    6.4,
+    76.7
+   ],
+   "A.fr": [
+    -37.2,
+    -15.8,
+    76.7
+   ],
+   "A.bl": [
+    39.7,
+    6.4,
+    76.7
+   ],
+   "A.br": [
+    39.7,
+    -15.8,
+    76.7
+   ],
+   "B.fl": [
+    -37.8,
+    38.4,
+    68.3
+   ],
+   "B.fr": [
+    -37.8,
+    6.4,
+    68.3
+   ],
+   "B.bl": [
+    -19.9,
+    38.4,
+    68.3
+   ],
+   "B.br": [
+    -19.9,
+    6.4,
+    68.3
+   ],
+   "C.fl": [
+    4.5,
+    14.0,
+    67.0
+   ],
+   "C.fr": [
+    4.5,
+    6.4,
+    67.0
+   ],
+   "C.bl": [
+    42.4,
+    14.0,
+    67.0
+   ],
+   "C.br": [
+    42.4,
+    6.4,
+    67.0
+   ],
+   "D.fl": [
+    14.8,
+    -15.8,
+    58.9
+   ],
+   "D.fr": [
+    14.8,
+    -28.8,
+    58.9
+   ],
+   "D.bl": [
+    34.8,
+    -15.8,
+    48.7
+   ],
+   "D.br": [
+    34.8,
+    -28.8,
+    48.7
+   ],
+   "D.r0": [
+    22.3,
+    -28.8,
+    73.8
+   ],
+   "D.r1": [
+    22.3,
+    -15.8,
+    73.8
+   ],
+   "d1.fl": [
+    -18.4,
+    6.0,
+    80.8
+   ],
+   "d1.fr": [
+    -18.4,
+    -15.9,
+    80.8
+   ],
+   "d1.bl": [
+    -8.0,
+    6.0,
+    77.8
+   ],
+   "d1.br": [
+    -8.0,
+    -15.9,
+    77.8
+   ],
+   "d1.r0": [
+    -15.5,
+    -15.9,
+    82.5
+   ],
+   "d1.r1": [
+    -15.5,
+    6.0,
+    82.5
+   ],
+   "d2.fl": [
+    4.7,
+    14.0,
+    71.1
+   ],
+   "d2.fr": [
+    4.7,
+    6.4,
+    71.1
+   ],
+   "d2.bl": [
+    29.7,
+    14.0,
+    70.3
+   ],
+   "d2.br": [
+    29.7,
+    6.4,
+    70.3
+   ],
+   "d3.fl": [
+    -28.5,
+    35.7,
+    71.8
+   ],
+   "d3.fr": [
+    -28.5,
+    6.8,
+    71.8
+   ],
+   "d3.bl": [
+    -20.6,
+    35.7,
+    71.8
+   ],
+   "d3.br": [
+    -20.6,
+    6.8,
+    71.8
+   ],
+   "d4.fl": [
+    37.3,
+    13.7,
+    70.8
+   ],
+   "d4.fr": [
+    37.3,
+    6.6,
+    69.5
+   ],
+   "d4.bl": [
+    41.8,
+    13.7,
+    70.8
+   ],
+   "d4.br": [
+    41.8,
+    6.6,
+    69.5
+   ],
+   "c5.fl": [
+    -36.3,
+    11.0,
+    72.0
+   ],
+   "c5.fr": [
+    -36.3,
+    6.4,
+    72.0
+   ],
+   "c5.bl": [
+    -33.1,
+    11.0,
+    72.0
+   ],
+   "c5.br": [
+    -33.1,
+    6.4,
+    72.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      316,
+      308,
+      -36.3,
+      35.6,
+      68.5
+     ],
+     [
+      673,
+      310,
+      -36.3,
+      2.1,
+      68.6
+     ],
+     [
+      452,
+      226,
+      -33.9,
+      23.3,
+      77
+     ],
+     [
+      544,
+      225,
+      -33.9,
+      13.9,
+      77
+     ],
+     [
+      871,
+      311,
+      -18.9,
+      -19.2,
+      73.3
+     ],
+     [
+      615,
+      228,
+      -18.3,
+      7.8,
+      82.3
+     ],
+     [
+      853,
+      229,
+      -18.3,
+      -17.5,
+      82.3
+     ],
+     [
+      875,
+      715,
+      -38.1,
+      -16.1,
+      30.7
+     ],
+     [
+      270,
+      731,
+      -38.8,
+      39.2,
+      29.3
+     ],
+     [
+      367,
+      708,
+      -38.8,
+      29.8,
+      31
+     ],
+     [
+      903,
+      730,
+      -25.4,
+      -20.3,
+      30.1
+     ],
+     [
+      1239,
+      730,
+      -25.6,
+      -53.3,
+      30.1
+     ]
+    ],
+    "edges": [
+     [
+      367,
+      542,
+      367,
+      702,
+      -37.6,
+      30.3
+     ],
+     [
+      875,
+      720,
+      875,
+      868,
+      -38.2,
+      -16.0
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "left bin",
+    "area": [
+     -36.3,
+     -22.8,
+     2.3,
+     35.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.021,
+       0,
+       67.9
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 53.6,
+    "note": "deck height from laser returns, underside from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left housing",
+    "area": [
+     -37.6,
+     -19.2,
+     7.4,
+     30.3
+    ],
+    "top": 48.3,
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 15.9,
+    "note": "front wall and width from the photo; laser shows the 48 ft ledge behind it",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left lean-to",
+    "area": [
+     -38.2,
+     -20.3,
+     30.2,
+     38.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.172,
+       35.96
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 15.9,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right front room",
+    "area": [
+     -38.2,
+     -18.7,
+     -16.0,
+     7.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.337,
+       -0.015,
+       43.39
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 15.9,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right tower",
+    "area": [
+     -18.8,
+     -5.2,
+     -16.4,
+     8
+    ],
+    "top": 52.5,
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 15.9,
+    "note": "narrower than the bin above it, from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right bin",
+    "area": [
+     -18.8,
+     -5.2,
+     -18.6,
+     8.9
+    ],
+    "top": 73.2,
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 55.2,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left bin taper 1",
+    "area": [
+     -36.39,
+     -22.8,
+     2.8099999999999996,
+     34.89
+    ],
+    "z": [
+     52.46,
+     53.620000000000005
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bin taper 2",
+    "area": [
+     -36.57,
+     -22.8,
+     3.8299999999999996,
+     33.87
+    ],
+    "z": [
+     51.339999999999996,
+     52.50000000000001
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bin taper 3",
+    "area": [
+     -36.75,
+     -22.8,
+     4.85,
+     32.85
+    ],
+    "z": [
+     50.22,
+     51.38
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bin taper 4",
+    "area": [
+     -36.93,
+     -22.8,
+     5.869999999999999,
+     31.83
+    ],
+    "z": [
+     49.1,
+     50.260000000000005
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left bin taper 5",
+    "area": [
+     -37.11,
+     -22.8,
+     6.89,
+     30.81
+    ],
+    "z": [
+     47.98,
+     49.14000000000001
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bin taper 1",
+    "area": [
+     -18.8,
+     -5.2,
+     -18.325000000000003,
+     8.7875
+    ],
+    "z": [
+     53.83,
+     55.220000000000006
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bin taper 2",
+    "area": [
+     -18.8,
+     -5.2,
+     -17.775000000000002,
+     8.5625
+    ],
+    "z": [
+     52.48,
+     53.870000000000005
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bin taper 3",
+    "area": [
+     -18.8,
+     -5.2,
+     -17.225,
+     8.3375
+    ],
+    "z": [
+     51.13,
+     52.52
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right bin taper 4",
+    "area": [
+     -18.8,
+     -5.2,
+     -16.675,
+     8.1125
+    ],
+    "z": [
+     49.78,
+     51.17000000000001
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left lap 1",
+    "area": [
+     -36.75,
+     -36.2,
+     2.2,
+     35.5
+    ],
+    "z": [
+     65.2,
+     65.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left lap 2",
+    "area": [
+     -36.75,
+     -36.2,
+     2.2,
+     35.5
+    ],
+    "z": [
+     62.6,
+     62.82
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left lap 3",
+    "area": [
+     -36.75,
+     -36.2,
+     2.2,
+     35.5
+    ],
+    "z": [
+     58,
+     58.22
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left lap 4",
+    "area": [
+     -36.75,
+     -36.2,
+     2.2,
+     35.5
+    ],
+    "z": [
+     56.1,
+     56.32
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left lap 5",
+    "area": [
+     -36.75,
+     -36.2,
+     2.2,
+     35.5
+    ],
+    "z": [
+     53.9,
+     54.12
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right lap 1",
+    "area": [
+     -19.25,
+     -18.7,
+     -18.7,
+     8.9
+    ],
+    "z": [
+     71.3,
+     71.52
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right side lap 1",
+    "area": [
+     -18.8,
+     -5.2,
+     -19.1,
+     -18.5
+    ],
+    "z": [
+     71.3,
+     71.52
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right lap 2",
+    "area": [
+     -19.25,
+     -18.7,
+     -18.7,
+     8.9
+    ],
+    "z": [
+     69.2,
+     69.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right side lap 2",
+    "area": [
+     -18.8,
+     -5.2,
+     -19.1,
+     -18.5
+    ],
+    "z": [
+     69.2,
+     69.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right lap 3",
+    "area": [
+     -19.25,
+     -18.7,
+     -18.7,
+     2.1
+    ],
+    "z": [
+     67.2,
+     67.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right side lap 3",
+    "area": [
+     -18.8,
+     -5.2,
+     -19.1,
+     -18.5
+    ],
+    "z": [
+     67.2,
+     67.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right lap 4",
+    "area": [
+     -19.25,
+     -18.7,
+     -18.7,
+     2.1
+    ],
+    "z": [
+     65.2,
+     65.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right side lap 4",
+    "area": [
+     -18.8,
+     -5.2,
+     -19.1,
+     -18.5
+    ],
+    "z": [
+     65.2,
+     65.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right lap 5",
+    "area": [
+     -19.25,
+     -18.7,
+     -18.7,
+     2.1
+    ],
+    "z": [
+     61.1,
+     61.32
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right side lap 5",
+    "area": [
+     -18.8,
+     -5.2,
+     -19.1,
+     -18.5
+    ],
+    "z": [
+     61.1,
+     61.32
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right lap 6",
+    "area": [
+     -19.25,
+     -18.7,
+     -18.7,
+     2.1
+    ],
+    "z": [
+     59.2,
+     59.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right side lap 6",
+    "area": [
+     -18.8,
+     -5.2,
+     -19.1,
+     -18.5
+    ],
+    "z": [
+     59.2,
+     59.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right lap 7",
+    "area": [
+     -19.25,
+     -18.7,
+     -18.7,
+     2.1
+    ],
+    "z": [
+     57.2,
+     57.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right side lap 7",
+    "area": [
+     -18.8,
+     -5.2,
+     -19.1,
+     -18.5
+    ],
+    "z": [
+     57.2,
+     57.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right lap 8",
+    "area": [
+     -19.25,
+     -18.7,
+     -18.7,
+     2.1
+    ],
+    "z": [
+     55.3,
+     55.519999999999996
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right side lap 8",
+    "area": [
+     -18.8,
+     -5.2,
+     -19.1,
+     -18.5
+    ],
+    "z": [
+     55.3,
+     55.519999999999996
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left taper lap 1",
+    "area": [
+     -36.9,
+     -36.05,
+     4.1,
+     33.6
+    ],
+    "z": [
+     52.2,
+     52.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left taper lap 2",
+    "area": [
+     -37.300000000000004,
+     -36.45,
+     5.6,
+     32.1
+    ],
+    "z": [
+     50.8,
+     51.019999999999996
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left taper lap 3",
+    "area": [
+     -37.6,
+     -36.75,
+     6.8999999999999995,
+     30.799999999999997
+    ],
+    "z": [
+     49.2,
+     49.42
+    ],
+    "material": "lap",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "deck box",
+    "area": [
+     -33.9,
+     -28.7,
+     14.2,
+     23.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.055,
+       0,
+       75.1
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 67.5,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "vent 1",
+    "area": [
+     -18.1,
+     -12.3,
+     3.9,
+     7.6
+    ],
+    "z": [
+     73,
+     82.1
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "vent 2",
+    "area": [
+     -18.1,
+     -12.3,
+     -3.2,
+     0.3
+    ],
+    "z": [
+     73,
+     82.1
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "vent 3",
+    "area": [
+     -18.1,
+     -12.3,
+     -10.2,
+     -6.7
+    ],
+    "z": [
+     73,
+     82.1
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "vent 4",
+    "area": [
+     -18.1,
+     -12.3,
+     -17.3,
+     -13.8
+    ],
+    "z": [
+     73,
+     82.1
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "left deck rail 1",
+    "area": [
+     -36.190000000000005,
+     -36.01,
+     2.41,
+     35.290000000000006
+    ],
+    "z": [
+     70.19999999999999,
+     70.35
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck rail 2",
+    "area": [
+     -36.190000000000005,
+     -36.01,
+     2.41,
+     35.290000000000006
+    ],
+    "z": [
+     71.74999999999999,
+     71.89999999999999
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck toe",
+    "area": [
+     -36.190000000000005,
+     -36.01,
+     2.41,
+     35.290000000000006
+    ],
+    "z": [
+     68.5,
+     69.0
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck post 1",
+    "area": [
+     -36.190000000000005,
+     -36.01,
+     2.41,
+     2.59
+    ],
+    "z": [
+     68.5,
+     71.89999999999999
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck post 2",
+    "area": [
+     -36.190000000000005,
+     -36.01,
+     7.86,
+     8.040000000000001
+    ],
+    "z": [
+     68.5,
+     71.89999999999999
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck post 3",
+    "area": [
+     -36.190000000000005,
+     -36.01,
+     13.31,
+     13.49
+    ],
+    "z": [
+     68.5,
+     71.89999999999999
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck post 4",
+    "area": [
+     -36.190000000000005,
+     -36.01,
+     18.76,
+     18.94
+    ],
+    "z": [
+     68.5,
+     71.89999999999999
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck post 5",
+    "area": [
+     -36.190000000000005,
+     -36.01,
+     24.21,
+     24.39
+    ],
+    "z": [
+     68.5,
+     71.89999999999999
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck post 6",
+    "area": [
+     -36.190000000000005,
+     -36.01,
+     29.66,
+     29.84
+    ],
+    "z": [
+     68.5,
+     71.89999999999999
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck post 7",
+    "area": [
+     -36.190000000000005,
+     -36.01,
+     35.11,
+     35.290000000000006
+    ],
+    "z": [
+     68.5,
+     71.89999999999999
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck end rail 1",
+    "area": [
+     -36.190000000000005,
+     -22.91,
+     35.11,
+     35.290000000000006
+    ],
+    "z": [
+     70.0,
+     70.15
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck end rail 2",
+    "area": [
+     -36.190000000000005,
+     -22.91,
+     35.11,
+     35.290000000000006
+    ],
+    "z": [
+     71.55,
+     71.7
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck end toe",
+    "area": [
+     -36.190000000000005,
+     -22.91,
+     35.11,
+     35.290000000000006
+    ],
+    "z": [
+     68.30000000000001,
+     68.80000000000001
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck end post 1",
+    "area": [
+     -36.190000000000005,
+     -36.01,
+     35.11,
+     35.290000000000006
+    ],
+    "z": [
+     68.30000000000001,
+     71.7
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck end post 2",
+    "area": [
+     -29.64,
+     -29.46,
+     35.11,
+     35.290000000000006
+    ],
+    "z": [
+     68.30000000000001,
+     71.7
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck end post 3",
+    "area": [
+     -23.09,
+     -22.91,
+     35.11,
+     35.290000000000006
+    ],
+    "z": [
+     68.30000000000001,
+     71.7
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck rail 1",
+    "area": [
+     -18.79,
+     -18.61,
+     -18.49,
+     2.4899999999999998
+    ],
+    "z": [
+     74.8,
+     74.95
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck rail 2",
+    "area": [
+     -18.79,
+     -18.61,
+     -18.49,
+     2.4899999999999998
+    ],
+    "z": [
+     76.35,
+     76.5
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck toe",
+    "area": [
+     -18.79,
+     -18.61,
+     -18.49,
+     2.4899999999999998
+    ],
+    "z": [
+     73.10000000000001,
+     73.60000000000001
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck post 1",
+    "area": [
+     -18.79,
+     -18.61,
+     -18.49,
+     -18.31
+    ],
+    "z": [
+     73.10000000000001,
+     76.5
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck post 2",
+    "area": [
+     -18.79,
+     -18.61,
+     -13.29,
+     -13.11
+    ],
+    "z": [
+     73.10000000000001,
+     76.5
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck post 3",
+    "area": [
+     -18.79,
+     -18.61,
+     -8.09,
+     -7.91
+    ],
+    "z": [
+     73.10000000000001,
+     76.5
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck post 4",
+    "area": [
+     -18.79,
+     -18.61,
+     -2.8900000000000006,
+     -2.710000000000001
+    ],
+    "z": [
+     73.10000000000001,
+     76.5
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck post 5",
+    "area": [
+     -18.79,
+     -18.61,
+     2.3099999999999987,
+     2.4899999999999984
+    ],
+    "z": [
+     73.10000000000001,
+     76.5
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck end rail 1",
+    "area": [
+     -18.79,
+     -5.3100000000000005,
+     -18.49,
+     -18.31
+    ],
+    "z": [
+     74.8,
+     74.95
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck end rail 2",
+    "area": [
+     -18.79,
+     -5.3100000000000005,
+     -18.49,
+     -18.31
+    ],
+    "z": [
+     76.35,
+     76.5
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck end toe",
+    "area": [
+     -18.79,
+     -5.3100000000000005,
+     -18.49,
+     -18.31
+    ],
+    "z": [
+     73.10000000000001,
+     73.60000000000001
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck end post 1",
+    "area": [
+     -18.79,
+     -18.61,
+     -18.49,
+     -18.31
+    ],
+    "z": [
+     73.10000000000001,
+     76.5
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck end post 2",
+    "area": [
+     -12.14,
+     -11.96,
+     -18.49,
+     -18.31
+    ],
+    "z": [
+     73.10000000000001,
+     76.5
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck end post 3",
+    "area": [
+     -5.49,
+     -5.3100000000000005,
+     -18.49,
+     -18.31
+    ],
+    "z": [
+     73.10000000000001,
+     76.5
+    ],
+    "material": "yellow",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leg 1",
+    "area": [
+     -37.650000000000006,
+     -36.75,
+     28.35,
+     29.25
+    ],
+    "z": [
+     "ground",
+     16.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leg 2",
+    "area": [
+     -37.650000000000006,
+     -36.75,
+     8.450000000000001,
+     9.35
+    ],
+    "z": [
+     "ground",
+     16.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leg 3",
+    "area": [
+     -37.85,
+     -36.949999999999996,
+     -14.95,
+     -14.05
+    ],
+    "z": [
+     "ground",
+     16.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "leg 4",
+    "area": [
+     -24.45,
+     -23.55,
+     28.35,
+     29.25
+    ],
+    "z": [
+     "ground",
+     16.0
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "leg 5",
+    "area": [
+     -24.45,
+     -23.55,
+     8.450000000000001,
+     9.35
+    ],
+    "z": [
+     "ground",
+     16.0
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "leg 6",
+    "area": [
+     -21.45,
+     -20.55,
+     -14.95,
+     -14.05
+    ],
+    "z": [
+     "ground",
+     16.0
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "leg 7",
+    "area": [
+     -38.050000000000004,
+     -37.15,
+     37.05,
+     37.95
+    ],
+    "z": [
+     "ground",
+     16.0
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "leg 8",
+    "area": [
+     -21.95,
+     -21.05,
+     37.05,
+     37.95
+    ],
+    "z": [
+     "ground",
+     16.0
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "leg 9",
+    "area": [
+     -6.95,
+     -6.05,
+     -15.45,
+     -14.55
+    ],
+    "z": [
+     "ground",
+     16.0
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "leg 10",
+    "area": [
+     -6.95,
+     -6.05,
+     6.05,
+     6.95
+    ],
+    "z": [
+     "ground",
+     16.0
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "middle roof",
+    "area": [
+     -5.4,
+     14.6,
+     -19.8,
+     3.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.316,
+       36.97
+      ],
+      [
+       0,
+       0.34,
+       40.2
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "middle low roof",
+    "area": [
+     14.4,
+     33,
+     -6.2,
+     3.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.2,
+       0,
+       33.8
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear bin",
+    "area": [
+     2.8,
+     41.8,
+     3.0,
+     14.3
+    ],
+    "top": 67.0,
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear bin ridge",
+    "area": [
+     2.9,
+     10,
+     3.3,
+     14.0
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.45,
+       0,
+       71
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 66,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side platform",
+    "area": [
+     5.6,
+     42.2,
+     -18.4,
+     -7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.8,
+       0,
+       47.6
+      ],
+      [
+       -0.95,
+       0,
+       95
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side tower",
+    "area": [
+     14.7,
+     34.5,
+     -18.7,
+     -7.1
+    ],
+    "top": 77.3,
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side lean-to",
+    "area": [
+     14.6,
+     34.7,
+     -28.6,
+     -18.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.349,
+       48.75
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "metal": "#b3b8ba",
+   "trim": "#b4b8b9",
+   "frame": "#c9cac6",
+   "roof": "#8f9291",
+   "lap": "#5f6468",
+   "yellow": "#cdb668"
+  },
+  "openings": [
+   {
+    "on": "front right front room",
+    "px": [
+     [
+      668,
+      795,
+      711,
+      838
+     ],
+     [
+      789,
+      794,
+      832,
+      836
+     ]
+    ],
+    "panes": 2,
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   },
+   {
+    "on": "front right tower",
+    "px": [
+     [
+      650,
+      597,
+      683,
+      627
+     ],
+     [
+      793,
+      596,
+      824,
+      625
+     ]
+    ],
+    "style": "casement",
+    "panes": 2,
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "blank": [
+   "left left bin",
+   "left left housing",
+   "left left lean-to",
+   "left right bin",
+   "left deck box",
+   "left middle roof",
+   "left middle low roof",
+   "left rear bin",
+   "left rear bin ridge",
+   "left side platform",
+   "left side tower",
+   "left side lean-to",
+   "right left bin",
+   "right left housing",
+   "right left lean-to",
+   "right right bin",
+   "right deck box",
+   "right middle roof",
+   "right middle low roof",
+   "right rear bin",
+   "right rear bin ridge",
+   "right side platform",
+   "right side tower",
+   "right side lean-to",
+   "back left bin",
+   "back left housing",
+   "back left lean-to",
+   "back right bin",
+   "back deck box",
+   "back middle roof",
+   "back middle low roof",
+   "back rear bin",
+   "back rear bin ridge",
+   "back side platform",
+   "back side tower",
+   "back side lean-to",
+   "front left bin",
+   "front left housing",
+   "front left lean-to",
+   "front right bin",
+   "front deck box",
+   "front middle roof",
+   "front middle low roof",
+   "front rear bin",
+   "front rear bin ridge",
+   "front side platform",
+   "front side tower",
+   "front side lean-to",
+   "left right front room",
+   "left right tower",
+   "right right front room",
+   "right right tower",
+   "back right front room",
+   "back right tower"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

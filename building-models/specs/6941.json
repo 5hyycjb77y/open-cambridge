@@ -1,0 +1,530 @@
+{
+ "address": "19 Winter St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6941,
+ "lot": "21-108",
+ "building_id": "379-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769555.0458036482,
+   2961089.33344592
+  ],
+  "x_axis_deg": 80.3467331171402,
+  "z0_navd88_ft": 13.123333333333333
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/921.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:30:27 GMT",
+    "sha256": "158946e1af40bfa789487f43cc62b5b53c303a7de5f408b3cd6dc8f34b5f9ec4"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/921",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "896"
+     ],
+     [
+      "Year Built",
+      "1845"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 319,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 319,
+   "covered": 1.0,
+   "median_ft": 0.39,
+   "bias_ft": -0.04,
+   "within_1ft": 0.947,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 541,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "photo": 13,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8973532195239684,
+    -1.077989549282068,
+    1.4035575982112198,
+    -39.49669959453569,
+    3.6995345267282653,
+    4.000456200205523,
+    1445.8978261767343
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.685767438732334,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "19 Winter St",
+  "notes": [
+   "Match: 19 Winter St is the only building on lot 21-108. The photo shows a narrow gable front, 17 ft wide, with a side porch on the right. The laser has the same gable, ridge at 26 ft, eaves at 19 ft and right side porch. The white house at the left and the blue one at the right are where the City outlines put them.",
+   "Camera: solved from two eave ends, the ridge, the end of the side porch roof, two corners of the entry roof next door and two wall corners. The ridge is above the picture. Its mark is where the two roof edges meet when extended.",
+   "Camera check: solved without the entry roof next door, its corners land within about 0.6 ft. That also holds the lower part of the picture.",
+   "The small mapped porch on the left belongs to the white house next door, so it is left out.",
+   "The photo is undated and shows deep snow. The copy on the server is from May 2019."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not in the photo. Their windows are guesses.",
+   "Only the tip of the side porch shows. Its roof is from the laser. Its floor, posts, steps and door are guesses, and it may be enclosed.",
+   "Snow hides the foot of the front wall. The bottom of the cellar window is a guess, so that window is given in feet.",
+   "The small vent at the top of the gable is cut off by the picture and left out. The roof was under snow, so its color is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.2,
+    9.0,
+    19.4
+   ],
+   "A.fr": [
+    -16.2,
+    -9.0,
+    19.3
+   ],
+   "A.bl": [
+    16.3,
+    9.0,
+    19.4
+   ],
+   "A.br": [
+    16.3,
+    -9.0,
+    19.3
+   ],
+   "A.r0": [
+    -16.2,
+    0.2,
+    26.0
+   ],
+   "A.r1": [
+    16.3,
+    0.2,
+    26.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      276,
+      162,
+      -17.4,
+      9.7,
+      18.95
+     ],
+     [
+      1326,
+      180,
+      -17.4,
+      -9.5,
+      18.95
+     ],
+     [
+      800,
+      -158,
+      -17.4,
+      0,
+      26.27
+     ],
+     [
+      1360,
+      705,
+      -9,
+      -13.5,
+      11.3
+     ],
+     [
+      287,
+      708,
+      -4.1,
+      11.8,
+      12.75
+     ],
+     [
+      114,
+      708,
+      -4.1,
+      15.7,
+      12.75
+     ]
+    ],
+    "edges": [
+     [
+      330,
+      209,
+      292,
+      1083,
+      -16.4,
+      8.6
+     ],
+     [
+      1271,
+      234,
+      1376,
+      1040,
+      -16.4,
+      -8.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -16.4,
+     15.4,
+     -8.6,
+     8.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.004,
+       -0.757,
+       26.265
+      ],
+      [
+       -0.004,
+       0.76,
+       26.14
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     1,
+     0.9,
+     0.9,
+     0.9
+    ],
+    "note": "gable toward the street, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "rake board left",
+    "area": [
+     -17.5,
+     -17.3,
+     0.05,
+     9.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.757,
+       26.28
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "rake board right",
+    "area": [
+     -17.5,
+     -17.3,
+     -9.4,
+     -0.05
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.76,
+       26.15
+      ]
+     ]
+    },
+    "thick": 0.75,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "side porch roof",
+    "area": [
+     -4,
+     5,
+     -13.7,
+     -8.5
+    ],
+    "base": 12.7,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.12,
+       15
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "nearly flat roof at 13.4 ft from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "side porch step roof",
+    "area": [
+     -9,
+     -3.9,
+     -13.5,
+     -9.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.345,
+       0,
+       14.35
+      ]
+     ]
+    },
+    "thick": 0.35,
+    "material": "roof",
+    "note": "roof sloping down toward the street over the steps, laser returns from 11.5 to 13.2 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "side porch floor",
+    "area": [
+     -3.9,
+     5,
+     -13.6,
+     -8.5
+    ],
+    "z": [
+     "ground",
+     3.8
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "side porch steps",
+    "wall": "front",
+    "at": -3.9,
+    "z": 3.8,
+    "span": [
+     -13.2,
+     -9.4
+    ],
+    "count": 5,
+    "run": 0.95,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "side porch posts",
+    "at": [
+     [
+      -3.6,
+      -13.2
+     ],
+     [
+      4.7,
+      -13.2
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     3.8,
+     12.8
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "column",
+    "name": "side porch step posts",
+    "at": [
+     [
+      -8.7,
+      -13.2
+     ],
+     [
+      -8.7,
+      -9.5
+     ]
+    ],
+    "d": 0.35,
+    "z": [
+     -0.5,
+     11.1
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "side porch door",
+    "wall": "right",
+    "at": -8.6,
+    "box": [
+     -1.5,
+     1.5,
+     3.85,
+     10.6
+    ],
+    "glass_from": 0.6,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "cellar window",
+    "wall": "front",
+    "at": -16.4,
+    "box": [
+     2.1,
+     4.8,
+     1.3,
+     3.6
+    ],
+    "trim": "none",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#b65347",
+   "trim": "#eef0f4",
+   "frame": "#eef0f4",
+   "door": "#8a8f94",
+   "roof": "#6b6764",
+   "brick": "#8f5240",
+   "deck": "#8b7f72"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      726,
+      90,
+      913,
+      340
+     ],
+     [
+      539,
+      575,
+      732,
+      869
+     ],
+     [
+      933,
+      570,
+      1135,
+      852
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -6,
+     3.7
+    ],
+    "color": "#8f5240"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -1,0 +1,789 @@
+{
+ "address": "13 Palermo St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6642,
+ "lot": "80-95",
+ "building_id": "397-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766185.4056740736,
+   2960853.520899216
+  ],
+  "x_axis_deg": 66.848212803872,
+  "z0_navd88_ft": 9.875308333333304
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3731.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:37:52 GMT",
+    "sha256": "387ec1e711b25d3bcc2e04f4ffca31b71eaabad71c1773d730a0b4db00c7f6e0"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/3731.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 20:06:54 GMT",
+    "sha256": "8fcbee5eebcb26320c08f560ec1a80211595fcae46b469e256007b69ea6cfaa3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3731",
+    "exterior": [
+     [
+      "Style",
+      "STACK"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Rubber Membrai"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2408"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 501,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.996,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 501,
+   "covered": 1.0,
+   "median_ft": 0.25,
+   "bias_ft": 0.25,
+   "within_1ft": 0.998,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1090,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 18,
+   "photo": 33,
+   "guess": 43
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.179507836058361,
+    -0.9279953791155652,
+    1.1455178139204671,
+    -55.55811911208567,
+    -6.577056001890298,
+    4.288233327228151,
+    739.7192315217951
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 6.934751086536879,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "13 Palermo St",
+  "notes": [
+   "Match: the City outline and laser have a two-story flat roof at about 24.5 ft, a three-sided bay at the left front and a porch roof at the right front that slopes from 13.6 to 11 ft. Both assessor photos show this house, between a green house on the left and a blue one numbered 9 on the right.",
+   "Two assessor photos show the same house with the same siding colors. The one from the 2021 set was used because the 2019 one has a truck in front of the entry and did not give a sound camera.",
+   "The camera was solved from three cornice corners, the wall end of the porch roof, wall corners and the foot of the lowest step. The step position came from the laser ground and an estimate of the step depth, so it is the weakest mark. The camera comes out about 5.5 ft above the street.",
+   "The upper floor runs over a recessed entry with two doors. The doors were read on a plane 3 ft behind the front wall."
+  ],
+  "unresolved": [
+   "The left, right and back walls are not in the photo. The left and back windows are guesses. The right wall is left plain, which means unseen, not known to be blank.",
+   "The depth of the recessed entry, about 3 ft, and the wall closing its right side are guesses.",
+   "Windows on the slanted sides of the bay are in the photo. The kit cannot measure a slanted wall, so they take the heights of the windows beside them.",
+   "A hedge hides the porch floor and wall foot left of the steps. The floor is carried to the bay as a guess. The step count is read from the photo.",
+   "The bay flares out slightly above the band between floors. The model has a plain wall there. The vent near the top of the bay is left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -26.8,
+    10.2,
+    24.2
+   ],
+   "A.fr": [
+    -26.8,
+    -10.8,
+    24.2
+   ],
+   "A.bl": [
+    28.2,
+    10.2,
+    24.2
+   ],
+   "A.br": [
+    28.2,
+    -10.8,
+    24.2
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      799,
+      21,
+      -26.6,
+      -12.3,
+      24.45
+     ],
+     [
+      578,
+      45,
+      -26.6,
+      -3.05,
+      24.05
+     ],
+     [
+      473,
+      24,
+      -29.3,
+      1.1,
+      24.2
+     ],
+     [
+      573,
+      285,
+      -25.6,
+      -2.75,
+      13.53
+     ],
+     [
+      599,
+      668,
+      -31.4,
+      -4.6,
+      -0.3
+     ]
+    ],
+    "edges": [
+     [
+      473,
+      82,
+      461,
+      299,
+      -28.3,
+      1.4
+     ],
+     [
+      457,
+      378,
+      449,
+      504,
+      -28.3,
+      1.4
+     ],
+     [
+      577,
+      102,
+      573,
+      280,
+      -25.6,
+      -2.75
+     ],
+     [
+      774,
+      79,
+      774,
+      319,
+      -25.6,
+      -10.8
+     ],
+     [
+      364,
+      96,
+      350,
+      303,
+      -28.3,
+      6
+     ],
+     [
+      344,
+      351,
+      337,
+      504,
+      -28.3,
+      6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A left",
+    "area": [
+     -25.6,
+     8,
+     -3.4,
+     10.25
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0162,
+       0.0352,
+       23.99
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1,
+     0,
+     0.35,
+     0
+    ],
+    "note": "roof dips toward the middle: plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A right",
+    "area": [
+     -22.6,
+     8,
+     -10.6,
+     -3.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0108,
+       -0.0587,
+       23.81
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0,
+     0.35
+    ],
+    "note": "roof dips toward the middle: plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A over entry",
+    "area": [
+     -25.6,
+     -22.6,
+     -10.6,
+     -3.4
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0108,
+       -0.0587,
+       23.81
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1,
+     0,
+     0,
+     0.35
+    ],
+    "base": 9.6,
+    "note": "upper floor over the recessed entry",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B left",
+    "area": [
+     8,
+     27.7,
+     -3.4,
+     10.25
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0137,
+       0.021,
+       23.87
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0.35,
+     0
+    ],
+    "note": "roof dips toward the middle: plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B right",
+    "area": [
+     8,
+     27.7,
+     -10.6,
+     -3.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0097,
+       -0.0637,
+       23.68
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0,
+     0.35
+    ],
+    "note": "roof dips toward the middle: plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -25.2,
+      -2.75
+     ],
+     [
+      -25.6,
+      -2.75
+     ],
+     [
+      -28.3,
+      1.4
+     ],
+     [
+      -28.3,
+      6
+     ],
+     [
+      -25.6,
+      10.2
+     ],
+     [
+      -25.2,
+      10.2
+     ]
+    ],
+    "top": 24.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay",
+    "area": [
+     [
+      -9.7,
+      10.1
+     ],
+     [
+      -5.6,
+      11.2
+     ],
+     [
+      -1.6,
+      11.2
+     ],
+     [
+      3.3,
+      10.1
+     ]
+    ],
+    "top": 24.35,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "area": [
+     [
+      -26.6,
+      -12.3
+     ],
+     [
+      -26.6,
+      -3.05
+     ],
+     [
+      -29.3,
+      1.1
+     ],
+     [
+      -29.3,
+      6.3
+     ],
+     [
+      -26.5,
+      10.7
+     ],
+     [
+      -26.1,
+      11.3
+     ],
+     [
+      -23.8,
+      11.3
+     ],
+     [
+      -23.8,
+      9.9
+     ],
+     [
+      -25.4,
+      9.9
+     ],
+     [
+      -28,
+      5.9
+     ],
+     [
+      -28,
+      1.5
+     ],
+     [
+      -25.3,
+      -2.7
+     ],
+     [
+      -25.3,
+      -10.3
+     ],
+     [
+      -23.8,
+      -10.3
+     ],
+     [
+      -23.8,
+      -12.3
+     ]
+    ],
+    "z": [
+     23.05,
+     23.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry side wall",
+    "area": [
+     -25.6,
+     -22.5,
+     -10.6,
+     -10.15
+    ],
+    "z": [
+     -1,
+     9.8
+    ],
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      -28.7,
+      1.2
+     ],
+     [
+      -25.4,
+      1.2
+     ],
+     [
+      -25.4,
+      -11.4
+     ],
+     [
+      -28.7,
+      -11.4
+     ]
+    ],
+    "base": 9.5,
+    "top": {
+     "planes": [
+      [
+       0.816,
+       0,
+       34.42
+      ],
+      [
+       0,
+       0.85,
+       20.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "slate",
+    "overhang": 0.1,
+    "note": "front slope fitted to laser returns, hip on the right from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -28.6,
+      1.2
+     ],
+     [
+      -25.4,
+      1.2
+     ],
+     [
+      -25.4,
+      -3.3
+     ],
+     [
+      -22.5,
+      -3.3
+     ],
+     [
+      -22.5,
+      -10.3
+     ],
+     [
+      -28.6,
+      -10.3
+     ]
+    ],
+    "z": [
+     "ground",
+     2
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      -28.35,
+      -2.95
+     ],
+     [
+      -28.35,
+      -10.05
+     ]
+    ],
+    "z": [
+     1.95,
+     9.6
+    ],
+    "d": 0.5,
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail",
+    "line": [
+     [
+      -28.35,
+      -2.95,
+      2
+     ],
+     [
+      -28.35,
+      1.1,
+      2
+     ]
+    ],
+    "h": 2.5,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "front",
+    "at": -28.5,
+    "z": 2,
+    "span": [
+     -9.4,
+     -3.4
+    ],
+    "count": 4,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "left door",
+    "wall": "front",
+    "at": -22.6,
+    "box": [
+     -6.5,
+     -4.1,
+     2,
+     8.5
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right door",
+    "wall": "front",
+    "at": -22.6,
+    "box": [
+     -9.75,
+     -7.75,
+     2,
+     8.5
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "slate": "#93765a",
+   "wood": "#d6d0c3",
+   "trim": "#eceef0",
+   "frame": "#f1f2f3",
+   "door": "#f0f0ee",
+   "roof": "#8b8b8a",
+   "deck": "#8a3b40",
+   "metal": "#2b2a2c",
+   "concrete": "#aaa69c"
+  },
+  "openings": [
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      385,
+      158,
+      436,
+      277
+     ],
+     [
+      370,
+      385,
+      423,
+      516
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A over entry",
+    "px": [
+     [
+      633,
+      159,
+      698,
+      284
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "bay 1",
+    "z": [
+     10.7,
+     11.4
+    ],
+    "color": "#c9cbca"
+   }
+  ],
+  "blank": [],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -1,0 +1,704 @@
+{
+ "address": "84 Willow St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6578,
+ "lot": "80-63",
+ "building_id": "397-19",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766314.6527013674,
+   2960824.7858773745
+  ],
+  "x_axis_deg": 157.82731409431855,
+  "z0_navd88_ft": 9.087908333333274
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/188362.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:37:00 GMT",
+    "sha256": "61adcc97a774303ef205624a631bbcc5fddcaa7c772a9921b1637bd939c62eb0"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/188362",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "765"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 473,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.01,
+   "within_1ft": 0.992,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 473,
+   "covered": 1.0,
+   "median_ft": 0.61,
+   "bias_ft": 0.61,
+   "within_1ft": 0.977,
+   "over_3ft": 0.019
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 864,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 49,
+   "guess": 54
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2103885447315486,
+    -0.7157488447885159,
+    0.9455917289371703,
+    -61.80177056369252,
+    -21.46773696129868,
+    5.4463311698485,
+    1403.0315827670581
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.340729685044031,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "84 Willow St",
+  "notes": [
+   "Match: the entry posts carry the numbers 82 and 84, the two City addresses of this building. The photo shows three stories and a full-height bay on the left; the laser has a flat roof at 33.6 ft at the front and its edge steps forward about 2 ft on the same side.",
+   "The photo is stamped 03/06/2017, four years before the laser. Nothing seen has changed.",
+   "The camera uses the two front roof corners, two wall corners, the front corner of the house to the right (City outline) and the roof corner of the house to the left (laser). A separate solve without the neighbors put the right one within 5 pixels of its place."
+  ],
+  "unresolved": [
+   "The left side and the back are not in the photo. Their windows are guesses. The front part of the right side shows no windows; the rest of that wall is unseen.",
+   "The entry is slightly recessed in the photo. The model puts both doors on the front wall. A utility pole and a street sign hide most of door 84 and the right edge of door 82, so both are set in feet.",
+   "The roof corner of the house to the left misses by 38 pixels (about 1.5 ft) in the solved camera, probably because that corner is only roughly known. The other marks miss by 5 to 7 pixels.",
+   "A parked car and a fence hide the lower steps, so their number is a guess.",
+   "A utility pole crosses the right-hand windows on the upper two floors; their right edges are read just past it.",
+   "The stair house on the roof cannot be seen in the photo; its walls are unknown."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.1,
+    10.0,
+    33.4
+   ],
+   "A.fr": [
+    -23.1,
+    -10.5,
+    33.4
+   ],
+   "A.bl": [
+    23.4,
+    10.0,
+    33.4
+   ],
+   "A.br": [
+    23.4,
+    -10.5,
+    33.4
+   ],
+   "d1.fl": [
+    16.1,
+    -3.0,
+    40.6
+   ],
+   "d1.fr": [
+    16.1,
+    -9.7,
+    40.6
+   ],
+   "d1.bl": [
+    23.0,
+    -3.0,
+    40.6
+   ],
+   "d1.br": [
+    23.0,
+    -9.7,
+    40.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1073,
+      25,
+      -23.05,
+      -10.55,
+      33.75
+     ],
+     [
+      532,
+      161,
+      -23.05,
+      10.4,
+      33.8
+     ],
+     [
+      505,
+      212,
+      -22.2,
+      14.4,
+      33.2
+     ]
+    ],
+    "edges": [
+     [
+      1049,
+      62,
+      1061,
+      628,
+      -22.25,
+      -9.75
+     ],
+     [
+      559,
+      175,
+      517,
+      849,
+      -22.25,
+      9.6
+     ],
+     [
+      1145,
+      74,
+      1169,
+      788,
+      -22.9,
+      -13.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.25,
+     0.5,
+     -9.75,
+     -1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0155,
+       -0.0593,
+       32.855
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0,
+     0.8
+    ],
+    "note": "quarter of a nearly flat roof that dips to the middle; plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A left",
+    "area": [
+     -22.25,
+     0.5,
+     -1,
+     9.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0193,
+       0.0399,
+       32.95
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.8,
+     0
+    ],
+    "note": "quarter of a nearly flat roof that dips to the middle; plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A back left",
+    "area": [
+     0.5,
+     22.4,
+     -1,
+     9.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0191,
+       0.0352,
+       33.02
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0.8,
+     0
+    ],
+    "note": "quarter of a nearly flat roof that dips to the middle; plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A back right",
+    "area": [
+     0.5,
+     22.4,
+     -9.75,
+     -1
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0259,
+       -0.0582,
+       32.875
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0,
+     0.8
+    ],
+    "note": "quarter of a nearly flat roof that dips to the middle; plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -22.2,
+      9.6
+     ],
+     [
+      -24.3,
+      5.7
+     ],
+     [
+      -24.3,
+      0.85
+     ],
+     [
+      -22.2,
+      -2.1
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0193,
+       0.0399,
+       32.95
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "full-height bay; depth from the laser and City roof edge, corners along the street from the solved photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "head house",
+    "area": [
+     16.2,
+     22.4,
+     -9.75,
+     -3.4
+    ],
+    "base": 32.5,
+    "top": 40.55,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.1,
+    "note": "roof stair house, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice main",
+    "area": [
+     -22.9,
+     -21.5,
+     -10.4,
+     -1.8
+    ],
+    "z": [
+     32.45,
+     33.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bay",
+    "area": [
+     [
+      -22.2,
+      10.2
+     ],
+     [
+      -24.9,
+      6
+     ],
+     [
+      -24.9,
+      0.6
+     ],
+     [
+      -22.2,
+      -2.6
+     ]
+    ],
+    "z": [
+     32.45,
+     33.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry frieze",
+    "area": [
+     -23.1,
+     -22,
+     -9.8,
+     -1.55
+    ],
+    "z": [
+     11.1,
+     13.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry crown",
+    "area": [
+     -23.6,
+     -22,
+     -10.3,
+     -1
+    ],
+    "z": [
+     13.3,
+     13.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -23.1,
+     -22,
+     -9.8,
+     -2.3
+    ],
+    "z": [
+     "ground",
+     4.9
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry pilaster right",
+    "area": [
+     -23.1,
+     -22.2,
+     -9.8,
+     -9.35
+    ],
+    "z": [
+     3.8,
+     11.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry pilaster left",
+    "area": [
+     -23.1,
+     -22.2,
+     -3.35,
+     -2.4
+    ],
+    "z": [
+     3.8,
+     11.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "entry posts",
+    "at": [
+     [
+      -23.28,
+      -2.6
+     ],
+     [
+      -23.28,
+      -9.2
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     2.5,
+     11.1
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -23.1,
+    "z": 4.9,
+    "span": [
+     -8.9,
+     -2.9
+    ],
+    "count": 7,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door 82",
+    "wall": "front",
+    "at": -22.25,
+    "box": [
+     -6.15,
+     -3.6,
+     5,
+     11
+    ],
+    "glass_from": 0.6,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door 84",
+    "wall": "front",
+    "at": -22.25,
+    "box": [
+     -9.05,
+     -6.5,
+     5,
+     11
+    ],
+    "glass_from": 0.6,
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#c8cb97",
+   "trim": "#dcdbe0",
+   "frame": "#e4e4ea",
+   "door": "#d3d6da",
+   "roof": "#8d8c8a"
+  },
+  "openings": [
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      565,
+      235,
+      592,
+      370
+     ],
+     [
+      628,
+      204,
+      694,
+      351
+     ],
+     [
+      753,
+      198,
+      809,
+      340
+     ],
+     [
+      546,
+      475,
+      577,
+      620
+     ],
+     [
+      613,
+      457,
+      684,
+      609
+     ],
+     [
+      741,
+      453,
+      802,
+      606
+     ],
+     [
+      530,
+      740,
+      561,
+      850
+     ],
+     [
+      599,
+      735,
+      673,
+      855
+     ],
+     [
+      732,
+      736,
+      793,
+      858
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      903,
+      175,
+      975,
+      330
+     ],
+     [
+      900,
+      448,
+      977,
+      604
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     7.2
+    ],
+    "color": "#6d6467"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     7.2
+    ],
+    "color": "#6d6467",
+    "wall": "front"
+   }
+  ],
+  "blank": [
+   "right A",
+   "front A left",
+   "front head house",
+   "left head house",
+   "right head house",
+   "back head house"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

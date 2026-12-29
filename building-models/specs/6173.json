@@ -1,0 +1,754 @@
+{
+ "address": "427 Windsor St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6173,
+ "lot": "80-165",
+ "building_id": "411-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765854.1182075345,
+   2960541.321895979
+  ],
+  "x_axis_deg": 157.5854697236029,
+  "z0_navd88_ft": 10.990791666666741
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3756.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:21:55 GMT",
+    "sha256": "94d3d4c3b8fc140bd7b69cb20065ae543bf9bf003c3398ef9843e50c32d2d917"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3756",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-2FAM"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2348"
+     ],
+     [
+      "Year Built",
+      "1975"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1022,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": -0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1022,
+   "covered": 1.0,
+   "median_ft": 0.85,
+   "bias_ft": -0.85,
+   "within_1ft": 0.529,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1285,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 4,
+   "photo": 35,
+   "guess": 23
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.318724659333334,
+    -0.4305810805593933,
+    0.5532457529746098,
+    -28.903240690330858,
+    -39.85110734917257,
+    6.102243003467855,
+    1311.4010878000931
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.7981196547971998,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "427 Windsor St",
+  "notes": [
+   "Match: all 17 buildings on lot 80-165 share this one photo. The front in it steps in and out like the City outline of rows 6173 and 6838 only: a middle box, a box at the right corner and one shared stoop between. One camera solved on that outline was tried on both long sides of both rows, with the laser points of the surroundings. Only the Windsor Street side of 6173 works: row 6053 across Lincoln Street, recorded as red, lands where the photo has a red house, though it was not used to solve the camera. Its ridge end is 12 px and the corner of its one-story front 38 px off in a 2212 px wide photo. The other three put different buildings there.",
+   "The front faces Windsor Street, 411 and 413. The house numbers cannot be read in the photo.",
+   "The laser has raised returns in front of the doors where the photo shows the stoop. The City does not map it.",
+   "The photo is undated. It is in a copy of the assessor photos saved in May 2019.",
+   "The underside of the boxes, the siding bottom, the doors, sidelights, stoop, rails and meters were measured in feet with the solved camera."
+  ],
+  "unresolved": [
+   "The back and the left end are not in the photo. The back windows are guesses and there is no back door. The left end is left without windows because the right end has none, which is a guess.",
+   "The two rear boxes are in the laser and City outline. That they start above the first floor is copied from the front.",
+   "Leaves hide the upper right part of the right end wall. Any window there would not be seen.",
+   "The City maps steps on the back only. The front stoop is measured from the photo, and its laser returns are up to a foot lower than the steps read there. The rear steps are drafted.",
+   "The roof surface is not visible in the photo, so its color is a guess.",
+   "Heights below the eave depend on the eave height given to the camera and may be off by about 0.3 ft."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.4,
+    22.0,
+    20.6
+   ],
+   "A.fr": [
+    -15.4,
+    -22.0,
+    20.6
+   ],
+   "A.bl": [
+    15.1,
+    22.0,
+    20.8
+   ],
+   "A.br": [
+    15.1,
+    -22.0,
+    20.8
+   ],
+   "A.r0": [
+    -0.1,
+    -22.0,
+    30.2
+   ],
+   "A.r1": [
+    -0.1,
+    22.0,
+    30.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      713,
+      108,
+      -17.9,
+      -22.1,
+      19.2
+     ],
+     [
+      517,
+      260,
+      -17.9,
+      -14.8,
+      19.2
+     ],
+     [
+      260,
+      475,
+      -17.7,
+      5.8,
+      19.2
+     ],
+     [
+      217,
+      538,
+      -15.4,
+      22,
+      20.6
+     ]
+    ],
+    "edges": [
+     [
+      745,
+      129,
+      733,
+      516,
+      -16.9,
+      -22
+     ],
+     [
+      552,
+      273,
+      542,
+      591,
+      -16.9,
+      -14.9
+     ],
+     [
+      835,
+      537,
+      827,
+      1076,
+      -14.6,
+      -22
+     ],
+     [
+      404,
+      386,
+      390,
+      646,
+      -16.9,
+      -5.6
+     ],
+     [
+      286,
+      480,
+      268,
+      687,
+      -16.9,
+      5.7
+     ],
+     [
+      234,
+      543,
+      187,
+      959,
+      -14.6,
+      22
+     ],
+     [
+      1559,
+      572,
+      1593,
+      1021,
+      14.6,
+      -22
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -14.6,
+     14.6,
+     -22,
+     22
+    ],
+    "top": {
+     "planes": [
+      [
+       0.625,
+       0,
+       30.25
+      ],
+      [
+       -0.625,
+       0,
+       30.21
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     0.15,
+     0.15
+    ],
+    "note": "gable roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "box middle",
+    "area": [
+     -16.9,
+     -14.2,
+     -5.6,
+     5.7
+    ],
+    "base": 12,
+    "top": {
+     "planes": [
+      [
+       0.625,
+       0,
+       30.25
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1,
+     0,
+     0.2,
+     0.2
+    ],
+    "note": "second floor box: outline and roof from the City and laser, underside height from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "box right",
+    "area": [
+     -16.9,
+     -14.2,
+     -22,
+     -14.9
+    ],
+    "base": 12,
+    "top": {
+     "planes": [
+      [
+       0.625,
+       0,
+       30.25
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1,
+     0,
+     0.2,
+     0.15
+    ],
+    "note": "second floor box: outline and roof from the City and laser, underside height from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "rear box middle",
+    "area": [
+     14.2,
+     16.9,
+     -5.6,
+     5.4
+    ],
+    "base": 12,
+    "top": {
+     "planes": [
+      [
+       -0.625,
+       0,
+       30.21
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1,
+     0.2,
+     0.2
+    ],
+    "note": "roof and outline from the laser and City, underside height copied from the front",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "rear box left",
+    "area": [
+     14.2,
+     16.9,
+     14.7,
+     22
+    ],
+    "base": 12,
+    "top": {
+     "planes": [
+      [
+       -0.625,
+       0,
+       30.21
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1,
+     0.15,
+     0.2
+    ],
+    "note": "roof and outline from the laser and City, underside height copied from the front",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -18.3,
+    "z": 3.3,
+    "span": [
+     -5,
+     5.3
+    ],
+    "count": 6,
+    "run": 0.9,
+    "back": 3.7,
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "rear steps",
+    "wall": "back",
+    "at": 17.8,
+    "z": 2.6,
+    "span": [
+     -4.5,
+     5.3
+    ],
+    "count": 3,
+    "run": 0.95,
+    "back": 3.2,
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "door left",
+    "wall": "front",
+    "at": -14.6,
+    "box": [
+     0.75,
+     3.95,
+     3.45,
+     10.5
+    ],
+    "glass_from": 0.48,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "door right",
+    "wall": "front",
+    "at": -14.6,
+    "box": [
+     -3.4,
+     -0.2,
+     3.45,
+     10.5
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "electric meters",
+    "area": [
+     -12.6,
+     -10.9,
+     -22.6,
+     -21.9
+    ],
+    "z": [
+     3.2,
+     5.75
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "utility box",
+    "area": [
+     -6.9,
+     -4.5,
+     -22.8,
+     -21.9
+    ],
+    "z": [
+     2.7,
+     4.75
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sidelight frame left",
+    "area": [
+     -14.72,
+     -14.5,
+     4.4,
+     5.4
+    ],
+    "z": [
+     3.45,
+     10.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sidelight glass left",
+    "area": [
+     -14.76,
+     -14.5,
+     4.62,
+     5.180000000000001
+    ],
+    "z": [
+     6.5,
+     10.35
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sidelight frame right",
+    "area": [
+     -14.72,
+     -14.5,
+     -4.8,
+     -3.75
+    ],
+    "z": [
+     3.45,
+     10.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sidelight glass right",
+    "area": [
+     -14.76,
+     -14.5,
+     -4.58,
+     -3.97
+    ],
+    "z": [
+     6.5,
+     10.35
+    ],
+    "material": "glass",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail right",
+    "line": [
+     [
+      -14.7,
+      -5,
+      3.3
+     ],
+     [
+      -18.2,
+      -5,
+      3.3
+     ]
+    ],
+    "h": 3.05,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "line": [
+     [
+      -18.2,
+      -5,
+      3.3
+     ],
+     [
+      -22.2,
+      -5,
+      1
+     ]
+    ],
+    "h": 2.95,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail left",
+    "line": [
+     [
+      -14.7,
+      5.3,
+      3.3
+     ],
+     [
+      -18.2,
+      5.3,
+      3.3
+     ]
+    ],
+    "h": 3.05,
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "line": [
+     [
+      -18.2,
+      5.3,
+      3.3
+     ],
+     [
+      -22.2,
+      5.3,
+      1
+     ]
+    ],
+    "h": 2.95,
+    "material": "iron",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#7b8fa3",
+   "trim": "#e6e6e0",
+   "frame": "#ecece6",
+   "door": "#e6e6e4",
+   "roof": "#6c6d6e",
+   "iron": "#26282b"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      663,
+      644,
+      809,
+      899
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      488,
+      367,
+      520,
+      533
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      238,
+      557,
+      240,
+      655
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      214,
+      758,
+      234,
+      876
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.75
+    ],
+    "color": "#a9a69c"
+   }
+  ],
+  "blank": [
+   "right A",
+   "left A",
+   "front box middle",
+   "front box right",
+   "left box middle",
+   "right box middle",
+   "left box right",
+   "right box right",
+   "back rear box middle",
+   "back rear box left",
+   "left rear box middle",
+   "right rear box middle",
+   "left rear box left",
+   "right rear box left"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

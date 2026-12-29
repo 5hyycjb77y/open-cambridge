@@ -1,0 +1,719 @@
+{
+ "address": "17 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6481,
+ "lot": "20-83",
+ "building_id": "406-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   770061.868862666,
+   2960756.3420899934
+  ],
+  "x_axis_deg": 54.882946371344,
+  "z0_navd88_ft": 21.8831583333332
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/850.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:27:12 GMT",
+    "sha256": "45f0ef231e7642349a6fab57f56da9fa03492c8270a042e6f9599aa67eea3cae"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/849.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:07:05 GMT",
+    "sha256": "2a2942ef5a6524e6ec6bd70837264ea8d0d9ae77c7bec75bc941d6ee82cf0a72"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/850",
+    "exterior": [
+     [
+      "Style",
+      "RETAIL-STORE"
+     ],
+     [
+      "Occupancy",
+      "AUTO-SALES"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "FRAME-CLAPBD"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "242"
+     ],
+     [
+      "Year Built",
+      "1934"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 159,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.0,
+   "within_1ft": 0.987,
+   "over_3ft": 0.006,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 159,
+   "covered": 1.0,
+   "median_ft": 19.5,
+   "bias_ft": 19.5,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 307,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 33
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3780575338523255,
+    -0.3185657114901145,
+    0.29504773447397625,
+    -23.488874215326195,
+    -53.58699042150735,
+    7.099056487642034,
+    1029.8841200928944
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.5865881794913532,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "17 Gore St",
+  "notes": [
+   "The roof was relabeled from vegetation. The City laser file has no building returns here, so 224 returns inside the footprint were changed to building before this model was made. The heights were not changed.",
+   "No tree returns were swept in. The returns above the roof lie in flat strips at 17.1 and 19.5 ft, the two walkways of the billboard, and in a straight strip at 30 to 33.4 ft, the top of the billboard. Every changed return is a first and only surface in these planes or in the roof and awning.",
+   "Match: a small gabled shop with an awning on each long side and a billboard over it. The right awning and its round sign step out where the City outline does. The walls measure about 22.6 by 10.8 ft, close to the recorded 242 sq ft.",
+   "Two photos were used, from opposite sides. Each camera was solved alone from laser corners. The second photo misses its marks by about 3 pixels. The left side and rear openings were read from it.",
+   "Photo dates unknown; both were on the server by May 2019."
+  ],
+  "unresolved": [
+   "The end toward Gore Street is seen almost edge-on, and a parked car hides its lower part. It is left plain, which does not prove it is blank.",
+   "The bottoms of the doors on the left side and the rear are hidden by cars and are guesses.",
+   "In one photo part of the right awning cloth is torn off. The laser returns run the full length, so it is modeled whole.",
+   "The advertisement, the shop lettering, the light bar over the billboard and small braces are left out. The billboard is blank here.",
+   "The City record says clapboard. The photos show painted courses that look like brick or block."
+  ],
+  "corners": {
+   "A.fl": [
+    -10.6,
+    7.8,
+    19.1
+   ],
+   "A.fr": [
+    -10.6,
+    -8.7,
+    9.9
+   ],
+   "A.bl": [
+    11.4,
+    7.8,
+    19.1
+   ],
+   "A.br": [
+    11.4,
+    -8.7,
+    9.9
+   ],
+   "A.r0": [
+    -10.6,
+    7.4,
+    19.2
+   ],
+   "A.r1": [
+    11.4,
+    7.4,
+    19.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      567,
+      353,
+      -12,
+      7.8,
+      33.3
+     ],
+     [
+      907,
+      394,
+      12,
+      7.8,
+      33.3
+     ],
+     [
+      603,
+      612,
+      -12.2,
+      0.9,
+      15.8
+     ],
+     [
+      585,
+      564,
+      -11.7,
+      5.6,
+      19.6
+     ],
+     [
+      592,
+      598,
+      -12,
+      2.2,
+      17.15
+     ],
+     [
+      623,
+      697,
+      -12.2,
+      -6.3,
+      10.8
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -11.2,
+     11.4,
+     -4.6,
+     6.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0164,
+       0.7126,
+       15.204
+      ],
+      [
+       -0.004,
+       -0.7512,
+       16.637
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, both slopes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     9.0,
+     10.8,
+     0.3,
+     1.8
+    ],
+    "z": [
+     14.5,
+     17.3
+    ],
+    "material": "stone",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "awning right",
+    "area": [
+     -11.2,
+     10.2,
+     -9,
+     -4.55
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0154,
+       0.0801,
+       12.7
+      ],
+      [
+       0,
+       1.45,
+       22.4
+      ]
+     ]
+    },
+    "material": "awning",
+    "roof": "awning",
+    "base": 8.6,
+    "overhang": 0,
+    "note": "flat top from laser returns, front slope and hem from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "awning right dome",
+    "area": [
+     -3.8,
+     2.5,
+     -9.4,
+     -6.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       11.5
+      ],
+      [
+       -0.488,
+       0,
+       11.548
+      ],
+      [
+       0.488,
+       0,
+       12.182
+      ],
+      [
+       -1.291,
+       0,
+       12.694
+      ],
+      [
+       1.291,
+       0,
+       14.372
+      ]
+     ]
+    },
+    "material": "awning",
+    "roof": "awning",
+    "base": 8.45,
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "awning left",
+    "area": [
+     -7.3,
+     5.3,
+     6.15,
+     8.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.5,
+       13.4
+      ]
+     ]
+    },
+    "material": "awning",
+    "roof": "awning",
+    "base": 8.0,
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "awning left dome",
+    "area": [
+     -5.2,
+     0.9,
+     8.0,
+     8.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       10.4
+      ],
+      [
+       -0.397,
+       0,
+       9.835
+      ],
+      [
+       0.397,
+       0,
+       11.54
+      ],
+      [
+       -1.049,
+       0,
+       9.744
+      ],
+      [
+       1.049,
+       0,
+       14.256
+      ]
+     ]
+    },
+    "material": "awning",
+    "roof": "awning",
+    "base": 8.0,
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sign walkway low",
+    "area": [
+     -12,
+     11.3,
+     2.2,
+     5.0
+    ],
+    "z": [
+     16.75,
+     17.13
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "sign walkway high",
+    "area": [
+     -11.7,
+     11.6,
+     5.4,
+     7.7
+    ],
+    "z": [
+     19.1,
+     19.52
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "sign board",
+    "area": [
+     -12,
+     12,
+     7.7,
+     8.8
+    ],
+    "z": [
+     21.3,
+     33.2
+    ],
+    "material": "board",
+    "note": "top from laser returns, bottom from both photos",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "sign board back strip",
+    "area": [
+     -11.6,
+     10,
+     8.75,
+     10.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.0287,
+       40.51
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "board",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "sign post 1",
+    "area": [
+     -6.8500000000000005,
+     -5.95,
+     8.8,
+     9.75
+    ],
+    "z": [
+     "ground",
+     30.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sign arm low 1",
+    "area": [
+     -6.550000000000001,
+     -6.25,
+     2.4,
+     8.9
+    ],
+    "z": [
+     16.4,
+     16.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sign arm high 1",
+    "area": [
+     -6.550000000000001,
+     -6.25,
+     5.5,
+     8.9
+    ],
+    "z": [
+     18.8,
+     19.15
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sign post 2",
+    "area": [
+     5.75,
+     6.65,
+     8.8,
+     9.75
+    ],
+    "z": [
+     "ground",
+     30.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sign arm low 2",
+    "area": [
+     6.05,
+     6.3500000000000005,
+     2.4,
+     8.9
+    ],
+    "z": [
+     16.4,
+     16.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sign arm high 2",
+    "area": [
+     6.05,
+     6.3500000000000005,
+     5.5,
+     8.9
+    ],
+    "z": [
+     18.8,
+     19.15
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window 1",
+    "wall": "right",
+    "at": -4.6,
+    "px": [
+     "photo-0",
+     697,
+     763,
+     736,
+     843
+    ],
+    "style": "casement",
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window 2",
+    "wall": "right",
+    "at": -4.6,
+    "px": [
+     "photo-0",
+     929,
+     762,
+     967,
+     836
+    ],
+    "style": "casement",
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "right door",
+    "wall": "right",
+    "at": -4.6,
+    "px": [
+     "photo-0",
+     814,
+     756,
+     862,
+     897
+    ],
+    "glass_from": 0.6,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "shop window",
+    "wall": "left",
+    "at": 6.2,
+    "box": [
+     -6.16,
+     1.26,
+     4.29,
+     7.44
+    ],
+    "style": "casement",
+    "trim": "none",
+    "panes": 3,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "shop door",
+    "wall": "left",
+    "at": 6.2,
+    "box": [
+     1.67,
+     4.07,
+     0.4,
+     7.43
+    ],
+    "glass_from": 0.25,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "rear door 1",
+    "wall": "back",
+    "at": 11.4,
+    "box": [
+     -3.07,
+     -0.65,
+     0.0,
+     7.21
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "rear door 2",
+    "wall": "back",
+    "at": 11.4,
+    "box": [
+     2.88,
+     5.26,
+     0.0,
+     7.7
+    ],
+    "glass_from": 0.9,
+    "material": "brick",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#e4e4e2",
+   "roof": "#7d5a4a",
+   "awning": "#24262a",
+   "metal": "#2e2c2c",
+   "board": "#d9dadb",
+   "stone": "#b5b1a8",
+   "trim": "#e8e8e6",
+   "frame": "#4a4a4a",
+   "door": "#dcdcda"
+  },
+  "blank": [
+   "front A",
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

@@ -1,0 +1,1190 @@
+{
+ "address": "127 Amory St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6742,
+ "lot": "110-122",
+ "building_id": "374-42",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764146.8854716974,
+   2960929.1811206867
+  ],
+  "x_axis_deg": 151.37331031729454,
+  "z0_navd88_ft": 10.301816666666621
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/7125.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:42:40 GMT",
+    "sha256": "88bdd47c55be56f6cc3523de347481d15ba8a8befa075eebd437b3460cf2a750"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/7125.jpg",
+    "taken": "2020-08-02",
+    "server_date": "Wed, 24 Feb 2021 17:28:25 GMT",
+    "sha256": "2e2207af9676882a24236bfe4169c01cc0f37c3ebcbe587a84918fdc379d1e5a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/7125",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE THREE FAM"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1300"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 639,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.02,
+   "within_1ft": 0.948,
+   "over_3ft": 0.006,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 639,
+   "covered": 1.0,
+   "median_ft": 0.4,
+   "bias_ft": -0.05,
+   "within_1ft": 0.887,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 925,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 20,
+   "photo": 57,
+   "guess": 29
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.6590623294441985,
+    -1.5145580238752419,
+    1.8296222136645761,
+    -47.16113915848255,
+    30.438625606763683,
+    4.037909890402416,
+    729.8943187846282
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 4.568992831157245,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "127 Amory St",
+  "notes": [
+   "Match: 127 Amory St is the only building on lot 110-122. The photo of 2020-08-02 shows a gable-front house with a covered porch on its left, a flat-roofed rear part with a roof deck and an entry facing the street, and front steps at the left corner. The City outline has the same porch, rear part and both sets of steps, and the laser has the gable, the porch roof, the roof deck and its rail.",
+   "The top corner of the roof deck rail and the steps were not used for the camera. The rail corner lands within 1 px of its place in the photo.",
+   "The older assessor photo shows the same house from the front and a brick basement with a barred window. Colors follow the 2020 photo; the light siding is judged from its sunlit parts in the older one.",
+   "The stair from the rear deck up to the roof deck, and the rear deck itself, come from laser returns."
+  ],
+  "unresolved": [
+   "The right side and the back are in no photo. Their windows are guesses, and the brick basement is carried around from the front and left.",
+   "The camera places the porch corner and front steps about a foot nearer the house than the City outline does. The model follows the photo there.",
+   "The porch rail hides the lower half of two windows on the left wall, and the porch roof hides the foot of the upper ones, so those heights are estimates.",
+   "The front door is seen at a steep angle and its width may be off by a foot.",
+   "The posts under the rear deck are a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.6,
+    7.4,
+    22.6
+   ],
+   "A.fr": [
+    -24.6,
+    -10.6,
+    23.5
+   ],
+   "A.bl": [
+    10.0,
+    7.4,
+    22.6
+   ],
+   "A.br": [
+    10.0,
+    -10.6,
+    23.5
+   ],
+   "A.r0": [
+    -24.6,
+    -2.3,
+    29.2
+   ],
+   "A.r1": [
+    10.0,
+    -2.3,
+    29.2
+   ],
+   "B.fl": [
+    10.0,
+    0.2,
+    17.0
+   ],
+   "B.fr": [
+    10.0,
+    -10.6,
+    15.1
+   ],
+   "B.bl": [
+    24.9,
+    0.2,
+    17.0
+   ],
+   "B.br": [
+    24.9,
+    -10.6,
+    15.1
+   ],
+   "B.r0": [
+    10.0,
+    -3.9,
+    19.4
+   ],
+   "B.r1": [
+    24.9,
+    -3.9,
+    19.4
+   ],
+   "C.fl": [
+    10.0,
+    7.4,
+    16.3
+   ],
+   "C.fr": [
+    10.0,
+    0.2,
+    16.3
+   ],
+   "C.bl": [
+    24.9,
+    7.4,
+    16.3
+   ],
+   "C.br": [
+    24.9,
+    0.2,
+    16.3
+   ],
+   "D.fl": [
+    -24.6,
+    12.4,
+    14.9
+   ],
+   "D.fr": [
+    -24.6,
+    7.4,
+    14.9
+   ],
+   "D.bl": [
+    -5.1,
+    12.4,
+    14.9
+   ],
+   "D.br": [
+    -5.1,
+    7.4,
+    14.9
+   ],
+   "E.fl": [
+    8.4,
+    11.4,
+    15.0
+   ],
+   "E.fr": [
+    8.4,
+    7.9,
+    17.0
+   ],
+   "E.bl": [
+    18.6,
+    11.4,
+    17.0
+   ],
+   "E.br": [
+    18.6,
+    7.9,
+    19.0
+   ],
+   "E.r0": [
+    17.6,
+    7.9,
+    18.8
+   ],
+   "E.r1": [
+    18.6,
+    8.1,
+    18.9
+   ],
+   "F.fl": [
+    18.6,
+    11.4,
+    16.0
+   ],
+   "F.fr": [
+    18.6,
+    7.9,
+    16.0
+   ],
+   "F.bl": [
+    28.9,
+    11.4,
+    16.0
+   ],
+   "F.br": [
+    28.9,
+    7.9,
+    16.0
+   ],
+   "c1.fl": [
+    13.1,
+    7.5,
+    18.4
+   ],
+   "c1.fr": [
+    13.1,
+    4.9,
+    18.4
+   ],
+   "c1.bl": [
+    18.2,
+    7.5,
+    18.4
+   ],
+   "c1.br": [
+    18.2,
+    4.9,
+    18.4
+   ],
+   "c2.fl": [
+    20.2,
+    3.1,
+    18.8
+   ],
+   "c2.fr": [
+    20.2,
+    1.5,
+    18.8
+   ],
+   "c2.bl": [
+    24.5,
+    3.1,
+    18.8
+   ],
+   "c2.br": [
+    24.5,
+    1.5,
+    18.8
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      565,
+      130,
+      -25.2,
+      7.6,
+      22.5
+     ],
+     [
+      269,
+      314,
+      9.9,
+      7.5,
+      22.4
+     ],
+     [
+      772,
+      233,
+      -25.2,
+      -12,
+      22.6
+     ],
+     [
+      468,
+      270,
+      -24.8,
+      12.8,
+      14.8
+     ],
+     [
+      276,
+      362,
+      -5,
+      12.8,
+      14.8
+     ],
+     [
+      217,
+      395,
+      8.5,
+      11.5,
+      15.3
+     ]
+    ],
+    "edges": [
+     [
+      567,
+      154,
+      574,
+      484,
+      -24.2,
+      6.8
+     ],
+     [
+      759,
+      246,
+      779,
+      480,
+      -24.2,
+      -11.0
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -24.2,
+     9.4,
+     -11.0,
+     6.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.006,
+       -0.707,
+       27.78
+      ],
+      [
+       -0.012,
+       0.72,
+       31.05
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1,
+     0.8,
+     0.8,
+     1
+    ],
+    "note": "gable, each slope fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     9.1,
+     24.4,
+     -10.8,
+     1.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.635,
+       17.1
+      ],
+      [
+       0,
+       0.67,
+       22.17
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.7,
+     0,
+     0.8
+    ],
+    "note": "rear gable, each slope fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      9.1,
+      1.3
+     ],
+     [
+      24.4,
+      1.3
+     ],
+     [
+      24.4,
+      7.9
+     ],
+     [
+      28.3,
+      7.9
+     ],
+     [
+      28.3,
+      10.8
+     ],
+     [
+      9.1,
+      10.8
+     ]
+    ],
+    "top": 16.05,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "flat rear part with a roof deck, laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     -24.4,
+     -5.6,
+     6.7,
+     11.9
+    ],
+    "base": 14.0,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.329,
+       18.95
+      ],
+      [
+       0.7,
+       0,
+       32.55
+      ],
+      [
+       -0.7,
+       0,
+       11.6
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "porch roof: main slope fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch base",
+    "area": [
+     -23.5,
+     -5.6,
+     6.7,
+     11.9
+    ],
+    "z": [
+     "ground",
+     6.2
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch slab",
+    "area": [
+     -23.7,
+     -5.5,
+     6.7,
+     12.1
+    ],
+    "z": [
+     6.2,
+     6.7
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -23.2,
+      11.6
+     ],
+     [
+      -14.9,
+      11.6
+     ],
+     [
+      -5.9,
+      11.6
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     6.7,
+     14.1
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail",
+    "line": [
+     [
+      -23.2,
+      11.6,
+      6.7
+     ],
+     [
+      -5.9,
+      11.6,
+      6.7
+     ]
+    ],
+    "h": 3.2,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail back",
+    "line": [
+     [
+      -5.9,
+      11.6,
+      6.7
+     ],
+     [
+      -5.9,
+      7.1,
+      6.7
+     ]
+    ],
+    "h": 3.2,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -23.5,
+    "z": 6.7,
+    "span": [
+     6.8,
+     11.7
+    ],
+    "count": 11,
+    "run": 0.75,
+    "material": "concrete",
+    "note": "extent from the City outline",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "line": [
+     [
+      -23.2,
+      11.6,
+      6.7
+     ],
+     [
+      -30.8,
+      11.6,
+      0.4
+     ]
+    ],
+    "h": 3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "line": [
+     [
+      -23.7,
+      6.9,
+      6.7
+     ],
+     [
+      -30.8,
+      6.9,
+      0.4
+     ]
+    ],
+    "h": 3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door hood",
+    "area": [
+     7.4,
+     9.1,
+     6.9,
+     10.7
+    ],
+    "z": [
+     13.9,
+     14.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "side entry steps",
+    "wall": "front",
+    "at": 9.1,
+    "z": 6.2,
+    "span": [
+     7.2,
+     10.8
+    ],
+    "count": 9,
+    "run": 0.75,
+    "material": "concrete",
+    "note": "extent from the City outline",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "side entry rail",
+    "line": [
+     [
+      9.1,
+      10.7,
+      6.2
+     ],
+     [
+      3.2,
+      10.7,
+      1.2
+     ]
+    ],
+    "h": 3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "roof deck rail front",
+    "line": [
+     [
+      8.9,
+      11,
+      15.9
+     ],
+     [
+      8.9,
+      7,
+      15.9
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof deck rail left",
+    "line": [
+     [
+      8.9,
+      11,
+      15.9
+     ],
+     [
+      28.5,
+      11,
+      15.9
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof deck rail rear",
+    "line": [
+     [
+      28.5,
+      11,
+      15.9
+     ],
+     [
+      28.5,
+      8.2,
+      15.9
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "roof deck rail rear 2",
+    "line": [
+     [
+      24.8,
+      7.8,
+      15.9
+     ],
+     [
+      24.8,
+      1.6,
+      15.9
+     ]
+    ],
+    "h": 3.1,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     [
+      24.4,
+      -10
+     ],
+     [
+      31.9,
+      -10
+     ],
+     [
+      31.9,
+      4.3
+     ],
+     [
+      29.2,
+      4.3
+     ],
+     [
+      29.2,
+      -2.2
+     ],
+     [
+      24.4,
+      -2.2
+     ]
+    ],
+    "z": [
+     5.7,
+     6.4
+    ],
+    "material": "deck",
+    "note": "outline from laser returns at 6.4 ft and the City deck outline",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear deck posts",
+    "at": [
+     [
+      31.6,
+      -9.7
+     ],
+     [
+      31.6,
+      -3
+     ],
+     [
+      31.6,
+      4
+     ],
+     [
+      25,
+      -9.7
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     0,
+     5.8
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail",
+    "line": [
+     [
+      31.7,
+      -9.8,
+      6.4
+     ],
+     [
+      31.7,
+      4.1,
+      6.4
+     ]
+    ],
+    "h": 2.9,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail side",
+    "line": [
+     [
+      24.8,
+      -9.8,
+      6.4
+     ],
+     [
+      31.7,
+      -9.8,
+      6.4
+     ]
+    ],
+    "h": 2.9,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "roof deck stair",
+    "area": [
+     24.4,
+     29,
+     -3.5,
+     7.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.845,
+       9.35
+      ]
+     ]
+    },
+    "thick": 0.7,
+    "material": "deck",
+    "note": "stair from the rear deck to the roof deck, plane read from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "side entry door",
+    "wall": "front",
+    "at": 9.1,
+    "px": [
+     "photo-1",
+     224.5,
+     423.8,
+     263.9,
+     510.4
+    ],
+    "glass_from": 0.82,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch window 1",
+    "wall": "left",
+    "at": 6.8,
+    "box": [
+     -10.3,
+     -7.4,
+     8.7,
+     13.7
+    ],
+    "note": "placed in feet: the porch rail hides its lower half",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "porch window 2",
+    "wall": "left",
+    "at": 6.8,
+    "box": [
+     -1.3,
+     1.5,
+     8.7,
+     13.4
+    ],
+    "note": "placed in feet: the porch rail hides its lower half",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement window",
+    "wall": "left",
+    "at": 11.9,
+    "box": [
+     -17.6,
+     -14.9,
+     2.2,
+     5.8
+    ],
+    "style": "casement",
+    "note": "barred window in the brick porch base; shrubs hide its foot",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement panel",
+    "wall": "left",
+    "at": 11.9,
+    "box": [
+     -10.8,
+     -8,
+     2.6,
+     5.9
+    ],
+    "style": "casement",
+    "trim": "none",
+    "note": "pale panel or blind in the brick porch base; shrubs hide its foot",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear basement window",
+    "wall": "left",
+    "at": 10.8,
+    "box": [
+     12.7,
+     15,
+     4.2,
+     5.7
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front basement window",
+    "wall": "front",
+    "at": -24.2,
+    "box": [
+     -4.2,
+     -1,
+     0.8,
+     4.9
+    ],
+    "style": "casement",
+    "note": "barred window seen in the older photo, placed by proportion between the front corners",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#d0d1d0",
+   "trim": "#e2e2de",
+   "frame": "#e6e6e2",
+   "door": "#dcdedd",
+   "roof": "#7d7a78",
+   "deck": "#4a3632",
+   "brick": "#8a5a4c",
+   "concrete": "#a39a90"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      648,
+      193,
+      728,
+      303
+     ]
+    ],
+    "panes": 2,
+    "post": 1,
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      659,
+      333,
+      736,
+      443
+     ]
+    ],
+    "panes": [
+     1,
+     1.8,
+     1
+    ],
+    "post": 0.35,
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      463,
+      206,
+      498,
+      276
+     ],
+     [
+      382,
+      250,
+      406,
+      307
+     ],
+     [
+      317,
+      299,
+      337,
+      340
+     ]
+    ],
+    "door": [
+     [
+      522,
+      335,
+      558,
+      474
+     ]
+    ]
+   },
+   {
+    "on": "left C",
+    "px": [
+     [
+      163,
+      425,
+      178,
+      480
+     ],
+     [
+      187,
+      419,
+      202,
+      474
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     5.6
+    ],
+    "color": "#8a5a4c"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     5.6
+    ],
+    "color": "#8a5a4c"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     6
+    ],
+    "color": "#8a5a4c"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

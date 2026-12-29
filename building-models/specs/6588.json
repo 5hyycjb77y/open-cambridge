@@ -1,0 +1,981 @@
+{
+ "address": "107-109 Amory St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6588,
+ "lot": "110-29",
+ "building_id": "374-47",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764081.7366560263,
+   2960819.2704832936
+  ],
+  "x_axis_deg": 152.50067686387814,
+  "z0_navd88_ft": 10.433049999999836
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/7045.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:23:20 GMT",
+    "sha256": "854fdf865466433deb69c4dc09bc8b5224705f3a928b29f37e472099236c1609"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/7045.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 17:28:40 GMT",
+    "sha256": "15d9eea4f3cb56fea81b0121da8158b6bc62b38880640a15adf69170787468aa"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/7045",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 791,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.0,
+   "within_1ft": 0.981,
+   "over_3ft": 0.015,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 791,
+   "covered": 1.0,
+   "median_ft": 0.86,
+   "bias_ft": -0.77,
+   "within_1ft": 0.564,
+   "over_3ft": 0.04
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1012,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 21,
+   "photo": 58,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1656643558718598,
+    -1.0041313359297903,
+    1.1553577108824924,
+    -59.82002143277953,
+    -3.044458715640124,
+    3.8422693462035635,
+    1427.7165382497735
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.4793255923785136,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "107-109 Amory St",
+  "notes": [
+   "Match: rows 6588 and 6609 share these photos. They show 6588. The number 107 is on the fence, and the City puts 107 Amory St on this building. Left to right the photo shows a roof with its ridge along the street, a bay under a lower eave, a long clerestory dormer and a front gable over a passage. The laser and City outline of 6588 have each of these in the same place. Row 6609 stands behind it.",
+   "Six roof corners taken from the laser fit the photo with a median miss of about 3 pixels in 1600 and put the photographer at normal eye height.",
+   "The chimney at the left end is filed as vegetation in the laser: five returns at 26.7 to 28 ft, exactly where the photo shows it.",
+   "The two photos are undated. The gable windows differ between them; the sharper photo, which looks newer, was used."
+  ],
+  "unresolved": [
+   "A tall shingled fence in front hides the lower half of the ground floor. The ground floor openings are set in feet: their tops and sides are read off the solved photo, their bottoms are guesses. The fence and the patios behind it are left out.",
+   "A tree in leaf hides much of the gable. The edges of its windows are partly guessed, and so is the low piece in front of it.",
+   "The back and both sides are not in the photos. Their windows are guesses.",
+   "How the passage under the gable ends at the back is a guess.",
+   "The small clerestory on the gable roof is known from the laser only."
+  ],
+  "corners": {
+   "A.fl": [
+    -11.7,
+    -7.5,
+    22.4
+   ],
+   "A.fr": [
+    -11.7,
+    -21.6,
+    20.1
+   ],
+   "A.bl": [
+    9.3,
+    -7.5,
+    22.4
+   ],
+   "A.br": [
+    9.3,
+    -21.6,
+    20.1
+   ],
+   "A.r0": [
+    -11.7,
+    -12.1,
+    24.4
+   ],
+   "A.r1": [
+    9.3,
+    -12.1,
+    24.4
+   ],
+   "B.fl": [
+    -11.7,
+    25.4,
+    20.3
+   ],
+   "B.fr": [
+    -11.7,
+    -7.5,
+    20.3
+   ],
+   "B.bl": [
+    9.3,
+    25.4,
+    20.0
+   ],
+   "B.br": [
+    9.3,
+    -7.5,
+    20.0
+   ],
+   "B.r0": [
+    -1.5,
+    -7.5,
+    24.5
+   ],
+   "B.r1": [
+    -1.5,
+    25.4,
+    24.5
+   ],
+   "C.fl": [
+    9.3,
+    -6.1,
+    21.9
+   ],
+   "C.fr": [
+    9.3,
+    -21.6,
+    20.2
+   ],
+   "C.bl": [
+    18.8,
+    -6.1,
+    21.9
+   ],
+   "C.br": [
+    18.8,
+    -21.6,
+    20.2
+   ],
+   "C.r0": [
+    9.3,
+    -11.9,
+    24.2
+   ],
+   "C.r1": [
+    18.8,
+    -11.9,
+    24.2
+   ],
+   "c1.fl": [
+    -0.2,
+    -13.3,
+    25.9
+   ],
+   "c1.fr": [
+    -0.2,
+    -16.8,
+    25.9
+   ],
+   "c1.bl": [
+    5.8,
+    -13.3,
+    25.9
+   ],
+   "c1.br": [
+    5.8,
+    -16.8,
+    25.9
+   ],
+   "d2.fl": [
+    -6.2,
+    13.2,
+    25.9
+   ],
+   "d2.fr": [
+    -6.2,
+    -2.5,
+    25.9
+   ],
+   "d2.bl": [
+    -2.5,
+    13.2,
+    25.1
+   ],
+   "d2.br": [
+    -2.5,
+    -2.5,
+    25.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      773,
+      337,
+      -15.1,
+      4.1,
+      18.85
+     ],
+     [
+      449,
+      359,
+      -15.1,
+      15.9,
+      18.85
+     ],
+     [
+      210,
+      364,
+      -12.5,
+      26.1,
+      19.85
+     ],
+     [
+      1007,
+      287,
+      -15.6,
+      -3,
+      20.1
+     ],
+     [
+      591,
+      244,
+      -6,
+      13.6,
+      26.3
+     ],
+     [
+      998,
+      223,
+      -6,
+      -2.8,
+      26.3
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -11.6,
+     9,
+     -3.4,
+     25.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.417,
+       0.0059,
+       25.02
+      ],
+      [
+       -0.4142,
+       -0.0014,
+       24.02
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.4,
+     0.5,
+     0
+    ],
+    "note": "ridge along the street, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B valley",
+    "area": [
+     -11.6,
+     9,
+     -12,
+     -3.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.417,
+       0.0059,
+       25.02
+      ],
+      [
+       -0.4142,
+       -0.0014,
+       24.02
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 16,
+    "note": "same roof where it runs into the gable",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front bay",
+    "area": [
+     -14.4,
+     -11.4,
+     4.5,
+     15.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.417,
+       0.0059,
+       25.02
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0,
+     0.5,
+     0.4
+    ],
+    "note": "two-story bay under the same roof slope",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear bay",
+    "area": [
+     8.8,
+     11.3,
+     5.7,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.4142,
+       -0.0014,
+       24.02
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0.4,
+     0.4
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.4,
+     18.1,
+     -21,
+     -7.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.4155,
+       19.22
+      ],
+      [
+       0,
+       0.4483,
+       29.8
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.5,
+     0.6,
+     0,
+     0.7
+    ],
+    "note": "gable, ridge runs back from the street, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A rear",
+    "area": [
+     9.4,
+     18.1,
+     -7.2,
+     -6.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.4155,
+       19.22
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.6,
+     0
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A front",
+    "area": [
+     -14.9,
+     -12.2,
+     -12.25,
+     -7.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.4155,
+       19.22
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0,
+     0,
+     0.1
+    ],
+    "note": "left half of the gable stands 2.5 ft forward, as in the laser and City outline",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A over passage",
+    "area": [
+     -14.9,
+     9.4,
+     -7.2,
+     -3.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.4155,
+       19.22
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0,
+     0.6,
+     0
+    ],
+    "base": 11.75,
+    "note": "upper floor over an open passage; the passage is seen in both photos",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "low front",
+    "area": [
+     -14.9,
+     -12.3,
+     -14.9,
+     -12
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.4155,
+       19.66
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0,
+     0,
+     0.8
+    ],
+    "note": "low one-story piece with a short sloping roof edge, partly behind a tree",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "dormer",
+    "area": [
+     -5.6,
+     -0.9,
+     -2.5,
+     13.3
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.4318,
+       0,
+       24.017
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.35,
+     0,
+     0.2,
+     0.2
+    ],
+    "base": 20.5,
+    "note": "long clerestory dormer, the back slope carried up past the ridge; plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof monitor",
+    "area": [
+     0.2,
+     5.9,
+     -16.35,
+     -12
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0045,
+       -0.4158,
+       19.392
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.1,
+    "base": 22,
+    "note": "second, smaller clerestory facing right, the left slope carried up past the ridge, from laser returns; not visible in the photos",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -7,
+     -5.1,
+     23.5,
+     26.3
+    ],
+    "z": [
+     21,
+     27.5
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney cap",
+    "area": [
+     -7.15,
+     -4.95,
+     23.35,
+     26.45
+    ],
+    "z": [
+     27.5,
+     27.9
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "passage floor",
+    "area": [
+     -15.2,
+     9.4,
+     -7.2,
+     -3.4
+    ],
+    "z": [
+     "ground",
+     3.7
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "passage steps",
+    "wall": "front",
+    "at": -15.2,
+    "z": 3.7,
+    "span": [
+     -7,
+     -3.6
+    ],
+    "count": 6,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout gable",
+    "area": [
+     -15.2,
+     -14.9,
+     -3.75,
+     -3.4
+    ],
+    "z": [
+     8,
+     19.3
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout bay",
+    "area": [
+     -14.65,
+     -14.4,
+     14.85,
+     15.15
+    ],
+    "z": [
+     3,
+     18.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downspout left",
+    "area": [
+     -11.85,
+     -11.6,
+     24.9,
+     25.2
+    ],
+    "z": [
+     3,
+     19.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vent box",
+    "area": [
+     -15.3,
+     -14.9,
+     -8.4,
+     -7.6
+    ],
+    "z": [
+     11.8,
+     12.7
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower left slider",
+    "wall": "front",
+    "at": -11.6,
+    "box": [
+     16.9,
+     22.2,
+     4,
+     10.6
+    ],
+    "panes": 2,
+    "post": 0.15,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower bay window",
+    "wall": "front",
+    "at": -14.4,
+    "box": [
+     8.1,
+     12.2,
+     7,
+     10.5
+    ],
+    "panes": 2,
+    "post": 0.15,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower middle slider",
+    "wall": "front",
+    "at": -11.6,
+    "box": [
+     -1.8,
+     4.2,
+     4,
+     10.7
+    ],
+    "panes": 2,
+    "post": 0.15,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "low front window",
+    "wall": "front",
+    "at": -14.9,
+    "box": [
+     -14.4,
+     -10.2,
+     6.9,
+     10.9
+    ],
+    "panes": 2,
+    "post": 0.15,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "lower right window",
+    "wall": "front",
+    "at": -12.4,
+    "box": [
+     -20.8,
+     -15.8,
+     6.9,
+     10.7
+    ],
+    "panes": 2,
+    "post": 0.15,
+    "style": "casement",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "shingle": "#8f7d69",
+   "trim": "#cdc6ba",
+   "frame": "#857b70",
+   "roof": "#8f8d8b",
+   "brick": "#9a6250",
+   "deck": "#7f6f5e",
+   "metal": "#8b8f92",
+   "door": "#8f7d69"
+  },
+  "openings": [
+   {
+    "on": "front front bay",
+    "px": [
+     [
+      585,
+      367,
+      672,
+      427
+     ]
+    ],
+    "panes": 2,
+    "post": 0.15,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      338,
+      377,
+      454,
+      481
+     ],
+     [
+      795,
+      357,
+      939,
+      465
+     ]
+    ],
+    "panes": 2,
+    "post": 0.15,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front dormer",
+    "px": [
+     [
+      618,
+      271,
+      714,
+      319
+     ],
+     [
+      800,
+      260,
+      926,
+      311
+     ]
+    ],
+    "panes": 2,
+    "post": 0.15,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A front",
+    "px": [
+     [
+      1084,
+      294,
+      1286,
+      441
+     ]
+    ],
+    "panes": 2,
+    "post": 0.15,
+    "style": "casement",
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1362,
+      311,
+      1537,
+      450
+     ]
+    ],
+    "panes": 2,
+    "post": 0.15,
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "blank": [
+   "front B valley",
+   "front front bay",
+   "front rear bay",
+   "front A over passage",
+   "front A front",
+   "front low front",
+   "front dormer",
+   "front roof monitor",
+   "left B valley",
+   "left front bay",
+   "left rear bay",
+   "left A over passage",
+   "left A front",
+   "left low front",
+   "left dormer",
+   "left roof monitor",
+   "right B valley",
+   "right front bay",
+   "right rear bay",
+   "right A over passage",
+   "right A front",
+   "right low front",
+   "right dormer",
+   "right roof monitor",
+   "back B valley",
+   "back front bay",
+   "back rear bay",
+   "back A over passage",
+   "back A front",
+   "back low front",
+   "back dormer",
+   "back roof monitor",
+   "right B",
+   "left A",
+   "left A rear"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

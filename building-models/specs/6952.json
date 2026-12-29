@@ -1,0 +1,672 @@
+{
+ "address": "875 Cambridge St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6952,
+ "lot": "36-210",
+ "building_id": "359-27",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766587.2129388996,
+   2961091.4145365176
+  ],
+  "x_axis_deg": 79.8161520586314,
+  "z0_navd88_ft": 8.759824999999866
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/2183.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:24:40 GMT",
+    "sha256": "9f6196a4377c34d9aa416a5602818901491abe99e6dbd8ee73d00073cfc5f997"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2183",
+    "exterior": [
+     [
+      "Style",
+      "MIX NBHD CTR W/RES"
+     ],
+     [
+      "Occupancy",
+      "MULTIUSE-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "ALUMNM-VINYL"
+     ],
+     [
+      "Roof Material",
+      "RUBBER-MEMBRAN"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3492"
+     ],
+     [
+      "Year Built",
+      "1882"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1434,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.0,
+   "within_1ft": 0.996,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1434,
+   "covered": 1.0,
+   "median_ft": 0.44,
+   "bias_ft": -0.38,
+   "within_1ft": 0.759,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1112,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 33
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "a door sill -0.4 ft above the ground"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.6035931278382086,
+    -1.6565432993201834,
+    1.9293903494196747,
+    -79.52268580357223,
+    72.16101122499381,
+    4.177797007273395,
+    2854.9162488530383
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.029493563822847,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "875 Cambridge St",
+  "notes": [
+   "Match: the photo shows a narrow three-story flat-roofed building in white siding over a shop, with a passage about 3 ft wide on its left and a taller brick building attached on its right. The City outline has the same passage and the laser the same heights: roof edge 32.1 ft, brick parapet 39.8 ft.",
+   "Camera: solved from the roof edge, the street ledge (laser 11 ft) and two parapet corners of the brick neighbor. Solved without the neighbor, its corners land 24 and 8 px (about 0.7 and 0.2 ft) from the laser. The foot of the shop door was not fitted and comes out at -0.2 ft, against laser ground at 0.2 ft.",
+   "The photo has no date stamp. Its server date is May 2019. It shows a food market in the shop; later changes to the shop front would not be known here."
+  ],
+  "unresolved": [
+   "The gate flags the shop door sill 0.4 ft below the ground. The door is marked on the photo as if it stood in the front wall. It is probably set back, and the camera is only good to about 0.3 ft this low. The photo box is kept as read.",
+   "The left side, right side and back are not in the photo apart from the first few feet of the left wall. They are left plain because they are unseen, not known to be blank. The right wall touches the neighbor.",
+   "The shop front is in deep shade under the awning. The depth of the shop entry and of the street entry on the left is not known, so both are drawn flush. A red panel at the street entry may be an open door.",
+   "An air conditioner hides the lower half of the right upper window. Its sill shows below it. Air conditioners, signs and lamps are left out.",
+   "The roof color is a guess.",
+   "City peak of 46.4 ft is not on this roof. The laser puts it at 32 ft; the higher returns come from the brick neighbor and a few stray ones above the roof."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.0,
+    11.8,
+    31.9
+   ],
+   "A.fr": [
+    -25.0,
+    -12.7,
+    31.9
+   ],
+   "A.bl": [
+    23.5,
+    11.8,
+    29.8
+   ],
+   "A.br": [
+    23.5,
+    -12.7,
+    29.8
+   ],
+   "A.r0": [
+    -21.4,
+    -12.7,
+    31.9
+   ],
+   "A.r1": [
+    -21.4,
+    11.8,
+    31.9
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      712,
+      88,
+      -25.1,
+      11.6,
+      32.1
+     ],
+     [
+      1155,
+      247,
+      -25.1,
+      -12.6,
+      32.1
+     ],
+     [
+      1469,
+      196,
+      -25.5,
+      -35.4,
+      39.7
+     ],
+     [
+      1196,
+      63,
+      -25.5,
+      -14.8,
+      39.8
+     ],
+     [
+      701,
+      797,
+      -25.3,
+      11.9,
+      11.0
+     ],
+     [
+      1172,
+      838,
+      -25.3,
+      -12.5,
+      11.0
+     ]
+    ],
+    "edges": [
+     [
+      694,
+      265,
+      703,
+      795,
+      -24.2,
+      11.1
+     ],
+     [
+      1130,
+      280,
+      1148,
+      830,
+      -24.2,
+      -12.2
+     ],
+     [
+      905,
+      916,
+      905,
+      940,
+      -27.4,
+      7.1
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -24.2,
+     8,
+     -12.5,
+     11.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       32.12
+      ],
+      [
+       -0.0559,
+       0,
+       30.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0,
+     0.5,
+     0
+    ],
+    "note": "nearly flat roof falling to the back, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A back",
+    "area": [
+     7.8,
+     23.1,
+     -12.5,
+     11.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.022,
+       0,
+       30.53
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.3,
+     0.5,
+     0
+    ],
+    "note": "same roof where it flattens toward the back, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear wing",
+    "area": [
+     11.8,
+     23.1,
+     11,
+     14.8
+    ],
+    "top": 30.2,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "strip that fills the side passage at the back, median of laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "area": [
+     -25.1,
+     -24.15,
+     -12.6,
+     11.6
+    ],
+    "z": [
+     30.95,
+     32.0
+    ],
+    "material": "cornice",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "street ledge",
+    "area": [
+     -25.3,
+     -24.15,
+     -12.4,
+     11.9
+    ],
+    "base": 10.4,
+    "top": {
+     "planes": [
+      [
+       1.36,
+       0,
+       45.4
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0,
+    "note": "small sloped ledge over the shop, 12.5 ft at the wall and 11.0 ft at the lip in the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "awning",
+    "area": [
+     -27.6,
+     -24.15,
+     -12.6,
+     5.9
+    ],
+    "base": 7.05,
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       9.95
+      ],
+      [
+       1.17,
+       0,
+       40.1
+      ]
+     ]
+    },
+    "material": "awning",
+    "roof": "awning",
+    "overhang": 0,
+    "note": "shop awning read from the solved photo; the City map has an awning outline of the same length and depth",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "shop window left",
+    "wall": "front",
+    "at": -24.2,
+    "px": [
+     "photo-0",
+     825,
+     948,
+     920,
+     1110
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "shop window right",
+    "wall": "front",
+    "at": -24.2,
+    "px": [
+     "photo-0",
+     1062,
+     952,
+     1137,
+     1100
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "shop door",
+    "wall": "front",
+    "at": -24.2,
+    "px": [
+     "photo-0",
+     955,
+     950,
+     1025,
+     1172
+    ],
+    "glass_from": 0.12,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "street entry shadow",
+    "area": [
+     -24.259999999999998,
+     -24.099999999999998,
+     5.9,
+     10.1
+    ],
+    "z": [
+     0,
+     9.0
+    ],
+    "material": "dark",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "street entry red panel",
+    "area": [
+     -24.32,
+     -24.099999999999998,
+     8.5,
+     10.1
+    ],
+    "z": [
+     0,
+     9.0
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shop red trim 1",
+    "area": [
+     -24.349999999999998,
+     -24.099999999999998,
+     5.4,
+     5.9
+    ],
+    "z": [
+     0,
+     7.05
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shop red trim 2",
+    "area": [
+     -24.349999999999998,
+     -24.099999999999998,
+     0.45,
+     0.9
+    ],
+    "z": [
+     0,
+     7.05
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shop red trim 3",
+    "area": [
+     -24.349999999999998,
+     -24.099999999999998,
+     -6.8,
+     -6.3
+    ],
+    "z": [
+     0,
+     7.05
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shop red trim 4",
+    "area": [
+     -24.349999999999998,
+     -24.099999999999998,
+     -11.9,
+     -11.4
+    ],
+    "z": [
+     0,
+     7.05
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shop red trim 5",
+    "area": [
+     -24.349999999999998,
+     -24.099999999999998,
+     0.9,
+     5.4
+    ],
+    "z": [
+     1.55,
+     2.0
+    ],
+    "material": "red",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shop red trim 6",
+    "area": [
+     -24.349999999999998,
+     -24.099999999999998,
+     -11.4,
+     -6.8
+    ],
+    "z": [
+     1.55,
+     2.05
+    ],
+    "material": "red",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "cornice": "#cdb0a5",
+   "wood": "#ded5d2",
+   "trim": "#d5d3d2",
+   "frame": "#e3e5e7",
+   "door": "#8f9698",
+   "roof": "#a9a9a6",
+   "awning": "#9cc3d0",
+   "red": "#9e2a2c",
+   "dark": "#17181a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      775,
+      256,
+      833,
+      456
+     ],
+     [
+      931,
+      310,
+      984,
+      498
+     ],
+     [
+      1035,
+      340,
+      1088,
+      514
+     ],
+     [
+      780,
+      570,
+      838,
+      768
+     ]
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      958,
+      598,
+      1101,
+      757
+     ]
+    ],
+    "panes": [
+     1,
+     2.3,
+     1
+    ],
+    "post": 0.5,
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     11.5
+    ],
+    "color": "#2a2b2e",
+    "wall": "front"
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "left A back",
+   "back A back",
+   "left rear wing",
+   "back rear wing",
+   "front rear wing"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

@@ -1,0 +1,975 @@
+{
+ "address": "48 Seventh St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6314,
+ "lot": "34-58",
+ "building_id": "429-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768192.0015206169,
+   2960634.9998248555
+  ],
+  "x_axis_deg": -8.928796284331485,
+  "z0_navd88_ft": 10.203391666666711
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1776.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:09:24 GMT",
+    "sha256": "d60cf838ea12f529555acedd845b7f9a4b3518dcdc46317c232c4b2b999c9918"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1776.jpg",
+    "taken": "2018-12-04",
+    "server_date": "Wed, 24 Feb 2021 19:47:10 GMT",
+    "sha256": "7d352d0a65fef29d06b4e68463c4db540e421a59aeaeb6003b021ebd358b15ca"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/prop-images/1775.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:52:35 GMT",
+    "sha256": "c955b525775006fd9fc9148a3de3daf0f39a6609a972b443d792f3a5bf025a48"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1776",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "ASBSTOS-SHNG"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2880"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 741,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": -0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 741,
+   "covered": 1.0,
+   "median_ft": 0.33,
+   "bias_ft": -0.33,
+   "within_1ft": 0.997,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1352,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 4,
+   "photo": 79,
+   "guess": 17
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.881595075190336,
+    -1.3683080749263743,
+    1.5214572592353082,
+    -64.78863144527006,
+    19.123446509590146,
+    7.025624382132035,
+    759.8829981189397
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 5.387851253642721,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "48 Seventh St",
+  "notes": [
+   "Match: the photos show a two-story flat-roofed house, four windows wide, with a roof that drops from left to right and a narrow gap to a gray three-story neighbor on the right. The laser roof falls from 26 ft on the left to 24.6 ft on the right, and the City outline has the same width, depth and gap. The numbers in the City address file are 48 and 50.",
+   "Read from the assessor photo stamped 2018-12-04, which also shows the left wall. An older photo has the same paint, with yellow trim on the first-floor windows too. In 2018 those four windows had just been replaced and their trim was not yet painted. The model gives them the yellow trim."
+  ],
+  "unresolved": [
+   "The back wall and the right wall are not visible. Their windows are guesses.",
+   "The rear windows on the left wall are seen at a sharp angle, so their widths, heights and exact places are approximate. A fourth one at the far end is left out because it could not be placed. The lower parts of the two first-floor windows there are hidden by a gate, so their sills are guesses.",
+   "The laser shows a small roof at 11 ft on the left side. The door under it is a guess.",
+   "A small basement window at the right end of the front, seen in the older photo, is left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -30.5,
+    11.8,
+    26.0
+   ],
+   "A.fr": [
+    -30.5,
+    -11.7,
+    24.6
+   ],
+   "A.bl": [
+    30.5,
+    11.8,
+    26.0
+   ],
+   "A.br": [
+    30.5,
+    -11.7,
+    24.6
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      395,
+      86,
+      -32.1,
+      11.6,
+      26.2
+     ],
+     [
+      786,
+      168,
+      -32.1,
+      -12.4,
+      24.55
+     ],
+     [
+      281,
+      344,
+      29.5,
+      11.7,
+      26.2
+     ]
+    ],
+    "edges": [
+     [
+      397,
+      158,
+      394,
+      544,
+      -30.6,
+      11
+     ],
+     [
+      786,
+      213,
+      811,
+      551,
+      -30.6,
+      -11.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -30.6,
+     28.9,
+     -11.8,
+     11
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0004,
+       0.0678,
+       25.38
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.5,
+     0.6,
+     0.7,
+     0.6
+    ],
+    "note": "nearly flat roof sloping down to the right, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "front frieze",
+    "area": [
+     -30.75,
+     -30.5,
+     -11.8,
+     11
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0678,
+       24.83
+      ]
+     ]
+    },
+    "thick": 1.9,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "left fascia",
+    "area": [
+     -30.6,
+     28.9,
+     10.9,
+     11.12
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.0678,
+       24.83
+      ]
+     ]
+    },
+    "thick": 1.0,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fire escape deck",
+    "area": [
+     -33.4,
+     -30.5,
+     -4.2,
+     6.5
+    ],
+    "z": [
+     14.3,
+     14.5
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape rail front",
+    "line": [
+     [
+      -33.3,
+      -4.1,
+      14.5
+     ],
+     [
+      -33.3,
+      6.4,
+      14.5
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape rail left",
+    "line": [
+     [
+      -33.3,
+      6.4,
+      14.5
+     ],
+     [
+      -30.6,
+      6.4,
+      14.5
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "fire escape rail right",
+    "line": [
+     [
+      -33.3,
+      -4.1,
+      14.5
+     ],
+     [
+      -30.6,
+      -4.1,
+      14.5
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "fire escape brackets",
+    "wall": "front",
+    "at": -30.6,
+    "span": [
+     -4,
+     3.6
+    ],
+    "every": 3.8,
+    "out": 2.4,
+    "width": 0.15,
+    "z": [
+     12.8,
+     14.35
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side door hood",
+    "area": [
+     -5.5,
+     3,
+     10.9,
+     13.1
+    ],
+    "z": [
+     10.6,
+     11.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "left",
+    "at": 11,
+    "box": [
+     -3,
+     0.2,
+     1.4,
+     8.4
+    ],
+    "glass_from": 0.6,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left first floor window 1",
+    "wall": "left",
+    "at": 11,
+    "box": [
+     -27,
+     -24.5,
+     6.2,
+     12.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left first floor window 2",
+    "wall": "left",
+    "at": 11,
+    "box": [
+     -12.2,
+     -9.6,
+     8.2,
+     12.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 1",
+    "area": [
+     -31.8,
+     -30.6,
+     10.24,
+     10.56
+    ],
+    "z": [
+     24.09,
+     25.59
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 2",
+    "area": [
+     -31.8,
+     -30.6,
+     7.74,
+     8.06
+    ],
+    "z": [
+     23.92,
+     25.42
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 3",
+    "area": [
+     -31.8,
+     -30.6,
+     5.14,
+     5.46
+    ],
+    "z": [
+     23.74,
+     25.24
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 4",
+    "area": [
+     -31.8,
+     -30.6,
+     2.54,
+     2.8600000000000003
+    ],
+    "z": [
+     23.56,
+     25.06
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 5",
+    "area": [
+     -31.8,
+     -30.6,
+     -0.06,
+     0.26
+    ],
+    "z": [
+     23.39,
+     24.89
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 6",
+    "area": [
+     -31.8,
+     -30.6,
+     -2.66,
+     -2.34
+    ],
+    "z": [
+     23.21,
+     24.71
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 7",
+    "area": [
+     -31.8,
+     -30.6,
+     -5.26,
+     -4.9399999999999995
+    ],
+    "z": [
+     23.03,
+     24.53
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 8",
+    "area": [
+     -31.8,
+     -30.6,
+     -7.86,
+     -7.54
+    ],
+    "z": [
+     22.86,
+     24.36
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice bracket 9",
+    "area": [
+     -31.8,
+     -30.6,
+     -10.46,
+     -10.14
+    ],
+    "z": [
+     22.68,
+     24.18
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper ladder left rail",
+    "area": [
+     -31.1,
+     -31.0,
+     5.15,
+     5.25
+    ],
+    "z": [
+     14.4,
+     21.3
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper ladder right rail",
+    "area": [
+     -31.1,
+     -31.0,
+     3.5500000000000003,
+     3.65
+    ],
+    "z": [
+     14.4,
+     21.3
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper ladder rung 1",
+    "area": [
+     -31.1,
+     -31.0,
+     3.6,
+     5.2
+    ],
+    "z": [
+     15.0,
+     15.08
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper ladder rung 2",
+    "area": [
+     -31.1,
+     -31.0,
+     3.6,
+     5.2
+    ],
+    "z": [
+     16.0,
+     16.08
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper ladder rung 3",
+    "area": [
+     -31.1,
+     -31.0,
+     3.6,
+     5.2
+    ],
+    "z": [
+     17.0,
+     17.08
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper ladder rung 4",
+    "area": [
+     -31.1,
+     -31.0,
+     3.6,
+     5.2
+    ],
+    "z": [
+     18.0,
+     18.08
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper ladder rung 5",
+    "area": [
+     -31.1,
+     -31.0,
+     3.6,
+     5.2
+    ],
+    "z": [
+     19.0,
+     19.08
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper ladder rung 6",
+    "area": [
+     -31.1,
+     -31.0,
+     3.6,
+     5.2
+    ],
+    "z": [
+     20.0,
+     20.08
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper ladder tie",
+    "area": [
+     -31.1,
+     -30.5,
+     3.55,
+     5.25
+    ],
+    "z": [
+     20.8,
+     20.88
+    ],
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "lower ladder left rail",
+    "area": [
+     -31.1,
+     -31.0,
+     5.15,
+     5.25
+    ],
+    "z": [
+     8.8,
+     14.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower ladder right rail",
+    "area": [
+     -31.1,
+     -31.0,
+     3.5500000000000003,
+     3.65
+    ],
+    "z": [
+     8.8,
+     14.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower ladder rung 1",
+    "area": [
+     -31.1,
+     -31.0,
+     3.6,
+     5.2
+    ],
+    "z": [
+     9.4,
+     9.48
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower ladder rung 2",
+    "area": [
+     -31.1,
+     -31.0,
+     3.6,
+     5.2
+    ],
+    "z": [
+     10.4,
+     10.48
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower ladder rung 3",
+    "area": [
+     -31.1,
+     -31.0,
+     3.6,
+     5.2
+    ],
+    "z": [
+     11.4,
+     11.48
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower ladder rung 4",
+    "area": [
+     -31.1,
+     -31.0,
+     3.6,
+     5.2
+    ],
+    "z": [
+     12.4,
+     12.48
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower ladder rung 5",
+    "area": [
+     -31.1,
+     -31.0,
+     3.6,
+     5.2
+    ],
+    "z": [
+     13.4,
+     13.48
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower ladder tie",
+    "area": [
+     -31.1,
+     -30.5,
+     3.55,
+     5.25
+    ],
+    "z": [
+     9.100000000000001,
+     9.180000000000001
+    ],
+    "material": "metal",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#86c268",
+   "trim": "#e3d56a",
+   "frame": "#e6e8ea",
+   "door": "#7a6a5a",
+   "roof": "#77797c",
+   "metal": "#2c2e30"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      447,
+      191,
+      508,
+      309
+     ],
+     [
+      547,
+      206,
+      605,
+      317
+     ],
+     [
+      635,
+      218,
+      688,
+      324
+     ],
+     [
+      710,
+      231,
+      762,
+      333
+     ],
+     [
+      447,
+      388,
+      510,
+      512
+     ],
+     [
+      552,
+      394,
+      612,
+      510
+     ],
+     [
+      643,
+      399,
+      700,
+      510
+     ],
+     [
+      721,
+      403,
+      774,
+      510
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      376,
+      221,
+      387,
+      317
+     ],
+     [
+      338,
+      280,
+      347,
+      334
+     ],
+     [
+      324,
+      309,
+      332,
+      352
+     ],
+     [
+      307,
+      335,
+      313,
+      396
+     ],
+     [
+      299,
+      344,
+      304,
+      406
+     ],
+     [
+      291,
+      358,
+      296,
+      417
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

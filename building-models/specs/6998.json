@@ -1,0 +1,1038 @@
+{
+ "address": "33 Winter St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6998,
+ "lot": "21-55",
+ "building_id": "379-6",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769381.511208764,
+   2961123.1956840735
+  ],
+  "x_axis_deg": 80.01160297320016,
+  "z0_navd88_ft": 9.875308333333304
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/193275.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:27:10 GMT",
+    "sha256": "b0a1ff7cd6b7e22db637af6cac42a8bba5abcae817559bfcf6f84faad6590122"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/193275.jpg",
+    "taken": "2019-04-09",
+    "server_date": "Wed, 24 Feb 2021 18:51:16 GMT",
+    "sha256": "67cef12a36f7bdfaaea63f8be0824ce412aab151f404b9b295cc4734dd5de39d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/193275",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "701"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1145,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": -0.01,
+   "within_1ft": 0.991,
+   "over_3ft": 0.007,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1145,
+   "covered": 1.0,
+   "median_ft": 0.21,
+   "bias_ft": 0.03,
+   "within_1ft": 0.98,
+   "over_3ft": 0.018
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 818,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 104,
+   "guess": 6
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -1.3066110065469745,
+    2.4145706511869935,
+    -2.8182730361716164,
+    -77.24798155140783,
+    34.2609266857999,
+    7.06164832081853,
+    1060.4920899006402
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 2.8730479759371645,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "33 Winter St",
+  "notes": [
+   "Match: a three-story, three-bay corner building with a bracketed flat eave, joined on the right to a low gabled house with a dormer. The laser has the same eave at 33.4 ft, the ledge at 13 ft, the entry canopy at the right end, a small raised room at the rear left corner reaching 39 ft, and the lower gabled roof next door. All of these fit one camera within about 11 pixels.",
+   "The second saved photo (its data says April 2019) was used because it shows the left wall. The first photo, saved in 2019, shows the same building."
+  ],
+  "unresolved": [
+   "The back and the right side are not in the photos. The right side joins the next house. Upper windows there are left out because they are unseen, not because the walls are known to be blank. The back windows on the ground floor are guesses.",
+   "The depth of the recessed entry is an estimate.",
+   "The window in the raised rear room is read from a few pixels."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.3,
+    11.3,
+    33.2
+   ],
+   "A.fr": [
+    -19.3,
+    -11.7,
+    33.2
+   ],
+   "A.bl": [
+    15.2,
+    11.3,
+    30.7
+   ],
+   "A.br": [
+    15.2,
+    -11.7,
+    30.7
+   ],
+   "A.r0": [
+    -17.6,
+    -11.7,
+    33.2
+   ],
+   "A.r1": [
+    -17.6,
+    11.3,
+    33.2
+   ],
+   "B.fl": [
+    15.2,
+    0.1,
+    30.6
+   ],
+   "B.fr": [
+    15.2,
+    -6.7,
+    30.6
+   ],
+   "B.bl": [
+    20.7,
+    0.1,
+    30.6
+   ],
+   "B.br": [
+    20.7,
+    -6.7,
+    30.6
+   ],
+   "C.fl": [
+    15.2,
+    10.3,
+    38.8
+   ],
+   "C.fr": [
+    15.2,
+    0.1,
+    38.4
+   ],
+   "C.bl": [
+    20.7,
+    10.3,
+    38.8
+   ],
+   "C.br": [
+    20.7,
+    0.1,
+    38.4
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      327,
+      121,
+      -20.3,
+      12,
+      33.4
+     ],
+     [
+      639,
+      190,
+      -20.3,
+      -11.8,
+      33.5
+     ],
+     [
+      182,
+      291,
+      15.8,
+      11.9,
+      32.3
+     ],
+     [
+      339,
+      471,
+      -19.5,
+      11.4,
+      13.1
+     ],
+     [
+      337,
+      699,
+      -19.0,
+      11,
+      0.25
+     ],
+     [
+      207,
+      213,
+      14,
+      10.2,
+      39.2
+     ]
+    ],
+    "edges": [
+     [
+      339,
+      181,
+      337,
+      699,
+      -19.0,
+      11
+     ],
+     [
+      626,
+      232,
+      637,
+      479,
+      -19.0,
+      -11.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -19.0,
+     15.2,
+     -11.2,
+     11
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.076,
+       0,
+       31.82
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.3,
+     0.3,
+     0.8,
+     0.5
+    ],
+    "base": 12.4,
+    "note": "low sloped roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "ground",
+    "area": [
+     [
+      -19.0,
+      11
+     ],
+     [
+      -19.0,
+      -5.6
+     ],
+     [
+      -15.4,
+      -5.6
+     ],
+     [
+      -15.4,
+      -11.2
+     ],
+     [
+      14.6,
+      -11.2
+     ],
+     [
+      14.6,
+      -6.2
+     ],
+     [
+      20.3,
+      -6.2
+     ],
+     [
+      20.3,
+      9.8
+     ],
+     [
+      15.8,
+      9.8
+     ],
+     [
+      15.8,
+      11
+     ]
+    ],
+    "top": 12.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "ground floor walls; the recessed entry is read from the photo",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "roof edge",
+    "area": [
+     -20.3,
+     15.6,
+     9.4,
+     11.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.024,
+       0,
+       32.75
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 31.4,
+    "note": "raised roof edge on the left side, from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear stair",
+    "area": [
+     14.2,
+     20.3,
+     -1.9,
+     9.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.012,
+       0.063,
+       38.6
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "base": 12.4,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear low",
+    "area": [
+     14.6,
+     20.3,
+     -6.4,
+     -1.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.03,
+       0,
+       30.67
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "base": 12.4,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front frieze",
+    "area": [
+     -19.12,
+     -18.8,
+     -11.3,
+     11.1
+    ],
+    "z": [
+     30.6,
+     32.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left frieze",
+    "area": [
+     -19.0,
+     15.2,
+     10.8,
+     11.12
+    ],
+    "z": [
+     30.2,
+     31.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "belt front",
+    "area": [
+     -19.55,
+     -18.8,
+     -5.4,
+     11.5
+    ],
+    "z": [
+     12.0,
+     13.1
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "belt left",
+    "area": [
+     -19.0,
+     15.8,
+     10.8,
+     11.45
+    ],
+    "z": [
+     12.0,
+     13.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry canopy",
+    "area": [
+     -21.8,
+     -15.4,
+     -11.8,
+     -5.3
+    ],
+    "z": [
+     11.9,
+     13
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "sill band front",
+    "area": [
+     -19.15,
+     -18.8,
+     -5.6,
+     11.15
+    ],
+    "z": [
+     2.6,
+     3.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "sill band left",
+    "area": [
+     -19.0,
+     15.8,
+     10.8,
+     11.15
+    ],
+    "z": [
+     2.6,
+     3.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board 1",
+    "area": [
+     -19.12,
+     -18.7,
+     -11.3,
+     -10.6
+    ],
+    "z": [
+     13.1,
+     30.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post",
+    "area": [
+     -19.1,
+     -18.5,
+     -11.6,
+     -10.9
+    ],
+    "z": [
+     3,
+     12
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "area": [
+     -19.0,
+     -15.3,
+     -11.2,
+     -5.6
+    ],
+    "z": [
+     "ground",
+     2.4
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry side wall",
+    "area": [
+     -19.0,
+     -15.3,
+     -11.2,
+     -10.9
+    ],
+    "z": [
+     3,
+     12.2
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps",
+    "wall": "front",
+    "at": -19.0,
+    "z": 2.4,
+    "span": [
+     -10.9,
+     -5.8
+    ],
+    "count": 3,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -15.4,
+    "px": [
+     "photo-1",
+     575.8,
+     527.0,
+     614.4,
+     630.2
+    ],
+    "glass_from": 0.78,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left rear window",
+    "wall": "left",
+    "at": 9.8,
+    "box": [
+     16.9,
+     19.7,
+     14.2,
+     20
+    ],
+    "note": "the photo box lands about 2 ft past the back corner, so it is placed in feet",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 1.1",
+    "area": [
+     -19.95,
+     -19.1,
+     9.4,
+     9.700000000000001
+    ],
+    "z": [
+     31.2,
+     32.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 1.2",
+    "area": [
+     -19.95,
+     -19.1,
+     10.1,
+     10.4
+    ],
+    "z": [
+     31.2,
+     32.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 2.1",
+    "area": [
+     -19.95,
+     -19.1,
+     1.7000000000000002,
+     2.0
+    ],
+    "z": [
+     31.2,
+     32.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 2.2",
+    "area": [
+     -19.95,
+     -19.1,
+     2.4000000000000004,
+     2.7
+    ],
+    "z": [
+     31.2,
+     32.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 3.1",
+    "area": [
+     -19.95,
+     -19.1,
+     -4.4,
+     -4.1
+    ],
+    "z": [
+     31.2,
+     32.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 3.2",
+    "area": [
+     -19.95,
+     -19.1,
+     -3.6999999999999997,
+     -3.4
+    ],
+    "z": [
+     31.2,
+     32.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 4.1",
+    "area": [
+     -19.95,
+     -19.1,
+     -10.9,
+     -10.6
+    ],
+    "z": [
+     31.2,
+     32.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 4.2",
+    "area": [
+     -19.95,
+     -19.1,
+     -10.200000000000001,
+     -9.9
+    ],
+    "z": [
+     31.2,
+     32.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#5c6e7b",
+   "trim": "#e6e8ec",
+   "frame": "#e6e8ec",
+   "door": "#cdd021",
+   "roof": "#8f8f8e",
+   "concrete": "#8b8d8c"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      384,
+      207,
+      434,
+      299
+     ],
+     [
+      482,
+      225,
+      529,
+      313
+     ],
+     [
+      567,
+      241,
+      612,
+      325
+     ],
+     [
+      384,
+      356,
+      435,
+      450
+     ],
+     [
+      484,
+      367,
+      532,
+      457
+     ],
+     [
+      572,
+      377,
+      614,
+      462
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front ground",
+    "px": [
+     [
+      386,
+      501,
+      439,
+      599
+     ],
+     [
+      490,
+      506,
+      540,
+      599
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front ground",
+    "px": [
+     [
+      396,
+      661,
+      436,
+      686
+     ],
+     [
+      502,
+      657,
+      540,
+      682
+     ]
+    ],
+    "style": "casement",
+    "panes": 2,
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      306,
+      217,
+      325,
+      304
+     ],
+     [
+      208,
+      309,
+      219,
+      374
+     ],
+     [
+      303,
+      364,
+      323,
+      453
+     ],
+     [
+      246,
+      396,
+      263,
+      473
+     ],
+     [
+      202,
+      423,
+      215,
+      490
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left rear stair",
+    "px": [
+     [
+      193,
+      229,
+      206,
+      262
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      251,
+      269,
+      263,
+      303
+     ],
+     [
+      228,
+      290,
+      239,
+      323
+     ],
+     [
+      232,
+      406,
+      242,
+      432
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left ground",
+    "px": [
+     [
+      296,
+      505,
+      318,
+      601
+     ],
+     [
+      194,
+      532,
+      209,
+      603
+     ],
+     [
+      222,
+      524,
+      236,
+      564
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left ground",
+    "px": [
+     [
+      302,
+      660,
+      318,
+      685
+     ],
+     [
+      241,
+      654,
+      253,
+      674
+     ],
+     [
+      196,
+      649,
+      205,
+      666
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   "left A window [789]": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "left rear stair window 1": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "left ground window [3456]": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "front ground window [34]": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "ground",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#8b8d8c"
+   }
+  ],
+  "blank": [
+   "right ground"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

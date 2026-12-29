@@ -1,0 +1,1094 @@
+{
+ "address": "500 Cambridge St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6379,
+ "lot": "23-113",
+ "building_id": "432-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768403.9797045869,
+   2960663.733838108
+  ],
+  "x_axis_deg": -99.21068696516905,
+  "z0_navd88_ft": 13.87792500000006
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1103.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:03:54 GMT",
+    "sha256": "b861584baa8e95d9df809cf8dec0947851c5512210377af07b60351e4268031b"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/1102.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:29:25 GMT",
+    "sha256": "fe944214dd964a70c48edb47b2e569d39398383f005c87ffdbc771dfff772e7e"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1103",
+    "exterior": [
+     [
+      "Style",
+      "MIX NBHD CTR W/RES"
+     ],
+     [
+      "Occupancy",
+      "MULTIUSE-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "ALUMNM-VINYL"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3657"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2386,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.01,
+   "within_1ft": 0.994,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2386,
+   "covered": 1.0,
+   "median_ft": 0.19,
+   "bias_ft": -0.11,
+   "within_1ft": 0.951,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2844,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "photo": 98,
+   "guess": 9
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.0852093303870098,
+    -0.6436517743932685,
+    0.8094285508933122,
+    -52.64199872907928,
+    -39.528786365894305,
+    5.25004626504771,
+    1134.3770352326385
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.613113487379515,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "500 Cambridge St",
+  "notes": [
+   "Match: photo-1 shows the corner of Cambridge and Sixth Streets, with one low hipped roof over two joined houses. Its color changes on the lot line between 23-113 and 23-112, and its awning and roof edges land on the laser returns.",
+   "Photo-0 is not this building. It shows the gabled fish market at 484 to 488 Cambridge St and is not used.",
+   "The camera comes from two laser roof corners and two laser awning corners. The nearest roof corner is just outside the picture and was found by extending the two eaves. The wall lines stand about 1.5 ft inside the City outline, which follows the roof edge.",
+   "The brick first floor is drawn as color on the wall.",
+   "Upper-floor windows were read in feet from the photo straightened onto each wall."
+  ],
+  "unresolved": [
+   "No photo shows the back, the back wing or the left side. They are left plain because their windows are unseen, not because they are known to be blank.",
+   "The restaurant front under the awning runs out of the picture. Its left window and both of its doors are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -30.9,
+    23.0,
+    34.1
+   ],
+   "A.fr": [
+    -30.9,
+    -22.5,
+    34.1
+   ],
+   "A.bl": [
+    31.6,
+    23.0,
+    33.3
+   ],
+   "A.br": [
+    31.6,
+    -22.5,
+    33.3
+   ],
+   "A.r0": [
+    -12.1,
+    0.2,
+    36.2
+   ],
+   "A.r1": [
+    1.9,
+    0.2,
+    36.3
+   ],
+   "B.fl": [
+    -30.9,
+    -22.5,
+    34.2
+   ],
+   "B.fr": [
+    -30.9,
+    -25.5,
+    33.9
+   ],
+   "B.bl": [
+    24.6,
+    -22.5,
+    34.2
+   ],
+   "B.br": [
+    24.6,
+    -25.5,
+    33.9
+   ],
+   "c1.fl": [
+    9.2,
+    -14.5,
+    39.5
+   ],
+   "c1.fr": [
+    9.2,
+    -18.0,
+    39.5
+   ],
+   "c1.bl": [
+    11.8,
+    -14.5,
+    39.5
+   ],
+   "c1.br": [
+    11.8,
+    -18.0,
+    39.5
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      750,
+      -37,
+      -31.8,
+      -25.95,
+      34.25
+     ],
+     [
+      1237,
+      535,
+      24.8,
+      -25.95,
+      34.25
+     ],
+     [
+      156,
+      852,
+      -29.6,
+      4.7,
+      12.6
+     ],
+     [
+      89,
+      911,
+      -32.3,
+      4.7,
+      10.4
+     ]
+    ],
+    "edges": [
+     [
+      748,
+      86,
+      788,
+      708,
+      -29.6,
+      -24.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "right house",
+    "area": [
+     -29.6,
+     23.4,
+     -24.2,
+     0
+    ],
+    "top": 33.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left house",
+    "area": [
+     -29.6,
+     23.4,
+     0,
+     23.8
+    ],
+    "top": 33.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back wing",
+    "area": [
+     23.299999999999997,
+     30.4,
+     -21.3,
+     21.6
+    ],
+    "top": 31.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "main roof",
+    "area": [
+     -31.85,
+     24.85,
+     -25.95,
+     25.6
+    ],
+    "base": 33.35,
+    "top": {
+     "planes": [
+      [
+       0.0825,
+       0,
+       36.92
+      ],
+      [
+       0,
+       -0.094,
+       36.28
+      ],
+      [
+       0,
+       0.0702,
+       36.13
+      ],
+      [
+       -0.0669,
+       0,
+       36.3
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "very low hipped roof; four slopes fitted to laser returns, eave overhang from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "back wing roof",
+    "area": [
+     24.8,
+     31.6,
+     -22.5,
+     22.8
+    ],
+    "base": 31.5,
+    "top": {
+     "planes": [
+      [
+       -0.1231,
+       -0.0104,
+       36.02
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     9.3,
+     11.7,
+     -17.8,
+     -14.6
+    ],
+    "z": [
+     34,
+     39.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "awning",
+    "area": [
+     -32.25,
+     -29.5,
+     4.8,
+     23.6
+    ],
+    "base": 10.1,
+    "top": {
+     "planes": [
+      [
+       0.47,
+       0,
+       25.84
+      ]
+     ]
+    },
+    "material": "metal",
+    "roof": "metal",
+    "overhang": 0,
+    "note": "slope and width from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "left house third c",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     19,
+     22.5,
+     28.1,
+     32.9
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left house third b",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     14.2,
+     17.5,
+     28,
+     32.9
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left house third a",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     4.7,
+     8.1,
+     28,
+     32.9
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right house third c",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     -4.9,
+     -1.7,
+     27.1,
+     32.8
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right house third b",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     -13.2,
+     -9.8,
+     26.8,
+     32.7
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right house third a",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     -21.2,
+     -17.7,
+     26.6,
+     32.4
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left house second c",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     18.2,
+     21.6,
+     17.6,
+     22.6
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left house second b",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     13.5,
+     17,
+     17.6,
+     22.6
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left house second a",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     4.1,
+     7.6,
+     17.5,
+     22.5
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right house second c",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     -5.3,
+     -2,
+     17.2,
+     22.8
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right house second b",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     -13.4,
+     -10.1,
+     16.7,
+     22.7
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right house second a",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     -21.3,
+     -17.9,
+     16.6,
+     22.6
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side third a",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     -25.9,
+     -22.6,
+     26.5,
+     32
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side third b",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     -10.4,
+     -7,
+     26.6,
+     31.9
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side third c",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     -4.8,
+     -1.4,
+     26.3,
+     32
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side third d",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     0.4,
+     3.5,
+     26.4,
+     32
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side third e",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     7,
+     10,
+     26.4,
+     32
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side third f",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     14,
+     21,
+     27,
+     32
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "panes": 3,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side second a",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     -25.8,
+     -22.6,
+     16.6,
+     22.1
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side second b",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     -10.8,
+     -7.4,
+     16.6,
+     22.1
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side second c",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     -5.4,
+     -2,
+     16.6,
+     22.1
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side second d",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     0.1,
+     3.4,
+     16.6,
+     22.1
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side second e",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     6.2,
+     9.6,
+     16.6,
+     22.1
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side second f",
+    "wall": "right",
+    "at": -24.2,
+    "box": [
+     13.4,
+     20.4,
+     17,
+     22
+    ],
+    "style": "hung",
+    "grid": [
+     1,
+     1
+    ],
+    "panes": 3,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "cleaners window",
+    "wall": "front",
+    "at": -29.6,
+    "px": [
+     "photo-1",
+     500,
+     879,
+     716,
+     1122
+    ],
+    "style": "fixed",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "cleaners side window",
+    "wall": "right",
+    "at": -24.2,
+    "px": [
+     "photo-1",
+     859,
+     858,
+     969,
+     1125
+    ],
+    "style": "fixed",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side first a",
+    "wall": "right",
+    "at": -24.2,
+    "px": [
+     "photo-1",
+     1012,
+     923,
+     1066,
+     999
+    ],
+    "style": "fixed",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side first b",
+    "wall": "right",
+    "at": -24.2,
+    "px": [
+     "photo-1",
+     1094,
+     930,
+     1137,
+     994
+    ],
+    "style": "fixed",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side first c",
+    "wall": "right",
+    "at": -24.2,
+    "px": [
+     "photo-1",
+     1216,
+     935,
+     1248,
+     987
+    ],
+    "style": "fixed",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "cleaners door",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     -12.6,
+     -9.8,
+     1.2,
+     8.6
+    ],
+    "note": "set back from the street in the photo; drawn in the wall",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "house door",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     0.2,
+     2.8,
+     1.3,
+     8.3
+    ],
+    "note": "a dark recess shows here; the door itself is not readable",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "restaurant window",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     14.5,
+     22.3,
+     3.6,
+     9.6
+    ],
+    "note": "the shopfront runs out of the picture under the awning",
+    "style": "fixed",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "restaurant door",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     10.6,
+     13.6,
+     1.3,
+     8.3
+    ],
+    "note": "under the awning, out of the picture",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "restaurant window 2",
+    "wall": "front",
+    "at": -29.6,
+    "box": [
+     6,
+     9.8,
+     4.6,
+     9.2
+    ],
+    "style": "fixed",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cleaners sign",
+    "area": [
+     -29.85,
+     -29.5,
+     -22.9,
+     -6.8
+    ],
+    "z": [
+     9.6,
+     11.5
+    ],
+    "material": "sign",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cleaners side sign",
+    "area": [
+     -27.4,
+     -21.5,
+     -24.45,
+     -24.099999999999998
+    ],
+    "z": [
+     9.6,
+     11.7
+    ],
+    "material": "sign",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "restaurant sign",
+    "area": [
+     -29.85,
+     -29.5,
+     6.1,
+     20
+    ],
+    "z": [
+     13,
+     14.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#c3d3d4",
+   "trim": "#dcdcd6",
+   "frame": "#dfe2df",
+   "door": "#4a4644",
+   "roof": "#b5b3ae",
+   "brick": "#6b3a35",
+   "metal": "#34435f",
+   "sign": "#f0efe9"
+  },
+  "openings": [],
+  "paint": [
+   {
+    "on": "right house",
+    "z": [
+     -3,
+     12.2
+    ],
+    "color": "#6b3a35"
+   },
+   {
+    "on": "left house",
+    "z": [
+     -3,
+     10.9
+    ],
+    "color": "#6b3a35"
+   },
+   {
+    "on": "left house",
+    "z": [
+     10.9,
+     34
+    ],
+    "color": "#7f93a3"
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

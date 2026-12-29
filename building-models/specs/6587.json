@@ -1,0 +1,732 @@
+{
+ "address": "443 Cardinal Medeiros Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6587,
+ "lot": "37-20",
+ "building_id": "412-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767287.3617666156,
+   2960826.7100864733
+  ],
+  "x_axis_deg": 156.69493405826915,
+  "z0_navd88_ft": 9.022291666666666
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/2225.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:55:48 GMT",
+    "sha256": "31ec893b99ee512f5125c63c94cd3e109c90e4ce4865efd3fec5565ca6290c44"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/2225.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:50:37 GMT",
+    "sha256": "ee86c67a7bc3cfd9216e1a01e8eae4a1e93a2993eeb34c0d1c94f48eef4a898a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2225",
+    "exterior": [
+     [
+      "Style",
+      "STORAGE-WHSE"
+     ],
+     [
+      "Occupancy",
+      "WAREHOUSE"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "825"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1054,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.02,
+   "within_1ft": 0.975,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1054,
+   "covered": 1.0,
+   "median_ft": 0.41,
+   "bias_ft": 0.37,
+   "within_1ft": 0.976,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 918,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "photo": 24,
+   "guess": 1
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.0815544057526765,
+    -1.2882282154166993,
+    1.4073451687910445,
+    -79.89491573729525,
+    14.6803963072952,
+    5.292153156643869,
+    1178.4985475175213
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 5.09405137383728,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "443 Cardinal Medeiros Ave",
+  "notes": [
+   "Match: the only one-story building here, on lot 37-20, between a three-story house and a taller house on the corner. The laser has a flat roof at 14.1 ft, a front wall 14 ft wide and a second wall set back 3 ft on the right, as in both photos. The shutter housing stands out 1.5 ft in the laser too (returns at 9.6 to 10 ft).",
+   "The camera comes from the photo stamped 10/25/2018. The other photo is undated and shows the same shutters, door, railing and lattice.",
+   "The roof is a deck. The laser has scattered returns up to 17 ft on it. Both photos show plants and furniture there and no chimney on this roof (the pipe in the 2018 photo stands above 25 ft, on a building behind), so the two drafted chimneys were left out."
+  ],
+  "unresolved": [
+   "The back and right walls and the small rear part are not in the photos. They are plain in the model because nothing is known about them, not because they are known to be blank. The left wall is in deep shade at a steep angle; no window can be made out.",
+   "Parked cars hide the foot of the right shutter and of the door. Their lower edges are estimates.",
+   "The brick wall with the door closes the gap to the next house. It lies outside the City outline of this building but is the same brick and carries the laser returns.",
+   "The left deck railing is seen only at a steep angle. Its back half is a guess. A railing along the right and back edges is not known.",
+   "Whether the small rear part is brick is a guess.",
+   "The gate flags almost no openings read. That is right for this building: the front has two closed roller shutters, built as panels, and one door."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.4,
+    9.4,
+    14.2
+   ],
+   "A.fr": [
+    -24.4,
+    -8.1,
+    14.2
+   ],
+   "A.bl": [
+    25.6,
+    9.4,
+    14.2
+   ],
+   "A.br": [
+    25.6,
+    -8.1,
+    14.2
+   ],
+   "c1.fl": [
+    8.4,
+    3.9,
+    17.2
+   ],
+   "c1.fr": [
+    8.4,
+    0.0,
+    17.2
+   ],
+   "c1.bl": [
+    13.0,
+    3.9,
+    17.2
+   ],
+   "c1.br": [
+    13.0,
+    0.0,
+    17.2
+   ],
+   "c2.fl": [
+    -12.2,
+    8.9,
+    16.8
+   ],
+   "c2.fr": [
+    -12.2,
+    6.7,
+    16.8
+   ],
+   "c2.bl": [
+    -6.7,
+    8.9,
+    16.8
+   ],
+   "c2.br": [
+    -6.7,
+    6.7,
+    16.8
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      396,
+      271,
+      -27.5,
+      9.5,
+      14.2
+     ],
+     [
+      703,
+      282,
+      -27.5,
+      -4.8,
+      14.2
+     ],
+     [
+      392,
+      556,
+      -27.4,
+      9.4,
+      0.4
+     ],
+     [
+      336,
+      362,
+      25.7,
+      9.5,
+      14.1
+     ]
+    ],
+    "edges": [
+     [
+      395,
+      290,
+      392,
+      551,
+      -27.4,
+      9.4
+     ],
+     [
+      703,
+      295,
+      701,
+      433,
+      -27.4,
+      -4.7
+     ],
+     [
+      824,
+      150,
+      824,
+      284,
+      -24.6,
+      -12.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -27.4,
+      9.4
+     ],
+     [
+      -27.4,
+      -4.7
+     ],
+     [
+      -24.6,
+      -4.7
+     ],
+     [
+      -24.6,
+      -8.3
+     ],
+     [
+      25.2,
+      -8.3
+     ],
+     [
+      25.2,
+      9.3
+     ]
+    ],
+    "top": 14.12,
+    "material": "brick",
+    "roof": "asphalt",
+    "overhang": 0.05,
+    "note": "flat roof used as a deck, height from laser returns; laser returns on the front wall and the wall set back on the right",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear shed",
+    "area": [
+     10.7,
+     16.7,
+     -14.4,
+     -8.2
+    ],
+    "top": 13.3,
+    "material": "brick",
+    "roof": "asphalt",
+    "overhang": 0.1,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "gap wall",
+    "area": [
+     -24.6,
+     -23.8,
+     -12.4,
+     -8.3
+    ],
+    "top": 13.5,
+    "material": "brick",
+    "roof": "asphalt",
+    "overhang": 0,
+    "note": "brick wall with a door that closes the gap to the house on the right; laser returns lie on its face",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fascia front",
+    "area": [
+     -27.52,
+     -27.2,
+     -4.85,
+     9.5
+    ],
+    "z": [
+     13.3,
+     14.2
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fascia set back",
+    "area": [
+     -24.720000000000002,
+     -24.400000000000002,
+     -8.3,
+     -4.7
+    ],
+    "z": [
+     13.5,
+     14.2
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "fascia left",
+    "area": [
+     -27.4,
+     25.3,
+     9.35,
+     9.52
+    ],
+    "z": [
+     13.3,
+     14.2
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "planter board",
+    "area": [
+     -27.45,
+     -27.2,
+     1.9,
+     9.5
+    ],
+    "z": [
+     14.1,
+     15
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "planter board set back",
+    "area": [
+     -24.650000000000002,
+     -24.400000000000002,
+     -8.2,
+     -4.7
+    ],
+    "z": [
+     14.1,
+     15
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "lattice",
+    "name": "planter lattice",
+    "line": [
+     [
+      -27.4,
+      1.9
+     ],
+     [
+      -27.4,
+      -4.8
+     ]
+    ],
+    "z": [
+     14.1,
+     15
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter housing",
+    "area": [
+     -28.9,
+     -27.4,
+     -4.4,
+     8.4
+    ],
+    "z": [
+     9.5,
+     10.2
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter housing top",
+    "area": [
+     -28.3,
+     -27.4,
+     -4.4,
+     8.4
+    ],
+    "z": [
+     10.2,
+     10.8
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter left",
+    "area": [
+     -27.52,
+     -27.299999999999997,
+     1.75,
+     8.1
+    ],
+    "z": [
+     4.3,
+     9.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter right",
+    "area": [
+     -27.52,
+     -27.299999999999997,
+     -4.1,
+     1
+    ],
+    "z": [
+     0.8,
+     9.6
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door panel",
+    "area": [
+     -24.45,
+     -24.2,
+     -11.5,
+     -9.2
+    ],
+    "z": [
+     3.8,
+     8.1
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter post left",
+    "area": [
+     -27.7,
+     -27.299999999999997,
+     8.1,
+     8.45
+    ],
+    "z": [
+     0.4,
+     9.6
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter post middle",
+    "area": [
+     -27.7,
+     -27.299999999999997,
+     1,
+     1.75
+    ],
+    "z": [
+     0.4,
+     9.6
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "shutter post right",
+    "area": [
+     -27.7,
+     -27.299999999999997,
+     -4.4,
+     -4.1
+    ],
+    "z": [
+     0.6,
+     9.6
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail front",
+    "line": [
+     [
+      -27.2,
+      9.2,
+      14.1
+     ],
+     [
+      -27.2,
+      -4.2,
+      14.1
+     ]
+    ],
+    "h": 4.2,
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail left front",
+    "line": [
+     [
+      -27.2,
+      9.2,
+      14.1
+     ],
+     [
+      -1,
+      9.2,
+      14.1
+     ]
+    ],
+    "h": 4.2,
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail left back",
+    "line": [
+     [
+      -1,
+      9.2,
+      14.1
+     ],
+     [
+      25,
+      9.2,
+      14.1
+     ]
+    ],
+    "h": 4.2,
+    "material": "frame",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail return",
+    "line": [
+     [
+      -27.2,
+      -4.2,
+      14.1
+     ],
+     [
+      -24.4,
+      -4.2,
+      14.1
+     ]
+    ],
+    "h": 4.2,
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail set back",
+    "line": [
+     [
+      -24.4,
+      -4.2,
+      14.1
+     ],
+     [
+      -24.4,
+      -8.2,
+      14.1
+     ]
+    ],
+    "h": 4.2,
+    "material": "frame",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail over the gap",
+    "line": [
+     [
+      -24.4,
+      -8.2,
+      14.1
+     ],
+     [
+      -24.4,
+      -12.2,
+      14.1
+     ]
+    ],
+    "h": 4.2,
+    "material": "frame",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#74645a",
+   "slate": "#4c4b4b",
+   "deck": "#6b6457",
+   "metal": "#98a1a8",
+   "panel": "#8d7862",
+   "frame": "#2b2b2d",
+   "door": "#d9dadb",
+   "trim": "#a98458",
+   "asphalt": "#77736d"
+  },
+  "openings": [
+   {
+    "on": "front gap wall",
+    "door": [
+     [
+      759,
+      411,
+      808,
+      561
+     ]
+    ],
+    "px": []
+   }
+  ],
+  "blank": [
+   "front A",
+   "front rear shed",
+   "left A",
+   "left rear shed",
+   "left gap wall",
+   "right A",
+   "right rear shed",
+   "right gap wall",
+   "back A",
+   "back rear shed",
+   "back gap wall"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

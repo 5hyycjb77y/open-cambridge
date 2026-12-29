@@ -1,0 +1,1024 @@
+{
+ "address": "377A Cardinal Medeiros Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6073,
+ "lot": "37-120",
+ "building_id": "435-8",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767049.6740600604,
+   2960459.669445246
+  ],
+  "x_axis_deg": 158.02394181386597,
+  "z0_navd88_ft": 8.759824999999866
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/2270.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:56:53 GMT",
+    "sha256": "c5761248760f46a0c8a3fcb9937c510dbfa4b2d77a58979ffba06e31ffb8e940"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/2270.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:50:26 GMT",
+    "sha256": "86af7e125c405fd670b5dcb0eb3802b208e587169d3c68bb20bcf2279e770be2"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2270",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "ALUMNM-VINYL"
+     ],
+     [
+      "Roof Material",
+      "RUBBER-MEMBRAN"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4554"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 341,
+   "covered": 1.0,
+   "median_ft": 0.13,
+   "bias_ft": -0.05,
+   "within_1ft": 0.748,
+   "over_3ft": 0.238,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 341,
+   "covered": 1.0,
+   "median_ft": 0.6,
+   "bias_ft": 0.04,
+   "within_1ft": 0.713,
+   "over_3ft": 0.229
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1679,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "photo": 124
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    -1.3380361697581484,
+    2.2527959586945063,
+    -3.01271571479925,
+    -63.998437405822976,
+    26.16911074863618,
+    4.469114807260415,
+    876.0933684557741
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 0.8678789161015079,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "377A Cardinal Medeiros Ave",
+  "notes": [
+   "Match: this is the only building on lot 37-120, a three-story flat-roofed block behind the street row. The photo shows it at the end of the drive with a front of three windows and a long left side. The City outline is 65 by 28 ft. One roof corner, two ground corners and three wall corners fit the camera within about 1 px.",
+   "The second photo is used. Its date stamp reads 10/24/2018. The other photo is stamped 04/05/2013 and shows the same building. Nothing visible contradicts the 2021 laser scan.",
+   "Laser returns under the overhanging trees are filed as vegetation, and some branches up to 55 ft are filed as building. The roof was fitted to all returns between 31.8 and 33.6 ft. The branches explain the returns the check counts as over 3 ft off.",
+   "Windows on the left side are seen at a steep angle. They were read in feet from the solved camera and then lined up by floor."
+  ],
+  "unresolved": [
+   "The right side and back are not in the photo. No windows are drawn there because none can be seen. The walls are not known to be blank.",
+   "Two chimneys come from small groups of laser returns filed as vegetation. The rear one is close to branches, so its height is uncertain.",
+   "The size of the entry hood and door is approximate, since they stand off the wall and are seen almost edge on.",
+   "The roof color and the use of the 3.8 ft box on the roof are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -32.5,
+    2.8,
+    33.0
+   ],
+   "A.fr": [
+    -32.5,
+    -14.0,
+    33.0
+   ],
+   "A.bl": [
+    32.5,
+    2.8,
+    33.0
+   ],
+   "A.br": [
+    32.5,
+    -14.0,
+    33.0
+   ],
+   "B.fl": [
+    -32.5,
+    14.0,
+    32.5
+   ],
+   "B.fr": [
+    -32.5,
+    2.8,
+    32.5
+   ],
+   "B.bl": [
+    32.5,
+    14.0,
+    32.5
+   ],
+   "B.br": [
+    32.5,
+    2.8,
+    32.5
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      190,
+      370,
+      32.7,
+      14,
+      33.3
+     ],
+     [
+      165,
+      703,
+      31.8,
+      13.2,
+      -0.75
+     ],
+     [
+      900,
+      729,
+      -31.8,
+      -13.2,
+      0.35
+     ]
+    ],
+    "edges": [
+     [
+      422,
+      8,
+      411,
+      752,
+      -31.8,
+      13.2
+     ],
+     [
+      823,
+      169,
+      900,
+      692,
+      -31.8,
+      -13.2
+     ],
+     [
+      195,
+      386,
+      167,
+      670,
+      31.8,
+      13.2
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -31.8,
+     31.8,
+     -13.2,
+     13.2
+    ],
+    "top": 32,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "walls; the roof is laid on top",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 1",
+    "area": [
+     [
+      -5.3,
+      1.06
+     ],
+     [
+      7.4,
+      1.06
+     ],
+     [
+      32.7,
+      14
+     ],
+     [
+      -32.7,
+      14
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0043,
+       0.0893,
+       32.09
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 31.4,
+    "note": "shallow roof that drains to the middle, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 2",
+    "area": [
+     [
+      7.4,
+      1.06
+     ],
+     [
+      -5.3,
+      1.06
+     ],
+     [
+      -32.7,
+      -14
+     ],
+     [
+      32.7,
+      -14
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0017,
+       -0.0798,
+       32.27
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 31.4,
+    "note": "shallow roof that drains to the middle, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 3",
+    "area": [
+     [
+      7.4,
+      1.06
+     ],
+     [
+      32.7,
+      -14
+     ],
+     [
+      32.7,
+      14
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0444,
+       -0.0026,
+       31.85
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 31.4,
+    "note": "shallow roof that drains to the middle, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "roof 4",
+    "area": [
+     [
+      -5.3,
+      1.06
+     ],
+     [
+      -32.7,
+      14
+     ],
+     [
+      -32.7,
+      -14
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0391,
+       -0.0039,
+       31.98
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 31.4,
+    "note": "shallow roof that drains to the middle, fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof hatch",
+    "area": [
+     -0.4,
+     3.4,
+     -10.7,
+     -7
+    ],
+    "z": [
+     32.3,
+     34.05
+    ],
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -20.9,
+     -19.2,
+     0.4,
+     2.4
+    ],
+    "z": [
+     32,
+     38.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     19.2,
+     20.7,
+     0,
+     2.2
+    ],
+    "z": [
+     32,
+     38
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry hood",
+    "area": [
+     -2.2,
+     8.5,
+     13.2,
+     15.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.44,
+       16.1
+      ],
+      [
+       0.9,
+       0,
+       11.2
+      ],
+      [
+       -0.9,
+       0,
+       16.85
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 8.6,
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "entry brackets",
+    "wall": "left",
+    "at": 13.2,
+    "span": [
+     -1.8,
+     8.1
+    ],
+    "every": 9.5,
+    "out": 2,
+    "width": 0.35,
+    "z": [
+     6.2,
+     8.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     1.4,
+     4.7,
+     0.6,
+     7.3
+    ],
+    "glass_from": 0.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "electric meters",
+    "area": [
+     -32.2,
+     -31.8,
+     6.1,
+     10.6
+    ],
+    "z": [
+     2.9,
+     3.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 1-1",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -29.400000000000002,
+     -26.8,
+     5,
+     10.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 1-2",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -23.400000000000002,
+     -20.8,
+     5,
+     10.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 1-3",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -15.700000000000001,
+     -13.1,
+     5,
+     10.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 1-4",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -7.8999999999999995,
+     -5.3,
+     5,
+     10.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 1-5",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     9.399999999999999,
+     12.0,
+     5,
+     10.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 1-6",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     16.5,
+     19.1,
+     5,
+     10.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 1-7",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     24.099999999999998,
+     26.7,
+     5,
+     10.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2-1",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -29.400000000000002,
+     -26.8,
+     15.5,
+     20.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2-2",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -23.400000000000002,
+     -20.8,
+     15.5,
+     20.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2-3",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -15.700000000000001,
+     -13.1,
+     15.5,
+     20.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2-4",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -7.8999999999999995,
+     -5.3,
+     15.5,
+     20.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2-5",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     9.399999999999999,
+     12.0,
+     15.5,
+     20.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2-6",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     16.5,
+     19.1,
+     15.5,
+     20.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2-7",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     24.099999999999998,
+     26.7,
+     15.5,
+     20.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 3-1",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -29.400000000000002,
+     -26.8,
+     25.6,
+     30
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 3-2",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -23.400000000000002,
+     -20.8,
+     25.6,
+     30
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 3-3",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -15.700000000000001,
+     -13.1,
+     25.6,
+     30
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 3-4",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -7.8999999999999995,
+     -5.3,
+     25.6,
+     30
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 3-5",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     9.399999999999999,
+     12.0,
+     25.6,
+     30
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 3-6",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     16.5,
+     19.1,
+     25.6,
+     30
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 3-7",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     24.099999999999998,
+     26.7,
+     25.6,
+     30
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2 small 1",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -2.2,
+     -0.4,
+     13.8,
+     15.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 2 small 2",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     4.8999999999999995,
+     6.7,
+     13.8,
+     15.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 3 small 1",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -2.2,
+     -0.4,
+     28.5,
+     30.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left 3 small 2",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     4.8999999999999995,
+     6.7,
+     28.5,
+     30.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left basement 1",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -30.299999999999997,
+     -28.5,
+     0,
+     1.3
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left basement 2",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -24.0,
+     -22.200000000000003,
+     0,
+     1.3
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left basement 3",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -16.5,
+     -14.7,
+     0,
+     1.3
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left basement 4",
+    "wall": "left",
+    "at": 13.2,
+    "box": [
+     -8.1,
+     -6.3,
+     0,
+     1.3
+    ],
+    "style": "casement",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#b9bcc2",
+   "trim": "#d4d5d6",
+   "frame": "#d4d5d6",
+   "door": "#d0d0cc",
+   "roof": "#8a8a88",
+   "brick": "#7d5a4e",
+   "metal": "#8d9094"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      507,
+      87,
+      554,
+      189
+     ],
+     [
+      656,
+      143,
+      696,
+      232
+     ],
+     [
+      741,
+      173,
+      780,
+      256
+     ],
+     [
+      510,
+      276,
+      562,
+      389
+     ],
+     [
+      674,
+      314,
+      717,
+      411
+     ],
+     [
+      761,
+      333,
+      802,
+      425
+     ],
+     [
+      514,
+      492,
+      574,
+      630
+     ],
+     [
+      686,
+      506,
+      739,
+      627
+     ],
+     [
+      781,
+      512,
+      829,
+      625
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      709,
+      715,
+      748,
+      762
+     ]
+    ],
+    "style": "casement",
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.7
+    ],
+    "color": "#b3ae9e"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

@@ -1,0 +1,591 @@
+{
+ "address": "96 Winter St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6965,
+ "lot": "22-45",
+ "building_id": "393-7",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768968.4573893748,
+   2961098.8930367446
+  ],
+  "x_axis_deg": -99.81639367051193,
+  "z0_navd88_ft": 8.333316666666548
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/953.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:09:51 GMT",
+    "sha256": "5114833ab137872704e7414ac49206c6eb223d243ceec46457d84798dadefeda"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/953.jpg",
+    "taken": "2015-03-09",
+    "server_date": "Wed, 24 Feb 2021 18:55:46 GMT",
+    "sha256": "d6971f8be07880819c99285d4227168c1cc32ae642e6b6ee34118549f06d5f4a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/953",
+    "exterior": [
+     [
+      "Style",
+      "STACK"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1820"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1151,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.991,
+   "over_3ft": 0.009,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1151,
+   "covered": 0.97,
+   "median_ft": 0.44,
+   "bias_ft": 0.44,
+   "within_1ft": 0.985,
+   "over_3ft": 0.002
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 787,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 42,
+   "guess": 5
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.1472989488356404,
+    2.208593694511031,
+    -3.049275086195733,
+    -45.57555974772554,
+    25.542585702420244,
+    0.3019060066582438,
+    1363.0478896642526
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 7.226144577381047,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "96 Winter St",
+  "notes": [
+   "Match: the second photo of this account shows 96 beside the same door, the record address. The laser finds the same outline: a two-story house whose eave drops from 25.1 to 23.5 ft at a break 30 ft back, where the photo shows the lower rear wing, with the 22 ft roof of 98 Winter St (row 6973) at its right."
+  ],
+  "unresolved": [
+   "The right and back walls are not in the photo. Their windows are guesses.",
+   "The rear wing stands over an open stair. The stair, the outside steps behind the fence and the depth of the space are not modeled in detail.",
+   "The low rear part (15 to 16 ft) is from the laser and City outline only."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.9,
+    10.4,
+    24.9
+   ],
+   "A.fr": [
+    -24.9,
+    -10.1,
+    24.9
+   ],
+   "A.bl": [
+    22.1,
+    10.4,
+    24.5
+   ],
+   "A.br": [
+    22.1,
+    -10.1,
+    24.5
+   ],
+   "B.fl": [
+    22.1,
+    4.9,
+    15.6
+   ],
+   "B.fr": [
+    22.1,
+    -9.1,
+    16.3
+   ],
+   "B.bl": [
+    26.1,
+    4.9,
+    15.5
+   ],
+   "B.br": [
+    26.1,
+    -9.1,
+    16.2
+   ],
+   "d1.fl": [
+    10.0,
+    3.2,
+    25.2
+   ],
+   "d1.fr": [
+    10.0,
+    -1.9,
+    25.6
+   ],
+   "d1.bl": [
+    23.1,
+    3.2,
+    25.2
+   ],
+   "d1.br": [
+    23.1,
+    -1.9,
+    25.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1362,
+      230,
+      -24.9,
+      -10.1,
+      24.7
+     ],
+     [
+      391,
+      437,
+      6.0,
+      10.4,
+      25.1
+     ],
+     [
+      396,
+      470,
+      6.0,
+      10.7,
+      23.5
+     ],
+     [
+      298,
+      586,
+      22.3,
+      10.7,
+      23.4
+     ],
+     [
+      1451,
+      1066,
+      -24.1,
+      -9.3,
+      -0.1
+     ]
+    ],
+    "edges": [
+     [
+      847,
+      74,
+      871,
+      1034,
+      -24.1,
+      9.5
+     ],
+     [
+      1334,
+      252,
+      1450,
+      1058,
+      -24.1,
+      -9.3
+     ],
+     [
+      395,
+      480,
+      394,
+      886,
+      5.9,
+      9.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      21.2,
+      4.2
+     ],
+     [
+      25.3,
+      4.2
+     ],
+     [
+      25.3,
+      -8.3
+     ],
+     [
+      20.9,
+      -8.3
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.029,
+       -0.052,
+       16.48
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "shed roof, mean miss 0.38 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -24.1,
+     5.9,
+     -9.3,
+     9.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.062,
+       0,
+       26.3
+      ],
+      [
+       -0.05,
+       0,
+       25.5
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.8,
+     0.8
+    ],
+    "note": "low roof, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A rear",
+    "area": [
+     5.9,
+     21.6,
+     -9.3,
+     9.5
+    ],
+    "base": 14.5,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2,
+       26.2
+      ],
+      [
+       0,
+       -0.24,
+       26.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "low gable, planes fitted to laser returns; underside height from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A rear lower",
+    "area": [
+     5.7,
+     21.6,
+     -9.3,
+     5
+    ],
+    "top": 14.7,
+    "material": "wood",
+    "note": "the photo shows the rear upper floor overhanging an open stair; how far back the lower wall stands is a guess",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "awning",
+    "area": [
+     -26.6,
+     -24,
+     -10.2,
+     -3.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.05,
+       0,
+       9.25
+      ]
+     ]
+    },
+    "thick": 0.2,
+    "material": "metal",
+    "note": "height from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "post",
+    "area": [
+     21.1,
+     21.5,
+     9.0,
+     9.4
+    ],
+    "z": [
+     "ground",
+     14.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#d9d8c0",
+   "trim": "#e3e3e6",
+   "frame": "#e6e6ea",
+   "door": "#d5d8dc",
+   "shutter": "#6a2a26",
+   "concrete": "#8f8d8a",
+   "roof": "#8b8a8a",
+   "metal": "#c9cdd2"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      955,
+      129,
+      1052,
+      357
+     ],
+     [
+      1200,
+      234,
+      1280,
+      422
+     ],
+     [
+      927,
+      535,
+      1061,
+      843
+     ],
+     [
+      1132,
+      569,
+      1249,
+      841
+     ]
+    ],
+    "shutters": true,
+    "door": [
+     [
+      1322,
+      807,
+      1419,
+      1073
+     ]
+    ]
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      976,
+      1019,
+      1073,
+      1135
+     ],
+     [
+      1178,
+      991,
+      1262,
+      1095
+     ]
+    ],
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      602,
+      289,
+      647,
+      433
+     ],
+     [
+      470,
+      421,
+      498,
+      495
+     ],
+     [
+      606,
+      655,
+      660,
+      862
+     ],
+     [
+      466,
+      724,
+      497,
+      889
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A rear",
+    "px": [
+     [
+      323,
+      603,
+      333,
+      670
+     ],
+     [
+      362,
+      556,
+      378,
+      628
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.5
+    ],
+    "color": "#8f8d8a"
+   },
+   {
+    "on": "A rear lower",
+    "z": [
+     -5,
+     1.5
+    ],
+    "color": "#8f8d8a"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1.5
+    ],
+    "color": "#8f8d8a"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

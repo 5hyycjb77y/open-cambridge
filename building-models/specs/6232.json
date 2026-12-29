@@ -1,0 +1,1096 @@
+{
+ "address": "15 Eighth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6232,
+ "lot": "34-15",
+ "building_id": "423-19",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767935.0497308656,
+   2960582.8381464886
+  ],
+  "x_axis_deg": 170.7276696223881,
+  "z0_navd88_ft": 8.628591666666651
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1739.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:27:54 GMT",
+    "sha256": "2dc18daba86cabcd09a7b28b41e35e64e4589d2493a388c7a4363b6e91002bc7"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1739.jpg",
+    "taken": "2018-12-04",
+    "server_date": "Wed, 24 Feb 2021 19:46:31 GMT",
+    "sha256": "10270a42c16fe10440d569d98eb28b07a4fd67698b0cc5339ac7147fcd151350"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1739",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2346"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 870,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.05,
+   "within_1ft": 0.99,
+   "over_3ft": 0.009,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 870,
+   "covered": 1.0,
+   "median_ft": 0.2,
+   "bias_ft": 0.19,
+   "within_1ft": 0.999,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1129,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 69,
+   "guess": 49
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.6401281196224183,
+    -1.7448666332656322,
+    1.8861638160781458,
+    -47.52996774952318,
+    55.28810259306377,
+    4.872481791966954,
+    1327.5507725562015
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.758992288072179,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "15 Eighth St",
+  "notes": [
+   "Match: the photo shows the street signs for Otis and Eighth at this corner and a two-story flat-roofed house 23 ft by 40 ft with two mirrored entries. The City outline, the 21 ft laser roof edge and the corner lot agree. A chimney near the left side was not used to solve the camera, and its laser top lands on the chimney in the photo.",
+   "Camera from the photo dated December 4, 2018. A second, frontal photo without a known date shows the same colors, door glass and cornice brackets; it set the bracket spacing and the hood widths.",
+   "The roof is a shallow dish that falls to the back, fitted to laser returns. The two chimneys were filed as vegetation in the laser."
+  ],
+  "unresolved": [
+   "The right side and the back are in no photo. Their windows are guesses.",
+   "The two entries are recessed behind their yellow posts. The model puts the door leaves at the wall face.",
+   "A car hides the foot of the right entry. Its sill and step are copied from the left one.",
+   "The chimney right of center shows in the laser only. Its width is a guess.",
+   "The foundation on the unseen sides is carried around from the front and left."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.3,
+    20.8,
+    20.3
+   ],
+   "A.fr": [
+    -15.3,
+    -20.7,
+    20.3
+   ],
+   "A.bl": [
+    9.2,
+    20.8,
+    19.6
+   ],
+   "A.br": [
+    9.2,
+    -20.7,
+    19.6
+   ],
+   "B.fl": [
+    9.2,
+    11.3,
+    19.4
+   ],
+   "B.fr": [
+    9.2,
+    -12.2,
+    19.4
+   ],
+   "B.bl": [
+    18.7,
+    11.3,
+    19.4
+   ],
+   "B.br": [
+    18.7,
+    -12.2,
+    19.4
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      435,
+      30,
+      -15.3,
+      20.8,
+      21.25
+     ],
+     [
+      904,
+      217,
+      -15.3,
+      -20.6,
+      21.3
+     ],
+     [
+      54,
+      143,
+      9.5,
+      20.7,
+      20.7
+     ],
+     [
+      429,
+      622,
+      -14.5,
+      20,
+      -0.2
+     ]
+    ],
+    "edges": [
+     [
+      436,
+      87,
+      429,
+      622,
+      -14.5,
+      20
+     ],
+     [
+      75,
+      167,
+      101,
+      555,
+      8.7,
+      19.9
+     ],
+     [
+      888,
+      240,
+      892,
+      473,
+      -14.5,
+      -19.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -14.5,
+     8.7,
+     1,
+     20
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0493,
+       0.0286,
+       19.72
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     0.8,
+     0
+    ],
+    "note": "left half of a shallow dished roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A right",
+    "area": [
+     -14.5,
+     8.7,
+     -19.9,
+     1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0593,
+       -0.0353,
+       19.76
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.8,
+     0,
+     0.8
+    ],
+    "note": "right half of the dished roof, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "left roof edge",
+    "area": [
+     -15.3,
+     9.5,
+     18.5,
+     20.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.035,
+       0.1,
+       18.7
+      ]
+     ]
+    },
+    "thick": 0.7,
+    "material": "roof",
+    "note": "the laser shows the left edge standing about half a foot above the roof",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      8.0,
+      10.6
+     ],
+     [
+      17.9,
+      10.5
+     ],
+     [
+      18.2,
+      -11.2
+     ],
+     [
+      8.0,
+      -11.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0312,
+       -0.0024,
+       19.81
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "flat rear part, plane fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney left",
+    "area": [
+     -1.9,
+     0.1,
+     11.7,
+     14.1
+    ],
+    "z": [
+     19,
+     25.3
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "note": "position and top from laser returns filed as vegetation; the photo shows its top",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney right",
+    "area": [
+     4.7,
+     6.9,
+     -1.6,
+     0.2
+    ],
+    "z": [
+     19,
+     27.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "note": "position and top from laser returns filed as vegetation; not visible in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "cornice front left",
+    "area": [
+     -15.1,
+     -14.4,
+     1,
+     20.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0493,
+       0.0286,
+       19.419999999999998
+      ]
+     ]
+    },
+    "thick": 0.9,
+    "material": "deck",
+    "note": "seen in the photo; height follows the laser roof edge",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "cornice front right",
+    "area": [
+     -15.1,
+     -14.4,
+     -20.5,
+     1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.0593,
+       -0.0353,
+       19.46
+      ]
+     ]
+    },
+    "thick": 0.9,
+    "material": "deck",
+    "note": "seen in the photo; height follows the laser roof edge",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "cornice left",
+    "area": [
+     -15.1,
+     8.9,
+     19.9,
+     20.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.035,
+       0.1,
+       18.0
+      ]
+     ]
+    },
+    "thick": 0.9,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "front brackets 1",
+    "wall": "front",
+    "at": -14.5,
+    "span": [
+     18.599999999999998,
+     19.2
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "front brackets 2",
+    "wall": "front",
+    "at": -14.5,
+    "span": [
+     13.0,
+     13.600000000000001
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "front brackets 3",
+    "wall": "front",
+    "at": -14.5,
+    "span": [
+     7.6000000000000005,
+     8.200000000000001
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "front brackets 4",
+    "wall": "front",
+    "at": -14.5,
+    "span": [
+     2.1,
+     2.6999999999999997
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "front brackets 5",
+    "wall": "front",
+    "at": -14.5,
+    "span": [
+     -0.7,
+     -0.10000000000000003
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "front brackets 6",
+    "wall": "front",
+    "at": -14.5,
+    "span": [
+     -6.5,
+     -5.9
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "front brackets 7",
+    "wall": "front",
+    "at": -14.5,
+    "span": [
+     -12.700000000000001,
+     -12.1
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "front brackets 8",
+    "wall": "front",
+    "at": -14.5,
+    "span": [
+     -19.5,
+     -18.9
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "left brackets 1",
+    "wall": "left",
+    "at": 20,
+    "span": [
+     5.6000000000000005,
+     6.2
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.6
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "left brackets 2",
+    "wall": "left",
+    "at": 20,
+    "span": [
+     -0.8,
+     -0.2
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.6
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "left brackets 3",
+    "wall": "left",
+    "at": 20,
+    "span": [
+     -7.3999999999999995,
+     -6.8
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.6
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "left brackets 4",
+    "wall": "left",
+    "at": 20,
+    "span": [
+     -13.8,
+     -13.2
+    ],
+    "every": 0.6,
+    "width": 0.25,
+    "out": 0.6,
+    "z": [
+     18.5,
+     19.6
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry 1 hood",
+    "area": [
+     -16.1,
+     -14.4,
+     2.6,
+     9.2
+    ],
+    "base": 9.7,
+    "top": {
+     "planes": [
+      [
+       1.0,
+       0,
+       25.9
+      ]
+     ]
+    },
+    "material": "deck",
+    "roof": "roof",
+    "thick": 0.3,
+    "overhang": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry 1 post left",
+    "area": [
+     -14.9,
+     -14.4,
+     6.15,
+     6.95
+    ],
+    "z": [
+     0.3,
+     9.7
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry 1 post right",
+    "area": [
+     -14.9,
+     -14.4,
+     2.05,
+     2.85
+    ],
+    "z": [
+     0.3,
+     9.7
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry 1 head",
+    "area": [
+     -14.9,
+     -14.4,
+     2.85,
+     6.15
+    ],
+    "z": [
+     8.95,
+     9.7
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry 1 step",
+    "area": [
+     -15.6,
+     -14.4,
+     2.7,
+     6.3
+    ],
+    "z": [
+     "ground",
+     0.45
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry 2 hood",
+    "area": [
+     -16.1,
+     -14.4,
+     -6.9,
+     0.2
+    ],
+    "base": 9.7,
+    "top": {
+     "planes": [
+      [
+       1.0,
+       0,
+       25.9
+      ]
+     ]
+    },
+    "material": "deck",
+    "roof": "roof",
+    "thick": 0.3,
+    "overhang": 0.1,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry 2 post left",
+    "area": [
+     -14.9,
+     -14.4,
+     -2.85,
+     -2.05
+    ],
+    "z": [
+     0.3,
+     9.7
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry 2 post right",
+    "area": [
+     -14.9,
+     -14.4,
+     -6.95,
+     -6.15
+    ],
+    "z": [
+     0.3,
+     9.7
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry 2 head",
+    "area": [
+     -14.9,
+     -14.4,
+     -6.15,
+     -2.85
+    ],
+    "z": [
+     8.95,
+     9.7
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry 2 step",
+    "area": [
+     -15.6,
+     -14.4,
+     -6.3,
+     -2.7
+    ],
+    "z": [
+     "ground",
+     0.45
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "entry 2 door",
+    "wall": "front",
+    "at": -14.5,
+    "box": [
+     -6,
+     -3,
+     0.43,
+     8.85
+    ],
+    "glass_from": 0.5,
+    "trim": "none",
+    "note": "top and width from the photo; a car hides the foot, which is copied from the other door",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -14.5,
+    "auto": true,
+    "out": 0,
+    "px": [
+     "photo-1",
+     647,
+     394,
+     682,
+     581
+    ],
+    "from": "photo",
+    "glass_from": 0.5
+   }
+  ],
+  "colors": {
+   "shingle": "#87756f",
+   "deck": "#e2cf92",
+   "concrete": "#bdb8ac",
+   "trim": "#e8e0cc",
+   "frame": "#eef0ee",
+   "door": "#dcc68c",
+   "roof": "#7f7d7a",
+   "brick": "#9a5f4c"
+  },
+  "openings": [
+   {
+    "on": "left A",
+    "px": [
+     [
+      158,
+      163,
+      202,
+      286
+     ],
+     [
+      289,
+      130,
+      345,
+      269
+     ],
+     [
+      150,
+      362,
+      197,
+      486
+     ],
+     [
+      284,
+      353,
+      342,
+      490
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      475,
+      124,
+      527,
+      273
+     ],
+     [
+      571,
+      160,
+      614,
+      295
+     ],
+     [
+      650,
+      189,
+      687,
+      310
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A right",
+    "px": [
+     [
+      742,
+      218,
+      771,
+      323
+     ],
+     [
+      796,
+      234,
+      823,
+      332
+     ],
+     [
+      846,
+      247,
+      870,
+      341
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      487,
+      368,
+      603,
+      477
+     ]
+    ],
+    "panes": [
+     1,
+     1.9,
+     1
+    ],
+    "door": []
+   },
+   {
+    "on": "front A right",
+    "px": [
+     [
+      809,
+      406,
+      868,
+      482
+     ]
+    ],
+    "panes": [
+     1,
+     1.9,
+     1
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.2
+    ],
+    "color": "#b9b5a8"
+   },
+   {
+    "on": "A right",
+    "z": [
+     -5,
+     1.2
+    ],
+    "color": "#b9b5a8"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1.2
+    ],
+    "color": "#b9b5a8"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

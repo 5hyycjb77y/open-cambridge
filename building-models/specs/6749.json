@@ -1,0 +1,855 @@
+{
+ "address": "95 Gore St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6749,
+ "lot": "22-115",
+ "building_id": "393-30",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769101.2252474176,
+   2960928.207619948
+  ],
+  "x_axis_deg": 80.2176613544232,
+  "z0_navd88_ft": 16.01046666666665
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/976.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:04:57 GMT",
+    "sha256": "fcb9beb97146b3fd9c6d9468dba72ed3ae82890036b6b2eccb03720a286edd53"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/976",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "MULT-RES-3FAM"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Asbstos Shingl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3402"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "e614c42e49d79f09fcd17d24bd97fcbec3020fca",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1669,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.02,
+   "within_1ft": 0.996,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1669,
+   "covered": 1.0,
+   "median_ft": 0.35,
+   "bias_ft": -0.21,
+   "within_1ft": 0.966,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1181,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 96,
+   "guess": 22
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7647135058678616,
+    -1.4835632580416531,
+    1.8198512838241623,
+    -54.853280692614256,
+    25.613718779759353,
+    8.3527373716919,
+    1161.738971751877
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.595843504242108,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "95 Gore St",
+  "notes": [
+   "Match: photo 976 is attached to two rows, 6749 and 6802. The gray gable-front house that fills it is this one: the laser has the same 22 by 55 ft gable about 35 ft high, the chimney by the left eave near the front, and the small gabled porch at the right of the front with steps running along the wall. Row 6802 is the flat-roofed building behind it at the left edge of the photo.",
+   "The camera uses corners the laser or City outline measured. The chimney, not used in the fit, lands within a few pixels of its place in the photo.",
+   "The rear deck comes from laser returns."
+  ],
+  "unresolved": [
+   "The right side and the back are not in the photo. The back windows are guesses. The right side stands close to its neighbor and is left plain: unseen, not known to be blank.",
+   "The rear chimney is read from a few laser returns only.",
+   "The left wall is seen at a steep angle: windows toward the back may be off by a foot.",
+   "The basement windows on the left are partly hidden by a fence and a car, so their sills are guesses.",
+   "The size of the brick side entry is an estimate. The small triangular vent under the front peak is left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -27.7,
+    10.9,
+    29.5
+   ],
+   "A.fr": [
+    -27.7,
+    -11.1,
+    29.3
+   ],
+   "A.bl": [
+    27.8,
+    10.9,
+    29.5
+   ],
+   "A.br": [
+    27.8,
+    -11.1,
+    29.3
+   ],
+   "A.r0": [
+    -27.7,
+    0.2,
+    34.4
+   ],
+   "A.r1": [
+    27.8,
+    0.2,
+    34.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      652,
+      63,
+      -28.1,
+      11.4,
+      29.45
+     ],
+     [
+      927,
+      52,
+      -28.1,
+      0,
+      34.95
+     ],
+     [
+      1132,
+      278,
+      -28,
+      -11.3,
+      29.7
+     ],
+     [
+      209,
+      490,
+      27.6,
+      11.6,
+      28.75
+     ],
+     [
+      1138,
+      652,
+      -31.9,
+      -6.1,
+      14.25
+     ],
+     [
+      1212,
+      741,
+      -31.9,
+      -10.2,
+      11.7
+     ]
+    ],
+    "edges": [
+     [
+      657,
+      102,
+      588,
+      948,
+      -27.6,
+      11.0
+     ],
+     [
+      1118,
+      295,
+      1126,
+      738,
+      -27.6,
+      -10.7
+     ],
+     [
+      226,
+      496,
+      171,
+      910,
+      27.2,
+      11.0
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -27.6,
+     27.2,
+     -10.7,
+     11.0
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.012,
+       -0.476,
+       34.6
+      ],
+      [
+       -0.011,
+       0.454,
+       34.48
+      ]
+     ]
+    },
+    "overhang": [
+     0.35,
+     0.4,
+     0.65,
+     0.5
+    ],
+    "note": "gable, each slope fitted to laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front chimney",
+    "area": [
+     -22.3,
+     -19.8,
+     8.1,
+     10.3
+    ],
+    "z": [
+     28.5,
+     36.8
+    ],
+    "material": "brick",
+    "note": "in the photo; place and top from laser returns filed as vegetation",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear chimney",
+    "area": [
+     11.1,
+     13,
+     2.9,
+     4.8
+    ],
+    "z": [
+     31,
+     37.2
+    ],
+    "material": "brick",
+    "note": "compact laser returns filed as vegetation; the roof hides this spot in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch gable",
+    "area": [
+     -31.7,
+     -27.6,
+     -9.9,
+     -2.5
+    ],
+    "base": 11.9,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.45,
+       11.36
+      ],
+      [
+       0,
+       0.45,
+       16.94
+      ]
+     ]
+    },
+    "overhang": [
+     0.25,
+     0,
+     0.4,
+     0.4
+    ],
+    "note": "porch roof, slopes read from laser returns",
+    "material": "wood",
+    "roof": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -31.9,
+     -27.6,
+     -9.8,
+     -2.5
+    ],
+    "z": [
+     0.2,
+     4.45
+    ],
+    "material": "concrete",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "left",
+    "at": -2.5,
+    "z": 4.45,
+    "span": [
+     -31.2,
+     -28
+    ],
+    "count": 6,
+    "run": 0.95,
+    "material": "concrete",
+    "note": "run along the front wall, treads read from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -31.5,
+      -2.8
+     ],
+     [
+      -31.5,
+      -9.5
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     4.45,
+     12
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail front",
+    "line": [
+     [
+      -31.8,
+      -2.6,
+      4.45
+     ],
+     [
+      -31.8,
+      -9.7,
+      4.45
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail right",
+    "line": [
+     [
+      -31.8,
+      -9.7,
+      4.45
+     ],
+     [
+      -27.6,
+      -9.7,
+      4.45
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "step rail",
+    "line": [
+     [
+      -31.4,
+      -2.6,
+      4.45
+     ],
+     [
+      -31.4,
+      3,
+      0.7
+     ]
+    ],
+    "h": 3,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry panel",
+    "area": [
+     -27.75,
+     -27.5,
+     -10.3,
+     -2.4
+    ],
+    "z": [
+     4.45,
+     12
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -27.75,
+    "box": [
+     -8.8,
+     -5.4,
+     4.5,
+     11.4
+    ],
+    "glass_from": 0.9,
+    "note": "paneled door behind the porch post and rail, placed in feet",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "side entry",
+    "area": [
+     7.8,
+     16.6,
+     10.8,
+     12.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.9,
+       15.1
+      ]
+     ]
+    },
+    "overhang": [
+     0.3,
+     0.3,
+     0,
+     0.3
+    ],
+    "material": "brick",
+    "roof": "roof",
+    "note": "shallow brick entry with a shed roof, size read from the photo; the laser has nothing there because the eave covers it",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "left",
+    "at": 12.3,
+    "box": [
+     9.7,
+     12.6,
+     -2.7,
+     3.6
+    ],
+    "glass_from": 0.4,
+    "note": "width seen edge-on, estimated",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     27.2,
+     33.1,
+     -10,
+     10.3
+    ],
+    "z": [
+     3.5,
+     4.3
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear deck posts",
+    "at": [
+     [
+      32.8,
+      -9.7
+     ],
+     [
+      32.8,
+      0
+     ],
+     [
+      32.8,
+      10
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     -2.9,
+     3.6
+    ],
+    "square": true,
+    "material": "wood",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left front upstairs window",
+    "wall": "left",
+    "at": 11.0,
+    "box": [
+     -25.9,
+     -23.3,
+     18.5,
+     22.2
+    ],
+    "note": "a downspout hides its front edge, width estimated",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board left",
+    "area": [
+     -27.700000000000003,
+     -26.900000000000002,
+     10.3,
+     11.1
+    ],
+    "z": [
+     4.2,
+     28.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board right",
+    "area": [
+     -27.700000000000003,
+     -27.1,
+     -10.799999999999999,
+     -10.0
+    ],
+    "z": [
+     4.2,
+     28.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#c9ccce",
+   "trim": "#dfe1e2",
+   "frame": "#e4e6e6",
+   "door": "#ddd8c8",
+   "roof": "#8a6a55",
+   "brick": "#8a5245",
+   "concrete": "#a3a69c",
+   "deck": "#7d2f28",
+   "metal": "#25272a"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      747,
+      113,
+      825,
+      286
+     ],
+     [
+      878,
+      176,
+      948,
+      332
+     ],
+     [
+      994,
+      226,
+      1056,
+      373
+     ],
+     [
+      881,
+      375,
+      937,
+      510
+     ],
+     [
+      1025,
+      425,
+      1074,
+      546
+     ],
+     [
+      706,
+      649,
+      796,
+      878
+     ],
+     [
+      865,
+      676,
+      943,
+      886
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      523,
+      651,
+      556,
+      859
+     ],
+     [
+      423,
+      681,
+      436,
+      859
+     ],
+     [
+      364,
+      699,
+      373,
+      859
+     ],
+     [
+      313,
+      719,
+      314,
+      855
+     ],
+     [
+      268,
+      732,
+      268,
+      860
+     ],
+     [
+      225,
+      745,
+      226,
+      815
+     ],
+     [
+      201,
+      748,
+      197,
+      855
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      455,
+      430,
+      465,
+      521
+     ],
+     [
+      398,
+      465,
+      406,
+      549
+     ],
+     [
+      342,
+      510,
+      347,
+      587
+     ],
+     [
+      298,
+      539,
+      302,
+      613
+     ],
+     [
+      249,
+      574,
+      249,
+      638
+     ],
+     [
+      223,
+      587,
+      224,
+      646
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      409,
+      346,
+      421,
+      398
+     ],
+     [
+      357,
+      389,
+      366,
+      444
+     ],
+     [
+      313,
+      425,
+      321,
+      476
+     ],
+     [
+      258,
+      471,
+      265,
+      519
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      341,
+      943,
+      361,
+      982
+     ],
+     [
+      401,
+      956,
+      420,
+      1030
+     ]
+    ],
+    "style": "casement",
+    "grid": [
+     1,
+     1
+    ],
+    "door": []
+   }
+  ],
+  "windows": {},
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.4
+    ],
+    "color": "#8f958a"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}
