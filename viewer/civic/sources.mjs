@@ -208,4 +208,9 @@ export const sources = {
     "https://bbk12e1-cdn.myschoolcdn.com/22/photo/orig_photo2369579_13271930.JPG",
   ],
   6300: ["Machado Silvetti · Shady Hill School", "https://www.machado-silvetti.com/shady-hill-school"],
+  7932: [
+    "City of Cambridge · 25 Lowell Street",
+    city + "/departments/capitalbuildingprojects/projectsinitiatives/25lowellstreet",
+    "25 Lowell St",
+  ],
 };

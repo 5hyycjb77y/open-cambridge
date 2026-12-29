@@ -5,6 +5,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { fitCivicCrowns } from "./civic/yard-crowns.mjs";
+import surveyed from "./civic/school-crowns.json" with { type: "json" };
 import crowns from "./civic/yard-crowns.json" with { type: "json" };
 import { addExtraTrees, yardTrees } from "./tree-records.mjs";
 import { addTree, treeShapes, toItem } from "./tree-mesh.mjs";
@@ -32,7 +33,7 @@ const read = (path) => readFileSync(new URL("../" + path, import.meta.url));
 const fetch = globalThis.fetch;
 const hospitalNeighbors = [];
 const courtNeighbor = [];
-let fieldShed, shopShell;
+let fieldShed, shopShell, lowellNeighbor;
 async function fixture() {
   globalThis.fetch = async (path) => new Response(read(path.split("?")[0]));
   try {
@@ -41,13 +42,19 @@ async function fixture() {
     courtNeighbor.push(...B.filter((b) => b[4] === 6393));
     hospitalNeighbors.push(...B.filter((b) => b[4] === 1095 || b[4] === 7916));
     const rows = B.filter((b) => studies[b[4]]);
+    const beside = B.find((b) => b[4] === 8025);
     await Promise.all(rows.filter((b) => b[6]).map((b) => ensureTiles(b.box[0], b.box[1])));
-    const { houses } = shellInputs(rows.concat(courtNeighbor), 1e5, 1e5);
+    await ensureTiles(beside.box[0], beside.box[1]);
+    const { houses } = shellInputs(rows.concat(courtNeighbor, [beside]), 1e5, 1e5);
     shopShell = houses.find((h) => h.row === 6393)?.model;
     const models = new Map(houses.map((h) => [h.row, h.model]));
     const terrain = createTerrain(JSON.parse(read("data/terrain.json")), water);
     const byRow = new Map(rows.map((b) => [b[4], b]));
     const site = (b) => buildingSite(b, terrain, streets);
+    const neighbor = models.get(8025);
+    const roof = [];
+    wallPlanes(neighbor, dimensions(neighbor), beside[7]?.[2], beside[8]?.[2], null, (t) => roof.push(t));
+    lowellNeighbor = { roof, rise: (x, y) => terrain.elevationAt(x, y) - site(beside).base };
     const near = new Map(rows.map((b) => [b[4], studies[b[4]]]));
     const seats = districtSeats(near, null, byRow, site);
     return new Map(
@@ -3260,7 +3267,7 @@ function checkFaces(roof, ground, { pos: p, ix }, key, row) {
       let poly = [i, j, k].map((a) => t.point(p, a, ground));
       for (let side = 0; side < 3; side++) poly = clipFace(poly, side);
       for (const v of poly)
-        if (v[3] < -1e-5) assert.fail("Yard tree " + key + " crosses " + row + " by " + -v[3] + " ft");
+        if (v[3] < -1e-5) assert.fail("Tree " + key + " crosses " + row + " by " + -v[3] + " ft");
     }
   }
 }
@@ -3304,9 +3311,34 @@ test("school and hospital crowns clear the Illustrated roofs without altering th
     assert.equal(trial.rows[slot], row);
     assert.equal(trial.near[slot], cap);
   }
+  // The birch by the front steps has an estimated width. Later
+  // measurements and new crowding data take precedence.
+  const birch = 14466;
+  for (const [row, cap] of [
+    [originals[birch].with(1, 31), near[birch]],
+    [originals[birch], near[birch].with(1, 13)],
+  ]) {
+    const trial = { ...shapes, rows: originals.with(birch, row), near: { ...near, [birch]: cap } };
+    fitCivicCrowns({ ...inventory, records: records.slice() }, trial, yards, locations.slice());
+    assert.equal(trial.near[birch], cap);
+  }
   fitCivicCrowns(inventory, shapes, yards, points);
   const shape = treeShapes(inventory, shapes);
-  const meshes = new Map();
+  const meshes = [];
+  for (const [key, [buildings, record, species, expected, prior, limit]] of Object.entries(surveyed)) {
+    const i = Number(key),
+      [x, y] = points[i];
+    assert.deepEqual(inventory.records[i], record);
+    assert.equal(inventory.names[record[3]][2], species);
+    assert.deepEqual(shapes.rows[i], expected);
+    assert.deepEqual(near[i] ?? null, prior);
+    const original = toItem(x / 10, -y / 10, { ...shape(i), near: prior });
+    assert.deepEqual(shape(i).near.slice(0, 8), limit);
+    assert.deepEqual(shape(i).near.slice(8), prior?.slice(8) ?? Array(8).fill(0));
+    const item = toItem(x / 10, -y / 10, shape(i));
+    assert.ok(item.size.spread.every((r, k) => r <= original.size.spread[k]));
+    meshes.push([record[4], item, buildings]);
+  }
   for (const [key, [buildings, x, y, expected, fit]] of Object.entries(crowns)) {
     const i = first + Number(key),
       tree = extra[key],
@@ -3325,16 +3357,16 @@ test("school and hospital crowns clear the Illustrated roofs without altering th
       assert.deepEqual(applied.near.slice(0, 8), fit.reach);
       assert.ok(fit.reach.every((r, j) => r >= 2 && r <= expected[3 + j]));
     }
-    meshes.set(key, toItem(e / 10, -n / 10, applied));
+    meshes.push([key, toItem(e / 10, -n / 10, applied), buildings]);
   }
   for (let i = 0; i < points.length; i++) {
     if (crowns[i - first]) continue;
     assert.equal(points[i], locations[i]);
     assert.equal(inventory.records[i], records[i]);
     assert.equal(shapes.rows[i], originals[i]);
-    assert.equal(shapes.near[i], near[i]);
+    if (!surveyed[i]) assert.equal(shapes.near[i], near[i]);
   }
-  for (const [key, item] of meshes) {
+  for (const [key, item, buildings] of meshes) {
     const batch = () => ({ pos: [], uv: [], col: [], ix: [], off: [], tone: [], fade: [] });
     const wood = batch(),
       leaf = batch();
@@ -3343,7 +3375,12 @@ test("school and hospital crowns clear the Illustrated roofs without altering th
     // overlapping canopy pass. Check that path as well.
     const cards = { ...batch(), fade: undefined };
     addTree(wood, cards, item, 2);
-    for (const row of crowns[key][0]) {
+    if (key === "10774") {
+      const { roof, rise } = lowellNeighbor;
+      const ground = Math.min(0, rise(item.x, -item.z));
+      for (const mesh of [wood, leaf, cards]) checkFaces(roof, ground, mesh, key, 8025);
+    }
+    for (const row of buildings) {
       const f = rows.get(row).frames.find((f) => f.front);
       const { X, Y, u, v } = f;
       // Walk seats each tree at local grade. Turning terrain off can
@@ -3355,4 +3392,82 @@ test("school and hospital crowns clear the Illustrated roofs without altering th
       for (const mesh of [wood, leaf, cards]) checkFaces(f.roof, ground, mesh, key, row);
     }
   }
+});
+
+test("Lowell School separates the clapboard walls from the four overhanging roof edges", () => {
+  const { model, display, frames, study } = rows.get(7932);
+  const { base } = dimensions(model);
+  const height = (i) => display.vertices[3 * i + 2] - base;
+  assert.notEqual(model.vertices, display.vertices);
+  assert.deepEqual(frames.map((f) => Math.round(f.w)).sort(), [44, 44, 66, 66]);
+  for (const i of [1, 2, 3, 5]) assert.ok(Math.abs(height(i) - 31.772) < 0.003);
+  for (const i of [18, 19, 20, 21]) assert.ok(Math.abs(height(i) - 31.512) < 0.003);
+  assert.equal(study.displayShape(model, { base: base + 1 }), model);
+  const trace0 = trace(7932);
+  const faces = trace0.filter((r) => r.f.w > 55);
+  assert.equal(faces.length, 2);
+  for (const side of faces) {
+    const sashes = side.glass.filter((g) => g[4] === 7.01);
+    assert.equal(sashes.length, 16);
+    assert.equal(sashes.filter((g) => g[1] > 20).length, 8);
+  }
+  const east = trace0.find((r) => r.f.front);
+  assert.deepEqual(
+    east.sign.map((r) => r[5]),
+    ["25", "NEW SCHOOL", "OF MUSIC"],
+  );
+  assert.equal(east.form.filter((r) => r[2] === 0x514c45).length, 8);
+  assert.equal(trace0.flatMap((r) => r.apron).filter((r) => r[3] === "bed").length, 5);
+  assert.equal(east.box.filter((r) => r[6] === 0x6c2e2b).length, 3);
+  assert.equal(trace0.flatMap((r) => r.box).filter((r) => r[6] === 0xd4cdbb).length, 4);
+  const brick = east.apron.filter((r) => r[3] === "brick");
+  assert.equal(brick.length, 3);
+  for (const [x, z] of [
+    [38.77, 17.5],
+    [51.04, -102],
+    [19.03, -71.46],
+    [1.5, -80.14],
+    [16.58, -88.33],
+    [22.5, -77.55],
+  ])
+    assert.equal(brick.filter(([ring]) => insideRing(ring.flat(), x, z)).length, 1, [x, z].join("/"));
+  for (const [x, z] of [
+    [18.3, -69.9],
+    [25.42, -77.35],
+  ])
+    assert.ok(!brick.some(([ring]) => insideRing(ring.flat(), x, z)));
+});
+test("Lowell School reaches both gables by the front steps, rear steps and ramp", () => {
+  checkApproaches(
+    7932,
+    [
+      [
+        [38.77, 18],
+        [38.77, 4.75],
+      ],
+      [
+        [17, -71.46],
+        [32.46, -71.46],
+      ],
+      [
+        [51.04, -102],
+        [51.04, -77.4],
+        [31.154, -77.4],
+        [31.154, -71.42],
+        [32.76, -71.42],
+      ],
+    ],
+    [
+      [30, 9],
+      [35, -86],
+      [13, -71],
+      [55, -91],
+      [43, -89],
+    ],
+    [
+      [38.77, 4.75, 5.95],
+      [31.154, -77.4, 5.95],
+      [32.46, -71.46, 5.95],
+    ],
+  );
 });

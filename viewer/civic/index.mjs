@@ -62,6 +62,7 @@ import { fifth } from "./shady/fifth.mjs";
 import { third } from "./shady/third.mjs";
 import { music } from "./shady/music.mjs";
 import { studio } from "./shady/studio.mjs";
+import { lowell } from "./lowell.mjs";
 
 const schedule = {
   3438: plaza,
@@ -95,6 +96,7 @@ const schedule = {
   7047: nicholas,
   7221: northCampus,
   7296: simoni,
+  7932: lowell,
   8160: macht,
   8517: collins,
   8998: haggerty,

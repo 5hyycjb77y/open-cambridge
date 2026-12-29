@@ -83,8 +83,18 @@ test("illustrated planting beds stay off mapped routes and clear the tree invent
     assert.ok(districtStudy(B.find((b) => b[4]===row)));
     for (const [x,y,d] of [...trees,...shrubs]) {
       assert.ok(d>0 && !walls.inside(x,y), String([row,x,y]));
-      for (const key of ["roads","walks","footpaths","drives","parking"])
-        if (streets[key].some((p) => inside(p,x*10,y*10))) hits.push([row,x,y,key]);
+      for (const key of ["roads","walks","footpaths","drives","parking"]) {
+        const id = streets[key].findIndex((p) => inside(p, x*10, y*10));
+        if (id < 0) continue;
+        // The west parking area includes the photographed hedge along
+        // the south wall of Lowell School. Require its narrow bed.
+        if (row === 7932 && key === "parking" && id === 670) {
+          const a=x+5753.0171, b=y+977.1692;
+          const u=-.1983*a+.9801*b, z=.9801*a+.1983*b;
+          if (u>-.91 && u<-.61 && z>-67 && z< -4) continue;
+        }
+        hits.push([row,x,y,key]);
+      }
     }
     for (const [x,y] of trees)
       if (streets.trees.some(([a,b]) => Math.hypot(x-a/10,y-b/10)<8)) hits.push([row,x,y,"tree"]);

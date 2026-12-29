@@ -1,7 +1,8 @@
 // The City canopy map records an outline, not a trunk survey. Keep
-// this work on the extra yard trees in Walk. The tree worker already
+// this work in the Walk view. The tree worker already
 // knows how to grow a crown beside a taller neighbour.
 import { current } from "../homes/identity.mjs";
+import surveyed from "./school-crowns.json" with { type: "json" };
 import crowns from "./yard-crowns.json" with { type: "json" };
 
 // These shapes were checked with Walk's actual seeds. Inserting even
@@ -19,6 +20,23 @@ export function fitCivicCrowns(inventory, shapes, yards, points) {
     shapes.rows?.length !== points.length
   )
     return;
+
+  // Keep all City positions, diameters, full shapes and identifiers.
+  // Only limit growth towards a wall. A changed crowding estimate,
+  // seed or species invalidates the check against these branches.
+  for (const [key, [, source, species, row, old, reach]] of Object.entries(surveyed)) {
+    const i = Number(key);
+    if (
+      inventory.records[i]?.join() !== source.join() ||
+      points[i]?.join() !== source.slice(0, 3).join() ||
+      inventory.names?.[source[3]]?.[2] !== species ||
+      shapes.rows[i]?.join() !== row.join() ||
+      shapes.near?.[i]?.join() !== old?.join()
+    )
+      continue;
+    shapes.near ??= {};
+    shapes.near[i] = [...reach, ...(old?.slice(8) ?? Array(8).fill(0))];
+  }
 
   // Each entry names the affected buildings and matches the complete
   // original estimate, including the usual profile for missing returns.

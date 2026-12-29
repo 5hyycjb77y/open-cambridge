@@ -37,6 +37,12 @@ SECTIONS = {
             "above upper stair": (282, -28.4, 285, -22.4),
             "above lower stair": (282, -22.4, 285, -15.4)}),
     **shady_sections.SECTIONS,
+    7932: (json.loads((ROOT / "viewer/civic/lowell-roof.json").read_text())["wall"],
+           {"front gable": (36, .6, 45, 7.4), "rear gable": (36, -76, 44, -70),
+            "front walk": (38.5, 10, 42, 16), "rear landing": (30, -75, 34.5, -70),
+            "ramp turn": (50, -80, 54.5, -76.8), "ramp approach": (51, -98, 54.5, -94),
+            "south flue": (14, -37, 18, -33), "east vent": (22, -30, 26, -26),
+            "west vent": (22, -42, 26, -38)}),
     8160: (json.loads((ROOT / "viewer/civic/macht-roof.json").read_text())["wall"],
            {"portico": (17, 2, 30, 8), "floor": (21, 3, 27, 7), "approach": (21, 11, 27, 15),
             "east ramp": (12, 2, 16, 5), "turn": (1, 2, 5, 5), "end ramp": (1, 18, 5, 22),
@@ -188,6 +194,7 @@ def compare():
         7221: ("9535", 12, 4, 20, 57),
         6361: ("8158", 11, 3, 16, 62),
         6453: ("8164", 12, 5, 15, 7),
+        7932: ("10774", 14, 4, 20, 77),
     }
 
     out = csv.writer(sys.stdout)
@@ -253,6 +260,9 @@ def compare():
                 check_rink(s, t, z - base, roof)
             if i in shady_sections.SECTIONS:
                 shady_sections.check(i, s, t, z, roof, base, cls, footprint)
+            if i == 7932:
+                from lowell_school import check
+                check(s, t, z, roof)
             if i == 8160:
                 from macht_roof import check
                 check(s, t, z, roof)
@@ -283,6 +293,13 @@ def compare():
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
                 if i in shady_sections.SECTIONS:
                     sample = shady_sections.samples(i, name, z, base, roof)
+                if i == 7932:
+                    if name.endswith("gable"):
+                        sample = (z > 36) & (z < 42)
+                    elif name.endswith(("vent", "flue")):
+                        sample = (z > 68) & (z < 75)
+                    else:
+                        sample = z < 29
                 if i == 8160:
                     # Separate the covered landing from its roof. The
                     # parapet strip excludes the white deck just below.
