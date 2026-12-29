@@ -59,6 +59,9 @@ export function photoPen(f) {
     mesh.geometry.setAttribute("position",new T.Float32BufferAttribute(positions,3));
     mesh.geometry.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
     mesh.geometry.setIndex(index);
+    // Three reuses the first wall's normal buffer even as later walls
+    // add vertices. Rebuild it at the new size before the first draw.
+    mesh.geometry.deleteAttribute("normal");
     mesh.geometry.computeVertexNormals();
     // One row per triangle for terrain seating and parcel selection.
     mesh.userData.rows = new Uint32Array(index.length/3).fill(f.row);
