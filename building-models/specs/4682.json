@@ -1,0 +1,2367 @@
+{
+ "address": "11 Magazine St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4682,
+ "lot": "105-84",
+ "building_id": "627-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762766.7971317952,
+   2958060.5202013026
+  ],
+  "x_axis_deg": 141.09078347066782,
+  "z0_navd88_ft": 15.387108333333138
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/190558.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:23:18 GMT",
+    "sha256": "d63257d620fed432181c699b9a5e60910d46ae47b1b4771a7c71ee92111b07c3"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/190558",
+    "exterior": [
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1803"
+     ],
+     [
+      "Year Built",
+      "1843"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 2757,
+   "covered": 1.0,
+   "median_ft": 0.25,
+   "bias_ft": 0.13,
+   "within_1ft": 0.893,
+   "over_3ft": 0.054,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2757,
+   "covered": 1.0,
+   "median_ft": 1.2,
+   "bias_ft": -0.75,
+   "within_1ft": 0.402,
+   "over_3ft": 0.141
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2116,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 39,
+   "photo": 66,
+   "guess": 89
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "outline does not match the photo",
+   "window boxes do not sit on edges in the photo"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -0.5826131207771004,
+    2.347525837691311,
+    -2.5161488391933,
+    -139.03484269750132,
+    210.2157581680475,
+    -0.6553032571277189,
+    8447.137937131662
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.965428203610295,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "11 Magazine St",
+  "notes": [
+   "Match: 11 Magazine St is the only sizable building on lot 105-84. The City photo (undated, bare trees) shows a tall front with three dormers, a two-story middle part over an open porch, and wide corner boards. The laser has all of them: three front dormers at the same spacing, the middle part 3.7 ft forward, two porch posts and the steps. One camera fits the eave corners, porch floor corners, dormers and wall corners. The gray building at right in the photo is a different one.",
+   "The photo was taken at a slant with a long lens, so depths and widths trade off. Positions were checked against the laser.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/190558.jpg (SHA-256 d63257d620fed432181c699b9a5e60910d46ae47b1b4771a7c71ee92111b07c3, date unknown), corners missed by a median 7.0 px of 1600.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "Branches, a stop sign and a tree cover much of the front. Window sizes on the front are read to about half a foot. The window behind the right balcony is a guess because the middle part hides it.",
+   "Porch posts, the bay corner and the left wall corner miss the solved camera by up to about 1 ft at the house. The left wall is about where the photo shows it; the laser saw only the eave there.",
+   "Before baking, the gate flagged two things: the outline (0.53, limit 0.58) and window boxes not on clear edges. Bare branches, tree trunks, the stop sign and parked cars cross most of the outline; the overlay lines follow the eave, dormers, windows, balconies and corner boards.",
+   "The left side is close to the neighbor and is left plain because it is unseen. The other sides and back are not in the photo either. Their windows and the walls of the back dormers are guesses.",
+   "Moldings, eave brackets and the scrollwork of the iron balconies are simplified."
+  ],
+  "colors": {
+   "wood": "#e3d5a3",
+   "trim": "#e4e4e6",
+   "frame": "#ecebe8",
+   "door": "#6b2c26",
+   "roof": "#77757a",
+   "slate": "#474a52",
+   "metal": "#2c2c2e",
+   "deck": "#c9c8c6"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#8b8a88"
+   },
+   {
+    "on": "D",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#8b8a88"
+   },
+   {
+    "on": "low rear part",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#8b8a88"
+   }
+  ],
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      446,
+      107,
+      -29.1,
+      20.5,
+      27.1
+     ],
+     [
+      1156,
+      276,
+      -29.1,
+      -23.6,
+      27.0
+     ],
+     [
+      846,
+      1044,
+      -32.0,
+      2.8,
+      3.6
+     ],
+     [
+      993,
+      1029,
+      -32.0,
+      -6.1,
+      3.6
+     ]
+    ],
+    "edges": [
+     [
+      438,
+      369,
+      443,
+      862,
+      -27.3,
+      17.9
+     ],
+     [
+      1100,
+      492,
+      1105,
+      788,
+      -27.3,
+      -21.7
+     ],
+     [
+      842,
+      369,
+      844,
+      542,
+      -30.8,
+      2.6
+     ],
+     [
+      839,
+      738,
+      844,
+      1009,
+      -32.0,
+      2.8
+     ],
+     [
+      980,
+      738,
+      987,
+      1009,
+      -32.0,
+      -6.1
+     ],
+     [
+      567,
+      74,
+      567,
+      123,
+      -27.3,
+      10.35
+     ],
+     [
+      779,
+      74,
+      779,
+      172,
+      -27.3,
+      -1.2
+     ],
+     [
+      966,
+      123,
+      966,
+      222,
+      -27.3,
+      -13.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -27.0,
+     0.4,
+     -21.7,
+     18.0
+    ],
+    "top": 26.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "wall lines from laser returns; the left wall is set from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "main cornice",
+    "area": [
+     -29.6,
+     3.0,
+     -24.0,
+     20.4
+    ],
+    "z": [
+     26.1,
+     26.85
+    ],
+    "material": "trim",
+    "note": "edge from laser returns; thickness from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "eave skirt",
+    "area": [
+     -29.45,
+     2.85,
+     -23.85,
+     20.25
+    ],
+    "top": {
+     "planes": [
+      [
+       0.62,
+       0,
+       45.3
+      ],
+      [
+       -0.75,
+       0,
+       28.35
+      ],
+      [
+       0,
+       0.72,
+       44.0
+      ],
+      [
+       0,
+       -0.75,
+       41.9
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "slate",
+    "overhang": 0,
+    "base": 26.7,
+    "thick": 0.2,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard",
+    "area": [
+     -26.8,
+     0,
+     -21.1,
+     18.0
+    ],
+    "top": {
+     "planes": [
+      [
+       3.5,
+       0,
+       121.5
+      ],
+      [
+       -6,
+       0,
+       27.3
+      ],
+      [
+       0,
+       3,
+       91.25
+      ],
+      [
+       0,
+       -3.2,
+       85.5
+      ],
+      [
+       0.4,
+       0,
+       45.85
+      ],
+      [
+       0.223,
+       0,
+       43.0
+      ],
+      [
+       -0.388,
+       0,
+       35.38
+      ],
+      [
+       0,
+       0.402,
+       43.92
+      ],
+      [
+       0,
+       -0.435,
+       43.09
+      ]
+     ]
+    },
+    "material": "slate",
+    "roof": "slate",
+    "overhang": 0,
+    "base": 27.6,
+    "thick": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer 1",
+    "area": [
+     -27.2,
+     -24.0,
+     8.25,
+     12.55
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.45,
+       29.57
+      ],
+      [
+       0,
+       -0.45,
+       38.93
+      ],
+      [
+       0,
+       0,
+       33.849999999999994
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 27.7,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer 1 roof",
+    "area": [
+     -27.65,
+     -23.0,
+     7.75,
+     13.05
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.45,
+       29.77
+      ],
+      [
+       0,
+       -0.45,
+       39.13
+      ],
+      [
+       0,
+       0,
+       34.05
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "slate",
+    "overhang": 0,
+    "base": 32.8,
+    "thick": 0.3,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front dormer 1 window",
+    "wall": "front",
+    "at": -27.2,
+    "box": [
+     9.1,
+     11.7,
+     28.7,
+     32.4
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer 2",
+    "area": [
+     -27.2,
+     -24.0,
+     -3.35,
+     0.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.45,
+       34.79
+      ],
+      [
+       0,
+       -0.45,
+       33.71
+      ],
+      [
+       0,
+       0,
+       33.849999999999994
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 27.7,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer 2 roof",
+    "area": [
+     -27.65,
+     -23.0,
+     -3.85,
+     1.45
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.45,
+       34.99
+      ],
+      [
+       0,
+       -0.45,
+       33.91
+      ],
+      [
+       0,
+       0,
+       34.05
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "slate",
+    "overhang": 0,
+    "base": 32.8,
+    "thick": 0.3,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front dormer 2 window",
+    "wall": "front",
+    "at": -27.2,
+    "box": [
+     -2.5,
+     0.1,
+     28.7,
+     32.4
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer 3",
+    "area": [
+     -27.2,
+     -24.0,
+     -15.65,
+     -11.35
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.45,
+       40.325
+      ],
+      [
+       0,
+       -0.45,
+       28.175
+      ],
+      [
+       0,
+       0,
+       33.849999999999994
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 27.7,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer 3 roof",
+    "area": [
+     -27.65,
+     -23.0,
+     -16.15,
+     -10.85
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.45,
+       40.525
+      ],
+      [
+       0,
+       -0.45,
+       28.375
+      ],
+      [
+       0,
+       0,
+       34.05
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "slate",
+    "overhang": 0,
+    "base": 32.8,
+    "thick": 0.3,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front dormer 3 window",
+    "wall": "front",
+    "at": -27.2,
+    "box": [
+     -14.8,
+     -12.2,
+     28.7,
+     32.4
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "right dormer 1",
+    "area": [
+     -9.55,
+     -5.25,
+     -21.9,
+     -18.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       37.58
+      ],
+      [
+       -0.45,
+       0,
+       30.92
+      ],
+      [
+       0,
+       0,
+       33.849999999999994
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 27.7,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right dormer 1 roof",
+    "area": [
+     -10.05,
+     -4.75,
+     -22.349999999999998,
+     -17.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       37.78
+      ],
+      [
+       -0.45,
+       0,
+       31.12
+      ],
+      [
+       0,
+       0,
+       34.05
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "slate",
+    "overhang": 0,
+    "base": 32.8,
+    "thick": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "right dormer 1 window",
+    "wall": "right",
+    "at": -21.9,
+    "box": [
+     -8.7,
+     -6.1,
+     28.7,
+     32.4
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "right dormer 2",
+    "area": [
+     -21.55,
+     -17.25,
+     -21.9,
+     -18.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       42.98
+      ],
+      [
+       -0.45,
+       0,
+       25.52
+      ],
+      [
+       0,
+       0,
+       33.849999999999994
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 27.7,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "right dormer 2 roof",
+    "area": [
+     -22.05,
+     -16.75,
+     -22.349999999999998,
+     -17.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       43.18
+      ],
+      [
+       -0.45,
+       0,
+       25.72
+      ],
+      [
+       0,
+       0,
+       34.05
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "slate",
+    "overhang": 0,
+    "base": 32.8,
+    "thick": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "right dormer 2 window",
+    "wall": "right",
+    "at": -21.9,
+    "box": [
+     -20.7,
+     -18.1,
+     28.7,
+     32.4
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "left dormer",
+    "area": [
+     -21.35,
+     -17.05,
+     15.100000000000001,
+     18.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       42.89
+      ],
+      [
+       -0.45,
+       0,
+       25.61
+      ],
+      [
+       0,
+       0,
+       33.849999999999994
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 27.7,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left dormer roof",
+    "area": [
+     -21.85,
+     -16.55,
+     14.100000000000001,
+     18.75
+    ],
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       43.09
+      ],
+      [
+       -0.45,
+       0,
+       25.81
+      ],
+      [
+       0,
+       0,
+       34.05
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "slate",
+    "overhang": 0,
+    "base": 32.8,
+    "thick": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "left dormer window",
+    "wall": "left",
+    "at": 18.3,
+    "box": [
+     -20.5,
+     -17.9,
+     28.7,
+     32.4
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "back dormer right",
+    "area": [
+     -3.5,
+     1.0,
+     -17.2,
+     -0.8
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.3,
+       0,
+       34.55
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "slate",
+    "overhang": 0,
+    "base": 26.8,
+    "thick": 0.3,
+    "note": "wide low roof measured by the laser; its walls are a guess",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "back dormer right window 1",
+    "wall": "back",
+    "at": 1.0,
+    "box": [
+     -15.87,
+     -13.07,
+     29.4,
+     33.2
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back dormer right window 2",
+    "wall": "back",
+    "at": 1.0,
+    "box": [
+     -10.4,
+     -7.6,
+     29.4,
+     33.2
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back dormer right window 3",
+    "wall": "back",
+    "at": 1.0,
+    "box": [
+     -4.93,
+     -2.13,
+     29.4,
+     33.2
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "back dormer left",
+    "area": [
+     -3.5,
+     1.0,
+     7.5,
+     15.7
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.3,
+       0,
+       34.55
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "slate",
+    "overhang": 0,
+    "base": 26.8,
+    "thick": 0.3,
+    "note": "wide low roof measured by the laser; its walls are a guess",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "back dormer left window 1",
+    "wall": "back",
+    "at": 1.0,
+    "box": [
+     8.15,
+     10.95,
+     29.4,
+     33.2
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back dormer left window 2",
+    "wall": "back",
+    "at": 1.0,
+    "box": [
+     12.25,
+     15.05,
+     29.4,
+     33.2
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "front center",
+    "area": [
+     -30.7,
+     -26.9,
+     -6.4,
+     2.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0.62,
+       0,
+       44.9
+      ],
+      [
+       0,
+       0,
+       26.6
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 14.4,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front center cornice",
+    "area": [
+     -31.3,
+     -29.3,
+     -7.0,
+     3.3
+    ],
+    "z": [
+     24.0,
+     24.9
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front center frieze",
+    "area": [
+     -30.85,
+     -27,
+     -6.55,
+     2.85
+    ],
+    "z": [
+     23.1,
+     24.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front center base",
+    "area": [
+     -30.7,
+     -26.9,
+     -6.4,
+     2.7
+    ],
+    "top": 14.6,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 12.4,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front center window left",
+    "wall": "front",
+    "at": -30.7,
+    "box": [
+     -1.55,
+     1.45,
+     17.1,
+     22.6
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front center window right",
+    "wall": "front",
+    "at": -30.7,
+    "box": [
+     -5.5,
+     -2.5,
+     17.1,
+     22.6
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front center side window",
+    "wall": "left",
+    "at": 2.7,
+    "box": [
+     -30.2,
+     -27.6,
+     17.0,
+     22.6
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front center side window far",
+    "wall": "right",
+    "at": -6.4,
+    "box": [
+     -30.2,
+     -27.6,
+     17.0,
+     22.6
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "area": [
+     -32.7,
+     -26.9,
+     -7.6,
+     4.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.72,
+       0,
+       37.65
+      ],
+      [
+       0,
+       0,
+       15.3
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 13.7,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch beam",
+    "area": [
+     -32.4,
+     -27.0,
+     -6.7,
+     3.4
+    ],
+    "z": [
+     12.3,
+     13.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -32.5,
+     -27.0,
+     -6.7,
+     3.4
+    ],
+    "z": [
+     "ground",
+     3.65
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "at": [
+     [
+      -32.0,
+      2.8
+     ],
+     [
+      -32.0,
+      -6.1
+     ]
+    ],
+    "d": 0.7,
+    "square": true,
+    "z": [
+     3.6,
+     12.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry wall left",
+    "area": [
+     -28.0,
+     -27.0,
+     2.4,
+     3.0
+    ],
+    "z": [
+     3.6,
+     12.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry wall right",
+    "area": [
+     -30.5,
+     -27.0,
+     -6.6,
+     -6.1
+    ],
+    "z": [
+     3.6,
+     12.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "entry wall back",
+    "area": [
+     -27.12,
+     -25.8,
+     -6.1,
+     2.6
+    ],
+    "top": 12.4,
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 3.6,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -27.12,
+    "box": [
+     -2.8,
+     0.1,
+     3.65,
+     10.9
+    ],
+    "glass_from": 0.2,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "entry top window",
+    "wall": "front",
+    "at": -27.12,
+    "box": [
+     -3.9,
+     0.1,
+     11.2,
+     12.2
+    ],
+    "grid": [
+     5,
+     1
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail left",
+    "line": [
+     [
+      -31.7,
+      2.9,
+      3.65
+     ],
+     [
+      -28.0,
+      2.9,
+      3.65
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail right",
+    "line": [
+     [
+      -31.7,
+      -6.3,
+      3.65
+     ],
+     [
+      -30.6,
+      -6.3,
+      3.65
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -32.5,
+    "z": 3.65,
+    "span": [
+     -5.6,
+     2.4
+    ],
+    "count": 5,
+    "run": 0.95,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front corner left",
+    "area": [
+     -27.35,
+     -27.0,
+     14.2,
+     18.1
+    ],
+    "z": [
+     2.6,
+     26.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front corner right",
+    "area": [
+     -27.35,
+     -27.0,
+     -21.8,
+     -18.8
+    ],
+    "z": [
+     2.6,
+     26.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front frieze left",
+    "area": [
+     -27.25,
+     -27.0,
+     2.7,
+     14.2
+    ],
+    "z": [
+     23.4,
+     26.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front frieze right",
+    "area": [
+     -27.25,
+     -27.0,
+     -18.8,
+     -6.4
+    ],
+    "z": [
+     23.4,
+     26.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left frieze",
+    "area": [
+     -27.0,
+     0.4,
+     18.0,
+     18.2
+    ],
+    "z": [
+     23.4,
+     26.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "right frieze",
+    "area": [
+     -27.0,
+     0.4,
+     -21.9,
+     -21.7
+    ],
+    "z": [
+     23.4,
+     26.2
+    ],
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "upper window right",
+    "wall": "front",
+    "at": -27.0,
+    "box": [
+     -16.4,
+     -12.6,
+     15.6,
+     22.9
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "balcony left floor",
+    "area": [
+     -28.7,
+     -27.0,
+     7.4,
+     12.4
+    ],
+    "z": [
+     15.1,
+     15.35
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "balcony left front",
+    "line": [
+     [
+      -28.6,
+      7.5,
+      15.35
+     ],
+     [
+      -28.6,
+      12.3,
+      15.35
+     ]
+    ],
+    "material": "metal",
+    "h": 2.6,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "balcony left side a",
+    "line": [
+     [
+      -28.6,
+      7.5,
+      15.35
+     ],
+     [
+      -27.0,
+      7.5,
+      15.35
+     ]
+    ],
+    "material": "metal",
+    "h": 2.6,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "balcony left side b",
+    "line": [
+     [
+      -28.6,
+      12.3,
+      15.35
+     ],
+     [
+      -27.0,
+      12.3,
+      15.35
+     ]
+    ],
+    "material": "metal",
+    "h": 2.6,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "balcony right floor",
+    "area": [
+     -28.7,
+     -27.0,
+     -16.8,
+     -11.8
+    ],
+    "z": [
+     15.1,
+     15.35
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "balcony right front",
+    "line": [
+     [
+      -28.6,
+      -16.7,
+      15.35
+     ],
+     [
+      -28.6,
+      -11.9,
+      15.35
+     ]
+    ],
+    "material": "metal",
+    "h": 2.6,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "balcony right side a",
+    "line": [
+     [
+      -28.6,
+      -16.7,
+      15.35
+     ],
+     [
+      -27.0,
+      -16.7,
+      15.35
+     ]
+    ],
+    "material": "metal",
+    "h": 2.6,
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "balcony right side b",
+    "line": [
+     [
+      -28.6,
+      -11.9,
+      15.35
+     ],
+     [
+      -27.0,
+      -11.9,
+      15.35
+     ]
+    ],
+    "material": "metal",
+    "h": 2.6,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right lower window 1",
+    "wall": "right",
+    "at": -21.7,
+    "box": [
+     -21.2,
+     -17.8,
+     5.2,
+     11.7
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right upper window 1",
+    "wall": "right",
+    "at": -21.7,
+    "box": [
+     -21.2,
+     -17.8,
+     16.4,
+     22.6
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right lower window 2",
+    "wall": "right",
+    "at": -21.7,
+    "box": [
+     -9.7,
+     -6.3,
+     5.2,
+     11.7
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right upper window 2",
+    "wall": "right",
+    "at": -21.7,
+    "box": [
+     -9.7,
+     -6.3,
+     16.4,
+     22.6
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back upper window 1",
+    "wall": "back",
+    "at": 0.4,
+    "box": [
+     -18.6,
+     -15.4,
+     17.6,
+     23.2
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back upper window 2",
+    "wall": "back",
+    "at": 0.4,
+    "box": [
+     -12.1,
+     -8.9,
+     17.6,
+     23.2
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "back upper window 3",
+    "wall": "back",
+    "at": 0.4,
+    "box": [
+     -5.6,
+     -2.4,
+     17.6,
+     23.2
+    ],
+    "grid": [
+     2,
+     2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     0.30000000000000004,
+     37.9,
+     2.4,
+     18.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.479,
+       21.55
+      ],
+      [
+       0,
+       -0.486,
+       31.35
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.6,
+     1.2,
+     1.3
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "low rear part",
+    "area": [
+     [
+      0.30000000000000004,
+      -21.9
+     ],
+     [
+      -1.0,
+      -21.9
+     ],
+     [
+      -1.0,
+      -26.3
+     ],
+     [
+      12.3,
+      -26.3
+     ],
+     [
+      12.3,
+      -21.6
+     ],
+     [
+      13.2,
+      -21.6
+     ],
+     [
+      16.8,
+      -17.7
+     ],
+     [
+      16.8,
+      2.5
+     ],
+     [
+      0.30000000000000004,
+      2.5
+     ]
+    ],
+    "top": 15.5,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail back",
+    "line": [
+     [
+      11.6,
+      -21.6,
+      15.5
+     ],
+     [
+      11.6,
+      2.6,
+      15.5
+     ]
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail right",
+    "line": [
+     [
+      0.2,
+      -21.6,
+      15.5
+     ],
+     [
+      11.6,
+      -21.6,
+      15.5
+     ]
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -27.0,
+    "from": "photo",
+    "grid": [
+     1,
+     2
+    ],
+    "px": [
+     "photo-0",
+     553,
+     718,
+     630,
+     991
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -27.0,
+    "from": "photo",
+    "grid": [
+     1,
+     2
+    ],
+    "px": [
+     "photo-0",
+     956,
+     742,
+     1017,
+     972
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -27.0,
+    "from": "photo",
+    "grid": [
+     2,
+     2
+    ],
+    "px": [
+     "photo-0",
+     542,
+     305,
+     618,
+     578
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back D 0",
+    "wall": "back",
+    "at": 37.9,
+    "centers": [
+     6.6,
+     14.2
+    ],
+    "width": 4.1,
+    "z": [
+     5.0,
+     12.0
+    ],
+    "grid": [
+     1,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back D 1",
+    "wall": "back",
+    "at": 37.9,
+    "centers": [
+     6.6,
+     14.2
+    ],
+    "width": 2.8,
+    "z": [
+     14.7,
+     21.7
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left D 2",
+    "wall": "left",
+    "at": 18.2,
+    "centers": [
+     22.0,
+     32.6
+    ],
+    "width": 4.1,
+    "z": [
+     5.0,
+     12.0
+    ],
+    "grid": [
+     1,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right D 3",
+    "wall": "right",
+    "at": 2.4,
+    "centers": [
+     22.0,
+     32.6
+    ],
+    "width": 4.1,
+    "z": [
+     5.0,
+     12.0
+    ],
+    "grid": [
+     1,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right D 4",
+    "wall": "right",
+    "at": 2.4,
+    "centers": [
+     22.0,
+     32.6
+    ],
+    "width": 2.8,
+    "z": [
+     14.7,
+     21.7
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back low rear part 5",
+    "wall": "back",
+    "at": 16.8,
+    "centers": [
+     -12.8,
+     -2.8
+    ],
+    "width": 4.1,
+    "z": [
+     5.0,
+     12.0
+    ],
+    "grid": [
+     1,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right low rear part 6",
+    "wall": "right",
+    "at": -26.3,
+    "centers": [
+     4.8
+    ],
+    "width": 4.1,
+    "z": [
+     5.0,
+     12.0
+    ],
+    "grid": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -29.1,
+    19.4,
+    31.2
+   ],
+   "A.fr": [
+    -29.1,
+    -23.6,
+    31.2
+   ],
+   "A.bl": [
+    4.5,
+    19.4,
+    29.9
+   ],
+   "A.br": [
+    4.5,
+    -23.6,
+    29.9
+   ],
+   "A.r0": [
+    -13.1,
+    -8.6,
+    41.8
+   ],
+   "A.r1": [
+    -13.1,
+    4.3,
+    41.8
+   ],
+   "B.fl": [
+    4.5,
+    2.2,
+    15.8
+   ],
+   "B.fr": [
+    4.5,
+    -23.6,
+    15.8
+   ],
+   "B.bl": [
+    12.9,
+    2.2,
+    15.8
+   ],
+   "B.br": [
+    12.9,
+    -23.6,
+    15.8
+   ],
+   "C.fl": [
+    4.5,
+    19.4,
+    21.9
+   ],
+   "C.fr": [
+    4.5,
+    2.2,
+    22.6
+   ],
+   "C.bl": [
+    12.9,
+    19.4,
+    21.9
+   ],
+   "C.br": [
+    12.9,
+    2.2,
+    22.6
+   ],
+   "C.r0": [
+    4.5,
+    9.9,
+    26.3
+   ],
+   "C.r1": [
+    12.9,
+    9.9,
+    26.3
+   ],
+   "D.fl": [
+    12.9,
+    19.4,
+    21.7
+   ],
+   "D.fr": [
+    12.9,
+    0.9,
+    21.9
+   ],
+   "D.bl": [
+    39.9,
+    19.4,
+    21.7
+   ],
+   "D.br": [
+    39.9,
+    0.9,
+    21.9
+   ],
+   "D.r0": [
+    12.9,
+    10.1,
+    26.5
+   ],
+   "D.r1": [
+    39.9,
+    10.1,
+    26.5
+   ],
+   "d1.fl": [
+    4.8,
+    2.6,
+    22.0
+   ],
+   "d1.fr": [
+    4.8,
+    -3.4,
+    17.4
+   ],
+   "d1.bl": [
+    12.6,
+    2.6,
+    22.0
+   ],
+   "d1.br": [
+    12.6,
+    -3.4,
+    17.4
+   ],
+   "d1.r0": [
+    4.8,
+    1.9,
+    22.6
+   ],
+   "d1.r1": [
+    12.6,
+    1.9,
+    22.6
+   ],
+   "d2.fl": [
+    4.3,
+    -17.8,
+    17.4
+   ],
+   "d2.fr": [
+    4.3,
+    -22.2,
+    18.6
+   ],
+   "d2.bl": [
+    12.4,
+    -17.8,
+    17.4
+   ],
+   "d2.br": [
+    12.4,
+    -22.2,
+    18.6
+   ],
+   "d3.fl": [
+    -4.2,
+    13.6,
+    36.9
+   ],
+   "d3.fr": [
+    -4.2,
+    -17.0,
+    36.9
+   ],
+   "d3.bl": [
+    1.3,
+    13.6,
+    33.9
+   ],
+   "d3.br": [
+    1.3,
+    -17.0,
+    33.9
+   ],
+   "d3.r0": [
+    -4.0,
+    -17.0,
+    36.8
+   ],
+   "d3.r1": [
+    -4.0,
+    13.6,
+    36.8
+   ],
+   "d4.fl": [
+    -27.8,
+    10.9,
+    33.6
+   ],
+   "d4.fr": [
+    -27.8,
+    -17.3,
+    33.6
+   ],
+   "d4.bl": [
+    -22.0,
+    10.9,
+    36.9
+   ],
+   "d4.br": [
+    -22.0,
+    -17.3,
+    36.9
+   ],
+   "d4.r0": [
+    -22.3,
+    -17.3,
+    37.0
+   ],
+   "d4.r1": [
+    -22.3,
+    10.9,
+    37.0
+   ],
+   "d5.fl": [
+    -23.8,
+    16.7,
+    34.9
+   ],
+   "d5.fr": [
+    -23.8,
+    12.3,
+    37.5
+   ],
+   "d5.bl": [
+    -4.6,
+    16.7,
+    34.9
+   ],
+   "d5.br": [
+    -4.6,
+    12.3,
+    37.5
+   ],
+   "d5.r0": [
+    -23.8,
+    12.5,
+    37.4
+   ],
+   "d5.r1": [
+    -4.6,
+    12.5,
+    37.4
+   ]
+  }
+ }
+}

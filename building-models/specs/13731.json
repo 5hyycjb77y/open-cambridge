@@ -1,0 +1,222 @@
+{
+ "address": "19 Camp St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13731,
+ "lot": "184-198",
+ "building_id": "21-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   756118.7826212785,
+   2970659.7811828996
+  ],
+  "x_axis_deg": 140.57767423469087,
+  "z0_navd88_ft": 14.238816666666771
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/15123.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "a311b11e3749a475e5f1fc682c710201149c9e684b0841fe4742c849d8b74114"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15123",
+    "exterior": [
+     [
+      "Style",
+      "R & D"
+     ],
+     [
+      "Occupancy",
+      "RES-&-DEV-FC"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "BRICK"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "19462"
+     ],
+     [
+      "Year Built",
+      "1923"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1189,
+   "covered": 1.0,
+   "median_ft": 0.16,
+   "bias_ft": 0.06,
+   "within_1ft": 0.994,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1189,
+   "covered": 1.0,
+   "median_ft": 0.82,
+   "bias_ft": 0.79,
+   "within_1ft": 0.822,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2610,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "19 Camp St",
+  "notes": [
+   "No street photo was available. The outline, height and chimney come from the footprint and the 2021 laser scan."
+  ],
+  "unresolved": [
+   "The wall material, colors, doors and windows have not been seen. The model leaves the doors and windows out and guesses brick."
+  ],
+  "corners": {
+   "A.fl": [
+    -45.5,
+    15.5,
+    11.8
+   ],
+   "A.fr": [
+    -45.5,
+    -15.4,
+    11.8
+   ],
+   "A.bl": [
+    45.5,
+    15.5,
+    11.8
+   ],
+   "A.br": [
+    45.5,
+    -15.4,
+    11.8
+   ],
+   "c1.fl": [
+    0.4,
+    7.0,
+    14.5
+   ],
+   "c1.fr": [
+    0.4,
+    4.0,
+    14.5
+   ],
+   "c1.bl": [
+    3.1,
+    7.0,
+    14.5
+   ],
+   "c1.br": [
+    3.1,
+    4.0,
+    14.5
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      44.7,
+      -14.6
+     ],
+     [
+      -44.7,
+      -14.6
+     ],
+     [
+      -44.7,
+      14.6
+     ],
+     [
+      44.7,
+      14.6
+     ]
+    ],
+    "top": 11.81,
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 0.20 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     0.4,
+     3.1,
+     4.0,
+     7.0
+    ],
+    "z": [
+     8.8,
+     14.5
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "brick": "#8d5a4a",
+   "roof": "#77777a"
+  }
+ }
+}

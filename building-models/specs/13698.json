@@ -1,0 +1,553 @@
+{
+ "address": "36 Camp St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13698,
+ "lot": "184-144",
+ "building_id": "23-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   756236.4494316225,
+   2970606.104531494
+  ],
+  "x_axis_deg": -39.132361119994236,
+  "z0_navd88_ft": 15.059025000000105
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/15175.jpg",
+    "taken": "2020-04-21",
+    "server_date": null,
+    "sha256": "d2e250bdf910fb31d3d5f058c6d683bd865d7d8fd7d744b78ac3fc2f78ea0436"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/15175.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "4af06cbc0fac66ca8c3a41cb7962aaed6e9b9f6c849b084b990a66bdeb34a007"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/15175",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 616,
+   "covered": 1.0,
+   "median_ft": 0.18,
+   "bias_ft": 0.01,
+   "within_1ft": 0.984,
+   "over_3ft": 0.013,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 616,
+   "covered": 1.0,
+   "median_ft": 0.25,
+   "bias_ft": 0.25,
+   "within_1ft": 0.969,
+   "over_3ft": 0.013
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1167,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 90,
+   "guess": 73
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8311433649435909,
+    -1.4172397334275626,
+    1.5949153860671212,
+    -71.40782933978393,
+    29.585945550726603,
+    5.85114818444493,
+    863.114609236102
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.9200016303500824,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "36 Camp St",
+  "notes": [
+   "The bay has a window on each slanted side. The porch and a tree partly hide them, so they repeat the heights of the front windows.",
+   "The roof color comes from City aerial images taken in 2023 and 2026."
+  ],
+  "unresolved": [
+   "The back has not been seen. Its windows are guesses.",
+   "The right wall has not been seen. The neighboring house stands close to it."
+  ],
+  "corners": {
+   "A.fl": [
+    -21.5,
+    13.3,
+    33.0
+   ],
+   "A.fr": [
+    -21.5,
+    -13.7,
+    33.0
+   ],
+   "A.bl": [
+    24.5,
+    13.3,
+    33.0
+   ],
+   "A.br": [
+    24.5,
+    -13.7,
+    33.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      250,
+      277,
+      "A.bl"
+     ],
+     [
+      622,
+      110,
+      -24.3,
+      -3.5,
+      33
+     ],
+     [
+      692,
+      128,
+      -24.3,
+      -9.2,
+      33
+     ],
+     [
+      555,
+      117,
+      -22.6,
+      -0.4,
+      33
+     ]
+    ],
+    "edges": [
+     [
+      390,
+      118,
+      392,
+      614,
+      "A.fl"
+     ],
+     [
+      258,
+      291,
+      268,
+      583,
+      "A.bl"
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -21.6,
+      12.8
+     ],
+     [
+      -21.6,
+      -12.9
+     ],
+     [
+      23.8,
+      -12.9
+     ],
+     [
+      23.8,
+      12.8
+     ]
+    ],
+    "top": 33.05,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "flat roof, mean miss 0.41 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -20.6,
+      0.0
+     ],
+     [
+      -21.6,
+      0.0
+     ],
+     [
+      -24.2,
+      -3.6
+     ],
+     [
+      -24.2,
+      -9.1
+     ],
+     [
+      -21.6,
+      -12.9
+     ],
+     [
+      -20.6,
+      -12.9
+     ]
+    ],
+    "top": 33.05,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      29.2,
+      6.7
+     ],
+     [
+      24.6,
+      6.7
+     ],
+     [
+      24.6,
+      11.5
+     ],
+     [
+      29.2,
+      11.5
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "sunroom",
+    "area": [
+     -25.7,
+     -21.6,
+     -0.1,
+     11.6
+    ],
+    "base": 10.3,
+    "top": {
+     "planes": [
+      [
+       0.45,
+       0,
+       40.9
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "front porch front rail",
+    "line": [
+     [
+      -25.4,
+      11.2,
+      2.6
+     ],
+     [
+      -25.4,
+      7.3,
+      2.6
+     ]
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#98948a",
+   "trim": "#dcdad5",
+   "frame": "#e2e2e0",
+   "door": "#2b2527",
+   "roof": "#41484e",
+   "deck": "#8b8780"
+  },
+  "openings": [
+   {
+    "on": "front sunroom",
+    "px": [
+     [
+      436,
+      135,
+      480,
+      195
+     ],
+     [
+      490,
+      147,
+      534,
+      207
+     ],
+     [
+      542,
+      159,
+      584,
+      215
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front sunroom",
+    "px": [
+     [
+      484,
+      281,
+      546,
+      353
+     ]
+    ],
+    "panes": 2,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "door": []
+   },
+   {
+    "on": "left sunroom",
+    "px": [
+     [
+      401,
+      146,
+      426,
+      213
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      404,
+      444,
+      443,
+      482
+     ]
+    ],
+    "door": [
+     [
+      462,
+      450,
+      499,
+      562
+     ],
+     [
+      514,
+      451,
+      552,
+      561
+     ]
+    ]
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      632,
+      173,
+      668,
+      248
+     ],
+     [
+      635,
+      303,
+      676,
+      382
+     ],
+     [
+      641,
+      445,
+      679,
+      524
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      273,
+      282,
+      287,
+      326
+     ],
+     [
+      303,
+      236,
+      314,
+      307
+     ],
+     [
+      336,
+      195,
+      346,
+      241
+     ],
+     [
+      269,
+      374,
+      284,
+      419
+     ],
+     [
+      299,
+      348,
+      312,
+      419
+     ],
+     [
+      328,
+      311,
+      347,
+      361
+     ],
+     [
+      269,
+      476,
+      284,
+      521
+     ],
+     [
+      297,
+      469,
+      307,
+      537
+     ],
+     [
+      325,
+      457,
+      337,
+      520
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "front porch": {
+    "area": [
+     -25.7,
+     -21.6,
+     -0.1,
+     11.6
+    ],
+    "top": 10.4,
+    "levels": [
+     2.6
+    ],
+    "open": [
+     "front"
+    ],
+    "steps": "front",
+    "span": [
+     1.6,
+     7.2
+    ],
+    "steps_material": "concrete"
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.2
+    ],
+    "color": "#6b3d38"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     2.2
+    ],
+    "color": "#6b3d38"
+   }
+  ],
+  "blank": [
+   "right sunroom"
+  ],
+  "fill": true
+ }
+}

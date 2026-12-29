@@ -1,0 +1,839 @@
+{
+ "address": "20-22 Kenwood St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4076,
+ "lot": "101-114",
+ "building_id": "693-25",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761306.4559822546,
+   2956573.4340683054
+  ],
+  "x_axis_deg": -38.85059482149727,
+  "z0_navd88_ft": 7.381875
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/192319.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:31:58 GMT",
+    "sha256": "20227d3c37ec2cab5936f8d1ce6eb58d9b4a0aab409a91a3728dcbb958e508ca"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/192319",
+    "exterior": [
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1115"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 978,
+   "covered": 1.0,
+   "median_ft": 0.22,
+   "bias_ft": 0.08,
+   "within_1ft": 0.981,
+   "over_3ft": 0.015,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 978,
+   "covered": 0.998,
+   "median_ft": 0.73,
+   "bias_ft": -0.73,
+   "within_1ft": 0.667,
+   "over_3ft": 0.145
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1200,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "photo": 47,
+   "guess": 25
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2894215098183262,
+    -0.5947691600834052,
+    0.6813547594776584,
+    -48.87904716122047,
+    -40.688965999978336,
+    3.829504475171687,
+    1308.6118147089333
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 13.354136034882547,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "20-22 Kenwood St",
+  "notes": [
+   "Two-story gable house at the corner of Kenwood and Allston Streets, photo stamped 02/23/2017. The gable toward Kenwood Street, the big shed dormer, the hipped entry on the right, the one-story rear part and the red house beyond on the right (277 Allston Street) match the footprint and laser.",
+   "The drafted roof ran over the one-story rear 6 ft. The laser shows the ridge stopping at the rear wall, and the model follows it.",
+   "In the 2017 photo the dormer was new, with bare wood edges and bluer siding. It is colored like the house.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/192319.jpg (SHA-256 20227d3c37ec2cab5936f8d1ce6eb58d9b4a0aab409a91a3728dcbb958e508ca, date unknown), corners missed by a median 13.4 px of 1600.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The photo shows a brick chimney near the ridge. The 2021 laser has no point above the ridge there, so it was probably removed and is left out.",
+   "No photo shows the left side or back wall. Their windows are guesses. The two-story bump and small hood on the left come from the laser.",
+   "The rear part's windows are partly behind a fence and seen at a sharp angle.",
+   "A fence, car and shrubs hide the foot of the walls, so foundation height is approximate."
+  ],
+  "colors": {
+   "wood": "#dbe3d6",
+   "trim": "#e9ebe6",
+   "frame": "#e9ebe6",
+   "door": "#e6e8e8",
+   "roof": "#6d6a68"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#8f8878"
+   },
+   {
+    "on": "entry",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#8f8878"
+   },
+   {
+    "on": "left bump",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#8f8878"
+   },
+   {
+    "on": "rear",
+    "z": [
+     -5,
+     1.05
+    ],
+    "color": "#8f8878"
+   }
+  ],
+  "blank": [
+   "front entry"
+  ],
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      484,
+      144,
+      -21.1,
+      0,
+      30.9
+     ],
+     [
+      778,
+      286,
+      -21.1,
+      -15.7,
+      20.6
+     ],
+     [
+      1290,
+      502,
+      15.9,
+      -15.7,
+      20.6
+     ],
+     [
+      283,
+      486,
+      -21.1,
+      15.7,
+      20.6
+     ],
+     [
+      1095,
+      250,
+      0,
+      -15.9,
+      28.8
+     ],
+     [
+      1228,
+      335,
+      12.7,
+      -15.9,
+      28.8
+     ]
+    ],
+    "edges": [
+     [
+      784,
+      351,
+      798,
+      945,
+      -20.3,
+      -14.5
+     ],
+     [
+      1255,
+      523,
+      1265,
+      892,
+      15.1,
+      -14.5
+     ],
+     [
+      320,
+      498,
+      308,
+      849,
+      -20.3,
+      14.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -20.3,
+     15.1,
+     -14.5,
+     14.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.655,
+       30.95
+      ],
+      [
+       0,
+       -0.655,
+       30.95
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.3,
+     1.2,
+     1.2
+    ],
+    "note": "gable roof; the rear 6 ft of the footprint is one story, so the ridge stops at the rear wall",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     0.2,
+     12.6,
+     -14.9,
+     -0.3
+    ],
+    "base": 21.2,
+    "top": {
+     "planes": [
+      [
+       0,
+       0.12,
+       30.7
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.3,
+     0.3,
+     0.3,
+     0.8
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear",
+    "area": [
+     15.0,
+     21.6,
+     -14.3,
+     13.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.17,
+       0,
+       15.1
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry",
+    "area": [
+     -5.9,
+     0.0,
+     -18.1,
+     -14.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.36,
+       0,
+       13.3
+      ],
+      [
+       -0.36,
+       0,
+       11.15
+      ],
+      [
+       0,
+       0.36,
+       17.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left hood 1",
+    "area": [
+     5.7,
+     14.6,
+     14.4,
+     17.6
+    ],
+    "base": 11.0,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.25,
+       15.8
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "thick": 0.4,
+    "overhang": 0.2,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "left bump",
+    "area": [
+     -7.7,
+     5.6,
+     13.5,
+     17.3
+    ],
+    "top": 20.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -20.3,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     492,
+     258,
+     530,
+     372
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -20.3,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     388,
+     502,
+     421,
+     625
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 3",
+    "wall": "front",
+    "at": -20.3,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     609,
+     418,
+     658,
+     575
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 4",
+    "wall": "front",
+    "at": -20.3,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     382,
+     720,
+     415,
+     843
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 5",
+    "wall": "front",
+    "at": -20.3,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     609,
+     683,
+     661,
+     852
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 1",
+    "wall": "right",
+    "at": -14.5,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     914,
+     414,
+     965,
+     576
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 2",
+    "wall": "right",
+    "at": -14.5,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1061,
+     468,
+     1104,
+     603
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 3",
+    "wall": "right",
+    "at": -14.5,
+    "from": "photo",
+    "box": [
+     6.55,
+     8.95,
+     13.66,
+     18.83
+    ],
+    "px": [
+     "photo-0",
+     1175,
+     507,
+     1204,
+     622
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 4",
+    "wall": "right",
+    "at": -14.5,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     926,
+     677,
+     975,
+     841
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 5",
+    "wall": "right",
+    "at": -14.5,
+    "from": "photo",
+    "box": [
+     7.23,
+     9.63,
+     4.47,
+     9.3
+    ],
+    "px": [
+     "photo-0",
+     1204,
+     714,
+     1220,
+     821
+    ]
+   },
+   {
+    "type": "door",
+    "name": "right entry door 1",
+    "wall": "right",
+    "at": -18.1,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1157,
+     708,
+     1206,
+     902
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right rear window 1",
+    "wall": "right",
+    "at": -14.3,
+    "from": "photo",
+    "box": [
+     16.56,
+     18.96,
+     5.06,
+     8.62
+    ],
+    "px": [
+     "photo-0",
+     1280,
+     738,
+     1297,
+     809
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right rear window 2",
+    "wall": "right",
+    "at": -14.3,
+    "from": "photo",
+    "panes": 2,
+    "box": [
+     18.03,
+     21.3,
+     5.09,
+     9.96
+    ],
+    "px": [
+     "photo-0",
+     1300,
+     715,
+     1332,
+     809
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right dormer 1 window 1",
+    "wall": "right",
+    "at": -14.9,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1138,
+     318,
+     1169,
+     418
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right dormer 1 window 2",
+    "wall": "right",
+    "at": -14.9,
+    "from": "photo",
+    "box": [
+     7.23,
+     9.63,
+     23.02,
+     27.21
+    ],
+    "px": [
+     "photo-0",
+     1177,
+     338,
+     1202,
+     431
+    ]
+   },
+   {
+    "type": "block",
+    "name": "right entry door 1 landing",
+    "wall": "right",
+    "area": [
+     -4.35,
+     -0.30000000000000004,
+     -21.1,
+     -18.1
+    ],
+    "z": [
+     "ground",
+     1.36
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "right entry door 1 steps",
+    "wall": "right",
+    "at": -21.1,
+    "z": 1.36,
+    "span": [
+     -4.35,
+     -0.30000000000000004
+    ],
+    "count": 2,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "left A 0",
+    "wall": "left",
+    "at": 14.5,
+    "centers": [
+     -13.8
+    ],
+    "width": 2.8,
+    "z": [
+     4.3,
+     9.3
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 1",
+    "wall": "left",
+    "at": 14.5,
+    "centers": [
+     -13.8
+    ],
+    "width": 2.9,
+    "z": [
+     13.2,
+     18.6
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back rear 2",
+    "wall": "back",
+    "at": 21.6,
+    "centers": [
+     -9.3,
+     -0.3,
+     8.7
+    ],
+    "width": 2.4,
+    "z": [
+     4.3,
+     9.3
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left rear 3",
+    "wall": "left",
+    "at": 13.6,
+    "centers": [
+     18.5
+    ],
+    "width": 2.4,
+    "z": [
+     4.3,
+     9.3
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left left bump 4",
+    "wall": "left",
+    "at": 17.3,
+    "centers": [
+     -1.0
+    ],
+    "width": 2.8,
+    "z": [
+     4.3,
+     9.3
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left left bump 5",
+    "wall": "left",
+    "at": 17.3,
+    "centers": [
+     -1.0
+    ],
+    "width": 2.9,
+    "z": [
+     13.2,
+     18.6
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -21.1,
+    13.7,
+    21.6
+   ],
+   "A.fr": [
+    -21.1,
+    -13.8,
+    22.2
+   ],
+   "A.bl": [
+    21.4,
+    13.7,
+    21.6
+   ],
+   "A.br": [
+    21.4,
+    -13.8,
+    22.2
+   ],
+   "A.r0": [
+    -21.1,
+    -0.4,
+    30.6
+   ],
+   "A.r1": [
+    21.4,
+    -0.4,
+    30.6
+   ],
+   "d1.fl": [
+    -0.2,
+    -3.0,
+    30.1
+   ],
+   "d1.fr": [
+    -0.2,
+    -14.0,
+    28.9
+   ],
+   "d1.bl": [
+    12.5,
+    -3.0,
+    30.1
+   ],
+   "d1.br": [
+    12.5,
+    -14.0,
+    28.9
+   ]
+  }
+ }
+}

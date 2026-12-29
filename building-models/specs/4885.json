@@ -1,0 +1,662 @@
+{
+ "address": "40-42 Jay St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4885,
+ "lot": "123-79",
+ "building_id": "587-13",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761641.2093816212,
+   2958594.6299856636
+  ],
+  "x_axis_deg": 6.805418812103079,
+  "z0_navd88_ft": 8.727016666666563
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9521.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:42:59 GMT",
+    "sha256": "d07c38befc1315ecfee98cfa9fe36255f3f6bd90f421302a149025a6032cbb88"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/9521.jpg",
+    "taken": "2019-07-18",
+    "server_date": "Wed, 24 Feb 2021 17:42:33 GMT",
+    "sha256": "53de5a0c6e4fa771aea66eaf1b17b276901fb500a614378fc574a14edb46f5a9"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9521",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 226,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.0,
+   "within_1ft": 0.982,
+   "over_3ft": 0.018,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 226,
+   "covered": 1.0,
+   "median_ft": 1.3,
+   "bias_ft": -1.3,
+   "within_1ft": 0.208,
+   "over_3ft": 0.013
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 743,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "guess": 40,
+   "photo": 13
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    1.297668405936148,
+    -0.8556192629342388,
+    0.914080326288297,
+    -106.73734905531185,
+    -23.118528082603337,
+    5.152740800966515,
+    976.3893084292564
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 5.156653178690918,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "40-42 Jay St",
+  "notes": [
+   "Match: the photo (07/18/2019) shows two yellow houses on the lot. The long one in front, with 42 over its door, is row 4886. This row is the one behind it on the right, behind a brick deck. City address points call it 40 Jay St and the front one 42 and 44.",
+   "Proof of match: a camera solved only from the front house, its laser roof edge, entry hood and ground, already put this building's right roof corner, roof break and right wall within 7 to 16 px of 1300 of where the photo shows them. The final camera also uses those points. The chimney fits less well, 36 px off in that test and 26 px in the final camera. The 2.8 ft deck is in the photo too.",
+   "The flat roof, its sloped edges, the low left wing and the chimney are from the laser.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/cambma-images-2021/9521.jpg (SHA-256 53de5a0c6e4fa771aea66eaf1b17b276901fb500a614378fc574a14edb46f5a9, taken 2019-07-18), corners missed by a median 5.2 px of 1024.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The front door and the upstairs window above it are mostly hidden by the front house. Only their right edges show, so their left edges and widths are guesses.",
+   "The right wall is seen nearly edge-on. Two upstairs windows are placed from thin slivers. The ground floor there is behind a wood fence, so it is left plain; it is unseen, not known to be blank.",
+   "The photo check flags few openings. Only two windows were clear enough to box in the photo; the door and three other windows were placed by hand from pixel measurements.",
+   "No photo shows the back or the left side, including the low wing. Their windows are guesses.",
+   "The top of the chimney looks about 2 ft higher in the photo than in the laser. The laser height was kept.",
+   "The City places the front steps about 3 ft farther left than the photo does. The photo position is used. A small back deck on the City map is left out."
+  ],
+  "colors": {
+   "wood": "#ded19c",
+   "trim": "#e4e3de",
+   "frame": "#d9dad6",
+   "roof": "#8d8b86",
+   "door": "#d9d8d2",
+   "brick": "#7d5148"
+  },
+  "paint": [
+   {
+    "on": "body",
+    "z": [
+     20.6,
+     23
+    ],
+    "color": "#48605b"
+   }
+  ],
+  "blank": [
+   "right body",
+   "front low wing"
+  ],
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      447,
+      143,
+      -64.6,
+      -1.1,
+      21.4
+     ],
+     [
+      390,
+      128,
+      -64.6,
+      2.0,
+      22.4
+     ],
+     [
+      683,
+      294,
+      -15.3,
+      -1.1,
+      21.5
+     ],
+     [
+      438,
+      566,
+      -63.6,
+      0.3,
+      0.3
+     ],
+     [
+      602,
+      372,
+      -51.2,
+      -4.3,
+      11.1
+     ],
+     [
+      640,
+      380,
+      -41.7,
+      -4.3,
+      11.0
+     ],
+     [
+      833,
+      291,
+      -16.3,
+      -14.5,
+      21.3
+     ],
+     [
+      800,
+      279,
+      -16.3,
+      -12,
+      22.1
+     ],
+     [
+      774,
+      263,
+      -1.9,
+      -5.5,
+      25.4
+     ]
+    ],
+    "edges": [
+     [
+      435,
+      173,
+      438,
+      515,
+      -63.6,
+      0.3
+     ],
+     [
+      825,
+      303,
+      829,
+      425,
+      -15.3,
+      -13.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "body",
+    "area": [
+     -15.3,
+     15,
+     -13.4,
+     8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.053,
+       22.6
+      ],
+      [
+       0,
+       -0.053,
+       22.3
+      ],
+      [
+       0,
+       0.28,
+       25.35
+      ],
+      [
+       0,
+       -0.24,
+       23.45
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "low wing",
+    "area": [
+     -7.5,
+     8.9,
+     7.5,
+     16.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.09,
+       12.72
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -1.9,
+     0.9,
+     -6.4,
+     -4.8
+    ],
+    "z": [
+     21,
+     25.4
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front left window",
+    "wall": "front",
+    "at": -15.3,
+    "box": [
+     -0.2,
+     2.3,
+     15.3,
+     19.5
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -15.3,
+    "box": [
+     -0.6,
+     1.9,
+     2.9,
+     9.6
+    ],
+    "hood": true,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "right window 1",
+    "wall": "right",
+    "at": -13.4,
+    "box": [
+     -10.4,
+     -7.8,
+     13.4,
+     19.0
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window 2",
+    "wall": "right",
+    "at": -13.4,
+    "box": [
+     3.4,
+     6.0,
+     13.4,
+     19.0
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front deck",
+    "area": [
+     -20.5,
+     -15.2,
+     -10.9,
+     0.3
+    ],
+    "z": [
+     "ground",
+     2.8
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "front deck steps",
+    "wall": "front",
+    "at": -20.5,
+    "z": 2.8,
+    "span": [
+     -8.8,
+     -5.3
+    ],
+    "count": 4,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front body window 1",
+    "wall": "front",
+    "at": -15.3,
+    "from": "photo",
+    "grid": [
+     0,
+     0
+    ],
+    "px": [
+     "photo-1",
+     740,
+     315,
+     771,
+     375
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front body window 2",
+    "wall": "front",
+    "at": -15.3,
+    "from": "photo",
+    "grid": [
+     0,
+     0
+    ],
+    "px": [
+     "photo-1",
+     742,
+     410,
+     776,
+     471
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back body 0",
+    "wall": "back",
+    "at": 15.0,
+    "centers": [
+     -7.8,
+     2.5
+    ],
+    "width": 2.9,
+    "z": [
+     5.0,
+     9.6
+    ],
+    "grid": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back body 1",
+    "wall": "back",
+    "at": 15.0,
+    "centers": [
+     -7.8,
+     2.5
+    ],
+    "width": 2.6,
+    "z": [
+     14.5,
+     19.1
+    ],
+    "grid": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left body 2",
+    "wall": "left",
+    "at": 8.0,
+    "centers": [
+     -10.6
+    ],
+    "width": 2.9,
+    "z": [
+     5.0,
+     9.6
+    ],
+    "grid": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left body 3",
+    "wall": "left",
+    "at": 8.0,
+    "centers": [
+     -10.6
+    ],
+    "width": 2.6,
+    "z": [
+     14.5,
+     19.1
+    ],
+    "grid": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left body 4",
+    "wall": "left",
+    "at": 8.0,
+    "centers": [
+     12.0
+    ],
+    "width": 2.9,
+    "z": [
+     5.0,
+     9.6
+    ],
+    "grid": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left body 5",
+    "wall": "left",
+    "at": 8.0,
+    "centers": [
+     12.0
+    ],
+    "width": 2.6,
+    "z": [
+     14.5,
+     19.1
+    ],
+    "grid": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back low wing 6",
+    "wall": "back",
+    "at": 8.9,
+    "centers": [
+     12.2
+    ],
+    "width": 2.9,
+    "z": [
+     5.0,
+     9.6
+    ],
+    "grid": [
+     0,
+     0
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left low wing 7",
+    "wall": "left",
+    "at": 16.6,
+    "centers": [
+     -3.1,
+     4.6
+    ],
+    "width": 2.9,
+    "z": [
+     5.0,
+     9.6
+    ],
+    "grid": [
+     0,
+     0
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -15.3,
+    8.1,
+    21.9
+   ],
+   "A.fr": [
+    -15.3,
+    -13.4,
+    21.9
+   ],
+   "A.bl": [
+    15.2,
+    8.1,
+    21.9
+   ],
+   "A.br": [
+    15.2,
+    -13.4,
+    21.9
+   ],
+   "B.fl": [
+    -7.3,
+    16.6,
+    11.4
+   ],
+   "B.fr": [
+    -7.3,
+    8.1,
+    11.9
+   ],
+   "B.bl": [
+    8.7,
+    16.6,
+    11.4
+   ],
+   "B.br": [
+    8.7,
+    8.1,
+    11.9
+   ]
+  }
+ }
+}

@@ -75,6 +75,7 @@ const canopy = [
   [-95, 211, 18],
   [-120, 96, 21],
 ];
+export const brookTrees = () => canopy.map(([t, d]) => xy(t, d));
 function grove(group, mobile) {
   const trees = new T.Group();
   const flora = greenery(T, trees, 0.31, { castShadows: true });

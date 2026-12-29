@@ -100,7 +100,8 @@ export function nearestHour(time) {
 
 export function studyMapHref(id, start) {
   // The dated studies cover weekdays. The map offers four representative hours.
-  const hour = nearestHour(Number.parseInt(start, 10));
+  const [h, m] = start.split(":").map(Number);
+  const hour = nearestHour(h + m / 60);
   return `baseline.html#traffic=${encodeURIComponent(id)}&day=weekday&hour=${hour}`;
 }
 

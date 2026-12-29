@@ -1,8 +1,11 @@
 // CC0 MakeHuman head, in thousandths of a foot. See walk/PORTRAITS.md.
 // Local +Z faces forward. Walk reflects Z, while the tour works in metres.
 import base from "./portrait.json" with { type: "json" };
-
 import compact from "./portrait-small.json" with { type: "json" };
+
+// Bridge actor pupil in local feet. The rear cap intersects the eyelid
+// across both head resolutions and the whole range of width variants.
+export const pupil = { x: .105, y: .008, back: .296, front: .315 };
 
 export function portrait(seed, point, triangle, reflected = true, detailed = true) {
   const data = detailed ? base : compact;

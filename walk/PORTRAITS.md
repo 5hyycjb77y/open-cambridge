@@ -12,9 +12,17 @@ or real people's likenesses are included.
 The head was cut from the body group, triangulated, simplified and fitted
 to the existing neck and hat pivots. The two JSON meshes store signed
 coordinates in thousandths of a foot and zero-based triangle indices.
-River crews use the compact version and tour drivers use the full one.
+River crews and coxswains use the full version in detailed mode and the
+compact version otherwise. Tour drivers use the full version.
 The detailed version has 789 triangles and the bridge version has 162.
 Both are local +Z forward. Walk reverses Z and winding at insertion.
+After simplification the compact mesh's right lower eyelid vertex (index
+67) was aligned to the left one at (118, 10, 299) in mesh units. The
+bridge pupil starts inside the eyelid at 0.296 ft and ends at 0.315 ft.
+Both eye centers sit over skin about 0.299 ft forward in both versions.
+Run `node --test viewer/portrait.test.mjs` to check the front rays in
+local and reflected space.
+
 The tour uses metres. Skin, lip shading, jaw width and chin depth are
 applied at build time for each character. The new detail stays in the
 existing rig and uses no per-frame face solver. Eyes and hair are separate

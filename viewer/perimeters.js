@@ -50,8 +50,7 @@ export function drawPerimeters(...args) {
 
 export function* drawPerimeterSteps(group, ancillaries, x, y, mats, omitRun, splitRun, overlap = 0) {
   if (!ancillaries?.walls || !ancillaries?.fences) return;
-  const boxes = [],
-    foliage = [];
+  const fixed = [], library = [], foliage = [];
   // Keep the silhouette of the next block. Only the innermost runs
   // need individual pickets and courses of brick.
   const radius = 355 + overlap;
@@ -68,6 +67,10 @@ export function* drawPerimeterSteps(group, ancillaries, x, y, mats, omitRun, spl
     const H = timber ? 3.25 : 3.1;
     const postW = timber ? 0.29 : 0.17;
     for (let k = 2; k < path.length; k += 2) {
+      // Keep just the Sixth Street frontage separate. The later O'Connell
+      // garden replaces this fence while the illustrated poem is on screen.
+      const frontage = id === 164 && kind === "FENCE" && path[k-2] === 73193 && path[k-1] === -26938
+        && path[k] === 73267 && path[k+1] === -26517;
       const ax = path[k - 2] / 10,
         ay = path[k - 1] / 10;
       const dx = path[k] / 10 - ax,
@@ -83,11 +86,16 @@ export function* drawPerimeterSteps(group, ancillaries, x, y, mats, omitRun, spl
       if (d > radius) continue;
       const start = Math.max(0, along - radius),
         end = Math.min(len, along + radius);
+      // Stop at the fourth existing post and leave the rest of the run intact.
+      const gate = frontage ? 4 * (len / Math.ceil(len / 7.3)) : 0;
       function box(t, h, w, height, depth, c, z = 0) {
-        emit(boxes, ax + t * u - v * z, ay + t * v + u * z, h, w, height, depth, angle, c);
+        emit(frontage && t < gate - .001 ? library : fixed, ax + t * u - v * z, ay + t * v + u * z, h, w, height, depth, angle, c);
       }
       function rail(h, height, depth, c) {
-        box((start + end) / 2, h, end - start + 0.05, height, depth, c);
+        if (start < gate && gate < end) {
+          box((start + gate) / 2, h, gate - start + 0.05, height, depth, c);
+          box((gate + end) / 2, h, end - gate + 0.05, height, depth, c);
+        } else box((start + end) / 2, h, end - start + 0.05, height, depth, c);
       }
       // Divide whole runs first to keep posts stationary when the camera moves.
       function intervals(spacing, fn) {
@@ -200,6 +208,7 @@ export function* drawPerimeterSteps(group, ancillaries, x, y, mats, omitRun, spl
       );
     const mesh = new T.InstancedMesh(geometry, material, rows.length);
     mesh.name = name;
+    if (rows === library) mesh.userData.libraryFrontage = true;
     geometry.addEventListener("dispose", () => mesh.dispose());
     mesh.castShadow = mesh.receiveShadow = true;
     const matrix = new T.Matrix4(), tint = new T.Color();
@@ -211,6 +220,8 @@ export function* drawPerimeterSteps(group, ancillaries, x, y, mats, omitRun, spl
     });
     group.add(mesh);
   }
-  yield* finish(boxes, () => new T.BoxGeometry(), "Mapped fences, hedges and walls");
+  const name = "Mapped fences, hedges and walls";
+  if (library.length) mount(library, new T.BoxGeometry(), name);
+  yield* finish(fixed, () => new T.BoxGeometry(), name);
   yield* finish(foliage, () => new T.IcosahedronGeometry(0.5, 0), "Hedge foliage");
 }

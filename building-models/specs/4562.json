@@ -1,0 +1,1093 @@
+{
+ "address": "158 River St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4562,
+ "lot": "125-70",
+ "building_id": "641-4",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761708.1430862048,
+   2957715.881265214
+  ],
+  "x_axis_deg": -65.03285709230109,
+  "z0_navd88_ft": 18.33985833333344
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9727.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:24:36 GMT",
+    "sha256": "e29514eb95ad856d3c28f2ce06793735d3515d819d4d200e65e9d00ec10610b8"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9727",
+    "exterior": [
+     [
+      "Style",
+      "DECKER"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4414"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1314,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": 0.02,
+   "within_1ft": 0.996,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1314,
+   "covered": 1.0,
+   "median_ft": 0.42,
+   "bias_ft": 0.42,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1481,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 49,
+   "guess": 102
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.0365785244005068,
+    -0.9997713951874063,
+    1.1949206247743074,
+    -65.344742631322,
+    -1.8704062843077285,
+    9.745718127779067,
+    1132.0435129280768
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 10.148414182349567,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "158 River St",
+  "notes": [
+   "Three-story flat-roofed house at 158 River Street, undated summer photo; the number 158 shows by the door. The three-story corner bay, the flat roof at 36 ft and the first-floor roof band at 14.4 ft match the laser and the City outline.",
+   "The band around the first floor and the recessed corner entry were read from the photo and the laser together.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/9727.jpg (SHA-256 e29514eb95ad856d3c28f2ce06793735d3515d819d4d200e65e9d00ec10610b8, date unknown), corners missed by a median 10.1 px of 1600.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "Trees hide most of the second floor and the whole left end above the entry. The tops of the second-floor windows are partly guessed, and a third-floor window above the entry could be hidden and is not modeled.",
+   "Windows on the slanted bay sides repeat the heights of the front ones. The photo shows both sides on the first and third floors, but the left one on the second floor is hidden.",
+   "No photo shows the sides, the side bay or the back. Their windows are guesses.",
+   "The camera places the left front corner about 1 ft farther left than the City outline. The model keeps close to the City outline.",
+   "The chimney and the small roof house at 42 ft come from the laser only."
+  ],
+  "colors": {
+   "wood": "#a8a29b",
+   "trim": "#d9dadb",
+   "frame": "#e8e9ea",
+   "door": "#4a3a30",
+   "roof": "#77736e",
+   "deck": "#75695a"
+  },
+  "paint": [
+   {
+    "on": "main",
+    "z": [
+     -5,
+     3.1
+    ],
+    "color": "#7d3a34"
+   },
+   {
+    "on": "side bay 1",
+    "z": [
+     -5,
+     3.1
+    ],
+    "color": "#7d3a34"
+   },
+   {
+    "on": "side bay",
+    "z": [
+     -5,
+     3.1
+    ],
+    "color": "#7d3a34"
+   }
+  ],
+  "blank": [
+   "left over entry"
+  ],
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      837,
+      52,
+      -33.0,
+      -1.0,
+      35.9
+     ],
+     [
+      1081,
+      18,
+      -33.0,
+      -9.3,
+      35.9
+     ],
+     [
+      1182,
+      92,
+      -29.2,
+      -13.3,
+      35.9
+     ],
+     [
+      769,
+      132,
+      -29.5,
+      2.0,
+      35.9
+     ],
+     [
+      366,
+      761,
+      -30.6,
+      15.3,
+      14.3
+     ]
+    ],
+    "edges": [
+     [
+      858,
+      98,
+      908,
+      1114,
+      -32.0,
+      -1.4
+     ],
+     [
+      1065,
+      74,
+      1191,
+      1108,
+      -32.0,
+      -8.9
+     ],
+     [
+      800,
+      788,
+      806,
+      1114,
+      -28.8,
+      1.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     [
+      -28.8,
+      9.6
+     ],
+     [
+      -23.5,
+      9.6
+     ],
+     [
+      -23.5,
+      13.6
+     ],
+     [
+      29.0,
+      13.1
+     ],
+     [
+      30.7,
+      0.5
+     ],
+     [
+      29.7,
+      -12.3
+     ],
+     [
+      -28.8,
+      -12.3
+     ]
+    ],
+    "top": 35.75,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.7,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay 1",
+    "area": [
+     [
+      -28.6,
+      1.7
+     ],
+     [
+      -28.8,
+      1.7
+     ],
+     [
+      -32,
+      -1.5
+     ],
+     [
+      -32,
+      -8.8
+     ],
+     [
+      -28.8,
+      -12.3
+     ],
+     [
+      -28.6,
+      -12.3
+     ]
+    ],
+    "top": 35.75,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay",
+    "area": [
+     [
+      -3.0,
+      -12.1
+     ],
+     [
+      -3.0,
+      -12.3
+     ],
+     [
+      -0.1,
+      -15.2
+     ],
+     [
+      7.7,
+      -15.2
+     ],
+     [
+      10.3,
+      -12.3
+     ],
+     [
+      10.3,
+      -12.1
+     ]
+    ],
+    "top": 35.75,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -17.8,
+     -15.8,
+     -10.7,
+     -9.1
+    ],
+    "z": [
+     35,
+     41.5
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof hatch",
+    "area": [
+     14.5,
+     18.6,
+     0.9,
+     4.1
+    ],
+    "z": [
+     35,
+     42
+    ],
+    "material": "wood",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "over entry",
+    "area": [
+     -28.8,
+     -23.3,
+     9.4,
+     13.6
+    ],
+    "top": 35.75,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.7,
+    "base": 12.4,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -28.8,
+     -23.5,
+     9.6,
+     13.6
+    ],
+    "z": [
+     "ground",
+     3.4
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "wall": "front",
+    "at": -28.8,
+    "z": 3.4,
+    "span": [
+     9.8,
+     13.5
+    ],
+    "count": 5,
+    "run": 0.85,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "first floor roof band",
+    "area": [
+     [
+      -30.6,
+      15.2
+     ],
+     [
+      -30.6,
+      2.6
+     ],
+     [
+      -33.3,
+      -0.7
+     ],
+     [
+      -33.3,
+      -9.6
+     ],
+     [
+      -29.4,
+      -13.4
+     ],
+     [
+      -28.0,
+      -13.4
+     ],
+     [
+      -28.0,
+      13.4
+     ],
+     [
+      -26.3,
+      13.4
+     ],
+     [
+      -26.3,
+      15.2
+     ]
+    ],
+    "z": [
+     13.5,
+     14.4
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "at": [
+     [
+      -28.5,
+      13.3
+     ]
+    ],
+    "d": 0.6,
+    "square": true,
+    "z": [
+     3.4,
+     12.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry pilaster",
+    "area": [
+     -28.95,
+     -28.7,
+     9.55,
+     10.15
+    ],
+    "z": [
+     3.4,
+     12.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "entry door",
+    "wall": "front",
+    "at": -23.5,
+    "box": [
+     9.9,
+     12.6,
+     3.4,
+     10.3
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "porch side rail 1",
+    "line": [
+     [
+      -28.3,
+      13.3,
+      3.4
+     ],
+     [
+      -23.7,
+      13.3,
+      3.4
+     ]
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail 1",
+    "line": [
+     [
+      -28.8,
+      13.5,
+      3.4
+     ],
+     [
+      -32.0,
+      13.5,
+      0.3
+     ]
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail 2",
+    "line": [
+     [
+      -28.8,
+      9.8,
+      3.4
+     ],
+     [
+      -32.0,
+      9.8,
+      0.3
+     ]
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement window",
+    "wall": "front",
+    "at": -32.0,
+    "box": [
+     -6.2,
+     -3.3,
+     1.0,
+     3.0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front main window 1",
+    "wall": "front",
+    "at": -28.8,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     655,
+     810,
+     751,
+     1015
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front main window 2",
+    "wall": "front",
+    "at": -28.8,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     658,
+     234,
+     742,
+     377
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front main window 3",
+    "wall": "front",
+    "at": -28.8,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     658,
+     529,
+     741,
+     671
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front over entry window 1",
+    "wall": "front",
+    "at": -28.8,
+    "from": "photo",
+    "box": [
+     9.7,
+     12.29,
+     16.41,
+     21.4
+    ],
+    "px": [
+     "photo-0",
+     489,
+     542,
+     562,
+     679
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front bay 1 window 1",
+    "wall": "front",
+    "at": -32.0,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     975,
+     773,
+     1095,
+     997
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front bay 1 window 2",
+    "wall": "front",
+    "at": -32.0,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     950,
+     437,
+     1050,
+     597
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front bay 1 window 3",
+    "wall": "front",
+    "at": -32.0,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     921,
+     140,
+     1010,
+     299
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side bay 1 side 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     6.0,
+     12.2
+    ],
+    "turn": [
+     -30.4,
+     0.1,
+     -44.99999999999997
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay 1 side 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     17.3,
+     22.6
+    ],
+    "turn": [
+     -30.4,
+     0.1,
+     -44.99999999999997
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "side bay 1 side 3",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     27.0,
+     33.1
+    ],
+    "turn": [
+     -30.4,
+     0.1,
+     -44.99999999999997
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay 1 side 4",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     6.0,
+     12.2
+    ],
+    "turn": [
+     -30.4,
+     -10.55,
+     -317.563770211465
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay 1 side 5",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     17.3,
+     22.6
+    ],
+    "turn": [
+     -30.4,
+     -10.55,
+     -317.563770211465
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay 1 side 6",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     27.0,
+     33.1
+    ],
+    "turn": [
+     -30.4,
+     -10.55,
+     -317.563770211465
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "back main 0",
+    "wall": "back",
+    "at": 30.2,
+    "centers": [
+     -1.1
+    ],
+    "width": 2.9,
+    "z": [
+     5.7,
+     12.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back main 1",
+    "wall": "back",
+    "at": 30.2,
+    "centers": [
+     -1.1
+    ],
+    "width": 2.7,
+    "z": [
+     16.4,
+     21.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back main 2",
+    "wall": "back",
+    "at": 30.2,
+    "centers": [
+     -1.1
+    ],
+    "width": 2.9,
+    "z": [
+     26.9,
+     32.9
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left main 3",
+    "wall": "left",
+    "at": 13.35,
+    "centers": [
+     -18.7,
+     -9.6,
+     -0.5,
+     8.6
+    ],
+    "width": 2.9,
+    "z": [
+     5.7,
+     12.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left main 4",
+    "wall": "left",
+    "at": 13.35,
+    "centers": [
+     -18.7,
+     -9.6,
+     -0.5,
+     8.6
+    ],
+    "width": 2.6,
+    "z": [
+     16.4,
+     21.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left main 5",
+    "wall": "left",
+    "at": 13.35,
+    "centers": [
+     -18.7,
+     -9.6,
+     -0.5,
+     8.6
+    ],
+    "width": 2.9,
+    "z": [
+     26.9,
+     32.9
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right main 6",
+    "wall": "right",
+    "at": -12.3,
+    "centers": [
+     -24.0,
+     -15.6,
+     -7.0
+    ],
+    "width": 2.7,
+    "z": [
+     5.7,
+     12.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right main 7",
+    "wall": "right",
+    "at": -12.3,
+    "centers": [
+     -24.0,
+     -15.6,
+     -7.0
+    ],
+    "width": 2.5,
+    "z": [
+     16.4,
+     21.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right main 8",
+    "wall": "right",
+    "at": -12.3,
+    "centers": [
+     -24.0,
+     -15.6,
+     -7.0
+    ],
+    "width": 2.4,
+    "z": [
+     26.9,
+     32.9
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right main 9",
+    "wall": "right",
+    "at": -12.3,
+    "centers": [
+     15.1,
+     24.8
+    ],
+    "width": 2.9,
+    "z": [
+     5.7,
+     12.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right main 10",
+    "wall": "right",
+    "at": -12.3,
+    "centers": [
+     15.1,
+     24.8
+    ],
+    "width": 2.7,
+    "z": [
+     16.4,
+     21.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right main 11",
+    "wall": "right",
+    "at": -12.3,
+    "centers": [
+     15.1,
+     24.8
+    ],
+    "width": 2.9,
+    "z": [
+     26.9,
+     32.9
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right side bay 12",
+    "wall": "right",
+    "at": -15.2,
+    "centers": [
+     3.8
+    ],
+    "width": 2.7,
+    "z": [
+     5.7,
+     12.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right side bay 13",
+    "wall": "right",
+    "at": -15.2,
+    "centers": [
+     3.8
+    ],
+    "width": 2.5,
+    "z": [
+     16.4,
+     21.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right side bay 14",
+    "wall": "right",
+    "at": -15.2,
+    "centers": [
+     3.8
+    ],
+    "width": 2.4,
+    "z": [
+     26.9,
+     32.9
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -28.7,
+    13.6,
+    35.7
+   ],
+   "A.fr": [
+    -28.7,
+    -12.9,
+    35.7
+   ],
+   "A.bl": [
+    29.8,
+    13.6,
+    35.7
+   ],
+   "A.br": [
+    29.8,
+    -12.9,
+    35.7
+   ]
+  }
+ }
+}

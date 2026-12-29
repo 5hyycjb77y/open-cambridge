@@ -6,7 +6,7 @@ These are illustrations for Walk Cambridge. At street level the earlier generic 
 
 References were checked on **2026-12-25** in Cambridge time. Dates next to sources refer to the source itself, the project or the photograph where known. Undated project images are visual references only. All shapes, material choices and fitting rules in the viewer were drawn for this project. No photographs, measured plans or web content are loaded by the renderer.
 
-The [Cambridge GIS 3D records](https://www.cambridgema.gov/gis/3d/3ddata), [per-model matches](tiles/models.csv) and [City footprint revision dated 2026-10-28](../data/building-dates.csv) come from the 2026-12-23 snapshot. The source SHA-256 for `walk/sites.dat` is `0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9`. [All overlap records](../data/building-parcel-overlaps.csv) remain intact, including the small shares below. The [study registry](../viewer/district-mit.mjs) identifies exact row and building ID pairs. Numbers on the walls are campus addresses, which may differ from the parcel address.
+The [Cambridge GIS 3D records](https://www.cambridgema.gov/gis/3d/3ddata), [per-model matches](tiles/models.csv) and [City footprint revision dated 2026-10-28](../data/building-dates.csv) come from the 2026-12-23 snapshot. The source SHA-256 for `walk/sites.dat` is `12099d029356052c91af0eef8224fe8fa08248dc96ab2bf01aa84012201e0c5b`. [All overlap records](../data/building-parcel-overlaps.csv) remain intact, including the small shares below. The [study registry](../viewer/district-mit.mjs) identifies exact row and building ID pairs. Numbers on the walls are campus addresses, which may differ from the parcel address.
 
 <!-- coverage -->
 

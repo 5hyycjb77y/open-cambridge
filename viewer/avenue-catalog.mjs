@@ -3,6 +3,7 @@
 // snapshot. Compare walk/AVENUE-REFERENCES.md and walk/MASS-AVE.md.
 // [id, treatment, suggested finish, illustrated fallback feet, lettering, floors]
 // The fourth value applies ONLY to unmatched extrusions, never a City mesh.
+import { sharedPeak } from "./shared-peak.mjs";
 import { northCatalog } from "./avenue-north.mjs";
 import { southCatalog } from "./avenue-south.mjs";
 
@@ -59,8 +60,14 @@ export function studyFor(b) {
   return entry && b[0] === entry[0] && b[2] === "BLDG" ? entry : null;
 }
 
+// The estimated height of a named drawing made on the plain footprint. It
+// stands without a City model, or beside one kept despite a shared peak.
+export function estimatedHeight(b) {
+  return (!b[6] || sharedPeak(b)) && studyFor(b)?.[3] || 0;
+}
+
 export function illustrationHeight(b) {
-  return b[6]?.[4] || studyFor(b)?.[3] || b[1] || 0;
+  return estimatedHeight(b) || b[6]?.[4] || b[1] || 0;
 }
 
 // Continuous, finite centerline segments only. Includes Porter, North Cambridge

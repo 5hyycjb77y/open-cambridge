@@ -29,7 +29,7 @@ export function seats(type) {
   return Array.from({ length: b.seats }, (_, i) => ({ z: first - i * GAP, kind: b.scull ? "scull" : i % 2 ? "starboard" : "port" }));
 }
 
-function builder() {
+function builder(detailed = false) {
   const p = [], n = [], c = [], bone = [], part = [], uv = [], ix = [], tint = new T.Color();
   let role = PLAIN, limb = FIXED;
   const vertex = (x, y, z, hex, u = 0, v = 0) => {
@@ -44,10 +44,12 @@ function builder() {
   const api = {
     head(y, direction) {
       const start = p.length / 3;
-      portrait(direction, (x, h, z, shade) => {
+      portrait(direction, (x, h, z, shade, lip) => {
         vertex(direction * x * .91, y + h, direction * z * .9, 0xffffff);
         for (let i = c.length - 3; i < c.length; i++) c[i] *= shade;
-      }, (a, b, d) => ix.push(start + a, start + b, start + d), false, false);
+        c[c.length - 2] *= 1 - .52 * lip;
+        c[c.length - 1] *= 1 - .37 * lip;
+      }, (a, b, d) => ix.push(start + a, start + b, start + d), false, detailed);
     },
     on(b, r = PLAIN) { limb = b; role = r; return api; },
     // Rings along y: [y, half width, half depth, z, x].
@@ -57,6 +59,14 @@ function builder() {
         for (let i = 0; i < sides; i++) {
           const a = (i / sides) * 2 * PI;
           vertex(x + w * cos(a), y, z + d * sin(a), hex);
+          // Bake fabric folds and contact shade into the articulated rings.
+          // No extra attributes or draws, even in the water reflection.
+          if (detailed && (role === TOP || role === LEGS || role === SKIN || role === HAIR || role === TAIL)) {
+            const cloth = role === TOP || role === LEGS;
+            const shade = (k === 0 ? .71 : k === rows.length - 1 ? .86 : 1) *
+              (cloth ? .94 + .06 * cos(5*a + y*7) : role === SKIN ? 1 : .78 + .19 * cos(7*a + y));
+            for (let j = c.length - 3; j < c.length; j++) c[j] *= shade;
+          }
         }
         if (k) for (let i = 0; i < sides; i++) {
           const a = start + (k - 1) * sides + i, b = start + (k - 1) * sides + ((i + 1) % sides), e = a + sides, f = b + sides;
@@ -104,8 +114,8 @@ function builder() {
 const CARBON = 0x1c1f22, ALLOY = 0xb9bec1, SHOE = 0x2a2d30, GRIP = 0x3c6fae, WOOD = 0x202326;
 
 // The rower's limbs run up y from their first joint, with z toward the front.
-export function rowerGeometry(kind) {
-  const b = builder(), { thigh, shank, trunk, upper, fore } = BODY, scull = kind === "scull", rig = scull ? RIG.scull : RIG.sweep;
+export function rowerGeometry(kind, detailed = false) {
+  const b = builder(detailed), { thigh, shank, trunk, upper, fore } = BODY, scull = kind === "scull", rig = scull ? RIG.scull : RIG.sweep;
   for (const [s, t, u, f] of [[1, SHANK_L, UPPER_L, FORE_L], [-1, SHANK_R, UPPER_R, FORE_R]]) {
     const th = s > 0 ? THIGH_L : THIGH_R;
     b.on(th, LEGS).form(0xffffff, [[-0.1, 0.23, 0.24], [0.25, 0.27, 0.29], [0.85, 0.225, 0.24], [thigh * 0.72, 0.195, 0.205]], 7);
@@ -125,6 +135,15 @@ export function rowerGeometry(kind) {
   b.on(HEAD, SKIN).head(.50, 1);
   b.on(HEAD, HAIR).form(0xffffff, [[0.4, 0.245, 0.2, -0.13], [0.6, 0.268, 0.29, -0.055], [0.78, 0.258, 0.31, -0.02], [0.92, 0.18, 0.22, -0.02], [0.96, 0.05, 0.07, -0.02]], 9);
   b.on(HEAD, TAIL).form(0xffffff, [[0.72, 0.07, 0.07, -0.34], [0.5, 0.11, 0.1, -0.46], [0.12, 0.08, 0.075, -0.47], [-0.14, 0.02, 0.02, -0.44]], 6);
+  if (detailed) {
+    // Ribbed neckband, tailored hems, side panels and wrist-to-thumb transitions.
+    b.on(TRUNK, TOP).form(0xd0d4d8, [[trunk + .01, .273, .205], [trunk + .077, .194, .168]], 12);
+    for (const side of [-1, 1]) {
+      b.on(side === 1 ? UPPER_L : UPPER_R, TOP).form(0xc1c7ce, [[.36,.151,.159],[.424,.143,.149]], 9);
+      b.on(side === 1 ? FORE_L : FORE_R, SKIN).form(0xf5ece7, [[fore-.21,.04,.041,.04,side*.04],[fore-.12,.047,.045,.055,side*.069],[fore-.055,.028,.028,.061,side*.061]], 6);
+      b.on(TRUNK, TOP).form(0xb0b7c0, [[.28,.035,.072,0,side*.373],[.62,.039,.069,0,side*.338],[1.08,.038,.07,.01,side*.44],[1.42,.045,.08,0,side*.508]], 6);
+    }
+  }
   // Seat, slides, stretcher and shoes stay with the boat.
   b.on(SEAT).form(WOOD, [[-0.37, 0.4, 0.3], [-0.27, 0.42, 0.33]], 8);
   b.on(FIXED);
@@ -164,8 +183,8 @@ export function rowerGeometry(kind) {
   return b.build();
 }
 
-export function coxGeometry(lying) {
-  const b = builder().on(FIXED);
+export function coxGeometry(lying, detailed = false) {
+  const b = builder(detailed).on(FIXED);
   if (lying) {
     // Only the head and shoulders show above the bow deck, looking forward.
     b.on(FIXED, TOP).form(0xffffff, [[0.5, 0.4, 0.5, 0.35], [0.95, 0.42, 0.3, 0.2], [1.12, 0.2, 0.2, 0.12]], 8);
@@ -352,10 +371,10 @@ export function crewMaterial(poses, blades) {
       }
     ` + shader.vertexShader
       .replace("#include <color_vertex>", `#include <color_vertex>
-        if (part > 6.5 || (part > .5 && part < 1.5)) vColor.rgb = kit;
-        else if (part > 5.5 || (part > 3.5 && part < 4.5)) vColor.rgb = locks;
-        else if (part > 2.5 && part < 3.5) vColor.rgb = skin;
-        else if (part > 1.5 && part < 2.5) vColor.rgb = legwear;
+        if (part > 6.5 || (part > .5 && part < 1.5)) vColor.rgb *= kit;
+        else if (part > 5.5 || (part > 3.5 && part < 4.5)) vColor.rgb *= locks;
+        else if (part > 2.5 && part < 3.5) vColor.rgb *= skin;
+        else if (part > 1.5 && part < 2.5) vColor.rgb *= legwear;
         vPart = part; vSeen = seen; vBlade = vec3(uv, beat.z);`)
       .replace("#include <beginnormal_vertex>", `#include <beginnormal_vertex>
         float frameAt = fract(beat.x)*${FRAMES}., low = floor(frameAt);
@@ -372,7 +391,14 @@ export function crewMaterial(poses, blades) {
         transformed = (bent*vec4(transformed,1.)).xyz;`);
     shader.fragmentShader = `uniform sampler2D blades; uniform float night; varying float vPart, vSeen; varying vec3 vBlade;
     ` + shader.fragmentShader
+      .replace("#include <specularmap_fragment>", `#include <specularmap_fragment>
+        if(vPart > .5 && vPart < 4.5) specularStrength *= vPart < 2.5 ? .28 : .58;`)
       .replace("#include <color_fragment>", `#include <color_fragment>
+        if (vPart > .5 && vPart < 4.5) {
+          // Broad cloth sheen and warm edge light on skin, without changing the shell finish.
+          float edge = 1. - abs(dot(normalize(vNormal),normalize(vViewPosition)));
+          diffuseColor.rgb += edge * edge * (vPart < 2.5 ? vec3(.022) : vec3(.026,.017,.011));
+        }
         if (vSeen < .999 && fract(52.982*fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715)))) > vSeen) discard;
         if (vPart > 4.5 && vPart < 5.5) diffuseColor.rgb = texture2D(blades, vec2(clamp(vBlade.x,.01,.99),(floor(vBlade.z+.5)+clamp(vBlade.y,.02,.98))/8.)).rgb;`);
   };
@@ -384,7 +410,7 @@ const SKIN_TONES = [0xf0c3a0, 0xe0a87f, 0xc78d63, 0x9c6844, 0x74492f, 0xeab690];
 const HAIR_TONES = [0x2a201b, 0x1b1817, 0x4d3222, 0x7a5233, 0x8d6236, 0x3a2a22];
 
 const MAX_ROWERS = 260, MAX_BOATS = 60;
-export function crewFleet(scene, rate = 20) {
+export function crewFleet(scene, rate = 20, detailed = false) {
   const group = new T.Group(), drive = driveShare(rate), poses = poseTable(drive), material = crewMaterial(poses, bladeAtlas());
   group.name = "Rowing crews";
   const batch = (geometry, count, name) => {
@@ -400,9 +426,9 @@ export function crewFleet(scene, rate = 20) {
     group.add(mesh);
     return mesh;
   };
-  const rowers = Object.fromEntries(KINDS.map((k) => [k, batch(rowerGeometry(k), k === "scull" ? 120 : MAX_ROWERS / 2, "Rowers, " + k)]));
+  const rowers = Object.fromEntries(KINDS.map((k) => [k, batch(rowerGeometry(k, detailed), k === "scull" ? 120 : MAX_ROWERS / 2, "Rowers, " + k)]));
   const hulls = Object.fromEntries(Object.keys(BOATS).map((k) => [k, batch(hullGeometry(k), MAX_BOATS, "Shells, " + BOATS[k].name)]));
-  const coxes = { stern: batch(coxGeometry(false), MAX_BOATS, "Coxswains"), bow: batch(coxGeometry(true), MAX_BOATS, "Bow coxswains") };
+  const coxes = { stern: batch(coxGeometry(false, detailed), MAX_BOATS, "Coxswains"), bow: batch(coxGeometry(true, detailed), MAX_BOATS, "Bow coxswains") };
   const meshes = [...Object.values(rowers), ...Object.values(hulls), ...Object.values(coxes)];
   scene.add(group);
 

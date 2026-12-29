@@ -1,0 +1,1092 @@
+{
+ "address": "119 Brookline St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4190,
+ "lot": "94-101",
+ "building_id": "684-24",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763037.8770542649,
+   2956850.5860620346
+  ],
+  "x_axis_deg": 142.10548825562734,
+  "z0_navd88_ft": 8.858249999999776
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/5011.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:40:04 GMT",
+    "sha256": "c0b0f68e45e122db30abb9a4b28857c6a18300e331e356ba360df9a1cb29022a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5011",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1504"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "4e8f4a0d899e13c28b014eed17358f324c3ee0c2",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1121,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.01,
+   "within_1ft": 0.971,
+   "over_3ft": 0.011,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1121,
+   "covered": 0.994,
+   "median_ft": 0.95,
+   "bias_ft": -0.94,
+   "within_1ft": 0.573,
+   "over_3ft": 0.007
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 834,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 55,
+   "guess": 3
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "119 Brookline St",
+  "notes": [
+   "Front from https://housing.crschmidt.net/prop-images/5011.jpg (SHA-256 c0b0f68e45e122db30abb9a4b28857c6a18300e331e356ba360df9a1cb29022a, date unknown). Right end and rear wall from the photo filed for the house behind, 12 Lopez St: https://housing.crschmidt.net/prop-images/188487.jpg (SHA-256 1fb5fe3bfd30c2117048dbdf188b224e099052ae63924ef6a2275b7d61291b67, date unknown), where this is the dark shingled house at the left.",
+   "Both cameras were solved outside the kit. The front camera uses 49 shingle lines (fit 0.1 px of 1600), the corners of the house and of the street wing (1 to 2 px), and the roof's left end from the laser (the ridge end misses by 11 px, about 0.6 ft). A dormer edge that was not used lands within half a foot of the laser.",
+   "The laser shows three small gabled dormers along the front eave. The draft had them as chimneys. The left one shows through the leaves in the photo. The middle of the rear roof is raised about a foot at the eave.",
+   "The City footprint reaches 6 ft farther toward the street than the wing's roof. The photo shows a plastic-covered shelter in front of the wing, but the 2021 laser mostly hits the ground there, so it is left out."
+  ],
+  "unresolved": [
+   "A tree hides most of the front above the ground floor. More front openings and the dormers' windows are probably hidden; none are drawn.",
+   "The wing's two sides are unseen, apart from the edge of a door on the left side. That door's width and height are guesses.",
+   "Most of the rear wall is unseen, not known to be blank.",
+   "The left end's windows are read at a steep angle and could be off by 2 ft along the wall. The stair treads are evenly divided, not counted."
+  ],
+  "corners": {
+   "A.fl": [
+    -6.2,
+    21.7,
+    20.5
+   ],
+   "A.fr": [
+    -6.2,
+    -23.8,
+    20.5
+   ],
+   "A.bl": [
+    12.3,
+    21.7,
+    20.1
+   ],
+   "A.br": [
+    12.3,
+    -23.8,
+    20.1
+   ],
+   "A.r0": [
+    2.8,
+    -23.8,
+    27.9
+   ],
+   "A.r1": [
+    2.8,
+    21.7,
+    27.9
+   ],
+   "B.fl": [
+    -21.2,
+    11.2,
+    20.0
+   ],
+   "B.fr": [
+    -21.2,
+    0.2,
+    21.3
+   ],
+   "B.bl": [
+    -6.2,
+    11.2,
+    20.0
+   ],
+   "B.br": [
+    -6.2,
+    0.2,
+    21.3
+   ],
+   "B.r0": [
+    -21.2,
+    4.9,
+    25.1
+   ],
+   "B.r1": [
+    -6.2,
+    4.9,
+    25.1
+   ],
+   "d1.fl": [
+    -6.5,
+    8.2,
+    22.7
+   ],
+   "d1.fr": [
+    -6.5,
+    0.9,
+    22.2
+   ],
+   "d1.bl": [
+    -2.2,
+    8.2,
+    22.7
+   ],
+   "d1.br": [
+    -2.2,
+    0.9,
+    22.2
+   ],
+   "d1.r0": [
+    -6.5,
+    4.8,
+    25.2
+   ],
+   "d1.r1": [
+    -2.2,
+    4.8,
+    25.2
+   ],
+   "c2.fl": [
+    -6.4,
+    -13.9,
+    23.6
+   ],
+   "c2.fr": [
+    -6.4,
+    -17.8,
+    23.6
+   ],
+   "c2.bl": [
+    -3.6,
+    -13.9,
+    23.6
+   ],
+   "c2.br": [
+    -3.6,
+    -17.8,
+    23.6
+   ],
+   "c3.fl": [
+    -6.5,
+    -3.3,
+    23.6
+   ],
+   "c3.fr": [
+    -6.5,
+    -7.3,
+    23.6
+   ],
+   "c3.bl": [
+    -4.0,
+    -3.3,
+    23.6
+   ],
+   "c3.br": [
+    -4.0,
+    -7.3,
+    23.6
+   ],
+   "c4.fl": [
+    -6.2,
+    16.6,
+    23.5
+   ],
+   "c4.fr": [
+    -6.2,
+    13.6,
+    23.5
+   ],
+   "c4.bl": [
+    -4.2,
+    16.6,
+    23.5
+   ],
+   "c4.br": [
+    -4.2,
+    13.6,
+    23.5
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -5.6,
+     11.65,
+     -22.9,
+     20.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.887,
+       0,
+       25.7
+      ],
+      [
+       -0.9,
+       0,
+       30.65
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.0,
+     0.8,
+     1.1,
+     0.9
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "raised rear roof",
+    "area": [
+     3.2,
+     11.75,
+     -6.5,
+     12.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.749,
+       0,
+       30.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.0,
+     0.1,
+     0.1
+    ],
+    "from": "laser",
+    "base": 18.0
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -13.9,
+     -5.0,
+     -0.5,
+     10.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.883,
+       21.06
+      ],
+      [
+       0,
+       -0.816,
+       29.12
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.3,
+     0,
+     1.3,
+     1.3
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "front dormer right",
+    "area": [
+     -5.619999999999999,
+     -2.0,
+     -18.6,
+     -13.600000000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.88,
+       38.018
+      ],
+      [
+       0,
+       -0.88,
+       9.682
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     0,
+     0.5,
+     0.5
+    ],
+    "from": "laser",
+    "base": 18.5
+   },
+   {
+    "type": "mass",
+    "name": "front dormer middle",
+    "area": [
+     -5.619999999999999,
+     -2.0,
+     -7.6,
+     -2.5999999999999996
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.88,
+       28.338
+      ],
+      [
+       0,
+       -0.88,
+       19.362000000000002
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     0,
+     0.5,
+     0.5
+    ],
+    "from": "laser",
+    "base": 18.5
+   },
+   {
+    "type": "mass",
+    "name": "front dormer left",
+    "area": [
+     -5.619999999999999,
+     -2.0,
+     12.7,
+     17.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.88,
+       10.474000000000002
+      ],
+      [
+       0,
+       -0.88,
+       37.226
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     0,
+     0.5,
+     0.5
+    ],
+    "from": "laser",
+    "base": 18.5
+   },
+   {
+    "type": "window",
+    "name": "front window left",
+    "wall": "front",
+    "at": -5.6,
+    "box": [
+     13.7,
+     16.3,
+     7.4,
+     12.0
+    ],
+    "from": "photo",
+    "note": "right half and top hidden by leaves"
+   },
+   {
+    "type": "window",
+    "name": "front window right",
+    "wall": "front",
+    "at": -5.6,
+    "box": [
+     -6.7,
+     -4.4,
+     7.2,
+     11.9
+    ],
+    "from": "photo",
+    "note": "top hidden by leaves"
+   },
+   {
+    "type": "window",
+    "name": "wing front window",
+    "wall": "front",
+    "at": -13.9,
+    "box": [
+     3.6,
+     6.2,
+     7.3,
+     13.0
+    ],
+    "from": "photo",
+    "note": "middle hidden by leaves"
+   },
+   {
+    "type": "window",
+    "name": "basement window",
+    "wall": "front",
+    "at": -5.6,
+    "box": [
+     -6.9,
+     -4.9,
+     1.9,
+     3.3
+    ],
+    "from": "photo",
+    "note": "left part hidden"
+   },
+   {
+    "type": "door",
+    "name": "front door right",
+    "wall": "front",
+    "at": -5.6,
+    "box": [
+     -18.3,
+     -15.6,
+     4.4,
+     11.7
+    ],
+    "glass_from": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "wing side door",
+    "wall": "left",
+    "at": 10.4,
+    "box": [
+     -12.2,
+     -9.6,
+     4.4,
+     11.0
+    ],
+    "glass_from": 0.5,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left end window up",
+    "wall": "left",
+    "at": 20.4,
+    "box": [
+     0.4,
+     2.9,
+     16.8,
+     20.6
+    ],
+    "from": "photo",
+    "note": "position read at a steep angle"
+   },
+   {
+    "type": "window",
+    "name": "left end window low",
+    "wall": "left",
+    "at": 20.4,
+    "box": [
+     0.4,
+     2.9,
+     7.2,
+     11.6
+    ],
+    "from": "photo",
+    "note": "position read at a steep angle"
+   },
+   {
+    "type": "block",
+    "name": "frieze front",
+    "area": [
+     -5.72,
+     -5.55,
+     -22.9,
+     20.4
+    ],
+    "z": [
+     18.6,
+     19.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "downpipe",
+    "area": [
+     -5.8999999999999995,
+     -5.58,
+     -11.3,
+     -11.0
+    ],
+    "z": [
+     "ground",
+     19.3
+    ],
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck",
+    "area": [
+     -9.1,
+     -5.55,
+     -18.9,
+     -15.5
+    ],
+    "z": [
+     3.6,
+     4.1
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck posts",
+    "area": [
+     -9.1,
+     -8.7,
+     -15.9,
+     -15.5
+    ],
+    "z": [
+     "ground",
+     3.7
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right deck post 2",
+    "area": [
+     -9.1,
+     -8.7,
+     -18.9,
+     -18.5
+    ],
+    "z": [
+     "ground",
+     3.7
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "right deck railing",
+    "line": [
+     [
+      -9.0,
+      -18.8,
+      3.9
+     ],
+     [
+      -9.0,
+      -15.6,
+      3.9
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "right deck end railing",
+    "line": [
+     [
+      -9.0,
+      -18.8,
+      3.9
+     ],
+     [
+      -5.6,
+      -18.8,
+      3.9
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "right stair railing",
+    "line": [
+     [
+      -9.0,
+      -15.6,
+      3.9
+     ],
+     [
+      -9.0,
+      -10.6,
+      0.1
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck",
+    "area": [
+     -12.8,
+     -5.55,
+     10.35,
+     13.3
+    ],
+    "z": [
+     3.7,
+     4.2
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left deck post",
+    "area": [
+     -12.8,
+     -12.4,
+     12.9,
+     13.3
+    ],
+    "z": [
+     "ground",
+     3.8
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "left deck railing",
+    "line": [
+     [
+      -12.7,
+      10.4,
+      4.0
+     ],
+     [
+      -12.7,
+      13.2,
+      4.0
+     ]
+    ],
+    "h": 3.4,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "left stair railing",
+    "line": [
+     [
+      -12.3,
+      13.2,
+      4.0
+     ],
+     [
+      -12.3,
+      18.1,
+      0.1
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right stair 1",
+    "area": [
+     -9.1,
+     -6.4,
+     -15.55,
+     -14.5
+    ],
+    "z": [
+     "ground",
+     3.5
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left stair 1",
+    "area": [
+     -12.4,
+     -8.8,
+     13.25,
+     14.3
+    ],
+    "z": [
+     "ground",
+     3.6
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right stair 2",
+    "area": [
+     -9.1,
+     -6.4,
+     -14.600000000000001,
+     -13.55
+    ],
+    "z": [
+     "ground",
+     2.7800000000000002
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left stair 2",
+    "area": [
+     -12.4,
+     -8.8,
+     14.22,
+     15.270000000000001
+    ],
+    "z": [
+     "ground",
+     2.88
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right stair 3",
+    "area": [
+     -9.1,
+     -6.4,
+     -13.65,
+     -12.6
+    ],
+    "z": [
+     "ground",
+     2.06
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left stair 3",
+    "area": [
+     -12.4,
+     -8.8,
+     15.19,
+     16.240000000000002
+    ],
+    "z": [
+     "ground",
+     2.16
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right stair 4",
+    "area": [
+     -9.1,
+     -6.4,
+     -12.700000000000001,
+     -11.65
+    ],
+    "z": [
+     "ground",
+     1.3399999999999999
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left stair 4",
+    "area": [
+     -12.4,
+     -8.8,
+     16.16,
+     17.21
+    ],
+    "z": [
+     "ground",
+     1.44
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right stair 5",
+    "area": [
+     -9.1,
+     -6.4,
+     -11.75,
+     -10.7
+    ],
+    "z": [
+     "ground",
+     0.6200000000000001
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left stair 5",
+    "area": [
+     -12.4,
+     -8.8,
+     17.13,
+     18.18
+    ],
+    "z": [
+     "ground",
+     0.7200000000000002
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right end window up",
+    "wall": "right",
+    "at": -22.9,
+    "box": [
+     2.0,
+     4.7,
+     16.4,
+     20.95
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right end window low",
+    "wall": "right",
+    "at": -22.9,
+    "box": [
+     2.2,
+     5.0,
+     9.7,
+     13.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "rear window",
+    "wall": "back",
+    "at": 11.65,
+    "box": [
+     -7.2,
+     -5.2,
+     17.2,
+     19.6
+    ],
+    "from": "photo",
+    "note": "position read at a steep angle"
+   },
+   {
+    "type": "block",
+    "name": "right eave return rear",
+    "area": [
+     9.4,
+     12.4,
+     -23.599999999999998,
+     -22.849999999999998
+    ],
+    "z": [
+     19.0,
+     20.1
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left eave return front",
+    "area": [
+     -6.5,
+     -3.9999999999999996,
+     20.349999999999998,
+     21.099999999999998
+    ],
+    "z": [
+     18.9,
+     19.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze rear",
+    "area": [
+     11.6,
+     11.77,
+     -22.9,
+     20.4
+    ],
+    "z": [
+     18.6,
+     19.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#594746",
+   "trim": "#79a9ad",
+   "frame": "#e4e8ea",
+   "door": "#dfe5e8",
+   "roof": "#8d9190",
+   "brick": "#8c5548",
+   "deck": "#a5814f"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#8c5548"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     3.6
+    ],
+    "color": "#8c5548"
+   }
+  ],
+  "blank": [
+   "left B",
+   "right B",
+   "back A",
+   "right A",
+   "left A"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

@@ -1,4 +1,4 @@
-import { portrait } from "./portrait.mjs";
+import { portrait, pupil } from "./portrait.mjs";
 // Illustrative street actors for Open Cambridge. Geometry uses feet.
 // Local coordinates are [right, up, forward]. North is Three.js -Z.
 // Reuse actors by ID across frames. Phase is a stride or crank rotation in cycles.
@@ -653,7 +653,8 @@ function person(g, random, bike, detailed) {
     g.features(skin, hair ^ coat, detailed);
     for (const s of sides) {
       tube([s * .065, 2.035, .299], [s * .145, 2.035, .29], .016, 0xb5a397);
-      tube([s * .105, 2.035, .304], [s * .105, 2.035, .315], .018, 0x2d2724, 8, .016, true);
+      const x = s * pupil.x, y = 2.027 + pupil.y;
+      tube([x, y, pupil.back], [x, y, pupil.front], .018, 0x2d2724, 8, .016, true);
       tube([s * .054, 2.095, .334], [s * .163, 2.093, .284], .011, hair);
     }
     profile(
