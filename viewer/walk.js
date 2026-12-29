@@ -281,7 +281,7 @@ let sharpness = 4,
 // Created with the other controls, after the opening view.
 let skyMenu, timeMachine, timedSky, timedLook, updateStars;
 let trips, ride, vehicleColor, bikes, bikesFailure = false;
-let courtMesh, cruiser, beaconLeft;
+let courtMesh, cruiser, beaconLeft, libraryFence;
 const domePose = { ...domeViews.cruiser };
 const domeOrbit = () => !ride && state.roof && focusB === domeStop.focus && !state.plain && state.memorial && !!courtMesh;
 const hackMorning = () => !!timeMachine?.active && showsCruiser(timeMachine.instant);
@@ -539,17 +539,17 @@ async function showShops(on) {
 }
 // Sidewalk poems and public art. The module, its styles and its records are fetched the first time
 // the option is turned on, so this bundle carries only the switch.
-const artModule = "../viewer/walk-public-art.js?v=20261228-art";
+const artModule = "../viewer/walk-public-art.js?v=20261228-portal";
 let publicArt = null, artLoading = null, artRequest = 0;
 const artShown = () => $("publicArt").checked && !(state.roof && !ride?.pose) && !network?.mode && !utilities?.mode;
 function loadArt() {
   const { Group, Mesh, InstancedMesh, Object3D, Sprite, SpriteMaterial, CanvasTexture, BufferGeometry, BoxGeometry,
     PlaneGeometry, CylinderGeometry, Float32BufferAttribute, MeshBasicMaterial, MeshLambertMaterial,
-    MeshStandardMaterial, SRGBColorSpace, DataTexture, LinearFilter, LinearMipmapLinearFilter, Vector3, AlwaysDepth } = T;
+    MeshPhysicalMaterial, MeshStandardMaterial, SRGBColorSpace, DataTexture, LinearFilter, LinearMipmapLinearFilter, Vector3, DoubleSide, AlwaysDepth } = T;
   artLoading ??= import(artModule).then((m) => m.walkPublicArt({ Group, Mesh, InstancedMesh, Object3D, Sprite,
     SpriteMaterial, CanvasTexture, BufferGeometry, BoxGeometry, PlaneGeometry, CylinderGeometry,
-    Float32BufferAttribute, MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, SRGBColorSpace,
-    DataTexture, LinearFilter, LinearMipmapLinearFilter, Vector3, AlwaysDepth }, city, {
+    Float32BufferAttribute, MeshBasicMaterial, MeshLambertMaterial, MeshPhysicalMaterial, MeshStandardMaterial, SRGBColorSpace,
+    DataTexture, LinearFilter, LinearMipmapLinearFilter, Vector3, DoubleSide, AlwaysDepth }, city, {
     drape: (geometry) => drapeGeometry(geometry, terrain),
     level: (p) => terrain.elevationAt(...p), street: (p) => shopStreet(p, ""), inside: (p) => walls.inside(...p),
     clear: (from, to) => clearView(from, to, B), labels: labelMaterials, soften: streetShadows, warm: warmArt, phone: innerWidth < 650,
@@ -589,6 +589,7 @@ function showArtCard(items) {
   publicArt.show($("parcel"), items);
   $("detail").hidden = false;
   $("detail").scrollTop = 0;
+  dirty = true;
 }
 async function showPublicArt(on) {
   const request = ++artRequest;
@@ -2211,6 +2212,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   }
   footing.newBlock(force);
   ground = g;
+  libraryFence = g.children.find(mesh => mesh.userData.libraryFrontage);
   h.userData.mitBuildings = campus;
   h.userData.drawn = [...drawnRows, ...(nextBankRows ?? [])];
   // Keep the URL preference when a plan or Geometry hides estimates.
@@ -3275,6 +3277,8 @@ function draw() {
       cam.lookAt(s.x + dx, eyeY + hop + Math.tan(state.tilt - dip), -s.y - dy);
       const roll = riding ? cameraRoll(bike.lean, wet) : 0;
       if (roll) cam.rotateZ(roll);
+      if (!riding && publicArt?.visible && !$("detail").hidden && $("parcel").querySelector(".artRecord"))
+        publicArt.inspect(cam, s, state, innerWidth < 650);
     }
   }
   if (person && !chasing()) person.group.visible = false;
@@ -3397,9 +3401,11 @@ function draw() {
   }
   if (glow) evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox, reflective);
   if (publicArt?.visible) {
-    publicArt.look({ geometry: state.plain, rain: reflective ? evening : null });
+    publicArt.look({ geometry: state.plain, rain: reflective ? evening : null, light: state.light,
+      night: timedLook?.nightFactor ?? liveLook?.nightFactor ?? embedNight?.nightFactor ?? 0 });
     publicArt.frame(cam);
   }
+  if (libraryFence) libraryFence.visible = !publicArt?.libraryGarden;
   if (glow) {
     const reflect = () => evening.beforeDraw(cam, y0, terrain.enabled ? terrain.normalAt(eastFt, -southFt) : undefined);
     if (reflective && publicArt?.visible) publicArt.reflect(reflect);
@@ -4171,6 +4177,7 @@ function frame() {
   requestAnimationFrame(frame);
 }
 function closeDetails() {
+  if (publicArt?.visible && !$("detail").hidden) dirty = true;
   $("detail").hidden = true;
   if (!chosen && !state.envelope) return;
   if (state.envelope) {
