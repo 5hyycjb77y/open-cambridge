@@ -1,0 +1,754 @@
+{
+ "address": "48 Inman St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5377,
+ "lot": "108-87",
+ "building_id": "488-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763414.4666548959,
+   2959905.5946253985
+  ],
+  "x_axis_deg": -26.411296248435267,
+  "z0_navd88_ft": 21.52226666666649
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0149/IMG_4641_149322.JPG",
+    "taken": "2020-01-01",
+    "server_date": "Thu, 02 Jan 2020 04:24:54 GMT",
+    "sha256": "ece33b092a0eac373c65b81ab6cda0572519a204b9aa18afe9f88eea0ae5486d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/187263",
+    "exterior": [
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1525"
+     ],
+     [
+      "Year Built",
+      "1928"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2107,
+   "covered": 1.0,
+   "median_ft": 0.18,
+   "bias_ft": -0.06,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 2107,
+   "covered": 1.0,
+   "median_ft": 0.52,
+   "bias_ft": 0.52,
+   "within_1ft": 0.961,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1624,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 69,
+   "guess": 60
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1022701601998843,
+    -1.0716680616549086,
+    1.2089738760801387,
+    -80.6131377050602,
+    -47.3800274573998,
+    6.368837327478669,
+    1171.0607680278647
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.2381095101764945,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "48 Inman St",
+  "notes": [
+   "Photo taken January 1, 2020, before the 2021 laser scan. The roof still fits the laser.",
+   "Match: the photo centers on 46 Inman St, row 5334. This row is the long brick building on its left; the numerals 48 show on its front wall.",
+   "The camera was fixed on both ends of this roof eave and on three roof corners of row 5334 next door, all measured by the laser. Misses are 2 to 19 pixels of the 1600 pixel picture, 3 in the middle. The landing by the door, left out of the fit, lands where the City map has it."
+  ],
+  "unresolved": [
+   "Only a narrow strip of the front wall shows. It is left plain; its windows are unseen, not known to be missing.",
+   "The left and back walls are not visible. Their windows are guesses, and the rear steps on the City map are left out.",
+   "The tops of the windows are low arches in the photo and are drawn square.",
+   "The block on the ridge at the front end comes from laser returns filed as vegetation. It may be a chimney. Its brick is a guess.",
+   "The fence and ramp along the walk, the lamps and the planter are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -32.2,
+    12.3,
+    24.1
+   ],
+   "A.fr": [
+    -32.2,
+    -12.2,
+    24.2
+   ],
+   "A.bl": [
+    32.3,
+    12.3,
+    24.1
+   ],
+   "A.br": [
+    32.3,
+    -12.2,
+    24.2
+   ],
+   "A.r0": [
+    -32.2,
+    0.1,
+    32.2
+   ],
+   "A.r1": [
+    32.3,
+    0.1,
+    32.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      79,
+      406,
+      -33.3,
+      -13.5,
+      23.4
+     ],
+     [
+      527,
+      614,
+      33,
+      -13.5,
+      23.4
+     ],
+     [
+      988,
+      224,
+      -25.3,
+      -53.2,
+      33.2
+     ],
+     [
+      1348,
+      361,
+      -30.6,
+      -68.9,
+      23.6
+     ],
+     [
+      523,
+      410,
+      -28.6,
+      -31.6,
+      23.7
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -32.2,
+     32.2,
+     -12.7,
+     12.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.656,
+       32.18
+      ],
+      [
+       0,
+       -0.664,
+       32.21
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": [
+     0.9,
+     0.7,
+     0.8,
+     0.8
+    ],
+    "note": "long gable, planes fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "ridge block",
+    "area": [
+     -33.3,
+     -30.7,
+     -2.1,
+     1.8
+    ],
+    "z": [
+     30,
+     35.2
+    ],
+    "material": "brick",
+    "note": "flat group of laser returns near 35.2 ft at the front end of the ridge, filed as vegetation; probably a chimney, outside the photo",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "lower door jamb a",
+    "area": [
+     -20.2,
+     -19.45,
+     -13.0,
+     -12.6
+    ],
+    "z": [
+     0.9,
+     7.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower door jamb b",
+    "area": [
+     -16.55,
+     -15.8,
+     -13.0,
+     -12.6
+    ],
+    "z": [
+     0.9,
+     7.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "lower door head",
+    "area": [
+     -20.2,
+     -15.8,
+     -13.0,
+     -12.6
+    ],
+    "z": [
+     7.1,
+     7.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "lower door pediment",
+    "area": [
+     -20.5,
+     -15.5,
+     -13.4,
+     -12.6
+    ],
+    "base": 7.9,
+    "top": {
+     "gable": "y",
+     "at": -18.0,
+     "z": 9.4,
+     "slope": 0.46
+    },
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0.05,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper door jamb a",
+    "area": [
+     -11.9,
+     -11.15,
+     -13.0,
+     -12.6
+    ],
+    "z": [
+     4.2,
+     12.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper door jamb b",
+    "area": [
+     -8.149999999999999,
+     -7.3999999999999995,
+     -13.0,
+     -12.6
+    ],
+    "z": [
+     4.2,
+     12.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper door head",
+    "area": [
+     -11.9,
+     -7.3999999999999995,
+     -13.0,
+     -12.6
+    ],
+    "z": [
+     11.0,
+     12.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "upper door pediment",
+    "area": [
+     -12.849999999999998,
+     -6.449999999999998,
+     -13.4,
+     -12.6
+    ],
+    "base": 12.3,
+    "top": {
+     "gable": "y",
+     "at": -9.65,
+     "z": 14.1,
+     "slope": 0.453
+    },
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0.05,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "lower door",
+    "wall": "right",
+    "at": -12.7,
+    "box": [
+     -19.4,
+     -16.6,
+     0.9,
+     7
+    ],
+    "glass_from": 0.45,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "upper door",
+    "wall": "right",
+    "at": -12.7,
+    "box": [
+     -11.1,
+     -8.2,
+     4.2,
+     10.9
+    ],
+    "glass_from": 0.5,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "wall": "right",
+    "at": -12.7,
+    "box": [
+     6.6,
+     9.6,
+     -3.6,
+     3.1
+    ],
+    "note": "a planter hides its foot",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 1",
+    "area": [
+     12.4,
+     18.7,
+     -12.85,
+     -12.6
+    ],
+    "z": [
+     -4.3,
+     1.8
+    ],
+    "material": "garage",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "garage door 2",
+    "area": [
+     20.9,
+     27.6,
+     -12.85,
+     -12.6
+    ],
+    "z": [
+     -4.3,
+     1.8
+    ],
+    "material": "garage",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "landing",
+    "area": [
+     -11.1,
+     -5.7,
+     -15.7,
+     -12.7
+    ],
+    "z": [
+     "ground",
+     4.0
+    ],
+    "material": "deck",
+    "note": "outline from the City map; 3.6 to 4.1 ft in the laser",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "landing steps",
+    "wall": "front",
+    "at": -11.1,
+    "z": 4.0,
+    "span": [
+     -15.6,
+     -13.1
+    ],
+    "count": 6,
+    "run": 0.8,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail",
+    "line": [
+     [
+      -11.1,
+      -15.5,
+      4
+     ],
+     [
+      -5.8,
+      -15.5,
+      4
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "landing end rail",
+    "line": [
+     [
+      -5.8,
+      -15.5,
+      4
+     ],
+     [
+      -5.8,
+      -12.8,
+      4
+     ]
+    ],
+    "h": 3.3,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail",
+    "line": [
+     [
+      -15.7,
+      -15.5,
+      0.6
+     ],
+     [
+      -11.1,
+      -15.5,
+      4
+     ]
+    ],
+    "h": 3.2,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "landing posts",
+    "at": [
+     [
+      -11.1,
+      -15.5
+     ],
+     [
+      -5.85,
+      -15.5
+     ]
+    ],
+    "z": [
+     3.5,
+     7.6
+    ],
+    "d": 0.4,
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "step post",
+    "at": [
+     [
+      -15.7,
+      -15.5
+     ]
+    ],
+    "z": [
+     -1.5,
+     4.1
+    ],
+    "d": 0.4,
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "roof vent",
+    "at": [
+     [
+      -3.2,
+      -5.1
+     ]
+    ],
+    "z": [
+     28.4,
+     32
+    ],
+    "d": 0.8,
+    "material": "metal",
+    "note": "placed from the photo on the laser roof plane",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "brick": "#8a5a4c",
+   "trim": "#e2e4e4",
+   "frame": "#e2e4e4",
+   "door": "#d9dcdc",
+   "roof": "#878b84",
+   "deck": "#5a4038",
+   "cement": "#a2a6a0",
+   "metal": "#8f959b",
+   "garage": "#c9ccc8"
+  },
+  "openings": [
+   {
+    "on": "right A",
+    "px": [
+     [
+      129,
+      465,
+      173,
+      575
+     ],
+     [
+      224,
+      540,
+      257,
+      665
+     ],
+     [
+      304,
+      539,
+      329,
+      623
+     ],
+     [
+      365,
+      565,
+      386,
+      640
+     ],
+     [
+      416,
+      586,
+      433,
+      653
+     ],
+     [
+      457,
+      603,
+      472,
+      665
+     ],
+     [
+      493,
+      618,
+      504,
+      674
+     ],
+     [
+      111,
+      637,
+      161,
+      783
+     ],
+     [
+      360,
+      685,
+      381,
+      780
+     ],
+     [
+      411,
+      695,
+      429,
+      787
+     ],
+     [
+      454,
+      704,
+      468,
+      789
+     ],
+     [
+      490,
+      711,
+      502,
+      789
+     ]
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      103,
+      854,
+      136,
+      929
+     ]
+    ],
+    "grid": [
+     3,
+     2
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -6,
+     4.25
+    ],
+    "color": "#a2a6a0",
+    "wall": "front"
+   },
+   {
+    "on": "A",
+    "z": [
+     -6,
+     4.25
+    ],
+    "color": "#a2a6a0",
+    "wall": "right"
+   }
+  ],
+  "blank": [
+   "front A"
+  ],
+  "fill": true
+ }
+}

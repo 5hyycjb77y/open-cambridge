@@ -137,6 +137,7 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
   city.streets.forEach((s, k) => leaving.set(s.from, [...(leaving.get(s.from) ?? []), k]));
   const setback = corners(city), cars = new Map(), curb = new Map(), released = new Set();
   const inTheWay = []; // {x, y, size} of anything in the road that the model does not drive
+  const bikes = []; // the same for simulated bikes, which a car can pass when they keep to the side
   let last = null, source = null, listed = -Infinity, listedAt = [0, 0], lastRange;
 
   // Give each parked car the nearest free curb space on its block, from the parking study.
@@ -229,12 +230,14 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
         const behind = (d, speed) => { if (d < goal) { goal = d; rolling = speed > 5; } };
         if (ahead) behind(leg.end - left(ahead) - (ahead.size + o.size) / 2 - GAP, ahead.speed);
         for (const t of tails.get(id) ?? []) behind(leg.end + t.into - (t.size + o.size) / 2 - GAP, t.speed);
-        if (inTheWay.length) {
+        if (inTheWay.length || bikes.length) {
           const here = pose(o.path, o.d), sin = Math.sin(here.heading), cos = Math.cos(here.heading);
-          for (const b of inTheWay) {
+          const brake = (b, reach) => {
             const dx = b.x - here.x, dy = b.y - here.y, front = dx * sin + dy * cos;
-            if (front > 0 && front < 90 && Math.abs(dx * cos - dy * sin) < 6.5) behind(o.d + Math.max(0, front - (b.size + o.size) / 2 - GAP), 0);
-          }
+            if (front > 0 && front < 90 && Math.abs(dx * cos - dy * sin) < reach) behind(o.d + Math.max(0, front - (b.size + o.size) / 2 - GAP), 0);
+          };
+          for (const b of inTheWay) brake(b, 6.5);
+          for (const b of bikes) brake(b, 4.2);
         }
         if (o.fresh) { o.d = clamp(goal, 0, o.path.length); o.speed = 0; return; }
         // Wait at the curb for a gap before pulling out.
@@ -307,7 +310,7 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
   }
   // Take a car out of the simulation, for someone else to drive.
   const release = (id) => { released.add(id); if (cars.has(id)) drop(id); };
-  return { update, cars, release, inTheWay };
+  return { update, cars, release, inTheWay, bikes };
 }
 
 // Cars near a point with enough of their trip left to be worth riding in, nearest first.

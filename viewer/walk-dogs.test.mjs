@@ -9,7 +9,9 @@ import { figureBatch, streetPose, streetsideLife } from "./streetside-life.mjs";
 import tracks from "../walk/streetside-life.json" with { type: "json" };
 
 test("the wardrobe preserves old links, stores companions and leaves a first visit dog-free",()=>{
-  const old = writeCharacter(defaultLook).split(".").slice(0,-1).join(".");
+  const old = "2.3.0.1.1.4.0.1.0.0.0.1.8";
+  assert.equal(writeCharacter(defaultLook),old);
+  assert.deepEqual(readCharacter(old + ".0"),defaultLook);
   assert.deepEqual(readCharacter(old),defaultLook);
   assert.equal(randomLook().dog,"none");
   let saved;

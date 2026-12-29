@@ -25,10 +25,11 @@ def main():
     run(python, "-m", "unittest", "discover", "-s", "walk", "-p", "test_extract_daytime_studies.py", "-q")
     if all(find_spec(name) for name in ("numpy", "shapefile", "shapely")):
         run(python, "-m", "unittest", "-q", "traffic.scenarios.test_build", "transportation.test_corridors")
+        run(python, "-m", "unittest", "-q", "bikes.test_fetch", "bikes.test_sanitize")
         run(python, "-m", "traffic.scenarios.build", "--check")
         run(python, "commute_graph.py", "--check")
     else:
-        print("Skipped traffic scenario and corridor checks. Install the packages in requirements.txt to run them.", flush=True)
+        print("Skipped traffic scenario, corridor, bike and commute checks. Install the packages in requirements.txt to run them.", flush=True)
     run(python, "evidence/check.py")
     run(python, "permits.py", "--check")
     run(python, "building-models/test_records.py")
@@ -64,7 +65,7 @@ def main():
             run("node", "--check", script)
         run("node", "postcards/build.mjs", "--check")
         run(python, "trees/build.py", "--check")
-        folders = ("viewer", "viewer/higher-ed", "parking", "traffic", "river", "journey/central", "tour", "tour/people", "tour/then", "tour/stata",
+        folders = ("viewer", "viewer/higher-ed", "parking", "traffic", "bikes", "river", "journey/central", "tour", "tour/people", "tour/then", "tour/stata",
                    "postcards", "trees", "grid", "shadow", "addresses", "evidence", "topo", "buildings", "buses")
         tests = sorted(p.relative_to(ROOT) for folder in folders for p in (ROOT / folder).glob("*.test.mjs"))
         for script in ("lots/app.js", "lots/map.js", "capacity/app.js", "parking/app.js", "traffic/app.js", "buses/app.js"):

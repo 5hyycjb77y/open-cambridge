@@ -1,5 +1,6 @@
+import { portrait } from "./portrait.mjs";
 import { beaver, beaverHead, sweater, paw, boot } from "./mit-beaver.mjs";
-// Original street figures. Local coordinates [right, up, forward] in feet.
+// Procedural figures with CC0 portrait geometry (walk/PORTRAITS.md). Local coordinates [right, up, forward] in feet.
 // A part is a contiguous range of an indexed mesh, never a separate draw call.
 import * as T from "three";
 
@@ -90,7 +91,10 @@ function tailor(racing, distant = false) {
       const k = p.length / 3;
       for (let i = 0; i < n; i++) {
         const a = (i * tau) / n;
-        vertex(x + dx + w * cos(a), y, z + d * sin(a), dye, shade);
+        // Keep creases in rest space so they follow each articulated limb.
+        const fabric = !distant && w >= .36 && y < 1.6;
+        const fold = fabric ? .014 * sin(a * 5 + y * 4) + .008 * cos(a * 3 - y * 6) : 0;
+        vertex(x + dx + (w + fold) * cos(a), y, z + (d + fold) * sin(a), dye, shade * (1 + fold * 11));
       }
       if (k > start) join(k - n, k, n);
     }
@@ -214,6 +218,30 @@ function tailor(racing, distant = false) {
       }
     };
   }
+  // Cloth whose whole shape moves. `at` places each point from the waistband
+  // (ring 0) to the hem and once around the body. The normals follow it.
+  function cloth(col, rings, n) {
+    const start = p.length / 3;
+    for (let i = 0; i <= rings; i++) {
+      for (let j = 0; j < n; j++) vertex(0, 0, 0, col, i === rings ? 0.72 : 1);
+      if (i) join(start + i * n, start + (i - 1) * n, n);
+    }
+    return (at) => {
+      const pos = geometry.attributes.position.array, nor = geometry.attributes.normal.array;
+      const spot = (i, j) => 3 * (start + Math.min(rings, Math.max(0, i)) * n + ((j + n) % n));
+      for (let i = 0; i <= rings; i++) for (let j = 0; j < n; j++) {
+        const [x, y, z] = at(i, (tau * j) / n);
+        pos.set([x, y, -z], spot(i, j));
+      }
+      for (let i = 0; i <= rings; i++) for (let j = 0; j < n; j++) {
+        const [a, b, c, d] = [spot(i - 1, j), spot(i + 1, j), spot(i, j - 1), spot(i, j + 1)];
+        const [ux, uy, uz, vx, vy, vz] = [0, 1, 2].map((k) => pos[b + k] - pos[a + k])
+          .concat([0, 1, 2].map((k) => pos[d + k] - pos[c + k]));
+        const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, size = Math.hypot(nx, ny, nz) || 1;
+        nor.set([nx / size, ny / size, nz / size], spot(i, j));
+      }
+    };
+  }
   function finish() {
     geometry.setAttribute("position", new T.Float32BufferAttribute(p, 3));
     geometry.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
@@ -225,10 +253,18 @@ function tailor(racing, distant = false) {
     p.length = colors.length = idx.length = 0;
     return geometry;
   }
-  return { part, drape, form, bead, stitch, finish, hoop, fabric, bib };
+  function features(seed, skin) {
+    const start = p.length / 3;
+    portrait(seed, (x, y, z, light, lip) => {
+      vertex(x, y, z, skin, light);
+      colors[colors.length - 2] *= 1 - .52 * lip;
+      colors[colors.length - 1] *= 1 - .37 * lip;
+    }, (a, b, c) => idx.push(start + a, start + b, start + c));
+  }
+  return { features, part, drape, cloth, form, bead, stitch, finish, hoop, fabric, bib };
 }
 
-function bicycle(model, frame, detail, racing) {
+function bicycle(model, frame, detail, racing, fitted = false) {
   const { stitch, part, bead, hoop } = model;
   const radius = 1.103,
     wheels = [];
@@ -282,7 +318,11 @@ function bicycle(model, frame, detail, racing) {
   stitch(frame, axle, stem, 0.084);
   stitch(frame, [0, 2.28, 1.31], [0, 2.91, 1.15], 0.075);
   stitch(metal, seat, [0, 3.078, -0.61], 0.052);
-  bead(black, 0, 3.05, -0.56, 0.24, 0.109, 0.414, 8);
+  if (fitted) {
+    // A wide pad under the hips and a narrow nose between the thighs.
+    bead(black, 0, 3.075, -0.605, 0.235, 0.088, 0.235, 12);
+    stitch(black, [0, 3.078, -0.6], [0, 3.062, -0.09], 0.084, 9, 0.047);
+  } else bead(black, 0, 3.05, -0.56, 0.24, 0.109, 0.414, 8);
   for (const side of both) {
     const aft = [0.136 * side, radius, -1.84];
     stitch(frame, seat, aft, 0.038);
@@ -365,6 +405,40 @@ function bicycle(model, frame, detail, racing) {
   };
 }
 
+// A point on a skirt worn on the saddle, as [right, up, forward] from the hips.
+// Thighs only swing fore and aft, 0.346 ft either side of the frame. The front
+// is stretched over both of them, clear of their 0.2 ft radius. The sides hang
+// outside their widest point, and the back falls behind the saddle.
+function seatedSkirt(ring, around, [left, right], lean, waist) {
+  const side = cos(around), fore = sin(around), leg = 0.346, long = 1.1;
+  const mix = (a, b, t) => a + (b - a) * t, clamp = (t) => Math.min(1, Math.max(0, t));
+  // The trunk's own lean keeps the waistband inside the shirt.
+  const band = (y, wide, deep) => [wide * side, y * cos(lean) + deep * fore * sin(lean), -y * sin(lean) + deep * fore * cos(lean)];
+  if (!ring) return band(0.2, 0.9 * waist, 0.28);
+  const u = (ring - 1) / 9, t = u * long, flare = clamp(t / 0.22);
+  const r = mix(waist - leg, 0.255, flare * flare * (3 - 2 * flare)) + 0.035 * u;
+  // A point along each thigh and square to it, blended across the lap.
+  const thigh = (x, along, off) => {
+    const share = clamp(x * 2 + 0.5);
+    return [left, right].reduce(([y, f], a, i) => {
+      const k = i ? share : 1 - share;
+      return [y + k * (off * sin(a) - along * cos(a)), f + k * (along * sin(a) + off * cos(a))];
+    }, [0, 0]);
+  };
+  if (fore > -1e-6) {
+    const x = (leg + r) * side, out = Math.max(0, Math.abs(x) - leg);
+    return [x, ...thigh(x, t, Math.sqrt(Math.max(0, r * r - out * out)))];
+  }
+  // The hem runs from the knee, under the thigh, to a corner behind the saddle.
+  const back = Math.asin(-fore) / (Math.PI / 2), s = Math.sign(side) || 1;
+  const knee = thigh(s, long, 0), under = thigh(s, long - 0.05, -0.25), corner = [-0.53, -0.35], tail = [-0.6, -0.42];
+  const run = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
+  const hem = back < 1 / 6 ? run(knee, under, back * 6) : back < 2 / 3 ? run(under, corner, back * 2 - 1 / 3) : run(corner, tail, back * 3 - 2);
+  const wide = back < 2 / 3 ? mix(leg + r, 0.43, back * 1.5) : 0.43 * cos((back - 2 / 3) * 1.5 * Math.PI);
+  const [x, y, f] = band(0.1, waist, 0.34);
+  return [mix(x, s * wide, clamp(u * (5 - 3.5 * back))), mix(y, hem[0], u), mix(f, hem[1], u) - 0.05 * back * sin(Math.PI * u)];
+}
+
 // `look` dresses one figure by choice (walker.mjs) in place of the seeded wardrobe.
 export function streetFigure(role, id, detail = true, distant = false, look = null) {
   const rng = sequence(id),
@@ -429,7 +503,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
   const n = racing ? 22 : look ? 18 : detail ? 10 : 6,
     m = racing || look ? 12 : detail ? 7 : 4;
   const wheels = ride
-    ? bicycle(model, racing ? 0x15465c : look ? luggage : pick([0x32537b, 0x8f3227, 0x3c716c, 0xab8b54]), detail, racing)
+    ? bicycle(model, racing ? 0x15465c : look ? luggage : pick([0x32537b, 0x8f3227, 0x3c716c, 0xab8b54]), detail, racing, !!look)
     : null;
   const w = build * (jog ? 0.95 : 1),
     armX = look === beaver ? .64 : (ride ? 0.558 : 0.532) * w * shape.shoulder;
@@ -497,9 +571,13 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
             : [[hem, 0.491 * w * shape.hip, 0.359, 0, 0.74],
               [hem + 0.119, 0.511 * w * shape.hip, 0.375],
               [still ? 0.135 : 0.281, 0.483 * w * shape.hip, 0.345, 0.01, 0.88]]),
+          ...(detail ? [[.406, .475 * w * shape.waist, .334, .026, .86],
+            [.454, .462 * w * shape.waist, .324, .024, .69],
+            [.49, .473 * w * shape.waist, .328, .03, .95]] : []),
           [0.555, 0.446 * w * shape.waist, 0.31 * shape.waist, 0.036],
           [1.137, 0.547 * w * shape.chest, 0.366, 0.026],
-          [1.405, 0.613 * w * shape.shoulder, 0.327],
+          [1.405, 0.613 * w * shape.shoulder, 0.327, 0, .91],
+          ...(detail ? [[1.515, .599 * w * shape.shoulder, .29, 0, .83]] : []),
           [1.581, 0.526 * w * shape.shoulder, 0.263],
           [1.688, 0.218, 0.183],
         ],
@@ -639,7 +717,8 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
   });
   const head = part(() => {
     if (look === beaver) return beaverHead(model);
-    form(
+    if (detail && !distant) model.features(id, face);
+    else form(
       face,
       [
         [-0.315, 0.116, 0.125, 0.159, 0.64],
@@ -668,6 +747,15 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       ],
       n,
     );
+    if (detail && !headwear && !["shaved", "curly"].includes(style)) {
+      // Short swept locks break up the lip of the cap of hair.
+      for (let j = 0; j < 16; j++) {
+        const a = j * tau / 16, drift = .035 * sin(37 * j + id);
+        const tint = new T.Color(locks).multiplyScalar(.87 + .33 * cos(j * 19)).getHex();
+        stitch(tint, [.235 * cos(a), .354, .288 * sin(a) - .032],
+          [.289 * cos(a + .18), .126 + drift + .075 * sin(a), .337 * sin(a + .18) - .042], .048, 5, .017);
+      }
+    }
     if (style !== "shaved" && style !== "crop") bead(locks, 0, 0.089, -0.169, 0.285, 0.283, 0.234, m);
     if (longHair && !pony)
       form(
@@ -720,13 +808,16 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     }
     if (detail) {
       for (const side of both) {
-        bead(face, side * 0.286, -0.018, 0.004, 0.048, 0.092, 0.071);
         if (shades) {
           bead(black, side * 0.125, 0.014, 0.322, 0.131, 0.075, 0.042);
           stitch(black, [side * 0.224, 0.045, 0.278], [side * 0.299, 0.035, 0.005], 0.016, 4);
         } else {
-          if (look) bead(0xf2ede4, side * 0.113, 0.024, 0.318, 0.057, 0.037, 0.021, 10);
-          bead(0x332522, side * 0.113, 0.024, look ? 0.332 : 0.327, look ? 0.025 : 0.042, look ? 0.027 : 0.019, 0.014);
+          const x = side * .105;
+          bead(0xb9aca0, x, .009, .287, .048, .016, .017, 8);
+          bead(0x362920, x, .009, .301, .018, .015, .006, 8);
+          bead(0x161619, x, .009, .306, .009, .01, .003);
+          bead(0xe6e2d6, x - .005, .015, .309, .004, .004, .002, 4);
+          stitch(locks, [x - side * .045, .022, .31], [x + side * .045, .019, .292], .005, 5);
           if (look?.glasses === "glasses") {
             const [a, b, c, d] = [[0.045, 0.082, 0.362], [0.205, 0.082, 0.318], [0.195, -0.045, 0.318], [0.055, -0.045, 0.362]]
               .map(([x, y, z]) => [side * x, y, z]);
@@ -734,12 +825,10 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
             stitch(black, b, [side * 0.299, 0.05, 0.005], 0.011, 5);
             stitch(black, a, [0, 0.07, 0.372], 0.011, 5);
           }
-          if (look) stitch(locks, [side * 0.062, 0.104, 0.347], [side * 0.172, 0.088, 0.299], 0.013, 6);
-          else stitch(locks, [side * 0.06, 0.075, 0.355], [side * 0.166, 0.08, 0.303], 0.012, 4);
+          stitch(locks, [side * .055, .067, .332], [side * .131, .076, .303], .012, 6);
+          stitch(locks, [side * .131, .076, .303], [side * .183, .06, .273], .008, 5);
         }
       }
-      bead(face, 0, -0.061, 0.345, 0.058, 0.092, 0.068);
-      bead(0x81483c, 0, -0.169, look?.beard ? 0.352 : 0.331, 0.074, 0.013, 0.012);
     }
     if (headwear) {
       const color = ride ? pale : look ? luggage : headwear === "cap" ? pants : luggage;
@@ -778,7 +867,9 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         }
     }
   });
-  const skirted = skirt
+  // On a bicycle the skirt lies over both thighs and falls behind the saddle.
+  const lap = skirt && ride ? model.cloth(pants, 10, 24) : null;
+  const skirted = skirt && !ride
     ? model.drape(() => form(pants, [
         [-1.12, 0.6 * w * shape.hip, 0.47, 0, 0.72],
         [-1.05, 0.605 * w * shape.hip, 0.475],
@@ -808,6 +899,8 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
             m,
           ),
         );
+      else if (lap)
+        return form(face, [[-1.518, 0.143, 0.154, 0, 0.9], [-0.9, 0.183, 0.2], [-0.3, 0.19, 0.2], [-0.08, 0.13, 0.14], [0.05, 0.08, 0.09]], m);
       else
         form(
           skirt ? face : pants,
@@ -983,7 +1076,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         form(
           face,
           [
-            [-1.041, 0.052, 0.058],
+            [detail && !ride && !(s > 0 && (phone || coffee)) ? -.944 : -1.041, 0.052, 0.058],
             [-0.912, 0.092, 0.115],
             [-0.784, 0.089, 0.104],
             [-0.693, 0.068, 0.073],
@@ -991,6 +1084,12 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
           m,
         );
       if (detail) {
+        if (!ride && !racing && !(s > 0 && (phone || coffee))) {
+          for (let j = 0; j < 4; j++) {
+            const z = .069 - j * .047;
+            stitch(face, [0, -.897, z], [-s * .026, -1.052 + .023 * Math.abs(j - 1), z - .01], .028, 6, .019);
+          }
+        }
         bead(face, -s * 0.07, -0.825, 0.074, 0.047, 0.075, 0.062);
         if (s > 0)
           form(
@@ -1154,6 +1253,10 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         );
     }
     skirted?.(hipY, hipF, Math.max(...thighs) + 0.04, Math.min(...thighs) - 0.04, twist);
+    lap?.((ring, around) => {
+      const [x, y, f] = seatedSkirt(ring, around, thighs, lean, 0.49 * w * shape.hip);
+      return [x, hipY + y, hipF + f];
+    });
     wheels?.(a, roll);
   }
   pose(0);

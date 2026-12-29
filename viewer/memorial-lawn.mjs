@@ -42,21 +42,24 @@ function field() {
       amplitude *= 0.79;
     }
   }
-  // Each blade has a dark foot, a kink and a highlight on its upper half.
+  // Lay the same number of longer curved strokes across the turf. A thin
+  // shadow along one edge gives the cut some depth even in Standard.
   for (let i = 0; i < 39000; i++) {
     const x = rnd() * size,
       y = rnd() * size;
     const k = key(x, y),
-      len = 2 + Math.floor(rnd() * 9);
+      len = 3 + Math.floor(rnd() * 12);
     const angle = (pixels[k + 2] - 128) * 0.04 + (rnd() - 0.5) * 3.9;
     const u = Math.cos(angle),
       v = Math.sin(angle);
-    const tone = 46 + rnd() * 145;
+    const tone = 68 + rnd() * 144;
     const straw = rnd() < 0.032;
     for (let j = 0; j < len; j++) {
-      const f = j / len;
-      const t = key(x + u * j + v * f * f, y + v * j - u * f * f);
-      pixels[t] = tone * (0.58 + f * 1.12);
+      const f = j / (len - 1), bend = 1.65 * f * f;
+      const px = x + u * j + v * bend, py = y + v * j - u * bend;
+      const t = key(Math.floor(px), Math.floor(py));
+      pixels[key(Math.floor(px - v), Math.floor(py + u))] *= .76 + .17 * f;
+      pixels[t] = tone * (.47 + f * 1.13);
       if (straw) pixels[t + 3] = 195 * f + 60;
     }
   }
@@ -68,6 +71,26 @@ function field() {
   t.generateMipmaps = t.needsUpdate = true;
   return t;
 }
+
+// At drone height, the blades in the small tile average out. The same
+// mipmapped field carries larger variations in water, growth and cut.
+// World positions in feet tie both aerial maps to the local ground.
+export const aerialTurf = `
+  vec3 aerialTurf(vec2 p) {
+    vec2 axis = mat2(.91,.415,-.415,.91)*p;
+    vec4 landscape = texture2D(turfTile,axis/681.);
+    vec4 tufts = texture2D(turfTile,p/153. + .071*landscape.gb);
+    float soil = dot(landscape.gb-.5,vec2(.62,.33)) + (tufts.g-.5)*.46;
+    float growth = smoothstep(-.24,.25,soil);
+    vec3 grass = mix(vec3(.208,.242,.086),vec3(.049,.125,.041),growth);
+    // Long staggered mower runs and a second, crossing pass. Filter
+    // the stripes at grazing angles to avoid flicker over the water.
+    vec2 lane = axis*vec2(.39,.33) + (landscape.bg-.5)*1.8;
+    vec2 nap = sin(lane)*(1.-smoothstep(vec2(.7),vec2(2.9),fwidth(lane)));
+    float textureGain = .91 + .60*(tufts.b-.5) + .37*(tufts.r-.5);
+    return grass*(textureGain + dot(nap,vec2(.059,.036)));
+  }
+`;
 
 export function lawnShader(shader) {
   shader.uniforms.turfTile = { value: (tile ??= field()) };

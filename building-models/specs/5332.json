@@ -1,0 +1,598 @@
+{
+ "address": "73 Sixth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5332,
+ "lot": "33-47",
+ "building_id": "496-5",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768173.3745890418,
+   2959870.0084017115
+  ],
+  "x_axis_deg": 170.64011978189095,
+  "z0_navd88_ft": 8.136466666666726
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1656.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:18:54 GMT",
+    "sha256": "8c8466d9d93e682fbfda221d49179c90e774158c35ad71428fba5bd56ca2eced"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1656",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1395"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 839,
+   "covered": 1.0,
+   "median_ft": 0.09,
+   "bias_ft": 0.03,
+   "within_1ft": 0.957,
+   "over_3ft": 0.037,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 839,
+   "covered": 1.0,
+   "median_ft": 0.55,
+   "bias_ft": -0.53,
+   "within_1ft": 0.795,
+   "over_3ft": 0.02
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1055,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "photo": 16,
+   "guess": 27
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "0 openings off the wall, 2 an odd size"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1051947572638983,
+    -0.8812763210002446,
+    1.1148540021969313,
+    -57.09523742908678,
+    -9.12536585764558,
+    1.4081850071638264,
+    1702.2685957633296
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.443648231582607,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "73 Sixth St",
+  "notes": [
+   "Match: the photo shows a one and a half story house with its gable to the street. The laser has the same uneven gable, ridge 26 ft and eaves 16 ft, on a front 27 ft wide, and the taller blue building close on the right is where the City outline has it. The front wall edges, ridge and eaves land on the photo together."
+  ],
+  "unresolved": [
+   "Only the front is visible. Windows on the sides are guesses, and the brown and gray base bands are carried around from the front, which is also a guess.",
+   "No entrance shows on the front. It is probably on a side or at one of the two small additions, which are taken from the City outline and laser only.",
+   "Two small objects stand against the rear gable, 20 ft high in the laser. They are drawn as plain blocks. They may be window hoods, dormers or chimneys; the photo cannot show them.",
+   "An air conditioner set in the wall at upper right is left out.",
+   "Street signs cover the right part of the lower right window, and a barrel the right part of the left basement window, whose width is copied from the other one. The gate calls the two basement windows an odd size because they are low."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.8,
+    13.7,
+    16.2
+   ],
+   "A.fr": [
+    -20.8,
+    -13.8,
+    16.2
+   ],
+   "A.bl": [
+    11.6,
+    13.7,
+    16.2
+   ],
+   "A.br": [
+    11.6,
+    -13.8,
+    16.2
+   ],
+   "A.r0": [
+    -20.8,
+    -0.1,
+    26.1
+   ],
+   "A.r1": [
+    11.6,
+    -0.1,
+    26.1
+   ],
+   "B.fl": [
+    11.6,
+    13.7,
+    15.5
+   ],
+   "B.fr": [
+    11.6,
+    -13.8,
+    15.5
+   ],
+   "B.bl": [
+    19.7,
+    13.7,
+    11.4
+   ],
+   "B.br": [
+    19.7,
+    -13.8,
+    11.4
+   ],
+   "B.r0": [
+    11.9,
+    -13.8,
+    15.5
+   ],
+   "B.r1": [
+    11.9,
+    13.7,
+    15.5
+   ],
+   "c1.fl": [
+    11.3,
+    -2.8,
+    20.1
+   ],
+   "c1.fr": [
+    11.3,
+    -6.0,
+    20.1
+   ],
+   "c1.bl": [
+    13.3,
+    -2.8,
+    20.1
+   ],
+   "c1.br": [
+    13.3,
+    -6.0,
+    20.1
+   ],
+   "c2.fl": [
+    11.4,
+    5.4,
+    20.1
+   ],
+   "c2.fr": [
+    11.4,
+    2.0,
+    20.1
+   ],
+   "c2.bl": [
+    13.2,
+    5.4,
+    20.1
+   ],
+   "c2.br": [
+    13.2,
+    2.0,
+    20.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      772,
+      6,
+      "A.r0"
+     ],
+     [
+      256,
+      428,
+      "A.fl"
+     ],
+     [
+      1407,
+      315,
+      "A.fr"
+     ],
+     [
+      1422,
+      1092,
+      -20,
+      -13,
+      0
+     ]
+    ],
+    "edges": [
+     [
+      293,
+      433,
+      270,
+      812,
+      -20,
+      13
+     ],
+     [
+      1359,
+      351,
+      1406,
+      788,
+      -20,
+      -13
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -20.0,
+      -13.0
+     ],
+     [
+      -20.0,
+      13.8
+     ],
+     [
+      12.8,
+      13.8
+     ],
+     [
+      12.8,
+      -13.0
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.717,
+       26.13
+      ],
+      [
+       0.0,
+       -0.717,
+       26.02
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.19 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      19.8,
+      -13.0
+     ],
+     [
+      10.4,
+      -13.0
+     ],
+     [
+      10.4,
+      13.0
+     ],
+     [
+      19.8,
+      13.0
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.532,
+       0.0,
+       9.28
+      ],
+      [
+       -0.532,
+       0.0,
+       21.88
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.23 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      18.6,
+      -6.4
+     ],
+     [
+      19.6,
+      -6.4
+     ],
+     [
+      19.6,
+      -8.5
+     ],
+     [
+      24.5,
+      -8.5
+     ],
+     [
+      24.5,
+      -13.5
+     ],
+     [
+      18.6,
+      -13.5
+     ]
+    ],
+    "top": 10.1,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 2",
+    "area": [
+     [
+      0.6,
+      12.6
+     ],
+     [
+      -10.9,
+      12.6
+     ],
+     [
+      -10.9,
+      13.3
+     ],
+     [
+      -8.8,
+      13.3
+     ],
+     [
+      -8.8,
+      16.4
+     ],
+     [
+      -1.5,
+      16.4
+     ],
+     [
+      -1.5,
+      13.5
+     ],
+     [
+      0.6,
+      13.5
+     ]
+    ],
+    "top": 11.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear block right",
+    "area": [
+     11.3,
+     13.3,
+     -6.0,
+     -2.8
+    ],
+    "z": [
+     12.0,
+     20.1
+    ],
+    "material": "wood",
+    "note": "solid object in the laser against the rear gable; what it is was not identified",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear block left",
+    "area": [
+     11.4,
+     13.2,
+     2.0,
+     5.4
+    ],
+    "z": [
+     12.1,
+     20.1
+    ],
+    "material": "wood",
+    "note": "solid object in the laser against the rear gable; what it is was not identified",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#b9cbc6",
+   "trim": "#c3c5c3",
+   "frame": "#c9c9c6",
+   "roof": "#7d7b78"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      569,
+      250,
+      673,
+      428
+     ],
+     [
+      901,
+      209,
+      1015,
+      398
+     ],
+     [
+      425,
+      612,
+      537,
+      809
+     ],
+     [
+      992,
+      578,
+      1124,
+      791
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      422,
+      977,
+      543,
+      1023
+     ],
+     [
+      1013,
+      978,
+      1134,
+      1034
+     ]
+    ],
+    "style": "casement",
+    "trim": "none",
+    "door": []
+   }
+  ],
+  "windows": {
+   "front A window [1-4]": {
+    "grid": [
+     2,
+     1
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     2.6,
+     6.4
+    ],
+    "color": "#58423d"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#a9a196"
+   },
+   {
+    "on": "B",
+    "z": [
+     2.6,
+     6.4
+    ],
+    "color": "#58423d"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.6
+    ],
+    "color": "#a9a196"
+   }
+  ],
+  "fill": true
+ }
+}

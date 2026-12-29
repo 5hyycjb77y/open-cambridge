@@ -1,0 +1,1256 @@
+{
+ "address": "335 Columbia St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 716,
+ "lot": "79-138",
+ "building_id": "434-14",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765377.2703278855,
+   2960596.6515564113
+  ],
+  "x_axis_deg": 156.98786817770386,
+  "z0_navd88_ft": 11.646958333333183
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3659.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:12:09 GMT",
+    "sha256": "596486aa4a67ad056db5b9583f7fcfd60f7fb09c3d6c99f879fb9bbf37c6601b"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3659",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2316"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ca59b7511be1f42e1fbaf39cf2eb399204193c92",
+   "local_edits": false,
+   "fingerprint": "102a508dbe89"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 873,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.02,
+   "within_1ft": 0.979,
+   "over_3ft": 0.021,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 873,
+   "covered": 0.997,
+   "median_ft": 0.77,
+   "bias_ft": -0.6,
+   "within_1ft": 0.575,
+   "over_3ft": 0.021
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 972,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 21,
+   "photo": 69,
+   "guess": 51
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.0583265034033156,
+    -1.2426587414379915,
+    1.327847188593461,
+    -87.85829636651107,
+    8.86522935222947,
+    11.091399028734442,
+    1203.3412687741172
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.933223096654436,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "335 Columbia St",
+  "notes": [
+   "Matched by the front gable, the cross gable on the right roof slope, the small front porch in the City outline and the set-back position; the roof corner, gable peak and both porch roof corners fit within 7 px, and the front steps, which were not used in the fit, land within about half a foot of the City's stairs.",
+   "What looks like a turret at the front right is a two-story bay with cut corners under the overhanging front gable. The laser shows no separate turret roof. The steep roof behind it in the photo is the cross gable, and the photo outline agrees with the laser.",
+   "The two side bays are one story: the laser puts their roofs at 13 to 14 ft, not at the main eave as first drafted. Both chimneys are from the laser, where they are labeled unclassified or vegetation; trees hide them in the photo.",
+   "Read from the photo: bay windows and panels, enclosed entry beside the open porch, doors, spindles, roof-deck railing, front steps.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "A tree hides most of the front gable: a window there may be missing. It also hides the left part of the second-floor front wall.",
+   "No photo shows the left, right or back walls: all windows there are guesses, and the walls beside the left entry are left plain without being seen.",
+   "The depth of the wall behind the porch, about 3 ft behind the bay front, is estimated from the bay's slanted sides.",
+   "Fish-scale shingles in the gable are modeled as plain shingles."
+  ],
+  "corners": {
+   "A.fl": [
+    -21.5,
+    13.6,
+    23.3
+   ],
+   "A.fr": [
+    -21.5,
+    -13.4,
+    23.8
+   ],
+   "A.bl": [
+    8.6,
+    13.6,
+    23.3
+   ],
+   "A.br": [
+    8.6,
+    -13.4,
+    23.8
+   ],
+   "A.r0": [
+    -21.5,
+    -0.2,
+    36.3
+   ],
+   "A.r1": [
+    8.6,
+    -0.2,
+    36.3
+   ],
+   "B.fl": [
+    8.6,
+    13.6,
+    24.1
+   ],
+   "B.fr": [
+    8.6,
+    -13.4,
+    24.1
+   ],
+   "B.bl": [
+    21.5,
+    13.6,
+    24.1
+   ],
+   "B.br": [
+    21.5,
+    -13.4,
+    24.1
+   ],
+   "d1.fl": [
+    -12.9,
+    -3.2,
+    28.8
+   ],
+   "d1.fr": [
+    -12.9,
+    -13.6,
+    28.8
+   ],
+   "d1.bl": [
+    1.1,
+    -3.2,
+    26.7
+   ],
+   "d1.br": [
+    1.1,
+    -13.6,
+    26.7
+   ],
+   "d1.r0": [
+    -6.8,
+    -13.6,
+    36.4
+   ],
+   "d1.r1": [
+    -6.8,
+    -3.2,
+    36.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1034,
+      490,
+      -22.0,
+      -13.9,
+      23.3
+     ],
+     [
+      799,
+      263,
+      -22.0,
+      -0.2,
+      36.5
+     ],
+     [
+      876,
+      672,
+      -24.7,
+      -3.3,
+      13.2
+     ],
+     [
+      583,
+      676,
+      -24.7,
+      12.0,
+      13.2
+     ]
+    ],
+    "edges": [
+     [
+      1006,
+      523,
+      1020,
+      849,
+      -18.5,
+      -12.7
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -21.2,
+     8.4,
+     -12.8,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.967,
+       36.73
+      ],
+      [
+       0.0,
+       -0.967,
+       36.5
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.1,
+     0.9,
+     0.8
+    ],
+    "note": "gable roof, mean miss 0.47 ft",
+    "from": "laser",
+    "base": 22.7,
+    "thick": 0.5
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     8.0,
+     20.7,
+     -12.7,
+     12.7
+    ],
+    "top": 24.07,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "note": "flat roof, mean miss 0.11 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "main",
+    "area": [
+     -17.7,
+     8.4,
+     -12.7,
+     12.7
+    ],
+    "top": 23.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay T",
+    "area": [
+     [
+      -17.2,
+      0.4
+     ],
+     [
+      -17.7,
+      0.4
+     ],
+     [
+      -21,
+      -3.6
+     ],
+     [
+      -21,
+      -9.3
+     ],
+     [
+      -17.9,
+      -12.6
+     ],
+     [
+      -17.2,
+      -12.6
+     ]
+    ],
+    "top": 23.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "cross gable",
+    "area": [
+     -16.5,
+     3.1,
+     -12.7,
+     -0.5
+    ],
+    "top": {
+     "planes": [
+      [
+       1.261,
+       0,
+       44.95
+      ],
+      [
+       -1.261,
+       0,
+       28.0
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0.7,
+     0,
+     1.1
+    ],
+    "from": "laser",
+    "base": 22.6,
+    "thick": 0.5
+   },
+   {
+    "type": "mass",
+    "name": "side bay R",
+    "area": [
+     [
+      -5.7,
+      -12.4
+     ],
+     [
+      -5.7,
+      -12.8
+     ],
+     [
+      -3.2,
+      -15.2
+     ],
+     [
+      4.9,
+      -15.1
+     ],
+     [
+      7.4,
+      -12.8
+     ],
+     [
+      7.4,
+      -12.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.25,
+       17.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay L",
+    "area": [
+     [
+      -10,
+      12.4
+     ],
+     [
+      -10,
+      12.8
+     ],
+     [
+      -5.6,
+      14.9
+     ],
+     [
+      -1,
+      14.9
+     ],
+     [
+      3.7,
+      12.8
+     ],
+     [
+      3.7,
+      12.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.25,
+       17.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -7.9,
+     -5.5,
+     -11.6,
+     -9.2
+    ],
+    "z": [
+     33,
+     40.6
+    ],
+    "material": "brick",
+    "from": "laser",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    }
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     5.1,
+     7.9,
+     4.9,
+     7.1
+    ],
+    "z": [
+     28,
+     37.7
+    ],
+    "material": "brick",
+    "from": "laser",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    }
+   },
+   {
+    "type": "block",
+    "name": "gable cornice",
+    "area": [
+     -22,
+     -20.8,
+     -13.5,
+     13.4
+    ],
+    "z": [
+     22.55,
+     23.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "gable band",
+    "area": [
+     -21.3,
+     -21.1,
+     -12.8,
+     12.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.967,
+       36.4
+      ],
+      [
+       0,
+       -0.967,
+       36.2
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "trim",
+    "overhang": 0,
+    "from": "photo",
+    "base": 23.2,
+    "thick": 0.05
+   },
+   {
+    "type": "mass",
+    "name": "gable field",
+    "area": [
+     -21.38,
+     -21.1,
+     -11.6,
+     11.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.967,
+       34.9
+      ],
+      [
+       0,
+       -0.967,
+       34.7
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "shingle",
+    "overhang": 0,
+    "from": "photo",
+    "base": 23.2,
+    "thick": 0.05
+   },
+   {
+    "type": "block",
+    "name": "corner bracket",
+    "area": [
+     -18.4,
+     -17.9,
+     -13.3,
+     -12.3
+    ],
+    "z": [
+     21.0,
+     22.9
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "vestibule",
+    "area": [
+     -24.2,
+     -17.5,
+     4.9,
+     11.9
+    ],
+    "top": 12.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch roof",
+    "area": [
+     -24.75,
+     -17.5,
+     -3.3,
+     12.3
+    ],
+    "z": [
+     12.3,
+     13.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch roof cover",
+    "area": [
+     -24.6,
+     -17.5,
+     -3.1,
+     12.1
+    ],
+    "z": [
+     13.2,
+     13.35
+    ],
+    "material": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch beam",
+    "area": [
+     -24.3,
+     -23.7,
+     -2.6,
+     11.95
+    ],
+    "z": [
+     11.5,
+     12.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch beam side",
+    "area": [
+     -24.0,
+     -20.5,
+     -2.6,
+     -2.0
+    ],
+    "z": [
+     11.5,
+     12.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "area": [
+     -24.3,
+     -17.5,
+     -2.6,
+     11.7
+    ],
+    "z": [
+     2.6,
+     3.0
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch base",
+    "area": [
+     -24.1,
+     -17.5,
+     -2.4,
+     11.6
+    ],
+    "z": [
+     "ground",
+     2.65
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vestibule skirt",
+    "area": [
+     -24.35,
+     -24.0,
+     4.6,
+     11.95
+    ],
+    "z": [
+     2.5,
+     3.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vestibule corner",
+    "area": [
+     -24.3,
+     -23.6,
+     11.3,
+     11.98
+    ],
+    "z": [
+     3.0,
+     11.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "vestibule jamb",
+    "area": [
+     -24.35,
+     -23.8,
+     4.4,
+     5.2
+    ],
+    "z": [
+     3.0,
+     11.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch post",
+    "from": "photo",
+    "at": [
+     [
+      -24.0,
+      -2.3
+     ]
+    ],
+    "z": [
+     3.0,
+     11.5
+    ],
+    "d": 0.5,
+    "square": true,
+    "material": "trim"
+   },
+   {
+    "type": "column",
+    "name": "porch newel",
+    "from": "photo",
+    "at": [
+     [
+      -24.0,
+      0.7
+     ]
+    ],
+    "z": [
+     3.0,
+     6.4
+    ],
+    "d": 0.45,
+    "square": true,
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "porch spindles",
+    "from": "photo",
+    "line": [
+     [
+      -24.0,
+      4.3,
+      10.1
+     ],
+     [
+      -24.0,
+      -2.1,
+      10.1
+     ]
+    ],
+    "h": 1.35
+   },
+   {
+    "type": "rail",
+    "name": "porch rail",
+    "from": "photo",
+    "line": [
+     [
+      -24.0,
+      0.5,
+      3.0
+     ],
+     [
+      -24.0,
+      -2.1,
+      3.0
+     ]
+    ],
+    "h": 2.6
+   },
+   {
+    "type": "rail",
+    "name": "porch rail side",
+    "from": "photo",
+    "line": [
+     [
+      -23.8,
+      -2.3,
+      3.0
+     ],
+     [
+      -20.4,
+      -2.3,
+      3.0
+     ]
+    ],
+    "h": 2.6
+   },
+   {
+    "type": "rail",
+    "name": "deck rail front",
+    "from": "photo",
+    "line": [
+     [
+      -24.2,
+      11.8,
+      13.3
+     ],
+     [
+      -24.2,
+      -2.3,
+      13.3
+     ]
+    ],
+    "h": 2.8
+   },
+   {
+    "type": "rail",
+    "name": "deck rail right",
+    "from": "photo",
+    "line": [
+     [
+      -24.1,
+      -2.35,
+      13.3
+     ],
+     [
+      -20.3,
+      -2.35,
+      13.3
+     ]
+    ],
+    "h": 2.8
+   },
+   {
+    "type": "rail",
+    "name": "deck rail left",
+    "from": "photo",
+    "line": [
+     [
+      -24.1,
+      11.8,
+      13.3
+     ],
+     [
+      -17.7,
+      11.8,
+      13.3
+     ]
+    ],
+    "h": 2.8
+   },
+   {
+    "type": "column",
+    "name": "deck newels",
+    "from": "photo",
+    "at": [
+     [
+      -24.2,
+      11.8
+     ],
+     [
+      -24.2,
+      4.5
+     ],
+     [
+      -24.2,
+      -2.35
+     ]
+    ],
+    "z": [
+     13.3,
+     16.5
+    ],
+    "d": 0.45,
+    "square": true,
+    "material": "trim"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "from": "photo",
+    "wall": "front",
+    "at": -24.3,
+    "z": 3.0,
+    "span": [
+     1.0,
+     9.3
+    ],
+    "count": 5,
+    "run": 1.0,
+    "material": "deck"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail L",
+    "from": "photo",
+    "line": [
+     [
+      -24.4,
+      9.2,
+      3.0
+     ],
+     [
+      -28.2,
+      9.2,
+      0.5
+     ]
+    ],
+    "h": 2.7
+   },
+   {
+    "type": "rail",
+    "name": "stair rail R",
+    "from": "photo",
+    "line": [
+     [
+      -24.4,
+      1.1,
+      3.0
+     ],
+     [
+      -28.2,
+      1.1,
+      0.5
+     ]
+    ],
+    "h": 2.7
+   },
+   {
+    "type": "door",
+    "name": "front door 1",
+    "from": "photo",
+    "wall": "front",
+    "at": -24.2,
+    "box": [
+     5.4,
+     8.6,
+     3.3,
+     10.2
+    ],
+    "glass_from": 0.88
+   },
+   {
+    "type": "door",
+    "name": "front door 2",
+    "from": "photo",
+    "wall": "front",
+    "at": -17.7,
+    "box": [
+     1.0,
+     3.9,
+     3.1,
+     9.9
+    ],
+    "glass_from": 0.5
+   },
+   {
+    "type": "block",
+    "name": "bay board 1",
+    "area": [
+     -21.05,
+     -20.7,
+     -3.9,
+     -3.6
+    ],
+    "z": [
+     2.1,
+     22.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "bay board 2",
+    "area": [
+     -21.05,
+     -20.7,
+     -9.3,
+     -9.0
+    ],
+    "z": [
+     2.1,
+     22.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#cfc9a6",
+   "trim": "#d6d8da",
+   "frame": "#e4e4e2",
+   "door": "#4f5762",
+   "roof": "#8b8783",
+   "shingle": "#c9c6ad",
+   "brick": "#7a7674",
+   "deck": "#7d705f",
+   "metal": "#5f6d7e",
+   "stone": "#6c6a68"
+  },
+  "openings": [
+   {
+    "on": "front bay T",
+    "px": [
+     [
+      870,
+      538,
+      938,
+      638
+     ],
+     [
+      878,
+      710,
+      951,
+      818
+     ],
+     [
+      965,
+      539,
+      1003,
+      638
+     ],
+     [
+      975,
+      710,
+      1009,
+      822
+     ],
+     [
+      794,
+      538,
+      841,
+      640
+     ],
+     [
+      809,
+      726,
+      849,
+      818
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front main",
+    "px": [
+     [
+      698,
+      538,
+      756,
+      650
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "bay T",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#6c6a68"
+   },
+   {
+    "on": "bay T",
+    "z": [
+     2.1,
+     2.6
+    ],
+    "color": "#d6d8da"
+   },
+   {
+    "on": "bay T",
+    "z": [
+     4.2,
+     4.7
+    ],
+    "color": "#d6d8da"
+   },
+   {
+    "on": "bay T",
+    "z": [
+     12.6,
+     13.2
+    ],
+    "color": "#d6d8da"
+   },
+   {
+    "on": "bay T",
+    "z": [
+     14.6,
+     15.1
+    ],
+    "color": "#d6d8da"
+   },
+   {
+    "on": "bay T",
+    "z": [
+     21.4,
+     24
+    ],
+    "color": "#d6d8da"
+   },
+   {
+    "on": "main",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#6c6a68"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#6c6a68"
+   },
+   {
+    "on": "side bay R",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#6c6a68"
+   },
+   {
+    "on": "side bay L",
+    "z": [
+     -5,
+     2.1
+    ],
+    "color": "#6c6a68"
+   },
+   {
+    "on": "vestibule",
+    "z": [
+     -5,
+     2.5
+    ],
+    "color": "#6c6a68"
+   }
+  ],
+  "blank": [
+   "front vestibule",
+   "left vestibule",
+   "right vestibule",
+   "back vestibule"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

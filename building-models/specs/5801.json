@@ -1,0 +1,1149 @@
+{
+ "address": "137-139 Thorndike St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5801,
+ "lot": "25-23",
+ "building_id": "458-30",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768471.1358468949,
+   2960251.2108073505
+  ],
+  "x_axis_deg": 80.65050933981703,
+  "z0_navd88_ft": 20.73486666666646
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1278.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:38:46 GMT",
+    "sha256": "9bd7abfb5f890b6ba783fb90a24b8a631ddfdbf998c64b563c5b93560410234d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1278",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE THREE FAM"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "4158"
+     ],
+     [
+      "Year Built",
+      "1850"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1083,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.05,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1083,
+   "covered": 1.0,
+   "median_ft": 0.63,
+   "bias_ft": -0.63,
+   "within_1ft": 0.969,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1449,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 30,
+   "photo": 55,
+   "guess": 88
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.6763006784890685,
+    -1.366557314074036,
+    1.7152544321629128,
+    -48.52572184147265,
+    19.686790807186053,
+    7.305876153542175,
+    1142.0615911823782
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 14.332051095351813,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "137-139 Thorndike St",
+  "notes": [
+   "Match: the door in the photo shows 139, and the record is 137-139 Thorndike Street. Laser returns match the photo in four ways: a flat roof about 34 ft up, a steep front third floor over a gutter at 26 ft, two wide dormers, and a gabled hood 15 ft up between low brick walls.",
+   "The camera was solved from the gutter corner, a dormer roof corner, two hood corners and the rear roof corner, all from laser returns, plus three wall corners. Median miss is 14 px of 1600. The lens bends straight lines by several pixels, so parts near the photo's edge can be up to 1 ft off.",
+   "Checked after the solve: the sills and heads of the five lower windows line up to within 0.6 ft.",
+   "The two low objects on the roof are known only from the laser and are not identified."
+  ],
+  "unresolved": [
+   "A red tree hides the right half of the upper floors. The right dormer's roof is measured. Its windows and the two upper windows at far right are guesses. Of the fourth upper window only the right side shows.",
+   "The front door sits back in a recess. It is drawn on the wall line. The steps are hidden by a car and drawn as a ramp between the measured low walls.",
+   "The left wall is seen almost edge on. One window on each of the lower two floors is placed from its trim, good to about 2 ft. The other windows there are guesses. A drainpipe on that wall is left out.",
+   "The right and back walls are not visible. Their windows and the rear deck door are guesses. The rear deck, its rail height, steps, landings and door cover are from the laser. The deck posts and landing rails are guesses.",
+   "The chain link fence and the scrolled brackets are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.3,
+    17.5,
+    33.5
+   ],
+   "A.fr": [
+    -23.3,
+    -16.0,
+    33.5
+   ],
+   "A.bl": [
+    17.2,
+    17.5,
+    33.5
+   ],
+   "A.br": [
+    17.2,
+    -16.0,
+    33.5
+   ],
+   "B.fl": [
+    17.2,
+    4.5,
+    33.3
+   ],
+   "B.fr": [
+    17.2,
+    -13.5,
+    33.3
+   ],
+   "B.bl": [
+    27.2,
+    4.5,
+    32.8
+   ],
+   "B.br": [
+    27.2,
+    -13.5,
+    32.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      276,
+      113,
+      -23.8,
+      17.5,
+      26.1
+     ],
+     [
+      737,
+      16,
+      -23.9,
+      4.2,
+      33.5
+     ],
+     [
+      740,
+      585,
+      -25.8,
+      7.2,
+      14.9
+     ],
+     [
+      674,
+      622,
+      -23,
+      7.2,
+      14.9
+     ],
+     [
+      161,
+      462,
+      17.4,
+      17.7,
+      33.7
+     ]
+    ],
+    "edges": [
+     [
+      263,
+      199,
+      206,
+      1100,
+      -23.0,
+      17.2
+     ],
+     [
+      169,
+      480,
+      123,
+      1079,
+      17.1,
+      17.2
+     ],
+     [
+      1246,
+      738,
+      1276,
+      972,
+      -23.0,
+      -15.3
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -23.0,
+     17.1,
+     -15.3,
+     17
+    ],
+    "top": 25.6,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0,
+    "note": "lower two floors, walls about 0.6 ft inside the roof edge",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front gutter",
+    "area": [
+     -23.8,
+     -23.0,
+     -15.9,
+     17.5
+    ],
+    "z": [
+     25.3,
+     26.1
+    ],
+    "material": "trim",
+    "note": "height and line from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front soffit board",
+    "area": [
+     -23.2,
+     -23.0,
+     -15.3,
+     17
+    ],
+    "z": [
+     24.6,
+     25.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     17,
+     27,
+     -12.2,
+     4.1
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.07,
+       0,
+       34.65
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.4,
+     0.3,
+     0.4
+    ],
+    "note": "rear part, plane from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "side landing lower",
+    "area": [
+     17.6,
+     23.5,
+     -13.8,
+     -12.2
+    ],
+    "z": [
+     16.6,
+     16.9
+    ],
+    "material": "deck",
+    "note": "narrow platform, laser returns at 16.9 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "side landing upper",
+    "area": [
+     17.6,
+     23.5,
+     -13.8,
+     -12.2
+    ],
+    "z": [
+     26.7,
+     27
+    ],
+    "material": "deck",
+    "note": "narrow platform, laser returns at 27 ft",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "side landing lower rail",
+    "line": [
+     [
+      17.7,
+      -13.7,
+      16.9
+     ],
+     [
+      23.4,
+      -13.7,
+      16.9
+     ]
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "side landing upper rail",
+    "line": [
+     [
+      17.7,
+      -13.7,
+      27
+     ],
+     [
+      23.4,
+      -13.7,
+      27
+     ]
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "area": [
+     27,
+     38.6,
+     -12.2,
+     3.4
+    ],
+    "z": [
+     12.9,
+     13.5
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear deck posts",
+    "at": [
+     [
+      38.2,
+      -11.8
+     ],
+     [
+      38.2,
+      -4.4
+     ],
+     [
+      38.2,
+      3
+     ]
+    ],
+    "d": 0.45,
+    "z": [
+     -1.2,
+     12.9
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear door cover",
+    "area": [
+     27,
+     28.4,
+     -7.2,
+     0.7
+    ],
+    "z": [
+     21.4,
+     21.7
+    ],
+    "material": "trim",
+    "note": "small cover above the deck, laser returns at 21.6 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 1",
+    "area": [
+     -2.6,
+     0,
+     3.3,
+     5
+    ],
+    "z": [
+     34,
+     35.5
+    ],
+    "material": "metal",
+    "note": "low object on the roof, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "roof object 2",
+    "area": [
+     4.8,
+     7.5,
+     -10,
+     -5.5
+    ],
+    "z": [
+     34,
+     35.9
+    ],
+    "material": "metal",
+    "note": "low object on the roof, not identified",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry hood",
+    "area": [
+     -25.8,
+     -23.0,
+     -0.4,
+     7.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.36,
+       14.9
+      ],
+      [
+       0,
+       -0.36,
+       17.45
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": 0,
+    "base": 14.2,
+    "note": "gable hood, 15 ft at its sides and 16.1 ft at the ridge in the laser",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer left",
+    "area": [
+     -22.95,
+     -19,
+     5.3,
+     12.6
+    ],
+    "top": {
+     "planes": [
+      [
+       0.063,
+       0,
+       35.05
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.8,
+     0.8
+    ],
+    "base": 25.9,
+    "note": "roof edge from laser returns, face from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer right",
+    "area": [
+     -22.95,
+     -19,
+     -10.2,
+     -3
+    ],
+    "top": {
+     "planes": [
+      [
+       0.063,
+       0,
+       35.05
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0,
+     0.7,
+     0.7
+    ],
+    "base": 25.9,
+    "note": "roof edge from laser returns. Leaves hide it in the photo",
+    "from": "laser"
+   },
+   {
+    "type": "windows",
+    "name": "dormer right windows",
+    "wall": "front",
+    "at": -22.95,
+    "centers": [
+     -5.2,
+     -8
+    ],
+    "width": 2.1,
+    "z": [
+     27.9,
+     32.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail back",
+    "line": [
+     [
+      38.4,
+      -12,
+      13.5
+     ],
+     [
+      38.4,
+      3.2,
+      13.5
+     ]
+    ],
+    "h": 3.6,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail left",
+    "line": [
+     [
+      27.4,
+      3.2,
+      13.5
+     ],
+     [
+      38.4,
+      3.2,
+      13.5
+     ]
+    ],
+    "h": 3.6,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "rear deck rail right",
+    "line": [
+     [
+      27.4,
+      -12,
+      13.5
+     ],
+     [
+      38.4,
+      -12,
+      13.5
+     ]
+    ],
+    "h": 3.6,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear door steps",
+    "area": [
+     27,
+     30.4,
+     -6,
+     -0.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       15.8
+      ],
+      [
+       -0.75,
+       0,
+       37.1
+      ]
+     ]
+    },
+    "material": "deck",
+    "roof": "deck",
+    "overhang": 0,
+    "base": 13.4,
+    "note": "steps from the rear door down to the deck, laser returns 15.8 to 14.1 ft, drawn as a ramp",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry wall left",
+    "area": [
+     -27.3,
+     -23.0,
+     5.3,
+     6.2
+    ],
+    "z": [
+     "ground",
+     4.3
+    ],
+    "material": "brick",
+    "note": "low brick wall beside the steps, laser returns at 4.3 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry wall right",
+    "area": [
+     -27.3,
+     -23.0,
+     0.6,
+     1.5
+    ],
+    "z": [
+     "ground",
+     4.3
+    ],
+    "material": "brick",
+    "note": "low brick wall beside the steps, laser returns at 4.3 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "entry steps",
+    "area": [
+     -25.8,
+     -23.0,
+     1.5,
+     5.3
+    ],
+    "top": {
+     "planes": [
+      [
+       1.2,
+       0,
+       32.1
+      ],
+      [
+       0,
+       0,
+       4.4
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "brick",
+    "overhang": 0,
+    "base": 0.5,
+    "note": "steps between the low walls, hidden by a parked car, drawn as a ramp",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry post left",
+    "area": [
+     -23.35,
+     -23.0,
+     5.6,
+     6.2
+    ],
+    "z": [
+     4.3,
+     14.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry post right",
+    "area": [
+     -23.35,
+     -23.0,
+     0.9,
+     1.5
+    ],
+    "z": [
+     4.3,
+     14.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry head",
+    "area": [
+     -23.25,
+     -23.0,
+     1.5,
+     5.6
+    ],
+    "z": [
+     12.6,
+     14.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -23.0,
+    "box": [
+     2.6,
+     5.5,
+     4.5,
+     10.9
+    ],
+    "glass_from": 0.6,
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "front door light",
+    "wall": "front",
+    "at": -23.0,
+    "centers": [
+     3.55
+    ],
+    "width": 2.8,
+    "z": [
+     11.2,
+     12.4
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "mansard front",
+    "area": [
+     -23.0,
+     17.1,
+     -15.3,
+     17
+    ],
+    "top": {
+     "planes": [
+      [
+       0.063,
+       0,
+       35.07
+      ],
+      [
+       -0.063,
+       0,
+       34.72
+      ],
+      [
+       5,
+       0,
+       141.05
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     0.6,
+     0.6
+    ],
+    "base": 25.5,
+    "note": "third floor: steep slope on the front only, side walls go straight up. Planes from laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard face",
+    "area": [
+     -23.0,
+     -21.2,
+     -15.3,
+     17
+    ],
+    "top": {
+     "planes": [
+      [
+       0.063,
+       0,
+       35
+      ],
+      [
+       5,
+       0,
+       141.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "wood",
+    "overhang": 0,
+    "base": 25.5,
+    "note": "clapboards on the steep front slope",
+    "from": "laser"
+   },
+   {
+    "type": "windows",
+    "name": "upper window over the door",
+    "wall": "front",
+    "at": -23.0,
+    "centers": [
+     4.1
+    ],
+    "width": 2.6,
+    "z": [
+     16.4,
+     22.3
+    ],
+    "note": "both sides, head and sill show between the leaves",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "upper window fourth",
+    "wall": "front",
+    "at": -23.0,
+    "centers": [
+     -1.2
+    ],
+    "width": 2.6,
+    "z": [
+     16.4,
+     22.3
+    ],
+    "note": "only its right side shows between the leaves",
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "upper windows right",
+    "wall": "front",
+    "at": -23.0,
+    "centers": [
+     -6.6,
+     -11.9
+    ],
+    "width": 2.6,
+    "z": [
+     16.4,
+     22.3
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "left wall window upper",
+    "wall": "left",
+    "at": 17,
+    "centers": [
+     -1.5
+    ],
+    "width": 2.7,
+    "z": [
+     17.3,
+     23.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "left wall window lower",
+    "wall": "left",
+    "at": 17,
+    "centers": [
+     -1.5
+    ],
+    "width": 2.7,
+    "z": [
+     6.4,
+     12.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "windows",
+    "name": "left wall windows upper guess",
+    "wall": "left",
+    "at": 17,
+    "centers": [
+     -14,
+     11
+    ],
+    "width": 2.7,
+    "z": [
+     17.3,
+     23.1
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "windows",
+    "name": "left wall windows lower guess",
+    "wall": "left",
+    "at": 17,
+    "centers": [
+     -14,
+     11
+    ],
+    "width": 2.7,
+    "z": [
+     6.4,
+     12.1
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "rear deck door",
+    "wall": "back",
+    "at": 27,
+    "box": [
+     -4.8,
+     -1.6,
+     15.8,
+     21.299999999999997
+    ],
+    "glass_from": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#7f9fb8",
+   "trim": "#dfe0ea",
+   "frame": "#dfe0ea",
+   "door": "#cfd6dc",
+   "brick": "#7c463d",
+   "roof": "#777a80",
+   "deck": "#8c8378",
+   "metal": "#8f9296"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      332,
+      287,
+      444,
+      533
+     ],
+     [
+      546,
+      330,
+      649,
+      555
+     ],
+     [
+      315,
+      710,
+      439,
+      992
+     ],
+     [
+      548,
+      721,
+      666,
+      978
+     ],
+     [
+      900,
+      736,
+      996,
+      948
+     ],
+     [
+      1052,
+      740,
+      1142,
+      934
+     ],
+     [
+      1175,
+      746,
+      1250,
+      924
+     ],
+     [
+      1086,
+      1044,
+      1148,
+      1111
+     ],
+     [
+      1206,
+      1028,
+      1252,
+      1072
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front dormer left",
+    "px": [
+     [
+      501,
+      5,
+      580,
+      164
+     ],
+     [
+      606,
+      42,
+      674,
+      188
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     1,
+     1
+    ],
+    "both": true
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     4.2
+    ],
+    "color": "#7c463d"
+   }
+  ],
+  "blank": [
+   "left A",
+   "left mansard front"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

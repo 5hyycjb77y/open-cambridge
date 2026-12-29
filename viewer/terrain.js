@@ -16,6 +16,7 @@ import { stageReuse } from "./dispose.js";
 import { finishNow } from "./slices.mjs";
 import { streetDirection } from "./entry.js";
 import { raisedAt, station, streetLevel } from "./harvard-deck.mjs";
+import pathGrade from "./greenway-grades.json" with { type: "json" };
 import { EAST, WEST, basinLevels } from "./river-level.mjs";
 
 const LATTICE = 25;         // ft between draped vertices
@@ -154,20 +155,29 @@ export function createTerrain(data, water = []) {
       return true;
     }
     const street = field.street = z.slice();
+    // Only apply the offline greenway fit on its original lattice.
+    // Keep z intact for water, the bed and the unillustrated view.
+    if (memorial && LATTICE === pathGrade.step && west === pathGrade.west && north === pathGrade.north &&
+        cols === pathGrade.cols && rows - padding === pathGrade.rows) {
+      for (const run of pathGrade.runs)
+        for (let n = 1; n < run.length; n++) street[run[0] + n - 1] = run[n] / 100;
+    }
     for (let j = 0; j < rows; j++) {
       const y = north - j * LATTICE;
       if (y > -7000 || y < -10300) continue;
       for (let i = 0; i < cols; i++) {
         const x = west + i * LATTICE, k = j * cols + i;
         if (x < WEST - 60 || x > 7000) continue;
-        if (memorial && x < EAST + 60) street[k] = basin.level(x, y, z[k]);
+        if (memorial && x < EAST + 60) street[k] = basin.level(x, y, street[k]);
         if (!avenue || x < 4400) continue;
         const [t, d] = station(x, y);
         if (t < -200 || t > 2340 || Math.abs(d) > 760) continue;
         // Ease the path up to the bridge approach over its last 250 ft.
         // The ramp reaches the deck before either study fades to water.
         const weight = memorial ? Math.max(0, Math.min(1, (x - 4775) / 250)) : 1;
-        street[k] += (streetLevel(x, y, sample) - street[k]) * weight * weight * (3 - 2 * weight);
+        // Fade back to the fitted path on the eastern shoulder.
+        const ground = memorial && t < 0 ? (a, b) => a === x && b === y ? street[k] : sample(a, b) : sample;
+        street[k] += (streetLevel(x, y, ground) - street[k]) * weight * weight * (3 - 2 * weight);
       }
     }
     field.paved = slopes(street);
@@ -237,8 +247,16 @@ function surface({ cols, rows, west, north, width, start }, x, y, z) {
 
 export function terrainSurface(field, basin) {
   const { west, north, cols, rows, width, start, z, natural } = field;
-  const levels = (x, y) => field.street !== z && ((field.memorial && basin.raised(x, y)) ||
-    (field.avenue && x > 4400 && y < -7100 && raisedAt(x, y))) ? field.street : z;
+  function levels(x, y) {
+    if (field.street === z) return z;
+    // The basin wall and Harvard Bridge have their own land / water
+    // boundaries. Elsewhere only the greenway changes the street grid.
+    if (field.memorial) {
+      if (x <= WEST || basin.raised(x, y)) return field.street;
+      if (x >= EAST && (!field.avenue || Math.abs(station(x, y)[1]) > 700)) return field.street;
+    }
+    return field.avenue && x > 4400 && y < -7100 && raisedAt(x, y) ? field.street : z;
+  }
   return {
     data: { grid: { west, north } },
     enabled: true,
@@ -251,7 +269,8 @@ export function terrainSurface(field, basin) {
     // the mask on the same diagonals as the clipped surface.
     floorAt(x, y) {
       const cover = field.waterMask ? surface(field, x, y, field.waterMask) : 0;
-      return surface(field, x, y, z) - .27 - (4.65 - .27) * cover;
+      const base = surface(field, x, y, z) - .27 - (4.65 - .27) * cover;
+      return field.memorial && cover < 1 ? Math.min(base, surface(field, x, y, field.street) - .27) : base;
     },
     // The river itself, which runs on under the bridge.
     waterAt(x, y) {

@@ -1,0 +1,1498 @@
+{
+ "address": "110 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5471,
+ "lot": "25-129",
+ "building_id": "486-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768743.6976783636,
+   2960004.6561260675
+  ],
+  "x_axis_deg": -8.623503934751373,
+  "z0_navd88_ft": 26.64036666666668
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1366.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:44:17 GMT",
+    "sha256": "b83d4f86cd9da6106dd60f0496ab57315ae9f782eda8d3ac8c7e5db4e7e97134"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/1368.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:48:10 GMT",
+    "sha256": "5a7ad47e812b1ceb9a9ded9bdc565d2bb2db02c6a178fbda95cbda36c7d56561"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1368.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:21:07 GMT",
+    "sha256": "c8db67ccf83a53083479d7fa69f3171c5d4f3bfbe60ee997673a9ce630160e3d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1366",
+    "exterior": [
+     [
+      "Style",
+      "ROW-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Flat"
+     ],
+     [
+      "Roof Material",
+      "Tar Gravel"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1110"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1479,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 0.995,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1479,
+   "covered": 0.999,
+   "median_ft": 0.12,
+   "bias_ft": 0.11,
+   "within_1ft": 0.995,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1544,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 46,
+   "guess": 69,
+   "photo": 67
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8632320287352947,
+    -1.1826972704763916,
+    1.5112569654064165,
+    -45.00912203499948,
+    24.656450673700398,
+    5.235795129131266,
+    1523.657662381987
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.205005215302621,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "110 Fifth St",
+  "notes": [
+   "Match: this row is a terrace of three houses. The blue house carries the number 110. The photos show three second floor bays, a rowhouse end wall and a gutter line that agree with the three bays on the City outline and with the eave at 24.2 ft and roof edge at 26.6 ft in the 2021 laser.",
+   "The saved camera is photo-0 (110, blue, and the left side of the middle house). The right house and the rest of the middle house are read from photo-1 (2019) and photo-2 (2021). Their cameras were solved separately from City and laser corners, to about 4 px, and agree with photo-0 within about half a foot on wall heights. Their windows are entered in feet because the kit cannot draw photos of different sizes together.",
+   "Entry doors, basement windows and the transom are entered in feet, read from the photos at the wall plane. The right house entry is about 6 ft deep, read from the far edge of its side wall."
+  ],
+  "unresolved": [
+   "The back and the open right side are not in the photos. Windows and materials there are guesses. The left side faces a narrow gap and is left plain because it is unseen, not known to be blank.",
+   "The three entries are recessed stairs. Recess depth, door size and step count are guesses.",
+   "The right slanted side of the blue bay is not visible in photo-0 and repeats the front window height. The middle house basement window nearest the door is copied from its neighbor.",
+   "The roof over the rear deck at right is 12.2 ft in the laser. Its posts and the deck structure are guesses.",
+   "The window air conditioner on the right house, the wood brackets under the blue cornice and the wall wiring are left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.7,
+    23.1,
+    26.5
+   ],
+   "A.fr": [
+    -16.7,
+    -24.9,
+    26.5
+   ],
+   "A.bl": [
+    15.3,
+    23.1,
+    24.6
+   ],
+   "A.br": [
+    15.3,
+    -24.9,
+    24.6
+   ],
+   "A.r0": [
+    -14.3,
+    -24.9,
+    26.5
+   ],
+   "A.r1": [
+    -14.3,
+    23.1,
+    26.5
+   ],
+   "B.fl": [
+    15.3,
+    21.1,
+    24.0
+   ],
+   "B.fr": [
+    15.3,
+    9.1,
+    24.0
+   ],
+   "B.bl": [
+    25.3,
+    21.1,
+    23.5
+   ],
+   "B.br": [
+    25.3,
+    9.1,
+    23.5
+   ],
+   "c1.fl": [
+    1.4,
+    22.9,
+    28.2
+   ],
+   "c1.fr": [
+    1.4,
+    17.9,
+    28.2
+   ],
+   "c1.bl": [
+    5.1,
+    22.9,
+    28.2
+   ],
+   "c1.br": [
+    5.1,
+    17.9,
+    28.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      496,
+      27,
+      -16.0,
+      22.9,
+      26.5
+     ],
+     [
+      492,
+      84,
+      -17.0,
+      23.1,
+      24.2
+     ],
+     [
+      687,
+      22,
+      -19.8,
+      19.8,
+      24.3
+     ],
+     [
+      1122,
+      76,
+      -19.8,
+      10.3,
+      24.3
+     ],
+     [
+      1066,
+      10,
+      -18.8,
+      10.8,
+      26.6
+     ],
+     [
+      1391,
+      41,
+      -19.1,
+      2.7,
+      26.6
+     ],
+     [
+      1413,
+      108,
+      -20.1,
+      3.2,
+      24.3
+     ]
+    ],
+    "edges": [
+     [
+      498,
+      160,
+      458,
+      1108,
+      -16.3,
+      22.9
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "low L",
+    "area": [
+     [
+      -16.5,
+      7.1
+     ],
+     [
+      -16.5,
+      19.2
+     ],
+     [
+      -12.6,
+      19.2
+     ],
+     [
+      -12.6,
+      22.2
+     ],
+     [
+      -16.5,
+      22.2
+     ],
+     [
+      -16.5,
+      22.9
+     ],
+     [
+      14.4,
+      22.9
+     ],
+     [
+      14.4,
+      7.1
+     ]
+    ],
+    "top": 13.1,
+    "material": "wood",
+    "roof": "wood",
+    "overhang": 0,
+    "note": "ground floor with a recessed entry; outline from the City, recess depth a guess",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "up L",
+    "area": [
+     -16.5,
+     14.4,
+     7.1,
+     22.9
+    ],
+    "base": 13,
+    "top": {
+     "planes": [
+      [
+       -0.067,
+       0,
+       25.59
+      ],
+      [
+       2.4,
+       0,
+       65.96
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.5,
+     0,
+     0
+    ],
+    "note": "low roof sloping to the back with a steep shingled front edge, both fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay L",
+    "area": [
+     [
+      -15,
+      20.7
+     ],
+     [
+      -16.3,
+      20.7
+     ],
+     [
+      -19.2,
+      19.1
+     ],
+     [
+      -19.2,
+      10.9
+     ],
+     [
+      -16.3,
+      9.4
+     ],
+     [
+      -15,
+      9.4
+     ]
+    ],
+    "base": 13.6,
+    "top": {
+     "planes": [
+      [
+       -0.067,
+       0,
+       25.59
+      ],
+      [
+       0.7589,
+       -2.2768,
+       84.3086
+      ],
+      [
+       2.4,
+       0.0,
+       71.72
+      ],
+      [
+       1.1993,
+       2.0788,
+       26.5347
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "second floor bay; outline from the City, underside from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps L",
+    "wall": "front",
+    "at": -13.7,
+    "z": 4.7,
+    "span": [
+     19.25,
+     22.15
+    ],
+    "count": 7,
+    "run": 0.52,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry landing L",
+    "area": [
+     -13.799999999999999,
+     -12.4,
+     19.2,
+     22.2
+    ],
+    "z": [
+     "ground",
+     4.7
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "entry door L",
+    "wall": "front",
+    "at": -12.6,
+    "box": [
+     19.45,
+     22.05,
+     4.8,
+     11.3
+    ],
+    "glass_from": 0.35,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "low C",
+    "area": [
+     [
+      -16.6,
+      -8.9
+     ],
+     [
+      -16.6,
+      3.2
+     ],
+     [
+      -12.6,
+      3.2
+     ],
+     [
+      -12.6,
+      5.7
+     ],
+     [
+      -16.6,
+      5.7
+     ],
+     [
+      -16.6,
+      7.1
+     ],
+     [
+      14.4,
+      7.1
+     ],
+     [
+      14.4,
+      -8.9
+     ]
+    ],
+    "top": 13.1,
+    "material": "shingle",
+    "roof": "shingle",
+    "overhang": 0,
+    "note": "ground floor with a recessed entry; outline from the City, recess depth a guess",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "up C",
+    "area": [
+     -16.6,
+     14.4,
+     -8.9,
+     7.1
+    ],
+    "base": 13,
+    "top": {
+     "planes": [
+      [
+       -0.067,
+       0,
+       25.59
+      ],
+      [
+       2.4,
+       0,
+       66.2
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.5,
+     0,
+     0
+    ],
+    "note": "low roof sloping to the back with a steep shingled front edge, both fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay C",
+    "area": [
+     [
+      -15,
+      4.8
+     ],
+     [
+      -16.4,
+      4.8
+     ],
+     [
+      -19.4,
+      2.6
+     ],
+     [
+      -19.4,
+      -4.8
+     ],
+     [
+      -16.4,
+      -6.4
+     ],
+     [
+      -15,
+      -6.4
+     ]
+    ],
+    "base": 14.0,
+    "top": {
+     "planes": [
+      [
+       -0.067,
+       0,
+       25.59
+      ],
+      [
+       1.4076,
+       -1.9439,
+       58.7136
+      ],
+      [
+       2.3998,
+       -0.0282,
+       72.527
+      ],
+      [
+       1.2235,
+       2.0647,
+       59.8581
+      ]
+     ]
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "second floor bay; outline from the City, underside from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps C",
+    "wall": "front",
+    "at": -13.7,
+    "z": 4.7,
+    "span": [
+     3.25,
+     5.65
+    ],
+    "count": 7,
+    "run": 0.52,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry landing C",
+    "area": [
+     -13.799999999999999,
+     -12.4,
+     3.2,
+     5.7
+    ],
+    "z": [
+     "ground",
+     4.7
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "entry door C",
+    "wall": "front",
+    "at": -12.6,
+    "box": [
+     3.45,
+     5.55,
+     4.8,
+     11.3
+    ],
+    "glass_from": 0.35,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "low R",
+    "area": [
+     [
+      -16.8,
+      -24.7
+     ],
+     [
+      -16.8,
+      -12.6
+     ],
+     [
+      -10.9,
+      -12.6
+     ],
+     [
+      -10.9,
+      -9.6
+     ],
+     [
+      -16.8,
+      -9.6
+     ],
+     [
+      -16.8,
+      -8.9
+     ],
+     [
+      14.4,
+      -8.9
+     ],
+     [
+      14.4,
+      -24.7
+     ]
+    ],
+    "top": 13.1,
+    "material": "panel",
+    "roof": "panel",
+    "overhang": 0,
+    "note": "ground floor with a recessed entry; outline from the City, recess depth a guess",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "up R",
+    "area": [
+     -16.8,
+     14.4,
+     -24.7,
+     -8.9
+    ],
+    "base": 13,
+    "top": {
+     "planes": [
+      [
+       -0.067,
+       0,
+       25.59
+      ],
+      [
+       2.4,
+       0,
+       66.67999999999999
+      ]
+     ]
+    },
+    "material": "panel",
+    "roof": "roof",
+    "overhang": [
+     0.8,
+     0.5,
+     0,
+     0
+    ],
+    "note": "low roof sloping to the back with a steep shingled front edge, both fitted to laser returns",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay R",
+    "area": [
+     [
+      -15,
+      -11.1
+     ],
+     [
+      -16.6,
+      -11.1
+     ],
+     [
+      -19.3,
+      -12.9
+     ],
+     [
+      -19.3,
+      -20.2
+     ],
+     [
+      -16.6,
+      -21.9
+     ],
+     [
+      -15,
+      -21.9
+     ]
+    ],
+    "base": 13.8,
+    "top": {
+     "planes": [
+      [
+       -0.067,
+       0,
+       25.59
+      ],
+      [
+       1.1993,
+       -2.0788,
+       22.7368
+      ],
+      [
+       2.4,
+       0.0,
+       72.44
+      ],
+      [
+       1.4993,
+       1.8741,
+       93.5037
+      ]
+     ]
+    },
+    "material": "panel",
+    "roof": "roof",
+    "overhang": 0.6,
+    "note": "second floor bay; outline from the City, underside from the photo",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "entry steps R",
+    "wall": "front",
+    "at": -12.0,
+    "z": 4.7,
+    "span": [
+     -12.549999999999999,
+     -9.65
+    ],
+    "count": 7,
+    "run": 0.78,
+    "material": "brick",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "entry landing R",
+    "area": [
+     -12.1,
+     -10.700000000000001,
+     -12.6,
+     -9.6
+    ],
+    "z": [
+     "ground",
+     4.7
+    ],
+    "material": "brick",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "entry door R",
+    "wall": "front",
+    "at": -10.9,
+    "box": [
+     -12.35,
+     -9.75,
+     4.8,
+     11.3
+    ],
+    "glass_from": 0.35,
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     14.2,
+     24.9,
+     9.4,
+     20.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.049,
+       0,
+       24.68
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B side",
+    "area": [
+     14.2,
+     19,
+     6.6,
+     9.6
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.05,
+       0,
+       24.15
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear entry",
+    "area": [
+     14.2,
+     19.4,
+     -14.4,
+     -11.2
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.12,
+       0,
+       9.0
+      ]
+     ]
+    },
+    "material": "panel",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "low lean-to at 6.6 to 7.3 ft in the laser; the draft had it full height",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear deck C",
+    "area": [
+     15.1,
+     20.2,
+     -6.8,
+     -1.9
+    ],
+    "z": [
+     "ground",
+     4.4
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "rear deck steps C",
+    "wall": "back",
+    "at": 20.2,
+    "z": 4.4,
+    "span": [
+     -6.8,
+     -2.9
+    ],
+    "count": 7,
+    "run": 0.95,
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear deck R",
+    "area": [
+     14.4,
+     30.8,
+     -24.6,
+     -14.8
+    ],
+    "z": [
+     3.4,
+     4.3
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear deck roof R",
+    "area": [
+     14.4,
+     18.4,
+     -21.6,
+     -17.4
+    ],
+    "z": [
+     11.7,
+     12.2
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "rear deck posts R",
+    "at": [
+     [
+      18,
+      -21.3
+     ],
+     [
+      18,
+      -17.7
+     ]
+    ],
+    "d": 0.4,
+    "z": [
+     4.2,
+     11.8
+    ],
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "rear deck legs R",
+    "area": [
+     29.9,
+     30.7,
+     -24.5,
+     -14.9
+    ],
+    "z": [
+     "ground",
+     3.5
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     1.6,
+     4.2,
+     18.2,
+     22.2
+    ],
+    "z": [
+     23,
+     28
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     -10.4,
+     -8.4,
+     -9.5,
+     -7.3
+    ],
+    "z": [
+     23,
+     31.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 3",
+    "area": [
+     6.7,
+     8.8,
+     -9.5,
+     -7.3
+    ],
+    "z": [
+     23,
+     30.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 4",
+    "area": [
+     6.2,
+     8.6,
+     -24.6,
+     -22.9
+    ],
+    "z": [
+     23,
+     30.3
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.3,
+     "out": 0.1
+    },
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "transom L",
+    "wall": "front",
+    "at": -12.6,
+    "box": [
+     19.6,
+     21.9,
+     11.6,
+     12.4
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "back upper",
+    "wall": "back",
+    "at": 14.4,
+    "centers": [
+     -22,
+     -15.5,
+     -5,
+     2
+    ],
+    "width": 2.7,
+    "z": [
+     17,
+     21.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "rear wing back",
+    "wall": "back",
+    "at": 24.9,
+    "centers": [
+     12.5,
+     17.8
+    ],
+    "width": 2.7,
+    "z": [
+     17,
+     21.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right upper",
+    "wall": "right",
+    "at": -24.7,
+    "centers": [
+     -8,
+     6
+    ],
+    "width": 2.7,
+    "z": [
+     17,
+     21.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right lower",
+    "wall": "right",
+    "at": -24.7,
+    "centers": [
+     -8,
+     6
+    ],
+    "width": 2.7,
+    "z": [
+     7,
+     11.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back lower",
+    "wall": "back",
+    "at": 14.4,
+    "centers": [
+     -9.8,
+     -5,
+     2
+    ],
+    "width": 2.7,
+    "z": [
+     7.4,
+     12.2
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "bay C window 1",
+    "wall": "front",
+    "at": -19.4,
+    "box": [
+     -3.8,
+     -0.5,
+     16.7,
+     22.1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "middle lower window 1",
+    "wall": "front",
+    "at": -16.6,
+    "box": [
+     -2.9,
+     0.4,
+     6.8,
+     12.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "middle lower window 2",
+    "wall": "front",
+    "at": -16.6,
+    "box": [
+     -7.6,
+     -4.2,
+     6.8,
+     12.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "bay R window 1",
+    "wall": "front",
+    "at": -19.3,
+    "box": [
+     -18.1,
+     -15.1,
+     16.5,
+     21.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "picture window",
+    "wall": "front",
+    "at": -16.8,
+    "box": [
+     -23.1,
+     -14.2,
+     8.2,
+     12.5
+    ],
+    "panes": 2,
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement L1",
+    "wall": "front",
+    "at": -16.5,
+    "box": [
+     13.5,
+     16.4,
+     1.6,
+     3.0
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement L2",
+    "wall": "front",
+    "at": -16.5,
+    "box": [
+     8.2,
+     11.0,
+     1.6,
+     3.0
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement C1",
+    "wall": "front",
+    "at": -16.6,
+    "box": [
+     -2.6,
+     -0.1,
+     1.2,
+     3.9
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "basement C2",
+    "wall": "front",
+    "at": -16.6,
+    "box": [
+     -7.0,
+     -4.6,
+     1.2,
+     3.9
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement R1",
+    "wall": "front",
+    "at": -16.8,
+    "box": [
+     -17.4,
+     -14.7,
+     0.6,
+     3.7
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "basement R2",
+    "wall": "front",
+    "at": -16.8,
+    "box": [
+     -22.4,
+     -19.6,
+     0.6,
+     3.7
+    ],
+    "from": "photo"
+   }
+  ],
+  "colors": {
+   "wood": "#6f8298",
+   "shingle": "#cf9a70",
+   "trim": "#e9e8e4",
+   "frame": "#e9e8e4",
+   "door": "#33302f",
+   "roof": "#4b4b4e",
+   "panel": "#dcebe0",
+   "brick": "#7e4a45",
+   "deck": "#8c7f70"
+  },
+  "openings": [
+   {
+    "on": "front bay L",
+    "px": [
+     [
+      812,
+      170,
+      988,
+      437
+     ],
+     [
+      618,
+      178,
+      702,
+      463
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front low L",
+    "px": [
+     [
+      810,
+      652,
+      1003,
+      945
+     ],
+     [
+      1031,
+      656,
+      1228,
+      943
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front bay C",
+    "px": [
+     [
+      1305,
+      219,
+      1422,
+      507
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "low L",
+    "z": [
+     -5,
+     3.2
+    ],
+    "color": "#7e4a45"
+   },
+   {
+    "on": "low L",
+    "z": [
+     3.2,
+     3.9
+    ],
+    "color": "#e4e3dc"
+   },
+   {
+    "on": "bay L",
+    "z": [
+     13.5,
+     14.2
+    ],
+    "color": "#e4e3dc"
+   },
+   {
+    "on": "up L",
+    "z": [
+     22.8,
+     25
+    ],
+    "color": "#e4e3dc",
+    "wall": "front"
+   },
+   {
+    "on": "bay L",
+    "z": [
+     22.8,
+     25
+    ],
+    "color": "#e4e3dc"
+   },
+   {
+    "on": "low C",
+    "z": [
+     -5,
+     4.2
+    ],
+    "color": "#928b95"
+   },
+   {
+    "on": "up C",
+    "z": [
+     23.5,
+     25
+    ],
+    "color": "#e4e3dc",
+    "wall": "front"
+   },
+   {
+    "on": "bay C",
+    "z": [
+     23.5,
+     25
+    ],
+    "color": "#e4e3dc"
+   },
+   {
+    "on": "low R",
+    "z": [
+     -5,
+     3.9
+    ],
+    "color": "#7e4a45"
+   }
+  ],
+  "blank": [
+   "left low L",
+   "left low C",
+   "right low C"
+  ],
+  "stoop": false,
+  "fill": true
+ }
+}

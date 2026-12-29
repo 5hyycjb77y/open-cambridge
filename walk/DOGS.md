@@ -1,6 +1,6 @@
 # Walking with dogs
 
-Open Walk on foot and choose **Character → Walk with a dog**. Pick a Black Lab, Golden retriever, Goldendoodle or Corgi. **No dog** is the default. **Undo changes** restores the prior selection, and **Surprise me** keeps the dog. This choice lives alongside the wardrobe in browser storage. Links made before the companion field still work.
+Open Walk on foot and choose **Character → Walk with a dog**. Pick a Black Lab, Golden retriever, Goldendoodle or Corgi. **No dog** is the default. **Undo changes** restores the prior selection, and **Surprise me** keeps the dog. This choice lives alongside the wardrobe in browser storage. Links made before the companion field still work. In Meet up, other players see your outfit. Your dog stays local so older browsers can still read the outfit.
 
 In third person the lead runs from the animated left palm to the collar. First person moves the dog ahead. Look down slightly to see the whole dog. Riding, driving, flying and analytical views hide it. Returning to a walk brings it back. Passing dogs belong to the Simulated street life layer. They stay with the same walkers when the view changes.
 
@@ -18,4 +18,4 @@ The [active breed counts](https://data.cambridgema.gov/resource/sckh-3xyx.json?$
 
 Each animal uses one indexed mesh. Joint motion follows distance traveled and the paws return in diagonal pairs. The coat pattern stays attached to the mesh. One shared batch draws all leads with a sag that decreases as the dog moves farther away. Another draws soft contact shadows. The player's companion has priority. Mobile and desktop cap the total at three and six respectively. At distance, passing dogs use simplified models. The lead adjusts near mapped obstacles, but dogs can still intersect small objects, people, steep curbs or steps. The dog briefly disappears where no clear placement fits.
 
-Test with `node --test viewer/{walk-dogs,walker,streetside-life,links}.test.mjs`. Rebuild from the repository root with `python3.13 street_build.py`, `node viewer/circuit-build.mjs` and `python3.13 memorial_build.py`. Circuit and Memorial share the figure source.
+Test with `node --test viewer/{walk-dogs,walker,streetside-life,links,multiplayer}.test.mjs`. Rebuild from the repository root with `python3.13 street_build.py`, `node viewer/circuit-build.mjs` and `python3.13 memorial_build.py`. Circuit and Memorial share the figure source.

@@ -4,6 +4,7 @@
 import { strideLength } from "./walker-gait.mjs";
 
 export const RANGE = 13.5; // ft from the character to the camera on open ground
+export const SHOULDER = 1.3;
 const NEAREST = 2.6; // ft. Closer than this the character would fill the view.
 const FAR = 30; // ft in one frame is a new place, not a step
 const KEY = "open-cambridge-walker-v1";
@@ -27,7 +28,7 @@ const shoes = [["Cream", 0xe6e3d9], ["Black", 0x1e2228], ["Leather", 0x7e5946], 
 export const dogOptions = [["none","No dog"],["lab","Black Lab"],["golden","Golden retriever"],
   ["doodle","Goldendoodle"],["corgi","Corgi"]];
 
-export const choices = [
+const outfit = [
   { key: "body", label: "Gender", options: [["woman", "Woman"], ["man", "Man"], ["nonbinary", "Nonbinary"]] },
   { key: "skin", label: "Skin", colors: skins },
   { key: "hair", label: "Hair", options: [["short", "Short"], ["long", "Long"], ["ponytail", "Ponytail"],
@@ -43,6 +44,10 @@ export const choices = [
   { key: "extras", label: "Extras", toggles: [["backpack", "Backpack"], ["scarf", "Scarf"],
     ["headphones", "Headphones"], ["beard", "Beard"], ["belt", "Belt"]] },
   { key: "extraColor", label: "Accessory color", colors: cloth },
+];
+
+export const choices = [
+  ...outfit,
   { key: "dog", label: "Walk with a dog", options: dogOptions },
 ];
 
@@ -79,14 +84,16 @@ export function randomLook(random = Math.random) {
 
 // A look as a short link value, such as 0.3.1.0.2.4.0.2.0.0.1.1.8. It carries a
 // character to another browser, where it is saved like any other choice.
-export function writeCharacter(look) {
-  return choices.map(({ key, options, colors, toggles }) => toggles
+// Keep the original 13 fields for rooms and for links without a dog.
+export function writeCharacter(look, { includeDog = true } = {}) {
+  const fields = includeDog && look.dog && look.dog !== "none" ? choices : outfit;
+  return fields.map(({ key, options, colors, toggles }) => toggles
     ? toggles.reduce((n, [name], i) => n + (look[name] ? 2 ** i : 0), 0)
     : options ? options.findIndex(([v]) => v === look[key]) : colors.findIndex(([, c]) => c === look[key])).join(".");
 }
 export function readCharacter(text) {
   const n = /^\d+(\.\d+)*$/.test(text ?? "") ? text.split(".").map(Number) : [];
-  if (n.length === choices.length - 1) n.push(0); // Links predating the companion field.
+  if (n.length === outfit.length) n.push(0); // Links predating the companion field.
   if (n.length !== choices.length) return null;
   const look = {};
   choices.forEach(({ key, options, colors, toggles }, i) => {
@@ -223,10 +230,10 @@ export function trail(m, { height, inside, dt }) {
   return { ...m, px, py, eye, trailing: px !== m.x || py !== m.y || eye !== target };
 }
 
-// Behind the right shoulder. The visitor's look angle turns the camera about the
-// character. Buildings pull it closer at once, and it eases back in the open.
-export function followCamera(m, { x, y, yaw, tilt, reach, range = RANGE, dt = 0 }) {
-  const s = Math.sin(yaw), c = Math.cos(yaw), side = 1.3;
+// Behind the right shoulder, or straight behind in a race. The visitor's look
+// angle turns the camera about the character. Buildings pull it closer at once, and it eases back in the open.
+export function followCamera(m, { x, y, yaw, tilt, reach, range = RANGE, side = SHOULDER, dt = 0 }) {
+  const s = Math.sin(yaw), c = Math.cos(yaw);
   const dx = -s * range + c * side, dy = -c * range - s * side;
   const free = range * reach(x, y, dx, dy);
   const next = free <= m.range ? free : free - (free - m.range) * Math.exp(-5 * dt);

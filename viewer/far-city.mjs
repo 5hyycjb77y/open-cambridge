@@ -3,7 +3,9 @@
 // walls with a window pattern and a plain roof. Buildings that the block already draws are switched
 // off in a small table, so nothing is drawn twice.
 import * as T from "three";
+import { distantTrees, crownSize, applyCrownViews } from "./distant-trees.mjs";
 import earcut from "earcut";
+import { fittedPeak } from "./summer-fallback.mjs";
 import { shadeArchitecture } from "./architecture.js";
 
 const TILE = 2600, WIDE = 256;
@@ -122,7 +124,7 @@ function finish(drawn) {
 }
 
 // Build in short slices, nearest tiles first, while the drone is already flying.
-export function* farCitySteps({ buildings, trees = [], from, heightOf, colorOf, terrain, compact = false, group }) {
+export function* farCitySteps({ buildings, trees = [], from, heightOf, colorOf, terrain, compact = false, summer = false, describeTree, group }) {
   const tiles = new Map(), at = (x, y) => {
     const key = Math.floor(x / TILE) + "," + Math.floor(y / TILE);
     if (!tiles.has(key)) tiles.set(key, { x: (Math.floor(x / TILE) + 0.5) * TILE, y: (Math.floor(y / TILE) + 0.5) * TILE, buildings: [], trees: [], meshes: [] });
@@ -137,15 +139,20 @@ export function* farCitySteps({ buildings, trees = [], from, heightOf, colorOf, 
   const table = new Uint8Array(WIDE * Math.ceil((last + 1) / WIDE)), drawn = new T.DataTexture(table, WIDE, table.length / WIDE, T.RedFormat);
   drawn.needsUpdate = true;
   const material = finish(drawn), grow = { eye: { value: new T.Vector2() }, reach: { value: new T.Vector2(...(compact ? [540, 720] : [720, 1000])) } };
-  const crown = new T.IcosahedronGeometry(1, compact ? 0 : 1), leaf = new T.MeshLambertMaterial({ color: 0xffffff, flatShading: true });
-  leaf.customProgramCacheKey = () => "oc-far-trees";
+  const { crown, leaf } = summer ? distantTrees(compact) : {
+    crown: new T.IcosahedronGeometry(1, compact ? 0 : 1),
+    leaf: new T.MeshLambertMaterial({ color: 0xffffff, flatShading: true }),
+  };
+  leaf.customProgramCacheKey = () => summer ? "oc-summer-far-trees" : "oc-far-trees";
   leaf.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, grow);
+    if (summer) return applyCrownViews(shader,leaf.map);
     // Grow in where the street's own trees fade out.
     shader.vertexShader = "uniform vec2 eye, reach;\n" + shader.vertexShader.replace("#include <begin_vertex>", `
       #include <begin_vertex>
       transformed *= smoothstep(reach.x, reach.y, distance(instanceMatrix[3].xz, eye));`);
   };
+  if (summer) grow.reach.value.set(...(compact ? [555,730] : [720,1050]));
   const city = {
     tiles: [],
     hide(rows) {
@@ -170,7 +177,7 @@ export function* farCitySteps({ buildings, trees = [], from, heightOf, colorOf, 
     const points = [], normals = [], tints = [], panes = [], rows = [];
     for (const b of tile.buildings) {
       if (++count % 24 === 0) yield;
-      const height = heightOf(b) || 12, wall = color.set(colorOf(b, height)).toArray(), row = b[4];
+      const height = heightOf(b) || (summer && fittedPeak(b)) || 12, wall = color.set(colorOf(b, height)).toArray(), row = b[4];
       const flat = new T.Color(FLAT[row % 4]).toArray(), pitched = new T.Color(PITCHED[row % 4]).toArray();
       const ground = terrain.elevationAt((b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2);
       shell(b[3], height, (x, y, z, normal, part, u, v) => {
@@ -196,11 +203,24 @@ export function* farCitySteps({ buildings, trees = [], from, heightOf, colorOf, 
     }
     yield;
     if (tile.trees.length) {
-      const mesh = new T.InstancedMesh(crown, leaf, tile.trees.length);
+      const mesh = new T.InstancedMesh(summer ? crown.clone() : crown, leaf, tile.trees.length);
+      const roots = summer && new T.InstancedBufferAttribute(new Float32Array(tile.trees.length), 1);
+      const kinds = summer && new T.InstancedBufferAttribute(new Uint8Array(tile.trees.length), 1);
+      if (roots) mesh.geometry.setAttribute("crownRoot", roots).setAttribute("crownType", kinds);
       for (const [i, [a, b, r]] of tile.trees.entries()) {
         if (++count % 400 === 0) yield;
         // A few records give a whole grove as one tree.
         const wide = Math.min(24, Math.max(5, r || 11)), tall = wide * 1.05, x = a / 10, y = b / 10, shade = 0.82 + 0.36 * (((a * 31 + b * 17) % 97 + 97) % 97) / 97;
+        if (summer) {
+          const tree = crownSize(tile.trees[i],describeTree,wide);
+          roots.setX(i,-tree.center/tree.tall);
+          kinds.setX(i,tree.kind);
+          spot.set(x,terrain.elevationAt(x,y)+tree.center,-y);
+          size.set(tree.radius,tree.tall,tree.radius*(.85+.25*tree.hue));
+          mesh.setMatrixAt(i,matrix.compose(spot,spin.setFromAxisAngle(up,tree.hue*6.283),size));
+          mesh.setColorAt(i,color.setRGB(...tree.tint).multiplyScalar(shade));
+          continue;
+        }
         spot.set(x, terrain.elevationAt(x, y) + 6 + tall, -y);
         mesh.setMatrixAt(i, matrix.compose(spot, spin.setFromAxisAngle(up, i), size.set(wide, tall, wide)));
         mesh.setColorAt(i, color.setRGB(0.09 * shade, 0.17 * shade, 0.045 * shade));

@@ -1,3 +1,4 @@
+import { summerPreview } from "./summer-preview.mjs";
 import { lightName } from "./lighting.js";
 import { trialTextures } from "./oc-materials.js";
 import { readPace } from "./walking.mjs";
@@ -80,7 +81,7 @@ export function walkSettings(params, hash = "") {
     districts: params.get("districts") !== "0",
     textured: params.get("surfaces") !== "basic",
     stopSigns: params.get("stops") === "1",
-    light: lightName(params.get("light")),
+    light: lightName(params.get("light") ?? (summerPreview || params.get("summer") === "1" ? "day" : null)),
     bike: riverbend(hash) ? params.get("bike") !== "0" : params.get("bike") === "1",
   };
 }
