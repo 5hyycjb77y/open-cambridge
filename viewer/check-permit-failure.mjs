@@ -72,6 +72,30 @@ async function open(url, blocked) {
 const model = "*data/permit-models/1406551.json*", lot = "#F_769180_2959123~roof";
 try {
   for (let i = 0; i < 80 && !existsSync(join(profile, "DevToolsActivePort")); i++) await pause(250);
+  // 35 Webster has two buildings and a permit on the parcel. Once the
+  // permit list is cached, following a row link must still switch buildings.
+  const webster = "#F_766330_2959261", page = await open(site + webster, []);
+  async function expectBuilding(id) {
+    let seen;
+    for (let i = 0; i < 180; i++) {
+      seen = await page.run(`(() => {
+        if (!document.querySelector("#cover")?.hidden || document.querySelector("#detail")?.hidden ||
+            !document.querySelector("#permits")?.textContent.trim()) return null;
+        return Array.from(document.querySelectorAll("#parcel dt"))
+          .find(dt => dt.textContent === "Building ID")?.nextElementSibling.textContent;
+      })()`);
+      if (seen === id) return;
+      await pause(250);
+    }
+    assert.equal(seen, id, "The card should show the requested building and its parcel permits");
+  }
+  await expectBuilding("541-27");
+  const link = webster + "~row-18021";
+  await page.run(`location.hash = "${link}"`);
+  await expectBuilding("541-26");
+  assert.equal(await page.run("location.hash"), link);
+  page.close();
+  console.log("A cached parcel permit preserves the linked building at 35 Webster.");
   for (const [name, query] of [["New construction", "?construction=1"], ["one permit", "?permit=1406551"]]) {
     const page = await open(site + query + lot, [model]);
     await page.card({ shown: "Today", miss: true });
