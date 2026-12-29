@@ -127,11 +127,13 @@ class Batch {
     this.info = mat === neutral ? null : [];
     this.frames = mat.defaultAttributeValues?.framePaint ? [] : null;
   }
-  // One eave and room seed per face, including worker triangles and roofs.
+  // A fitted rake has an eave height at each vertex. Ordinary walls and
+  // worker triangles share one height across the face.
   endFace(row, eave, room, frame, projected) {
     if (this.frames) for (let i = 0; i < 3; i++) this.frames.push(frame.r, frame.g, frame.b, projected ? 0 : 1);
     this.owners.push(row);
-    this.info?.push(eave, room, eave, room, eave, room);
+    if (Array.isArray(eave)) this.info?.push(eave[0], room, eave[1], room, eave[2], room);
+    else this.info?.push(eave, room, eave, room, eave, room);
   }
   face(points, row, colors, uv, eave = 0, room = 0, frame, projected) {
     for (let i = 0; i < 3; i++) {
@@ -601,6 +603,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // The normal facade heuristic estimates a floor count separately
     // per wall. Keep the documented total across all tiers of a project.
     if (project) for (const [, , reg] of faces) reg.band = (project - .6) / work.stories;
+    if (yard?.rake) for (const [, , reg] of faces) reg.band = yard.rake.band;
     const illustrated = design && !distant && district.draw(b, faces, roofFaces, pendingRoof);
     if (pendingRoof) for (const [pts, shade] of pendingRoof) drawRoof(pts, shade);
     const avenueFront = !illustrated && avenue?.draw(b, faces, distance);
@@ -719,7 +722,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
             : rgb(l);
         }),
         art?.uv ?? tiled,
-        eave,
+        yard?.rake ? tri.map(yard.rake.at) : eave,
         room,
         frame || (art?.profile && paint(style.trim)),
         projected,
