@@ -389,7 +389,9 @@ export function design(f, pen, study, shops) {
   const commercial = cafe || (shops && front) || service;
   const base = commercial ? Math.min(14.16, h - 0.33) : 0.65;
   if (service) {
-    const strip = kind === "strip" || kind === "garage" || kind === "farm" && h < 20;
+    // At 1607 Mass Ave the low shop sits in front of a taller block.
+    // Continue the upper floors on that block even with a strip frontage.
+    const strip = (kind === "strip" && h < 26) || kind === "garage" || (kind === "farm" && h < 20);
     shopReturn(f, pen, strip ? Math.min(13.36, h - .49) : base, kind);
     if (strip) {
       if (h > 14.2) box(w / 2, h - .68, .42, w, .58, .86, stone);
