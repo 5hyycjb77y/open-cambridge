@@ -76,7 +76,7 @@ In [Walk](../walk.html), enable **Display > Simulated traffic** to see trips on 
 
 `lanes.py` measures where each lane runs from Walk's road outlines. Streets listed as `WIDE` in `build.py`, such as Memorial Drive and Alewife Brook Parkway, get two lanes each way where the pavement has room. `drive.mjs` keeps cars in those lanes, queues them, has them give way at corners, and parks them one to a space. This can put a car some seconds behind its place on the map page, or on a nearby block when its own is full. A car that falls more than 220 feet behind stops waiting at corners, so nothing locks up. That is a shortcut, not how people drive.
 
-Cars come in six plain shapes with no badges or plates. While the simulation is visible, Walk hides its staged vehicles on Memorial Drive and in Harvard Square.
+Cars come in six plain shapes with no badges or plates. While the simulation is visible, Walk hides its staged vehicles on Memorial Drive and in Harvard Square. Cars slow down behind [simulated bikes](../bikes/README.md#in-walk) in their lane when both are on.
 
 ### Drive
 
