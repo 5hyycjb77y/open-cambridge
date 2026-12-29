@@ -2492,7 +2492,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   }
   yield;
   if (fittings) drapeDetails(fittings, terrain);
-  if (street?.life) drapeDetails(street.life, terrain);
+  if (street?.life) yield* drapeDetailsSteps(street.life, terrain);
   else if (street?.brookTrees) drapeDetails(street.brookTrees, terrain);
   if (!sites.length && buildings) prepared = yield buildings;
   const buffers = pending ? yield pending : null;
@@ -3813,7 +3813,10 @@ function draw() {
   }
   if (summerPreview) summerTime.value = streetTime;
   lighting.setFog(state.plain, roof);
-  if (avenue?.life) avenue.life.visible = !roof;
+  if (avenue?.life) {
+    avenue.life.visible = !roof;
+    if (!roof) avenue.life.userData.focusFigures?.(s.x, s.y, terrain);
+  }
   if (skyline) skyline.visible = !roof;
   const longView = (avenue?.life || river?.visible) && !roof;
   if (river?.visible) {

@@ -3,7 +3,8 @@ import traffic from "../walk/parkway-traffic.json" with { type: "json" };
 // Only for the illustrative street layer. This snapshot does not modify the
 // navigation graph, camera, parking inventory or live transportation feeds.
 import * as T from "three";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { trimCells } from "./trim-cells.mjs";
+import { streetBodies } from "./street-bodies.mjs";
 import { createActor, poseActor, disposeActor } from "./vehicles.js";
 import { streetFigure } from "./streetside-figure.mjs";
 import { drawFurniture } from "./furniture.js";
@@ -11,10 +12,11 @@ import avenue from "../walk/avenue-life.json" with { type: "json" };
 import { finishNow } from "./slices.mjs";
 import { station } from "./avenue-subway.mjs";
 
+const available = avenue.cars.filter((car) => !traffic.omit.includes(car[3]));
 const actors = new Map();
 function portrait(kind, id, detail, distant) {
-  // Keep only a small set of CPU templates. Release the original actor and
-  // material normally, and give the merged mesh to the block's disposer.
+  // Reuse one CPU template per pose and level. Each block owns the mesh
+  // it sends to the renderer.
   const variant = id % (kind === "car" ? 11 : 41);
   const key = kind + variant + detail + distant;
   if (kind === "ped" && !actors.has(key)) {
@@ -33,13 +35,16 @@ function portrait(kind, id, detail, distant) {
 }
 
 export function selectFigures(x, y, mobile = false, overlap = 0) {
-  const near = (points, maxDistance) =>
-    points
-      .map(([a, b, bearing, key], i) => ({
-        a, b, bearing, id: key ?? i, range: Math.hypot(x - a, y - b),
-      }))
-      .filter((p) => p.range < maxDistance)
-      .sort((a, b) => a.range - b.range);
+  function near(points, maxDistance) {
+    const found = [];
+    for (let i = 0; i < points.length; i++) {
+      const [a, b, bearing, key] = points[i];
+      if (Math.abs(x - a) >= maxDistance || Math.abs(y - b) >= maxDistance) continue;
+      const range = Math.hypot(x - a, y - b);
+      if (range < maxDistance) found.push({ a, b, bearing, id: key ?? i, range });
+    }
+    return found.sort((a, b) => a.range - b.range);
+  }
   // The current block can start 155 ft behind the camera. Selecting
   // only the nearest 18 people can leave a gap beside the walker. Keep
   // simpler figures throughout the rest of the visible street instead.
@@ -52,34 +57,55 @@ export function selectFigures(x, y, mobile = false, overlap = 0) {
     people, distant,
     // Parked cars are also obstacles in Drive. Selecting just the closest
     // few could materialize one in the lane next to the camera on a reload.
-    cars: near(avenue.cars.filter((car) => !traffic.omit.includes(car[3])), (mobile ? 345 : 455) + overlap),
+    cars: near(available, (mobile ? 345 : 455) + overlap),
   };
 }
 
-function* snapshot(group, figures, mobile) {
+function* snapshot(group, figures, mobile, x, y, overlap) {
+  // In dense blocks one block-wide bounding sphere draws parked cars
+  // behind the viewer. Shorter groups also keep most indices at 16 bits.
+  const lots = overlap && figures.cars.length >= 6 ? trimCells(150) : null;
   const bodies = [],
     contacts = [];
   const up = new T.Vector3(0, 1, 0);
   for (const [kind, items] of [
-    ["ped", figures.people.concat(figures.distant)],
+    // In a mixed batch the stationary vehicles occupy the index prefix.
+    // Switching a pedestrian's detail never reuploads the vehicles.
     ["car", figures.cars],
+    ["ped", figures.people.concat(figures.distant)],
   ]) {
     const walker = kind === "ped";
-    for (const { a, b, bearing, id, range = 0, step = 0.39, distant = false } of items) {
+    for (const { a, b, bearing, id, range, step = 0.39, distant = false } of items) {
       // The paired sidewalk samples describe companions. Let them look
       // toward one another, while solo figures watch the street or wait.
       const friend = walker && items.find((p) => p.id !== id && (p.a - a) ** 2 + (p.b - b) ** 2 < 4.1 ** 2);
       const angle = friend ? Math.atan2(friend.b - b, friend.a - a) + 0.17 : bearing;
       const heading = angle - Math.PI / 2;
-      if (bodies.length && bodies.length % 4 === 0) yield;
+      if (contacts.length && contacts.length % 4 === 0) yield;
       const detailRange = walker ? (mobile ? 36 : 60) : (mobile ? 75 : 165);
-      const body = portrait(kind, id, range < detailRange, distant).clone();
-      body.rotateY(heading);
-      body.translate(a, walker ? step : 0, -b);
-      // Mark the car vertices only, keeping people and cars in one draw.
-      body.setAttribute("automobile", new T.BufferAttribute(
-        new Uint8Array(body.attributes.position.count).fill(walker ? 0 : 1), 1));
-      bodies.push(body);
+      function level(detail, distant, distance = Infinity) {
+        return { body: portrait(kind, id, detail, distant), limit: distance * distance };
+      }
+      let parts;
+      if (range == null || !overlap) {
+        // Stair groups and static illustrations never change drawing.
+        parts = [level((range ?? 0) < detailRange, distant)];
+      } else if (!walker) {
+        // Changing the body also changes the silhouette and reflected sky.
+        // Parked vehicles keep their close model throughout the overlap.
+        parts = [level(true, false)];
+      } else {
+        // Allow the current block and its successor to be a full stride
+        // apart while asynchronous scenery is still arriving.
+        const nearest = range - 2 * overlap;
+        parts = [];
+        if (nearest < detailRange) parts.push(level(true, false, detailRange));
+        const middle = mobile ? 64 : 155;
+        if (nearest < middle) parts.push(level(false, false, middle));
+        parts.push(level(false, true));
+      }
+      const batch = lots && !walker ? lots.at(a, b) : bodies;
+      batch.push({ east: a, north: b, heading, height: walker ? step : 0, car: !walker, parts });
       const scale = walker ? new T.Vector3(2.9, 1, 4.2) : new T.Vector3(8.9, 1, 18.8);
       contacts.push(
         new T.Matrix4().compose(
@@ -90,16 +116,18 @@ function* snapshot(group, figures, mobile) {
       );
     }
   }
-  if (!bodies.length) return;
+  if (!contacts.length) return;
   yield;
-  const mesh = new T.Mesh(
-    mergeGeometries(bodies),
-    vehicleFinish(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), true),
-  );
-  mesh.name = "Mass Ave · illustrative pedestrians and parked cars";
-  mesh.castShadow = mesh.receiveShadow = true;
-  group.add(mesh);
-  for (const g of bodies) g.dispose();
+  const material = vehicleFinish(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), true);
+  for (const batch of lots ? [bodies, ...lots.lists()] : [bodies]) {
+    if (!batch.length) continue;
+    const { geometry, focus } = yield* streetBodies(batch, x, y);
+    if (batch === bodies) group.userData.focusFigures = focus;
+    const mesh = new T.Mesh(geometry, material);
+    mesh.name = batch === bodies ? "Mass Ave · illustrative pedestrians and parked cars" : "Mass Ave · parked cars";
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  }
 
   // Soft contact under feet and tires remains when phones drop cast shadows.
   const shadows = new T.InstancedMesh(
@@ -218,7 +246,7 @@ export function* avenueLifeSteps(group, streets, x, y, mats, mobile = false, squ
       });
     }
   }
-  yield* snapshot(group, figures, mobile);
+  yield* snapshot(group, figures, mobile, x, y, overlap);
   yield;
   station(group, x, y, mobile, square, overlap);
 }
