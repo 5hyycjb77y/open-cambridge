@@ -49,12 +49,12 @@ test("rooms exchange the original outfit in both directions even with a local do
   const outfit = { ...defaultLook, top: "polo", hair: "crop", scarf: true, belt: true, extraColor: 0x545a46 };
   const received = decode(encode({ ...sample, look: legacy }));
   assert.deepEqual(readCharacter(received.look), outfit);
-  for (const dog of ["none", "lab"]) {
+  for (const [dog, suffix] of [["none", ""], ["lab", ".1"], ["pitbull", ".5"]]) {
     const look = { ...outfit, dog };
     const shared = sharedPose({ x: 1, y: 2, state: { yaw: 0 }, motion: { feet: null, speed: 0 },
       walker: { look } }, () => 10);
     assert.equal(decode(encode({ ...sample, ...shared })).look, legacy);
-    assert.equal(writeCharacter(look), dog === "lab" ? legacy + ".1" : legacy);
+    assert.equal(writeCharacter(look), legacy + suffix);
   }
 });
 
