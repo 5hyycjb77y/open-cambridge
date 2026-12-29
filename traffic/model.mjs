@@ -373,6 +373,20 @@ const SHAPES = [
 ];
 const body = (make, model) => (make === "Ram" && model === "ProMaster" ? "van" : SHAPES.find(([, r]) => r.test(model))?.[0] ?? "sedan");
 
+// Fraction of generated departures assigned each base body. Use the
+// same model/year weights as appearance() without advancing any rolls.
+export function bodyShares(city) {
+  const counts = {};
+  let total = 0;
+  for (const [make, model, years] of city.vehicles.models) {
+    const kind = body(make, model), n = Object.values(years).reduce((a,b) => a+b, 0);
+    counts[kind] = (counts[kind] ?? 0) + n;
+    total += n;
+  }
+  for (const kind in counts) counts[kind] /= total;
+  return counts;
+}
+
 // What the panel says about one car. Drawn from totals, so it describes no real vehicle or person.
 // Drawing only needs the body and paint. Save the roll for the commuter
 // lookup so opening the details card cannot change any of the other fields.
