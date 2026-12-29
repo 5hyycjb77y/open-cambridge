@@ -18,7 +18,8 @@ import { streetFigure } from "./streetside-figure.mjs";
 import { RANGE, createMotion, facing, fly, followCamera, footSpeed, gaitOf, leap, loadWalker, saveWalker, createTrunks, steer, stepMotion, trail } from "./walker.mjs";
 import { walkerPanel } from "./walker-panel.mjs";
 import { parkTrees } from "./memorial-park.mjs";
-import { createFooting } from "./walker-footing.mjs";
+import { createFooting, levelSurfaces } from "./walker-footing.mjs";
+import { waterRecovery } from "./water-recovery.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { nearBrook } from "./avenue-brook.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
@@ -1117,7 +1118,7 @@ let commute = null, commuteTools = null, planned = null, ownCar = null, cityRoad
 const tripPaths = new WeakMap();
 async function planTrip({ from, to, mode }) {
   commuteTools ??= dataFile("walk/commute-graph.json.gz?v=@@COMMUTE@@")
-    .then((graph) => ({ router: createRouter(graph), surfaces: createSurfaces(streets) }));
+    .then((graph) => ({ router: createRouter(graph), surfaces: travelSurfaces }));
   const { router, surfaces } = await commuteTools.catch((err) => {
     commuteTools = null; // a later try can load it
     throw err;
@@ -2488,6 +2489,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   $("stopSigns").disabled = !illustratedStreet;
   $("stopSigns").checked = illustratedStreet && state.stopSigns;
   solids = h;
+  deckPatch = previousStep = null;
   courtMesh = nextBankRows?.has(domeStop.row) ? h.getObjectByName("MIT · Killian Court") : null;
   if (courtMesh) courtMesh.geometry.computeBoundingBox();
   if (domeOrbit()) finishCrown(courtMesh);
@@ -3541,7 +3543,7 @@ function draw() {
       cam.updateProjectionMatrix();
     }
     const riding = bikeActive();
-    const eyeY = standingHeight(s.x, s.y) + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT);
+    const eyeY = standingHeight(s.x, s.y) + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT) - sink;
     cam.up.set(0, 1, 0);
     if (chasing()) followWalker(s);
     else {
@@ -3765,7 +3767,7 @@ function followWalker(s) {
   // Figures turn counterclockwise, the reverse of a compass heading.
   person.draws.begin(city.children.find((o) => o.isDirectionalLight));
   person.draws.add({
-    x: s.x, y: s.y, ground: base, h: lift, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
+    x: s.x, y: s.y, ground: base - sink, h: lift, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
     ...(riding ? {
       // The rider leans further than the first-person camera, which stays gentle.
       ride: { crank: rider.phase / (2 * Math.PI), wheel: rider.wheelPhase }, lean: rider.lean * 3.4,
@@ -3774,6 +3776,79 @@ function followWalker(s) {
     }),
   }, 0, true, person.figure);
   person.draws.finish();
+}
+// Test only free movement, after steering and jump physics, in either view.
+// Keep a small patch of the illustrated dock boards above the river. Never
+// probe moving objects, boats or the water mesh for solid footing.
+let travelSurfaces, recovery, deckPatch, previousStep, fall, ripple, sink = 0;
+function dryDeck(x, y) {
+  // A few road centerlines (including Alewife Brook) outlast their GIS pavement.
+  if (nav.nearest(x, y, { maxDist: 4 })) return true;
+  if (!solids || state.plain || !state.districts || !river?.visible) return false;
+  const h = terrain.waterAt?.(x, y) ?? 0;
+  if (deckPatch?.root !== solids || !deckPatch.surface.contains(x, y))
+    deckPatch = { root: solids, surface: levelSurfaces([solids], x, y, h) };
+  return (deckPatch.surface.under(x, y, h + 2) ?? -Infinity) > h - 4.35;
+}
+function stopAtWater() {
+  setWalk(false);
+  clearTurn();
+  clearBike();
+  motion = createMotion();
+  footing.newBlock(true);
+  yawAhead = swing = orbit = 0;
+}
+function resetWater() {
+  previousStep = fall = null;
+  sink = 0;
+  if (ripple) ripple.visible = false;
+}
+function checkWater(dt) {
+  if (!onFoot() && !cycling()) return resetWater();
+  const s = at(), docks = !state.plain && state.districts;
+  // A new map selection or view takes priority over a pending recovery.
+  if (fall && (s.x !== fall.x || s.y !== fall.y)) resetWater();
+  if (!fall) {
+    if (motion.feet !== null) { previousStep = null; return; }
+    const from = previousStep;
+    if (from && from.x === s.x && from.y === s.y && from.docks === docks) return;
+    const hit = recovery.entry(from, s, docks);
+    if (!hit) { previousStep = { x: s.x, y: s.y, docks }; return; }
+    const land = recovery.ashore(hit, from);
+    if (!land) return;
+    stopAtWater();
+    foot = [hit.x, hit.y];
+    const level = (terrain.waterAt?.(...foot) ?? 0) - (river?.visible ? 4.5 : .13);
+    const depth = standingHeight(...foot) - level + (cycling() ? BIKE_EYE_HEIGHT : WALK_EYE_HEIGHT) - .6;
+    fall = { ...hit, land, level, depth, elapsed: 0 };
+  }
+  dirty = true;
+  fall.elapsed += dt;
+  if (!reducedMotion.matches && fall.elapsed < .84) {
+    sink = Math.min(fall.depth, 16.1 * fall.elapsed ** 2);
+    if (sink > fall.depth - 5) {
+      if (!ripple) {
+        ripple = new T.Mesh(new T.RingGeometry(.87, 1, 40), new T.MeshBasicMaterial({
+          color: 0xd5f4fc, transparent: true, depthWrite: false, side: T.DoubleSide,
+        }));
+        ripple.rotation.x = -Math.PI / 2;
+        city.add(ripple);
+      }
+      ripple.visible = true;
+      ripple.position.set(fall.x, fall.level + .11, -fall.y);
+      ripple.scale.setScalar(.7 + fall.elapsed ** 2 * 6);
+      ripple.material.opacity = .85 * (1 - fall.elapsed / .84);
+    }
+    return;
+  }
+  stopAtWater();
+  foot = fall.land;
+  state.yaw = Math.atan2(foot[0] - fall.x, foot[1] - fall.y);
+  pos = nav.nearest(...foot, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });
+  focusB = null;
+  resetWater();
+  if (Math.hypot(foot[0] - anchor[0], foot[1] - anchor[1]) > stride) loadBlock().catch(error);
+  notice("You fell in! Back on dry land nearby.", 3200);
 }
 // Walk with WASD, run with Shift and jump with Space, in either view.
 function controlWalker(dir, dt) {
@@ -3804,6 +3879,7 @@ function controlWalker(dir, dt) {
   dirty = true;
 }
 function jumpWalker() {
+  if (fall) return;
   if (motion.x === null) motion = { ...stepMotion(motion, { ...at(), yaw: state.yaw, dt: 0 }) };
   const { x, y } = at();
   motion = leap(motion, standingHeight(x, y) + (thirdPerson() ? footing.to : 0));
@@ -4018,7 +4094,7 @@ function towardDock(feet) {
   return foot && onFoot() && state.districts && riverOpen() && !pendingTurn && dockApproach(foot, state.yaw, feet);
 }
 function step(feet) {
-  if(placeBusy||localStep(feet))return;
+  if(fall||placeBusy||localStep(feet))return;
   if (!$("turns").hidden) closeTurnMenu();
   if(onRiverWalk()&&!pendingTurn&&!state.roof)return stepRiver(feet);
   const approach = towardDock(feet);
@@ -4068,7 +4144,7 @@ function step(feet) {
 // Held keys and the wheel move relative to the camera, not the street.
 const farthest = 700; // ft from any mapped street
 function roam(dir, feet) {
-  if (placeBusy) return;
+  if (placeBusy || fall) return;
   if (localView) {
     const way = alongPath(localView.path, localView.d, dir);
     if (way) localStep(way * feet, false);
@@ -4331,7 +4407,9 @@ function frame() {
     }
   }
   if(localView?.animate(dt))dirty=true;
-  if (bikeActive()) {
+  if (fall && (onFoot() || cycling())) {
+    held.clear();
+  } else if (bikeActive()) {
     // Pedal along the selected route until the junction. Steering takes over immediately.
     if (pendingTurn && (bikeMouseYaw || bikeInput(held).steer)) clearTurn();
     const s = at(),
@@ -4448,6 +4526,7 @@ function frame() {
     if (dirty) streetWait = 0;
   }
   moveWalker(dt);
+  checkWater(dt);
   // Show each part of the far city as it is ready.
   if (beyond?.parent && beyond.userData.city?.tiles.length !== farTiles) dirty = true;
   const weatherFrame = liveLook && animateWeather(dt);
@@ -6508,6 +6587,8 @@ async function start() {
       return state.plain || !westNear(x, y) ? end : annex.move(x, y, end[0] - x, end[1] - y);
     },
   };
+  travelSurfaces = createSurfaces(streets);
+  recovery = waterRecovery({ water, surfaces: travelSurfaces, blocked: walls.inside, supported: dryDeck });
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
   $("loading").textContent = "Matching roof geometry to building footprints…";
   async function locate() {
