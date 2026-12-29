@@ -7,11 +7,14 @@ import json
 import math
 from pathlib import Path
 import random
+import sys
 
 import shapefile
 import shapely as geo
 from shapely.ops import nearest_points
 from furniture import HERE, SOURCES, layer, ORIGIN
+sys.path.insert(0, str(HERE.parent))
+from parking.spots import Curbs
 
 AVE = 'Massachusetts Ave'
 
@@ -171,6 +174,8 @@ def build(raw):
 
     # Only draw cars that fit an in-service space away from the walk centerline.
     streets = geo.MultiLineString([p for _,p in paths if p.intersects(zone)])
+    curbs, named = Curbs(), geo.STRtree([p for _,p in paths])
+    name_at = lambda p: paths[named.nearest(p)][0]
     no_people = geo.STRtree([geo.Point(x,y) for x,y,*_ in occupants])
     assert not no_people.query(streets,predicate="dwithin",distance=3).size
     geo.prepare(road)
@@ -179,8 +184,19 @@ def build(raw):
         if rng.random() > .57 or math.hypot(dx,dy)<15: continue
         ang = math.atan2(dy,dx)
         u,v = math.cos(ang),math.sin(ang)
-        box = geo.Polygon([(p.x+u*a-v*b,p.y+v*a+u*b) for a,b in [(-8,-3.35),(-8,3.35),(8,3.35),(8,-3.35)]])
-        if not road.contains(box) or box.distance(streets)<4 or box.intersects(block): continue
+        # Some spaces are still mapped where a bike lane now runs along the curb.
+        near = nearest_points(p,streets)[1]
+        side = 1 if (near.y-p.y)*u > (near.x-p.x)*v else -1
+        moved = curbs.place(p.x,p.y,-v*side,u*side,name_at(p))
+        outline = lambda p: geo.Polygon([(p.x+u*a-v*b,p.y+v*a+u*b) for a,b in [(-8,-3.35),(-8,3.35),(8,3.35),(8,-3.35)]])
+        mapped = outline(p)
+        place = curbs.fitted(*(moved[0] if moved else (p.x,p.y)),-v*side,u*side,name_at(p))
+        if not place: continue
+        p = geo.Point(*(round(q,1) for q in place))
+        box = outline(p)
+        # A car that only shifts within its space keeps the clearance it was mapped with.
+        clear = box if moved and moved[1] != 'curb' else mapped
+        if not road.contains(box) or box.distance(streets)<4 or clear.intersects(block): continue
         if no_people.query(box,predicate="dwithin",distance=2).size: continue
         if any(box.intersects(b) for b in occupied): continue
         closest = nearest_points(p,streets)[1]

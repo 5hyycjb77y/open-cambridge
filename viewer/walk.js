@@ -406,7 +406,7 @@ const rideInCar = () => !!ride?.car && !ride.boat && !ride.trip && !ride.rider; 
 const parkedCars = () => avenue?.life?.visible ? avenue.life.userData.parkedCars ?? [] : [];
 // Simulated bikes (viewer/walk-riders.js). The panel keeps their clock, which cars share when both are on.
 const riders = ridersPanel({
-  $, camera: cam, solids: () => solids, load: () => walkRiders(city, terrain, pocket.matches), notice: (...words) => notice(...words), changed: () => { dirty = true; },
+  $, camera: cam, solids: () => solids, load: () => walkRiders(city, terrain, pocket.matches, travelSurfaces.road), notice: (...words) => notice(...words), changed: () => { dirty = true; },
   scene: () => ({
     ...at(), above: state.roof, still: reducedMotion.matches && !ride?.car && !ride?.trip,
     trip: ride?.trip ? { day: ride.trip.day, minute: ride.trip.minute, seconds: ride.seconds, guest: ride.self } : null,
@@ -1338,7 +1338,7 @@ function showDaily(hit) {
 // Bikes take the simulated bikes' streets and lanes. Everyone else takes the City's street lines.
 const TRIP_TOOLS = {
   bike: async () => {
-    const { city: bikes, lanes: spots } = await bikeCity(), paths = lanes(bikes, spots);
+    const { city: bikes, lanes: spots } = await bikeCity(), paths = lanes(bikes, spots, travelSurfaces.road);
     return { router: createRouter(bikeGraph(bikes)), follow: (route) => bikePath(route, bikes, paths, walls) };
   },
   street: async () => {

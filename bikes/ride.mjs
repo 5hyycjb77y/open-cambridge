@@ -10,6 +10,8 @@ const SIGHT = 26; // feet ahead a rider starts to pass someone slower
 const PATIENCE = 6; // seconds a bike waits for a car before it goes on, so no corner locks up
 const LATE = 130; // feet behind schedule before a bike stops waiting for cars at all
 
+const CURB = 1.5, STRAY = 25, EASE = 30; // feet a rider keeps from a curb, the most one is moved for that, and how early the move starts
+
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 // The last place in a rising list that is not past d.
@@ -23,8 +25,39 @@ function along(points, at, d) {
   return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
 }
 
+// Moves a line of [x, y, up] points that cuts a corner back onto the road. road(x, y) says where that is.
+// Lanes at sidewalk level, paths, and places with no road mapped are left alone.
+const AROUND = Array.from({ length: 16 }, (_, i) => [Math.cos((i * Math.PI) / 8), Math.sin((i * Math.PI) / 8)]);
+export function offCurb(points, road) {
+  const fits = (x, y) => road(x, y) && AROUND.every(([u, v], i) => i % 4 || road(x + u * CURB, y + v * CURB));
+  const nearest = ([x, y]) => {
+    for (let by = 0.5; by <= STRAY; by += 0.5) for (const [u, v] of AROUND) if (fits(x + u * by, y + v * by)) return [u * by, v * by];
+    return null;
+  };
+  // Easing into one move can undo part of another, so look again.
+  for (let pass = 0; pass < 3; pass++) {
+    const moves = [], at = [0];
+    for (let i = 1; i < points.length; i++) at.push(at[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+    for (let i = 0; i < points.length; i++) {
+      const run = [];
+      for (; i < points.length && !fits(...points[i]); i++) run.push([i, points[i][2] > 0 ? null : nearest(points[i])]);
+      if (run.every(([, move]) => move)) moves.push(...run);
+    }
+    if (!moves.length) break;
+    const sum = points.map(() => [0, 0, 0, 0]);
+    for (const [i, [dx, dy]] of moves) {
+      const ease = (j) => { const t = 1 - Math.abs(at[j] - at[i]) / EASE, w = t * t * (3 - 2 * t), s = sum[j]; s[0] += w * dx; s[1] += w * dy; s[2] += w; s[3] = Math.max(s[3], w); };
+      for (let j = i; j >= 0 && at[i] - at[j] < EASE; j--) ease(j);
+      for (let j = i + 1; j < points.length && at[j] - at[i] < EASE; j++) ease(j);
+    }
+    points = points.map(([x, y, up], i) => { const [dx, dy, all, most] = sum[i], by = all ? most / all : 0; return [x + dx * by, y + dy * by, up]; });
+  }
+  return points;
+}
+
 // lanes.json.gz, made by lanes.py, as the line a bike rides on each link of the model.
-export function lanes(city, data) {
+// With road(x, y), trips also keep off the corners of sidewalks.
+export function lanes(city, data, road = null) {
   if (data.links.length !== city.links.length) throw Error("The bike lanes do not match these streets. Run bikes/lanes.py again.");
   const wide = new Map(), next = new Map(), made = [];
   const spots = data.links.map((flat) => {
@@ -46,6 +79,7 @@ export function lanes(city, data) {
     return [off[i] + (off[j] - off[i]) * t, t < 0.5 ? up[i] : up[j]];
   };
   return {
+    road,
     beside,
     // A piece inside a junction is too short to reach the lane and leave it again, so a turn covers it.
     short: ({ line, from, to }) => city.lines[line].length < 1.3 * (wide.get(from) + wide.get(to)) + 8,
@@ -98,7 +132,12 @@ export function route(city, paths, trip) {
     line.forEach(add);
   });
   ends.push(at.at(-1));
-  return { points, at, ends, length: at.at(-1) };
+  const kept = paths.road ? offCurb(points, paths.road) : points;
+  if (kept === points) return { points, at, ends, length: at.at(-1) };
+  const feetAt = [0];
+  for (let i = 1; i < kept.length; i++) feetAt.push(feetAt[i - 1] + Math.hypot(kept[i][0] - kept[i - 1][0], kept[i][1] - kept[i - 1][1]));
+  const moved = ends.map((d) => { const i = before(at, d), j = Math.min(i + 1, at.length - 1); return feetAt[i] + (feetAt[j] - feetAt[i]) * clamp((d - at[i]) / (at[j] - at[i] || 1), 0, 1); });
+  return { points: kept, at: feetAt, ends: moved, length: feetAt.at(-1) };
 }
 
 // Feet along the route where the model wants this bike now.
@@ -117,8 +156,8 @@ export function pose(path, d, shift = 0) {
 const turned = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
 // Bikes near one place.
-export function riders(city, laneData) {
-  const paths = lanes(city, laneData), near = new Map(), gone = new Set();
+export function riders(city, laneData, road) {
+  const paths = lanes(city, laneData, road), near = new Map(), gone = new Set();
   let last = null, month = null, listed = -Infinity, listedAt = [0, 0], lastRange;
 
   function take(ride, minute) {

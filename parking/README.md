@@ -115,11 +115,12 @@ python3 parking/build.py --check
 python3 -m unittest discover -s parking
 ```
 
-The tests need only the standard library. To download the inputs again, install `pymupdf==2.3` and run `python3 parking/fetch.py --raw /path/to/scratch`. The ticket, meter and bus feeds change, so expect small differences.
+The tests need only the standard library, except those for `spots.py`, which need `shapely`. To download the inputs again, install `pymupdf==2.3` and run `python3 parking/fetch.py --raw /path/to/scratch`. The ticket, meter and bus feeds change, so expect small differences.
 
 | File | Role |
 | :---: | :---: |
 | [`build.py`](build.py) | Geometry, rules, scenarios and outputs |
+| [`spots.py`](spots.py) | Keeps the parked cars in Walk out of curbside bike lanes. Not used in the estimate |
 | [`streetnames.py`](streetnames.py) | Matches names, addresses and schedule rows to curb |
 | [`validate.py`](validate.py) | Compares with the City’s counts in [`validation/`](validation/) |
 | [`fetch.py`](fetch.py) | Downloads and reduces the inputs |
