@@ -1,0 +1,459 @@
+{
+ "address": "26-34 Soden St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4924,
+ "lot": "124-16",
+ "building_id": "572-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761969.296865359,
+   2958733.11578545
+  ],
+  "x_axis_deg": -173.46472399376893,
+  "z0_navd88_ft": 8.661399999999954
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/9545.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:43:08 GMT",
+    "sha256": "af3bc08ec2f48a7ace2c929e16965bf24ac2850c4ddb5cc73be6668fb579c3a4"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/9545",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "4e8f4a0d899e13c28b014eed17358f324c3ee0c2",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 752,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": 0.02,
+   "within_1ft": 0.991,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 752,
+   "covered": 0.98,
+   "median_ft": 0.18,
+   "bias_ft": 0.15,
+   "within_1ft": 0.992,
+   "over_3ft": 0.001
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 924,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "photo": 33,
+   "guess": 6
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "26-34 Soden St",
+  "notes": [
+   "Match: the photo https://housing.crschmidt.net/prop-images/9545.jpg (SHA-256 af3bc08ec2f48a7ace2c929e16965bf24ac2850c4ddb5cc73be6668fb579c3a4) is centered on 26 Soden St, which is row 4913. This row, City address points 32 and 34, is the tan house at the right edge, partly behind a tree. It is the next building along the street after a gap of about 16 ft, and its bay starts right at the left corner of the front, as on the City plan.",
+   "Proof of match: a camera solved only from the house at 26, its laser roof corners, wall corners and level window lines, was tried on this house. Window heads and sills on its left wall came out level within 0.4 ft, the left roof edge about 2 ft below the laser height, and the bay corner about 3 ft to the side. The final camera also uses this house's bay corner and roof edge.",
+   "The kit's camera could not hold the heights here, so one was solved outside it: median miss about 6 px of 1300 on the marked roof corners, worst 16 px. Windows were measured with it in feet on the left wall and the left face of the bay. The floors come out 9.5 to 10 ft apart, like the house at 26."
+  ],
+  "unresolved": [
+   "The front to the right of the bay, the right wall and the back are outside the photo. They are left plain; they are unseen, not known to be blank. The entrance is there and is not modeled.",
+   "Tree trunks hide parts of the left wall. Two windows there show only one edge and are given the usual width. A first-floor window behind the trunk could be missing.",
+   "Positions along the left wall may be off by about 1.5 ft and heights by about 0.5 ft. A fence hides the base of the wall.",
+   "Only a sliver of the bay's front face shows, with the edge of a third-floor window. The windows below it are guesses. The right face of the bay is unseen and left plain."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.9,
+    12.1,
+    34.9
+   ],
+   "A.fr": [
+    -19.9,
+    -12.4,
+    34.9
+   ],
+   "A.bl": [
+    21.6,
+    12.1,
+    34.9
+   ],
+   "A.br": [
+    21.6,
+    -12.4,
+    34.9
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "body",
+    "area": [
+     -19.5,
+     20.7,
+     -11.6,
+     11.4
+    ],
+    "top": 34.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "angled front",
+    "area": [
+     [
+      -19.0,
+      11.4
+     ],
+     [
+      -19.5,
+      11.4
+     ],
+     [
+      -22.6,
+      7.6
+     ],
+     [
+      -22.5,
+      1.5
+     ],
+     [
+      -19.5,
+      -1.4
+     ],
+     [
+      -19.0,
+      -1.4
+     ]
+    ],
+    "top": 35.5,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.7,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "left first floor window",
+    "wall": "left",
+    "at": 11.4,
+    "box": [
+     -14.4,
+     -10.8,
+     6.5,
+     12.3
+    ],
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "left second floor window",
+    "wall": "left",
+    "at": 11.4,
+    "box": [
+     -14.1,
+     -10.8,
+     16.0,
+     21.6
+    ],
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "left second floor window 2",
+    "wall": "left",
+    "at": 11.4,
+    "box": [
+     -5.9,
+     -2.5,
+     16.0,
+     21.6
+    ],
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "left third floor window",
+    "wall": "left",
+    "at": 11.4,
+    "box": [
+     -5.8,
+     -2.3,
+     25.3,
+     30.7
+    ],
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "left third floor window 2",
+    "wall": "left",
+    "at": 11.4,
+    "box": [
+     -13.5,
+     -10.1,
+     25.3,
+     30.7
+    ],
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "left small second floor window",
+    "wall": "left",
+    "at": 11.4,
+    "box": [
+     -0.5,
+     2.8,
+     20.0,
+     21.7
+    ],
+    "from": "photo",
+    "grid": [
+     0,
+     0
+    ],
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "left small third floor window",
+    "wall": "left",
+    "at": 11.4,
+    "box": [
+     0,
+     2.9,
+     29.0,
+     30.7
+    ],
+    "from": "photo",
+    "grid": [
+     0,
+     0
+    ],
+    "style": "casement"
+   },
+   {
+    "type": "window",
+    "name": "bay left third floor window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.75,
+     1.75,
+     25.5,
+     31.2
+    ],
+    "turn": [
+     -21.05,
+     9.5,
+     -39.2
+    ],
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "bay left second floor window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.75,
+     1.75,
+     16.0,
+     21.6
+    ],
+    "turn": [
+     -21.05,
+     9.5,
+     -39.2
+    ],
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "bay left first floor window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.75,
+     1.75,
+     6.4,
+     12.1
+    ],
+    "turn": [
+     -21.05,
+     9.5,
+     -39.2
+    ],
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "bay front window 1",
+    "wall": "front",
+    "at": -22.55,
+    "box": [
+     2.8,
+     6.3,
+     25.5,
+     31.2
+    ],
+    "from": "photo",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "bay front window 2",
+    "wall": "front",
+    "at": -22.55,
+    "box": [
+     2.8,
+     6.3,
+     16.0,
+     21.6
+    ],
+    "from": "guess",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "bay front window 3",
+    "wall": "front",
+    "at": -22.55,
+    "box": [
+     2.8,
+     6.3,
+     6.4,
+     12.1
+    ],
+    "from": "guess",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   }
+  ],
+  "colors": {
+   "wood": "#a89583",
+   "trim": "#d8d6cf",
+   "frame": "#e2e4e4",
+   "roof": "#8f8c86"
+  },
+  "paint": [
+   {
+    "on": "body",
+    "wall": "left",
+    "z": [
+     33.6,
+     36
+    ],
+    "color": "#d8d0bf"
+   },
+   {
+    "on": "angled front",
+    "z": [
+     33.9,
+     36
+    ],
+    "color": "#d8d0bf"
+   }
+  ],
+  "blank": [
+   "front body",
+   "back body",
+   "right body"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

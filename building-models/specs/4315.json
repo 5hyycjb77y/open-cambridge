@@ -1,0 +1,930 @@
+{
+ "address": "20 Chalk St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4315,
+ "lot": "104-9",
+ "building_id": "682-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761615.4531507606,
+   2957084.5913526407
+  ],
+  "x_axis_deg": -128.96225329757456,
+  "z0_navd88_ft": 15.419916666666444
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6243.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:13:18 GMT",
+    "sha256": "cbb1051ea1d9cd63add17b5de343b1c61d4afc6b51ea218f328bcdaea9f9831c"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6243",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "1.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1690"
+     ],
+     [
+      "Year Built",
+      "1844"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 690,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.962,
+   "over_3ft": 0.025,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 690,
+   "covered": 1.0,
+   "median_ft": 0.48,
+   "bias_ft": 0.44,
+   "within_1ft": 0.799,
+   "over_3ft": 0.054
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 866,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 8,
+   "photo": 33,
+   "guess": 24
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.8547984233413327,
+    -1.4448501089623338,
+    1.6499047692563804,
+    -64.8578583313804,
+    39.61209723245865,
+    4.731492918988941,
+    1431.9480955919628
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.9229205674536243,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "20 Chalk St",
+  "notes": [
+   "Match: the numbers 20 and 22 are on the front, and data/addresses.csv gives both for building 682-10. The peak, the back end of the ridge, both left eave corners and the far corner of the rear wing land on the laser roof within 3 px of 1300.",
+   "The photo is stamped 01/03/2017. It shows a brick chimney about 6 ft tall on the ridge. The 2021 laser has no returns above the ridge there, so the chimney seems to have been taken down and is left out. The laser does show a small pipe or flue behind the main roof.",
+   "One window on the left side is covered by a dark red panel.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/6243.jpg (SHA-256 cbb1051ea1d9cd63add17b5de343b1c61d4afc6b51ea218f328bcdaea9f9831c, date unknown), corners missed by a median 1.9 px of 1600.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "A hedge hides the foot of the left door and of the dark red opening next to it. The door sill, platform and steps are guesses. The red opening has the width and top of the windows, so it is drawn as a covered window, but it could be a second door.",
+   "A tree trunk hides the right part of the front. The right windows show only their left edge, and their width copies the left ones.",
+   "No photo shows the right side or the back. Windows there are guesses. The rear deck comes from the City map with a guessed height.",
+   "The shed or garage behind the house is a separate building and is not drawn."
+  ],
+  "colors": {
+   "wood": "#a9bd9f",
+   "trim": "#bcc9b3",
+   "frame": "#d3d7cf",
+   "door": "#cdd0c9",
+   "brick": "#6b3c40",
+   "roof": "#7b7f83",
+   "concrete": "#8f8d87",
+   "metal": "#777a7c",
+   "deck": "#8b7e6e"
+  },
+  "blank": [
+   "front main",
+   "left main",
+   "left rear wing",
+   "left rear end wing",
+   "front rear wing",
+   "front rear end wing",
+   "right rear end wing"
+  ],
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1195,
+      291,
+      -24.75,
+      -0.2,
+      24.2
+     ],
+     [
+      812,
+      453,
+      6.35,
+      -0.2,
+      24.2
+     ],
+     [
+      623,
+      642,
+      6.35,
+      11.3,
+      12.75
+     ],
+     [
+      962,
+      555,
+      -24.75,
+      11.3,
+      12.85
+     ],
+     [
+      508,
+      722,
+      28.3,
+      11.0,
+      9.3
+     ],
+     [
+      1031,
+      689,
+      -24.01,
+      7.84,
+      8.3
+     ],
+     [
+      1162,
+      698,
+      -24.01,
+      1.7,
+      8.3
+     ],
+     [
+      1033,
+      806,
+      -24.01,
+      7.84,
+      4.2
+     ],
+     [
+      1164,
+      807,
+      -24.01,
+      1.7,
+      4.2
+     ],
+     [
+      1100,
+      471,
+      -24.01,
+      4.32,
+      16.59
+     ],
+     [
+      1152,
+      482,
+      -24.01,
+      1.83,
+      16.59
+     ],
+     [
+      1104,
+      576,
+      -24.01,
+      4.32,
+      12.66
+     ],
+     [
+      1153,
+      582,
+      -24.01,
+      1.83,
+      12.66
+     ],
+     [
+      962,
+      906,
+      -24.0,
+      10.92,
+      0.8
+     ]
+    ],
+    "edges": [
+     [
+      959,
+      572,
+      962,
+      906,
+      -24.01,
+      10.92
+     ],
+     [
+      631,
+      647,
+      631,
+      858,
+      6.06,
+      10.92
+     ],
+     [
+      508,
+      726,
+      508,
+      831,
+      27.71,
+      10.85
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main",
+    "from": "laser",
+    "area": [
+     -24.0,
+     6.05,
+     -12.0,
+     10.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.004,
+       24.07
+      ],
+      [
+       0,
+       0.58,
+       24.36
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.75,
+     0.3,
+     0.45,
+     0.7
+    ]
+   },
+   {
+    "type": "mass",
+    "name": "rear wing",
+    "from": "laser",
+    "area": [
+     5.75,
+     18.0,
+     -11.3,
+     10.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.101,
+       0,
+       12.4
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.5,
+     0.3,
+     0.6
+    ]
+   },
+   {
+    "type": "mass",
+    "name": "rear end wing",
+    "from": "laser",
+    "area": [
+     17.8,
+     27.7,
+     -3.9,
+     10.9
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.074,
+       0,
+       11.55
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0.6,
+     0.3,
+     0.6
+    ]
+   },
+   {
+    "type": "coping",
+    "name": "front rake board",
+    "from": "photo",
+    "area": [
+     -24.8,
+     -24.45,
+     -12.7,
+     11.3
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.004,
+       24.05
+      ],
+      [
+       0,
+       0.58,
+       24.34
+      ]
+     ]
+    },
+    "thick": 0.7,
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "front left eave return",
+    "from": "photo",
+    "area": [
+     -24.7,
+     -23.9,
+     9.0,
+     11.4
+    ],
+    "z": [
+     12.35,
+     12.8
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "left gutter",
+    "from": "photo",
+    "area": [
+     -24.7,
+     6.35,
+     10.9,
+     11.45
+    ],
+    "z": [
+     12.35,
+     12.85
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board front",
+    "from": "photo",
+    "area": [
+     -24.1,
+     -23.45,
+     10.35,
+     11.0
+    ],
+    "z": [
+     0.8,
+     12.6
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board left rear",
+    "from": "photo",
+    "area": [
+     5.6,
+     6.1499999999999995,
+     10.5,
+     11.0
+    ],
+    "z": [
+     0.8,
+     12.6
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "downspout",
+    "from": "photo",
+    "area": [
+     -22.95,
+     -22.6,
+     10.85,
+     11.200000000000001
+    ],
+    "z": [
+     0.8,
+     12.6
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "window",
+    "name": "front window 1F left",
+    "from": "photo",
+    "wall": "front",
+    "at": -24.0,
+    "panes": 3,
+    "post": 0.25,
+    "style": "casement",
+    "trim": "none",
+    "px": [
+     "photo-0",
+     1031,
+     689,
+     1164,
+     807
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 2F left",
+    "from": "photo",
+    "wall": "front",
+    "at": -24.0,
+    "style": "casement",
+    "trim": "none",
+    "px": [
+     "photo-0",
+     1100,
+     471,
+     1153,
+     582
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 2F right",
+    "from": "photo",
+    "wall": "front",
+    "at": -24.0,
+    "box": [
+     -6.05,
+     -3.6,
+     12.65,
+     16.55
+    ],
+    "style": "casement",
+    "trim": "none"
+   },
+   {
+    "type": "window",
+    "name": "front window 1F right",
+    "from": "photo",
+    "wall": "front",
+    "at": -24.0,
+    "box": [
+     -9.3,
+     -3.15,
+     4.2,
+     8.3
+    ],
+    "panes": 3,
+    "post": 0.25,
+    "style": "casement",
+    "trim": "none"
+   },
+   {
+    "type": "block",
+    "name": "gable vent",
+    "from": "photo",
+    "area": [
+     -24.08,
+     -23.9,
+     -1.5,
+     -0.3
+    ],
+    "z": [
+     20.3,
+     21.6
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "window",
+    "name": "left window wing 1",
+    "from": "photo",
+    "wall": "left",
+    "at": 10.9,
+    "px": [
+     "photo-0",
+     525,
+     739,
+     537,
+     793
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window wing 2",
+    "from": "photo",
+    "wall": "left",
+    "at": 10.9,
+    "px": [
+     "photo-0",
+     586,
+     726,
+     599,
+     796
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window main",
+    "from": "photo",
+    "wall": "left",
+    "at": 10.9,
+    "px": [
+     "photo-0",
+     664,
+     717,
+     683,
+     794
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window covered",
+    "from": "photo",
+    "wall": "left",
+    "at": 10.9,
+    "px": [
+     "photo-0",
+     853,
+     695,
+     889,
+     796
+    ]
+   },
+   {
+    "type": "door",
+    "name": "left door",
+    "from": "photo",
+    "wall": "left",
+    "at": 10.9,
+    "box": [
+     -10.0,
+     -7.6,
+     1.9,
+     8.65
+    ],
+    "glass_from": 0.35
+   },
+   {
+    "type": "block",
+    "name": "left window covered red panel",
+    "from": "photo",
+    "area": [
+     -19.0,
+     -17.1,
+     10.6,
+     10.96
+    ],
+    "z": [
+     4.75,
+     8.2
+    ],
+    "material": "brick"
+   },
+   {
+    "type": "block",
+    "name": "left door platform",
+    "from": "guess",
+    "area": [
+     -10.4,
+     -7.2,
+     10.8,
+     13.9
+    ],
+    "z": [
+     "ground",
+     1.9
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "steps",
+    "name": "left door steps",
+    "from": "guess",
+    "wall": "left",
+    "at": 13.9,
+    "z": 1.9,
+    "span": [
+     -10.4,
+     -7.2
+    ],
+    "count": 3,
+    "run": 0.9,
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "rear flue",
+    "from": "laser",
+    "area": [
+     6.0,
+     7.5,
+     3.0,
+     4.3
+    ],
+    "z": [
+     11.0,
+     16.6
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "rear deck",
+    "from": "guess",
+    "area": [
+     18.0,
+     29.8,
+     -10.9,
+     -3.8
+    ],
+    "z": [
+     "ground",
+     1.6
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "fill",
+    "name": "right main 0",
+    "wall": "right",
+    "at": -12.0,
+    "centers": [
+     -18.6,
+     -8.8,
+     1.1
+    ],
+    "width": 2.6,
+    "z": [
+     4.6,
+     8.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back rear wing 1",
+    "wall": "back",
+    "at": 18.0,
+    "centers": [
+     -7.6
+    ],
+    "width": 2.6,
+    "z": [
+     4.6,
+     8.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right rear wing 2",
+    "wall": "right",
+    "at": -11.3,
+    "centers": [
+     12.0
+    ],
+    "width": 2.3,
+    "z": [
+     4.6,
+     8.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back rear end wing 3",
+    "wall": "back",
+    "at": 27.7,
+    "centers": [
+     0.1,
+     7.1
+    ],
+    "width": 2.6,
+    "z": [
+     4.6,
+     8.4
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -25.0,
+    -0.2,
+    23.4
+   ],
+   "A.fr": [
+    -25.0,
+    -11.5,
+    17.7
+   ],
+   "A.bl": [
+    5.4,
+    -0.2,
+    23.4
+   ],
+   "A.br": [
+    5.4,
+    -11.5,
+    17.7
+   ],
+   "A.r0": [
+    -25.0,
+    -1.0,
+    23.6
+   ],
+   "A.r1": [
+    5.4,
+    -1.0,
+    23.6
+   ],
+   "B.fl": [
+    -25.0,
+    11.0,
+    13.0
+   ],
+   "B.fr": [
+    -25.0,
+    -0.2,
+    23.0
+   ],
+   "B.bl": [
+    5.4,
+    11.0,
+    13.0
+   ],
+   "B.br": [
+    5.4,
+    -0.2,
+    23.0
+   ],
+   "B.r0": [
+    -25.0,
+    0.5,
+    23.5
+   ],
+   "B.r1": [
+    5.4,
+    0.5,
+    23.5
+   ],
+   "C.fl": [
+    5.4,
+    11.0,
+    11.8
+   ],
+   "C.fr": [
+    5.4,
+    -11.5,
+    11.8
+   ],
+   "C.bl": [
+    18.5,
+    11.0,
+    10.5
+   ],
+   "C.br": [
+    18.5,
+    -11.5,
+    10.5
+   ],
+   "D.fl": [
+    18.5,
+    11.0,
+    10.1
+   ],
+   "D.fr": [
+    18.5,
+    -4.5,
+    10.1
+   ],
+   "D.bl": [
+    28.0,
+    11.0,
+    9.5
+   ],
+   "D.br": [
+    28.0,
+    -4.5,
+    9.5
+   ],
+   "c1.fl": [
+    5.3,
+    6.9,
+    17.2
+   ],
+   "c1.fr": [
+    5.3,
+    2.7,
+    17.2
+   ],
+   "c1.bl": [
+    7.8,
+    6.9,
+    17.2
+   ],
+   "c1.br": [
+    7.8,
+    2.7,
+    17.2
+   ]
+  }
+ }
+}

@@ -1,0 +1,604 @@
+{
+ "address": "20 Cambridge Pkwy",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4972,
+ "lot": "274-1A",
+ "building_id": "552-9",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   771305.08858793,
+   2958930.4959014477
+  ],
+  "x_axis_deg": -35.2941795157121,
+  "z0_navd88_ft": 8.136466666666726
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/185003.jpg",
+    "taken": "2019-09-04",
+    "server_date": "Wed, 24 Feb 2021 19:44:29 GMT",
+    "sha256": "8260856a8a7e1cdfdde57574413718dd6e5f3cae01899335f5db815589f5dbac"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/185003",
+    "exterior": [
+     [
+      "Style",
+      "CLUB-HOUSE"
+     ],
+     [
+      "Occupancy",
+      "Private College, University"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "288"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "4e8f4a0d899e13c28b014eed17358f324c3ee0c2",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 534,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.04,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 534,
+   "covered": 1.0,
+   "median_ft": 0.21,
+   "bias_ft": 0.11,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 0,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "guess": 9,
+   "photo": 13
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "20 Cambridge Pkwy",
+  "notes": [
+   "Match: the photo shows the club house afloat at the end of a covered pier marked Charlesgate Yacht Club. The laser has the same pier canopy, 13 ft high, meeting the front of this outline. It also has the L-shaped shingle roof (ridges about 6 ft) and, inside the L, the white hipped canopy (9 ft). A camera solved from the roof corners puts all of them on the photo.",
+   "Heights are above the local zero on shore, so the house floor is below zero: siding bottom about -4.2 ft, side walkway -5.2 ft, river surface -7.0 ft in the laser. The river is held near one level here, and photo and laser heights agree to a few tenths of a foot.",
+   "The camera was solved outside the kit, because the kit needs ground points at the house and this one floats. It used the roof edge ends, the ridge end, two ends of the canopy ridge, the pier canopy and one wall corner; misses are 0 to 12 px of 1024, median about 2. Photo: https://housing.crschmidt.net/cambma-images-2021/185003.jpg (SHA-256 8260856a8a7e1cdfdde57574413718dd6e5f3cae01899335f5db815589f5dbac, taken 2019-09-04).",
+   "The laser had filed this roof as unclassified. The points were relabeled by hand before the draft. No water, pier, boats or piles are modeled. The laser gives the size of the white canopy; the photo shows only its top.",
+   "The City gives a peak of 16.3 ft, well above the 9 ft top of the canopy."
+  ],
+  "unresolved": [
+   "Only the right side shows. The front is mostly behind the pier, and the back, the left side and everything under the white canopy are unseen. Those walls are drawn plain because they are unseen, not known to be blank.",
+   "The float under the house, the canopy posts and the far porch posts are guesses. The far half of the right wing is open under its roof, with a railing. A light wall with a door shows somewhere behind the railing, but its depth could not be measured, so it is left out.",
+   "The kit draws a land slab at shore height (about 0.7 ft) in its preview, because it has no water. The slab hides the lower 5 ft of this floating house in the preview pictures. The measured heights were kept rather than raised to suit the slab."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.1,
+    3.2,
+    6.1
+   ],
+   "A.fr": [
+    -25.1,
+    -16.6,
+    6.1
+   ],
+   "A.bl": [
+    20.9,
+    3.2,
+    6.1
+   ],
+   "A.br": [
+    20.9,
+    -16.6,
+    6.1
+   ],
+   "B.fl": [
+    -25.1,
+    16.4,
+    4.1
+   ],
+   "B.fr": [
+    -25.1,
+    3.2,
+    4.1
+   ],
+   "B.bl": [
+    20.9,
+    16.4,
+    4.1
+   ],
+   "B.br": [
+    20.9,
+    3.2,
+    4.1
+   ],
+   "B.r0": [
+    -14.8,
+    8.6,
+    8.7
+   ],
+   "B.r1": [
+    10.5,
+    8.6,
+    8.7
+   ],
+   "C.fl": [
+    20.9,
+    -1.6,
+    6.1
+   ],
+   "C.fr": [
+    20.9,
+    -16.1,
+    6.1
+   ],
+   "C.bl": [
+    28.9,
+    -1.6,
+    6.1
+   ],
+   "C.br": [
+    28.9,
+    -16.1,
+    6.1
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "right wing",
+    "from": "laser",
+    "area": [
+     -24.0,
+     1.8,
+     -15.7,
+     -2.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.325,
+       9.05
+      ],
+      [
+       0,
+       -0.325,
+       3.2
+      ],
+      [
+       0.37,
+       0,
+       12.85
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "base": -4.2,
+    "overhang": [
+     1.0,
+     0,
+     0.8,
+     0.9
+    ]
+   },
+   {
+    "type": "mass",
+    "name": "front wing",
+    "from": "laser",
+    "area": [
+     -24.0,
+     -11.0,
+     -15.7,
+     15.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.37,
+       0,
+       12.85
+      ],
+      [
+       -0.35,
+       0,
+       0.15
+      ],
+      [
+       0,
+       0.325,
+       9.05
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "base": -4.2,
+    "overhang": [
+     1.0,
+     0.9,
+     0.9,
+     0.8
+    ]
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "from": "laser",
+    "area": [
+     1.7,
+     28.0,
+     -15.7,
+     -2.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.325,
+       9.05
+      ],
+      [
+       0,
+       -0.325,
+       3.2
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "base": 3.45,
+    "overhang": [
+     0,
+     0.8,
+     0.8,
+     0.9
+    ]
+   },
+   {
+    "type": "mass",
+    "name": "canopy",
+    "from": "laser",
+    "area": [
+     -9.8,
+     20.5,
+     -1.0,
+     18.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.53,
+       4.6
+      ],
+      [
+       0,
+       -0.53,
+       13.8
+      ],
+      [
+       0.53,
+       0,
+       9.15
+      ],
+      [
+       -0.53,
+       0,
+       14.65
+      ]
+     ]
+    },
+    "material": "wall",
+    "roof": "wall",
+    "base": 3.9,
+    "overhang": 0.1
+   },
+   {
+    "type": "block",
+    "name": "float",
+    "from": "guess",
+    "area": [
+     [
+      -24.6,
+      -16.2
+     ],
+     [
+      28.4,
+      -16.2
+     ],
+     [
+      28.4,
+      -1.8
+     ],
+     [
+      20.6,
+      -1.8
+     ],
+     [
+      20.6,
+      18.5
+     ],
+     [
+      -10.1,
+      18.5
+     ],
+     [
+      -10.1,
+      16.0
+     ],
+     [
+      -24.6,
+      16.0
+     ]
+    ],
+    "z": [
+     -5.6,
+     -4.15
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "side walkway",
+    "from": "laser",
+    "area": [
+     -27.5,
+     14.0,
+     -19.4,
+     -16.1
+    ],
+    "z": [
+     -5.9,
+     -5.2
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "column",
+    "name": "porch posts",
+    "from": "photo",
+    "at": [
+     [
+      3.8,
+      -15.5
+     ],
+     [
+      17.6,
+      -15.5
+     ],
+     [
+      27.4,
+      -15.5
+     ]
+    ],
+    "d": 0.5,
+    "square": true,
+    "z": [
+     -4.2,
+     3.6
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "column",
+    "name": "porch posts far side",
+    "from": "guess",
+    "at": [
+     [
+      17.6,
+      -2.7
+     ],
+     [
+      27.4,
+      -2.7
+     ]
+    ],
+    "d": 0.5,
+    "square": true,
+    "z": [
+     -4.2,
+     3.6
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "column",
+    "name": "canopy posts",
+    "from": "guess",
+    "at": [
+     [
+      -9.5,
+      -0.7
+     ],
+     [
+      -9.5,
+      18.1
+     ],
+     [
+      5.3,
+      -0.7
+     ],
+     [
+      5.3,
+      18.1
+     ],
+     [
+      20.2,
+      -0.7
+     ],
+     [
+      20.2,
+      18.1
+     ]
+    ],
+    "d": 0.4,
+    "square": true,
+    "z": [
+     -4.2,
+     3.98
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail",
+    "from": "photo",
+    "line": [
+     [
+      6.1,
+      -15.6,
+      -3.95
+     ],
+     [
+      17.6,
+      -15.6,
+      -3.95
+     ]
+    ],
+    "h": 3.8,
+    "material": "trim"
+   },
+   {
+    "type": "window",
+    "name": "right window 1",
+    "from": "photo",
+    "wall": "right",
+    "at": -15.7,
+    "box": [
+     -18.0,
+     -15.5,
+     -1.05,
+     2.55
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "window",
+    "name": "right window 2",
+    "from": "photo",
+    "wall": "right",
+    "at": -15.7,
+    "box": [
+     -10.1,
+     -7.6,
+     -1.05,
+     2.55
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "block",
+    "name": "front right corner board",
+    "from": "photo",
+    "area": [
+     -24.06,
+     -23.6,
+     -15.76,
+     -15.399999999999999
+    ],
+    "z": [
+     -4.2,
+     3.7
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "porch corner board",
+    "from": "photo",
+    "area": [
+     1.4,
+     1.86,
+     -15.76,
+     -15.399999999999999
+    ],
+    "z": [
+     -4.2,
+     3.7
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "right gutter",
+    "from": "photo",
+    "area": [
+     -24.9,
+     28.7,
+     -16.75,
+     -16.45
+    ],
+    "z": [
+     3.3,
+     3.6
+    ],
+    "material": "trim"
+   }
+  ],
+  "colors": {
+   "wood": "#c3cad6",
+   "trim": "#e4e7ea",
+   "frame": "#e4e7ea",
+   "roof": "#6c6964",
+   "wall": "#eef0f2",
+   "deck": "#7f776c"
+  },
+  "blank": [
+   "right right wing",
+   "front right wing",
+   "front front wing",
+   "right front wing"
+  ],
+  "stoop": false,
+  "fill": false
+ }
+}

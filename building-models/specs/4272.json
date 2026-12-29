@@ -1,0 +1,1085 @@
+{
+ "address": "97 Brookline St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4272,
+ "lot": "94-90",
+ "building_id": "675-22",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763231.7546408725,
+   2957017.032934832
+  ],
+  "x_axis_deg": 143.3265411855759,
+  "z0_navd88_ft": 8.16927500000003
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/5000.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:09:27 GMT",
+    "sha256": "68168d45bb39def04179a92b90202d8afb4bb42f1715f9935b01d6870bb7fd7a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5000",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 169,
+   "covered": 1.0,
+   "median_ft": 0.21,
+   "bias_ft": -0.18,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 169,
+   "covered": 1.0,
+   "median_ft": 0.5,
+   "bias_ft": 0.5,
+   "within_1ft": 0.675,
+   "over_3ft": 0.325
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 914,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 63,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "outline does not match the photo"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2365252946585952,
+    -0.6665439760320232,
+    0.9010355673634041,
+    -59.00985068022262,
+    -25.60396059019086,
+    6.985511848079906,
+    1353.1299874363895
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.432218139578225,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "97 Brookline St",
+  "notes": [
+   "Match: the photo shows one flat-roofed three-story house with a full-height bay on the left and the door on the right, between a separate bay-fronted house and a brick-based one. That is the plan's outline and its place between 99 and 93 Brookline St. 97 Brookline St is the only building on the lot. The laser roof (35.1 to 35.7 ft) and the plan corners fit the photo.",
+   "The laser had filed this roof as vegetation. The points were relabeled by hand before the draft. The flat height and the plan outline agree with the photo, so it is the roof and not a tree.",
+   "The City gives a peak of 40.2 ft, between the 35 ft main roof and the 43 ft top of the roof stair house in the laser.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/5000.jpg (SHA-256 68168d45bb39def04179a92b90202d8afb4bb42f1715f9935b01d6870bb7fd7a, date unknown), corners missed by a median 2.4 px of 1600.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The photo check flags the outline (0.54, limit 0.58) because the tree covers most lower edges. The roof line, bay corners, right corner and steps line up, with a median miss of 2.4 px of 1600.",
+   "A flowering tree hides much of the first and second floors. The second-floor windows and the top of the first-floor pair are partly guessed from the floors where they show.",
+   "No photo shows the back or the left side, and only the front of the right side shows. The left windows are guesses. The back and the rest of the right side are drawn plain because they are unseen, not known to be blank.",
+   "The third side of the bay, on the left, is out of view and drawn plain.",
+   "The box at the back right of the roof comes from the laser alone: a sharp 6 by 8 ft outline from 36 to 43 ft, taken as a stair house. The next building has one just like it. Its material is a guess, and no photo shows it."
+  ],
+  "colors": {
+   "wood": "#d9d2c9",
+   "trim": "#e6e6e4",
+   "frame": "#e2e3e2",
+   "door": "#4c5a66",
+   "roof": "#8c8a86",
+   "deck": "#a38a6c"
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -6,
+     1.6
+    ],
+    "color": "#8d8a85"
+   }
+  ],
+  "blank": [
+   "front A",
+   "front over entry"
+  ],
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      559,
+      182,
+      -21.06,
+      9.4,
+      35.7
+     ],
+     [
+      715,
+      137,
+      -21.06,
+      1.7,
+      35.7
+     ],
+     [
+      817,
+      161,
+      -17.82,
+      -0.8,
+      35.7
+     ],
+     [
+      1130,
+      73,
+      -17.82,
+      -13.33,
+      35.7
+     ],
+     [
+      937,
+      1131,
+      -20.07,
+      -7.79,
+      0.5
+     ],
+     [
+      1078,
+      1164,
+      -20.07,
+      -12.19,
+      0.45
+     ]
+    ],
+    "edges": [
+     [
+      1114,
+      138,
+      1122,
+      1084,
+      -16.91,
+      -12.42
+     ],
+     [
+      725,
+      185,
+      674,
+      1052,
+      -20.31,
+      1.65
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "from": "laser",
+    "area": [
+     [
+      -16.9,
+      -7.6
+     ],
+     [
+      -16.9,
+      -1.29
+     ],
+     [
+      -20.31,
+      1.65
+     ],
+     [
+      -20.31,
+      9.05
+     ],
+     [
+      -17.4,
+      12.4
+     ],
+     [
+      19.0,
+      12.4
+     ],
+     [
+      19.0,
+      -11.7
+     ],
+     [
+      14.6,
+      -11.7
+     ],
+     [
+      14.6,
+      -12.4
+     ],
+     [
+      -14.9,
+      -12.4
+     ],
+     [
+      -14.9,
+      -7.6
+     ]
+    ],
+    "top": 35.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0
+   },
+   {
+    "type": "mass",
+    "name": "over entry",
+    "from": "laser",
+    "area": [
+     -16.9,
+     -14.85,
+     -12.4,
+     -7.55
+    ],
+    "top": 35.0,
+    "material": "wood",
+    "roof": "roof",
+    "base": 12.1,
+    "overhang": 0
+   },
+   {
+    "type": "block",
+    "name": "entry right wall",
+    "from": "photo",
+    "area": [
+     -16.9,
+     -14.85,
+     -12.4,
+     -11.65
+    ],
+    "z": [
+     "ground",
+     12.2
+    ],
+    "material": "wood"
+   },
+   {
+    "type": "block",
+    "name": "entry left wall",
+    "from": "photo",
+    "area": [
+     -16.9,
+     -14.85,
+     -8.1,
+     -7.55
+    ],
+    "z": [
+     "ground",
+     12.2
+    ],
+    "material": "wood"
+   },
+   {
+    "type": "mass",
+    "name": "roof stair house",
+    "from": "laser",
+    "area": [
+     13.1,
+     19.4,
+     -12.2,
+     -4.1
+    ],
+    "top": 43.0,
+    "material": "wood",
+    "roof": "roof",
+    "base": 34.9,
+    "overhang": 0,
+    "lip": 0
+   },
+   {
+    "type": "mass",
+    "name": "roof",
+    "from": "laser",
+    "area": [
+     [
+      19.5,
+      -11.8
+     ],
+     [
+      14.6,
+      -11.8
+     ],
+     [
+      14.6,
+      -13.1
+     ],
+     [
+      -17.9,
+      -13.1
+     ],
+     [
+      -18.0,
+      -0.8
+     ],
+     [
+      -20.9,
+      1.7
+     ],
+     [
+      -20.9,
+      9.3
+     ],
+     [
+      -17.5,
+      13.3
+     ],
+     [
+      -15,
+      13.3
+     ],
+     [
+      -15,
+      12.5
+     ],
+     [
+      19.5,
+      12.5
+     ]
+    ],
+    "top": 35.25,
+    "material": "trim",
+    "roof": "roof",
+    "base": 34.45,
+    "overhang": 0,
+    "lip": 0.4
+   },
+   {
+    "type": "block",
+    "name": "front frieze",
+    "from": "photo",
+    "area": [
+     [
+      -17.06,
+      -12.56
+     ],
+     [
+      -17.06,
+      -1.36
+     ],
+     [
+      -20.47,
+      1.5799999999999998
+     ],
+     [
+      -20.47,
+      9.100000000000001
+     ],
+     [
+      -17.5,
+      12.5
+     ],
+     [
+      -15,
+      12.5
+     ],
+     [
+      -15,
+      -12.56
+     ]
+    ],
+    "z": [
+     33.6,
+     34.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "front cornice bracket 1",
+    "from": "photo",
+    "area": [
+     -17.65,
+     -16.849999999999998,
+     -12.08,
+     -11.72
+    ],
+    "z": [
+     33.7,
+     34.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "front cornice bracket 2",
+    "from": "photo",
+    "area": [
+     -17.65,
+     -16.849999999999998,
+     -9.379999999999999,
+     -9.02
+    ],
+    "z": [
+     33.7,
+     34.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "front cornice bracket 3",
+    "from": "photo",
+    "area": [
+     -17.65,
+     -16.849999999999998,
+     -6.68,
+     -6.32
+    ],
+    "z": [
+     33.7,
+     34.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "front cornice bracket 4",
+    "from": "photo",
+    "area": [
+     -17.65,
+     -16.849999999999998,
+     -3.98,
+     -3.6199999999999997
+    ],
+    "z": [
+     33.7,
+     34.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "front cornice bracket 5",
+    "from": "photo",
+    "area": [
+     -17.65,
+     -16.849999999999998,
+     -1.78,
+     -1.4200000000000002
+    ],
+    "z": [
+     33.7,
+     34.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "side bay cornice bracket 1",
+    "from": "photo",
+    "area": [
+     -20.81,
+     -20.259999999999998,
+     1.84,
+     2.16
+    ],
+    "z": [
+     33.7,
+     34.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "side bay cornice bracket 2",
+    "from": "photo",
+    "area": [
+     -20.81,
+     -20.259999999999998,
+     4.24,
+     4.5600000000000005
+    ],
+    "z": [
+     33.7,
+     34.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "side bay cornice bracket 3",
+    "from": "photo",
+    "area": [
+     -20.81,
+     -20.259999999999998,
+     6.54,
+     6.86
+    ],
+    "z": [
+     33.7,
+     34.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "side bay cornice bracket 4",
+    "from": "photo",
+    "area": [
+     -20.81,
+     -20.259999999999998,
+     8.84,
+     9.16
+    ],
+    "z": [
+     33.7,
+     34.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "right corner board",
+    "from": "photo",
+    "area": [
+     -16.979999999999997,
+     -16.15,
+     -12.48,
+     -11.65
+    ],
+    "z": [
+     13.3,
+     33.7
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "right entry post",
+    "from": "photo",
+    "area": [
+     -17.02,
+     -16.299999999999997,
+     -12.5,
+     -11.65
+    ],
+    "z": [
+     "ground",
+     12.7
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "left entry post",
+    "from": "photo",
+    "area": [
+     -17.02,
+     -16.299999999999997,
+     -8.1,
+     -7.5
+    ],
+    "z": [
+     "ground",
+     12.7
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "front ledge",
+    "from": "photo",
+    "area": [
+     -17.25,
+     -16.849999999999998,
+     -12.700000000000001,
+     -5.4
+    ],
+    "z": [
+     13.2,
+     13.5
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "front ledge frieze",
+    "from": "photo",
+    "area": [
+     -17.02,
+     -16.849999999999998,
+     -12.5,
+     -5.6
+    ],
+    "z": [
+     12.2,
+     13.25
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "side bay corner board",
+    "from": "photo",
+    "area": [
+     -20.389999999999997,
+     -20.259999999999998,
+     1.65,
+     2.25
+    ],
+    "z": [
+     1.5,
+     33.7
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "side bay side corner board",
+    "from": "photo",
+    "area": [
+     [
+      -20.36,
+      1.62
+     ],
+     [
+      -19.959999999999997,
+      1.27
+     ],
+     [
+      -19.86,
+      1.4
+     ],
+     [
+      -20.259999999999998,
+      1.72
+     ]
+    ],
+    "z": [
+     1.5,
+     33.7
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "window",
+    "name": "front window 3F",
+    "from": "photo",
+    "wall": "front",
+    "at": -16.9,
+    "panes": 2,
+    "trim": "casing",
+    "style": "casement",
+    "post": 0.35,
+    "px": [
+     "photo-0",
+     864,
+     285,
+     961,
+     387
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 2F",
+    "from": "photo",
+    "wall": "front",
+    "at": -16.9,
+    "box": [
+     -6.8,
+     -2.7,
+     16.2,
+     20.0
+    ],
+    "panes": 2,
+    "post": 0.35,
+    "trim": "casing"
+   },
+   {
+    "type": "window",
+    "name": "front window 1F",
+    "from": "photo",
+    "wall": "front",
+    "at": -16.9,
+    "box": [
+     -6.6,
+     -2.6,
+     6.8,
+     10.6
+    ],
+    "panes": 2,
+    "post": 0.35,
+    "trim": "casing"
+   },
+   {
+    "type": "window",
+    "name": "front bay window 3F",
+    "from": "photo",
+    "wall": "front",
+    "at": -20.31,
+    "trim": "casing",
+    "px": [
+     "photo-0",
+     613,
+     310,
+     668,
+     423
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front bay window 2F",
+    "from": "photo",
+    "wall": "front",
+    "at": -20.31,
+    "box": [
+     3.7,
+     6.6,
+     15.6,
+     20.4
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "window",
+    "name": "front bay window 1F",
+    "from": "photo",
+    "wall": "front",
+    "at": -20.31,
+    "trim": "casing",
+    "px": [
+     "photo-0",
+     566,
+     799,
+     635,
+     960
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side bay right side window 3F",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.25,
+     1.35,
+     24.6,
+     29.4
+    ],
+    "turn": [
+     -18.605,
+     0.18,
+     -310.767
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "window",
+    "name": "side bay right side window 2F",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.25,
+     1.35,
+     15.6,
+     20.4
+    ],
+    "turn": [
+     -18.605,
+     0.18,
+     -310.767
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "window",
+    "name": "side bay right side window 1F",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.25,
+     1.35,
+     5.2,
+     10.6
+    ],
+    "turn": [
+     -18.605,
+     0.18,
+     -310.767
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "window",
+    "name": "right window 2F 1",
+    "from": "photo",
+    "wall": "right",
+    "at": -12.4,
+    "box": [
+     -8.6,
+     -5.8,
+     15.3,
+     20.6
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "from": "photo",
+    "wall": "front",
+    "at": -14.9,
+    "box": [
+     -11.2,
+     -8.5,
+     3.4,
+     10.1
+    ],
+    "glass_from": 0.12
+   },
+   {
+    "type": "window",
+    "name": "front door transom",
+    "from": "photo",
+    "wall": "front",
+    "at": -14.9,
+    "box": [
+     -11.2,
+     -8.5,
+     10.4,
+     11.8
+    ],
+    "trim": "none",
+    "style": "casement"
+   },
+   {
+    "type": "block",
+    "name": "entry floor",
+    "from": "photo",
+    "area": [
+     -16.95,
+     -14.85,
+     -11.7,
+     -8.05
+    ],
+    "z": [
+     "ground",
+     3.15
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "from": "photo",
+    "wall": "front",
+    "at": -16.95,
+    "z": 3.15,
+    "span": [
+     -11.7,
+     -8.1
+    ],
+    "count": 5,
+    "run": 0.85,
+    "material": "deck"
+   },
+   {
+    "type": "rail",
+    "name": "front steps rail left",
+    "from": "photo",
+    "line": [
+     [
+      -17.0,
+      -7.85,
+      3.0
+     ],
+     [
+      -20.4,
+      -7.85,
+      0.75
+     ]
+    ],
+    "h": 2.6,
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front steps post left",
+    "from": "photo",
+    "area": [
+     -20.6,
+     -20.2,
+     -8.049999999999999,
+     -7.6499999999999995
+    ],
+    "z": [
+     "ground",
+     3.5
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "rail",
+    "name": "front steps rail right",
+    "from": "photo",
+    "line": [
+     [
+      -17.0,
+      -11.95,
+      3.0
+     ],
+     [
+      -20.4,
+      -11.95,
+      0.75
+     ]
+    ],
+    "h": 2.6,
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front steps post right",
+    "from": "photo",
+    "area": [
+     -20.6,
+     -20.2,
+     -12.149999999999999,
+     -11.75
+    ],
+    "z": [
+     "ground",
+     3.5
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "fill",
+    "name": "left A 0",
+    "wall": "left",
+    "at": 12.4,
+    "centers": [
+     -10.6,
+     -2.2,
+     6.1,
+     14.5
+    ],
+    "width": 3.6,
+    "z": [
+     5.7,
+     10.7
+    ],
+    "trim": "casing"
+   },
+   {
+    "type": "fill",
+    "name": "left A 1",
+    "wall": "left",
+    "at": 12.4,
+    "centers": [
+     -10.6,
+     -2.2,
+     6.1,
+     14.5
+    ],
+    "width": 2.8,
+    "z": [
+     15.4,
+     20.4
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 2",
+    "wall": "left",
+    "at": 12.4,
+    "centers": [
+     -10.6,
+     -2.2,
+     6.1,
+     14.5
+    ],
+    "width": 3.1,
+    "z": [
+     25.1,
+     30.1
+    ],
+    "trim": "casing"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -17.9,
+    12.4,
+    35.4
+   ],
+   "A.fr": [
+    -17.9,
+    -11.6,
+    35.4
+   ],
+   "A.bl": [
+    19.6,
+    12.4,
+    35.4
+   ],
+   "A.br": [
+    19.6,
+    -11.6,
+    35.4
+   ]
+  }
+ }
+}

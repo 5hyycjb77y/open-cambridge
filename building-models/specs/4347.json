@@ -1,0 +1,1325 @@
+{
+ "address": "35 Lawrence St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4347,
+ "lot": "103-79",
+ "building_id": "676-7",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762235.3066628046,
+   2957133.4284585295
+  ],
+  "x_axis_deg": 51.09923239036594,
+  "z0_navd88_ft": 14.238816666666771
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/6198.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:15:58 GMT",
+    "sha256": "7b5758f5c4ff96be75bd1f30bd648ddda23aeac585d9cdb047404d3ca0182ce8"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/6198",
+    "exterior": [
+     [
+      "Style",
+      "VICTORIAN"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Hip"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2435"
+     ],
+     [
+      "Year Built",
+      "1894"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 687,
+   "covered": 1.0,
+   "median_ft": 0.12,
+   "bias_ft": 0.03,
+   "within_1ft": 0.946,
+   "over_3ft": 0.01,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 687,
+   "covered": 1.0,
+   "median_ft": 0.59,
+   "bias_ft": 0.24,
+   "within_1ft": 0.799,
+   "over_3ft": 0.048
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 926,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 13,
+   "photo": 63,
+   "guess": 27
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "window boxes do not sit on edges in the photo"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1695050779066292,
+    -0.5053695031643036,
+    0.6388400183451299,
+    -39.99674066688838,
+    -29.732253306569984,
+    6.92415245161224,
+    1092.3342619137939
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.5251018516330928,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "35 Lawrence St",
+  "notes": [
+   "The photo shows this house from the street at its right front corner. The slanted front bay with a turret above it, the hipped roof, the dormer on the right slope and the close neighbor at right (33 Lawrence St, building row 4336) all agree with the footprint and the laser. The camera used two roof corners of this house, its dormer, the neighbor's eave corner and three wall edges.",
+   "The laser filed the chimney top (38 ft) with the tree above it. Its place and width come from the photo.",
+   "The turret roof was fitted to laser points between 31 and 39 ft that lie among tree returns.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/6198.jpg (SHA-256 7b5758f5c4ff96be75bd1f30bd648ddda23aeac585d9cdb047404d3ca0182ce8, date unknown), corners missed by a median 2.5 px of 1600.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "The kit scores the measured windows just under its edge test (0.59 against 0.6) because two are seen nearly edge-on and others lie in deep shade. In the overlay their outlines sit on the real windows.",
+   "The dark foundation is assumed to run around the unseen sides.",
+   "No photo shows the left and back walls, or the front wall left of the bay where the entrance should be. Openings there are guesses and no porch is drawn.",
+   "A street tree covers most of the turret. One window on its slanted side shows through the leaves; its size is approximate and the front one is a guess.",
+   "The neighbor hides the last windows on the right wall. Their near edges are measured and their widths copied."
+  ],
+  "colors": {
+   "wood": "#8db1cb",
+   "trim": "#dfe4e6",
+   "frame": "#e6e6e2",
+   "roof": "#5b5f66",
+   "band": "#33598f",
+   "brick": "#a0624e",
+   "door": "#33598f"
+  },
+  "paint": [
+   {
+    "on": "side bay 1",
+    "z": [
+     -5,
+     4.0
+    ],
+    "color": "#2f3d52"
+   },
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.9
+    ],
+    "color": "#2f3d52"
+   }
+  ],
+  "blank": [],
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      416,
+      395,
+      -26.9,
+      0.9,
+      24.7
+     ],
+     [
+      795,
+      287,
+      "A.fr"
+     ],
+     [
+      1158,
+      180,
+      -22.7,
+      -22.4,
+      20.9
+     ],
+     [
+      1198,
+      402,
+      4.1,
+      -11.1,
+      30.3
+     ]
+    ],
+    "edges": [
+     [
+      432,
+      700,
+      402,
+      1100,
+      -25.7,
+      0.45
+     ],
+     [
+      546,
+      660,
+      524,
+      1100,
+      -25.7,
+      -6.35
+     ],
+     [
+      793,
+      700,
+      795,
+      1100,
+      -22.2,
+      -9.7
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -3.0,
+     3.5,
+     4.6,
+     11.3
+    ],
+    "base": 24.2,
+    "top": {
+     "planes": [
+      [
+       0.779,
+       0.0,
+       32.93
+      ],
+      [
+       -0.779,
+       0.0,
+       33.49
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -20.3,
+     23.5,
+     -9.7,
+     10.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.977,
+       35.93
+      ],
+      [
+       0,
+       -0.977,
+       35.88
+      ],
+      [
+       0.977,
+       0,
+       46.15
+      ],
+      [
+       -0.977,
+       0,
+       48.98
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.5,
+     1.2,
+     1.8,
+     1.8
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "side bay 1",
+    "area": [
+     [
+      -20.0,
+      4.6
+     ],
+     [
+      -20.0,
+      -9.6
+     ],
+     [
+      -22.1,
+      -9.75
+     ],
+     [
+      -25.7,
+      -6.35
+     ],
+     [
+      -25.7,
+      0.45
+     ],
+     [
+      -21.3,
+      4.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       1.2,
+       0,
+       56.9
+      ],
+      [
+       0.85,
+       -0.9,
+       48.3
+      ],
+      [
+       0.85,
+       0.9,
+       53.3
+      ],
+      [
+       0,
+       0.977,
+       35.93
+      ],
+      [
+       0,
+       -0.977,
+       35.88
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.05,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "turret",
+    "area": [
+     [
+      -25.0,
+      -6.0
+     ],
+     [
+      -25.0,
+      0.0
+     ],
+     [
+      -22.2,
+      2.9
+     ],
+     [
+      -19.2,
+      2.9
+     ],
+     [
+      -18.0,
+      0
+     ],
+     [
+      -18.0,
+      -6.0
+     ],
+     [
+      -19.2,
+      -9.1
+     ],
+     [
+      -22.2,
+      -9.1
+     ]
+    ],
+    "base": 24.3,
+    "top": {
+     "planes": [
+      [
+       1.66,
+       0,
+       74.39
+      ],
+      [
+       0,
+       -1.13,
+       35.7
+      ],
+      [
+       0,
+       1.13,
+       42.7
+      ],
+      [
+       0.62,
+       -1.11,
+       48.9
+      ],
+      [
+       0.62,
+       1.11,
+       55.79
+      ],
+      [
+       -1.85,
+       0,
+       -0.02
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.9,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     -2.6,
+     3.6,
+     -9.95,
+     -4.2
+    ],
+    "base": 24.5,
+    "top": {
+     "planes": [
+      [
+       0.843,
+       0,
+       33.04
+      ],
+      [
+       -0.843,
+       0,
+       33.9
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "area": [
+     -8.8,
+     -6.7,
+     -9.3,
+     -6.6
+    ],
+    "z": [
+     24,
+     38
+    ],
+    "material": "brick",
+    "from": "photo",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    }
+   },
+   {
+    "type": "block",
+    "name": "belt bay",
+    "area": [
+     [
+      -19.88,
+      4.72
+     ],
+     [
+      -19.88,
+      -9.71
+     ],
+     [
+      -22.14,
+      -9.87
+     ],
+     [
+      -25.82,
+      -6.4
+     ],
+     [
+      -25.82,
+      0.5
+     ],
+     [
+      -21.35,
+      4.72
+     ]
+    ],
+    "z": [
+     13.0,
+     14.25
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "belt right",
+    "area": [
+     -20.3,
+     23.45,
+     -9.819999999999999,
+     -9.5
+    ],
+    "z": [
+     13.0,
+     14.25
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "belt cap bay",
+    "area": [
+     [
+      -19.78,
+      4.82
+     ],
+     [
+      -19.78,
+      -9.8
+     ],
+     [
+      -22.18,
+      -9.98
+     ],
+     [
+      -25.92,
+      -6.44
+     ],
+     [
+      -25.92,
+      0.54
+     ],
+     [
+      -21.39,
+      4.82
+     ]
+    ],
+    "z": [
+     14.25,
+     14.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "belt cap right",
+    "area": [
+     -20.3,
+     23.45,
+     -9.92,
+     -9.5
+    ],
+    "z": [
+     14.25,
+     14.6
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side bay sill band",
+    "area": [
+     [
+      -19.88,
+      4.72
+     ],
+     [
+      -19.88,
+      -9.71
+     ],
+     [
+      -22.14,
+      -9.87
+     ],
+     [
+      -25.82,
+      -6.4
+     ],
+     [
+      -25.82,
+      0.5
+     ],
+     [
+      -21.35,
+      4.72
+     ]
+    ],
+    "z": [
+     5.95,
+     6.35
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave board right",
+    "area": [
+     -21.3,
+     24.6,
+     -11.6,
+     -11.4
+    ],
+    "z": [
+     23.85,
+     24.6
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "frieze right",
+    "area": [
+     -20.3,
+     23.45,
+     -9.85,
+     -9.6
+    ],
+    "z": [
+     22.95,
+     23.5
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 1",
+    "area": [
+     -17.0,
+     -16.6,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 2",
+    "area": [
+     -13.399999999999999,
+     -13.0,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 3",
+    "area": [
+     -9.799999999999999,
+     -9.4,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 4",
+    "area": [
+     -6.2,
+     -5.8,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 5",
+    "area": [
+     -2.6,
+     -2.1999999999999997,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 6",
+    "area": [
+     1.0,
+     1.4,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 7",
+    "area": [
+     4.6,
+     5.0,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 8",
+    "area": [
+     8.200000000000001,
+     8.6,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 9",
+    "area": [
+     11.8,
+     12.2,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 10",
+    "area": [
+     15.4,
+     15.799999999999999,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 11",
+    "area": [
+     19.0,
+     19.4,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave bracket 12",
+    "area": [
+     22.6,
+     23.0,
+     -11.1,
+     -9.6
+    ],
+    "z": [
+     23.2,
+     24.0
+    ],
+    "material": "band",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay slant lower window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.5749999999999997,
+     1.5749999999999997,
+     6.35,
+     12.25
+    ],
+    "turn": [
+     -23.86,
+     -8.08,
+     -313.36
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay slant upper window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.6,
+     1.6,
+     16.7,
+     22.3
+    ],
+    "turn": [
+     -23.85,
+     -8.1,
+     -313.36
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay front upper window",
+    "wall": "front",
+    "at": -25.7,
+    "box": [
+     -4.1,
+     -0.75,
+     16.7,
+     22.8
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "turret slant window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.25,
+     1.25,
+     26.6,
+     30.0
+    ],
+    "turn": [
+     -23.49,
+     -7.67,
+     -317.91
+    ],
+    "from": "photo",
+    "note": "mostly behind branches"
+   },
+   {
+    "type": "window",
+    "name": "turret front window",
+    "wall": "front",
+    "at": -25.0,
+    "box": [
+     -1.2,
+     1.8,
+     26.6,
+     30.0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "dormer 2 window",
+    "wall": "right",
+    "at": -9.95,
+    "box": [
+     -1.4,
+     2.4,
+     26.3,
+     29.5
+    ],
+    "from": "photo",
+    "note": "only its right half shows"
+   },
+   {
+    "type": "window",
+    "name": "right A window 5",
+    "wall": "right",
+    "at": -9.7,
+    "box": [
+     15.65,
+     18.75,
+     16.2,
+     22.2
+    ],
+    "from": "photo",
+    "note": "far edge hidden by the next house"
+   },
+   {
+    "type": "window",
+    "name": "right A window 6",
+    "wall": "right",
+    "at": -9.7,
+    "box": [
+     15.65,
+     18.75,
+     5.2,
+     11.7
+    ],
+    "from": "photo",
+    "note": "far edge hidden by the next house"
+   },
+   {
+    "type": "window",
+    "name": "right A window 1",
+    "wall": "right",
+    "at": -9.7,
+    "from": "photo",
+    "grid": [
+     2,
+     2
+    ],
+    "px": [
+     "photo-0",
+     1099,
+     534,
+     1162,
+     699
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 2",
+    "wall": "right",
+    "at": -9.7,
+    "from": "photo",
+    "grid": [
+     2,
+     2
+    ],
+    "box": [
+     4.05,
+     7.15,
+     16.18,
+     22.32
+    ],
+    "px": [
+     "photo-0",
+     1196,
+     578,
+     1252,
+     725
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 3",
+    "wall": "right",
+    "at": -9.7,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1129,
+     807,
+     1205,
+     998
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right A window 4",
+    "wall": "right",
+    "at": -9.7,
+    "from": "photo",
+    "box": [
+     3.82,
+     6.92,
+     5.0,
+     11.53
+    ],
+    "px": [
+     "photo-0",
+     1231,
+     828,
+     1298,
+     996
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front bay 1 window 1",
+    "wall": "front",
+    "at": -25.7,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     447,
+     778,
+     498,
+     998
+    ]
+   },
+   {
+    "type": "window",
+    "name": "side bay 1 side 1",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     6.4,
+     12.3
+    ],
+    "turn": [
+     -23.9,
+     -8.05,
+     -313.3634229583833
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "side bay 1 side 2",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.3,
+     1.3,
+     6.4,
+     12.3
+    ],
+    "turn": [
+     -23.5,
+     2.52,
+     -46.6748379905292
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "front A 0",
+    "wall": "front",
+    "at": -20.3,
+    "centers": [
+     7.3
+    ],
+    "width": 3.4,
+    "z": [
+     5.3,
+     11.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "front A 1",
+    "wall": "front",
+    "at": -20.3,
+    "centers": [
+     7.3
+    ],
+    "width": 3.2,
+    "z": [
+     16.2,
+     22.4
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 2",
+    "wall": "back",
+    "at": 23.5,
+    "centers": [
+     -4.4,
+     5.1
+    ],
+    "width": 3.1,
+    "z": [
+     5.3,
+     11.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 3",
+    "wall": "back",
+    "at": 23.5,
+    "centers": [
+     -4.4,
+     5.1
+    ],
+    "width": 3.1,
+    "z": [
+     16.2,
+     22.4
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 4",
+    "wall": "left",
+    "at": 10.2,
+    "centers": [
+     -15.6
+    ],
+    "width": 3.4,
+    "z": [
+     5.3,
+     11.8
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left A 5",
+    "wall": "left",
+    "at": 10.2,
+    "centers": [
+     -15.6
+    ],
+    "width": 3.2,
+    "z": [
+     16.2,
+     22.4
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -21.8,
+    12.0,
+    24.2
+   ],
+   "A.fr": [
+    -21.8,
+    -11.5,
+    24.7
+   ],
+   "A.bl": [
+    24.7,
+    12.0,
+    24.2
+   ],
+   "A.br": [
+    24.7,
+    -11.5,
+    24.7
+   ],
+   "A.r0": [
+    -10.2,
+    -0.0,
+    35.6
+   ],
+   "A.r1": [
+    13.1,
+    -0.0,
+    35.6
+   ],
+   "d1.fl": [
+    -3.0,
+    11.3,
+    30.6
+   ],
+   "d1.fr": [
+    -3.0,
+    4.6,
+    30.6
+   ],
+   "d1.bl": [
+    3.5,
+    11.3,
+    30.8
+   ],
+   "d1.br": [
+    3.5,
+    4.6,
+    30.8
+   ],
+   "d1.r0": [
+    0.3,
+    4.6,
+    33.1
+   ],
+   "d1.r1": [
+    0.3,
+    11.3,
+    33.1
+   ],
+   "d2.fl": [
+    -2.9,
+    -4.2,
+    30.6
+   ],
+   "d2.fr": [
+    -2.9,
+    -10.9,
+    30.6
+   ],
+   "d2.bl": [
+    3.9,
+    -4.2,
+    30.6
+   ],
+   "d2.br": [
+    3.9,
+    -10.9,
+    30.6
+   ],
+   "d2.r0": [
+    0.5,
+    -10.9,
+    33.4
+   ],
+   "d2.r1": [
+    0.5,
+    -4.2,
+    33.4
+   ]
+  }
+ }
+}

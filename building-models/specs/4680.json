@@ -1,0 +1,392 @@
+{
+ "address": "11-13 Kinnaird St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4680,
+ "lot": "125-27",
+ "building_id": "999-3437",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761764.3964531915,
+   2958073.3827612842
+  ],
+  "x_axis_deg": -173.01777410082997,
+  "z0_navd88_ft": 15.944850000000045
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/193411.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:59:28 GMT",
+    "sha256": "92c15aeea9987da312d65515856e0e742cd0279e65d9ec5ca9a2343e1becb4af"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/193411.jpg",
+    "taken": "2019-02-27",
+    "server_date": "Wed, 24 Feb 2021 17:44:05 GMT",
+    "sha256": "e60f40dbc9a4641c42d1ac9213aac93fc185284b06c16cb2aed53e897844460e"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/193411",
+    "exterior": [
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1872"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "4e8f4a0d899e13c28b014eed17358f324c3ee0c2",
+   "local_edits": false,
+   "fingerprint": "e9b2ab5284ba"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 302,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 302,
+   "covered": 1.0,
+   "median_ft": 1.71,
+   "bias_ft": 1.71,
+   "within_1ft": 0.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 474,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 9,
+   "guess": 2,
+   "photo": 15
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "11-13 Kinnaird St, rear building",
+  "notes": [
+   "Match: a gray box with a flat roof stands behind the house at 11-13 Kinnaird St (row 4687) in both saved photos. With a camera solved only from that front house, this footprint raised to the laser roof height lands on the box: its near top corner falls 21 px of 1600 (about 1.3 ft) from the corner in the 2019 photo and 23 px in the 2017 photo. No other building stands there; the next one, row 4662, is farther back and to the left.",
+   "Measured in two saved copies of assessor photos on a contributor's site, then entered in feet: https://housing.crschmidt.net/cambma-images-2021/193411.jpg (SHA-256 e60f40dbc9a4641c42d1ac9213aac93fc185284b06c16cb2aed53e897844460e, taken 2019-02-27) and https://housing.crschmidt.net/prop-images/193411.jpg (SHA-256 92c15aeea9987da312d65515856e0e742cd0279e65d9ec5ca9a2343e1becb4af, stamped 04/26/2017). The cameras were solved outside the kit from the roof and wall corners of the front house plus the two top corners and two wall edges of this building. Corners miss by a median of about 5 px of 1600 in 2019 and 12 px in 2017. The two photos put the same windows within 0.3 to 0.9 ft of each other; the values here are between them.",
+   "The laser shows a flat roof at 32.1 ft with a raised edge near 32.85 ft, and a level surface at 22.3 ft in the back left corner where the City maps a deck.",
+   "The assessor record used the same photo for the lot. Its fields describe a condominium on the lot and may not describe this building."
+  ],
+  "unresolved": [
+   "No photo shows the left and back walls or the lower part of the front wall. They are drawn plain, not seen to be blank. The front wall is seen only above about 20 ft and right of its middle.",
+   "The tall dark opening at the ground on the right side is hidden at its foot by a person's umbrella and in the other photo by shrubs. It may be a recessed entry. Its bottom edge and the split between glass and door are guesses.",
+   "The City maps outside stairs at the front, the back and the left. No photo shows them and they are left out.",
+   "The deck railing height, its posts and anything under the deck are not seen. The deck is drawn as a floor held by the walls.",
+   "The wall color is between a dark reading in 2019 shade and a pale one in 2017 rain.",
+   "A photo from the driveway or the back yard would settle the front, left and back walls."
+  ],
+  "paint": [
+   {
+    "on": "main box",
+    "z": [
+     -5,
+     1.85
+    ],
+    "color": "#6f7680",
+    "wall": "right"
+   }
+  ],
+  "colors": {
+   "wood": "#77726a",
+   "trim": "#4a4844",
+   "frame": "#24262a",
+   "door": "#2b2b2b",
+   "roof": "#8a8a88",
+   "deck": "#8c7a64"
+  },
+  "blank": [
+   "left main box",
+   "back main box",
+   "front rear corner wing",
+   "left rear corner wing",
+   "back rear corner wing",
+   "right rear corner wing"
+  ],
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "main box",
+    "area": [
+     -10.4,
+     11.85,
+     -12.0,
+     9.3
+    ],
+    "top": 32.1,
+    "lip": 0.75,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": -0.05,
+    "thick": 0.28,
+    "note": "flat roof with a raised edge at about 32.85 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "rear corner wing",
+    "area": [
+     -10.4,
+     -3.4,
+     9.0,
+     16.5
+    ],
+    "top": 32.1,
+    "lip": 0.75,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": -0.05,
+    "thick": 0.28,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "upper deck floor",
+    "area": [
+     -3.5,
+     11.8,
+     9.2,
+     16.4
+    ],
+    "z": [
+     21.5,
+     22.3
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "rail",
+    "name": "upper deck rail left",
+    "line": [
+     [
+      -3.4,
+      16.2,
+      22.3
+     ],
+     [
+      11.6,
+      16.2,
+      22.3
+     ]
+    ],
+    "h": 3.0,
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "upper deck rail back",
+    "line": [
+     [
+      11.6,
+      16.2,
+      22.3
+     ],
+     [
+      11.6,
+      9.3,
+      22.3
+     ]
+    ],
+    "h": 3.0,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "front top window",
+    "wall": "front",
+    "at": -10.4,
+    "box": [
+     -3.4,
+     -1.0,
+     25.5,
+     29.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window 1",
+    "wall": "right",
+    "at": -12.0,
+    "box": [
+     -6.7,
+     -4.5,
+     21.5,
+     25.5
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window 2",
+    "wall": "right",
+    "at": -12.0,
+    "box": [
+     -1.5,
+     0.8,
+     25.8,
+     29.8
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window 3",
+    "wall": "right",
+    "at": -12.0,
+    "box": [
+     8.8,
+     11.0,
+     25.9,
+     29.8
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window 4",
+    "wall": "right",
+    "at": -12.0,
+    "box": [
+     -6.8,
+     -4.6,
+     11.9,
+     15.7
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "right window 5",
+    "wall": "right",
+    "at": -12.0,
+    "box": [
+     5.4,
+     10.7,
+     15.15,
+     20.15
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo",
+    "panes": 2
+   },
+   {
+    "type": "door",
+    "name": "right ground opening",
+    "wall": "right",
+    "at": -12.0,
+    "box": [
+     4.4,
+     9.0,
+     0.6,
+     10.4
+    ],
+    "trim": "none",
+    "from": "photo"
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -10.4,
+    9.5,
+    32.1
+   ],
+   "A.fr": [
+    -10.4,
+    -12.0,
+    32.1
+   ],
+   "A.bl": [
+    11.6,
+    9.5,
+    32.1
+   ],
+   "A.br": [
+    11.6,
+    -12.0,
+    32.1
+   ],
+   "B.fl": [
+    -10.4,
+    16.5,
+    32.0
+   ],
+   "B.fr": [
+    -10.4,
+    9.5,
+    32.0
+   ],
+   "B.bl": [
+    -3.4,
+    16.5,
+    32.0
+   ],
+   "B.br": [
+    -3.4,
+    9.5,
+    32.0
+   ]
+  }
+ }
+}

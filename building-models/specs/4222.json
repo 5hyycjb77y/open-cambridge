@@ -1,0 +1,1102 @@
+{
+ "address": "14 Lopez St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 4222,
+ "lot": "94-178",
+ "building_id": "684-17",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763026.9447541998,
+   2956917.010163154
+  ],
+  "x_axis_deg": -127.9272770242943,
+  "z0_navd88_ft": 8.825441666666473
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/5118.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:06:25 GMT",
+    "sha256": "a6992b45567d03bc2ba2fc4cd6def0e2f089fa2d17f5992de3c3b68363b0c540"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5118",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2046"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "1c10411dee7ee01b1c8d5dae225bc2f91d8f527d",
+   "local_edits": false,
+   "fingerprint": "f97d6a04a29e"
+  },
+  "built": "2026-12-28",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "medium",
+    "date": "2026-12-28"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 1395,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": -0.02,
+   "within_1ft": 0.973,
+   "over_3ft": 0.025,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1395,
+   "covered": 1.0,
+   "median_ft": 0.22,
+   "bias_ft": 0.13,
+   "within_1ft": 0.97,
+   "over_3ft": 0.03
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1078,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "photo": 49,
+   "guess": 28
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.6145426879160814,
+    -1.6485631889886336,
+    1.9298491835739242,
+    -35.06890780838951,
+    32.640720503994324,
+    8.35987064430049,
+    1113.8753970925477
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.040764750185673,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "14 Lopez St",
+  "notes": [
+   "Match: the photo looks at the front left corner. The front gable, its slope, the left eave, three wall corners and the side entry steps mapped by the City all fit this footprint and the laser roof heights, within about 11 pixels of a 1300-pixel-wide photo.",
+   "Trees hide the ridge and the front left eave. The camera was solved from lines: the left eave, the right side of the front gable, three wall corners and level siding boards. Some of the camera marks are points placed along those lines.",
+   "Openings, porches and other parts marked photo were measured with a solved camera in a saved copy of an assessor photo on a contributor's site: https://housing.crschmidt.net/prop-images/5118.jpg (SHA-256 a6992b45567d03bc2ba2fc4cd6def0e2f089fa2d17f5992de3c3b68363b0c540, date unknown), corners missed by a median 1.0 px of 1600.",
+   "The assessor fields come from a contributor's saved copy of the property table from 2024 or earlier. They were not read again from the City's site."
+  ],
+  "unresolved": [
+   "Trees hide the ridge, the attic part of the gable and the top left of the front, so an attic window there would not be seen.",
+   "Shrubs hide the first floor of the left side between the side entry and the front corner. That wall is left plain. Any windows there are unseen, not known to be missing.",
+   "Heights read from the photo may be off by about half a foot, because no roof corner shows on the left.",
+   "The bottoms of the first-floor front windows, the front door and most of the front steps are behind shrubs. Their lower parts and the landing are guesses.",
+   "The side entry stands in deep shade. It looks like two doors under one flat canopy, but it may be one door and a panel.",
+   "The right side, the back and the low rear wing are not visible. The right side is left plain, and the windows on the back and rear wing are guesses."
+  ],
+  "colors": {
+   "wood": "#dcdad0",
+   "trim": "#ededea",
+   "frame": "#e6e6e4",
+   "door": "#dfe0dc",
+   "roof": "#6d665f",
+   "brown": "#4b2f28",
+   "gold": "#b5873c",
+   "redwood": "#8a4e2c"
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1324,
+      465,
+      -23.3,
+      -12.2,
+      20.584200000000003
+     ],
+     [
+      492,
+      361,
+      -6.2,
+      13.8,
+      21.0
+     ],
+     [
+      615,
+      311,
+      -12.1,
+      13.8,
+      21.0
+     ],
+     [
+      788,
+      242,
+      -18.5,
+      13.8,
+      21.0
+     ],
+     [
+      1268,
+      286,
+      -23.3,
+      -6.4,
+      25.2
+     ],
+     [
+      603,
+      942,
+      -11.6,
+      13.1,
+      4.0
+     ],
+     [
+      548,
+      862,
+      -9.1,
+      13.1,
+      5.9
+     ],
+     [
+      1161,
+      779,
+      -22.6,
+      3.1,
+      8.3
+     ],
+     [
+      1164,
+      831,
+      -22.6,
+      3.0,
+      6.9
+     ]
+    ],
+    "edges": [
+     [
+      949,
+      382,
+      958,
+      714,
+      -22.6,
+      13.1
+     ],
+     [
+      233,
+      543,
+      202,
+      981,
+      13.2,
+      13.1
+     ],
+     [
+      1290,
+      474,
+      1323,
+      788,
+      -22.6,
+      -11.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      26.6,
+      -11.4
+     ],
+     [
+      12.5,
+      -11.4
+     ],
+     [
+      12.5,
+      3.4
+     ],
+     [
+      26.6,
+      3.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.812,
+       20.98
+      ],
+      [
+       0.0,
+       -0.812,
+       14.84
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.17 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     13.5,
+     14.7,
+     -5.7,
+     0.4
+    ],
+    "z": [
+     11.8,
+     30.0
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -22.6,
+     13.1,
+     -11.5,
+     13.1
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.789,
+       30.21
+      ],
+      [
+       0,
+       -0.789,
+       31.91
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.7,
+     0.6,
+     0.7,
+     0.7
+    ],
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "gutter left",
+    "area": [
+     -23.3,
+     13.7,
+     13.65,
+     14.05
+    ],
+    "z": [
+     20.5,
+     20.95
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "eave board left",
+    "area": [
+     -22.6,
+     13.1,
+     13.0,
+     13.25
+    ],
+    "z": [
+     20.3,
+     21.2
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board front left",
+    "area": [
+     -22.720000000000002,
+     -22.0,
+     12.55,
+     13.22
+    ],
+    "z": [
+     1.0,
+     21.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board front right",
+    "area": [
+     -22.720000000000002,
+     -22.0,
+     -11.62,
+     -10.9
+    ],
+    "z": [
+     1.0,
+     20.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "corner board rear left",
+    "area": [
+     12.4,
+     13.2,
+     12.9,
+     13.22
+    ],
+    "z": [
+     1.0,
+     21.0
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front door canopy",
+    "area": [
+     -23.8,
+     -22.5,
+     -3.9,
+     4.1
+    ],
+    "z": [
+     10.95,
+     11.7
+    ],
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front door post left",
+    "area": [
+     -22.85,
+     -22.5,
+     2.3,
+     2.8
+    ],
+    "z": [
+     3.6,
+     11.0
+    ],
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front door post right",
+    "area": [
+     -22.85,
+     -22.5,
+     -1.75,
+     -1.25
+    ],
+    "z": [
+     3.6,
+     11.0
+    ],
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "wall": "front",
+    "at": -22.6,
+    "box": [
+     -0.95,
+     2.0,
+     3.65,
+     10.4
+    ],
+    "from": "photo",
+    "glass_from": 0.35
+   },
+   {
+    "type": "window",
+    "name": "front lower window left",
+    "wall": "front",
+    "at": -22.6,
+    "box": [
+     5.2,
+     8.1,
+     5.3,
+     10.75
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front lower window right",
+    "wall": "front",
+    "at": -22.6,
+    "box": [
+     -5.4,
+     -2.7,
+     5.3,
+     10.5
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front landing",
+    "area": [
+     -26.8,
+     -22.5,
+     -4.2,
+     3.2
+    ],
+    "z": [
+     3.2,
+     3.6
+    ],
+    "material": "redwood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front landing skirt",
+    "area": [
+     -26.6,
+     -22.5,
+     -4.0,
+     3.0
+    ],
+    "z": [
+     "ground",
+     3.25
+    ],
+    "material": "redwood",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -26.8,
+    "z": 3.6,
+    "span": [
+     -4.0,
+     -0.2
+    ],
+    "count": 5,
+    "run": 0.9,
+    "material": "redwood",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "front landing rail right",
+    "line": [
+     [
+      -26.6,
+      -4.1,
+      3.6
+     ],
+     [
+      -22.55,
+      -4.1,
+      3.6
+     ]
+    ],
+    "h": 3,
+    "material": "redwood",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "front landing rail front",
+    "line": [
+     [
+      -26.6,
+      0,
+      3.6
+     ],
+     [
+      -26.6,
+      3.1,
+      3.6
+     ]
+    ],
+    "h": 3,
+    "material": "redwood",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "front landing rail left",
+    "line": [
+     [
+      -26.6,
+      3.0,
+      3.6
+     ],
+     [
+      -22.55,
+      3.0,
+      3.6
+     ]
+    ],
+    "h": 3,
+    "material": "redwood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front landing post right",
+    "area": [
+     -26.8,
+     -26.4,
+     -4.25,
+     -3.85
+    ],
+    "z": [
+     3.5,
+     6.7
+    ],
+    "material": "redwood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front landing post left",
+    "area": [
+     -26.8,
+     -26.4,
+     2.85,
+     3.25
+    ],
+    "z": [
+     3.5,
+     6.7
+    ],
+    "material": "redwood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "front landing post middle",
+    "area": [
+     -26.8,
+     -26.4,
+     -0.2,
+     0.2
+    ],
+    "z": [
+     3.5,
+     6.7
+    ],
+    "material": "redwood",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "side entry canopy",
+    "area": [
+     -9.6,
+     1.0,
+     13.0,
+     14.6
+    ],
+    "z": [
+     11.7,
+     12.5
+    ],
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "side entry surround",
+    "area": [
+     -8.8,
+     -1.5,
+     12.7,
+     13.2
+    ],
+    "top": 11.7,
+    "material": "brown",
+    "roof": "brown",
+    "overhang": 0,
+    "from": "photo",
+    "base": 3.9
+   },
+   {
+    "type": "block",
+    "name": "side entry panel left",
+    "area": [
+     -6.7,
+     -2.9,
+     13.1,
+     13.32
+    ],
+    "z": [
+     4.0,
+     10.9
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side entry panel right",
+    "area": [
+     -8.7,
+     -7.6,
+     13.1,
+     13.32
+    ],
+    "z": [
+     4.0,
+     10.9
+    ],
+    "material": "gold",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side entry landing",
+    "area": [
+     -8.9,
+     -1.4,
+     13.0,
+     15.6
+    ],
+    "z": [
+     "ground",
+     3.9
+    ],
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "side entry steps",
+    "wall": "left",
+    "at": 15.6,
+    "z": 3.9,
+    "span": [
+     -8.6,
+     -1.7
+    ],
+    "count": 6,
+    "run": 0.9,
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "side entry rail rear",
+    "line": [
+     [
+      -1.6,
+      15.5,
+      3.9
+     ],
+     [
+      -1.6,
+      20.0,
+      0.5
+     ]
+    ],
+    "h": 2.9,
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "side entry rail front",
+    "line": [
+     [
+      -8.7,
+      15.5,
+      3.9
+     ],
+     [
+      -8.7,
+      20.0,
+      0.5
+     ]
+    ],
+    "h": 2.9,
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side entry post rear",
+    "area": [
+     -1.8,
+     -1.4,
+     19.8,
+     20.2
+    ],
+    "z": [
+     "ground",
+     3.4
+    ],
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "side entry post front",
+    "area": [
+     -8.9,
+     -8.5,
+     19.8,
+     20.2
+    ],
+    "z": [
+     "ground",
+     3.4
+    ],
+    "material": "brown",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window 1",
+    "wall": "front",
+    "at": -22.6,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     1049,
+     348,
+     1105,
+     538
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front A window 2",
+    "wall": "front",
+    "at": -22.6,
+    "from": "photo",
+    "box": [
+     -5.66,
+     -2.56,
+     14.77,
+     18.81
+    ],
+    "px": [
+     "photo-0",
+     1216,
+     449,
+     1257,
+     585
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 1",
+    "wall": "left",
+    "at": 13.1,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     682,
+     372,
+     753,
+     519
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 2",
+    "wall": "left",
+    "at": 13.1,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     306,
+     516,
+     336,
+     614
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 3",
+    "wall": "left",
+    "at": 13.1,
+    "from": "photo",
+    "px": [
+     "photo-0",
+     287,
+     740,
+     316,
+     874
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left A window 4",
+    "wall": "left",
+    "at": 13.1,
+    "from": "photo",
+    "panes": 2,
+    "px": [
+     "photo-0",
+     449,
+     455,
+     528,
+     590
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back B 0",
+    "wall": "back",
+    "at": 26.6,
+    "centers": [
+     -7.4,
+     -0.4
+    ],
+    "width": 3.0,
+    "z": [
+     4.8,
+     9.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "left B 1",
+    "wall": "left",
+    "at": 3.4,
+    "centers": [
+     20.0
+    ],
+    "width": 3.0,
+    "z": [
+     4.8,
+     9.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right B 2",
+    "wall": "right",
+    "at": -11.4,
+    "centers": [
+     16.4,
+     23.1
+    ],
+    "width": 3.0,
+    "z": [
+     4.8,
+     9.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 3",
+    "wall": "back",
+    "at": 13.1,
+    "centers": [
+     8.2
+    ],
+    "width": 3.0,
+    "z": [
+     4.8,
+     9.1
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back A 4",
+    "wall": "back",
+    "at": 13.1,
+    "centers": [
+     8.2
+    ],
+    "width": 2.9,
+    "z": [
+     14.5,
+     18.8
+    ]
+   }
+  ],
+  "fill": false,
+  "stoop": false,
+  "corners": {
+   "A.fl": [
+    -23.3,
+    13.8,
+    21.0
+   ],
+   "A.fr": [
+    -23.3,
+    -12.2,
+    20.6
+   ],
+   "A.bl": [
+    13.7,
+    13.8,
+    21.0
+   ],
+   "A.br": [
+    13.7,
+    -12.2,
+    20.6
+   ],
+   "A.r0": [
+    -23.3,
+    1.1,
+    30.8
+   ],
+   "A.r1": [
+    13.7,
+    1.1,
+    30.8
+   ],
+   "B.fl": [
+    13.7,
+    3.8,
+    11.8
+   ],
+   "B.fr": [
+    13.7,
+    -12.2,
+    11.1
+   ],
+   "B.bl": [
+    27.2,
+    3.8,
+    11.8
+   ],
+   "B.br": [
+    27.2,
+    -12.2,
+    11.1
+   ],
+   "B.r0": [
+    13.7,
+    -3.8,
+    17.9
+   ],
+   "B.r1": [
+    27.2,
+    -3.8,
+    17.9
+   ],
+   "c1.fl": [
+    13.5,
+    0.4,
+    30.0
+   ],
+   "c1.fr": [
+    13.5,
+    -5.7,
+    30.0
+   ],
+   "c1.bl": [
+    14.7,
+    0.4,
+    30.0
+   ],
+   "c1.br": [
+    14.7,
+    -5.7,
+    30.0
+   ]
+  }
+ }
+}
