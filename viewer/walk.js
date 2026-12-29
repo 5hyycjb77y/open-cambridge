@@ -34,6 +34,7 @@ import { RANGE, SHOULDER, createMotion, facing, fly, followCamera, footSpeed, ga
 import { walkerPanel } from "./walker-panel.mjs";
 import { parkTrees } from "./memorial-park.mjs";
 import { createFooting } from "./walker-footing.mjs";
+import { createKaiju, lumber, playBlast, playStep, spelling } from "./kaiju.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { nearBrook } from "./avenue-brook.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
@@ -283,6 +284,7 @@ let dressing = null, // the wardrobe form
   yawAhead = 0, // radians the guided camera has yet to turn at a corner
   walkerHint = false,
   cameraSettling = false,
+  kaiju = null, // the monster of kaiju.mjs, while someone is one
   wardrobe = null; // The street view to return to while the character is being dressed
 let bike = createBikeState(),
   bikeMouseYaw = 0,
@@ -1562,7 +1564,7 @@ const droneRange = () => innerWidth < 700 ? 4500 : 9000;
 const streetRange = () => farReach(innerWidth < 700);
 const farStreets = () => !state.roof && !state.plain && !localView && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
 function farCity(s) {
-  const flying = !!ride?.drone, show = flying || farStreets();
+  const flying = !!ride?.drone || !!kaiju, show = flying || farStreets();
   if (show && !beyond && (flying || !sceneBusy)) {
     beyond = new T.Group();
     beyond.name = "The rest of the city";
@@ -2085,12 +2087,12 @@ function blockTrees(x, y) {
 }
 // A commute loads the road ahead of it. Everything else loads around the camera.
 let buildSeconds = 8; // how long the last block took while the visitor kept moving
-const riding = () => bikeActive() || !!ride?.drone;
+const riding = () => bikeActive() || !!ride?.drone || !!kaiju;
 function loadCenter() {
   const s = at(), d = ride?.craft;
   if (ride?.trip && ride.center) return ride.center;
   if (!riding()) return blockCenter(s);
-  return aimAhead([s.x, s.y], d ? [d.vx, d.vy] : [bike.speed * Math.sin(state.yaw), bike.speed * Math.cos(state.yaw)], buildSeconds);
+  return aimAhead([s.x, s.y], d ? [d.vx, d.vy] : kaiju ? [motion.drive * Math.sin(motion.heading), motion.drive * Math.cos(motion.heading)] : [bike.speed * Math.sin(state.yaw), bike.speed * Math.cos(state.yaw)], buildSeconds);
 }
 async function loadBlock(force = false) {
   const center = loadCenter();
@@ -3756,14 +3758,19 @@ function draw() {
       }
     }
   } else {
-    if (cam.near !== STREET_NEAR) {
-      cam.near = STREET_NEAR;
+    // The kaiju sees for miles, which needs finer depth.
+    const nearPlane = kaiju?.size > 0.5 ? 2 : STREET_NEAR;
+    if (cam.near !== nearPlane) {
+      cam.near = nearPlane;
       cam.updateProjectionMatrix();
     }
     const riding = bikeActive();
     const eyeY = standingHeight(s.x, s.y) + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT);
     cam.up.set(0, 1, 0);
-    if (chasing()) followWalker(s);
+    if (kaiju) {
+      if (cam.view?.enabled) cam.clearViewOffset();
+      kaiju.draw(cam, { yaw: state.yaw, tilt: state.tilt, zoom: walkerZoom, first: walker.view === "first" });
+    } else if (chasing()) followWalker(s);
     else {
       const hop = motion.feet === null ? 0 : Math.max(0, motion.feet - standingHeight(s.x, s.y));
       cam.position.set(s.x, eyeY + hop, -s.y);
@@ -3782,7 +3789,7 @@ function draw() {
     }
   }
   const abroad = !!ride && !ride.seat && (!!ride.rider || (!!ride.trip && ride.trip.mode !== "drive"));
-  if (person && !chasing() && !abroad) person.group.visible = false;
+  if (person && (kaiju || !chasing()) && !abroad) person.group.visible = false;
   showWalkerControls();
   yieldTraffic(roof ? null : s, solids, carsShown());
   if (cars) {
@@ -3833,7 +3840,7 @@ function draw() {
   const nearRiver = acrossTheRiver(cx, cy, roof);
   const overRiver = nearRiver && !!boston;
   const farther = farCity(s);
-  const far = nearRiver ? bostonFar() : ride?.drone ? droneRange() + 500 :
+  const far = nearRiver ? bostonFar() : ride?.drone || kaiju ? droneRange() + 500 :
     state.plain || roof ? 1450 : farther ? streetRange() + 500 : 2200;
   if (cam.far !== far) {
     cam.far = far;
@@ -3852,6 +3859,7 @@ function draw() {
     const up = clamp((ride.craft.z - terrain.elevationAt(s.x, s.y) - 20) / 130, 0, 1);
     city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * up;
   }
+  if (kaiju) city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * kaiju.size;
   // From over the river or Boston, Cambridge shows through the same clear air as the skyline does.
   const airy = nearRiver && (CLEAR_AIR.has(state.light) || (graphics === "full" && state.light === "time")) && !liveLook?.precipitation;
   if (airy) {
@@ -3863,7 +3871,7 @@ function draw() {
   if (overRiver) boston.update(city.fog.density, airy);
   neighbors.update({
     x: cx, y: cy, scene: city, show: !roof && !state.plain && !localView && !utilities.mode && !network.mode,
-    reach: ride?.drone ? droneRange() : overRiver ? (innerWidth < 700 ? 1500 : 4500) : 900,
+    reach: ride?.drone || kaiju ? droneRange() : overRiver ? (innerWidth < 700 ? 1500 : 4500) : 900,
     density: city.fog.density, river: overRiver && airy ? haze.value : city.fog.density, leaves: state.light === "autumn" ? 0xffb060 : 0xffffff,
   });
   visibleTrim(solids, cam, shadowFade.value);
@@ -4023,6 +4031,7 @@ function followWalker(s) {
 }
 // Walk with WASD, run with Shift and jump with Space, in either view.
 function controlWalker(dir, dt) {
+  if (kaiju) return controlKaiju(dir, dt);
   const third = thirdPerson();
   const speed = footSpeed(state.pace, held.has("Shift"));
   if (dir) stepsAhead = 0;
@@ -4049,7 +4058,74 @@ function controlWalker(dir, dt) {
   motion = { ...motion, drive: Math.min(drive, moved / dt + 1.5) };
   dirty = true;
 }
+// Typing "kaiju" on foot turns the visitor into a giant squid (kaiju.mjs), and typing it again,
+// or Escape, turns them back. Their character is not touched or saved.
+const typedKaiju = spelling();
+function setKaiju(on) {
+  if (on) {
+    roofs ??= roofMap(renderer);
+    if (kaiju) kaiju.stay();
+    else kaiju = createKaiju(city, {
+      ground: standingHeight, top: (x, y) => roofs.top(x, y), still: () => reducedMotion.matches,
+      onStep: (hard) => { if (!$("music").muted) playStep(hard); },
+    });
+    openWardrobe(false);
+    closeDetails();
+    stepsAhead = 0;
+    motion = { ...stepMotion(createMotion(), { ...at(), yaw: state.yaw, dt: 0 }), arriving: false };
+    inkBlast();
+    notice("KAIJU MODE · Shift to charge · Space for ink · Esc to turn back", 5200);
+  } else if (kaiju && !kaiju.leaving) kaiju.leave();
+  dirty = true;
+}
+function inkBlast() {
+  if (kaiju.blast() && !$("music").muted) playBlast();
+  dirty = true;
+}
+function endKaiju() {
+  kaiju.dispose();
+  kaiju = null;
+  motion = createMotion();
+  // It walks through houses. A person who was left inside one goes back to the street.
+  const { x, y } = at();
+  if (foot && walls.inside(x, y)) foot = null;
+  dirty = true;
+  if (!localView) loadBlock().catch(error);
+}
+function controlKaiju(dir, dt) {
+  const running = held.has("Shift"), pace = state.pace === "stroll" ? 0.6 : state.pace;
+  if (dir) stepsAhead = 0;
+  if (!dir && (state.auto || stepsAhead)) {
+    const drive = Math.min(88, 30 * pace);
+    motion = { ...motion, drive, keyed: false, steering: false };
+    if (state.auto) return step(drive * dt);
+    const feet = Math.sign(stepsAhead) * Math.min(Math.abs(stepsAhead), drive * dt);
+    stepsAhead -= feet;
+    return step(feet);
+  }
+  motion = lumber(motion, { dir, running, pace, size: kaiju.size, dt, turning: thirdPerson() });
+  const { step: [x, y], drive } = motion;
+  if (drive) roam([x / (drive * dt), y / (drive * dt)], drive * dt);
+}
+function moveKaiju(dt) {
+  // Rides, races, the roof view and local places have cameras of their own.
+  if (!onFoot() || document.body.dataset.racing) return endKaiju();
+  if (!dt) return;
+  const s = at();
+  // The roofs on screen, so that its arms can find a way between them.
+  roofs.update(solids, s.x, s.y);
+  if (yawAhead) {
+    const turn = Math.abs(yawAhead) < 0.004 ? yawAhead : yawAhead * (1 - Math.exp(-2 * dt));
+    state.yaw += turn;
+    yawAhead -= turn;
+  }
+  motion = stepMotion(motion, { ...s, yaw: state.yaw, dt });
+  const facing = walker.view === "first" ? state.yaw : motion.heading;
+  if (!kaiju.tick(dt, { ...s, heading: facing, speed: motion.speed, yaw: state.yaw })) return endKaiju();
+  dirty = true;
+}
 function jumpWalker() {
+  if (kaiju) return inkBlast();
   if (motion.x === null) motion = { ...stepMotion(motion, { ...at(), yaw: state.yaw, dt: 0 }) };
   const { x, y } = at();
   motion = leap(motion, standingHeight(x, y) + (thirdPerson() ? footing.to : 0));
@@ -4057,6 +4133,7 @@ function jumpWalker() {
   dirty = true;
 }
 function moveWalker(dt) {
+  if (kaiju) return moveKaiju(dt);
   if (!onFoot() && !cycling()) {
     if (motion.drive || motion.feet !== null) motion = createMotion();
     return;
@@ -4126,6 +4203,7 @@ function setWalkerView(view, remember = true) {
 function openWardrobe(open) {
   if (open === !!wardrobe) return;
   if (open) {
+    if (kaiju) endKaiju();
     setWalk(false);
     closeDetails();
     closeTurnMenu();
@@ -4328,8 +4406,8 @@ function roam(dir, feet) {
   const s = at(),
     from = state.roof && focusB ? focusB : [s.x, s.y],
     step = [dir[0] * feet, dir[1] * feet];
-  let next = state.roof ? [from[0] + step[0], from[1] + step[1]] : walls.move(...from, ...step);
-  if (!state.roof && !state.plain && state.districts) next = landingStep(from, next);
+  let next = state.roof ? [from[0] + step[0], from[1] + step[1]] : kaiju ? [from[0] + step[0], from[1] + step[1]] : walls.move(...from, ...step);
+  if (!state.roof && !kaiju && !state.plain && state.districts) next = landingStep(from, next);
   if (Math.hypot(next[0] - from[0], next[1] - from[1]) < 0.0001) return;
   motion.arriving = false;
   // Keep the nearest street current for its name, turns and guided travel.
@@ -5111,9 +5189,11 @@ async function jump(i, initial = false, targetRow, address) {
     notice((address || p[0] || p[1]) + " · " + (state.roof ? "Roof view" : "From " + s.name), 2300);
   if (!p.main && (!initial || state.envelope)) describeLot(i);
   else if (!initial && state.envelope) describe(target);
-  // Open the card on arrival when a lot has permits, from the street as well as the roof.
-  loadPermits().then((all) => {
-    if (selected !== i || localView || !$("detail").hidden || !permitsFor(all, p[2]).length) return;
+  // A row link opens its own card after jump returns. A cached permit
+  // must not select the main building and rewrite that link first.
+  if (!initial || !targetRow) loadPermits().then((all) => {
+    if (selected !== i || matched !== (targetRow || null) || localView || !$("detail").hidden ||
+        !permitsFor(all, p[2]).length) return;
     if (p.main?.[5][0]?.[0] === i) describe(p.main);
     else describeLot(i);
     $("detail").classList.add("arrival");
@@ -6086,7 +6166,10 @@ function controls(locate) {
       closeDetails();
       setWalk(false);
       clearBike();
+      setKaiju(false);
     }
+    if (!e.repeat && onFoot() && !wardrobe && !placeBusy && !document.body.dataset.racing && typedKaiju(e.key, e.timeStamp))
+      setKaiju(!kaiju || kaiju.leaving);
     if (e.key === "Shift" && !e.repeat) held.add("Shift");
     if (pressMovement(held, key(e), e.repeat)) {
       e.preventDefault();
@@ -6743,7 +6826,7 @@ async function start() {
   distanceToWater = riverDistance(water);
   riverShape = water.find(isCharles) ?? null;
   addExtraTrees(streets.trees, inventory, shapeData, [...extraTrees.trees, ...yardTrees(yards)]);
-  if (new URLSearchParams(location.search).get("homes") !== "0") clearYardDoors(inventory, shapeData, yards);
+  if (new URLSearchParams(location.search).get("homes") !== "0") clearYardDoors(inventory, shapeData, yards, streets.trees);
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);
   treeShape = treeShapes(inventory, shapeData);
