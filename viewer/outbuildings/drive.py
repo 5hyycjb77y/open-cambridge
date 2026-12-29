@@ -34,7 +34,7 @@ class Drives:
         self.drives = drives, geo.STRtree(drives)
         self.walks = walks, geo.STRtree(walks)
 
-    def opening(self, b, parcel, frames):
+    def opening(self, b, parcel, frames, approach=None):
         if not frames:
             return
         g = ROOFS["footprint"](b)
@@ -46,6 +46,8 @@ class Drives:
             return
         lot = geo.union_all([polygon(poly) for poly in parcel[8]])
         walks = nearby(*self.walks, region)
+        if approach:
+            return observed(frames, g, paved, walks, lot, approach)
         clear = paved.intersection(lot).difference(walks.buffer(0.16))
         options = []
         for f in frames:
@@ -56,6 +58,55 @@ class Drives:
         # choosing the widest face, or by assuming the front of the house.
         if len(options) == 1:
             return options[0]
+
+
+def observed(frames, building, paved, walks, lot, approach):
+    """Check a particular driveway end against both versions of the wall.
+
+    Some mesh walls are inset from the mapped footprint. Others face
+    the sidewalk across a short apron. Never shorten the clearance check
+    in Walk or extend the panel beyond the continuous paved width.
+    """
+    bearing, x, w, sill, sidewalk = approach
+    if not 7.6 <= w <= 17.4 or not 0.83 <= sill <= 1.5:
+        return
+    options = []
+    for X, Y, u, v, width in frames:
+        normal = math.degrees(math.atan2(u, v))
+        if abs((normal - bearing + 180) % 360 - 180) > 0.6:
+            continue
+        l, r = x - w / 2, x + w / 2
+        if l < 0.76 or r > width - 0.76:
+            continue
+        matrix = [-v, u, u, v, v * X - u * Y, -u * X - v * Y]
+        inside, drive, path, site = (
+            affine_transform(p, matrix) for p in (building, paved, walks, lot)
+        )
+        if not inside.covers(geo.box(l, -13.25, r, -0.3)):
+            continue
+        join = geo.box(l, -0.4, r, 4.5)
+        if not site.covers(join) or path.intersects(join):
+            continue
+        if not drive.covers(geo.box(l, sill, r, 4.5)):
+            continue
+        lane = geo.box(l, 0, r, 10.75)
+        if inside.intersects(geo.box(l, sill, r, 10.75)):
+            continue
+        if sidewalk:
+            # Drive and sidewalk polygons can differ by a few inches
+            # at their seam. Require the entire far edge on the walk.
+            if not path.covers(geo.box(l, 10, r, 10.75)):
+                continue
+            deck = drive.union(path.buffer(0.32))
+        else:
+            deck = drive.intersection(site).difference(path.buffer(0.16))
+        if lane.difference(inside.union(deck)).area > 0.0001:
+            continue
+        ends = [round(p * 100) for a in (l, r) for p in (X - v * a, Y + u * a)]
+        if sill > 0.83:
+            ends.append(round(sill * 100))
+        options.append(ends)
+    return options[0] if len(options) == 1 else None
 
 
 def free_runs(mask, lo, hi, near, far):
