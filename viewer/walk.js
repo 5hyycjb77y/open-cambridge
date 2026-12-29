@@ -47,6 +47,7 @@ import { addDecks } from "./neighborhoods/decks.mjs";
 import { houseOpenings, residentialFronts } from "./homes/index.mjs";
 import { elmwoodTrees } from "./homes/elmwood-trees.mjs";
 import { clearYardDoors } from "./outbuildings/crowns.mjs";
+import { fitCivicCrowns } from "./civic/yard-crowns.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { exteriorSource } from "./district-sources.mjs";
@@ -7139,6 +7140,7 @@ async function start() {
   riverShape = water.find(isCharles) ?? null;
   addExtraTrees(streets.trees, inventory, shapeData, [...extraTrees.trees, ...yardTrees(yards)]);
   if (new URLSearchParams(location.search).get("homes") !== "0") clearYardDoors(inventory, shapeData, yards, streets.trees);
+  fitCivicCrowns(inventory, shapeData, yards, streets.trees);
   treeRecords = treeIndex(streets.trees, inventory);
   trunks = createTrunks([...streets.trees, ...parkTrees]);
   const surveyed = treeShapes(inventory, shapeData);

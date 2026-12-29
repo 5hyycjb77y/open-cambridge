@@ -179,6 +179,17 @@ def compare():
     def ring(a):
         return np.array(a).reshape(-1, 2) / 10 + (761000, 2963000)
 
+    crowns = json.loads((ROOT / "viewer/civic/yard-crowns.json").read_text())
+    # Check the estimated trunk locations on the bank and beside
+    # the wetland. Use a local ground height for each tree. The
+    # school roofs often sit on the opposite side of a slope.
+    # Building, yard row, radius, height interval and sample size.
+    beds = {
+        7221: ("9535", 12, 4, 20, 57),
+        6361: ("8158", 11, 3, 16, 62),
+        6453: ("8164", 12, 5, 15, 7),
+    }
+
     out = csv.writer(sys.stdout)
     out.writerow(["row", "building_id", "sample", "points", "median_NAVD88_ft",
                   "median_relative_ft", "p99_relative_ft", "median_along_wall_ft"])
@@ -215,6 +226,19 @@ def compare():
 
         report("ground", ground)
         report("roof", roof)
+        if i in beds:
+            key, radius, low, high, count = beds[i]
+            sites, e, n, _, fit = crowns[key]
+            assert i in sites
+            distance = np.hypot(x - (761000 + e / 10), y - (2963000 + n / 10))
+            local = z - np.median(z[(cls == 2) & (distance < 8)])
+            plant = ((cls >= 3) & (cls <= 5) & (distance < radius)
+                     & (local >= low) & (local < high))
+            assert plant.sum() == count
+            center = [round((np.median(x[plant]) - 761000) * 10),
+                      round((np.median(y[plant]) - 2963000) * 10)]
+            assert center == fit["at"]
+            report("yard tree " + key, plant)
         if wall:
             x0, y0, u, v = wall
             a, d = x - (761000 + x0), y - (2963000 + y0)

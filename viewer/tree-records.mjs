@@ -83,61 +83,19 @@ export function treeIndex(points, data) {
   }
   return index;
 }
-// Walk stamps the sites revision. As in homes/identity, accept the
-// unstamped module in offline tests. See the sections in walk/CIVIC.md.
-const revision = "@@SITES@@";
-const knownYard = (t) => t.yard && (revision.startsWith("@@") || revision === "12099d029356");
-
-// Match the whole canopy estimate before adjusting any illustrated branches.
-// The card and the underlying tree keep the original row.
-function illustratedCrown(t, x, y) {
-  if (!knownYard(t)) return t.row;
-  // Clear the field stair at 7047 without changing the crown reaches.
-  if (x === -63275 && y === -20042 &&
-      t.row.join() === "192,43,15,14,75,32,30,66,70,62,4,20,20,19,19,17,12")
-    return t.row.with(11, 6).with(12, 12);
-  // Beside the ribbed wall at 6283 grow the first sprays above the eave.
-  if (x === -62594 && y === -25996 &&
-      t.row.join() === "224,67,15,26,36,40,33,39,34,37,42,15,13,19,20,15,12")
-    return t.row.with(2, 34).with(11, 9);
-  // Low sprays otherwise pass through the north gable of Shady Hill
-  // 501. Preserve the canopy reaches and overall height.
-  if (x === -69666 && y === -21983 &&
-      t.row.join() === "373,82,10,67,62,68,63,65,63,74,65,17,20,17,17,16,12")
-    return t.row.with(2, 17);
-  return t.row;
-}
-
 // Add sourced trees that the City inventory leaves out, in memory only. Each goes at
 // the end of all three lists, so inventory rows keep their numbers.
 export function addExtraTrees(points, inventory, shapes, extra) {
   if (!inventory?.sha256 || inventory.records?.length !== points.length || shapes?.rows?.length !== points.length || shapes.sha256 !== inventory.sha256) return;
   const named = new Map();
   for (const t of extra) {
-    const i = points.length;
-    let x = Math.round((t.e - 761000) * 10), y = Math.round((t.n - 2963000) * 10);
-    let shape = illustratedCrown(t, x, y);
-    // Shady Hill 505. The canopy center puts the trunk through the west
-    // wall. Estimate its foot from the low vegetation returns in this bed.
-    if (knownYard(t) && x === -69693 && y === -22804 &&
-        t.row.join() === "234,47,21,49,79,61,41,59,63,70,67,19,20,18,16,14,13") {
-      x = -69727;
-      y = -22902;
-    }
-    // At 504 the lower branches are farther out in the bed. Keep
-    // the same reaches and top, lifting the sprays off both hips.
-    if (knownYard(t) && x === -68066 && y === -22999 &&
-        t.row.join() === "196,42,14,43,64,65,55,28,24,62,42,20,20,11,10,10,9") {
-      x = -68111;
-      y = -22972;
-      shape = t.row.with(2, 22);
-    }
+    const x = Math.round((t.e - 761000) * 10), y = Math.round((t.n - 2963000) * 10), i = points.length;
     points.push([x, y, t.dbh]);
     if (!named.has(t.name)) named.set(t.name, inventory.names.push(t.name) - 1);
     // City source rows are positive. A separate seed keeps the extra
     // tree out of the inventory's skeleton cache even when its size agrees.
     inventory.records.push([x, y, t.dbh, named.get(t.name), "", -1 - i, t]);
-    shapes.rows.push(shape);
+    shapes.rows.push(t.row);
   }
 }
 // Trees from the City's canopy map. They have a place, height and outline, but no

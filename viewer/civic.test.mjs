@@ -4,6 +4,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
+import { fitCivicCrowns } from "./civic/yard-crowns.mjs";
+import crowns from "./civic/yard-crowns.json" with { type: "json" };
+import { addExtraTrees, yardTrees } from "./tree-records.mjs";
+import { addTree, treeShapes, toItem } from "./tree-mesh.mjs";
 import { readCity } from "./context.js";
 import { buildingSite, createTerrain } from "./terrain.js";
 import { dimensions, wallPlanes, fallback } from "./building-geometry.mjs";
@@ -3179,6 +3183,176 @@ test("the planks return to the three inside corners of the loaded Illustrated Sh
         planks.some(([a, , b]) => Math.hypot(corner[0] - a, corner[1] - b) < 0.15),
         "open board end " + corner,
       );
+    }
+  }
+});
+
+// An edge of a leaf can cross an eave while all three corners miss
+// the building. Clip each wood or leaf triangle to a roof triangle in
+// plan. Its height above the sloping roof is linear on that polygon,
+// so the lowest corner gives the clearance of the whole face.
+function clipFace(poly, side) {
+  if (!poly.length) return poly;
+  let a = poly.at(-1);
+  const out = [];
+  for (const b of poly) {
+    if (a[side] < 0 !== b[side] < 0) {
+      const t = a[side] / (a[side] - b[side]);
+      out.push(a.map((n, i) => n + (b[i] - n) * t));
+    }
+    if (b[side] >= 0) out.push(b);
+    a = b;
+  }
+  return out;
+}
+
+function roofPlanes(roof) {
+  return roof.flatMap(([[x, y, h], [x1, y1, h1], [x2, y2, h2]]) => {
+    const a = x1 - x,
+      b = y1 - y,
+      c = x2 - x,
+      d = y2 - y,
+      det = a * d - b * c;
+    if (Math.abs(det) < 1e-6) return [];
+    // A tree mesh uses south and up. Roofs use north and elevation
+    // above the building base. Return three weights and the clearance.
+    const point = (p, i, ground) => {
+      const dx = p[i] - x,
+        dy = -p[i + 2] - y;
+      const u = (dx * d - dy * c) / det,
+        v = (dy * a - dx * b) / det;
+      return [u, v, 1 - u - v, p[i + 1] + ground - h - u * (h1 - h) - v * (h2 - h)];
+    };
+    return [
+      {
+        left: Math.min(x, x1, x2),
+        right: Math.max(x, x1, x2),
+        bottom: Math.min(y, y1, y2),
+        top: Math.max(y, y1, y2),
+        high: Math.max(h, h1, h2),
+        point,
+      },
+    ];
+  });
+}
+
+function checkFaces(roof, ground, { pos: p, ix }, key, row) {
+  const planes = roofPlanes(roof);
+  const peak = Math.max(...planes.map((t) => t.high));
+  const x0 = Math.min(...planes.map((t) => t.left)),
+    x1 = Math.max(...planes.map((t) => t.right));
+  const y0 = Math.min(...planes.map((t) => t.bottom)),
+    y1 = Math.max(...planes.map((t) => t.top));
+  assert.ok(planes.length && ix.length);
+  for (let f = 0; f < ix.length; f += 3) {
+    const i = 3 * ix[f],
+      j = 3 * ix[f + 1],
+      k = 3 * ix[f + 2];
+    const h = Math.min(p[i + 1], p[j + 1], p[k + 1]) + ground;
+    if (h > peak) continue;
+    const left = Math.min(p[i], p[j], p[k]),
+      right = Math.max(p[i], p[j], p[k]);
+    const bottom = -Math.max(p[i + 2], p[j + 2], p[k + 2]),
+      top = -Math.min(p[i + 2], p[j + 2], p[k + 2]);
+    if (left > x1 || right < x0 || bottom > y1 || top < y0) continue;
+    for (const t of planes) {
+      if (h > t.high || left > t.right || right < t.left || bottom > t.top || top < t.bottom) continue;
+      let poly = [i, j, k].map((a) => t.point(p, a, ground));
+      for (let side = 0; side < 3; side++) poly = clipFace(poly, side);
+      for (const v of poly)
+        if (v[3] < -1e-5) assert.fail("Yard tree " + key + " crosses " + row + " by " + -v[3] + " ft");
+    }
+  }
+}
+
+test("school and hospital crowns clear the Illustrated roofs without altering the stored estimates", () => {
+  const packed = (key) => JSON.parse(gunzipSync(read("walk/" + key + ".json.gz")));
+  const inventory = packed("tree-inventory"),
+    shapes = packed("tree-shapes"),
+    yards = packed("yard-trees");
+  const points = inventory.records.map((p) => p.slice(0, 3));
+  const other = JSON.parse(read("tree-models/extra-trees.json")).trees;
+  const extra = yardTrees(yards);
+  const first = points.length + other.length;
+  addExtraTrees(points, inventory, shapes, [...other, ...extra]);
+  const records = inventory.records.slice(),
+    locations = points.slice(),
+    originals = shapes.rows.slice(),
+    near = { ...shapes.near };
+  // A shifted row, a new seed, an earlier drawing or different source
+  // data invalidates both the rendering override and the trunk move.
+  const slot = first + 9535;
+  const record = records[slot],
+    old = originals[slot];
+  const moved = extra[9535].row.with(3, old[3] + 1);
+  for (const [index, row, point, cap] of [
+    [record.with(5, record[5] - 1), old],
+    [record.with(6, { ...record[6], yard: false }), old],
+    [record.with(6, { ...record[6], row: moved }), moved],
+    [record, old.slice()],
+    [record, old, locations[slot].with(0, record[0] + 1)],
+    [record, old, locations[slot].with(2, record[2] + 1)],
+    [record, old, locations[slot], [4, 4, 4, 4, 4, 4, 4, 4]],
+  ]) {
+    const place = point ?? locations[slot];
+    const data = { ...inventory, records: records.with(slot, index) };
+    const trial = { ...shapes, rows: originals.with(slot, row), near: { ...near, [slot]: cap } };
+    const where = locations.with(slot, place);
+    fitCivicCrowns(data, trial, yards, where);
+    assert.equal(where[slot], place);
+    assert.equal(data.records[slot], index);
+    assert.equal(trial.rows[slot], row);
+    assert.equal(trial.near[slot], cap);
+  }
+  fitCivicCrowns(inventory, shapes, yards, points);
+  const shape = treeShapes(inventory, shapes);
+  const meshes = new Map();
+  for (const [key, [buildings, x, y, expected, fit]] of Object.entries(crowns)) {
+    const i = first + Number(key),
+      tree = extra[key],
+      [e, n] = points[i];
+    assert.equal(records[i][6], tree);
+    assert.equal(inventory.records[i][6], tree);
+    assert.deepEqual(tree.row, expected);
+    assert.deepEqual(locations[i], [x, y, tree.dbh]);
+    assert.deepEqual([e, n], fit.at ?? [x, y]);
+    assert.deepEqual(inventory.records[i].slice(0, 3), points[i]);
+    const applied = shape(i);
+    assert.deepEqual(applied.row.slice(0, 2), expected.slice(0, 2));
+    assert.deepEqual(applied.row.slice(3, 11), expected.slice(3, 11));
+    assert.equal(applied.row[2], fit.base ?? expected[2]);
+    if (fit.reach) {
+      assert.deepEqual(applied.near.slice(0, 8), fit.reach);
+      assert.ok(fit.reach.every((r, j) => r >= 2 && r <= expected[3 + j]));
+    }
+    meshes.set(key, toItem(e / 10, -n / 10, applied));
+  }
+  for (let i = 0; i < points.length; i++) {
+    if (crowns[i - first]) continue;
+    assert.equal(points[i], locations[i]);
+    assert.equal(inventory.records[i], records[i]);
+    assert.equal(shapes.rows[i], originals[i]);
+    assert.equal(shapes.near[i], near[i]);
+  }
+  for (const [key, item] of meshes) {
+    const batch = () => ({ pos: [], uv: [], col: [], ix: [], off: [], tone: [], fade: [] });
+    const wood = batch(),
+      leaf = batch();
+    for (const level of [0, 1, 2]) addTree(wood, leaf, item, level);
+    // Distant groups use a different set of cards without the
+    // overlapping canopy pass. Check that path as well.
+    const cards = { ...batch(), fade: undefined };
+    addTree(wood, cards, item, 2);
+    for (const row of crowns[key][0]) {
+      const f = rows.get(row).frames.find((f) => f.front);
+      const { X, Y, u, v } = f;
+      // Walk seats each tree at local grade. Turning terrain off can
+      // bring the lowest wood closer to the roof on the uphill side.
+      const ground = Math.min(
+        0,
+        f.rise((item.x - X) * u + (-item.z - Y) * v, (item.x - X) * v - (-item.z - Y) * u),
+      );
+      for (const mesh of [wood, leaf, cards]) checkFaces(f.roof, ground, mesh, key, row);
     }
   }
 });

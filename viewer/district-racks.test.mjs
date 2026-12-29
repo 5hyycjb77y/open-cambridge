@@ -1,3 +1,4 @@
+import crowns from "./civic/yard-crowns.json" with { type: "json" };
 import { courtPlantings, courts } from "./neighborhood-gardens.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -87,6 +88,18 @@ test("illustrated planting beds stay off mapped routes and clear the tree invent
     }
     for (const [x,y] of trees)
       if (streets.trees.some(([a,b]) => Math.hypot(x-a/10,y-b/10)<8)) hits.push([row,x,y,"tree"]);
+  }
+  // For displaced canopy centres also check the estimated trunk width.
+  for (const [id, [,,, [tenths], { at }]] of Object.entries(crowns)) {
+    if (!at) continue;
+    const [x,y] = at, r = tenths / 24; // tenths of an inch in, tenths of a foot out
+    for (let i = 0; i <= 8; i++) {
+      const e = i ? x+r*Math.cos(i*Math.PI/4) : x, n = i ? y+r*Math.sin(i*Math.PI/4) : y;
+      assert.ok(!walls.inside(e/10,n/10), "yard " + id);
+      for (const key of ["roads","walks","footpaths","drives","parking"])
+        if (streets[key].some((p) => inside(p,e,n))) hits.push(["yard",id,e,n,key]);
+    }
+    assert.ok(streets.trees.every(([a,b]) => Math.hypot(a-x,b-y)>80));
   }
   assert.deepEqual(hits, []);
 });
