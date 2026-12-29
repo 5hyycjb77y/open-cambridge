@@ -241,6 +241,12 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 | --- | --- | --- | --- | --- |
 | [2218 Massachusetts Ave](../walk.html#F_757157_2968568~row-2874) · 2874 | 62-5 | [198-28](https://www.cambridgema.gov/propertydatabase/16590) · second photograph `06.jpg` · 2012 file date · [Commission view](https://cdash.cambridgema.gov/s/cdash/item/231371) | 10.0 / 12.7 | The older view helps with the right sash, louvres and gable. The card shows a transomed door, hayloft rail and bench. Teal canopy and pale paving from 2023 and 2026 aerials. Eleven 2021 laser returns follow the canopy from 11.9 to 10.3 ft above the Walk base. Two reserved points agree within 0.1 ft. The paving in the scan is about two feet above Walk, so the lower door and sash heights are adapted to Walk’s grade. Hidden walls, planting, hardware and trim are estimates. Main inn on 62-2 unchanged. |
 
+### Monsignor Obrien Hwy
+
+| Address and row | Building | City map-lot, image and date | Fit (px) | Visible details and limits |
+| --- | --- | --- | --- | --- |
+| [190 Monsignor Obrien Hwy](../walk.html#F_770021_2960783~row-777) · 777 | 406-13 | 20-82 · [assessor view](https://www.cambridgema.gov/propertydatabase/849) · `32.jpg` · 2012 file date | 10.4 / 22.2 | City [address point 3888](../data/addresses.csv) and the door number locate 186 in the foreground. Billboard corners, peaks across the lot and the lamp post locate the camera. The footprint and 2021 returns guide the two eaves and off-centre ridge. The 2023 and 2026 views show no deep awning. The low wall ends beside the door. The sill, lamp heads, hardware and unseen walls are estimates. |
+
 ### Moulton St
 
 | Address and row | Building | City map-lot, image and date | Fit (px) | Visible details and limits |
@@ -258,6 +264,12 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 | [605 Mt Auburn St](../walk.html#F_751749_2962027~row-7928) · 7928 | 274-40 | [252-114](https://www.cambridgema.gov/propertydatabase/20739) · `IMG_3064_140146.JPG` · 2017-07-17 | 6.3 / 10.6 | The 2017 card looks across the two side doors. [2018 BZA file, pp. 11–20](https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/605mtauburnst0158902018documents.pdf#page=11) gives the arrangement. Additional front fit on p. 18 (4.0 / 6.6 px) and cross-checks on pp. 17 and 20. Fit the 2021 laser ground, then seat all five doors on Walk terrain. Keep the fascia with the garage. The forecourt canopy visible in the [2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=751655,2961936,751823,2962104&bboxSR=2249&imageSR=2249&size=480,480&format=jpg&f=image) is absent in the [2018 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2018/MapServer/export?bbox=751655,2961936,751823,2962104&bboxSR=2249&imageSR=2249&size=480,480&format=jpg&f=image) and is outside this drawing. |
 | [629 Mt Auburn St](../walk.html#F_751505_2962170~row-8198) · 8198 | 274-35 | [252-160](https://www.cambridgema.gov/propertydatabase/20764) · `10.jpg` · undated | 3.9 / 9.6 | The City point and [site plan](https://www.efeld.com/wrkshp/Mt%20Auburn%20Rehab%20Services.pdf#page=2) locate 625 on the lot labeled 629. The controls are on the parking side. [Davis](https://www.thedaviscompanies.com/the-davis-cos-harvests-cambridge-office-building-for-57-5m-to-north-colony-paradigm/) and [Paradigm](https://www.paradigmprop.com/portfolio/) show two distinct entrances. The bridge rails replace just the two parallel fence segments. The rear sidewalk follows both overhead views. Set the street landing 12.89 ft above the mesh base from 2021 laser returns. Its taper to Walk's grade, the secondary doors, hidden windows and planting are illustrative. |
 | [671-697 Mt Auburn St](../walk.html#F_751055_2962083~row-8058) · 8058 | 271-31 | [252-172](https://www.cambridgema.gov/propertydatabase/20789) · `09.jpg` · 2016-08-01 (stamp) | 6.3 / 11.5 | City point and [store listing](https://local.starmarket.com/ma/cambridge/699-mt-auburn-st.html) put the grocery at 699. The 2016 parking view guides the low shopfronts. The [July 2019 corner view](https://www.marketreportblog.com/2025/11/star-market-cambridge-ma-mt-auburn.html) guides the two open canopies, inset coffee shop and entry. The crossing at the door and four more by the low windows follow the 2023 and 2026 aerials. Signs are historical, shaded openings and display racks approximate. The service walls are left plain. The 26.18 ft survey base preserves the drop along the store. The 2021 laser ground returns near the grocery doors put the walk about 8.8 ft above that base. The landing tapers to Walk’s terrain. |
+
+### Norfolk St
+
+| Address and row | Building | City map-lot, image and date | Fit (px) | Visible details and limits |
+| --- | --- | --- | --- | --- |
+| [284 Norfolk St](../walk.html#F_765036_2960549~row-725) · 725 | 385-53 | 85-76 · [2018 Z-4](https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/288norfolkst0155242018documents.pdf#page=50), [2022 C-1](https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/284288norfolkstbza184415documents1.pdf#page=28) | — | The existing west elevation shows five clipped loading openings and the raised deck. The plan marks the ridge and vent. The 2021 scan locates the platform, stair and unequal roof slopes. The later aerials show no tall screen like the proposal. The door backs, finishes, trim and step heights are estimates. The entry view starts on the parking court, clear of the larger tower on 385-56. |
 
 ### Pleasant St
 
@@ -327,6 +339,12 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 | Address and row | Building | City map-lot, image and date | Fit (px) | Visible details and limits |
 | --- | --- | --- | --- | --- |
 | [187 Webster Ave](../walk.html#F_766010_2960501~row-663) · 663 | 418-25 | [80-118](https://www.cambridgema.gov/propertydatabase/3738) · second photograph `95.jpg` · 2018 file date | 8.1 / 13.6 | The City point for 187 belongs to this small gable. The first photograph shows 418-14. The second supports the low pairs, screen, slot vent, gate and door. The side light follows a [1964 print](https://cdash.cambridgema.gov/s/cdash/item/128117). Its survival, porch depth and ironwork are estimates. The paving joins the mapped sidewalk. |
+
+### Windsor St
+
+| Address and row | Building | City map-lot, image and date | Fit (px) | Visible details and limits |
+| --- | --- | --- | --- | --- |
+| [403 Windsor St](../walk.html#F_765825_2960449~row-6063) · 6063 | 999-3477 | [79-73](https://www.cambridgema.gov/propertydatabase/3607) · `IMG_0002_143664.JPG` · 2022-06-27 | 8.0 / 13.4 | The little garage at right opens onto Lincoln. The shop, adjacent gable and roof corners locate the white overhead door and the separate parking gate. The 2021 scan follows a flat roof, higher than the City solid. Panels behind the cars, scrollwork, brickwork, paint and hidden sides are estimates. The larger shop on 451-9 is unchanged. |
 
 ## Check a change
 

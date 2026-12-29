@@ -83,6 +83,9 @@ import { moulton } from "./moulton.mjs";
 import { webster } from "./webster.mjs";
 import { carriage } from "./carriage.mjs";
 import { warren } from "./warren.mjs";
+import { norfolkDock } from "./norfolk-dock.mjs";
+import { kiosk } from "./kiosk.mjs";
+import { lincoln } from "./lincoln.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -170,4 +173,7 @@ export const studies = studiesFor(
   webster,
   carriage,
   warren,
+  norfolkDock,
+  kiosk,
+  lincoln,
 );

@@ -103,6 +103,7 @@ async function fixture(plain = false, onlyRow) {
         neighbors,
         perimeters: streets.perimeters,
         parking: streets.parking,
+        walks: streets.walks,
         courtWalls: s.courtView ? createWalls(B) : null,
         ordinary: standard(b),
         base: site.base,
@@ -119,6 +120,8 @@ const cases = await fixture();
 // The largest bounding box on a parcel is a selection default. For a
 // photo of the smaller frontage, pin both identities to this snapshot.
 const companions = new Map([
+  [725, [6263, "385-56"]],
+  [6063, [6053, "451-9"]],
   [663, [6142, "418-14"]],
   [2874, [12802, "62-2"]],
   [6850, [6819, "373-16"]],
@@ -151,7 +154,7 @@ const workshops = new Map([
   [12807, [12963, "999-3783"]],
   [12958, [12864, "48-21"]],
 ]);
-const solidShops = new Set([12864, 12890, 12911, 12923, 12958, 12963, 15587]);
+const solidShops = new Set([725, 6063, 12864, 12890, 12911, 12923, 12958, 12963, 15587]);
 
 test("each commercial elevation belongs to the matched building and all its parcel overlaps", () => {
   assert.deepEqual(Object.keys(studies), Object.keys(snapshot));
@@ -300,6 +303,7 @@ test("each special street view starts on a mapped road and aims into the selecte
     else if ([12401,12470,12522,12548].includes(row)) assert.equal(nav.sample(road).name, "Spinelli Pl");
     else if (row === 12450) assert.equal(nav.sample(road).name, "Moulton St");
     else if (row === 663) assert.equal(nav.sample(road).name, "Webster Ave");
+    else if (row === 6063) assert.equal(nav.sample(road).name, "Lincoln St");
     else if (row === 6850) assert.equal(nav.sample(road).name, "Warren St");
     else if (row === 4767) assert.equal(nav.sample(road).name, "Franklin St");
     else if (row === 14374) assert.equal(nav.sample(road).name, "Columbia St");
@@ -1705,7 +1709,7 @@ test("51 Moulton faces its paved court and connects the stair and ramp at the sa
   const { nav, frames, s, shape, parking, courtWalls } = cases.get(12324);
   const fitted = checkLabFixtures(12324, 2, 1);
   assert.deepEqual(openEdges(fitted), openEdges(shape));
-  assert.deepEqual([...cases].filter(([, c]) => c.s.courtView).map(([id]) => id), [2874, 12324]);
+  assert.deepEqual([...cases].filter(([, c]) => c.s.courtView).map(([id]) => id), [725, 777, 2874, 12324]);
   const [x, y, e, n] = s.courtView;
   for (const dx of [-3, 0, 3]) for (const dy of [-3, 0, 3])
     assert.ok(parking.some((rings) => insidePolygon(rings, 10 * (x + dx), 10 * (y + dy))));
@@ -3214,6 +3218,163 @@ test("10 Warren keeps both entry planes under the two upper bays on 373-14", () 
   }
 });
 
+test("the Norfolk, Windsor and O’Brien roof copies follow the scan on their own solids only", () => {
+  for (const [id, name, checks] of [
+    [
+      725,
+      "385-53",
+      [
+        [14, 0.1, 16.08],
+        [14, 8.71, 16.93],
+        [14, 24, 15.51],
+      ],
+    ],
+    [
+      777,
+      "406-13",
+      [
+        [0.1, 5, 7.58],
+        [3.46, 5, 10.07],
+        [10.57, 5, 7.44],
+      ],
+    ],
+    [
+      6063,
+      "999-3477",
+      [
+        [1, 1, 8.35],
+        [5, 20, 8.35],
+      ],
+    ],
+  ]) {
+    const {
+      b,
+      s,
+      frames: [f],
+      shape,
+    } = cases.get(id);
+    assert.equal(b[0], name);
+    assert.equal(districtStudy(b, false), undefined);
+    const saved = structuredClone(shape),
+      size = dimensions(shape);
+    const display = s.displayShape(shape, size);
+    assert.notEqual(display.vertices, shape.vertices);
+    assert.deepEqual(shape, saved);
+    assert.deepEqual(openEdges(display), openEdges(shape));
+    const at = roofAt(f);
+    for (const [x, y, z] of checks) assert.ok(Math.abs(at(x, y) - z) < 0.029, name + " roof at " + x + ", " + y);
+    saved.vertices[0] += 0.25;
+    assert.equal(s.displayShape(saved, size), saved);
+  }
+});
+
+test("the Norfolk court and the sidewalk opposite 186 lead back to their own streets", () => {
+  for (const [row, name, place] of [
+    [725, "Norfolk St", "parking"],
+    [777, "Monsignor OBrien Hwy", "walks"],
+  ]) {
+    const site = cases.get(row);
+    const { b, s, courtWalls, nav } = site;
+    const [x, y, e, n] = s.courtView;
+    assert.ok(!s.streetView && !courtWalls.inside(x, y));
+    for (const dx of [-1, 0, 1])
+      for (const dy of [-1, 0, 1])
+        assert.ok(site[place].some((r) => insidePolygon(r, 10 * (x + dx), 10 * (y + dy))));
+    assert.ok(b[3].some((r) => insidePolygon(r, e * 10, n * 10)));
+    const road = nav.sample(nav.nearest(x, y, { dx: e - x, dy: n - y }));
+    assert.equal(road.name, name);
+    let foot = [x, y];
+    for (let i = 0; foot && i < 10; i++) {
+      const step = rejoin(courtWalls, foot, road, 12);
+      assert.ok(!step.blocked);
+      foot = step.foot;
+    }
+    assert.equal(foot, null);
+  }
+});
+
+test("the five loading bays share a raised dock with a right-hand return stair on Norfolk", () => {
+  const {
+    s,
+    frames: [f],
+  } = cases.get(725);
+  for (const mode of [close, { fine: false, mobile: true, dist: 195 }]) {
+    const { drawn, boxes, panes } = trace(f, s, mode);
+    assert.equal(panes.length, 0);
+    assert.equal(typeof drawn.recess, "function");
+    const backs = boxes.filter(([, , d, w, h]) => d < -2 && w > 6 && h > 6);
+    assert.equal(backs.length, 5);
+    assert.ok(
+      backs.every(
+        ([x, y, , w, h], i) =>
+          x - w / 2 > 9 &&
+          x + w / 2 < 48 &&
+          y < 4.195 &&
+          y + h > 11 &&
+          (!i || x - w / 2 > backs[i - 1][0] + backs[i - 1][3] / 2),
+      ),
+    );
+    assert.equal(
+      boxes.filter(([, y, d, , , depth, , turn]) => y > 10 && d < 0.1 && depth > 0.5 && turn).length,
+      10,
+    );
+    const treads = boxes.filter(([, , d, w, h, r]) => d > 2.9 && w < 1.21 && h > 0.2 && r > 4);
+    assert.equal(treads.length, 7);
+    let level = f.rise(33.159, 2.968) + 0.39;
+    for (const [x, y, , w, h] of treads) {
+      const next = y + h + (mode.fine ? 0.117 : 0);
+      assert.ok(x - w / 2 > 33 && x + w / 2 < 41.5 && next - level > 0.44 && next - level < 0.64);
+      level = next;
+    }
+    const top = boxes.find(([x, , , w, , d]) => x > 44 && w > 6 && d > 4);
+    assert.ok(top && Math.abs(top[1] + top[4] - level) < 0.001);
+  }
+});
+test("186 keeps one dark door, a numbered plate and the twin lamps clear of the shortened wall", () => {
+  const {
+    s,
+    frames: [f],
+  } = cases.get(777);
+  assert.equal(s.address, "186 Monsignor Obrien Hwy");
+  const { path, id, kind } = gates.find((g) => g.row === 777);
+  const [cut] = gateOpenings(new Map([[777, s]]), gates)(id, kind, path);
+  const end = (run) => (run.at(-2) / 10 - f.X) * f.u + (run.at(-1) / 10 - f.Y) * f.v;
+  for (const mode of [close, { fine: false, mobile: true, dist: 104 }]) {
+    const { panes, boxes, signs, aprons } = trace(f, s, mode);
+    assert.equal(panes.length, 1);
+    const [[x, y, , w, h, kind]] = panes;
+    assert.ok(w > 2.4 && w < 2.55 && h > 5.2 && y + h < 6.42 && kind === 3);
+    assert.ok(end(path) < x - w / 2 && end(cut) > x + w / 2 + 0.95);
+    assert.equal(signs[0][5], "186");
+    assert.ok(aprons[0][0].some(([u, d]) => u > x + w / 2 && d > 1.31));
+    const post = boxes.find(([, , , w, h]) => h > 14 && w < 0.5);
+    assert.ok(post && post[0] > end(cut) && Math.abs(post[1] + post[4] - 14.98) < 0.01);
+    assert.equal(boxes.filter(([, y, , , h, , , angle]) => angle && y > 13 && h > 0.52).length, 2);
+  }
+});
+
+test("the Lincoln overhead door stays beside the two gate leaves on the Windsor lot", () => {
+  const {
+    s,
+    frames: [f],
+  } = cases.get(6063);
+  assert.ok(Math.abs(f.bearing - 21.89) < 0.05);
+  for (const mode of [close, { fine: false, mobile: true, dist: 116 }]) {
+    const { panes, boxes, aprons, drawn } = trace(f, s, mode);
+    assert.equal(panes.length, 0);
+    assert.equal(typeof drawn.recess, "function");
+    const door = boxes.find(([, , d, w, h]) => d < -0.4 && w > 7.95 && h > 7);
+    assert.ok(door && door[0] - door[3] / 2 > 2 && door[0] + door[3] / 2 < 10.4);
+    const cells = boxes.filter(([, , d, w, h]) => d === -0.337 && w > 1 && h > 1);
+    assert.equal(cells.length, mode.fine ? 16 : 0);
+    const leaves = boxes.filter(([, y, d, w, h]) => d > 5 && w > 4 && w < 5.3 && y < 1 && h < 0.12);
+    assert.equal(leaves.length, 2);
+    assert.ok(leaves[0][0] + leaves[0][3] / 2 < leaves[1][0] - leaves[1][3] / 2);
+    assert.ok(leaves[1][0] + leaves[1][3] / 2 < door[0] - door[3] / 2 - 1);
+    assert.ok(aprons[0][0].some(([x, d]) => x > 10.3 && d > 6.25));
+  }
+});
+
 test("the selected wall receives its own storefront and panes stay on the original wall runs", () => {
   const failures = [];
   for (const [row, { frames, s }] of cases) {
@@ -3609,11 +3770,24 @@ test("ground floor doors and projecting steps clear the mapped walls and fences"
         Math.min(p.b, p.d) < u + 20 &&
         Math.max(p.b, p.d) > t - 20,
     );
-    // A complete perimeter run can be lifted onto a platform. Require
-    // the exact active drawing and all survey vertices. Keep checking
-    // partial cuts against their original, more restrictive path.
+    // Measure clearance against the same runs as the renderer. The
+    // end of a retaining wall can stop beside a door, while all its
+    // other segments still count. A stale path keeps the entire run.
     const split = gateOpenings(new Map([[row, s]]), gates);
-    const atGrade = near.filter(({ id, kind, path }) => split?.(id, kind, path)?.length !== 0);
+    const atGrade = [], visited = new Set();
+    for (const p of near) {
+      const { id, kind, path, margin } = p;
+      if (visited.has(path)) continue;
+      const parts = split?.(id, kind, path);
+      if (!parts) {
+        atGrade.push(p);
+        continue;
+      }
+      visited.add(path);
+      for (const run of parts)
+        for (let i = 2; i < run.length; i += 2)
+          atGrade.push({ id, margin, a: run[i - 2] / 10, b: run[i - 1] / 10, c: run[i] / 10, d: run[i + 1] / 10 });
+    }
     for (const f of frames) {
       if (f.base) continue;
       function check(x, z, w, d, turn = 0) {

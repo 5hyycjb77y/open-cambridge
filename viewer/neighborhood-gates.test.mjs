@@ -12,7 +12,20 @@ import { auburnOffice } from "./shopfronts/auburn-office.mjs";
 import { hancock } from "./shopfronts/hancock.mjs";
 import { brickShops } from "./shopfronts/spinelli-brick.mjs";
 import { moulton } from "./shopfronts/moulton.mjs";
-const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton };
+import { kiosk } from "./shopfronts/kiosk.mjs";
+const studies = { ...mid, ...harvard, ...tech, ...west, ...dewolfe, ...auburnOffice, ...hancock, ...brickShops, ...moulton, ...kiosk };
+
+test("the wall at 186 ends beside the kiosk door only when the study is present", () => {
+  const [{id, path}] = gates.filter(g => g.row === 777);
+  const split = gateOpenings(new Map([[777, kiosk[777]]]), gates);
+  assert.equal(id, 1132);
+  const [run] = split(id, "RETWALL", path);
+  assert.deepEqual(run.slice(0, 6), path.slice(0, 6));
+  assert.ok(Math.abs(run[6] - 90157.42) < 0.001 && Math.abs(run[7] + 22031.96) < 0.001);
+  assert.equal(split(id, "WALL", path), undefined);
+  assert.equal(split(id, "RETWALL", path.with(1, path[1]+1)), undefined);
+  assert.equal(gateOpenings(new Map([[5155, hancock[5155]]]), gates)(id, "RETWALL", path), undefined);
+});
 
 test("the Moulton rails follow four fences and only the matching wall of the switchback", () => {
   const lines = gates.filter(({row}) => row in moulton);

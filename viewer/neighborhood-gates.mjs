@@ -15,6 +15,12 @@ export const gates = [
     [17915, [-110948, 50240, -110942, 50268, -110837, 50244]],
     [17916, [-110748, 50224, -110743, 50223, -110757, 50151]],
   ].flatMap(([id, path]) => [0, 1].map((segment) => ({ row: 12470, id, path, segment, from: 0, to: 1 }))),
+  // The last 4.1 feet of this low wall cross the photographed door
+  // marked 186. End it beside the jamb and keep the rest of the run.
+  {
+    row: 777, id: 1132, kind: "RETWALL", path: [89355, -21648, 89719, -21806, 90010, -21938, 90192, -22054],
+    segment: 2, from: 0.81, to: 1,
+  },
   // The white front pickets at 49 Hancock follow one existing length.
   // Keep the three side lengths, the gate and the driveway fence.
   {
