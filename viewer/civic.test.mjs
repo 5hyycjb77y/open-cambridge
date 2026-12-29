@@ -1974,6 +1974,13 @@ test("Shady Hill VIII slopes toward the court and joins the other half of the br
     ];
     paths.push(path, [...path].reverse());
   }
+  const steps = [
+    [-21.76, 9.412],
+    [-21.76, 5.49],
+    [-21.76, 1.814],
+    [-21.76, 1.524],
+  ];
+  paths.push(steps, [...steps].reverse());
   checkApproaches(
     6361,
     paths,
@@ -1986,6 +1993,11 @@ test("Shady Hill VIII slopes toward the court and joins the other half of the br
   );
   const [a] = trace(6445),
     [b] = trace(6361);
+  assert.deepEqual(
+    trace(6361).flatMap((d) => d.sign.map((s) => s[5])),
+    Array(2).fill("Grade Eight  508"),
+  );
+  assert.equal(b.f.walkLevel(-21.76, 1.524), b.f.walkLevel(8.35, 6.39));
   assert.deepEqual(rows.get(6445).study.brickAxis, rows.get(6361).study.brickAxis);
   function edge({ f, apron }) {
     return apron

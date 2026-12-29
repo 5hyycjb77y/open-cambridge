@@ -3,7 +3,7 @@
 // recesses above and below the roof of the porch.
 import { glazing } from "../glazing.mjs";
 import { sectionShell } from "../survey-section.mjs";
-import { porch } from "./eighth-porch.mjs";
+import { porch, sideEntrance } from "./eighth-porch.mjs";
 import { disk } from "../../district-stonework.mjs";
 import { pivot } from "../../neighborhood-joinery.mjs";
 import fitted from "./eighth-roof.json" with { type: "json" };
@@ -133,12 +133,63 @@ function courtWing(f, p) {
       sash(f, p, x, 17.07, 2.643, 7.411, 0.327, false, metal);
     }
   } else {
-    bow(f, p, 6.362, 4.123, 1.561, 9.261, 4);
-    groove(f, p, 12.765, w - 0.127, 4.111, h - 0.585);
+    const mid = 10.985;
+    bow(f, p, mid, 4.96, 2.234, 8.277, 4);
+    sideEntrance(f, p);
+    // The cheek immediately over the stair and the splayed underside.
+    sash(f, pivot(p, mid - 6.104, 1.099, -Math.PI / 2), 0, 6.63, 1.558, 5.824, 0.153, false, metal);
+    const a = mid - 6.09,
+      b = mid + 6.09;
+    p.form(
+      [
+        [a, 3.894, 0.173],
+        [b, 3.894, 0.173],
+        [b, 4.97, 2.216],
+        [a, 4.97, 2.216],
+      ],
+      0,
+      0x847e72,
+      "wall",
+    );
+    for (const x of [a, b])
+      p.form(
+        [
+          [x, 3.894, 0.125],
+          [x, 4.97, 0.125],
+          [x, 4.97, 2.216],
+        ],
+        0,
+        metal,
+        "side",
+      );
+    // Low folded metal cap above the four projecting lights.
+    p.form(
+      [
+        [a, 13.31, 2.38],
+        [b, 13.31, 2.38],
+        [b, 14.78, 0.057],
+        [a, 14.78, 0.057],
+      ],
+      0,
+      metal,
+      "wall",
+    );
+    for (const x of [a, b])
+      p.form(
+        [
+          [x, 13.31, 0.049],
+          [x, 13.31, 2.38],
+          [x, 14.78, 0.049],
+        ],
+        0,
+        metal,
+        "side",
+      );
+    groove(f, p, 0.218, w - 0.129, 14.415, h - 0.583);
     for (let i = 0; i < 3; i++) sash(f, p, 2.963 + 3.02 * i, 16.991, 2.742, 7.189, 0.356, false, metal);
     for (const x of [13.44, 16.351]) sash(f, p, x, 18.068, 2.392, 6.286, 0.346, false);
     glazing(f, p, 20.261, 21.42, 2.26, 2.872, { tint: cream, z: 0.352, kind: 4 });
-    p.box(6.36, 3.23, 0.61, 11.98, 0.916, 1.23, granite);
+    p.box(mid, 2.83, 0.079, 12.138, 1.142, 0.312, granite);
   }
 }
 

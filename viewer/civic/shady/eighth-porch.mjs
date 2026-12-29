@@ -30,6 +30,9 @@ function approach(f, p, level) {
   const surface = (x, z) => blend(level, ground(f, x, end), (z - ramp) / (end - ramp));
   f.walkLevel = (x, z) => {
     if (x >= left && x <= right && z >= -1.89 && z <= end) return f.base + surface(x, z);
+    if (x >= -24.11 && x <= -19.41 && z >= -1.89 && z <= 5.49) {
+      return f.base + blend(level, ground(f, -21.761, 5.49), (z - 1.814) / 3.676);
+    }
   };
   const columns = [left, 0.42, 5.19, 9.43, 13.67, 17.12, right];
   for (let j = 1; j < columns.length; j++) {
@@ -61,6 +64,21 @@ function approach(f, p, level) {
     p.box(x + dir * 0.044, level - 0.196, mid, 0.338, 0.19, depth - 0.062, sill);
   }
   for (const x of columns.slice(1, -1)) p.box(x, level - 0.021, mid, 0.023, 0.028, depth - 0.034, 0x807971);
+  const merlot = 0x603833,
+    low = ground(f, -21.761, 5.49);
+  p.box(-21.76, -0.525, -0.034, 4.71, level + 0.525, 3.714, stone);
+  for (let i = 0; i < 3; i++) {
+    const y = blend(level, low, (i + 1) / 4);
+    p.box(-21.76, -0.545, 2.429 + i * 1.225, 4.71, y + 0.545, 1.237, merlot);
+    p.box(-21.76, y - 0.083, 2.49 + i * 1.225, 4.766, 0.094, 1.281, 0x764840);
+  }
+  for (const x of [-24.06, -19.46]) {
+    const side = pivot(p, x, 0, -Math.PI / 2);
+    for (const z of [0.073, 1.815, 5.427])
+      side.box(z, -0.455, 0, 0.173, (z > 4 ? low : level) + 3.441, 0.173, merlot);
+    rail(side, -1.716, level + 2.9, 1.83, level + 2.9, 0, 0.128, 0.22, merlot);
+    rail(side, 1.81, level + 2.9, 5.45, low + 2.9, 0, 0.128, 0.22, merlot);
+  }
   // Joint lines run all the way down the slope. Each is draped in
   // the same two sections as the stone under it.
   if (f.fine)
@@ -210,4 +228,19 @@ export function porch(f, p) {
   p.box(9.282, 14.77, -1.835, 13.94, 0.658, 5.422, 0xada598);
   p.box(14.433, 14.658, -0.086, 28.91, 0.954, 0.234, 0xb7afa0);
   for (let i = 1; i <= 11; i++) p.box(2.407 * i, 14.692, 0.122, 0.059, 0.751, 0.264, zinc);
+}
+// In the shorter wall's own frame, next to the projecting bay.
+export function sideEntrance(f, p) {
+  const y = landing(f),
+    x = 2.49;
+  p.box(x, y - 0.07, 0.181, 4.63, 8.536, 0.43, 0x9d9b90);
+  glazing(f, p, x, y + 0.657, 2.781, 6.87, { z: 0.451, tint: zinc, bar: 0.208, kind: 3 });
+  p.box(x, y + 2.84, 0.689, 3.04, 0.146, 0.142, iron);
+  p.box(x - 1.243, y + 2.02, 0.764, 0.096, 1.476, 0.146, iron);
+  if (f.dist < 167) {
+    const q = pivot(p, 4.636, 1.951, -Math.PI / 2);
+    q.box(0, y + 7.3, 0, 3.773, 1.002, 0.131, 0x7b8128);
+    for (const d of [-1, 1])
+      q.sign(0, y + 7.323, d * 0.092, 3.703, 0.941, "Grade Eight  508", null, 0xfff9e5, d < 0 ? Math.PI : 0);
+  }
 }
