@@ -1,0 +1,106 @@
+#meetPanel, #meetFinish {
+  display:block;
+  width:min(340px, calc(100vw - 24px));
+  padding:15px 17px;
+  max-height:calc(100dvh - 100px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  background:var(--paper);
+  font-size:14px;
+}
+#meetPanel {position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:10}
+#meetPanel [hidden], #meetFinish[hidden], #meetHud[hidden], #meetCount[hidden], #meetHud [hidden] {display:none}
+.meetTabs, .meetLine, .meetPeer {display:flex;align-items:center;gap:8px}
+.meetTabs {margin-bottom:14px;gap:0;border-bottom:1px solid var(--edge)}
+#meetPanel button, #meetFinish button {font-size:14px;padding:9px 10px}
+#meetPanel .meetTabs button {flex:1;background:none;border-radius:0;padding:4px 8px 10px}
+#meetPanel .meetTabs [aria-pressed=true] {color:var(--pine);box-shadow:inset 0 -3px var(--pine)}
+#meetPanel .meetTabs button:hover {color:var(--pine)}
+#meetPanel label {display:block;flex:1;min-width:0;font-size:13px;font-weight:600}
+#meetPanel input {
+  width:100%;margin-top:5px;border:1px solid #c1c6b8;border-radius:8px;
+  padding:9px 8px;background:#fffdf6;font-size:14px;font-weight:400;
+}
+#meetPanel input:disabled {background:none;border-color:var(--edge);color:var(--ink);opacity:1}
+#meetPanel p, #meetFinish p {margin:9px 0;font-size:13px;overflow-wrap:anywhere}
+#meetPanel p:empty, #meetHud span:empty {display:none}
+#meetHost, #meetStatus, #meetBest {color:var(--pine);font-weight:600}
+#meetPanel .meetLine button, #meetFinish button {flex:1;background:#e1e9dd;color:var(--ink)}
+#meetPanel .meetLine button.primary, #meetFinish button.primary {background:var(--ink);color:var(--paper)}
+#meetPanel .meetLine button:hover, #meetFinish button:hover {background:var(--pine);color:white}
+#meetActions {margin-top:9px}
+.meetPeer, .meetCourse + .meetCourse {border-top:1px solid #d6d3bf}
+.meetPeer {padding:8px 0;justify-content:space-between}
+.meetPeer strong {overflow-wrap:anywhere}
+.meetPeer span {font-size:12px;color:var(--pine);white-space:nowrap}
+.meetPeer button {margin-inline-start:auto}
+.meetCourse {padding:11px 0}
+.meetCourse:first-child {padding-top:0}
+.meetCourse h3, #meetFinish h2 {font:600 19px/1.2 Georgia,serif;margin:0}
+#meetPanel .meetCourse p {margin:3px 0 9px}
+#meetHud, #meetFinish, .meetTag {
+  position:fixed;left:50%;transform:translateX(-50%);z-index:5;
+  background:var(--paper);color:var(--ink);box-shadow:var(--shade);font-variant-numeric:tabular-nums;
+}
+#meetHud {
+  top:86px;padding:5px 6px 5px 15px;border-radius:22px;display:flex;align-items:center;
+  gap:12px;font-size:14px;font-weight:600;white-space:nowrap;
+}
+/* Fixed slots. A new split or height must not slide the whole line sideways. */
+#meetHud.live #meetGate {min-width:4.6em}
+#meetHud.live #meetClock {display:block;min-width:3.9em}
+#meetHud.live #meetPlace {display:block;min-width:4.3em}
+#meetHud.live.rivals #meetSplit {display:block;min-width:4.7em}
+body[data-racing=drone] #meetHud.live #meetHeight {display:block;min-width:3.3em}
+#meetArrow {width:.8em;text-align:center;color:var(--pine);font:700 23px/1 system-ui}
+#meetSplit {color:var(--pine)}
+#meetStop {font-size:20px;line-height:1;width:32px;height:32px;padding:0;border-radius:50%}
+#meetCount {
+  position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:5;pointer-events:none;
+  font:700 84px/1 Georgia,serif;color:var(--paper);text-shadow:0 2px 3px #16233acc, 0 3px 26px #16233ab3;
+}
+#meetCount.go {animation:meetGo .65s ease-out forwards}
+@keyframes meetGo {35% {opacity:1} to {opacity:0;transform:translateX(-50%) scale(1.25)}}
+/* Results sit under the top bar, clear of the rider behind them. */
+#meetFinish {top:86px;z-index:7}
+#meetBoard {padding-inline-start:24px}
+#meetBoard li {padding:5px 0}
+#meetBoard li:first-child {font-weight:700;color:var(--pine)}
+.meetTag {
+  top:0;left:0;z-index:1;pointer-events:none;font-size:12px;font-weight:600;
+  padding:4px 9px;border-radius:18px;white-space:nowrap;background:#fcf4e5ed;
+}
+@media(max-width:790px) {
+  #meetPanel {position:fixed;top:111px;max-height:calc(100dvh - 125px)}
+  #meetPanel input {font-size:16px}
+  #meetFinish {top:111px}
+  body:has(#meetFinish:not([hidden])) #droneBar {display:none}
+}
+@media(max-height:520px) {
+  #meetPanel {top:58px;max-height:calc(100dvh - 70px)}
+  #meetFinish {top:58px;max-height:calc(100dvh - 70px)}
+}
+/* The race line takes the place of nearby places, street plans and passing tips. */
+body[data-racing] :is(#localBar, #placeBar, #squareBar, #notice), body:has(#meetFinish:not([hidden])) :is(#localBar, #placeBar) {display:none}
+/* The drone panel keeps height, speed and the keys. */
+body[data-racing] #droneBar {gap:5px 18px;padding:8px 16px}
+body[data-racing] #droneBar :is(dt, .droneActions, dl div:nth-child(even)) {display:none}
+/* On touch it is one bare line under the race. */
+@media(any-pointer:coarse), (max-width:790px) {
+  body[data-racing] #droneBar {top:130px;padding:0;background:none;box-shadow:none;pointer-events:none}
+  body[data-racing] #droneBar dl div {min-width:0}
+  body[data-racing] #droneBar dd {color:white;font-weight:600;text-shadow:0 1px 3px #16233ae6}
+  body[data-racing] #droneBar b {font-size:14px}
+}
+/* A phone shows the city, one slim race line and the controls. */
+@media(max-width:790px), (max-height:520px) {
+  body[data-racing] :is(header, #junction, #map, #carPanel),
+  body[data-racing] #nav :is(#bike, #drive, #flyDrone), body[data-racing=bike] #nav #walk {display:none}
+  #meetHud {
+    top:max(10px, env(safe-area-inset-top));max-width:calc(100vw - 16px);height:36px;
+    font-size:12px;gap:8px;padding:0 2px 0 11px;
+  }
+  #meetArrow {font-size:18px}
+  body[data-racing] #droneBar {top:calc(max(10px, env(safe-area-inset-top)) + 41px)}
+  #meetCount {top:17%;font-size:68px}
+}

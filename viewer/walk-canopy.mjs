@@ -5,7 +5,7 @@ import * as T from "three";
 import { greenery, generateTreeSteps } from "./green.js";
 import { canopyLight } from "./avenue-verge.mjs";
 import { dispose, disposeMaterials } from "./dispose.js";
-import { runSlices } from "./slices.mjs";
+import { runSlices, resumeSoon } from "./slices.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { uploadSteps } from "./walk-upload.mjs";
 
@@ -241,7 +241,7 @@ export function streetCanopy(points, describe, compact) {
         if (renderer) yield* uploadSteps(renderer, [temp]);
         return patches;
       }
-      const next = await runSlices(refill(), current, undefined, 3);
+      const next = await runSlices(refill(), current, resumeSoon, 3);
       if (!next || !current()) return;
       // A U-turn while the worker was busy can put the current blend
       // outside this refill. Keep the last complete window in that case.
