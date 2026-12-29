@@ -42,6 +42,9 @@ export function commercialRoofs(group) {
     for (const [kind, id, x, y, milliradians, length, breadth, level, rise] of fits) {
       // Match curb and lid together, retaining the surveyed footprint.
       const mount = kind ? mounts?.[id] : undefined;
+      // A fitted copy can mark an individual footprint as clear in
+      // later surveys. Absent keys still use the archived equipment.
+      if (mount === null) continue;
       const z = mount?.[0] ?? level/100, w = length/10, d = breadth/10;
       const top = mount?.[1] ?? (kind === 1 ? fanTops?.[id] : undefined);
       const h = top > z + .4 ? top - z : rise/10;
