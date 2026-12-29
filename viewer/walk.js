@@ -1,3 +1,4 @@
+import { animalClock, wildlife, wildlifeStops } from "./wildlife.mjs";
 import { covers } from "./walk-parcel.mjs";
 import { campusGate, beaver } from "./mit-beaver.mjs";
 import { walkWaterfront, waterfrontProfile } from "./walk-waterfront.mjs";
@@ -188,6 +189,7 @@ const city = new T.Scene(),
   ray = new T.Raycaster();
 let district, avenue, skyline, river, riverStreets, bankRows;
 const pavingWeight = { value: 1 };
+let fauna, animalTime, wildMotion = false;
 let contact, life, traffic;
 let streetMotion = false, poolMotion = false, streetTime = 0, streetWait = 0;
 const pocket = matchMedia("(max-width:760px), (pointer:coarse)");
@@ -3648,6 +3650,12 @@ function draw() {
     shadowCenter = tile;
     shadowAt(...tile);
   }
+  wildMotion = false;
+  if (!localView && !roof && !state.plain && !utilities.mode && !network.mode &&
+      !(trains?.visible && trains.xray) && $("wildlife").checked) {
+    fauna ??= wildlife(city, pocket.matches);
+    wildMotion = fauna.update(cam, streetTime, terrain, animalTime ?? animalClock(state.light), river?.visible) > 0;
+  } else if (fauna) fauna.group.visible = false;
   const { x: eastFt, z: southFt } = cam.position, y0 = terrain.elevationAt(eastFt, -southFt);
   if (drops) drops.material.uniforms.street.value.set(y0, ...terrain.slopeAt(eastFt, -southFt));
   const moving = !!(longView || pool) && !roof && !state.plain && !utilities.mode && !network.mode &&
@@ -4438,10 +4446,10 @@ function frame() {
   }
   // Keep idle views cheap. Resume with the same stride when returning from
   // a menu, a hidden tab or any of the analytical layers.
-  if (!localView && (streetMotion || poolMotion) && !document.hidden && !reducedMotion.matches) {
+  if (!localView && (streetMotion || poolMotion || wildMotion) && !document.hidden && !reducedMotion.matches) {
     // An empty frustum must still advance until the next passer-by arrives.
     const afloat = Math.min(crews?.group.visible ? crews.nearest : Infinity, sails?.group.visible ? sails.nearest : Infinity);
-    const interval = afloat < 400 ? 1 / 30 : poolMotion || life?.active || traffic?.group.visible || afloat < Infinity ? 1 / 18 : .4;
+    const interval = afloat < 400 ? 1 / 30 : poolMotion || wildMotion || life?.active || traffic?.group.visible || afloat < Infinity ? 1 / 18 : .4;
     streetTime += dt;
     streetWait += dt;
     if (streetWait >= interval) dirty = true;
@@ -4564,6 +4572,7 @@ let crews = null, sails = null, riverLight, riverHour, riverSeconds = 0, riverSi
 const riverClock = () => riverSeconds + streetTime - riverSince;
 function syncRiver() {
   const isLive = state.light === "live";
+  animalTime = animalClock(state.light, timedLook ? tripSky ?? timeMachine.instant : isLive ? new Date() : null);
   riverNow = timedLook ? liveRiver(tripSky ?? timeMachine.instant) : isLive ? liveRiver(new Date(), liveLook?.wind, riverGauge) : lookConditions(state.light);
   if (riverLight !== state.light || (timedLook ? Math.abs(riverNow.hour - riverHour) > 0.02 : isLive && Math.abs(riverNow.hour * 3600 - riverClock()) > 90)) {
     riverHour = riverNow.hour;
@@ -4675,6 +4684,7 @@ function showMode() {
   $("surfaces").checked = state.textured;
   $("surfaces").disabled = state.plain;
   $("activity").disabled = state.plain;
+  $("wildlife").disabled = state.plain;
   $("raw").classList.toggle("on", state.plain);
   $("art").classList.toggle("on", !state.plain);
 }
@@ -5323,6 +5333,18 @@ function controls(locate) {
     history.pushState(null, "", url);
     visit(url.searchParams);
   }
+  const wildlifeMenu = $("wildlifeStops");
+  for (const stop of wildlifeStops) wildlifeMenu.add(new Option(stop.name, stop.id));
+  wildlifeMenu.onchange = () => {
+    const id = wildlifeMenu.value;
+    wildlifeMenu.value = "";
+    $("views").open = false;
+    $("wildlife").checked = true;
+    $("views").querySelector("summary").focus();
+    if (id === "rat") chooseSky("blueHourEmber");
+    else if (animalTime && (animalTime.hour < 7 || animalTime.hour >= 16)) chooseSky("day");
+    visitStop("#wildlife=" + id);
+  };
   const tour = $("districtStops");
   for (const stop of districtStops) tour.add(new Option(stop.name, stop.id));
   tour.onchange = () => {
@@ -6266,6 +6288,7 @@ function controls(locate) {
       if (chosen && districtStudy(chosen)) describe(chosen);
     }).catch(error);
   };
+  $("wildlife").onchange = () => { dirty = true; };
   $("activity").onchange = () => { dirty = true; };
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
@@ -6542,6 +6565,8 @@ async function start() {
     riverRoute=null;riverDesign=false;$("riverStop").value="";
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
+    const habitat = wildlifeStops.find(view => loc === "wildlife=" + view.id);
+    if (habitat) return goPoint(habitat.x, habitat.y, { stop: habitat });
     if (loc === "dome") return goPoint(domeStop.x, domeStop.y, { stop: domeStop });
     const crossing = loc.startsWith("crossing=") && crossingView(loc.slice(9));
     if (crossing) return goPoint(crossing.x, crossing.y, { stop: crossing });
