@@ -279,6 +279,7 @@ The colored walls at 110 and 135 use new geometric sketches. The references are 
 
 | Address and row | Building | City map-lot and source | Fit (px) | Visible details and limits |
 | --- | --- | --- | --- | --- |
+| [117 Sixth St](../walk.html#F_767847_2959413~row-14907) · 14907 | 534-1 | 32-53 · [320 Charles, property sheet p. 1](https://assets.ctfassets.net/sofao7zhkdkg/40EghJymo4hryUOLcgJpN0/548381ca9ca2131813f18e7bde45c3fa/320_Charles_Street.pdf) · 2016 PDF | 5.2 / 18.6 | City point [1513](../data/addresses.csv) is 320 Charles St, close to the eastern service opening. The red canopy is at the other end. [The developer’s views](https://ocelot-minnow-ms38.squarespace.com/overview) show its six panels, paired inset doors, ramp and three lights. The aerial (1.5 / 5.1 px) also locates the Charles and Fulkerson windows and rooftop enclosures. The [Sixth entrance](https://www.biomedrealty.com/properties/320-charles-street) (3.6 / 9.3 px) has a continuous band above a recessed lobby and a broad mapped stair. Both street fits allow for vertical framing. The views are undated. The 2021 scan guides the [roof levels and 22 mounts](../viewer/commercial-roofs.md#matching-and-display) and the rear canopy. Grades, hidden panes, service bays, screen details and finishes are estimates. The later white case on the west roof appears in both 2023 and 2026. Its height is estimated. |
 
 ### Smith Pl
 

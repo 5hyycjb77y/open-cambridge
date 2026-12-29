@@ -11,6 +11,9 @@ import { secondary } from "./joinery.mjs";
 // First pair on a mapped street, second just inside the selected solid.
 // Coordinates in Walk east and north feet, checked by street picking.
 const views = {
+  // The City address point falls near the east shutter. Face the
+  // red canopy and double door at the west end on Charles instead.
+  14907: [6656,-3427,6648,-3458],
   // The parcel pin faces the side drive. Keep the post and the
   // timber entrance in view on the narrow portrait screen.
   5155: [775,-3629,756,-3610],
