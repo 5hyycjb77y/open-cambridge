@@ -35,7 +35,7 @@ Nobody has counted by hand since 2024, so 2026 is assumed to have as many bikes 
 
 ## Giving every bike a trip
 
-1. **Streets.** `network.py` uses the City's centerlines and bike facilities, with one-way rules. Riders are assumed to prefer paths and separated lanes and to avoid highways.
+1. **Streets.** `network.py` uses the City's centerlines and the bike facilities that are built, with one-way rules. The City's file also lists planned ones, which `fetch.py` leaves out. Riders are assumed to prefer paths and separated lanes and to avoid highways.
 2. **Bluebikes.** `bluebikes.py` gives each pair of docks its best route. These trips are counted once and never reweighted.
 3. **First guess.** `demand.py` guesses where people ride their own bikes from Census homes, jobs and commutes, including trips to, from and through Cambridge. Students are missing from the Census file. Half of rides are assumed not to be commutes.
 4. **Offers.** `trips.py` draws about 40,000 possible trips from that guess, with some variety in routes and a few trips for every street and counted turn.
@@ -44,22 +44,22 @@ Nobody has counted by hand since 2024, so 2026 is assumed to have as many bikes 
 
 A year has 8,064 quarter hours in an average week for each month. Instead of storing a weight for each, every trip has 12, one for each of 12 time patterns that all trips share. The car map does this with five periods.
 
-Where Bluebikes alone exceed an estimate, the estimate is raised to match and no own bikes are added. This adds 0.8% to the counts.
+Where Bluebikes alone exceed an estimate, the estimate is raised to match and no own bikes are added. This adds 0.9% to the counts.
 
 ## How far off it can be
 
-`python3 bikes/build.py --test` writes [accuracy.json](accuracy.json). At the counted places the fitted trips miss the estimated own bikes by 3.2% in a typical hour. That only shows the fit worked. These tests say more:
+`python3 bikes/build.py --test` writes [accuracy.json](accuracy.json). At the counted places the fitted trips miss the estimated own bikes by 3.4% in a typical hour. That only shows the fit worked. These tests say more:
 
 | Typical miss | Fitted trips | First guess, no fitting | Same number everywhere |
 | --- | --- | --- | --- |
-| Each of the 45 places, hidden in turn, weekday rush hours | 24% | 40% | 60% |
-| Six counted places never used, all counted hours | 30% | 47% | 24% |
+| Each of the 45 places, hidden in turn, weekday rush hours | 27% | 36% | 59% |
+| Six counted places never used, all counted hours | 24% | 67% | 24% |
 
 - The six places are five corners of Cambridge St and one of Kirkland St, counted by contractors in 2024. The five are alike, which is why one number suits them all. Six is too few to settle much.
-- We ran the six-place test twice. The first run gave 32%. A check of the counted places then found a mistake in how riders were shared between similar turns, and fixing it gave 30%. The six places did not guide the fix or any setting.
-- `TRUST` was chosen with the hidden places, so the 24% is slightly flattering.
+- We ran the six-place test three times. The first run gave 32%. A check of the counted places then found a mistake in how riders were shared between similar turns, and fixing it gave 30%. Later we saw that some paths and lanes were only planned. Without them the test gave 24%. The six places did not guide either fix or any setting.
+- `TRUST` was chosen with the hidden places, so the 27% is slightly flattering.
 - The worst hidden places are off by more than a factor of two. Trust the map least far from a counted place.
-- The number of own-bike rides in the whole city, about 38,500 a day, is weakly known. Another version of the fit matched the counts about as well with 59,000.
+- The number of own-bike rides in the whole city, about 39,000 a day, is weakly known. Another version of the fit matched the counts about as well with 59,000.
 - Weekends at the 25 places with no sensor are borrowed from places with sensors.
 - Many sets of trips could explain the same counts. These are plausible, not observed.
 - Bikes ride at about 11 miles an hour and never stop. Traffic signals are left out.

@@ -4,7 +4,7 @@
     python3 bikes/fetch.py facilities            one part: facilities, bluebikes or ends
     python3 bikes/fetch.py --cache FOLDER        where downloads go (never in this repository)
 
-facilities  City bike lanes and paths, saved in inputs/bike-facilities.json.
+facilities  City bike lanes and paths that are built, saved in inputs/bike-facilities.json.
 bluebikes   Bluebikes' monthly trip files. Trips stay in the cache folder as bluebikes.npz.
             Bluebikes does not allow sharing them as a dataset, so only averages may be saved here.
 ends        Homes and jobs beside each street, and who commutes where, saved in inputs/ends.json.gz.
@@ -51,8 +51,12 @@ def save(name, data):
 
 def facilities():
     done = subprocess.run(["curl", "-sf", "-m", "60", "--retry", "3", "-G", CITY + "9aey-9g9p.json", "--data-urlencode", "$limit=5000"], capture_output=True, check=True)
-    rows = []
+    rows, planned = [], 0
     for r in json.loads(done.stdout):
+        # The file also lists facilities that are planned but not built. Those have no current code.
+        if not float(r.get("bike_fac") or 0):
+            planned += 1
+            continue
         g = r["the_geom"]
         for line in g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]:
             points = [round(v, 1) for lon, lat, *_ in line for v in build.project(lon, lat)]
@@ -61,7 +65,7 @@ def facilities():
     save("bike-facilities.json", {
         "about": "City of Cambridge Bike Facilities, https://data.cambridgema.gov/d/9aey-9g9p, public domain (PDDL). Points are feet east and north of (761000, 2963000) in EPSG:2249.",
         "downloaded": str(datetime.date.today()), "fields": ["street", "type", "details", "line"], "lines": rows})
-    print("bike facility lines", len(rows), dict(collections.Counter(r[1] for r in rows)))
+    print(planned, "planned facilities left out. Bike facility lines", len(rows), dict(collections.Counter(r[1] for r in rows)))
 
 
 # Bluebikes

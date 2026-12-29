@@ -23,11 +23,16 @@ class Facilities(unittest.TestCase):
     data = load("bike-facilities.json")
 
     def test_lines(self):
-        self.assertGreater(len(self.data["lines"]), 600)
+        self.assertGreater(len(self.data["lines"]), 500)
         for street, kind, details, line in self.data["lines"]:
             self.assertEqual(len(line) % 2, 0)
             self.assertGreaterEqual(len(line), 4, street)
             self.assertTrue(all(LEFT - 3000 < x < RIGHT + 3000 for x in line[::2]) and all(BOTTOM - 3000 < y < TOP + 3000 for y in line[1::2]), (street, kind))
+
+    def test_only_built(self):
+        # The City plans a path along the Grand Junction railroad. Only its north end is built.
+        south = [line for street, _, _, line in self.data["lines"] if "Grand Junction" in street and min(line[1::2]) < -6000]
+        self.assertEqual(south, [])
 
     def test_paths_and_contraflow(self):
         kinds = [r[1] for r in self.data["lines"]]
