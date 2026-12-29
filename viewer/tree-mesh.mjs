@@ -272,6 +272,8 @@ function scatter(x, y, z) {
 }
 
 const corners = [[0, 0], [1, 0], [1, 1], [0, 1], [0.5, 0.5]];
+// Every spray in an atlas cell uses the same five texture coordinates.
+const sprayUVs = [];
 // One spray of leaves on a card. It starts on the wood, runs along the twig and sinks
 // under its own weight. The leaves painted on it hang down, so the card never turns over.
 function painter(b, { x: ox, z: oz, size, habit, seed, scientific }, level) {
@@ -309,14 +311,15 @@ function painter(b, { x: ox, z: oz, size, habit, seed, scientific }, level) {
     const cell = sheet[Math.floor(rand() * sheet.length)], sink = w * (0.06 + 0.2 * hang), bulge = w * 0.13 * (rand() < 0.5 ? -1 : 1);
     const middle = at[1] + ay * w * (0.5 - held) + by * h * (0.5 - stemHeight) + ny * bulge - sink * 0.25;
     const shade = 1.3 * (0.82 + 0.34 * rand()) * (0.9 + (0.32 * (middle - size.base)) / Math.max(1, crown));
+    const uv = sprayUVs[cell] ??= corners.map(([u, v]) => sheetUV(cell, u, v));
     const start = b.pos.length / 3;
     // Close up, the raised middle gives a spray some depth. Flat, it needs half the triangles.
     for (let q = 0; q < (level ? 4 : 5); q++) {
-      const [u, v] = corners[q], along = w * (u - held), over = h * (v - stemHeight), bow = q === 4 ? bulge : 0;
+      const u = corners[q][0], v = corners[q][1], along = w * (u - held), over = h * (v - stemHeight), bow = q === 4 ? bulge : 0;
       const x = at[0] + ax * along + bx * over + nx * bow, z = at[2] + az * along + bz * over + nz * bow;
       const y = Math.max(0.2, at[1] + ay * along + by * over + ny * bow - sink * u * u);
       b.pos.push(ox + x, y, oz + z);
-      const spot = sheetUV(cell, u, v);
+      const spot = uv[q];
       b.uv.push(spot[0], spot[1]);
       // Measured crowns are tall. Soften the dark-to-gold fade from bottom to top.
       b.off.push(x / scale, 0.1 + (0.62 * (y - cy)) / scale, z / scale);
@@ -363,9 +366,13 @@ function foliage(b, g, item, level) {
     const buried = !!core && inCore(core, at);
     if (level && buried) return;
     let turn = 0, least = Infinity;
-    if (far) for (const c of far) {
-      const d = (c.at[0] - at[0]) ** 2 + (c.at[1] - at[1]) ** 2 + (c.at[2] - at[2]) ** 2;
-      if (d < least) (least = d), (turn = c.turn);
+    if (far) {
+      const x = at[0], y = at[1], z = at[2];
+      for (let i = 0; i < far.length; i++) {
+        const p = far[i].at;
+        const d = (p[0] - x) ** 2 + (p[1] - y) ** 2 + (p[2] - z) ** 2;
+        if (d < least) (least = d), (turn = far[i].turn);
+      }
     }
     card(n, at, way, wide, { held, turn, buried });
   });
