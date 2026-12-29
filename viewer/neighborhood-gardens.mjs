@@ -2,6 +2,15 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // Low screen under the clock and the pair by the BB&N balcony.
+  [7047, {
+    trees: [],
+    shrubs: [
+      [-6375.6, -2038.4, 1.75, 1.58], [-6374.4, -2037.8, 1.97, 2.06], [-6373, -2037.7, 2.08, 2.16],
+      [-6371.6, -2037.6, 2.25, 1.87], [-6370, -2037.4, 2.41, 2.34],
+      [-6363.5, -2037.9, 3.78, 6.7], [-6357.7, -2037.3, 3.93, 7.65],
+    ],
+  }],
   // Two hedges against the old Broadway storefront at Swissnex.
   [6865, {
     trees: [],

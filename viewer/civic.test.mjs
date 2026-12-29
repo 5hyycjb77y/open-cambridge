@@ -8,7 +8,7 @@ import { readCity } from "./context.js";
 import { buildingSite, createTerrain } from "./terrain.js";
 import { dimensions, wallPlanes, fallback } from "./building-geometry.mjs";
 import { ensureTiles, shellInputs } from "./houses.js";
-import { districtSites, districtStudy, stationWork, terraceLift } from "./districts.mjs";
+import { districtSeats, districtSites, districtStudy, stationWork, terraceLift } from "./districts.mjs";
 import { createWalls } from "./roam.mjs";
 import { districtFrames } from "./district-frames.mjs";
 import { drawnOnFootprint } from "./shared-peak.mjs";
@@ -35,6 +35,10 @@ async function fixture() {
     const { houses } = shellInputs(rows, 1e5, 1e5);
     const models = new Map(houses.map((h) => [h.row, h.model]));
     const terrain = createTerrain(JSON.parse(read("data/terrain.json")), water);
+    const byRow = new Map(rows.map((b) => [b[4], b]));
+    const site = (b) => buildingSite(b, terrain, streets);
+    const near = new Map(rows.map((b) => [b[4], studies[b[4]]]));
+    const seats = districtSeats(near, null, byRow, site);
     return new Map(
       rows.map((b) => {
         const n = b[4],
@@ -44,7 +48,7 @@ async function fixture() {
         const display = study.displayShape?.(model, size) ?? model;
         const roof = [],
           { faces } = wallPlanes(display, size, b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
-        const ground = buildingSite(b, terrain, streets).base;
+        const ground = (seats?.get(b) ?? site(b)).base;
         const frames = districtFrames(b, faces, study, streets).map(({ f }) => ({
           ...f,
           ...(f.front ? { roof, walls: faces } : {}),
@@ -1526,4 +1530,65 @@ test("Broadway keeps the clipped entrance, curved glass notch and two measured d
         );
       }
   }
+});
+
+test("Nicholas Athletic Center seats the two solar fields and keeps the 247 ft eave open", () => {
+  const n = 7047;
+  const { study } = rows.get(n);
+  const model = read("walk/tiles/models.csv")
+    .toString()
+    .split("\n")
+    .find((line) => line.startsWith("7047,387-11,"));
+  assert.equal(study.surveyBase, Number(model.split(",")[8]));
+  for (const [dist, mobile] of [
+    [11, false],
+    [54, true],
+    [322, false],
+    [580, true],
+  ]) {
+    const log = trace(n, dist, mobile),
+      [field] = log;
+    assert.equal(typeof field.f.recess, "function");
+    assert.equal(log.filter((r) => r.f.recess).length, 5);
+    assert.equal(field.glass.filter(([x, , z, w, h]) => x < 211 && z < -7 && w > 21 && h > 4.6).length, 6);
+    assert.equal(field.glass.filter(([, , z, , , kind]) => kind === 3 && z < -11).length, 1);
+    assert.ok(field.column.some(([x, , z]) => x > 240 && z < 0));
+    assert.ok(field.apron[0][0].some(([, z]) => z < -11));
+    const plans = field.form.filter(([, , t, mode]) => mode === "plan" && (t === 0x344253 || t === 0x334760));
+    const area = [0, 0];
+    for (const [path] of plans) {
+      const high = path[0][1] > 40;
+      let twice = 0;
+      for (const [j, [x, y, z]] of path.entries()) {
+        const [a, , b] = path[(j + 1) % path.length];
+        twice += x * b - a * z;
+        if (high) assert.ok(Math.abs(y - 47.835) < 0.01);
+        else assert.ok(y > 24 && y < 35 && z >= -86.01 && z <= -3.98);
+      }
+      area[+high] += Math.abs(twice) / 2;
+    }
+    assert.ok(Math.abs(area[0] - 11191) < 2 && Math.abs(area[1] - 9597) < 1);
+  }
+});
+
+test("the athletic center stair meets path 230 and turns left around the handrail", () => {
+  const path = [
+    [22, 27],
+    [22, 3.72],
+    [6, 3.73],
+    [6, 9.52],
+  ];
+  checkApproaches(
+    7047,
+    [path, [...path].reverse()],
+    [
+      [17.5, 15],
+      [26.7, 8],
+      [22, 22.3],
+    ],
+    [
+      [22, 3.7, 11.13],
+      [6, 9, 11.13],
+    ],
+  );
 });

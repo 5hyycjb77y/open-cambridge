@@ -9,7 +9,7 @@ import { addExtraTrees, treeCard, treeIndex, yardTrees } from "./tree-records.mj
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
 import { sceneTrees } from "./scene-trees.mjs";
 import { coreFaces, coreSpots, crownCore } from "./tree-core.mjs";
-import { joint, shapeSize, treeBuffers, treeShapes } from "./tree-mesh.mjs";
+import { joint, shapeSize, toItem, treeBuffers, treeShapes } from "./tree-mesh.mjs";
 import { cellBox, cells, columns, groupCells, groups, kinds, leafKind, rows, sheetUV, stemHeight } from "./leaf-shapes.mjs";
 
 const pilot = JSON.parse(readFileSync(new URL("../tree-models/pilot.json", import.meta.url)));
@@ -383,6 +383,21 @@ test("yard trees stay apart from drawn trees and claim no species", () => {
     const { row, seed, scientific } = find(i), size = shapeSize(row, seed);
     assert.equal(scientific, "");
     assert.ok(size.height > 0 && size.spread.every((v) => v > 0));
+  }
+  // Check BB&N's field stair under the southwest branch. The upper
+  // landing is at NAVD88 20.12 ft. Test the generated leaves too, since
+  // a hanging spray can extend several feet below the lowest twig.
+  const stair = points.findIndex(([x, y]) => x === -63275 && y === -20042);
+  assert.ok(stair >= n);
+  const source = extra[stair - n].row, art = find(stair).row;
+  assert.deepEqual(source.slice(11, 13), [20, 20]);
+  assert.deepEqual(art, source.with(11, 6).with(12, 12));
+  const { leaves } = treeBuffers([toItem(-6327.5, 2004.2, find(stair))]);
+  for (let j = 0; j < leaves.pos.length; j += 3) {
+    const x = leaves.pos[j] + 6374.933, y = -leaves.pos[j + 2] + 2023.75;
+    const a = x * 0.9802 + y * 0.1982, z = x * 0.1982 - y * 0.9802;
+    if (a > 17 && a < 26 && z > 2 && z < 20)
+      assert.ok(14.2 + leaves.pos[j + 1] > 27.4, "leaf below head height over stair 7047");
   }
   const card = treeCard(inventory, n, find(n).row);
   assert.match(card.title, /outside the City inventory/);

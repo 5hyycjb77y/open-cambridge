@@ -12,6 +12,13 @@ ROOT = Path(__file__).resolve().parents[2]
 # Reference exterior wall start and unit tangent in Walk's local feet,
 # then bounds parallel and perpendicular to that wall. Outward is positive.
 SECTIONS = {
+    7047: ((-6624.4297, -2106.3796, .98, .1988),
+           {"field edge": (22, 3, 202, 12), "rink eave": (22, -4, 202, -1.2),
+            "rink crest": (40, -92, 190, -89), "clock": (249, -30, 259, -20),
+            "gym": (276, -162, 314, -83), "deck": (264, -29, 278, -19),
+            "upper tread": (282, -29.4, 285, -28.2), "lower tread": (282, -13.8, 285, -12.2),
+            "above upper stair": (282, -28.4, 285, -22.4),
+            "above lower stair": (282, -22.4, 285, -15.4)}),
     6865: ((696.548, -1981.1055, -.885, .4656),
            {"upper roof": (18.66, -31.3, 60.39, -11.45), "lower roof": (2.11, -37.15, 11.42, -4.2),
             "corner landing": (75.16, -3.88, 78.13, 1.12), "Broadway walk": (65.17, 7.47, 77, 11.11),
@@ -210,6 +217,9 @@ def compare():
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 7047 and name.startswith("above "):
+                    # Check overhead clearance independently from the stair.
+                    sample = (z > 21.1) & (echo == 1)
                 if i == 6865:
                     if name.endswith("roof"):
                         sample = roof

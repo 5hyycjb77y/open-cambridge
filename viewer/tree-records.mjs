@@ -95,7 +95,13 @@ export function addExtraTrees(points, inventory, shapes, extra) {
     // City source rows are positive. A separate seed keeps the extra
     // tree out of the inventory's skeleton cache even when its size agrees.
     inventory.records.push([x, y, t.dbh, named.get(t.name), "", -1 - i, t]);
-    shapes.rows.push(t.row);
+    // Beside the BB&N field stair a full-width skirt grows branches
+    // through the landing. Taper the two lowest bands of this generated
+    // crown only. Keep the source row, height and eight reaches intact.
+    // See the stair section for 7047 in walk/CIVIC.md.
+    const stair = t.yard && x === -63275 && y === -20042 &&
+      t.row.join() === "192,43,15,14,75,32,30,66,70,62,4,20,20,19,19,17,12";
+    shapes.rows.push(stair ? t.row.with(11, 6).with(12, 12) : t.row);
   }
 }
 // Trees from the City's canopy map. They have a place, height and outline, but no

@@ -146,4 +146,5 @@ export const sources = {
     "Glass pavilion · Cambridge Historical Commission",
     "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/mcmeetingfiles/mcdecennialreview/mc_preliminary_decennial_report_09302026.pdf#page=32",
   ],
+  7047: property(22167),
 };
