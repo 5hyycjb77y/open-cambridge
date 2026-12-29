@@ -9,12 +9,13 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,140 are eligible and 3,033 emit a detail,
+December 23, 2026 snapshot, 3,141 are eligible and 3,034 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
-- 120 elevations in `studies.mjs` refer to exterior photographs. 61 include
-  porch studies. The balconies and lower landing at 85 Sherman have
+- Of 122 elevations in `studies.mjs`, 121 refer to exterior photographs
+  and one uses a proposed elevation. 61 use the porch study renderer.
+  The balconies and lower landing at 85 Sherman have
   their own drawing. `openings.mjs` gives façade coordinates in
   feet for 80 of the studies. Sill elevations are relative to the Walk
   building seat. Materials, unseen faces and small details are estimates.
@@ -22,12 +23,15 @@ The groups below overlap.
   roofs, grade, steps, decks, perimeters and the street. A wing gets no
   automatic entrance. Separate City address points support the three
   Columbia Terrace studies and the 267 Norfolk wing on the assessor's
-  265 Norfolk lot. The pointers do not assign a door to a unit.
-- 2,113 buildings have roof color estimates from paired flights or
+  265 Norfolk lot. Two more secondary buildings have separate address
+  records on [Brattle Circle](#brattle-circle). The pointers do not
+  assign a door to a unit.
+- 2,114 buildings have roof color estimates from paired flights or
   reviewed exceptions. 186 roofs have panels. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. 52
-  openings are drawn as roof lights. Lidar projections are capped shapes
+  openings are drawn as roof lights, plus three in the Brattle Circle
+  drawing. Lidar projections are capped shapes
   of uncertain purpose. Neither installations nor capacities are certified.
 - 19 upper roofs have a measured height correction in Illustrated.
   `roof-levels.json` identifies the exact mesh, parcel links, original
@@ -289,6 +293,74 @@ profiles and heights are estimates, particularly the rear stack at
 Reservoir and the tree-covered stack at Huron. The roof check here
 only verifies that all four corners of each stack meet the City roof.
 
+### Brattle Circle
+
+The parcel label is 1–7 Brattle Cir on 246A-59. It contains four buildings.
+The addresses, stairs and survey bases belong to individual buildings.
+Rows 7899 and 7959 keep their previous treatment. Select either drawn
+building by row and switch to Geometry to see the original City model.
+
+- [1–2 Brattle Circle](../../walk.html#F_753100_2962067~roof~row-8015)
+  is row 8015, City ID 316-13, address points 31866 and 31867. Start at
+  [the turnaround](../../walk.html?light=day#point=-7995,-891) and look east.
+  The Historical Commission photographed the west porch from
+  [the south](https://cdash.cambridgema.gov/s/cdash/item/152385) and
+  [the north](https://cdash.cambridgema.gov/s/cdash/item/152390).
+  [The corner](https://cdash.cambridgema.gov/s/cdash/item/152386) and
+  [the garden](https://cdash.cambridgema.gov/s/cdash/item/152387)
+  show the projecting bay. The 2014 photographs take precedence over
+  the proposed south door. The cellar light would be below Walk's grade
+  and is omitted. The three roof lights appear in both 2023 and 2026.
+- [3 Brattle Circle](../../walk.html#F_753100_2962067~roof~row-8007)
+  is row 8007, City ID 316-26, address point 6180. The original model
+  covers only 65.4% of the footprint. The exception in `scope.mjs` is
+  specific to that record. The 2021 laser survey resolves the cross
+  gable, shallow dormer, rear shed and north bay. The proposed elevations
+  and first floor on sheets A401 and A301 of the September 2011
+  [PB-264 plans](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp264/sp_264_plans.pdf)
+  inform the openings, covered turn at the stair and unseen sides of
+  both houses. Finished work may differ. The red doors visible
+  [across the lawn](https://cdash.cambridgema.gov/s/cdash/item/152388)
+  belong to a different building.
+
+The display shells use local feet from (−7941.6, −869.5) in Walk, with
+the south axis parallel to (1.1, −40.8). Each keeps its own seated base.
+The 2021, 2023 and 2026 flights show a straight walk past the bay. The
+turn under the trees is estimated. It requires both drawings, the mapped
+road edge, a matching bottom step and clearance from fences and buildings.
+These walks do not change navigation.
+
+**Fit checks.** Use USGS 2021 class 6 returns inside the footprint. Fit
+planes in alternating 3 ft squares where
+`(floor(x / 3) + floor(y / 3)) % 2 == 0`. In the remaining squares,
+compare the highest triangle above each return on both seated shapes.
+The sample counts below include only points under both roofs for the
+height comparison. The last column gives coverage on the full check set.
+
+| Row | Common returns | Median absolute height difference in ft, City → drawing | 90th percentile in ft | Covered returns, City → drawing |
+| --- | ---: | ---: | ---: | ---: |
+| 8015 | 706 | 1.78 → 0.09 | 11.37 → 0.38 | 706 → 839 of 839 |
+| 8007 | 383 | 3.03 → 0.06 | 3.87 → 0.16 | 383 → 508 of 508 |
+
+Wall hits under eaves can still differ by more than seven feet. These
+diagnostics helped refine the drawings, so they cannot establish independent
+accuracy. For row 8015, compare the 51 visible glass planes in 22 groups
+from `node viewer/homes/check.mjs --panes 8015` against the four camera
+fits. Median group center differences in image pixels were 3.08, 2.82,
+8.21 and 2.92 for 152385, 152390, 152386 and 152387 respectively. The
+oblique bay view has the greatest uncertainty, with a 17.73 px miss
+on the near pair of porch windows. Neither house has a
+whole-building photo gate result.
+
+To repeat the image check offline, run `node --test viewer/brattle-circle.test.mjs`.
+The [camera readings](evidence/brattle-circle.json) identify each public
+Commission scan by item number and SHA-256. Coordinates are in pixels
+from the top left of the 1500 × 1163 source. Each group lists a zero-based
+first pane and count. Each opening is a left, top, right, bottom rectangle
+around the glass. The seven camera values follow `building-models/solve.py`
+in the local axes above. Project to the cropped width and height, then add
+the crop origin and the vertical offset of the principal point.
+
 ### Roof heights
 
 On sloping lots the lowest wall and the seated ground can differ by
@@ -320,16 +392,19 @@ ridge. Eight elevated laser returns support its position and height.
 
 ## Sources and limits
 
-Checked December 27, 2026. No photographs or lidar tiles ship with the
+Checked December 27, 2026, with Brattle Circle added December 29.
+No photographs or lidar tiles ship with the
 viewer. Source hashes refer to the inputs used for reading, not to the
 HTML around them.
 
 - `evidence/sources.json` stores kind, public record number, capture date
   if known and SHA-256 by row. `evidence.mjs` builds the links. The 81
   City of Cambridge [assessor](https://www.cambridgema.gov/propertydatabase)
-  readings used saved exterior material. Another 36 readings use
+  readings used saved exterior material. Another 37 readings use
   [Historical Commission](https://cdash.cambridgema.gov/s/cdash) survey
   views. Older photos can predate changes. No claim of current paint color.
+  The plan reference for 8007 links to [case PB-264](https://www.cambridgema.gov/specialpermits/pb264).
+  The recorded date is the sheet date.
 - [HRI](https://www.homeownersrehab.org/properties/columbia-terrace)
   and three historical survey records cover Columbia Terrace. See
   `evidence/terrace.json` for locators and limitations. No names or

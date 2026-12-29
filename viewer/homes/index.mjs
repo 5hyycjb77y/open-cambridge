@@ -30,6 +30,8 @@ import { exteriorSource } from "./evidence.mjs";
 import { terrace } from "./terrace.mjs";
 import { sherman } from "./sherman.mjs";
 import { brattle } from "./brattle.mjs";
+import { circle } from "./circle.mjs";
+import { cottage } from "./cottage.mjs";
 import { dana } from "./dana.mjs";
 import { glassLobby, slider } from "./apartment.mjs";
 import { unionHouse, fixedLight, unionGate } from "./union-house.mjs";
@@ -93,6 +95,8 @@ function front(b, faces, style, spec, batch, streets, fine, riseAt, panels) {
   if (!main) return;
   if (spec.gambrel && !gambrel(main,brush(main))) return;
   const ctx = { walls, use, taken, faces, floors, bearing, brush, streets, seen, caps:[], finishes:new Map() };
+  if (spec.circle) return circle(b,ctx,main);
+  if (spec.cottage) return cottage(b,ctx,main);
   if (spec.balconies) return mainStreet(ctx,main,spec.balconies,panels);
   if (spec.huron) return huron(b,ctx,main,spec.porch,panels);
   if (deck?.meacham) return meacham(b,ctx,main,spec,panels);

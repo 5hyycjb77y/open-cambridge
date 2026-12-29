@@ -12,10 +12,17 @@ export function exteriorSource(row) {
     url:"https://www.homeownersrehab.org/properties/columbia-terrace",
     note:"This front draws on HRI’s exterior photographs. Hidden walls, colors and some dimensions are estimates.",
   };
+  if (kind==="plan" && +row===8007 && id===264) return {
+    label:"Planning Board case PB-264",
+    url:"https://www.cambridgema.gov/specialpermits/pb264",
+    note:"The roof follows the 2021 laser survey. The entry and windows are estimates from the proposed 2011 elevations, sheet A401. Geometry shows the original City solid.",
+  };
   if (kind==="survey") return {
     label:"Historical survey",
     url:"https://cdash.cambridgema.gov/s/cdash/item/"+id,
-    note:"The front draws on a Historical Commission photograph. Later changes may be missing. Colors and unseen details are estimates.",
+    note:+row===8015 ?
+      "The illustration combines 2014 Historical Commission photographs and the 2021 laser survey. Unseen openings are estimates from PB-264, sheet A401. Geometry shows the original City solid." :
+      "The front draws on a Historical Commission photograph. Later changes may be missing. Colors and unseen details are estimates.",
   };
   if (kind!=="assessor") return;
   const year=date ? "a "+date.slice(0,4) : "an undated";
