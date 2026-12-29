@@ -1,6 +1,6 @@
 # Follow a neighbor
 
-In [Walk](../walk.html?light=day#street=central), open **Views → Follow a neighbor**. Pick a passer-by or select Ari’s day. Clicking a moving member of the new sample in the scene also opens their schedule. Follow from the clicked spot or start at either end of their walk. The same fictional person wears the same clothes on the way home. Use **Day** to jump to a leg, **Next leg** to skip ahead or the speed button to change playback. **Esc** leaves the trip. Turn off simulated street activity to hide the ambient layer. Geometry and roof views omit it too.
+In [Walk](../walk.html?light=day#street=central), open **Views → Follow a neighbor**. Pick a passer-by or select Ari’s day. Clicking a visible moving walker or runner in the scene also opens their schedule. Follow from the clicked spot or start at either end of their walk. The same fictional person wears the same clothes on the way home. Use **Day** to jump to a leg, **Next leg** to skip ahead or the speed button to change playback. **Esc** leaves the trip. Turn off simulated street activity to hide the ambient layer. Geometry and roof views omit it too.
 
 ## How many residents might be walking?
 
@@ -16,7 +16,11 @@ The [weekday model](../viewer/daily-life.mjs) assumes 80% of each worker group m
 | 5 pm | 2,646 | 2.18% |
 | 11 pm | 201 | 0.17% |
 
-Time Machine, live lighting and My commute provide local time. Other looks begin at an illustrative hour and advance with Walk’s street clock. The same synthetic weekday repeats. This estimate omits visitors, through trips, unmodeled modes, the far side of transit trips and people lingering outdoors. Earlier hand-placed figures and athletic loops remain as separate scenery. The estimate cannot establish real block counts or who lives or works anywhere. Names, jobs, homes and visits have no connection to real individuals.
+Time Machine, live lighting and My commute provide local time. Other looks begin at an illustrative hour and advance with Walk’s street clock. The same synthetic weekday repeats. This estimate omits visitors, through trips, unmodeled modes, the far side of transit trips and people lingering outdoors. The estimate excludes the pre-existing hand-placed actors. The estimate cannot establish real block counts or who lives or works anywhere. Names, jobs, homes and visits have no connection to real individuals.
+
+## Sidewalks and running paths
+
+The existing 459 Mass Ave walkers and 129 Memorial Drive walkers and joggers in Walk also have fictional names, jobs and selectable outbound and return legs. The map labels their endpoints by the nearest street. They keep their original fitted routes, repeated timing, wardrobe, stride, easing and turns. The displayed itinerary captures one circuit at the moment you pick them. These short loops do not model a work shift or time inside buildings. Standing figures, spectators, cyclists, vehicle occupants and rowing crews have no pedestrian schedules. The standalone Circuit and Memorial pages keep their original behavior.
 
 ## Routes and lighting
 
@@ -29,5 +33,7 @@ The compressed route file loads once on illustrated street views. A 512-foot spa
 ```sh
 node viewer/build-daily-life.mjs
 python3.13 street_build.py
+node viewer/circuit-build.mjs
+python3.13 memorial_build.py
 node --test viewer/daily-life.test.mjs viewer/streetside-life.test.mjs viewer/commute*.test.mjs
 ```

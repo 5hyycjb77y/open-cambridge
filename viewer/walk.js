@@ -1121,7 +1121,7 @@ const tripPaths = new WeakMap();
 let daily, dailyLoading, dailyPanel, coach;
 function loadDaily() {
   dailyLoading ??= dataFile("walk/daily-life.json.gz?v=@@DAILY@@").then(data => {
-    daily = createDailyLife(data);
+    daily = createDailyLife(data, (x, y) => nav.sample(nav.nearest(x, y)).name);
     dirty = true;
     return daily;
   });
@@ -3811,8 +3811,8 @@ function followWalker(s) {
     city.add(group);
     person = { group, draws: figureBatch(group, true, "Your character") };
   }
-  const role = riding ? "bike" : "walk";
   const neighbor = ride?.resident;
+  const role = riding ? "bike" : neighbor?.role ?? "walk";
   const look = neighbor ? neighbor.id : costumed && !riding ? beaver : walker.look;
   if (person.look !== look || person.role !== role) {
     person.figure?.geometry.dispose();
@@ -3824,7 +3824,7 @@ function followWalker(s) {
   person.draws.begin(city.children.find((o) => o.isDirectionalLight));
   person.draws.add({
     x: s.x, y: s.y, ground: base, h: lift, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
-    ...(neighbor ? { travel: trip.pose.d, effort: trip.arrived ? 0 : 1 } : riding ? {
+    ...(neighbor ? { travel: trip.pose.travel ?? trip.pose.d, effort: trip.arrived ? 0 : trip.pose.effort ?? 1 } : riding ? {
       // The rider leans further than the first-person camera, which stays gentle.
       ride: { crank: rider.phase / (2 * Math.PI), wheel: rider.wheelPhase }, lean: rider.lean * 3.4,
     } : {

@@ -56,6 +56,11 @@ export function travelPath(leg, start = 0) {
   const duration = seconds - start;
   function at(t) {
     const elapsed = Math.max(0, Math.min(duration, t)), d = speed * (elapsed + start);
+    if (leg.pose) {
+      const p = leg.pose(elapsed + start);
+      return { x: p.x, y: p.y, d, travel: p.travel, effort: p.effort, heading: -p.yaw,
+        speed: elapsed < duration ? leg.pace * p.effort : 0, street: title, done: elapsed === duration };
+    }
     const station = reverse ? line.length - d : d, look = (bus ? 10 : 3) * (reverse ? -1 : 1);
     const [x, y] = line.sample(station), [a, b] = line.sample(station - look), [c, e] = line.sample(station + look);
     return { x, y, d, heading: Math.atan2(c - a, e - b), speed: elapsed < duration ? speed : 0, street: title, done: elapsed === duration };
@@ -86,7 +91,29 @@ export function storyResident(records) {
 
 // Index routes once in travel order. A route crossing a cell several times
 // still has one entry. A camera query only evaluates cohorts near that block.
-export function createDailyLife({ routes, story }) {
+export function createDailyLife({ routes, story }, streetAt = () => "") {
+  // Preserve the existing hand-fitted sidewalk and jogging loops. Cache only
+  // their fixed features. Playback must snapshot both clocks at selection.
+  const lines = new WeakMap();
+  function onLane(lane, seconds, now, pose) {
+    const { id, role, cycle, offset, speed, area, length } = lane;
+    let line = lines.get(lane);
+    if (!line) {
+      const points = lane.points.map(({ x, y }) => [x, y]);
+      const place = p => streetAt(...p) || (area === "avenue" ? "Mass Ave" : "Charles River path");
+      const goal = role === "jog" ? "Run to the turnaround" : area === "avenue" ? errands[id % errands.length] : "Riverside stroll";
+      line = { points, length, titles: [goal + " · " + place(points.at(-1)), "Return · " + place(points[0])] };
+      lines.set(lane, line);
+    }
+    const phase = (seconds + offset) % (2 * cycle), index = phase >= cycle ? 1 : 0;
+    const legs = line.titles.map((title, i) => ({
+      title, line, reverse: !!i, start: wrap(now - phase + i * cycle), seconds: cycle, pace: speed,
+      pose: t => pose(id, Math.max(-offset, seconds - phase + i * cycle + t)),
+    }));
+    const name = first[Math.floor(unit(id) * first.length)], job = jobs[Math.floor(unit(id + 392) * jobs.length)];
+    const resident = { name, job, id, kind: role === "jog" ? "run" : "visit", role, legs };
+    return { resident, index, elapsed: phase - index * cycle };
+  }
   const tiles = new Map(), count = {}, tally = {}, change = new Int32Array(1441);
   for (const [kind] of routes) count[kind] = (count[kind] ?? 0) + 1;
   let serial = 1000, midnight = 0;
@@ -146,5 +173,5 @@ export function createDailyLife({ routes, story }) {
       }
     }
   }
-  return { nearby, story: storyResident(story), outside: t => change[Math.floor(wrap(t) / 60)] };
+  return { nearby, onLane, story: storyResident(story), outside: t => change[Math.floor(wrap(t) / 60)] };
 }

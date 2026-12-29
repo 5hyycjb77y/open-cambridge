@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createDailyLife, population, totals, travelPath } from "./daily-life.mjs";
+import * as T from "three";
+import { streetsideLife, streetPose } from "./streetside-life.mjs";
+import tracks from "../walk/streetside-life.json" with { type: "json" };
 import { createCommute } from "./commute.mjs";
 
 const data = JSON.parse(gunzipSync(readFileSync(new URL("../walk/daily-life.json.gz", import.meta.url))));
@@ -73,5 +76,43 @@ test("the seven-leg day starts and ends at Huron, makes the 7:40, and reaches Ke
       assert.ok(Number.isFinite(trip.pose.x + trip.pose.y + trip.pose.heading + trip.pose.speed));
     }
     assert.equal(trip.pose.speed, 0);
+  }
+});
+
+test("Mass Ave walkers and Memorial walkers and runners can be picked and followed in stride", () => {
+  const figures = streetsideLife(new T.Scene());
+  const camera = new T.PerspectiveCamera(50, 1, .1, 500);
+  const daily = { onLane: life.onLane, nearby() {} }; // isolate the existing loops
+  for (const [area, role] of [["avenue", "walk"], ["memorial", "walk"], ["memorial", "jog"]]) {
+    const id = tracks.routes.findIndex(([a, r]) => a === area && r === role);
+    let identity, next = 0;
+    const directions = new Set();
+    for (let i = 0; i < 2; i++) {
+      const p = streetPose(id, next);
+      camera.position.set(p.x, p.h + 2.9, 5 - p.y);
+      camera.lookAt(p.x, p.h + 2.9, -p.y);
+      const layers = { daily, clock: 2 + next, [area]: true };
+      figures.update(camera, next, layers);
+      const ray = new T.Raycaster();
+      ray.setFromCamera(new T.Vector2(), camera);
+      const { resident, index, elapsed } = figures.pick(ray, 10);
+      assert.equal(resident.id, id);
+      assert.equal(resident.role, role);
+      assert.ok(resident.name && resident.job && resident.legs.length === 2);
+      if (identity) assert.deepEqual([resident.name, resident.job], identity);
+      identity = [resident.name, resident.job];
+      directions.add(index);
+      const leg = resident.legs[index];
+      assert.ok(leg.start >= 0 && leg.start < 86400 && leg.title);
+      const path = travelPath(leg, elapsed), q = path.at(0);
+      assert.ok(Math.hypot(q.x - p.x, q.y - p.y, q.heading + p.yaw, q.travel - p.travel) < .001);
+      const end = path.at(path.duration);
+      const [x, y] = leg.line.points.at(index ? 0 : -1);
+      assert.ok(end.done && !end.speed && Math.hypot(x - end.x, y - end.y) < .001);
+      figures.update(camera, next, { ...layers, omit: id });
+      assert.ok(!figures.residents.some(p => p.resident.id === id));
+      next += leg.seconds;
+    }
+    assert.equal(directions.size, 2);
   }
 });

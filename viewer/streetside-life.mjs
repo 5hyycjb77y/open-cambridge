@@ -35,17 +35,15 @@ const lanes = tracks.routes.map(([area, role, base, xy], id) => {
   const speed = (role === "bike" ? 16.2 : role === "jog" ? 8.67 : 4.27) * (0.887 + 0.23 * rng());
   const rest = role === "jog" ? 0.66 : role === "walk" ? 2.5 + rng() * 3 : 0;
   const offset = ((0.12 + 0.76 * rng()) * length) / speed + (rng() < 0.49 ? 0 : length / speed + rest);
-  return { points, area, role, base, x0, x1, y0, y1, speed, length, rest, offset, id };
+  const ease = role === "bike" ? 0 : 0.54;
+  const duration = length / speed + ease, cycle = duration + rest;
+  return { points, area, role, base, x0, x1, y0, y1, speed, length, rest, offset, id, ease, duration, cycle };
 });
 
 // One full traversal, a short pause to turn, then a return. Ease the
 // stride to a stop before turning. Bikes keep to the oncoming side.
 export function streetPose(index, seconds) {
-  const { points, length, role, speed, base, offset, rest } = lanes[index];
-  // One half ease interval per end compensates for the slower stride.
-  const ease = role === "bike" ? 0 : 0.54;
-  const duration = length / speed + ease,
-    cycle = duration + rest;
+  const { points, length, role, speed, base, offset, rest, ease, duration, cycle } = lanes[index];
   const t = (seconds + offset) % (2 * cycle);
   const reverse = t >= cycle;
   const local = reverse ? t - cycle : t;
@@ -316,7 +314,7 @@ export function streetsideLife(scene, mobile = false) {
       include(p, id, seen, range2);
     }, layers.omit);
     for (const l of lanes) {
-      if (!layers[l.area]) continue;
+      if (!layers[l.area] || l.id === layers.omit) continue;
       const dx = Math.max(0, l.x0 - a, a - l.x1),
         dy = Math.max(0, l.y0 - b, b - l.y1);
       if (dx * dx + dy * dy > range2) continue;
@@ -351,6 +349,9 @@ export function streetsideLife(scene, mobile = false) {
       items.sort((a, b) => a.d2 - b.d2);
       for (let i = 0; i < Math.min(cap, items.length); i++) {
         const { p, id, d2 } = items[i];
+        if (layers.daily?.onLane && !p.resident && (p.role === "walk" || p.role === "jog")) {
+          Object.assign(p, layers.daily.onLane(lanes[id], seconds, layers.clock, streetPose));
+        }
         if (draws.add(p, id, d2 < close * close) && p.resident) residents.push(p);
       }
     }
