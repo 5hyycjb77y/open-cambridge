@@ -158,6 +158,9 @@ import { commuteCar, DAY_NAMES, readCars, walkTraffic } from "./walk-traffic.js"
 import { createRouter } from "./commute-route.mjs";
 import { buildPath, createSurfaces } from "./commute-path.mjs";
 import { allowance, createCommute, drawnSpeed, nextBlock, rollBike, substeps, tripInstant, tripStatus, turnRate, duck, underBridge } from "./commute.mjs";
+import { createDailyLife, travelPath } from "./daily-life.mjs";
+import { createDailyPanel } from "./daily-panel.mjs";
+import { dailyBus } from "./daily-bus.mjs";
 import { createCommutePanel } from "./commute-panel.mjs";
 import { busCard } from "./bus.js";
 import { carFreeData, version, viewName } from "./car-free.js";
@@ -1115,6 +1118,44 @@ function showDashboard(speed) {
 let commute = null, commuteTools = null, planned = null, ownCar = null, cityRoads = null,
   tripSky = null; // the moment a commute lights the scene for, in place of the visitor's sky
 const tripPaths = new WeakMap();
+let daily, dailyLoading, dailyPanel, coach;
+function loadDaily() {
+  dailyLoading ??= dataFile("walk/daily-life.json.gz?v=@@DAILY@@").then(data => {
+    daily = createDailyLife(data);
+    dirty = true;
+    return daily;
+  });
+  return dailyLoading;
+}
+function dailyClock() {
+  if (ride?.trip) return ride.trip.minute * 60;
+  if (state.light === "time" && timeMachine?.active) return cambridgeClock(timeMachine.instant).minute * 60;
+  if (state.light === "live") return cambridgeClock(new Date()).minute * 60;
+  const hour = { morning: 8, golden: 17, evening: 18, night: 23, blueHourEmber: 20 }[state.light] ?? 12;
+  return hour * 3600 + streetTime;
+}
+function followNeighbor(resident, i, elapsed) {
+  const leg = resident.legs[i], mode = leg.bus ? "drive" : "walk";
+  const path = travelPath(leg, elapsed);
+  const route = { legs: [{ points: leg.line.points }], resident, bus: leg.bus };
+  tripPaths.set(route, path);
+  return startTrip({ route, mode, day: "weekday", minute: ((leg.start + elapsed) / 60) % 1440 });
+}
+function showDaily(hit) {
+  if (ride) getOut();
+  closeDetails();
+  closeTurnMenu();
+  if (trips.visible) trips.close();
+  openWardrobe(false);
+  offerCars(false);
+  commute?.close();
+  if (network.mode) setNetwork("");
+  if (utilities.mode) setUnderground("");
+  $("views").open = false;
+  if (!daily) dailyLoading = null;
+  dailyPanel.open(hit);
+}
+
 async function planTrip({ from, to, mode }) {
   commuteTools ??= dataFile("walk/commute-graph.json.gz?v=@@COMMUTE@@")
     .then((graph) => ({ router: createRouter(graph), surfaces: createSurfaces(streets) }));
@@ -1149,7 +1190,7 @@ async function startTrip({ route, mode, day, minute }) {
   held.clear();
   const trip = createCommute(path, { mode, day, minute });
   ride = {
-    car: true, trip, route, target: { route: "" }, seat: walker.view === "first", orbit: 0, elevation: 0, zoom: 1, near: 1, eye: 4.1,
+    car: true, trip, route, target: { route: "" }, resident: route.resident, seat: !route.resident && walker.view === "first", orbit: 0, elevation: 0, zoom: 1, near: 1, eye: 4.1,
     turn: 0, rolled: 0, still: 0, wait: 0, bike: createBikeState(), dawn: tripInstant(Date.now(), day, minute),
     before: { light: state.light, cars: cars && { day: cars.day, minute: cars.minute, seed: cars.seed } },
     self: { x: 0, y: 0, size: mode === "drive" ? 15.5 : mode === "bike" ? 6 : 2 }, cars: true, failed: false,
@@ -1157,7 +1198,11 @@ async function startTrip({ route, mode, day, minute }) {
   document.body.dataset.riding = "commute";
   $("carPanel").hidden = true;
   if (cars) cars.choose(null);
-  if (mode === "drive") city.add((ownCar ??= commuteCar()).group);
+  if (route.bus) {
+    coach ??= dailyBus({ sky: lighting.windowSky, field: () => avenue?.field });
+    city.add(coach.group);
+    ride.eye = 6;
+  } else if (mode === "drive") city.add((ownCar ??= commuteCar()).group);
   tripSky = ride.dawn;
   state.light = "time";
   syncLighting();
@@ -1219,8 +1264,8 @@ function advanceTrip(dt) {
   if (trip.mode === "drive") {
     ride.rolled += seconds ? drawnSpeed("drive", speed, rate) * dt : 0;
     ride.turn += (clamp(turn * 150, -200, 200) - ride.turn) * Math.min(1, dt * 7);
-    $("carRig").toggleAttribute("hidden", !ride.seat);
-    if (ride.seat) showDashboard(seconds ? speed / 1.467 : 0);
+    $("carRig").toggleAttribute("hidden", !ride.seat || !!ride.route.bus);
+    if (ride.seat && !ride.route.bus) showDashboard(seconds ? speed / 1.467 : 0);
   } else {
     motion = stepMotion({ ...motion, steering: true, arriving: false, drive: 0, feet: null, rise: 0 }, { x, y, yaw: heading, dt });
     motion = { ...motion, heading, speed: Math.min(motion.speed, drawnSpeed(trip.mode, Infinity, 1)) };
@@ -1244,7 +1289,9 @@ function advanceTrip(dt) {
   if (performance.now() > (ride.told ?? 0) || trip.arrived !== ride.arrived) {
     ride.told = performance.now() + 180;
     ride.arrived = trip.arrived;
-    commute?.update(tripStatus(trip, { seat: ride.seat, slowed: ride.wait > 0.12, traffic: ride.traffic }));
+    const status = tripStatus(trip, { seat: ride.seat, slowed: ride.wait > 0.12, traffic: ride.traffic });
+    if (ride.resident) dailyPanel.update(status);
+    else commute?.update(status);
   }
 }
 // A control acts at once, even on a trip that has come to rest.
@@ -1262,6 +1309,8 @@ function tripView() {
   });
 }
 function endTrip(message, dropOff) {
+  if (ride.resident) dailyPanel.close();
+  coach?.group.removeFromParent();
   const { pose, yaw, before } = ride;
   ride = null;
   delete document.body.dataset.riding;
@@ -1304,6 +1353,12 @@ function seeTraveler(s, wet) {
   if (roll) cam.rotateZ(roll);
 }
 function seeOwnCar() {
+  if (ride.route.bus) {
+    coach.group.visible = !ride.seat;
+    coach.place(ride.pose, ride.route.bus, terrain);
+    if (ride.seat) return seatRide(cam, ride);
+    return frameRide(cam, ride, null, innerWidth, innerHeight);
+  }
   ownCar.group.visible = !ride.seat;
   ownCar.place(ride.pose, ride.rolled, !ride.trip.paused && ride.trip.pose.speed < 4, timedLook?.nightFactor ?? 0);
   if (ride.seat) return seatRide(cam, ride);
@@ -3650,20 +3705,21 @@ function draw() {
   }
   const { x: eastFt, z: southFt } = cam.position, y0 = terrain.elevationAt(eastFt, -southFt);
   if (drops) drops.material.uniforms.street.value.set(y0, ...terrain.slopeAt(eastFt, -southFt));
-  const moving = !!(longView || pool) && !roof && !state.plain && !utilities.mode && !network.mode &&
+  const moving = !roof && !state.plain && !utilities.mode && !network.mode &&
     !(trains?.visible && trains.xray) && $("activity").checked;
-  streetMotion = !!longView && moving;
+  if (moving && !dailyLoading) loadDaily().catch(err => console.warn("Daily walks unavailable", err));
+  streetMotion = !!(longView || daily) && moving;
   if (streetMotion) {
     const areas = { terrain, avenue: !!avenue?.life, memorial: !!river?.visible, walker: chasing() || ride?.trip ? [s.x, s.y] : null };
     life ??= streetsideLife(city, pocket.matches);
-    life.update(cam, streetTime, areas);
-    if (!$("buses").checked && !carsShown() && !ride?.trip) {
+    life.update(cam, streetTime, { ...areas, daily, clock: dailyClock(), omit: ride?.resident?.id });
+    if (longView && !$("buses").checked && !carsShown() && !ride?.trip) {
       traffic ??= parkwayTraffic(city, pocket.matches, lighting.windowSky.towardSun.value);
       traffic.update(cam, streetTime, areas);
     }
   }
   if (!streetMotion && life) life.group.visible = false;
-  if ((!streetMotion || $("buses").checked || carsShown() || ride?.trip) && traffic) traffic.group.visible = false;
+  if ((!longView || !streetMotion || $("buses").checked || carsShown() || ride?.trip) && traffic) traffic.group.visible = false;
   // The pavement mirror and the main view must share the current wire layer.
   network.syncOverhead(s, !localView && !roof && (!state.plain || network.mode) &&
     !utilities.mode && !riverDesign, avenue?.life?.userData, terrain, previousMaterials);
@@ -3756,17 +3812,19 @@ function followWalker(s) {
     person = { group, draws: figureBatch(group, true, "Your character") };
   }
   const role = riding ? "bike" : "walk";
-  const look = costumed && !riding ? beaver : walker.look;
+  const neighbor = ride?.resident;
+  const look = neighbor ? neighbor.id : costumed && !riding ? beaver : walker.look;
   if (person.look !== look || person.role !== role) {
     person.figure?.geometry.dispose();
-    Object.assign(person, { look, role, figure: streetFigure(role, 0, true, false, look) });
+    const figure = neighbor ? streetFigure(role, (neighbor.id * 37) % 31 + 97, true) : streetFigure(role, 0, true, false, look);
+    Object.assign(person, { look, role, figure });
   }
   person.group.visible = view.fade > 0;
   // Figures turn counterclockwise, the reverse of a compass heading.
   person.draws.begin(city.children.find((o) => o.isDirectionalLight));
   person.draws.add({
     x: s.x, y: s.y, ground: base, h: lift, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
-    ...(riding ? {
+    ...(neighbor ? { travel: trip.pose.d, effort: trip.arrived ? 0 : 1 } : riding ? {
       // The rider leans further than the first-person camera, which stays gentle.
       ride: { crank: rider.phase / (2 * Math.PI), wheel: rider.wheelPhase }, lean: rider.lean * 3.4,
     } : {
@@ -5246,6 +5304,10 @@ function pick(x, y) {
   if(network.pick(ray))return;
   const wall = envelope && state.envelope === "allowed" ? ray.intersectObject(envelope, true)[0]?.distance : undefined;
   const walls = ray.intersectObject(solids, true);
+  if (dailyPanel && !ride && !state.roof && !state.plain && !utilities.mode && !network.mode) {
+    const neighbor = life?.pick(ray, Math.min(wall ?? Infinity, walls[0]?.distance ?? Infinity));
+    if (neighbor) return showDaily(neighbor);
+  }
   if (!state.roof && !network.mode && !utilities.mode && inventory) {
     const record = treeHit(ray, trees, Math.min(wall ?? Infinity, walls[0]?.distance ?? Infinity));
     if (record !== undefined) {
@@ -5478,6 +5540,17 @@ function controls(locate) {
       return { label: label || P[lot][2], x, y, street: splitAddress(label || "").street, nearby, elsewhere };
     });
   }
+  if ($("dailyPanel")) {
+    dailyPanel = createDailyPanel($("dailyPanel"), {
+      start: followNeighbor, load: loadDaily, now: dailyClock, change: steerTrip,
+      end: () => { if (ride?.resident) getOut(); },
+      nearby: () => life?.group.visible ? life.residents : [],
+    });
+    $("dailyOpen").onclick = e => {
+      e.preventDefault();
+      showDaily();
+    };
+  }
   if ($("commute")) {
     commute = createCommutePanel($("commute"), {
       search: commutePlaces,
@@ -5497,6 +5570,8 @@ function controls(locate) {
       camera: tripView,
     });
     $("commuteOpen").onclick = (e) => {
+      if (ride?.resident) getOut();
+      dailyPanel?.close();
       e.preventDefault();
       // Clear whatever else uses the left side, or hides the form.
       closeDetails();

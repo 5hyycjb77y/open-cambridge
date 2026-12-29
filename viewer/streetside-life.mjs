@@ -259,6 +259,7 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
       point.fade,
     );
     footprints.setMatrixAt(count++, matrix);
+    return true;
   }
   const upload = (attr, size) => {
     attr.clearUpdateRanges();
@@ -289,6 +290,7 @@ export function streetsideLife(scene, mobile = false) {
     sphere = new T.Sphere();
   const range2 = (mobile ? 274 : 418) ** 2;
   const max = mobile ? 6 : 12;
+  const residents = [];
   let active = false;
   function update(cam, seconds = 0, layers = {}) {
     const a = cam.position.x,
@@ -308,6 +310,11 @@ export function streetsideLife(scene, mobile = false) {
       p.fade *= clamp((d - 1.9) / 1.36) * clamp((Math.sqrt(limit) - d) / 47);
       if (p.fade > 0) list.push({ p, id, d2 });
     }
+    residents.length = 0;
+    layers.daily?.nearby(a, b, Math.sqrt(range2), layers.clock, (p, id) => {
+      p.h = 0.39;
+      include(p, id, seen, range2);
+    }, layers.omit);
     for (const l of lanes) {
       if (!layers[l.area]) continue;
       const dx = Math.max(0, l.x0 - a, a - l.x1),
@@ -344,7 +351,7 @@ export function streetsideLife(scene, mobile = false) {
       items.sort((a, b) => a.d2 - b.d2);
       for (let i = 0; i < Math.min(cap, items.length); i++) {
         const { p, id, d2 } = items[i];
-        draws.add(p, id, d2 < close * close);
+        if (draws.add(p, id, d2 < close * close) && p.resident) residents.push(p);
       }
     }
     draw(seen, max, mobile ? 56 : 105);
@@ -356,6 +363,23 @@ export function streetsideLife(scene, mobile = false) {
   return {
     group,
     update,
+    residents,
+    pick(ray, limit) {
+      if (!group.visible) return;
+      // The dynamic batch has no separate meshes per person.
+      let best, nearest = limit;
+      const point = new T.Vector3();
+      for (const p of residents) {
+        sphere.radius = 1.05;
+        for (const height of [1.1, 2.9, 4.65]) {
+          sphere.center.set(p.x, p.ground + p.h + height, -p.y);
+          if (!ray.ray.intersectSphere(sphere, point)) continue;
+          const d = point.distanceTo(ray.ray.origin);
+          if (d < nearest) { best = p; nearest = d; }
+        }
+      }
+      return best;
+    },
     get active() {
       return active && group.visible;
     },
