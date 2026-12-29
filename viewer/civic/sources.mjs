@@ -152,4 +152,5 @@ export const sources = {
     city +
       "/-/media/files/inspectionalservicesdepartment/bzadocuments/80gerryslandingroadbza1205111documents.pdf#page=11",
   ],
+  6283: property(22167),
 };

@@ -16,6 +16,14 @@ SECTIONS = {
            {"deck": (2.5, 3, 20, 22), "field step": (-6.6, 4, -5.4, 16),
             "first ramp": (26, 2, 30.2, 5), "end ramp": (26, 24.6, 30.2, 28.5),
             "upper ridge": (15.47, -31, 16.8, -20), "lower ridge": (15.3, -60, 17, -52)}),
+    6283: ((-6241.166, -2489.1067, .0274, .9996),
+           {"science shade": (31, 1.6, 55, 7), "science deck": (37, 1.6, 51, 5.24),
+            "lawn": (37, 10, 51, 17), "copper head": (-106, -28.4, -90, -24.6),
+            "copper hood": (-105.8, -23.85, -92.55, -21.9), "brick wing": (2, -48, 118, -3),
+            "low roof": (-54, -60, -17, -22), "ribbed hall": (-179, -30, -130, -.6),
+            "glass rise": (-117.8, -42.7, -93, -36), "field arc": (-50, -212, -29, -174),
+            "light 1": (-192.3, -44.3, -189.7, -41.7), "light 2": (-181.3, -55.3, -178.7, -52.7),
+            "light 3": (-164.3, -58.3, -161.7, -55.7), "light 4": (-153.3, -61.3, -150.7, -58.7)}),
     7047: ((-6624.4297, -2106.3796, .98, .1988),
            {"field edge": (22, 3, 202, 12), "rink eave": (22, -4, 202, -1.2),
             "rink crest": (40, -92, 190, -89), "clock": (249, -30, 259, -20),
@@ -208,6 +216,15 @@ def compare():
                 check(s, t, z - base, roof)
             if i == 7296:
                 check_rink(s, t, z - base, roof)
+            if i == 6283:
+                # Inspect all non-building echoes above the entrance bed
+                # for low branches near the hall wall.
+                a, d = x - (761000 - 6248.6753), y - (2963000 - 2603.6643)
+                along, front = -.9097 * a - .4153 * d, -.4153 * a + .9097 * d
+                strip = ((along > 0) & (along < 16) & (front > 1.3) & (front < 4.5)
+                         & (cls != 6) & (z > base + 5))
+                report("over bed", strip)
+                report("below eave over bed", strip & (z < 39.8))
             if i == 5478:
                 # Very few laser echoes strike these vertical surfaces. Use
                 # broad strips around the four visible right-hand reveals.
@@ -221,6 +238,19 @@ def compare():
                     sample = (echo == 1) & (z > base + 1.2) & (z < base + 10)
                 if i == 12741:
                     sample = roof if name.endswith("tower") else (echo == 1) & (abs(z - base) < 6)
+                if i == 6283:
+                    # Isolate the shade over the landing and the two lower
+                    # planes of the copper entrance beneath a broad tree.
+                    if name == "science shade":
+                        sample = (z > 22.7) & (z < 25.2)
+                    elif name in ("science deck", "lawn"):
+                        sample = (z > 9) & (z < 14)
+                    elif name == "copper head":
+                        sample = (z > 21) & (z < 24.5)
+                    elif name == "copper hood":
+                        sample = (z > 17.8) & (z < 20)
+                    elif not name.startswith("light "):
+                        sample = roof
                 if i == 7047 and name.startswith("above "):
                     # Check overhead clearance independently from the stair.
                     sample = (z > 21.1) & (echo == 1)

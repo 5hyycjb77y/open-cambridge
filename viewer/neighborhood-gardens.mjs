@@ -2,6 +2,21 @@
 // These are visual estimates. They are not part of the public tree survey.
 // A site must have passed the same snapshot and visibility checks as its art.
 export const courts = new Map([
+  // At the Upper School, the planting beside the entrance walk and
+  // the beds around the existing courtyard trees.
+  [6283, {
+    trees: [],
+    shrubs: [
+      [-6262.3, -2578.6, 3.44, 1.99], [-6261.5, -2576.2, 2.77, 2.09], [-6260.1, -2573.5, 3.16, 1.72],
+      [-6262.4, -2600.6, 3.6, 2.94], [-6260.4, -2602.7, 4.19, 3.23], [-6257.9, -2605.1, 3.69, 2.9],
+      [-6250.8, -2578.9, 2.37, 1.54], [-6248.7, -2576.5, 3.17, 1.69],
+      [-6246.1, -2574.8, 3.66, 1.98], [-6243.1, -2573.4, 3.18, 1.52],
+      [-6381.7, -2585.3, 3.3, 2.6], [-6380.8, -2586.6, 3.4, 2.66], [-6382.1, -2590.1, 3.84, 3.07],
+      [-6384.1, -2586.2, 4.4, 2.65], [-6384.5, -2588.8, 4.6, 2.5],
+      [-6393.8, -2642.9, 4.55, 3.45], [-6394.9, -2647.3, 4.41, 3.38],
+      [-6398.1, -2648.9, 4.36, 3.34], [-6402.2, -2649.5, 3.69, 3.14],
+    ],
+  }],
   // Low screen under the clock and the pair by the BB&N balcony.
   [7047, {
     trees: [],

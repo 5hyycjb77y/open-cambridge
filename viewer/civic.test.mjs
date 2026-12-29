@@ -1644,3 +1644,56 @@ test("Wood Studio separates the south platform from the six east lights and offs
     assert.ok(front.f.walkLevel(28.34, 12) > front.f.walkLevel(28.34, 21));
   }
 });
+
+test("BB&N separates the two entrances and follows the two arcs around the green", () => {
+  const approach = [
+    [43.57, 18],
+    [43.57, 3.3],
+  ];
+  checkApproaches(
+    6283,
+    [approach, [...approach].reverse()],
+    [
+      [43, 9.2],
+      [52, 4],
+      [35, 4],
+    ],
+    [],
+  );
+  for (const mobile of [false, true])
+    for (const grade of [false, true]) {
+      const all = trace(6283, 24, mobile, grade),
+        [front] = all;
+      assert.equal(front.f.walkLevel(43.57, 3.3), grade ? 6.43 : 2.39);
+      const doors = front.glass.filter((g) => g[5] === 3);
+      assert.equal(doors.length, 3);
+      assert.equal(doors.filter((g) => g[0] < -95 && g[2] < -24).length, 2);
+      assert.ok(doors.some(([x, y]) => x === 43.57 && Math.abs(y - front.f.walkLevel(x, 3.5)) < 0.05));
+      assert.equal(front.sign[0][5], "BUCKINGHAM BROWNE & NICHOLS");
+      const sheets = front.form.filter(([, , tone]) => tone === 0xdddcd1);
+      let area = 0;
+      for (const [path, , , plane] of sheets) {
+        assert.equal(plane, "plan");
+        assert.ok(path.every(([, y]) => Math.min(Math.abs(y - 24.476), Math.abs(y - 22.676)) < 0.01));
+        const twice = path.reduce((sum, [x, , z], i) => {
+          const [u, , v] = path[(i + 1) % path.length];
+          return sum + x * v - z * u;
+        }, 0);
+        assert.ok(Math.abs(twice) > 0.01);
+        area += Math.abs(twice) / 2;
+      }
+      assert.ok(Math.abs(area - 11344.35) < 0.2);
+      const field = all.filter(({ f }) => f.h > 36.2 && f.h < 36.5 && f.bearing > 300);
+      assert.equal(field.length, 13);
+      assert.equal(field.flatMap((d) => d.glass).filter((g) => g[1] === 3.22).length, 7);
+      const corner = all.filter(({ f }) => f.h > 36.2 && f.h < 36.5 && f.w < 7 && f.recess);
+      assert.equal(corner.length, 6);
+      const room = all.filter(({ f }) => Math.abs(f.h - 26.78) < 0.01);
+      assert.equal(room.length, 3);
+      assert.ok(room.every(({ f }) => typeof f.recess === "function"));
+      assert.equal(room.flatMap((d) => d.glass).filter((g) => g[2] < -18).length, 1);
+      const court = all.find(({ f }) => Math.abs(f.w - 35.4963) < 0.01);
+      assert.equal(court.apron.length, 4);
+      assert.equal(court.column.filter((b) => b[3] === 2.68).length, 5);
+    }
+});

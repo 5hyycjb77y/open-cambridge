@@ -9,7 +9,7 @@ import { addExtraTrees, treeCard, treeIndex, yardTrees } from "./tree-records.mj
 import extraTrees from "../tree-models/extra-trees.json" with { type: "json" };
 import { sceneTrees } from "./scene-trees.mjs";
 import { coreFaces, coreSpots, crownCore } from "./tree-core.mjs";
-import { joint, shapeSize, toItem, treeBuffers, treeShapes } from "./tree-mesh.mjs";
+import { addTree, joint, shapeSize, toItem, treeBuffers, treeShapes } from "./tree-mesh.mjs";
 import { cellBox, cells, columns, groupCells, groups, kinds, leafKind, rows, sheetUV, stemHeight } from "./leaf-shapes.mjs";
 
 const pilot = JSON.parse(readFileSync(new URL("../tree-models/pilot.json", import.meta.url)));
@@ -384,6 +384,21 @@ test("yard trees stay apart from drawn trees and claim no species", () => {
     assert.equal(scientific, "");
     assert.ok(size.height > 0 && size.spread.every((v) => v > 0));
   }
+  const card = treeCard(inventory, n, find(n).row);
+  assert.match(card.title, /outside the City inventory/);
+  assert.match(card.lines.join(" "), /Species unrecorded.*canopy map, 2024.*estimated/);
+  assert.ok(!card.lines.some((l) => /Cambridge GIS|Trunk diameter|2021/.test(l)));
+  assert.deepEqual(yardTrees(null), []);
+});
+
+test("the two illustrated BB&N crowns clear the athletic stair and Upper School", () => {
+  // The appended index seeds the limb generator. Use the same full list
+  // and order as Walk so this checks the trees a visitor actually sees.
+  const inventory = packed("tree-inventory.json.gz"), shapes = packed("tree-shapes.json.gz");
+  const points = inventory.records.map((r) => r.slice(0, 3)), n = points.length;
+  const extra = [...extraTrees.trees, ...yardTrees(packed("yard-trees.json.gz"))];
+  addExtraTrees(points, inventory, shapes, extra);
+  const find = treeShapes(inventory, shapes);
   // Check BB&N's field stair under the southwest branch. The upper
   // landing is at NAVD88 20.12 ft. Test the generated leaves too, since
   // a hanging spray can extend several feet below the lowest twig.
@@ -399,11 +414,29 @@ test("yard trees stay apart from drawn trees and claim no species", () => {
     if (a > 17 && a < 26 && z > 2 && z < 20)
       assert.ok(14.2 + leaves.pos[j + 1] > 27.4, "leaf below head height over stair 7047");
   }
-  const card = treeCard(inventory, n, find(n).row);
-  assert.match(card.title, /outside the City inventory/);
-  assert.match(card.lines.join(" "), /Species unrecorded.*canopy map, 2024.*estimated/);
-  assert.ok(!card.lines.some((l) => /Cambridge GIS|Trunk diameter|2021/.test(l)));
-  assert.deepEqual(yardTrees(null), []);
+  // A second supplemental tree sits 8.15 feet in front of the ribbed
+  // wall. Its crown clears the hall at all three levels of detail.
+  const court = points.findIndex(([x, y]) => x === -62594 && y === -25996);
+  assert.ok(court >= n);
+  const original = extra[court - n].row;
+  assert.equal(original[2], 15);
+  assert.equal(original[11], 15);
+  assert.deepEqual(find(court).row, original.with(2, 34).with(11, 9));
+  const item = toItem(-6259.4, 2599.6, find(court));
+  for (const level of [0, 1, 2]) {
+    const batch = () => ({ pos: [], uv: [], col: [], ix: [], off: [], tone: [] });
+    const bark = batch(), leaf = batch();
+    addTree(bark, leaf, item, level);
+    for (const { pos } of [bark, leaf]) {
+      assert.ok(pos.length);
+      for (let j = 0; j < pos.length; j += 3) {
+        const x = pos[j] + 6248.6753, y = 2603.6643 - pos[j + 2];
+        const a = -0.9097 * x - 0.4153 * y, z = -0.4153 * x + 0.9097 * y;
+        if (a >= 0 && a <= 31.52 && pos[j + 1] + 8.8 < 39.8)
+          assert.ok(z > 0.86, "branch through the Upper School wall");
+      }
+    }
+  }
 });
 
 test("every branch starts inside the wood it grows from", () => {

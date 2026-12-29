@@ -86,13 +86,21 @@ export function treeIndex(points, data) {
 // Match the whole canopy estimate before adjusting any illustrated branches.
 // The card and the underlying tree keep the original row.
 function illustratedCrown(t, x, y) {
-  // Beside the BB&N field stair, taper the two lowest bands to clear the
-  // landing. Keep the height and all eight reaches. See 7047 in walk/CIVIC.md.
-  if (t.yard && x === -63275 && y === -20042 &&
+  // Walk stamps the sites revision. As in homes/identity, accept the
+  // unstamped module in offline tests. See the two sections in walk/CIVIC.md.
+  const revision = "@@SITES@@";
+  if (!t.yard || (!revision.startsWith("@@") && revision !== "12099d029356")) return t.row;
+  // Clear the field stair at 7047 without changing the crown reaches.
+  if (x === -63275 && y === -20042 &&
       t.row.join() === "192,43,15,14,75,32,30,66,70,62,4,20,20,19,19,17,12")
     return t.row.with(11, 6).with(12, 12);
+  // Beside the ribbed wall at 6283 grow the first sprays above the eave.
+  if (x === -62594 && y === -25996 &&
+      t.row.join() === "224,67,15,26,36,40,33,39,34,37,42,15,13,19,20,15,12")
+    return t.row.with(2, 34).with(11, 9);
   return t.row;
 }
+
 // Add sourced trees that the City inventory leaves out, in memory only. Each goes at
 // the end of all three lists, so inventory rows keep their numbers.
 export function addExtraTrees(points, inventory, shapes, extra) {
