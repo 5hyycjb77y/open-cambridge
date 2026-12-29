@@ -41,6 +41,7 @@ import { unionHouse, fixedLight, unionGate } from "./union-house.mjs";
 import { bolton } from "./bolton.mjs";
 import { mainStreet } from "./main-street.mjs";
 import { outbuilding, finishOutbuilding, roofColor } from "../outbuildings/index.mjs";
+import { yardFences } from "../outbuildings/fences.mjs";
 
 const eligible = new Set(rows);
 
@@ -70,10 +71,11 @@ export function match(b, lots, adjusted=true, model) {
   return { spec, source:exteriorSource(b[4]), paint:paint(spec), steep:steepRoof(b) };
 }
 
-export function houseOpenings(group,lots,hasModel,frontages,other) {
+export function houseOpenings(group,lots,modelFor,frontages,other) {
+  const fences=yardFences(group,lots,modelFor,frontages,other);
   const b=group.find(b=>b[4]===15473);
-  if (!b || frontages?.has(b[4]) || !hasModel(b[4]) || !match(b,lots)?.spec?.unionHouse) return other;
-  return (...run)=>unionGate(...run) ?? other?.(...run);
+  if (!b || frontages?.has(b[4]) || !modelFor(b[4]) || !match(b,lots)?.spec?.unionHouse) return fences;
+  return (...run)=>unionGate(...run) ?? fences?.(...run);
 }
 
 function front(b, faces, style, spec, batch, streets, fine, riseAt, panels) {

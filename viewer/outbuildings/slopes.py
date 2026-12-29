@@ -104,6 +104,24 @@ def missed_strip(xy, residual):
     return False
 
 
+def check_edges(g, xy, error, old, train):
+    """Check the original interior and the additional eave strip separately."""
+    interior = geo.contains_xy(g.buffer(-1.2), *xy.T)
+    check = interior & ~train
+    if (
+        interior.sum() < 30
+        or (~interior).sum() < 8
+        or check.sum() < 12
+        or np.median(old[check]) - np.median(error[check]) < 0.05
+    ):
+        return False
+    for part in (interior, ~interior):
+        e = error[part]
+        if np.median(e) > 0.16 or np.mean(e < 0.34) < 0.85:
+            return False
+    return True
+
+
 def fit_slopes(b, scan, frame, form, reading):
     if b[2] != "OUTBLDG" or b[6] or len(b[3]) != 1 or len(b[3][0]) != 1:
         return
@@ -111,7 +129,12 @@ def fit_slopes(b, scan, frame, form, reading):
     if not g.is_valid or not 32 <= g.area <= 1480:
         return
     _, (seat, high, _, _), _ = frame
-    sample = returns(g, scan, b[1], seat)
+    # At small buildings the 1.2 ft margin can remove much of a pitch.
+    # A reviewed .75 ft inset must also predict the interior on its own.
+    inset = reading.get("inset", 1.2)
+    if inset not in (1.2, 0.75):
+        return
+    sample = returns(g, scan, b[1], seat, inset=inset)
     if not sample:
         return
     q, datum = sample
@@ -143,6 +166,8 @@ def fit_slopes(b, scan, frame, form, reading):
     error = abs(residual)
     good = error < 0.34
     if not supported(xy, residual, good, g) or missed_strip(xy, residual):
+        return
+    if inset < 1.2 and not check_edges(g, xy, error, abs(z - b[1]), train):
         return
     for mask in (train, ~train):
         old, new = abs(z[mask] - b[1]), error[mask]

@@ -2485,7 +2485,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   const showHomes = !state.plain && new URLSearchParams(location.search).get("homes") !== "0";
   const districtGates = gateOpenings(frontages, gates);
-  const openings = showHomes ? houseOpenings(group, P, hasModel, frontages, districtGates) : districtGates;
+  const openings = showHomes ? houseOpenings(group, P, modelFor, frontages, districtGates) : districtGates;
   const railing = basin && matchingRailings(local.perimeters);
   if (!state.plain) yield* streetscapeSteps(g, local, x, y, fixtures,
     (...run) => (foundry && oldFence(...run)) || (west && replacedFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),

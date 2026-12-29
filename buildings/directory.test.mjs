@@ -42,7 +42,13 @@ test("Walk resolves finder links to the exact solid only when the lot is unambig
 test("independent roof and detached drawings do not shift study ledger or source links", () => {
   assert.deepEqual(selected("detached"), keys("../viewer/outbuildings/drawings.json"));
   assert.deepEqual(selected("height"), keys("../viewer/homes/roof-levels.json"));
-  assert.equal(selected("detached").size, 517);
+  assert.equal(selected("detached").size, 540);
+  assert.equal(walk(byRow.get(1415)), "walk.html?light=day#F_750784_2962988~roof~row-1415");
+  assert.equal(walk(byRow.get(2770)), "walk.html?light=day#F_756942_2968196~roof~row-2770");
+  assert.equal(walk(byRow.get(15408)), "walk.html?light=day#F_766295_2959551~roof~row-15408");
+  assert.equal(walk(byRow.get(15455)), "walk.html?light=day#F_764775_2959708~roof~row-15455");
+  assert.equal(walk(byRow.get(1457)), "walk.html?light=day#F_750335_2963038~roof~row-1457");
+  assert.equal(walk(byRow.get(1735)), "walk.html?light=day#F_752934_2963726~roof~row-1735");
   assert.equal(walk(byRow.get(1756)), "walk.html?light=day#F_757272_2963873~roof~row-1756");
   assert.equal(walk(byRow.get(2322)), "walk.html?light=day#F_756166_2965708~roof~row-2322");
   assert.equal(walk(byRow.get(2158)), "walk.html?light=day#F_756573_2965173~roof~row-2158");

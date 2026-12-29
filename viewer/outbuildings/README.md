@@ -1,12 +1,31 @@
 # Detached buildings in Walk
 
 On the December 23, 2026 Cambridge snapshot, Illustrated adds detail
-to 517 existing outbuildings on 508 residential parcels. Switch to
+to 540 existing outbuildings on 531 residential parcels. Switch to
 Geometry to see the City's model or its flat footprint extrusion.
 The two views use the same building rows, addresses and collision data.
 
 ## What to look for
 
+- At [48 Rindge Ave](https://burhanazeem.github.io/open-cambridge/walk.html#F_756942_2968196~roof~row-2770)
+  four steep reddish slopes rise about 5.5 ft above the lowest eave.
+  The short gable at [28–30 High St](https://burhanazeem.github.io/open-cambridge/walk.html#F_750784_2962988~roof~row-1415)
+  sits slightly askew on the City outline.
+- Follow the changes of gray along the 50 ft roof behind
+  [49 Bristol St](https://burhanazeem.github.io/open-cambridge/walk.html#F_766295_2959551~roof~row-15408).
+  Compare the light edging around three sides of the narrow roof at
+  [71 Elm St](https://burhanazeem.github.io/open-cambridge/walk.html#F_764775_2959708~roof~row-15455).
+  The strip widths and colors are estimates from the flights.
+- The two slopes at [340 Harvard St](https://burhanazeem.github.io/open-cambridge/walk.html#F_761761_2960253~roof~row-584)
+  run the full length of the building. Switch to Geometry for the old
+  point in the middle. At [15 Locust St](https://burhanazeem.github.io/open-cambridge/walk.html#F_750335_2963038~roof~row-1457)
+  the crest rises about 2.5 ft above the earlier one. Narrow estimated
+  folds follow the light and dark lines visible in the aerials.
+- Compare the wide drive and steep hips at
+  [81 Grozier Rd](https://burhanazeem.github.io/open-cambridge/walk.html#F_752934_2963726~roof~row-1735)
+  with the narrower opening at
+  [7 Meadow Way](https://burhanazeem.github.io/open-cambridge/walk.html#F_752457_2962778~roof~row-1355).
+  The paving suggests the two panels. Neither opening is measured.
 - The roof at [17 St Sauveur Ct](https://burhanazeem.github.io/open-cambridge/walk.html#F_750025_2962701~roof~row-1329)
   changes pitch twice near the ridge. Look down its length to see
   four slopes and the thin dark cap. Compare the shallow extension
@@ -211,6 +230,32 @@ check on the roof outlines and visible details. Thirty-three of the
 new buildings share a parcel with a saved house model. The smallest
 checked gap to those models is 4.5 ft.
 
+### Fitting new ridges to nine City solids
+
+The lower walls and the separate footprint layer can disagree by
+several feet. [The ridge fit](ridgeline.py) follows the bottom edges
+of the City solid. It requires one level loop. It fits three gables,
+five hips and a single shallow slope on alternating three-foot squares
+of the 2021 scan. A long ridge replaces the point at Harvard. At
+242 Lakeview Ave, four slopes meet along a very short ridge.
+
+Each slope needs nine returns within 0.34 ft, including at least
+three in the fitting squares and three in the other squares. On
+each set, the median absolute vertical error must improve by 0.11 ft
+over the existing roof and by 0.04 ft over shifting the old roof up
+or down. The 90th percentile must improve by 0.11 ft over the original.
+Walk checks the exact City solid again before drawing the new roof.
+
+On the 1,859 returns set aside from the height fit, the median of the
+nine roof medians fell from 1.051 ft to 0.040 ft. The figures measure
+agreement with the same survey used to select the roofs. Twenty other
+solids in this group stay as drawn by the City. The four image dates
+help check outline, color and visible details. At 33 Park Ave the
+canopy leaves the cover uncertain. At Locust the estimated folds
+repeat every 1.03 ft. Their spacing is clearest in 2018 and 2021.
+Five of the nine share a lot with a saved house model. Their checked
+gaps range from 4.94 to 44.32 ft.
+
 ### Fitting individual slopes on 17 City footprints
 
 For seven hips, seven gables and three single slopes, the City
@@ -239,6 +284,30 @@ same scan. Four City flights from 2018 through 2026 provide a second
 look at the outlines, cover and approaches. Three roofs keep the
 ordinary palette where later photographs are inconclusive. Nine new
 neighbor checks retain separate buildings on the same lot.
+
+### Following the eaves on 14 more footprints
+
+On a roof only seven feet across, leaving out 1.2 ft on each side
+can remove a third of its width. These 11 gables, two shallow roofs
+and one hip also use points between 0.75 and 1.2 ft from the edge.
+Each drawing opts in separately through `slopes.inset`. The original
+pitch checks still apply. At least 30 returns must remain in the
+interior and eight in the added strip. In each region at least 85
+percent must fall within 0.34 ft of the roof, with a median absolute
+difference at most 0.16 ft. On at least 12 interior points set aside
+from the fit, the median must improve by at least 0.05 ft.
+
+At 28–30 High the visible ridge and eave in the 2018 and 2023
+flights run about 3.5 degrees across the footprint axis. The laser
+fit uses that direction. At 36 Arlington the two sides fall at
+different rates along the ridge. Trees hide the cover there and at
+75 Garfield, so both keep the ordinary finish. At 49 Bristol the
+paving also serves parked cars. The drawing leaves the wall closed.
+
+On 863 points set aside from the height fit, the median of the 14
+roof medians falls from 0.604 ft to 0.062 ft. The same survey helped
+select the drawings. Eleven new checks in the housing records confirm
+that nearby house models stop short of these roofs.
 
 ### Changes of pitch and lower additions on five more footprints
 
@@ -273,16 +342,25 @@ Four of the five lots have saved house models. The closest gap is
 
 ### Approaches and covers
 
-Paving supports 137 illustrative panel openings, including 28 in the
+Paving supports 139 illustrative panel openings, including 28 in the
 second survey, three on the ten additional City roofs, 16 on the
 53 roofs with individual pitch readings, four on the 17 footprints
-and two at River and Garden. At River the low addition leaves room
+and two each on the folded roofs and the new ridges.
+At River the low addition leaves room
 for long horizontal panels. The gable at Garden takes paired doors.
 At 155 Lexington Ave the drive reaches the wall but the eave leaves
 too little room above a panel. That end stays closed.
 The driveway must have a continuous clear run and
 terminate at a single suitable wall. The wall, slope at the sill,
 headroom, adjacent roofs and mapped fences are checked again in Walk.
+
+At 33 Park, 335 Concord, 208 Garden, 46 Pemberton and 49 Bristol,
+eight mapped fence lines run into the walls. In Illustrated,
+`fences.mjs` stops those runs just clear of the boards and post caps.
+The cuts depend on the active building drawing and the complete
+original fence path. The source lines, retaining walls and Geometry
+view stay intact.
+
 For eight individual approaches, check the drive against the wall and
 the footprint separately. At 46 Reed St the wall is recessed, so the
 sill extends 1.48 ft to reach the paving. At 197 Fayerweather St,
@@ -311,8 +389,9 @@ yard tree index a building row, position in tenths of a foot east and north, the
 whole [original crown estimate](../../tree-models/README.md), the
 illustrated crown base in feet and, where needed, the lowest two
 relative widths in twentieths. Only yard trees outside the inventory
-are eligible. The trunk diameter, height, eight reaches and tree card
-stay the same. A changed position or estimate disables the adjustment.
+are eligible. Trunk diameter, height and tree card stay the same.
+Only the Garden St case below adjusts individual reaches. A changed
+position or estimate disables the adjustment.
 
 At 40 Grozier Rd the canopy center is 0.84 ft from the City wall,
 less than the illustrated trunk radius. The drawing and its trunk
@@ -348,13 +427,30 @@ turns 5.5 ft from a small tree. The northwest, west and southwest
 reaches are limited to 4, 3 and 3.5 ft to clear the wall and trim.
 These are estimates. The nine trunks keep their original positions.
 
+The nine fitted City solids require twelve more adjustments to
+supplemental crowns. Two estimated trunks would pass through a wall
+even with all the foliage well above the eaves. At 340 Harvard St
+the trunk flares beside a wall 1.38 ft away. The illustration moves
+its center 0.2 ft east and 0.6 ft north. At 242 Lakeview Ave the
+center is only 0.63 ft from the wall. Walk moves it 1.8 ft west
+and 0.4 ft south. Both moves keep the trunk beside the same wall.
+The scan cannot locate the exact centers. The source records stay
+unchanged.
+
+At 12 of the 14 buildings with closer eave readings, 16 supplemental
+crowns reach into the walls or roof. The drawings lift the lower
+branches without moving any trunks. At 42 Parker the estimated
+eastward reach is 23 ft and the east ray meets the wall after 8 ft.
+The drawing limits this one reach to 6 ft and leaves the other seven
+directions alone. All three detail levels clear the new roof.
+
 ### Roof finishes
 
-City aerials inform 261 roof colors. Two image dates help reject strong
+City aerials inform 282 roof colors. Two image dates help reject strong
 shadows and changes in cover. [Individual observations](evidence.json)
 record exceptions, including 34 sites withheld from the older scan
 because of apparent changes, occlusion or uncertain identity. An omission
-does not establish demolition. On 53 roofs the drawings include small
+does not establish demolition. On 57 roofs the drawings include small
 features such as curbs, a raised object, coping and seams. Each full
 span must fit a surface of the displayed mesh after rounding. Relief,
 material and the function of any raised feature remain uncertain.
@@ -403,9 +499,9 @@ node viewer/circuit-build.mjs
 python3 check_project.py --viewer
 ```
 
-For the 830 candidates after checking the new neighbors,
-1,582 USGS tiles gave
-`10b0f1a4c86524cfabd11fc04f28dada3d31347ec85c0b27e29bd89710c9e872`.
+For the 846 candidates after checking the new neighbors,
+1,603 USGS tiles gave
+`d53424e8bc541773e429143889013957c874dd2886699fb9f80596a2b0738f02`.
 The 92 paired image files used here gave
 `8f5371218fb1c3091d23e5ffc249e2c6e82e5d3e219c3cabf79dbe5e04ccaf27`.
 Check new images before repeating any manual reading.
@@ -442,10 +538,13 @@ seat. Matching edges meet at a fold or bound the exposed wall between
 the two roof levels. [The renderer](sections.mjs) checks the panel
 planes, perimeter and total area before applying the drawing.
 On an adjusted City mesh the ninth field holds the vertex and index
-signature, original base in feet and either a signed vertical offset
-in twentieths of a foot or a list of `facets`. Each item in that list
-gives the upper vertex index and its changes east, north and up in
-thousandths of a foot. The precision keeps adjoining faces aligned.
+signature and original base in feet. A new ridgeline uses `feet` for
+the lower wall indices in clockwise order and the same `planes` rule
+as a footprint, centered on that wall loop. Other changes use a signed
+vertical offset in twentieths of a foot or a list of `facets`. Each item
+in that list gives the upper vertex index and the shifts east, north
+and up in thousandths of a foot. The precision keeps adjoining faces
+aligned.
 A tenth field can give a traced paving outline in
 local feet east and north. It must fit inside its parcel, beside the
 outline and clear of existing drives.

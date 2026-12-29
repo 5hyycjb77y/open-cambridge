@@ -10,7 +10,8 @@ from fit import read
 from folded import fit_folds
 from grade import fit_at_grade, move_eaves
 from make_drawings import check_height, panel_span, place, ridge_bands
-from slopes import fit_slopes, missed_strip
+from ridgeline import fit_ridgeline, wall_feet
+from slopes import check_edges, fit_slopes, missed_strip
 
 
 def building():
@@ -349,11 +350,122 @@ class TerrainTest(unittest.TestCase):
                 panel_span(ends, width)
 
 
+class CityRidges(unittest.TestCase):
+    # Exact ground loop of a City solid. Its separate footprint record
+    # is offset and smaller, as on several of the detached sites.
+    def setUp(self):
+        self.b = ["sample", 10, "OUTBLDG", [[[0, 0, 60, 0, 60, 60, 0, 60]]], 0, [], [1]]
+        self.proof = {"base": 3.25, "signature": 1234}
+        self.reading = {"form": "gable", "axis": 0, "tilt": False}
+
+    @staticmethod
+    def slab():
+        outline = [(-12, -8), (12, -8), (12, 8), (-12, 8)]
+        vertices = [(x, y, z) for z in (3.25, 13.25) for x, y in outline]
+        faces = [[4, 5, 6], [4, 6, 7]]
+        for i in range(4):
+            j = (i + 1) % 4
+            faces.extend(([i, j, j + 4], [i, j + 4, i + 4]))
+        return [[], [15, 15, np.array(vertices), np.array(faces)], 3.25]
+
+    def test_crease_uses_the_solid_and_held_points_only_check_it(self):
+        pts = scan(gable)
+        check = (pts[:, 3] == 6) & (np.floor(pts[:, :2] / 3).sum(axis=1) % 2 == 1)
+        pts[check, 2] += 0.12
+        frame = self.slab()
+        fit = fit_ridgeline(self.b, pts, frame, self.proof, self.reading)
+        self.assertEqual(fit.level["feet"], [0, 3, 2, 1])
+        self.assertEqual(fit.level["peak"], 12)
+        self.assertEqual(fit.level["eave"], 8)
+        self.assertAlmostEqual(fit.check(frame, TerrainTest.frame())[1], 0.12)
+        pts[check, 2] += 0.5
+        self.assertIsNone(fit_ridgeline(self.b, pts, frame, self.proof, self.reading))
+
+    def test_skip_a_height_only_change_stale_base_or_uncovered_side(self):
+        frame = self.slab()
+
+        def read(points, **change):
+            proof = dict(self.proof, **change)
+            return fit_ridgeline(self.b, points, frame, proof, self.reading)
+
+        pts = scan(gable)
+        self.assertIsNone(read(pts, base=3.26))
+        self.assertIsNone(read(pts[pts[:, 1] < 0]))
+        self.assertIsNone(read(scan(lambda x, y: gable(x, y) + 1.5)))
+        # A slab already parallel to the measured plane can use the
+        # existing offset path. A new set of triangles gains nothing.
+        tilted = self.slab()
+        vertices = tilted[1][2]
+        vertices[4:, 2] += vertices[4:, 1] / 10
+        self.assertIsNone(
+            fit_ridgeline(
+                self.b,
+                scan(lambda x, y: 11 + y / 10),
+                tilted,
+                self.proof,
+                {"form": "shed"},
+            )
+        )
+        frame[1][2][4:, 2] = 11.25
+        self.assertIsNone(read(pts))
+        frame[1][2][4:, 2] = 13.25
+        frame[1][1] = 19
+        self.assertIsNone(read(pts))
+
+    def test_a_wall_gap_split_base_or_two_shells_cannot_supply_one_ridge(self):
+        _, (_, _, vertices, faces), base = self.slab()
+        vertices[:, 2] -= base
+        self.assertIsNone(wall_feet(vertices, faces[:-2]))
+        self.assertIsNone(wall_feet(vertices, np.vstack((faces, [0, 2, 6]))))
+        other = vertices + [30, 0, 0]
+        self.assertIsNone(
+            wall_feet(np.vstack((vertices, other)), np.vstack((faces, faces + 8)))
+        )
+        vertices[2, 2] = 0.25
+        self.assertIsNone(wall_feet(vertices, faces))
+
+
 class IndependentPitches(unittest.TestCase):
-    def fit(self, points, form="gable", *, tilt=False, high=15):
+    def fit(self, points, form="gable", *, tilt=False, high=15, inset=None):
         b = building() + [1, [], None]
         reading = {} if form == "shed" else {"axis": 0, "tilt": tilt}
+        if inset is not None:
+            reading["inset"] = inset
         return fit_slopes(b, points, [[], (15, high, [], []), 0], form, reading)
+
+    def test_only_a_reviewed_fit_uses_eave_returns(self):
+        points = scan(gable)
+        normal = self.fit(points)
+        wider = self.fit(points, inset=0.75)
+        self.assertEqual(normal.level, wider.level)
+        self.assertGreater(len(wider.points), len(normal.points))
+        for size in (0, 0.6, 0.74, 0.8):
+            self.assertIsNone(self.fit(points, inset=size))
+
+        # The one-foot strip is outside the usual fit. Even a small
+        # coherent miss there must stop the opted-in drawing.
+        x, y = points[:, :2].T
+        edge = ((abs(x) >= 10.8) | (abs(y) >= 6.8)) & (points[:, 3] == 6)
+        self.assertIsNone(self.fit(points[~edge], inset=0.75))
+        points[edge, 2] -= 0.27
+        self.assertIsNone(self.fit(points, inset=0.75))
+        self.assertEqual(self.fit(points).level, normal.level)
+
+    def test_edge_agreement_cannot_hide_a_poor_interior(self):
+        g = geo.box(-12, -8, 12, 8)
+        xy = np.column_stack([np.linspace(-10, 10, 38), [0] * 30 + [7] * 8])
+        train = np.arange(38) < 18
+        error = np.zeros(38)
+        old = np.ones(38)
+        self.assertTrue(check_edges(g, xy, error, old, train))
+        self.assertFalse(check_edges(g, xy, error, old, train | (np.arange(38) == 18)))
+        old[18:30] = 0.04
+        self.assertFalse(check_edges(g, xy, error, old, train))
+        old[:] = 1
+        for rows in (slice(0, 5), slice(-2, None)):
+            error[:] = 0
+            error[rows] = 0.37
+            self.assertFalse(check_edges(g, xy, error, old, train))
 
     def test_cross_fall_and_unequal_slopes_survive_rounding(self):
         for form, planes in (
